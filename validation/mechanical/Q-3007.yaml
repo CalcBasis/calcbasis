@@ -1,0 +1,417 @@
+calculation: mechanical/Q-3007
+cases:
+- id: Q-3007-V1
+  title: NASA rotor with a hub ratio of 0.7
+  kind: published
+  source: 'NASA SP-8125, tables II and III: flow coefficient 0.294, head coefficient 0.282, efficiency 0.937, solidity
+    1.01 at the tip, diffusion factors 0.693 at the hub and 0.426 at the tip.'
+  inputs:
+    flow: 795.533447423 m**3/h
+    head: 37.0783704288 m
+    speed: 3000 rpm
+    tip_diameter: 228.6 mm
+    hub_diameter: 160.02 mm
+    hydraulic_efficiency: 0.937
+    rotor_blades: 19
+    rotor_chord: 38.608 mm
+  expect:
+    warnings:
+    - high_loading
+    results:
+      rotor_diffusion_hub:
+        value: 0.693
+        unit: '1'
+        rel_tol: 0.04
+      rotor_diffusion_tip:
+        value: 0.426
+        unit: '1'
+        rel_tol: 0.04
+      flow_coefficient:
+        value: 0.294
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 0.282
+        unit: '1'
+        rel_tol: 1.0e-06
+      hub_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3007-V2
+  title: NASA rotor with a hub ratio of 0.4
+  kind: published
+  source: 'NASA SP-8125, tables II and III: flow coefficient 0.284, head coefficient 0.135, efficiency 0.800, solidity
+    1.0 at the tip, diffusion factors 0.593 at the hub and 0.223 at the tip.'
+  inputs:
+    flow: 1299.8163369 m**3/h
+    head: 17.987743067 m
+    speed: 3000 rpm
+    tip_diameter: 230.124 mm
+    hub_diameter: 90.424 mm
+    hydraulic_efficiency: 0.8
+    rotor_blades: 19
+    rotor_chord: 38.1 mm
+  expect:
+    warnings:
+    - past_axial
+    results:
+      rotor_diffusion_hub:
+        value: 0.593
+        unit: '1'
+        rel_tol: 0.03
+      rotor_diffusion_tip:
+        value: 0.223
+        unit: '1'
+        rel_tol: 0.08
+      flow_coefficient:
+        value: 0.284
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3007-V3
+  title: Water pump with a stator and axial inlet
+  kind: cross_check
+  source: Velocity vectors at the three radii from the angular momentum; the camber by iteration; the reaction from
+    the static head of the rotor.
+  inputs:
+    flow: 4600 m**3/h
+    head: 6 m
+    speed: 730 rpm
+    tip_diameter: 600 mm
+    hub_diameter: 330 mm
+    hydraulic_efficiency: 0.88
+    rotor_blades: 5
+    rotor_chord: 250 mm
+    stator_blades: 8
+    stator_chord: 200 mm
+    incidence: 2 deg
+    blockage: 0.04
+  expect:
+    no_warnings: true
+    results:
+      rotor_diffusion_hub:
+        value: 0.458057517
+        unit: '1'
+        rel_tol: 1.0e-06
+      stator_diffusion_hub:
+        value: 0.413686959
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotor_diffusion_mean:
+        value: 0.281501808
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_diffusion:
+        value: 1.40544494
+        unit: '1'
+        rel_tol: 1.0e-06
+      inlet_angle_mean:
+        value: 69.9645676
+        unit: deg
+        rel_tol: 1.0e-06
+      outlet_angle_mean:
+        value: 65.6235884
+        unit: deg
+        rel_tol: 1.0e-06
+      camber_mean:
+        value: 3.89195348
+        unit: deg
+        rel_tol: 1.0e-06
+      deviation_mean:
+        value: 1.55097426
+        unit: deg
+        rel_tol: 1.0e-06
+      stagger_mean:
+        value: 66.0185909
+        unit: deg
+        rel_tol: 1.0e-06
+      blade_speed_mean:
+        value: 18.5074507
+        unit: m/s
+        rel_tol: 1.0e-06
+      swirl_angle_before:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-06
+      swirl_angle_behind:
+        value: 28.1600283
+        unit: deg
+        rel_tol: 1.0e-06
+      reaction_mean:
+        value: 0.902396351
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotor_diffusion_tip:
+        value: 0.208278741
+        unit: '1'
+        rel_tol: 1.0e-06
+      stator_diffusion_tip:
+        value: 0.315589784
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.294289503
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 0.111873303
+        unit: '1'
+        rel_tol: 1.0e-06
+      hub_ratio:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_velocity:
+        value: 6.7491255
+        unit: m/s
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 22.9336264
+        unit: m/s
+        rel_tol: 1.0e-06
+      least_retardation:
+        value: 0.695605999
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3007-V4
+  title: Half of the reaction in the stator
+  kind: cross_check
+  source: Velocity vectors at the three radii from the angular momentum; the camber by iteration; the reaction from
+    the static head of the rotor.
+  inputs:
+    flow: 1700 m**3/h
+    head: 15 m
+    speed: 1450 rpm
+    tip_diameter: 400 mm
+    hub_diameter: 300 mm
+    hydraulic_efficiency: 0.9
+    rotor_blades: 14
+    rotor_chord: 80 mm
+    reaction: 0.5
+    stator_blades: 17
+    stator_chord: 70 mm
+    camber_position: 0.45
+  expect:
+    no_warnings: true
+    results:
+      rotor_diffusion_hub:
+        value: 0.543608648
+        unit: '1'
+        rel_tol: 1.0e-06
+      stator_diffusion_hub:
+        value: 0.429696949
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotor_diffusion_mean:
+        value: 0.437245578
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_diffusion:
+        value: 1.67059365
+        unit: '1'
+        rel_tol: 1.0e-06
+      inlet_angle_mean:
+        value: 62.4512828
+        unit: deg
+        rel_tol: 1.0e-06
+      outlet_angle_mean:
+        value: 50.3837287
+        unit: deg
+        rel_tol: 1.0e-06
+      camber_mean:
+        value: 16.8983969
+        unit: deg
+        rel_tol: 1.0e-06
+      deviation_mean:
+        value: 4.8308427
+        unit: deg
+        rel_tol: 1.0e-06
+      stagger_mean:
+        value: 54.0020844
+        unit: deg
+        rel_tol: 1.0e-06
+      blade_speed_mean:
+        value: 26.8424178
+        unit: m/s
+        rel_tol: 1.0e-06
+      swirl_angle_before:
+        value: 50.3837287
+        unit: deg
+        rel_tol: 1.0e-06
+      swirl_angle_behind:
+        value: 62.4512828
+        unit: deg
+        rel_tol: 1.0e-06
+      reaction_mean:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotor_diffusion_tip:
+        value: 0.3451283
+        unit: '1'
+        rel_tol: 1.0e-06
+      stator_diffusion_tip:
+        value: 0.424590147
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.282834174
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 0.159499271
+        unit: '1'
+        rel_tol: 1.0e-06
+      hub_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_velocity:
+        value: 8.58931439
+        unit: m/s
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 30.368729
+        unit: m/s
+        rel_tol: 1.0e-06
+      least_retardation:
+        value: 0.678358323
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3007-B1
+  title: Loaded to stall at the hub
+  kind: boundary
+  source: Velocity vectors at the three radii from the angular momentum; the camber by iteration; the reaction from
+    the static head of the rotor.
+  inputs:
+    flow: 3000 m**3/h
+    head: 9 m
+    speed: 730 rpm
+    tip_diameter: 600 mm
+    hub_diameter: 330 mm
+    hydraulic_efficiency: 0.88
+    rotor_blades: 4
+    rotor_chord: 200 mm
+  expect:
+    warnings:
+    - stall
+    results:
+      rotor_diffusion_hub:
+        value: 0.914308492
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotor_diffusion_mean:
+        value: 0.546910602
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_diffusion:
+        value: 1.64764612
+        unit: '1'
+        rel_tol: 1.0e-06
+      inlet_angle_mean:
+        value: 77.1389301
+        unit: deg
+        rel_tol: 1.0e-06
+      outlet_angle_mean:
+        value: 72.1073555
+        unit: deg
+        rel_tol: 1.0e-06
+      camber_mean:
+        value: 10.3961639
+        unit: deg
+        rel_tol: 1.0e-06
+      deviation_mean:
+        value: 5.36458924
+        unit: deg
+        rel_tol: 1.0e-06
+      stagger_mean:
+        value: 71.9408482
+        unit: deg
+        rel_tol: 1.0e-06
+      blade_speed_mean:
+        value: 18.5074507
+        unit: m/s
+        rel_tol: 1.0e-06
+      swirl_angle_before:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-06
+      swirl_angle_behind:
+        value: 52.0551324
+        unit: deg
+        rel_tol: 1.0e-06
+      reaction_mean:
+        value: 0.853594526
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotor_diffusion_tip:
+        value: 0.404660466
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.184250819
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 0.167809954
+        unit: '1'
+        rel_tol: 1.0e-06
+      hub_ratio:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_velocity:
+        value: 4.22553944
+        unit: m/s
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 22.9336264
+        unit: m/s
+        rel_tol: 1.0e-06
+      least_retardation:
+        value: 0.472999963
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3007-R1
+  title: Too few blades for the deviation rule
+  kind: reject
+  source: A solidity below 0.1 makes the deviation as large as the camber.
+  inputs:
+    flow: 4600 m**3/h
+    head: 6 m
+    speed: 730 rpm
+    tip_diameter: 600 mm
+    hub_diameter: 330 mm
+    hydraulic_efficiency: 0.88
+    rotor_blades: 2
+    rotor_chord: 60 mm
+  expect_error: out_of_scope
+- id: Q-3007-R2
+  title: Stator without its chord
+  kind: reject
+  source: stator_chord is left out.
+  inputs:
+    flow: 3600 m**3/h
+    head: 6 m
+    speed: 730 rpm
+    tip_diameter: 600 mm
+    hub_diameter: 330 mm
+    hydraulic_efficiency: 0.88
+    rotor_blades: 5
+    rotor_chord: 250 mm
+    stator_blades: 8
+  expect_error: missing_input
+- id: Q-3007-R3
+  title: Hub larger than the tip
+  kind: reject
+  source: 600 mm hub in a 500 mm pump.
+  inputs:
+    flow: 3600 m**3/h
+    head: 6 m
+    speed: 730 rpm
+    tip_diameter: 500 mm
+    hub_diameter: 600 mm
+    hydraulic_efficiency: 0.88
+    rotor_blades: 5
+    rotor_chord: 250 mm
+  expect_error: invalid_value

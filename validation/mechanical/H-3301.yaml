@@ -1,0 +1,93 @@
+calculation: mechanical/H-3301
+cases:
+- id: H-3301-V1
+  title: Nozzle of 10 mm at five diameters
+  kind: hand_calculation
+  source: Air at 50 °C from the U.S. Standard Atmosphere; Chamberlain's equation by hand.
+  inputs:
+    nozzle_diameter: 10 mm
+    distance: 50 mm
+    velocity: 50 m/s
+    jet_temperature: 20 degC
+    plate_temperature: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 27957.3294
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_coefficient:
+        value: 280.594968
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 17.0226395
+        unit: kg/h
+        rel_tol: 1.0e-06
+      arrival_velocity:
+        value: 50.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: H-3301-V2
+  title: At 15 diameters, mean over 100 mm
+  kind: hand_calculation
+  source: The jet arrives with 6.63/15 of its velocity.
+  inputs:
+    nozzle_diameter: 10 mm
+    distance: 150 mm
+    velocity: 50 m/s
+    jet_temperature: 20 degC
+    plate_temperature: 80 degC
+    cooled_diameter: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      arrival_velocity:
+        value: 22.1
+        unit: m/s
+        rel_tol: 1.0e-06
+      centre_coefficient:
+        value: 203.549884
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      mean_coefficient:
+        value: 138.127307
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 65.0909601
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-3301-B1
+  title: At seven diameters
+  kind: boundary
+  source: The last distance at which the jet arrives undiminished.
+  inputs:
+    nozzle_diameter: 10 mm
+    distance: 70 mm
+    velocity: 50 m/s
+    jet_temperature: 20 degC
+    plate_temperature: 80 degC
+  expect:
+    results:
+      arrival_velocity:
+        value: 50.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      centre_coefficient:
+        value: 280.594968
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-3301-R1
+  title: Mean close to the nozzle
+  kind: reject
+  source: It was not measured below 12 diameters.
+  inputs:
+    nozzle_diameter: 10 mm
+    distance: 50 mm
+    velocity: 50 m/s
+    jet_temperature: 20 degC
+    plate_temperature: 80 degC
+    cooled_diameter: 100 mm
+  expect_error: out_of_scope

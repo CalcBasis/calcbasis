@@ -1,0 +1,136 @@
+calculation: mechanical/H-8103
+cases:
+- id: H-8103-V1
+  title: Low temperature oven fired with methane
+  kind: cross_check
+  source: Specific heats of Table A.6 of A Heat Transfer Textbook integrated from 25 °C; stoichiometry by hand.
+  inputs:
+    fuel: methane
+    useful_heat: 800 kW
+    wall_loss: 50 kW
+    opening_loss: 20 kW
+    cooling_loss: 15 kW
+    other_loss: 5 kW
+    flue_temperature: 300 degC
+    excess_air: 0.2
+    load_flow: 5000 kg/h
+  expect:
+    no_warnings: true
+    results:
+      available_share:
+        value: 0.865334553
+        unit: '1'
+        rel_tol: 0.002
+      fuel_power:
+        value: 1028.50394
+        unit: kW
+        rel_tol: 0.002
+      losses:
+        value: 90.0
+        unit: kW
+        rel_tol: 1.0e-06
+      efficiency_lower:
+        value: 0.777828812
+        unit: '1'
+        rel_tol: 0.002
+      efficiency_higher:
+        value: 0.700962133
+        unit: '1'
+        rel_tol: 0.002
+      flue_loss:
+        value: 138.503943
+        unit: kW
+        rel_tol: 0.015
+      fuel_flow:
+        value: 74.0117774
+        unit: kg/h
+        rel_tol: 0.002
+      air_flow:
+        value: 1531.02883
+        unit: kg/h
+        rel_tol: 0.002
+      flue_flow:
+        value: 1605.04061
+        unit: kg/h
+        rel_tol: 0.002
+      specific_heat_use:
+        value: 0.740522839
+        unit: MJ/kg
+        rel_tol: 0.002
+      excess_air_used:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-8103-V2
+  title: Forge furnace at 2400 °F with 10 % excess air
+  kind: published
+  source: 'U.S. Department of Energy, Improving Process Heating System Performance, available heat chart for natural gas:
+    about 29 % of the higher heating value at 2400 °F; methane gives a little more.'
+  inputs:
+    fuel: methane
+    useful_heat: 290 kW
+    flue_temperature: 2400 degF
+    excess_air: 0.1
+  expect:
+    no_warnings: true
+    results:
+      efficiency_higher:
+        value: 0.29
+        unit: '1'
+        rel_tol: 0.08
+- id: H-8103-B1
+  title: Flue gas at the reference temperature
+  kind: boundary
+  source: 'Nothing leaves with the flue gas: fuel is load and losses.'
+  inputs:
+    fuel: methane
+    useful_heat: 800 kW
+    wall_loss: 50 kW
+    opening_loss: 20 kW
+    cooling_loss: 15 kW
+    other_loss: 5 kW
+    flue_temperature: 25 degC
+    excess_air: 0.2
+  expect:
+    results:
+      fuel_power:
+        value: 890.0
+        unit: kW
+        rel_tol: 1.0e-06
+      flue_loss:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      available_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-8103-R1
+  title: Flue gas that takes all the heat
+  kind: reject
+  source: With 300 % excess air at 1600 °C nothing is left.
+  inputs:
+    fuel: methane
+    useful_heat: 800 kW
+    wall_loss: 50 kW
+    opening_loss: 20 kW
+    cooling_loss: 15 kW
+    other_loss: 5 kW
+    flue_temperature: 1600 degC
+    excess_air: 3
+  expect_error: out_of_scope
+- id: H-8103-R2
+  title: Shares with a pure gas
+  kind: reject
+  source: Shares by volume belong to gas_mixture.
+  inputs:
+    fuel: methane
+    useful_heat: 800 kW
+    wall_loss: 50 kW
+    opening_loss: 20 kW
+    cooling_loss: 15 kW
+    other_loss: 5 kW
+    flue_temperature: 300 degC
+    excess_air: 0.2
+    ethane: 0.1
+  expect_error: invalid_value

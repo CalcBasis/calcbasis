@@ -1,0 +1,123 @@
+calculation: mechanical/H-8102
+cases:
+- id: H-8102-V1
+  title: Leak of 36 square inches at the bottom of a furnace
+  kind: published
+  source: 'U.S. Department of Energy, Improving Process Heating System Performance: 15,300 ft³/h of air at 2300 °F; the
+    opening lies 8 ft below the level of zero pressure, and the coefficient 0.83 was found from this example.'
+  inputs:
+    furnace_temperature: 2300 degF
+    ambient_temperature: 70 degF
+    width: 6 inch
+    height: 6 inch
+    discharge_coefficient: 0.83
+    zero_level: 8.25 ft
+  expect:
+    no_warnings: true
+    results:
+      air_volume:
+        value: 15300.0
+        unit: ft**3/h
+        rel_tol: 0.01
+      gas_flow:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+- id: H-8102-V2
+  title: Door with air in below and gas out above
+  kind: cross_check
+  source: Flows by summing strips of the opening; heat with the specific heat of air of Table A.6 of A Heat Transfer Textbook.
+  inputs:
+    furnace_temperature: 1200 degC
+    ambient_temperature: 20 degC
+    width: 800 mm
+    height: 500 mm
+    zero_level: 0.3 m
+    discharge_coefficient: 0.6
+    flue_temperature: 800 degC
+    available_share: 0.4
+    hours: 1000 hour
+    open_share: 0.5
+  expect:
+    no_warnings: true
+    results:
+      air_flow:
+        value: 903.43389
+        unit: kg/h
+        rel_tol: 1.0e-06
+      gas_flow:
+        value: 219.371878
+        unit: kg/h
+        rel_tol: 1.0e-06
+      air_volume:
+        value: 750.286644
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      draft_bottom:
+        value: 2.83756704
+        unit: Pa
+        rel_tol: 1.0e-06
+      draft_top:
+        value: -1.89171136
+        unit: Pa
+        rel_tol: 1.0e-06
+      air_loss:
+        value: 105.033203
+        unit: kW
+        rel_tol: 0.004
+      fuel_power:
+        value: 262.583008
+        unit: kW
+        rel_tol: 0.004
+      yearly_fuel:
+        value: 945.298828
+        unit: GJ
+        rel_tol: 0.004
+- id: H-8102-B1
+  title: Furnace under pressure at the sill
+  kind: boundary
+  source: With no draught at the bottom no air enters.
+  inputs:
+    furnace_temperature: 1200 degC
+    ambient_temperature: 20 degC
+    width: 800 mm
+    height: 500 mm
+    discharge_coefficient: 0.6
+    draft: 0 Pa
+  expect:
+    results:
+      air_flow:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      zero_level_used:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      gas_flow:
+        value: 867.143487
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: H-8102-R1
+  title: Neither level nor draught
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    furnace_temperature: 1200 degC
+    ambient_temperature: 20 degC
+    width: 800 mm
+    height: 500 mm
+    discharge_coefficient: 0.6
+  expect_error: missing_input
+- id: H-8102-R2
+  title: Furnace as cold as the room
+  kind: reject
+  source: No draught.
+  inputs:
+    furnace_temperature: 20 degC
+    ambient_temperature: 20 degC
+    width: 800 mm
+    height: 500 mm
+    zero_level: 0.3 m
+    discharge_coefficient: 0.6
+  expect_error: out_of_scope

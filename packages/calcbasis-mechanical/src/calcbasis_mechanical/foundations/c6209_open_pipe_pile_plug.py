@@ -32,6 +32,12 @@ def _formula(v, ctx):
     inside = v["inner_side_ratio"] * v["unit_side"] * math.pi * inner * core
     plugged = side + unit * gross
     free = side + inside + unit * (gross - hollow) - v["plug_unit_weight"] * hollow * core
+    if free <= 0.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: the weight of the soil core is more than the unplugged resistance. No result is returned.",
+            hint="Check the diameters, the core length and plug_unit_weight.",
+        )
     ratio = length / outer
     result = {
         "nominal_resistance": min(plugged, free),
@@ -74,7 +80,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Open pipe pile: plugged or not, and gain with time (FHWA GEC 12)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Nominal resistance of an open steel pipe pile as the smaller one of the plugged and the unplugged case, and the change of a measured resistance with the time after driving, to FHWA GEC 12, 7.10.7 and 7.2.4.",
         keywords=(
             "钢管桩里面的土",

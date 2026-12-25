@@ -1,0 +1,144 @@
+calculation: mechanical/H-6009
+cases:
+- id: H-6009-V1
+  title: Steam line DN 100, four thicknesses
+  kind: hand_calculation
+  source: Equations 2-1 and 2-2 row by row; present worth factor 17.413 for 25 years at 3 %.
+  inputs:
+    bore: 102.3 mm
+    pipe_diameter: 114.3 mm
+    pipe_conductivity: 50 W/(m*K)
+    insulation_conductivity: 0.045 W/(m*K)
+    choices: &id001
+    - thickness: 25 mm
+      installed_cost: 300 1/m
+    - thickness: 50 mm
+      installed_cost: 325 1/m
+    - thickness: 75 mm
+      installed_cost: 358 1/m
+    - thickness: 100 mm
+      installed_cost: 420 1/m
+    fluid_temperature: 150 degC
+    heat_price: 0.05 1/(kW*h)
+    discount_rate: 0.03
+  expect:
+    no_warnings: true
+    results:
+      best_thickness:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 41.0601805
+        unit: W/m
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 28.2530684
+        unit: degC
+        rel_tol: 1.0e-06
+      owning_cost:
+        value: 20.5591778
+        unit: 1/m
+        rel_tol: 1.0e-06
+      heat_cost:
+        value: 17.9843591
+        unit: 1/m
+        rel_tol: 1.0e-06
+      total_cost:
+        value: 38.5435369
+        unit: 1/m
+        rel_tol: 1.0e-06
+      first_heat_loss:
+        value: 86.7097367
+        unit: W/m
+        rel_tol: 1.0e-06
+      worth_factor:
+        value: 17.4131
+        unit: '1'
+        rel_tol: 1.0e-05
+      yearly_heat:
+        value: 359.687181
+        unit: kWh/m
+        rel_tol: 1.0e-06
+- id: H-6009-V2
+  title: In U.S. units
+  kind: hand_calculation
+  source: '4 in pipe, 2 in of insulation, 302 °F: 2·π·227/[ln(4.5/4.026)/360 + ln(8.5/4.5)/0.3 + 1/(2·4.25)]/12 = 53.11
+    Btu/(h·ft).'
+  inputs:
+    bore: 4.026 in
+    pipe_diameter: 4.5 in
+    pipe_conductivity: 51.922044 W/(m*K)
+    insulation_conductivity: 0.04326837 W/(m*K)
+    choices:
+    - thickness: 2 in
+    fluid_temperature: 302 degF
+  expect:
+    no_warnings: true
+    results:
+      heat_loss:
+        value: 51.0667411
+        unit: W/m
+        rel_tol: 0.001
+      best_thickness:
+        value: 50.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-6009-B1
+  title: No prices
+  kind: boundary
+  source: The thickest layer loses least.
+  inputs:
+    bore: 102.3 mm
+    pipe_diameter: 114.3 mm
+    pipe_conductivity: 50 W/(m*K)
+    insulation_conductivity: 0.045 W/(m*K)
+    choices: *id001
+    fluid_temperature: 150 degC
+    heat_price: 0 1/(kW*h)
+    discount_rate: 0.03
+  expect:
+    results:
+      best_thickness:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 34.3875078
+        unit: W/m
+        rel_tol: 1.0e-06
+- id: H-6009-B2
+  title: No interest
+  kind: boundary
+  source: The factor is the number of years.
+  inputs:
+    bore: 102.3 mm
+    pipe_diameter: 114.3 mm
+    pipe_conductivity: 50 W/(m*K)
+    insulation_conductivity: 0.045 W/(m*K)
+    choices: *id001
+    fluid_temperature: 150 degC
+    heat_price: 0.05 1/(kW*h)
+    discount_rate: 0
+  expect:
+    warnings:
+    - thickest
+    results:
+      worth_factor:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-6009-R1
+  title: Cold line
+  kind: reject
+  source: The trench is warmer than the fluid.
+  inputs:
+    bore: 102.3 mm
+    pipe_diameter: 114.3 mm
+    pipe_conductivity: 50 W/(m*K)
+    insulation_conductivity: 0.045 W/(m*K)
+    choices: *id001
+    fluid_temperature: 7 degC
+    heat_price: 0.05 1/(kW*h)
+    discount_rate: 0.03
+  expect_error: out_of_scope

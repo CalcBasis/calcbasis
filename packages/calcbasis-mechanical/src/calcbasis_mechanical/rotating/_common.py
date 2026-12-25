@@ -741,3 +741,140 @@ UNBALANCE_LIMIT = Source(
     url="https://library.e.abb.com/public/772bbffb5d6f41ffb88fc5d9da927dfd/LVD-EOTKN113U-EN_Three_Phase_Voltage_Imbalance_A.pdf",
     note="Refers to NEMA MG 1, 14.36, for the limit of 5 %.",
 )
+SPEED_CHANGE = Source(
+    title="NASA SP-8107: Turbopump systems for liquid rocket engines",
+    publisher="NASA",
+    year=1974,
+    section="Section 2.2.1.1, equations (5) and (6)",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19750012398",
+    note="Suction specific speed and its correction to an inlet without a hub. That it stays the same at another speed is "
+    "the similarity of the flow.",
+)
+IMPELLER_SIZE = _own(
+    "Main dimensions of a radial impeller",
+    "Euler's equation with a slip factor and a chosen flow coefficient gives the tip speed; continuity gives the width.",
+)
+VANED_DIFFUSER = Source(
+    title="NASA SP-8109: Liquid rocket engine centrifugal flow turbopumps",
+    publisher="NASA",
+    year=1973,
+    section="Section 2.4.1.2.2, figures 25 to 27",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19740020848",
+    note="Throat velocity over impeller velocity as a chart, vane inlet angle equal to the flow angle, and cone angles that "
+    "normally are 7° to 10°.",
+)
+DIFFUSER_CHANNEL = _own(
+    "Channels of a vaned diffuser",
+    "Constant moment of the swirl up to the vanes, continuity in the throats, and a cone with the same areas and length.",
+)
+ROTATING_STALL = Source(
+    title="NASA SP-36: Aerodynamic design of axial-flow compressors",
+    publisher="NASA",
+    year=1965,
+    section="Chapter XI",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19650013744",
+    note="Number and speed of stall zones seen in tests, and blade resonance with the first two harmonics. The frequencies "
+    "follow from counting the zones that pass a blade.",
+)
+EJECTOR = _own(
+    "Gas ejector in one dimension",
+    "Mass, momentum and energy of two ideal gases that mix at constant pressure, a normal shock and a diffuser.",
+)
+DUCT_SOUND = Source(
+    title="UFC 3-450-01: noise and vibration control",
+    publisher="U.S. Department of Defense",
+    year=2022,
+    section="Appendix C, section C-10.2, tables C-33 and C-36 to C-38",
+    license_status="public_domain",
+    url="https://www.wbdg.org/FFC/DOD/UFC/ufc_3_450_01_2022.pdf",
+    note="Read on the printed pages and compared with the edition of 1995 (TM 5-805-4). Both print 3 dB for a 10 inch duct "
+    "in a hard wall at 250 Hz, less than for 12 inch.",
+)
+FAN_NOISE_VALUE = Source(
+    title="Commission Regulation (EU) 2024/1834: ecodesign requirements for fans",
+    publisher="European Union",
+    year=2024,
+    section="Annex I point 27 and Annex III point 7",
+    license_status="open_license",
+    url="https://eur-lex.europa.eu/eli/reg/2024/1834/oj",
+    note="Characteristic noise emission value and the limit of 32 dB(A) for a low noise fan, read in the Official Journal text.",
+)
+CN_PUMP_GRADES = Source(
+    title="GB 19762-2025 离心泵能效限定值及能效等级 (Minimum allowable values of energy efficiency and energy efficiency grades "
+    "for centrifugal pumps)",
+    publisher="Standardization Administration of China",
+    year=2025,
+    section="Clauses 4 to 6, equations (1) to (7), tables 1 to 3, annexes A and B",
+    license_status="method_cited",
+    url="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=71D054118B5AD7FDAF8F83BCEDA0DA81",
+    note="Read on 2026-12-25 in the official online reading copy. The equations are checked with the three worked examples "
+    "of the annexes. Example A.2 prints 2960 rpm in one line, but its result belongs to the 2950 rpm of its data.",
+)
+FAN_ENERGY_INDEX = Source(
+    title="Calculating In Situ Fan Energy Index (FEI), Report #E25-346",
+    publisher="Northwest Energy Efficiency Alliance (Cascade Energy)",
+    year=2025,
+    license_status="method_cited",
+    url="https://neea.org/wp-content/uploads/2025/07/Calculating-In-Situ-Fan-Energy-Index.pdf",
+    note="Restates the equations of ANSI/AMCA 208-18 for the reference fan in SI units. The same constants stand in the "
+    "source code of the MEASUR tools of Oak Ridge National Laboratory (class FanEnergyIndex), which takes the motor "
+    "efficiency at the shaft power instead of the motor output. The AMCA standard itself was not read.",
+)
+FAN_INDEX_CODE = Source(
+    title="10 CFR Part 431, Subpart J, Appendix A: test method for fans and blowers",
+    publisher="U.S. Department of Energy",
+    year=2023,
+    license_status="public_domain",
+    url="https://www.law.cornell.edu/cfr/text/10/appendix-A_to_subpart_J_of_part_431",
+    note="Takes the index from ANSI/AMCA 214-21, sections 4 and 5, and rounds it to two decimals.",
+)
+IMPELLER_STRESS = _own(
+    "Rotating disc with a pull at its outer edge",
+    "Theory of elasticity for a flat disc of constant thickness: the stress from its own mass and, by superposition, Lamé's "
+    "solution for a tension at the outer edge.",
+)
+CORDIER_NUMBERS = Source(
+    title="Y. Lattner, M. Geller, N. Kluck: Efficiency Approximation of Centrifugal Compressors in the Cordier-Diagram, "
+    "15th European Conference on Turbomachinery (ETC15), paper ETC2023-222",
+    year=2023,
+    license_status="method_cited",
+    url="https://opus4.bsz-bw.de/fhdo/files/3366/ETC2023_222_FullPaper_Preprint.pdf",
+    note="Defines the speed number and the diameter number of the Cordier diagram. The constants used here follow from "
+    "σ = √φ/ψ^0.75 and δ = ψ^0.25/√φ.",
+)
+AXIAL_PUMPS = Source(
+    title="NASA SP-8125: Liquid rocket engine axial-flow turbopumps (Space Vehicle Design Criteria)",
+    publisher="National Aeronautics and Space Administration",
+    year=1978,
+    section="Equations (3) to (13), sections 2.2.2 and 3.2.2, tables II and III",
+    license_status="public_domain",
+    url="https://ntrs.nasa.gov/citations/19780023221",
+    note="Read on the printed pages. The diffusion factors of two tested rotors of table II are verification cases; they are "
+    "met within a few percent, because the free vortex here neglects the change of the axial velocity.",
+)
+INTAKE_MODEL = Source(
+    title="UFGS 35 45 02.00 10: Submersible pump, axial-flow and mixed-flow type (May 2021, change 1 of August 2023)",
+    publisher="U.S. Army Corps of Engineers",
+    year=2023,
+    section="Paragraph 2.6.3",
+    license_status="method_cited",
+    url="https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS%2035%2045%2002.00%2010.pdf",
+    note="Froude number ratio of one on the impeller diameter, Reynolds number above 30 000 and Weber number above 120 in "
+    "all runs, runs at 1.5 times the scaled flow, swirl below 5 degrees and velocities within 10 percent.",
+)
+SIMILITUDE = _own(
+    "Froude similitude",
+    "Equal Froude numbers and the same water give the scale of flow, velocity and time and the fall of the Reynolds and "
+    "Weber numbers with the scale.",
+)
+FAN_PART_LOAD = Source(
+    title="EnergyPlus Input Output Reference, Group Fans: table of fan coefficient values",
+    publisher="U.S. Department of Energy",
+    license_status="method_cited",
+    url="https://github.com/NREL/EnergyPlus/blob/develop/doc/input-output-reference/src/overview/group-fans.tex",
+    note="Polynomials of the share of full load power for inlet vanes, discharge dampers and a variable speed motor, described "
+    "there as commonly used values.",
+)

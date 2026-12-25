@@ -82,7 +82,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Preloading of soft ground: strength, settlement and time (JGJ 79)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Gain of undrained strength below a preload, final settlement of the preloaded layers, and the time until the load may be removed, to JGJ 79-2012, 5.2.7, 5.2.11, 5.2.12 and 5.2.16.",
         keywords=(
             "preloading",
@@ -140,7 +140,12 @@ register(
             positive("first_strength", "Undrained strength of the natural soil at the point.", "kPa", "τ_f0", False),
             positive("stress_increase", "Added vertical stress at the point from the preload.", "kPa", "Δσ_z", False),
             positive(
-                "friction_angle", "Friction angle from consolidated undrained triaxial tests.", "deg", "φ_cu", False
+                "friction_angle",
+                "Friction angle from consolidated undrained triaxial tests.",
+                "deg",
+                "φ_cu",
+                False,
+                hard_max=89.0,
             ),
             Param(
                 "layers",

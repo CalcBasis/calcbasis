@@ -270,7 +270,13 @@ def _check_ranges(calc: Calculation, values: Mapping[str, Any], ctx: Context) ->
                 + " The result is computed but should be reviewed.",
             )
     for check in calc.checks:
-        if check.passes(values):
+        try:
+            passed = check.passes(values)
+        except (ArithmeticError, ValueError):
+            if not violations:
+                raise
+            continue  # an input that is already out of range (a zero, say) made the check itself fail
+        if passed:
             continue
         if check.severity == "hard":
             violations.append(
@@ -358,6 +364,16 @@ def run(
                 errors.INTERNAL_ERROR,
                 f'{calc.id} produced a non-finite value for "{out.name}".',
                 hint="This is a defect. Please report it with report_issue or a GitHub issue.",
+            )
+        if value < 0.0 and "utilization" in out.name:
+            # A utilization is demand over capacity. Below zero it would read as a pass, but it only shows
+            # that the formula left its range (a capacity or a lever arm turned negative).
+            raise CalcError(
+                errors.OUT_OF_SCOPE,
+                f'{calc.id} does not apply to these inputs: they give a negative "{out.name}", which means a '
+                "strength or a size inside the formula turned negative. No result is returned.",
+                hint="Check the inputs for a slip in the units or the sign, or for sizes that do not fit together.",
+                details={"violations": [{"output": out.name, "value": value}]},
             )
         unit = out.unit
         if out.name in output_units:

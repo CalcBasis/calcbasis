@@ -166,3 +166,18 @@ cases:
     capacity_factor: 0.1 m/s
     surface_tension: 30 mN/m
   expect_error: out_of_scope
+- id: S-4001-R2
+  title: Downcomers take the whole area
+  kind: reject
+  source: Before 1.0.1 this ended in an internal error.
+  inputs:
+    vapor_flow: 7200 m**3/h
+    liquid_flow: 36 m**3/h
+    vapor_density: 10 kg/m**3
+    liquid_density: 1000 kg/m**3
+    capacity_factor: 0.1 m/s
+    surface_tension: 30 mN/m
+    downcomer_share: 1.0
+    flooding_share: 0.75
+    column_diameter: 1.7 m
+  expect_error: out_of_scope

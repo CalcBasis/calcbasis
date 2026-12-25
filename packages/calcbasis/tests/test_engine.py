@@ -487,3 +487,41 @@ def test_unknown_param_kind_is_refused(kind):
     # An unknown kind used to skip the range and whole number checks without a message (errata E-0019 to E-0021).
     with pytest.raises(ValueError, match="unknown kind"):
         Param("stages", "Number of stages.", kind=kind, hard_min=1, hard_max=6)
+
+
+def _ratio():
+    return Calculation(
+        id="test/ratio",
+        name="Load over capacity",
+        version="1.0.0",
+        summary="Utilization of a bar.",
+        inputs=(
+            Param("load", "Load.", unit="kN"),
+            Param("width", "Width.", unit="mm", hard_min=0.0, hard_min_exclusive=True),
+        ),
+        checks=(Check("stocky", "hard", "the bar is too slender", lambda v: 100.0 / v["width"] <= 50.0),),
+        outputs=(Output("utilization", "Load over capacity.", "1"), Output("margin", "Capacity minus load.", "kN")),
+        sources=(SRC,),
+        formula=lambda v, ctx: {"utilization": v["load"] / v["width"], "margin": v["width"] - v["load"]},
+    )
+
+
+def test_check_that_fails_on_a_refused_value_does_not_crash():
+    registry = Registry()
+    registry.register(_ratio())
+    with pytest.raises(CalcError) as exc:
+        run("test/ratio", {"load": "1 kN", "width": "0 mm"}, registry=registry)
+    assert exc.value.code == "out_of_scope"
+    assert exc.value.details["violations"][0]["param"] == "width"
+
+
+def test_negative_utilization_is_refused():
+    registry = Registry()
+    registry.register(_ratio())
+    result = run("test/ratio", {"load": "30 kN", "width": "20 mm"}, registry=registry)
+    assert result["results"]["utilization"]["value"] == 1.5
+    assert result["results"]["margin"]["value"] == -10.0
+    with pytest.raises(CalcError) as exc:
+        run("test/ratio", {"load": "-1 kN", "width": "20 mm"}, registry=registry)
+    assert exc.value.code == "out_of_scope"
+    assert exc.value.details["violations"][0]["output"] == "utilization"

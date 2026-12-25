@@ -49,6 +49,12 @@ def _formula(v, ctx):
     if v["reduced_thickness"] is None:
         # the force at the mark falls steadily with the thickness near the plain one
         t = bisect(lambda x: force(disc(x), mark) - plain_force(mark), 0.5 * plain_t, plain_t)
+        if abs(force(disc(t), mark) / plain_force(mark) - 1.0) > 1e-6:
+            raise CalcError(
+                "out_of_scope",
+                f"{CALC_ID}: no reduced thickness between half and all of the thickness gives the force of the plain disc.",
+                hint="The disc is too narrow or the contact faces are too wide for this rule. Give reduced_thickness.",
+            )
     else:
         t = v["reduced_thickness"]
         if t >= total:
@@ -107,7 +113,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Disc spring with contact faces and reduced thickness",
-        version="1.0.0",
+        version="1.0.1",
         summary="Reduced thickness, force, rate and edge stresses of a thick disc spring with flat contact faces ground on both edges.",
         keywords=(
             "disc spring with contact flats",

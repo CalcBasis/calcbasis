@@ -1,0 +1,143 @@
+calculation: mechanical/H-1307
+cases:
+- id: H-1307-V1
+  title: Radiator panel of a spacecraft
+  kind: cross_check
+  source: Boundary value problem solved by collocation (SciPy).
+  inputs:
+    shape: straight
+    fin_height: 100 mm
+    thickness: 1 mm
+    width: 500 mm
+    radiating_sides: 1
+    emissivity: 0.85
+    conductivity: 170 W/(m*K)
+    base_temperature: 60 degC
+    sink_temperature: -100 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 24.3629439
+        unit: W
+        rel_tol: 1.0e-06
+      tip_temperature:
+        value: 46.1156678
+        unit: degC
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.885268408
+        unit: '1'
+        rel_tol: 1.0e-06
+      parameter:
+        value: 0.104833768
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-1307-V2
+  title: Glowing round fin on a tube
+  kind: cross_check
+  source: The same method with the changing perimeter.
+  inputs:
+    shape: round
+    fin_height: 60 mm
+    thickness: 2 mm
+    base_diameter: 40 mm
+    radiating_sides: 2
+    emissivity: 0.9
+    conductivity: 25 W/(m*K)
+    base_temperature: 600 degC
+    sink_temperature: 30 degC
+  expect:
+    warnings:
+    - long_fin
+    results:
+      heat_flow:
+        value: 175.726906
+        unit: W
+        rel_tol: 1.0e-06
+      tip_temperature:
+        value: 206.36238
+        unit: degC
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.159460893
+        unit: '1'
+        rel_tol: 1.0e-06
+      radiating_area:
+        value: 0.0376991118
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: H-1307-V3
+  title: Surroundings at absolute zero
+  kind: hand_calculation
+  source: 'First integral of the equation: the slope at the base is [2·N/5·(1 − θ_e⁵)]^0.5.'
+  inputs:
+    shape: straight
+    fin_height: 100 mm
+    thickness: 1 mm
+    width: 500 mm
+    radiating_sides: 1
+    emissivity: 0.85
+    conductivity: 170 W/(m*K)
+    base_temperature: 60 degC
+    sink_temperature: -273.15 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 26.2921544
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-1307-B1
+  title: Short thick fin
+  kind: boundary
+  source: The whole fin has the temperature of its base.
+  inputs:
+    shape: straight
+    fin_height: 1 mm
+    thickness: 1 mm
+    width: 500 mm
+    radiating_sides: 1
+    emissivity: 0.85
+    conductivity: 170 W/(m*K)
+    base_temperature: 60 degC
+    sink_temperature: -100 degC
+  expect:
+    results:
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.0001
+      tip_temperature:
+        value: 60.0
+        unit: degC
+        rel_tol: 0.001
+- id: H-1307-R1
+  title: Surroundings as warm as the base
+  kind: reject
+  source: No heat leaves.
+  inputs:
+    shape: straight
+    fin_height: 100 mm
+    thickness: 1 mm
+    width: 500 mm
+    radiating_sides: 1
+    emissivity: 0.85
+    conductivity: 170 W/(m*K)
+    base_temperature: 60 degC
+    sink_temperature: 60 degC
+  expect_error: out_of_scope
+- id: H-1307-R2
+  title: Width left out
+  kind: reject
+  source: A straight fin needs it.
+  inputs:
+    shape: straight
+    fin_height: 100 mm
+    thickness: 1 mm
+    radiating_sides: 1
+    emissivity: 0.85
+    conductivity: 170 W/(m*K)
+    base_temperature: 60 degC
+    sink_temperature: -100 degC
+  expect_error: missing_input

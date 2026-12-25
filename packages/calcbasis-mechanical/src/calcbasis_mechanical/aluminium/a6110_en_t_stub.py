@@ -70,6 +70,7 @@ def _formula(v, ctx):
             "mode_2b": count * strong - lowest,
             "mode_3": 0.0,
         }[ruling]
+        pry = max(pry, 0.0)
     use = v["force"] / lowest
     passes(ctx, use, "The T-stub")
     return {
@@ -89,7 +90,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="T-stubs in tension in aluminium end plate joints (EN 1999-1-1)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Tension resistance of an equivalent T-stub in an aluminium end plate or flange joint by annex "
             "B of Eurocode 9: bending of the plate, bolt failure with prying, and bolt failure alone."

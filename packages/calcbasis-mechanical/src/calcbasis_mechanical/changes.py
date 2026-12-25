@@ -6,6 +6,63 @@ kinds. The history is published in catalog.json and CHANGELOG.md.
 """
 
 CATALOG_CHANGES = {
+    "mechanical/Q-7306": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-7308": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-9003": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-3007": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-4203": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-5006": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-5209": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-6008": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-7302": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-8402": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-2007": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-2305": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-6108": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-6301": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-6306": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-8013": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-8014": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-8201": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-9103": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/A-6505": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
@@ -552,6 +609,249 @@ CATALOG_CHANGES = {
     "mechanical/H-6204": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/H-1401": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1402": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1405": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1406": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8001": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8002": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8003": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8004": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8005": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8007": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8101": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8102": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8103": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8104": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8105": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8106": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8201": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8203": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9001": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9003": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9006": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9007": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9008": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9009": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9010": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9101": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9102": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9104": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9105": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9106": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9107": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9108": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7007": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7105": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7201": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7202": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7203": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7204": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9201": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9202": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9203": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9204": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9301": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9302": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9303": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9304": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9305": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1201": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1202": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1205": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2106": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2306": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3102": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3301": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3302": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-6010": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-6203": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7408": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8202": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8204": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9005": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1204": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1307": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2010": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2011": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2302": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3202": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-4006": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-4007": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-4305": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-6009": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9109": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3004": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3006": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3205": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3304": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3305": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3403": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7205": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7401": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7402": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/H-7001": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
     ],
@@ -812,6 +1112,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-7106": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A level rope fixed at rail height is refused.",
+            "reason": "With rope_angle and rope_height both zero the rope has no lever arm against tipping and the call divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/K-7107": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
@@ -862,6 +1172,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/D-2205": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Equal feed and brine salinity gives the invalid_value message.",
+            "reason": "The check that the brine holds more salt than the seawater came after the first use of the difference, so equal values ended in an internal error.",
+            "effect_on_results": "No result changes. Equal salinities returned an internal error and now return invalid_value.",
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/D-2302": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
@@ -1220,6 +1539,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-3105": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "The rotation capacity is left out when the shape factor is outside the fitted range.",
+            "reason": "With a shape factor far above the usual range (for example a mistyped section modulus) the fitted formula for the rotation capacity took the logarithm of a negative number and the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return the other results without rotation_capacity.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-3106": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
@@ -1376,6 +1705,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-4407": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 575},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "brace_strength and brace_stiffness of zero are refused.",
+            "reason": "A value of zero was accepted and ended in a division by zero (internal error).",
+            "effect_on_results": "No result changes. Zero returned an internal error and is now refused with a message.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-4503": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 600},
@@ -1409,6 +1748,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-5201": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Holes that leave no net section in the tension flange are refused.",
+            "reason": "With hole_width at or above the flange width the net section modulus was negative. The yield resistance was then negative, dropped out of the utilization, and the girder could be reported as passing.",
+            "effect_on_results": "Only for holes that remove the whole tension flange: the calculation returned a negative yield_resistance with a utilization from buckling alone and now returns out_of_scope. No other result changes.",
+            "pr": 612,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-5203": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
@@ -1490,6 +1839,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-6110": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "The prying force is no longer reported below zero.",
+            "reason": "When mode 2a ruled with a resistance above the sum of the elastic bolt forces, the difference was returned as a negative prying force.",
+            "effect_on_results": "Only prying_force in that case: it is now 0. Resistance, utilization and failure mode do not change.",
+            "pr": 616,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-6201": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
@@ -1762,6 +2121,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-9202": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A cylinder that is too short for the buckling formula is refused.",
+            "reason": "For a very short cylinder the short-cylinder factor turns negative and the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-9203": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
@@ -1822,6 +2191,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-9506": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 600},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A pin hole that leaves no net section in the spigot or the receiver is refused.",
+            "reason": "With a pin wider than about 0.79 of the spigot diameter the net section was negative. The negative tension resistance then dropped out of the utilization, and the coupling could be reported as passing.",
+            "effect_on_results": "Only for such pins: the calculation returned a negative spigot_tension with a utilization from the other modes alone and now returns invalid_value. No other result changes.",
+            "pr": 616,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-9507": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
@@ -1840,6 +2219,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-9604": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 554},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A ladder with neither load nor weight is refused.",
+            "reason": "With load and weight both zero the friction ratio divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and are now refused with a message.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-9605": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 554},
@@ -2045,6 +2434,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-6111": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A call without ribs gives the missing_input message.",
+            "reason": "ribs is needed in every call but was not checked, so leaving it out ended in an internal error.",
+            "effect_on_results": "No result changes. Calls without ribs returned an internal error and now return missing_input.",
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-6112": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
@@ -2893,6 +3291,9 @@ CATALOG_CHANGES = {
     "mechanical/Q-1001": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
     ],
+    "mechanical/Q-1002": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Q-1005": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
     ],
@@ -2959,6 +3360,9 @@ CATALOG_CHANGES = {
     "mechanical/Q-2102": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
     ],
+    "mechanical/Q-2104": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Q-2105": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 590},
     ],
@@ -2986,6 +3390,9 @@ CATALOG_CHANGES = {
     "mechanical/Q-2303": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 588},
     ],
+    "mechanical/Q-2304": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Q-2306": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 590},
     ],
@@ -2998,8 +3405,14 @@ CATALOG_CHANGES = {
     "mechanical/Q-3003": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/Q-3004": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Q-3005": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 588},
+    ],
+    "mechanical/Q-3006": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Q-3008": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
@@ -3029,6 +3442,9 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
     ],
     "mechanical/Q-3207": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-3208": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Q-3302": [
@@ -3205,6 +3621,9 @@ CATALOG_CHANGES = {
     "mechanical/Q-6302": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 590},
     ],
+    "mechanical/Q-6303": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Q-7001": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
     ],
@@ -3222,6 +3641,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Q-7009": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A heat_capacity_ratio practically equal to 1 is refused.",
+            "reason": "With a ratio within 1e-6 of 1 the stage pressure ratios overflowed and the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/Q-7010": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 579},
@@ -3276,6 +3705,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Q-7304": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 595},
+    ],
+    "mechanical/Q-7307": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Q-8002": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
@@ -3361,6 +3793,9 @@ CATALOG_CHANGES = {
     "mechanical/Q-8310": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 588},
     ],
+    "mechanical/Q-8401": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Q-8404": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 595},
     ],
@@ -3411,6 +3846,12 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Q-9205": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 590},
+    ],
+    "mechanical/Q-9206": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-9207": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Q-9303": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 584},
@@ -3537,6 +3978,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-2904": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A holding_weight of zero is refused.",
+            "reason": "Zero was accepted and the tipping utilization divided by zero (internal error).",
+            "effect_on_results": "No result changes. Zero returned an internal error and is now refused with a message.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-2905": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -3882,6 +4333,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-5009": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Bars too thin for the wall are refused.",
+            "reason": "When the bars would need a spacing below 10 mm, the spacing was rounded down to zero and the call divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-5101": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -4140,6 +4601,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-7008": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "turn_per_length may be left out for a post-tensioned tendon; it then counts as zero (straight tendon).",
+            "reason": "The input is optional, but leaving it out ended in an internal error.",
+            "effect_on_results": "No result changes. Calls without turn_per_length returned an internal error and now return results for a straight tendon.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-7009": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -4197,6 +4668,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-7204": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "bar_count without bar_diameter gives the missing_input message.",
+            "reason": "The check for the missing diameter came after its first use, so the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such calls returned an internal error and now return missing_input.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-7205": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -4260,6 +4741,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-7603": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "No crack outputs when the whole section stays pressed under the frequent combination.",
+            "reason": "With tendons very close to the bottom the cracked section could have its neutral axis below the section. crack_ratio was then negative and the crack spacing had no meaning.",
+            "effect_on_results": "Only in that case: neutral_axis, crack_stress, crack_ratio and crack_spacing are no longer returned. The crack width was 0 and stays 0; no other result changes.",
+            "pr": 616,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-7604": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -4341,12 +4832,42 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-8407": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Bars at a temperature where steel has no strength left are refused.",
+            "reason": "At 1200 °C or more the strength factor of the bars is zero and the utilization divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-8409": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Bars at a temperature where steel has no strength left are refused.",
+            "reason": "At 1200 °C or more the strength of the bars is zero and the utilization divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-8410": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A section with no shear strength left is refused.",
+            "reason": "With links at 1200 °C or more the shear strength is zero and the utilization divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-8413": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -4488,6 +5009,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-9306": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "correction",
+            "summary": "The first moment of area, and with it tension, bars, shear_flow and shear_stress, is now correct when the centre of the section lies in the edge beams.",
+            "reason": "When deep or wide edge beams pull the centre of the section below the springing line (centre_height below zero), the first moment of the part above the centre line was integrated over an arc longer than the shell and left out the top of the edge beams.",
+            "effect_on_results": "Only for centre_height < 0: tension, bars, shear_flow and shear_stress were too low, by about 1 % for edge beams of 2.0 m x 0.4 m on a shell 9 m wide with a rise of 2 m, and by more for deeper beams. Stresses, sag and utilization were correct. A depth so large that the old formula left the range of the arc cosine ended in an internal error.",
+            "erratum": "E-0022",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-9307": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -4860,6 +5392,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-2101": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A shear force of zero no longer fails.",
+            "reason": "With shear = 0 the search for the least width divided by zero (internal error).",
+            "effect_on_results": "No result changes. shear = 0 returned an internal error and now returns a utilization and a least width of zero.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-2102": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
@@ -6039,6 +6581,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-1414": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Loads that leave the bars without tension are refused.",
+            "reason": "A moment of zero ended in a division by zero (internal error). In eccentric compression with a deep section the formula gave a negative steel stress, and with it a negative crack width and utilization.",
+            "effect_on_results": "A moment of zero returned an internal error; a negative steel stress returned a negative crack width. Both are now refused with out_of_scope. No other result changes.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-1415": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
@@ -6105,6 +6657,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-2206": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A sand slope steeper than every curve of the chart is refused with a message.",
+            "reason": "For sand with a slope_angle above the steepest curve that the chart has for the friction angle (for example 48° with 40°), the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-2208": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
@@ -6360,6 +6922,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-4309": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A footing so small that the punching cone reaches its edge now gets the GB 50007 result (shear at the column face, 8.2.9).",
+            "reason": "When column side + 2·h_0 was not smaller than the footing side, the GB 50007 branch ended in an internal error, so the whole call failed.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return results.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-4401": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 547},
@@ -6603,6 +7175,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-6209": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "An unplugged resistance of zero or less is refused.",
+            "reason": "With a very long or heavy soil core its weight exceeded the unplugged resistance, and a negative nominal resistance was returned.",
+            "effect_on_results": "Such inputs returned a negative nominal_resistance and now return out_of_scope. No other result changes.",
+            "pr": 612,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-6210": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
@@ -7131,12 +7713,32 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-9311": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "friction_angle is limited to 89°.",
+            "reason": "The angle had no upper limit; beyond 90° the tangent is negative and a negative strength gain was returned.",
+            "effect_on_results": "A friction_angle above 89° returned a negative or absurd strength gain and is now refused. No other result changes.",
+            "pr": 612,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-9312": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
     ],
     "mechanical/C-9313": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A porosity or a lye purity of zero is refused.",
+            "reason": "Zero was accepted and ended in a division by zero (internal error).",
+            "effect_on_results": "No result changes. Zero returned an internal error and is now refused with a message.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-9314": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
@@ -7848,6 +8450,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-6603": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 218},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A mass of zero is refused.",
+            "reason": "Zero was accepted and ended in a division by zero (internal error).",
+            "effect_on_results": "No result changes. Zero returned an internal error and is now refused.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/V-6604": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 223},
@@ -8207,6 +8819,16 @@ CATALOG_CHANGES = {
             "reason": "A root gap of five times the plate thickness was accepted without comment.",
             "effect_on_results": "No numerical result changes; one warning is added.",
             "reported_by": "A test of the hosted service by an AI agent",
+        },
+        {
+            "version": "1.1.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A bevel angle of 90° or more is refused for bevel, K, U and J preparations.",
+            "reason": "groove_angle is allowed up to 120° because for V preparations it is the included angle. For the other preparations it is the angle of one face, and values from 90° to 120° went into the tangent and gave negative or absurd groove areas.",
+            "effect_on_results": "For single_bevel, double_bevel, single_u and single_j with groove_angle of 90° or more, the calculation returned a negative or absurd area and now returns out_of_scope. No other result changes.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
         },
     ],
     "mechanical/W-200": [
@@ -9838,6 +10460,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/F-8205": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "An exponent just above 1 no longer fails when ignition_temperature is given.",
+            "reason": "For nearly isothermal compression the pressure at which the ignition temperature is reached is beyond any number, and the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return the results without ignition_pressure.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/F-8301": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 466},
@@ -10033,6 +10665,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-1202": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Corner radii that do not fit the wall thickness are refused.",
+            "reason": "With a wall much thinner than the corner radii the inner outline was larger than the outer one, and a negative area and negative second moments were returned.",
+            "effect_on_results": "Such inputs returned negative section properties and now return out_of_scope. No other result changes.",
+            "pr": 612,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/G-1203": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 196},
@@ -10124,6 +10766,16 @@ CATALOG_CHANGES = {
     "mechanical/G-3103": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 213},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory.", "pr": 303},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A plastic_modulus smaller than that of the web alone is refused.",
+            "reason": "When plastic_modulus, web_depth and web_thickness do not belong to one section, the reduced modulus turned negative and a negative bending resistance was returned.",
+            "effect_on_results": "Such inputs returned a negative bending_resistance and now return out_of_scope. No other result changes.",
+            "pr": 612,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/G-3202": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 213},
@@ -11431,6 +12083,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7706": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A column whose effective area is zero or less is refused.",
+            "reason": "With many studs on a small gross area the effective area turned negative. The axial strength and axial_use were then negative and the combined check could still pass.",
+            "effect_on_results": "Such inputs returned a negative axial_strength and now return out_of_scope. No other result changes.",
+            "pr": 612,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/G-7707": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
@@ -13705,6 +14367,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-2315": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Diameters and eccentricity that do not give a closed profile are refused.",
+            "reason": "With an inner diameter far too small for the eccentricity the outline crossed itself, and a negative area and negative stresses were returned.",
+            "effect_on_results": "Such inputs returned a negative area and now return out_of_scope. No other result changes.",
+            "pr": 612,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-2316": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
@@ -13885,6 +14557,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-3306": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 505},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Inputs whose heat balance has no solution with a real oil are refused with a message.",
+            "reason": "When the working point needed a viscosity outside 0.5 to 100000 mm²/s (for example at an extreme speed), or when a viscosity of 0.3 mm²/s or less was given, the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-3307": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 505},
@@ -14290,6 +14972,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-5405": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Discs for which the rule of equal force gives no reduced thickness are refused.",
+            "reason": "For very narrow discs no thickness between half and all of the plain one gives the same force at 0.75·h. The search then returned an end of its range without saying so, with a force ratio far from 1.",
+            "effect_on_results": "Only for such discs when reduced_thickness is not given: the calculation returned results for an arbitrary thickness and now returns out_of_scope. No other result changes.",
+            "pr": 616,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-5406": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
@@ -14527,6 +15219,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-7113": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Blocking teeth that lock themselves are refused.",
+            "reason": "With the tooth angle plus the friction angle at or above 90° the index torque was negative. The blocking safety was then negative and the warning no_blocking was given, the opposite of what happens.",
+            "effect_on_results": "Only for such teeth: the calculation returned a negative blocking_safety and now returns out_of_scope. No other result changes.",
+            "pr": 616,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-7114": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
@@ -15123,6 +15825,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-342": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 68},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A system curve that a single pump cannot overcome no longer fails.",
+            "reason": "When the static head equals the shut-off head of one pump its flow is zero, and the flow gain divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return the results without flow_gain.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/P-228": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 69},
@@ -15730,6 +16442,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/S-4001": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 498},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A downcomer_share of 1 is refused.",
+            "reason": "A share of exactly 1 was accepted and ended in a division by zero (internal error).",
+            "effect_on_results": "No result changes. A share of 1 returned an internal error and is now refused.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/S-4003": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 498},

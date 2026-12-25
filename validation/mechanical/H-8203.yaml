@@ -1,0 +1,137 @@
+calculation: mechanical/H-8203
+cases:
+- id: H-8203-V1
+  title: Wire of 3 mm for 5 kW
+  kind: hand_calculation
+  source: R = 230²/5000 = 10.58 Ω, L = 10.58·7.07e-6/1.45e-6 = 51.6 m, p = 5000/(π·0.003·51.6) = 1.03 W/cm².
+  inputs:
+    power: 5 kW
+    voltage: 230 V
+    resistivity: 1.45e-6 ohm*m
+    section: wire
+    wire_diameter: 3 mm
+    furnace_temperature: 1000 degC
+    exchange_factor: 0.5
+    load_limit: 1 W/cm**2
+    element_limit: 1200 degC
+  expect:
+    warnings:
+    - load_too_high
+    results:
+      resistance:
+        value: 10.58
+        unit: ohm
+        rel_tol: 1.0e-06
+      current:
+        value: 21.7391304
+        unit: A
+        rel_tol: 1.0e-06
+      length:
+        value: 51.5762849
+        unit: m
+        rel_tol: 1.0e-06
+      surface_load:
+        value: 1.02860545
+        unit: W/cm**2
+        rel_tol: 1.0e-06
+      element_temperature:
+        value: 1041.84263
+        unit: degC
+        rel_tol: 1.0e-06
+      current_density:
+        value: 3.07545784
+        unit: A/mm**2
+        rel_tol: 1.0e-06
+      surface_area:
+        value: 4860.95033
+        unit: cm**2
+        rel_tol: 1.0e-06
+      smallest_size:
+        value: 3.02833695
+        unit: mm
+        rel_tol: 1.0e-06
+      length_at_limit:
+        value: 52.5552295
+        unit: m
+        rel_tol: 1.0e-06
+      load_at_limit_temperature:
+        value: 5.90368088
+        unit: W/cm**2
+        rel_tol: 1.0e-06
+- id: H-8203-V2
+  title: Strip of 20 × 2 mm
+  kind: hand_calculation
+  source: 'S = 40 mm², C = 44 mm: L = 10.58·4e-5/1.45e-6 = 292 m.'
+  inputs:
+    power: 5 kW
+    voltage: 230 V
+    resistivity: 1.45e-6 ohm*m
+    section: strip
+    furnace_temperature: 1000 degC
+    exchange_factor: 0.5
+    strip_width: 20 mm
+    strip_thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      length:
+        value: 291.862069
+        unit: m
+        rel_tol: 1.0e-06
+      surface_load:
+        value: 0.0389349545
+        unit: W/cm**2
+        rel_tol: 1.0e-06
+      element_temperature:
+        value: 1001.66039
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-8203-B1
+  title: Wire at its smallest size
+  kind: boundary
+  source: With the size found above the surface load is just at its limit of 1 W/cm².
+  inputs:
+    power: 5 kW
+    voltage: 230 V
+    resistivity: 1.45e-6 ohm*m
+    section: wire
+    wire_diameter: 3.02833694544 mm
+    furnace_temperature: 1000 degC
+    exchange_factor: 0.5
+    load_limit: 1 W/cm**2
+  expect:
+    results:
+      surface_load:
+        value: 1.0
+        unit: W/cm**2
+        rel_tol: 1.0e-06
+      smallest_size:
+        value: 3.02833695
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-8203-R1
+  title: Wire without a diameter
+  kind: reject
+  source: The size is needed.
+  inputs:
+    power: 5 kW
+    voltage: 230 V
+    resistivity: 1.45e-6 ohm*m
+    section: wire
+    furnace_temperature: 1000 degC
+    exchange_factor: 0.5
+  expect_error: missing_input
+- id: H-8203-R2
+  title: Element limit below the furnace
+  kind: reject
+  source: No heat could be given off.
+  inputs:
+    power: 5 kW
+    voltage: 230 V
+    resistivity: 1.45e-6 ohm*m
+    section: wire
+    wire_diameter: 3 mm
+    furnace_temperature: 1000 degC
+    exchange_factor: 0.5
+    element_limit: 900 degC
+  expect_error: out_of_scope

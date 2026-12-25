@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from calcbasis import Param
+from calcbasis import Param, Source
 
 from ..piping.p801_bare_pipe_heat_loss import STEFAN_BOLTZMANN as SIGMA
 from ._common import _ahtt
@@ -40,3 +40,15 @@ def emissive_power(t: float) -> float:
 def temperature_of(power: float) -> float:
     """Temperature in °C of a black surface that emits this power in W/m²."""
     return (max(power, 0.0) / SIGMA) ** 0.25 - ZERO
+
+
+def nasa_radiation(section: str, note: str) -> Source:
+    return Source(
+        title="NASA SP-164, Thermal Radiation Heat Transfer, volume II: radiation exchange between surfaces and in enclosures",
+        publisher="J. R. Howell and R. Siegel, NASA Lewis Research Center",
+        year=1969,
+        license_status="public_domain",
+        section=section,
+        url="https://ntrs.nasa.gov/api/citations/19690020939/downloads/19690020939.pdf",
+        note=note,
+    )

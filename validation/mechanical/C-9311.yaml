@@ -172,3 +172,44 @@ cases:
       value: 60.0
       unit: d
   expect_error: missing_input
+- id: C-9311-R2
+  title: Friction angle beyond 89°
+  kind: reject
+  source: tan(φ) is negative beyond 90°; before 1.0.1 a negative strength gain was returned.
+  inputs:
+    load: surcharge
+    time:
+      value: 60.0
+      unit: d
+    consolidation_rate:
+      value: 0.0244
+      unit: 1/d
+    first_strength:
+      value: 18.0
+      unit: kPa
+    stress_increase:
+      value: 80.0
+      unit: kPa
+    friction_angle:
+      value: 160.0
+      unit: deg
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      void_ratio:
+        value: 1.6
+        unit: '1'
+      void_ratio_after:
+        value: 1.35
+        unit: '1'
+    - thickness:
+        value: 6.0
+        unit: m
+      void_ratio:
+        value: 1.4
+        unit: '1'
+      void_ratio_after:
+        value: 1.25
+        unit: '1'
+  expect_error: out_of_scope

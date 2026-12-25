@@ -1,0 +1,118 @@
+calculation: mechanical/H-7105
+cases:
+- id: H-7105-V1
+  title: Sunny cold place, start from the south wall
+  kind: hand_calculation
+  source: Equations C.4.1 and C.4.2 by hand.
+  inputs:
+    transmittance: 0.6 W/(m**2*K)
+    outdoor_temperature: -3 degC
+    south_irradiance: 120 W/m**2
+    north_irradiance: 35 W/m**2
+    east_irradiance: 60 W/m**2
+    west_irradiance: 56 W/m**2
+    absorptance: 0.7
+  expect:
+    no_warnings: true
+    results:
+      south_sol_air:
+        value: 0.652173913
+        unit: degC
+        rel_tol: 1.0e-06
+      north_sol_air:
+        value: -1.93478261
+        unit: degC
+        rel_tol: 1.0e-06
+      east_west_sol_air:
+        value: -1.23478261
+        unit: degC
+        rel_tol: 1.0e-06
+      north_factor:
+        value: 1.14912281
+        unit: '1'
+        rel_tol: 1.0e-06
+      east_west_factor:
+        value: 1.10877193
+        unit: '1'
+        rel_tol: 1.0e-06
+      north_transmittance:
+        value: 0.522137405
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      east_west_transmittance:
+        value: 0.541139241
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 10.4086957
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      north_added_resistance:
+        value: 0.248538012
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-7105-V2
+  title: Start from the north wall
+  kind: hand_calculation
+  source: K_s = x·0.45, above the 0.5 that is allowed.
+  inputs:
+    transmittance: 0.45 W/(m**2*K)
+    outdoor_temperature: -3 degC
+    south_irradiance: 120 W/m**2
+    north_irradiance: 35 W/m**2
+    east_irradiance: 60 W/m**2
+    west_irradiance: 56 W/m**2
+    absorptance: 0.7
+    given_wall: north
+    largest_transmittance: 0.5 W/(m**2*K)
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      south_transmittance:
+        value: 0.517105263
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      north_transmittance:
+        value: 0.45
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7105-B1
+  title: No sun
+  kind: boundary
+  source: All walls alike.
+  inputs:
+    transmittance: 0.6 W/(m**2*K)
+    outdoor_temperature: -3 degC
+    south_irradiance: 0 W/m**2
+    north_irradiance: 0 W/m**2
+    east_irradiance: 0 W/m**2
+    west_irradiance: 0 W/m**2
+    absorptance: 0.7
+  expect:
+    results:
+      north_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      east_west_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 12.6
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-7105-R1
+  title: South wall gains heat
+  kind: reject
+  source: '12 °C and much sun: the sol-air temperature is above 18 °C.'
+  inputs:
+    transmittance: 0.6 W/(m**2*K)
+    outdoor_temperature: 12 degC
+    south_irradiance: 250 W/m**2
+    north_irradiance: 35 W/m**2
+    east_irradiance: 60 W/m**2
+    west_irradiance: 56 W/m**2
+    absorptance: 0.7
+  expect_error: out_of_scope

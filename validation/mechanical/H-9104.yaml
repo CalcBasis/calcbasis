@@ -1,0 +1,123 @@
+calculation: mechanical/H-9104
+cases:
+- id: H-9104-V1
+  title: Two transistors on one heat sink
+  kind: hand_calculation
+  source: 125 − 20·1.1 = 103 °C; 63 K over 45 W.
+  inputs:
+    power: 20 W
+    count: 2
+    junction_limit: 125 degC
+    ambient_temperature: 40 degC
+    junction_case: 0.8 K/W
+    case_sink: 0.3 K/W
+    other_heat: 5 W
+  expect:
+    no_warnings: true
+    results:
+      sink_temperature:
+        value: 103.0
+        unit: degC
+        rel_tol: 1.0e-06
+      total_heat:
+        value: 45.0
+        unit: W
+        rel_tol: 1.0e-06
+      sink_needed:
+        value: 1.4
+        unit: K/W
+        rel_tol: 1.0e-06
+- id: H-9104-V2
+  title: The same with a sink of 1.2 K/W
+  kind: hand_calculation
+  source: 40 + 40·1.2 = 88; + 6 = 94; + 16 = 110 °C. 85 K over 1.1 + 2.4 K/W.
+  inputs:
+    power: 20 W
+    count: 2
+    junction_limit: 125 degC
+    ambient_temperature: 40 degC
+    junction_case: 0.8 K/W
+    case_sink: 0.3 K/W
+    sink_resistance: 1.2 K/W
+  expect:
+    no_warnings: true
+    results:
+      sink:
+        value: 88.0
+        unit: degC
+        rel_tol: 1.0e-06
+      case:
+        value: 94.0
+        unit: degC
+        rel_tol: 1.0e-06
+      junction:
+        value: 110.0
+        unit: degC
+        rel_tol: 1.0e-06
+      margin:
+        value: 15.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      power_limit:
+        value: 24.2857143
+        unit: W
+        rel_tol: 1.0e-06
+      sink_needed:
+        value: 1.575
+        unit: K/W
+        rel_tol: 1.0e-06
+- id: H-9104-B1
+  title: No heat sink will do
+  kind: boundary
+  source: 80 W·1.1 K/W = 88 K are more than the 85 K there are.
+  inputs:
+    power: 80 W
+    count: 2
+    junction_limit: 125 degC
+    ambient_temperature: 40 degC
+    junction_case: 0.8 K/W
+    case_sink: 0.3 K/W
+  expect:
+    warnings:
+    - no_sink_will_do
+    results:
+      sink_temperature:
+        value: 37.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-9104-B2
+  title: Too large a heat sink resistance
+  kind: boundary
+  source: 40 + 40·2 + 22 = 142 °C.
+  inputs:
+    power: 20 W
+    count: 2
+    junction_limit: 125 degC
+    ambient_temperature: 40 degC
+    junction_case: 0.8 K/W
+    case_sink: 0.3 K/W
+    sink_resistance: 2 K/W
+  expect:
+    warnings:
+    - too_hot
+    results:
+      junction:
+        value: 142.0
+        unit: degC
+        rel_tol: 1.0e-06
+      margin:
+        value: -17.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: H-9104-R1
+  title: Air hotter than the limit
+  kind: reject
+  source: No heat leaves.
+  inputs:
+    power: 20 W
+    count: 2
+    junction_limit: 125 degC
+    ambient_temperature: 130 degC
+    junction_case: 0.8 K/W
+    case_sink: 0.3 K/W
+  expect_error: out_of_scope

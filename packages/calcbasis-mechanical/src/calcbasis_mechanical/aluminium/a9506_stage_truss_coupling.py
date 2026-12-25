@@ -33,6 +33,10 @@ def _formula(v, ctx):
     bore = outer - 2.0 * wall
     net_spigot = pi * spigot**2 / 4.0 - size * spigot
     net_receiver = pi * (outer**2 - bore**2) / 4.0 - 2.0 * size * wall
+    if net_spigot <= 0.0 or net_receiver <= 0.0:
+        raise bad(
+            "The hole for the pin leaves no net section.", "Check pin_diameter against the spigot and the receiver."
+        )
     tear_spigot = 0.9 * net_spigot * v["spigot_strength"] / v["gamma_m2"] / 1.0e3
     tear_receiver = 0.9 * net_receiver * v["receiver_strength"] / v["gamma_m2"] / 1.0e3
     modes = [shear, press_spigot, press_receiver]
@@ -79,7 +83,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Conical pin coupling of an aluminium stage truss",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Force in the chords of a stage or exhibition truss at a joint between two segments, and the strength of the spigot, "
             "the receivers and the pins that join each chord."

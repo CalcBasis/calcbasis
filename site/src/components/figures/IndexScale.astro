@@ -1,0 +1,15 @@
+---
+/** A scale from cool to hot with the index of a wall and its limit, over the temperature of the inside surface. Slots: tpi, tpic, tpim, C, tc, S, qs. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Shade and light colours pull the index of the same wall towards 50.">
+  <Defs />
+
+  <defs><linearGradient id="ixs" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8fb9cf" /><stop offset="0.35" stop-color="#f3ead0" /><stop offset="1" stop-color="#d9633f" /></linearGradient></defs><rect x="40" y="110" width="380" height="30" fill="url(#ixs)" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="40.0" y1="140" x2="40.0" y2="150"  /><line x1="135.0" y1="140" x2="135.0" y2="150"  /><line x1="230.0" y1="140" x2="230.0" y2="150"  /><line x1="325.0" y1="140" x2="325.0" y2="150"  /><line x1="420.0" y1="140" x2="420.0" y2="150"  /><line x1="277.5" y1="92" x2="277.5" y2="158" stroke-dasharray="4 4" /></g><g fill="#14232b"><path d="M344.0 108 l-7 -14 h14 z" /><path d="M230.0 108 l-7 -14 h14 z" fill="#b93a0a" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M340.2 84 Q287.0 50 233.8 84" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="230.0" y1="160" x2="230.0" y2="196"  /></g>
+  <g class="sym"><Sym s={l.tpi} x={354.0} y={100} /><Sym s={l.tpic} x={218.0} y={100} anchor="end" /><Sym s={l.tpim} x={277.5} y={176} anchor="middle" /><Sym s={l.C} x={287.0} y={56} anchor="middle" /><Sym s={l.tc} x={230.0} y={212} anchor="middle" /></g><g class="note"><text x="40.0" y="166" text-anchor="middle">0</text><text x="135.0" y="166" text-anchor="middle">50</text><text x="420.0" y="166" text-anchor="middle">200</text><text x="40.0" y="190" text-anchor="middle">30 °C</text><text x="135.0" y="190" text-anchor="middle">34 °C</text><text x="420.0" y="190" text-anchor="middle">46 °C</text></g>
+</svg>

@@ -426,3 +426,30 @@ cases:
       value: 0.3
       unit: mm
   expect_error: invalid_value
+- id: M-5405-R3
+  title: Disc too narrow for the rule of equal force
+  kind: reject
+  source: No reduced thickness between t/2 and t gives the force of the plain disc at 0.75·h; before 1.0.1 the plain thickness was returned with a force ratio of 1.95.
+  inputs:
+    outer_diameter:
+      value: 120.0
+      unit: mm
+    inner_diameter:
+      value: 102.0
+      unit: mm
+    thickness:
+      value: 12.0
+      unit: mm
+    free_height:
+      value: 16.2
+      unit: mm
+    contact_width:
+      value: 1.3333
+      unit: mm
+    deflection:
+      value: 2.5
+      unit: mm
+    force_check:
+      value: 100000.0
+      unit: N
+  expect_error: out_of_scope

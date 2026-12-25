@@ -16,6 +16,12 @@ NEEDS = {"silicate": ("volume", "solution_density"), "lye": ("hole_length", "rad
 def _formula(v, ctx):
     kind, n = v["method"], v["porosity"] / 100.0
     fill = v["filling_factor"]
+    if n <= 0.0 or (v["lye_purity"] is not None and v["lye_purity"] <= 0.0):
+        raise CalcError(
+            "invalid_value",
+            f"{CALC_ID}: porosity and lye_purity must be above zero.",
+            hint="Both are percentages, such as 45 and 96.",
+        )
     for name in NEEDS[kind]:
         if v[name] is None:
             raise CalcError("missing_input", f"{CALC_ID}: {kind} needs {name}.", hint="See the inputs of each method.")
@@ -69,7 +75,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Silicate and lye grouting of soil: amount of solution (JGJ 79)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Amount of sodium silicate solution to strengthen a volume of loess, the water to dilute it, or the amount of lye for each hole with the reach and the depth of the treatment, to JGJ 79-2012, 8.2 and 8.3.",
         keywords=(
             "grouting",

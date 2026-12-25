@@ -64,6 +64,12 @@ def _formula(v, ctx):
                 hint="thickness is then the width of the beam.",
             )
         factor = steel_in_fire(v["bar_process"], v["bar_temperature"])[0]
+        if factor <= 0.0:
+            raise CalcError(
+                "out_of_scope",
+                f"{CALC_ID}: at {v['bar_temperature']:g} °C the bars have no strength left.",
+                hint="Check bar_temperature; the strength of steel ends at 1200 °C.",
+            )
         pull = steel * factor * fy
         block_depth = pull / (left * core * f)
         if block_depth > 0.5 * d:
@@ -102,7 +108,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Strength in a fire, zone method (EN 1992-1-2)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Depth of the damaged concrete at a surface in a fire from the mean temperatures of zones, and the strength of the smaller section that is left, by the zone method of EN 1992-1-2, Annex B.2.",
         keywords=(
             "fire",

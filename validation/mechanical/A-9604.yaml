@@ -274,3 +274,27 @@ cases:
       value: 120.0
       unit: MPa
   expect_error: out_of_scope
+- id: A-9604-R3
+  title: Neither load nor weight
+  kind: reject
+  source: 0/0 in the friction ratio; before 1.0.1 this ended in an internal error.
+  inputs:
+    length:
+      value: 4000.0
+      unit: mm
+    angle:
+      value: 75.0
+      unit: deg
+    load:
+      value: 0.0
+      unit: N
+    rail_modulus:
+      value: 8000.0
+      unit: mm**3
+    rail_inertia:
+      value: 300000.0
+      unit: mm**4
+    design_strength:
+      value: 120.0
+      unit: MPa
+  expect_error: invalid_value

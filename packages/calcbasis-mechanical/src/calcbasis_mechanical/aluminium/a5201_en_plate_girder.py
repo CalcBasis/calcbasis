@@ -70,6 +70,8 @@ def _formula(v, ctx):
     web_share = local_factor("internal", v["buckling_class"], v["welds"], beta / eps)
     net, _ = moduli(flange(top, 1.0), flange(bottom, 1.0) - v["hole_width"], 0.0, 1.0, True)
     effective, axis = moduli(flange(top, flange_share), flange(bottom, 1.0), pressed, web_share, True)
+    if net <= 0.0:
+        raise outside(CALC_ID, "the holes leave no net section in the tension flange.", "Check hole_width.")
     strength = v["proof_strength"] / v["gamma_m1"] / 1.0e6
     first, second = net * strength, effective * strength
     bay = v["moment"] if v["bay_moment"] is None else v["bay_moment"]
@@ -95,7 +97,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Aluminium plate girders in bending (EN 1999-1-1)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Bending resistance of a welded aluminium I-girder with a slender web and unequal flanges, by "
             "Eurocode 9: yielding at the most stressed section, and local buckling with softening from the "

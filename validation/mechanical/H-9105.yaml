@@ -1,0 +1,194 @@
+calculation: mechanical/H-9105
+cases:
+- id: H-9105-V1
+  title: Plate with ten channels in parallel, laminar
+  kind: cross_check
+  source: Energy equation of the channel solved by finite volumes with 40 × 40 cells in a quarter of it, Graetz number 446.
+  inputs:
+    plate_width: 100 mm
+    plate_length: 150 mm
+    base_thickness: 3 mm
+    channels: 10
+    channel_width: 6 mm
+    channel_height: 8 mm
+    plate_conductivity: 200 W/(m*K)
+    heat: 1000 W
+    flow: 6 L/min
+    inlet_temperature: 25 degC
+    density: 996 kg/m**3
+    dynamic_viscosity: 0.85 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.61 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 0.0348175695
+        unit: K/W
+        rel_tol: 0.04
+      face_temperature:
+        value: 59.8175695
+        unit: degC
+        rel_tol: 0.03
+      outlet_temperature:
+        value: 27.4019523
+        unit: degC
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 0.0487661577
+        unit: kPa
+        rel_tol: 0.002
+      pump_power:
+        value: 0.00487661577
+        unit: W
+        rel_tol: 0.002
+      velocity:
+        value: 0.208333333
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 1673.94958
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 963.399283
+        unit: W/(m**2*K)
+        rel_tol: 0.05
+      rib_efficiency:
+        value: 0.951600711
+        unit: '1'
+        rel_tol: 0.005
+- id: H-9105-V2
+  title: The same channels in five passes, turbulent
+  kind: hand_calculation
+  source: 'Two channels side by side: Re = 8370, equation of Gnielinski, 8 velocity heads for ends and turns.'
+  inputs:
+    plate_width: 100 mm
+    plate_length: 150 mm
+    base_thickness: 3 mm
+    channels: 10
+    channel_width: 6 mm
+    channel_height: 8 mm
+    plate_conductivity: 200 W/(m*K)
+    heat: 1000 W
+    flow: 6 L/min
+    inlet_temperature: 25 degC
+    density: 996 kg/m**3
+    dynamic_viscosity: 0.85 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.61 W/(m*K)
+    passes: 5
+    extra_loss: 8
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 0.00873403145
+        unit: K/W
+        rel_tol: 1.0e-06
+      velocity:
+        value: 1.04166667
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 8369.7479
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 5583.62802
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 6.2771857
+        unit: kPa
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 0.62771857
+        unit: W
+        rel_tol: 1.0e-06
+      rib_efficiency:
+        value: 0.780370434
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_part:
+        value: 0.275010723
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_part:
+        value: 0.114494664
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9105-B1
+  title: Fine channels with little water
+  kind: boundary
+  source: 'Fully developed flow: the liquid leaves nearly at the temperature of the metal and its warming leads.'
+  inputs:
+    plate_width: 100 mm
+    plate_length: 150 mm
+    base_thickness: 3 mm
+    channels: 50
+    channel_width: 1 mm
+    channel_height: 4 mm
+    plate_conductivity: 200 W/(m*K)
+    heat: 200 W
+    flow: 0.2 L/min
+    inlet_temperature: 25 degC
+    density: 996 kg/m**3
+    dynamic_viscosity: 0.85 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.61 W/(m*K)
+  expect:
+    results:
+      resistance:
+        value: 0.0730914971
+        unit: K/W
+        rel_tol: 0.01
+      reynolds:
+        value: 31.2470588
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_part:
+        value: 0.985868015
+        unit: '1'
+        rel_tol: 0.01
+- id: H-9105-R1
+  title: Channels wider than the plate
+  kind: reject
+  source: 10 × 12 mm on 100 mm.
+  inputs:
+    plate_width: 100 mm
+    plate_length: 150 mm
+    base_thickness: 3 mm
+    channels: 10
+    channel_width: 12 mm
+    channel_height: 8 mm
+    plate_conductivity: 200 W/(m*K)
+    heat: 1000 W
+    flow: 6 L/min
+    inlet_temperature: 25 degC
+    density: 996 kg/m**3
+    dynamic_viscosity: 0.85 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.61 W/(m*K)
+  expect_error: out_of_scope
+- id: H-9105-R2
+  title: Channels that do not divide among the passes
+  kind: reject
+  source: 10 channels in 4 passes.
+  inputs:
+    plate_width: 100 mm
+    plate_length: 150 mm
+    base_thickness: 3 mm
+    channels: 10
+    channel_width: 6 mm
+    channel_height: 8 mm
+    plate_conductivity: 200 W/(m*K)
+    heat: 1000 W
+    flow: 6 L/min
+    inlet_temperature: 25 degC
+    density: 996 kg/m**3
+    dynamic_viscosity: 0.85 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.61 W/(m*K)
+    passes: 4
+  expect_error: out_of_scope

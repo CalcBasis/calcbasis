@@ -680,3 +680,135 @@ def test_repeated_motor_starts_settle_at_the_limit():
         peak = rise + r["rotor_rise"]
         rise = peak * math.exp(-r["time_between_starts"] / 25.0)
     assert peak == pytest.approx(70.0, rel=1e-9)
+
+
+def test_npsh_keeps_the_suction_specific_speed():
+    a = _run("Q-2104", flow="80 m**3/h", speed="1450 rpm", npsh="2 m", new_speed="1900 rpm")
+    b = _run("Q-2104", flow=f"{a['new_flow']} m**3/h", speed="1900 rpm", npsh=f"{a['new_npsh']} m")
+    assert b["suction_specific_speed"] == pytest.approx(a["suction_specific_speed"], rel=1e-12)
+
+
+def test_impeller_size_agrees_with_the_velocity_triangle():
+    r = _run(
+        "Q-3004",
+        flow="100 m**3/h",
+        head="50 m",
+        speed="2950 rpm",
+        blades=6,
+        blade_angle="25 deg",
+        flow_coefficient=0.11,
+        hydraulic_efficiency=0.85,
+    )
+    back = _run(
+        "Q-3002",
+        outlet_diameter=f"{r['outlet_diameter']} mm",
+        outlet_width=f"{r['outlet_width']} mm",
+        blade_angle="25 deg",
+        flow="100 m**3/h",
+        speed="2950 rpm",
+        slip_factor=r["slip_factor"],
+        hydraulic_efficiency=0.85,
+    )
+    assert back["head"] == pytest.approx(50.0, rel=1e-9)
+
+
+def test_ejector_works_both_ways():
+    base = {
+        "motive_flow": "500 kg/hour",
+        "motive_pressure": "800 kPa",
+        "motive_temperature": "200 degC",
+        "motive_heat_ratio": 1.3,
+        "motive_molar_mass": "18 g/mol",
+        "suction_pressure": "10 kPa",
+        "suction_temperature": "50 degC",
+        "suction_heat_ratio": 1.4,
+        "suction_molar_mass": "29 g/mol",
+        "nozzle_efficiency": 0.9,
+        "mixing_efficiency": 0.85,
+        "diffuser_efficiency": 0.8,
+    }
+    ends = [_run("Q-8401", entrainment=w, **base)["reached_pressure"] for w in (0.1, 0.3, 0.6, 1.0, 2.0)]
+    assert ends == sorted(ends, reverse=True)
+    back = _run("Q-8401", discharge_pressure=f"{ends[2]} kPa", **base)
+    assert back["entrainment_ratio"] == pytest.approx(0.6, rel=1e-6)
+
+
+def test_two_silencers_in_a_row_add_up():
+    fan = {f"fan_{b}": "90 dB" for b in (63, 125, 250, 500, 1000, 2000, 4000, 8000)}
+    one = _run("Q-9206", silencer="low_3ft", **fan)
+    row = {k: f"{one[k]} dB" for k in one if k.startswith("loss_")}
+    two = _run("Q-9206", silencer="low_3ft", other_losses=[row], **fan)
+    assert two["loss_1000"] == pytest.approx(2.0 * one["loss_1000"])
+
+
+@pytest.mark.parametrize("flow", ["99.9999 m**3/h", "250 m**3/h", "3000 m**3/h"])
+def test_chinese_pump_grades_are_in_order(flow):
+    for kind, stages in (
+        ("inline", 1),
+        ("multistage", 4),
+        ("petrochemical_single_stage", 1),
+        ("petrochemical_multistage", 4),
+    ):
+        r = _run("Q-2304", pump_type=kind, flow=flow, head=f"{40 * stages} m", speed="1180 rpm", stages=stages)
+        assert r["grade_1"] > r["grade_2"] > r["grade_3"]
+        at_limit = _run(
+            "Q-2304",
+            pump_type=kind,
+            flow=flow,
+            head=f"{40 * stages} m",
+            speed="1180 rpm",
+            stages=stages,
+            measured_efficiency=r["grade_2"],
+        )
+        assert at_limit["grade"] == 2
+
+
+def test_reference_motor_curve_meets_its_plateau():
+    r = [_run("Q-6303", flow="250000 m**3/h", pressure=f"{p} Pa") for p in range(1400, 1800, 5)]
+    motors = [x["reference_motor_efficiency"] for x in r]
+    assert motors[-1] == 0.962 and motors[0] != 0.962
+    assert max(abs(a - b) for a, b in zip(motors, motors[1:], strict=False)) < 5e-4
+
+
+def test_impeller_disc_agrees_with_the_machine_element():
+    a = _run("Q-3208", outer_diameter="500 mm", bore="120 mm", speed="9000 rpm")
+    b = _run("M-7311", outer_diameter="500 mm", bore="120 mm", speed="9000 rpm")
+    assert a["bore_stress"] == pytest.approx(b["largest_hoop_stress"], rel=1e-3)
+
+
+def test_cordier_numbers_agree_with_the_coefficients():
+    duty = {"flow": "100 m**3/h", "head": "50 m", "speed": "2950 rpm", "impeller_diameter": "209 mm"}
+    a, b = _run("Q-1002", **duty), _run("Q-1001", **duty)
+    assert a["flow_coefficient"] == pytest.approx(b["flow_coefficient"], rel=1e-12)
+    assert a["head_coefficient"] == pytest.approx(b["head_coefficient"], rel=1e-12)
+
+
+def test_axial_pump_stage_agrees_with_the_velocity_triangles():
+    stage = {
+        "flow": "4600 m**3/h",
+        "head": "6 m",
+        "speed": "730 rpm",
+        "tip_diameter": "600 mm",
+        "hub_diameter": "330 mm",
+        "hydraulic_efficiency": 0.88,
+        "rotor_blades": 5,
+        "rotor_chord": "250 mm",
+    }
+    a = _run("Q-3007", **stage)
+    assert a["rotor_diffusion_hub"] > a["rotor_diffusion_mean"] > a["rotor_diffusion_tip"]
+    assert _run("Q-3007", **stage, reaction=a["reaction_mean"])["rotor_diffusion_tip"] == pytest.approx(
+        a["rotor_diffusion_tip"], rel=1e-9
+    )
+
+
+def test_intake_model_at_the_largest_scale_keeps_both_numbers():
+    big = {"flow": "18000 m**3/h", "throat_diameter": "1400 mm"}
+    scale = _run("Q-5006", **big, scale=5)["largest_scale"]
+    r = _run("Q-5006", **big, scale=scale)
+    assert min(r["reynolds"] / 30000, r["weber"] / 120) == pytest.approx(1, rel=1e-9)
+
+
+def test_speed_control_needs_least_power_at_part_load():
+    for share in (0.0, 0.3, 0.6, 0.9):
+        r = _run("Q-6008", full_power="100 kW", flow_share=share)
+        assert r["speed_power"] < r["vane_power"] < r["damper_power"]

@@ -70,7 +70,8 @@ HEAT_GROUPS = {
             "Forced convection along plates, across cylinders and wires and inside tubes and rectangular "
             "channels, laminar with its entry length, turbulent in smooth and rough tubes and for liquid "
             "metals; temperature of a fluid along a duct and of air in insulated ducts; natural "
-            "convection on inclined plates and closed cabinets; and the properties of air they need."
+            "convection on inclined plates, spheres and closed cabinets and in the gap around a pipe; beds of "
+            "particles; fast gas; and the properties of air and gas mixtures they need."
         ),
     },
     "equipment-insulation": {
@@ -81,6 +82,79 @@ HEAT_GROUPS = {
             "equipment that runs hot and cold, quantities, saving, payback and added layers, cooling out "
             "of service, moisture and vapour barriers in cold insulation, and the temperature that a hand "
             "can touch."
+        ),
+    },
+    "furnaces": {
+        "name": "Furnaces and linings",
+        "name_zh": "炉窑与炉衬",
+        "description": (
+            "Heat loss and shell temperature of furnace walls and kilns with several layers, thickness of "
+            "linings, anchors, heat stored in the brickwork and the dew point of the shell, losses "
+            "through openings, leaks, cooling water and flue gas with the fuel they cost, the saving by "
+            "preheated air, and the time to heat billets and the size of heating elements."
+        ),
+    },
+    "cryogenic-insulation": {
+        "name": "Cryogenic insulation",
+        "name_zh": "低温绝热",
+        "description": (
+            "Heat that reaches cryogenic liquids: multilayer insulation, residual gas in a vacuum, "
+            "supports and necks with a shield or cooled by vapour, properties of metals and plastics down "
+            "to 4 K, boil-off and hold time of dewars and tank containers, and cooldown of transfer "
+            "lines."
+        ),
+    },
+    "electronics-cooling": {
+        "name": "Electronics cooling",
+        "name_zh": "电子设备散热",
+        "description": (
+            "Heat sinks in still air and with a fan, the sink a semiconductor needs, liquid cold plates, "
+            "ventilation and temperature of cabinets, and thermoelectric coolers."
+        ),
+    },
+    "heat-pipes": {
+        "name": "Heat pipes",
+        "name_zh": "热管",
+        "description": (
+            "How much heat a heat pipe with a wick carries: capillary, sonic, entrainment and boiling "
+            "limits, pore radius and permeability of screens, sintered powder, felt and grooves, and the "
+            "temperature drop from end to end."
+        ),
+    },
+    "temperature-measurement": {
+        "name": "Temperature measurement",
+        "name_zh": "温度测量误差",
+        "description": (
+            "Errors of thermocouples, resistance thermometers and thermowells: conduction along the stem "
+            "and immersion, radiation in hot gas with and without a shield, recovery in fast gas, time "
+            "constant and lag, and sensors on surfaces."
+        ),
+    },
+    "windows-shading-gb": {
+        "name": "Windows and shading (GB)",
+        "name_zh": "门窗幕墙与遮阳（国标）",
+        "description": (
+            "Windows and curtain walls to the Chinese thermal design code GB 50176: heat transfer "
+            "coefficient of glass, frame and edges, condensation on the inside, solar heat gain "
+            "coefficient, and shading by overhangs, side fins and louvres."
+        ),
+    },
+    "heating-supply": {
+        "name": "Heating loads, networks and ground loops",
+        "name_zh": "供热负荷、热网与地埋管",
+        "description": (
+            "How much heat a hall or room needs in winter by its walls and air change, what a district "
+            "heating network loses in a year and how far its supply cools, and the pipe that a heat pump "
+            "needs in the ground."
+        ),
+    },
+    "building-thermal-india": {
+        "name": "Building insulation (IS 3792)",
+        "name_zh": "建筑保温（印度标准）",
+        "description": (
+            "Walls, roofs and windows of buildings in India to the guide IS 3792 and the handbook SP 41: "
+            "thermal transmittance, time constant, damping, thermal performance index, shade factor of "
+            "windows and the limits for each climatic zone."
         ),
     },
 }
@@ -142,6 +216,22 @@ HEAT_SYMBOLS = {
     "Nu_s": r"Nu_s",
     "Nu_r": r"Nu_r",
     "ε_w": r"\varepsilon_w",
+    "Θ_e": r"\Theta_e",
+    "Θ_i": r"\Theta_i",
+    "ΔR_n": r"\Delta R_n",
+    "ΔR_ew": r"\Delta R_{ew}",
+    "ΔT_b": r"\Delta T_b",
+    "ΔT_3": r"\Delta T_3",
+    "ΔT_4": r"\Delta T_4",
+    "ΔT_5": r"\Delta T_5",
+    "Δt_q": r"\Delta t_q",
+    "D/δ": r"D / \delta",
+    "I·N": r"I N",
+    "R_∞": r"R_{\infty}",
+    "ε_1i": r"\varepsilon_{1i}",
+    "ε_2i": r"\varepsilon_{2i}",
+    "ε_1m": r"\varepsilon_{1m}",
+    "ε_2m": r"\varepsilon_{2m}",
 }
 
 HEAT = {
@@ -1764,6 +1854,1438 @@ HEAT = {
             r"k = \frac{Q}{4 \pi H m}, \quad a = \frac{k}{C}, \quad \tau_1 = \frac{5 r^2}{a}",
             r"R_b = \frac{H}{Q} (n_0 - t_0) - \frac{1}{4 \pi k} \left( \ln \frac{4 a}{r^2} - 0.5772 \right)",
             r"\begin{gathered} s_t = \sqrt{\frac{\sum (t_j - m \ln \tau_j - n_0)^2}{n - 2}} \\ s_m = \frac{s_t}{\sqrt{\sum (\ln \tau_j - \overline{\ln \tau})^2}}, \quad s_k = \frac{k s_m}{m} \end{gathered}",
+        ],
+    },
+    "mechanical/H-1401": {
+        "group": "heat-conduction",
+        "slug": "h-1401-contact-conductance",
+        "featured_case": "H-1401-V1",
+        "guidance": (
+            "Use this for bolted plates, clamped fins and dry joints. Compare the range of the "
+            "correlations with the resistance of the parts: if it matters, fill the gap and go on with "
+            "mechanical/H-1402."
+        ),
+        "formulas_latex": [
+            r"k_s = \frac{2 k_1 k_2}{k_1 + k_2}, \quad x_p = \frac{p}{Y}, \quad H = 3 Y",
+            r"h_H = \frac{2}{3 \pi} \frac{k_s}{30\ \mathrm{\mu m}} x_p",
+            r"\begin{gathered} S = \frac{15\ \mathrm{\mu m}}{i} \ (i \le 10\ \mathrm{\mu m}), \quad \left( \frac{30\ \mathrm{\mu m}}{i} \right)^{1/3} \ (i \le 30\ \mathrm{\mu m}), \quad \text{else} \ 1 \\ z = \frac{S x_p}{3} \end{gathered}",
+            r"\begin{gathered} h_M = 0.118 \frac{k_s}{40\ \mathrm{\mu m}} z^{0.66} \quad (z \le 0.01) \\ h_M = 0.32 \frac{k_s}{40\ \mathrm{\mu m}} \left( \frac{x_p}{3} \right)^{0.86} \quad (z > 0.01) \end{gathered}",
+            r"h_B = 1.06 \frac{k_s}{30\ \mathrm{\mu m}} \frac{p}{H}",
+            r"h_g = \frac{k_g}{\frac{2}{3} i}",
+            r"\begin{gathered} h_1 = \min(h_H, h_M, h_B) + h_g, \quad h_2 = \max(h_H, h_M, h_B) + h_g \\ h = (h_H h_M h_B)^{1/3} + h_g \end{gathered}",
+            r"r = \frac{1}{h}, \quad l_e = \frac{k_s}{h}, \quad R = \frac{r}{A}, \quad \Delta t = Q R",
+        ],
+    },
+    "mechanical/H-1402": {
+        "group": "heat-conduction",
+        "slug": "h-1402-interface-filler",
+        "featured_case": "H-1402-V1",
+        "guidance": (
+            "Use this for grease, pads, foils, adhesive and gap fillers. The largest lever is the "
+            "thickness, then the wetted share; a better conductivity comes last. Dry joints are in "
+            "mechanical/H-1401."
+        ),
+        "formulas_latex": [
+            r"r_1 = \frac{s}{k} + 2 r_f",
+            r"r = \frac{1}{\frac{x}{r_1} + \frac{(1 - x) k_v}{s}}, \quad x_v = \frac{r}{r_1}, \quad x_b = \frac{s / k}{r_1}",
+            r"R = \frac{r}{A}, \quad h = \frac{1}{r}, \quad q = \frac{Q}{A}, \quad \Delta t = q r",
+            r"s_m: \quad \Delta t(s_m) = \Delta t_m",
+        ],
+    },
+    "mechanical/H-1405": {
+        "group": "heat-conduction",
+        "slug": "h-1405-spreading-resistance",
+        "featured_case": "H-1405-V1",
+        "guidance": (
+            "Use this for a chip, module or stud in the middle of a heat sink base. A thicker base "
+            "spreads better but adds its own resistance: vary the thickness and look for the least total. "
+            "Off centre or with several sources use mechanical/H-1406."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} a = \frac{a_1}{2} \ \text{or} \ \sqrt{\frac{a_1 b_1}{\pi}}, \quad b = \frac{a_2}{2} \ \text{or} \ \sqrt{\frac{a_2 b_2}{\pi}} \\ \varepsilon = \frac{a}{b}, \quad \tau = \frac{t}{b}, \quad Bi = \frac{h b}{k} \end{gathered}",
+            r"R_1 = \frac{t / k + 1 / h}{\pi b^2}",
+            r"R_s = \frac{4}{\pi k a \varepsilon} \sum_n \frac{J_1^2(\delta_n \varepsilon)}{\delta_n^3 J_0^2(\delta_n)} \varphi_n, \quad J_1(\delta_n) = 0",
+            r"\varphi_n = \frac{\delta_n + Bi \tanh(\delta_n \tau)}{\delta_n \tanh(\delta_n \tau) + Bi}",
+            r"R_x = \frac{2}{\pi k a} \sum_n \frac{J_1(\delta_n \varepsilon)}{\delta_n^2 J_0^2(\delta_n)} \varphi_n",
+            r"\begin{gathered} R_a = \frac{(1 - \varepsilon)^{1.5} \varphi_c}{2 \sqrt{\pi} k a}, \quad R_b = \frac{(1 - \varepsilon) \varphi_c}{\pi k a} \\ \varphi_c = \varphi_n \ \text{with} \ \delta_c = \pi + \frac{1}{\sqrt{\pi} \varepsilon} \end{gathered}",
+            r"\begin{gathered} R_m = R_1 + R_s, \quad R_t = R_1 + R_x, \quad x_s = \frac{R_x}{R_t} \\ t_m = t_k + Q R_m, \quad t_x = t_k + Q R_t \end{gathered}",
+        ],
+    },
+    "mechanical/H-1406": {
+        "group": "heat-conduction",
+        "slug": "h-1406-several-heat-sources",
+        "featured_case": "H-1406-V1",
+        "guidance": (
+            "Use this to place power modules on a cold plate or heat sink: move the hottest source away "
+            "from its neighbours or toward the middle and compare. One source in the middle is quicker in "
+            "mechanical/H-1405."
+        ),
+        "formulas_latex": [
+            r"t(x, y) = t_k + \frac{Q}{a b} \left( \frac{t}{k} + \frac{1}{h} \right) + \sum_{m, n} A_{mn} \cos \frac{m \pi x}{a} \cos \frac{n \pi y}{b}",
+            r"A_{mn} = \sum_i \frac{Q_i}{l_i w_i} c_m(i) c_n(i) \frac{\varphi(\beta)}{k \beta}, \quad \beta = \pi \sqrt{\left( \frac{m}{a} \right)^2 + \left( \frac{n}{b} \right)^2}",
+            r"c_m(i) = \frac{4}{m \pi} \cos \frac{m \pi x_i}{a} \sin \frac{m \pi l_i}{2 a}, \quad c_0(i) = \frac{l_i}{a}, \quad c_n(i) \ \text{likewise}",
+            r"\varphi(\beta) = \frac{k \beta + h \tanh(\beta t)}{k \beta \tanh(\beta t) + h}",
+            r"\text{mean:} \quad \cos \frac{m \pi x_i}{a} \frac{\sin u}{u}, \quad u = \frac{m \pi l_i}{2 a}",
+            r"t_p = t_k + \frac{Q}{a b h}, \quad \Delta t_n: \ \text{the same sum without the source itself}",
+        ],
+    },
+    "mechanical/H-8001": {
+        "group": "furnaces",
+        "slug": "h-8001-furnace-wall-layers",
+        "featured_case": "H-8001-V1",
+        "guidance": (
+            "Use this for flat walls, roofs and doors. Check that each brick stays below its limit: "
+            "insulation behind a hot brick makes the brick hotter. The thickness for a given shell "
+            "temperature is in mechanical/H-8003."
+        ),
+        "formulas_latex": [
+            r"k(t) = k_i + b_i t, \quad K(t) = k_i t + \frac{b_i t^2}{2}",
+            r"K(t_{i-1}) - K(t_i) = q d_i, \quad t_0 = t_h",
+            r"q_o(t) = h_c (t - t_a) + \varepsilon \sigma (T^4 - T_a^4)",
+            r"q = q_o(t_s), \quad t_s: \ \text{behind the last layer}",
+            r"h_u = h_c, \ \text{or natural convection on a vertical wall of height} \ H",
+            r"\begin{gathered} Q = q A, \quad h = \frac{q}{t_s - t_a}, \quad R = \frac{t_h - t_s}{q} \\ x_r = \frac{\varepsilon \sigma (T_s^4 - T_a^4)}{q} \end{gathered}",
+        ],
+    },
+    "mechanical/H-8002": {
+        "group": "furnaces",
+        "slug": "h-8002-kiln-shell-loss",
+        "featured_case": "H-8002-V1",
+        "guidance": (
+            "Use this for rotary kilns, converters, lined pipes and round furnaces. A worn brick shows as "
+            "a hot shell: vary the thickness until the measured temperature comes out. For wind give the "
+            "coefficient of convection."
+        ),
+        "formulas_latex": [
+            r"k(t) = k_i + b_i t, \quad K(t) = k_i t + \frac{b_i t^2}{2}",
+            r"K(t_{i-1}) - K(t_i) = \frac{q_L}{2 \pi} \ln \frac{D_i}{D_{i-1}}, \quad t_0 = t_h",
+            r"D_i = D_{i-1} + 2 d_i, \quad D_0 = D, \quad D_o: \ \text{after the last layer}",
+            r"q_o(t) = h_c (t - t_a) + \varepsilon \sigma (T^4 - T_a^4)",
+            r"q_L = \pi D_o q_o(t_s), \quad q_s = q_o(t_s), \quad q_h = \frac{q_L}{\pi D}, \quad Q = q_L L",
+            r"h_u = h_c, \ \text{or natural convection on a horizontal cylinder}",
+        ],
+    },
+    "mechanical/H-8003": {
+        "group": "furnaces",
+        "slug": "h-8003-lining-thickness",
+        "featured_case": "H-8003-V1",
+        "guidance": (
+            "Use this to size one layer of a lining, most often the insulating one. The result is a "
+            "thickness to round up to bricks or boards on sale. Then check the whole wall with "
+            "mechanical/H-8001."
+        ),
+        "formulas_latex": [
+            r"k(t) = k_i + b_i t, \quad K(t) = k_i t + \frac{b_i t^2}{2}",
+            r"q_o(t) = h_c (t - t_a) + \varepsilon \sigma (T^4 - T_a^4)",
+            r"q = q_o(t_m), \ \text{or} \ q_m \ \text{with} \ q_o(t_s) = q_m; \ \text{the smaller of the two}",
+            r"K(t_{i-1}) - K(t_i) = q d_i \quad (i < n), \ \text{ending at} \ t_1",
+            r"K(t_{i-1}) = K(t_i) + q d_i \quad (i > n), \ \text{ending at} \ t_2",
+            r"d_n = \frac{K_n(t_1) - K_n(t_2)}{q}, \quad k_m = \frac{q d_n}{t_1 - t_2}, \quad \Delta d = d_n - d_{n,given}",
+        ],
+    },
+    "mechanical/H-8004": {
+        "group": "furnaces",
+        "slug": "h-8004-refractory-anchor-tip",
+        "featured_case": "H-8004-V1",
+        "guidance": (
+            "Use this to choose the length and the alloy of anchors. The shell temperature comes from "
+            "mechanical/H-8001. A long anchor holds better but its tip runs hotter: keep the cover found "
+            "here."
+        ),
+        "formulas_latex": [
+            r"\nabla^2 T = 0, \quad T(0) = t_s, \quad T(d) = t_h, \quad \left. \frac{\partial T}{\partial r} \right|_{r_c} = 0, \quad r_c = \frac{1}{\sqrt{\pi n}}",
+            r"\begin{gathered} t = t_s + G z + \sum_j a_j \sin(\lambda_j z) \frac{F_j(r)}{F_j(r_a)}, \quad \lambda_j = \frac{j \pi}{d}, \quad r_a = \frac{D_a}{2} \\ F_j = K_0(\lambda_j r) + I_0(\lambda_j r) \frac{K_1(\lambda_j r_c)}{I_1(\lambda_j r_c)} \end{gathered}",
+            r"(k_x \pi r_a^2 t')' = 2 \pi r_a k \sum_j a_j \lambda_j \sin(\lambda_j z) \frac{-F_j'}{F_j}, \quad k_x = k_a \ (z \le l), \ \text{else} \ k",
+            r"G = \frac{t_h - t_s}{d}, \quad t_x = t_s + G l, \quad t_t = t(l)",
+            r"Q_a = \frac{(k_a - k) \pi r_a^2 (t_t - t_s)}{d}",
+            r"q_0 = k G, \quad q_a = n Q_a, \quad x_a = \frac{q_a}{q_0}",
+            r"l_m: \ t_t(l_m) = t_l, \quad c = d - l_m",
+        ],
+    },
+    "mechanical/H-8005": {
+        "group": "furnaces",
+        "slug": "h-8005-shell-dew-point",
+        "featured_case": "H-8005-V1",
+        "guidance": (
+            "Use this for lined flues, sulfur furnaces and incinerators. The shell must be warm in a "
+            "winter storm and still not too hot on a calm summer day. If both cannot be met, change the "
+            "lining inside."
+        ),
+        "formulas_latex": [
+            r"k(t) = k_i + b_i t, \quad K(t) = k_i t + \frac{b_i t^2}{2}",
+            r"K(t_{i-1}) - K(t_i) = q d_i, \quad t_s: \ \text{behind the last layer}",
+            r"t_o = t_s - \frac{q s}{k_o}, \quad q = h_c (t_o - t_a) + \varepsilon \sigma (T_o^4 - T_a^4)",
+            r"\text{cold:} \ t_a = t_1, \ h_c = h_1; \quad \text{hot:} \ t_a = t_2, \ h_c = h_2",
+            r"\Delta t_1 = t_{s1} - t_d, \quad \Delta t_2 = t_m - t_{s2}",
+            r"s_n: \ t_{s1}(s_n) = t_d + \Delta t_d, \ \text{zero where the bare shell is warm enough}",
+        ],
+    },
+    "mechanical/H-8007": {
+        "group": "furnaces",
+        "slug": "h-8007-lining-heat-storage",
+        "featured_case": "H-8007-V1",
+        "guidance": (
+            "Use this to choose between heavy brick and light fibre for a furnace that starts and stops. "
+            "Where equal_hours is longer than a run, the stored heat costs more than the wall loses."
+        ),
+        "formulas_latex": [
+            r"k(t) = k_i + b_i t, \quad K(t) = k_i t + \frac{b_i t^2}{2}",
+            r"q, \ t_i: \ \text{steady state as in mechanical/H-8001}",
+            r"t_{mi} = \frac{\int t \, k(t) \, dt}{\int k(t) \, dt} \quad \text{over the layer}",
+            r"e = \sum \rho_i c_i d_i (t_{mi} - t_0), \quad E = e A, \quad m = A \sum \rho_i d_i",
+            r"t_m = t_0 + \frac{e}{\sum \rho_i c_i d_i}, \quad Q = q A, \quad \tau_e = \frac{E}{Q}",
+            r"E_z = z x_l E, \quad E_w = Q \tau, \quad x_z = \frac{E_z}{E_z + E_w}",
+        ],
+    },
+    "mechanical/H-8101": {
+        "group": "furnaces",
+        "slug": "h-8101-furnace-opening-radiation",
+        "featured_case": "H-8101-V1",
+        "guidance": (
+            "Use this for doors, slots, peepholes and charging openings. The deeper the opening, the less "
+            "gets out. Air that is drawn in through the same opening is in mechanical/H-8102."
+        ),
+        "formulas_latex": [
+            r"q_b = \sigma (T_f^4 - T_a^4), \quad Q_o = n \varphi A q_b, \quad A_e = \varphi A",
+            r"\begin{gathered} F(x): \ \text{view factor between the two ends} \\ \text{of an opening of depth} \ x, \quad F_d = F(d) \end{gathered}",
+            r"\begin{gathered} F_{ei} = F(x_i) - F(x_i + \delta), \quad P: \ \text{perimeter} \\ F_{ij} = \frac{A}{P \delta} \left[ F(g) - 2 F(g + \delta) + F(g + 2 \delta) \right] \end{gathered}",
+            r"\begin{gathered} J_i = F_{ie} + \sum_j F_{ij} J_j, \quad F_{ie} = \frac{A}{P \delta} F_{ei} \\ \text{(furnace side 1, room side 0)} \end{gathered}",
+            r"\varphi = F_d + \sum_i J_i F_{ei} \ \text{(room side)}",
+            r"Q = Q_o x_t (1 - x_s), \quad E = Q \tau",
+        ],
+    },
+    "mechanical/H-8102": {
+        "group": "furnaces",
+        "slug": "h-8102-furnace-air-leak",
+        "featured_case": "H-8102-V1",
+        "guidance": (
+            "Use this to see what a leak costs and at which draught it stops. Raise the furnace pressure "
+            "until the level of zero pressure lies at the sill. Radiation through the same opening is in "
+            "mechanical/H-8101."
+        ),
+        "formulas_latex": [
+            r"\rho_a = \frac{p}{R T_a}, \quad \rho_f = \frac{p}{R T_f}, \quad R = 287.05\ \mathrm{J/(kg\,K)}",
+            r"\Delta p(z) = (\rho_a - \rho_f) g (z_u - z), \quad z_u = z_0 \ \text{or} \ \frac{\Delta p}{(\rho_a - \rho_f) g}",
+            r"\begin{gathered} m_a = C b \int \sqrt{2 \rho_a \Delta p} \, dz \quad (\Delta p > 0) \\ m_g = C b \int \sqrt{-2 \rho_f \Delta p} \, dz \quad (\Delta p < 0) \end{gathered}",
+            r"\int \sqrt{z_u - z} \, dz = \frac{2}{3} (z_u - z)^{3/2} \quad \text{between the edges}",
+            r"Q_a = x_t m_a [i(t_g) - i(t_a)], \quad Q_g = x_t m_g [i(t_f) - i(t_a)], \quad i: \ \text{enthalpy of air}",
+            r"P = \frac{Q_a}{\eta_a}, \quad E = P \tau, \quad V_a = \frac{m_a}{\rho_a}",
+        ],
+    },
+    "mechanical/H-8103": {
+        "group": "furnaces",
+        "slug": "h-8103-furnace-heat-balance",
+        "featured_case": "H-8103-V1",
+        "guidance": (
+            "Use this to bring the losses of a furnace together. The losses come from mechanical/H-8001 "
+            "(walls), H-8101 and H-8102 (openings) and H-8106 (cooling water). The flue gas is most often "
+            "the largest: see H-8104 and H-8105."
+        ),
+        "formulas_latex": [
+            r"H_a = H_u + n_a i_a(t_c) - \sum n_j i_j(t_g), \quad i: \ \text{enthalpy above 25 °C}",
+            r"n_j, \ H_u: \ \text{as in mechanical/H-8104}",
+            r"\begin{gathered} Q_l = Q_w + Q_o + Q_c + Q_r \\ P = (Q_u + Q_l) \frac{H_u}{H_a}, \quad \eta_a = \frac{H_a}{H_u} \end{gathered}",
+            r"\eta_u = \frac{Q_u}{P}, \quad \eta_o = \eta_u \frac{H_u}{H_o}, \quad m_f = \frac{P}{H_u}",
+            r"Q_g = P (1 - \eta_a), \quad e_f = \frac{P}{m_u}",
+        ],
+    },
+    "mechanical/H-8104": {
+        "group": "furnaces",
+        "slug": "h-8104-flue-gas-loss",
+        "featured_case": "H-8104-V1",
+        "guidance": (
+            "Use this for furnaces, boilers, ovens and engines whose fuel is known. Give the oxygen "
+            "measured in the dry flue gas or the excess air. What preheated air saves is in "
+            "mechanical/H-8105."
+        ),
+        "formulas_latex": [
+            r"n_{O2} = n_C + \frac{n_H}{4} + n_S - \frac{n_O}{2}, \quad n_a = \frac{(1 + e) n_{O2}}{0.209476}",
+            r"\begin{gathered} \mathrm{CO_2}: n_C, \quad \mathrm{H_2O}: \frac{n_H}{2} + n_W, \quad \mathrm{SO_2}: n_S \\ \mathrm{O_2}: e \, n_{O2}, \quad \mathrm{N_2, Ar}: \ \text{of the air and fuel} \end{gathered}",
+            r"\begin{gathered} H_u = \Delta H_f - n_C \Delta H_f(\mathrm{CO_2}) - \frac{n_H}{2} \Delta H_f(\mathrm{H_2O}) \\ H_o = H_u + 44.004\ \mathrm{kJ/mol} \cdot n_{H2O} \end{gathered}",
+            r"\begin{gathered} i_j(t) = R T \left( -\frac{a_1}{T^2} + \frac{a_2 \ln T}{T} + a_3 + \frac{a_4 T}{2} + \frac{a_5 T^2}{3} \right. \\ \left. + \frac{a_6 T^3}{4} + \frac{a_7 T^4}{5} + \frac{b_1}{T} \right) - i_j(25\ \mathrm{°C}) \end{gathered}",
+            r"Q_g = \frac{P}{H_u} \sum n_j i_j(t_g), \quad Q_r = \frac{P}{H_u} \sum n_j [i_j(t_g) - i_j(t_r)]",
+            r"\eta_a = \frac{H_u + n_a i_a(t_c) - \sum n_j i_j(t_g)}{H_u}, \quad \eta_h = \eta_a \frac{H_u}{H_o}",
+            r"x_s = 1 - \frac{\eta_a(e)}{\eta_a(e_2)}, \quad x_d = \frac{e \, n_{O2}}{\sum n_{j,dry}}",
+        ],
+    },
+    "mechanical/H-8105": {
+        "group": "furnaces",
+        "slug": "h-8105-air-preheat-saving",
+        "featured_case": "H-8105-V1",
+        "guidance": (
+            "Use this for recuperators and regenerative burners. The hotter the flue gas, the more "
+            "preheated air saves. Lower the excess air first with mechanical/H-8104: it costs nothing."
+        ),
+        "formulas_latex": [
+            r"\eta(t) = \frac{H_u + n_a i_a(t) - \sum n_j i_j(t_g)}{H_u}, \quad \text{as in mechanical/H-8104}",
+            r"t_u = t_c \ \text{or} \ t_0 + \varepsilon_a (t_g - t_0)",
+            r"x_s = 1 - \frac{\eta(t_0)}{\eta(t_u)}, \quad P_1 = P_0 (1 - x_s)",
+            r"Q = \frac{P_1}{H_u} n_a [i_a(t_u) - i_a(t_0)]",
+            r"\sum n_j i_j(t_2) = \sum n_j i_j(t_g) - n_a [i_a(t_u) - i_a(t_0)]",
+            r"E = P_0 x_s \tau, \quad S = c_f E, \quad T_p = \frac{C}{S}",
+        ],
+    },
+    "mechanical/H-8106": {
+        "group": "furnaces",
+        "slug": "h-8106-water-cooled-member",
+        "featured_case": "H-8106-V1",
+        "guidance": (
+            "Use this for skid pipes, beams, door frames, rolls and lances. Bare pipes in a hot furnace "
+            "are among the largest losses, so repair broken covers first. Hand the heat on to the balance "
+            "in mechanical/H-8103."
+        ),
+        "formulas_latex": [
+            r"q(t) = \varepsilon \sigma (T_f^4 - T^4) + h_c (t_f - t), \quad t_w = \frac{t_1 + t_2}{2}",
+            r"q_0 = q(t_w), \quad Q_0 = \pi D L q_0",
+            r"q_1 = \frac{t_s - t_w}{\frac{D}{2 k} \ln \left( 1 + \frac{2 s}{D} \right)} = q(t_s) \left( 1 + \frac{2 s}{D} \right)",
+            r"Q = \pi D L [(1 - x_c) q_0 + x_c q_1], \quad x_s = 1 - \frac{Q}{Q_0}",
+            r"\begin{gathered} V = \frac{Q}{\rho c (t_2 - t_1)}, \quad \rho c = 4.15\ \mathrm{MJ/(m^3\,K)} \\ w = \frac{V}{\pi D_i^2 / 4}, \quad P = \frac{Q}{\eta_a} \end{gathered}",
+        ],
+    },
+    "mechanical/H-8201": {
+        "group": "furnaces",
+        "slug": "h-8201-billet-heating-time",
+        "featured_case": "H-8201-V1",
+        "guidance": (
+            "Use this for slabs, billets, ingots and bars in a furnace where radiation counts. With "
+            "convection alone, in air or a bath, the series in mechanical/H-2004 and H-2005 are exact."
+        ),
+        "formulas_latex": [
+            r"\rho c \frac{\partial t}{\partial \tau} = \frac{1}{r^n} \frac{\partial}{\partial r} \left( r^n k \frac{\partial t}{\partial r} \right), \quad n = 0 \ \text{(slab)}, \ 1 \ \text{(round)}",
+            r"q(t) = \varepsilon \sigma (T_f^4 - T^4) + h_c (t_f - t), \quad k \frac{\partial t}{\partial r} = q \ \text{at the surface, 0 at the core}",
+            r"X = \frac{d}{2} \ \text{(both sides, round)}, \quad X = d \ \text{(one side)}",
+            r"\text{40 layers, implicit steps in time}",
+            r"\tau_1: \ t_{surface} = t_s; \quad \tau_2: \ t_s - t_{core} = \Delta t_m \ \text{with the surface held at} \ t_s",
+            r"e = c (t_m - t_0), \quad \tau_0 = \frac{\rho c X}{n + 1} \int_{t_0}^{t_s} \frac{dt}{q(t)}",
+        ],
+    },
+    "mechanical/H-8203": {
+        "group": "furnaces",
+        "slug": "h-8203-heating-element-size",
+        "featured_case": "H-8203-V1",
+        "guidance": (
+            "Use this for wire and strip elements of resistance furnaces that heat by radiation. The "
+            "resistivity and the permitted surface load come from the maker of the alloy. For heaters in "
+            "liquids or air streams other limits hold."
+        ),
+        "formulas_latex": [
+            r"R = \frac{U^2}{P}, \quad I = \frac{P}{U}, \quad L = \frac{R S}{\rho_e}, \quad S = \frac{\pi d^2}{4} \ \text{or} \ a b",
+            r"A = L C, \quad C = \pi d \ \text{or} \ 2 (a + b), \quad p = \frac{P}{A}, \quad j = \frac{I}{S}",
+            r"\varepsilon \sigma (T_e^4 - T_f^4) = p",
+            r"p \sim \frac{1}{size^3}: \quad d_m = d \left( \frac{p}{p_m} \right)^{1/3}, \quad L_m = L \left( \frac{d_m}{d} \right)^2",
+            r"p_t = \varepsilon \sigma (T_m^4 - T_f^4)",
+        ],
+    },
+    "mechanical/H-9001": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9001-multilayer-insulation-flux",
+        "featured_case": "H-9001-V1",
+        "guidance": (
+            "Use this for blankets on cryogenic tanks, lines and cryostats. More layers in the same space "
+            "help only up to the best density. Then add seams with installation_factor and supports from "
+            "mechanical/H-9007."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} q_s = \frac{7.30 \cdot 10^{-8} \, n^{2.63} \, T_m (T_h - T_c)}{N} \quad \text{(glass tissue)} \\ q_r = \frac{7.07 \cdot 10^{-10} \, \varepsilon (T_h^{4.67} - T_c^{4.67})}{N} \end{gathered}",
+            r"\begin{gathered} q_s = \frac{2.4 \cdot 10^{-4} \, k_s n^{2.63} (T_h - T_c)}{N} \quad \text{(Dacron net)} \\ k_s = 0.017 + 7 \cdot 10^{-6} (800 - T_m) + 0.0228 \ln T_m \\ q_r = \frac{4.944 \cdot 10^{-10} \, \varepsilon (T_h^{4.67} - T_c^{4.67})}{N} \end{gathered}",
+            r"q_g = 1.46 \cdot 10^4 \, \frac{p}{133.322} \, \frac{T_h^{0.52} - T_c^{0.52}}{N}, \quad T_m = \frac{T_h + T_c}{2}",
+            r"q = f (q_s + q_r + q_g), \quad s = \frac{N}{n}, \quad k_e = \frac{q s}{T_h - T_c}",
+            r"n_b = n \left( \frac{q_r + q_g}{1.63 \, q_s} \right)^{1/2.63}",
+        ],
+    },
+    "mechanical/H-9003": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9003-residual-gas-conduction",
+        "featured_case": "H-9003-V1",
+        "guidance": (
+            "Use this to find how good the vacuum of a jacket has to be: aim for a tenth of "
+            "transition_pressure or less. Radiation then leads, and shields or mechanical/H-9001 are the "
+            "next step."
+        ),
+        "formulas_latex": [
+            r"C = \frac{\gamma + 1}{\gamma - 1} \sqrt{\frac{R}{8 \pi M T_g}}",
+            r"\begin{gathered} F = \frac{1}{\frac{1}{a_1} + \frac{A_1}{A_2} \left( \frac{1}{a_2} - 1 \right)} \\ \frac{A_1}{A_2} = 1, \quad \frac{D}{D + 2 s}, \quad \left( \frac{D}{D + 2 s} \right)^2 \quad \text{(plates, cylinders, spheres)} \end{gathered}",
+            r"q_m = C F p \, \Delta T",
+            r"\begin{gathered} q_c = \frac{k_g \Delta T}{s_e} \\ s_e = s, \quad \frac{D}{2} \ln \left( 1 + \frac{2 s}{D} \right), \quad \frac{D s}{D + 2 s} \end{gathered}",
+            r"\frac{1}{q_g} = \frac{1}{q_m} + \frac{1}{q_c}, \quad p_t = p \frac{q_c}{q_m}, \quad x = \frac{q_g}{q_c}",
+            r"q_r = \frac{\sigma |T_1^4 - T_2^4|}{\frac{1}{\varepsilon_1} + \frac{A_1}{A_2} \left( \frac{1}{\varepsilon_2} - 1 \right)}",
+        ],
+    },
+    "mechanical/H-9006": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9006-cryogenic-solid-properties",
+        "featured_case": "H-9006-V1",
+        "guidance": (
+            "Use this to look up metals and plastics between 4 K and 300 K and to compare materials for a "
+            "support: the least integral over strength wins. The heat leak of a real member is in "
+            "mechanical/H-9007."
+        ),
+        "formulas_latex": [
+            r"\log_{10} y = a + b x + c x^2 + \dots + i x^8, \quad x = \log_{10} T, \quad y = k, \ c_p",
+            r"\log_{10} k_{Cu} = \frac{a + c T^{0.5} + e T + g T^{1.5} + i T^2}{1 + b T^{0.5} + d T + f T^{1.5} + h T^2}",
+            r"I = \int_{T_c}^{T_h} k \, dT, \quad k_m = \frac{I}{T_h - T_c}, \quad Q = \frac{A}{L} I",
+            r"\Delta h = \int_{T_c}^{T_h} c_p \, dT, \quad c_m = \frac{\Delta h}{T_h - T_c}",
+        ],
+    },
+    "mechanical/H-9007": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9007-cryogenic-support-leak",
+        "featured_case": "H-9007-V1",
+        "guidance": (
+            "Use this for struts, straps, neck tubes and pipes of cold vessels. A shield cooled by "
+            "nitrogen, tied to the member at the best place, saves most of the heat at the cold end. "
+            "Vapour that rises along the neck is in mechanical/H-9009."
+        ),
+        "formulas_latex": [
+            r"A = n A_1, \quad A_1 = \pi (D - s) s \ \text{(tube)}",
+            r"Q_0 = \frac{A}{L} \int_{T_c}^{T_h} k \, dT",
+            r"Q_c = \frac{A I_1}{x L}, \quad I_1 = \int_{T_c}^{T_i} k \, dT",
+            r"Q_i = \frac{A I_2}{(1 - x) L} - Q_c, \quad I_2 = \int_{T_i}^{T_h} k \, dT",
+            r"W = Q_c \left( \frac{T_h}{T_c} - 1 \right) + Q_i \left( \frac{T_h}{T_i} - 1 \right)",
+            r"x_b = \frac{1}{1 + \sqrt{\frac{(T_h / T_i - 1) I_2}{(T_h / T_c - T_h / T_i) I_1}}}",
+        ],
+    },
+    "mechanical/H-9008": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9008-dewar-hold-time",
+        "featured_case": "H-9008-V1",
+        "guidance": (
+            "Use this for dewars, tank containers and storage tanks. Take the insulation from "
+            "mechanical/H-9001 and the supports from mechanical/H-9007. For the closed vessel read the "
+            "densities and energies from one table of the fluid."
+        ),
+        "formulas_latex": [
+            r"Q = q A + Q_s + Q_o",
+            r"m_v = \frac{Q}{r} \left( 1 - \frac{\rho_v}{\rho_l} \right), \quad b = \frac{Q}{r \rho_l V}",
+            r"\tau_v = \frac{(x_1 - x_2) V \rho_l r}{Q}",
+            r"\rho = x_1 \rho_l + (1 - x_1) \rho_v = x_3 \rho_{l2} + (1 - x_3) \rho_{v2}",
+            r"\begin{gathered} \tau_c = \frac{V (e_2 - e_1)}{Q} \\ e_1 = x_1 \rho_l u_{l1} + (1 - x_1) \rho_v u_{v1} \\ e_2 = x_3 \rho_{l2} u_{l2} + (1 - x_3) \rho_{v2} u_{v2} \end{gathered}",
+        ],
+    },
+    "mechanical/H-9009": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9009-vapor-cooled-support",
+        "featured_case": "H-9009-V1",
+        "guidance": (
+            "Use this for the neck of a helium dewar, vapour cooled shields and gas cooled leads. With "
+            "helium the gain is ten times and more, with nitrogen much less. Without vapour take "
+            "mechanical/H-9007."
+        ),
+        "formulas_latex": [
+            r"k A \frac{dT}{dz} = Q_c + e m c_p (T - T_c)",
+            r"\frac{L}{A} = \int_{T_c}^{T_h} \frac{k \, dT}{Q_c + e m c_p (T - T_c)} \quad \text{gives} \ Q_c",
+            r"m = \frac{Q_c + Q_o}{r}, \ \text{or as given}",
+            r"\begin{gathered} Q_0 = \frac{A}{L} \int_{T_c}^{T_h} k \, dT, \quad Q_h = Q_c + e m c_p (T_h - T_c) \\ T_o = T_c + e (T_h - T_c) \end{gathered}",
+            r"\text{constant} \ k: \quad Q_c = \frac{k A r}{L c_p} \ln \left( 1 + \frac{c_p (T_h - T_c)}{r} \right)",
+        ],
+    },
+    "mechanical/H-9010": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9010-cryogenic-line-cooldown",
+        "featured_case": "H-9010-V1",
+        "guidance": (
+            "Use this to plan the first filling of a transfer line and to see whether liquid or vapour "
+            "arrives in service. Short lines use close to liquid_most. The heat leak comes from "
+            "mechanical/H-9001 or H-9003."
+        ),
+        "formulas_latex": [
+            r"m_p = \pi (D - s) s L \rho + m_f, \quad E = m_p \int_{T_c}^{T_h} c \, dT",
+            r"m_1 = \frac{E}{r + c_p (T_h - T_c)}, \quad m_3 = \frac{E}{r}",
+            r"m_2 = m_p \int_{T_c}^{T_h} \frac{c \, dT}{r + c_p (T - T_c)}",
+            r"Q = q L, \quad m_v = \frac{Q}{r}",
+            r"\Delta t = \min \left( \frac{Q}{m c_l}, \Delta t_s \right), \quad x_v = \frac{\max (Q / m - c_l \Delta t_s, 0)}{r}",
+        ],
+    },
+    "mechanical/H-9101": {
+        "group": "electronics-cooling",
+        "slug": "h-9101-natural-heat-sink",
+        "featured_case": "H-9101-V1",
+        "guidance": (
+            "Use this for heat sinks without a fan. Compare fin_gap with best_gap: fins closer than that "
+            "choke the air. If the resistance is still too large, a higher or wider sink helps more than "
+            "thicker fins; else use a fan, mechanical/H-9102."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} s = \frac{B - n t}{n - 1} \\ z = \frac{g \beta (T_s - T_a) s^4 Pr}{\nu^2 L} \end{gathered}",
+            r"\frac{h s}{k_a} = \left( \frac{576}{z^2} + \frac{2.87}{\sqrt{z}} \right)^{-1/2}",
+            r"h_o: \ \text{upright plate of height} \ L \ \text{(outer fins and tips)}",
+            r"m = \sqrt{\frac{2 h}{k t}}, \quad \eta = \frac{\tanh(m H)}{m H}",
+            r"\begin{gathered} Q = \Delta t \, h (n - 1)(2 H \eta + s) L \\ + \, \Delta t \, h_o (2 H \eta + n t) L + Q_r \end{gathered}",
+            r"\begin{gathered} Q_r = \eta \sigma (T_s^4 - T_a^4) [\varepsilon_c (n - 1) s (L + 2 H) + \varepsilon (2 H + n t) L] \\ \frac{1}{\varepsilon_c} = 1 + \frac{(L + 2 H) s}{(2 H + s) L} \left( \frac{1}{\varepsilon} - 1 \right) \end{gathered}",
+            r"s_b = \frac{2.714 \, s}{z^{1/4}}, \quad R = \frac{T_s - T_a}{Q}",
+        ],
+    },
+    "mechanical/H-9102": {
+        "group": "electronics-cooling",
+        "slug": "h-9102-forced-heat-sink",
+        "featured_case": "H-9102-V1",
+        "guidance": (
+            "Use this for sinks in a duct or with a shroud. Draw the pressure loss for a few flows into "
+            "the curve of the fan: where they cross is the working point. If flow_part is large, more air "
+            "helps, not more fins."
+        ),
+        "formulas_latex": [
+            r"s = \frac{B - n t}{n - 1}, \quad v = \frac{V}{(n - 1) s H}, \quad Re = \frac{2 s v}{\nu}",
+            r"\begin{gathered} \frac{h s}{k_a} = \left( N_1^{4.3} + 3.7705^{4.3} \right)^{1/4.3} \quad \text{(laminar)} \\ N_1 = 0.664 \, Pr^{1/3} \sqrt{\frac{1 + 5.6 \sqrt{x}}{x}}, \quad x = \frac{L \nu}{s^2 v} \end{gathered}",
+            r"\begin{gathered} f = (1.82 \lg Re - 1.64)^{-2}, \quad Re \ge 4000 \\ \frac{2 h s}{k_a} = \frac{(f / 8)(Re - 1000) Pr}{1 + 12.7 \sqrt{f / 8} \, (Pr^{2/3} - 1)} \end{gathered}",
+            r"\begin{gathered} \Delta p = (\lambda + \zeta) \frac{\rho v^2}{2}, \quad \lambda = \frac{f L}{2 s} \ \text{(turbulent)} \\ \lambda = 24 x + \left[ (6.5 \sqrt{x})^{-2.1} + 0.671^{-2.1} \right]^{-1/2.1} \ \text{(laminar)} \end{gathered}",
+            r"\begin{gathered} m = \sqrt{\frac{2 h}{k t}}, \quad \eta = \frac{\tanh(m H)}{m H} \\ G = h (n - 1)(2 H \eta + s) L \end{gathered}",
+            r"R = \frac{1}{W (1 - e^{-G / W})}, \quad W = \rho V c, \quad t_s = t_a + P R",
+        ],
+    },
+    "mechanical/H-9104": {
+        "group": "electronics-cooling",
+        "slug": "h-9104-required-heat-sink",
+        "featured_case": "H-9104-V1",
+        "guidance": (
+            "Use this first when a transistor, diode, module or processor needs cooling. Then design a "
+            "sink for the resistance found with mechanical/H-9101, H-9102 or H-9105, and check the grease "
+            "with mechanical/H-1402."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} Q = n P + P_o, \quad t_n = t_j - P (R_c + R_i) \\ R_n = \frac{t_n - t_a}{Q} \end{gathered}",
+            r"\begin{gathered} t_s = t_a + Q R_s, \quad t_c = t_s + P R_i \\ t_x = t_c + P R_c \end{gathered}",
+            r"P_x = \frac{t_j - t_a - P_o R_s}{R_c + R_i + n R_s}",
+        ],
+    },
+    "mechanical/H-9105": {
+        "group": "electronics-cooling",
+        "slug": "h-9105-liquid-cold-plate",
+        "featured_case": "H-9105-V1",
+        "guidance": (
+            "Use this for milled, extruded and brazed cold plates. If flow_part is large raise the flow; "
+            "if the coefficient is small use finer channels or more passes and watch the pressure loss. "
+            "Single hot modules: mechanical/H-1406."
+        ),
+        "formulas_latex": [
+            r"v = \frac{V z}{n w H}, \quad d_h = \frac{2 w H}{w + H}, \quad Re = \frac{\rho v d_h}{\mu}",
+            r"\begin{gathered} Nu = \left[ Nu_d^3 + (N_1 - 0.7)^3 \right]^{1/3}, \quad f = \frac{C}{Re} \quad \text{(laminar)} \\ N_1 = 1.615 \left( \frac{C}{64} \frac{Re \, Pr \, d_h}{L} \right)^{1/3} \\ Nu_d = 2.976 \ \text{(square) to} \ 7.541, \quad C = 56.9 \ \text{to} \ 96 \end{gathered}",
+            r"\begin{gathered} f = (1.82 \lg Re - 1.64)^{-2}, \quad Re \ge 4000 \\ Nu = \frac{(f / 8)(Re - 1000) Pr}{1 + 12.7 \sqrt{f / 8} \, (Pr^{2/3} - 1)} \end{gathered}",
+            r"\begin{gathered} t_r = \frac{B}{n} - w, \quad m = \sqrt{\frac{2 h}{k_s t_r}}, \quad \eta = \frac{\tanh(m H)}{m H} \\ G = h n L (w + 2 H \eta) \end{gathered}",
+            r"\begin{gathered} R = \frac{d}{k_s B L} + \frac{1}{W (1 - e^{-G / W})}, \quad W = \rho V c \\ t_s = t_1 + P R \end{gathered}",
+            r"\Delta p = \left( \frac{f z L}{d_h} + \zeta \right) \frac{\rho v^2}{2}",
+        ],
+    },
+    "mechanical/H-9106": {
+        "group": "electronics-cooling",
+        "slug": "h-9106-cabinet-ventilation",
+        "featured_case": "H-9106-V1",
+        "guidance": (
+            "Use this to choose the fan of a cabinet, or to size vents without one. If the outside air is "
+            "nearly as warm as allowed inside, ventilation cannot do it: see the closed cabinet in "
+            "mechanical/H-9107."
+        ),
+        "formulas_latex": [
+            r"m = \frac{P - Q_w}{c \, \Delta t}, \quad V = \frac{m}{\rho}, \quad V_2 = \frac{m}{\rho_2}",
+            r"\Delta t = \frac{P - Q_w}{c \rho V_f} \quad \text{(given fan)}",
+            r"\Delta p = (\rho - \rho_m) g H, \quad \rho_m \ \text{at} \ t_a + x_m \Delta t",
+            r"A = \frac{m}{C_d} \sqrt{\frac{1 / \rho + 1 / \rho_2}{2 \Delta p}}",
+        ],
+    },
+    "mechanical/H-9107": {
+        "group": "electronics-cooling",
+        "slug": "h-9107-closed-cabinet",
+        "featured_case": "H-9107-V1",
+        "guidance": (
+            "Use this for dust and water tight cabinets. If the inside gets too warm, a fan that stirs "
+            "the inside air helps at little cost; next come heat exchangers and cooling units with "
+            "cooling_power. Vents are in mechanical/H-9106."
+        ),
+        "formulas_latex": [
+            r"A = (1 + x_b) B H + 2 x_s T H + B T",
+            r"P = \sum A_j q_j, \quad q_j = h_i (t_i - t_j)",
+            r"q_j + \frac{Q_s}{A} = h_o (t_j - t_a) + \varepsilon \sigma (T_j^4 - T_a^4)",
+            r"\begin{gathered} h_i, h_o: \ \text{natural convection} \\ \text{upright plate} \ H, \quad \text{roof} \ \frac{B T}{2 (B + T)} \end{gathered}",
+            r"Q_c = P - Q_p, \quad Q_p = \sum A_j q_j \ \text{at} \ t_i = t_p",
+        ],
+    },
+    "mechanical/H-9108": {
+        "group": "electronics-cooling",
+        "slug": "h-9108-thermoelectric-cooler",
+        "featured_case": "H-9108-V1",
+        "guidance": (
+            "Use this to choose the number of modules and the current. Work near best_current, not at the "
+            "largest current: more, larger modules at low current save power and shrink the hot side sink "
+            "of mechanical/H-9101 or H-9102."
+        ),
+        "formulas_latex": [
+            r"\frac{Q}{n} = \alpha I T_c - \frac{I^2 R}{2} - K (T_h - T_c)",
+            r"\frac{P}{n} = \alpha I (T_h - T_c) + I^2 R, \quad U = \alpha (T_h - T_c) + I R",
+            r"\begin{gathered} \alpha = \frac{U_m}{T_m}, \quad R = \frac{U_m (T_m - \Delta T_m)}{T_m I_m} \\ K = \frac{U_m I_m (T_m - \Delta T_m)}{2 T_m \Delta T_m} \end{gathered}",
+            r"\begin{gathered} I_x = \frac{\alpha T_c}{R}, \quad I_b = \frac{\alpha (T_h - T_c)}{R \left( \sqrt{1 + Z T_{mean}} - 1 \right)} \\ Z = \frac{\alpha^2}{R K} \end{gathered}",
+            r"Q_h = Q + P, \quad R_n = \frac{t_h - t_a}{Q_h}",
+        ],
+    },
+    "mechanical/H-7007": {
+        "group": "building-thermal-gb",
+        "slug": "h-7007-decrement-and-lag",
+        "featured_case": "H-7007-V1",
+        "guidance": (
+            "Use this to compare walls and roofs for summer: a large decrement factor and a delay of 8 to "
+            "12 hours keep the peak out of the working day. The sol-air temperature comes from "
+            "mechanical/H-7006, the thermal inertia of one layer from mechanical/H-7005."
+        ),
+        "formulas_latex": [
+            r"\nu = \frac{\Theta_e}{\Theta_i}, \quad \xi = \xi_i - \xi_e",
+            r"Z_{11} = Z_{22} = \cosh g, \quad Z_{12} = \frac{d_i \sinh g}{\lambda_i g}, \quad Z_{21} = \frac{\lambda_i g \sinh g}{d_i}",
+            r"g = d_i \sqrt{\frac{\mathrm{i} \omega \rho_i c_i}{\lambda_i}}, \quad \omega = \frac{2 \pi}{P}",
+            r"\nu e^{\mathrm{i} \omega \xi} = Z_{11} + \alpha_i Z_{12} + \frac{Z_{21} + \alpha_i Z_{22}}{\alpha_e}",
+            r"D = \sum R_i S_i, \quad S_i = \sqrt{\omega \lambda_i \rho_i c_i}",
+            r"K = \frac{1}{1 / \alpha_i + \sum R_i + 1 / \alpha_e}",
+            r"t_{max} = t_i + \frac{K}{\alpha_i} (t_m - t_i) + \Theta_i",
+        ],
+    },
+    "mechanical/H-7105": {
+        "group": "building-thermal-gb",
+        "slug": "h-7105-unbalanced-insulation",
+        "featured_case": "H-7105-V1",
+        "guidance": (
+            "Use this in sunny cold regions to move insulation from the south to the north side without "
+            "more heat loss. Take the seasonal means of the irradiance on each wall from the climate "
+            "data; the thickness follows from mechanical/H-7001."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} t_{se} = t_e + \frac{\rho_s I}{\alpha_e} \\ t_{sew} = t_e + \frac{\rho_s (I_e + I_w)}{2 \alpha_e} \end{gathered}",
+            r"x = \frac{t_i - t_{sen}}{t_i - t_{ses}}",
+            r"y = \frac{t_i - t_{sew}}{t_i - t_{ses}}",
+            r"K_s = x K_n = y K_{ew}",
+            r"q = K_s (t_i - t_{ses})",
+            r"\Delta R_n = \frac{1}{K_n} - \frac{1}{K_s}, \quad \Delta R_{ew} = \frac{1}{K_{ew}} - \frac{1}{K_s}",
+        ],
+    },
+    "mechanical/H-7201": {
+        "group": "windows-shading-gb",
+        "slug": "h-7201-window-transmittance",
+        "featured_case": "H-7201-V1",
+        "guidance": (
+            "Use this for the K value of a whole window. The frame and the edge of the glass often lose "
+            "more than the glass: compare the shares. Then check the frame and the edge for condensation "
+            "with mechanical/H-7202."
+        ),
+        "formulas_latex": [
+            r"K = \frac{\sum K_i A_i + \sum \psi_i l_i}{A_w}",
+            r"A_w = \sum A_i, \quad f = \frac{A_f}{A_w}",
+            r"Q = K A_w (t_i - t_e)",
+        ],
+    },
+    "mechanical/H-7202": {
+        "group": "windows-shading-gb",
+        "slug": "h-7202-window-condensation",
+        "featured_case": "H-7202-V1",
+        "guidance": (
+            "Use this for windows, doors and curtain walls in winter. If only the edge of the glass "
+            "fails, a warm spacer helps; if the frame fails, it needs a thermal break. The K of each "
+            "part, not of the whole window, goes in."
+        ),
+        "formulas_latex": [
+            r"\theta = t_i - (t_i - t_e) \frac{K_i}{\alpha_i} \quad \left( R = \frac{1}{K_i} \right)",
+            r"\theta_{min} \ge t_d(t_i, \varphi_i)",
+            r"\varphi_{max} = \frac{p_s(\theta_{min})}{p_s(t_i)}",
+            r"K_{max} = \frac{\alpha_i (t_i - t_d)}{t_i - t_e}",
+        ],
+    },
+    "mechanical/H-7203": {
+        "group": "windows-shading-gb",
+        "slug": "h-7203-solar-heat-gain-coefficient",
+        "featured_case": "H-7203-V1",
+        "guidance": (
+            "Use this for the solar gain of a window in summer or winter. Take g of the glass from its "
+            "test report and the shading coefficient of overhangs and fins from mechanical/H-7204."
+        ),
+        "formulas_latex": [
+            r"S_g = \frac{\sum g_i A_i}{A_w}, \quad S_f = \frac{\sum \rho_i \frac{K_i}{\alpha_e} A_i}{A_w}",
+            r"S_w = S_g + S_f, \quad A_w = \sum A_i",
+            r"S = SC_s S_w",
+            r"Q_s = S A_w I",
+        ],
+    },
+    "mechanical/H-7204": {
+        "group": "windows-shading-gb",
+        "slug": "h-7204-overhang-and-fins",
+        "featured_case": "H-7204-V1",
+        "guidance": (
+            "Use this for one position of the sun at a time. Overhangs work on the south side, fins on "
+            "the east and west sides when they turn away from the sun. The product with the window is in "
+            "mechanical/H-7203."
+        ),
+        "formulas_latex": [
+            r"s_h = L_h \left( \cos \delta \, \frac{\tan h_s}{\cos \varepsilon} + \sin \delta \right), \quad \text{sideways} \ L_h \cos \delta \, |\tan \varepsilon|",
+            r"s_v = L_v |\cos t_s \tan \varepsilon - \sin t_s|, \quad \text{downwards} \ L_v \cos t_s \frac{\tan h_s}{\cos \varepsilon}",
+            r"X_D = \frac{\text{sunlit area}}{W H}",
+            r"X_{dh} = \frac{\alpha}{90^\circ}, \quad X_{dv} = \frac{\beta}{180^\circ}",
+            r"SC = \frac{I_D X_D + 0.5 I_d X_d}{I_D + 0.5 I_d}",
+            r"SC_s = SC_h SC_v",
+        ],
+    },
+    "mechanical/H-9201": {
+        "group": "heat-pipes",
+        "slug": "h-9201-heat-pipe-capillary-limit",
+        "featured_case": "H-9201-V1",
+        "guidance": (
+            "Use this first for a heat pipe with a wick: if the wick fails with the tilt given, nothing "
+            "else matters. A finer wick lifts higher but passes less liquid. Take the wick from "
+            "mechanical/H-9203, then check the other limits with mechanical/H-9202."
+        ),
+        "formulas_latex": [
+            r"L_f = \frac{L + L_a}{2}, \quad L = L_e + L_a + L_c",
+            r"p_c = \frac{2 \sigma \cos \varphi}{r_e}",
+            r"p_b = \rho_l g (D_w \cos \beta + L \sin \beta), \quad D_w = D_v + 2 t_w",
+            r"p_l = \frac{\mu_l L_f Q}{K A_w \rho_l \lambda}, \quad A_w = \frac{\pi (D_w^2 - D_v^2)}{4}",
+            r"p_v = \frac{128 \mu_v L_f Q}{\pi \rho_v \lambda D_v^4}",
+            r"p_c = p_b + p_l + p_v \ \text{at} \ Q = Q_c, \quad W_c = Q_c L_f",
+            r"M_l = \frac{\sigma \rho_l \lambda}{\mu_l}, \quad Re_v = \frac{4 Q_c}{\pi D_v \mu_v \lambda}",
+        ],
+    },
+    "mechanical/H-9202": {
+        "group": "heat-pipes",
+        "slug": "h-9202-heat-pipe-other-limits",
+        "featured_case": "H-9202-V1",
+        "guidance": (
+            "Use this after the capillary limit of mechanical/H-9201. The sonic limit rules liquid metal "
+            "pipes at start-up, entrainment open grooves, and boiling water pipes with a high heat flux. "
+            "Try the radius of the hollows over its range: the boiling limit follows it closely."
+        ),
+        "formulas_latex": [
+            r"c_v = \sqrt{\frac{\gamma R T_v}{M}}, \quad A_v = \frac{\pi D_v^2}{4}",
+            r"Q_s = \frac{A_v \lambda \rho_v c_v}{\sqrt{2 (\gamma + 1)}}",
+            r"Q_t = A_v \lambda \sqrt{\frac{\rho_v \sigma}{z}}",
+            r"\Delta T_b = \frac{T_v}{\lambda \rho_v} \left( \frac{2 \sigma}{r_n} - p_u \right)",
+            r"Q_b = \frac{2 \pi L_e k_e \Delta T_b}{\ln (D_w / D_v)}, \quad D_w = D_v + 2 t_w",
+            r"q_b = \frac{Q_b}{\pi D_w L_e}",
+        ],
+    },
+    "mechanical/H-9203": {
+        "group": "heat-pipes",
+        "slug": "h-9203-wick-properties",
+        "featured_case": "H-9203-V1",
+        "guidance": (
+            "Use this to compare wicks: pumping shows which feeds the most heat in a level pipe, "
+            "pore_radius which lifts the highest. The results go into mechanical/H-9201, H-9202 and "
+            "H-9204."
+        ),
+        "formulas_latex": [
+            r"\delta = \frac{1}{N} - d, \quad \varepsilon = 1 - \frac{1.05 \pi N d}{4}, \quad K = \frac{d^2 \varepsilon^3}{122 (1 - \varepsilon)^2}",
+            r"r_e = \frac{d + \delta}{2} \ \text{(one layer)}, \quad r_e = \frac{\delta}{2} \ \text{(several layers)}",
+            r"r_e = 0.41 \, \frac{d_s}{2}, \quad K = \frac{d_s^2 \varepsilon^3}{150 (1 - \varepsilon)^2} \quad \text{(spheres)}",
+            r"r_e = \frac{1}{2} \left( d + \sqrt{\frac{32 K}{\varepsilon}} \right) \quad \text{(felt)}",
+            r"\begin{gathered} r_e = w, \quad \varepsilon = \frac{w}{w + b} \quad \text{(grooves)} \\ K = \frac{\varepsilon w^2}{12} \left[ 1 - \frac{96 w}{\pi^5 a} \sum_{n = 1, 3, \dots} \frac{\tanh (n \pi a / w)}{n^5} \right] \end{gathered}",
+            r"r_e = \frac{d_h}{2}, \quad K = \frac{\varepsilon d_h^2}{32} \quad \text{(holes)}",
+            r"k_1 = \frac{k_s k_l}{\varepsilon k_s + (1 - \varepsilon) k_l}, \quad k_2 = (1 - \varepsilon) k_s + \varepsilon k_l",
+        ],
+    },
+    "mechanical/H-9204": {
+        "group": "heat-pipes",
+        "slug": "h-9204-heat-pipe-resistance",
+        "featured_case": "H-9204-V1",
+        "guidance": (
+            "Use this once the heat lies below the limits of mechanical/H-9201 and H-9202. Nearly all of "
+            "the drop is in the two wicks: a thinner or better conducting wick, or longer ends, lowers "
+            "it. Outside films come on top."
+        ),
+        "formulas_latex": [
+            r"D_w = D - 2 s, \quad D_v = D_w - 2 t_w",
+            r"\Delta T_1 = \frac{Q \ln (D / D_w)}{2 \pi k_w L_e}, \quad \Delta T_2 = \frac{Q \ln (D_w / D_v)}{2 \pi k_e L_e}",
+            r"\begin{gathered} \Delta T_3 = \frac{T_v p_v}{\rho_v \lambda}, \quad p_v = \frac{128 \mu_v L_f Q}{\pi \rho_v \lambda D_v^4} \\ L_f = L_a + \frac{L_e + L_c}{2} \end{gathered}",
+            r"\Delta T_4 = \Delta T_2 \frac{L_e}{L_c}, \quad \Delta T_5 = \Delta T_1 \frac{L_e}{L_c}",
+            r"\Delta T = \sum_{j=1}^{5} \Delta T_j, \quad R = \frac{\Delta T}{Q}",
+            r"t_e = t_v + \Delta T_1 + \Delta T_2, \quad t_c = t_v - \Delta T_3 - \Delta T_4 - \Delta T_5",
+            r"k_q = \frac{4 L_f}{\pi D^2 R}",
+        ],
+    },
+    "mechanical/H-9301": {
+        "group": "temperature-measurement",
+        "slug": "h-9301-thermowell-conduction",
+        "featured_case": "H-9301-V1",
+        "guidance": (
+            "Use this to choose the immersion of a thermowell or probe, or to correct a reading. If the "
+            "pipe is too narrow, put the well in an elbow or insulate its root: a root as warm as the "
+            "fluid leaves no error. Coefficient from mechanical/H-3003."
+        ),
+        "formulas_latex": [
+            r"m = \sqrt{\frac{h \pi D}{k A}}, \quad m_L = m L",
+            r"A = \frac{\pi (D^2 - d^2)}{4}, \quad d = D - 2 b \ \text{(well)}, \quad A = \frac{\pi D^2}{4} \ \text{(solid)}",
+            r"\psi = \frac{\cosh (m L_1)}{\cosh (m L) + m L_s \sinh (m L)}",
+            r"\Delta t = \psi (t_r - t_f), \quad t_i = t_f + \Delta t",
+            r"t_f = \frac{t_i - \psi t_r}{1 - \psi}",
+            r"\psi |t_r - t_f| = \Delta_a \ \text{at} \ L = L_n",
+        ],
+    },
+    "mechanical/H-9302": {
+        "group": "temperature-measurement",
+        "slug": "h-9302-gas-temperature-radiation",
+        "featured_case": "H-9302-V1",
+        "guidance": (
+            "Use this for flue gas, furnaces and hot air ducts whose walls are colder than the gas. A "
+            "shield, a faster stream past the sensor, a smaller wire or a shiny surface lowers the error. "
+            "Conduction along the stem is in mechanical/H-9301."
+        ),
+        "formulas_latex": [
+            r"h (T_g - T_i) = \varepsilon \sigma (T_i^4 - T_o^4), \quad T_o = T_w \ \text{(bare)}, \quad T_o = T_s \ \text{(shield)}",
+            r"2 h_s (T_g - T_s) = \varepsilon_s \sigma (T_s^4 - T_w^4)",
+            r"h_r = \varepsilon \sigma (T_i^2 + T_o^2)(T_i + T_o)",
+            r"T_g - T_i = \frac{K_r}{\sqrt{M p_t / p_0}} \left( \frac{T_i}{555 \, \text{K}} \right)^{3.82} \left[ 1 - \left( \frac{T_w}{T_i} \right)^4 \right]",
+            r"K_r = 2.5 \, d^{0.45} \ \text{(nasa\_bare)}, \quad K_r = 2.0 \, d^{0.45} \ \text{(nasa\_shielded)}",
+        ],
+    },
+    "mechanical/H-9303": {
+        "group": "temperature-measurement",
+        "slug": "h-9303-recovery-correction",
+        "featured_case": "H-9303-V1",
+        "guidance": (
+            "Use this above about Mach 0.2; below that the correction is a small part of a kelvin to a "
+            "few kelvins. For hot gas correct the radiation first with mechanical/H-9302. The total "
+            "temperature belongs in heat balances, the static one in properties of the gas."
+        ),
+        "formulas_latex": [
+            r"T_t = T_s (1 + a), \quad a = \frac{\gamma - 1}{2} M_a^2",
+            r"T_i = T_s (1 + r_u a), \quad \Delta t = T_t - T_i, \quad \Delta = \frac{\Delta t}{T_t}",
+            r"V_g = M_a \sqrt{\frac{\gamma R T_s}{M_g}}",
+            r"\Delta = 0.0030, \ 0.0116, \ 0.0230 \ \text{at} \ M_a = 0.3, \ 0.6, \ 0.9 \quad \text{(nasa\_bare)}",
+            r"\Delta = 0.0010, \ 0.0020, \ 0.0030 \ \text{at} \ M_a = 0.3, \ 0.6, \ 0.9 \quad \text{(nasa\_shielded)}",
+            r"r_u = 1 - \Delta \, \frac{1 + a}{a}",
+        ],
+    },
+    "mechanical/H-9304": {
+        "group": "temperature-measurement",
+        "slug": "h-9304-sensor-time-constant",
+        "featured_case": "H-9304-V1",
+        "guidance": (
+            "Use this to see whether a sensor follows a control loop, a start-up or a cycle. In a well "
+            "the wall and the gap around the sensor lead: thin the wall, fill the gap or raise the flow. "
+            "For any body in place of a sensor take mechanical/H-2003."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} \tau_1 = \frac{\rho c d}{4 h} \quad \text{(wire)} \\ \tau_1 = \frac{\rho c [d^2 - (d - 2 b)^2]}{4 d h} \quad \text{(well)} \end{gathered}",
+            r"\tau_1 = \frac{\tau_0}{\sqrt{M p_t / p_0}} \left( \frac{T_i}{555 \, \text{K}} \right)^{-0.18}",
+            r"\tau_0 = 0.52 \, d^{1.15} \ \text{(nasa\_bare)}, \quad \tau_0 = 1.19 \, d^{1.4} \ \text{(nasa\_shielded)}",
+            r"y(t) = 1 - \frac{\tau_1 e^{-t / \tau_1} - \tau_2 e^{-t / \tau_2}}{\tau_1 - \tau_2}",
+            r"\Delta_w = w (\tau_1 + \tau_2), \quad 1 - y(t_a) = \frac{\Delta_a}{\Delta T}",
+            r"A_r = \frac{1}{\sqrt{[1 + (\omega \tau_1)^2][1 + (\omega \tau_2)^2]}}, \quad \omega = \frac{2 \pi}{P}",
+            r"t_l = \frac{\arctan (\omega \tau_1) + \arctan (\omega \tau_2)}{\omega}",
+        ],
+    },
+    "mechanical/H-9305": {
+        "group": "temperature-measurement",
+        "slug": "h-9305-surface-sensor-error",
+        "featured_case": "H-9305-V1",
+        "guidance": (
+            "Use this for thermocouples welded, glued or pressed on walls, pipes and bearings. Poor "
+            "conductors such as stainless steel, plastic and brick need thin leads that first run along "
+            "the surface. On copper only the contact counts."
+        ),
+        "formulas_latex": [
+            r"G = \sum \sqrt{h \pi d_i k_i \frac{\pi d_i^2}{4}} \, \tanh (m_i L), \quad m_i = \sqrt{\frac{4 h}{k_i d_i}}",
+            r"R_b = \frac{16}{3 \pi^2 k_b d_c}",
+            r"R_c = \frac{r_c}{\pi d_c^2 / 4}",
+            r"x = \frac{(R_b + R_c) G}{1 + (R_b + R_c) G}",
+            r"t_i = t_s + x (t_a - t_s), \quad Q = G (t_i - t_a)",
+        ],
+    },
+    "mechanical/H-1201": {
+        "group": "heat-conduction",
+        "slug": "h-1201-buried-body-shape-factor",
+        "featured_case": "H-1201-V1",
+        "guidance": (
+            "Use this for buried tanks, foundations of small heaters and bodies far inside a solid. The "
+            "ground needs months to reach this state, so the first weeks take more heat. Buried pipes "
+            "with insulation are in mechanical/P-812."
+        ),
+        "formulas_latex": [
+            r"Q = k S (t_1 - t_2), \quad R_t = \frac{1}{k S}, \quad r = \frac{D}{2}",
+            r"S = 4 \pi r \ \text{(sphere)}, \quad S = 4 r \ \text{(disc\_on\_surface)}",
+            r"S = 4 \pi r \sinh a \sum_{n=1}^{\infty} \frac{1}{\sinh (n a)}, \quad \cosh a = \frac{h}{r} \quad \text{(sphere\_below\_surface)}",
+            r"S = 4 \pi r \sinh a \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{\sinh (n a)} \quad \text{(sphere\_below\_insulation)}",
+            r"S = \frac{2 \pi L}{\operatorname{arcosh} (h / r)} \quad \text{(cylinder\_below\_surface)}",
+            r"S = \frac{2 \pi L e}{\operatorname{artanh} e}, \quad e = \sqrt{1 - (D / L)^2}, \quad L > D \quad \text{(ellipsoid)}",
+            r"S = \frac{2 \pi L e}{\arctan e}, \quad e = \sqrt{(D / L)^2 - 1}, \quad L < D \quad \text{(ellipsoid)}",
+            r"q = \frac{Q}{A}",
+        ],
+    },
+    "mechanical/H-1202": {
+        "group": "heat-conduction",
+        "slug": "h-1202-two-cylinders-shape-factor",
+        "featured_case": "H-1202-V1",
+        "guidance": (
+            "Use this for a pipe that has sunk inside its casing or insulation, and for two pipes side by "
+            "side in concrete or ground. The offset ratio shows how much the loss grows against a centred "
+            "pipe."
+        ),
+        "formulas_latex": [
+            r"q_L = k S_L (t_1 - t_2), \quad R_L = \frac{1}{k S_L}",
+            r"S_L = \frac{2 \pi}{\operatorname{arcosh} \dfrac{D_1^2 + D_2^2 - 4 s^2}{2 D_1 D_2}} \quad \text{(inside)}",
+            r"S_L = \frac{2 \pi}{\operatorname{arcosh} \dfrac{4 s^2 - D_1^2 - D_2^2}{2 D_1 D_2}} \quad \text{(side\_by\_side)}",
+            r"\varphi = \frac{S_L \ln (D_2 / D_1)}{2 \pi}",
+            r"\begin{gathered} g = \frac{D_2 - D_1}{2} - s \quad \text{(inside)} \\ g = s - \frac{D_1 + D_2}{2} \quad \text{(side\_by\_side)} \end{gathered}",
+        ],
+    },
+    "mechanical/H-1205": {
+        "group": "heat-conduction",
+        "slug": "h-1205-rectangle-temperature-field",
+        "featured_case": "H-1205-V1",
+        "guidance": (
+            "Use this for bars, beams and busbars whose sides have different temperatures, and to check a "
+            "finite element model. A heat source raises the middle most. For a plate cooled on two faces "
+            "take mechanical/H-1105."
+        ),
+        "formulas_latex": [
+            r"t_P = w_l t_l + w_r t_r + w_u t_u + w_o t_o + \Delta t_q",
+            r"w_o = \sum_{n = 1, 3, \dots} \frac{4}{n \pi} \sin \frac{n \pi x}{a} \, \frac{\sinh (n \pi y / a)}{\sinh (n \pi b / a)}",
+            r"w_l + w_r + w_u + w_o = 1",
+            r"\Delta t_q = \frac{q_v}{2 k} \left[ x (a - x) - \sum_{n = 1, 3, \dots} \frac{8 a^2}{(n \pi)^3} \sin \frac{n \pi x}{a} \, \frac{\cosh [n \pi (y - b / 2) / a]}{\cosh [n \pi b / (2 a)]} \right]",
+            r"t_c = t_P \ \text{at} \ x = \frac{a}{2}, \ y = \frac{b}{2}",
+        ],
+    },
+    "mechanical/H-2106": {
+        "group": "transient-heating",
+        "slug": "h-2106-changing-heat-flux",
+        "featured_case": "H-2106-V1",
+        "guidance": (
+            "Use this for brakes, fire tests, welding passes and heaters that switch. Give the flux as "
+            "steps; a negative one cools. For one sudden change of temperature or a film see "
+            "mechanical/H-2101."
+        ),
+        "formulas_latex": [
+            r"a = \frac{k}{\rho c}, \quad \Delta q_i = q_i - q_{i-1}, \quad q_0 = 0",
+            r"t(x, \tau) = t_0 + \sum \Delta q_i F(x, \tau - \tau_{s,i})",
+            r"F(x, \tau) = \frac{2}{k} \sqrt{\frac{a \tau}{\pi}} \, e^{-x^2 / (4 a \tau)} - \frac{x}{k} \operatorname{erfc} \frac{x}{2 \sqrt{a \tau}}",
+            r"E = \sum q_i \tau_i",
+            r"\delta = 3.65 \sqrt{a \tau}",
+        ],
+    },
+    "mechanical/H-2306": {
+        "group": "freezing-heat-storage",
+        "slug": "h-2306-stratified-hot-water-tank",
+        "featured_case": "H-2306-V1",
+        "guidance": (
+            "Use this for hot water stores that stand between charging and use. A steel wall and stirring "
+            "at the inlets thicken the boundary: raise the mixing factor and compare. The loss of a mixed "
+            "store is in mechanical/H-2305."
+        ),
+        "formulas_latex": [
+            r"V = \frac{\pi D^2}{4} H, \quad H_h = f H",
+            r"t_{h2} = t_a + (t_h - t_a) \exp \left[ - \frac{U (4 / D + 1 / H_h) \tau}{\rho c} \right]",
+            r"t_{c2} = t_a + (t_c - t_a) \exp \left[ - \frac{4 U \tau}{D \rho c} \right]",
+            r"a_e = \frac{m (k + 4 s k_w / D)}{\rho c}, \quad \sigma = 2 \sqrt{a_e \tau}",
+            r"t(z) = t_{c2} + \frac{t_{h2} - t_{c2}}{2} \left[ 1 + \operatorname{erf} \frac{z - z_0}{\sigma} \right], \quad z_0 = H - H_h",
+            r"\delta = 1.812 \sigma",
+            r"V_u = \frac{\pi D^2}{4} (H - z_u), \quad t(z_u) = t_u",
+            r"Q_u = \rho c V_u (t_m - t_c), \quad \eta = \frac{Q_u}{\rho c f V (t_h - t_c)}",
+        ],
+    },
+    "mechanical/H-3102": {
+        "group": "convection",
+        "slug": "h-3102-laminar-annulus",
+        "featured_case": "H-3102-V1",
+        "guidance": (
+            "Use this for oil in double pipes and past heater rods once the flow is developed. With both "
+            "walls heated each one raises the temperature of the other. Near the inlet the coefficient is "
+            "higher, so the wall is colder than given."
+        ),
+        "formulas_latex": [
+            r"D_h = D_o - D_i, \quad \kappa = \frac{D_i}{D_o}, \quad Re = \frac{\rho v D_h}{\mu}",
+            r"\frac{u}{v} = \frac{2}{M} (1 - r^2 + B \ln r), \quad B = \frac{\kappa^2 - 1}{\ln \kappa}, \quad M = 1 + \kappa^2 - B",
+            r"Nu_{ii} = \frac{D_h}{k T_{ii}}, \quad Nu_{oo} = \frac{D_h}{k T_{oo}}",
+            r"\frac{1}{r} \frac{\mathrm{d}}{\mathrm{d}r} \left( r \frac{\mathrm{d}T}{\mathrm{d}r} \right) \propto \frac{u}{v} \quad \text{gives} \ T_{ii}, T_{io}, T_{oi}, T_{oo}",
+            r"\begin{gathered} t_{wi} - t_m = \frac{D_h}{k \, Nu_{ii}} (q_i - \theta_i q_o) \\ t_{wo} - t_m = \frac{D_h}{k \, Nu_{oo}} (q_o - \theta_o q_i) \end{gathered}",
+            r"t_2 = t_1 + \frac{4 L (q_i D_i + q_o D_o)}{\rho v c (D_o^2 - D_i^2)}",
+            r"\Delta p = \frac{32 \mu v L}{M D_o^2}",
+            r"L_e = 0.043 \, Re \, Pr \, D_h",
+        ],
+    },
+    "mechanical/H-3301": {
+        "group": "convection",
+        "slug": "h-3301-round-air-jet-cooling",
+        "featured_case": "H-3301-V1",
+        "guidance": (
+            "Use this for a single nozzle that cools or heats a spot. Five to seven diameters is the best "
+            "distance for the centre. For wide plates several jets do better: see mechanical/H-3302."
+        ),
+        "formulas_latex": [
+            r"Nu_0 = \frac{h_0 D}{k} = 1.16 \, Re_D^{0.447} Pr^{1/3}, \quad \frac{z}{D} \le 7",
+            r"Nu_0 = 0.384 \left( \frac{U_a D}{\nu} \right)^{0.569} Pr^{1/3}, \quad \frac{z}{D} > 7",
+            r"U_a = U \ (z / D \le 7), \quad U_a = \min \left( 1, 6.63 \frac{D}{z} \right) U \ (z / D > 7)",
+            r"Nu_m = \frac{h_m d}{k} = 0.78 \left( \frac{U_a d}{\nu} \right)^{0.55}, \quad \frac{z}{D} > 12",
+            r"Q = h_m \frac{\pi d^2}{4} (t_w - t_j)",
+        ],
+    },
+    "mechanical/H-3302": {
+        "group": "convection",
+        "slug": "h-3302-slot-and-array-jets",
+        "featured_case": "H-3302-V1",
+        "guidance": (
+            "Use this for dryers, glass tempering and cooling beds. Watch the air flux and the heating of "
+            "the air: a denser field of jets moves more heat but costs more fan power. The centre of one "
+            "round jet is in mechanical/H-3301."
+        ),
+        "formulas_latex": [
+            r"Nu = \frac{h_m d}{k} = 0.36 \, Re_a^{0.62}, \quad Re_a = \frac{U_a d}{\nu} \quad \text{(single\_slot)}",
+            r"Nu = \frac{h_m x_n}{k} = 0.36 \, Re_a^{0.62}, \quad Re_a = \frac{U_a x_n}{\nu} \quad \text{(slot\_array)}",
+            r"Nu = \frac{h_m x_n}{k} = 0.286 \, Re_a^{0.625}, \quad Re_a = \frac{U_a x_n}{\nu} \quad \text{(hole\_array)}",
+            r"U_a = 2.65 \, U \sqrt{\frac{B}{z}} \ \text{(slots)}, \quad U_a = 6.63 \, U \frac{B}{z} \ \text{(holes)}",
+            r"\varphi = \frac{B}{d}, \quad \varphi = \frac{B}{x_n}, \quad \varphi = \frac{\pi B^2}{4 x_n^2}",
+            r"G = \rho U \varphi, \quad q = h_m (t_w - t_j), \quad \Delta t = \frac{|q|}{G c}",
+        ],
+    },
+    "mechanical/H-6010": {
+        "group": "heating-supply",
+        "slug": "h-6010-heating-network-loss",
+        "featured_case": "H-6010-V1",
+        "guidance": (
+            "Use this for district heating and long hot water mains. The loss coefficients come from the "
+            "maker or from mechanical/P-812. With a low heat density a lower supply temperature saves "
+            "more than thicker insulation."
+        ),
+        "formulas_latex": [
+            r"P_s = (1 + f)(t_s - t_g) \sum U_{s,i} L_i, \quad P_r = (1 + f)(t_r - t_g) \sum U_{r,i} L_i",
+            r"P_l = P_s + P_r, \quad Q_l = P_l \tau",
+            r"Q_f = Q_d + Q_l, \quad \varphi = \frac{Q_l}{Q_f}, \quad \eta = \frac{Q_d}{Q_f}",
+            r"q_d = \frac{Q_d}{\sum L_i}",
+            r"m_w = \frac{Q_d + P_s \tau}{c (t_s - t_r) \tau}, \quad c = 4190 \, \text{J/(kg K)}",
+            r"\Delta t_s = \frac{P_s}{m_w c}",
+        ],
+    },
+    "mechanical/H-6203": {
+        "group": "heating-supply",
+        "slug": "h-6203-horizontal-ground-loop",
+        "featured_case": "H-6203-V1",
+        "guidance": (
+            "Use this for the pipe of a ground source heat pump in trenches. Take the load on the ground, "
+            "not on the building, for the coldest weeks in a row. The conductivity of the ground comes "
+            "from a test, see mechanical/H-6204."
+        ),
+        "formulas_latex": [
+            r"L = \frac{|Q| (R_s + R_p)}{|t_f - t_g|}, \quad L_t = \frac{L}{n}",
+            r"R_s = \frac{1}{4 \pi k n} \sum_i \sum_j \left[ E_1 \left( \frac{r_{ij}^2}{4 a \tau} \right) - E_1 \left( \frac{r_{ij}'^2}{4 a \tau} \right) \right]",
+            r"r_{ii} = \frac{D}{2}, \quad r_{ij} = |i - j| s, \quad r_{ij}'^2 = (|i - j| s)^2 + 4 h^2",
+            r"R_{\infty} = \frac{1}{4 \pi k n} \sum_i \sum_j \ln \frac{r_{ij}'^2}{r_{ij}^2}",
+            r"a = \frac{k}{\rho c}, \quad E_1(x) = \int_x^{\infty} \frac{e^{-u}}{u} \, \mathrm{d}u",
+            r"A = n s L_t",
+        ],
+    },
+    "mechanical/H-7408": {
+        "group": "heating-supply",
+        "slug": "h-7408-steady-heating-load",
+        "featured_case": "H-7408-V1",
+        "guidance": (
+            "Use this for the heater of a hall, workshop or container. The largest share shows where "
+            "insulation helps first. For the rules of a building code add its own surcharges and design "
+            "temperatures."
+        ),
+        "formulas_latex": [
+            r"Q = \max (Q_t + Q_v - Q_g, 0)",
+            r"Q_t = (1 + f)(t_i - t_e) \sum b_i K_i A_i",
+            r"Q_v = (1 - \eta) \rho c n V (t_i - t_e)",
+            r"\rho = \frac{p_0}{R T_e}, \quad c = 1005 \, \text{J/(kg K)}, \quad p_0 = 101.325 \, \text{kPa}",
+            r"H = \frac{Q_t + Q_v}{t_i - t_e}, \quad t_0 = t_e + \frac{Q_g}{H}, \quad q_f = \frac{Q}{A_f}",
+        ],
+    },
+    "mechanical/H-8202": {
+        "group": "transient-heating",
+        "slug": "h-8202-quench-cooling-curve",
+        "featured_case": "H-8202-V1",
+        "guidance": (
+            "Use this for thin parts in oil, water, gas or a salt bath with a coefficient that changes "
+            "with the surface temperature. Compare the time between two temperatures with the limit of "
+            "the steel. With a Biot number above 0.1 the core lags."
+        ),
+        "formulas_latex": [
+            r"\rho c s \frac{\mathrm{d}t}{\mathrm{d}\tau} = -h(t) (t - t_b)",
+            r"\tau = \rho c s \int_{t_1}^{t_0} \frac{\mathrm{d}t}{h(t) (t - t_b)}",
+            r"v = \frac{h(t) (t - t_b)}{\rho c s}, \quad v_m = \max v, \quad q_m = \max [h (t - t_b)]",
+            r"Bi = \max \frac{h s}{k}",
+            r"h_m = \frac{\rho c s}{\tau} \ln \frac{t_0 - t_b}{t_1 - t_b}",
+        ],
+    },
+    "mechanical/H-8204": {
+        "group": "furnaces",
+        "slug": "h-8204-induction-heating",
+        "featured_case": "H-8204-V1",
+        "guidance": (
+            "Use this to choose the frequency and to size the supply. Steel loses its magnetism near 770 "
+            "°C: run it once cold with its permeability and once hot with 1. Below a ratio of about 3 the "
+            "bar hardly takes up heat."
+        ),
+        "formulas_latex": [
+            r"\delta = \sqrt{\frac{\rho_e}{\pi f \mu_0 \mu_r}}, \quad \mu_0 = 4 \pi \times 10^{-7} \, \text{H/m}",
+            r"p = H^2 \frac{\rho_e}{\delta} F",
+            r"F = \operatorname{Re} \left[ (1 + \mathrm{j}) \frac{I_1(z)}{I_0(z)} \right], \quad z = \frac{(1 + \mathrm{j}) D}{2 \delta}",
+            r"P = p \pi D L = m c \Delta t, \quad P_s = \frac{P}{\eta}",
+            r"I N = H L",
+        ],
+    },
+    "mechanical/H-9005": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9005-soft-vacuum-insulation",
+        "featured_case": "H-9005-V1",
+        "guidance": (
+            "Use this to see what a cryogenic line or tank loses when its vacuum gets worse, and to "
+            "choose an insulation that forgives it. For a good vacuum with many layers take "
+            "mechanical/H-9001, for the gas alone mechanical/H-9003."
+        ),
+        "formulas_latex": [
+            r"\ln k_a \ \text{linear in} \ \ln p \ \text{between the tests}",
+            r"q = \frac{k_a (t_h - t_c)}{s}, \quad Q = q A, \quad m_b = \frac{Q}{r}",
+            r"\varphi = \frac{k_a(p)}{k_a(p_{min})}",
+        ],
+    },
+    "mechanical/H-1204": {
+        "group": "heat-conduction",
+        "slug": "h-1204-two-arcs-shape-factor",
+        "featured_case": "H-1204-V1",
+        "guidance": (
+            "Use this for a rod held between two contacts, or for heat that has to pass around a hole. "
+            "The diameter does not matter, only the angles. Add the resistance of the contacts from "
+            "mechanical/H-1401."
+        ),
+        "formulas_latex": [
+            r"Q = k S_L L (t_1 - t_2), \quad R_t = \frac{1}{k S_L L}",
+            r"k = k_i \quad \text{(rod)}, \quad k = k_e \quad \text{(around\_hole)}, \quad k = k_i + k_e \quad \text{(both)}",
+            r"S_L = \frac{K(m)}{K(1 - m)}, \quad m = \frac{\sin (\alpha / 2) \sin (\beta / 2)}{\sin [(\alpha + \gamma) / 2] \sin [(\beta + \gamma) / 2]}",
+            r"K(m) = \frac{\pi}{2 M(1, \sqrt{1 - m})}",
+            r"\delta = 360^\circ - \alpha - \beta - \gamma",
+        ],
+    },
+    "mechanical/H-1307": {
+        "group": "fins",
+        "slug": "h-1307-radiating-fin",
+        "featured_case": "H-1307-V1",
+        "guidance": (
+            "Use this for radiators in a vacuum and for glowing fins. For a panel between two tubes give "
+            "half the distance as the height. A sunlit or planet facing side needs its own sink "
+            "temperature."
+        ),
+        "formulas_latex": [
+            r"N = \frac{n \varepsilon \sigma T_b^3 L^2}{k \delta}, \quad x = \frac{r}{L}",
+            r"\frac{\mathrm{d}^2 \theta}{\mathrm{d}x^2} = N (\theta^4 - \theta_s^4), \quad \theta = \frac{T}{T_b} \quad \text{(straight)}",
+            r"\frac{1}{x} \frac{\mathrm{d}}{\mathrm{d}x} \left( x \frac{\mathrm{d}\theta}{\mathrm{d}x} \right) = N (\theta^4 - \theta_s^4) \quad \text{(round)}",
+            r"\theta = 1 \ \text{at the base}, \quad \frac{\mathrm{d}\theta}{\mathrm{d}x} = 0 \ \text{at the tip}",
+            r"\eta = \frac{Q}{n \varepsilon \sigma A_1 (T_b^4 - T_s^4)}, \quad A = n A_1",
+            r"A_1 = L b \quad \text{(straight)}, \quad A_1 = \pi L (D + L) \quad \text{(round)}",
+        ],
+    },
+    "mechanical/H-2010": {
+        "group": "transient-heating",
+        "slug": "h-2010-wall-heated-by-gas",
+        "featured_case": "H-2010-V1",
+        "guidance": (
+            "Use this for walls that rely on their own mass: test chambers, gun barrels, molds, pipes "
+            "when steam is let in. Compare the heated face with the limit of the material. Stresses from "
+            "the difference are in mechanical/V-7015."
+        ),
+        "formulas_latex": [
+            r"Fo = \frac{k \tau}{\rho c L^2}, \quad Bi = \frac{h L}{k}",
+            r"\frac{t - t_g}{t_0 - t_g} = \sum c_n e^{-\lambda_n^2 Fo} \varphi_n",
+            r"\varphi_n = \cos [\lambda_n (1 - x / L)], \quad \lambda_n \tan \lambda_n = Bi \quad \text{(plate)}",
+            r"\varphi_n = J_0 \! \left( \frac{\lambda_n r}{L} \right) Y_1 \! \left( \frac{\lambda_n r_b}{L} \right) - Y_0 \! \left( \frac{\lambda_n r}{L} \right) J_1 \! \left( \frac{\lambda_n r_b}{L} \right) \quad \text{(tube)}",
+            r"\pm \frac{\mathrm{d}\varphi_n}{\mathrm{d}r} = \frac{h}{k} \varphi_n \ \text{at the heated face}",
+            r"q = h (t_g - t_w), \quad H = \rho c \frac{V}{A} (t_m - t_0)",
+        ],
+    },
+    "mechanical/H-2011": {
+        "group": "transient-heating",
+        "slug": "h-2011-slab-uneven-source",
+        "featured_case": "H-2011-V1",
+        "guidance": (
+            "Use this for walls that take up gamma rays or microwaves and for layers that heat up as they "
+            "cure. The insulated face becomes the hottest place in the end. With cooling on both sides "
+            "see mechanical/H-1105 for the final state."
+        ),
+        "formulas_latex": [
+            r"Fo = \frac{k \tau}{\rho c L^2}, \quad Bi = \frac{h L}{k}, \quad \lambda_n \tan \lambda_n = Bi, \quad z = 1 - \frac{x}{L}",
+            r"\begin{gathered} G = G_0 \quad \text{(even)} \\ G = G_L + (G_0 - G_L) z \quad \text{(linear)} \\ G = G_L (G_0 / G_L)^z \quad \text{(exponential)} \end{gathered}",
+            r"t = t_s(z) + \sum \left[ (t_i - t_f) \frac{\sin \lambda_n}{\lambda_n} - \frac{g_n L^2}{k \lambda_n^2} \right] \frac{2 \lambda_n e^{-\lambda_n^2 Fo}}{\lambda_n + \sin \lambda_n \cos \lambda_n} \cos (\lambda_n z)",
+            r"g_n = \int_0^1 G \cos (\lambda_n z) \, \mathrm{d}z",
+            r"t_s = t_f + \frac{q_G}{h} + \frac{L^2}{k} \int_z^1 \! \int_0^{z'} G \, \mathrm{d}z'' \, \mathrm{d}z'",
+            r"q_G = L \int_0^1 G \, \mathrm{d}z, \quad q = k \left. \frac{\mathrm{d}t}{\mathrm{d}x} \right|_{x = 0}",
+        ],
+    },
+    "mechanical/H-2302": {
+        "group": "freezing-heat-storage",
+        "slug": "h-2302-pcm-properties",
+        "featured_case": "H-2302-V1",
+        "guidance": (
+            "Use this to pick a material by its melting point and to feed mechanical/H-2301 and "
+            "mechanical/H-2303. Paraffins conduct poorly, so thick layers need metal fins or foam. "
+            "Commercial grades differ: check the data sheet."
+        ),
+        "formulas_latex": [
+            r"\Delta v = \frac{\rho_s}{\rho_l} - 1",
+            r"r_V = r \rho, \quad \rho = \min (\rho_s, \rho_l)",
+            r"m = \frac{Q}{r}, \quad V = \frac{m}{\rho}",
+        ],
+    },
+    "mechanical/H-3202": {
+        "group": "convection",
+        "slug": "h-3202-natural-convection-bodies",
+        "featured_case": "H-3202-V1",
+        "guidance": (
+            "Use this for spherical tanks, bulbs, drums, sensors and odd shapes in still air or liquid. "
+            "Add radiation from mechanical/H-4008. Horizontal pipes are in mechanical/P-801, plates in "
+            "mechanical/H-3201."
+        ),
+        "formulas_latex": [
+            r"Ra = \frac{g \beta |t_w - t_f| l_c^3 \rho^2 c}{\mu k}, \quad Pr = \frac{\mu c}{k}",
+            r"Nu = \frac{h l_c}{k}, \quad Q = h A_w (t_w - t_f)",
+            r"Nu = 2 + \frac{0.589 \, Ra^{1/4}}{[1 + (0.492 / Pr)^{9/16}]^{4/9}}, \quad l_c = D \quad \text{(sphere)}",
+            r"Nu = 0.68 + \frac{0.670 \, Ra^{1/4}}{[1 + (0.492 / Pr)^{9/16}]^{4/9}}, \quad l_c = H \quad \text{(vertical\_cylinder)}",
+            r"Nu = 0.52 \, Ra^{1/4}, \quad l_c = l \quad \text{(other)}",
+            r"A_w = \pi D^2 \quad \text{(sphere)}, \quad A_w = \pi D H \quad \text{(vertical\_cylinder)}",
+        ],
+    },
+    "mechanical/H-4006": {
+        "group": "thermal-radiation",
+        "slug": "h-4006-mirror-surfaces",
+        "featured_case": "H-4006-V1",
+        "guidance": (
+            "Use this for vacuum flasks, cryostats and polished shells. A mirror-like shell lets less "
+            "heat through than a matt one of the same emissivity, the more so the smaller the inner body. "
+            "Layers in between are in mechanical/H-4003."
+        ),
+        "formulas_latex": [
+            r"Q = \varepsilon_e A_1 \sigma (T_1^4 - T_2^4)",
+            r"\frac{1}{\varepsilon_e} = \frac{1}{\varepsilon_1} + a \left( \frac{1}{\varepsilon_2} - \frac{1}{1 - \rho_s} \right) + \frac{\rho_s}{1 - \rho_s}, \quad \rho_s = s (1 - \varepsilon_2)",
+            r"\frac{1}{\varepsilon_e} = \frac{1}{\varepsilon_1} + \frac{1}{\varepsilon_2} - 1 \quad (s = 1)",
+            r"\frac{1}{\varepsilon_e} = \frac{1}{\varepsilon_1} + a \left( \frac{1}{\varepsilon_2} - 1 \right) \quad (s = 0)",
+            r"a = \frac{A_1}{A_2} = 1, \ \frac{D_1}{D_2}, \ \left( \frac{D_1}{D_2} \right)^2",
+            r"A_1 = A, \ \pi D_1 L, \ \pi D_1^2",
+        ],
+    },
+    "mechanical/H-4007": {
+        "group": "thermal-radiation",
+        "slug": "h-4007-banded-emissivity",
+        "featured_case": "H-4007-V1",
+        "guidance": (
+            "Use this when a surface is bright in one range and dark in another: metals above 1000 °C, "
+            "solar coatings, white paint, glass. The result also shows how wrong a grey calculation is. "
+            "Shares of a band alone are in mechanical/H-4001."
+        ),
+        "formulas_latex": [
+            r"q = \sum \varepsilon_{ei} \left[ F_i(T_1) \sigma T_1^4 - F_i(T_2) \sigma T_2^4 \right]",
+            r"\frac{1}{\varepsilon_{ei}} = \frac{1}{\varepsilon_{1i}} + a \left( \frac{1}{\varepsilon_{2i}} - 1 \right)",
+            r"F_i(T) = F(\lambda_i T) - F(\lambda_{i-1} T)",
+            r"\begin{gathered} \varepsilon_{1m} = \sum \varepsilon_{1i} F_i(T_1), \quad \varepsilon_{2m} = \sum \varepsilon_{2i} F_i(T_2) \\ \alpha_1 = \sum \varepsilon_{1i} F_i(T_2) \end{gathered}",
+            r"q_g = \frac{\sigma (T_1^4 - T_2^4)}{1 / \varepsilon_{1m} + a (1 / \varepsilon_{2m} - 1)}",
+            r"\varepsilon_e = \frac{q}{\sigma (T_1^4 - T_2^4)}",
+        ],
+    },
+    "mechanical/H-4305": {
+        "group": "thermal-radiation",
+        "slug": "h-4305-flat-plate-collector",
+        "featured_case": "H-4305-V1",
+        "guidance": (
+            "Use this to compare coatings, tube spacing and flow, and to find the temperature the "
+            "collector reaches when the pump stops. The outlet has to stay below the boiling point. For "
+            "drying air see mechanical/D-4308."
+        ),
+        "formulas_latex": [
+            r"Q = F_R A [\eta_o I - U (t_i - t_a)], \quad \eta = \frac{Q}{A I}, \quad t_o = t_i + \frac{Q}{m c}",
+            r"F_R = \frac{m c}{A U} \left[ 1 - \exp \left( - \frac{F_p A U}{m c} \right) \right]",
+            r"F_p = \frac{1}{W U \left[ \dfrac{1}{U (D + (W - D) F)} + \dfrac{1}{\pi D_i h_i} \right]}",
+            r"F = \frac{\tanh z}{z}, \quad z = \sqrt{\frac{U}{k \delta}} \, \frac{W - D}{2}",
+            r"U = U_b + \frac{q_t}{t_p - t_a}, \quad t_p = t_i + \frac{Q (1 - F_R)}{A F_R U}",
+            r"q_t = h_g (t_p - t_c) + \frac{\sigma (T_p^4 - T_c^4)}{1 / \varepsilon_p + 1 / \varepsilon_c - 1}",
+            r"q_t = h_w (t_c - t_a) + \varepsilon_c \sigma (T_c^4 - T_a^4)",
+            r"\eta_o I = U(t_s) (t_s - t_a)",
+        ],
+    },
+    "mechanical/H-6009": {
+        "group": "heating-supply",
+        "slug": "h-6009-shallow-trench-pipe",
+        "featured_case": "H-6009-V1",
+        "guidance": (
+            "Use this for lines in concrete trenches with a cover at ground level. Give one row for each "
+            "thickness on offer with its installed cost; without costs only the losses are compared. "
+            "Pipes laid straight in the ground are in mechanical/P-812."
+        ),
+        "formulas_latex": [
+            r"Q = \frac{2 \pi (t_f - t_a)}{\dfrac{\ln (r_p / r)}{K_p} + \dfrac{\ln (r_i / r_p)}{K_i} + \dfrac{1}{h_a r_i}}",
+            r"r = \frac{d_i}{2}, \quad r_p = \frac{d_o}{2}, \quad r_i = r_p + s_i",
+            r"C_o = \frac{C_i}{P}, \quad P = \frac{1 - (1 + i)^{-n}}{i}",
+            r"E = \frac{Q \tau}{1000}, \quad C_h = E c_H, \quad C_t = C_o + C_h",
+            r"t_s = t_a + \frac{Q}{2 \pi r_i h_a}",
+        ],
+    },
+    "mechanical/H-9109": {
+        "group": "electronics-cooling",
+        "slug": "h-9109-film-heater-watt-density",
+        "featured_case": "H-9109-V1",
+        "guidance": (
+            "Use this to order a polyimide or silicone film heater: resistance for the lowest voltage, "
+            "watt density for the highest. Air bubbles and edges that lift cause hot spots. The heat "
+            "needed comes from a balance such as mechanical/H-5101."
+        ),
+        "formulas_latex": [
+            r"R = \frac{V_1^2 d}{P_n (1 + e)} \quad \text{or} \quad R = R_g",
+            r"P_1 = \frac{V_1^2}{R (1 + e)}, \quad d_1 = \frac{P_n}{P_1}",
+            r"P_2 = \frac{V_2^2}{R (1 - e)}, \quad I = \frac{V_2}{R (1 - e)}",
+            r"w = \frac{P_2}{A}, \quad u = \frac{w}{w_a}, \quad A_n = \frac{P_2}{w_a}",
+            r"w_a = 2.25, \ 4.5, \ 9 \ \text{W/in}^2 \ \text{or} \ 0.5 \ \text{W/cm}^2",
+        ],
+    },
+    "mechanical/H-3004": {
+        "group": "convection",
+        "slug": "h-3004-sphere-in-flow",
+        "featured_case": "H-3004-V1",
+        "guidance": (
+            "Use this for balls, drops, grains and round sensors in a stream. Take the velocity relative "
+            "to the body. In still air use mechanical/H-3202, in a bed of particles mechanical/H-3304."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho v D}{\mu}, \quad Pr = \frac{\mu c}{k}",
+            r"Nu = 2 + 0.6 \, Re^{1/2} Pr^{1/3} \quad (Re \le 1000)",
+            r"Nu = 2 + (0.493 \, Re^{1/2} + 0.0011 \, Re) \left( \frac{Pr}{0.71} \right)^{1/3} \quad (Re > 1000)",
+            r"h = \frac{Nu \, k}{D}, \quad f_0 = \frac{2}{Nu}",
+            r"Q = h \pi D^2 (t_w - t_f)",
+        ],
+    },
+    "mechanical/H-3006": {
+        "group": "convection",
+        "slug": "h-3006-recovery-temperature",
+        "featured_case": "H-3006-V1",
+        "guidance": (
+            "Use this from about a third of the speed of sound on, where friction in the gas starts to "
+            "count. Take the recovery temperature in place of the gas temperature. For a thermometer in "
+            "fast gas see mechanical/H-9303."
+        ),
+        "formulas_latex": [
+            r"r = Pr^{1/2} \quad \text{(laminar)}, \quad r = Pr^{1/3} \quad \text{(turbulent)}",
+            r"a = \sqrt{(\gamma - 1) c T_f}, \quad Ma_f = \frac{v_f}{a}",
+            r"t_0 = t_f + \frac{v_f^2}{2 c}",
+            r"t_r = t_f + r \frac{v_f^2}{2 c}",
+            r"t_x = t_f + 0.72 (t_r - t_f)",
+            r"q = h (t_r - t_w), \quad q_x = h (t_f - t_w)",
+        ],
+    },
+    "mechanical/H-3205": {
+        "group": "convection",
+        "slug": "h-3205-horizontal-annulus",
+        "featured_case": "H-3205-V1",
+        "guidance": (
+            "Use this for a pipe in a casing tube, double pipes with gas between them and cable ducts. "
+            "Give both emissivities, since radiation is often as large as convection. A sealed vacuum "
+            "needs mechanical/H-9003."
+        ),
+        "formulas_latex": [
+            r"Ra_L = \frac{g \beta |t_i - t_o| s^3 Pr}{\nu^2}, \quad s = \frac{D_o - D_i}{2}",
+            r"\begin{gathered} Nu_i = \frac{2}{\ln \{ 1 + 2 / [ (0.5 Ra_i^{1/4})^{15} + (0.12 Ra_i^{1/3})^{15} ]^{1/15} \}} \\ Ra_i = \frac{g \beta |t_i - t_m| D_i^3 Pr}{\nu^2} \end{gathered}",
+            r"\begin{gathered} Nu_o = \frac{-2}{\ln \{ 1 - 2 / [ Ra_o^{15/4} + (0.12 Ra_o^{1/3})^{15} ]^{1/15} \}} \\ Ra_o = \frac{g \beta |t_m - t_o| D_o^3 Pr}{\nu^2} \end{gathered}",
+            r"Nu_i (t_i - t_m) = Nu_o (t_m - t_o)",
+            r"Nu_c = \frac{2}{\ln (D_o / D_i)}, \quad \frac{1}{Nu_v} = \frac{1}{Nu_i} + \frac{1}{Nu_o}",
+            r"Nu = (Nu_c^{15} + Nu_v^{15})^{1/15}, \quad k_q = \frac{Nu}{Nu_c}",
+            r"Q_g = \pi k L Nu (t_i - t_o), \quad Q_c = \frac{Q_g}{k_q}",
+            r"Q_r = \frac{\pi D_i L \sigma (T_i^4 - T_o^4)}{1 / \varepsilon_1 + (D_i / D_o) (1 / \varepsilon_2 - 1)}, \quad Q = Q_g + Q_r",
+        ],
+    },
+    "mechanical/H-3304": {
+        "group": "convection",
+        "slug": "h-3304-packed-bed-coefficient",
+        "featured_case": "H-3304-V1",
+        "guidance": (
+            "Use this for pebble stores, catalyst beds and grain dryers. A transfer length much shorter "
+            "than the bed means that the gas leaves with the temperature of the solid. The pressure drop "
+            "is in mechanical/S-6301."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho v_0 d_p}{\mu}, \quad Pr = \frac{\mu c}{k}",
+            r"h = j_H c \rho v_0 Pr^{-2/3}, \quad Nu = \frac{h d_p}{k}",
+            r"j_H = 1.95 \, Re^{-0.51} \ (Re < 350), \quad j_H = 1.06 \, Re^{-0.41} \ (Re \ge 350) \quad \text{(gamson)}",
+            r"j_H = \frac{1.192}{[Re / (1 - \varepsilon)]^{0.41} - 1.52} \quad \text{(mcconnachie)}",
+            r"j_H = \frac{1}{\varepsilon} \left( \frac{2.786}{Re} + \frac{0.3023}{Re^{0.35}} \right) \quad \text{(gupta)}",
+            r"a_s = \frac{6 (1 - \varepsilon)}{d_p}, \quad h_V = h a_s, \quad L_1 = \frac{\rho v_0 c}{h_V}",
+            r"t_2 = t_s + (t_1 - t_s) e^{-L / L_1}, \quad q = \rho v_0 c (t_1 - t_2)",
+        ],
+    },
+    "mechanical/H-3305": {
+        "group": "convection",
+        "slug": "h-3305-packed-bed-conductivity",
+        "featured_case": "H-3305-V1",
+        "guidance": (
+            "Use this for reactors with a bed in cooled tubes, for loose fills and hot pebble beds. The "
+            "gas counts more than the solid: helium in place of air raises the value several times. "
+            "Between gas and particles see mechanical/H-3304."
+        ),
+        "formulas_latex": [
+            r"\varphi = 0.3 \, \varepsilon^{1.6} \left( \frac{k_p}{k_g} \right)^{-0.044}, \quad \varepsilon_x = \frac{\varepsilon - \varphi}{1 - \varphi}",
+            r"h_r = 4 e \sigma T_b^3",
+            r"k_0 = \varepsilon_x (k_g + d_p h_r) + \frac{1 - \varepsilon_x - \delta}{\dfrac{1}{k_g / \varphi + d_p h_r} + \dfrac{1 - \varphi}{k_p}} + \delta k_p",
+            r"k_x = \frac{k_0}{k_g}, \quad f_r = 1 - \frac{k_0(h_r = 0)}{k_0}",
+            r"k_e = k_0 + \beta_m Pr Re \, k_g",
+            r"h_w = 0.18 \, Re^{0.8} \frac{k_g}{d_p}",
+            r"\frac{1}{U} = \frac{1}{h_w} + \frac{D}{8 k_e}",
+        ],
+    },
+    "mechanical/H-3403": {
+        "group": "convection",
+        "slug": "h-3403-gas-mixture-properties",
+        "featured_case": "H-3403-V1",
+        "guidance": (
+            "Use this for flue gas, protective gas and gas in cylinders before a convection calculation. "
+            "Averaging by shares goes wrong when light and heavy gases are mixed, such as hydrogen or "
+            "helium with nitrogen."
+        ),
+        "formulas_latex": [
+            r"f_{ij} = \frac{[1 + (\mu_i / \mu_j)^{1/2} (M_j / M_i)^{1/4}]^2}{2 \sqrt{2} \, [1 + M_i / M_j]^{1/2}}",
+            r"\mu_m = \sum_i \frac{x_i \mu_i}{\sum_j x_j f_{ij}}",
+            r"k_m = \sum_i \frac{x_i k_i}{\sum_j x_j f_{ij}}",
+            r"M_m = \sum x_i M_i, \quad c_m = \frac{\sum x_i M_i c_i}{M_m}, \quad \mu_x = \sum x_i \mu_i",
+            r"Pr = \frac{\mu_m c_m}{k_m}",
+            r"\rho = \frac{p M_m}{R T}, \quad \nu = \frac{\mu_m}{\rho}",
+        ],
+    },
+    "mechanical/H-7205": {
+        "group": "windows-shading-gb",
+        "slug": "h-7205-louvres-gb-50176",
+        "featured_case": "H-7205-V1",
+        "guidance": (
+            "Use this for fixed louvres and blinds in front of windows. Turn the slats until no direct "
+            "light passes, then see how much gets in by reflection. The glass behind is in "
+            "mechanical/H-7203, overhangs in mechanical/H-7204."
+        ),
+        "formulas_latex": [
+            r"\tau_{DD} = \max \left( 0, \ 1 - \frac{w |\sin (\psi + \varphi)|}{s \cos \psi} \right)",
+            r"E_{fi} = \sum_n (E_{fn} \tau_s + E_{bn} \rho_b) F_{bn,fi} + E_{fi0}",
+            r"E_{bi} = \sum_n (E_{fn} \rho_f + E_{bn} \tau_s) F_{fn,bi} + E_{bi0}",
+            r"F_{pq} = \frac{\sum \text{crossed strings} - \sum \text{uncrossed strings}}{2 l_p}",
+            r"\tau = \sum_n (E_{fn} \tau_s + E_{bn} \rho_b) F_{bn,in} + \sum_n (E_{fn} \rho_f + E_{bn} \tau_s) F_{fn,in} + F_{out,in}",
+            r"\rho = \sum_n (E_{fn} \tau_s + E_{bn} \rho_b) F_{bn,out} + \sum_n (E_{fn} \rho_f + E_{bn} \tau_s) F_{fn,out}",
+            r"\alpha = 1 - \tau - \rho, \quad \tau = \tau_{DD} + \tau_{Dd} \ \text{for direct light}",
+            r"E_\tau = I_D (\tau_{DD} + \tau_{Dd}) + I_d \tau_d, \quad SC = \frac{E_\tau}{I_D + I_d}",
+        ],
+    },
+    "mechanical/H-7401": {
+        "group": "building-thermal-india",
+        "slug": "h-7401-wall-insulation-is-3792",
+        "featured_case": "H-7401-V1",
+        "guidance": (
+            "Use this for buildings in India without cooling. Put the insulation outside: the same layers "
+            "then give a much longer time constant. Check the thermal performance index with "
+            "mechanical/H-7402 as well."
+        ),
+        "formulas_latex": [
+            r"R_T = \frac{1}{f_o} + \sum R_i + \frac{1}{f_i}, \quad R_i = \frac{L_i}{k_i} \ \text{(solid)}, \quad R_i = \frac{1}{C_i} \ \text{(air space)}",
+            r"U = \frac{1}{R_T}",
+            r"T = \sum_i \left[ \frac{1}{f_o} + \sum_{j < i} R_j + \frac{R_i}{2} \right] L_i \rho_i c_i",
+            r"D = 100 \, \frac{\Delta T_o - \Delta T_i}{\Delta T_o}",
+            r"U \le U_m, \quad T \ge T_m, \quad D \ge D_m \quad \text{(table 2)}",
+        ],
+    },
+    "mechanical/H-7402": {
+        "group": "building-thermal-india",
+        "slug": "h-7402-is-3792-performance-index",
+        "featured_case": "H-7402-V1",
+        "guidance": (
+            "Use this to rate a wall or roof in India for its hottest hour. Read the index of the "
+            "construction and the factor in the guide, or give a measured temperature. The transmittance "
+            "and time constant are in mechanical/H-7401."
+        ),
+        "formulas_latex": [
+            r"TPI = 12.5 (t_{is} - 30)",
+            r"TPI_c = (TPI - 50) C + 50",
+            r"TPI_c \le TPI_m \ \text{(table 2)}",
+            r"t_c = 30 + 0.08 \, TPI_c",
+            r"q_p = 0.46 \, TPI_c, \quad Q_p = q_p A",
+            r"q_w = S q_s + U_w \Delta t",
+            r"S \le 0.5 \ (0.3 \ \text{with air conditioning}), \quad U_w \le 6.51 \ \text{W/(m}^2 \, \text{K)}",
         ],
     },
     "mechanical/H-7001": {

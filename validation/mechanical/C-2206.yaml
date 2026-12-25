@@ -302,3 +302,29 @@ cases:
       value: 40.0
       unit: kPa
   expect_error: missing_input
+- id: C-2206-R4
+  title: Sand slope steeper than every curve of the chart
+  kind: reject
+  source: The chart has no curve for a slope of 48°.
+  inputs:
+    place: on_slope
+    soil: sand
+    width:
+      value: 1.5
+      unit: m
+    depth:
+      value: 0.0
+      unit: m
+    slope_height:
+      value: 5.0
+      unit: m
+    slope_angle:
+      value: 48.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    friction_angle:
+      value: 40.0
+      unit: deg
+  expect_error: out_of_scope

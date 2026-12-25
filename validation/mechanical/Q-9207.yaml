@@ -1,0 +1,182 @@
+calculation: mechanical/Q-9207
+cases:
+- id: Q-9207-V1
+  title: Axial fan of 22 kW
+  kind: hand_calculation
+  source: Value from the ratio of the sound power to tip speed cubed, air power and size, before taking the logarithm.
+  inputs:
+    power_level: 95 dB
+    diameter: 1250 mm
+    speed: 980 rpm
+    flow: 25 m**3/s
+    static_pressure: 600 Pa
+    fan_type: axial
+    electric_power: 22 kW
+  expect:
+    no_warnings: true
+    results:
+      noise_value:
+        value: 29.5095961
+        unit: dB
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 64.14085
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_power_level:
+        value: 97.4904039
+        unit: dB
+        rel_tol: 1.0e-06
+      reserve:
+        value: 2.49040386
+        unit: dB
+        rel_tol: 1.0e-06
+      low_noise_fan:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9207-V2
+  title: Louder fan
+  kind: hand_calculation
+  source: Value from the ratio of the sound power to tip speed cubed, air power and size, before taking the logarithm.
+  inputs:
+    power_level: 105 dB
+    diameter: 1250 mm
+    speed: 980 rpm
+    flow: 25 m**3/s
+    static_pressure: 600 Pa
+    fan_type: axial
+    electric_power: 22 kW
+  expect:
+    warnings:
+    - above_limit
+    results:
+      noise_value:
+        value: 39.5095961
+        unit: dB
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 64.14085
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_power_level:
+        value: 97.4904039
+        unit: dB
+        rel_tol: 1.0e-06
+      reserve:
+        value: -7.50959614
+        unit: dB
+        rel_tol: 1.0e-06
+      low_noise_fan:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-9207-V3
+  title: Centrifugal fan
+  kind: hand_calculation
+  source: Value from the ratio of the sound power to tip speed cubed, air power and size, before taking the logarithm.
+  inputs:
+    power_level: 90 dB
+    diameter: 1250 mm
+    speed: 980 rpm
+    flow: 25 m**3/s
+    static_pressure: 600 Pa
+    fan_type: other
+  expect:
+    warnings:
+    - not_axial
+    results:
+      noise_value:
+        value: 24.5095961
+        unit: dB
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 64.14085
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_power_level:
+        value: 97.4904039
+        unit: dB
+        rel_tol: 1.0e-06
+      reserve:
+        value: 7.49040386
+        unit: dB
+        rel_tol: 1.0e-06
+      low_noise_fan:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-9207-V4
+  title: Quiet but small
+  kind: hand_calculation
+  source: Value from the ratio of the sound power to tip speed cubed, air power and size, before taking the logarithm.
+  inputs:
+    power_level: 75 dB
+    diameter: 500 mm
+    speed: 1450 rpm
+    flow: 2 m**3/s
+    static_pressure: 250 Pa
+    fan_type: axial
+    electric_power: 1.1 kW
+  expect:
+    warnings:
+    - small_fan
+    results:
+      noise_value:
+        value: 29.1250511
+        unit: dB
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 37.9609112
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_power_level:
+        value: 77.8749489
+        unit: dB
+        rel_tol: 1.0e-06
+      reserve:
+        value: 2.87494889
+        unit: dB
+        rel_tol: 1.0e-06
+      low_noise_fan:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-9207-B1
+  title: All terms zero
+  kind: boundary
+  source: 1 m, 1 kW of air power and a tip speed of 1 m/s leave the sound power level.
+  inputs:
+    power_level: 30 dB
+    diameter: 1000 mm
+    speed: 19.098593171 rpm
+    flow: 1 m**3/s
+    static_pressure: 1000 Pa
+    fan_type: axial
+  expect:
+    no_warnings: true
+    results:
+      noise_value:
+        value: 30.0
+        unit: dB
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 1.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_power_level:
+        value: 32.0
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9207-R1
+  title: Tip speed too high
+  kind: reject
+  source: 10000 rpm.
+  inputs:
+    power_level: 95 dB
+    diameter: 1250 mm
+    speed: 10000 rpm
+    flow: 25 m**3/s
+    static_pressure: 600 Pa
+    fan_type: axial
+  expect_error: out_of_scope

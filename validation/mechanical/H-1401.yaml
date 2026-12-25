@@ -1,0 +1,144 @@
+calculation: mechanical/H-1401
+cases:
+- id: H-1401-V1
+  title: Aluminium on steel in air
+  kind: hand_calculation
+  source: k_s = 2·170·50/220 = 77.3 W/(m·K), p/Y = 0.008; h_g = 0.026/2 µm = 13,000 W/(m²·K).
+  inputs:
+    conductivity_1: 170 W/(m*K)
+    conductivity_2: 50 W/(m*K)
+    yield_strength: 250 MPa
+    contact_pressure: 2 MPa
+    roughness_sum: 3 µm
+    gap_conductivity: 0.026 W/(m*K)
+    area: 25 cm**2
+    heat_flow: 100 W
+  expect:
+    no_warnings: true
+    results:
+      solid_hsieh:
+        value: 4372.74187
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      solid_malkov:
+        value: 3779.63043
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      solid_boeschoten:
+        value: 7280.80808
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      gap_conductance:
+        value: 13000.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      conductance:
+        value: 17936.9749
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      contact_resistance:
+        value: 5.57507609e-05
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      conductance_low:
+        value: 16779.6304
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      conductance_high:
+        value: 20280.8081
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.008
+        unit: '1'
+        rel_tol: 1.0e-06
+      equal_length:
+        value: 4.30801334
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_resistance:
+        value: 0.0223003044
+        unit: K/W
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: 2.23003044
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: H-1401-V2
+  title: Rough steel faces in a vacuum
+  kind: hand_calculation
+  source: 'i = 20 µm: S = (30/20)^(1/3) = 1.145; no gas in the gap.'
+  inputs:
+    conductivity_1: 50 W/(m*K)
+    conductivity_2: 50 W/(m*K)
+    yield_strength: 250 MPa
+    contact_pressure: 0.1 MPa
+    roughness_sum: 20 µm
+    gap_conductivity: 0 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      solid_hsieh:
+        value: 141.471061
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      solid_malkov:
+        value: 446.675018
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      solid_boeschoten:
+        value: 235.555556
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      conductance:
+        value: 245.99005
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      gap_conductance:
+        value: 0.0
+        unit: W/(m**2*K)
+        abs_tol: 1.0e-09
+- id: H-1401-B1
+  title: Pressure beyond the data
+  kind: boundary
+  source: p/Y = 0.2 lies above the end of the data at 0.1.
+  inputs:
+    conductivity_1: 170 W/(m*K)
+    conductivity_2: 50 W/(m*K)
+    yield_strength: 250 MPa
+    contact_pressure: 50 MPa
+    roughness_sum: 3 µm
+    gap_conductivity: 0.026 W/(m*K)
+  expect:
+    warnings:
+    - outside_data
+    results:
+      pressure_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-1401-R1
+  title: Pressure near the yield strength
+  kind: reject
+  source: More than 0.3 of the yield strength.
+  inputs:
+    conductivity_1: 170 W/(m*K)
+    conductivity_2: 50 W/(m*K)
+    yield_strength: 250 MPa
+    contact_pressure: 100 MPa
+    roughness_sum: 3 µm
+    gap_conductivity: 0.026 W/(m*K)
+  expect_error: out_of_scope
+- id: H-1401-R2
+  title: Heat flow without an area
+  kind: reject
+  source: The drop needs the area.
+  inputs:
+    conductivity_1: 170 W/(m*K)
+    conductivity_2: 50 W/(m*K)
+    yield_strength: 250 MPa
+    contact_pressure: 2 MPa
+    roughness_sum: 3 µm
+    gap_conductivity: 0.026 W/(m*K)
+    heat_flow: 100 W
+  expect_error: missing_input

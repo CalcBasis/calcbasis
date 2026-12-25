@@ -1,0 +1,134 @@
+calculation: mechanical/H-9101
+cases:
+- id: H-9101-V1
+  title: Heat sink of 180 × 250 mm at 80 °C
+  kind: cross_check
+  source: Written out again; the best number of fins is flat, 16 and 17 differ by less than 0.1 %. Air properties of Table
+    A.6 of A Heat Transfer Textbook.
+  inputs:
+    width: 180 mm
+    length: 250 mm
+    fin_height: 25 mm
+    fin_thickness: 3 mm
+    fins: 13
+    conductivity: 130 W/(m*K)
+    emissivity: 0.2
+    air_temperature: 20 degC
+    base_temperature: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 83.1259165
+        unit: W
+        rel_tol: 0.01
+      resistance:
+        value: 0.721796553
+        unit: K/W
+        rel_tol: 0.01
+      fin_gap:
+        value: 11.75
+        unit: mm
+        rel_tol: 1.0e-06
+      channel_coefficient:
+        value: 5.78432413
+        unit: W/(m**2*K)
+        rel_tol: 0.015
+      fin_efficiency:
+        value: 0.993865654
+        unit: '1'
+        rel_tol: 0.001
+      radiation_share:
+        value: 0.147076789
+        unit: '1'
+        rel_tol: 0.01
+      best_fins:
+        value: 16.0
+        unit: '1'
+        rel_tol: 0.07
+      best_resistance:
+        value: 0.660249086
+        unit: K/W
+        rel_tol: 0.01
+- id: H-9101-V2
+  title: The same with 75 W
+  kind: cross_check
+  source: Temperature searched by bisection. Air properties of Table A.6 of A Heat Transfer Textbook.
+  inputs:
+    width: 180 mm
+    length: 250 mm
+    fin_height: 25 mm
+    fin_thickness: 3 mm
+    fins: 13
+    conductivity: 130 W/(m*K)
+    emissivity: 0.2
+    air_temperature: 20 degC
+    heat: 75 W
+  expect:
+    no_warnings: true
+    results:
+      base:
+        value: 75.2218123
+        unit: degC
+        rel_tol: 0.01
+      heat_flow:
+        value: 75.0
+        unit: W
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.736290831
+        unit: K/W
+        rel_tol: 0.01
+- id: H-9101-B1
+  title: Three fins far apart
+  kind: boundary
+  source: The faces act like single plates; more fins would give off much more.
+  inputs:
+    width: 100 mm
+    length: 100 mm
+    fin_height: 30 mm
+    fin_thickness: 2 mm
+    fins: 3
+    conductivity: 200 W/(m*K)
+    emissivity: 0.9
+    air_temperature: 20 degC
+    base_temperature: 60 degC
+  expect:
+    warnings:
+    - other_fins
+    results:
+      heat_flow:
+        value: 12.8417222
+        unit: W
+        rel_tol: 0.015
+- id: H-9101-R1
+  title: Fins thicker than the width allows
+  kind: reject
+  source: 60 × 3 mm do not fit into 180 mm with gaps.
+  inputs:
+    width: 180 mm
+    length: 250 mm
+    fin_height: 25 mm
+    fin_thickness: 3 mm
+    fins: 60
+    conductivity: 130 W/(m*K)
+    emissivity: 0.2
+    air_temperature: 20 degC
+    heat: 75 W
+  expect_error: out_of_scope
+- id: H-9101-R2
+  title: Heat and base temperature together
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    width: 180 mm
+    length: 250 mm
+    fin_height: 25 mm
+    fin_thickness: 3 mm
+    fins: 13
+    conductivity: 130 W/(m*K)
+    emissivity: 0.2
+    air_temperature: 20 degC
+    heat: 75 W
+    base_temperature: 80 degC
+  expect_error: missing_input

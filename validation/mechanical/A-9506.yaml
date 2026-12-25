@@ -607,3 +607,51 @@ cases:
       value: 434.0
       unit: mm**2
   expect_error: missing_input
+- id: A-9506-R4
+  title: Pin hole that leaves no net section in the spigot
+  kind: reject
+  source: π·30²/4 − 24·30 = 707 − 720 mm² is negative for a 24 mm pin in a 30 mm spigot; before 1.0.1 the negative tension resistance dropped out of the utilization.
+  inputs:
+    moment:
+      value: 12.0
+      unit: kN*m
+    truss_depth:
+      value: 240.0
+      unit: mm
+    chords:
+      value: 4.0
+      unit: '1'
+    tension_chords:
+      value: 2.0
+      unit: '1'
+    pin_diameter:
+      value: 24.0
+      unit: mm
+    spigot_diameter:
+      value: 30.0
+      unit: mm
+    receiver_diameter:
+      value: 51.0
+      unit: mm
+    receiver_wall:
+      value: 8.0
+      unit: mm
+    pin_proof_strength:
+      value: 355.0
+      unit: MPa
+    pin_strength:
+      value: 510.0
+      unit: MPa
+    spigot_proof_strength:
+      value: 325.0
+      unit: MPa
+    spigot_strength:
+      value: 459.0
+      unit: MPa
+    receiver_proof_strength:
+      value: 297.0
+      unit: MPa
+    receiver_strength:
+      value: 324.0
+      unit: MPa
+  expect_error: invalid_value
