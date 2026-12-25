@@ -188,6 +188,34 @@ ROTATING_SYMBOLS = {
 }
 
 ROTATING = {
+    "mechanical/Q-7306": {
+        "group": "gas-compression",
+        "slug": "q-7306-axial-compressor-layout",
+        "guidance": (
+            "Start here with flow, pressure ratio and speed, and change the axial velocity and the hub ratio "
+            "until tip Mach number, last blade height and number of stages suit. Then check single stages "
+            "with Q-7304. Give outlet_axial_velocity to slow the flow towards the diffuser. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/Q-7308": {
+        "group": "gas-compression",
+        "slug": "q-7308-compressor-turbine-matching",
+        "guidance": (
+            "Take the two speed lines from the maps of the makers and compare the corrected speeds in the "
+            "result with those of the lines. Repeat it for other turbine inlet temperatures to draw the "
+            "running line and see how the distance to surge changes. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-9003": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9003-radial-turbine-losses",
+        "guidance": (
+            "Find diameter and speed with Q-9002 first, then use this to see which loss is largest and what "
+            "vane angle, exit diameter and clearance bring. If the rotor exit cannot pass the flow, change "
+            "tip_ratio in small steps. It is part of the hosted service."
+        ),
+    },
     "mechanical/Q-3007": {
         "group": "centrifugal-pumps",
         "slug": "q-3007-axial-pump-stage",

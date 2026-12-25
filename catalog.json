@@ -1015,7 +1015,7 @@
   },
   "counts": {
     "available": 4256,
-    "hosted": 646,
+    "hosted": 649,
     "planned": 0
   },
   "engine_changes": [
@@ -1067124,6 +1067124,55 @@
       "featured_case": "Q-7304-V1"
     },
     {
+      "id": "mechanical/Q-7306",
+      "name": "First layout of a multistage axial compressor",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Number of stages, annulus, blade heights and stage pressure ratios of a multistage axial compressor from flow, pressure ratio and speed, with the diffusion factors of all rotors and stators kept below a limit.",
+      "methods": [
+        "NASA SP-36 and balances along the mean radius (own derivation)"
+      ],
+      "related": [
+        "mechanical/Q-7304",
+        "mechanical/Q-7307",
+        "mechanical/Q-7009",
+        "mechanical/Q-7308"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多级轴流压气机初步设计",
+      "keywords": [
+        "axial compressor design",
+        "number of stages",
+        "multistage compressor",
+        "annulus",
+        "hub to tip ratio",
+        "diffusion factor",
+        "stage loading",
+        "blade height",
+        "mean line design",
+        "轴流压气机设计",
+        "多级轴流压缩机",
+        "级数",
+        "流道",
+        "轮毂比",
+        "扩散因子",
+        "叶片高度"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7306-axial-compressor-layout",
+      "guidance": "Start here with flow, pressure ratio and speed, and change the axial velocity and the hub ratio until tip Mach number, last blade height and number of stages suit. Then check single stages with Q-7304. Give outlet_axial_velocity to slow the flow towards the diffuser. It is part of the hosted service.",
+      "updated": "2026-12-25T16:07:20+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/Q-7307",
       "name": "Rotating stall: frequency on the blades and resonance",
       "version": "1.0.0",
@@ -1067380,6 +1067429,53 @@
         }
       ],
       "featured_case": "Q-7307-V1"
+    },
+    {
+      "id": "mechanical/Q-7308",
+      "name": "Working point of a compressor driven by its turbine",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Common working point of a compressor and the turbine on the same shaft from one speed line of each map, by the balance of flow, power and speed, with the pressure behind the turbine or the surplus power and the distance to surge.",
+      "methods": [
+        "NASA SP-36, chapter XVII"
+      ],
+      "related": [
+        "mechanical/Q-7304",
+        "mechanical/Q-7002",
+        "mechanical/Q-7202",
+        "mechanical/Q-9003"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "压气机与透平匹配点",
+      "keywords": [
+        "compressor turbine matching",
+        "gas generator",
+        "turbocharger matching",
+        "gas turbine off design",
+        "component map",
+        "corrected flow",
+        "surge margin",
+        "swallowing capacity",
+        "压气机透平匹配",
+        "燃气发生器",
+        "涡轮增压器匹配",
+        "特性曲线匹配",
+        "折合流量",
+        "喘振裕度"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7308-compressor-turbine-matching",
+      "guidance": "Take the two speed lines from the maps of the makers and compare the corrected speeds in the result with those of the lines. Repeat it for other turbine inlet temperatures to draw the running line and see how the distance to surge changes. It is part of the hosted service.",
+      "updated": "2026-12-25T16:07:20+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/Q-8002",
@@ -1077438,6 +1077534,52 @@
         }
       ],
       "featured_case": "Q-9002-V1"
+    },
+    {
+      "id": "mechanical/Q-9003",
+      "name": "Losses and efficiency of a radial inflow turbine",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Size, velocities and efficiency of a radial inflow turbine for a given power, flow and speed by the NASA design program, with the losses of nozzle vanes, rotor, disk friction, tip clearance and leaving velocity.",
+      "methods": [
+        "NASA TN D-8164"
+      ],
+      "related": [
+        "mechanical/Q-9001",
+        "mechanical/Q-9002",
+        "mechanical/Q-7302"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "向心透平损失与效率",
+      "keywords": [
+        "radial inflow turbine losses",
+        "turboexpander efficiency",
+        "radial turbine design",
+        "tip clearance loss",
+        "disk friction",
+        "windage",
+        "exit kinetic energy",
+        "nozzle loss",
+        "向心透平损失",
+        "透平膨胀机效率",
+        "径流式涡轮",
+        "轮盘摩擦",
+        "间隙损失",
+        "余速损失"
+      ],
+      "group": "expanders-drives-noise",
+      "slug": "q-9003-radial-turbine-losses",
+      "guidance": "Find diameter and speed with Q-9002 first, then use this to see which loss is largest and what vane angle, exit diameter and clearance bring. If the rotor exit cannot pass the flow, change tip_ratio in small steps. It is part of the hosted service.",
+      "updated": "2026-12-25T16:07:20+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/Q-9004",
