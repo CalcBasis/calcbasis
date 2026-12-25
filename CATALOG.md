@@ -220080,7 +220080,7 @@ When to use: Give the gas or its speed of sound; for a pump leave both out and u
 
 **Methods and sources**
 
-- Kinematics of the crank drive. Status: own_derivation. Piston travel, swept volume and inertia force of a crank with a connecting rod, the latter to the second order.
+- Rotation. Status: own_derivation. Speed at a radius and events per turn follow from the turns per second.
 - Compression of an ideal gas. Status: own_derivation. Derived from the first and second law with a constant ratio of specific heats; a constant compressibility factor multiplies the work.
 
 **Verification**: 7 cases (1 boundary, 3 hand_calculation, 3 reject), in [`validation/mechanical/Q-1006.yaml`](validation/mechanical/Q-1006.yaml).
@@ -222022,7 +222022,7 @@ When to use: Use this to name the peaks of a vibration or noise spectrum, or to 
 
 **Methods and sources**
 
-- Kinematics of the crank drive. Status: own_derivation. Piston travel, swept volume and inertia force of a crank with a connecting rod, the latter to the second order.
+- Rotation. Status: own_derivation. Speed at a radius and events per turn follow from the turns per second.
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/Q-3206.yaml`](validation/mechanical/Q-3206.yaml).
 
