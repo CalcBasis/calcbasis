@@ -740,7 +740,7 @@
     "crane-girders": {
       "name": "Crane girders and wheel loads",
       "name_zh": "起重机主梁与轮压",
-      "description": "Wheel loads of bridge cranes, trolleys on and beside the girder, equalizer beams, wheel base, end carriages and their bolted joint to the girder, the bridge frame under skewing forces, frames, lower cross beams, overhangs, corner loads and braking of gantry cranes, semi-gantry cranes with one leg, cranes on tyres, corner loads on uneven rails, largest girder moments, section properties, proportions and stresses of box girders, torsion from an offset rail and from side loads, air pressure and water in a closed box, wheel load below the rail, diaphragms, hangers of underslung runways, light rails on hangers, walkways and hand rails, festoon cables, plates that strengthen an old girder, girders with a lower end, corroded girders, lifting a sagging girder with heat, deflection and camber, camber from cutting to full load, four girders of ladle cranes, deflection of gantries with their legs, launching girders for bridges, turning a ship block with two trolleys, sideways movement of gantries, the natural frequency, and the time until a vibration dies down."
+      "description": "Wheel loads of bridge cranes, trolleys on and beside the girder, equalizer beams, wheel base, end carriages and their bolted joint to the girder, the bridge frame under skewing forces, frames, lower cross beams, overhangs, corner loads and braking of gantry cranes, semi-gantry cranes with one leg, cranes on tyres, light gantries pushed by hand, corner loads on uneven rails, largest girder moments, section properties, proportions and stresses of box girders, torsion from an offset rail and from side loads, air pressure and water in a closed box, wheel load below the rail, diaphragms, hangers of underslung runways, light rails on hangers, walkways and hand rails, festoon cables, plates that strengthen an old girder, girders with a lower end, corroded girders, lifting a sagging girder with heat, deflection and camber, camber from cutting to full load, four girders of ladle cranes, deflection of gantries with their legs, launching girders for bridges, turning a ship block with two trolleys, sideways movement of gantries, the natural frequency, and the time until a vibration dies down."
     },
     "crane-booms": {
       "name": "Booms, jibs and ropes of cranes",
@@ -750,7 +750,7 @@
     "crane-towers": {
       "name": "Tower crane masts and ties",
       "name_zh": "塔式起重机塔身与附着",
-      "description": "Loads at the mast foot, cross bases with ballast, travelling bases on rails, cast-in anchor legs, cranes that climb inside a building and their support beams, load curve, forces in the chords and diagonals of a mast and a jib, jibs on one or two ties, luffing jibs, flat-top jibs, the tower head, bending of a chord under the trolley, balance during climbing, the counterweight, turning with the wind out of service, the sway of the mast, reactions of its ties to a building, and forces in three or four tie rods, buckling of these rods and of mast chords, and the bolts of the ties at the building."
+      "description": "Loads at the mast foot, cross bases with ballast, travelling bases on rails, cast-in anchor legs, cranes that climb inside a building and their support beams, masts and ties of construction hoists, load curve, forces in the chords and diagonals of a mast and a jib, jibs on one or two ties, luffing jibs, flat-top jibs, the tower head, bending of a chord under the trolley, balance during climbing, the counterweight, turning with the wind out of service, the sway of the mast, reactions of its ties to a building, and forces in three or four tie rods, buckling of these rods and of mast chords, and the bolts of the ties at the building."
     },
     "crane-stability": {
       "name": "Crane stability and supports",
@@ -974,7 +974,7 @@
     }
   },
   "counts": {
-    "available": 3973,
+    "available": 3975,
     "hosted": 568,
     "planned": 0
   },
@@ -654450,6 +654450,425 @@
       "featured_case": "K-3415-V1"
     },
     {
+      "id": "mechanical/K-3416",
+      "name": "Light mobile gantry: pushing, tipping and beam",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Light gantry on castors that is pushed by hand with the load: push force on a sloping floor, largest wheel load, safety against tipping when it stops, and stress and sag of the beam.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load_mass",
+          "description": "Mass of load, hoist and trolley.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_Q",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_{Q}"
+        },
+        {
+          "name": "gantry_mass",
+          "description": "Mass of the whole gantry with its beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_g",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_{g}"
+        },
+        {
+          "name": "span",
+          "description": "Distance between the two legs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "wheel_base",
+          "description": "Distance of the castors of one leg in the direction of travel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "hook_height",
+          "description": "Height of the trolley above the floor. The load pulls there.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "mass_height",
+          "description": "Height of the centre of mass of the gantry. Without it half of h is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_g",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_g"
+        },
+        {
+          "name": "trolley_distance",
+          "description": "Distance of the trolley from the nearer leg while the gantry moves.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "trolley at the leg",
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "slope",
+          "description": "Slope of the floor in the direction of travel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "percent"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "level floor",
+            "unit": "percent"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "deceleration",
+          "description": "Deceleration when the gantry stops, for example at a sill.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "steady travel",
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "rolling_resistance",
+          "description": "Rolling resistance of the castors, from the maker or a test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.03,
+            "reason": "an assumed value for hard castors on a smooth floor",
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "lift_effect",
+          "description": "Extra share of the load from lifting.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no extra share",
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "beam_mass",
+          "description": "Mass of the beam for each metre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "beam_inertia",
+          "description": "Second moment of area of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "beam_modulus",
+          "description": "Section modulus of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus. About 70 GPa for aluminium.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 400.0,
+            "unit": "GPa"
+          },
+          "default": {
+            "value": 210.0,
+            "reason": "steel beam",
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "push_force",
+          "description": "Force to keep the gantry moving up the slope.",
+          "unit": "N",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "tipping_safety",
+          "description": "Holding moment over tipping moment.",
+          "unit": "1",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "largest_wheel_load",
+          "description": "Largest load on one castor.",
+          "unit": "kN",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "largest_deceleration",
+          "description": "Deceleration at which the gantry tips.",
+          "unit": "m/s**2",
+          "symbol": "a_t",
+          "symbol_latex": "a_t"
+        },
+        {
+          "name": "tipping_slope",
+          "description": "Slope at which the gantry tips at rest.",
+          "unit": "percent",
+          "symbol": "i_t",
+          "symbol_latex": "i_{t}"
+        },
+        {
+          "name": "side_pull",
+          "description": "Extra pull at the height h that tips the gantry.",
+          "unit": "kN",
+          "symbol": "H_t",
+          "symbol_latex": "H_{t}"
+        },
+        {
+          "name": "beam_moment",
+          "description": "Largest bending moment of the beam.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "beam_stress",
+          "description": "Bending stress of the beam.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "beam_deflection",
+          "description": "Sag of the beam with the load in the middle.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "α = arctan(i/100), G = (m_Q + m_g)·g, L = (m_Q·h + m_g·h_g)·g",
+          "latex": "\\begin{aligned} \\alpha &= \\arctan \\frac{i}{100}, \\quad G = (m_Q + m_g) g \\\\ L &= (m_Q h + m_g h_g) g \\end{aligned}"
+        },
+        {
+          "text": "F = G·(f·cos α + sin α)",
+          "latex": "F = G (f \\cos \\alpha + \\sin \\alpha)"
+        },
+        {
+          "text": "M_h = G·cos α·B/2, M_t = L·(sin α + a/g), ν = M_h/M_t",
+          "latex": "M_h = \\frac{G \\cos \\alpha B}{2}, \\quad M_t = L \\left( \\sin \\alpha + \\frac{a}{g} \\right), \\quad \\nu = \\frac{M_h}{M_t}"
+        },
+        {
+          "text": "R = [m_Q·(1 − x/S) + m_g/2]·g·cos α/2 + [m_Q·(1 − x/S)·h + m_g·h_g/2]·g·(sin α + a/g)/B",
+          "latex": "\\begin{aligned} m_1 &= m_Q \\left( 1 - \\frac{x}{S} \\right) \\\\ R &= \\frac{(m_1 + m_g / 2) g \\cos \\alpha}{2} + \\frac{(m_1 h + m_g h_g / 2) g}{B} \\left( \\sin \\alpha + \\frac{a}{g} \\right) \\end{aligned}"
+        },
+        {
+          "text": "a_t = g·(M_h/L − sin α), i_t = 100·G·B/(2·L), H_t = (M_h − M_t)/h",
+          "latex": "a_t = g \\left( \\frac{M_h}{L} - \\sin \\alpha \\right), \\quad i_t = \\frac{100 G B}{2 L}, \\quad H_t = \\frac{M_h - M_t}{h}"
+        },
+        {
+          "text": "M = (1 + ψ)·m_Q·g·S/4 + q·g·S²/8, σ = M/W",
+          "latex": "M = \\frac{(1 + \\psi) m_Q g S}{4} + \\frac{q g S^2}{8}, \\quad \\sigma = \\frac{M}{W}"
+        },
+        {
+          "text": "δ = m_Q·g·S³/(48·E·I) + 5·q·g·S⁴/(384·E·I)",
+          "latex": "\\delta = \\frac{m_Q g S^3}{48 E I} + \\frac{5 q g S^4}{384 E I}"
+        }
+      ],
+      "assumptions": [
+        "The gantry moves at a right angle to its beam. All four castors touch the floor.",
+        "Load and gantry slow down together. A load that swings can pull up to twice as much.",
+        "The beam rests freely on the legs. The gantry is the same on both sides."
+      ],
+      "limitations": [
+        "Many makers do not allow moving the gantry with a load. Follow their manual.",
+        "Starting needs more force than steady travel, above all when castors must turn or have stood for long.",
+        "The beam can also buckle sideways. That needs its own check, and so do legs and joints.",
+        "A castor that hits a cable or a gap stops the gantry at once. Keep the load low and the floor clear."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of rigid bodies",
+          "license_status": "own_derivation",
+          "note": "Balance of forces and moments, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-7002",
+        "mechanical/K-6316",
+        "mechanical/K-2501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/K-3416.yaml"
+      },
+      "name_zh": "轻型移动门架",
+      "keywords": [
+        "portable gantry crane push force",
+        "mobile a-frame gantry tipping",
+        "aluminium gantry on castors load",
+        "rolling gantry slope floor stability",
+        "移动 龙门架 手推 力",
+        "小型 龙门架 倾覆",
+        "轻型 门架 脚轮 轮压",
+        "手推 龙门吊 稳定",
+        "castor load of an aluminium gantry",
+        "小型龙门架脚轮轮压"
+      ],
+      "group": "crane-girders",
+      "slug": "k-3416-light-mobile-gantry",
+      "guidance": "Use this before you push a small gantry with a load on it. A high load and a short wheel base tip easily when a castor meets a sill. Compare the push force with what the people can hold on the slope, also on the way down. If the safety against tipping is low, lower the load close to the floor, move slowly, or set the load down and move it in another way.",
+      "updated": "2026-12-25T02:36:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 594,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/594"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-3416-V1"
+    },
+    {
       "id": "mechanical/K-4001",
       "name": "Lattice boom on luffing ropes: axial force and moments",
       "version": "1.0.0",
@@ -681777,6 +682196,432 @@
         }
       ],
       "featured_case": "K-6310-V2"
+    },
+    {
+      "id": "mechanical/K-6311",
+      "name": "Construction hoist: mast, ties and guide rollers",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mast of a construction hoist with a cage beside it: moments at the top tie, forces in the legs of the mast, pull and side force of the wall ties, load at the base and force on the guide rollers.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "cage_mass",
+          "description": "Mass of the cage with its drive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_c",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "load_mass",
+          "description": "Mass of the people and goods in the cage.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_Q",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_{Q}"
+        },
+        {
+          "name": "load_factor",
+          "description": "Factor on cage and load for moving and braking, from the maker or a code.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no factor",
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "cage_offset",
+          "description": "Distance from the mast axis to the common centre of mass of cage and load, in the direction of the cage.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "side_offset",
+          "description": "Distance of this centre at a right angle to e, from goods that stand at one end of the cage.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "centred load",
+            "unit": "m"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "rack_offset",
+          "description": "Distance from the mast axis to the rack, towards the cage.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "rack at the axis",
+            "unit": "m"
+          },
+          "symbol_latex": "e_{r}"
+        },
+        {
+          "name": "roller_distance",
+          "description": "Vertical distance of the guide rollers at the cage.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "ties",
+          "description": "Number of wall ties.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 60,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "tie_spacing",
+          "description": "Distance of the ties, also from the base to the lowest one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "free_length",
+          "description": "Length of the mast above the top tie.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "cage_height",
+          "description": "Height of the middle of the cage above the top tie.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "cage at the top tie",
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "mast_mass",
+          "description": "Mass of the mast for each metre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "leg_spacing",
+          "description": "Distance of the mast legs from axis to axis, square mast with four legs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "mast_wind",
+          "description": "Wind on the mast in the direction of e, for each metre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no wind",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "cage_wind",
+          "description": "Wind force on the cage in the same direction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no wind",
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "leg_force",
+          "description": "Largest push in a leg at the top tie.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "least_leg_force",
+          "description": "Smallest push there. Negative: the leg is pulled.",
+          "unit": "kN",
+          "symbol": "F_m",
+          "symbol_latex": "F_{m}"
+        },
+        {
+          "name": "tie_pull",
+          "description": "Force of the top tie in the direction of e.",
+          "unit": "kN",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "next_tie",
+          "description": "Force of the tie below. Negative: it acts the other way.",
+          "unit": "kN",
+          "symbol": "A_2",
+          "symbol_latex": "A_2"
+        },
+        {
+          "name": "tie_side_force",
+          "description": "Force of the top tie to the side.",
+          "unit": "kN",
+          "symbol": "A_s",
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "top_moment",
+          "description": "Moment of the mast at the top tie.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "side_moment",
+          "description": "Moment there to the side.",
+          "unit": "kN*m",
+          "symbol": "M_s",
+          "symbol_latex": "M_s"
+        },
+        {
+          "name": "base_load",
+          "description": "Load of the whole mast on its base.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "base_leg_force",
+          "description": "Load of one leg at the base.",
+          "unit": "kN",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "roller_force",
+          "description": "Force of the upper or lower guide rollers.",
+          "unit": "kN",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G = ψ·(m_c + m_Q)·g, M = G·e + W·z + w·h²/2, M_s = G·s",
+          "latex": "\\begin{aligned} G &= \\psi (m_c + m_Q) g \\\\ M &= G e + W z + \\frac{w h^2}{2}, \\quad M_s = G s \\end{aligned}"
+        },
+        {
+          "text": "X_{i−1} + 4·X_i + X_{i+1} = −w·L²/2, X_0 = 0, X_n = −M",
+          "latex": "X_{i-1} + 4 X_i + X_{i+1} = -\\frac{w L^2}{2}, \\quad X_0 = 0, \\quad X_n = -M"
+        },
+        {
+          "text": "A = W + w·h + w·L/2 + (X_{n−1} + M)/L, A_2 = w·L + (X_{n−2} − 2·X_{n−1} − M)/L",
+          "latex": "\\begin{aligned} A &= W + w h + \\frac{w L}{2} + \\frac{X_{n-1} + M}{L} \\\\ A_2 &= w L + \\frac{X_{n-2} - 2 X_{n-1} - M}{L} \\end{aligned}"
+        },
+        {
+          "text": "A_s: the same with w = W = 0 and M_s",
+          "latex": "A_s = A(w = 0, \\; W = 0, \\; M = M_s)"
+        },
+        {
+          "text": "F = (G + q·g·h)/4 + (M + M_s)/(2·b), F_m = (G + q·g·h)/4 − (M + M_s)/(2·b)",
+          "latex": "F, F_m = \\frac{G + q g h}{4} \\pm \\frac{M + M_s}{2 b}"
+        },
+        {
+          "text": "V = G + q·g·(n·L + h), F_b = V/4",
+          "latex": "V = G + q g (n L + h), \\quad F_b = \\frac{V}{4}"
+        },
+        {
+          "text": "R = G·|e − e_r|/a",
+          "latex": "R = \\frac{G |e - e_r|}{a}"
+        }
+      ],
+      "assumptions": [
+        "One cage, which stands above the top tie. This is the worst place for the mast.",
+        "The mast is a beam on stiff ties with a hinge at the base. Its legs share the load like a square with four points.",
+        "The wind pushes the same way as the offset of the cage pulls."
+      ],
+      "limitations": [
+        "Two cages with different loads need both cases: both cages at the top, and one at the top with the other at the base.",
+        "The bend of the mast under its own axial load is left out. A long free end needs a check with it.",
+        "Check the legs between the nodes, the diagonals, the bolts and the ties as well.",
+        "Also check the storm case with the cage at the base and the full wind on the mast."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of rigid bodies",
+          "license_status": "own_derivation",
+          "note": "Balance of forces and moments, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-5201",
+        "mechanical/K-5203",
+        "mechanical/K-5009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-6311.yaml"
+      },
+      "name_zh": "施工升降机导轨架与附墙架",
+      "keywords": [
+        "construction hoist mast wall tie force",
+        "rack and pinion hoist mast moment",
+        "builders hoist cage eccentric load",
+        "mast climbing lift tie reaction",
+        "施工升降机 导轨架 受力",
+        "施工电梯 附墙架 拉力",
+        "升降机 吊笼 偏心 弯矩",
+        "施工升降机 标准节 立管 力",
+        "rack and pinion hoist mast leg force",
+        "施工升降机标准节立管受力"
+      ],
+      "group": "crane-towers",
+      "slug": "k-6311-construction-hoist-mast",
+      "guidance": "Use this for hoists that carry people or goods along a building under construction. The cage hangs beside the mast and bends it. The top tie takes most of that moment, and the tie below often pushes instead of pulls. Compare the tie forces with the anchors in the wall. A shorter free end above the top tie helps little against the weight of the cage, but much against wind.",
+      "updated": "2026-12-25T02:36:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 594,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/594"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-6311-V1"
     },
     {
       "id": "mechanical/K-6312",
