@@ -2637,6 +2637,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "接触热阻",
         "接触传热系数",
         "贴合面热阻",
+        "接触面温差",
     ),
     "mechanical/H-1402": (
         "thermal interface material",
