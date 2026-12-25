@@ -34,7 +34,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'impeller-thrust' | 'canopy-hood' | 'stack-draft' | 'outgassing-decay'
   | 'balance-drum' | 'decoupler-loop' | 'building-zones' | 'priming-line' | 'machine-base'
   | 'jet-pump' | 'plant-room' | 'duct-bend-thrust' | 'choke-filter' | 'hand-pump'
-  | 'stage-thrust' | 'vertical-pump' | 'sealless-pump' | 'pipe-filling' | 'vaneless-diffuser' | 'indicator-diagram'
+  | 'stage-thrust' | 'vertical-pump' | 'sealless-pump' | 'pipe-filling' | 'vaneless-diffuser' | 'valve-events'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8776,7 +8776,7 @@ export const FIGURES: Record<string, FigureSpec> = {
     caption: 'The gas left in the clearance expands first, so new gas enters only over a part of the stroke. The area of the loop is the work.',
   },
   'mechanical/Q-8005': {
-    figure: 'indicator-diagram', title: 'Pressure and volume over one turn',
+    figure: 'valve-events', title: 'Pressure and volume over one turn',
     labels: { pb: 'p_b', pa: 'p_a', v2: 'v_2', v4: 'v_4', W: 'W', Vh: 'V_h', e: 'ε' },
     caption: 'The dots mark where the valves open. The area inside the lines is the indicated work.',
   },
