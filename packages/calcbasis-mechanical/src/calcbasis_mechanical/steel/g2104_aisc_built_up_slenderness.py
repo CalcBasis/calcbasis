@@ -11,16 +11,16 @@ _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 _KI = {"angles_back_to_back": 0.50, "channels_back_to_back": 0.75, "other": 0.86}
 
 AISC_E6 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E6 (built-up members)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter E, section E6 (built-up members)",
     publisher="AISC",
     license_status="method_cited",
-    note="For the buckling mode that shears the connectors. Snug-tight bolts: (L_c/r)_m = √((L_c/r)_o² + (a/r_i)²). "
-    "Welds or pretensioned bolts: (L_c/r)_m = (L_c/r)_o when a/r_i ≤ 40, otherwise √((L_c/r)_o² + (K_i·a/r_i)²), "
-    "K_i = 0.50 for angles back-to-back, 0.75 for channels back-to-back, 0.86 otherwise. The slenderness a/r_i of "
-    "each component between connectors must not exceed three-quarters of the governing slenderness of the "
-    "member. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="For the buckling mode that shears the connectors. Snug-tight bolts: (L_c/r)_m = √((L_c/r)_o² + "
+    "(a/r_i)²). Welds or pretensioned bolts: (L_c/r)_m = (L_c/r)_o when a/r_i ≤ 40, otherwise "
+    "√((L_c/r)_o² + (K_i·a/r_i)²), K_i = 0.50 for angles back-to-back, 0.75 for channels back-to-back, "
+    "0.86 otherwise. The slenderness a/r_i of each component between connectors must not exceed "
+    "three-quarters of the governing slenderness of the member. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on "
+    "2026-12-25.",
 )
 
 
@@ -59,7 +59,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Modified slenderness of built-up compression members (AISC 360 E6)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Slenderness to use for a compression member made of two or more shapes joined at intervals, such "
             "as double angles or double channels, by AISC 360 section E6. When the member buckles about the axis "

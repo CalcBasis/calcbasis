@@ -24,14 +24,13 @@ COEFFICIENTS = {
 }
 
 AISC_B4 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, section B4.1 and table B4.1b "
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, section B4.1 and table B4.1b "
     "(width-to-thickness ratios of compression elements, members subject to flexure)",
     publisher="AISC",
     license_status="method_cited",
-    note="Limiting ratios λ_p (compact to noncompact) and λ_r (noncompact to slender). Method cited; the table "
-    "is not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Limiting ratios λ_p (compact to noncompact) and λ_r (noncompact to slender). Method cited; the "
+    "table is not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised "
+    "in January 2025) on 2026-12-25.",
 )
 
 
@@ -79,7 +78,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Compact and noncompact limits λp, λr in flexure (AISC 360 B4.1b)",
-        version="1.1.0",
+        version="1.2.0",
         summary=(
             "Limiting width-to-thickness ratios λ_p and λ_r of a compression element of a steel beam by AISC "
             "360 table B4.1b, and whether the element is compact, noncompact or slender. It covers flanges of "
@@ -108,14 +107,14 @@ register(
         inputs=(
             Param(
                 "element",
-                "Type of element. rolled_flange: flanges of rolled I shapes, channels and tees (b/t, with b half "
-                "the flange width of an I shape). built_up_flange: flanges of doubly symmetric built-up I shapes "
-                "(needs web_slenderness). angle_leg: legs of single angles. minor_axis_flange: flanges of I "
-                "shapes and channels bent about the minor axis. tee_stem: stems of tees (d/t). i_web: webs of "
-                "doubly symmetric I shapes and channels (h/t_w). hss_flange: flanges of rectangular HSS (b/t). "
-                "cover_plate: flange cover plates and diaphragm plates between lines of fasteners or welds (b/t). "
-                "box_flange: flanges of box sections (b/t). "
-                "hss_web: webs of rectangular HSS and boxes (h/t). round_hss: round HSS (D/t).",
+                "Type of element. rolled_flange: flanges of rolled I shapes, channels and tees (b/t, with b "
+                "half the flange width of an I shape). built_up_flange: flanges of doubly symmetric built-up "
+                "I shapes (needs web_slenderness). angle_leg: legs of single angles. minor_axis_flange: "
+                "flanges of I shapes and channels bent about the minor axis. tee_stem: stems of tees (d/t). "
+                "i_web: webs of doubly symmetric I shapes and channels (h/t_w). hss_flange: flanges of "
+                "rectangular HSS (b/t). cover_plate: flange cover plates between lines of fasteners or welds "
+                "(b/t). box_flange: flanges of box sections (b/t). hss_web: webs of rectangular HSS and "
+                "boxes (h/t). round_hss: round HSS (D/t).",
                 kind="choice",
                 choices=tuple(COEFFICIENTS),
             ),
@@ -171,7 +170,7 @@ register(
             "stem of a tee: 0.84·√(E/F_y), 1.52·√(E/F_y)",
             "web of a doubly symmetric I shape or channel: 3.76·√(E/F_y), 5.70·√(E/F_y)",
             "flange of a rectangular HSS: 1.12·√(E/F_y), 1.40·√(E/F_y)",
-            "flange cover plate or diaphragm plate: 1.12·√(E/F_y), 1.40·√(E/F_y)",
+            "flange cover plate: 1.12·√(E/F_y), 1.40·√(E/F_y)",
             "flange of a box: 1.12·√(E/F_y), 1.49·√(E/F_y)",
             "web of a rectangular HSS or box: 2.42·√(E/F_y), 5.70·√(E/F_y)",
             "round HSS: λ_p = 0.07·E/F_y, λ_r = 0.31·E/F_y",

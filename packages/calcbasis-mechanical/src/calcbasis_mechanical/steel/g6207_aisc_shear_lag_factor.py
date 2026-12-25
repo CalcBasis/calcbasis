@@ -15,9 +15,9 @@ CASES = (
     "case_2",
     "case_3",
     "case_4",
-    "case_5",
-    "case_6_single",
-    "case_6_double",
+    "case_5_round",
+    "case_5_rectangular",
+    "case_6",
     "case_7_flange",
     "case_7_web",
     "case_8",
@@ -25,21 +25,26 @@ CASES = (
 OPEN_CASES = ("case_2", "case_4", "case_7_flange", "case_7_web", "case_8")
 
 AISC_D3 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter D, sections D2(b) and D3, Table D3.1",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter D, sections D2(b) and D3, "
+    "Table D3.1",
     publisher="AISC",
     license_status="method_cited",
     section="D3, equation D3-1 and Table D3.1 cases 1 to 8 with note [a]; D2(b), equation D2-2",
-    note="A_e = A_n·U. Case 1: U = 1.0. Case 2: U = 1 − x̄/l. Case 3: U = 1.0 with A_n the area of the directly "
-    "connected elements. Case 4: U = 3l²/(3l² + w²)·(1 − x̄/l), l = (l_1 + l_2)/2, l_1 and l_2 not less than 4 "
-    "times the weld size. Case 5 (round HSS, single concentric slotted gusset): l ≥ 1.3D, U = 1.0; D ≤ l < "
-    "1.3D, U = 1 − x̄/l with x̄ = D/π. Case 6 (rectangular HSS, l ≥ H): U = 1 − x̄/l, x̄ = (B² + 2BH)/(4(B + H)) "
-    "for a single concentric gusset, B²/(4(B + H)) for two side gussets. Case 7 (W, M, S, HP and tees cut from "
-    "them): flange with three or more fasteners per line, U = 0.90 if b_f ≥ 2d/3, otherwise 0.85; web with "
-    "four or more fasteners per line, U = 0.70. Case 8 (single and double angles): four or more fasteners per "
-    "line U = 0.80, three U = 0.60, fewer use case 2. For cases 7 and 8 the larger case 2 value may be used. "
-    "For open sections U need not be less than the connected gross area over the member gross area. Tensile "
-    "rupture P_n = F_u·A_e, φ_t = 0.75, Ω_t = 2.00. Method cited; text not reproduced. Checked against the "
-    "text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.",
+    note="A_e = A_n·U. Case 1: U = 1.0. Case 2: U = 1 − x̄/l. Case 3: U = 1.0 with A_n the area of the "
+    "directly connected elements. Case 4: U = 3l²/(3l² + w²)·(1 − x̄/l), l = (l_1 + l_2)/2, l_1 and l_2 "
+    "not less than 4 times the weld size. Case 5 (HSS with a single concentric gusset through slots): "
+    "round, U = [1 + (x̄/l)^3.2]^(−10), x̄ = R·sinθ/θ − t_p/2, with R the outside radius and 2θ the "
+    "angle of the wall on one side of the gusset (figure), so cosθ = t_p/(2R); rectangular, U = 1 − "
+    "x̄/l, x̄ = b − (2b² + tH − 2t²)/(2H + 4b − 4t), with b the wall height on one side of the gusset "
+    "(figure), b = (B − t_p)/2. Case 6 (rectangular HSS with two side gussets): U = (B·U_B + H·U_H)/(H "
+    "+ B), U_B = 3l²/(3l² + B²), U_H = 3l²/(3l² + H²). Case 7 (W, M, S, HP and tees cut from them): "
+    "flange with three or more fasteners per line, U = 0.90 if b_f ≥ 2d/3, otherwise 0.85; web with "
+    "four or more fasteners per line, U = 0.70. Case 8 (single and double angles): four or more "
+    "fasteners per line U = 0.80, three U = 0.60, fewer use case 2. For cases 7 and 8 the larger case 2 "
+    "value may be used. For open sections U need not be less than the connected gross area over the "
+    "member gross area. Tensile rupture P_n = F_u·A_e, φ_t = 0.75, Ω_t = 2.00. Method cited; text not "
+    "reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January "
+    "2025) on 2026-12-25.",
 )
 
 
@@ -65,6 +70,12 @@ def case_two(xbar: float, length: float) -> float:
     return u
 
 
+def round_eccentricity(d: float, tp: float) -> float:
+    """x̄ of a slotted round HSS from the gusset face: the centroid of the arc on one side of the gusset."""
+    theta = math.acos(tp / d)
+    return d / 2.0 * math.sin(theta) / theta - tp / 2.0
+
+
 def shear_lag(v, ctx) -> tuple[float, dict]:
     """(U, intermediate values) for the case in v."""
     case = v["case"]
@@ -85,32 +96,37 @@ def shear_lag(v, ctx) -> tuple[float, dict]:
         extra["connection_length_used"] = length
         w = v["plate_width"]
         return 3.0 * length**2 / (3.0 * length**2 + w**2) * case_two(v["eccentricity"], length), extra
-    if case == "case_5":
-        _need(v, ("diameter", "connection_length"), case)
-        d, length = v["diameter"], v["connection_length"]
-        if length < d - 1e-9:
+    if case == "case_5_round":
+        _need(v, ("diameter", "gusset_thickness", "connection_length"), case)
+        d, tp, length = v["diameter"], v["gusset_thickness"], v["connection_length"]
+        if tp >= d:
             raise CalcError(
-                "out_of_scope",
-                f"{CALC_ID}: l = {length:g} mm is less than D = {d:g} mm; Table D3.1 case 5 starts at l = D. No "
-                "result is returned.",
-                hint="Lengthen the gusset weld to at least D.",
+                "invalid_value",
+                f"{CALC_ID}: the gusset thickness must be smaller than D. No result is returned.",
+                hint="gusset_thickness is the plate thickness, not its width.",
             )
-        xbar = d / math.pi
+        xbar = round_eccentricity(d, tp)
         extra["eccentricity_used"] = xbar
-        return (1.0 if length >= 1.3 * d else 1.0 - xbar / length), extra
-    if case in ("case_6_single", "case_6_double"):
+        return (1.0 + (xbar / length) ** 3.2) ** -10.0, extra
+    if case == "case_5_rectangular":
+        _need(v, ("width", "height", "wall_thickness", "gusset_thickness", "connection_length"), case)
+        b, h, t = v["width"], v["height"], v["wall_thickness"]
+        leg = (b - v["gusset_thickness"]) / 2.0
+        if leg <= t or h <= 2.0 * t:
+            raise CalcError(
+                "invalid_value",
+                f"{CALC_ID}: the wall and gusset thicknesses do not fit in B = {b:g} mm and H = {h:g} mm. No result "
+                "is returned.",
+                hint="B is measured across the gusset, H along it.",
+            )
+        xbar = leg - (2.0 * leg**2 + t * h - 2.0 * t**2) / (2.0 * h + 4.0 * leg - 4.0 * t)
+        extra["eccentricity_used"] = xbar
+        return case_two(xbar, v["connection_length"]), extra
+    if case == "case_6":
         _need(v, ("width", "height", "connection_length"), case)
         b, h, length = v["width"], v["height"], v["connection_length"]
-        if length < h - 1e-9:
-            raise CalcError(
-                "out_of_scope",
-                f"{CALC_ID}: l = {length:g} mm is less than H = {h:g} mm; Table D3.1 case 6 needs l ≥ H. No result "
-                "is returned.",
-                hint="Lengthen the gusset weld to at least H.",
-            )
-        xbar = (b**2 + 2.0 * b * h) / (4.0 * (b + h)) if case == "case_6_single" else b**2 / (4.0 * (b + h))
-        extra["eccentricity_used"] = xbar
-        return 1.0 - xbar / length, extra
+        side = 3.0 * length**2
+        return (b * side / (side + b**2) + h * side / (side + h**2)) / (b + h), extra
     _need(v, ("fasteners_per_line",), case)
     n = v["fasteners_per_line"]
     if case == "case_7_flange":
@@ -183,12 +199,12 @@ register(
     Calculation(
         id=CALC_ID,
         name="Shear lag factor and effective net area (AISC 360 D3, Table D3.1)",
-        version="1.0.0",
+        version="2.0.0",
         summary=(
-            "Shear lag factor U and effective net area A_e = A_n·U of a tension member end connection by AISC 360 "
-            "section D3 and Table D3.1, cases 1 to 8: partial connections, plates welded along the edges, slotted "
-            "round HSS, rectangular HSS with gussets, bolted W and tee flanges or webs, and bolted angles. "
-            "Optionally the tensile rupture strength by D2(b)."
+            "Shear lag factor U and effective net area A_e = A_n·U of a tension member end connection by "
+            "AISC 360 section D3 and Table D3.1, cases 1 to 8: partial connections, plates welded along the "
+            "edges, slotted round HSS, rectangular HSS with one or two gussets, bolted W and tee flanges or "
+            "webs, and bolted angles. Optionally the tensile rupture strength by D2(b)."
         ),
         keywords=(
             "AISC 360",
@@ -210,9 +226,10 @@ register(
             Param(
                 "case",
                 "Table D3.1 case: case_1 load to every element; case_2 some elements, U = 1 − x̄/l; case_3 "
-                "transverse welds to some elements; case_4 plate or element with longitudinal welds only; case_5 "
-                "round HSS with one slotted gusset; case_6_single, case_6_double rectangular HSS with one central or "
-                "two side gussets; case_7_flange, case_7_web bolted W, M, S, HP or tee; case_8 bolted angles.",
+                "transverse welds to some elements; case_4 plate or element with longitudinal welds only; "
+                "case_5_round, case_5_rectangular HSS with one concentric gusset through slots; case_6 "
+                "rectangular HSS with two side gussets; case_7_flange, case_7_web bolted W, M, S, HP or tee; "
+                "case_8 bolted angles.",
                 kind="choice",
                 choices=CASES,
             ),
@@ -241,19 +258,34 @@ register(
                 "a",
                 required=False,
             ),
-            _p("diameter", "Outside diameter D of the round HSS (case 5).", "mm", "D", required=False),
+            _p("diameter", "Outside diameter D of the round HSS (case 5, round).", "mm", "D", required=False),
             _p(
                 "width",
-                "Width B of the rectangular HSS, measured 90° to the plane of the connection (case 6).",
+                "Width B of the rectangular HSS, measured 90° to the plane of the connection (case 5 "
+                "rectangular, case 6).",
                 "mm",
                 "B",
                 required=False,
             ),
             _p(
                 "height",
-                "Height H of the rectangular HSS, in the plane of the connection (case 6).",
+                "Height H of the rectangular HSS, in the plane of the connection (case 5 rectangular, case 6).",
                 "mm",
                 "H",
+                required=False,
+            ),
+            _p(
+                "wall_thickness",
+                "Design wall thickness t of the rectangular HSS (case 5, rectangular).",
+                "mm",
+                "t",
+                required=False,
+            ),
+            _p(
+                "gusset_thickness",
+                "Thickness t_p of the gusset through the slots (case 5).",
+                "mm",
+                "t_p",
                 required=False,
             ),
             _p("flange_width", "Flange width b_f (case 7, flange).", "mm", "b_f", required=False),
@@ -314,7 +346,7 @@ register(
                 "U_table",
                 intermediate=True,
             ),
-            Output("eccentricity_used", "x̄ of cases 5 and 6.", "mm", "x̄", intermediate=True),
+            Output("eccentricity_used", "x̄ of case 5, from the face of the gusset.", "mm", "x̄", intermediate=True),
             Output("connection_length_used", "l = (l_1 + l_2)/2 of case 4.", "mm", "l", intermediate=True),
             Output("case_2_value", "1 − x̄/l when given for cases 7 and 8.", "1", "U_2", intermediate=True),
             Output("area_ratio", "A_conn/A_g.", "1", intermediate=True),
@@ -324,9 +356,9 @@ register(
             "case 1, case 3: U = 1.0",
             "case 2: U = 1 − x̄/l",
             "case 4: U = 3l²/(3l² + w²)·(1 − x̄/l), l = (l_1 + l_2)/2",
-            "case 5: U = 1.0 (l ≥ 1.3D); U = 1 − x̄/l, x̄ = D/π (D ≤ l < 1.3D)",
-            "case 6, single gusset: U = 1 − x̄/l, x̄ = (B² + 2BH)/(4(B + H))",
-            "case 6, two side gussets: U = 1 − x̄/l, x̄ = B²/(4(B + H))",
+            "case 5, round: U = [1 + (x̄/l)^3.2]^(−10), x̄ = (D/2)·sinθ/θ − t_p/2, cosθ = t_p/D",
+            "case 5, rectangular: U = 1 − x̄/l, x̄ = b − (2b² + tH − 2t²)/(2H + 4b − 4t), b = (B − t_p)/2",
+            "case 6: U = (B·U_B + H·U_H)/(B + H), U_B = 3l²/(3l² + B²), U_H = 3l²/(3l² + H²)",
             "case 7 flange, n ≥ 3: U = 0.90 (b_f ≥ 2d/3), 0.85 otherwise",
             "case 7 web, n ≥ 4: U = 0.70",
             "case 8: U = 0.80 (n ≥ 4), 0.60 (n = 3)",
@@ -340,9 +372,10 @@ register(
             "them.",
         ),
         limitations=(
-            "Round HSS with l < D and rectangular HSS with l < H are outside Table D3.1 and are refused.",
+            "The net area of a slotted HSS must leave out the slot where the weld does not go around the end "
+            "of the gusset (B4.3); A_n is an input.",
             "Block shear (J4.3) and gross section yielding (D2(a)) are not computed here.",
-            "AISC 360-22 was not read; check the edition your project uses.",
+            "An HSS welded all around its end has no shear lag; use case_1 for it.",
         ),
         sources=(AISC_D3,),
         related=("mechanical/G-4004", "mechanical/G-2007"),

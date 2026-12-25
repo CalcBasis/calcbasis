@@ -946,8 +946,8 @@ def test_aisc_shear_of_angles_stress_checks_and_stability_method_limits():
     lrfd = system_stiffness(6.0e8, 12000.0, 3, 200000.0, 2.0e7, 1.0, "LRFD")
     asd = system_stiffness(4.0e8, 12000.0, 3, 200000.0, 2.0e7, 1.0, "ASD")
     assert lrfd == pytest.approx(asd)
-    # equation A-6-11a of the July 2016 printing: (1/0.75)·2.4·L/(n·E·I_yeff)·M_r²
-    assert lrfd == pytest.approx(2.4 * 12000.0 / (0.75 * 3 * 200000.0 * 2.0e7) * 6.0e8**2)
+    # appendix 6 of AISC 360-22: (1/0.75)·3.6·L/(n·E·I_yeff)·M_r²
+    assert lrfd == pytest.approx(3.6 * 12000.0 / (0.75 * 3 * 200000.0 * 2.0e7) * 6.0e8**2)
     assert web_stiffness(200000.0, 500.0, 10.0, 0.0, 0.0) == pytest.approx(3.3 * 200000.0 / 500.0 * 62500.0)
     limits = _run("G-4304", drift_ratio=1.5000001, design_basis="LRFD", required_axial="10 kN", yield_axial="100 kN")
     assert limits["effective_length_method_permitted"] == 0.0
@@ -3065,10 +3065,29 @@ def test_aisc_stud_reduction_factors_and_load_transfer_split():
 
 
 def test_aisc_shear_lag_cases_and_plate_to_round_hss_trends():
-    common = dict(net_area="4000 mm**2", width="150 mm", height="200 mm", connection_length="250 mm")
-    single = _run("G-6207", case="case_6_single", **common)
-    double = _run("G-6207", case="case_6_double", **common)
-    assert double["shear_lag_factor"] > single["shear_lag_factor"]
+    # Case 5: a slotted HSS tends to U = 1 as the gusset gets longer, and a thicker gusset is nearer the centroid.
+    slotted = dict(net_area="4000 mm**2", diameter="168 mm", case="case_5_round")
+    short, long_ = (
+        _run("G-6207", connection_length=f"{length} mm", gusset_thickness="12 mm", **slotted)["shear_lag_factor"]
+        for length in (150, 1500)
+    )
+    assert short < long_ < 1.0
+    assert long_ == pytest.approx(1.0, abs=1e-3)
+    thick = _run("G-6207", connection_length="150 mm", gusset_thickness="25 mm", **slotted)
+    assert thick["shear_lag_factor"] > short
+    # The table's x̄ of a rectangular HSS is the centroid of the U-shaped half, measured from the gusset face.
+    box = _run(
+        "G-6207",
+        case="case_5_rectangular",
+        net_area="4000 mm**2",
+        width="150 mm",
+        height="200 mm",
+        wall_thickness="8 mm",
+        gusset_thickness="10 mm",
+        connection_length="250 mm",
+    )
+    flange, legs = 200.0 * 8.0, 2.0 * 62.0 * 8.0
+    assert box["eccentricity_used"] == pytest.approx((flange * 66.0 + legs * 31.0) / (flange + legs))
     # Case 4 tends to case 2 as the plate gets narrow.
     narrow = _run(
         "G-6207",
@@ -3371,7 +3390,7 @@ def test_joint_classes_follow_the_moment_and_stiffness_limits():
     assert types == [3, 2, 2, 1]
 
 
-def test_tau_b_is_continuous_and_net_modulus_matches_exact_even_rows():
+def test_tau_b_is_continuous_and_net_modulus_is_exact():
     from calcbasis_mechanical.steel.g2505_aisc_alignment_chart_adjusted import tau_b
     from calcbasis_mechanical.steel.g6315_aisc_connecting_element_flexure import net_plastic_modulus
 
@@ -3396,11 +3415,8 @@ def test_tau_b_is_continuous_and_net_modulus_matches_exact_even_rows():
                 z += t * (yb * yb + ya * ya) / 2
         return z
 
-    for n in (2, 4, 6):
+    for n in range(1, 7):
         assert net_plastic_modulus(10, 75, 24, n) == pytest.approx(exact(10, 75, 24, n), rel=1e-12)
-    for n in (1, 3, 5):
-        gap = exact(10, 75, 24, n) - net_plastic_modulus(10, 75, 24, n)
-        assert gap == pytest.approx(10 * 24 * (75 - 24) / 2, rel=1e-9)
 
 
 def test_story_buckling_k2_returns_alignment_chart_k_for_a_uniform_story():
@@ -3424,7 +3440,7 @@ def test_fire_factors_return_table_rows_and_critical_temperatures_match_table_4_
     for row in EN_TABLE:
         assert factors("en_1993_1_2", row[0]) == pytest.approx(row[1:], abs=1e-12)
     for row in AISC_TABLE[1:]:
-        assert factors("aisc_360_16", (row[0] - 32.0) * 5.0 / 9.0) == pytest.approx(row[1:], abs=1e-9)
+        assert factors("aisc_360_22", (row[0] - 32.0) * 5.0 / 9.0) == pytest.approx(row[1:], abs=1e-9)
     for mu0, theta in ((0.22, 711), (0.30, 664), (0.40, 620), (0.50, 585), (0.60, 554), (0.62, 549), (0.70, 526)):
         assert abs(critical_temperature(mu0) - theta) <= 0.5
 
@@ -4006,7 +4022,7 @@ def test_batch89_joint_stiffness_class_column_base_stiffness_composite_shear():
     assert reduced["rotational_stiffness"] == pytest.approx(reduced["initial_stiffness"] / 1.25**2.7)
     shear = _run(
         "G-7519",
-        member_type="filled_or_encased",
+        member_type="encased",
         design_basis="LRFD",
         steel_shear="500 kN",
         steel_web_case="other",

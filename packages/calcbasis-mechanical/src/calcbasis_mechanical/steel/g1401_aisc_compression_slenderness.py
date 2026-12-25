@@ -22,14 +22,13 @@ COEFFICIENTS = {
 }
 
 AISC_B4 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, section B4.1 and table B4.1a "
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, section B4.1 and table B4.1a "
     "(width-to-thickness ratios of compression elements, members subject to axial compression)",
     publisher="AISC",
     license_status="method_cited",
     note="Limiting ratios λ_r between nonslender and slender elements. Method cited; the table is not "
-    "reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    "reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January "
+    "2025) on 2026-12-25.",
 )
 
 
@@ -68,7 +67,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Slender element limit λr in compression (AISC 360 B4.1a)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Limiting width-to-thickness ratio λ_r of a plate element of a steel member in axial compression "
             "by AISC 360 table B4.1a, and whether the element is nonslender or slender. It covers flanges of "

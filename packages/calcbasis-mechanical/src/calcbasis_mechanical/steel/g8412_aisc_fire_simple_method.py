@@ -13,18 +13,21 @@ _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 PHI = 0.90
 
 AISC = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings",
     publisher="AISC",
     license_status="method_cited",
-    section="Appendix 4.1.2, 4.2.3b, 4.2.4d(a) to (c), equations (A-4-2) to (A-4-10M), table A-4.2.1",
-    note="Design by analysis is LRFD (section B3.1). At or below 400°F (200°C) member strengths are found without "
-    "temperature effects. Tension: chapter D with F_y(T). Compression: F_cr(T) = [0.42^√(F_y(T)/F_e(T))]·F_y(T), "
-    "F_e(T) from (E3-4) with E(T). Flexure, doubly symmetric members, lateral-torsional buckling: L_b ≤ L_r(T): "
-    "M_n(T) = C_b{M_r(T) + [M_p(T) − M_r(T)][1 − L_b/L_r(T)]^c_x} ≤ M_p(T); L_b > L_r(T): M_n(T) = F_cr(T)S_x ≤ "
-    "M_p(T), F_cr(T) = C_bπ²E(T)/(L_b/r_ts)²·√(1 + 0.078(Jc/(S_xh_o))(L_b/r_ts)²); L_r(T) = 1.95r_ts(E(T)/F_L(T))"
-    "√(Jc/(S_xh_o) + √((Jc/(S_xh_o))² + 6.76(F_L(T)/E(T))²)); M_r(T) = F_L(T)S_x; F_L(T) = F_y(k_p − 0.3k_y); "
-    "M_p(T) = F_y(T)Z_x; c_x = 0.6 + T/250 ≤ 3.0 (T in °C). Method cited; text not reproduced. Checked against the "
-    "AISC 360-16 text (2016-07-07 printing) on 2026-12-19.",
+    section="Appendix 4.1.2, 4.2.3b, 4.2.4d(a), (b) and (e), equations (A-4-9) and (A-4-13) to (A-4-19M), "
+    "table A-4.2.1",
+    note="Design by analysis is LRFD (section B3.1). At or below 400°F (200°C) member strengths are found "
+    "without temperature effects. Tension: chapter D with F_y(T). Compression: F_cr(T) = "
+    "[0.42^√(F_y(T)/F_e(T))]·F_y(T), F_e(T) from (E3-4) with E(T). Flexure, doubly symmetric members, "
+    "lateral-torsional buckling: L_b ≤ L_r(T): M_n(T) = C_b{M_r(T) + [M_p(T) − M_r(T)][1 − "
+    "L_b/L_r(T)]^c_x} ≤ M_p(T); L_b > L_r(T): M_n(T) = F_cr(T)S_x ≤ M_p(T), F_cr(T) = "
+    "C_bπ²E(T)/(L_b/r_ts)²·√(1 + 0.078(Jc/(S_xh_o))(L_b/r_ts)²); L_r(T) = "
+    "1.95r_ts(E(T)/F_L(T))√(Jc/(S_xh_o) + √((Jc/(S_xh_o))² + 6.76(F_L(T)/E(T))²)); M_r(T) = F_L(T)S_x; "
+    "F_L(T) = F_y(k_p − 0.3k_y); M_p(T) = F_y(T)Z_x; c_x = 0.6 + T/250 ≤ 3.0 (T in °C). Method cited; "
+    "text not reproduced. The 2022 edition writes F_n(T) for F_cr(T) in compression. Checked against "
+    "the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -34,7 +37,7 @@ def _need(v, names, what):
         raise CalcError(
             "missing_input",
             f"{CALC_ID}: {what} needs {', '.join(missing)}. No result is returned.",
-            hint="See AISC 360-16 appendix 4.2.4d.",
+            hint="See AISC 360-22 appendix 4.2.4d.",
         )
 
 
@@ -53,7 +56,13 @@ def _formula(v, ctx):
             f"{CALC_ID}: {t:g} °C is above 1200 °C, the end of table A-4.2.1. No result is returned.",
             hint="All factors are zero at 1200 °C.",
         )
-    ke, kp, ky = factors("aisc_360_16", t)
+    if v["yield_strength"] > 450.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: Appendix 4.2.3b covers steel with F_y up to 450 MPa. No result is returned.",
+            hint="For stronger steel use properties from tests.",
+        )
+    ke, kp, ky = factors("aisc_360_22", t)
     if ky <= 0.0:
         raise CalcError(
             "out_of_scope",
@@ -107,7 +116,7 @@ def _formula(v, ctx):
             raise CalcError(
                 "out_of_scope",
                 f"{CALC_ID}: F_L(T) = F_y(k_p − 0.3k_y) = {fl:.3g} MPa is not positive at {t:g} °C. No result is returned.",
-                hint="Equation (A-4-8) gives no positive value here.",
+                hint="Equation (A-4-17) gives no positive value here.",
             )
         jc = j / (sx * ho)
         lr = 1.95 * rts * et / fl * math.sqrt(jc + math.sqrt(jc**2 + 6.76 * (fl / et) ** 2))
@@ -142,12 +151,12 @@ register(
     Calculation(
         id=CALC_ID,
         name="Member strength in fire by the AISC simple method: tension, compression, flexure (AISC 360 appendix 4.2.4d)",
-        version="1.0.0",
+        version="2.0.0",
         summary=(
-            "Design strength at elevated temperature of a steel member by the simple method of AISC 360-16 "
-            "appendix 4.2.4d, with table A-4.2.1 properties: tension yielding with F_y(T), flexural buckling with "
-            "F_cr(T) = 0.42^√(F_y(T)/F_e(T))·F_y(T), and lateral-torsional buckling of doubly symmetric I shapes "
-            "with equations (A-4-3) to (A-4-10M), φ = 0.90."
+            "Design strength at elevated temperature of a steel member by the simple method of AISC 360-22 "
+            "appendix 4.2.4d, with table A-4.2.1 properties: tension yielding with F_y(T), flexural buckling "
+            "with F_cr(T) = 0.42^√(F_y(T)/F_e(T))·F_y(T), and lateral-torsional buckling of doubly symmetric "
+            "I shapes with equations (A-4-13) to (A-4-19M), φ = 0.90."
         ),
         keywords=(
             "AISC 360 appendix 4 simple method",
@@ -280,9 +289,11 @@ register(
             "φ = 0.90 for tension yielding, compression and flexure, the chapter D, E and F values used with B3.1.",
         ),
         limitations=(
-            "Tension rupture, shear, torsion, combined forces and composite beams (A-4-11) are not covered.",
-            "Compression is flexural buckling of members without slender elements; flexure is lateral-torsional "
-            "buckling of compact, doubly symmetric I shapes.",
+            "Tension rupture, shear, torsion, combined forces, filled composite columns and walls, composite "
+            "beams and the critical temperature method are not covered.",
+            "Compression is flexural buckling of members without slender elements; flexure is "
+            "lateral-torsional buckling of compact, doubly symmetric rolled wide-flange shapes. The help of "
+            "cooler columns above and below a gravity column (A-4-10) is left out, on the safe side.",
             "The steel temperature is an input; heat transfer is not calculated. The required strength comes from "
             "load combination (A-4-1).",
         ),

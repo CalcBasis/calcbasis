@@ -15,15 +15,16 @@ from .g1406_gb_compression_plate_slenderness import basic_limit as gb_compressio
 CALC_ID = "mechanical/G-1410"
 
 AISC = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, section B4.1, table B4.1a and table B4.1b",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, section B4.1, table B4.1a and table B4.1b",
     publisher="AISC",
     license_status="method_cited",
     section="B4.1 (1a)(a), (1b)(a) and (1b)(b); table B4.1a cases 1, 2 and 5; table B4.1b cases 10, 11 and 15",
-    note="Flange width b = b_f/2 for I-shaped members; web h = clear distance between flanges less the fillet at "
-    "each flange (rolled) or the clear distance between flanges (welded). Compression: λ_r = 0.56√(E/F_y) rolled "
-    "flange, 0.64√(k_c·E/F_y) built-up flange, 1.49√(E/F_y) web. Flexure: flange 0.38 and 1.0√(E/F_y) rolled, "
-    "0.95√(k_c·E/F_L) built-up with F_L = 0.7·F_y, web 3.76 and 5.70√(E/F_y). Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-21.",
+    note="Flange width b = b_f/2 for I-shaped members; web h = clear distance between flanges less the "
+    "fillet at each flange (rolled) or the clear distance between flanges (welded). Compression: λ_r = "
+    "0.56√(E/F_y) rolled flange, 0.64√(k_c·E/F_y) built-up flange, 1.49√(E/F_y) web. Flexure: flange "
+    "0.38 and 1.0√(E/F_y) rolled, 0.95√(k_c·E/F_L) built-up with F_L = 0.7·F_y, web 3.76 and "
+    "5.70√(E/F_y). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 "
+    "(August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 EN = Source(
     title="EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings, table 5.2 "
@@ -176,7 +177,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Classification of an I or H section: AISC 360, EN 1993-1-1 and GB 50017 compared",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Classifies the flanges and web of one doubly symmetric I or H section, rolled or welded, under major-axis "
             "bending or axial compression in three codes side by side. Each code measures the plates its own way "

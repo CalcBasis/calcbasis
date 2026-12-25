@@ -14,20 +14,20 @@ CALC_ID = "mechanical/G-6009"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J10 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, sections J10.1, J10.2, J10.3, "
-    "J10.5 and J10.7",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, sections J10.1, J10.2, "
+    "J10.3, J10.5 and J10.7",
     publisher="AISC",
     license_status="method_cited",
     section="J10, equations J10-1 to J10-5 and J10-8",
-    note="Tensile force: flange local bending R_n = 6.25·F_yf·t_f² (halved within 10t_f of the member end; "
-    "φ = 0.90, Ω = 1.67) and web local yielding. Compressive force: web local yielding R_n = F_yw·t_w·(5k + l_b), "
-    "or (2.5k + l_b) within d of the end (φ = 1.00, Ω = 1.50); web local crippling R_n = 0.80·t_w²·[1 + "
-    "3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w) at d/2 or more from the end, 0.40·t_w²·[...] closer, with "
-    "(4l_b/d − 0.2) when l_b/d > 0.2 (φ = 0.75, Ω = 2.00); web compression buckling for a pair of forces "
-    "R_n = 24·t_w³·√(E·F_yw)/h, halved within d/2 of the end (φ = 0.90, Ω = 1.67). Where the required strength "
-    "exceeds the available strength, stiffeners or doublers are provided for the difference (J10.7, J10.8). "
-    "Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, "
-    "2016) on 2026-12-19; the 2022 edition was not read.",
+    note="Tensile force: flange local bending R_n = 6.25·F_yf·t_f² (halved within 10t_f of the member end; φ "
+    "= 0.90, Ω = 1.67) and web local yielding. Compressive force: web local yielding R_n = F_yw·t_w·(5k "
+    "+ l_b), or (2.5k + l_b) within d of the end (φ = 1.00, Ω = 1.50); web local crippling R_n = "
+    "0.80·t_w²·[1 + 3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w) at d/2 or more from the end, "
+    "0.40·t_w²·[...] closer, with (4l_b/d − 0.2) when l_b/d > 0.2 (φ = 0.75, Ω = 2.00); web compression "
+    "buckling for a pair of forces R_n = 24·t_w³·√(E·F_yw)/h, halved within d/2 of the end (φ = 0.90, Ω "
+    "= 1.67). Where the required strength exceeds the available strength, stiffeners or doublers are "
+    "provided for the difference (J10.7, J10.8). Method cited; text not reproduced. Checked against the "
+    "text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 NAMES = {1.0: "flange local bending", 2.0: "web local yielding", 3.0: "web local crippling", 4.0: "web buckling"}
@@ -96,7 +96,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Column stiffener check at beam flange forces (AISC 360 J10)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Checks a wide-flange column where a beam flange (or moment plate) delivers a concentrated force, by "
             "AISC 360 section J10: flange local bending and web local yielding for a tensile force, web local "
@@ -247,7 +247,7 @@ register(
             "Web sidesway buckling (J10.4) concerns beams, not columns at moment connections; see G-5204.",
             "Panel-zone shear (J10.6) is a separate check; see G-6001.",
             "Stiffener sizing is in G-6006.",
-            "AISC 360-22 was not read; check the edition your project uses.",
+            "HSS and other sections than wide-flange columns are not covered.",
         ),
         sources=(AISC_J10,),
         related=(

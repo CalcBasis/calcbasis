@@ -8,19 +8,19 @@ CALC_ID = "mechanical/G-7508"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_C_I3 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, commentary I3.2",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, commentary I3.2",
     publisher="AISC",
     license_status="method_cited",
     section="Commentary I3.2, equations C-I3-1 to C-I3-4",
     note="Lower bound moment of inertia I_LB = I_s + A_s(Y_ENA − d_3)² + (ΣQ_n/F_y)(2d_3 + d_1 − Y_ENA)² "
-    "(C-I3-1), Y_ENA = [A_s·d_3 + (ΣQ_n/F_y)(2d_3 + d_1)]/[A_s + ΣQ_n/F_y] (C-I3-2); d_1 from the concrete "
-    "compression force and d_3 from the resultant steel tension force for full yield, both to the top of the "
-    "steel. I_LB is conservative, about the mean plus one standard deviation of 120 tests. Equivalent moment "
-    "of inertia I_equiv = I_s + √(ΣQ_n/C_f)(I_tr − I_s) (C-I3-3), effective section modulus S_eff = S_s + "
-    "√(ΣQ_n/C_f)(S_tr − S_s) (C-I3-4), C_f the smaller of A_s·F_y and 0.85f'_c·A_c; C-I3-3 and C-I3-4 should "
-    "not be used for ΣQ_n/C_f < 0.25. The former 0.75 factor on I_equiv was removed. Method cited; text not "
-    "reproduced. Checked against the text of ANSI/AISC 360-16 with commentary (printing of July 7, 2016) on "
-    "2026-12-20.",
+    "(C-I3-1), Y_ENA = [A_s·d_3 + (ΣQ_n/F_y)(2d_3 + d_1)]/[A_s + ΣQ_n/F_y] (C-I3-2); d_1 from the "
+    "concrete compression force and d_3 from the resultant steel tension force for full yield, both to "
+    "the top of the steel. I_LB is conservative, about the mean plus one standard deviation of 120 "
+    "tests. Equivalent moment of inertia I_equiv = I_s + √(ΣQ_n/C_f)(I_tr − I_s) (C-I3-3), effective "
+    "section modulus S_eff = S_s + √(ΣQ_n/C_f)(S_tr − S_s) (C-I3-4), C_f the smaller of A_s·F_y and "
+    "0.85f'_c·A_c; C-I3-3 and C-I3-4 should not be used for ΣQ_n/C_f < 0.25. The former 0.75 factor on "
+    "I_equiv was removed. Method cited; text not reproduced. Checked against the text of ANSI/AISC "
+    "360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 OWN = Source(
     title="CalcBasis note on the reference axis of Y_ENA",
@@ -92,7 +92,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Lower bound and equivalent moment of inertia of composite beams (AISC 360)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Lower bound moment of inertia I_LB of a composite beam with steel anchors, and the equivalent "
             "moment of inertia and effective section modulus of a partially composite beam, per the AISC 360 "

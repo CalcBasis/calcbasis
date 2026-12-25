@@ -1,4 +1,4 @@
-"""mechanical/B-500 — AISC 360 minimum spacing, minimum edge distance and maximum spacing and edge distance (J3.3 to J3.5)."""
+"""mechanical/B-500 — AISC 360 minimum spacing, minimum edge distance and maximum spacing and edge distance (J3.4 to J3.6)."""
 
 from __future__ import annotations
 
@@ -7,15 +7,13 @@ from calcbasis import CalcError, Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/B-500"
 
 AISC_J3 = Source(
-    title="ANSI/AISC 360-16 Specification for Structural Steel Buildings, J3.3 minimum spacing, J3.4 minimum edge "
-    "distance (table J3.4), J3.5 maximum spacing and edge distance (with table J3.5 edge distance increments)",
+    title="ANSI/AISC 360-22 Specification for Structural Steel Buildings, J3.4 minimum spacing, J3.5 minimum "
+    "edge distance (tables J3.4 and J3.5), J3.6 maximum spacing and edge distance",
     publisher="AISC",
-    year=2016,
+    year=2022,
     license_status="method_cited",
-    note="Rules restated in our own words and the edge distances entered as data. Tables J3.4 and J3.5 were "
-    "compared with their reproduction from the AISC Steel Construction Manual, 15th edition, on Engineering "
-    "Express; J3.3 and J3.5 with the equivalent clauses 510.3.3 and 510.3.5 of the Philippine structural code "
-    "NSCP 2015 (based on AISC 360). Not compared with the specification itself.",
+    note="Rules restated in our own words and the edge distances entered as data. Checked against the text "
+    "of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 # bolt diameter [in]: minimum edge distance from the centre of a standard hole [in]
@@ -81,12 +79,12 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bolt spacing and edge distance limits (AISC 360)",
-        version="1.1.0",
+        version="1.2.0",
         summary=(
-            "Gives the AISC 360-16 limits for a bolt layout: minimum spacing 2-2/3 d (3 d preferred), minimum edge "
-            "distance from table J3.4 plus the increment C2 of table J3.5 for oversized and slotted holes, maximum "
-            "edge distance 12 t up to 6 in, and maximum spacing 24 t up to 12 in for painted or protected members "
-            "or 14 t up to 7 in for unpainted weathering steel. Inch bolts."
+            "Gives the AISC 360-22 limits for a bolt layout: minimum spacing 2-2/3 d (3 d preferred), "
+            "minimum edge distance from table J3.4 plus the increment C2 of table J3.5 for oversized and "
+            "slotted holes, maximum edge distance 12 t up to 6 in, and maximum spacing 24 t up to 12 in for "
+            "painted or protected members or 14 t up to 7 in for unpainted weathering steel. Inch bolts."
         ),
         keywords=(
             "AISC J3.4",
@@ -151,10 +149,13 @@ register(
         ),
         assumptions=("Spacing and edge distances measured to the centre of the hole.",),
         limitations=(
-            "Smaller edge distances are allowed where the bearing and tearout checks are met (J3.10), but not less "
-            "than one bolt diameter without approval; check bearing and tearout with mechanical/B-23.",
+            "Smaller edge distances are allowed where the bearing and tearout checks are met (J3.11), but "
+            "not less than one bolt diameter without approval; check bearing and tearout with "
+            "mechanical/B-23.",
             "Inch bolts only; the metric table J3.4M is not included.",
-            "Compared with reproductions of the tables, not with the specification itself.",
+            "The clear distance between holes or slots must also be at least d (J3.4). With 2-2/3 d between "
+            "centres this holds for standard and oversized holes; check it for slots that lie along the bolt "
+            "line.",
         ),
         sources=(AISC_J3,),
         related=("mechanical/B-23", "mechanical/B-22", "mechanical/B-403", "mechanical/B-601"),

@@ -17,22 +17,23 @@ FY_MAX = 450.0  # MPa, appendix 1.3.2a
 MEMBERS = ("i_shape", "box", "round_hss", "solid_bar")
 
 AISC_APP1 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 1 (Design by advanced "
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, appendix 1 (Design by advanced "
     "analysis), section 1.3.2 (Ductility requirements)",
     publisher="AISC",
     license_status="method_cited",
     section="Appendix 1.3.2a to 1.3.2d, equations A-1-1 to A-1-7; Table B4.1b",
     note="F_y ≤ 450 MPa. Cross section doubly symmetric with λ ≤ λ_pd = λ_p of Table B4.1b, except: webs of "
-    "I-shapes, rectangular HSS and boxes in flexure and compression, λ_pd = 3.76·√(E/F_y)·(1 − 2.75·P_u/(φ_c·P_y)) "
-    "when P_u/(φ_c·P_y) ≤ 0.125, else 1.12·√(E/F_y)·(2.33 − P_u/(φ_c·P_y)) ≥ 1.49·√(E/F_y); flanges of "
-    "rectangular HSS and boxes 0.94·√(E/F_y); round HSS in flexure 0.045·E/F_y; φ_c = 0.90, P_y = F_y·A_g. "
-    "Unbraced length: I-shapes, major axis, L_pd = (0.12 − 0.076·M1′/M2)·(E/F_y)·r_y; solid rectangular bars, "
-    "rectangular HSS and boxes, major axis, L_pd = (0.17 − 0.10·M1′/M2)·(E/F_y)·r_y ≥ 0.10·(E/F_y)·r_y; "
-    "M1′/M2 = +1 when the moment anywhere in the length exceeds M2, M1′ = M1 when M_mid ≤ (M1 + M2)/2, otherwise "
-    "M1′ = 2·M_mid − M2 < M2. With axial compression L_b ≤ 4.71·r·√(E/F_y) about each axis. No L_pd limit for "
-    "round or square sections without compression, minor-axis bending without compression, or tension only. "
-    "Design compression strength ≤ 0.75·F_y·A_g. Method cited; text not reproduced. Checked against the text of "
-    "ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.",
+    "I-shapes, rectangular HSS and boxes in flexure and compression, λ_pd = 3.76·√(E/F_y)·(1 − "
+    "2.75·P_u/(φ_c·P_y)) when P_u/(φ_c·P_y) ≤ 0.125, else 1.12·√(E/F_y)·(2.33 − P_u/(φ_c·P_y)) ≥ "
+    "1.49·√(E/F_y); flanges of rectangular HSS and boxes 0.94·√(E/F_y); round HSS in flexure "
+    "0.045·E/F_y; φ_c = 0.90, P_y = F_y·A_g. Unbraced length: I-shapes, major axis, L_pd = (0.12 − "
+    "0.076·M1′/M2)·(E/F_y)·r_y; solid rectangular bars, rectangular HSS and boxes, major axis, L_pd = "
+    "(0.17 − 0.10·M1′/M2)·(E/F_y)·r_y ≥ 0.10·(E/F_y)·r_y; M1′/M2 = +1 when the moment anywhere in the "
+    "length exceeds M2, M1′ = M1 when M_mid ≤ (M1 + M2)/2, otherwise M1′ = 2·M_mid − M2 < M2. With "
+    "axial compression L_b ≤ 4.71·r·√(E/F_y) about each axis. No L_pd limit for round or square "
+    "sections without compression, minor-axis bending without compression, or tension only. Design "
+    "compression strength ≤ 0.75·F_y·A_g. Method cited; text not reproduced. Checked against the text "
+    "of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -214,7 +215,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Plastic hinge ductility requirements: steel, section and bracing (AISC 360 appendix 1.3.2)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Checks a member where a plastic hinge forms against the ductility requirements of AISC 360 appendix "
             "1.3.2: yield stress at most 450 MPa, width-to-thickness ratios within λ_pd (reduced for webs that "
@@ -379,8 +380,9 @@ register(
         ),
         limitations=(
             "Only the member requirements of appendix 1.3.2; the inelastic analysis itself (1.3.3) is not done here.",
-            "Cover plates and diaphragm plates (also 0.94·√(E/F_y)) are not listed separately; use flange_ratio.",
-            "This follows the 2016 edition; AISC 360-22 was not read, so check the edition your project uses.",
+            "Flange cover plates between lines of fasteners or welds (also 0.94·√(E/F_y)) are not listed "
+            "separately; use flange_ratio.",
+            "Members in seismic systems have further requirements, which are not checked.",
         ),
         sources=(AISC_APP1,),
         related=("mechanical/G-1402", "mechanical/G-4501", "mechanical/G-4502", "mechanical/G-4408"),

@@ -10,18 +10,19 @@ CALC_ID = "mechanical/G-3009"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_F10 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F10 (single angles)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter F, section F10 (single angles)",
     publisher="AISC",
     license_status="method_cited",
-    note="Yielding M_n = 1.5·M_y. Lateral-torsional buckling: M_n = (1.92 − 1.17·√(M_y/M_cr))·M_y ≤ 1.5·M_y when "
-    "M_y/M_cr ≤ 1.0, and (0.92 − 0.17·M_cr/M_y)·M_cr otherwise. M_cr about the major principal axis: "
-    "9·E·A·r_z·t·C_b/(8·L_b)·[√(1 + (4.4·β_w·r_z/(L_b·t))²) + 4.4·β_w·r_z/(L_b·t)]. Equal-leg angle bent about a "
-    "geometric axis without restraint: M_cr = 0.58·E·b⁴·t·C_b/L_b²·[√(1 + 0.88·(L_b·t/b²)²) ∓ 1] (minus with the "
-    "toe in compression) and M_y taken as 0.80 of the geometric-axis yield moment. Leg local buckling with the "
-    "toe in compression: compact to 0.54·√(E/F_y), M_n = F_y·S_c·(2.43 − 1.72·(b/t)·√(F_y/E)) to 0.91·√(E/F_y), "
-    "then F_cr = 0.71·E/(b/t)². C_b not above 1.5. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Yielding M_n = 1.5·M_y. Lateral-torsional buckling: M_n = (1.92 − 1.17·√(M_y/M_cr))·M_y ≤ 1.5·M_y "
+    "when M_y/M_cr ≤ 1.0, and (0.92 − 0.17·M_cr/M_y)·M_cr otherwise. M_cr about the major principal "
+    "axis: 9·E·A_g·r_z·t·C_b/(8·L_b)·[√(1 + (4.4·β_w·r_z/(L_b·t))²) + 4.4·β_w·r_z/(L_b·t)]. Equal-leg "
+    "angle bent about a geometric axis without restraint: M_cr = 0.58·E·b⁴·t·C_b/L_b²·[√(1 + "
+    "0.88·(L_b·t/b²)²) ∓ 1] (minus with the toe in compression) and M_y taken as 0.80 of the "
+    "geometric-axis yield moment. Leg local buckling with the toe in compression: compact to "
+    "0.54·√(E/F_y), M_n = F_y·S_c·(2.43 − 1.72·(b/t)·√(F_y/E)) to 0.91·√(E/F_y), then F_cr = "
+    "0.71·E/(b/t)². C_b not above 1.5. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on "
+    "2026-12-25.",
 )
 
 AXES = ("geometric_restrained", "geometric_unrestrained", "principal_major", "principal_minor")
@@ -121,7 +122,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Flexural strength of single angles (AISC 360 F10)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Flexural strength of a single angle by AISC 360 section F10, as the lowest of yielding "
             "(M_n = 1.5·M_y), lateral-torsional buckling and leg local buckling. Covers bending about a "
@@ -281,7 +282,8 @@ register(
             "yielding: M_n = 1.5·M_y",
             "M_y/M_cr ≤ 1.0: M_n = (1.92 − 1.17·√(M_y/M_cr))·M_y ≤ 1.5·M_y",
             "M_y/M_cr > 1.0: M_n = (0.92 − 0.17·M_cr/M_y)·M_cr",
-            "major principal axis: M_cr = 9·E·A·r_z·t·C_b/(8·L_b)·[√(1 + (4.4·β_w·r_z/(L_b·t))²) + 4.4·β_w·r_z/(L_b·t)]",
+            "major principal axis: M_cr = 9·E·A_g·r_z·t·C_b/(8·L_b)·[√(1 + (4.4·β_w·r_z/(L_b·t))²) + "
+            "4.4·β_w·r_z/(L_b·t)]",
             "geometric axis, equal legs, no restraint: M_cr = 0.58·E·b⁴·t·C_b/L_b²·[√(1 + 0.88·(L_b·t/b²)²) ∓ 1]",
             "leg local buckling, noncompact: M_n = F_y·S_c·(2.43 − 1.72·(b/t)·√(F_y/E))",
             "leg local buckling, slender: M_n = 0.71·E/(b/t)²·S_c",
