@@ -86239,36 +86239,51 @@
     },
     {
       "id": "mechanical/G-6108",
-      "name": "Seismic moment joints: reduced beam section and WUF-W (FEMA-350)",
-      "version": "1.0.0",
+      "name": "Seismic moment joints: RBS, WUF-W and bolted flange plate (AISC 358-22)",
+      "version": "2.0.0",
       "tier": "cloud",
       "availability": "hosted",
-      "summary": "Capacity design of a fully restrained seismic beam-to-column joint: moment and shear at the plastic hinge, at the column face and at the column centre, cut of the reduced beam section, panel zone and continuity plates, FEMA-350 sections 3.2 to 3.5.",
+      "summary": "Capacity design of a prequalified beam-to-column joint: moment and shear at the plastic hinge and at the column face, bolts and plates of the bolted flange plate joint, panel zone and continuity plates, AISC 358-22 and 341-22.",
       "review_status": "community_verification",
       "inputs": [
         {
           "name": "connection",
-          "description": "reduced_beam_section: circular cuts in both flanges. welded_flange_welded_web: WUF-W, no reinforcement and a welded web.",
+          "description": "reduced_beam_section: circular cuts in both flanges, chapter 5. welded_flange_welded_web: WUF-W, chapter 8. bolted_flange_plate: plates welded to the column and bolted to the beam flanges, chapter 7.",
           "kind": "choice",
           "required": true,
           "choices": [
             "reduced_beam_section",
-            "welded_flange_welded_web"
+            "welded_flange_welded_web",
+            "bolted_flange_plate"
           ]
+        },
+        {
+          "name": "frame",
+          "description": "SMF: special moment frame. IMF: intermediate moment frame.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "SMF",
+            "IMF"
+          ],
+          "default": {
+            "value": "SMF",
+            "reason": "Special moment frame."
+          }
         },
         {
           "name": "beam_depth",
           "description": "Depth of the beam.",
           "kind": "quantity",
           "required": true,
-          "symbol": "d_b",
+          "symbol": "d",
           "unit": "mm",
           "range": {
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "d_b"
+          "symbol_latex": "d"
         },
         {
           "name": "flange_width",
@@ -86299,20 +86314,6 @@
           "symbol_latex": "t_f"
         },
         {
-          "name": "web_thickness",
-          "description": "Thickness of the beam web.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "t_w",
-          "unit": "mm",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "mm"
-          },
-          "symbol_latex": "t_w"
-        },
-        {
           "name": "plastic_modulus",
           "description": "Plastic section modulus of the full beam.",
           "kind": "quantity",
@@ -86325,20 +86326,6 @@
             "unit": "cm**3"
           },
           "symbol_latex": "Z_x"
-        },
-        {
-          "name": "section_modulus",
-          "description": "Elastic section modulus of the full beam.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "S_x",
-          "unit": "cm**3",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "cm**3"
-          },
-          "symbol_latex": "S_{x}"
         },
         {
           "name": "cut_start",
@@ -86384,7 +86371,7 @@
         },
         {
           "name": "beam_yield_strength",
-          "description": "Specified yield strength of the beam.",
+          "description": "Specified minimum yield stress of the beam.",
           "kind": "quantity",
           "required": true,
           "symbol": "F_y",
@@ -86397,8 +86384,22 @@
           "symbol_latex": "F_y"
         },
         {
+          "name": "beam_tensile_strength",
+          "description": "Specified minimum tensile strength of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
           "name": "beam_overstrength",
-          "description": "Expected over specified yield strength of the beam, from the seismic provisions.",
+          "description": "Expected over specified yield stress of the beam, for example from G-8501.",
           "kind": "quantity",
           "required": true,
           "symbol": "R_y",
@@ -86412,8 +86413,23 @@
           "symbol_latex": "R_y"
         },
         {
+          "name": "beam_tensile_ratio",
+          "description": "Expected over specified tensile strength of the beam. For the bolted flange plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_t"
+        },
+        {
           "name": "peak_factor",
-          "description": "Factor for the peak strength of the joint. Leave out for 1.15 with a reduced section and 1.2 for WUF-W.",
+          "description": "Factor for the peak strength. Leave out for the rule of the standard: 1.4 for WUF-W, (F_y + F_u)/(2 F_y) for the others.",
           "kind": "quantity",
           "required": false,
           "symbol": "C_pr",
@@ -86428,7 +86444,7 @@
         },
         {
           "name": "gravity_load",
-          "description": "Uniform gravity load on the beam in the seismic combination.",
+          "description": "Uniform load of the combination 1.2D + f_1L + 0.15S.",
           "kind": "quantity",
           "required": false,
           "symbol": "w",
@@ -86475,7 +86491,7 @@
         },
         {
           "name": "column_yield_strength",
-          "description": "Specified yield strength of the column.",
+          "description": "Specified minimum yield stress of the column.",
           "kind": "quantity",
           "required": true,
           "symbol": "F_yc",
@@ -86486,21 +86502,6 @@
             "unit": "MPa"
           },
           "symbol_latex": "F_{\\mathrm{yc}}"
-        },
-        {
-          "name": "column_overstrength",
-          "description": "Expected over specified yield strength of the column.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "R_yc",
-          "unit": "1",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "hard_max": 2.0,
-            "unit": "1"
-          },
-          "symbol_latex": "R_{\\mathrm{yc}}"
         },
         {
           "name": "storey_height",
@@ -86553,16 +86554,164 @@
             "unit": "mm"
           },
           "symbol_latex": "t_{\\mathrm{cw}}"
+        },
+        {
+          "name": "column_fillet_distance",
+          "description": "Distance from the outer face of the column flange to the web toe of the fillet, for web yielding.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the flange plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "plate_width",
+          "description": "Width of the flange plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_fp",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{fp}}"
+        },
+        {
+          "name": "plate_yield_strength",
+          "description": "Specified minimum yield stress of the flange plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yp",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yp}}"
+        },
+        {
+          "name": "plate_tensile_strength",
+          "description": "Specified minimum tensile strength of the flange plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_up",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{up}}"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Diameter of the bolts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Nominal diameter of the holes, the larger one of beam and plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{h}"
+        },
+        {
+          "name": "bolt_shear_stress",
+          "description": "Nominal shear stress of the bolts from table J3.2 of AISC 360, threads outside the shear plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_nv",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{nv}}"
+        },
+        {
+          "name": "bolts",
+          "description": "Number of bolts in one flange plate, two in each row.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bolt_spacing",
+          "description": "Distance between the rows of bolts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "first_bolt_distance",
+          "description": "Distance from the column face to the first row of bolts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S_1"
         }
       ],
       "outputs": [
-        {
-          "name": "face_moment_ratio",
-          "description": "Moment at the column face over the expected plastic moment of the beam. At most 1 for a reduced section.",
-          "unit": "1",
-          "symbol": "M_f/(R_yZ_xF_y)",
-          "symbol_latex": "M_{\\mathrm{f/(R_yZ_xF_y)}}"
-        },
         {
           "name": "hinge_moment",
           "description": "Probable moment at the plastic hinge.",
@@ -86574,8 +86723,8 @@
           "name": "hinge_shear",
           "description": "Shear at the plastic hinge.",
           "unit": "kN",
-          "symbol": "V_p",
-          "symbol_latex": "V_p"
+          "symbol": "V_h",
+          "symbol_latex": "V_h"
         },
         {
           "name": "face_moment",
@@ -86586,10 +86735,10 @@
         },
         {
           "name": "face_shear",
-          "description": "Shear at the column face for the web joint.",
+          "description": "Shear at the column face, for the beam and the web joint.",
           "unit": "kN",
-          "symbol": "V_f",
-          "symbol_latex": "V_{f}"
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
         },
         {
           "name": "centre_moment",
@@ -86599,18 +86748,109 @@
           "symbol_latex": "M_c"
         },
         {
+          "name": "face_moment_ratio",
+          "description": "Moment at the column face over the expected plastic moment of the beam. At most 1 for a reduced section.",
+          "unit": "1",
+          "symbol": "M_f/M_pe",
+          "symbol_latex": "M_{\\mathrm{f/M_pe}}"
+        },
+        {
+          "name": "plate_force",
+          "description": "Force in one flange plate.",
+          "unit": "kN",
+          "symbol": "F_pr",
+          "symbol_latex": "F_{\\mathrm{pr}}"
+        },
+        {
+          "name": "bolt_strength",
+          "description": "Design shear or bearing strength of one bolt.",
+          "unit": "kN",
+          "symbol": "φ_n·r_n",
+          "symbol_latex": "\\varphi_{\\mathrm{n·r_n}}"
+        },
+        {
+          "name": "needed_bolts",
+          "description": "Bolts that one flange plate needs.",
+          "unit": "1",
+          "symbol": "n_req",
+          "symbol_latex": "n_{\\mathrm{req}}"
+        },
+        {
+          "name": "bolt_use",
+          "description": "Bolt force over its design strength.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_b"
+        },
+        {
+          "name": "plate_yield_use",
+          "description": "Force over yield strength of the plate.",
+          "unit": "1",
+          "symbol": "U_1",
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "plate_rupture_use",
+          "description": "Force over rupture strength of the net plate.",
+          "unit": "1",
+          "symbol": "U_2",
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "plate_buckling_use",
+          "description": "Force over buckling strength of the plate.",
+          "unit": "1",
+          "symbol": "U_3",
+          "symbol_latex": "U_{3}"
+        },
+        {
+          "name": "largest_hole",
+          "description": "Largest hole in the beam flange.",
+          "unit": "mm",
+          "symbol": "d_h,max",
+          "symbol_latex": "d_{h,max}"
+        },
+        {
+          "name": "panel_zone_shear",
+          "description": "Shear of the panel zone.",
+          "unit": "kN",
+          "symbol": "R_u",
+          "symbol_latex": "R_{u}"
+        },
+        {
           "name": "panel_zone_thickness",
-          "description": "Panel zone thickness that yields together with the beams.",
+          "description": "Web thickness that the panel zone needs for shear.",
           "unit": "mm",
           "symbol": "t_pz",
           "symbol_latex": "t_{\\mathrm{pz}}"
         },
         {
+          "name": "least_web_thickness",
+          "description": "Least thickness of the web and of each doubler plate against buckling.",
+          "unit": "mm",
+          "symbol": "t_min",
+          "symbol_latex": "t_{\\min}"
+        },
+        {
+          "name": "flange_force",
+          "description": "Force of one beam flange on the column.",
+          "unit": "kN",
+          "symbol": "P_f",
+          "symbol_latex": "P_{f}"
+        },
+        {
           "name": "column_flange_without_plates",
-          "description": "Column flange thickness from which continuity plates may be left out.",
+          "description": "Column flange thickness from which the flange needs no continuity plates.",
           "unit": "mm",
           "symbol": "t_cf,min",
           "symbol_latex": "t_{\\mathrm{cf},\\min}"
+        },
+        {
+          "name": "web_force_use",
+          "description": "Flange force over the local strength of the column web.",
+          "unit": "1",
+          "symbol": "U_w",
+          "symbol_latex": "U_w"
         },
         {
           "name": "continuity_plate_thickness",
@@ -86621,10 +86861,24 @@
         },
         {
           "name": "flange_slenderness",
-          "description": "Flange ratio at the ends of the middle two thirds of the cut.",
+          "description": "Flange ratio, for a reduced section at the ends of the middle two thirds of the cut.",
           "unit": "1",
           "symbol": "b/2t",
           "symbol_latex": "\\mathrm{b/2t}"
+        },
+        {
+          "name": "flange_slenderness_limit",
+          "description": "Limit of the flange ratio.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "span_to_depth",
+          "description": "Clear span over beam depth.",
+          "unit": "1",
+          "symbol": "L_cl/d",
+          "symbol_latex": "L_{\\mathrm{cl/d}}"
         },
         {
           "name": "cut_radius",
@@ -86646,109 +86900,174 @@
           "name": "hinge_distance",
           "description": "Distance from the column face to the hinge.",
           "unit": "mm",
-          "symbol": "x",
-          "symbol_latex": "x"
+          "symbol": "S_h",
+          "symbol_latex": "S_{h}"
         },
         {
-          "name": "yield_factor",
-          "description": "Factor from peak to first yield.",
+          "name": "peak_factor_used",
+          "description": "Factor for the peak strength.",
           "unit": "1",
-          "symbol": "C_y",
-          "symbol_latex": "C_{y}"
+          "symbol": "C_pr",
+          "symbol_latex": "C_{\\mathrm{pr}}"
+        },
+        {
+          "name": "column_shear",
+          "description": "Shear of the column.",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
         }
       ],
       "formulas": [
         {
-          "text": "reduced section: Z_e = Z_x − 2·c·t_f·(d_b − t_f), x = a + b/2",
-          "latex": "Z_e = Z_x - 2 c\\, t_f (d_b - t_f), \\quad x = a + \\frac{b}{2} \\quad (\\text{reduced section})"
+          "text": "RBS: Z_e = Z_x − 2·c·t_f·(d − t_f), S_h = a + b/2, R = (4·c² + b²)/(8·c)",
+          "latex": "\\text{RBS: } Z_e = Z_x - 2 c t_f (d - t_f), \\quad S_h = a + \\frac{b}{2}, \\quad R = \\frac{4 c^2 + b^2}{8 c}"
         },
         {
-          "text": "WUF-W: Z_e = Z_x, x = d_b/2",
-          "latex": "Z_e = Z_x, \\quad x = \\frac{d_b}{2} \\quad (\\text{WUF-W})"
+          "text": "WUF-W: Z_e = Z_x, S_h = 0, C_pr = 1.4",
+          "latex": "\\text{WUF-W: } Z_e = Z_x, \\quad S_h = 0, \\quad C_{pr} = 1.4"
+        },
+        {
+          "text": "bolted plate: Z_e = Z_x, S_h = S_1 + s·(n/2 − 1)",
+          "latex": "\\text{bolted plate: } Z_e = Z_x, \\quad S_h = S_1 + s \\left( \\frac{n}{2} - 1 \\right)"
+        },
+        {
+          "text": "RBS, bolted plate: C_pr = (F_y + F_u)/(2·F_y) ≤ 1.2",
+          "latex": "C_{pr} = \\frac{F_y + F_u}{2 F_y} \\le 1.2 \\quad (\\text{RBS, bolted plate})"
         },
         {
           "text": "M_pr = C_pr·R_y·Z_e·F_y",
           "latex": "M_{pr} = C_{pr} R_y Z_e F_y"
         },
         {
-          "text": "L' = L − d_c − 2·x, V_p = 2·M_pr/L' + w·L'/2",
-          "latex": "V_p = \\frac{2 M_{pr}}{L'} + \\frac{w L'}{2}, \\quad L' = L - d_c - 2 x"
+          "text": "V_h = 2·M_pr/L_h + w·L_h/2, L_h = L − d_c − 2·S_h, V_u = V_h + w·S_h",
+          "latex": "V_h = \\frac{2 M_{pr}}{L_h} + \\frac{w L_h}{2}, \\quad L_h = L - d_c - 2 S_h, \\quad V_u = V_h + w S_h"
         },
         {
-          "text": "M_f = M_pr + V_p·x, M_c = M_pr + V_p·(x + d_c/2)",
-          "latex": "M_f = M_{pr} + V_p x, \\quad M_c = M_{pr} + V_p \\left( x + \\frac{d_c}{2} \\right)"
+          "text": "M_f = M_pr + V_h·S_h, M_c = M_pr + V_h·(S_h + d_c/2)",
+          "latex": "M_f = M_{pr} + V_h S_h, \\quad M_c = M_{pr} + V_h \\left( S_h + \\frac{d_c}{2} \\right)"
         },
         {
-          "text": "reduced section: M_f ≤ R_y·Z_x·F_y",
-          "latex": "M_f \\le R_y Z_x F_y \\quad (\\text{reduced section})"
+          "text": "RBS: M_f ≤ M_pe = R_y·Z_x·F_y",
+          "latex": "M_f \\le M_{pe} = R_y Z_x F_y \\quad (\\text{RBS})"
         },
         {
-          "text": "V_f = 2·M_f/(L − d_c) + w·(L − d_c)/2",
-          "latex": "V_f = \\frac{2 M_f}{L - d_c} + \\frac{w (L - d_c)}{2}"
+          "text": "F_pr = M_f/(d + t_p)",
+          "latex": "F_{pr} = \\frac{M_f}{d + t_p}"
         },
         {
-          "text": "C_y = S_b/(C_pr·Z_e)",
-          "latex": "C_y = \\frac{S_b}{C_{pr} Z_e}"
+          "text": "r_n = min(F_nv·A_b; 2.4·F_u·d_b·t_f; 2.4·F_up·d_b·t_p), U_b = F_pr/(0.9·n·r_n)",
+          "latex": "r_n = \\min(F_{nv} A_b;\\ 2.4 F_u d_b t_f;\\ 2.4 F_{up} d_b t_p), \\quad U_b = \\frac{F_{pr}}{0.9 n r_n}"
         },
         {
-          "text": "t_pz = C_y·ΣM_c·(h − d_b)/h/(0.9·0.6·F_yc·R_yc·d_c·(d_b − t_f))",
-          "latex": "t_{pz} = \\frac{C_y \\sum M_c \\frac{h - d_b}{h}}{0.9 \\cdot 0.6 F_{yc} R_{yc} d_c (d_b - t_f)}"
+          "text": "U_1 = F_pr/(F_yp·b_fp·t_p), U_2 = F_pr/(0.9·F_up·(b_fp − 2·(d_h + 2))·t_p)",
+          "latex": "U_1 = \\frac{F_{pr}}{F_{yp} b_{fp} t_p}, \\quad U_2 = \\frac{F_{pr}}{0.9 F_{up} (b_{fp} - 2 (d_h + 2)) t_p}"
         },
         {
-          "text": "t_cf,min = max(0.4·√(1.8·b_f·t_f·F_y·R_y/(F_yc·R_yc)); b_f/6)",
-          "latex": "t_{cf,min} = \\max \\left( 0.4 \\sqrt{1.8 b_f t_f \\frac{F_y R_y}{F_{yc} R_{yc}}};\\ \\frac{b_f}{6} \\right)"
+          "text": "U_3 = F_pr/(0.9·F_cr·b_fp·t_p), F_cr for the length 0.65·S_1",
+          "latex": "U_3 = \\frac{F_{pr}}{0.9 F_{cr} b_{fp} t_p}, \\quad L_c = 0.65 S_1"
         },
         {
-          "text": "R = (4·c² + b²)/(8·c)",
-          "latex": "R = \\frac{4 c^2 + b^2}{8 c}"
+          "text": "d_h,max = Z_x/(2·t_f·(d − t_f))·(1 − R_y·F_y/(R_t·F_u)) − 2 mm",
+          "latex": "d_{h,max} = \\frac{Z_x}{2 t_f (d - t_f)} \\left( 1 - \\frac{R_y F_y}{R_t F_u} \\right) - 2\\,\\text{mm}"
+        },
+        {
+          "text": "V_c = ΣM_c/h, R_u = ΣM_f/d* − V_c, t_pz = R_u/(0.6·F_yc·d_c)",
+          "latex": "V_c = \\frac{\\sum M_c}{h}, \\quad R_u = \\frac{\\sum M_f}{d^*} - V_c, \\quad t_{pz} = \\frac{R_u}{0.6 F_{yc} d_c}"
+        },
+        {
+          "text": "t_min = (d − 2·t_f + d_c − 2·t_cf)/90",
+          "latex": "t_{min} = \\frac{d - 2 t_f + d_c - 2 t_{cf}}{90}"
+        },
+        {
+          "text": "P_f = 0.85·M_f/d* (welded web), M_f/d* (bolted plate)",
+          "latex": "P_f = \\frac{0.85 M_f}{d^*} \\ (\\text{welded web}), \\quad \\frac{M_f}{d^*} \\ (\\text{bolted plate})"
+        },
+        {
+          "text": "t_cf,min = max(b_f/6; √(P_f/(0.9·6.25·F_yc)))",
+          "latex": "t_{cf,min} = \\max \\left( \\frac{b_f}{6};\\ \\sqrt{\\frac{P_f}{0.9 \\cdot 6.25 F_{yc}}} \\right)"
+        },
+        {
+          "text": "U_w: web crippling and web yielding of AISC 360, J10.2 and J10.3",
+          "latex": "U_w: \\text{ web crippling and web yielding, AISC 360 J10.2 and J10.3}"
+        },
+        {
+          "text": "t_cp = 0.75·t_f (two beams), 0.5·t_f (one beam)",
+          "latex": "t_{cp} = 0.75 t_f \\ (\\text{two beams}), \\quad 0.5 t_f \\ (\\text{one beam})"
+        },
+        {
+          "text": "λ = 0.30·√(E/(R_y·F_y)) (SMF), 0.38·√(E/(R_y·F_y)) (IMF)",
+          "latex": "\\lambda = 0.30 \\sqrt{\\frac{E}{R_y F_y}} \\ (\\text{SMF}), \\quad 0.38 \\sqrt{\\frac{E}{R_y F_y}} \\ (\\text{IMF})"
         }
       ],
       "assumptions": [
         "Both ends of the beam form a hinge, and the gravity load is uniform.",
         "With beams on both sides, both have the same section, span and load.",
-        "The section moduli at the cut follow from the removed flange strips by statics."
+        "d* is d − t_f, or d + t_p for the bolted flange plate. The beam web of the other two joints is welded to the column.",
+        "All forces are at the LRFD level. The panel zone uses the resistance factor 1.0 of AISC 341."
       ],
       "limitations": [
-        "FEMA-350 is from the year 2000. AISC 358 replaced it, so check the project code for its own limits and factors.",
-        "The joint is only prequalified within limits of beam depth, flange thickness, steel and column size. Check them in the document.",
-        "Welds, access holes, lateral bracing and the strong column check are not included.",
+        "The joint is only prequalified within limits of beam weight, steel and column size. Check them in the standard: 220 kg/m and W36 for WUF-W and bolted plates, 610 kg/m and W44 for a reduced section.",
+        "The local checks of the column are for joints at least one column depth away from the column end.",
+        "Block shear, the web joint, welds, access holes, lateral braces and the strong column check are not included. See G-7723 for the column.",
+        "The panel zone is checked without axial force of the column. Use G-7724 when the axial force is above 0.4 of the yield force.",
         "Heavy gravity load can move the hinge away from its place.",
+        "Other joints of AISC 358, such as end plates and proprietary joints, are not covered.",
         "Early design aid. The complete member and its connections still need a check by the designer."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "FEMA-350, Recommended seismic design criteria for new steel moment-frame buildings, 2000",
+          "title": "ANSI/AISC 358-22, Prequalified Connections for Special and Intermediate Steel Moment Frames for Seismic Applications, August 18, 2022",
           "license_status": "method_cited",
-          "publisher": "Federal Emergency Management Agency",
-          "section": "Sections 3.2.3 to 3.2.7, 3.3.1.1, 3.3.3.1, 3.3.3.2, 3.5.2 and 3.5.5",
-          "url": "https://www.nehrp.gov/pdf/fema350.pdf",
-          "note": "Design procedure for WUF-W and reduced beam section joints. Method cited; text not reproduced. Read from the page images on 2026-12-23."
+          "publisher": "American Institute of Steel Construction",
+          "section": "Chapter 2; sections 5.3 and 5.7, 7.3 to 7.5, 8.3 to 8.6",
+          "url": "https://www.aisc.org/standards",
+          "note": "Probable moment, limits and design steps of the three joints. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections E3.6e and E3.6f, equations E3-6 and E3-7; table D1.1b",
+          "url": "https://www.aisc.org/standards",
+          "note": "Panel zone, continuity plates and flange limits. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "ANSI/AISC 360-22, Specification for Structural Steel Buildings (August 1, 2022, as revised in January 2025)",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections J4.1, J4.4, J10.1 to J10.3 and J10.6",
+          "url": "https://www.aisc.org/standards",
+          "note": "Rupture and buckling of the flange plate, local strength of the column and shear of the panel zone. Method cited; text not reproduced. Read on 2026-12-25."
         }
       ],
       "related": [
-        "mechanical/G-6103",
-        "mechanical/G-6104",
-        "mechanical/G-8303"
+        "mechanical/G-7725",
+        "mechanical/G-7724",
+        "mechanical/G-7723",
+        "mechanical/G-6104"
       ],
       "available_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 9,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 4,
-          "reject": 2
+          "hand_calculation": 5,
+          "reject": 3
         }
       },
       "keywords": [
-        "reduced beam section connection",
-        "RBS dogbone",
-        "WUF-W connection",
         "prequalified seismic moment connection",
         "AISC 358",
         "FEMA 350",
+        "WUF-W connection",
+        "bolted flange plate connection",
+        "BFP moment connection",
+        "reduced beam section connection",
+        "RBS dogbone",
         "special moment frame joint",
         "probable plastic moment at hinge",
         "panel zone doubler plate seismic",
@@ -86756,14 +87075,23 @@
         "狗骨式节点",
         "骨形连接",
         "抗震 梁柱刚接 预认证",
-        "梁端塑性铰 弯矩",
+        "翼缘盖板 螺栓连接 刚接节点",
         "翼缘削弱型节点"
       ],
       "group": "steel-joints",
       "slug": "g-6108-prequalified-seismic-joint",
-      "guidance": "Use this for the beam-to-column joints of a steel moment frame in a seismic area. Start with a cut of 0.6 b_f, 0.75 d and 0.20 b_f. If the moment at the column face is too high, cut deeper. The result gives the forces for the web joint, the panel zone and the column. Check the strong column rule with mechanical/G-8303. It is part of the hosted service.",
-      "updated": "2026-12-23T15:40:09+00:00",
+      "guidance": "Use this for the beam-to-column joints of a steel moment frame in a seismic area in the United States. Start in the middle of the permitted ranges of the cut, or with bolts for 1.25 M_pr. The result gives the forces for the web joint, the panel zone and the column. Check the strong column rule with mechanical/G-7723. It is part of the hosted service.",
+      "updated": "2026-12-25T03:51:38+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Moved from FEMA-350 to AISC 358-22 and 341-22. New: bolted flange plate joint, intermediate moment frames, local checks of the column.",
+          "reason": "AISC 358 replaced FEMA-350, and its text is now available.",
+          "effect_on_results": "The peak factor follows from F_y and F_u, with 1.4 for WUF-W instead of 1.2, and the WUF-W hinge is at the column face. Panel zone and continuity plate thickness change. Inputs and outputs change.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -86772,75 +87100,90 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "d7724d8fa4e1299a",
+      "definition_fingerprint": "2c5b6315c8130de8",
       "featured_case": "G-6108-V1",
       "featured_cases": [
         {
           "id": "G-6108-V1",
           "title": "Reduced beam section, beams on both sides, 760 mm beam over 9 m",
           "kind": "hand_calculation",
-          "source": "Statics of the beam with two hinges in another order of steps; modulus of the cut section from the remaining parts, not from the removed strips. Method of FEMA-350, chapter 3.",
+          "source": "Design steps of section 5.7 of AISC 358-22 by hand; column checks by AISC 341-22 E3.6.",
           "inputs": {
             "connection": "reduced_beam_section",
+            "frame": "SMF",
             "beam_depth": "762.0 mm",
             "flange_width": "267.0 mm",
             "flange_thickness": "21.7 mm",
-            "web_thickness": "14.4 mm",
             "plastic_modulus": "6190.0 cm^3",
-            "section_modulus": "5440.0 cm^3",
-            "cut_start": "160.0 mm",
-            "cut_length": "570.0 mm",
-            "cut_depth": "60.0 mm",
             "beam_yield_strength": "345.0 MPa",
+            "beam_tensile_strength": "450.0 MPa",
             "beam_overstrength": 1.1,
             "gravity_load": "25.0 kN/m",
             "frame_span": "9.0 m",
             "column_depth": "399.0 mm",
             "column_yield_strength": "345.0 MPa",
-            "column_overstrength": 1.1,
             "storey_height": "4.0 m",
             "beam_sides": "two",
+            "cut_start": "160.0 mm",
+            "cut_length": "570.0 mm",
+            "cut_depth": "60.0 mm",
             "column_flange_thickness": "50.0 mm",
-            "column_web_thickness": "40.0 mm"
+            "column_web_thickness": "40.0 mm",
+            "column_fillet_distance": "65.0 mm"
           },
           "expect": {
             "warnings": [
               "doubler_plate_needed"
             ],
             "results": {
-              "face_moment_ratio": {
-                "value": 0.901512,
-                "unit": "1",
-                "rel_tol": 1e-05
-              },
               "hinge_moment": {
-                "value": 1860.16,
+                "value": 1863.67,
                 "unit": "kN*m",
                 "rel_tol": 1e-05
               },
               "hinge_shear": {
-                "value": 578.856,
+                "value": 579.768,
                 "unit": "kN",
                 "rel_tol": 1e-05
               },
               "face_moment": {
-                "value": 2117.75,
+                "value": 2121.67,
                 "unit": "kN*m",
                 "rel_tol": 1e-05
               },
               "face_shear": {
-                "value": 599.955,
+                "value": 590.893,
                 "unit": "kN",
                 "rel_tol": 1e-05
               },
               "centre_moment": {
-                "value": 2233.23,
+                "value": 2237.33,
                 "unit": "kN*m",
                 "rel_tol": 1e-05
               },
+              "face_moment_ratio": {
+                "value": 0.903182,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "panel_zone_shear": {
+                "value": 4613.25,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
               "panel_zone_thickness": {
-                "value": 43.4623,
+                "value": 55.8552,
                 "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "least_web_thickness": {
+                "value": 11.3067,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "flange_force": {
+                "value": 2436.07,
+                "unit": "kN",
                 "rel_tol": 1e-05
               },
               "column_flange_without_plates": {
@@ -86848,13 +87191,28 @@
                 "unit": "mm",
                 "rel_tol": 1e-05
               },
+              "web_force_use": {
+                "value": 0.509162,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
               "continuity_plate_thickness": {
-                "value": 21.7,
+                "value": 16.275,
                 "unit": "mm",
                 "rel_tol": 1e-05
               },
               "flange_slenderness": {
                 "value": 4.58588,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "flange_slenderness_limit": {
+                "value": 6.887,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "span_to_depth": {
+                "value": 11.2874,
                 "unit": "1",
                 "rel_tol": 1e-05
               },
@@ -86873,9 +87231,959 @@
                 "unit": "mm",
                 "rel_tol": 1e-05
               },
-              "yield_factor": {
-                "value": 0.727644,
+              "peak_factor_used": {
+                "value": 1.15217,
                 "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "column_shear": {
+                "value": 1118.67,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7730",
+      "name": "Special plate shear wall: web strength, boundary stiffness and tension field loads (AISC 341-22)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Shear strength of the thin web of a steel plate shear wall, solid or perforated, the least stiffness of its columns and beams, and the loads and weld forces from the yielding web, AISC 341-22 section F5.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "ry",
+          "description": "Expected over specified yield stress of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_y"
+        },
+        {
+          "name": "storey_height",
+          "description": "Distance between the beam centrelines.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "bay_width",
+          "description": "Distance between the column centrelines.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "column_depth",
+          "description": "Depth of the columns.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "angle",
+          "description": "Angle of the tension field to the vertical. The standard permits 45 degrees.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 45.0,
+            "reason": "The value that the standard permits without a calculation.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "storey_shear",
+          "description": "Required shear of the storey, all of it for the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "design_method",
+          "description": "LRFD or ASD. It sets the force level factor α_s, 1.0 or 1.5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ],
+          "default": {
+            "value": "LRFD",
+            "reason": "Strength design."
+          }
+        },
+        {
+          "name": "web_thickness_above",
+          "description": "Thickness of the web on the other side of the beam. Leave out when there is none.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{w2}}"
+        },
+        {
+          "name": "beam_plastic_modulus",
+          "description": "Plastic modulus of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_b",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "Z_{b}"
+        },
+        {
+          "name": "beam_yield_strength",
+          "description": "Yield stress of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yb}"
+        },
+        {
+          "name": "beam_ry",
+          "description": "Expected over specified yield stress of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_yb",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Value of table A3.2 for A992.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_{\\mathrm{yb}}"
+        },
+        {
+          "name": "beam_depth",
+          "description": "Depth of the beam, for the clear height of a perforated web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "column_moment_of_inertia",
+          "description": "Moment of inertia of the column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_c",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_c"
+        },
+        {
+          "name": "beam_moment_of_inertia",
+          "description": "Moment of inertia of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_b",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_b"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the holes of a perforated web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "hole_spacing",
+          "description": "Distance between the hole centres on the 45 degree diagonal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_diag",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S_{\\mathrm{diag}}"
+        },
+        {
+          "name": "hole_rows",
+          "description": "Number of horizontal rows of holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "nominal_shear",
+          "description": "Nominal shear strength of the web.",
+          "unit": "kN",
+          "symbol": "V_n",
+          "symbol_latex": "V_n"
+        },
+        {
+          "name": "available_shear",
+          "description": "Design strength (LRFD) or allowable strength (ASD).",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "shear_use",
+          "description": "Required over available shear.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "needed_thickness",
+          "description": "Web thickness for the required shear.",
+          "unit": "mm",
+          "symbol": "t_req",
+          "symbol_latex": "t_{req}"
+        },
+        {
+          "name": "frame_shear",
+          "description": "Shear that the frame alone must carry.",
+          "unit": "kN",
+          "symbol": "V_f",
+          "symbol_latex": "V_{f}"
+        },
+        {
+          "name": "column_inertia",
+          "description": "Least moment of inertia of the columns.",
+          "unit": "cm**4",
+          "symbol": "I_c,min",
+          "symbol_latex": "I_{c,\\min}"
+        },
+        {
+          "name": "beam_inertia",
+          "description": "Least moment of inertia of the beam.",
+          "unit": "cm**4",
+          "symbol": "I_b,min",
+          "symbol_latex": "I_{b,\\min}"
+        },
+        {
+          "name": "expected_shear",
+          "description": "Storey shear when the whole web yields at its expected strength.",
+          "unit": "kN",
+          "symbol": "V_e",
+          "symbol_latex": "V_{e}"
+        },
+        {
+          "name": "beam_load_across",
+          "description": "Load of the yielding web across the beam.",
+          "unit": "kN/m",
+          "symbol": "ω_yb",
+          "symbol_latex": "ω_{\\mathrm{yb}}"
+        },
+        {
+          "name": "beam_load_along",
+          "description": "Load of the yielding web along the beam, and along the column.",
+          "unit": "kN/m",
+          "symbol": "ω_xb",
+          "symbol_latex": "ω_{\\mathrm{xb}}"
+        },
+        {
+          "name": "column_load_across",
+          "description": "Load of the yielding web across the column.",
+          "unit": "kN/m",
+          "symbol": "ω_xc",
+          "symbol_latex": "ω_{\\mathrm{xc}}"
+        },
+        {
+          "name": "beam_connection_force",
+          "description": "Force per length for the joint of the web to the beam.",
+          "unit": "kN/m",
+          "symbol": "q_b",
+          "symbol_latex": "q_b"
+        },
+        {
+          "name": "column_connection_force",
+          "description": "Force per length for the joint of the web to the column.",
+          "unit": "kN/m",
+          "symbol": "q_c",
+          "symbol_latex": "q_c"
+        },
+        {
+          "name": "beam_end_moment",
+          "description": "Moment at each end of the beam for the capacity design.",
+          "unit": "kN*m",
+          "symbol": "M_h",
+          "symbol_latex": "M_{h}"
+        },
+        {
+          "name": "effective_thickness",
+          "description": "Thickness of a solid web with the same stiffness.",
+          "unit": "mm",
+          "symbol": "t_eff",
+          "symbol_latex": "t_{\\mathrm{eff}}"
+        },
+        {
+          "name": "hole_edge_least",
+          "description": "Least distance from the first holes to the web joint.",
+          "unit": "mm",
+          "symbol": "e_min",
+          "symbol_latex": "e_{min}"
+        },
+        {
+          "name": "hole_edge_greatest",
+          "description": "Greatest distance from the first holes to the web joint.",
+          "unit": "mm",
+          "symbol": "e_max",
+          "symbol_latex": "e_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "clear_width",
+          "description": "Clear width of the web between the column flanges.",
+          "unit": "mm",
+          "symbol": "L_cf",
+          "symbol_latex": "L_{\\mathrm{cf}}"
+        },
+        {
+          "name": "web_force",
+          "description": "Expected yield force of the web per length across the tension field.",
+          "unit": "kN/m",
+          "symbol": "p",
+          "symbol_latex": "p"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_n = 0.42·F_y·t_w·L_cf·sin(2α)·k_p, L_cf = L − d_c",
+          "latex": "V_n = 0.42 F_y t_w L_{cf} \\sin(2\\alpha)\\, k_p, \\quad L_{cf} = L - d_c"
+        },
+        {
+          "text": "k_p = 1 (solid), 1 − 0.7·D/S_diag (perforated)",
+          "latex": "k_p = 1 \\ (\\text{solid}), \\quad 1 - \\frac{0.7 D}{S_{diag}} \\ (\\text{perforated})"
+        },
+        {
+          "text": "V_c = 0.90·V_n or V_n/1.67, V_f = 0.25·V_r",
+          "latex": "V_c = 0.90 V_n \\text{ or } \\frac{V_n}{1.67}, \\quad V_f = 0.25 V_r"
+        },
+        {
+          "text": "I_c,min = 0.0031·t_w·h⁴/L",
+          "latex": "I_{c,min} = \\frac{0.0031 t_w h^4}{L}"
+        },
+        {
+          "text": "I_b,min = 0.0031·L⁴/h·|t_w − t_w2|",
+          "latex": "I_{b,min} = \\frac{0.0031 L^4}{h} |t_w - t_{w2}|"
+        },
+        {
+          "text": "p = R_y·F_y·t_w·k_p",
+          "latex": "p = R_y F_y t_w k_p"
+        },
+        {
+          "text": "V_e = 0.5·p·L_cf·sin(2α)",
+          "latex": "V_e = 0.5 p L_{cf} \\sin(2\\alpha)"
+        },
+        {
+          "text": "ω_yb = p·cos²α, ω_xb = 0.5·p·sin(2α), ω_xc = p·sin²α",
+          "latex": "\\omega_{yb} = p \\cos^2\\alpha, \\quad \\omega_{xb} = 0.5 p \\sin(2\\alpha), \\quad \\omega_{xc} = p \\sin^2\\alpha"
+        },
+        {
+          "text": "q_b = p·cos α/α_s, q_c = p·sin α/α_s",
+          "latex": "q_b = \\frac{p \\cos\\alpha}{\\alpha_s}, \\quad q_c = \\frac{p \\sin\\alpha}{\\alpha_s}"
+        },
+        {
+          "text": "M_h = 1.1·R_yb·F_yb·Z_b/α_s",
+          "latex": "M_h = \\frac{1.1 R_{yb} F_{yb} Z_b}{\\alpha_s}"
+        },
+        {
+          "text": "t_eff = t_w·(1 − ρ)/(1 − ρ·(1 − N_r·D·sin α/H_c)), ρ = π·D/(4·S_diag)",
+          "latex": "t_{eff} = \\frac{t_w (1 - \\rho)}{1 - \\rho \\left( 1 - \\frac{N_r D \\sin\\alpha}{H_c} \\right)}, \\quad \\rho = \\frac{\\pi D}{4 S_{diag}}"
+        },
+        {
+          "text": "D ≤ e ≤ D + 0.7·S_diag",
+          "latex": "D \\le e \\le D + 0.7 S_{diag}"
+        }
+      ],
+      "assumptions": [
+        "The web yields in tension over its whole area, without help from its compression.",
+        "The loads on beams and columns are at the expected strength, without the factor α_s."
+      ],
+      "limitations": [
+        "The webs may not carry gravity load.",
+        "Beams need the strength for twice the simple-span moment, or once with reduced flanges at both ends. Columns are designed for the web loads and the beam end moments. This page gives only the loads.",
+        "Beams and columns must be highly ductile sections, see G-1407, and the joints must meet the column-beam moment ratio, see G-7723.",
+        "Corner cut-outs and other openings are not covered.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections F5.3 to F5.7a, equations F5-1 to F5-3",
+          "url": "https://www.aisc.org/standards",
+          "note": "Analysis, strength and stiffness of the web and its boundary, web joints and perforated webs. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "Statics and plane geometry of this calculation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Derived for this calculation",
+          "note": "Loads on the boundary from a uniform tension field."
+        }
+      ],
+      "related": [
+        "mechanical/G-8513",
+        "mechanical/G-7723",
+        "mechanical/G-7724"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "special plate shear wall AISC 341",
+        "SPSW web plate strength",
+        "steel plate shear wall tension field",
+        "0.42FytwLcf sin2a",
+        "VBE HBE stiffness",
+        "perforated steel plate shear wall",
+        "web plate connection expected strength",
+        "钢板剪力墙 美标",
+        "薄钢板剪力墙 拉力带",
+        "AISC 341 F5 钢板墙",
+        "开孔钢板剪力墙"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7730-aisc-plate-shear-wall",
+      "guidance": "Use this for the first size of the web of a special plate shear wall. Take the web for the storey shear, then give the loads of the yielding web to the beams and columns in a frame model. A web much thicker than needed makes the columns heavy; holes in the web can help. It is part of the hosted service.",
+      "updated": "2026-12-25T03:51:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "30d361bd9db1cc50",
+      "featured_case": "G-7730-V1",
+      "featured_cases": [
+        {
+          "id": "G-7730-V1",
+          "title": "Solid web with a thinner web above",
+          "kind": "hand_calculation",
+          "source": "V_n = 0.42·250·4.8·5.6 m = 2822 kN; statics of the tension field.",
+          "inputs": {
+            "web_thickness": "4.8 mm",
+            "yield_strength": "250.0 MPa",
+            "ry": 1.3,
+            "storey_height": "3.8 m",
+            "bay_width": "6.0 m",
+            "column_depth": "400.0 mm",
+            "angle": "45.0 deg",
+            "design_method": "LRFD",
+            "storey_shear": "2100.0 kN",
+            "web_thickness_above": "3.2 mm",
+            "beam_plastic_modulus": "2500.0 cm^3",
+            "beam_yield_strength": "345.0 MPa",
+            "column_moment_of_inertia": "80000.0 cm^4",
+            "beam_moment_of_inertia": "150000.0 cm^4"
+          },
+          "expect": {
+            "warnings": [
+              "beam_too_flexible"
+            ],
+            "results": {
+              "nominal_shear": {
+                "value": 2822.4,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "available_shear": {
+                "value": 2540.16,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "shear_use": {
+                "value": 0.82672,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "needed_thickness": {
+                "value": 3.96825,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "frame_shear": {
+                "value": 525.0,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "column_inertia": {
+                "value": 51711.4,
+                "unit": "cm**4",
+                "rel_tol": 1e-05
+              },
+              "beam_inertia": {
+                "value": 169162.0,
+                "unit": "cm**4",
+                "rel_tol": 1e-05
+              },
+              "expected_shear": {
+                "value": 4368.0,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "beam_load_across": {
+                "value": 780.0,
+                "unit": "kN/m",
+                "rel_tol": 1e-05
+              },
+              "beam_load_along": {
+                "value": 780.0,
+                "unit": "kN/m",
+                "rel_tol": 1e-05
+              },
+              "column_load_across": {
+                "value": 780.0,
+                "unit": "kN/m",
+                "rel_tol": 1e-05
+              },
+              "beam_connection_force": {
+                "value": 1103.09,
+                "unit": "kN/m",
+                "rel_tol": 1e-05
+              },
+              "column_connection_force": {
+                "value": 1103.09,
+                "unit": "kN/m",
+                "rel_tol": 1e-05
+              },
+              "beam_end_moment": {
+                "value": 1043.63,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "clear_width": {
+                "value": 5600.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_force": {
+                "value": 1560.0,
+                "unit": "kN/m",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7731",
+      "name": "Fabrication and erection tolerances of structural steel (AISC 303-22)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Permitted deviations of steel members from the AISC Code of Standard Practice: length, camber, base plate holes, column plumbness and position, exterior columns, elevator shafts and beam elevation. A measured deviation can be compared.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "item",
+          "description": "member_length: length of a member. curved_member: middle ordinate. beam_camber: camber made in the shop. truss_camber: at one panel point. base_plate_holes: place of holes. column_base: place of the column at its base. column_splice: offset of the column axes. column_plumbness: one column piece. elevator_column, exterior_column, exterior_column_along: distance of a column from its line at a storey. exterior_envelope: band for all exterior columns at one elevation. beam_at_column: level of the beam below the upper splice line. spliced_member, cantilever: line between working points.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "member_length",
+            "curved_member",
+            "beam_camber",
+            "truss_camber",
+            "base_plate_holes",
+            "column_base",
+            "column_splice",
+            "column_plumbness",
+            "elevator_column",
+            "exterior_column",
+            "exterior_column_along",
+            "exterior_envelope",
+            "beam_at_column",
+            "spliced_member",
+            "cantilever"
+          ]
+        },
+        {
+          "name": "length",
+          "description": "Length for this item: member length, arc length, distance to the nearest support (truss_camber), distance between working points, or length of the building (exterior_envelope).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "ends",
+          "description": "finished: both ends are finished for contact bearing. other: the member frames to other steel.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "other",
+            "finished"
+          ],
+          "default": {
+            "value": "other",
+            "reason": "Most members."
+          }
+        },
+        {
+          "name": "storey",
+          "description": "Storey of the working point, counted from the base.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "deviation",
+          "description": "Measured deviation. Positive when longer, higher or away from the building.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ",
+          "unit": "mm",
+          "symbol_latex": "\\Delta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "upper_limit",
+          "description": "Greatest permitted deviation. For exterior columns away from the building.",
+          "unit": "mm",
+          "symbol": "Δ_max",
+          "symbol_latex": "\\Delta_{\\max}"
+        },
+        {
+          "name": "lower_limit",
+          "description": "Least permitted deviation. For exterior columns toward the building.",
+          "unit": "mm",
+          "symbol": "Δ_min",
+          "symbol_latex": "\\Delta_{min}"
+        },
+        {
+          "name": "accepted",
+          "description": "1 when the measured deviation is within the tolerance, otherwise 0.",
+          "unit": "1",
+          "symbol": "ok",
+          "symbol_latex": "\\mathrm{ok}"
+        },
+        {
+          "name": "excess",
+          "description": "Part of the deviation outside the tolerance.",
+          "unit": "mm",
+          "symbol": "e",
+          "symbol_latex": "e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "band",
+          "description": "Width of the tolerance band.",
+          "unit": "mm",
+          "symbol": "B",
+          "symbol_latex": "B"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "member_length: ±2 mm (L ≤ 9.1 m), ±3 mm (longer), ±1 mm (finished ends)",
+          "latex": "\\text{member length: } \\pm 2\\,\\text{mm} \\ (L \\le 9.1\\,\\text{m}), \\ \\pm 3\\,\\text{mm}, \\ \\pm 1\\,\\text{mm} \\ (\\text{finished})"
+        },
+        {
+          "text": "curved_member: ±3 mm (L < 3 m), ±3 mm·(2/3)·L (L in m)",
+          "latex": "\\text{curved member: } \\pm 3\\,\\text{mm} \\ (L < 3\\,\\text{m}), \\quad \\pm 3\\,\\text{mm} \\cdot \\tfrac{2}{3} L"
+        },
+        {
+          "text": "beam_camber: −0, +13 mm + 3 mm·⌈(L − 15)/3⌉",
+          "latex": "\\text{beam camber: } -0, \\ +13\\,\\text{mm} + 3\\,\\text{mm} \\left\\lceil \\frac{L - 15}{3} \\right\\rceil"
+        },
+        {
+          "text": "truss_camber: ±L/800",
+          "latex": "\\text{truss camber: } \\pm \\frac{L}{800}"
+        },
+        {
+          "text": "base_plate_holes: ±3 mm; column_base, column_splice: ±6 mm",
+          "latex": "\\text{base plate holes: } \\pm 3\\,\\text{mm}, \\quad \\text{column base, splice: } \\pm 6\\,\\text{mm}"
+        },
+        {
+          "text": "column_plumbness, spliced_member, cantilever: ±L/500",
+          "latex": "\\text{plumbness, spliced member, cantilever: } \\pm \\frac{L}{500}"
+        },
+        {
+          "text": "elevator_column: ±(25 + (n − 20)) ≤ 50 mm",
+          "latex": "\\text{elevator column: } \\pm (25 + (n - 20)) \\le 50\\,\\text{mm}"
+        },
+        {
+          "text": "exterior_column: +(50 + 2·(n − 20)) ≤ 75 mm, −(25 + 2·(n − 20)) ≤ 50 mm",
+          "latex": "\\text{exterior column: } +(50 + 2 (n - 20)) \\le 75, \\ -(25 + 2 (n - 20)) \\le 50\\,\\text{mm}"
+        },
+        {
+          "text": "exterior_column_along: ±(50 + 2·(n − 20)) ≤ 75 mm",
+          "latex": "\\text{along the building: } \\pm (50 + 2 (n - 20)) \\le 75\\,\\text{mm}"
+        },
+        {
+          "text": "exterior_envelope: B = 38 mm + 13 mm·⌊(L − 91)/30⌋ ≤ 75 mm",
+          "latex": "\\text{envelope: } B = 38\\,\\text{mm} + 13\\,\\text{mm} \\left\\lfloor \\frac{L - 91}{30} \\right\\rfloor \\le 75\\,\\text{mm}"
+        },
+        {
+          "text": "beam_at_column: +5 mm, −8 mm",
+          "latex": "\\text{beam at column: } +5\\,\\text{mm}, \\ -8\\,\\text{mm}"
+        }
+      ],
+      "assumptions": [
+        "The metric values of the code are used. The parts with n − 20 count only above storey 20.",
+        "The envelope band is shown half on each side of its middle, which may be offset from the column line."
+      ],
+      "limitations": [
+        "Column pieces must meet the plumbness and the position limits together.",
+        "Straightness, section size and twist follow the ASTM standards of the product. Welded sections follow AWS D1.1.",
+        "The project documents may ask for smaller tolerances, and architecturally exposed steel has its own rules.",
+        "Correct measured values for the temperature of the steel first.",
+        "European and Chinese tolerances are different.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 303-22, Code of Standard Practice for Steel Buildings and Bridges, May 9, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections 11.2.1 to 11.2.7 and 11.3.1",
+          "url": "https://www.aisc.org/standards",
+          "note": "Fabrication tolerances and erection tolerances of member working points. Method cited; text not reproduced. Read on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/G-9609",
+        "mechanical/G-9606"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 10,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "AISC 303 tolerances",
+        "steel erection tolerance",
+        "column plumbness 1/500",
+        "column out of plumb tolerance",
+        "beam camber tolerance",
+        "fabrication length tolerance",
+        "Code of Standard Practice tolerance",
+        "exterior column envelope",
+        "钢结构安装允许偏差 美标",
+        "钢柱垂直度 允许偏差 AISC",
+        "钢梁 起拱 偏差",
+        "构件长度 偏差 AISC 303"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7731-aisc-steel-tolerances",
+      "guidance": "Use this to judge a survey of erected steel or a delivered member, or to choose slotted holes and gaps for a façade. Choose the item first; the text says which length to enter. It is part of the hosted service.",
+      "updated": "2026-12-25T03:51:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "e3d4846bcc892783",
+      "featured_case": "G-7731-V1",
+      "featured_cases": [
+        {
+          "id": "G-7731-V1",
+          "title": "Column piece of 9 m, 20 mm out of plumb",
+          "kind": "hand_calculation",
+          "source": "L/500 = 18 mm.",
+          "inputs": {
+            "item": "column_plumbness",
+            "length": "9 m",
+            "deviation": "20 mm"
+          },
+          "expect": {
+            "warnings": [
+              "outside_tolerance"
+            ],
+            "results": {
+              "upper_limit": {
+                "value": 18.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "lower_limit": {
+                "value": -18.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "accepted": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "excess": {
+                "value": 2.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "band": {
+                "value": 36.0,
+                "unit": "mm",
                 "rel_tol": 1e-05
               }
             }
@@ -107533,15 +108841,15 @@
     {
       "id": "mechanical/G-8501",
       "name": "Expected steel strength for seismic design, Ry and Rt (AISC 341)",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "tier": "cloud",
       "availability": "hosted",
-      "summary": "R_y and R_t of American structural steels in four editions of AISC 341, with the expected yield and tensile strength, the expected yield force and the expected plastic moment.",
+      "summary": "R_y and R_t of American structural steels, plates and reinforcement in four editions of AISC 341, with the expected yield and tensile strength, the expected yield force and the expected plastic moment.",
       "review_status": "community_verification",
       "inputs": [
         {
           "name": "grade",
-          "description": "ASTM steel and grade. Names without -plate are shapes, bars, hollow sections or pipe.",
+          "description": "ASTM steel and grade. Names without -plate are shapes, bars, hollow sections or pipe, and A1011, A1043, A615 and A706 as they are.",
           "kind": "choice",
           "required": true,
           "choices": [
@@ -107565,7 +108873,24 @@
             "A913-60",
             "A913-65",
             "A992",
-            "A1085"
+            "A1085",
+            "A572-55-plate",
+            "A709-36",
+            "A709-36-plate",
+            "A709-50",
+            "A709-50-plate",
+            "A709-50S",
+            "A709-50W",
+            "A709-50W-plate",
+            "A709-QST",
+            "A913-70",
+            "A1011-HSLAS-55",
+            "A1043-36",
+            "A1043-50",
+            "A615-60",
+            "A615-80",
+            "A706-60",
+            "A706-80"
           ]
         },
         {
@@ -107581,7 +108906,7 @@
           ],
           "default": {
             "value": "341-22",
-            "reason": "The newest edition. The values of 2016 are the same."
+            "reason": "The edition in force."
           }
         },
         {
@@ -107760,22 +109085,30 @@
         }
       ],
       "assumptions": [
-        "Strengths of the grade are the least values in ksi, converted to MPa."
+        "Stored strengths of a grade are the least values in ksi, converted to MPa."
       ],
       "limitations": [
-        "The values come from published tables that quote AISC 341, not from the standard itself. Check them against your edition.",
-        "Plates and A588 are given for the 2005 edition only.",
+        "The 2022 values were read in the standard. Those of 2005, 2010 and 2016 come from published tables that quote it.",
+        "Plates and A588 are not given for the 2010 and 2016 editions.",
         "Factors such as 1.1 for strain hardening are not included.",
         "Forces and moments are expected strengths without a resistance factor."
       ],
       "applicability_checks": [],
       "sources": [
         {
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Table A3.2",
+          "url": "https://www.aisc.org/standards",
+          "note": "R_y and R_t of the 2022 edition for shapes, hollow sections, plates and reinforcement. Read on 2026-12-25."
+        },
+        {
           "title": "Common seismic requirements (Seismic: AISC 341), Tekla Structural Designer 2025 product guide",
           "license_status": "method_cited",
           "publisher": "Trimble",
           "url": "https://help.trimble.com/doc/tekla-structural-designer/2025/ref_common_seismic_requirements_aisc_341",
-          "note": "R_y and R_t for each grade in the 2005, 2010, 2016 and 2022 editions. Read on 2026-12-23. The standard itself was not read."
+          "note": "R_y and R_t for each grade in the 2005, 2010, 2016 and 2022 editions. Read on 2026-12-23. Used for the 2010 and 2016 editions; its 2022 values agree with the standard."
         },
         {
           "title": "AISC Engineering Journal, article 899, table 9: R_y and R_t values of ANSI/AISC 341-05, table I-6-1",
@@ -107805,14 +109138,14 @@
         "mechanical/G-1407"
       ],
       "available_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "verification": {
-        "cases": 9,
+        "cases": 12,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 6,
-          "reject": 2
+          "hand_calculation": 8,
+          "reject": 3
         }
       },
       "keywords": [
@@ -107829,8 +109162,17 @@
       "group": "steel-systems",
       "slug": "g-8501-expected-steel-strength",
       "guidance": "Use this for the ratios R_y and R_t of American steels in seismic design, for example 1.1 for A992 or 1.3 for an A500 grade C brace. Choose the edition of AISC 341. Add an area or a plastic modulus to get the expected yield force or moment. The forces of a whole brace are in mechanical/G-8503. It is part of the hosted service.",
-      "updated": "2026-12-23T00:21:41+00:00",
+      "updated": "2026-12-25T03:51:38+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "The 2022 values are read in AISC 341-22. New for 2022: plates, A588, A709, A913 grade 70, A1011, A1043 and reinforcement.",
+          "reason": "The text of the standard is now available.",
+          "effect_on_results": "None for the grades that were there before. Plates and A588 now give a result for 2022.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -107839,7 +109181,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "8f702cf683299cbe",
+      "definition_fingerprint": "aa5f338764de4d81",
       "featured_case": "G-8501-V1",
       "featured_cases": [
         {

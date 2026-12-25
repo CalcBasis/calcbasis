@@ -2769,11 +2769,11 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'R_y and R_t of American structural steels in four editions of AISC 341, with the expected yield and tensile strength, the expected yield force and the expected plastic moment.'
+            'R_y and R_t of American structural steels, plates and reinforcement in four editions of AISC 341, with the expected yield and tensile strength, the expected yield force and the expected plastic moment.'
         ),
-        methods=('ANSI/AISC 341, R_y and R_t as quoted in published tables',),
-        keywords=('Ry Rt AISC 341', 'expected yield stress RyFy', 'expected tensile strength RtFu', 'Ry for A992', 'Ry for A500 HSS brace', 'expected plastic moment RyMp', 'AISC 341 table A3.2', '预期强度系数 Ry Rt', '美标 抗震 预期屈服强度'),
-        related=('mechanical/G-8503', 'mechanical/G-1101', 'mechanical/G-1407'),
+        methods=('ANSI/AISC 341, table A3.2, 2022 edition and earlier values as quoted in published tables',),
+        keywords=('Ry Rt AISC 341', 'expected yield stress RyFy', 'expected tensile strength RtFu', 'Ry for A992', 'Ry for A500 HSS brace', 'expected plastic moment RyMp', 'AISC 341 table A3.2', '预期强度系数 Ry Rt', '美标 抗震 预期屈服强度',),
+        related=('mechanical/G-8503', 'mechanical/G-1101', 'mechanical/G-1407',),
     ),
     PlannedCalculation(
         id='mechanical/G-7116',
@@ -4829,15 +4829,39 @@ _PLANNED = (
     ),
     PlannedCalculation(
         id='mechanical/G-6108',
-        name='Seismic moment joints: reduced beam section and WUF-W (FEMA-350)',
+        name='Seismic moment joints: RBS, WUF-W and bolted flange plate (AISC 358-22)',
         tier="cloud",
         availability="hosted",
         summary=(
-            'Capacity design of a fully restrained seismic beam-to-column joint: moment and shear at the plastic hinge, at the column face and at the column centre, cut of the reduced beam section, panel zone and continuity plates, FEMA-350 sections 3.2 to 3.5.'
+            'Capacity design of a prequalified beam-to-column joint: moment and shear at the plastic hinge and at the column face, bolts and plates of the bolted flange plate joint, panel zone and continuity plates, AISC 358-22 and 341-22.'
         ),
-        methods=('FEMA-350, sections 3.2 to 3.5',),
-        keywords=('reduced beam section connection', 'RBS dogbone', 'WUF-W connection', 'prequalified seismic moment connection', 'AISC 358', 'FEMA 350', 'special moment frame joint', 'probable plastic moment at hinge', 'panel zone doubler plate seismic', 'continuity plate requirement', '狗骨式节点', '骨形连接', '抗震 梁柱刚接 预认证', '梁端塑性铰 弯矩', '翼缘削弱型节点'),
-        related=('mechanical/G-6103', 'mechanical/G-6104', 'mechanical/G-8303'),
+        methods=('ANSI/AISC 358-22, chapters 5, 7 and 8', 'ANSI/AISC 341-22, sections E2 and E3',),
+        keywords=('prequalified seismic moment connection', 'AISC 358', 'FEMA 350', 'WUF-W connection', 'bolted flange plate connection', 'BFP moment connection', 'reduced beam section connection', 'RBS dogbone', 'special moment frame joint', 'probable plastic moment at hinge', 'panel zone doubler plate seismic', 'continuity plate requirement', '狗骨式节点', '骨形连接', '抗震 梁柱刚接 预认证', '翼缘盖板 螺栓连接 刚接节点', '翼缘削弱型节点',),
+        related=('mechanical/G-7725', 'mechanical/G-7724', 'mechanical/G-7723', 'mechanical/G-6104',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7730',
+        name='Special plate shear wall: web strength, boundary stiffness and tension field loads (AISC 341-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Shear strength of the thin web of a steel plate shear wall, solid or perforated, the least stiffness of its columns and beams, and the loads and weld forces from the yielding web, AISC 341-22 section F5.'
+        ),
+        methods=('ANSI/AISC 341-22, section F5',),
+        keywords=('special plate shear wall AISC 341', 'SPSW web plate strength', 'steel plate shear wall tension field', '0.42FytwLcf sin2a', 'VBE HBE stiffness', 'perforated steel plate shear wall', 'web plate connection expected strength', '钢板剪力墙 美标', '薄钢板剪力墙 拉力带', 'AISC 341 F5 钢板墙', '开孔钢板剪力墙',),
+        related=('mechanical/G-8513', 'mechanical/G-7723', 'mechanical/G-7724',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7731',
+        name='Fabrication and erection tolerances of structural steel (AISC 303-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Permitted deviations of steel members from the AISC Code of Standard Practice: length, camber, base plate holes, column plumbness and position, exterior columns, elevator shafts and beam elevation. A measured deviation can be compared.'
+        ),
+        methods=('ANSI/AISC 303-22, sections 6.4 and 7.13',),
+        keywords=('AISC 303 tolerances', 'steel erection tolerance', 'column plumbness 1/500', 'column out of plumb tolerance', 'beam camber tolerance', 'fabrication length tolerance', 'Code of Standard Practice tolerance', 'exterior column envelope', '钢结构安装允许偏差 美标', '钢柱垂直度 允许偏差 AISC', '钢梁 起拱 偏差', '构件长度 偏差 AISC 303',),
+        related=('mechanical/G-9609', 'mechanical/G-9606',),
     ),
     PlannedCalculation(
         id='mechanical/G-6110',

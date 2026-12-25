@@ -8447,6 +8447,7 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-8501': [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "The 2022 values are read in AISC 341-22. New for 2022: plates, A588, A709, A913 grade 70, A1011, A1043 and reinforcement.", "reason": "The text of the standard is now available.", "effect_on_results": "None for the grades that were there before. Plates and A588 now give a result for 2022."},
     ],
     'mechanical/G-7116': [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
@@ -8471,6 +8472,13 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-6108': [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Moved from FEMA-350 to AISC 358-22 and 341-22. New: bolted flange plate joint, intermediate moment frames, local checks of the column.", "reason": "AISC 358 replaced FEMA-350, and its text is now available.", "effect_on_results": "The peak factor follows from F_y and F_u, with 1.4 for WUF-W instead of 1.2, and the WUF-W hinge is at the column face. Panel zone and continuity plate thickness change. Inputs and outputs change."},
+    ],
+    'mechanical/G-7730': [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    'mechanical/G-7731': [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
     'mechanical/G-6110': [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},

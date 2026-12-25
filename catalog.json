@@ -975,7 +975,7 @@
   },
   "counts": {
     "available": 4017,
-    "hosted": 568,
+    "hosted": 570,
     "planned": 0
   },
   "engine_changes": [
@@ -391245,7 +391245,7 @@
       "group": "steel-sections",
       "slug": "g-1407-aisc-seismic-slenderness",
       "guidance": "Use this to see whether a flange, a web or an HSS wall meets the highly ductile or moderately ductile limit of AISC 341. Choose the edition of your building code, the element, F_y and R_y. Webs of beams and columns also need the axial force ratio C_a. For the ordinary limits of AISC 360 use mechanical/G-1401 and mechanical/G-1402.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "2.0.0",
@@ -460981,7 +460981,7 @@
       "group": "steel-joints",
       "slug": "g-6107-gb-reduced-beam-section",
       "guidance": "Use this to check the cut geometry of a dog-bone (reduced beam section) beam-to-column joint against GB 50017 17.3.8 and get the arc radius, the plastic hinge position, the reduced plastic modulus and the 0.80 moment factor for the reduced-section check.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -461001,27 +461001,31 @@
     },
     {
       "id": "mechanical/G-6108",
-      "name": "Seismic moment joints: reduced beam section and WUF-W (FEMA-350)",
+      "name": "Seismic moment joints: RBS, WUF-W and bolted flange plate (AISC 358-22)",
       "tier": "cloud",
       "availability": "hosted",
-      "summary": "Capacity design of a fully restrained seismic beam-to-column joint: moment and shear at the plastic hinge, at the column face and at the column centre, cut of the reduced beam section, panel zone and continuity plates, FEMA-350 sections 3.2 to 3.5.",
+      "summary": "Capacity design of a prequalified beam-to-column joint: moment and shear at the plastic hinge and at the column face, bolts and plates of the bolted flange plate joint, panel zone and continuity plates, AISC 358-22 and 341-22.",
       "methods": [
-        "FEMA-350, sections 3.2 to 3.5"
+        "ANSI/AISC 358-22, chapters 5, 7 and 8",
+        "ANSI/AISC 341-22, sections E2 and E3"
       ],
       "related": [
-        "mechanical/G-6103",
-        "mechanical/G-6104",
-        "mechanical/G-8303"
+        "mechanical/G-7725",
+        "mechanical/G-7724",
+        "mechanical/G-7723",
+        "mechanical/G-6104"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
-      "name_zh": "抗震梁柱刚接节点：削弱截面 RBS 与 WUF-W（FEMA-350）",
+      "name_zh": "抗震梁柱刚接节点：削弱截面 RBS、WUF-W 与翼缘盖板螺栓连接（AISC 358-22）",
       "keywords": [
-        "reduced beam section connection",
-        "RBS dogbone",
-        "WUF-W connection",
         "prequalified seismic moment connection",
         "AISC 358",
         "FEMA 350",
+        "WUF-W connection",
+        "bolted flange plate connection",
+        "BFP moment connection",
+        "reduced beam section connection",
+        "RBS dogbone",
         "special moment frame joint",
         "probable plastic moment at hinge",
         "panel zone doubler plate seismic",
@@ -461029,14 +461033,23 @@
         "狗骨式节点",
         "骨形连接",
         "抗震 梁柱刚接 预认证",
-        "梁端塑性铰 弯矩",
+        "翼缘盖板 螺栓连接 刚接节点",
         "翼缘削弱型节点"
       ],
       "group": "steel-joints",
       "slug": "g-6108-prequalified-seismic-joint",
-      "guidance": "Use this for the beam-to-column joints of a steel moment frame in a seismic area. Start with a cut of 0.6 b_f, 0.75 d and 0.20 b_f. If the moment at the column face is too high, cut deeper. The result gives the forces for the web joint, the panel zone and the column. Check the strong column rule with mechanical/G-8303. It is part of the hosted service.",
-      "updated": "2026-12-24T18:42:56+00:00",
+      "guidance": "Use this for the beam-to-column joints of a steel moment frame in a seismic area in the United States. Start in the middle of the permitted ranges of the cut, or with bolts for 1.25 M_pr. The result gives the forces for the web joint, the panel zone and the column. Check the strong column rule with mechanical/G-7723. It is part of the hosted service.",
+      "updated": "2026-12-25T03:56:06+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Moved from FEMA-350 to AISC 358-22 and 341-22. New: bolted flange plate joint, intermediate moment frames, local checks of the column.",
+          "reason": "AISC 358 replaced FEMA-350, and its text is now available.",
+          "effect_on_results": "The peak factor follows from F_y and F_u, with 1.4 for WUF-W instead of 1.2, and the WUF-W hinge is at the column face. Panel zone and continuity plate thickness change. Inputs and outputs change.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -463870,7 +463883,7 @@
       "group": "steel-joints",
       "slug": "g-6208-gusset-fold-clearance",
       "guidance": "Use this to place the end of a brace on a corner gusset in a frame that must absorb earthquake energy. The strength of the gusset itself is in mechanical/G-6203.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -522382,7 +522395,7 @@
       "group": "steel-stainless",
       "slug": "g-7405-aisc-stainless-column",
       "guidance": "Take the four coefficients from Table E3.1 of AISC 370 for your type of member. A section with slender parts also needs the effective area from G-7720.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -573677,7 +573690,7 @@
       "group": "steel-systems",
       "slug": "g-7718-brb-adjusted-strength",
       "guidance": "Use the smallest core yield stress to size the core and the largest one for the forces on the rest of the frame. For the beam of a V-braced frame go on with mechanical/G-7727.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "2.0.0",
@@ -574451,7 +574464,7 @@
       "group": "steel-stainless",
       "slug": "g-7720-aisc-stainless-width",
       "guidance": "First find the critical stress of the member on its gross area with G-7405. Then come here for each slender part, and put the effective area back into G-7405.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -574880,7 +574893,7 @@
       "group": "steel-stainless",
       "slug": "g-7721-aisc-stainless-beam",
       "guidance": "Take the three coefficients from Table F2.1 of AISC 370 for austenitic or duplex steel. If the unbraced length sets the strength, a brace at midspan helps most.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "2.0.0",
@@ -575153,7 +575166,7 @@
       "group": "steel-stainless",
       "slug": "g-7722-aisc-stainless-shear",
       "guidance": "Try the web without stiffeners first. Stiffeners closer than the web depth raise the strength of a slender web most.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -575636,7 +575649,7 @@
       "group": "steel-systems",
       "slug": "g-7723-aisc-strong-column",
       "guidance": "Use this at each joint of a special moment frame. Take the hinge distance from mechanical/G-7725 for a reduced beam section. If the ratio is too low, a heavier column or a deeper cut in the beam flange helps.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -576087,7 +576100,7 @@
       "group": "steel-joints",
       "slug": "g-7724-aisc-smf-panel-zone",
       "guidance": "Take the moments at the column face from mechanical/G-7729 or G-7725. Without seismic detailing use mechanical/G-6001 instead.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -576536,7 +576549,7 @@
       "group": "steel-joints",
       "slug": "g-7725-aisc-reduced-beam-section",
       "guidance": "Start in the middle of the permitted ranges for a, b and c. If the moment at the column face is too high, cut deeper up to 0.25 b_f. The results go into the column check G-7723 and the panel zone check G-7724.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -576890,7 +576903,7 @@
       "group": "steel-systems",
       "slug": "g-7726-aisc-seismic-brace-requirements",
       "guidance": "Choose the brace with this page and its strength with mechanical/G-2101, then take the forces for beams, columns and joints from mechanical/G-8503.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -577210,7 +577223,7 @@
       "group": "steel-systems",
       "slug": "g-7727-aisc-v-braced-beam",
       "guidance": "Take the brace forces from mechanical/G-8503 for special frames and from mechanical/G-7718 for buckling-restrained braces. A two-storey X arrangement avoids the large moment in the beam.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -577695,7 +577708,7 @@
       "group": "steel-systems",
       "slug": "g-7728-aisc-ebf-link",
       "guidance": "Short links that yield in shear are stiffer and may rotate four times as much as long ones. Aim for a length ratio below 1.6. Use the adjusted shear for the braces, columns and the beam outside the link.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -578065,7 +578078,7 @@
       "group": "steel-systems",
       "slug": "g-7729-aisc-beam-hinge-shear",
       "guidance": "Use this for the shear of the beam and of its web joint, and for the moment at the column face. The moment goes into mechanical/G-7724. For a reduced beam section mechanical/G-7725 does the same with the cut.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -578082,6 +578095,92 @@
         }
       ],
       "featured_case": "G-7729-V1"
+    },
+    {
+      "id": "mechanical/G-7730",
+      "name": "Special plate shear wall: web strength, boundary stiffness and tension field loads (AISC 341-22)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Shear strength of the thin web of a steel plate shear wall, solid or perforated, the least stiffness of its columns and beams, and the loads and weld forces from the yielding web, AISC 341-22 section F5.",
+      "methods": [
+        "ANSI/AISC 341-22, section F5"
+      ],
+      "related": [
+        "mechanical/G-8513",
+        "mechanical/G-7723",
+        "mechanical/G-7724"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "特殊钢板剪力墙：墙板抗剪、边缘构件刚度与拉力带荷载（AISC 341-22）",
+      "keywords": [
+        "special plate shear wall AISC 341",
+        "SPSW web plate strength",
+        "steel plate shear wall tension field",
+        "0.42FytwLcf sin2a",
+        "VBE HBE stiffness",
+        "perforated steel plate shear wall",
+        "web plate connection expected strength",
+        "钢板剪力墙 美标",
+        "薄钢板剪力墙 拉力带",
+        "AISC 341 F5 钢板墙",
+        "开孔钢板剪力墙"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7730-aisc-plate-shear-wall",
+      "guidance": "Use this for the first size of the web of a special plate shear wall. Take the web for the storey shear, then give the loads of the yielding web to the beams and columns in a frame model. A web much thicker than needed makes the columns heavy; holes in the web can help. It is part of the hosted service.",
+      "updated": "2026-12-25T03:56:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7731",
+      "name": "Fabrication and erection tolerances of structural steel (AISC 303-22)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Permitted deviations of steel members from the AISC Code of Standard Practice: length, camber, base plate holes, column plumbness and position, exterior columns, elevator shafts and beam elevation. A measured deviation can be compared.",
+      "methods": [
+        "ANSI/AISC 303-22, sections 6.4 and 7.13"
+      ],
+      "related": [
+        "mechanical/G-9609",
+        "mechanical/G-9606"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "钢结构制作与安装允许偏差（AISC 303-22）",
+      "keywords": [
+        "AISC 303 tolerances",
+        "steel erection tolerance",
+        "column plumbness 1/500",
+        "column out of plumb tolerance",
+        "beam camber tolerance",
+        "fabrication length tolerance",
+        "Code of Standard Practice tolerance",
+        "exterior column envelope",
+        "钢结构安装允许偏差 美标",
+        "钢柱垂直度 允许偏差 AISC",
+        "钢梁 起拱 偏差",
+        "构件长度 偏差 AISC 303"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7731-aisc-steel-tolerances",
+      "guidance": "Use this to judge a survey of erected steel or a delivered member, or to choose slotted holes and gaps for a façade. Choose the item first; the text says which length to enter. It is part of the hosted service.",
+      "updated": "2026-12-25T03:56:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/G-8001",
@@ -592462,9 +592561,9 @@
       "name": "Expected steel strength for seismic design, Ry and Rt (AISC 341)",
       "tier": "cloud",
       "availability": "hosted",
-      "summary": "R_y and R_t of American structural steels in four editions of AISC 341, with the expected yield and tensile strength, the expected yield force and the expected plastic moment.",
+      "summary": "R_y and R_t of American structural steels, plates and reinforcement in four editions of AISC 341, with the expected yield and tensile strength, the expected yield force and the expected plastic moment.",
       "methods": [
-        "ANSI/AISC 341, R_y and R_t as quoted in published tables"
+        "ANSI/AISC 341, table A3.2, 2022 edition and earlier values as quoted in published tables"
       ],
       "related": [
         "mechanical/G-8503",
@@ -592487,8 +592586,17 @@
       "group": "steel-systems",
       "slug": "g-8501-expected-steel-strength",
       "guidance": "Use this for the ratios R_y and R_t of American steels in seismic design, for example 1.1 for A992 or 1.3 for an A500 grade C brace. Choose the edition of AISC 341. Add an area or a plastic modulus to get the expected yield force or moment. The forces of a whole brace are in mechanical/G-8503. It is part of the hosted service.",
-      "updated": "2026-12-24T18:42:56+00:00",
+      "updated": "2026-12-25T03:56:06+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "The 2022 values are read in AISC 341-22. New for 2022: plates, A588, A709, A913 grade 70, A1011, A1043 and reinforcement.",
+          "reason": "The text of the standard is now available.",
+          "effect_on_results": "None for the grades that were there before. Plates and A588 now give a result for 2022.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -593284,7 +593392,7 @@
       "group": "steel-systems",
       "slug": "g-8503-expected-brace-strength",
       "guidance": "Use this for the forces that a yielding and buckling brace puts on beams, columns and connections. Take R_y from AISC 341 for the brace material. The result is a demand, not the design strength of the brace; that is in mechanical/G-2101. For the beam of a V-braced frame go on with mechanical/G-7727.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "2.0.0",
@@ -594759,7 +594867,7 @@
       "group": "steel-systems",
       "slug": "g-8507-buckling-restrained-brace",
       "guidance": "Use this to design a buckling restrained brace to JGJ 99 appendix E: give the core steel and area, and optionally the brace force, the connection capacity and the restraining unit, and it returns the yield and ultimate capacities, the connection demand, the restraint ratio and the bending moment in the restraining unit.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -595114,7 +595222,7 @@
       "group": "steel-systems",
       "slug": "g-8508-smf-beam-bracing",
       "guidance": "Use this for beams of special moment frames (highly ductile) and of intermediate moment frames or braced frames (moderately ductile) in the United States. Take R_y from AISC 341 for the beam material. For beams without seismic detailing use mechanical/G-3014 for the spacing and G-4402 for the brace.",
-      "updated": "2026-12-25T03:32:27+00:00",
+      "updated": "2026-12-25T03:42:46+00:00",
       "changes": [
         {
           "version": "2.0.0",
@@ -597732,7 +597840,7 @@
       "limitations": [
         "Openings (B.2.6, B.5.7) are not covered.",
         "Stiffened panels are checked without post-buckling strength (B.3.1).",
-        "The AISC 341 special plate shear wall (tension strip model) is not covered.",
+        "The AISC 341 special plate shear wall is not covered here; see mechanical/G-7730.",
         "The boundary beams and columns themselves are not checked."
       ],
       "applicability_checks": [],
@@ -597778,7 +597886,7 @@
       "group": "steel-systems",
       "slug": "g-8513-jgj-plate-shear-wall",
       "guidance": "Use this to check an unstiffened steel plate shear wall panel in a tall steel building to JGJ 99 appendix B.2: give the panel width, height and thickness, the strengths and the design shear stress, and optionally post-buckling strength, gravity and bending stresses, or vertical, horizontal or two-way stiffeners, and it returns the shear resistance, the forces the tension field puts on the boundary beam and the interaction check.",
-      "updated": "2026-12-21T16:21:07+00:00",
+      "updated": "2026-12-25T03:56:06+00:00",
       "changes": [
         {
           "version": "1.1.0",

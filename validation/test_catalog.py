@@ -2082,6 +2082,8 @@ def test_published_slugs_never_change():
         "mechanical/G-6104": "g-6104-extended-end-plate",
         "mechanical/G-6105": "g-6105-flush-end-plate",
         "mechanical/G-6108": "g-6108-prequalified-seismic-joint",
+        "mechanical/G-7730": "g-7730-aisc-plate-shear-wall",
+        "mechanical/G-7731": "g-7731-aisc-steel-tolerances",
         "mechanical/G-6110": "g-6110-haunched-joint",
         "mechanical/G-6202": "g-6202-gusset-moved-work-point",
         "mechanical/G-6209": "g-6209-vertical-bracing-gusset",
