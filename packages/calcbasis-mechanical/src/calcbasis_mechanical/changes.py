@@ -2059,6 +2059,9 @@ CATALOG_CHANGES = {
     "mechanical/K-4202": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
     ],
+    "mechanical/K-4205": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 593},
+    ],
     "mechanical/K-4206": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 576},
     ],
@@ -2209,6 +2212,9 @@ CATALOG_CHANGES = {
     "mechanical/K-6109": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
+    "mechanical/K-6110": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 593},
+    ],
     "mechanical/K-6201": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 583},
     ],
@@ -2247,6 +2253,12 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-6313": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-6315": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 593},
+    ],
+    "mechanical/K-6316": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 593},
     ],
     "mechanical/K-6317": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 589},
@@ -11480,6 +11492,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-8206": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 581},
+    ],
+    "mechanical/K-8208": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 593},
     ],
     "mechanical/K-8209": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},

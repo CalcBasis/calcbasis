@@ -41,11 +41,12 @@ CRANE_GROUPS = {
             "cranes with one leg, cranes on tyres, corner loads on uneven rails, largest girder moments, "
             "section properties, proportions and stresses of box girders, torsion from an offset rail and "
             "from side loads, air pressure and water in a closed box, wheel load below the rail, diaphragms, "
-            "hangers of underslung runways, walkways and hand rails, festoon cables, plates that strengthen "
-            "an old girder, girders with a lower end, corroded girders, deflection and camber, camber from "
-            "cutting to full load, four girders of ladle cranes, deflection of gantries with their legs, "
-            "launching girders for bridges, turning a ship block with two trolleys, sideways movement of "
-            "gantries, the natural frequency, and the time until a vibration dies down."
+            "hangers of underslung runways, light rails on hangers, walkways and hand rails, festoon cables, "
+            "plates that strengthen an old girder, girders with a lower end, corroded girders, lifting a "
+            "sagging girder with heat, deflection and camber, camber from cutting to full load, four girders "
+            "of ladle cranes, deflection of gantries with their legs, launching girders for bridges, turning "
+            "a ship block with two trolleys, sideways movement of gantries, the natural frequency, and the "
+            "time until a vibration dies down."
         ),
     },
     "crane-booms": {
@@ -55,14 +56,14 @@ CRANE_GROUPS = {
             "Forces in lattice and telescopic booms, sections, stresses and buckling of telescopic booms, "
             "section, slenderness and foot section of lattice booms, counterweights of luffing booms, "
             "buckling of booms on ropes, sideways and in the luffing plane, sag from the own weight, luffing "
-            "cylinders, A-frames, lifting a boom off the ground, level-luffing jibs and their forces, guide "
-            "pulleys for level luffing, wall, pillar, floor-to-ceiling, articulated and wall travelling jib "
-            "cranes, rollers of a pillar jib, turning a jib by hand, slewing columns and jib stresses of "
-            "harbor cranes, anchor bolts of a column base, folding booms with two cylinders, stays of quay "
-            "cranes, support loads of bridge girder erecting machines, guyed and stiff-leg derricks, two ship "
-            "derricks on one hook, gin poles, overall buckling of lattice masts, jibs and poles, track ropes "
-            "and towers of cable cranes, guyed lifting towers with jacks, the reach of a boom, and its "
-            "clearance to a wide load."
+            "cylinders, A-frames, lifting a boom off the ground, stops against falling over backward, "
+            "level-luffing jibs and their forces, guide pulleys for level luffing, wall, pillar, "
+            "floor-to-ceiling, articulated and wall travelling jib cranes, rollers of a pillar jib, turning a "
+            "jib by hand, slewing columns and jib stresses of harbor cranes, anchor bolts of a column base, "
+            "folding booms with two cylinders, stays of quay cranes, support loads of bridge girder erecting "
+            "machines, guyed and stiff-leg derricks, two ship derricks on one hook, gin poles, overall "
+            "buckling of lattice masts, jibs and poles, track ropes and towers of cable cranes, guyed lifting "
+            "towers with jacks, the reach of a boom, and its clearance to a wide load."
         ),
     },
     "crane-towers": {
@@ -89,8 +90,8 @@ CRANE_GROUPS = {
             "leg loads of quay cranes, outrigger loads, beams and pads, driving with a load, the heel of "
             "floating cranes, ground pressure below crawler tracks and mats, track frames and cross beams of "
             "crawler cranes, support loads from a table of load cases, rails on the ground, wheel loads per "
-            "metre of quay, lifts with two cranes, and brakes, rail clamps, rail skates, anchor pins and "
-            "storm ropes against the wind."
+            "metre of quay, lifts with two cranes, and brakes, rail clamps, rail skates, anchor pins, storm "
+            "ropes and storm ties against the wind, and legs of hydraulic gantries."
         ),
     },
 }
@@ -1753,6 +1754,25 @@ CRANES = {
             r"V_f = \frac{D h}{l_f}, \quad V_r = \frac{Z h}{l_r}",
         ],
     },
+    "mechanical/K-4205": {
+        "group": "crane-booms",
+        "slug": "k-4205-boom-stops-recoil",
+        "featured_case": "K-4205-V1",
+        "guidance": (
+            "Use this for the struts or cylinders that stop a boom from falling over backward. When a sling "
+            "breaks, the stretched luffing ropes throw the boom back. The steepest boom position is the "
+            "worst, because there the weight of the boom slows it down the least. Repeat the calculation with "
+            "the largest load at that position. A softer stop needs more travel but gives a smaller force."
+        ),
+        "formulas_latex": [
+            r"K = c r_s^2, \quad M_h = M_b - M_w, \quad \varphi_s = \frac{M_Q + M_h}{K}",
+            r"\varphi \le \varphi_s: \quad E = M_Q \varphi - \frac{K \varphi^2}{2}",
+            r"\varphi > \varphi_s: \quad E = M_Q \varphi_s - \frac{K \varphi_s^2}{2} - M_h (\varphi - \varphi_s)",
+            r"E(\varphi_f) = 0, \quad \omega = \sqrt{\frac{2 E_g}{J}}, \quad E_g = E(\varphi_g)",
+            r"E(\varphi) = F_0 y + \frac{k y^2}{2}, \quad y = r (\varphi - \varphi_g)",
+            r"F = F_0 + k y, \quad \eta = \frac{F}{F_a}",
+        ],
+    },
     "mechanical/K-4206": {
         "group": "crane-booms",
         "slug": "k-4206-boom-counterweight-balance",
@@ -2679,6 +2699,24 @@ CRANES = {
             r"P_{max} = \frac{R_{max}}{n}, \quad U = \max(0, -R_{min})",
         ],
     },
+    "mechanical/K-6110": {
+        "group": "crane-stability",
+        "slug": "k-6110-storm-ties-corner",
+        "featured_case": "K-6110-V1",
+        "guidance": (
+            "Use this for cranes at the quay that are tied down before a storm. Ties are short and stiff, so "
+            "a few millimetres of slack in one of them put much more pull on the others. Compare the result "
+            "with the even share to see how much that costs. Tighten all ties by the same amount, or join two "
+            "ties with a link plate that can turn."
+        ),
+        "formulas_latex": [
+            r"U = \frac{\gamma_w M s}{B} - \gamma_g R_g, \quad T_m = \frac{U}{n}",
+            r"c = \frac{E A}{L}, \quad g_i = g \frac{i - 1}{n - 1}",
+            r"u = \frac{1}{m} \left( \frac{U}{c} + \sum_{g_i < u} g_i \right)",
+            r"T_i = c (u - g_i), \quad T = c u, \quad T_n = c (u - g) \ge 0",
+            r"\kappa = \frac{T}{T_m}, \quad \eta = \frac{T}{T_a}",
+        ],
+    },
     "mechanical/K-6201": {
         "group": "crane-loads",
         "slug": "k-6201-ship-crane-factors",
@@ -2924,6 +2962,45 @@ CRANES = {
             r"x \tan x = \frac{k_\theta h}{E I}, \quad \text{rigid foot: } x = \frac{\pi}{2}, \quad N_{cr} = \frac{x^2 E I}{h^2}",
             r"k = \frac{1}{1 - N / N_{cr}}, \quad N = (m_t + m_m + m_Q) g, \quad u_2 = k u, \quad M_2 = k M",
             r"\sigma = \frac{M_2}{W} + \frac{N}{A}",
+        ],
+    },
+    "mechanical/K-6315": {
+        "group": "crane-girders",
+        "slug": "k-6315-light-crane-rail",
+        "featured_case": "K-6315-V1",
+        "guidance": (
+            "Use this for workshop cranes and hoists that run in light rails below the ceiling. Take the data "
+            "of the rail from its maker. The shorter of the two distances counts: long rails with small loads "
+            "are limited by deflection, short ones with large loads by stress. If the ceiling beams are "
+            "farther apart, take a larger rail or add a beam. Then check the ceiling with the hanger load."
+        ),
+        "formulas_latex": [
+            r"M = \frac{P}{a} \left( \frac{a}{2} - \frac{e}{4} \right)^2 + \frac{q g a^2}{8}, \quad e \le 0.586 a",
+            r"M = \frac{P a}{8} + \frac{q g a^2}{8}, \quad e > 0.586 a",
+            r"\begin{aligned} f &= \max \left[ \frac{P b (3 a^2 - 4 b^2)}{48 E I}, \frac{P a^3}{96 E I} \right] + \frac{5 q g a^4}{384 E I} \\ b &= \frac{a - e}{2} \end{aligned}",
+            r"\sigma = \frac{M}{W}, \quad a_1: \; M(a_1) = \sigma_a W, \quad a_2: \; f(a_2) = \frac{a_2}{\lambda}",
+            r"a_m = \min(a_1, a_2), \quad P_m: \; M = \sigma_a W \text{ or } f = \frac{a}{\lambda}",
+            r"R = \frac{P}{2} \left( 2 - \frac{e}{a} \right) + q g a, \quad e < a",
+            r"M_c = \frac{P (2 c - e)}{2} + \frac{q g c^2}{2}, \quad e < c",
+        ],
+    },
+    "mechanical/K-6316": {
+        "group": "crane-stability",
+        "slug": "k-6316-hydraulic-gantry-leg",
+        "featured_case": "K-6316-V1",
+        "guidance": (
+            "Use this for lifts with a hydraulic gantry, where each leg stands free on its own base. A small "
+            "lean of the track matters, because the load then stands beside the middle of the base. Measure "
+            "the track with a level and test how far it sinks. Look at the growth of the moment: if it is far "
+            "above one, the leg is too high or the ground too soft for this load."
+        ),
+        "formulas_latex": [
+            r"u \tan u = \frac{c h}{E I}, \quad u < \frac{\pi}{2}, \quad P_k = \frac{E I u^2}{h^2}, \quad \nu = \frac{P_k}{P}",
+            r"t = \sqrt{\frac{E I}{P}} \tan \left( h \sqrt{\frac{P}{E I}} \right)",
+            r"e = \frac{(\psi + H / P) t}{1 - P t / c}",
+            r"M = P e, \quad M_0 = (P \psi + H) h, \quad \kappa = \frac{M}{M_0}",
+            r"\delta = e - \frac{H h}{P}",
+            r"\eta = \frac{2 e}{b}, \quad \sigma = \frac{P}{A} + \frac{M}{W}",
         ],
     },
     "mechanical/K-6317": {
@@ -3590,6 +3667,25 @@ CRANES = {
             r"D_r = \max(D - S, 0), \quad Y = \frac{D_r}{F_a K_a t_a}",
         ],
     },
+    "mechanical/K-8208": {
+        "group": "crane-girders",
+        "slug": "k-8208-heat-straightening-girder",
+        "featured_case": "K-8208-V1",
+        "guidance": (
+            "Use this to plan the repair of an old bridge crane whose girder hangs through. Measure the sag "
+            "without load and without the trolley. Heat one strip near midspan first and measure how much the "
+            "girder lifts. This gives the real shortening, and the page then tells you how many strips you "
+            "need. Strips near midspan lift more than strips near the ends."
+        ),
+        "formulas_latex": [
+            r"\Delta = s + c_w, \quad \zeta = \frac{s}{l}",
+            r"\varphi = \frac{w}{h}, \quad x_i = \frac{l}{2} + \left( i - \frac{n + 1}{2} \right) p",
+            r"u_x = \varphi \sum \frac{\min(x_i, x) [l - \max(x_i, x)]}{l}",
+            r"u = u_x(l / 2), \quad c = u - s",
+            r"w_n = \frac{2 \Delta h}{\sum \min(x_i, l - x_i)}",
+            r"n_n: \; \text{smallest } n \text{ with } u(n) \ge \Delta",
+        ],
+    },
     "mechanical/K-8209": {
         "group": "crane-girders",
         "slug": "k-8209-crane-girder-strengthening",
@@ -3820,8 +3916,10 @@ CRANE_SYMBOLS = {
     "γ": r"\gamma",
     "γ_0": r"\gamma_0",
     "γ_1": r"\gamma_1",
+    "γ_g": r"\gamma_g",
     "γ_i": r"\gamma_i",
     "γ_k": r"\gamma_k",
+    "γ_w": r"\gamma_w",
     "δ": r"\delta",
     "δ_0": r"\delta_0",
     "δ_1": r"\delta_1",
@@ -4017,9 +4115,12 @@ CRANE_SYMBOLS = {
     "φ_5": r"\varphi_5",
     "φ_6": r"\varphi_6",
     "φ_7": r"\varphi_7",
+    "φ_f": r"\varphi_f",
+    "φ_g": r"\varphi_g",
     "φ_i": r"\varphi_i",
     "φ_k": r"\varphi_k",
     "φ_m": r"\varphi_m",
+    "φ_s": r"\varphi_s",
     "φ_w": r"\varphi_w",
     "ψ": r"\psi",
     "ψ_0": r"\psi_0",

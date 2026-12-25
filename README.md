@@ -220,7 +220,7 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 191 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 196 open, more being added</summary>
 
 <br>
 
@@ -228,10 +228,10 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 | --- | ---: |
 | [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 29 |
 | [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 22 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 41 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 40 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 43 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 41 |
 | [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 25 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 34 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 36 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -281,6 +281,8 @@ Loads that fall into a slack rope, girder camber from cutting to full load, leve
 track frames of crawler cranes, trolleys on the four girders of ladle cranes and guyed lifting towers.
 Torsion from a walkway beside the girder, gantry cranes on tyres, boom sag, tower cranes on rails, beams below climbing
 cranes, festoon cables, and air pressure and water in closed box girders.
+Boom stops when the load is lost, storm ties that share the uplift unevenly, light rails on hangers, legs of hydraulic
+gantries, and heat straightening of girders that sag.
 
 </details>
 
