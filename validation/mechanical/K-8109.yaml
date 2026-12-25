@@ -1,0 +1,299 @@
+calculation: mechanical/K-8109
+cases:
+- id: K-8109-V1
+  title: Girder in the sun with a vent hole
+  kind: cross_check
+  source: Clamped strip as a beam model, moment by integration and outflow from the energy of the air, in the script
+    of this page.
+  inputs:
+    sealing_temperature:
+      value: 12.0
+      unit: degC
+    air_temperature:
+      value: 58.0
+      unit: degC
+    sealing_pressure:
+      value: 101.3
+      unit: kPa
+    outside_pressure:
+      value: 100.2
+      unit: kPa
+    panel_width:
+      value: 500.0
+      unit: mm
+    plate:
+      value: 8.0
+      unit: mm
+    box_volume:
+      value: 18.0
+      unit: m**3
+    heating_rate:
+      value: 25.0
+      unit: K/hour
+    vent_pressure:
+      value: 0.2
+      unit: kPa
+    flow_coefficient:
+      value: 0.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      inside_pressure:
+        value: 117.641575
+        unit: kPa
+        rel_tol: 1.0e-06
+      over_pressure:
+        value: 17.4415746
+        unit: kPa
+        rel_tol: 1.0e-06
+      plate_stress:
+        value: 34.0655752
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_deflection:
+        value: 0.288315416
+        unit: mm
+        rel_tol: 1.0e-06
+      vent_flow:
+        value: 22.6483467
+        unit: l/min
+        rel_tol: 1.0e-06
+      vent_area:
+        value: 34.4583621
+        unit: mm**2
+        rel_tol: 1.0e-06
+      vent_diameter:
+        value: 6.62372624
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-8109-V2
+  title: Cold night with water in the box
+  kind: cross_check
+  source: Clamped strip as a beam model, moment by integration and outflow from the energy of the air, in the script
+    of this page.
+  inputs:
+    sealing_temperature:
+      value: 24.0
+      unit: degC
+    air_temperature:
+      value: -15.0
+      unit: degC
+    sealing_pressure:
+      value: 100.0
+      unit: kPa
+    outside_pressure:
+      value: 102.0
+      unit: kPa
+    panel_width:
+      value: 800.0
+      unit: mm
+    plate:
+      value: 6.0
+      unit: mm
+    water_depth:
+      value: 120.0
+      unit: mm
+    box_width:
+      value: 0.7
+      unit: m
+    water_length:
+      value: 9.0
+      unit: m
+    span:
+      value: 22.5
+      unit: m
+  expect:
+    warnings:
+    - large_deflection
+    results:
+      inside_pressure:
+        value: 86.8753155
+        unit: kPa
+        rel_tol: 1.0e-06
+      over_pressure:
+        value: -15.1246845
+        unit: kPa
+        rel_tol: 1.0e-06
+      plate_stress:
+        value: 134.44164
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_deflection:
+        value: 3.88386961
+        unit: mm
+        rel_tol: 1.0e-06
+      water_load:
+        value: 0.8237586
+        unit: kN/m
+        rel_tol: 1.0e-06
+      water_pressure:
+        value: 1.176798
+        unit: kPa
+        rel_tol: 1.0e-06
+      water_mass:
+        value: 0.756
+        unit: t
+        rel_tol: 1.0e-06
+      water_moment:
+        value: 33.3622233
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-8109-V3
+  title: Box closed high in the mountains
+  kind: cross_check
+  source: Clamped strip as a beam model, moment by integration and outflow from the energy of the air, in the script
+    of this page.
+  inputs:
+    sealing_temperature:
+      value: 15.0
+      unit: degC
+    air_temperature:
+      value: 30.0
+      unit: degC
+    sealing_pressure:
+      value: 80.0
+      unit: kPa
+    outside_pressure:
+      value: 101.3
+      unit: kPa
+    panel_width:
+      value: 400.0
+      unit: mm
+    plate:
+      value: 10.0
+      unit: mm
+    water_depth:
+      value: 60.0
+      unit: mm
+    box_width:
+      value: 0.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      inside_pressure:
+        value: 84.1644977
+        unit: kPa
+        rel_tol: 1.0e-06
+      over_pressure:
+        value: -17.1355023
+        unit: kPa
+        rel_tol: 1.0e-06
+      plate_stress:
+        value: 13.7084018
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_deflection:
+        value: 0.0594030748
+        unit: mm
+        rel_tol: 1.0e-06
+      water_load:
+        value: 0.2941995
+        unit: kN/m
+        rel_tol: 1.0e-06
+      water_pressure:
+        value: 0.588399
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: K-8109-B1
+  title: No change since closing
+  kind: boundary
+  source: The same temperature and pressure give no load.
+  inputs:
+    sealing_temperature:
+      value: 20.0
+      unit: degC
+    air_temperature:
+      value: 20.0
+      unit: degC
+    sealing_pressure:
+      value: 101.0
+      unit: kPa
+    outside_pressure:
+      value: 101.0
+      unit: kPa
+    panel_width:
+      value: 500.0
+      unit: mm
+    plate:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      over_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      plate_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      inside_pressure:
+        value: 101.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: K-8109-R1
+  title: Vent without the volume
+  kind: reject
+  source: All four vent values are needed.
+  inputs:
+    sealing_temperature:
+      value: 20.0
+      unit: degC
+    air_temperature:
+      value: 40.0
+      unit: degC
+    sealing_pressure:
+      value: 101.0
+      unit: kPa
+    outside_pressure:
+      value: 101.0
+      unit: kPa
+    panel_width:
+      value: 500.0
+      unit: mm
+    plate:
+      value: 8.0
+      unit: mm
+    vent_pressure:
+      value: 0.2
+      unit: kPa
+  expect_error: missing_input
+- id: K-8109-R2
+  title: Water longer than the span
+  kind: reject
+  source: The water must lie in the span.
+  inputs:
+    sealing_temperature:
+      value: 20.0
+      unit: degC
+    air_temperature:
+      value: 20.0
+      unit: degC
+    sealing_pressure:
+      value: 101.0
+      unit: kPa
+    outside_pressure:
+      value: 101.0
+      unit: kPa
+    panel_width:
+      value: 500.0
+      unit: mm
+    plate:
+      value: 8.0
+      unit: mm
+    water_depth:
+      value: 50.0
+      unit: mm
+    box_width:
+      value: 0.5
+      unit: m
+    water_length:
+      value: 12.0
+      unit: m
+    span:
+      value: 10.0
+      unit: m
+  expect_error: invalid_value

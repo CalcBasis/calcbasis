@@ -1,0 +1,278 @@
+calculation: mechanical/K-4209
+cases:
+- id: K-4209-V1
+  title: Harbor crane with three guide falls to one hook fall
+  kind: cross_check
+  source: Constant rope length with the points as coordinates, in the script of this page.
+  inputs:
+    boom_length:
+      value: 30.0
+      unit: m
+    lowest_angle:
+      value: 42.0
+      unit: deg
+    highest_angle:
+      value: 78.0
+      unit: deg
+    angle:
+      value: 60.0
+      unit: deg
+    pulley_height:
+      value: 8.5
+      unit: m
+    guide_falls: 3
+    hook_falls: 1
+    pulley_back:
+      value: -0.5
+      unit: m
+    load_mass:
+      value: 10.5
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      hook_rise:
+        value: 0.0116433049
+        unit: m
+        rel_tol: 1.0e-05
+      height_spread:
+        value: 0.098649607
+        unit: m
+        rel_tol: 0.0002
+      spread_ratio:
+        value: 0.614371574
+        unit: percent
+        rel_tol: 0.0002
+      end_rise:
+        value: 0.098649607
+        unit: m
+        rel_tol: 1.0e-05
+      radius:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+      radius_change:
+        value: 16.056994
+        unit: m
+        rel_tol: 1.0e-06
+      head_rise:
+        value: 5.90684392
+        unit: m
+        rel_tol: 1.0e-06
+      rope_distance:
+        value: 22.7118261
+        unit: m
+        rel_tol: 1.0e-06
+      even_ratio:
+        value: 3.03226704
+        unit: '1'
+        rel_tol: 1.0e-06
+      luffing_moment:
+        value: -12.9278424
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_moment:
+        value: 94.3665863
+        unit: kN*m
+        rel_tol: 0.0001
+- id: K-4209-V2
+  title: Pulley before the hinge, two hook falls
+  kind: cross_check
+  source: Constant rope length with the points as coordinates, in the script of this page.
+  inputs:
+    boom_length:
+      value: 24.0
+      unit: m
+    lowest_angle:
+      value: 35.0
+      unit: deg
+    highest_angle:
+      value: 75.0
+      unit: deg
+    angle:
+      value: 50.0
+      unit: deg
+    pulley_height:
+      value: 12.5
+      unit: m
+    guide_falls: 3
+    hook_falls: 2
+    pulley_back:
+      value: -2.0
+      unit: m
+    load_mass:
+      value: 16.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      hook_rise:
+        value: 0.0518013096
+        unit: m
+        rel_tol: 1.0e-05
+      height_spread:
+        value: 0.169675656
+        unit: m
+        rel_tol: 0.0002
+      spread_ratio:
+        value: 1.26171741
+        unit: percent
+        rel_tol: 0.0002
+      end_rise:
+        value: 0.0827027316
+        unit: m
+        rel_tol: 1.0e-05
+      radius:
+        value: 15.4269026
+        unit: m
+        rel_tol: 1.0e-06
+      radius_change:
+        value: 13.447992
+        unit: m
+        rel_tol: 1.0e-06
+      head_rise:
+        value: 4.61923216
+        unit: m
+        rel_tol: 1.0e-06
+      rope_distance:
+        value: 14.6600042
+        unit: m
+        rel_tol: 1.0e-06
+      even_ratio:
+        value: 1.51329101
+        unit: '1'
+        rel_tol: 1.0e-06
+      luffing_moment:
+        value: -84.9902302
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_moment:
+        value: 333.469029
+        unit: kN*m
+        rel_tol: 0.0001
+- id: K-4209-V3
+  title: Too few guide falls
+  kind: cross_check
+  source: Constant rope length with the points as coordinates, in the script of this page.
+  inputs:
+    boom_length:
+      value: 20.0
+      unit: m
+    lowest_angle:
+      value: 30.0
+      unit: deg
+    highest_angle:
+      value: 70.0
+      unit: deg
+    angle:
+      value: 70.0
+      unit: deg
+    pulley_height:
+      value: 8.0
+      unit: m
+    guide_falls: 1
+    hook_falls: 1
+    pulley_back:
+      value: 1.2
+      unit: m
+  expect:
+    warnings:
+    - not_level
+    results:
+      hook_rise:
+        value: 3.62506448
+        unit: m
+        rel_tol: 1.0e-05
+      height_spread:
+        value: 3.62506448
+        unit: m
+        rel_tol: 0.0002
+      spread_ratio:
+        value: 34.5899627
+        unit: percent
+        rel_tol: 0.0002
+      end_rise:
+        value: 3.62506448
+        unit: m
+        rel_tol: 1.0e-05
+      radius:
+        value: 6.84040287
+        unit: m
+        rel_tol: 1.0e-06
+      radius_change:
+        value: 10.4801052
+        unit: m
+        rel_tol: 1.0e-06
+      head_rise:
+        value: 8.79385242
+        unit: m
+        rel_tol: 1.0e-06
+      rope_distance:
+        value: 13.4593955
+        unit: m
+        rel_tol: 1.0e-06
+      even_ratio:
+        value: 1.70133744
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-4209-B1
+  title: Angle at the start of the range
+  kind: boundary
+  source: The hook height counts from the largest radius, so it is zero there.
+  inputs:
+    boom_length:
+      value: 20.0
+      unit: m
+    lowest_angle:
+      value: 30.0
+      unit: deg
+    highest_angle:
+      value: 70.0
+      unit: deg
+    angle:
+      value: 30.0
+      unit: deg
+    pulley_height:
+      value: 8.0
+      unit: m
+    guide_falls: 1
+    hook_falls: 1
+  expect:
+    warnings:
+    - not_level
+    results:
+      hook_rise:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      head_rise:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      radius:
+        value: 17.3205081
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-4209-R1
+  title: Angles in the wrong order
+  kind: reject
+  source: The highest angle must be above the lowest one.
+  inputs:
+    boom_length:
+      value: 20.0
+      unit: m
+    lowest_angle:
+      value: 70.0
+      unit: deg
+    highest_angle:
+      value: 30.0
+      unit: deg
+    angle:
+      value: 50.0
+      unit: deg
+    pulley_height:
+      value: 8.0
+      unit: m
+    guide_falls: 1
+    hook_falls: 1
+  expect_error: invalid_value
