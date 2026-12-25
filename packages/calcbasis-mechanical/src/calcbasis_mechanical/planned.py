@@ -7623,6 +7623,114 @@ _PLANNED = (
         keywords=("luffing boom calculation report", "complete check of a lattice crane boom", "IS 807 jib structure verification", "crane boom chord lacing pin rope check", "boom type crane structure check summary", "臂架 校核报告", "臂架型起重机 金属结构 成套计算", "桁架臂 弦杆 腹杆 稳定 销轴 校核", "起重臂 计算书",),
         related=("mechanical/K-4013", "mechanical/K-4005", "mechanical/K-5004", "mechanical/K-2406", "mechanical/K-7008", "mechanical/K-8211",),
     ),
+    PlannedCalculation(
+        id="mechanical/Q-2007",
+        name="Best number of equal pumps for a flow",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of equal pumps in parallel that needs the least power for a wanted flow, with all pumps on speed control, one pump on speed control or a throttle valve, and the energy over a load profile against running all pumps."
+        ),
+        methods=("Affinity laws and parabolic curves (own derivation)",),
+        keywords=("optimal number of pumps", "pump staging", "parallel pumps variable speed", "multi pump control", "pump sequencing energy", "when to start the next pump", "least power pump combination", "水泵台数优化", "多台泵并联变频", "最优运行台数", "加减泵", "泵组节能", "变频恒压供水",),
+        related=("mechanical/Q-2003", "mechanical/Q-2006", "mechanical/Q-1104", "mechanical/Q-1105", "mechanical/P-341",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-2305",
+        name="Efficiency of centrifugal pumps after GB/T 13007-2011",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Efficiency that GB/T 13007-2011 asks of a single stage, multistage or petrochemical centrifugal pump at its best point and at the lowest point of the allowable range, from flow and specific speed."
+        ),
+        methods=("GB/T 13007-2011",),
+        keywords=("GB/T 13007-2011", "required pump efficiency", "efficiency of centrifugal pumps", "pump efficiency table", "specific speed correction", "离心泵效率", "泵效率标准", "离心泵规定效率", "单级离心水泵效率", "多级离心泵效率", "石油化工离心泵", "比转速修正",),
+        related=("mechanical/Q-2304", "mechanical/Q-1005", "mechanical/Q-2306",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-6108",
+        name="Balancing of duct branches with dampers",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pressure that a fan must give for a branched duct system, the loss, loss factor and angle that the damper of an outlet must have for its design flow, and the flows that would arise without any damper."
+        ),
+        methods=("Pressure balance of parallel branches (own derivation)",),
+        keywords=("duct balancing", "branch damper setting", "balancing damper loss coefficient", "unbalanced duct flow", "index run", "air distribution branches", "damper angle", "风管平衡", "支路平衡", "风阀开度", "并联支路阻力平衡", "风量调节阀", "风系统平衡", "水力不平衡",),
+        related=("mechanical/Q-6104", "mechanical/Q-6105", "mechanical/Q-6106", "mechanical/P-323",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-6301",
+        name="Energy efficiency grades of fans in China (GB 19761-2020)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Efficiency that a centrifugal or axial fan must reach for grades 1, 2 and 3 of GB 19761-2020, from its pressure coefficient, specific speed, hub ratio and size, with the grade of a tested fan."
+        ),
+        methods=("GB 19761-2020",),
+        keywords=("GB 19761-2020", "fan efficiency grade", "minimum allowable fan efficiency", "China energy label fan", "pressure coefficient", "specific speed of a fan", "forward curved fan", "通风机能效等级", "通风机能效限定值", "离心通风机效率", "轴流通风机效率", "节能风机", "比转速", "压力系数",),
+        related=("mechanical/Q-6303", "mechanical/Q-6001", "mechanical/Q-6004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-6306",
+        name="Energy efficiency grades of blowers in China (GB 28381-2026)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Efficiency or specific work that a centrifugal, axial, magnetic or air bearing, Roots or screw blower must reach for grades 1, 2 and 3 of GB 28381-2026, in force from 1 April 2027, with the grade of a tested blower."
+        ),
+        methods=("GB 28381-2026",),
+        keywords=("GB 28381-2026", "blower efficiency grade", "minimum allowable blower efficiency", "Roots blower specific work", "screw blower", "magnetic bearing turbo blower", "air bearing blower", "aeration blower China", "polytropic efficiency", "鼓风机能效等级", "鼓风机能效限定值", "罗茨鼓风机能效", "螺杆鼓风机容积比能", "磁悬浮鼓风机效率", "离心鼓风机多变效率",),
+        related=("mechanical/Q-6301", "mechanical/Q-8201", "mechanical/Q-7009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-8013",
+        name="Interstage pressures of a piston compressor off its design point",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Flow, interstage pressures, temperatures and power that settle in a piston compressor of given cylinders when suction pressure, discharge pressure, speed, cooling or clearance change."
+        ),
+        methods=("Compression of an ideal gas and crank kinematics (own derivation)",),
+        keywords=("interstage pressure", "off design reciprocating compressor", "multistage piston compressor", "changed suction pressure", "rating of compressor cylinders", "stage pressure ratio shift", "往复压缩机变工况", "级间压力", "多级压缩机", "吸气压力变化", "各级压力比", "压缩机复算",),
+        related=("mechanical/Q-8002", "mechanical/Q-8006", "mechanical/Q-8009", "mechanical/Q-7009", "mechanical/Q-7010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-8014",
+        name="Design of a multistage piston compressor",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of stages, cylinder diameters, interstage pressures, rod loads, power and cooler duty of a multistage double acting piston compressor for a flow, with the state that settles after the diameters are rounded."
+        ),
+        methods=("Compression of an ideal gas and crank kinematics (own derivation)",),
+        keywords=("reciprocating compressor design", "multistage compressor sizing", "number of stages discharge temperature", "cylinder bores of all stages", "rod load check", "intercooler duty", "往复压缩机设计", "多级往复压缩机", "级数选择", "气缸直径", "活塞杆载荷", "级间冷却", "压缩机选型",),
+        related=("mechanical/Q-8013", "mechanical/Q-8003", "mechanical/Q-8006", "mechanical/Q-7009", "mechanical/Q-7010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-8201",
+        name="Energy efficiency grades of air compressors in China (GB 19153-2019)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Specific power that a packaged rotary or piston air compressor must not exceed for grades 1, 2 and 3 of GB 19153-2019, with the weighted specific power of a variable speed machine, the grade of a tested one and its isentropic efficiency."
+        ),
+        methods=("GB 19153-2019",),
+        keywords=("GB 19153-2019", "air compressor efficiency grade", "specific power", "specific energy requirement", "variable speed screw compressor", "oil free piston compressor", "China energy label compressor", "空气压缩机能效等级", "空压机能效", "机组比功率", "螺杆空压机一级能效", "变频空压机", "能效限定值", "往复活塞空气压缩机",),
+        related=("mechanical/Q-8102", "mechanical/Q-8202", "mechanical/Q-8003",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-9103",
+        name="Energy efficiency grades of electric motors in China (GB 18613-2020)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Efficiency that a three phase, single phase or air conditioner fan motor must reach for grades 1, 2 and 3 of GB 18613-2020 at its rated power, with the input power for each grade and the grade of a tested motor."
+        ),
+        methods=("GB 18613-2020",),
+        keywords=("GB 18613-2020", "motor efficiency grade", "minimum allowable motor efficiency", "three phase induction motor", "single phase motor", "brushless DC fan motor", "China energy label motor", "电动机能效等级", "电机能效", "三相异步电动机效率", "高效电机", "能效限定值", "单相电动机", "一级能效电机",),
+        related=("mechanical/Q-9101", "mechanical/Q-9102", "mechanical/Q-9104",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
