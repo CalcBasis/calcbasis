@@ -37,6 +37,26 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/A-9409` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-9608` 1.0.0 · added · First release.
 - `mechanical/A-9610` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
+- `mechanical/G-1407` 2.0.0 · change · Checked against the text of AISC 341-22. New elements, and a corrected choice for the webs of hollow and box columns. Reason: The 2022 standard was read in full. The web of a hollow or box column has its own limit with the axial force; the old choice for column walls used the flange limit for all walls. Effect on results: hss_wall_column is replaced by hss_flange_column and hss_web_column. The web limit is now less strict. Other limits do not change. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-6108` 2.0.0 · change · Moved from FEMA-350 to AISC 358-22 and 341-22. New: bolted flange plate joint, intermediate moment frames, local checks of the column. Reason: AISC 358 replaced FEMA-350, and its text is now available. Effect on results: The peak factor follows from F_y and F_u, with 1.4 for WUF-W instead of 1.2, and the WUF-W hinge is at the column face. Panel zone and continuity plate thickness change. Inputs and outputs change.
+- `mechanical/G-6208` 1.1.0 · change · Checked against the commentary of AISC 341-22; the standard is added as a source. Reason: The text of the 2022 edition is now available. Effect on results: None. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7405` 1.1.0 · change · Checked against AISC 370-25. Reason: AISC 370-25 replaced the 2021 edition. Effect on results: None. The formulas are the same in both editions. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7718` 2.0.0 · change · Updated to AISC 341-22. The connection force no longer has the factor 1.1. New: ASD. Reason: The factor 1.1 on the brace connection was in the 2010 edition. AISC 341-22 uses the adjusted brace strength itself. Effect on results: The connection force is 9 % smaller. A new warning appears when the compression factor is above 1.3. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7720` 1.1.0 · change · Checked against AISC 370-25. Reason: AISC 370-25 replaced the 2021 edition. Effect on results: None. The formulas are the same in both editions. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7721` 2.0.0 · change · Updated to AISC 370-25: the moment factor C_b is at most 1.67. Reason: The 2025 edition of the standard has this new limit. Effect on results: Strengths with C_b above 1.67 are smaller. All other results do not change. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7722` 1.1.0 · change · Checked against AISC 370-25. Reason: AISC 370-25 replaced the 2021 edition. Effect on results: None. The formulas are the same in both editions. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7723` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7724` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7725` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7726` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7727` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7728` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7729` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7730` 1.0.0 · added · First release.
+- `mechanical/G-7731` 1.0.0 · added · First release.
+- `mechanical/G-8501` 2.0.0 · change · The 2022 values are read in AISC 341-22. New for 2022: plates, A588, A709, A913 grade 70, A1011, A1043 and reinforcement. Reason: The text of the standard is now available. Effect on results: None for the grades that were there before. Plates and A588 now give a result for 2022.
+- `mechanical/G-8503` 2.0.0 · change · Updated to AISC 341-22 and 360-22. New: beam force with the exception for yielding, and connection strengths. Reason: The standard divides the nominal strength by 0.877. The old version used the rounded factor 1.14 from a design guide. Effect on results: The expected compression strength rises by up to 0.03 %. The warning for low slenderness is gone. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-8508` 2.0.0 · change · Default changed to AISC 341-22. New: moderately ductile beams, ASD and the brace moment at hinges. Reason: AISC 341-22 changed the largest spacing of braces from 0.095 to 0.086 r_y E/(R_y F_y). Effect on results: With the new default the largest spacing is 9.5 % smaller than by AISC 341-16. The old editions can still be chosen. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
 - `mechanical/H-1008` 1.0.0 · added · First release.
 - `mechanical/H-1104` 1.0.0 · added · First release.
 - `mechanical/H-2105` 1.0.0 · added · First release.
