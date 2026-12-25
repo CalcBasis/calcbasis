@@ -7815,6 +7815,42 @@ _PLANNED = (
         keywords=("radial inflow turbine losses", "turboexpander efficiency", "radial turbine design", "tip clearance loss", "disk friction", "windage", "exit kinetic energy", "nozzle loss", "向心透平损失", "透平膨胀机效率", "径流式涡轮", "轮盘摩擦", "间隙损失", "余速损失",),
         related=("mechanical/Q-9001", "mechanical/Q-9002", "mechanical/Q-7302",),
     ),
+    PlannedCalculation(
+        id="mechanical/Q-7005",
+        name="Polytropic work of a real gas from the end points and a middle point",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Polytropic work and efficiency of a compressor test with a real gas by the methods of Schultz, Sandberg and Colby, Mallen and Saville, and Huntington with three points, from gas properties of a reference equation of state, and how far the methods differ."
+        ),
+        methods=("Schultz, Sandberg-Colby, Mallen-Saville and Huntington as restated by Evans and Huble",),
+        keywords=("Huntington three point method", "Mallen Saville", "Sandberg Colby", "Schultz", "polytropic head", "compressor performance test", "real gas", "PTC 10", "多变压头", "三点法", "真实气体", "压缩机性能试验", "多变效率", "端点法",),
+        related=("mechanical/Q-7004", "mechanical/Q-7006", "mechanical/Q-7104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-7006",
+        name="Compression of a real gas in small steps",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Discharge temperature or polytropic efficiency, polytropic work and power of an uncooled compressor for a real gas or mixture, stepped along the path with constant efficiency and the equation of state of Peng-Robinson or Soave-Redlich-Kwong."
+        ),
+        methods=("Small stage method with Peng-Robinson or Soave-Redlich-Kwong",),
+        keywords=("small stage method", "Peng-Robinson", "Soave Redlich Kwong", "real gas compression", "equation of state", "numerical integration", "CO2 compressor", "discharge temperature", "真实气体压缩", "状态方程", "逐步积分", "小级法", "排气温度", "二氧化碳压缩",),
+        related=("mechanical/Q-7005", "mechanical/Q-7004", "mechanical/Q-7009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-7207",
+        name="Recycle valve time and pipe volume that keep a compressor out of surge at a trip",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Longest time a centrifugal compressor stays out of surge after its driver trips, by the impedance method, with the valve delay, the pipe length and the gas volume between recycle valve and compressor that this time allows."
+        ),
+        methods=("Impedance method of Botros, Hill and Grose",),
+        keywords=("impedance method", "emergency shutdown", "recycle valve pre-stroke delay", "anti-surge valve", "hot recycle", "fast stop", "surge control design", "compressor trip", "防喘振阀", "紧急停车", "热旁通", "阀门延迟", "循环管路容积", "喘振控制",),
+        related=("mechanical/Q-7203", "mechanical/Q-7202", "mechanical/Q-7201",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

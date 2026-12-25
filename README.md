@@ -696,7 +696,7 @@ condensation inside the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 190 open, 16 hosted, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 190 open, 19 hosted</summary>
 
 <br>
 
@@ -707,7 +707,7 @@ condensation inside the wall.
 | [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 18 | 1 |
 | [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 17 | 1 |
 | [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 23 | 3 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 25 | 3 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 25 | 6 |
 | [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 19 | 3 |
 | [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 10 | 1 |
 | [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 21 | 2 |
@@ -750,7 +750,8 @@ Hosted: efficiency grades of fans, blowers, air compressors and motors to the Ch
 GB 19153 and GB 18613, pump efficiency to GB/T 13007, the best number of parallel pumps, balancing of duct branches,
 multistage piston compressors at their design point and away from it, losses of centrifugal compressors, steam ejector
 sets with condensers, deep well jet pumps, several pump stations on one pipe network, the first layout of multistage
-axial compressors, the matching of a compressor with its turbine, and the losses of radial inflow turbines.
+axial compressors, the matching of a compressor with its turbine, the losses of radial inflow turbines, real gas
+compression from test data or in small steps with an equation of state, and the recycle valve time that prevents surge.
 
 </details>
 
