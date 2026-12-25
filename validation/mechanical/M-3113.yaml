@@ -206,3 +206,18 @@ cases:
       unit: kN
     element_count: 2
   expect_error: invalid_value
+- id: M-3113-R3
+  title: 'Reject: more than 1000 rolling elements'
+  kind: reject
+  source: An input like this used to keep the calculation running for tens of seconds or more.
+  inputs:
+    bearing_type: ball
+    radial_load:
+      value: 5
+      unit: kN
+    element_count: 1001
+    clearance:
+      value: 15
+      unit: um
+    contact_stiffness: 250000.0
+  expect_error: invalid_value

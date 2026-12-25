@@ -2109,15 +2109,45 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-8101": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A time step that would need more than 100000 steps is refused.",
+            "reason": "A very small time step kept the calculation running for minutes, and on the hosted service until it was cut off, without changing the result.",
+            "effect_on_results": "Only for time steps below a hundred-thousandth of the duration: such runs now return invalid_value with the smallest usable step. No result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-8102": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A time step that would need more than 100000 steps is refused.",
+            "reason": "A very small time step kept the calculation running for minutes, and on the hosted service until it was cut off, without changing the result.",
+            "effect_on_results": "Only for time steps below a hundred-thousandth of the duration: such runs now return invalid_value with the smallest usable step. No result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-8103": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
     ],
     "mechanical/A-8104": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 554},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A time step that would need more than 100000 steps is refused.",
+            "reason": "A very small time step kept the calculation running for minutes, and on the hosted service until it was cut off, without changing the result.",
+            "effect_on_results": "Only for time steps below a hundred-thousandth of the duration: such runs now return invalid_value with the smallest usable step. No result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-8201": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 554},
@@ -3044,6 +3074,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-5104": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Wheels spread over more than 1000 panels are refused.",
+            "reason": "Such an input kept the calculation running for tens of seconds or more, and on the hosted service until it was cut off.",
+            "effect_on_results": "Only for such inputs: they now return invalid_value. No result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/K-5106": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
@@ -5793,6 +5833,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/D-3101": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 542},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Where the supersaturation ratio for the noticeable rate would be above 10^300, metastable_ratio is left out and the warning no_metastable_limit is given.",
+            "reason": "With a very high barrier, for example at the largest interfacial energy the inputs allow, the ratio was too large for a number and the calculation stopped with an internal error.",
+            "effect_on_results": "Only for such barriers: an internal error before, now all other results with a warning. No other result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/D-3104": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
@@ -6741,6 +6791,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-2203": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 547},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "With a vertical load of zero the safety is left out.",
+            "reason": "The safety is the capacity over the pressure of the vertical load. A load of zero is allowed, and dividing by it stopped the calculation with an internal error.",
+            "effect_on_results": "Only for vertical_load = 0: an internal error before, now the capacities without safety. No other result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-2205": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
@@ -10139,6 +10199,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/F-2204": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 458},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A pressure of zero is refused: pressure_difference must be above 0.",
+            "reason": "With a pressure of zero the calculation divided by zero and stopped with an internal error.",
+            "effect_on_results": "Only for a pressure of exactly zero: an internal error before, now out_of_scope. No other result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/F-2205": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 486, "summary": "First release."},
@@ -10163,6 +10233,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/F-2305": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 469, "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A pressure of zero is refused: maximum_pressure must be above 0.",
+            "reason": "With a pressure of zero the calculation divided by zero and stopped with an internal error.",
+            "effect_on_results": "Only for a pressure of exactly zero: an internal error before, now out_of_scope. No other result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/F-2307": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 491, "summary": "First release."},
@@ -10436,6 +10516,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/F-6004": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 469, "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A working pressure or a chosen precharge of zero is refused: both must be above 0.",
+            "reason": "With either of them at zero the calculation divided by zero and stopped with an internal error.",
+            "effect_on_results": "Only for a value of exactly zero: an internal error before, now out_of_scope. No other result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/F-6005": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 458},
@@ -10496,6 +10586,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/F-7101": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 458},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A pressure of zero is refused: pressure must be above 0.",
+            "reason": "With a pressure of zero the calculation divided by zero and stopped with an internal error.",
+            "effect_on_results": "Only for a pressure of exactly zero: an internal error before, now out_of_scope. No other result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/F-7103": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 453},
@@ -11433,9 +11533,29 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8404": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 374},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A time step that would need more than 100000 steps is refused.",
+            "reason": "A very small time step kept the calculation running for minutes, and on the hosted service until it was cut off, without changing the result.",
+            "effect_on_results": "Only for time steps below a hundred-thousandth of the duration: such runs now return invalid_value with the smallest usable step. No result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/G-8411": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 374},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A time step that would need more than 100000 steps is refused.",
+            "reason": "A very small time step kept the calculation running for minutes, and on the hosted service until it was cut off, without changing the result.",
+            "effect_on_results": "Only for time steps below a hundred-thousandth of the duration: such runs now return invalid_value with the smallest usable step. No result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/G-8416": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 374},
@@ -11445,6 +11565,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8403": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 373},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A time step that would need more than 100000 steps is refused.",
+            "reason": "A very small time step kept the calculation running for minutes, and on the hosted service until it was cut off, without changing the result.",
+            "effect_on_results": "Only for time steps below a hundred-thousandth of the duration: such runs now return invalid_value with the smallest usable step. No result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/G-8406": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 373},
@@ -11469,6 +11599,16 @@ CATALOG_CHANGES = {
             "reason": 'Section 7.2 gives the critical temperature method as the second way to check members in fire.',
             "effect_on_results": 'Results of the load-bearing capacity method are unchanged; new input method (default load_bearing), inputs for the stability critical temperatures and outputs critical_temperature, strength_critical_temperature, load_ratio, stability_load_ratio and stability_load_ratio_y.',
             "pr": 435,
+        },
+        {
+            "version": "1.1.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A steel temperature of 1000 °C is refused in the load-bearing method.",
+            "reason": "At 1000 °C the strength factor of the code is zero, and dividing the stress by a strength of zero stopped the calculation with an internal error.",
+            "effect_on_results": "Only at exactly 1000 °C with method load_bearing: an internal error before, now out_of_scope. No other result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
         },
     ],
     "mechanical/G-8414": [
@@ -11795,6 +11935,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6004": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 342},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "An axial force ratio of 1 is refused.",
+            "reason": "At n = 1 the correction √(1 − n²) is zero, so the panel zone strength was zero and dividing by it stopped the calculation with an internal error.",
+            "effect_on_results": "Only for axial_ratio = 1: an internal error before, now out_of_scope. No other result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/G-6005": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 342},
@@ -12230,6 +12380,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7711": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A joist spacing so small that more than 10000 joists would share the load is refused.",
+            "reason": "Such an input kept the calculation running for tens of seconds or more, and on the hosted service until it was cut off.",
+            "effect_on_results": "Only for such inputs: they now return invalid_value. No result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/G-7712": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
@@ -12850,6 +13010,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7107": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A depth or flange of more than 2000 times the thickness is refused.",
+            "reason": "Such an input kept the calculation running for tens of seconds or more, and on the hosted service until it was cut off.",
+            "effect_on_results": "Only for such sections: they now return out_of_scope. No result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/G-8508": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
@@ -14647,6 +14817,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-3113": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 488},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "More than 1000 rolling elements in one row are refused.",
+            "reason": "Such an input kept the calculation running for tens of seconds or more, and on the hosted service until it was cut off.",
+            "effect_on_results": "Only for such inputs: they now return invalid_value. No result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-3116": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 539},
@@ -15168,6 +15348,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-5601": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "For very thin round layers the ratio of the Bessel functions comes from its asymptotic series.",
+            "reason": "With a layer far thinner than the block is wide the continued fraction needed millions of terms and kept the calculation running for a long time.",
+            "effect_on_results": "None in ordinary cases. The series is used only for R/t·√(12G/K) above 10000, where it agrees with the continued fraction to 1e-12.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-5602": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
@@ -15934,6 +16124,16 @@ CATALOG_CHANGES = {
             "issue": 160,
             "reported_by": "AI agent via report_issue",
         },
+        {
+            "version": "1.1.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A closure that takes more than 5000 pipe periods is refused.",
+            "reason": "Such an input kept the calculation running for tens of seconds or more, and on the hosted service until it was cut off.",
+            "effect_on_results": "Only for such closures: they now return out_of_scope. No result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/P-504": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 64},
@@ -15947,6 +16147,16 @@ CATALOG_CHANGES = {
             "erratum": "E-0011",
             "issue": 160,
             "reported_by": "AI agent via report_issue",
+        },
+        {
+            "version": "1.1.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "An allowable surge so small that the closure would take more than 5000 pipe periods is refused.",
+            "reason": "Such an input kept the calculation running for tens of seconds or more, and on the hosted service until it was cut off.",
+            "effect_on_results": "Only for such inputs: they now return out_of_scope. No result changes.",
+            "pr": 625,
+            "reported_by": "Found in our own review",
         },
     ],
     "mechanical/P-505": [

@@ -68,6 +68,12 @@ def allievi_head_rise(length: float, wave: float, velocity: float, head: float, 
     and the largest head is returned. This is exact for a frictionless pipe.
     """
     period = 2.0 * length / wave
+    if time > 5000.0 * period:
+        raise CalcError(
+            "out_of_scope",
+            f"The closure takes more than 5000 pipe periods (2L/a = {period:.3g} s).",
+            hint="So slow a closure gives no water hammer worth the name; the rigid column rise 2·L·ρ·v/t is enough.",
+        )
     rho_a = wave * velocity / (2.0 * G * head)
     best = 0.0
     for j in range(1, _STARTS + 1):
@@ -125,7 +131,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Surge pressure for slow valve closure (Michaud, Allievi)",
-        version="1.1.0",
+        version="1.1.1",
         summary=(
             "Water hammer pressure rise when a valve closes more slowly than the pipe period 2L/a: the Michaud "
             "formula 2·L·v/(g·t), the rigid-column value, and with the static head the Allievi result for "

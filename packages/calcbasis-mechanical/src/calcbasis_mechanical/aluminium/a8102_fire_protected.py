@@ -50,7 +50,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Temperature of insulated aluminium members in fire (EN 1999-1-2)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "How hot an aluminium member behind fire protection gets in a fire, step by step by Eurocode 9 part 1-2, "
             "and the time at which it reaches a critical temperature."

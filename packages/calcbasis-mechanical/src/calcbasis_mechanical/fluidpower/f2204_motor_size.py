@@ -39,7 +39,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Hydraulic motor size for a load torque and speed",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Displacement V_g = 2π·T/(Δp·η_hm) a hydraulic motor needs for a load torque at the pressure available, "
             "with or without a gearbox, and the flow for the wanted speed. With the displacement of a catalogue "
@@ -67,6 +67,7 @@ register(
                 "pressure_difference",
                 "Pressure difference available across the motor, without the back pressure of the return.",
                 "Δp",
+                hard_min_exclusive=True,
             ),
             efficiency("hydromechanical_efficiency", "Hydromechanical efficiency of the motor, data sheet.", "η_hm"),
             efficiency("volumetric_efficiency", "Volumetric efficiency of the motor, data sheet.", "η_v"),

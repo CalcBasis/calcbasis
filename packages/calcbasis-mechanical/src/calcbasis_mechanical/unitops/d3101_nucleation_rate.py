@@ -44,9 +44,17 @@ def _formula(v, ctx):
         out["nucleation"] = math.exp(max(log, -700.0))
         wanted = v["noticeable_rate"]
         if wanted < pre:
-            out["metastable_ratio"] = math.exp(
+            log_ratio = (
                 math.sqrt(factor * 16.0 * math.pi * gamma**3 * size**2 / (3.0 * kt**3 * math.log(pre / wanted))) / ions
             )
+            if log_ratio > 700.0:
+                ctx.warn(
+                    "no_metastable_limit",
+                    "The supersaturation ratio for the noticeable rate is beyond 10^300: with this barrier the "
+                    "solution does not nucleate by itself, and metastable_ratio is left out.",
+                )
+            else:
+                out["metastable_ratio"] = math.exp(log_ratio)
     return out
 
 
@@ -54,7 +62,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Primary nucleation rate and critical nucleus size",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Size of the critical nucleus, the energy barrier and the nucleation rate after the classical theory, "
             "with the supersaturation at which nucleation becomes noticeable."

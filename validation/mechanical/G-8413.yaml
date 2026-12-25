@@ -929,3 +929,14 @@ cases:
     area: 6000 mm**2
     stability_factor: 0.856
   expect_error: missing_input
+- id: G-8413-R5
+  title: 'Reject: no strength left at 1000 °C'
+  kind: reject
+  source: η_sT = 0.5 − 1000/2000 = 0 (5.1.2), so f_T = 0 and no stress can be compared with it.
+  inputs:
+    check: axial_strength
+    steel_temperature: 1000 degC
+    design_strength: 215 MPa
+    axial_force: 500 kN
+    net_area: 4000 mm**2
+  expect_error: out_of_scope

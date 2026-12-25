@@ -87,7 +87,7 @@ register(
         id=CALC_ID,
         name="Required fire protection thickness for a fire resistance time and critical temperature "
         "(EN 1993-1-2 4.2.5.2)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Thickness of a fire protection material that keeps an insulated steel member at or below its critical "
             "temperature for the required fire resistance time on the standard, external or hydrocarbon curve, found "

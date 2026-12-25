@@ -126,3 +126,22 @@ cases:
     working_pressure: 200 bar
     maximum_pressure: 100 bar
   expect_error: out_of_scope
+- id: F-6004-R2
+  title: 'Reject: working pressure of zero'
+  kind: reject
+  source: At this value the calculation used to stop with an internal error (division by zero).
+  inputs:
+    task: energy_storage
+    working_pressure: 0 bar
+    maximum_pressure: 200 bar
+  expect_error: out_of_scope
+- id: F-6004-R3
+  title: 'Reject: chosen precharge of zero'
+  kind: reject
+  source: At this value the calculation used to stop with an internal error (division by zero).
+  inputs:
+    task: energy_storage
+    working_pressure: 100 bar
+    maximum_pressure: 200 bar
+    chosen_precharge: 0 bar
+  expect_error: out_of_scope

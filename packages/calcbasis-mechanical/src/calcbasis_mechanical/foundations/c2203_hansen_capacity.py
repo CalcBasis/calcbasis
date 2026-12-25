@@ -131,7 +131,7 @@ def _formula(v, ctx):
         net_allowable_capacity=allowable - surcharge,
         governing_side=governs,
     )
-    if load is not None:
+    if load:  # no load, no safety against it
         result["safety"] = ultimate * area / load
     if v["ground_angle"] > 26.6 or (ground > 0.0 and ratio > 1.0):
         ctx.warn(
@@ -145,7 +145,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Ultimate bearing capacity with inclined load, base or ground (Brinch Hansen)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Ultimate and allowable bearing capacity with the factors of Brinch Hansen (1970) for shape, depth, a horizontal force along either side, an inclined base and sloping ground.",
         keywords=(
             "Brinch Hansen",

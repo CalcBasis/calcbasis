@@ -414,3 +414,35 @@ cases:
       unit: mm
     layer_count: 1.5
   expect_error: invalid_value
+- id: M-5601-B2
+  title: 'Very thin layer: bulk compression governs'
+  kind: boundary
+  source: Boundary. With x = R/t·√(12G/K) = 11023 the ratio I_1/I_0 comes from its asymptotic series 1 − 1/(2x) − 1/(8x²), which agrees with the continued fraction to 1e-12 at x = 10^4. A layer this thin used to keep the calculation running for a long time.
+  inputs:
+    shape: round
+    layer_thickness:
+      value: 0.001
+      unit: mm
+    shear_modulus:
+      value: 0.9
+      unit: MPa
+    diameter:
+      value: 300
+      unit: mm
+    layer_count: 10
+    bulk_modulus:
+      value: 2000
+      unit: MPa
+    compression_force:
+      value: 400
+      unit: kN
+  expect:
+    results:
+      compression_modulus:
+        value: 2002.3371290919774
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_stiffness:
+        value: 14153687133.222225
+        unit: N/mm
+        rel_tol: 1.0e-06

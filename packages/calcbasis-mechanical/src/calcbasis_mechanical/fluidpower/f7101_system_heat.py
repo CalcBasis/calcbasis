@@ -55,7 +55,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Heat generated in a hydraulic system",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Average heat of a hydraulic system: losses of the pump, oil that runs over the relief valve, pressure "
             "losses in valves and lines, and losses of the actuators. It is the heat that the tank and the cooler "
@@ -78,7 +78,7 @@ register(
             "液压站",
         ),
         inputs=(
-            pressure("pressure", "Average pressure at the pump outlet.", "p"),
+            pressure("pressure", "Average pressure at the pump outlet.", "p", hard_min_exclusive=True),
             positive("flow", "Average flow of the pump.", "L/min", "Q"),
             efficiency("pump_efficiency", "Overall efficiency of the pump.", "η_p"),
             _share(

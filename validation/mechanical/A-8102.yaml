@@ -134,3 +134,29 @@ cases:
       value: 60.0
       unit: s
   expect_error: out_of_scope
+- id: A-8102-R2
+  title: 'Reject: time step too small for the duration'
+  kind: reject
+  source: More than 100000 steps. A step this small used to keep the calculation running for minutes without changing the result.
+  inputs:
+    curve: standard
+    section_factor:
+      value: 120.0
+      unit: 1/m
+    duration:
+      value: 60.0
+      unit: min
+    protection_thickness:
+      value: 40.0
+      unit: mm
+    protection_conductivity:
+      value: 0.12
+      unit: W/(m*K)
+    protection_specific_heat:
+      value: 1000.0
+      unit: J/(kg*K)
+    protection_density:
+      value: 300.0
+      unit: kg/m**3
+    time_step: 0.0001 s
+  expect_error: invalid_value

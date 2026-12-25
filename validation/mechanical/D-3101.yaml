@@ -107,3 +107,25 @@ cases:
     rate_constant: 1e35 1/(m**3*s)
     contact_factor: 0
   expect_error: out_of_scope
+- id: D-3101-B2
+  title: 'Largest interfacial energy: no metastable limit'
+  kind: boundary
+  source: Boundary of the input range. The barrier is so high that the ratio for the noticeable rate would be above 10^300; it is left out with a warning. The calculation used to stop here with an internal error (overflow).
+  inputs:
+    supersaturation_ratio: 89.00394628209504
+    temperature: 52.87 degC
+    interfacial_energy: 2000 mJ/m**2
+    molar_volume: 200 cm**3/mol
+    rate_constant: 6.4e32 1/(m**3*s)
+  expect:
+    warnings:
+    - no_metastable_limit
+    results:
+      critical_radius:
+        value: 65.7495590828924
+        unit: nm
+        rel_tol: 1.0e-06
+      barrier_over_kt:
+        value: 8045939.61364745
+        unit: '1'
+        rel_tol: 1.0e-06

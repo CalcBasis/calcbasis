@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, Source, register
 
-from .g8401_en_fire_temperature_curves import ALPHA_C, heat_flux, nominal
+from .g8401_en_fire_temperature_curves import ALPHA_C, check_steps, heat_flux, nominal
 from .g8406_en_steel_thermal_properties import DENSITY, specific_heat
 
 CALC_ID = "mechanical/G-8403"
@@ -35,6 +35,7 @@ def heat_up(curve, section_factor, ksh, duration_min, step_s, emissivity, phi, i
     alpha = ALPHA_C[curve]
     factor = ksh * section_factor / DENSITY
     total = duration_min * 60.0
+    check_steps(total, step_s)
     t = 0.0
     theta_a = initial_c
     theta_max = theta_a
@@ -92,7 +93,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Unprotected steel member temperature in fire, step method (EN 1993-1-2 4.2.5.1)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Uniform temperature of an unprotected steel member after a given time on the standard, external or "
             "hydrocarbon fire curve, by the step-by-step method of EN 1993-1-2 4.2.5.1 with the section factor "

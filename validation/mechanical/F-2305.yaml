@@ -135,3 +135,14 @@ cases:
     smallest_motor_displacement: 120 cm**3/rev
     maximum_pressure: 350 bar
   expect_error: invalid_value
+- id: F-2305-R3
+  title: 'Reject: no pressure difference'
+  kind: reject
+  source: At this value the calculation used to stop with an internal error (division by zero).
+  inputs:
+    pump_displacement: 71 cm**3/rev
+    pump_speed: 2000 rpm
+    motor_displacement: 107 cm**3/rev
+    smallest_motor_displacement: 32 cm**3/rev
+    maximum_pressure: 0 bar
+  expect_error: out_of_scope

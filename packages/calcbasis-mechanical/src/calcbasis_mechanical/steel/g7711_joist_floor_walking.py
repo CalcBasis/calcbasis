@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from math import cos, pi
 
-from calcbasis import Calculation, Output, Param, register
+from calcbasis import CalcError, Calculation, Output, Param, register
 
 from ._strap_panel import strap_manual
 
@@ -19,6 +19,12 @@ def _formula(v, ctx):
     across = v["board_modulus"] * v["board_thickness"] ** 3 / 12.0
     along = modulus * v["joist_inertia"] / spacing
     reach = 1.06 * (across / along) ** 0.25 * span
+    if reach > 10000.0 * spacing:
+        raise CalcError(
+            "invalid_value",
+            f"{CALC_ID}: more than 10000 joists would share the load.",
+            hint="Check joist_spacing.",
+        )
     side = int((reach - 1e-9) // spacing)
     if v["joists_each_side"] is not None:
         side = min(side, int(v["joists_each_side"]))
@@ -47,7 +53,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Light steel joist floor: walking comfort from the deflection under a point load, TI 809-07",
-        version="1.0.0",
+        version="1.0.1",
         summary="Quick vibration check of a residential floor on cold-formed steel joists: deflection of the floor under 1.13 kN at mid-span, shared by the joists that act together, against the critical value for the span.",
         keywords=(
             "cold-formed joist floor vibration",

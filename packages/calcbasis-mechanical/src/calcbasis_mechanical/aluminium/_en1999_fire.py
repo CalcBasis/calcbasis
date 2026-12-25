@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from calcbasis import Param, Source
 
-from ..steel.g8401_en_fire_temperature_curves import nominal
+from ..steel.g8401_en_fire_temperature_curves import check_steps, nominal
 from ._gb50429 import EPS, bad, choice, load, need, outside, passes, positive  # noqa: F401  (re-exported)
 
 DENSITY = 2700.0  # 3.2.2, kg/m3
@@ -130,6 +130,7 @@ def temperature(name, description, symbol="θ_al", **extra) -> Param:
 def heat_up(calc_id, v, rise):
     """Step through the fire; rise(gas now, gas later, metal, step in s) gives the temperature step of the metal."""
     total, metal, now = v["duration"] * 60.0, v["initial_temperature"], 0.0
+    check_steps(total, v["time_step"])
     critical = v["critical_temperature"]
     reached = 0.0 if metal >= critical else None
     peak = metal

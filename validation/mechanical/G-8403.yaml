@@ -192,3 +192,13 @@ cases:
     section_factor: 200 1/m
     duration: 30 min
   expect_error: invalid_value
+- id: G-8403-R3
+  title: 'Reject: time step too small for the duration'
+  kind: reject
+  source: More than 100000 steps. A step this small used to keep the calculation running for minutes without changing the result.
+  inputs:
+    curve: standard
+    section_factor: 200 1/m
+    duration: 0.16666666666666666 min
+    time_step: 0.0000001 s
+  expect_error: invalid_value

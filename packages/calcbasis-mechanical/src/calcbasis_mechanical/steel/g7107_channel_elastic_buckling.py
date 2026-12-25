@@ -56,6 +56,12 @@ def _formula(v, ctx):
             hint="Use a lip shorter than half of the depth.",
         )
     slender = max(d, b) / t
+    if slender > 2000.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: depth or flange is more than 2000 times the thickness.",
+            hint="Check the dimensions; the strip model is made for cold-formed sections.",
+        )
     if slender > 300.0:
         ctx.warn("very_slender", "Depth or flange is more than 300 times the thickness.")
     points = channel(d, b, c, t, r)
@@ -122,7 +128,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Elastic local and distortional buckling of a cold-formed channel (finite strip)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Elastic local and distortional buckling load or moment of a lipped or plain cold-formed channel, from a "
             "finite strip analysis of the whole section. These are the inputs of the Direct Strength Method."

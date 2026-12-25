@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from calcbasis import Calculation, Output, Source, register
+from calcbasis import CalcError, Calculation, Output, Source, register
 
 from ._common import optional_zero, positive
 
@@ -42,6 +42,12 @@ def _formula(v, ctx):
         base, part = left * DECAY**k, -s - k
         return base * (1.0 - part) + base * DECAY * part
 
+    if places[-1] > 1000.0 * panel:
+        raise CalcError(
+            "invalid_value",
+            f"{CALC_ID}: the wheels spread over more than 1000 panels.",
+            hint="Check panel_length against the wheel spacings.",
+        )
     span = support = 0.0
     for i in range(STEPS + 1):
         first = i / STEPS
@@ -68,7 +74,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Jib chord under trolley wheels: local bending",
-        version="1.0.0",
+        version="1.0.1",
         summary="Bending of the lower chord of a lattice jib between its joints under one or two trolley wheels, and the stress together with the chord force.",
         keywords=(
             "jib chord local bending",

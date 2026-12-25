@@ -427,3 +427,37 @@ cases:
       value: 20.0
       unit: kN
   expect_error: missing_input
+- id: C-2203-B4
+  title: 'No vertical load: capacities without safety'
+  kind: boundary
+  source: Boundary of the input range. The capacities do not depend on the load when there is no horizontal force; the safety against a load of zero is left out. The calculation used to stop here with an internal error (division by zero).
+  inputs:
+    friction_angle:
+      value: 30.0
+      unit: deg
+    unit_weight:
+      value: 18.8504956615
+      unit: kN/m**3
+    width:
+      value: 1.6764
+      unit: m
+    length:
+      value: 1.6764
+      unit: m
+    depth:
+      value: 1.2192
+      unit: m
+    water_depth:
+      value: 1.8288
+      unit: m
+    vertical_load: 0 kN
+  expect:
+    results:
+      ultimate_capacity:
+        value: 863.105963059546
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_capacity:
+        value: 287.70198768651534
+        unit: kPa
+        rel_tol: 1.0e-06

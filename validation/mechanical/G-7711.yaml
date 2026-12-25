@@ -167,3 +167,15 @@ cases:
     board_thickness: 0 in
     board_modulus: 1200000.0 psi
   expect_error: out_of_scope
+- id: G-7711-R1
+  title: 'Reject: more than 10000 joists share the load'
+  kind: reject
+  source: An input like this used to keep the calculation running for tens of seconds or more.
+  inputs:
+    span: 168 in
+    joist_spacing: 0.0001 in
+    joist_inertia: 12.5 in^4
+    elastic_modulus: 29500000.0 psi
+    board_thickness: 0.71875 in
+    board_modulus: 1200000.0 psi
+  expect_error: invalid_value

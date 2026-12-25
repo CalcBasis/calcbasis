@@ -21,6 +21,8 @@ BLOCK = Source(
 
 def _bessel_ratio(x: float) -> float:
     """I_1(x)/I_0(x) by its continued fraction, evaluated from far down."""
+    if x > 1.0e4:
+        return 1.0 - 1.0 / (2.0 * x) - 1.0 / (8.0 * x * x)  # asymptotic series, exact to 1e-12 here
     value = 0.0
     for order in range(int(30 + 2 * x), 0, -1):
         value = 1.0 / (2.0 * order / x + value)
@@ -107,7 +109,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Rubber block spring: compression and shear stiffness",
-        version="1.0.0",
+        version="1.0.1",
         summary="Stiffness of a rubber pad that is bonded between metal plates, pressed or sheared, with the shape factor, several layers and the "
         "compressibility of the rubber, and the deflection and strain under load.",
         keywords=(
