@@ -3618,6 +3618,80 @@ HEAT = {
             r"N = \frac{k_a}{k_m}, \quad q = \frac{k_m (T_w - T_c)}{d}",
         ],
     },
+    "mechanical/H-6102": {
+        "group": "heating-supply",
+        "slug": "h-6102-pipes-in-a-box",
+        "featured_case": "H-6102-V1",
+        "guidance": (
+            "Use this for utility boxes in cold regions, pipe channels and service tunnels. Run it once "
+            "more without the heating pipes to see what happens to the water pipes when the heat fails. "
+            "For one pipe in a shallow trench by U.S. rules see mechanical/H-6009."
+        ),
+        "formulas_latex": [
+            r"R_i = \frac{1}{2 \pi k_i} \ln \frac{d_i + 2 s_i}{d_i} + \frac{1}{\pi (d_i + 2 s_i) h_i}, \quad G_p = \sum \frac{1}{R_i}",
+            r"R_b = \frac{1}{P_i h_i} + \frac{s_w}{k_w P_m} + \frac{1}{P_o h_o} \quad \text{(in the open)}",
+            r"R_b = \frac{1}{P_i h_i} + \frac{s_w}{k_w P_m} + \frac{\operatorname{arcosh} (2 H / D_e)}{2 \pi k_s}, \quad D_e = \frac{P_o}{\pi} \quad \text{(buried)}",
+            r"P_i = 2 (b + h), \quad P_o = P_i + 8 s_w, \quad P_m = \frac{P_o - P_i}{\ln (P_o / P_i)}",
+            r"t_b = \frac{\sum t_i / R_i + q_e + t_o / R_b}{G_p + 1 / R_b}, \quad q = \frac{t_b - t_o}{R_b}",
+            r"\begin{gathered} q_p = \sum \frac{t_i - t_b}{R_i} \quad (t_i > t_b) \\ q_c = \sum \frac{t_b - t_i}{R_i} \quad (t_i < t_b) \end{gathered}",
+            r"q_h = \max \left[ \frac{t_h - t_o}{R_b} - \sum \frac{t_i - t_h}{R_i} - q_e, \ 0 \right]",
+        ],
+    },
+    "mechanical/H-6103": {
+        "group": "freezing-heat-storage",
+        "slug": "h-6103-pipe-thaw-zone",
+        "featured_case": "H-6103-V1",
+        "guidance": (
+            "Use this for warm pipes in permafrost and for chilled pipes in wet ground, where a ring of "
+            "ice can lift the pipe. The zone is the one of the final steady state. If it may not form at "
+            "all, take the needed insulation."
+        ),
+        "formulas_latex": [
+            r"r_a = \frac{d}{2} + s, \quad F = \frac{\operatorname{arcosh} (H / r_a)}{2 \pi}, \quad R_i = \frac{\ln (2 r_a / d)}{2 \pi k_i}",
+            r"\theta(t) = k_t t \quad (t > 0\ ^\circ\text{C}), \quad \theta(t) = k_f t \quad (t < 0\ ^\circ\text{C})",
+            r"q = \frac{\theta(t_s) - \theta(t_g)}{F} = \frac{t_p - t_s}{R_i}",
+            r"\beta_0 = \operatorname{arcosh} \left( \frac{H}{r_a} \right) \frac{\theta(t_g)}{\theta(t_g) - \theta(t_s)}, \quad a = \sqrt{H^2 - r_a^2}",
+            r"\begin{gathered} r_0 = \frac{a}{\sinh \beta_0}, \quad z_0 = a \coth \beta_0 + r_0 \\ z_1 = a \coth \beta_0 - r_0, \quad x_0 = z_0 - H - r_a \end{gathered}",
+            r"s_0: \quad \frac{|t_p|}{R_i(s_0)} = \frac{|\theta(t_g)|}{F(s_0)}",
+        ],
+    },
+    "mechanical/H-6104": {
+        "group": "freezing-heat-storage",
+        "slug": "h-6104-board-over-pipe",
+        "featured_case": "H-6104-V1",
+        "guidance": (
+            "Use this where rock or ground water keeps a water pipe above the depth of frost. A wide thin "
+            "board does more than a narrow thick one. For layers over the whole area, such as a road, use "
+            "mechanical/H-2205."
+        ),
+        "formulas_latex": [
+            r"L = \rho_d w \cdot 333.3\ \mathrm{kJ/kg}, \quad X_0 = \sqrt{\frac{2 k I_s}{L}}",
+            r"x = z_p - c - z_b",
+            r"R_n = \frac{1}{x} \left( \frac{I_s}{L} - \frac{z_b^2}{2 k} - \frac{x^2}{2 k} \right) - \frac{z_b}{k}, \quad s_n = R_n k_b",
+            r"u = X_0, \quad B = d + 2 u",
+            r"\frac{I_s}{L} = \frac{z_b^2}{2 k} + x_s \left( \frac{z_b}{k} + \frac{s}{k_b} \right) + \frac{x_s^2}{2 k}, \quad X = z_b + x_s",
+            r"c_m = z_p - X",
+        ],
+    },
+    "mechanical/H-6105": {
+        "group": "freezing-heat-storage",
+        "slug": "h-6105-circulation-against-freezing",
+        "featured_case": "H-6105-V1",
+        "guidance": (
+            "Use this for water mains in loops, fire lines and service lines that have to run in frost. "
+            "If the flow or the heat is large, insulate better first. For a line that stands still use "
+            "mechanical/P-809, for heating cable mechanical/P-810."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{U_l} = \frac{1}{2 \pi k_i} \ln \frac{d + 2 s}{d} + \frac{1}{\pi (d + 2 s) h}",
+            r"m_n = \frac{U_l L}{c \ln \dfrac{t_1 - t_a}{t_2 - t_a}}, \quad Q = m_n c (t_1 - t_2), \quad c = 4220\ \mathrm{J/(kg\,K)}",
+            r"w = \frac{4 m_n}{\pi d_i^2 \cdot 1000\ \mathrm{kg/m^3}}",
+            r"\tau_0 = \frac{M c}{U_l} \ln \frac{t_2 - t_a}{0\ ^\circ\text{C} - t_a}, \quad M = 1000\ \mathrm{kg/m^3} \cdot \frac{\pi d_i^2}{4}",
+            r"\tau_i = \frac{x_i M \cdot 333.3\ \mathrm{kJ/kg}}{U_l (0\ ^\circ\text{C} - t_a)}",
+            r"t_e = t_a + (t_1 - t_a) \exp \left( -\frac{U_l L}{m c} \right), \quad Q_e = m c (t_1 - t_e)",
+            r"L_0 = \frac{m c}{U_l} \ln \frac{t_1 - t_a}{0\ ^\circ\text{C} - t_a}",
+        ],
+    },
     "mechanical/H-7001": {
         "group": "building-thermal-gb",
         "slug": "h-7001-wall-transmittance-gb",

@@ -48,6 +48,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'pipes-in-box' | 'thaw-zone' | 'board-above-pipe' | 'loop-against-frost'
   | 'tilted-gap' | 'wall-in-wind' | 'pool-fire' | 'sun-path' | 'frost-layer' | 'borehole-tubes' | 'soil-grains' | 'glazing-panes' | 'powder-vacuum'
   | 'sphere-in-flow' | 'recovery-skin' | 'annulus-gap' | 'bed-gas-solid' | 'bed-grains' | 'gas-blend' | 'louvre-rays' | 'wall-damping' | 'index-scale'
   | 'two-arcs' | 'radiating-fin' | 'gas-heated-wall' | 'uneven-slab' | 'melting-curve' | 'free-bodies' | 'mirror-surfaces' | 'band-emissivity' | 'plate-collector' | 'shallow-trench' | 'patch-heater'
@@ -7690,6 +7691,26 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'powder-vacuum', title: 'Powder in a double wall',
     labels: { tc: 't_c', tw: 't_w', d: 'd', q: 'q', kv: 'k_v', ka: 'k_a', p: 'p', pg: 'p_g', km: 'k_m' },
     caption: 'Below the good vacuum more pumping brings hardly anything.',
+  },
+  'mechanical/H-6102': {
+    figure: 'pipes-in-box', title: 'Pipes in one box',
+    labels: { to: 't_o', tb: 't_b', ti: 't_i', b: 'b', h: 'h', sw: 's_w', q: 'q', qp: 'q_p' },
+    caption: 'The heating pipes keep the water pipe warm, as long as they are on.',
+  },
+  'mechanical/H-6103': {
+    figure: 'thaw-zone', title: 'Thawed zone around a pipe',
+    labels: { tg: 't_g', tp: 't_p', H: 'H', r0: 'r_0', z0: 'z_0', x0: 'x_0', s: 's', kt: 'k_t', kf: 'k_f', q: 'q' },
+    caption: 'With a cold pipe in thawed ground the same circle is frozen instead.',
+  },
+  'mechanical/H-6104': {
+    figure: 'board-above-pipe', title: 'A board above the pipe',
+    labels: { Is: 'I_s', zp: 'z_p', zb: 'z_b', s: 's', B: 'B', u: 'u', X0: 'X_0', X: 'X', d: 'd' },
+    caption: 'The board spares the depth of digging, but it needs width.',
+  },
+  'mechanical/H-6105': {
+    figure: 'loop-against-frost', title: 'Water kept moving',
+    labels: { t1: 't_1', t2: 't_2', ta: 't_a', m: 'm_n', Q: 'Q', L: 'L' },
+    caption: 'When the pump stops, the coldest water at the end freezes first.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

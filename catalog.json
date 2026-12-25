@@ -1024,7 +1024,7 @@
     }
   },
   "counts": {
-    "available": 4288,
+    "available": 4292,
     "hosted": 674,
     "planned": 0
   },
@@ -684041,6 +684041,1414 @@
         }
       ],
       "featured_case": "H-6010-V1"
+    },
+    {
+      "id": "mechanical/H-6102",
+      "name": "Several pipes in one box, duct or tunnel: air temperature and heat loss",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature of the air in a utility box above ground or a buried channel that holds several warm and cold pipes, the heat lost through its walls, the heat that cold pipes take up, and the heater needed to keep the box above a given temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pipes",
+          "description": "The pipes in the box.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "diameter",
+              "description": "Outer diameter of the pipe under its insulation.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "d_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "d_i"
+            },
+            {
+              "name": "temperature",
+              "description": "Temperature of the pipe, close to that of the fluid.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_i",
+              "unit": "degC",
+              "range": {
+                "hard_min": -273.15,
+                "hard_min_exclusive": false,
+                "hard_max": 3000.0,
+                "unit": "degC"
+              },
+              "symbol_latex": "t_i"
+            },
+            {
+              "name": "insulation_thickness",
+              "description": "Thickness of its insulation.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "s_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "bare pipe",
+                "unit": "mm"
+              },
+              "symbol_latex": "s_{i}"
+            },
+            {
+              "name": "insulation_conductivity",
+              "description": "Thermal conductivity of its insulation.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "k_i",
+              "unit": "W/(m*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W/(m*K)"
+              },
+              "default": {
+                "value": 0.04,
+                "reason": "mineral wool; not used for a bare pipe",
+                "unit": "W/(m*K)"
+              },
+              "symbol_latex": "k_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 12
+        },
+        {
+          "name": "outside_temperature",
+          "description": "Temperature of the outside air, or of the ground surface for a buried box.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "width",
+          "description": "Width inside the box.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Height inside the box.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Thickness of the walls.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_w"
+        },
+        {
+          "name": "wall_conductivity",
+          "description": "Thermal conductivity of the walls, mean over the layers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_w",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_w"
+        },
+        {
+          "name": "inner_coefficient",
+          "description": "Coefficient of convection and radiation inside, at the pipes and at the walls.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_i",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 8.0,
+            "reason": "usual for still air with radiation",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h_i"
+        },
+        {
+          "name": "outer_coefficient",
+          "description": "Coefficient outside a box in the open.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_o",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 25.0,
+            "reason": "wind in winter; not used for a buried box",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h_o"
+        },
+        {
+          "name": "soil_conductivity",
+          "description": "Thermal conductivity of the soil around a buried box; leave it out for a box in the open.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_s",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the middle of a buried box.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "other_heat",
+          "description": "Other heat set free in the box, such as that of cables, per length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_e",
+          "unit": "W/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "W/m"
+          },
+          "symbol_latex": "q_{e}"
+        },
+        {
+          "name": "holding_temperature",
+          "description": "Temperature of the air that has to be held.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_h",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{h}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "air_temperature",
+          "description": "Temperature of the air in the box.",
+          "unit": "degC",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "heat_loss",
+          "description": "Heat through the walls per length of the box; negative if heat flows in.",
+          "unit": "W/m",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "heat_given",
+          "description": "Heat that the warmer pipes give off per length.",
+          "unit": "W/m",
+          "symbol": "q_p",
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "heat_taken",
+          "description": "Heat that the colder pipes take up per length.",
+          "unit": "W/m",
+          "symbol": "q_c",
+          "symbol_latex": "q_c"
+        },
+        {
+          "name": "box_resistance",
+          "description": "Resistance from the air in the box to the outside, times length.",
+          "unit": "m*K/W",
+          "symbol": "R_b",
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "pipe_conductance",
+          "description": "Heat flow of all pipes per length and kelvin.",
+          "unit": "W/(m*K)",
+          "symbol": "G_p",
+          "symbol_latex": "G_{p}"
+        },
+        {
+          "name": "heater",
+          "description": "Heater per length that holds the wanted temperature.",
+          "unit": "W/m",
+          "symbol": "q_h",
+          "symbol_latex": "q_{h}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_i = ln[(d_i + 2·s_i)/d_i]/(2·π·k_i) + 1/[π·(d_i + 2·s_i)·h_i], G_p = Σ 1/R_i",
+          "latex": "R_i = \\frac{1}{2 \\pi k_i} \\ln \\frac{d_i + 2 s_i}{d_i} + \\frac{1}{\\pi (d_i + 2 s_i) h_i}, \\quad G_p = \\sum \\frac{1}{R_i}"
+        },
+        {
+          "text": "R_b = 1/(P_i·h_i) + s_w/(k_w·P_m) + 1/(P_o·h_o) (in the open)",
+          "latex": "R_b = \\frac{1}{P_i h_i} + \\frac{s_w}{k_w P_m} + \\frac{1}{P_o h_o} \\quad \\text{(in the open)}"
+        },
+        {
+          "text": "R_b = 1/(P_i·h_i) + s_w/(k_w·P_m) + arcosh(2·H/D_e)/(2·π·k_s), D_e = P_o/π (buried)",
+          "latex": "R_b = \\frac{1}{P_i h_i} + \\frac{s_w}{k_w P_m} + \\frac{\\operatorname{arcosh} (2 H / D_e)}{2 \\pi k_s}, \\quad D_e = \\frac{P_o}{\\pi} \\quad \\text{(buried)}"
+        },
+        {
+          "text": "P_i = 2·(b + h), P_o = P_i + 8·s_w, P_m = (P_o − P_i)/ln(P_o/P_i)",
+          "latex": "P_i = 2 (b + h), \\quad P_o = P_i + 8 s_w, \\quad P_m = \\frac{P_o - P_i}{\\ln (P_o / P_i)}"
+        },
+        {
+          "text": "t_b = (Σ t_i/R_i + q_e + t_o/R_b)/(G_p + 1/R_b), q = (t_b − t_o)/R_b",
+          "latex": "t_b = \\frac{\\sum t_i / R_i + q_e + t_o / R_b}{G_p + 1 / R_b}, \\quad q = \\frac{t_b - t_o}{R_b}"
+        },
+        {
+          "text": "q_p = Σ (t_i − t_b)/R_i for t_i > t_b, q_c = Σ (t_b − t_i)/R_i for t_i < t_b",
+          "latex": "\\begin{gathered} q_p = \\sum \\frac{t_i - t_b}{R_i} \\quad (t_i > t_b) \\\\ q_c = \\sum \\frac{t_b - t_i}{R_i} \\quad (t_i < t_b) \\end{gathered}"
+        },
+        {
+          "text": "q_h = max[(t_h − t_o)/R_b − Σ (t_i − t_h)/R_i − q_e, 0]",
+          "latex": "q_h = \\max \\left[ \\frac{t_h - t_o}{R_b} - \\sum \\frac{t_i - t_h}{R_i} - q_e, \\ 0 \\right]"
+        }
+      ],
+      "assumptions": [
+        "Steady state; the air in the box has one temperature and is not exchanged with the outside.",
+        "The box is long and heat leaves only through its walls; pipes and walls see the air, not each other.",
+        "A buried box counts as a round one with the same outer perimeter in soil whose surface has the outside temperature."
+      ],
+      "limitations": [
+        "Hatches, joints, supports and air that blows through can double the loss: add them to the other side of the balance or seal the box.",
+        "If the warm pipes are shut off, the cold ones freeze: check the box without them too, by leaving them out of the table.",
+        "Soil that freezes around a buried box conducts better: enter the conductivity of the frozen soil then.",
+        "The walls of a box with corners conduct a little more than the mean perimeter says."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of the air in a box with several pipes",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the steady balance of the air between the pipes and the walls; the soil resistance is that of a cylinder below an isothermal surface."
+        }
+      ],
+      "related": [
+        "mechanical/P-802",
+        "mechanical/P-812",
+        "mechanical/H-6010",
+        "mechanical/H-6009",
+        "mechanical/P-809"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-6102.yaml"
+      },
+      "name_zh": "多根管道同沟或同箱的空气温度与热损失",
+      "keywords": [
+        "utilidor heat loss",
+        "pipes in a common box",
+        "pipe chase temperature",
+        "utility tunnel heat loss",
+        "buried pipe duct several pipes",
+        "freeze protection utility box",
+        "管沟内多根管道热损失",
+        "地沟内空气温度",
+        "综合管廊散热",
+        "多管同沟",
+        "管箱防冻",
+        "架空管箱热损失",
+        "pipes in a common duct",
+        "service tunnel air temperature",
+        "utility corridor heat",
+        "地沟温度",
+        "同沟敷设",
+        "管沟散热"
+      ],
+      "group": "heating-supply",
+      "slug": "h-6102-pipes-in-a-box",
+      "guidance": "Use this for utility boxes in cold regions, pipe channels and service tunnels. Run it once more without the heating pipes to see what happens to the water pipes when the heat fails. For one pipe in a shallow trench by U.S. rules see mechanical/H-6009.",
+      "updated": "2026-12-25T19:58:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-6102-V1"
+    },
+    {
+      "id": "mechanical/H-6103",
+      "name": "Warm pipe in frozen ground: heat loss and thawed zone",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Steady heat loss of a warm pipe in permanently frozen ground and the size of the zone that it thaws, or the frozen zone around a cold pipe in thawed ground, with different conductivities on both sides of the front, and the insulation that keeps the ground as it is.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pipe_diameter",
+          "description": "Outer diameter of the pipe under its insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "pipe_temperature",
+          "description": "Temperature of the pipe, close to that of the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_p",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "ground_temperature",
+          "description": "Mean yearly temperature of the ground surface, not of the air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_g",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the axis of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "thawed_conductivity",
+          "description": "Thermal conductivity of the thawed soil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_t",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_t"
+        },
+        {
+          "name": "frozen_conductivity",
+          "description": "Thermal conductivity of the frozen soil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_f",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_f"
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the insulation on the pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "bare pipe",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "insulation_conductivity",
+          "description": "Thermal conductivity of the insulation, wet as it will be.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_i",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_loss",
+          "description": "Heat loss per length; negative if the pipe takes up heat.",
+          "unit": "W/m",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Temperature where pipe or insulation touches the soil.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "front_radius",
+          "description": "Radius of the round zone that is thawed or frozen by the pipe.",
+          "unit": "m",
+          "symbol": "r_0",
+          "symbol_latex": "r_{0}"
+        },
+        {
+          "name": "front_depth",
+          "description": "Depth of the lowest point of this zone.",
+          "unit": "m",
+          "symbol": "z_0",
+          "symbol_latex": "z_0"
+        },
+        {
+          "name": "front_top",
+          "description": "Depth of its highest point.",
+          "unit": "m",
+          "symbol": "z_1",
+          "symbol_latex": "z_{1}"
+        },
+        {
+          "name": "front_below",
+          "description": "How far it reaches below the pipe with its insulation.",
+          "unit": "m",
+          "symbol": "x_0",
+          "symbol_latex": "x_0"
+        },
+        {
+          "name": "needed_insulation",
+          "description": "Thickness of insulation at which the soil at its surface just stays at 0 °C.",
+          "unit": "mm",
+          "symbol": "s_0",
+          "symbol_latex": "s_{0}"
+        },
+        {
+          "name": "soil_shape",
+          "description": "Resistance of soil with a conductivity of 1 W/(m·K), times length.",
+          "unit": "1",
+          "symbol": "F",
+          "symbol_latex": "F"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "r_a = d/2 + s, F = arcosh(H/r_a)/(2·π), R_i = ln(2·r_a/d)/(2·π·k_i)",
+          "latex": "r_a = \\frac{d}{2} + s, \\quad F = \\frac{\\operatorname{arcosh} (H / r_a)}{2 \\pi}, \\quad R_i = \\frac{\\ln (2 r_a / d)}{2 \\pi k_i}"
+        },
+        {
+          "text": "θ(t) = k_t·t for t > 0 °C, θ(t) = k_f·t for t < 0 °C",
+          "latex": "\\theta(t) = k_t t \\quad (t > 0\\ ^\\circ\\text{C}), \\quad \\theta(t) = k_f t \\quad (t < 0\\ ^\\circ\\text{C})"
+        },
+        {
+          "text": "q = [θ(t_s) − θ(t_g)]/F = (t_p − t_s)/R_i",
+          "latex": "q = \\frac{\\theta(t_s) - \\theta(t_g)}{F} = \\frac{t_p - t_s}{R_i}"
+        },
+        {
+          "text": "β_0 = arcosh(H/r_a)·θ(t_g)/[θ(t_g) − θ(t_s)], a = (H² − r_a²)^(1/2)",
+          "latex": "\\beta_0 = \\operatorname{arcosh} \\left( \\frac{H}{r_a} \\right) \\frac{\\theta(t_g)}{\\theta(t_g) - \\theta(t_s)}, \\quad a = \\sqrt{H^2 - r_a^2}"
+        },
+        {
+          "text": "r_0 = a/sinh β_0, z_0 = a·coth β_0 + r_0, z_1 = a·coth β_0 − r_0, x_0 = z_0 − H − r_a",
+          "latex": "\\begin{gathered} r_0 = \\frac{a}{\\sinh \\beta_0}, \\quad z_0 = a \\coth \\beta_0 + r_0 \\\\ z_1 = a \\coth \\beta_0 - r_0, \\quad x_0 = z_0 - H - r_a \\end{gathered}"
+        },
+        {
+          "text": "s_0: |t_p|/R_i(s_0) = |θ(t_g)|/F(s_0)",
+          "latex": "s_0: \\quad \\frac{|t_p|}{R_i(s_0)} = \\frac{|\\theta(t_g)|}{F(s_0)}"
+        }
+      ],
+      "assumptions": [
+        "Steady state, as it is reached after many years; the surface keeps its mean yearly temperature.",
+        "The soil is even on each side of the front, the water freezes at 0 °C, and water does not flow.",
+        "The lines of equal temperature around a pipe below a flat surface are circles; this stays true with two conductivities, since only the front at 0 °C changes the material."
+      ],
+      "limitations": [
+        "In the first years the zone is much smaller, because the ice has to melt: this is the final size, on the safe side.",
+        "Close to the surface the soil thaws and freezes every year; that layer is in mechanical/H-2204 and adds to the zone.",
+        "Thawed ground with much ice settles and can break the pipe. The size of the zone says nothing about that.",
+        "Salt lowers the freezing point; clay holds unfrozen water below 0 °C."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Buried cylinder with a front between two conductivities",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from Laplace's equation for the integral of the conductivity over the temperature, with the source and its image above the surface."
+        }
+      ],
+      "related": [
+        "mechanical/P-812",
+        "mechanical/H-1201",
+        "mechanical/H-2204",
+        "mechanical/H-2104",
+        "mechanical/H-6205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-6103.yaml"
+      },
+      "name_zh": "冻土中埋地管道的热损失与融化圈",
+      "keywords": [
+        "thaw bulb around buried pipe",
+        "pipe in permafrost heat loss",
+        "frost bulb chilled pipeline",
+        "thaw radius buried pipeline",
+        "insulation to prevent thaw",
+        "frozen ground pipe heat loss",
+        "冻土中埋地管道",
+        "融化圈",
+        "多年冻土管道热损失",
+        "冻结圈",
+        "埋地管道融深",
+        "冻土区管道保温厚度",
+        "pipeline permafrost thaw",
+        "frost bulb",
+        "frozen ring around chilled pipe",
+        "多年冻土管道",
+        "融化圈半径",
+        "冷管周围冻结圈"
+      ],
+      "group": "freezing-heat-storage",
+      "slug": "h-6103-pipe-thaw-zone",
+      "guidance": "Use this for warm pipes in permafrost and for chilled pipes in wet ground, where a ring of ice can lift the pipe. The zone is the one of the final steady state. If it may not form at all, take the needed insulation.",
+      "updated": "2026-12-25T19:58:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-6103-V1"
+    },
+    {
+      "id": "mechanical/H-6104",
+      "name": "Insulation board above a buried water pipe: thickness and width against frost",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thickness and width of a board of insulation laid above a water pipe that cannot be buried below the frost, from the freezing index of the winter and the water in the soil.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "surface_index",
+          "description": "Freezing or thawing index of the ground surface, not of the air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_s",
+          "unit": "K*day",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K*day"
+          },
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "pipe_depth",
+          "description": "Depth of the top of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z_p"
+        },
+        {
+          "name": "pipe_diameter",
+          "description": "Outer diameter of the pipe, or width of a bundle of pipes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "board_depth",
+          "description": "Depth of the board.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z_{b}"
+        },
+        {
+          "name": "board_conductivity",
+          "description": "Thermal conductivity of the board, wet as it will be after years.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_b",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_b"
+        },
+        {
+          "name": "soil_conductivity",
+          "description": "Thermal conductivity of the frozen soil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "dry_density",
+          "description": "Dry density of the soil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_d",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_d"
+        },
+        {
+          "name": "water_content",
+          "description": "Water that freezes, over the dry mass of the soil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "clearance",
+          "description": "Distance to be kept between the frost and the pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "covers the heat that leaves past the edge of the board",
+            "unit": "m"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "board_thickness",
+          "description": "Thickness of a board to be checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bare_depth",
+          "description": "Depth of frost without the board.",
+          "unit": "m",
+          "symbol": "X_0",
+          "symbol_latex": "X_{0}"
+        },
+        {
+          "name": "needed_thickness",
+          "description": "Thickness of the board.",
+          "unit": "mm",
+          "symbol": "s_n",
+          "symbol_latex": "s_{n}"
+        },
+        {
+          "name": "board_width",
+          "description": "Width of the board, centred above the pipe.",
+          "unit": "m",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "overhang",
+          "description": "How far the board goes past the side of the pipe.",
+          "unit": "m",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "needed_resistance",
+          "description": "Thermal resistance of the board.",
+          "unit": "m**2*K/W",
+          "symbol": "R_n",
+          "symbol_latex": "R_n"
+        },
+        {
+          "name": "frost_depth",
+          "description": "Depth of frost below the middle of the board to be checked.",
+          "unit": "m",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "margin",
+          "description": "Distance from this frost to the top of the pipe; negative if the pipe is reached.",
+          "unit": "m",
+          "symbol": "c_m",
+          "symbol_latex": "c_{m}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L = ρ_d·w·333.3 kJ/kg, X_0 = (2·k·I_s/L)^(1/2)",
+          "latex": "L = \\rho_d w \\cdot 333.3\\ \\mathrm{kJ/kg}, \\quad X_0 = \\sqrt{\\frac{2 k I_s}{L}}"
+        },
+        {
+          "text": "x = z_p − c − z_b",
+          "latex": "x = z_p - c - z_b"
+        },
+        {
+          "text": "R_n = (I_s/L − z_b²/(2·k) − x²/(2·k))/x − z_b/k, s_n = R_n·k_b",
+          "latex": "R_n = \\frac{1}{x} \\left( \\frac{I_s}{L} - \\frac{z_b^2}{2 k} - \\frac{x^2}{2 k} \\right) - \\frac{z_b}{k}, \\quad s_n = R_n k_b"
+        },
+        {
+          "text": "u = X_0, B = d + 2·u",
+          "latex": "u = X_0, \\quad B = d + 2 u"
+        },
+        {
+          "text": "with a board s: I_s/L = z_b²/(2·k) + x_s·(z_b/k + s/k_b) + x_s²/(2·k), X = z_b + x_s",
+          "latex": "\\frac{I_s}{L} = \\frac{z_b^2}{2 k} + x_s \\left( \\frac{z_b}{k} + \\frac{s}{k_b} \\right) + \\frac{x_s^2}{2 k}, \\quad X = z_b + x_s"
+        },
+        {
+          "text": "c_m = z_p − X",
+          "latex": "c_m = z_p - X"
+        }
+      ],
+      "assumptions": [
+        "Only the latent heat of the water counts; the heat stored in the soil is left out, which gives more frost than there is.",
+        "The board is thin and holds no water; the frost comes down straight in the middle.",
+        "The board goes past the pipe by the whole depth of the frost beside it."
+      ],
+      "limitations": [
+        "Heat also leaves sideways to the frozen soil beside the board. In six numerical models of the section the frost reached up to 2 cm deeper than under an endless board; the clearance has to cover this.",
+        "The index is that of the ground surface. A road cleared of snow has almost that of the air, times a factor from local records.",
+        "Water that stands still in the pipe needs a check of its own; service lines, valves and hydrants need their own cover.",
+        "Boards take up water in the ground: use the conductivity after years of use. Check the load of traffic on the board.",
+        "Local rules on the depth of water pipes come first."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Frost through a board into wet soil",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of latent heat and conduction through the frozen layers in series (Stefan)."
+        },
+        {
+          "title": "UFC 3-130-05 Arctic and Subarctic Utilities, 31 July 2026",
+          "license_status": "method_cited",
+          "publisher": "U.S. Department of Defense, Unified Facilities Criteria",
+          "year": 2026,
+          "section": "Sections 12-8.1.1 and 12-8.1.2",
+          "url": "https://digital.wbdg.org/criteria/f1c6fdc5-b28e-4984-9c5e-b8330047b4e4/latest",
+          "note": "Read for the choice of method: it names the Stefan solution with and without empirical coefficients, the modified Berggren equation and the solution for several layers, says that they mostly overestimate the depth, and warns of the effect of snow. The equations themselves were moved to a supplement that could not be read, so they are derived here."
+        },
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Tables A.2 and A.3 and problem 8.39",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for ice at 0 °C (917 kg/m³, 2100 J/(kg·K), 2.215 W/(m·K)), for the specific heat of water at 0 °C (4220 J/(kg·K)) and for the latent heat of fusion of ice (333.3 kJ/kg)."
+        }
+      ],
+      "related": [
+        "mechanical/H-2205",
+        "mechanical/H-2204",
+        "mechanical/H-2206",
+        "mechanical/H-6105",
+        "mechanical/P-809"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-6104.yaml"
+      },
+      "name_zh": "埋地水管上方铺保温板的厚度与宽度",
+      "keywords": [
+        "insulation board over buried water pipe",
+        "shallow buried water main frost protection",
+        "frost shield insulation width",
+        "rigid foam above pipe",
+        "reduce burial depth insulation",
+        "frost depth under insulation board",
+        "埋地水管上方铺保温板",
+        "浅埋水管防冻",
+        "保温板宽度",
+        "给水管浅埋防冻",
+        "挤塑板防冻",
+        "减小埋深保温",
+        "shallow water main insulation",
+        "foam board above pipe frost",
+        "frost protection of buried pipe",
+        "水管浅埋保温",
+        "挤塑板铺设宽度",
+        "埋地水管防冻"
+      ],
+      "group": "freezing-heat-storage",
+      "slug": "h-6104-board-over-pipe",
+      "guidance": "Use this where rock or ground water keeps a water pipe above the depth of frost. A wide thin board does more than a narrow thick one. For layers over the whole area, such as a road, use mechanical/H-2205.",
+      "updated": "2026-12-25T19:58:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-6104-V1"
+    },
+    {
+      "id": "mechanical/H-6105",
+      "name": "Circulating water against freezing of a pipe: flow, heat and time without flow",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow that keeps water in a cold pipe or loop above a chosen temperature at its end, the heat that has to be put back, and the time the water can stand still before it reaches 0 °C and before ice blocks part of the pipe.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Length of pipe that the water passes, out and back for a loop.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "bore",
+          "description": "Inner diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "pipe_diameter",
+          "description": "Outer diameter of the pipe under its insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the insulation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "bare pipe",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "insulation_conductivity",
+          "description": "Thermal conductivity of the insulation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_i",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_i"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of convection and radiation outside.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 25.0,
+            "reason": "wind in winter",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "inlet_temperature",
+          "description": "Temperature of the water where it enters.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "end_temperature",
+          "description": "Lowest temperature wanted at the end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "leaves some time before ice forms",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "flow",
+          "description": "Mass flow of a pump to be checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "ice_share",
+          "description": "Share of the water that may freeze while it stands.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "the pipe is not yet blocked",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{i}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "needed_flow",
+          "description": "Flow that keeps the wanted temperature at the end.",
+          "unit": "kg/h",
+          "symbol": "m_n",
+          "symbol_latex": "m_{n}"
+        },
+        {
+          "name": "heat_loss",
+          "description": "Heat lost on the way at this flow, to be put back into a loop.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity of the water at this flow.",
+          "unit": "m/s",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "loss_per_kelvin",
+          "description": "Heat loss per length and kelvin.",
+          "unit": "W/(m*K)",
+          "symbol": "U_l",
+          "symbol_latex": "U_{l}"
+        },
+        {
+          "name": "time_to_zero",
+          "description": "Time without flow until the water at the end has 0 °C.",
+          "unit": "h",
+          "symbol": "τ_0",
+          "symbol_latex": "\\tau_{0}"
+        },
+        {
+          "name": "time_to_ice",
+          "description": "Further time until the share is frozen.",
+          "unit": "h",
+          "symbol": "τ_i",
+          "symbol_latex": "\\tau_{i}"
+        },
+        {
+          "name": "actual_end",
+          "description": "Temperature at the end with the flow to be checked.",
+          "unit": "degC",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "actual_heat",
+          "description": "Heat lost with the flow to be checked.",
+          "unit": "kW",
+          "symbol": "Q_e",
+          "symbol_latex": "Q_{e}"
+        },
+        {
+          "name": "safe_length",
+          "description": "Length at which the water would reach 0 °C with that flow.",
+          "unit": "m",
+          "symbol": "L_0",
+          "symbol_latex": "L_0"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "U_l = 1/{ln[(d + 2·s)/d]/(2·π·k_i) + 1/[π·(d + 2·s)·h]}",
+          "latex": "\\frac{1}{U_l} = \\frac{1}{2 \\pi k_i} \\ln \\frac{d + 2 s}{d} + \\frac{1}{\\pi (d + 2 s) h}"
+        },
+        {
+          "text": "m_n = U_l·L/{c·ln[(t_1 − t_a)/(t_2 − t_a)]}, Q = m_n·c·(t_1 − t_2), c = 4220 J/(kg·K)",
+          "latex": "m_n = \\frac{U_l L}{c \\ln \\dfrac{t_1 - t_a}{t_2 - t_a}}, \\quad Q = m_n c (t_1 - t_2), \\quad c = 4220\\ \\mathrm{J/(kg\\,K)}"
+        },
+        {
+          "text": "w = 4·m_n/(π·d_i²·1000 kg/m³)",
+          "latex": "w = \\frac{4 m_n}{\\pi d_i^2 \\cdot 1000\\ \\mathrm{kg/m^3}}"
+        },
+        {
+          "text": "τ_0 = M·c/U_l·ln[(t_2 − t_a)/(0 °C − t_a)], M = 1000 kg/m³·π·d_i²/4",
+          "latex": "\\tau_0 = \\frac{M c}{U_l} \\ln \\frac{t_2 - t_a}{0\\ ^\\circ\\text{C} - t_a}, \\quad M = 1000\\ \\mathrm{kg/m^3} \\cdot \\frac{\\pi d_i^2}{4}"
+        },
+        {
+          "text": "τ_i = x_i·M·333.3 kJ/kg/[U_l·(0 °C − t_a)]",
+          "latex": "\\tau_i = \\frac{x_i M \\cdot 333.3\\ \\mathrm{kJ/kg}}{U_l (0\\ ^\\circ\\text{C} - t_a)}"
+        },
+        {
+          "text": "t_e = t_a + (t_1 − t_a)·exp[−U_l·L/(m·c)], Q_e = m·c·(t_1 − t_e)",
+          "latex": "t_e = t_a + (t_1 - t_a) \\exp \\left( -\\frac{U_l L}{m c} \\right), \\quad Q_e = m c (t_1 - t_e)"
+        },
+        {
+          "text": "L_0 = m·c/U_l·ln[(t_1 − t_a)/(0 °C − t_a)]",
+          "latex": "L_0 = \\frac{m c}{U_l} \\ln \\frac{t_1 - t_a}{0\\ ^\\circ\\text{C} - t_a}"
+        }
+      ],
+      "assumptions": [
+        "Steady flow with the wall of the pipe at the temperature of the water; the heat stored in wall and insulation is left out, on the safe side for the times.",
+        "The water stands still as a whole after the flow stops and keeps the end temperature of the design.",
+        "The heat of friction and of the pump is left out, on the safe side."
+      ],
+      "limitations": [
+        "If the temperature at the end with the checked flow is below 0 °C, ice forms on the way: the number then only shows that the flow is too small.",
+        "Valves, fittings, supports and dead ends lose more heat and freeze first. Add length for them.",
+        "Still water can cool a few degrees below 0 °C and then freeze at once across the pipe.",
+        "For a line that runs to waste the heat need not be put back, but the water is lost.",
+        "For a buried pipe use the temperature of the ground at its depth and the loss of mechanical/P-812 to choose the coefficient."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Water that cools along a pipe and at rest",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of energy of the water, moving and standing still, down to and at 0 °C."
+        },
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Tables A.2 and A.3 and problem 8.39",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for ice at 0 °C (917 kg/m³, 2100 J/(kg·K), 2.215 W/(m·K)), for the specific heat of water at 0 °C (4220 J/(kg·K)) and for the latent heat of fusion of ice (333.3 kJ/kg)."
+        }
+      ],
+      "related": [
+        "mechanical/P-808",
+        "mechanical/P-809",
+        "mechanical/P-810",
+        "mechanical/H-6106",
+        "mechanical/H-6102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/H-6105.yaml"
+      },
+      "name_zh": "循环水或长流水防冻的流量与补热量",
+      "keywords": [
+        "recirculating water main freeze protection",
+        "minimum flow to prevent freezing",
+        "water circulation loop heat",
+        "running water to prevent pipe freezing",
+        "bleeding water line winter",
+        "time to freeze when flow stops",
+        "循环水防冻",
+        "管道防冻最小流量",
+        "长流水防冻",
+        "回水加热防冻",
+        "停水冻结时间",
+        "给水环路循环量",
+        "water loop freeze protection",
+        "trickle flow against freezing",
+        "recirculation heat winter",
+        "长流水",
+        "管道循环防冻",
+        "防冻最小流量",
+        "water must run through a pipe so that it does not freeze",
+        "how much flow keeps a pipe from freezing",
+        "水管保持流量不会冻",
+        "保持多大流量才不会冻",
+        "水管一直流水防冻"
+      ],
+      "group": "freezing-heat-storage",
+      "slug": "h-6105-circulation-against-freezing",
+      "guidance": "Use this for water mains in loops, fire lines and service lines that have to run in frost. If the flow or the heat is large, insulate better first. For a line that stands still use mechanical/P-809, for heating cable mechanical/P-810.",
+      "updated": "2026-12-25T19:58:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-6105-V1"
     },
     {
       "id": "mechanical/H-6106",

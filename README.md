@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,962** in total: 4,288 open source, 674 closed source in the hosted service |
-| **Verification cases** | **30,059**: 2,102 from published literature, 11,800 hand calculations, 2,049 cross-checks, 6,275 boundary and 7,833 reject cases |
+| **Calculations** | **4,966** in total: 4,292 open source, 674 closed source in the hosted service |
+| **Verification cases** | **30,087**: 2,102 from published literature, 11,806 hand calculations, 2,056 cross-checks, 6,282 boundary and 7,841 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -634,7 +634,7 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 195 open, 13 hosted, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 199 open, 13 hosted, more being added</summary>
 
 <br>
 
@@ -643,7 +643,7 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 | [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 22 | 1 |
 | [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 7 | – |
 | [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 19 | 1 |
-| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 15 | – |
+| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 18 | – |
 | [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 23 | 2 |
 | [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 26 | – |
 | [Insulation of equipment](https://calcbasis.com/calculations/mechanical/equipment-insulation/) | 15 | – |
@@ -653,7 +653,7 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 | [Heat pipes](https://calcbasis.com/calculations/mechanical/heat-pipes/) | 4 | 1 |
 | [Temperature measurement](https://calcbasis.com/calculations/mechanical/temperature-measurement/) | 5 | – |
 | [Windows and shading (GB)](https://calcbasis.com/calculations/mechanical/windows-shading-gb/) | 5 | – |
-| [Heating loads, networks and ground loops](https://calcbasis.com/calculations/mechanical/heating-supply/) | 6 | 1 |
+| [Heating loads, networks and ground loops](https://calcbasis.com/calculations/mechanical/heating-supply/) | 7 | 1 |
 | [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 12 | 4 |
 | [Building insulation (IS 3792)](https://calcbasis.com/calculations/mechanical/building-thermal-india/) | 2 | – |
 | [Windows and walls: general methods](https://calcbasis.com/calculations/mechanical/building-thermal/) | 2 | – |
@@ -670,14 +670,15 @@ surroundings, plates, cylinders, spheres and short bodies, thick walls and tubes
 heat source, time to a wanted temperature, heat exchanged, thick bodies, contact, temperature waves and ground
 temperature, moving heat sources, a heat flux that changes in steps, quenching with a cooling curve, thermal response
 tests of boreholes. Freezing and melting of flat and round layers, freezing time of food, ice on water, frost depth in
-uniform ground and under pavements, freezing index, freeze protection of tanks, open water surfaces, heat stores,
-stratified hot water tanks, phase change materials and their properties. Radiation: black body bands, view factors,
-enclosures of grey surfaces, reradiating walls, shields, mirror-like surfaces, emissivity by wavelength band, flat
-plate solar collectors, combined coefficient, sunlit surfaces, sun on tilted surfaces and the clear sky, concentric
-cylinders, small surfaces, tube rows, cavities, water vapour and carbon dioxide in furnaces. Convection: plates,
-cylinders and hot wires, laminar and turbulent tubes, rough tubes, rectangular channels, annuli, single air jets and
-arrays of jets, liquid metals, air ducts, inclined plates, spheres and other bodies in still fluids, spheres in a
-stream, tilted gas layers, walls in light wind, the gas gap between a pipe and its casing, beds of particles, the
+uniform ground and under pavements, freezing index, freeze protection of tanks and of pipes by circulation or by a
+board above them, thawed ground around pipes in permafrost, several pipes in one duct, open water surfaces, heat
+stores, stratified hot water tanks, phase change materials and their properties. Radiation: black body bands, view
+factors, enclosures of grey surfaces, reradiating walls, shields, mirror-like surfaces, emissivity by wavelength band,
+flat plate solar collectors, combined coefficient, sunlit surfaces, sun on tilted surfaces and the clear sky,
+concentric cylinders, small surfaces, tube rows, cavities, water vapour and carbon dioxide in furnaces. Convection:
+plates, cylinders and hot wires, laminar and turbulent tubes, rough tubes, rectangular channels, annuli, single air
+jets and arrays of jets, liquid metals, air ducts, inclined plates, spheres and other bodies in still fluids, spheres
+in a stream, tilted gas layers, walls in light wind, the gas gap between a pipe and its casing, beds of particles, the
 recovery temperature in fast gas, gas mixtures, closed cabinets, properties of air, water and steam, condensation on
 cold surfaces. Insulation of equipment: vessels with heads and supports, flat walls, support rings and pins, the
 Indian code IS 14164, quantities, payback of bare parts and added layers, cooling out of service, moisture and vapour
@@ -896,7 +897,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,288 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,292 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

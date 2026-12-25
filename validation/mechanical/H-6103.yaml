@@ -1,0 +1,170 @@
+calculation: mechanical/H-6103
+cases:
+- id: H-6103-V1
+  title: Water pipe in permafrost
+  kind: cross_check
+  source: Line source and image; the front found on the vertical through the pipe as the place where the potential is zero.
+  inputs:
+    pipe_diameter: 300 mm
+    pipe_temperature: 5 degC
+    ground_temperature: -4 degC
+    depth: 1200 mm
+    thawed_conductivity: 1.5 W/(m*K)
+    frozen_conductivity: 2.4 W/(m*K)
+    insulation_conductivity: 0.04 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      heat_loss:
+        value: 38.8066764
+        unit: W/m
+        rel_tol: 1.0e-07
+      front_depth:
+        value: 1.82864141
+        unit: m
+        rel_tol: 1.0e-07
+      front_top:
+        value: 0.775165646
+        unit: m
+        rel_tol: 1.0e-07
+      front_radius:
+        value: 0.526737882
+        unit: m
+        rel_tol: 1.0e-07
+      front_below:
+        value: 0.47864141
+        unit: m
+        rel_tol: 1.0e-07
+      needed_insulation:
+        value: 8.71797591
+        unit: mm
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 5.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-6103-V2
+  title: Heating pipe with 50 mm of insulation
+  kind: cross_check
+  source: Temperature at the soil by root finding, then as before.
+  inputs:
+    pipe_diameter: 200 mm
+    pipe_temperature: 60 degC
+    ground_temperature: -3 degC
+    depth: 1500 mm
+    thawed_conductivity: 1.5 W/(m*K)
+    frozen_conductivity: 2.4 W/(m*K)
+    insulation_thickness: 50 mm
+    insulation_conductivity: 0.035 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 4.72174739
+        unit: degC
+        rel_tol: 1.0e-07
+      heat_loss:
+        value: 29.9811807
+        unit: W/m
+        rel_tol: 1.0e-07
+      front_depth:
+        value: 2.34004743
+        unit: m
+        rel_tol: 1.0e-07
+      front_top:
+        value: 0.951903781
+        unit: m
+        rel_tol: 1.0e-07
+- id: H-6103-V3
+  title: Chilled gas pipe in thawed ground
+  kind: cross_check
+  source: 'The same with the roles exchanged: a frozen zone.'
+  inputs:
+    pipe_diameter: 500 mm
+    pipe_temperature: -10 degC
+    ground_temperature: 6 degC
+    depth: 1500 mm
+    thawed_conductivity: 1.4 W/(m*K)
+    frozen_conductivity: 2.2 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      heat_loss:
+        value: -77.085315
+        unit: W/m
+        rel_tol: 1.0e-07
+      front_depth:
+        value: 4.48779777
+        unit: m
+        rel_tol: 1.0e-07
+      front_top:
+        value: 0.487432837
+        unit: m
+        rel_tol: 1.0e-07
+- id: H-6103-B1
+  title: Exactly the needed insulation
+  kind: boundary
+  source: The soil at the insulation is at 0 °C.
+  inputs:
+    pipe_diameter: 300 mm
+    pipe_temperature: 5 degC
+    ground_temperature: -4 degC
+    depth: 1200 mm
+    thawed_conductivity: 1.5 W/(m*K)
+    frozen_conductivity: 2.4 W/(m*K)
+    insulation_thickness: 8.717976784 mm
+    insulation_conductivity: 0.04 W/(m*K)
+  expect:
+    results:
+      heat_loss:
+        value: 22.2438848
+        unit: W/m
+        rel_tol: 1.0e-06
+      needed_insulation:
+        value: 8.71797591
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-6103-B2
+  title: Pipe and ground both warm
+  kind: boundary
+  source: 'No front: q = 2·π·k·Δt/arcosh(H/r), as in P-812.'
+  inputs:
+    pipe_diameter: 300 mm
+    pipe_temperature: 50 degC
+    ground_temperature: 8 degC
+    depth: 1200 mm
+    thawed_conductivity: 2 W/(m*K)
+    frozen_conductivity: 2.4 W/(m*K)
+  expect:
+    warnings:
+    - no_front
+    results:
+      heat_loss:
+        value: 190.629288
+        unit: W/m
+        rel_tol: 1.0e-06
+- id: H-6103-R1
+  title: Pipe at the surface
+  kind: reject
+  source: The axis is less deep than the radius.
+  inputs:
+    pipe_diameter: 300 mm
+    pipe_temperature: 5 degC
+    ground_temperature: -4 degC
+    depth: 100 mm
+    thawed_conductivity: 1.5 W/(m*K)
+    frozen_conductivity: 2.4 W/(m*K)
+  expect_error: out_of_scope
+- id: H-6103-R2
+  title: Insulation without conductivity
+  kind: reject
+  source: It is needed.
+  inputs:
+    pipe_diameter: 300 mm
+    pipe_temperature: 5 degC
+    ground_temperature: -4 degC
+    depth: 1200 mm
+    thawed_conductivity: 1.5 W/(m*K)
+    frozen_conductivity: 2.4 W/(m*K)
+    insulation_thickness: 50 mm
+  expect_error: missing_input

@@ -1,0 +1,166 @@
+calculation: mechanical/H-6104
+cases:
+- id: H-6104-V1
+  title: Water pipe 0.9 m deep where the frost goes to 1.8 m
+  kind: hand_calculation
+  source: Balance of latent heat through soil and board; the depth with 50 mm by stepping the front down in time.
+  inputs:
+    surface_index: 800 K*day
+    pipe_depth: 0.9 m
+    pipe_diameter: 200 mm
+    board_depth: 0.3 m
+    board_conductivity: 0.035 W/(m*K)
+    soil_conductivity: 2.0 W/(m*K)
+    dry_density: 1700 kg/m**3
+    water_content: 0.15
+    clearance: 0.1 m
+    board_thickness: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      bare_depth:
+        value: 1.80361614
+        unit: m
+        rel_tol: 1.0e-06
+      needed_resistance:
+        value: 1.30651559
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 45.7280457
+        unit: mm
+        rel_tol: 1.0e-06
+      overhang:
+        value: 1.80361614
+        unit: m
+        rel_tol: 1.0e-06
+      board_width:
+        value: 3.80723228
+        unit: m
+        rel_tol: 1.0e-06
+      frost_depth:
+        value: 0.766471669
+        unit: m
+        rel_tol: 0.002
+      margin:
+        value: 0.133528331
+        unit: m
+        rel_tol: 0.02
+- id: H-6104-V2
+  title: Water pipe 0.7 m deep
+  kind: cross_check
+  source: Freezing of the whole section in two dimensions by finite volumes with the enthalpy of the soil, cells of 50 mm;
+    the frost there is a little deeper because heat leaves past the edge of the board.
+  inputs:
+    surface_index: 500 K*day
+    pipe_depth: 0.7 m
+    pipe_diameter: 100 mm
+    board_depth: 0.2 m
+    board_conductivity: 0.035 W/(m*K)
+    soil_conductivity: 1.5 W/(m*K)
+    dry_density: 1500 kg/m**3
+    water_content: 0.25
+    clearance: 0.1 m
+    board_thickness: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      frost_depth:
+        value: 0.612557104
+        unit: m
+        rel_tol: 0.06
+      needed_thickness:
+        value: 19.7430243
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-6104-V3
+  title: Large pipe in a cold region
+  kind: cross_check
+  source: Freezing of the whole section in two dimensions by finite volumes with the enthalpy of the soil, cells of 50 mm;
+    the frost there is a little deeper because heat leaves past the edge of the board.
+  inputs:
+    surface_index: 1500 K*day
+    pipe_depth: 1.1 m
+    pipe_diameter: 300 mm
+    board_depth: 0.4 m
+    board_conductivity: 0.035 W/(m*K)
+    soil_conductivity: 2.0 W/(m*K)
+    dry_density: 1700 kg/m**3
+    water_content: 0.15
+    clearance: 0.1 m
+    board_thickness: 75 mm
+  expect:
+    no_warnings: true
+    results:
+      frost_depth:
+        value: 1.01008616
+        unit: m
+        rel_tol: 0.06
+      needed_thickness:
+        value: 74.3667381
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-6104-B1
+  title: Mild winter
+  kind: boundary
+  source: 'The frost stops above the pipe: no board.'
+  inputs:
+    surface_index: 100 K*day
+    pipe_depth: 0.9 m
+    pipe_diameter: 200 mm
+    board_depth: 0.3 m
+    board_conductivity: 0.035 W/(m*K)
+    soil_conductivity: 2.0 W/(m*K)
+    dry_density: 1700 kg/m**3
+    water_content: 0.15
+    clearance: 0.1 m
+  expect:
+    warnings:
+    - no_board
+    results:
+      needed_thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      bare_depth:
+        value: 0.637674602
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-6104-B2
+  title: Board without effect
+  kind: boundary
+  source: 'A board that conducts as well as the soil changes nothing: X = X_0.'
+  inputs:
+    surface_index: 800 K*day
+    pipe_depth: 0.9 m
+    pipe_diameter: 200 mm
+    board_depth: 0.3 m
+    board_conductivity: 2.0 W/(m*K)
+    soil_conductivity: 2.0 W/(m*K)
+    dry_density: 1700 kg/m**3
+    water_content: 0.15
+    clearance: 0.1 m
+    board_thickness: 0.001 mm
+  expect:
+    warnings:
+    - too_thin
+    results:
+      frost_depth:
+        value: 1.80361614
+        unit: m
+        rel_tol: 1.0e-05
+- id: H-6104-R1
+  title: Board at the pipe
+  kind: reject
+  source: No soil is left between board and clearance.
+  inputs:
+    surface_index: 800 K*day
+    pipe_depth: 0.9 m
+    pipe_diameter: 200 mm
+    board_depth: 0.8 m
+    board_conductivity: 0.035 W/(m*K)
+    soil_conductivity: 2.0 W/(m*K)
+    dry_density: 1700 kg/m**3
+    water_content: 0.15
+    clearance: 0.1 m
+  expect_error: out_of_scope
