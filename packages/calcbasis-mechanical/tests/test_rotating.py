@@ -781,3 +781,34 @@ def test_cordier_numbers_agree_with_the_coefficients():
     a, b = _run("Q-1002", **duty), _run("Q-1001", **duty)
     assert a["flow_coefficient"] == pytest.approx(b["flow_coefficient"], rel=1e-12)
     assert a["head_coefficient"] == pytest.approx(b["head_coefficient"], rel=1e-12)
+
+
+def test_axial_pump_stage_agrees_with_the_velocity_triangles():
+    stage = {
+        "flow": "4600 m**3/h",
+        "head": "6 m",
+        "speed": "730 rpm",
+        "tip_diameter": "600 mm",
+        "hub_diameter": "330 mm",
+        "hydraulic_efficiency": 0.88,
+        "rotor_blades": 5,
+        "rotor_chord": "250 mm",
+    }
+    a = _run("Q-3007", **stage)
+    assert a["rotor_diffusion_hub"] > a["rotor_diffusion_mean"] > a["rotor_diffusion_tip"]
+    assert _run("Q-3007", **stage, reaction=a["reaction_mean"])["rotor_diffusion_tip"] == pytest.approx(
+        a["rotor_diffusion_tip"], rel=1e-9
+    )
+
+
+def test_intake_model_at_the_largest_scale_keeps_both_numbers():
+    big = {"flow": "18000 m**3/h", "throat_diameter": "1400 mm"}
+    scale = _run("Q-5006", **big, scale=5)["largest_scale"]
+    r = _run("Q-5006", **big, scale=scale)
+    assert min(r["reynolds"] / 30000, r["weber"] / 120) == pytest.approx(1, rel=1e-9)
+
+
+def test_speed_control_needs_least_power_at_part_load():
+    for share in (0.0, 0.3, 0.6, 0.9):
+        r = _run("Q-6008", full_power="100 kW", flow_share=share)
+        assert r["speed_power"] < r["vane_power"] < r["damper_power"]

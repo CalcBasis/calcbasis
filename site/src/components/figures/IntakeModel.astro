@@ -1,0 +1,24 @@
+---
+/** A pump intake at full size on the left and its model on the right. Slots: S (depth of water over the intake), D (throat at full size), Dm (throat of the model), Sm (depth in the model), Q, Qm (flows), n (swirl meter). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 276" role="img" aria-label="The model has the same shape as the intake at full size, but all lengths are smaller by the scale.">
+  <Defs />
+  <path d="M56.0 87.5 V236.0 H285.5 V33.5" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M56.0 101.0 L280.1 101.0 L280.1 234.7 L57.4 234.7 Z" fill="#cfe3ee" stroke="none" />
+  <path d="M56.0 101.0 H282.8" stroke="#2f6f8f" stroke-width="2" />
+  <path d="M177.5 195.5 L188.3 168.5 V33.5 H234.2 V168.5 L245.0 195.5 Z" fill="#eef3f5" stroke="#14232b" stroke-width="2" />
+  <path d="M326.0 167.8 V236.0 H431.4 V143.0" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M326.0 174.0 L428.9 174.0 L428.9 235.4 L326.6 235.4 Z" fill="#cfe3ee" stroke="none" />
+  <path d="M326.0 174.0 H430.2" stroke="#2f6f8f" stroke-width="2" />
+  <path d="M381.8 217.4 L386.8 205.0 V143.0 H407.8 V205.0 L412.8 217.4 Z" fill="#eef3f5" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="156" y1="101" x2="156" y2="195" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="188" y1="120" x2="234" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="372" y1="174" x2="372" y2="217" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="387" y1="186" x2="408" y2="186" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="211" y1="60" x2="211" y2="20" marker-end="url(#ah)" /><line x1="397.5" y1="150" x2="397.5" y2="122" marker-end="url(#ah)" /></g>
+  <path d="M389 166 H406 M397.5 161 V171" stroke="#b3402a" stroke-width="2.5" />
+  <path d="M428 100 L408 162" stroke="#9aa7ac" stroke-width="1" />
+  <g class="sym"><Sym s={l.S} x={148} y={152} anchor="end" /><Sym s={l.D} x={211} y={138} anchor="middle" /><Sym s={l.Q} x={222} y={30} /><Sym s={l.Sm} x={366} y={200} anchor="end" /><Sym s={l.Dm} x={437} y={190} /><Sym s={l.Qm} x={406} y={126} /><Sym s={l.n} x={430} y={96} /></g>
+  <g class="note"><text x="130" y="262" text-anchor="middle">full size</text><text x="380" y="262" text-anchor="middle">model</text><text x="430" y="78" text-anchor="end">swirl meter</text></g>
+</svg>
