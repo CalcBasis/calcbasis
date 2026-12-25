@@ -312,26 +312,26 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 279 open, 40 hosted, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 296 open, 44 hosted, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 33 |
+| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 36 |
 | [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 22 |
-| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 34 |
-| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 38 |
+| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 38 |
+| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 39 |
 | [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 19 |
-| [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 19 |
-| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 38 |
-| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 19 |
+| [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 20 |
+| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 42 |
+| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 20 |
 | [Aluminium: fire](https://calcbasis.com/calculations/mechanical/aluminium-fire/) | 11 |
-| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 18 |
+| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 19 |
 | [Aluminium: shells and tanks](https://calcbasis.com/calculations/mechanical/aluminium-shells/) | 8 |
-| [Aluminium: curtain walls and railings](https://calcbasis.com/calculations/mechanical/aluminium-facades/) | 8 |
+| [Aluminium: curtain walls and railings](https://calcbasis.com/calculations/mechanical/aluminium-facades/) | 9 |
 | [Aluminium: formwork and temporary structures](https://calcbasis.com/calculations/mechanical/aluminium-formwork/) | 6 |
-| [Aluminium: bridges, decks and walkways](https://calcbasis.com/calculations/mechanical/aluminium-decks/) | 6 |
+| [Aluminium: bridges, decks and walkways](https://calcbasis.com/calculations/mechanical/aluminium-decks/) | 7 |
 
 Design strengths, deflection and slenderness limits, strength and width of the heat-affected zone, width-to-thickness
 limits, effective thickness of slender and of welded plates, tension members, columns with one or two axes of symmetry,
@@ -840,7 +840,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,028 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,045 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

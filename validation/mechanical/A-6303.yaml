@@ -1,0 +1,414 @@
+calculation: mechanical/A-6303
+cases:
+- id: A-6303-V1
+  title: Four bolts in a lap joint
+  kind: hand_calculation
+  source: 'π·12²/4·150 = 16.96 kN; 12·6·200 = 14.4 kN governs: 4·14.4 = 57.6 kN.'
+  inputs:
+    fastener: bolt
+    shear:
+      value: 50.0
+      unit: kN
+    count:
+      value: 4.0
+      unit: '1'
+    diameter:
+      value: 12.0
+      unit: mm
+    bearing_thickness:
+      value: 6.0
+      unit: mm
+    shear_strength:
+      value: 150.0
+      unit: MPa
+    bearing_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 16.9646003
+        unit: kN
+        rel_tol: 2.0e-06
+      bearing_resistance:
+        value: 14.4
+        unit: kN
+        rel_tol: 2.0e-06
+      resistance_one:
+        value: 14.4
+        unit: kN
+        rel_tol: 2.0e-06
+      resistance:
+        value: 57.6
+        unit: kN
+        rel_tol: 2.0e-06
+      needed_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.868055556
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6303-V2
+  title: Rivets in double shear with tension
+  kind: hand_calculation
+  source: 2·π·8²/4·60 = 6.03 kN; head 0.4·π·64·50 = 4.02 kN.
+  inputs:
+    fastener: rivet
+    shear:
+      value: 30.0
+      unit: kN
+    count:
+      value: 8.0
+      unit: '1'
+    planes:
+      value: 2.0
+      unit: '1'
+    diameter:
+      value: 8.0
+      unit: mm
+    bearing_thickness:
+      value: 8.0
+      unit: mm
+    shear_strength:
+      value: 60.0
+      unit: MPa
+    bearing_strength:
+      value: 180.0
+      unit: MPa
+    tension:
+      value: 8.0
+      unit: kN
+    head_strength:
+      value: 50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 6.03185789
+        unit: kN
+        rel_tol: 2.0e-06
+      bearing_resistance:
+        value: 11.52
+        unit: kN
+        rel_tol: 2.0e-06
+      tension_resistance:
+        value: 4.0212386
+        unit: kN
+        rel_tol: 2.0e-06
+      resistance_one:
+        value: 6.03185789
+        unit: kN
+        rel_tol: 2.0e-06
+      resistance:
+        value: 48.2548632
+        unit: kN
+        rel_tol: 2.0e-06
+      needed_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.621698997
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6303-V3
+  title: Bolts with tension that governs
+  kind: hand_calculation
+  source: π·10.1²/4·140 = 11.2 kN per bolt.
+  inputs:
+    fastener: bolt
+    shear:
+      value: 10.0
+      unit: kN
+    count:
+      value: 2.0
+      unit: '1'
+    diameter:
+      value: 12.0
+      unit: mm
+    bearing_thickness:
+      value: 10.0
+      unit: mm
+    shear_strength:
+      value: 150.0
+      unit: MPa
+    bearing_strength:
+      value: 200.0
+      unit: MPa
+    tension:
+      value: 24.0
+      unit: kN
+    thread_diameter:
+      value: 10.1
+      unit: mm
+    tension_strength:
+      value: 140.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      shear_resistance:
+        value: 16.9646003
+        unit: kN
+        rel_tol: 2.0e-06
+      bearing_resistance:
+        value: 24.0
+        unit: kN
+        rel_tol: 2.0e-06
+      tension_resistance:
+        value: 11.2165853
+        unit: kN
+        rel_tol: 2.0e-06
+      resistance_one:
+        value: 16.9646003
+        unit: kN
+        rel_tol: 2.0e-06
+      resistance:
+        value: 33.9292007
+        unit: kN
+        rel_tol: 2.0e-06
+      needed_count:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.06984431
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6303-V4
+  title: Friction bolts, blasted
+  kind: hand_calculation
+  source: P = 700·157 = 109.9 kN; ·0.8·0.45/1.2 = 32.97 kN per surface.
+  inputs:
+    fastener: friction_bolt
+    shear:
+      value: 150.0
+      unit: kN
+    count:
+      value: 4.0
+      unit: '1'
+    planes:
+      value: 2.0
+      unit: '1'
+    tension_strength:
+      value: 700.0
+      unit: MPa
+    net_bolt_area:
+      value: 157.0
+      unit: mm**2
+    surface: blasted
+    friction_factor:
+      value: 1.2
+      unit: '1'
+    working_factor:
+      value: 0.9
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      preload:
+        value: 109.9
+        unit: kN
+        rel_tol: 2.0e-06
+      friction_per_plane:
+        value: 32.97
+        unit: kN
+        rel_tol: 2.0e-06
+      resistance_one:
+        value: 59.346
+        unit: kN
+        rel_tol: 2.0e-06
+      resistance:
+        value: 237.384
+        unit: kN
+        rel_tol: 2.0e-06
+      needed_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.631887575
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6303-V5
+  title: Angle cleat with too few bolts
+  kind: hand_calculation
+  source: 50 % more bolts needed.
+  inputs:
+    fastener: bolt
+    shear:
+      value: 50.0
+      unit: kN
+    count:
+      value: 4.0
+      unit: '1'
+    diameter:
+      value: 12.0
+      unit: mm
+    bearing_thickness:
+      value: 6.0
+      unit: mm
+    shear_strength:
+      value: 150.0
+      unit: MPa
+    bearing_strength:
+      value: 200.0
+      unit: MPa
+    attachment: angle_cleat
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      shear_resistance:
+        value: 16.9646003
+        unit: kN
+        rel_tol: 2.0e-06
+      bearing_resistance:
+        value: 14.4
+        unit: kN
+        rel_tol: 2.0e-06
+      resistance_one:
+        value: 14.4
+        unit: kN
+        rel_tol: 2.0e-06
+      resistance:
+        value: 38.4
+        unit: kN
+        rel_tol: 2.0e-06
+      needed_count:
+        value: 6.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.30208333
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6303-B1
+  title: Exactly enough bolts
+  kind: boundary
+  source: 57.6/14.4 = 4.
+  inputs:
+    fastener: bolt
+    shear:
+      value: 57.6
+      unit: kN
+    count:
+      value: 4.0
+      unit: '1'
+    diameter:
+      value: 12.0
+      unit: mm
+    bearing_thickness:
+      value: 6.0
+      unit: mm
+    shear_strength:
+      value: 150.0
+      unit: MPa
+    bearing_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 16.9646003
+        unit: kN
+        rel_tol: 2.0e-06
+      bearing_resistance:
+        value: 14.4
+        unit: kN
+        rel_tol: 2.0e-06
+      resistance_one:
+        value: 14.4
+        unit: kN
+        rel_tol: 2.0e-06
+      resistance:
+        value: 57.6
+        unit: kN
+        rel_tol: 2.0e-06
+      needed_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6303-R1
+  title: Friction bolts in tension
+  kind: reject
+  source: Not covered.
+  inputs:
+    fastener: friction_bolt
+    shear:
+      value: 50.0
+      unit: kN
+    tension:
+      value: 10.0
+      unit: kN
+    count:
+      value: 4.0
+      unit: '1'
+    net_bolt_area:
+      value: 157.0
+      unit: mm**2
+    tension_strength:
+      value: 700.0
+      unit: MPa
+    surface: etched
+    friction_factor:
+      value: 1.2
+      unit: '1'
+  expect_error: invalid_value
+- id: A-6303-R2
+  title: Tension without the thread
+  kind: reject
+  source: The root diameter is needed.
+  inputs:
+    fastener: bolt
+    shear: &id001
+      value: 50.0
+      unit: kN
+    count: &id002
+      value: 4.0
+      unit: '1'
+    diameter: &id003
+      value: 12.0
+      unit: mm
+    bearing_thickness: &id004
+      value: 6.0
+      unit: mm
+    shear_strength: &id005
+      value: 150.0
+      unit: MPa
+    bearing_strength: &id006
+      value: 200.0
+      unit: MPa
+    tension:
+      value: 10.0
+      unit: kN
+  expect_error: missing_input
+- id: A-6303-R3
+  title: Thread wider than the bolt
+  kind: reject
+  source: Diameters swapped.
+  inputs:
+    fastener: bolt
+    shear: *id001
+    count: *id002
+    diameter: *id003
+    bearing_thickness: *id004
+    shear_strength: *id005
+    bearing_strength: *id006
+    thread_diameter:
+      value: 14.0
+      unit: mm
+    tension_strength:
+      value: 140.0
+      unit: MPa
+  expect_error: invalid_value

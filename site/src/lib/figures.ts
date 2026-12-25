@@ -610,6 +610,46 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { leg: 'S_w', throat: 'S_we' },
     caption: 'The base metal fails along the leg, the weld metal across its throat.',
   },
+  'mechanical/A-1008': {
+    figure: 'column-buckling', title: 'Length of a member',
+    labels: { Le: 'l_ef' },
+    caption: 'The slenderness is the effective length over the radius of gyration.',
+  },
+  'mechanical/A-2408': {
+    figure: 'column-buckling', title: 'Column that bows out',
+    labels: { Le: 'L_e', N: 'N_c' },
+    caption: 'Take the direction with the larger length over radius of gyration.',
+  },
+  'mechanical/A-2409': {
+    figure: 'alu-shell', title: 'Tube pressed along its axis',
+    labels: { t: 't' },
+    caption: 'A thin wall folds into small dents before the metal yields.',
+  },
+  'mechanical/A-2505': {
+    figure: 'alu-built-up', title: 'Built-up columns',
+    labels: { N: 'N', h0: 'b', a: 'l_b' },
+    caption: 'On the left a laced column, on the right one with battens.',
+  },
+  'mechanical/A-3303': {
+    figure: 'beam-ltb', title: 'Compression flange held at points',
+    labels: { Lb: 'l_ef' },
+    caption: 'Seen from above. Between two supports the flange can bow sideways.',
+  },
+  'mechanical/A-5305': {
+    figure: 'alu-girder', title: 'Web with stiffeners',
+    labels: { a: 'a', hw: 'h', tw: 't' },
+    caption: 'The stiffeners split the thin web into shorter panels. Each panel is checked on its own.',
+  },
+  'mechanical/A-8306': {
+    figure: 'alu-contact', title: 'Aluminium kept apart from another metal',
+    labels: {},
+    caption: 'With full insulation no current flows, and the area ratio no longer matters.',
+  },
+  'mechanical/A-9409': {
+    figure: 'alu-mullion', title: 'Mullion between two floors',
+    labels: { l: 'L', q: 'w' },
+    caption: 'The wind bends the mullion. The glass and its seals can only follow a small movement.',
+  },
   'mechanical/A-6203': {
     figure: 'alu-hollow-rivet', title: 'Rivet with a hollow end',
     labels: { d: 'd', c: 'c', F: 'P' },

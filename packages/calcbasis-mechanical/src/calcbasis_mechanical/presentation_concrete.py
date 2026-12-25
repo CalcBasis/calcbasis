@@ -164,6 +164,221 @@ CONCRETE_GROUPS = {
 }
 
 CONCRETES = {
+    "mechanical/R-1414": {
+        "group": "concrete-analysis",
+        "slug": "r-1414-plane-frame-forces",
+        "guidance": (
+            "Use this for the moments, shear, axial forces and drifts of a regular concrete frame of several "
+            "bays and storeys, with cracked stiffness, rigid zones and live load patterns. For one storey by "
+            "hand use mechanical/R-1411, for a small frame of any shape mechanical/G-4314, and for the beam "
+            "design mechanical/R-2908. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-2404": {
+        "group": "concrete-bending",
+        "slug": "r-2404-beam-height-choice",
+        "guidance": (
+            "Use this to choose the height of a beam when the deflection or the cracks may govern. Enter the "
+            "moments of the analysis. For a beam with a known size use mechanical/R-2001, mechanical/R-2401 "
+            "and mechanical/R-2403. For a whole continuous beam use mechanical/R-2908. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/R-2908": {
+        "group": "concrete-bending",
+        "slug": "r-2908-continuous-beam-design-gb50010",
+        "guidance": (
+            "Use this to design a whole continuous beam in one step: moments with live load on every set of "
+            "spans, bars, stirrups, cracks and deflection. For one section only use mechanical/R-2001 and "
+            "mechanical/R-2401. For the same work to Eurocode 2 use mechanical/R-2909, and to IS 456 "
+            "mechanical/R-2910. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-2909": {
+        "group": "concrete-bending",
+        "slug": "r-2909-continuous-beam-design-en1992",
+        "guidance": (
+            "Use this to design a whole continuous beam to Eurocode 2 in one step: moments with live load on "
+            "every set of spans, bars, links, cracks and deflection. For one section only use "
+            "mechanical/R-2501. For the same work to GB/T 50010 use mechanical/R-2908, and to IS 456 "
+            "mechanical/R-2910. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-2910": {
+        "group": "concrete-bending",
+        "slug": "r-2910-continuous-beam-design-is456",
+        "guidance": (
+            "Use this to design a whole continuous beam to IS 456 in one step: moments with live load on "
+            "every set of spans, bars, stirrups, cracks and deflection. For one section only use "
+            "mechanical/R-2701. For the same work to GB/T 50010 use mechanical/R-2908, and to Eurocode 2 "
+            "mechanical/R-2909. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-2911": {
+        "group": "concrete-bending",
+        "slug": "r-2911-beam-by-code",
+        "guidance": (
+            "Use this to see how much steel four codes ask for in the same beam. It is for understanding, "
+            "not for design: for a design use one code, with mechanical/R-2001 (GB/T 50010), "
+            "mechanical/R-2501 (EN 1992) or mechanical/R-2701 (IS 456). It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-3009": {
+        "group": "concrete-slabs",
+        "slug": "r-3009-one-way-slab-choice",
+        "guidance": (
+            "Use this to find the thickness and the bars of a one-way slab with one to five equal spans. For "
+            "a slab whose thickness and bars are known use mechanical/R-3002 for the strength and "
+            "mechanical/R-2401 for the cracks. If the long side is less than three times the short side use "
+            "mechanical/R-3110. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-3110": {
+        "group": "concrete-slabs",
+        "slug": "r-3110-two-way-slab-design",
+        "guidance": (
+            "Use this to design a rectangular slab that carries its load both ways: moments, spacing of all "
+            "bars, cracks and deflection. For the moments alone use mechanical/R-3101. For a slab at least "
+            "three times as long as wide use mechanical/R-3009. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-3111": {
+        "group": "concrete-slabs",
+        "slug": "r-3111-slab-with-openings",
+        "guidance": (
+            "Use this for a slab with large openings, cut-out corners, inner walls or columns, where tables "
+            "do not help. For a full rectangle on its four edges use mechanical/R-3101, for a whole slab "
+            "design mechanical/R-3110, and then mechanical/R-2001 for the bars. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/R-3312": {
+        "group": "concrete-slabs",
+        "slug": "r-3312-punching-design",
+        "guidance": (
+            "Use this to find out what a flat slab needs at a column: nothing, stirrups, headed studs or a "
+            "drop panel, with their sizes. For a check of a known detail use mechanical/R-3301, "
+            "mechanical/R-3302 or mechanical/R-3310, and mechanical/R-3303 for the moment alone. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/R-4310": {
+        "group": "concrete-seismic",
+        "slug": "r-4310-seismic-column-design-gb50010",
+        "guidance": (
+            "Use this to choose the bars and ties of a rectangular frame column for earthquakes from the "
+            "forces of all load combinations. For a single check use mechanical/R-4301 for the design "
+            "moments, mechanical/R-4303 for the shear force and mechanical/R-4306 for the ties. For columns "
+            "without earthquakes use mechanical/R-4101. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-4510": {
+        "group": "concrete-columns",
+        "slug": "r-4510-column-design-en1992",
+        "guidance": (
+            "Use this to choose the bars and ties of a rectangular column to Eurocode 2 from the forces of "
+            "all load combinations. For the effective length use mechanical/R-4501. For a section with known "
+            "bars use mechanical/R-4506 for one axis and mechanical/R-4505 for both. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/R-5109": {
+        "group": "concrete-walls",
+        "slug": "r-5109-shear-wall-design-jgj3",
+        "guidance": (
+            "Use this to choose the bars at the ends and in the web of a straight shear wall for earthquakes "
+            "from the forces of all load combinations. For the bending strength alone use mechanical/R-5001, "
+            "and for the axial force ratio mechanical/R-5102. For walls that meet in an L, a U or a core use "
+            "mechanical/R-5010. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-6304": {
+        "group": "concrete-joints",
+        "slug": "r-6304-deep-beam-opening",
+        "guidance": (
+            "Use this for a deep beam or a wall that carries a column, with an opening in the way of the "
+            "strut to the support. Without an opening, or if the strut keeps clear of it, use "
+            "mechanical/R-6303. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-7209": {
+        "group": "concrete-prestress",
+        "slug": "r-7209-continuous-beam-design",
+        "guidance": (
+            "Use this for a first full design of a post-tensioned continuous beam with bonded strands: it "
+            "finds the strands and bars and checks losses, cracks, shear, deflection and the time of "
+            "stressing. For a quick number of strands use mechanical/R-7208, and for a beam without "
+            "prestress mechanical/R-2908. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-8408": {
+        "group": "concrete-fire",
+        "slug": "r-8408-slender-column-fire",
+        "guidance": (
+            "Use this for a slender rectangular column with fire on four sides, when second order effects "
+            "matter or the tables do not fit. For a quick check with tables use mechanical/R-8401, and for "
+            "the temperatures alone mechanical/R-8411. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-8411": {
+        "group": "concrete-fire",
+        "slug": "r-8411-section-temperatures",
+        "guidance": (
+            "Use this to get temperatures of bars, isotherm depths or zone temperatures of a rectangular "
+            "concrete section, when the charts of EN 1992-1-2 do not have the size. Then use "
+            "mechanical/R-8406 (isotherm method), mechanical/R-8407 (zone method) or mechanical/R-8408 "
+            "(slender column). It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-8611": {
+        "group": "concrete-strengthening",
+        "slug": "r-8611-strengthening-options",
+        "guidance": (
+            "Use this at the start of a repair job to see which ways of strengthening one beam or column are "
+            "enough and how much each needs. Then check the chosen way in full, for example with "
+            "mechanical/R-8501, mechanical/R-8503, mechanical/R-8601 or mechanical/R-8606. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/R-9108": {
+        "group": "concrete-tanks",
+        "slug": "r-9108-rectangular-tank-design",
+        "guidance": (
+            "Use this to design an open rectangular tank in or above the ground: bars of the walls and the "
+            "base, cracks, floating and soil pressure. For the moments of one wall use mechanical/R-9102, "
+            "and for temperature mechanical/R-9103. For a round tank use mechanical/R-9109. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/R-9109": {
+        "group": "concrete-tanks",
+        "slug": "r-9109-round-tank-design",
+        "guidance": (
+            "Use this to design an open round tank without prestress: ring bars, upright bars and the base, "
+            "cracks, floating and soil pressure. For the forces of the wall alone use mechanical/R-9101, and "
+            "for ring prestress mechanical/R-9104. For a rectangular tank use mechanical/R-9108. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/R-9509": {
+        "group": "concrete-tall",
+        "slug": "r-9509-building-check-list",
+        "guidance": (
+            "Use this when the analysis of a tall concrete building is done and you have its table of "
+            "storeys: it checks all storeys and the whole structure at once. For one storey or one check use "
+            "mechanical/R-9501 to mechanical/R-9506. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-9604": {
+        "group": "concrete-seismic",
+        "slug": "r-9604-frame-pushover",
+        "guidance": (
+            "Use this to push a regular concrete frame sideways until hinges form, and to find its target "
+            "displacement for an EN 1998-1 spectrum. If you have a capacity curve from another program, use "
+            "mechanical/L-7114. Compare the plastic turns with the limits of mechanical/R-9603. It is part "
+            "of the hosted service."
+        ),
+    },
     "mechanical/R-1201": {
         "group": "concrete-mix",
         "slug": "r-1201-durability-carbonation-frost-gb50476",
