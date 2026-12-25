@@ -1,0 +1,410 @@
+calculation: mechanical/G-7787
+cases:
+- id: G-7787-V1
+  title: Steel pipe at 90 m/s, thin wall
+  kind: hand_calculation
+  source: q = 300/168 = 1.79, first velocity formula with the smaller root.
+  inputs:
+    nose_shape: flat
+    missile_type: rigid
+    missile_mass: 130.0 kg
+    missile_diameter: 168.0 mm
+    concrete_thickness: 300.0 mm
+    faceplate_thickness: 12.0 mm
+    impact_velocity: 90.0 m/s
+    concrete_strength: 35.0 MPa
+    yield_strength: 345.0 MPa
+    concrete_density: 2320.0 kg/m^3
+  expect:
+    warnings:
+    - below_six_millimetres
+    results:
+      needed_thickness:
+        value: 4.15824
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 0.34652
+        unit: '1'
+        rel_tol: 1.0e-05
+      perforation_velocity:
+        value: 57.0951
+        unit: m/s
+        rel_tol: 1.0e-05
+      residual_velocity:
+        value: 68.1144
+        unit: m/s
+        rel_tol: 1.0e-05
+      penetration_depth:
+        value: 235.462
+        unit: mm
+        rel_tol: 1.0e-05
+      concrete_penetration:
+        value: 181.925
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_factor:
+        value: 1.29428
+        unit: '1'
+        rel_tol: 1.0e-05
+      cone_angle:
+        value: 37.0916
+        unit: deg
+        rel_tol: 1.0e-05
+      plug_mass:
+        value: 5.62037
+        unit: kg
+        rel_tol: 1.0e-05
+      resisting_stress:
+        value: 2455.5
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7787-V2
+  title: Heavier pipe at 110 m/s, 500 mm of concrete
+  kind: hand_calculation
+  source: q = 2.98, second velocity formula.
+  inputs:
+    nose_shape: flat
+    missile_type: rigid
+    missile_mass: 600.0 kg
+    missile_diameter: 168.0 mm
+    concrete_thickness: 500.0 mm
+    faceplate_thickness: 12.0 mm
+    impact_velocity: 110.0 m/s
+    concrete_strength: 35.0 MPa
+    yield_strength: 345.0 MPa
+    concrete_density: 2320.0 kg/m^3
+  expect:
+    warnings:
+    - perforation
+    results:
+      needed_thickness:
+        value: 40.4084
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 3.36736
+        unit: '1'
+        rel_tol: 1.0e-05
+      perforation_velocity:
+        value: 43.6931
+        unit: m/s
+        rel_tol: 1.0e-05
+      residual_velocity:
+        value: 100.95
+        unit: m/s
+        rel_tol: 1.0e-05
+      penetration_depth:
+        value: 720.199
+        unit: mm
+        rel_tol: 1.0e-05
+      concrete_penetration:
+        value: 493.805
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_factor:
+        value: 1.45847
+        unit: '1'
+        rel_tol: 1.0e-05
+      resisting_stress:
+        value: 2455.5
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7787-V3
+  title: Pipe at 130 m/s, 600 mm of concrete
+  kind: hand_calculation
+  source: q = 3.57, third velocity formula.
+  inputs:
+    nose_shape: blunt
+    missile_type: rigid
+    missile_mass: 500.0 kg
+    missile_diameter: 168.0 mm
+    concrete_thickness: 600.0 mm
+    faceplate_thickness: 12.0 mm
+    impact_velocity: 130.0 m/s
+    concrete_strength: 40.0 MPa
+    yield_strength: 345.0 MPa
+    concrete_density: 2320.0 kg/m^3
+  expect:
+    warnings:
+    - perforation
+    results:
+      needed_thickness:
+        value: 46.0144
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 3.83453
+        unit: '1'
+        rel_tol: 1.0e-05
+      perforation_velocity:
+        value: 54.5372
+        unit: m/s
+        rel_tol: 1.0e-05
+      residual_velocity:
+        value: 118.007
+        unit: m/s
+        rel_tol: 1.0e-05
+      penetration_depth:
+        value: 848.928
+        unit: mm
+        rel_tol: 1.0e-05
+      concrete_penetration:
+        value: 568.238
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_factor:
+        value: 1.49396
+        unit: '1'
+        rel_tol: 1.0e-05
+      resisting_stress:
+        value: 2455.5
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7787-V4
+  title: Automobile-like soft missile
+  kind: hand_calculation
+  source: α_p = 0.60, q = 2.08; own cone radius of 150 mm.
+  inputs:
+    nose_shape: flat
+    missile_type: deformable
+    missile_mass: 1800.0 kg
+    missile_diameter: 400.0 mm
+    concrete_thickness: 500.0 mm
+    faceplate_thickness: 20.0 mm
+    contact_radius: 150.0 mm
+    impact_velocity: 90.0 m/s
+    concrete_strength: 35.0 MPa
+    yield_strength: 345.0 MPa
+    concrete_density: 2320.0 kg/m^3
+  expect:
+    no_warnings: true
+    results:
+      needed_thickness:
+        value: 11.3234
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 0.566171
+        unit: '1'
+        rel_tol: 1.0e-05
+      perforation_velocity:
+        value: 51.9967
+        unit: m/s
+        rel_tol: 1.0e-05
+      residual_velocity:
+        value: 73.4598
+        unit: m/s
+        rel_tol: 1.0e-05
+      penetration_depth:
+        value: 732.985
+        unit: mm
+        rel_tol: 1.0e-05
+      concrete_penetration:
+        value: 478.471
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_factor:
+        value: 1.53193
+        unit: '1'
+        rel_tol: 1.0e-05
+      resisting_stress:
+        value: 2455.5
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7787-V5
+  title: Slender sharp missile, deep penetration
+  kind: hand_calculation
+  source: x_c/d is above 2, the second depth formula holds, no plug.
+  inputs:
+    nose_shape: sharp
+    missile_type: rigid
+    missile_mass: 60.0 kg
+    missile_diameter: 80.0 mm
+    concrete_thickness: 240.0 mm
+    faceplate_thickness: 10.0 mm
+    impact_velocity: 130.0 m/s
+    concrete_strength: 35.0 MPa
+    yield_strength: 345.0 MPa
+    concrete_density: 2320.0 kg/m^3
+  expect:
+    warnings:
+    - perforation
+    results:
+      needed_thickness:
+        value: 27.9657
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 2.79657
+        unit: '1'
+        rel_tol: 1.0e-05
+      perforation_velocity:
+        value: 30.1172
+        unit: m/s
+        rel_tol: 1.0e-05
+      residual_velocity:
+        value: 126.463
+        unit: m/s
+        rel_tol: 1.0e-05
+      penetration_depth:
+        value: 631.9
+        unit: mm
+        rel_tol: 1.0e-05
+      concrete_penetration:
+        value: 344.921
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_factor:
+        value: 1.83202
+        unit: '1'
+        rel_tol: 1.0e-05
+      resisting_stress:
+        value: 2455.5
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7787-V6
+  title: Small steel ball, plate below 6 mm
+  kind: hand_calculation
+  source: σ_r = 3.9·345 + 441 = 1786.5 MPa.
+  inputs:
+    nose_shape: spherical
+    missile_type: rigid
+    missile_mass: 4.0 kg
+    missile_diameter: 60.0 mm
+    concrete_thickness: 100.0 mm
+    faceplate_thickness: 5.0 mm
+    impact_velocity: 90.0 m/s
+    concrete_strength: 35.0 MPa
+    yield_strength: 345.0 MPa
+    concrete_density: 2320.0 kg/m^3
+  expect:
+    no_warnings: true
+    results:
+      needed_thickness:
+        value: 1.24983
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 0.249966
+        unit: '1'
+        rel_tol: 1.0e-05
+      perforation_velocity:
+        value: 60.9291
+        unit: m/s
+        rel_tol: 1.0e-05
+      residual_velocity:
+        value: 63.6904
+        unit: m/s
+        rel_tol: 1.0e-05
+      penetration_depth:
+        value: 73.2099
+        unit: mm
+        rel_tol: 1.0e-05
+      concrete_penetration:
+        value: 56.7736
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_factor:
+        value: 1.28951
+        unit: '1'
+        rel_tol: 1.0e-05
+      cone_angle:
+        value: 37.9545
+        unit: deg
+        rel_tol: 1.0e-05
+      plug_mass:
+        value: 0.326561
+        unit: kg
+        rel_tol: 1.0e-05
+      resisting_stress:
+        value: 1786.5
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7787-B1
+  title: Slow missile
+  kind: boundary
+  source: 'Below the perforation velocity: no faceplate is needed.'
+  inputs:
+    nose_shape: flat
+    missile_type: rigid
+    missile_mass: 130.0 kg
+    missile_diameter: 168.0 mm
+    concrete_thickness: 600.0 mm
+    faceplate_thickness: 12.0 mm
+    impact_velocity: 20.0 m/s
+    concrete_strength: 35.0 MPa
+    yield_strength: 345.0 MPa
+    concrete_density: 2320.0 kg/m^3
+  expect:
+    warnings:
+    - concrete_stops_missile
+    results:
+      needed_thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      use:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      perforation_velocity:
+        value: 288.969
+        unit: m/s
+        rel_tol: 1.0e-05
+      residual_velocity:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+      penetration_depth:
+        value: 31.0449
+        unit: mm
+        rel_tol: 1.0e-05
+      concrete_penetration:
+        value: 46.9894
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_factor:
+        value: 0.660679
+        unit: '1'
+        rel_tol: 1.0e-05
+      cone_angle:
+        value: 29.4396
+        unit: deg
+        rel_tol: 1.0e-05
+      plug_mass:
+        value: 283.639
+        unit: kg
+        rel_tol: 1.0e-05
+- id: G-7787-R1
+  title: Faceplate too thick
+  kind: reject
+  source: 38 mm is the largest of Appendix N9.
+  inputs:
+    nose_shape: flat
+    missile_type: rigid
+    missile_mass: 130.0 kg
+    missile_diameter: 168.0 mm
+    concrete_thickness: 300.0 mm
+    faceplate_thickness: 50 mm
+    impact_velocity: 90.0 m/s
+    concrete_strength: 35.0 MPa
+    yield_strength: 345.0 MPa
+    concrete_density: 2320.0 kg/m^3
+  expect_error: out_of_scope
+- id: G-7787-R2
+  title: Unit of mass missing
+  kind: reject
+  source: The mass needs a unit.
+  inputs:
+    nose_shape: flat
+    missile_type: rigid
+    missile_mass: '130'
+    missile_diameter: 168.0 mm
+    concrete_thickness: 300.0 mm
+    faceplate_thickness: 12.0 mm
+    impact_velocity: 90.0 m/s
+    concrete_strength: 35.0 MPa
+    yield_strength: 345.0 MPa
+    concrete_density: 2320.0 kg/m^3
+  expect_error: missing_unit

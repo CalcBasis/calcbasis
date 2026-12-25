@@ -1,0 +1,272 @@
+calculation: mechanical/G-7777
+cases:
+- id: G-7777-V1
+  title: Thin flange angles with the softer beam
+  kind: hand_calculation
+  source: M_4 = 200·16²·250/(2·52)·510 = 62.8 kN·m.
+  inputs:
+    joint: flange_angle
+    beam_depth: 450.0 mm
+    plate_thickness: 16.0 mm
+    fastener_distance: 60.0 mm
+    fitting_length: 200.0 mm
+    shear_strength: 500.0 kN
+    tension_strength: 300.0 kN
+    gross_area: 32.0 cm^2
+    net_area: 25.0 cm^2
+    yield_strength: 250.0 MPa
+    tensile_strength: 400.0 MPa
+    beam_moment: 400.0 kN*m
+    rotational_stiffness: 30000.0 kN*m/rad
+    beam_inertia: 33000.0 cm^4
+    beam_length: 8.0 m
+  expect:
+    warnings:
+    - governing_limit_state
+    results:
+      joint_moment:
+        value: 62.7692
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fastener_shear_moment:
+        value: 225.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plate_tension_moment:
+        value: 372.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fastener_tension_moment:
+        value: 153.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 62.7692
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.156923
+        unit: '1'
+        rel_tol: 1.0e-05
+      adjusted_inertia:
+        value: 12452.8
+        unit: cm^4
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.377358
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7777-V2
+  title: Split tees, bending of the tee flange
+  kind: hand_calculation
+  source: M_4 = 250·28²·275/48·614 = 689 kN·m; M_3 = 700·0.614 = 429.8 kN·m governs.
+  inputs:
+    joint: split_tee
+    beam_depth: 600.0 mm
+    plate_thickness: 14.0 mm
+    fastener_distance: 55.0 mm
+    fitting_length: 250.0 mm
+    tee_flange_thickness: 28.0 mm
+    shear_strength: 900.0 kN
+    tension_strength: 700.0 kN
+    gross_area: 35.0 cm^2
+    net_area: 28.0 cm^2
+    yield_strength: 275.0 MPa
+    tensile_strength: 440.0 MPa
+  expect:
+    warnings:
+    - governing_limit_state
+    results:
+      joint_moment:
+        value: 429.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fastener_shear_moment:
+        value: 540.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plate_tension_moment:
+        value: 590.975
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fastener_tension_moment:
+        value: 429.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 689.471
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7777-V3
+  title: Flange plates, bolts in shear
+  kind: hand_calculation
+  source: M_1 = 700·0.5 = 350 kN·m.
+  inputs:
+    joint: flange_plate
+    beam_depth: 500.0 mm
+    plate_thickness: 16.0 mm
+    shear_strength: 700.0 kN
+    gross_area: 32.0 cm^2
+    net_area: 24.0 cm^2
+    yield_strength: 250.0 MPa
+    tensile_strength: 400.0 MPa
+  expect:
+    warnings:
+    - governing_limit_state
+    results:
+      joint_moment:
+        value: 350.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fastener_shear_moment:
+        value: 350.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plate_tension_moment:
+        value: 412.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7777-V4
+  title: Split tees with weak rivets
+  kind: hand_calculation
+  source: M_1 = 300·0.6 = 180 kN·m.
+  inputs:
+    joint: split_tee
+    beam_depth: 600.0 mm
+    plate_thickness: 14.0 mm
+    fastener_distance: 55.0 mm
+    fitting_length: 250.0 mm
+    tee_flange_thickness: 28.0 mm
+    shear_strength: 300.0 kN
+    tension_strength: 700.0 kN
+    gross_area: 35.0 cm^2
+    net_area: 28.0 cm^2
+    yield_strength: 275.0 MPa
+    tensile_strength: 440.0 MPa
+  expect:
+    warnings:
+    - governing_limit_state
+    results:
+      joint_moment:
+        value: 180.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fastener_shear_moment:
+        value: 180.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plate_tension_moment:
+        value: 590.975
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fastener_tension_moment:
+        value: 429.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 689.471
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7777-V5
+  title: Thick angles, bolts in tension
+  kind: hand_calculation
+  source: M_3 = 150·0.51 = 76.5 kN·m.
+  inputs:
+    joint: flange_angle
+    beam_depth: 450.0 mm
+    plate_thickness: 30.0 mm
+    fastener_distance: 60.0 mm
+    fitting_length: 200.0 mm
+    shear_strength: 500.0 kN
+    tension_strength: 150.0 kN
+    gross_area: 60.0 cm^2
+    net_area: 48.0 cm^2
+    yield_strength: 250.0 MPa
+    tensile_strength: 400.0 MPa
+  expect:
+    warnings:
+    - governing_limit_state
+    results:
+      joint_moment:
+        value: 76.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fastener_shear_moment:
+        value: 225.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plate_tension_moment:
+        value: 720.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fastener_tension_moment:
+        value: 76.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 255.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7777-B1
+  title: Net area equal to the gross area
+  kind: boundary
+  source: Yielding governs the plate.
+  inputs:
+    joint: flange_plate
+    beam_depth: 500.0 mm
+    plate_thickness: 16.0 mm
+    shear_strength: 900.0 kN
+    gross_area: 32.0 cm^2
+    net_area: 32.0 cm^2
+    yield_strength: 250.0 MPa
+    tensile_strength: 400.0 MPa
+  expect:
+    warnings:
+    - governing_limit_state
+    results:
+      joint_moment:
+        value: 412.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fastener_shear_moment:
+        value: 450.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plate_tension_moment:
+        value: 412.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7777-R1
+  title: Angle without its length
+  kind: reject
+  source: Bending of the leg cannot be found.
+  inputs:
+    joint: flange_angle
+    beam_depth: 450.0 mm
+    plate_thickness: 16.0 mm
+    fastener_distance: 60.0 mm
+    shear_strength: 500.0 kN
+    tension_strength: 300.0 kN
+    gross_area: 32.0 cm^2
+    net_area: 25.0 cm^2
+    yield_strength: 250.0 MPa
+    tensile_strength: 400.0 MPa
+    beam_moment: 400.0 kN*m
+    rotational_stiffness: 30000.0 kN*m/rad
+    beam_inertia: 33000.0 cm^4
+    beam_length: 8.0 m
+  expect_error: missing_input
+- id: G-7777-R2
+  title: Net area above gross area
+  kind: reject
+  source: The two areas were exchanged.
+  inputs:
+    joint: flange_plate
+    beam_depth: 500.0 mm
+    plate_thickness: 16.0 mm
+    shear_strength: 700.0 kN
+    gross_area: 32.0 cm^2
+    net_area: 40 cm^2
+    yield_strength: 250.0 MPa
+    tensile_strength: 400.0 MPa
+  expect_error: invalid_value

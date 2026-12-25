@@ -1,0 +1,490 @@
+calculation: mechanical/G-7776
+cases:
+- id: G-7776-V1
+  title: Column with both moments, life safety
+  kind: hand_calculation
+  source: 'p = 0.30, c = 0.375: M_pcx = 9/8·0.70·1000 = 787.5 kN·m, M_Cx = 9/8·0.625·1100 = 773.4 kN·m.'
+  inputs:
+    axial_type: compression
+    section: wide_flange
+    m_factor_x: 4.75
+    m_factor_y: 4.75
+    m_factor_tension: 1.0
+    small_minor_moment: count
+    knowledge_factor: 1.0
+    axial_force: 1500.0 kN
+    axial_yield_strength: 5000.0 kN
+    axial_strength: 4000.0 kN
+    plastic_moment_x: 1000.0 kN*m
+    plastic_moment_y: 450.0 kN*m
+    moment_x: 2400.0 kN*m
+    moment_y: 200.0 kN*m
+    ltb_moment_x: 1100.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.754423
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_use:
+        value: 0.742758
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_use:
+        value: 0.754423
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_use:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_use:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_moment_x:
+        value: 787.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_moment_y:
+        value: 416.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_moment_x:
+        value: 773.438
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_moment_y:
+        value: 416.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_factor_x:
+        value: 4.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_factor_y:
+        value: 4.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7776-V2
+  title: Lateral-torsional buckling lowers m, knowledge factor 0.75
+  kind: hand_calculation
+  source: m_e = 6 − 5·200/370 = 3.297.
+  inputs:
+    axial_type: compression
+    section: wide_flange
+    m_factor_x: 6.0
+    m_factor_y: 6.0
+    m_factor_tension: 1.0
+    small_minor_moment: count
+    knowledge_factor: 0.75
+    axial_force: 500.0 kN
+    axial_yield_strength: 5000.0 kN
+    axial_strength: 4000.0 kN
+    plastic_moment_x: 1000.0 kN*m
+    plastic_moment_y: 450.0 kN*m
+    moment_x: 1500.0 kN*m
+    moment_y: 60.0 kN*m
+    ltb_moment_x: 800.0 kN*m
+    yield_moment_x: 900.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.839133
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_use:
+        value: 0.381267
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_use:
+        value: 0.839133
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_use:
+        value: 0.177778
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_use:
+        value: 0.166667
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_moment_x:
+        value: 950.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_moment_y:
+        value: 438.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_moment_x:
+        value: 750.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_moment_y:
+        value: 438.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_factor_x:
+        value: 3.2973
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_factor_y:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7776-V3
+  title: Tube that yields in tension
+  kind: hand_calculation
+  source: 9000/(3·4800) = 0.625.
+  inputs:
+    axial_type: tension
+    section: other
+    m_factor_x: 3.0
+    m_factor_y: 3.0
+    m_factor_tension: 3.0
+    small_minor_moment: count
+    knowledge_factor: 1.0
+    axial_force: 800.0 kN
+    axial_yield_strength: 5000.0 kN
+    axial_strength: 4800.0 kN
+    yielding_tension: 9000.0 kN
+    plastic_moment_x: 700.0 kN*m
+    plastic_moment_y: 700.0 kN*m
+    moment_x: 900.0 kN*m
+    moment_y: 100.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_use:
+        value: 0.517598
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_use:
+        value: 0.519292
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_use:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_moment_x:
+        value: 644.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_moment_y:
+        value: 644.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_moment_x:
+        value: 641.667
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_moment_y:
+        value: 644.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_factor_x:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_factor_y:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7776-V4
+  title: Force-controlled bending with local buckling, small weak-axis moment left out
+  kind: hand_calculation
+  source: 50 kN·m is below 0.15 of its strength only for the section.
+  inputs:
+    axial_type: compression
+    section: wide_flange
+    m_factor_x: 1.0
+    m_factor_y: 1.0
+    m_factor_tension: 1.0
+    small_minor_moment: neglect
+    knowledge_factor: 1.0
+    axial_force: 2400.0 kN
+    axial_yield_strength: 5000.0 kN
+    axial_strength: 3900.0 kN
+    plastic_moment_x: 1000.0 kN*m
+    plastic_moment_y: 450.0 kN*m
+    moment_x: 300.0 kN*m
+    moment_y: 50.0 kN*m
+    local_buckling_moment_x: 850.0 kN*m
+    local_buckling_moment_y: 380.0 kN*m
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      use:
+        value: 1.11978
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_use:
+        value: 0.512821
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_use:
+        value: 1.11978
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_use:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_use:
+        value: 0.615385
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_moment_x:
+        value: 585.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_moment_y:
+        value: 351.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_moment_x:
+        value: 367.788
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_moment_y:
+        value: 164.423
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_factor_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_factor_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7776-V5
+  title: Weak axis with local buckling and m = 4
+  kind: hand_calculation
+  source: m_e = 4 − 3·50/(450 − 203) = 3.393.
+  inputs:
+    axial_type: compression
+    section: wide_flange
+    m_factor_x: 4.0
+    m_factor_y: 4.0
+    m_factor_tension: 1.0
+    small_minor_moment: count
+    knowledge_factor: 1.0
+    axial_force: 800.0 kN
+    axial_yield_strength: 5000.0 kN
+    axial_strength: 4000.0 kN
+    plastic_moment_x: 1000.0 kN*m
+    plastic_moment_y: 450.0 kN*m
+    moment_x: 500.0 kN*m
+    moment_y: 200.0 kN*m
+    local_buckling_moment_y: 400.0 kN*m
+    yield_moment_y: 290.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.302639
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_use:
+        value: 0.25161
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_use:
+        value: 0.302639
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_use:
+        value: 0.213333
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_use:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_moment_x:
+        value: 920.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_moment_y:
+        value: 432.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_moment_x:
+        value: 900.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_moment_y:
+        value: 360.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_factor_x:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_factor_y:
+        value: 3.39271
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7776-B1
+  title: High axial force, m = 1
+  kind: boundary
+  source: p = 0.64 is above 0.6.
+  inputs:
+    axial_type: compression
+    section: wide_flange
+    m_factor_x: 1.0
+    m_factor_y: 1.0
+    m_factor_tension: 1.0
+    small_minor_moment: neglect
+    knowledge_factor: 1.0
+    axial_force: 3200.0 kN
+    axial_yield_strength: 5000.0 kN
+    axial_strength: 4600.0 kN
+    plastic_moment_x: 1000.0 kN*m
+    plastic_moment_y: 450.0 kN*m
+    moment_x: 150.0 kN*m
+    moment_y: 10.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.853333
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_use:
+        value: 0.37037
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_use:
+        value: 0.438095
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_use:
+        value: 0.853333
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_use:
+        value: 0.695652
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_moment_x:
+        value: 405.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_moment_y:
+        value: 243.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_moment_x:
+        value: 342.391
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_moment_y:
+        value: 243.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      member_factor_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_factor_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7776-R1
+  title: Buckling without the first-yield moment
+  kind: reject
+  source: The factor m cannot be reduced without it.
+  inputs:
+    axial_type: compression
+    section: wide_flange
+    m_factor_x: 6.0
+    m_factor_y: 6.0
+    m_factor_tension: 1.0
+    small_minor_moment: count
+    knowledge_factor: 0.75
+    axial_force: 500.0 kN
+    axial_yield_strength: 5000.0 kN
+    axial_strength: 4000.0 kN
+    plastic_moment_x: 1000.0 kN*m
+    plastic_moment_y: 450.0 kN*m
+    moment_x: 1500.0 kN*m
+    moment_y: 60.0 kN*m
+    ltb_moment_x: 800.0 kN*m
+  expect_error: missing_input
+- id: G-7776-R2
+  title: Axial force above the strength
+  kind: reject
+  source: The column fails.
+  inputs:
+    axial_type: compression
+    section: wide_flange
+    m_factor_x: 4.75
+    m_factor_y: 4.75
+    m_factor_tension: 1.0
+    small_minor_moment: count
+    knowledge_factor: 1.0
+    axial_force: 4100 kN
+    axial_yield_strength: 5000.0 kN
+    axial_strength: 4000.0 kN
+    plastic_moment_x: 1000.0 kN*m
+    plastic_moment_y: 450.0 kN*m
+    moment_x: 2400.0 kN*m
+    moment_y: 200.0 kN*m
+    ltb_moment_x: 1100.0 kN*m
+  expect_error: out_of_scope
+- id: G-7776-R3
+  title: Buckling strength above the yield strength
+  kind: reject
+  source: The two values were exchanged.
+  inputs:
+    axial_type: compression
+    section: wide_flange
+    m_factor_x: 4.75
+    m_factor_y: 4.75
+    m_factor_tension: 1.0
+    small_minor_moment: count
+    knowledge_factor: 1.0
+    axial_force: 1500.0 kN
+    axial_yield_strength: 5000.0 kN
+    axial_strength: 5200 kN
+    plastic_moment_x: 1000.0 kN*m
+    plastic_moment_y: 450.0 kN*m
+    moment_x: 2400.0 kN*m
+    moment_y: 200.0 kN*m
+    ltb_moment_x: 1100.0 kN*m
+  expect_error: invalid_value

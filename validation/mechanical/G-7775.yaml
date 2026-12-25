@@ -1,0 +1,154 @@
+calculation: mechanical/G-7775
+cases:
+- id: G-7775-P1
+  title: Eight samples
+  kind: published
+  source: 'Commentary of AISC 342-22, Table C-A5.2: k = 2.754 for n = 8.'
+  inputs:
+    samples: 8
+    mean_strength: 280.0 MPa
+    standard_deviation: 15.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      lower_bound_strength:
+        value: 238.686
+        unit: MPa
+        rel_tol: 1.0e-05
+      expected_strength:
+        value: 280.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tolerance_factor:
+        value: 2.75428
+        unit: '1'
+        rel_tol: 1.0e-05
+      variation:
+        value: 0.0535714
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_over_mean:
+        value: 0.852449
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7775-P2
+  title: Three samples
+  kind: published
+  source: 'Commentary of AISC 342-22, Table C-A5.2: k = 5.311 for n = 3.'
+  inputs:
+    samples: 3
+    mean_strength: 280.0 MPa
+    standard_deviation: 15.0 MPa
+  expect:
+    warnings:
+    - few_samples
+    results:
+      lower_bound_strength:
+        value: 200.328
+        unit: MPa
+        rel_tol: 1.0e-05
+      expected_strength:
+        value: 280.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tolerance_factor:
+        value: 5.31148
+        unit: '1'
+        rel_tol: 1.0e-05
+      variation:
+        value: 0.0535714
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_over_mean:
+        value: 0.715457
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7775-P3
+  title: Thirty samples
+  kind: published
+  source: 'Commentary of AISC 342-22, Table C-A5.2: k = 2.080 for n = 30.'
+  inputs:
+    samples: 30
+    mean_strength: 290.0 MPa
+    standard_deviation: 22.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      lower_bound_strength:
+        value: 244.244
+        unit: MPa
+        rel_tol: 1.0e-05
+      expected_strength:
+        value: 290.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tolerance_factor:
+        value: 2.07982
+        unit: '1'
+        rel_tol: 1.0e-05
+      variation:
+        value: 0.0758621
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_over_mean:
+        value: 0.842221
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7775-B1
+  title: Largest number of samples
+  kind: boundary
+  source: Second integration over the logarithm of the variance gives the same factor.
+  inputs:
+    samples: 200
+    mean_strength: 300.0 MPa
+    standard_deviation: 20.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      lower_bound_strength:
+        value: 264.134
+        unit: MPa
+        rel_tol: 1.0e-05
+      expected_strength:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tolerance_factor:
+        value: 1.79332
+        unit: '1'
+        rel_tol: 1.0e-05
+      variation:
+        value: 0.0666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_over_mean:
+        value: 0.880445
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7775-R1
+  title: Scatter larger than the mean
+  kind: reject
+  source: Two different steels, or a typing error.
+  inputs:
+    samples: 8
+    mean_strength: 20.0 MPa
+    standard_deviation: 25.0 MPa
+  expect_error: invalid_value
+- id: G-7775-R2
+  title: Tests scatter too much
+  kind: reject
+  source: 200 − 5.311·45 is below zero.
+  inputs:
+    samples: 3
+    mean_strength: 200.0 MPa
+    standard_deviation: 45.0 MPa
+  expect_error: out_of_scope
+- id: G-7775-R3
+  title: Two samples
+  kind: reject
+  source: The method starts with three.
+  inputs:
+    samples: 2
+    mean_strength: 280.0 MPa
+    standard_deviation: 15.0 MPa
+  expect_error: out_of_scope

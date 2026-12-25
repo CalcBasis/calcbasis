@@ -88425,6 +88425,5088 @@
       ]
     },
     {
+      "id": "mechanical/G-7767",
+      "name": "Default strengths of old structural steel, wrought iron, rivets, bolts and welds (AISC 342-22)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Lower-bound and expected yield stress and tensile strength of the steel, wrought iron, rivets, bolts or weld metal of an existing building, from the year and the standard in the construction documents, and the default notch toughness of old welds.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material",
+          "description": "steel, wrought_iron, rivet, bolt or weld.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel",
+            "wrought_iron",
+            "rivet",
+            "bolt",
+            "weld"
+          ]
+        },
+        {
+          "name": "year",
+          "description": "Year of the listed standard, or of the construction if the documents give no date.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "year",
+          "unit": "1",
+          "range": {
+            "hard_min": 1850.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2022.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "\\mathrm{year}"
+        },
+        {
+          "name": "specification",
+          "description": "ASTM standard of the steel in the documents. other: a listed standard whose values are given. none: values are listed, but no standard.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "A9",
+            "A7",
+            "A36",
+            "other",
+            "none"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "No standard is listed."
+          }
+        },
+        {
+          "name": "product",
+          "description": "wide_flange, or other for plates, bars and all other shapes. Counts for A36 steel.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "wide_flange",
+            "other"
+          ],
+          "default": {
+            "value": "other",
+            "reason": "Lower expected strength."
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress in the documents or in the listed standard. Leave out for A9, A7 and A36 of their time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength of the steel, rivet, bolt or filler metal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "ry",
+          "description": "Factor R_y of a listed steel from 1994 or later, from the edition of AISC 341 of that time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_y"
+        },
+        {
+          "name": "rt",
+          "description": "Factor R_t of the same table.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_t"
+        },
+        {
+          "name": "weld_toughness",
+          "description": "Filler metal of a weld: listed_value has a specified toughness, seismic_demand_critical met AWS D1.8, no_requirement is a listed metal without a toughness, not_listed is unknown.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "listed_value",
+            "seismic_demand_critical",
+            "no_requirement",
+            "not_listed"
+          ],
+          "default": {
+            "value": "not_listed",
+            "reason": "Unknown filler metal."
+          }
+        },
+        {
+          "name": "listed_toughness",
+          "description": "Specified Charpy V-notch toughness of the filler metal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "CVN_s",
+          "unit": "J",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J"
+          },
+          "symbol_latex": "\\mathrm{CVN}_{s}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "specified_yield",
+          "description": "Specified minimum yield stress.",
+          "unit": "MPa",
+          "symbol": "F_y0",
+          "symbol_latex": "F_{\\mathrm{y0}}"
+        },
+        {
+          "name": "specified_tensile",
+          "description": "Specified minimum tensile strength.",
+          "unit": "MPa",
+          "symbol": "F_u0",
+          "symbol_latex": "F_{\\mathrm{u0}}"
+        },
+        {
+          "name": "lower_bound_yield",
+          "description": "Lower-bound yield stress.",
+          "unit": "MPa",
+          "symbol": "F_yL",
+          "symbol_latex": "F_{\\mathrm{yL}}"
+        },
+        {
+          "name": "lower_bound_tensile",
+          "description": "Lower-bound tensile strength.",
+          "unit": "MPa",
+          "symbol": "F_uL",
+          "symbol_latex": "F_{\\mathrm{uL}}"
+        },
+        {
+          "name": "expected_yield",
+          "description": "Expected yield stress.",
+          "unit": "MPa",
+          "symbol": "F_ye",
+          "symbol_latex": "F_{\\mathrm{ye}}"
+        },
+        {
+          "name": "expected_tensile",
+          "description": "Expected tensile strength.",
+          "unit": "MPa",
+          "symbol": "F_ue",
+          "symbol_latex": "F_{\\mathrm{ue}}"
+        },
+        {
+          "name": "weld_toughness_value",
+          "description": "Lower-bound Charpy V-notch toughness of the weld, at 21 °C for the default values.",
+          "unit": "J",
+          "symbol": "CVN",
+          "symbol_latex": "\\mathrm{CVN}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_factor",
+          "description": "Expected over specified yield stress.",
+          "unit": "1",
+          "symbol": "R_ye",
+          "symbol_latex": "R_{\\mathrm{ye}}"
+        },
+        {
+          "name": "tensile_factor",
+          "description": "Expected over specified tensile strength.",
+          "unit": "1",
+          "symbol": "R_te",
+          "symbol_latex": "R_{\\mathrm{te}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_yL = F_y, F_uL = F_u",
+          "latex": "F_{yL} = F_y, \\quad F_{uL} = F_u"
+        },
+        {
+          "text": "F_ye = R_y·F_y, F_ue = R_t·F_u",
+          "latex": "F_{ye} = R_y F_y, \\quad F_{ue} = R_t F_u"
+        },
+        {
+          "text": "R_y, R_t: by standard, product and year",
+          "latex": "R_y, R_t \\text{: by standard, product and year}"
+        },
+        {
+          "text": "rivet: F_uL = F_u, F_ue = 1.10·F_u",
+          "latex": "\\text{rivet: } F_{uL} = F_u, \\quad F_{ue} = 1.10 F_u"
+        },
+        {
+          "text": "bolt: F_uL = F_u",
+          "latex": "\\text{bolt: } F_{uL} = F_u"
+        },
+        {
+          "text": "weld: F_uL and CVN by listing and year",
+          "latex": "\\text{weld: } F_{uL} \\text{ and } CVN \\text{ by listing and year}"
+        }
+      ],
+      "assumptions": [
+        "Stored strengths are those of medium or structural steel for rolled shapes, converted to MPa as in the standard.",
+        "Default values may be used only where ASCE/SEI 41 permits them."
+      ],
+      "limitations": [
+        "AISC 342 works together with ASCE/SEI 41, which sets the seismic hazard, the analysis and the demands. These are inputs.",
+        "Without any information about the steel there are no default values. Take samples and use mechanical/G-7775.",
+        "Cast iron has its own rules, see mechanical/G-7781.",
+        "A grade mark on a bolt head overrules the documents.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 342-22, Seismic Provisions for Evaluation and Retrofit of Existing Structural Steel Buildings, August 1, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Section A5.2, Tables A5.1 to A5.7; commentary Table C-A5.1",
+          "url": "https://www.aisc.org/standards",
+          "note": "Default lower-bound and expected strengths, factors R_y and R_t by year, toughness of welds, strengths of withdrawn ASTM standards. Method cited; text not reproduced. Read on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/G-7775",
+        "mechanical/G-7781",
+        "mechanical/G-8501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 21,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 14,
+          "reject": 5
+        }
+      },
+      "keywords": [
+        "AISC 342",
+        "existing building seismic evaluation",
+        "既有结构 抗震评估 AISC 342",
+        "default material properties existing steel building",
+        "ASTM A7 A9 A36 historical yield stress",
+        "expected strength old steel Rye",
+        "rivet tensile strength existing building",
+        "existing weld default strength",
+        "wrought iron default strength",
+        "weld CVN toughness default pre-Northridge",
+        "旧钢材 默认强度",
+        "历史钢材 A7 A9 A36 屈服强度",
+        "铆钉 默认强度",
+        "既有焊缝 默认强度",
+        "熟铁 强度"
+      ],
+      "group": "steel-sections",
+      "slug": "g-7767-aisc-old-steel-strength",
+      "guidance": "Use this when the drawings name a standard and a year, but there are no test results. Start with the year of construction; if the standard is not known, take the weakest one of that time. Tests of a few samples often give more strength, see mechanical/G-7775. It is part of the hosted service.",
+      "updated": "2026-12-25T17:57:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "59af18f77573dfe0",
+      "featured_case": "G-7767-V1",
+      "featured_cases": [
+        {
+          "id": "G-7767-V1",
+          "title": "ASTM A7 steel of 1955",
+          "kind": "hand_calculation",
+          "source": "AISC 342-22, section A5.2, Table A5.2: R_y = 1.15, R_t = 1.05; 230 and 410 MPa.",
+          "inputs": {
+            "material": "steel",
+            "year": 1955,
+            "specification": "A7",
+            "product": "other"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "specified_yield": {
+                "value": 230.0,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "specified_tensile": {
+                "value": 410.0,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "lower_bound_yield": {
+                "value": 230.0,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "lower_bound_tensile": {
+                "value": 410.0,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "expected_yield": {
+                "value": 264.5,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "expected_tensile": {
+                "value": 430.5,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "yield_factor": {
+                "value": 1.15,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "tensile_factor": {
+                "value": 1.05,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7768",
+      "name": "Beam of an existing building: m-factors and permissible rotation in bending and shear (AISC 342-22)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Factors m of the linear procedure and the parameters a, b, c with the permissible plastic rotation of the nonlinear procedure, for a steel beam in bending and in shear, at immediate occupancy, life safety or collapse prevention.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "performance_level",
+          "description": "IO: immediate occupancy, LS: life safety, CP: collapse prevention.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "IO",
+            "LS",
+            "CP"
+          ]
+        },
+        {
+          "name": "component",
+          "description": "primary or secondary component, as defined in ASCE/SEI 41.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "primary",
+            "secondary"
+          ],
+          "default": {
+            "value": "primary",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "flange_ratio",
+          "description": "Width-to-thickness ratio of the flange, or of the wall that acts as flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{f}"
+        },
+        {
+          "name": "flange_limit_high",
+          "description": "Limit for a highly ductile flange, from mechanical/G-1407 with the expected yield stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_hd,f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{\\mathrm{hd},f}"
+        },
+        {
+          "name": "flange_limit_moderate",
+          "description": "Limit for a moderately ductile flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_md,f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{\\mathrm{md},f}"
+        },
+        {
+          "name": "web_ratio",
+          "description": "Width-to-thickness ratio of the web. Leave the three web values out for a section without a web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{w}"
+        },
+        {
+          "name": "web_limit_high",
+          "description": "Limit for a highly ductile web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_hd,w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{\\mathrm{hd},w}"
+        },
+        {
+          "name": "web_limit_moderate",
+          "description": "Limit for a moderately ductile web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_md,w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{\\mathrm{md},w}"
+        },
+        {
+          "name": "moment_strength",
+          "description": "Expected bending strength of the beam, buckling included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_CE",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{CE}}"
+        },
+        {
+          "name": "plastic_moment",
+          "description": "Expected plastic moment, F_ye·Z.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_pe",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{pe}}"
+        },
+        {
+          "name": "yield_moment",
+          "description": "Expected first-yield moment, F_ye·S. Needed when M_CE is below M_pe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_ye",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{ye}}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Expected shear strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_CE",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{CE}}"
+        },
+        {
+          "name": "clear_length",
+          "description": "Clear length between the supports that resist translation in the direction of the shear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_v",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{v}"
+        },
+        {
+          "name": "stiffeners",
+          "description": "Number of web stiffeners in the shear yielding zone. Three or more count as three.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0,
+            "reason": "No stiffeners, the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "laced",
+          "description": "yes: built-up beam whose strength is governed by its lacing plates.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Rolled or welded beam."
+          }
+        },
+        {
+          "name": "span",
+          "description": "Beam length between column centrelines, for the yield rotation of a beam fixed at both ends.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_CL",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{\\mathrm{CL}}"
+        },
+        {
+          "name": "moment_of_inertia",
+          "description": "Moment of inertia about the bending axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "shear_area",
+          "description": "Shear area, d·t_w for a wide-flange beam. Leave out to neglect shear deformation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "moment_demand",
+          "description": "Moment from the linear analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_UD",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{UD}}"
+        },
+        {
+          "name": "shear_demand",
+          "description": "Shear from the linear analysis, as a deformation-controlled action.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_UD",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{UD}}"
+        },
+        {
+          "name": "rotation_demand",
+          "description": "Plastic chord rotation from the nonlinear analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\theta_{p}"
+        },
+        {
+          "name": "knowledge_factor",
+          "description": "Knowledge factor from section 6.2.4 of ASCE/SEI 41. It is 0.75 for cast and wrought iron.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "κ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Comprehensive data on the building.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bending_factor",
+          "description": "Factor m for bending, with all reductions.",
+          "unit": "1",
+          "symbol": "m_e",
+          "symbol_latex": "m_e"
+        },
+        {
+          "name": "shear_factor",
+          "description": "Factor m for shear.",
+          "unit": "1",
+          "symbol": "m_v",
+          "symbol_latex": "m_{v}"
+        },
+        {
+          "name": "rotation_limit",
+          "description": "Permissible plastic chord rotation in radians.",
+          "unit": "1",
+          "symbol": "θ_lim",
+          "symbol_latex": "\\theta_{\\mathrm{lim}}"
+        },
+        {
+          "name": "rotation_multiple",
+          "description": "Permissible plastic chord rotation over yield rotation.",
+          "unit": "1",
+          "symbol": "θ_lim/θ_y",
+          "symbol_latex": "\\theta_{lim}/\\theta_y"
+        },
+        {
+          "name": "shear_deformation_limit",
+          "description": "Permissible plastic shear deformation in radians.",
+          "unit": "1",
+          "symbol": "γ_lim",
+          "symbol_latex": "\\gamma_{\\mathrm{lim}}"
+        },
+        {
+          "name": "bending_use",
+          "description": "Moment over its limit.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_b"
+        },
+        {
+          "name": "shear_use",
+          "description": "Shear over its limit.",
+          "unit": "1",
+          "symbol": "U_v",
+          "symbol_latex": "U_v"
+        },
+        {
+          "name": "rotation_use",
+          "description": "Rotation over its limit.",
+          "unit": "1",
+          "symbol": "U_θ",
+          "symbol_latex": "U_{\\theta}"
+        },
+        {
+          "name": "yield_rotation",
+          "description": "Yield chord rotation in radians.",
+          "unit": "1",
+          "symbol": "θ_y",
+          "symbol_latex": "\\theta_y"
+        },
+        {
+          "name": "bending_a",
+          "description": "Parameter a for bending, as a multiple of θ_y.",
+          "unit": "1",
+          "symbol": "a/θ_y",
+          "symbol_latex": "a/\\theta_y"
+        },
+        {
+          "name": "bending_b",
+          "description": "Parameter b for bending, as a multiple of θ_y.",
+          "unit": "1",
+          "symbol": "b/θ_y",
+          "symbol_latex": "b/\\theta_y"
+        },
+        {
+          "name": "bending_c",
+          "description": "Residual strength ratio for bending.",
+          "unit": "1",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "shear_a",
+          "description": "Parameter a for shear, in radians.",
+          "unit": "1",
+          "symbol": "a_v",
+          "symbol_latex": "a_{v}"
+        },
+        {
+          "name": "shear_b",
+          "description": "Parameter b for shear, in radians.",
+          "unit": "1",
+          "symbol": "b_v",
+          "symbol_latex": "b_{v}"
+        },
+        {
+          "name": "shear_c",
+          "description": "Residual strength ratio for shear.",
+          "unit": "1",
+          "symbol": "c_v",
+          "symbol_latex": "c_{v}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "length_ratio",
+          "description": "Length over M_CE/V_CE. Above 2.6 bending controls, below 1.6 shear.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "section_share",
+          "description": "0 for a highly ductile section, 1 for one that is not moderately ductile.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "table_factor",
+          "description": "Factor m for bending before reductions.",
+          "unit": "1",
+          "symbol": "m_t",
+          "symbol_latex": "m_{t}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "s = max((λ − λ_hd)/(λ_md − λ_hd)), 0 ≤ s ≤ 1",
+          "latex": "s = \\max\\left(\\frac{\\lambda - \\lambda_{hd}}{\\lambda_{md} - \\lambda_{hd}}\\right), \\quad 0 \\le s \\le 1"
+        },
+        {
+          "text": "ρ = L_v·V_CE/M_CE, β = ρ − 1.6, 0 ≤ β ≤ 1",
+          "latex": "\\rho = \\frac{L_v V_{CE}}{M_{CE}}, \\quad \\beta = \\rho - 1.6, \\quad 0 \\le \\beta \\le 1"
+        },
+        {
+          "text": "m = 1 + (m_t − 1)·β, m_t from the table by s",
+          "latex": "m = 1 + (m_t - 1) \\beta, \\quad m_t \\text{ from the table by } s"
+        },
+        {
+          "text": "δ = (M_pe − M_CE)/(M_pe − 0.7·M_ye)",
+          "latex": "\\delta = \\frac{M_{pe} - M_{CE}}{M_{pe} - 0.7 M_{ye}}"
+        },
+        {
+          "text": "m_e = m − (m − 1)·δ ≥ 1",
+          "latex": "m_e = m - (m - 1) \\delta \\ge 1"
+        },
+        {
+          "text": "m_v = 1 + (m_tv − 1)·(1 − β)",
+          "latex": "m_v = 1 + (m_{tv} - 1)(1 - \\beta)"
+        },
+        {
+          "text": "θ_y = M_CE·L_CL·(1 + η)/(6·E·I), η = 12·E·I/(L_CL²·G·A_s)",
+          "latex": "\\theta_y = \\frac{M_{CE} L_{CL} (1 + \\eta)}{6 E I}, \\quad \\eta = \\frac{12 E I}{L_{CL}^2 G A_s}"
+        },
+        {
+          "text": "θ_lim = k·θ_y·β·(1 − δ), k from the table by s",
+          "latex": "\\theta_{lim} = k \\theta_y \\beta (1 - \\delta), \\quad k \\text{ from the table by } s"
+        },
+        {
+          "text": "γ_lim = γ_t·(1 − β), γ_t from the table by stiffeners",
+          "latex": "\\gamma_{lim} = \\gamma_t (1 - \\beta), \\quad \\gamma_t \\text{ from the table by stiffeners}"
+        },
+        {
+          "text": "U_b = M_UD/(κ·m_e·M_CE), U_v = V_UD/(κ·m_v·V_CE), U_θ = θ_p/θ_lim",
+          "latex": "U_b = \\frac{M_{UD}}{\\kappa m_e M_{CE}}, \\quad U_v = \\frac{V_{UD}}{\\kappa m_v V_{CE}}, \\quad U_\\theta = \\frac{\\theta_p}{\\theta_{lim}}"
+        }
+      ],
+      "assumptions": [
+        "E = 200 000 MPa and G = 77 200 MPa.",
+        "The yield rotation holds for a beam fixed at both ends with the point of zero moment at midspan.",
+        "The axial force is at most 10 % of the axial strength. With more, use mechanical/G-7769."
+      ],
+      "limitations": [
+        "AISC 342 works together with ASCE/SEI 41, which sets the seismic hazard, the analysis and the demands. These are inputs.",
+        "The numbers come from tables of the standard. They hold for the component as built; damage, corrosion and poor welds need their own judgement.",
+        "The shear values assume ductile detailing of the shear zone.",
+        "The connection usually governs, see mechanical/G-7771 and G-7772.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 342-22, Seismic Provisions for Evaluation and Retrofit of Existing Structural Steel Buildings, August 1, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Section C2.4a, equations C2-1 to C2-4, Tables C2.1 to C2.4",
+          "url": "https://www.aisc.org/standards",
+          "note": "Factors m, modeling parameters and permissible deformations of beams. Method cited; text not reproduced. Read on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/G-7769",
+        "mechanical/G-7771",
+        "mechanical/G-1407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "AISC 342",
+        "existing building seismic evaluation",
+        "既有结构 抗震评估 AISC 342",
+        "m-factor steel beam",
+        "permissible plastic rotation beam",
+        "modeling parameters a b c steel beam",
+        "ASCE 41 steel beam acceptance criteria",
+        "yield chord rotation theta_y beam",
+        "beam expected strength nonlinear hinge",
+        "钢梁 m 系数 既有建筑",
+        "钢梁 塑性转角 限值",
+        "塑性铰参数 a b c 钢梁",
+        "ASCE 41 钢梁 性能目标"
+      ],
+      "group": "steel-beams",
+      "slug": "g-7768-aisc-existing-steel-beam",
+      "guidance": "Use this to judge a beam of an old steel frame in an earthquake. Take the slenderness limits from mechanical/G-1407 with the expected yield stress. If lateral-torsional buckling lowers the factor m, extra bracing is usually the cheapest repair. The joints at the ends have their own limits, see mechanical/G-7771. It is part of the hosted service.",
+      "updated": "2026-12-25T17:57:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "3f5df004ff9d6d6e",
+      "featured_case": "G-7768-V1",
+      "featured_cases": [
+        {
+          "id": "G-7768-V1",
+          "title": "Compact beam at life safety",
+          "kind": "hand_calculation",
+          "source": "AISC 342-22, section C2.4a, Tables C2.1 and C2.2: m = 6, θ = 9·θ_y.",
+          "inputs": {
+            "performance_level": "LS",
+            "component": "primary",
+            "flange_ratio": 6.5,
+            "flange_limit_high": 7.0,
+            "flange_limit_moderate": 9.0,
+            "web_ratio": 45.0,
+            "web_limit_high": 58.0,
+            "web_limit_moderate": 88.0,
+            "moment_strength": "900.0 kN*m",
+            "plastic_moment": "900.0 kN*m",
+            "moment_demand": "4200.0 kN*m",
+            "shear_strength": "1100.0 kN",
+            "shear_demand": "700.0 kN",
+            "clear_length": "8.0 m",
+            "span": "9.0 m",
+            "moment_of_inertia": "80000.0 cm^4",
+            "shear_area": "7000.0 mm^2",
+            "stiffeners": 0,
+            "laced": "no",
+            "knowledge_factor": 1.0,
+            "rotation_demand": 0.05
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "bending_factor": {
+                "value": 6.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_limit": {
+                "value": 0.0792684,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_multiple": {
+                "value": 9.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_deformation_limit": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "bending_use": {
+                "value": 0.777778,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_use": {
+                "value": 0.636364,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_use": {
+                "value": 0.630769,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "yield_rotation": {
+                "value": 0.0088076,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bending_a": {
+                "value": 9.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bending_b": {
+                "value": 11.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bending_c": {
+                "value": 0.6,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_a": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "shear_b": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "shear_c": {
+                "value": 0.8,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "length_ratio": {
+                "value": 9.77778,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "section_share": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "table_factor": {
+                "value": 6.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7769",
+      "name": "Column or brace of an existing building: m-factors and permissible rotation with axial force (AISC 342-22)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Factors m of the linear procedure and the parameters a, b, c with the permissible plastic rotation of the nonlinear procedure, for a steel column, brace or beam-column in bending and shear under compression or tension.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "performance_level",
+          "description": "IO: immediate occupancy, LS: life safety, CP: collapse prevention.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "IO",
+            "LS",
+            "CP"
+          ]
+        },
+        {
+          "name": "component",
+          "description": "primary or secondary component, as defined in ASCE/SEI 41.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "primary",
+            "secondary"
+          ],
+          "default": {
+            "value": "primary",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "axial_type",
+          "description": "compression or tension.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "tension"
+          ]
+        },
+        {
+          "name": "section",
+          "description": "i_shape, rectangular_tube (hollow structural section) or built_up_box.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_shape",
+            "rectangular_tube",
+            "built_up_box"
+          ]
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Force-controlled axial force over the expected yield strength of the section, P_UF/P_ye.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.999,
+            "unit": "1"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "gravity_axial_ratio",
+          "description": "Axial force from gravity over the expected yield strength, P_G/P_ye.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.999,
+            "unit": "1"
+          },
+          "symbol_latex": "p_{G}"
+        },
+        {
+          "name": "flange_ratio",
+          "description": "Width-to-thickness ratio of the flange, or of the wall that acts as flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{f}"
+        },
+        {
+          "name": "flange_limit_high",
+          "description": "Limit for a highly ductile flange, from mechanical/G-1407 with the expected yield stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_hd,f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{\\mathrm{hd},f}"
+        },
+        {
+          "name": "flange_limit_moderate",
+          "description": "Limit for a moderately ductile flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_md,f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{\\mathrm{md},f}"
+        },
+        {
+          "name": "web_ratio",
+          "description": "Width-to-thickness ratio of the web. Leave the three web values out for a section without a web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{w}"
+        },
+        {
+          "name": "web_limit_high",
+          "description": "Limit for a highly ductile web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_hd,w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{\\mathrm{hd},w}"
+        },
+        {
+          "name": "web_limit_moderate",
+          "description": "Limit for a moderately ductile web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_md,w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{\\mathrm{md},w}"
+        },
+        {
+          "name": "lateral_slenderness",
+          "description": "Unbraced length over the radius of gyration about the weak axis, L/r_y. For the rotation of I-shapes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L/r_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "L/r_y"
+        },
+        {
+          "name": "moment_strength",
+          "description": "Expected bending strength, with the axial force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_CE",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{CE}}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Expected shear strength, with the axial force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_CE",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{CE}}"
+        },
+        {
+          "name": "clear_length",
+          "description": "Clear length between the supports that resist translation in the direction of the shear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_v",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{v}"
+        },
+        {
+          "name": "stiffeners",
+          "description": "Number of web stiffeners in the shear yielding zone. Three or more count as three.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0,
+            "reason": "No stiffeners, the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "length",
+          "description": "Member length between beam centrelines, for the yield rotation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_CL",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{\\mathrm{CL}}"
+        },
+        {
+          "name": "moment_of_inertia",
+          "description": "Moment of inertia about the bending axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "shear_area",
+          "description": "Shear area. Leave out to neglect shear deformation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "plastic_moment",
+          "description": "Expected plastic moment. Give it when buckling lowers the strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_pe",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{pe}}"
+        },
+        {
+          "name": "yield_moment",
+          "description": "Expected first-yield moment, F_ye·S.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_ye",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{ye}}"
+        },
+        {
+          "name": "chevron_beam",
+          "description": "yes: beam of a V- or inverted V-braced frame. The permissible rotation is 1.25 times larger.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Not such a beam."
+          }
+        },
+        {
+          "name": "rotation_demand",
+          "description": "Plastic chord rotation from the nonlinear analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\theta_{p}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bending_factor",
+          "description": "Factor m for bending. Use it in mechanical/G-7776.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "shear_factor",
+          "description": "Factor m for shear.",
+          "unit": "1",
+          "symbol": "m_v",
+          "symbol_latex": "m_{v}"
+        },
+        {
+          "name": "rotation_limit",
+          "description": "Permissible plastic chord rotation in radians.",
+          "unit": "1",
+          "symbol": "θ_lim",
+          "symbol_latex": "\\theta_{\\mathrm{lim}}"
+        },
+        {
+          "name": "shear_deformation_limit",
+          "description": "Permissible plastic shear deformation in radians.",
+          "unit": "1",
+          "symbol": "γ_lim",
+          "symbol_latex": "\\gamma_{\\mathrm{lim}}"
+        },
+        {
+          "name": "rotation_use",
+          "description": "Rotation over its limit.",
+          "unit": "1",
+          "symbol": "U_θ",
+          "symbol_latex": "U_{\\theta}"
+        },
+        {
+          "name": "yield_rotation",
+          "description": "Yield chord rotation in radians.",
+          "unit": "1",
+          "symbol": "θ_y",
+          "symbol_latex": "\\theta_y"
+        },
+        {
+          "name": "bending_a",
+          "description": "Parameter a for bending, in radians.",
+          "unit": "1",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "bending_b",
+          "description": "Parameter b for bending, in radians.",
+          "unit": "1",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "bending_c",
+          "description": "Residual strength ratio for bending.",
+          "unit": "1",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "shear_a",
+          "description": "Parameter a for shear, in radians.",
+          "unit": "1",
+          "symbol": "a_v",
+          "symbol_latex": "a_{v}"
+        },
+        {
+          "name": "shear_b",
+          "description": "Parameter b for shear, in radians.",
+          "unit": "1",
+          "symbol": "b_v",
+          "symbol_latex": "b_{v}"
+        },
+        {
+          "name": "shear_c",
+          "description": "Residual strength ratio for shear.",
+          "unit": "1",
+          "symbol": "c_v",
+          "symbol_latex": "c_{v}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "length_ratio",
+          "description": "Length over M_CE/V_CE. Above 2.6 bending controls, below 1.6 shear.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "section_share",
+          "description": "0 for a highly ductile section, 1 for one that is not moderately ductile.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "table_factor",
+          "description": "Factor m for bending before the length reduction.",
+          "unit": "1",
+          "symbol": "m_t",
+          "symbol_latex": "m_{t}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "s = max((λ − λ_hd)/(λ_md − λ_hd)), 0 ≤ s ≤ 1",
+          "latex": "s = \\max\\left(\\frac{\\lambda - \\lambda_{hd}}{\\lambda_{md} - \\lambda_{hd}}\\right), \\quad 0 \\le s \\le 1"
+        },
+        {
+          "text": "ρ = L_v·V_CE/M_CE, β = ρ − 1.6, 0 ≤ β ≤ 1",
+          "latex": "\\rho = \\frac{L_v V_{CE}}{M_{CE}}, \\quad \\beta = \\rho - 1.6, \\quad 0 \\le \\beta \\le 1"
+        },
+        {
+          "text": "m = 1 + (m_t − 1)·β, m_t from the table by s and p",
+          "latex": "m = 1 + (m_t - 1) \\beta, \\quad m_t \\text{ from the table by } s \\text{ and } p"
+        },
+        {
+          "text": "m_v = 1 + (m_tv − 1)·(1 − β)",
+          "latex": "m_v = 1 + (m_{tv} - 1)(1 - \\beta)"
+        },
+        {
+          "text": "θ_y = M_CE·L_CL·(1 + η)/(6·τ_b·E·I), τ_b = 1 for p ≤ 0.5, 4·p·(1 − p) above",
+          "latex": "\\theta_y = \\frac{M_{CE} L_{CL} (1 + \\eta)}{6 \\tau_b E I}, \\quad \\tau_b = 1 \\text{ for } p \\le 0.5, \\ 4 p (1 - p) \\text{ above}"
+        },
+        {
+          "text": "a, b, c = f(p_G, h/t_w, L/r_y, b_f/2t_f)",
+          "latex": "a, b, c = f\\left(p_G, \\frac{h}{t_w}, \\frac{L}{r_y}, \\frac{b_f}{2 t_f}\\right)"
+        },
+        {
+          "text": "IO: θ_lim = 0.5·a, LS: 0.75·b, CP: b",
+          "latex": "\\text{IO: } \\theta_{lim} = 0.5 a, \\quad \\text{LS: } 0.75 b, \\quad \\text{CP: } b"
+        },
+        {
+          "text": "tension: a, b, θ_lim = k(p_G)·θ_y",
+          "latex": "\\text{tension: } a, b, \\theta_{lim} = k(p_G) \\, \\theta_y"
+        },
+        {
+          "text": "γ_lim = γ_t·(1 − β), γ_t from the table by p and stiffeners",
+          "latex": "\\gamma_{lim} = \\gamma_t (1 - \\beta), \\quad \\gamma_t \\text{ from the table by } p \\text{ and stiffeners}"
+        },
+        {
+          "text": "U_θ = θ_p/θ_lim",
+          "latex": "U_\\theta = \\frac{\\theta_p}{\\theta_{lim}}"
+        }
+      ],
+      "assumptions": [
+        "E = 200 000 MPa and G = 77 200 MPa.",
+        "a, b and θ_lim are multiplied by β, the share of bending in a short member.",
+        "In tension the values do not depend on the slenderness of the elements.",
+        "The same slenderness limits are used for the seismic and for the gravity axial force. Take them for the larger one."
+      ],
+      "limitations": [
+        "AISC 342 works together with ASCE/SEI 41, which sets the seismic hazard, the analysis and the demands. These are inputs.",
+        "The numbers come from tables of the standard. They hold for the component as built; damage, corrosion and poor welds need their own judgement.",
+        "The strength check with these factors is in mechanical/G-7776.",
+        "The shear values assume ductile detailing of the shear zone.",
+        "The rotation of round tubes and other shapes is not in the tables.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 342-22, Seismic Provisions for Evaluation and Retrofit of Existing Structural Steel Buildings, August 1, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Section C3.4a, equations C3-15 and C3-19, Tables C3.5 to C3.8",
+          "url": "https://www.aisc.org/standards",
+          "note": "Factors m, modeling parameters and permissible deformations of columns and braces in bending and shear. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "ANSI/AISC 360-22, Specification for Structural Steel Buildings (August 1, 2022, as revised in January 2025)",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Section C2.3, equation C2-2b",
+          "url": "https://www.aisc.org/standards",
+          "note": "Stiffness reduction τ_b, used with the expected yield strength. Method cited; text not reproduced. Read on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/G-7776",
+        "mechanical/G-7768",
+        "mechanical/G-1407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 9,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "AISC 342",
+        "existing building seismic evaluation",
+        "既有结构 抗震评估 AISC 342",
+        "m-factor steel column",
+        "permissible plastic rotation column",
+        "modeling parameters a b c steel column",
+        "column plastic hinge axial load ratio",
+        "deep column nonlinear hinge",
+        "HSS column plastic rotation",
+        "beam-column acceptance criteria ASCE 41",
+        "钢柱 m 系数 轴压比",
+        "钢柱 塑性转角 限值",
+        "塑性铰参数 a b c 钢柱",
+        "压弯构件 允许变形 既有建筑"
+      ],
+      "group": "steel-combined",
+      "slug": "g-7769-aisc-existing-steel-column",
+      "guidance": "Use this for the limits of a column in an old steel frame. The axial force matters most: above about half of the yield load little ductility is left. Give the factors m to mechanical/G-7776 for the check with axial force and bending. It is part of the hosted service.",
+      "updated": "2026-12-25T17:57:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ed888fe89ccafc99",
+      "featured_case": "G-7769-V1",
+      "featured_cases": [
+        {
+          "id": "G-7769-V1",
+          "title": "Compact column with a small axial force",
+          "kind": "hand_calculation",
+          "source": "AISC 342-22, section C3.4a, Table C3.5: m = 6; Table C3.6: 0.75·b.",
+          "inputs": {
+            "performance_level": "LS",
+            "component": "primary",
+            "flange_ratio": 6.0,
+            "flange_limit_high": 7.0,
+            "flange_limit_moderate": 9.0,
+            "web_ratio": 20.0,
+            "web_limit_high": 45.0,
+            "web_limit_moderate": 60.0,
+            "axial_type": "compression",
+            "section": "i_shape",
+            "axial_ratio": 0.15,
+            "gravity_axial_ratio": 0.12,
+            "stiffeners": 0,
+            "chevron_beam": "no",
+            "moment_strength": "1500.0 kN*m",
+            "shear_strength": "1400.0 kN",
+            "clear_length": "4.0 m",
+            "lateral_slenderness": 45.0,
+            "rotation_demand": 0.02
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "bending_factor": {
+                "value": 6.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_limit": {
+                "value": 0.0525,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_deformation_limit": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "rotation_use": {
+                "value": 0.380952,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bending_a": {
+                "value": 0.0350378,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bending_b": {
+                "value": 0.07,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bending_c": {
+                "value": 0.352,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_a": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "shear_b": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "shear_c": {
+                "value": 0.8,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "length_ratio": {
+                "value": 3.73333,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "section_share": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "table_factor": {
+                "value": 6.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7770",
+      "name": "Panel zone of an existing moment frame: strength, m-factor and permissible shear deformation (AISC 342-22)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Expected shear strength of the panel zone at a beam-to-column joint of an existing steel frame, its factor m for the linear procedure and the parameters and permissible plastic shear deformation for the nonlinear procedure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "performance_level",
+          "description": "IO: immediate occupancy, LS: life safety, CP: collapse prevention.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "IO",
+            "LS",
+            "CP"
+          ]
+        },
+        {
+          "name": "component",
+          "description": "primary or secondary component, as defined in ASCE/SEI 41.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "primary",
+            "secondary"
+          ],
+          "default": {
+            "value": "primary",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "expected_yield_stress",
+          "description": "Expected yield stress of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ye",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{ye}}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of the column web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Force-controlled axial force of the column over its expected yield strength, P_UF/P_ye.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.999,
+            "unit": "1"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "beam_depth",
+          "description": "Depth of the shallowest beam at the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "column_depth",
+          "description": "Depth of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "panel_thickness",
+          "description": "Thickness of the panel zone, doubler plates included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "column_flange_width",
+          "description": "Width of the column flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_cf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{cf}}"
+        },
+        {
+          "name": "column_flange_thickness",
+          "description": "Thickness of the column flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_cf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{cf}}"
+        },
+        {
+          "name": "column_area",
+          "description": "Area of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "beam_yield_moments",
+          "description": "Sum of the expected first-yield moments S·F_ye of the beams at the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΣM_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "\\Sigma M_y"
+        },
+        {
+          "name": "beam_span",
+          "description": "Beam length between column centrelines.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_CL",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{\\mathrm{CL}}"
+        },
+        {
+          "name": "storey_height",
+          "description": "Average storey height above and below the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_avg",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{\\mathrm{avg}}"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "Panel shear at beam yielding over the strength of the panel, if it is known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_PZ/V_ye",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "V_{PZ}/V_{ye}"
+        },
+        {
+          "name": "weld_quality",
+          "description": "seismic: complete-joint-penetration flange welds that meet section A3.4 of AISC 341. ordinary: other flange welds.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "seismic",
+            "ordinary"
+          ],
+          "default": {
+            "value": "ordinary",
+            "reason": "Usual in older frames."
+          }
+        },
+        {
+          "name": "weld_at_kink",
+          "description": "yes: the flange welds are where the column flange can bend locally.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "Usual for beams welded to the column flange."
+          }
+        },
+        {
+          "name": "connection_rotation",
+          "description": "Ultimate plastic rotation b of the beam-to-column connection in radians, from mechanical/G-7771.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{u}"
+        },
+        {
+          "name": "shear_demand",
+          "description": "Panel shear from the linear analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_UD",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{UD}}"
+        },
+        {
+          "name": "deformation_demand",
+          "description": "Plastic shear deformation from the nonlinear analysis, in radians.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{p}"
+        },
+        {
+          "name": "knowledge_factor",
+          "description": "Knowledge factor from section 6.2.4 of ASCE/SEI 41. It is 0.75 for cast and wrought iron.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "κ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Comprehensive data on the building.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_strength",
+          "description": "Expected shear strength at first yield.",
+          "unit": "kN",
+          "symbol": "V_ye",
+          "symbol_latex": "V_{\\mathrm{ye}}"
+        },
+        {
+          "name": "shear_factor",
+          "description": "Factor m for the panel zone.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "deformation_limit",
+          "description": "Permissible plastic shear deformation in radians.",
+          "unit": "1",
+          "symbol": "γ_lim",
+          "symbol_latex": "\\gamma_{\\mathrm{lim}}"
+        },
+        {
+          "name": "shear_use",
+          "description": "Shear over its limit.",
+          "unit": "1",
+          "symbol": "U_v",
+          "symbol_latex": "U_v"
+        },
+        {
+          "name": "deformation_use",
+          "description": "Plastic deformation over its limit.",
+          "unit": "1",
+          "symbol": "U_γ",
+          "symbol_latex": "U_{\\gamma}"
+        },
+        {
+          "name": "panel_shear",
+          "description": "Panel shear when the beams yield.",
+          "unit": "kN",
+          "symbol": "V_PZ",
+          "symbol_latex": "V_{\\mathrm{PZ}}"
+        },
+        {
+          "name": "panel_ratio",
+          "description": "Panel shear over strength.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "yield_deformation",
+          "description": "Yield shear deformation in radians.",
+          "unit": "1",
+          "symbol": "γ_y",
+          "symbol_latex": "\\gamma_y"
+        },
+        {
+          "name": "intermediate_deformation",
+          "description": "Total deformation at the intermediate point, 4·γ_y.",
+          "unit": "1",
+          "symbol": "γ_B",
+          "symbol_latex": "\\gamma_{B}"
+        },
+        {
+          "name": "second_strength",
+          "description": "Strength at the intermediate point, with the column flanges.",
+          "unit": "kN",
+          "symbol": "V_B",
+          "symbol_latex": "V_{B}"
+        },
+        {
+          "name": "panel_a",
+          "description": "Parameter a in radians.",
+          "unit": "1",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "panel_b",
+          "description": "Parameter b in radians.",
+          "unit": "1",
+          "symbol": "b",
+          "symbol_latex": "b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "panel_c",
+          "description": "Residual strength ratio.",
+          "unit": "1",
+          "symbol": "c",
+          "symbol_latex": "c"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_ye = 0.6·F_ye·d_c·t_p for p ≤ 0.4, times (1.4 − p) above",
+          "latex": "V_{ye} = 0.6 F_{ye} d_c t_p \\text{ for } p \\le 0.4, \\quad \\times (1.4 - p) \\text{ above}"
+        },
+        {
+          "text": "V_B = 0.6·F_ye·d_c·t_p·(1 + 3·b_cf·t_cf²/(d_b·d_c·t_p)), times (1.9 − 1.2·p) for p > 0.75",
+          "latex": "V_B = 0.6 F_{ye} d_c t_p \\left(1 + \\frac{3 b_{cf} t_{cf}^2}{d_b d_c t_p}\\right), \\quad \\times (1.9 - 1.2 p) \\text{ for } p > 0.75"
+        },
+        {
+          "text": "V_PZ = (ΣM_y/d_b)·(L_CL/(L_CL − d_c))·((h_avg − d_b)/h_avg), r = V_PZ/V_ye",
+          "latex": "V_{PZ} = \\frac{\\Sigma M_y}{d_b} \\frac{L_{CL}}{L_{CL} - d_c} \\frac{h_{avg} - d_b}{h_{avg}}, \\quad r = \\frac{V_{PZ}}{V_{ye}}"
+        },
+        {
+          "text": "m from the table by p; times 2 for LS and CP if r < 1.10, good welds away from the kink",
+          "latex": "\\begin{gathered} m \\text{ from the table by } p; \\\\ \\times 2 \\text{ for LS and CP if } r < 1.10, \\text{ good welds away from the kink} \\end{gathered}"
+        },
+        {
+          "text": "γ_y = (F_ye/(G·√3))·√(1 − p²)",
+          "latex": "\\gamma_y = \\frac{F_{ye}}{G \\sqrt{3}} \\sqrt{1 - p^2}"
+        },
+        {
+          "text": "a = k·(F_y/G)·(α + 3.45/α)·(1 − (P_UF/(2·P_ye,cf))²), α = d_b/t_cf",
+          "latex": "a = k \\frac{F_y}{G} \\left(\\alpha + \\frac{3.45}{\\alpha}\\right) \\left(1 - \\left(\\frac{P_{UF}}{2 P_{ye,cf}}\\right)^2\\right), \\quad \\alpha = \\frac{d_b}{t_{cf}}"
+        },
+        {
+          "text": "a ≤ 6·γ_y or 10·γ_y by weld and r; times (5/3)·(1 − p) for p > 0.4",
+          "latex": "a \\le 6 \\gamma_y \\text{ or } 10 \\gamma_y \\text{ by weld and } r; \\quad \\times \\tfrac{5}{3} (1 - p) \\text{ for } p > 0.4"
+        },
+        {
+          "text": "IO: γ_lim = γ_y, LS: 0.75·γ_u, CP: γ_u",
+          "latex": "\\text{IO: } \\gamma_{lim} = \\gamma_y, \\quad \\text{LS: } 0.75 \\gamma_u, \\quad \\text{CP: } \\gamma_u"
+        },
+        {
+          "text": "U_v = V_UD/(κ·m·V_ye), U_γ = γ_p/γ_lim",
+          "latex": "U_v = \\frac{V_{UD}}{\\kappa m V_{ye}}, \\quad U_\\gamma = \\frac{\\gamma_p}{\\gamma_{lim}}"
+        }
+      ],
+      "assumptions": [
+        "G = 77 200 MPa.",
+        "The panel zone deformation is part of the frame analysis, so the first strength counts. V_B is never taken below V_ye."
+      ],
+      "limitations": [
+        "AISC 342 works together with ASCE/SEI 41, which sets the seismic hazard, the analysis and the demands. These are inputs.",
+        "The beam-to-column weld and the panel zone act together. Check the connection with mechanical/G-7771.",
+        "Buckling of a thin panel zone is not checked.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 342-22, Seismic Provisions for Evaluation and Retrofit of Existing Structural Steel Buildings, August 1, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Section C4, equations C4-1 to C4-3, Tables C4.1 and C4.2; equation C5-21",
+          "url": "https://www.aisc.org/standards",
+          "note": "Factors m, yield and permissible plastic deformation of panel zones, panel shear at beam yielding. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "ANSI/AISC 360-22, Specification for Structural Steel Buildings (August 1, 2022, as revised in January 2025)",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Section J10.6, equations J10-9 to J10-12",
+          "url": "https://www.aisc.org/standards",
+          "note": "Shear strength of the panel zone, used with the expected yield stress. Method cited; text not reproduced. Read on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/G-7771",
+        "mechanical/G-7769",
+        "mechanical/G-6108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "AISC 342",
+        "existing building seismic evaluation",
+        "既有结构 抗震评估 AISC 342",
+        "panel zone m-factor",
+        "panel zone permissible shear deformation",
+        "panel zone nonlinear spring existing building",
+        "gamma y panel zone",
+        "VPZ over Vye",
+        "column flange kink weld fracture",
+        "节点域 m 系数 既有建筑",
+        "节点域 剪切变形 限值",
+        "节点域 非线性弹簧 参数",
+        "梁柱节点域 评估"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7770-aisc-existing-panel-zone",
+      "guidance": "Use this for the web of the column between the beam flanges. A panel zone much weaker than the beams kinks the column, and this can break old welds at the beam flanges. A doubler plate makes the panel zone stronger. The ratio of this page also goes into mechanical/G-7771. It is part of the hosted service.",
+      "updated": "2026-12-25T17:57:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "836689d6062882ec",
+      "featured_case": "G-7770-V1",
+      "featured_cases": [
+        {
+          "id": "G-7770-V1",
+          "title": "Weak panel zone in an old frame",
+          "kind": "hand_calculation",
+          "source": "AISC 342-22, section C4, equations C4-1, C4-2 and C5-21.",
+          "inputs": {
+            "performance_level": "LS",
+            "component": "primary",
+            "axial_ratio": 0.2,
+            "weld_quality": "ordinary",
+            "weld_at_kink": "yes",
+            "knowledge_factor": 1.0,
+            "expected_yield_stress": "380.0 MPa",
+            "yield_strength": "345.0 MPa",
+            "beam_depth": "600.0 mm",
+            "column_depth": "380.0 mm",
+            "panel_thickness": "18.0 mm",
+            "column_flange_width": "390.0 mm",
+            "column_flange_thickness": "30.0 mm",
+            "column_area": "30000.0 mm^2",
+            "beam_yield_moments": "2600.0 kN*m",
+            "beam_span": "9.0 m",
+            "storey_height": "4.0 m",
+            "shear_demand": "4000.0 kN",
+            "connection_rotation": 0.03,
+            "deformation_demand": 0.012
+          },
+          "expect": {
+            "warnings": [
+              "weld_at_column_kink"
+            ],
+            "results": {
+              "shear_strength": {
+                "value": 1559.52,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "shear_factor": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "deformation_limit": {
+                "value": 0.0225,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_use": {
+                "value": 0.641223,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "deformation_use": {
+                "value": 0.533333,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "panel_shear": {
+                "value": 3845.71,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "panel_ratio": {
+                "value": 2.46596,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "yield_deformation": {
+                "value": 0.00278446,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "intermediate_deformation": {
+                "value": 0.0111378,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "second_strength": {
+                "value": 1959.66,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "panel_a": {
+                "value": 0.00774844,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "panel_b": {
+                "value": 0.03,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "panel_c": {
+                "value": 0.2,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7771",
+      "name": "Rigid beam-to-column joint of an existing building: m-factor and permissible rotation (AISC 342-22)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Factor m and permissible plastic rotation of a fully restrained beam-to-column moment joint in an existing steel frame: welded joints from before 1995, haunches, cover plates, flange plates and joints to AISC 358, with all reductions for the column, panel zone, slenderness and span.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "performance_level",
+          "description": "IO: immediate occupancy, LS: life safety, CP: collapse prevention.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "IO",
+            "LS",
+            "CP"
+          ]
+        },
+        {
+          "name": "component",
+          "description": "primary or secondary component, as defined in ASCE/SEI 41.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "primary",
+            "secondary"
+          ],
+          "default": {
+            "value": "primary",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "joint",
+          "description": "Type of joint. wuf_before_1995: welded unreinforced flanges with a bolted or welded web. bottom_haunch_seismic_top_weld: top weld meets section A3.4 of AISC 341. bottom_haunch_composite_slab and bottom_haunch_bare: ordinary welds, with composite slab or without. cover_plate_old_weld: cover plate on a joint whose old flange weld remains. welded_flange_plate: net section of the flange plate. aisc_358_joint: prequalified joint, aisc_358_reduced_section: with reduced beam section.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wuf_before_1995",
+            "bottom_haunch_seismic_top_weld",
+            "bottom_haunch_composite_slab",
+            "bottom_haunch_bare",
+            "top_and_bottom_haunch",
+            "cover_plate_old_weld",
+            "cover_plated_flanges",
+            "improved_wuf_bolted_web",
+            "welded_flange_plate",
+            "aisc_358_joint",
+            "aisc_358_reduced_section"
+          ]
+        },
+        {
+          "name": "beam_depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1500.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "beam_flange_width",
+          "description": "Width of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_bf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{bf}}"
+        },
+        {
+          "name": "beam_flange_thickness",
+          "description": "Thickness of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_bf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{bf}}"
+        },
+        {
+          "name": "flange_ratio",
+          "description": "Slenderness of the beam flange, b_f/(2·t_f).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{f}"
+        },
+        {
+          "name": "web_ratio",
+          "description": "Slenderness of the beam web, h/t_w.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{w}"
+        },
+        {
+          "name": "expected_yield_stress",
+          "description": "Expected yield stress of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ye",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{ye}}"
+        },
+        {
+          "name": "column_flange_thickness",
+          "description": "Thickness of the column flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_cf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{cf}}"
+        },
+        {
+          "name": "continuity_plate_thickness",
+          "description": "Thickness of the continuity plates in the column. 0 when there are none.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No continuity plates.",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "panel_ratio",
+          "description": "Panel zone shear at first yield of the beam over the strength of the panel zone, from mechanical/G-7770.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_PZ/V_ye",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "V_{PZ}/V_{ye}"
+        },
+        {
+          "name": "clear_span",
+          "description": "Clear span between the column flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_cf",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{\\mathrm{cf}}"
+        },
+        {
+          "name": "span",
+          "description": "Span of the beam, for joints to AISC 358.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "lateral_slenderness",
+          "description": "Distance between lateral braces over the radius of gyration about the weak axis, L_b/r_y, for joints to AISC 358.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_b/r_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "L_b/r_y"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic modulus of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_b",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "Z_{b}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the beam, for joints from before 1995 with beams of 600 mm or more.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_b",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "S_{b}"
+        },
+        {
+          "name": "moment_demand",
+          "description": "Moment at the joint from the linear analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_UD",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{UD}}"
+        },
+        {
+          "name": "rotation_demand",
+          "description": "Plastic rotation from the nonlinear analysis, in radians.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\theta_{p}"
+        },
+        {
+          "name": "knowledge_factor",
+          "description": "Knowledge factor from section 6.2.4 of ASCE/SEI 41. It is 0.75 for cast and wrought iron.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "κ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Comprehensive data on the building.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "joint_factor",
+          "description": "Factor m of the joint, with all reductions.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "rotation_limit",
+          "description": "Permissible plastic rotation in radians.",
+          "unit": "1",
+          "symbol": "θ_lim",
+          "symbol_latex": "\\theta_{\\mathrm{lim}}"
+        },
+        {
+          "name": "joint_strength",
+          "description": "Expected bending strength of the joint.",
+          "unit": "kN*m",
+          "symbol": "M_CE",
+          "symbol_latex": "M_{\\mathrm{CE}}"
+        },
+        {
+          "name": "moment_use",
+          "description": "Moment over its limit.",
+          "unit": "1",
+          "symbol": "U_M",
+          "symbol_latex": "U_M"
+        },
+        {
+          "name": "rotation_use",
+          "description": "Rotation over its limit.",
+          "unit": "1",
+          "symbol": "U_θ",
+          "symbol_latex": "U_{\\theta}"
+        },
+        {
+          "name": "rotation_a",
+          "description": "Parameter a in radians.",
+          "unit": "1",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "rotation_b",
+          "description": "Parameter b in radians. The panel zone check needs it.",
+          "unit": "1",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "rotation_c",
+          "description": "Residual strength ratio.",
+          "unit": "1",
+          "symbol": "c",
+          "symbol_latex": "c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "table_factor",
+          "description": "Factor m of the table.",
+          "unit": "1",
+          "symbol": "m_t",
+          "symbol_latex": "m_{t}"
+        },
+        {
+          "name": "change",
+          "description": "Product of the four reductions.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "continuity_change",
+          "description": "Reduction for column flange and continuity plates.",
+          "unit": "1",
+          "symbol": "η_a",
+          "symbol_latex": "\\eta_a"
+        },
+        {
+          "name": "panel_change",
+          "description": "Reduction for the panel zone.",
+          "unit": "1",
+          "symbol": "η_b",
+          "symbol_latex": "\\eta_b"
+        },
+        {
+          "name": "slenderness_change",
+          "description": "Reduction for slender beam flanges or web.",
+          "unit": "1",
+          "symbol": "η_c",
+          "symbol_latex": "\\eta_c"
+        },
+        {
+          "name": "span_change",
+          "description": "Reduction for a short beam.",
+          "unit": "1",
+          "symbol": "η_d",
+          "symbol_latex": "\\eta_d"
+        },
+        {
+          "name": "shape_value",
+          "description": "Value X of a joint to AISC 358.",
+          "unit": "1",
+          "symbol": "X",
+          "symbol_latex": "X"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m = η·m_t ≥ 1, m_t from the table by joint and d_b",
+          "latex": "m = \\eta m_t \\ge 1, \\quad m_t \\text{ from the table by joint and } d_b"
+        },
+        {
+          "text": "a, b, θ_lim = η·(table by joint and d_b)",
+          "latex": "a, b, \\theta_{lim} = \\eta \\cdot (\\text{table by joint and } d_b)"
+        },
+        {
+          "text": "η = η_a·η_b·η_c·η_d",
+          "latex": "\\eta = \\eta_a \\eta_b \\eta_c \\eta_d"
+        },
+        {
+          "text": "η_a = 1 if t_cf ≥ b_bf/5.2, or t_cf ≥ b_bf/7 with t_s ≥ t_bf/2, or t_s > t_bf; else 0.8",
+          "latex": "\\begin{gathered} \\eta_a = 1 \\text{ if } t_{cf} \\ge \\frac{b_{bf}}{5.2}, \\text{ or } t_{cf} \\ge \\frac{b_{bf}}{7} \\text{ with } t_s \\ge \\frac{t_{bf}}{2}, \\\\ \\text{or } t_s > t_{bf}; \\text{ else } 0.8 \\end{gathered}"
+        },
+        {
+          "text": "η_b = 1 if 0.6 ≤ V_PZ/V_ye ≤ 0.9, else 0.8",
+          "latex": "\\eta_b = 1 \\text{ if } 0.6 \\le \\frac{V_{PZ}}{V_{ye}} \\le 0.9, \\text{ else } 0.8"
+        },
+        {
+          "text": "η_c = 1 to 0.5 for λ_f/√(E/F_ye) from 0.31 to 0.38, λ_w/√(E/F_ye) from 2.45 to 3.76",
+          "latex": "\\begin{gathered} \\eta_c = 1 \\text{ to } 0.5 \\text{ for } \\frac{\\lambda_f}{\\sqrt{E/F_{ye}}} \\text{ from } 0.31 \\text{ to } 0.38, \\\\ \\frac{\\lambda_w}{\\sqrt{E/F_{ye}}} \\text{ from } 2.45 \\text{ to } 3.76 \\end{gathered}"
+        },
+        {
+          "text": "η_d = 0.5^((8 − L_cf/d_b)/3) ≤ 1",
+          "latex": "\\eta_d = 0.5^{(8 - L_{cf}/d_b)/3} \\le 1"
+        },
+        {
+          "text": "AISC 358: X = k·λ_w^p·λ_f^q·(L_b/r_y)^r·(L/d_b)^s",
+          "latex": "\\text{AISC 358: } X = k \\lambda_w^p \\lambda_f^q \\left(\\frac{L_b}{r_y}\\right)^r \\left(\\frac{L}{d_b}\\right)^s"
+        },
+        {
+          "text": "M_CE = F_ye·Z_b, for old welded joints with d_b ≥ 600 mm F_ye·S_b",
+          "latex": "M_{CE} = F_{ye} Z_b, \\quad \\text{old welded joints with } d_b \\ge 600 \\text{ mm: } F_{ye} S_b"
+        },
+        {
+          "text": "U_M = M_UD/(κ·m·M_CE), U_θ = θ_p/θ_lim",
+          "latex": "U_M = \\frac{M_{UD}}{\\kappa m M_{CE}}, \\quad U_\\theta = \\frac{\\theta_p}{\\theta_{lim}}"
+        }
+      ],
+      "assumptions": [
+        "E = 200 000 MPa.",
+        "The metric tables are used. They differ from the inch tables by rounding.",
+        "For a bottom haunch without a composite slab the standard prints 0.09 for immediate occupancy, more than for life safety. This is taken as 0.009, half of a like in the other rows."
+      ],
+      "limitations": [
+        "AISC 342 works together with ASCE/SEI 41, which sets the seismic hazard, the analysis and the demands. These are inputs.",
+        "The numbers come from tables of the standard. They hold for the component as built; damage, corrosion and poor welds need their own judgement.",
+        "The strength M_CE is that of the beam at the column face. Check the bolts, plates and welds of the joint as force-controlled parts.",
+        "Joints that move the hinge away from the column are force-controlled and must resist the plastic moment of the beam.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 342-22, Seismic Provisions for Evaluation and Retrofit of Existing Structural Steel Buildings, August 1, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections C5.3a.1 and C5.4a.1.a, equations C5-15 to C5-25, Tables C5.4M and C5.5M",
+          "url": "https://www.aisc.org/standards",
+          "note": "Factors m, modeling parameters, permissible rotation and the four modifications. Method cited; text not reproduced. Read on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/G-7770",
+        "mechanical/G-7768",
+        "mechanical/G-7772",
+        "mechanical/G-6108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 12,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "AISC 342",
+        "existing building seismic evaluation",
+        "既有结构 抗震评估 AISC 342",
+        "pre-Northridge connection acceptance criteria",
+        "WUF-B connection m-factor",
+        "welded unreinforced flange plastic rotation",
+        "FR moment connection modeling parameters",
+        "haunch retrofit connection rotation",
+        "reduced beam section m-factor ASCE 41",
+        "moment frame joint permissible rotation existing building",
+        "既有刚接节点 塑性转角",
+        "北岭地震前 焊接节点 转角限值",
+        "梁柱刚接节点 m 系数",
+        "加腋加固节点 转角",
+        "狗骨节点 性能目标"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7771-aisc-existing-rigid-joint",
+      "guidance": "Use this for welded moment joints, first of all for those built before the Northridge earthquake of 1994. Those joints crack early in deep beams, so the limits are low. A haunch, a cover plate or a joint of AISC 358 gives much more rotation. Find the panel zone ratio with mechanical/G-7770. It is part of the hosted service.",
+      "updated": "2026-12-25T17:57:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "b9c6366278bf29db",
+      "featured_case": "G-7771-V1",
+      "featured_cases": [
+        {
+          "id": "G-7771-V1",
+          "title": "Welded joint from before 1995, deep beam",
+          "kind": "hand_calculation",
+          "source": "AISC 342-22, section C5.4a.1.a, Tables C5.4M and C5.5M: 3.3 − 0.0024·750 = 1.5; strength from F_ye·S.",
+          "inputs": {
+            "performance_level": "LS",
+            "component": "primary",
+            "joint": "wuf_before_1995",
+            "flange_ratio": 7.5,
+            "web_ratio": 45.0,
+            "panel_ratio": 0.8,
+            "knowledge_factor": 1.0,
+            "beam_depth": "750.0 mm",
+            "beam_flange_width": "300.0 mm",
+            "beam_flange_thickness": "20.0 mm",
+            "column_flange_thickness": "60.0 mm",
+            "continuity_plate_thickness": "0.0 mm",
+            "expected_yield_stress": "380.0 MPa",
+            "clear_span": "8.0 m",
+            "plastic_modulus": "5600.0 cm^3",
+            "elastic_modulus": "4900.0 cm^3",
+            "moment_demand": "2500.0 kN*m",
+            "rotation_demand": 0.01
+          },
+          "expect": {
+            "warnings": [
+              "limit_exceeded"
+            ],
+            "results": {
+              "joint_factor": {
+                "value": 1.31874,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_limit": {
+                "value": 0.0167041,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "joint_strength": {
+                "value": 1862.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "moment_use": {
+                "value": 1.01812,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_use": {
+                "value": 0.598657,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_a": {
+                "value": 0.0138468,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_b": {
+                "value": 0.021979,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_c": {
+                "value": 0.2,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "table_factor": {
+                "value": 1.5,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "change": {
+                "value": 0.879161,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "continuity_change": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "panel_change": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_change": {
+                "value": 0.879161,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "span_change": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7772",
+      "name": "Semi-rigid beam-to-column joint of an existing building: m-factor and permissible rotation (AISC 342-22)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Factor m and permissible plastic rotation of a partially restrained joint in an existing steel frame, by the part that governs: flange angles, split tees, bolted flange plates, end plates, composite joints with a bottom angle, and shear connections with or without a slab.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "performance_level",
+          "description": "IO: immediate occupancy, LS: life safety, CP: collapse prevention.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "IO",
+            "LS",
+            "CP"
+          ]
+        },
+        {
+          "name": "component",
+          "description": "primary or secondary component, as defined in ASCE/SEI 41.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "primary",
+            "secondary"
+          ],
+          "default": {
+            "value": "primary",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "governing_part",
+          "description": "Part that governs the strength of the joint, from mechanical/G-7777 or your own check. Shear connections are single plates or web angles.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flange_angle_bolt_shear",
+            "flange_angle_leg_tension",
+            "flange_angle_bolt_tension",
+            "flange_angle_bending",
+            "split_tee_bolt_shear",
+            "split_tee_bolt_tension",
+            "split_tee_stem_tension",
+            "split_tee_bending",
+            "flange_plate_net_section",
+            "flange_plate_bolt_shear",
+            "flange_plate_weld_or_gross_section",
+            "end_plate_bending",
+            "end_plate_bolts",
+            "end_plate_weld",
+            "composite_slab_reinforcement",
+            "composite_column_flange_or_web",
+            "composite_bottom_angle",
+            "composite_bolt_tension",
+            "composite_beam_flange_shear",
+            "shear_tab_with_slab",
+            "shear_tab_without_slab"
+          ]
+        },
+        {
+          "name": "beam_depth",
+          "description": "Depth of the beam. Above 450 mm the values of most joints go down.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "high_strength_bolts",
+          "description": "yes: the governing bolts are high-strength bolts. no: rivets or ordinary bolts.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "shear_connection",
+          "description": "yes: a web plate or a stiffened seat carries the shear.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "Usual detail."
+          }
+        },
+        {
+          "name": "bolt_group_depth",
+          "description": "Depth of the bolt group of a shear connection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_bg",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{\\mathrm{bg}}"
+        },
+        {
+          "name": "gap",
+          "description": "Gap between the beam end and the column face.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Larger vertical distance from the centre of the bolt group to the top or bottom of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{\\max}"
+        },
+        {
+          "name": "joint_strength",
+          "description": "Expected bending strength of the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_CE",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{CE}}"
+        },
+        {
+          "name": "moment_demand",
+          "description": "Moment at the joint from the linear analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_UD",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{UD}}"
+        },
+        {
+          "name": "rotation_demand",
+          "description": "Plastic rotation from the nonlinear analysis, in radians.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\theta_{p}"
+        },
+        {
+          "name": "knowledge_factor",
+          "description": "Knowledge factor from section 6.2.4 of ASCE/SEI 41. It is 0.75 for cast and wrought iron.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "κ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Comprehensive data on the building.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "joint_factor",
+          "description": "Factor m of the joint.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "rotation_limit",
+          "description": "Permissible plastic rotation in radians.",
+          "unit": "1",
+          "symbol": "θ_lim",
+          "symbol_latex": "\\theta_{\\mathrm{lim}}"
+        },
+        {
+          "name": "moment_use",
+          "description": "Moment over its limit.",
+          "unit": "1",
+          "symbol": "U_M",
+          "symbol_latex": "U_M"
+        },
+        {
+          "name": "rotation_use",
+          "description": "Rotation over its limit.",
+          "unit": "1",
+          "symbol": "U_θ",
+          "symbol_latex": "U_{\\theta}"
+        },
+        {
+          "name": "rotation_a",
+          "description": "Parameter a in radians.",
+          "unit": "1",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "rotation_b",
+          "description": "Parameter b in radians.",
+          "unit": "1",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "rotation_c",
+          "description": "Residual strength ratio.",
+          "unit": "1",
+          "symbol": "c",
+          "symbol_latex": "c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "table_factor",
+          "description": "Factor m of the table.",
+          "unit": "1",
+          "symbol": "m_t",
+          "symbol_latex": "m_{t}"
+        },
+        {
+          "name": "change",
+          "description": "Reduction of the rotations for deep beams and high-strength bolts.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m = m_t·η_d·η_b, m_t from the table by part",
+          "latex": "m = m_t \\eta_d \\eta_b, \\quad m_t \\text{ from the table by part}"
+        },
+        {
+          "text": "η_d = 450 mm/d_b ≤ 1, m ≥ 1",
+          "latex": "\\eta_d = \\frac{450 \\text{ mm}}{d_b} \\le 1, \\quad m \\ge 1"
+        },
+        {
+          "text": "η_b = 0.5 for high-strength bolts, m ≥ 1.25",
+          "latex": "\\eta_b = 0.5 \\text{ for high-strength bolts}, \\quad m \\ge 1.25"
+        },
+        {
+          "text": "a, b, θ_lim = η·(table by part), η = η_d·η_b",
+          "latex": "a, b, \\theta_{lim} = \\eta \\cdot (\\text{table by part}), \\quad \\eta = \\eta_d \\eta_b"
+        },
+        {
+          "text": "shear connection: m, a, b, θ = k1 − k2·d_bg",
+          "latex": "\\text{shear connection: } m, a, b, \\theta = k_1 - k_2 d_{bg}"
+        },
+        {
+          "text": "shear connection: θ_lim ≤ g/d_max − 0.02",
+          "latex": "\\text{shear connection: } \\theta_{lim} \\le \\frac{g}{d_{max}} - 0.02"
+        },
+        {
+          "text": "U_M = M_UD/(κ·m·M_CE), U_θ = θ_p/θ_lim",
+          "latex": "U_M = \\frac{M_{UD}}{\\kappa m M_{CE}}, \\quad U_\\theta = \\frac{\\theta_p}{\\theta_{lim}}"
+        }
+      ],
+      "assumptions": [
+        "The metric tables are used. They differ from the inch tables by rounding.",
+        "The rule for deep beams is applied to the rotations as well, as the note of the rotation table says."
+      ],
+      "limitations": [
+        "AISC 342 works together with ASCE/SEI 41, which sets the seismic hazard, the analysis and the demands. These are inputs.",
+        "The numbers come from tables of the standard. They hold for the component as built; damage, corrosion and poor welds need their own judgement.",
+        "Find the governing part first. A small change in strength can move the failure to a brittle part, so compare the two weakest parts.",
+        "The column flange and web behind the joint need their own check.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 342-22, Seismic Provisions for Evaluation and Retrofit of Existing Structural Steel Buildings, August 1, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Section C5.4a.1.b, Tables C5.6M and C5.7M",
+          "url": "https://www.aisc.org/standards",
+          "note": "Factors m, modeling parameters and permissible rotation of partially restrained joints. Method cited; text not reproduced. Read on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/G-7777",
+        "mechanical/G-7771",
+        "mechanical/G-7768"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 27,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 22,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "AISC 342",
+        "existing building seismic evaluation",
+        "既有结构 抗震评估 AISC 342",
+        "PR connection m-factor",
+        "riveted clip angle connection acceptance criteria",
+        "partially restrained connection plastic rotation",
+        "split tee connection modeling parameters",
+        "shear tab rotation capacity existing building",
+        "gravity connection backup rotation",
+        "bolted end plate m-factor",
+        "半刚性节点 塑性转角",
+        "铆接角钢节点 m 系数",
+        "T 形件节点 转角限值",
+        "剪力板连接 转动能力",
+        "端板节点 性能目标 AISC 342"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7772-aisc-semi-rigid-joint",
+      "guidance": "Use this for old joints with angles, tees or plates, and for simple shear connections. Find the part that fails first with mechanical/G-7777 and choose it here. Bending of an angle or a flange is ductile; broken rivets, bolts or welds are not. Shear connections also carry some moment and can help against collapse. It is part of the hosted service.",
+      "updated": "2026-12-25T17:57:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "96947b0fd26e85cc",
+      "featured_case": "G-7772-V1",
+      "featured_cases": [
+        {
+          "id": "G-7772-V1",
+          "title": "Riveted flange angle, shear of the rivets",
+          "kind": "hand_calculation",
+          "source": "AISC 342-22, section C5.4a.1.b, Tables C5.6M and C5.7M.",
+          "inputs": {
+            "performance_level": "LS",
+            "component": "primary",
+            "governing_part": "flange_angle_bolt_shear",
+            "high_strength_bolts": "no",
+            "knowledge_factor": 1.0,
+            "beam_depth": "600.0 mm",
+            "joint_strength": "150.0 kN*m",
+            "moment_demand": "400.0 kN*m",
+            "rotation_demand": 0.02
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "joint_factor": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_limit": {
+                "value": 0.0225,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "moment_use": {
+                "value": 0.888889,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_use": {
+                "value": 0.888889,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_a": {
+                "value": 0.027,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_b": {
+                "value": 0.036,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_c": {
+                "value": 0.2,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "table_factor": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "change": {
+                "value": 0.75,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7773",
+      "name": "Brace or column of an existing building: axial m-factors and permissible deformation (AISC 342-22)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Factor m and permissible axial deformation of buckling braces in compression and tension, buckling-restrained braces and columns in tension, with the ductility n from the slenderness of the brace and of its walls.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "performance_level",
+          "description": "IO: immediate occupancy, LS: life safety, CP: collapse prevention.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "IO",
+            "LS",
+            "CP"
+          ]
+        },
+        {
+          "name": "component",
+          "description": "primary or secondary component, as defined in ASCE/SEI 41.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "primary",
+            "secondary"
+          ],
+          "default": {
+            "value": "primary",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "member",
+          "description": "buckling_brace, buckling_restrained_brace or column.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "buckling_brace",
+            "buckling_restrained_brace",
+            "column"
+          ]
+        },
+        {
+          "name": "action",
+          "description": "compression or tension.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "tension"
+          ]
+        },
+        {
+          "name": "expected_yield_stress",
+          "description": "Expected yield stress of the member or of the steel core.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ye",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{ye}}"
+        },
+        {
+          "name": "axial_strength",
+          "description": "Expected compressive or tensile strength of the brace or column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_CE",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{CE}}"
+        },
+        {
+          "name": "area",
+          "description": "Gross area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "length",
+          "description": "Effective length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{c}"
+        },
+        {
+          "name": "shape",
+          "description": "i_shape_or_in_plane: I-shapes, and double angles or channels that buckle in their plane. double_section_out_of_plane: double angles or channels that buckle out of their plane. Others as named.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "i_shape_or_in_plane",
+            "double_section_out_of_plane",
+            "rectangular_tube",
+            "round_tube",
+            "single_angle"
+          ],
+          "default": {
+            "value": "i_shape_or_in_plane",
+            "reason": "Wide-flange brace."
+          }
+        },
+        {
+          "name": "element_ratio",
+          "description": "Largest ratio λ/λ_hd of the walls, flanges and web: slenderness over the limit for a highly ductile brace, from mechanical/G-1407 with the expected yield stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ/λ_hd",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda/\\lambda_{hd}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness ratio of the brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_c/r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 300.0,
+            "unit": "1"
+          },
+          "symbol_latex": "L_c/r"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of the brace. The deformation table uses it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "concrete_filled",
+          "description": "yes: tube filled with concrete.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Empty tube."
+          }
+        },
+        {
+          "name": "weak_connectors",
+          "description": "yes: built-up brace whose connectors do not meet section F2.5b of AISC 341.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Not a weak built-up brace."
+          }
+        },
+        {
+          "name": "tension_only",
+          "description": "yes: bracing that works in tension only.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Brace for both directions."
+          }
+        },
+        {
+          "name": "gusset_factor",
+          "description": "Largest ductility n_p that the gusset plate permits, from mechanical/G-7779.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "n_p"
+        },
+        {
+          "name": "core_length",
+          "description": "Length of the yielding core.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_core",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{\\mathrm{core}}"
+        },
+        {
+          "name": "core_area",
+          "description": "Area of the yielding core.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_core",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{core}}"
+        },
+        {
+          "name": "end_length",
+          "description": "Length of one end connection of the buckling-restrained brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_conn",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{\\mathrm{conn}}"
+        },
+        {
+          "name": "end_area",
+          "description": "Area of the end connection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_conn",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{conn}}"
+        },
+        {
+          "name": "tested",
+          "description": "yes: tests show that the buckling-restrained brace meets AISC 341.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "hardening_factor",
+          "description": "Strain hardening factor of the core.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ω",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.3,
+            "reason": "Value without tests.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\omega"
+        },
+        {
+          "name": "compression_factor",
+          "description": "Compression over tension strength of the core.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Value without tests.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "axial_demand",
+          "description": "Axial force from the linear analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_UD",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{UD}}"
+        },
+        {
+          "name": "deformation_demand",
+          "description": "Plastic axial deformation from the nonlinear analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_{p}"
+        },
+        {
+          "name": "knowledge_factor",
+          "description": "Knowledge factor from section 6.2.4 of ASCE/SEI 41. It is 0.75 for cast and wrought iron.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "κ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Comprehensive data on the building.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axial_factor",
+          "description": "Factor m for the axial force.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "deformation_limit",
+          "description": "Permissible plastic axial deformation.",
+          "unit": "mm",
+          "symbol": "Δ_lim",
+          "symbol_latex": "\\Delta_{\\mathrm{lim}}"
+        },
+        {
+          "name": "force_use",
+          "description": "Force over its limit.",
+          "unit": "1",
+          "symbol": "U_P",
+          "symbol_latex": "U_{P}"
+        },
+        {
+          "name": "deformation_use",
+          "description": "Deformation over its limit.",
+          "unit": "1",
+          "symbol": "U_Δ",
+          "symbol_latex": "U_{\\Delta}"
+        },
+        {
+          "name": "strength",
+          "description": "Expected strength of the member.",
+          "unit": "kN",
+          "symbol": "Q_CE",
+          "symbol_latex": "Q_{\\mathrm{CE}}"
+        },
+        {
+          "name": "yield_deformation",
+          "description": "Axial deformation at the expected strength.",
+          "unit": "mm",
+          "symbol": "Δ_y",
+          "symbol_latex": "\\Delta_{y}"
+        },
+        {
+          "name": "total_deformation",
+          "description": "Parameter d of a buckling brace, total deformation at fracture.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "plastic_a",
+          "description": "Parameter a of columns and buckling-restrained braces.",
+          "unit": "mm",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "plastic_b",
+          "description": "Parameter b.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "residual_ratio",
+          "description": "Strength ratio at the end of the curve.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "largest_tension",
+          "description": "Largest tension of the buckling-restrained brace, for its connections.",
+          "unit": "kN",
+          "symbol": "T_max",
+          "symbol_latex": "T_{max}"
+        },
+        {
+          "name": "largest_compression",
+          "description": "Largest compression of the buckling-restrained brace.",
+          "unit": "kN",
+          "symbol": "P_max",
+          "symbol_latex": "P_{\\max}"
+        },
+        {
+          "name": "core_strain",
+          "description": "Core strain at the permissible deformation.",
+          "unit": "1",
+          "symbol": "ε_core",
+          "symbol_latex": "\\varepsilon_{core}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "ductility",
+          "description": "Ductility n of a buckling brace.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δ_y = Q_CE·L_c/(E·A_g)",
+          "latex": "\\Delta_y = \\frac{Q_{CE} L_c}{E A_g}"
+        },
+        {
+          "text": "restrained: Q_CE = A_core·F_ye, Δ_y = Q_CE·L_core/(E·A_core) + 2·Q_CE·L_conn/(E·A_conn)",
+          "latex": "\\text{restrained: } Q_{CE} = A_{core} F_{ye}, \\quad \\Delta_y = \\frac{Q_{CE} L_{core}}{E A_{core}} + \\frac{2 Q_{CE} L_{conn}}{E A_{conn}}"
+        },
+        {
+          "text": "n = k·(λ/λ_hd)^p·((L_c/r)/√(E/F_ye))^q ≤ n_p",
+          "latex": "n = k \\left(\\frac{\\lambda}{\\lambda_{hd}}\\right)^p \\left(\\frac{L_c/r}{\\sqrt{E/F_{ye}}}\\right)^q \\le n_p"
+        },
+        {
+          "text": "k, p, q: from the table by shape and action",
+          "latex": "k, p, q \\text{: from the table by shape and action}"
+        },
+        {
+          "text": "IO: m = 1.25, not above LS; LS: 0.5·n; CP: 0.75·n; secondary LS: 0.6·n; CP: 0.9·n",
+          "latex": "\\begin{gathered} \\text{IO: } m = 1.25, \\text{ not above LS}; \\quad \\text{LS: } 0.5 n; \\quad \\text{CP: } 0.75 n; \\\\ \\text{secondary LS: } 0.6 n; \\quad \\text{CP: } 0.9 n \\end{gathered}"
+        },
+        {
+          "text": "d = n_y·Δ_y, n_y: n with F_y instead of F_ye",
+          "latex": "d = n_y \\Delta_y, \\quad n_y \\text{: } n \\text{ with } F_y \\text{ instead of } F_{ye}"
+        },
+        {
+          "text": "IO: Δ_lim = 1.5·Δ_y, not above LS; LS: 0.7·n_y·Δ_y; CP: n_y·Δ_y",
+          "latex": "\\begin{gathered} \\text{IO: } \\Delta_{lim} = 1.5 \\Delta_y, \\text{ not above LS}; \\\\ \\text{LS: } 0.7 n_y \\Delta_y; \\quad \\text{CP: } n_y \\Delta_y \\end{gathered}"
+        },
+        {
+          "text": "column in tension and restrained brace: m and Δ_lim/Δ_y from the table",
+          "latex": "\\begin{gathered} \\text{column in tension and restrained brace:} \\\\ m \\text{ and } \\Delta_{lim}/\\Delta_y \\text{ from the table} \\end{gathered}"
+        },
+        {
+          "text": "T_max = ω·Q_CE, P_max = β·ω·Q_CE",
+          "latex": "T_{max} = \\omega Q_{CE}, \\quad P_{max} = \\beta \\omega Q_{CE}"
+        },
+        {
+          "text": "U_P = P_UD/(κ·m·Q_CE), U_Δ = Δ_p/Δ_lim",
+          "latex": "U_P = \\frac{P_{UD}}{\\kappa m Q_{CE}}, \\quad U_\\Delta = \\frac{\\Delta_p}{\\Delta_{lim}}"
+        }
+      ],
+      "assumptions": [
+        "E = 200 000 MPa.",
+        "Weak connectors and tension-only bracing each halve m and the deformations.",
+        "The core strain counts the yield and the plastic deformation in the core.",
+        "Without tests the values of a buckling-restrained brace are multiplied by 0.7."
+      ],
+      "limitations": [
+        "AISC 342 works together with ASCE/SEI 41, which sets the seismic hazard, the analysis and the demands. These are inputs.",
+        "The numbers come from tables of the standard. They hold for the component as built; damage, corrosion and poor welds need their own judgement.",
+        "The connection must be strong enough for the brace, see mechanical/G-7779 and G-7780.",
+        "Compression of columns is force-controlled, see mechanical/G-7776.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 342-22, Seismic Provisions for Evaluation and Retrofit of Existing Structural Steel Buildings, August 1, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections C3.3a.1 and C3.4a.1, equations C3-1 to C3-3, Tables C3.1 to C3.4; section C7.4b",
+          "url": "https://www.aisc.org/standards",
+          "note": "Factors m, deformations and ductility n of braces, limit from the gusset plate. Method cited; text not reproduced. Read on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/G-7780",
+        "mechanical/G-7779",
+        "mechanical/G-7776"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 11,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "AISC 342",
+        "existing building seismic evaluation",
+        "既有结构 抗震评估 AISC 342",
+        "m-factor brace compression",
+        "buckling brace acceptance criteria",
+        "permissible axial deformation brace",
+        "buckling-restrained brace m-factor",
+        "BRB core strain limit",
+        "HSS brace fracture ductility",
+        "concentrically braced frame ASCE 41 brace",
+        "支撑 m 系数 既有建筑",
+        "支撑 允许轴向变形",
+        "屈曲约束支撑 性能目标 AISC 342",
+        "中心支撑 评估 延性",
+        "柱 受拉 m 系数"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7773-aisc-existing-brace",
+      "guidance": "Use this for the braces of an old braced frame. Very slender braces and braces with thick walls stay ductile longest; thin tube walls crack early after buckling. Check the gusset plates with mechanical/G-7779, because a gusset that cannot rotate limits the brace. It is part of the hosted service.",
+      "updated": "2026-12-25T17:57:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "0710a7b5f655e4b5",
+      "featured_case": "G-7773-V1",
+      "featured_cases": [
+        {
+          "id": "G-7773-V1",
+          "title": "Wide-flange brace in compression",
+          "kind": "hand_calculation",
+          "source": "AISC 342-22, section C3.4a.1, Table C3.2: n = 5.6·0.9^−1.7·(80/√(E/F_ye))^0.40.",
+          "inputs": {
+            "performance_level": "LS",
+            "component": "primary",
+            "member": "buckling_brace",
+            "action": "compression",
+            "shape": "i_shape_or_in_plane",
+            "element_ratio": 0.9,
+            "slenderness": 80.0,
+            "concrete_filled": "no",
+            "weak_connectors": "no",
+            "tension_only": "no",
+            "knowledge_factor": 1.0,
+            "expected_yield_stress": "380.0 MPa",
+            "yield_strength": "345.0 MPa",
+            "axial_strength": "1500.0 kN",
+            "axial_demand": "3000.0 kN",
+            "area": "9000.0 mm^2",
+            "length": "6.0 m"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "axial_factor": {
+                "value": 5.51992,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "deformation_limit": {
+                "value": 37.8999,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "force_use": {
+                "value": 0.362324,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "strength": {
+                "value": 1500.0,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "yield_deformation": {
+                "value": 5.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "total_deformation": {
+                "value": 54.1427,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "residual_ratio": {
+                "value": 0.2,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "ductility": {
+                "value": 11.0398,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7774",
+      "name": "Steel deck diaphragm of an existing building: strength, m-factor and permissible shear (AISC 342-22)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Expected and lower-bound shear strength of a bare steel deck or a deck with unreinforced concrete as a floor or roof diaphragm, with the factor m and the permissible shear deformation by type of connection.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "performance_level",
+          "description": "IO: immediate occupancy, LS: life safety, CP: collapse prevention.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "IO",
+            "LS",
+            "CP"
+          ]
+        },
+        {
+          "name": "component",
+          "description": "primary or secondary component, as defined in ASCE/SEI 41.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "primary",
+            "secondary"
+          ],
+          "default": {
+            "value": "primary",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "deck",
+          "description": "Support connection and side-lap of a bare deck, or a deck with plain concrete on arc welds or on headed studs. fastener: power-actuated fasteners.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fastener_support_screw_sidelap",
+            "weld_support_screw_sidelap",
+            "weld_support_button_punch_sidelap",
+            "weld_support_weld_sidelap",
+            "concrete_on_welded_deck",
+            "concrete_with_studs"
+          ]
+        },
+        {
+          "name": "connection_strength",
+          "description": "Nominal shear strength per length controlled by the connections, from AISI S310.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_nf",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "S_{\\mathrm{nf}}"
+        },
+        {
+          "name": "buckling_strength",
+          "description": "Nominal shear strength per length controlled by panel buckling, from AISI S310. Bare decks only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_nb",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "S_{\\mathrm{nb}}"
+        },
+        {
+          "name": "shear_stiffness",
+          "description": "Shear stiffness G' of the diaphragm, from AISI S310.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G'",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "G'"
+        },
+        {
+          "name": "panel_span",
+          "description": "Deck span between supports with fasteners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_v",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{v}"
+        },
+        {
+          "name": "fastener_spacing",
+          "description": "Largest spacing of side-lap or edge connections between supports.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "arc_seam_welds",
+          "description": "yes: arc seam welds at the supports. no: arc spot welds.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Arc spot welds, the safe side."
+          }
+        },
+        {
+          "name": "shear_demand",
+          "description": "Shear per length from the linear analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_UD",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "v_{\\mathrm{UD}}"
+        },
+        {
+          "name": "deformation_demand",
+          "description": "Shear deformation from the nonlinear analysis, in thousandths of a radian: plastic part for a bare deck, total for a deck with concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{d}"
+        },
+        {
+          "name": "knowledge_factor",
+          "description": "Knowledge factor from section 6.2.4 of ASCE/SEI 41. It is 0.75 for cast and wrought iron.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "κ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Comprehensive data on the building.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "expected_strength",
+          "description": "Expected shear strength per length.",
+          "unit": "kN/m",
+          "symbol": "Q_CE",
+          "symbol_latex": "Q_{\\mathrm{CE}}"
+        },
+        {
+          "name": "lower_bound_strength",
+          "description": "Lower-bound shear strength per length.",
+          "unit": "kN/m",
+          "symbol": "Q_CL",
+          "symbol_latex": "Q_{\\mathrm{CL}}"
+        },
+        {
+          "name": "diaphragm_factor",
+          "description": "Factor m of the diaphragm.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "shear_use",
+          "description": "Shear over its limit, diaphragm as deformation-controlled.",
+          "unit": "1",
+          "symbol": "U_v",
+          "symbol_latex": "U_v"
+        },
+        {
+          "name": "elastic_shear_use",
+          "description": "Shear over the lower-bound strength, for a force-controlled demand.",
+          "unit": "1",
+          "symbol": "U_e",
+          "symbol_latex": "U_e"
+        },
+        {
+          "name": "deformation_limit",
+          "description": "Permissible shear deformation in thousandths of a radian: plastic part for a bare deck, total for a deck with concrete.",
+          "unit": "1",
+          "symbol": "γ_lim",
+          "symbol_latex": "\\gamma_{\\mathrm{lim}}"
+        },
+        {
+          "name": "deformation_use",
+          "description": "Deformation over its limit.",
+          "unit": "1",
+          "symbol": "U_γ",
+          "symbol_latex": "U_{\\gamma}"
+        },
+        {
+          "name": "yield_deformation",
+          "description": "Shear deformation at the expected strength, in thousandths of a radian.",
+          "unit": "1",
+          "symbol": "γ_y",
+          "symbol_latex": "\\gamma_y"
+        },
+        {
+          "name": "deformation_d",
+          "description": "Parameter d in thousandths of a radian.",
+          "unit": "1",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "deformation_e",
+          "description": "Parameter e in thousandths of a radian.",
+          "unit": "1",
+          "symbol": "e",
+          "symbol_latex": "e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "residual_ratio",
+          "description": "Residual strength ratio c.",
+          "unit": "1",
+          "symbol": "c",
+          "symbol_latex": "c"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Q_CE = k_e·S_n, Q_CL = k_l·S_n, k_e and k_l from the standard",
+          "latex": "Q_{CE} = k_e S_n, \\quad Q_{CL} = k_l S_n, \\quad k_e \\text{ and } k_l \\text{ from the standard}"
+        },
+        {
+          "text": "S_n = min(S_nf, S_nb)",
+          "latex": "S_n = \\min(S_{nf}, S_{nb})"
+        },
+        {
+          "text": "γ_y = Q_CE/G'",
+          "latex": "\\gamma_y = \\frac{Q_{CE}}{G'}"
+        },
+        {
+          "text": "d, e, γ_lim = (table by type)·γ_y",
+          "latex": "d, e, \\gamma_{lim} = (\\text{table by type}) \\cdot \\gamma_y"
+        },
+        {
+          "text": "U_v = v_UD/(κ·m·Q_CE), U_e = v_UD/(κ·Q_CL), U_γ = γ_d/γ_lim",
+          "latex": "U_v = \\frac{v_{UD}}{\\kappa m Q_{CE}}, \\quad U_e = \\frac{v_{UD}}{\\kappa Q_{CL}}, \\quad U_\\gamma = \\frac{\\gamma_d}{\\gamma_{lim}}"
+        }
+      ],
+      "assumptions": [
+        "The strengths and the stiffness follow AISI S310 and are inputs.",
+        "A deck whose supports have welds is counted with the lower-bound factor for welds.",
+        "Bare deck: the table gives plastic deformations. Deck with concrete: total deformations."
+      ],
+      "limitations": [
+        "AISC 342 works together with ASCE/SEI 41, which sets the seismic hazard, the analysis and the demands. These are inputs.",
+        "Decks with reinforced concrete follow the concrete chapter of ASCE/SEI 41.",
+        "Chords, collectors and the load path into the frames need their own checks.",
+        "Above life safety the connections must stay able to pass the load to the frame. Below it the deck must keep its bearing.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 342-22, Seismic Provisions for Evaluation and Retrofit of Existing Structural Steel Buildings, August 1, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections G1.3, G1.4, G3.3 and G3.4, Tables G1.1, G1.2, G3.1 and G3.2",
+          "url": "https://www.aisc.org/standards",
+          "note": "Expected and lower-bound strength, factors m and permissible deformations of steel deck diaphragms. Method cited; text not reproduced. Read on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/G-7162",
+        "mechanical/G-7167",
+        "mechanical/G-7770"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "AISC 342",
+        "existing building seismic evaluation",
+        "既有结构 抗震评估 AISC 342",
+        "steel deck diaphragm m-factor",
+        "bare metal deck diaphragm evaluation",
+        "roof deck diaphragm existing building",
+        "deck with unreinforced concrete topping diaphragm",
+        "AISI S310 nominal strength expected strength",
+        "button punch side-lap diaphragm",
+        "diaphragm shear acceptance criteria ASCE 41",
+        "压型钢板 楼盖 水平刚度 抗震评估",
+        "屋面压型钢板 隔板 m 系数",
+        "组合楼板 隔板 剪切 限值",
+        "既有楼盖 平面内抗剪"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7774-aisc-existing-deck-diaphragm",
+      "guidance": "Use this for a floor or roof of steel deck that carries earthquake forces to the frames. Find out how the deck is fastened, because the type of fastener sets the ductility. More fasteners raise the strength up to the point where the panels buckle. Check the chords and collectors separately. It is part of the hosted service.",
+      "updated": "2026-12-25T17:57:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "e76a88b0f9cdbc09",
+      "featured_case": "G-7774-V1",
+      "featured_cases": [
+        {
+          "id": "G-7774-V1",
+          "title": "Roof deck with power-actuated fasteners",
+          "kind": "hand_calculation",
+          "source": "AISC 342-22, section G1, Tables G1.1 and G1.2: 1.2·S_nf, m = 1.5.",
+          "inputs": {
+            "performance_level": "LS",
+            "component": "primary",
+            "deck": "fastener_support_screw_sidelap",
+            "knowledge_factor": 1.0,
+            "connection_strength": "12.0 kN/m",
+            "shear_demand": "15.0 kN/m",
+            "shear_stiffness": "5.0 kN/mm",
+            "panel_span": "2 m",
+            "fastener_spacing": "600 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "expected_strength": {
+                "value": 14.4,
+                "unit": "kN/m",
+                "rel_tol": 1e-05
+              },
+              "lower_bound_strength": {
+                "value": 12.0,
+                "unit": "kN/m",
+                "rel_tol": 1e-05
+              },
+              "diaphragm_factor": {
+                "value": 1.5,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_use": {
+                "value": 0.694444,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "elastic_shear_use": {
+                "value": 1.25,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "deformation_limit": {
+                "value": 8.064,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "yield_deformation": {
+                "value": 2.88,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "deformation_d": {
+                "value": 8.064,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "deformation_e": {
+                "value": 11.52,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "residual_ratio": {
+                "value": 0.4,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7786",
+      "name": "Impact and blast on steel in nuclear facilities: dynamic strength, compactness and ductility (AISC N690-24)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Dynamic increase factors of steel, reinforcement and concrete, the limiting width-to-thickness ratios and the permitted ductility ratio of steel members under impact and impulse loads, ANSI/AISC N690-24 appendix N10.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material",
+          "description": "steel_shape, carbon_steel_plate, stainless_steel_plate or reinforcement (grade 60 or 80).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel_shape",
+            "carbon_steel_plate",
+            "stainless_steel_plate",
+            "reinforcement"
+          ]
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 700.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "response",
+          "description": "inelastic: the member yields. elastic: it stays elastic.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "inelastic",
+            "elastic"
+          ],
+          "default": {
+            "value": "inelastic",
+            "reason": "Design with ductility."
+          }
+        },
+        {
+          "name": "load_factor",
+          "description": "Dynamic load factor of an elastic response.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "DLF",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{DLF}"
+        },
+        {
+          "name": "element",
+          "description": "Element whose width-to-thickness ratio is checked. open_flange_or_leg: flanges of I-shapes, tees and channels, legs of angles. Filled tubes are filled with concrete.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "open_flange_or_leg",
+            "double_angle_horizontal_leg",
+            "tube_or_box_flange",
+            "web",
+            "round_tube",
+            "filled_rectangular_tube",
+            "filled_round_tube"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "No check of an element."
+          }
+        },
+        {
+          "name": "width_ratio",
+          "description": "Width-to-thickness ratio b/t, h/t_w or D/t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "ry",
+          "description": "Expected over specified yield stress, from Table A3.2 of AISC 341.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Common structural steel.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_y"
+        },
+        {
+          "name": "action",
+          "description": "What the member resists: tension, compression, bending of an open section, a closed section or a plate, or shear that governs a bending member.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "tension",
+            "compression",
+            "bending_open_section",
+            "bending_closed_section",
+            "bending_plate",
+            "shear"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "No check of ductility."
+          }
+        },
+        {
+          "name": "rupture_strain",
+          "description": "Strain at rupture of the material standard, 200 mm gauge length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_u"
+        },
+        {
+          "name": "hardening_strain",
+          "description": "Strain at the start of strain hardening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_st",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.1,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_{st}"
+        },
+        {
+          "name": "elastic_buckling_stress",
+          "description": "Elastic buckling stress of the member, π²·E/(L_c/r)².",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_e",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{e}"
+        },
+        {
+          "name": "largest_deflection",
+          "description": "Largest deflection from the dynamic analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{m}"
+        },
+        {
+          "name": "yield_deflection",
+          "description": "Effective yield deflection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{y}"
+        },
+        {
+          "name": "area",
+          "description": "Gross area, for the largest axial compression that a bending member may carry with these ductilities.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_g"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dynamic_yield",
+          "description": "Yield stress with the dynamic increase.",
+          "unit": "MPa",
+          "symbol": "F_yd",
+          "symbol_latex": "F_{\\mathrm{yd}}"
+        },
+        {
+          "name": "dynamic_tensile",
+          "description": "Tensile strength with the dynamic increase.",
+          "unit": "MPa",
+          "symbol": "F_ud",
+          "symbol_latex": "F_{\\mathrm{ud}}"
+        },
+        {
+          "name": "yield_increase",
+          "description": "Dynamic increase factor of the yield stress.",
+          "unit": "1",
+          "symbol": "DIF_y",
+          "symbol_latex": "\\mathrm{DIF}_{y}"
+        },
+        {
+          "name": "ultimate_increase",
+          "description": "Dynamic increase factor of the tensile strength.",
+          "unit": "1",
+          "symbol": "DIF_u",
+          "symbol_latex": "\\mathrm{DIF}_{u}"
+        },
+        {
+          "name": "concrete_increase",
+          "description": "Dynamic increase factor of the compressive strength of concrete in the same member.",
+          "unit": "1",
+          "symbol": "DIF_c",
+          "symbol_latex": "\\mathrm{DIF}_{c}"
+        },
+        {
+          "name": "ratio_limit",
+          "description": "Limiting width-to-thickness ratio.",
+          "unit": "1",
+          "symbol": "λ_c",
+          "symbol_latex": "\\lambda_c"
+        },
+        {
+          "name": "ratio_use",
+          "description": "Width-to-thickness ratio over its limit.",
+          "unit": "1",
+          "symbol": "U_λ",
+          "symbol_latex": "U_\\lambda"
+        },
+        {
+          "name": "permitted_ductility",
+          "description": "Permissible ductility ratio.",
+          "unit": "1",
+          "symbol": "μ_p",
+          "symbol_latex": "\\mu_{p}"
+        },
+        {
+          "name": "needed_ductility",
+          "description": "Required ductility ratio.",
+          "unit": "1",
+          "symbol": "μ_r",
+          "symbol_latex": "\\mu_{r}"
+        },
+        {
+          "name": "ductility_use",
+          "description": "Required over permissible ductility.",
+          "unit": "1",
+          "symbol": "U_μ",
+          "symbol_latex": "U_{\\mu}"
+        },
+        {
+          "name": "compression_limit",
+          "description": "Largest axial compression that may act together with bending.",
+          "unit": "kN",
+          "symbol": "P_lim",
+          "symbol_latex": "P_{\\mathrm{lim}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "concrete_shear_increase",
+          "description": "Dynamic increase factor of the shear strength of concrete.",
+          "unit": "1",
+          "symbol": "DIF_v",
+          "symbol_latex": "\\mathrm{DIF}_{v}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_yd = DIF_y·F_y, F_ud = DIF_u·F_u, DIF from the table",
+          "latex": "F_{yd} = DIF_y F_y, \\quad F_{ud} = DIF_u F_u, \\quad DIF \\text{ from the table}"
+        },
+        {
+          "text": "DIF = 1 for an elastic response with DLF < 1.2",
+          "latex": "DIF = 1 \\text{ for an elastic response with } DLF < 1.2"
+        },
+        {
+          "text": "λ_c = k·√(E/(R_y·F_y)), k from the table by element",
+          "latex": "\\lambda_c = k \\sqrt{\\frac{E}{R_y F_y}}, \\quad k \\text{ from the table by element}"
+        },
+        {
+          "text": "round tubes: λ_c = k·E/(R_y·F_y)",
+          "latex": "\\text{round tubes: } \\lambda_c = \\frac{k E}{R_y F_y}"
+        },
+        {
+          "text": "μ_r = D_m/D_y, U_μ = μ_r/μ_p",
+          "latex": "\\mu_r = \\frac{D_m}{D_y}, \\quad U_\\mu = \\frac{\\mu_r}{\\mu_p}"
+        },
+        {
+          "text": "tension: μ_p = 0.25·ε_u/ε_y ≤ 0.1/ε_y, ε_y = F_y/E",
+          "latex": "\\text{tension: } \\mu_p = 0.25 \\frac{\\varepsilon_u}{\\varepsilon_y} \\le \\frac{0.1}{\\varepsilon_y}, \\quad \\varepsilon_y = \\frac{F_y}{E}"
+        },
+        {
+          "text": "compression: μ_p = 0.225·F_e/F_y ≤ ε_st/ε_y ≤ 10, for F_e ≥ 4.5·F_y",
+          "latex": "\\text{compression: } \\mu_p = 0.225 \\frac{F_e}{F_y} \\le \\frac{\\varepsilon_{st}}{\\varepsilon_y} \\le 10, \\quad F_e \\ge 4.5 F_y"
+        },
+        {
+          "text": "bending and shear: μ_p from the table",
+          "latex": "\\text{bending and shear: } \\mu_p \\text{ from the table}"
+        },
+        {
+          "text": "P_lim = min(0.1·F_e·A_g, 0.1·F_y·A_g)",
+          "latex": "P_{lim} = \\min(0.1 F_e A_g, 0.1 F_y A_g)"
+        }
+      ],
+      "assumptions": [
+        "E = 200 000 MPa.",
+        "The yield deflection is that of the equivalent bilinear resistance."
+      ],
+      "limitations": [
+        "AISC N690 covers safety-related steel structures of nuclear facilities. Special rules of the regulator apply too.",
+        "Perforation of steel plates and reaction forces on supports are not checked. For steel-plate composite walls see mechanical/G-7787.",
+        "Members must also meet the bracing and detailing rules for highly ductile members.",
+        "The connections must be stronger than the member at its expected strength.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC N690-24, Specification for Safety-Related Steel Structures for Nuclear Facilities, October 4, 2024",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Appendix N10, sections N10.1.2, N10.2.1 and N10.2.4, equation A-N10-1, Tables A-N10.1.1, A-N10.2.1 and A-N10.2.2",
+          "url": "https://www.aisc.org/standards",
+          "note": "Dynamic increase factors, limiting width-to-thickness ratios and permissible ductility ratios. Method cited; text not reproduced. Read on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/G-7787",
+        "mechanical/G-7788",
+        "mechanical/G-1407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 11,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "AISC N690",
+        "nuclear facility steel structure",
+        "核设施 钢结构 AISC N690",
+        "dynamic increase factor steel",
+        "DIF impactive impulsive loads",
+        "permissible ductility ratio steel beam blast",
+        "missile impact ductility nuclear",
+        "strain rate yield strength increase",
+        "pipe rupture jet impact steel ductility",
+        "动力提高系数 钢材",
+        "冲击荷载 延性比 限值",
+        "爆炸荷载 钢梁 延性比",
+        "核电厂 飞射物 钢结构 延性"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7786-aisc-nuclear-impact-blast",
+      "guidance": "Use this for steel members that must survive a missile, a pipe whip or a blast. First find the largest displacement with a dynamic analysis, then compare it with the permitted ductility here. Walls and connections must not fail before the member yields. It is part of the hosted service.",
+      "updated": "2026-12-25T17:57:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "814f61c391491b8d",
+      "featured_case": "G-7786-V1",
+      "featured_cases": [
+        {
+          "id": "G-7786-V1",
+          "title": "Beam struck by a missile",
+          "kind": "hand_calculation",
+          "source": "ANSI/AISC N690-24, appendix N10, 0.30·√(E/(R_y·F_y)), μ_p = 10; 0.1·300·10000 = 300 kN.",
+          "inputs": {
+            "material": "steel_shape",
+            "response": "inelastic",
+            "yield_strength": "345.0 MPa",
+            "tensile_strength": "450.0 MPa",
+            "element": "open_flange_or_leg",
+            "width_ratio": 6.5,
+            "ry": 1.1,
+            "action": "bending_open_section",
+            "largest_deflection": "60 mm",
+            "yield_deflection": "10 mm",
+            "area": "10000 mm^2",
+            "elastic_buckling_stress": "300 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "dynamic_yield": {
+                "value": 379.5,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "dynamic_tensile": {
+                "value": 472.5,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "yield_increase": {
+                "value": 1.1,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "ultimate_increase": {
+                "value": 1.05,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "concrete_increase": {
+                "value": 1.25,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "ratio_limit": {
+                "value": 6.887,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "ratio_use": {
+                "value": 0.943807,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "permitted_ductility": {
+                "value": 10.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "needed_ductility": {
+                "value": 6.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "ductility_use": {
+                "value": 0.6,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "compression_limit": {
+                "value": 300.0,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "concrete_shear_increase": {
+                "value": 1.1,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-6110",
       "name": "Haunched moment joint: haunch flange, sharp end and welds (SCI P398)",
       "version": "1.0.0",
