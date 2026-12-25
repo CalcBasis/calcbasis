@@ -34730,7 +34730,7 @@ Related: `mechanical/C-2201`, `mechanical/C-2405`, `mechanical/C-2406`, `mechani
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A sand slope steeper than every curve of the chart is refused with a message.
+- 2026-12-25 · 1.0.1 · change · A sand slope steeper than every curve of the chart is refused with a message. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - 2026-12-23 · 1.0.0 · added · First release. ([#557](https://github.com/CalcBasis/calcbasis/pull/557))
 
 ## mechanical/C-2208
@@ -40824,7 +40824,7 @@ Related: `mechanical/C-4101`, `mechanical/C-4301`, `mechanical/C-4202`, `mechani
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A footing so small that the punching cone reaches its edge now gets the GB 50007 result (shear at the column face, 8.2.9).
+- 2026-12-25 · 1.0.1 · change · A footing so small that the punching cone reaches its edge now gets the GB 50007 result (shear at the column face, 8.2.9). ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - 2026-12-23 · 1.0.0 · added · First release. ([#557](https://github.com/CalcBasis/calcbasis/pull/557))
 
 ## mechanical/C-4401
