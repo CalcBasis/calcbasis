@@ -361590,6 +361590,1932 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/Q-7005",
+      "name": "Polytropic work of a real gas from the end points and a middle point",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Polytropic work and efficiency of a compressor test with a real gas by the methods of Schultz, Sandberg and Colby, Mallen and Saville, and Huntington with three points, from gas properties of a reference equation of state, and how far the methods differ.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "suction_pressure",
+          "description": "Absolute total pressure at the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "discharge_pressure",
+          "description": "Absolute total pressure at the discharge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "suction_temperature",
+          "description": "Total temperature at the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "discharge_temperature",
+          "description": "Total temperature at the discharge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "suction_volume",
+          "description": "Specific volume at the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_1",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "v_{1}"
+        },
+        {
+          "name": "discharge_volume",
+          "description": "Specific volume at the discharge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_2",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "v_{2}"
+        },
+        {
+          "name": "isentropic_volume",
+          "description": "Specific volume at the discharge pressure and the entropy of the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_2s",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "v_{\\mathrm{2s}}"
+        },
+        {
+          "name": "suction_enthalpy",
+          "description": "Specific enthalpy at the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_1",
+          "unit": "kJ/kg",
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "discharge_enthalpy",
+          "description": "Specific enthalpy at the discharge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_2",
+          "unit": "kJ/kg",
+          "symbol_latex": "h_2"
+        },
+        {
+          "name": "isentropic_enthalpy",
+          "description": "Specific enthalpy at the discharge pressure and the entropy of the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_2s",
+          "unit": "kJ/kg",
+          "symbol_latex": "h_{\\mathrm{2s}}"
+        },
+        {
+          "name": "suction_entropy",
+          "description": "Specific entropy at the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_1",
+          "unit": "kJ/(kg*K)",
+          "symbol_latex": "s_{1}"
+        },
+        {
+          "name": "discharge_entropy",
+          "description": "Specific entropy at the discharge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_2",
+          "unit": "kJ/(kg*K)",
+          "symbol_latex": "s_{2}"
+        },
+        {
+          "name": "middle_temperature",
+          "description": "Temperature of the middle point, for the three point method. Begin with the geometric mean of the absolute end temperatures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "middle_volume",
+          "description": "Specific volume at the middle pressure √(p_1·p_2) and this temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_m",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "v_m"
+        },
+        {
+          "name": "middle_entropy",
+          "description": "Specific entropy there.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_m",
+          "unit": "kJ/(kg*K)",
+          "symbol_latex": "s_{m}"
+        },
+        {
+          "name": "middle_heat_capacity",
+          "description": "Specific heat at constant pressure there.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_pm",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_{\\mathrm{pm}}"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "polytropic_work",
+          "description": "Polytropic work: three point method with a middle point, otherwise Sandberg and Colby.",
+          "unit": "kJ/kg",
+          "symbol": "w_p",
+          "symbol_latex": "w_p"
+        },
+        {
+          "name": "polytropic_efficiency",
+          "description": "Polytropic efficiency from it.",
+          "unit": "1",
+          "symbol": "η_p",
+          "symbol_latex": "\\eta_p"
+        },
+        {
+          "name": "spread",
+          "description": "Largest difference between the methods over the polytropic work.",
+          "unit": "%",
+          "symbol": "Δ_w",
+          "symbol_latex": "\\Delta_{w}"
+        },
+        {
+          "name": "schultz_work",
+          "description": "Polytropic work after Schultz.",
+          "unit": "kJ/kg",
+          "symbol": "w_S",
+          "symbol_latex": "w_{S}"
+        },
+        {
+          "name": "schultz_efficiency",
+          "description": "Efficiency after Schultz.",
+          "unit": "1",
+          "symbol": "η_S",
+          "symbol_latex": "\\eta_{S}"
+        },
+        {
+          "name": "sandberg_colby_work",
+          "description": "Polytropic work after Sandberg and Colby.",
+          "unit": "kJ/kg",
+          "symbol": "w_C",
+          "symbol_latex": "w_{C}"
+        },
+        {
+          "name": "sandberg_colby_efficiency",
+          "description": "Efficiency after Sandberg and Colby.",
+          "unit": "1",
+          "symbol": "η_C",
+          "symbol_latex": "\\eta_{C}"
+        },
+        {
+          "name": "mallen_saville_work",
+          "description": "Polytropic work after Mallen and Saville.",
+          "unit": "kJ/kg",
+          "symbol": "w_M",
+          "symbol_latex": "w_{M}"
+        },
+        {
+          "name": "mallen_saville_efficiency",
+          "description": "Efficiency after Mallen and Saville.",
+          "unit": "1",
+          "symbol": "η_M",
+          "symbol_latex": "\\eta_M"
+        },
+        {
+          "name": "huntington_work",
+          "description": "Polytropic work by Huntington's three point method.",
+          "unit": "kJ/kg",
+          "symbol": "w_H",
+          "symbol_latex": "w_{H}"
+        },
+        {
+          "name": "huntington_efficiency",
+          "description": "Efficiency by Huntington's three point method.",
+          "unit": "1",
+          "symbol": "η_H",
+          "symbol_latex": "\\eta_{H}"
+        },
+        {
+          "name": "middle_pressure",
+          "description": "Pressure at which to read the middle point.",
+          "unit": "kPa",
+          "symbol": "p_m",
+          "symbol_latex": "p_{m}"
+        },
+        {
+          "name": "next_middle_temperature",
+          "description": "Better temperature of the middle point.",
+          "unit": "degC",
+          "symbol": "t_n",
+          "symbol_latex": "t_{n}"
+        },
+        {
+          "name": "isentropic_efficiency",
+          "description": "Isentropic efficiency.",
+          "unit": "1",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "gas_work",
+          "description": "Work given to the gas.",
+          "unit": "kJ/kg",
+          "symbol": "w_i",
+          "symbol_latex": "w_{i}"
+        },
+        {
+          "name": "gas_power",
+          "description": "Power given to the gas.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "schultz_factor",
+          "description": "Factor of Schultz.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "sandberg_colby_factor",
+          "description": "Factor of Sandberg and Colby.",
+          "unit": "1",
+          "symbol": "f_C",
+          "symbol_latex": "f_{C}"
+        },
+        {
+          "name": "volume_exponent",
+          "description": "Exponent n of the path p·v^n.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "isentropic_volume_exponent",
+          "description": "Exponent of the isentropic path.",
+          "unit": "1",
+          "symbol": "n_s",
+          "symbol_latex": "n_s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "suction_compressibility",
+          "description": "Compressibility factor at the suction.",
+          "unit": "1",
+          "symbol": "Z_1",
+          "symbol_latex": "Z_{1}"
+        },
+        {
+          "name": "discharge_compressibility",
+          "description": "Compressibility factor at the discharge.",
+          "unit": "1",
+          "symbol": "Z_2",
+          "symbol_latex": "Z_{2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "n = ln(p_2/p_1)/ln(v_1/v_2), w_S = f·n/(n − 1)·(p_2·v_2 − p_1·v_1)",
+          "latex": "n = \\frac{\\ln(p_2/p_1)}{\\ln(v_1/v_2)}, \\quad w_S = f \\, \\frac{n}{n - 1} (p_2 v_2 - p_1 v_1)"
+        },
+        {
+          "text": "f = (h_2s − h_1)/(n_s/(n_s − 1)·(p_2·v_2s − p_1·v_1))",
+          "latex": "f = \\frac{h_{2s} - h_1}{\\frac{n_s}{n_s - 1} (p_2 v_{2s} - p_1 v_1)}"
+        },
+        {
+          "text": "w_C = h_2 − h_1 − (T_1 + T_2)/2·(s_2 − s_1)",
+          "latex": "w_C = h_2 - h_1 - \\frac{T_1 + T_2}{2} (s_2 - s_1)"
+        },
+        {
+          "text": "w_M = h_2 − h_1 − (s_2 − s_1)·(T_2 − T_1)/ln(T_2/T_1)",
+          "latex": "w_M = h_2 - h_1 - (s_2 - s_1) \\frac{T_2 - T_1}{\\ln(T_2/T_1)}"
+        },
+        {
+          "text": "Z = a + b·p/p_1 + c·ln(p/p_1) through the three points",
+          "latex": "Z = a + b \\, \\frac{p}{p_1} + c \\ln \\frac{p}{p_1}"
+        },
+        {
+          "text": "1/η_H = 1 + (s_2 − s_1)/(R·(a·ln r + b·(r − 1) + c/2·ln²r)), r = p_2/p_1",
+          "latex": "\\frac{1}{\\eta_H} = 1 + \\frac{s_2 - s_1}{R \\left( a \\ln r + b (r - 1) + \\frac{c}{2} \\ln^2 r \\right)}, \\quad r = \\frac{p_2}{p_1}"
+        }
+      ],
+      "assumptions": [
+        "One uncooled section without side streams, one gas phase from end to end.",
+        "Constant polytropic efficiency along the path.",
+        "Heat loss, seal leakage and mechanical losses are not part of the gas work."
+      ],
+      "limitations": [
+        "The result is as good as the properties: take all of them from one reference equation of state.",
+        "Schultz's variant with the compressibility functions X and Y is left out, because it can be wrong by more than 10 %.",
+        "This is not a full acceptance test by a test code."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Centrifugal compressor performance: making enlightened analysis decisions",
+          "license_status": "method_cited",
+          "publisher": "Turbomachinery Laboratory, Texas A&M Engineering Experiment Station",
+          "year": 2017,
+          "section": "Equations (1) to (10), (42) to (44), (49) to (60), tables 6 and 7",
+          "url": "https://oaktrust.library.tamu.edu/bitstream/1969.1/166782/1/11_Evans.pdf",
+          "note": "B. F. Evans and S. Huble, 46th Turbomachinery Symposium. The methods of Huntington (1985), Mallen and Saville (1977) and Sandberg and Colby (2013) were read as restated there. Examples of table 7 are verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/Q-7004",
+        "mechanical/Q-7006",
+        "mechanical/Q-7104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 7,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "Huntington three point method",
+        "Mallen Saville",
+        "Sandberg Colby",
+        "Schultz",
+        "polytropic head",
+        "compressor performance test",
+        "real gas",
+        "PTC 10",
+        "多变压头",
+        "三点法",
+        "真实气体",
+        "压缩机性能试验",
+        "多变效率",
+        "端点法"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7005-real-gas-end-points",
+      "guidance": "Read all properties from one reference equation of state. For the three point method begin with the geometric mean of the absolute temperatures and repeat with next_middle_temperature until it stays the same. When the methods differ by more than 1 %, prefer the three point result or Q-7006. It is part of the hosted service.",
+      "updated": "2026-12-25T17:32:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "83edb689108da815",
+      "featured_case": "Q-7005-1",
+      "featured_cases": [
+        {
+          "id": "Q-7005-1",
+          "title": "Methane at 7 to 13 MPa",
+          "kind": "published",
+          "source": "Evans and Huble (2017), table 7, case SC AN: work by the small stage method and errors of the methods. Properties at the end points from the reference equation of state in CoolProp.",
+          "inputs": {
+            "suction_pressure": "6894.757293 kPa",
+            "discharge_pressure": "13038.67552 kPa",
+            "suction_temperature": "37.77777778 degC",
+            "discharge_temperature": "98.55555556 degC",
+            "molar_mass": "16.0428 g/mol",
+            "suction_volume": "0.02121436916 m**3/kg",
+            "discharge_volume": "0.01395744441 m**3/kg",
+            "isentropic_volume": "0.01351718323 m**3/kg",
+            "suction_enthalpy": "875.8023193 kJ/kg",
+            "discharge_enthalpy": "1002.461763 kJ/kg",
+            "isentropic_enthalpy": "978.0308184 kJ/kg",
+            "suction_entropy": "4.429300966 kJ/(kg*K)",
+            "discharge_entropy": "4.495783297 kJ/(kg*K)",
+            "middle_temperature": "67.32306492 degC",
+            "middle_volume": "0.01716573947 m**3/kg",
+            "middle_entropy": "4.462212894 kJ/(kg*K)",
+            "middle_heat_capacity": "2.790113783 kJ/(kg*K)"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "schultz_work": {
+                "value": 104.008974,
+                "unit": "kJ/kg",
+                "rel_tol": 0.0012
+              },
+              "sandberg_colby_work": {
+                "value": 104.040188,
+                "unit": "kJ/kg",
+                "rel_tol": 0.0012
+              },
+              "mallen_saville_work": {
+                "value": 104.100535,
+                "unit": "kJ/kg",
+                "rel_tol": 0.0012
+              },
+              "huntington_work": {
+                "value": 104.049552,
+                "unit": "kJ/kg",
+                "rel_tol": 0.0012
+              },
+              "schultz_efficiency": {
+                "value": 0.820604476,
+                "unit": "1",
+                "rel_tol": 0.0012
+              },
+              "mallen_saville_efficiency": {
+                "value": 0.821326868,
+                "unit": "1",
+                "rel_tol": 0.0012
+              },
+              "huntington_efficiency": {
+                "value": 0.820924627,
+                "unit": "1",
+                "rel_tol": 0.0012
+              }
+            }
+          }
+        },
+        {
+          "id": "Q-7005-8",
+          "title": "Air as an ideal gas",
+          "kind": "hand_calculation",
+          "source": "Worked by hand from the formulas: Schultz, Mallen and Saville and Huntington are exact for an ideal gas with constant heat capacity.",
+          "inputs": {
+            "suction_pressure": "100 kPa",
+            "discharge_pressure": "300 kPa",
+            "suction_temperature": "20 degC",
+            "discharge_temperature": "160.8506167 degC",
+            "molar_mass": "28.9647 g/mol",
+            "suction_volume": "0.8415017992 m**3/kg",
+            "discharge_volume": "0.415273523 m**3/kg",
+            "isentropic_volume": "0.3839318598 m**3/kg",
+            "suction_enthalpy": "294.5256297 kJ/kg",
+            "discharge_enthalpy": "436.0371992 kJ/kg",
+            "isentropic_enthalpy": "403.1284528 kJ/kg",
+            "suction_entropy": "0 kJ/(kg*K)",
+            "discharge_entropy": "0.07884054388 kJ/(kg*K)",
+            "middle_temperature": "83.53933372 degC",
+            "middle_volume": "0.5911458507 m**3/kg",
+            "middle_entropy": "0.03942027194 kJ/(kg*K)",
+            "middle_heat_capacity": "1.00469258 kJ/(kg*K)",
+            "mass_flow": "2 kg/s"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "schultz_efficiency": {
+                "value": 0.8,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "mallen_saville_efficiency": {
+                "value": 0.8,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "huntington_efficiency": {
+                "value": 0.8,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "sandberg_colby_efficiency": {
+                "value": 0.797440766,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "polytropic_work": {
+                "value": 113.209256,
+                "unit": "kJ/kg",
+                "rel_tol": 1e-06
+              },
+              "gas_work": {
+                "value": 141.511569,
+                "unit": "kJ/kg",
+                "rel_tol": 1e-06
+              },
+              "gas_power": {
+                "value": 283.023139,
+                "unit": "kW",
+                "rel_tol": 1e-06
+              },
+              "isentropic_efficiency": {
+                "value": 0.767448368,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "schultz_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "next_middle_temperature": {
+                "value": 83.5393337,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "middle_pressure": {
+                "value": 173.205081,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/Q-7006",
+      "name": "Compression of a real gas in small steps",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Discharge temperature or polytropic efficiency, polytropic work and power of an uncooled compressor for a real gas or mixture, stepped along the path with constant efficiency and the equation of state of Peng-Robinson or Soave-Redlich-Kwong.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "components",
+          "description": "Components of the gas.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "fraction",
+              "description": "Mole fraction.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "x"
+            },
+            {
+              "name": "critical_temperature",
+              "description": "Critical temperature.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_c",
+              "unit": "degC",
+              "range": {
+                "hard_min": -273.15,
+                "hard_min_exclusive": true,
+                "unit": "degC"
+              },
+              "symbol_latex": "t_c"
+            },
+            {
+              "name": "critical_pressure",
+              "description": "Critical pressure.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "p_c",
+              "unit": "kPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kPa"
+              },
+              "symbol_latex": "p_{c}"
+            },
+            {
+              "name": "acentric_factor",
+              "description": "Acentric factor.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "ω",
+              "unit": "1",
+              "range": {
+                "hard_min": -0.5,
+                "hard_min_exclusive": false,
+                "hard_max": 1.5,
+                "unit": "1"
+              },
+              "symbol_latex": "\\omega"
+            },
+            {
+              "name": "molar_mass",
+              "description": "Molar mass.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "M",
+              "unit": "g/mol",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "g/mol"
+              },
+              "symbol_latex": "M"
+            },
+            {
+              "name": "heat_capacity_low",
+              "description": "Specific heat of the ideal gas at constant pressure, at the low temperature.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "c_a",
+              "unit": "kJ/(kg*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kJ/(kg*K)"
+              },
+              "symbol_latex": "c_{a}"
+            },
+            {
+              "name": "heat_capacity_high",
+              "description": "The same at the high temperature.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "c_b",
+              "unit": "kJ/(kg*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kJ/(kg*K)"
+              },
+              "symbol_latex": "c_{b}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "low_temperature",
+          "description": "Temperature of the first value of the specific heats.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{a}"
+        },
+        {
+          "name": "high_temperature",
+          "description": "Temperature of the second value. Take both near the ends of the path; between them the specific heat is a straight line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "suction_pressure",
+          "description": "Absolute total pressure at the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "discharge_pressure",
+          "description": "Absolute total pressure at the discharge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "suction_temperature",
+          "description": "Total temperature at the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "discharge_temperature",
+          "description": "Measured total temperature at the discharge, to find the efficiency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "polytropic_efficiency",
+          "description": "Polytropic efficiency, to find the discharge temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_p"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "equation",
+          "description": "Equation of state.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "peng_robinson",
+            "soave_redlich_kwong"
+          ],
+          "default": {
+            "value": "peng_robinson",
+            "reason": "nearer to the published results for carbon dioxide"
+          }
+        },
+        {
+          "name": "interaction",
+          "description": "Interaction parameter of all unlike pairs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_ij",
+          "unit": "1",
+          "range": {
+            "hard_min": -0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no fitted value given",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{\\mathrm{ij}}"
+        },
+        {
+          "name": "steps",
+          "description": "Number of steps of equal pressure ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "j",
+          "unit": "1",
+          "range": {
+            "hard_min": 10,
+            "hard_min_exclusive": false,
+            "hard_max": 200,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 100,
+            "reason": "reference of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "j"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "polytropic_work",
+          "description": "Polytropic work.",
+          "unit": "kJ/kg",
+          "symbol": "w_p",
+          "symbol_latex": "w_p"
+        },
+        {
+          "name": "efficiency",
+          "description": "Polytropic efficiency.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Total temperature at the discharge.",
+          "unit": "degC",
+          "symbol": "t_o",
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "gas_work",
+          "description": "Work given to the gas.",
+          "unit": "kJ/kg",
+          "symbol": "w_i",
+          "symbol_latex": "w_{i}"
+        },
+        {
+          "name": "gas_power",
+          "description": "Power given to the gas.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "isentropic_efficiency",
+          "description": "Isentropic efficiency.",
+          "unit": "1",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "isentropic_temperature",
+          "description": "Temperature at the end of the isentropic path.",
+          "unit": "degC",
+          "symbol": "t_2s",
+          "symbol_latex": "t_{\\mathrm{2s}}"
+        },
+        {
+          "name": "suction_compressibility",
+          "description": "Compressibility factor at the suction.",
+          "unit": "1",
+          "symbol": "Z_1",
+          "symbol_latex": "Z_{1}"
+        },
+        {
+          "name": "discharge_compressibility",
+          "description": "Compressibility factor at the discharge.",
+          "unit": "1",
+          "symbol": "Z_2",
+          "symbol_latex": "Z_{2}"
+        },
+        {
+          "name": "suction_density",
+          "description": "Density at the suction.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_1",
+          "symbol_latex": "\\rho_1"
+        },
+        {
+          "name": "discharge_density",
+          "description": "Density at the discharge.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_2",
+          "symbol_latex": "\\rho_2"
+        },
+        {
+          "name": "suction_flow",
+          "description": "Volume flow at the suction.",
+          "unit": "m**3/hour",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_{1}"
+        },
+        {
+          "name": "first_exponent",
+          "description": "Exponent of p·v^n in the first step.",
+          "unit": "1",
+          "symbol": "n_1",
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "last_exponent",
+          "description": "Exponent of p·v^n in the last step.",
+          "unit": "1",
+          "symbol": "n_2",
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "schultz_deviation",
+          "description": "Work after Schultz from the end points against the path.",
+          "unit": "%",
+          "symbol": "e_S",
+          "symbol_latex": "e_{S}"
+        },
+        {
+          "name": "step_error",
+          "description": "Change of the work with half the number of steps.",
+          "unit": "%",
+          "symbol": "e_j",
+          "symbol_latex": "e_{j}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mixture_molar_mass",
+          "description": "Molar mass of the mixture.",
+          "unit": "g/mol",
+          "symbol": "M_m",
+          "symbol_latex": "M_{m}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p = R·T/(V − b) − a/((V + c)·(V + d))",
+          "latex": "p = \\frac{R T}{V - b} - \\frac{a}{(V + c)(V + d)}"
+        },
+        {
+          "text": "a = Σ_i Σ_j x_i·x_j·(1 − k_ij)·√(a_i·a_j), b = Σ_i x_i·b_i",
+          "latex": "a = \\sum_i \\sum_j x_i x_j (1 - k_{ij}) \\sqrt{a_i a_j}, \\quad b = \\sum_i x_i b_i"
+        },
+        {
+          "text": "p_(i+1) = p_i·(p_2/p_1)^(1/j)",
+          "latex": "p_{i+1} = p_i \\left( \\frac{p_2}{p_1} \\right)^{1/j}"
+        },
+        {
+          "text": "Δh_i = (h(p_(i+1), s_i) − h_i)/η, w_p = Σ_i η·Δh_i",
+          "latex": "\\Delta h_i = \\frac{h(p_{i+1}, s_i) - h_i}{\\eta}, \\quad w_p = \\sum_i \\eta \\, \\Delta h_i"
+        },
+        {
+          "text": "h = h_0 + p·V − R·T + (T·a′ − a)·L, s = s_0 + R·ln((V − b)·p_0/(R·T)) + a′·L",
+          "latex": "h = h_0 + p V - R T + (T a' - a) L, \\quad s = s_0 + R \\ln \\frac{(V - b) p_0}{R T} + a' L"
+        },
+        {
+          "text": "L = ln((V + c)/(V + d))/(c − d)",
+          "latex": "L = \\frac{1}{c - d} \\ln \\frac{V + c}{V + d}"
+        }
+      ],
+      "assumptions": [
+        "One uncooled section without side streams.",
+        "Constant polytropic efficiency along the path.",
+        "The specific heat of the ideal gas is a straight line through the two values."
+      ],
+      "limitations": [
+        "Compared with the published examples calculated with a reference equation of state, the work for methane at 7 to 13 MPa is about 2 % low with Peng-Robinson, and the efficiency for carbon dioxide between 7 and 48 MPa 5 to 7 % high. Use Q-7005 with reference properties for acceptance tests.",
+        "A liquid is only noticed for the mixture taken as one fluid; check the dew point separately.",
+        "Side streams, cooling and wet gas are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Centrifugal compressor performance: making enlightened analysis decisions",
+          "license_status": "method_cited",
+          "publisher": "Turbomachinery Laboratory, Texas A&M Engineering Experiment Station",
+          "year": 2017,
+          "section": "Equations (13), (14) and (30), table 4, appendix B: small stage method",
+          "url": "https://oaktrust.library.tamu.edu/bitstream/1969.1/166782/1/11_Evans.pdf",
+          "note": "B. F. Evans and S. Huble, 46th Turbomachinery Symposium. The method of Hundseid and others (2006) and the constants of both equations of state were read there."
+        },
+        {
+          "title": "Binary equation of state: Peng-Robinson (original, non-translated)",
+          "license_status": "public_domain",
+          "publisher": "National Institute of Standards and Technology",
+          "section": "Mixing rules",
+          "url": "https://trc.nist.gov/TDE/Help/TDE103b/Model_Fitting_Control_Center/Activity_Coefficient_Model_Fitting/BinaryEOS-Peng-Robinson.htm"
+        },
+        {
+          "title": "Enthalpy and entropy of a cubic equation of state (own derivation)",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Integrals of the equation of state from zero pressure to the volume of the gas at constant temperature. They were compared with numerical integration."
+        }
+      ],
+      "related": [
+        "mechanical/Q-7005",
+        "mechanical/Q-7004",
+        "mechanical/Q-7009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 15,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "published": 5,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "small stage method",
+        "Peng-Robinson",
+        "Soave Redlich Kwong",
+        "real gas compression",
+        "equation of state",
+        "numerical integration",
+        "CO2 compressor",
+        "discharge temperature",
+        "真实气体压缩",
+        "状态方程",
+        "逐步积分",
+        "小级法",
+        "排气温度",
+        "二氧化碳压缩"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7006-real-gas-path",
+      "guidance": "Give the discharge temperature to find the efficiency of a test, or the efficiency to find the discharge temperature of a design. Take critical data and heat capacities from a property database and choose the two temperatures of the heat capacity near the ends of the path. For acceptance tests use Q-7005 with reference properties. It is part of the hosted service.",
+      "updated": "2026-12-25T17:32:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "9574d4a510d61e5a",
+      "featured_case": "Q-7006-1",
+      "featured_cases": [
+        {
+          "id": "Q-7006-1",
+          "title": "Methane at low pressure",
+          "kind": "published",
+          "source": "Evans and Huble (2017), table 7, case SC AW, calculated there with a reference equation of state. The tolerance is the known error of a cubic equation.",
+          "inputs": {
+            "components": [
+              {
+                "fraction": 1.0,
+                "critical_temperature": "-82.58599735 degC",
+                "critical_pressure": "4599.200474 kPa",
+                "acentric_factor": 0.01142,
+                "molar_mass": "16.0428 g/mol",
+                "heat_capacity_low": "2.256722986 kJ/(kg*K)",
+                "heat_capacity_high": "2.589549739 kJ/(kg*K)"
+              }
+            ],
+            "low_temperature": "37.77777778 degC",
+            "high_temperature": "143.3333333 degC",
+            "suction_pressure": "689.4757293 kPa",
+            "discharge_pressure": "2068.427188 kPa",
+            "suction_temperature": "37.77777778 degC",
+            "discharge_temperature": "143.3333333 degC"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "polytropic_work": {
+                "value": 204.535871,
+                "unit": "kJ/kg",
+                "rel_tol": 0.01
+              },
+              "efficiency": {
+                "value": 0.8165,
+                "unit": "1",
+                "rel_tol": 0.01
+              }
+            }
+          }
+        },
+        {
+          "id": "Q-7006-10",
+          "title": "Nearly ideal gas",
+          "kind": "hand_calculation",
+          "source": "Worked by hand from the formulas: with a critical point far away the gas is ideal and each step multiplies the temperature by 1 + (r^(R/(c·j)) − 1)/η.",
+          "inputs": {
+            "components": [
+              {
+                "fraction": 1.0,
+                "critical_temperature": "-272.15 degC",
+                "critical_pressure": "10000000 kPa",
+                "acentric_factor": 0.0,
+                "molar_mass": "28.9647 g/mol",
+                "heat_capacity_low": "1.005 kJ/(kg*K)",
+                "heat_capacity_high": "1.005 kJ/(kg*K)"
+              }
+            ],
+            "low_temperature": "0 degC",
+            "high_temperature": "100 degC",
+            "suction_pressure": "100 kPa",
+            "discharge_pressure": "300 kPa",
+            "suction_temperature": "20 degC",
+            "polytropic_efficiency": 0.8,
+            "steps": 50
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "outlet_temperature": {
+                "value": 160.66544,
+                "unit": "degC",
+                "rel_tol": 1e-05
+              },
+              "polytropic_work": {
+                "value": 113.095014,
+                "unit": "kJ/kg",
+                "rel_tol": 1e-05
+              },
+              "gas_work": {
+                "value": 141.368768,
+                "unit": "kJ/kg",
+                "rel_tol": 1e-05
+              },
+              "isentropic_temperature": {
+                "value": 128.057052,
+                "unit": "degC",
+                "rel_tol": 1e-05
+              },
+              "suction_compressibility": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "discharge_compressibility": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/Q-7207",
+      "name": "Recycle valve time and pipe volume that keep a compressor out of surge at a trip",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Longest time a centrifugal compressor stays out of surge after its driver trips, by the impedance method, with the valve delay, the pipe length and the gas volume between recycle valve and compressor that this time allows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "suction_pressure",
+          "description": "Absolute suction pressure at the trip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "discharge_pressure",
+          "description": "Absolute discharge pressure at the trip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "suction_temperature",
+          "description": "Suction temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "suction_density",
+          "description": "Density of the gas at the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_1",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_1"
+        },
+        {
+          "name": "compressibility",
+          "description": "Mean compressibility factor between suction and discharge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Z_{a}"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of the specific heats cp/cv of the gas at the mean temperature (1.4 for air).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "suction_sound_speed",
+          "description": "Speed of sound at the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_1",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "c_{1}"
+        },
+        {
+          "name": "discharge_sound_speed",
+          "description": "Speed of sound at the discharge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_2",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "c_{2}"
+        },
+        {
+          "name": "suction_diameter",
+          "description": "Inside diameter of the suction pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "discharge_diameter",
+          "description": "Inside diameter of the discharge pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_2"
+        },
+        {
+          "name": "flow",
+          "description": "Volume flow at suction conditions at the trip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_o",
+          "unit": "m**3/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/s"
+          },
+          "symbol_latex": "Q_{o}"
+        },
+        {
+          "name": "head",
+          "description": "Isentropic work at the trip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_o",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "H_{o}"
+        },
+        {
+          "name": "surge_flow",
+          "description": "Volume flow at the surge limit at the same speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_so",
+          "unit": "m**3/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/s"
+          },
+          "symbol_latex": "Q_{\\mathrm{so}}"
+        },
+        {
+          "name": "surge_head",
+          "description": "Isentropic work at the surge limit at the same speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_so",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "H_{\\mathrm{so}}"
+        },
+        {
+          "name": "speed",
+          "description": "Speed at the trip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_o",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N_{o}"
+        },
+        {
+          "name": "inertia",
+          "description": "Moment of inertia of compressor and driver, at the speed of the compressor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "kg*m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg*m**2"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "efficiency",
+          "description": "Isentropic efficiency.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_a"
+        },
+        {
+          "name": "mechanical_efficiency",
+          "description": "Mechanical efficiency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no mechanical losses",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_m"
+        },
+        {
+          "name": "residual_energy",
+          "description": "Energy that the driver still gives after the trip, for example from fuel left in a gas turbine.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_r",
+          "unit": "kJ",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kJ"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the power ends at once",
+            "unit": "kJ"
+          },
+          "symbol_latex": "E_{r}"
+        },
+        {
+          "name": "valve_delay",
+          "description": "Time from the trip until the recycle valve begins to open.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_v",
+          "unit": "ms",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "ms"
+          },
+          "symbol_latex": "t_{v}"
+        },
+        {
+          "name": "discharge_length",
+          "description": "Pipe length from the compressor discharge to the recycle valve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "L_2"
+        },
+        {
+          "name": "suction_length",
+          "description": "Pipe length from the recycle valve to the compressor suction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "L_1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "time_to_surge",
+          "description": "Longest time from the trip without surge.",
+          "unit": "ms",
+          "symbol": "t_s",
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "discharge_arrival",
+          "description": "Time until the expansion wave reaches the discharge.",
+          "unit": "ms",
+          "symbol": "τ_2",
+          "symbol_latex": "\\tau_{2}"
+        },
+        {
+          "name": "suction_arrival",
+          "description": "Time until the pressure wave reaches the suction.",
+          "unit": "ms",
+          "symbol": "τ_1",
+          "symbol_latex": "\\tau_{1}"
+        },
+        {
+          "name": "time_reserve",
+          "description": "Time to surge less the time of the first wave.",
+          "unit": "ms",
+          "symbol": "t_r",
+          "symbol_latex": "t_{r}"
+        },
+        {
+          "name": "longest_valve_delay",
+          "description": "Longest delay of the valve for the given pipes.",
+          "unit": "ms",
+          "symbol": "t_vm",
+          "symbol_latex": "t_{\\mathrm{vm}}"
+        },
+        {
+          "name": "longest_discharge_length",
+          "description": "Longest pipe between discharge and valve for the given delay.",
+          "unit": "m",
+          "symbol": "L_2m",
+          "symbol_latex": "L_{\\mathrm{2m}}"
+        },
+        {
+          "name": "largest_discharge_volume",
+          "description": "Gas volume of this pipe.",
+          "unit": "m**3",
+          "symbol": "V_2m",
+          "symbol_latex": "V_{\\mathrm{2m}}"
+        },
+        {
+          "name": "longest_suction_length",
+          "description": "Longest pipe between valve and suction for the given delay.",
+          "unit": "m",
+          "symbol": "L_1m",
+          "symbol_latex": "L_{\\mathrm{1m}}"
+        },
+        {
+          "name": "largest_suction_volume",
+          "description": "Gas volume of this pipe.",
+          "unit": "m**3",
+          "symbol": "V_1m",
+          "symbol_latex": "V_{\\mathrm{1m}}"
+        },
+        {
+          "name": "needed_inertia",
+          "description": "Moment of inertia with which surge would just be avoided.",
+          "unit": "kg*m**2",
+          "symbol": "I_n",
+          "symbol_latex": "I_{n}"
+        },
+        {
+          "name": "inertia_number",
+          "description": "Inertia number.",
+          "unit": "1",
+          "symbol": "N_I",
+          "symbol_latex": "N_{I}"
+        },
+        {
+          "name": "speed_drop",
+          "description": "Speed drop until surge.",
+          "unit": "%",
+          "symbol": "n_d",
+          "symbol_latex": "n_{d}"
+        },
+        {
+          "name": "surge_speed",
+          "description": "Speed at which surge begins.",
+          "unit": "rpm",
+          "symbol": "N_s",
+          "symbol_latex": "N_{s}"
+        },
+        {
+          "name": "power",
+          "description": "Power that slows the train at the trip.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slope",
+          "description": "Slope of head over flow that the pipes force on the compressor.",
+          "unit": "J*s/(kg*m**3)",
+          "symbol": "S",
+          "symbol_latex": "S"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S = (k − 1)/k·(H_o + ξ)·ρ_1·(c_1/(p_1·A_1) + c_2/(p_2·A_2)), ξ = Z_a·R·T_1·k/(k − 1)",
+          "latex": "S = \\frac{k - 1}{k} (H_o + \\xi) \\rho_1 \\left( \\frac{c_1}{p_1 A_1} + \\frac{c_2}{p_2 A_2} \\right), \\quad \\xi = \\frac{Z_a R T_1 k}{k - 1}"
+        },
+        {
+          "text": "n_d = (S·(Q_o − Q_so) + H_so − H_o)/(2·H_so − S·Q_so)",
+          "latex": "n_d = \\frac{S (Q_o - Q_{so}) + H_{so} - H_o}{2 H_{so} - S Q_{so}}"
+        },
+        {
+          "text": "P = ρ_1·Q_o·H_o/(η_a·η_m), t_s = (I·ω_o²·n_d + E_r)/P",
+          "latex": "P = \\frac{\\rho_1 Q_o H_o}{\\eta_a \\eta_m}, \\quad t_s = \\frac{I \\omega_o^2 n_d + E_r}{P}"
+        },
+        {
+          "text": "τ_1 = t_v + L_1/c_1, τ_2 = t_v + L_2/c_2",
+          "latex": "\\tau_1 = t_v + \\frac{L_1}{c_1}, \\quad \\tau_2 = t_v + \\frac{L_2}{c_2}"
+        },
+        {
+          "text": "L_m = (t_s − t_v)·c, V_m = L_m·A",
+          "latex": "L_m = (t_s - t_v) c, \\quad V_m = L_m A"
+        },
+        {
+          "text": "N_I = I·ω_o²/(ρ_1·Q_so·H_so·τ)",
+          "latex": "N_I = \\frac{I \\omega_o^2}{\\rho_1 Q_{so} H_{so} \\tau}"
+        }
+      ],
+      "assumptions": [
+        "Small changes of pressure along the pipes until the first wave from the valve arrives.",
+        "Flow at the surge limit rises with the speed, head with its square; the square of the small speed drop is left out as in the source.",
+        "The power falls away at once, apart from residual_energy, and the braking power stays that at the trip."
+      ],
+      "limitations": [
+        "The first wave only begins the relief. Whether the valve is large and fast enough needs a simulation of the station.",
+        "The source asks for a simulation when the inertia number is between 30 and 100 and for a short recycle below 30.",
+        "Coolers, tees and several units in parallel are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A new approach to designing centrifugal compressor surge control systems",
+          "license_status": "method_cited",
+          "publisher": "Turbomachinery Laboratory, Texas A&M Engineering Experiment Station",
+          "section": "Methods I and II, equations (0) to (12), tables 1 to 6",
+          "url": "https://oaktrust.library.tamu.edu/bitstream/1969.1/162142/1/T12.pdf",
+          "note": "K. Botros, S. Hill and J. Grose, tutorial T12. Its three worked examples are verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/Q-7203",
+        "mechanical/Q-7202",
+        "mechanical/Q-7201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "impedance method",
+        "emergency shutdown",
+        "recycle valve pre-stroke delay",
+        "anti-surge valve",
+        "hot recycle",
+        "fast stop",
+        "surge control design",
+        "compressor trip",
+        "防喘振阀",
+        "紧急停车",
+        "热旁通",
+        "阀门延迟",
+        "循环管路容积",
+        "喘振控制"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7207-recycle-valve-time",
+      "guidance": "Take the working point closest to the surge limit and the highest speed. A positive time_reserve means that the first wave comes before surge. Then check the valve size and its stroke with a simulation of the station. Q-7203 gives the time to surge from the coast down alone. It is part of the hosted service.",
+      "updated": "2026-12-25T17:32:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "da248616601932ed",
+      "featured_case": "Q-7207-1",
+      "featured_cases": [
+        {
+          "id": "Q-7207-1",
+          "title": "Station with a valve 42 m away",
+          "kind": "published",
+          "source": "Botros, Hill and Grose, tutorial T12, tables 1 and 2.",
+          "inputs": {
+            "suction_pressure": "8202 kPa",
+            "discharge_pressure": "11352 kPa",
+            "suction_temperature": "9.85 degC",
+            "suction_density": "76.56 kg/m**3",
+            "compressibility": 0.817,
+            "molar_mass": "17.953 g/mol",
+            "heat_capacity_ratio": 1.482,
+            "suction_sound_speed": "398.39 m/s",
+            "discharge_sound_speed": "419.643 m/s",
+            "suction_diameter": "737 mm",
+            "discharge_diameter": "737 mm",
+            "flow": "4.363 m**3/s",
+            "head": "37072 J/kg",
+            "surge_flow": "3.482 m**3/s",
+            "surge_head": "38863 J/kg",
+            "speed": "5500 rpm",
+            "inertia": "117 kg*m**2",
+            "efficiency": 0.8,
+            "mechanical_efficiency": 0.96,
+            "valve_delay": "200 ms",
+            "discharge_length": "42 m",
+            "suction_length": "35 m"
+          },
+          "expect": {
+            "warnings": [
+              "surge"
+            ],
+            "results": {
+              "speed_drop": {
+                "value": 4.77176364,
+                "unit": "%",
+                "rel_tol": 0.001
+              },
+              "surge_speed": {
+                "value": 5237.553,
+                "unit": "rpm",
+                "rel_tol": 0.0001
+              },
+              "power": {
+                "value": 16124.062,
+                "unit": "kW",
+                "rel_tol": 0.0001
+              },
+              "time_to_surge": {
+                "value": 115.0,
+                "unit": "ms",
+                "rel_tol": 0.006
+              },
+              "discharge_arrival": {
+                "value": 300.09,
+                "unit": "ms",
+                "rel_tol": 0.001
+              },
+              "suction_arrival": {
+                "value": 287.85,
+                "unit": "ms",
+                "rel_tol": 0.001
+              }
+            }
+          }
+        },
+        {
+          "id": "Q-7207-7",
+          "title": "Narrow pipes and a large speed drop",
+          "kind": "hand_calculation",
+          "source": "Slope of the first example times (737/350)², then the formula for the speed drop.",
+          "inputs": {
+            "suction_pressure": "8202 kPa",
+            "discharge_pressure": "11352 kPa",
+            "suction_temperature": "9.85 degC",
+            "suction_density": "76.56 kg/m**3",
+            "compressibility": 0.817,
+            "molar_mass": "17.953 g/mol",
+            "heat_capacity_ratio": 1.482,
+            "suction_sound_speed": "398.39 m/s",
+            "discharge_sound_speed": "419.643 m/s",
+            "suction_diameter": "350 mm",
+            "discharge_diameter": "350 mm",
+            "flow": "4.363 m**3/s",
+            "head": "37072 J/kg",
+            "surge_flow": "3.482 m**3/s",
+            "surge_head": "38863 J/kg",
+            "speed": "5500 rpm",
+            "inertia": "117 kg*m**2",
+            "efficiency": 0.8,
+            "mechanical_efficiency": 0.96,
+            "valve_delay": "20 ms"
+          },
+          "expect": {
+            "warnings": [
+              "large_drop"
+            ],
+            "results": {
+              "speed_drop": {
+                "value": 18.0549693,
+                "unit": "%",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

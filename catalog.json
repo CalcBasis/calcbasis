@@ -1020,7 +1020,7 @@
   },
   "counts": {
     "available": 4265,
-    "hosted": 661,
+    "hosted": 664,
     "planned": 0
   },
   "engine_changes": [
@@ -1064081,6 +1064081,98 @@
       "featured_case": "Q-7004-V1"
     },
     {
+      "id": "mechanical/Q-7005",
+      "name": "Polytropic work of a real gas from the end points and a middle point",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Polytropic work and efficiency of a compressor test with a real gas by the methods of Schultz, Sandberg and Colby, Mallen and Saville, and Huntington with three points, from gas properties of a reference equation of state, and how far the methods differ.",
+      "methods": [
+        "Schultz, Sandberg-Colby, Mallen-Saville and Huntington as restated by Evans and Huble"
+      ],
+      "related": [
+        "mechanical/Q-7004",
+        "mechanical/Q-7006",
+        "mechanical/Q-7104"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "真实气体多变压头（端点法与三点法）",
+      "keywords": [
+        "Huntington three point method",
+        "Mallen Saville",
+        "Sandberg Colby",
+        "Schultz",
+        "polytropic head",
+        "compressor performance test",
+        "real gas",
+        "PTC 10",
+        "多变压头",
+        "三点法",
+        "真实气体",
+        "压缩机性能试验",
+        "多变效率",
+        "端点法"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7005-real-gas-end-points",
+      "guidance": "Read all properties from one reference equation of state. For the three point method begin with the geometric mean of the absolute temperatures and repeat with next_middle_temperature until it stays the same. When the methods differ by more than 1 %, prefer the three point result or Q-7006. It is part of the hosted service.",
+      "updated": "2026-12-25T17:48:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/Q-7006",
+      "name": "Compression of a real gas in small steps",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Discharge temperature or polytropic efficiency, polytropic work and power of an uncooled compressor for a real gas or mixture, stepped along the path with constant efficiency and the equation of state of Peng-Robinson or Soave-Redlich-Kwong.",
+      "methods": [
+        "Small stage method with Peng-Robinson or Soave-Redlich-Kwong"
+      ],
+      "related": [
+        "mechanical/Q-7005",
+        "mechanical/Q-7004",
+        "mechanical/Q-7009"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "真实气体逐步压缩（状态方程）",
+      "keywords": [
+        "small stage method",
+        "Peng-Robinson",
+        "Soave Redlich Kwong",
+        "real gas compression",
+        "equation of state",
+        "numerical integration",
+        "CO2 compressor",
+        "discharge temperature",
+        "真实气体压缩",
+        "状态方程",
+        "逐步积分",
+        "小级法",
+        "排气温度",
+        "二氧化碳压缩"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7006-real-gas-path",
+      "guidance": "Give the discharge temperature to find the efficiency of a test, or the efficiency to find the discharge temperature of a design. Take critical data and heat capacities from a property database and choose the two temperatures of the heat capacity near the ends of the path. For acceptance tests use Q-7005 with reference properties. It is part of the hosted service.",
+      "updated": "2026-12-25T17:48:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/Q-7007",
       "name": "Molar mass, heat capacity ratio and pseudocritical point of a gas mixture",
       "version": "1.0.0",
@@ -1069065,6 +1069157,52 @@
         }
       ],
       "featured_case": "Q-7205-V1"
+    },
+    {
+      "id": "mechanical/Q-7207",
+      "name": "Recycle valve time and pipe volume that keep a compressor out of surge at a trip",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Longest time a centrifugal compressor stays out of surge after its driver trips, by the impedance method, with the valve delay, the pipe length and the gas volume between recycle valve and compressor that this time allows.",
+      "methods": [
+        "Impedance method of Botros, Hill and Grose"
+      ],
+      "related": [
+        "mechanical/Q-7203",
+        "mechanical/Q-7202",
+        "mechanical/Q-7201"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "防喘振阀动作时间与循环管路容积",
+      "keywords": [
+        "impedance method",
+        "emergency shutdown",
+        "recycle valve pre-stroke delay",
+        "anti-surge valve",
+        "hot recycle",
+        "fast stop",
+        "surge control design",
+        "compressor trip",
+        "防喘振阀",
+        "紧急停车",
+        "热旁通",
+        "阀门延迟",
+        "循环管路容积",
+        "喘振控制"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7207-recycle-valve-time",
+      "guidance": "Take the working point closest to the surge limit and the highest speed. A positive time_reserve means that the first wave comes before surge. Then check the valve size and its stroke with a simulation of the station. Q-7203 gives the time to surge from the coast down alone. It is part of the hosted service.",
+      "updated": "2026-12-25T17:48:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/Q-7208",
