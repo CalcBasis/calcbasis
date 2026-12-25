@@ -129,6 +129,7 @@ def test_schema_2_fields_for_the_website():
         "transient-heating",
         "freezing-heat-storage",
         "thermal-radiation",
+        "equipment-insulation",
         "convection",
         "settling-filtration",
         "bolted-joints",
