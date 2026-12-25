@@ -1,0 +1,128 @@
+calculation: mechanical/H-2205
+cases:
+- id: H-2205-V1
+  title: Silt under 50 mm of foam board
+  kind: cross_check
+  source: Quadratic for the depth below the board, with λ from the exact solution and the heat capacity of the board spread
+    over the depth, solved by bisection.
+  inputs:
+    surface_index: 1000 K*day
+    duration: 150 day
+    ground_offset: 4 delta_degC
+    solid_specific_heat: 840 J/(kg*K)
+    layers:
+    - thickness: 0.05 m
+      conductivity: 0.035 W/(m*K)
+      dry_density: 30 kg/m**3
+      water_content: 0
+    - conductivity: 1.8 W/(m*K)
+      dry_density: 1700 kg/m**3
+      water_content: 0.15
+      thickness: 3 m
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 0.527910575
+        unit: m
+        rel_tol: 1.0e-06
+      depth_in_layer:
+        value: 0.477910575
+        unit: m
+        rel_tol: 1.0e-06
+      front_layer:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_above:
+        value: 1.42857143
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      index_above:
+        value: 0.0
+        unit: K*day
+        abs_tol: 1.0e-09
+      stefan_depth:
+        value: 0.683552705
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-2205-V2
+  title: Gravel over silt
+  kind: cross_check
+  source: Index used up by the gravel first, then the rest in the silt with means over the depth.
+  inputs:
+    surface_index: 1000 K*day
+    duration: 150 day
+    ground_offset: 4 delta_degC
+    solid_specific_heat: 840 J/(kg*K)
+    layers:
+    - thickness: 0.4 m
+      conductivity: 2.5 W/(m*K)
+      dry_density: 2000 kg/m**3
+      water_content: 0.05
+    - conductivity: 1.8 W/(m*K)
+      dry_density: 1700 kg/m**3
+      water_content: 0.15
+      thickness: 3 m
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 1.73885798
+        unit: m
+        rel_tol: 1.0e-06
+      index_above:
+        value: 20.8102878
+        unit: K*day
+        rel_tol: 1.0e-06
+      front_layer:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-2205-B1
+  title: One layer
+  kind: boundary
+  source: The same as uniform ground in mechanical/H-2204.
+  inputs:
+    surface_index: 1000 K*day
+    duration: 150 day
+    ground_offset: 4 delta_degC
+    solid_specific_heat: 840 J/(kg*K)
+    layers:
+    - conductivity: 1.8 W/(m*K)
+      dry_density: 1700 kg/m**3
+      water_content: 0.15
+      thickness: 4 m
+  expect:
+    results:
+      depth:
+        value: 1.6391614
+        unit: m
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 0.856843179
+        unit: '1'
+        rel_tol: 1.0e-06
+      front_layer:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_above:
+        value: 0.0
+        unit: K*day
+        abs_tol: 1.0e-09
+- id: H-2205-R1
+  title: Front below the last layer
+  kind: reject
+  source: The layers are too thin for this winter.
+  inputs:
+    surface_index: 1000 K*day
+    duration: 150 day
+    ground_offset: 4 delta_degC
+    solid_specific_heat: 840 J/(kg*K)
+    layers:
+    - conductivity: 1.8 W/(m*K)
+      dry_density: 1700 kg/m**3
+      water_content: 0.15
+      thickness: 1 m
+  expect_error: out_of_scope

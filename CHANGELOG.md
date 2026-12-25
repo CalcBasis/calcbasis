@@ -14,6 +14,27 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2026-12-25
+
+- `mechanical/H-1008` 1.0.0 · added · First release.
+- `mechanical/H-1104` 1.0.0 · added · First release.
+- `mechanical/H-2105` 1.0.0 · added · First release.
+- `mechanical/H-2203` 1.0.0 · added · First release.
+- `mechanical/H-2204` 1.0.0 · added · First release.
+- `mechanical/H-2205` 1.0.0 · added · First release.
+- `mechanical/H-2206` 1.0.0 · added · First release.
+- `mechanical/H-2301` 1.0.0 · added · First release.
+- `mechanical/H-2303` 1.0.0 · added · First release.
+- `mechanical/H-3401` 1.0.0 · added · First release.
+- `mechanical/H-4103` 1.0.0 · added · First release.
+- `mechanical/H-4105` 1.0.0 · added · First release.
+- `mechanical/H-4106` 1.0.0 · added · First release.
+- `mechanical/H-4109` 1.0.0 · added · First release.
+- `mechanical/H-4201` 1.0.0 · added · First release.
+- `mechanical/H-4202` 1.0.0 · added · First release.
+- `mechanical/H-4203` 1.0.0 · added · First release.
+- `mechanical/H-4302` 1.0.0 · added · First release.
+
 ## 2026-12-24
 
 - `mechanical/A-1005` 1.0.0 · added · First release. ([#575](https://github.com/CalcBasis/calcbasis/pull/575))

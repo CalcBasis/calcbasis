@@ -974,7 +974,7 @@
     }
   },
   "counts": {
-    "available": 3941,
+    "available": 3959,
     "hosted": 552,
     "planned": 0
   },
@@ -612711,6 +612711,241 @@
       "featured_case": "H-1007-V1"
     },
     {
+      "id": "mechanical/H-1008",
+      "name": "Effective conductivity of layered and orthotropic material",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Conductivity of a stack of thin layers along and across the layers, contact resistances included, and in a direction at an angle to them, with the angle by which the heat drifts sideways: laminates, printed boards, wound coils, wood, rolled graphite.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "layers",
+          "description": "Layers of one repeating unit.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "thickness",
+              "description": "Thickness of the layer.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "d_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "d_i"
+            },
+            {
+              "name": "conductivity",
+              "description": "Thermal conductivity of the layer.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "k_i",
+              "unit": "W/(m*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W/(m*K)"
+              },
+              "symbol_latex": "k_i"
+            },
+            {
+              "name": "contact_resistance",
+              "description": "Thermal resistance of the contact to the next layer, per area.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "r_i",
+              "unit": "m**2*K/W",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m**2*K/W"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "layers that touch without a gap",
+                "unit": "m**2*K/W"
+              },
+              "symbol_latex": "r_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 8
+        },
+        {
+          "name": "angle",
+          "description": "Angle between the temperature gradient, or the axis of a cut piece, and the normal of the layers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "straight across the layers",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "across",
+          "description": "Conductivity across the layers.",
+          "unit": "W/(m*K)",
+          "symbol": "k_n",
+          "symbol_latex": "k_n"
+        },
+        {
+          "name": "along",
+          "description": "Conductivity along the layers.",
+          "unit": "W/(m*K)",
+          "symbol": "k_p",
+          "symbol_latex": "k_p"
+        },
+        {
+          "name": "ratio",
+          "description": "Conductivity along over that across.",
+          "unit": "1",
+          "symbol": "x_k",
+          "symbol_latex": "x_{k}"
+        },
+        {
+          "name": "plate_conductivity",
+          "description": "Conductivity through a wide plate cut at the angle.",
+          "unit": "W/(m*K)",
+          "symbol": "k_θ",
+          "symbol_latex": "k_{\\theta}"
+        },
+        {
+          "name": "rod_conductivity",
+          "description": "Conductivity along a long thin rod cut at the angle.",
+          "unit": "W/(m*K)",
+          "symbol": "k_r",
+          "symbol_latex": "k_r"
+        },
+        {
+          "name": "drift_angle",
+          "description": "Angle between the heat flow in the wide plate and its normal.",
+          "unit": "deg",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "unit_thickness",
+          "description": "Thickness of the repeating unit.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "contact_share",
+          "description": "Share of the contacts in the resistance across the layers.",
+          "unit": "1",
+          "symbol": "x_c",
+          "symbol_latex": "x_{c}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d = Σ d_i, k_n = d/Σ(d_i/k_i + r_i), k_p = Σ(k_i·d_i)/d, x_k = k_p/k_n",
+          "latex": "\\begin{gathered} d = \\sum d_i, \\quad k_n = \\frac{d}{\\sum (d_i / k_i + r_i)} \\\\ k_p = \\frac{\\sum k_i d_i}{d}, \\quad x_k = \\frac{k_p}{k_n} \\end{gathered}"
+        },
+        {
+          "text": "k_θ = k_n·cos²θ + k_p·sin²θ",
+          "latex": "k_\\theta = k_n \\cos^2 \\theta + k_p \\sin^2 \\theta"
+        },
+        {
+          "text": "1/k_r = cos²θ/k_n + sin²θ/k_p",
+          "latex": "\\frac{1}{k_r} = \\frac{\\cos^2 \\theta}{k_n} + \\frac{\\sin^2 \\theta}{k_p}"
+        },
+        {
+          "text": "tan ψ = (k_p − k_n)·sin θ·cos θ/k_θ",
+          "latex": "\\tan \\psi = \\frac{(k_p - k_n) \\sin \\theta \\cos \\theta}{k_\\theta}"
+        },
+        {
+          "text": "x_c = Σ r_i/Σ(d_i/k_i + r_i)",
+          "latex": "x_c = \\frac{\\sum r_i}{\\sum (d_i / k_i + r_i)}"
+        }
+      ],
+      "assumptions": [
+        "The layers are thin beside the body, so the stack acts as one material with two conductivities.",
+        "Each layer conducts equally in all directions."
+      ],
+      "limitations": [
+        "Fibres, woven cloth and copper planes with holes need a model of their own; heat that enters at a spot smaller than a few layers does not see the mean values.",
+        "A real cut piece lies between the wide plate and the thin rod."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Conduction in a stack of thin layers",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from Fourier's law: resistances in series across the layers, conductances in parallel along them, and the rotation of the conductivity tensor; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/H-1001",
+        "mechanical/H-1005",
+        "mechanical/H-1301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-1008.yaml"
+      },
+      "name_zh": "层叠与各向异性材料的等效导热系数",
+      "keywords": [
+        "effective thermal conductivity laminate",
+        "orthotropic conductivity",
+        "anisotropic conductivity at an angle",
+        "PCB in-plane through-plane conductivity",
+        "rule of mixtures conductivity",
+        "层叠材料等效导热系数",
+        "各向异性导热",
+        "正交各向异性",
+        "电路板导热系数",
+        "叠片铁芯导热系数",
+        "anisotropic thermal conductivity",
+        "PCB thermal conductivity",
+        "各向异性导热系数",
+        "叠片导热",
+        "混合规则导热"
+      ],
+      "group": "heat-conduction",
+      "slug": "h-1008-layered-conductivity",
+      "guidance": "Use this for laminates, circuit boards, coils and wood before a calculation that asks for one conductivity. Across the layers thin insulating films decide, along them the best conductor. Stacks that need no mean value are in mechanical/H-1001.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-1008-V1"
+    },
+    {
       "id": "mechanical/H-1010",
       "name": "Thermal resistance and conductivity from heat flux measurements",
       "version": "1.0.0",
@@ -613831,6 +614066,388 @@
         }
       ],
       "featured_case": "H-1103-V1"
+    },
+    {
+      "id": "mechanical/H-1104",
+      "name": "Temperature of a wire or busbar heated by its current",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature that a round wire or a flat bar reaches with a current, or the current for a temperature, with resistance that grows with temperature, convection, radiation and, on a wire, a layer of insulation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Round wire, or flat bar with both faces and edges free.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "round",
+            "flat"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the round conductor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "width",
+          "description": "Width of the flat bar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the flat bar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "resistivity",
+          "description": "Resistivity of the metal at 20 °C.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_20",
+          "unit": "ohm*mm**2/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ohm*mm**2/m"
+          },
+          "symbol_latex": "\\rho_{\\mathrm{20}}"
+        },
+        {
+          "name": "temperature_factor",
+          "description": "Temperature coefficient of the resistivity, referred to 20 °C.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_20",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.02,
+            "unit": "1/K"
+          },
+          "symbol_latex": "\\alpha_{\\mathrm{20}}"
+        },
+        {
+          "name": "current",
+          "description": "Current, effective value; gives the temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "A",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "A"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "allowed_temperature",
+          "description": "Temperature of the conductor; gives the current.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_c",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air and of the surroundings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "coefficient",
+          "description": "Coefficient of convection on the outer surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the outer surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the insulation on a round conductor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "insulation_conductivity",
+          "description": "Thermal conductivity of the insulation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "resistance_increase",
+          "description": "Share that alternating current adds to the resistance by skin and proximity effect.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "direct current or thin conductors",
+            "unit": "1"
+          },
+          "symbol_latex": "y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conductor_temperature",
+          "description": "Temperature that the conductor reaches with the current.",
+          "unit": "degC",
+          "symbol": "t_x",
+          "symbol_latex": "t_{x}"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Temperature of the outer surface at that current.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "heat_per_length",
+          "description": "Heat produced and given off per length.",
+          "unit": "W/m",
+          "symbol": "q_L",
+          "symbol_latex": "q_{L}"
+        },
+        {
+          "name": "resistance_per_length",
+          "description": "Resistance per length at that temperature.",
+          "unit": "ohm/m",
+          "symbol": "R_L",
+          "symbol_latex": "R_{L}"
+        },
+        {
+          "name": "voltage_drop",
+          "description": "Voltage along the conductor per length.",
+          "unit": "V/m",
+          "symbol": "U_L",
+          "symbol_latex": "U_{L}"
+        },
+        {
+          "name": "allowed_current",
+          "description": "Current that brings the conductor to the temperature given.",
+          "unit": "A",
+          "symbol": "I_a",
+          "symbol_latex": "I_a"
+        },
+        {
+          "name": "current_density",
+          "description": "Density of the current given, or of the allowed one.",
+          "unit": "A/mm**2",
+          "symbol": "J",
+          "symbol_latex": "J"
+        },
+        {
+          "name": "radiation_share",
+          "description": "Share of radiation in the heat given off.",
+          "unit": "1",
+          "symbol": "x_r",
+          "symbol_latex": "x_r"
+        },
+        {
+          "name": "section",
+          "description": "Cross section of the metal.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A = π·D²/4, P = π·(D + 2·s) (round); A = a·b, P = 2·(a + b) (flat)",
+          "latex": "\\begin{gathered} A = \\frac{\\pi D^2}{4}, \\quad P = \\pi (D + 2 s) \\quad \\text{(round)} \\\\ A = a b, \\quad P = 2 (a + b) \\quad \\text{(flat)} \\end{gathered}"
+        },
+        {
+          "text": "R_L = ρ_20·(1 + α_20·(t − 20 °C))·(1 + y)/A",
+          "latex": "R_L = \\frac{\\rho_{20} \\left[ 1 + \\alpha_{20} (t - 20\\,^{\\circ}\\mathrm{C}) \\right] (1 + y)}{A}"
+        },
+        {
+          "text": "q_L = P·(h·(t_s − t_a) + ε·σ·(T_s⁴ − T_a⁴)), T = t + 273.15 K",
+          "latex": "q_L = P \\left[ h (t_s - t_a) + \\varepsilon \\sigma (T_s^4 - T_a^4) \\right], \\quad T = t + 273.15"
+        },
+        {
+          "text": "t − t_s = q_L·ln((D + 2·s)/D)/(2·π·k)",
+          "latex": "t - t_s = q_L \\frac{\\ln \\left[ (D + 2 s) / D \\right]}{2 \\pi k}"
+        },
+        {
+          "text": "t = t_x: I²·R_L = q_L (lowest solution); t = t_c: I_a = √(q_L/R_L)",
+          "latex": "\\begin{gathered} t = t_x: \\ I^2 R_L = q_L \\\\ t = t_c: \\ I_a = \\sqrt{\\frac{q_L}{R_L}} \\end{gathered}"
+        },
+        {
+          "text": "U_L = I·R_L, J = I/A or I_a/A",
+          "latex": "U_L = I R_L, \\quad J = \\frac{I}{A} \\ \\text{or} \\ \\frac{I_a}{A}"
+        }
+      ],
+      "assumptions": [
+        "The conductor is long and has one temperature over its section and its length.",
+        "The resistivity grows in a straight line with temperature."
+      ],
+      "limitations": [
+        "Permitted currents of cables and switchgear follow their own standards; this gives the physics only.",
+        "Close conductors heat each other and shade their radiation: lower the coefficient and the emissivity.",
+        "Skin and proximity effect are not worked out; the metal must stay below its softening temperature."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of Joule heat with convection and radiation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of energy per length; coefficient, emissivity and properties of the metal are inputs."
+        },
+        {
+          "title": "Steady conduction from Fourier's law",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from Fourier's law and the balance of energy; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/H-1102",
+        "mechanical/H-3003",
+        "mechanical/H-4008",
+        "mechanical/H-1306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-1104.yaml"
+      },
+      "name_zh": "通电导线与母排的温升",
+      "keywords": [
+        "busbar temperature rise",
+        "wire temperature current",
+        "Joule heating conductor",
+        "current for temperature rise",
+        "heating wire temperature",
+        "thermal runaway conductor",
+        "母排温升",
+        "导线温升",
+        "载流导体温度",
+        "电热丝温度",
+        "焦耳热",
+        "铜排载流量",
+        "ampacity of bare conductor physics",
+        "copper bar heating",
+        "导线发热",
+        "铜排温升",
+        "载流量"
+      ],
+      "group": "heat-conduction",
+      "slug": "h-1104-heated-conductor-temperature",
+      "guidance": "Use this for busbars, winding leads, heating wires and shunts. The coefficient of convection comes from mechanical/H-3003 or a natural convection calculation. For cables in buildings the tables of the electrical code come first.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-1104-V1"
     },
     {
       "id": "mechanical/H-1105",
@@ -620128,6 +620745,334 @@
       "featured_case": "H-2104-V1"
     },
     {
+      "id": "mechanical/H-2105",
+      "name": "Temperature field of a moving heat source",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature near a small source of heat that moves in a straight line over a thick body or through a thin plate, the peak temperature beside the path, and the width and length of the zone hotter than a temperature: welding, laser and flame cutting, grinding, friction.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "body",
+          "description": "Thick body heated on its surface, or thin plate heated through its whole thickness.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "thick",
+            "thin"
+          ]
+        },
+        {
+          "name": "power",
+          "description": "Heat that enters the body, after losses.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the source.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "mm/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the thin plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "density",
+          "description": "Density.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "initial_temperature",
+          "description": "Temperature of the body before.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "surface_loss",
+          "description": "Sum of the surface coefficients on both faces of the thin plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "losses are small during the passage",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "offset",
+          "description": "Distance of the point from the path, sideways or downwards.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "position",
+          "description": "Position of the point along the path, positive ahead of the source, negative behind it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "mm",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "isotherm",
+          "description": "Temperature whose zone is wanted, such as the melting or a transformation temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "peak_temperature",
+          "description": "Highest temperature that the point at the offset sees.",
+          "unit": "degC",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "peak_lag",
+          "description": "Distance behind the source at which that peak occurs.",
+          "unit": "mm",
+          "symbol": "x_p",
+          "symbol_latex": "x_p"
+        },
+        {
+          "name": "point_temperature",
+          "description": "Temperature at the position given.",
+          "unit": "degC",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "isotherm_half_width",
+          "description": "Greatest distance from the path that reaches the temperature.",
+          "unit": "mm",
+          "symbol": "r_i",
+          "symbol_latex": "r_{i}"
+        },
+        {
+          "name": "isotherm_tail",
+          "description": "Length behind the source, on the path, that is hotter than the temperature.",
+          "unit": "mm",
+          "symbol": "x_i",
+          "symbol_latex": "x_{i}"
+        },
+        {
+          "name": "time_above",
+          "description": "Time a point on the path stays above it after the source has passed.",
+          "unit": "s",
+          "symbol": "τ_i",
+          "symbol_latex": "\\tau_{i}"
+        },
+        {
+          "name": "diffusivity",
+          "description": "Thermal diffusivity.",
+          "unit": "mm**2/s",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "peclet",
+          "description": "Speed times offset over twice the diffusivity.",
+          "unit": "1",
+          "symbol": "Pe",
+          "symbol_latex": "\\mathrm{Pe}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a = k/(ρ·c), Pe = v·r/(2·a), R = √(x² + r²)",
+          "latex": "a = \\frac{k}{\\rho c}, \\quad Pe = \\frac{v r}{2 a}, \\quad R = \\sqrt{x^2 + r^2}"
+        },
+        {
+          "text": "thick: t = t_0 + Q/(2·π·k·R)·exp(−v·(x + R)/(2·a))",
+          "latex": "t = t_0 + \\frac{Q}{2 \\pi k R} \\exp \\left[ -\\frac{v (x + R)}{2 a} \\right] \\quad \\text{(thick)}"
+        },
+        {
+          "text": "thin: t = t_0 + Q/(2·π·k·d)·exp(−v·x/(2·a))·K_0(R·√((v/(2·a))² + h/(k·d)))",
+          "latex": "t = t_0 + \\frac{Q}{2 \\pi k d} \\exp \\left( -\\frac{v x}{2 a} \\right) K_0 \\left( R \\sqrt{\\left( \\frac{v}{2 a} \\right)^2 + \\frac{h}{k d}} \\right) \\quad \\text{(thin)}"
+        },
+        {
+          "text": "t_p = max over x of t(x, r), x_p = −x at the maximum",
+          "latex": "t_p = \\max_x t(x, r), \\quad x_p = -x \\ \\text{at the maximum}"
+        },
+        {
+          "text": "r_i: t_p(r_i) = t_i; x_i: t(−x_i, 0) = t_i, τ_i = x_i/v",
+          "latex": "r_i: \\ t_p(r_i) = t_i, \\quad x_i: \\ t(-x_i, 0) = t_i, \\quad \\tau_i = \\frac{x_i}{v}"
+        }
+      ],
+      "assumptions": [
+        "The source is a point on a thick body, or a line through a thin plate, and has moved long enough for a steady picture.",
+        "Properties are constant; melting and the heat of transformation are left out."
+      ],
+      "limitations": [
+        "Next to the source the temperature is far too high: use it outside the molten zone.",
+        "Cooling times of steel welds between 800 and 500 °C are in mechanical/W-14.",
+        "A plate between thin and thick lies between the two results."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Steady temperature field in the frame of a moving source",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the equation of conduction with a drift term, for a point source on a half space and a line source in a plate; the solutions are named after D. Rosenthal. The Bessel function is computed from its integral."
+        }
+      ],
+      "related": [
+        "mechanical/H-2101",
+        "mechanical/W-14",
+        "mechanical/H-1306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-2105.yaml"
+      },
+      "name_zh": "移动热源的温度场",
+      "keywords": [
+        "Rosenthal equation",
+        "moving point source",
+        "moving line source thin plate",
+        "heat affected zone width",
+        "laser heating moving spot",
+        "peak temperature weld",
+        "移动热源",
+        "罗森塔尔公式",
+        "焊接温度场",
+        "热影响区宽度",
+        "激光扫描温度",
+        "峰值温度",
+        "Rosenthal solution thick plate",
+        "welding peak temperature distance",
+        "罗森塔尔",
+        "焊接热影响区温度",
+        "激光移动热源"
+      ],
+      "group": "transient-heating",
+      "slug": "h-2105-moving-heat-source",
+      "guidance": "Use this for the width of a hardened or softened zone and the peak temperature near a sensitive part. Take the heat that really enters the metal: arc or laser power times its efficiency. Check with both bodies when the plate is neither thick nor thin.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-2105-V1"
+    },
+    {
       "id": "mechanical/H-2201",
       "name": "Freezing or melting of a flat layer: thickness and time (Stefan)",
       "version": "1.0.0",
@@ -620708,6 +621653,1169 @@
         }
       ],
       "featured_case": "H-2202-V1"
+    },
+    {
+      "id": "mechanical/H-2203",
+      "name": "Thickness of ice on a lake or basin from the freezing index",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Ice that grows on still water in a winter of a given freezing index, bare or under snow, with the resistance of the surface to the air, and the index needed for a wanted thickness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "freezing_index",
+          "description": "Freezing index of the air for the winter or the time considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "K*day",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K*day"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "snow_thickness",
+          "description": "Mean thickness of the snow on the ice.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "bare ice",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "snow_conductivity",
+          "description": "Thermal conductivity of the snow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_s",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient to the air; left out, the top has the temperature of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "ice_conductivity",
+          "description": "Thermal conductivity of the ice.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "default": {
+            "value": 2.215,
+            "reason": "ice at 0 °C",
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "ice_density",
+          "description": "Density of the ice.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 917.0,
+            "reason": "clear ice at 0 °C",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of fusion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "default": {
+            "value": 333.3,
+            "reason": "ice",
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "field_ratio",
+          "description": "Observed over ideal thickness, from records of this or a like water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "wanted_thickness",
+          "description": "Thickness for which the index is wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "x_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "thickness",
+          "description": "Thickness of the ice without heat from the water.",
+          "unit": "mm",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "bare_thickness",
+          "description": "Thickness without snow and without surface resistance.",
+          "unit": "mm",
+          "symbol": "x_0",
+          "symbol_latex": "x_0"
+        },
+        {
+          "name": "expected_thickness",
+          "description": "Thickness with the ratio from records.",
+          "unit": "mm",
+          "symbol": "x_f",
+          "symbol_latex": "x_f"
+        },
+        {
+          "name": "snow_effect",
+          "description": "Thickness over that of ice without snow and surface resistance.",
+          "unit": "1",
+          "symbol": "x_r",
+          "symbol_latex": "x_r"
+        },
+        {
+          "name": "required_index",
+          "description": "Freezing index for the thickness wanted.",
+          "unit": "K*day",
+          "symbol": "I_w",
+          "symbol_latex": "I_w"
+        },
+        {
+          "name": "top_resistance",
+          "description": "Resistance of snow and surface.",
+          "unit": "m**2*K/W",
+          "symbol": "R_s",
+          "symbol_latex": "R_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_s = d_s/k_s + 1/h",
+          "latex": "R_s = \\frac{d_s}{k_s} + \\frac{1}{h}"
+        },
+        {
+          "text": "I = ρ·r·(x²/(2·k) + R_s·x), x = k·(√(R_s² + 2·I/(ρ·r·k)) − R_s)",
+          "latex": "\\begin{gathered} I = \\rho r \\left( \\frac{x^2}{2 k} + R_s x \\right) \\\\ x = k \\left( \\sqrt{R_s^2 + \\frac{2 I}{\\rho r k}} - R_s \\right) \\end{gathered}"
+        },
+        {
+          "text": "x_0 = √(2·k·I/(ρ·r)), x_r = x/x_0",
+          "latex": "x_0 = \\sqrt{\\frac{2 k I}{\\rho r}}, \\quad x_r = \\frac{x}{x_0}"
+        },
+        {
+          "text": "x_f = f·x_0",
+          "latex": "x_f = f x_0"
+        },
+        {
+          "text": "I_w = ρ·r·(x_w²/(2·k) + R_s·x_w)",
+          "latex": "I_w = \\rho r \\left( \\frac{x_w^2}{2 k} + R_s x_w \\right)"
+        }
+      ],
+      "assumptions": [
+        "The water below stands at 0 °C and brings no heat to the ice.",
+        "The snow lies on the ice from the first day with its mean thickness; the heat stored in ice and snow is left out."
+      ],
+      "limitations": [
+        "Currents, warm inflow and wind that breaks the ice make it thinner; snow that floods and freezes makes it thicker.",
+        "Do not judge from this whether ice carries people or vehicles: measure it on the spot.",
+        "The index of the air is in mechanical/H-2206."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Quasi-steady growth of an ice cover",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of latent heat with conduction through ice, snow and surface in series."
+        },
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Tables A.2 and A.3 and problem 8.39",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for ice at 0 °C (917 kg/m³, 2100 J/(kg·K), 2.215 W/(m·K)), for the specific heat of water at 0 °C (4220 J/(kg·K)) and for the latent heat of fusion of ice (333.3 kJ/kg)."
+        },
+        {
+          "title": "UFC 3-130-05 Arctic and Subarctic Utilities, 31 July 2026",
+          "license_status": "method_cited",
+          "publisher": "U.S. Department of Defense, Unified Facilities Criteria",
+          "year": 2026,
+          "section": "Sections 12-8.1.1 and 12-8.1.2",
+          "url": "https://digital.wbdg.org/criteria/f1c6fdc5-b28e-4984-9c5e-b8330047b4e4/latest",
+          "note": "Read for the choice of method: it names the Stefan solution with and without empirical coefficients, the modified Berggren equation and the solution for several layers, says that they mostly overestimate the depth, and warns of the effect of snow. The equations themselves were moved to a supplement that could not be read, so they are derived here."
+        }
+      ],
+      "related": [
+        "mechanical/H-2206",
+        "mechanical/H-2201",
+        "mechanical/H-2204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-2203.yaml"
+      },
+      "name_zh": "水面结冰厚度",
+      "keywords": [
+        "ice thickness freezing degree days",
+        "lake ice growth",
+        "ice cover thickness snow",
+        "Stefan ice growth",
+        "reservoir ice thickness",
+        "水面结冰厚度",
+        "冰层厚度",
+        "冻结指数",
+        "湖冰厚度",
+        "水库结冰",
+        "积雪对冰厚的影响",
+        "lake ice thickness snow cover",
+        "ice growth degree-days",
+        "水库冰厚",
+        "冰盖厚度"
+      ],
+      "group": "freezing-heat-storage",
+      "slug": "h-2203-ice-thickness",
+      "guidance": "Use this for reservoirs, ponds, intakes and tanks. Snow changes the result more than anything else, so compute with and without it. Ratios of observed to ideal thickness from records of the site beat every assumption.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-2203-V1"
+    },
+    {
+      "id": "mechanical/H-2204",
+      "name": "Depth of frost or thaw in uniform ground (modified Berggren)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Greatest depth to which a season freezes or thaws uniform ground, from the index of the surface, the water in the soil and the mean temperature of the ground, with the share that the heat of the soil takes off the simple Stefan depth.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "surface_index",
+          "description": "Freezing or thawing index of the ground surface, not of the air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_s",
+          "unit": "K*day",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K*day"
+          },
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "duration",
+          "description": "Length of the freezing or thawing season.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "day",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 366.0,
+            "unit": "day"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "ground_offset",
+          "description": "How far the mean yearly temperature of the ground lies on the other side of 0 °C.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δt_0",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_0"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the ground in the state it changes to: frozen for frost, thawed for thaw.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "dry_density",
+          "description": "Dry density of the soil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_d",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_d"
+        },
+        {
+          "name": "water_content",
+          "description": "Water that freezes or thaws, over the dry mass.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "solid_specific_heat",
+          "description": "Specific heat of the dry solids of the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_s",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth",
+          "description": "Depth of freezing or thawing.",
+          "unit": "m",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "stefan_depth",
+          "description": "Depth from latent heat alone.",
+          "unit": "m",
+          "symbol": "X_0",
+          "symbol_latex": "X_{0}"
+        },
+        {
+          "name": "depth_factor",
+          "description": "Factor for the heat stored in the ground.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "fusion_parameter",
+          "description": "Fusion parameter.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "thermal_ratio",
+          "description": "Ground offset over the mean surface temperature of the season.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "surface_difference",
+          "description": "Mean distance of the surface temperature from 0 °C in the season.",
+          "unit": "delta_degC",
+          "symbol": "Δt_s",
+          "symbol_latex": "\\Delta t_s"
+        },
+        {
+          "name": "latent_heat_volume",
+          "description": "Latent heat of the ground per volume.",
+          "unit": "MJ/m**3",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "heat_capacity",
+          "description": "Mean heat capacity of frozen and thawed ground.",
+          "unit": "MJ/(m**3*K)",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L = ρ_d·w·333.3 kJ/kg, C = ρ_d·(c_s + w·(4220 + 2100)/2 J/(kg·K))",
+          "latex": "\\begin{gathered} L = \\rho_d w \\cdot 333.3\\ \\mathrm{kJ/kg} \\\\ C = \\rho_d \\left( c_s + w \\frac{4220 + 2100}{2} \\right) \\end{gathered}"
+        },
+        {
+          "text": "Δt_s = I_s/τ, α = Δt_0/Δt_s, μ = C·Δt_s/L",
+          "latex": "\\Delta t_s = \\frac{I_s}{\\tau}, \\quad \\alpha = \\frac{\\Delta t_0}{\\Delta t_s}, \\quad \\mu = \\frac{C \\Delta t_s}{L}"
+        },
+        {
+          "text": "exp(−g²)/erf(g) − α·exp(−g²)/erfc(g) = √π·g/μ, λ = g·√(2/μ)",
+          "latex": "\\frac{e^{-g^2}}{\\mathrm{erf}\\, g} - \\alpha \\frac{e^{-g^2}}{\\mathrm{erfc}\\, g} = \\frac{\\sqrt{\\pi}\\, g}{\\mu}, \\quad \\lambda = g \\sqrt{\\frac{2}{\\mu}}"
+        },
+        {
+          "text": "X_0 = √(2·k·I_s/L), X = λ·X_0",
+          "latex": "X_0 = \\sqrt{\\frac{2 k I_s}{L}}, \\quad X = \\lambda X_0"
+        }
+      ],
+      "assumptions": [
+        "The surface keeps the mean temperature of the season from its first to its last day.",
+        "Frozen and thawed ground have the same heat capacity and conductivity in the factor λ; all the water given changes its phase at 0 °C."
+      ],
+      "limitations": [
+        "Clays keep part of their water unfrozen: count only the water that freezes.",
+        "Design depths of foundations follow the national code and local records, which come first.",
+        "Ground with layers, pavement or insulation is in mechanical/H-2205."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Depth of freezing with a step of the surface temperature",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The factor λ is computed from the exact solution of F. Neumann for equal properties of frozen and thawed ground, with the mean surface temperature of the season as the step; this is the modified Berggren method. No chart is read."
+        },
+        {
+          "title": "UFC 3-130-05 Arctic and Subarctic Utilities, 31 July 2026",
+          "license_status": "method_cited",
+          "publisher": "U.S. Department of Defense, Unified Facilities Criteria",
+          "year": 2026,
+          "section": "Sections 12-8.1.1 and 12-8.1.2",
+          "url": "https://digital.wbdg.org/criteria/f1c6fdc5-b28e-4984-9c5e-b8330047b4e4/latest",
+          "note": "Read for the choice of method: it names the Stefan solution with and without empirical coefficients, the modified Berggren equation and the solution for several layers, says that they mostly overestimate the depth, and warns of the effect of snow. The equations themselves were moved to a supplement that could not be read, so they are derived here."
+        },
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Tables A.2 and A.3 and problem 8.39",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for ice at 0 °C (917 kg/m³, 2100 J/(kg·K), 2.215 W/(m·K)), for the specific heat of water at 0 °C (4220 J/(kg·K)) and for the latent heat of fusion of ice (333.3 kJ/kg)."
+        }
+      ],
+      "related": [
+        "mechanical/H-2205",
+        "mechanical/H-2206",
+        "mechanical/H-2202",
+        "mechanical/H-2104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-2204.yaml"
+      },
+      "name_zh": "土壤冻结与融化深度(修正贝格伦法)",
+      "keywords": [
+        "frost depth modified Berggren",
+        "frost penetration depth",
+        "thaw depth permafrost",
+        "active layer thickness",
+        "Stefan equation frost",
+        "冻结深度",
+        "冻深计算",
+        "融化深度",
+        "修正贝格伦法",
+        "多年冻土活动层",
+        "冻土深度",
+        "frost penetration soil",
+        "active layer permafrost thaw",
+        "冻深",
+        "冻结深度计算",
+        "融化深度 多年冻土"
+      ],
+      "group": "freezing-heat-storage",
+      "slug": "h-2204-frost-depth-ground",
+      "guidance": "Use this for frost under open ground and for thaw above permafrost. The index has to be that of the surface: take it from mechanical/H-2206 with a factor for snow or pavement. For foundations the depth of the national code governs.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-2204-V1"
+    },
+    {
+      "id": "mechanical/H-2205",
+      "name": "Depth of frost or thaw under pavement, insulation and layered soil",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Depth to which a season freezes or thaws ground of several layers, dry ones such as asphalt and insulation boards included, with the index that each design leaves for the ground below.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "layers",
+          "description": "Layers from the surface down; the last one has to reach below the frost.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "thickness",
+              "description": "Thickness of the layer.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "d_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "d_i"
+            },
+            {
+              "name": "conductivity",
+              "description": "Thermal conductivity in the state the layer changes to.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "k_i",
+              "unit": "W/(m*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W/(m*K)"
+              },
+              "symbol_latex": "k_i"
+            },
+            {
+              "name": "dry_density",
+              "description": "Dry density.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "ρ_i",
+              "unit": "kg/m**3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kg/m**3"
+              },
+              "symbol_latex": "\\rho_i"
+            },
+            {
+              "name": "water_content",
+              "description": "Water that freezes or thaws, over the dry mass; 0 for dry layers.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "w_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "w_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 10
+        },
+        {
+          "name": "surface_index",
+          "description": "Freezing or thawing index of the ground surface, not of the air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_s",
+          "unit": "K*day",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K*day"
+          },
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "duration",
+          "description": "Length of the freezing or thawing season.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "day",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 366.0,
+            "unit": "day"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "ground_offset",
+          "description": "How far the mean yearly temperature of the ground lies on the other side of 0 °C.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δt_0",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_0"
+        },
+        {
+          "name": "solid_specific_heat",
+          "description": "Specific heat of the dry solids of the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_s",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth",
+          "description": "Depth of freezing or thawing below the surface.",
+          "unit": "m",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "stefan_depth",
+          "description": "Depth from latent heat alone.",
+          "unit": "m",
+          "symbol": "X_0",
+          "symbol_latex": "X_{0}"
+        },
+        {
+          "name": "front_layer",
+          "description": "Number of the layer in which the front stops.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "depth_in_layer",
+          "description": "Depth of the front in that layer.",
+          "unit": "m",
+          "symbol": "x_n",
+          "symbol_latex": "x_n"
+        },
+        {
+          "name": "index_above",
+          "description": "Index used up by the layers above it.",
+          "unit": "K*day",
+          "symbol": "I_o",
+          "symbol_latex": "I_{o}"
+        },
+        {
+          "name": "depth_factor",
+          "description": "Factor λ at the front.",
+          "unit": "1",
+          "symbol": "λ_n",
+          "symbol_latex": "\\lambda_n"
+        },
+        {
+          "name": "resistance_above",
+          "description": "Thermal resistance of the layers above it.",
+          "unit": "m**2*K/W",
+          "symbol": "R_o",
+          "symbol_latex": "R_o"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L_i = ρ_i·w_i·333.3 kJ/kg, C_i = ρ_i·(c_s + w_i·3160 J/(kg·K)), R_i = d_i/k_i",
+          "latex": "\\begin{gathered} L_i = \\rho_i w_i \\cdot 333.3\\ \\mathrm{kJ/kg}, \\quad R_i = \\frac{d_i}{k_i} \\\\ C_i = \\rho_i (c_s + 3160\\, w_i) \\end{gathered}"
+        },
+        {
+          "text": "L_m, C_m: means of L_i and C_i from the surface to the bottom of layer i or to the front, by thickness",
+          "latex": "L_m = \\frac{\\sum L_i d_i}{\\sum d_i}, \\quad C_m = \\frac{\\sum C_i d_i}{\\sum d_i} \\quad \\text{(down to the bottom of layer } i \\text{ or the front)}"
+        },
+        {
+          "text": "Δt_s = I_s/τ, α = Δt_0/Δt_s, μ = C_m·Δt_s/L_m, λ_i = λ(α, μ) as in mechanical/H-2204",
+          "latex": "\\Delta t_s = \\frac{I_s}{\\tau}, \\quad \\alpha = \\frac{\\Delta t_0}{\\Delta t_s}, \\quad \\mu = \\frac{C_m \\Delta t_s}{L_m}, \\quad \\lambda_i = \\lambda(\\alpha, \\mu)"
+        },
+        {
+          "text": "I_i = L_i·d_i/λ_i²·(ΣR_above + R_i/2), I_o = Σ I_i of the layers above the front",
+          "latex": "I_i = \\frac{L_i d_i}{\\lambda_i^2} \\left( \\sum R_{above} + \\frac{R_i}{2} \\right), \\quad I_o = \\sum_{above} I_i"
+        },
+        {
+          "text": "L_n·x_n/λ_n²·(R_o + x_n/(2·k_n)) = I_s − I_o, X = Σ d_above + x_n",
+          "latex": "\\frac{L_n x_n}{\\lambda_n^2} \\left( R_o + \\frac{x_n}{2 k_n} \\right) = I_s - I_o, \\quad X = \\sum d_{above} + x_n"
+        },
+        {
+          "text": "X_0: the same with λ = 1",
+          "latex": "X_0: \\ \\lambda = 1"
+        }
+      ],
+      "assumptions": [
+        "The surface keeps the mean temperature of the season; heat flows straight up or down.",
+        "The solids of all layers have the same specific heat; its effect is small."
+      ],
+      "limitations": [
+        "Heat that flows in below the edge of an insulated strip is not covered: carry the insulation well past the edge.",
+        "Clays keep part of their water unfrozen: count only the water that freezes.",
+        "Design depths follow the national code and local records, which come first."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Depth of freezing with a step of the surface temperature",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The factor λ is computed from the exact solution of F. Neumann for equal properties of frozen and thawed ground, with the mean surface temperature of the season as the step; this is the modified Berggren method. No chart is read."
+        },
+        {
+          "title": "UFC 3-130-05 Arctic and Subarctic Utilities, 31 July 2026",
+          "license_status": "method_cited",
+          "publisher": "U.S. Department of Defense, Unified Facilities Criteria",
+          "year": 2026,
+          "section": "Sections 12-8.1.1 and 12-8.1.2",
+          "url": "https://digital.wbdg.org/criteria/f1c6fdc5-b28e-4984-9c5e-b8330047b4e4/latest",
+          "note": "Read for the choice of method: it names the Stefan solution with and without empirical coefficients, the modified Berggren equation and the solution for several layers, says that they mostly overestimate the depth, and warns of the effect of snow. The equations themselves were moved to a supplement that could not be read, so they are derived here."
+        },
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Tables A.2 and A.3 and problem 8.39",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for ice at 0 °C (917 kg/m³, 2100 J/(kg·K), 2.215 W/(m·K)), for the specific heat of water at 0 °C (4220 J/(kg·K)) and for the latent heat of fusion of ice (333.3 kJ/kg)."
+        }
+      ],
+      "related": [
+        "mechanical/H-2204",
+        "mechanical/H-2206",
+        "mechanical/H-2208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-2205.yaml"
+      },
+      "name_zh": "多层土与路面下的冻结深度",
+      "keywords": [
+        "frost depth layered soil",
+        "frost depth under pavement",
+        "insulated pavement frost",
+        "multilayer Berggren",
+        "frost protection insulation",
+        "多层土冻结深度",
+        "路面下冻深",
+        "保温板防冻",
+        "道路冻深",
+        "分层土融化深度",
+        "multilayer frost depth",
+        "road frost protection insulation",
+        "分层土冻深",
+        "保温层防冻胀"
+      ],
+      "group": "freezing-heat-storage",
+      "slug": "h-2205-layered-frost-depth",
+      "guidance": "Use this for roads, yards, cold stores and buried pipes with insulation boards above them. Compare the depth with and without the board. Uniform ground is in mechanical/H-2204, the index of the surface in H-2206.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-2205-V1"
+    },
+    {
+      "id": "mechanical/H-2206",
+      "name": "Freezing and thawing index from mean temperatures",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Sum of degrees below and above 0 °C over a year or a season from monthly or daily means, or from the yearly mean and amplitude, the length of both seasons, and the index of a snow, pavement or soil surface.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "periods",
+          "description": "Periods in their order, such as months, with their mean air temperature.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "days",
+              "description": "Length of the period.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "τ_j",
+              "unit": "day",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "day"
+              },
+              "symbol_latex": "\\tau_j"
+            },
+            {
+              "name": "mean_temperature",
+              "description": "Mean air temperature of the period.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_j",
+              "unit": "degC",
+              "range": {
+                "hard_min": -273.15,
+                "hard_min_exclusive": false,
+                "hard_max": 3000.0,
+                "unit": "degC"
+              },
+              "symbol_latex": "t_{j}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 366
+        },
+        {
+          "name": "annual_mean",
+          "description": "Mean air temperature of the year, instead of the table.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "amplitude",
+          "description": "Half the swing of the yearly sine wave of daily means.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "freezing_point",
+          "description": "Temperature at which the ground freezes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "fresh water",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "freezing_factor",
+          "description": "Freezing index of the surface over that of the air (n-factor).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n_f"
+        },
+        {
+          "name": "thawing_factor",
+          "description": "Thawing index of the surface over that of the air (n-factor).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "freezing_index",
+          "description": "Freezing index of the air.",
+          "unit": "K*day",
+          "symbol": "I_f",
+          "symbol_latex": "I_f"
+        },
+        {
+          "name": "thawing_index",
+          "description": "Thawing index of the air.",
+          "unit": "K*day",
+          "symbol": "I_t",
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "freezing_season",
+          "description": "Length of the freezing season.",
+          "unit": "day",
+          "symbol": "τ_f",
+          "symbol_latex": "\\tau_f"
+        },
+        {
+          "name": "thawing_season",
+          "description": "Length of the thawing season.",
+          "unit": "day",
+          "symbol": "τ_t",
+          "symbol_latex": "\\tau_t"
+        },
+        {
+          "name": "mean_temperature",
+          "description": "Mean air temperature over the whole time.",
+          "unit": "degC",
+          "symbol": "t_y",
+          "symbol_latex": "t_{y}"
+        },
+        {
+          "name": "surface_freezing_index",
+          "description": "Freezing index of the surface.",
+          "unit": "K*day",
+          "symbol": "I_sf",
+          "symbol_latex": "I_{\\mathrm{sf}}"
+        },
+        {
+          "name": "surface_thawing_index",
+          "description": "Thawing index of the surface.",
+          "unit": "K*day",
+          "symbol": "I_st",
+          "symbol_latex": "I_{st}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "table: I_f = Σ τ_j·max(t_0 − t_j, 0), I_t = Σ τ_j·max(t_j − t_0, 0)",
+          "latex": "I_f = \\sum \\tau_j \\max(t_0 - t_j, 0), \\quad I_t = \\sum \\tau_j \\max(t_j - t_0, 0) \\quad \\text{(table)}"
+        },
+        {
+          "text": "table: τ_f = Σ τ_j with t_j < t_0, τ_t = Σ τ_j with t_j > t_0, t_y = Σ τ_j·t_j/Σ τ_j",
+          "latex": "\\tau_f = \\sum_{t_j < t_0} \\tau_j, \\quad \\tau_t = \\sum_{t_j > t_0} \\tau_j, \\quad t_y = \\frac{\\sum \\tau_j t_j}{\\sum \\tau_j} \\quad \\text{(table)}"
+        },
+        {
+          "text": "sine: φ = arccos((t_m − t_0)/A) (0 to π), τ_f = 365 days·φ/π, τ_t = 365 days − τ_f, t_y = t_m",
+          "latex": "\\begin{gathered} \\varphi = \\arccos \\frac{t_m - t_0}{A} \\quad \\text{(sine)} \\\\ \\tau_f = 365 \\frac{\\varphi}{\\pi}, \\quad \\tau_t = 365 - \\tau_f, \\quad t_y = t_m \\end{gathered}"
+        },
+        {
+          "text": "sine: I_f = 365 days/π·(A·sin φ − (t_m − t_0)·φ), I_t = I_f + 365 days·(t_m − t_0)",
+          "latex": "\\begin{gathered} I_f = \\frac{365}{\\pi} \\left[ A \\sin \\varphi - (t_m - t_0) \\varphi \\right] \\\\ I_t = I_f + 365 (t_m - t_0) \\quad \\text{(sine)} \\end{gathered}"
+        },
+        {
+          "text": "I_sf = n_f·I_f, I_st = n_t·I_t",
+          "latex": "I_{sf} = n_f I_f, \\quad I_{st} = n_t I_t"
+        }
+      ],
+      "assumptions": [
+        "Inside each period the temperature does not cross the freezing point, or crosses it so little that the mean will do.",
+        "The sine wave stands for the daily means of a year of 365 days."
+      ],
+      "limitations": [
+        "Months in which frost and thaw alternate give too low an index: use daily means there.",
+        "For design take cold winters, such as the coldest in ten or the mean of the three coldest in thirty, as the code asks.",
+        "The factor of the surface depends on snow, sun, wind and cover and has to come from local records or a code."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Sum of degree-days",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The definition of the index as the integral of the temperature below or above freezing, worked out for a table and for a sine wave."
+        },
+        {
+          "title": "UFC 3-130-05 Arctic and Subarctic Utilities, 31 July 2026",
+          "license_status": "method_cited",
+          "publisher": "U.S. Department of Defense, Unified Facilities Criteria",
+          "year": 2026,
+          "section": "Sections 12-8.1.1 and 12-8.1.2",
+          "url": "https://digital.wbdg.org/criteria/f1c6fdc5-b28e-4984-9c5e-b8330047b4e4/latest",
+          "note": "Read for the choice of method: it names the Stefan solution with and without empirical coefficients, the modified Berggren equation and the solution for several layers, says that they mostly overestimate the depth, and warns of the effect of snow. The equations themselves were moved to a supplement that could not be read, so they are derived here."
+        }
+      ],
+      "related": [
+        "mechanical/H-2204",
+        "mechanical/H-2205",
+        "mechanical/H-2203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-2206.yaml"
+      },
+      "name_zh": "冻结指数与融化指数",
+      "keywords": [
+        "freezing index degree days",
+        "thawing index",
+        "freezing degree-days",
+        "surface n-factor",
+        "air freezing index monthly temperatures",
+        "冻结指数",
+        "融化指数",
+        "负积温",
+        "冻结度日",
+        "地表修正系数",
+        "n系数",
+        "degree days below freezing",
+        "thawing index n-factor",
+        "负积温计算"
+      ],
+      "group": "freezing-heat-storage",
+      "slug": "h-2206-freezing-thawing-index",
+      "guidance": "Use this to turn climate data into the index that ice and frost calculations ask for. Monthly means are enough for cold climates; where winters hover around 0 °C take daily means.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-2206-V1"
     },
     {
       "id": "mechanical/H-2207",
@@ -621299,6 +623407,671 @@
         }
       ],
       "featured_case": "H-2208-V1"
+    },
+    {
+      "id": "mechanical/H-2301",
+      "name": "Phase change material: amount, heat stored and volume",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mass and volume of a material that melts and freezes to hold an amount of heat between two temperatures, or the heat that a mass holds, split into solid, melting and liquid, with room for its expansion: paraffin, salt hydrates, ice stores.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat",
+          "description": "Heat to be stored; gives the mass.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "MJ",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MJ"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "mass",
+          "description": "Mass of the material; gives the heat.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "low_temperature",
+          "description": "Lowest temperature of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "melting_temperature",
+          "description": "Melting temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "high_temperature",
+          "description": "Highest temperature of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of fusion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "specific_heat_solid",
+          "description": "Specific heat of the solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_s",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_s"
+        },
+        {
+          "name": "specific_heat_liquid",
+          "description": "Specific heat of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_l",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{l}"
+        },
+        {
+          "name": "density_solid",
+          "description": "Density of the solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_s",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_s"
+        },
+        {
+          "name": "density_liquid",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "usable_share",
+          "description": "Share of the material that melts and freezes in each cycle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "all of it",
+            "unit": "1"
+          },
+          "symbol_latex": "x_u"
+        },
+        {
+          "name": "free_space",
+          "description": "Share of the container kept free above the larger volume.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.9,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no gas space",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass_needed",
+          "description": "Mass of the material.",
+          "unit": "kg",
+          "symbol": "m_x",
+          "symbol_latex": "m_x"
+        },
+        {
+          "name": "heat_stored",
+          "description": "Heat stored between the two temperatures.",
+          "unit": "MJ",
+          "symbol": "Q_x",
+          "symbol_latex": "Q_x"
+        },
+        {
+          "name": "latent_share",
+          "description": "Share of the latent heat in it.",
+          "unit": "1",
+          "symbol": "x_r",
+          "symbol_latex": "x_r"
+        },
+        {
+          "name": "solid_part",
+          "description": "Heat to warm the solid to its melting point.",
+          "unit": "MJ",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_s"
+        },
+        {
+          "name": "latent_part",
+          "description": "Heat to melt it.",
+          "unit": "MJ",
+          "symbol": "Q_r",
+          "symbol_latex": "Q_r"
+        },
+        {
+          "name": "liquid_part",
+          "description": "Heat to warm the liquid above it.",
+          "unit": "MJ",
+          "symbol": "Q_l",
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "solid_volume",
+          "description": "Volume when solid.",
+          "unit": "L",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "liquid_volume",
+          "description": "Volume when liquid.",
+          "unit": "L",
+          "symbol": "V_l",
+          "symbol_latex": "V_l"
+        },
+        {
+          "name": "container_volume",
+          "description": "Volume of the container.",
+          "unit": "L",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "volume_change",
+          "description": "Growth of the volume on melting.",
+          "unit": "1",
+          "symbol": "x_V",
+          "symbol_latex": "x_V"
+        },
+        {
+          "name": "energy_density",
+          "description": "Heat stored per volume of the container.",
+          "unit": "MJ/m**3",
+          "symbol": "q_V",
+          "symbol_latex": "q_{V}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q = c_s·(t_m − t_1) + x_u·r + c_l·(t_2 − t_m), m_x = Q/q or m, Q_x = m_x·q",
+          "latex": "\\begin{gathered} q = c_s (t_m - t_1) + x_u r + c_l (t_2 - t_m) \\\\ m_x = \\frac{Q}{q} \\ \\text{or} \\ m, \\quad Q_x = m_x q \\end{gathered}"
+        },
+        {
+          "text": "Q_s = m_x·c_s·(t_m − t_1), Q_r = m_x·x_u·r, Q_l = m_x·c_l·(t_2 − t_m), x_r = Q_r/Q_x",
+          "latex": "\\begin{gathered} Q_s = m_x c_s (t_m - t_1), \\quad Q_r = m_x x_u r \\\\ Q_l = m_x c_l (t_2 - t_m), \\quad x_r = \\frac{Q_r}{Q_x} \\end{gathered}"
+        },
+        {
+          "text": "V_s = m_x/ρ_s, V_l = m_x/ρ_l, x_V = ρ_s/ρ_l − 1",
+          "latex": "V_s = \\frac{m_x}{\\rho_s}, \\quad V_l = \\frac{m_x}{\\rho_l}, \\quad x_V = \\frac{\\rho_s}{\\rho_l} - 1"
+        },
+        {
+          "text": "V_c = max(V_s, V_l)/(1 − x_g), q_V = Q_x/V_c",
+          "latex": "V_c = \\frac{\\max(V_s, V_l)}{1 - x_g}, \\quad q_V = \\frac{Q_x}{V_c}"
+        }
+      ],
+      "assumptions": [
+        "All of the material passes through the two temperatures and melts at one temperature.",
+        "The part that does not change its phase is counted with its sensible heat only."
+      ],
+      "limitations": [
+        "How fast the heat goes in and out is another question: see mechanical/H-2303 for a plate and mechanical/H-2201 for a layer.",
+        "Salt hydrates separate and undercool: prove the usable share by cycling tests."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat content of a material that melts",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of energy; all properties are inputs."
+        },
+        {
+          "title": "NASA TP-1074, A Design Handbook for Phase Change Thermal Control and Energy Storage Devices",
+          "license_status": "method_cited",
+          "publisher": "W. R. Humphries and E. I. Griggs, NASA Marshall Space Flight Center",
+          "year": 1977,
+          "url": "https://ntrs.nasa.gov/api/citations/19780007491/downloads/19780007491.pdf",
+          "note": "Read for the properties that size a store of phase change material and for the use of fins, honeycomb and other metal fillers; its computed charts of the melting of finned packages are not used."
+        }
+      ],
+      "related": [
+        "mechanical/H-2303",
+        "mechanical/H-2305",
+        "mechanical/H-2201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-2301.yaml"
+      },
+      "name_zh": "相变材料用量与蓄热量",
+      "keywords": [
+        "phase change material sizing",
+        "PCM heat storage capacity",
+        "latent heat storage",
+        "paraffin thermal storage",
+        "ice storage capacity",
+        "相变材料用量",
+        "相变蓄热",
+        "潜热蓄热量",
+        "石蜡蓄热",
+        "冰蓄冷量",
+        "PCM energy storage sizing",
+        "ice storage tank volume",
+        "石蜡蓄热量",
+        "相变蓄热罐",
+        "冰蓄冷容积"
+      ],
+      "group": "freezing-heat-storage",
+      "slug": "h-2301-phase-change-storage",
+      "guidance": "Use this to size a store of paraffin, salt hydrate or ice, and to see how much of the heat is latent. Leave room for the liquid. Whether the heat gets in fast enough is a question for mechanical/H-2303.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-2301-V1"
+    },
+    {
+      "id": "mechanical/H-2303",
+      "name": "Cooling plate with phase change material: melting time and base temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How long a flat layer of phase change material absorbs a constant heat flux, how hot the heated plate gets, and what a metal filler such as fins, foam or honeycomb brings: electronics with short duty, battery packs, spacecraft.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_flux",
+          "description": "Heat flux into the heated plate while it works.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "layer_thickness",
+          "description": "Thickness of the layer of material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "melting_temperature",
+          "description": "Melting temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the liquid material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "density",
+          "description": "Density of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of fusion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "filler_share",
+          "description": "Share of the layer taken by a filler that runs from plate to plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no filler",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "filler_conductivity",
+          "description": "Thermal conductivity of the filler.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_f",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_f"
+        },
+        {
+          "name": "allowed_rise",
+          "description": "Permitted temperature of the plate above melting.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_a",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "melting_time",
+          "description": "Time until all of the material has melted.",
+          "unit": "min",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "plate_temperature",
+          "description": "Temperature of the heated plate at that moment.",
+          "unit": "degC",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "temperature_rise",
+          "description": "Its rise above the melting temperature.",
+          "unit": "delta_degC",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "effective_conductivity",
+          "description": "Conductivity of layer and filler together.",
+          "unit": "W/(m*K)",
+          "symbol": "k_e",
+          "symbol_latex": "k_{e}"
+        },
+        {
+          "name": "heat_per_area",
+          "description": "Latent heat of the layer per area.",
+          "unit": "kJ/m**2",
+          "symbol": "q_A",
+          "symbol_latex": "q_{A}"
+        },
+        {
+          "name": "best_filler_share",
+          "description": "Filler share that stores the most heat for a permitted rise.",
+          "unit": "1",
+          "symbol": "φ_b",
+          "symbol_latex": "\\phi_b"
+        },
+        {
+          "name": "allowed_thickness",
+          "description": "Greatest thickness for the rise permitted.",
+          "unit": "mm",
+          "symbol": "s_a",
+          "symbol_latex": "s_{a}"
+        },
+        {
+          "name": "allowed_time",
+          "description": "Melting time of that thickness.",
+          "unit": "min",
+          "symbol": "τ_a",
+          "symbol_latex": "\\tau_a"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "k_e = φ·k_f + (1 − φ)·k",
+          "latex": "k_e = \\varphi k_f + (1 - \\varphi) k"
+        },
+        {
+          "text": "q_A = (1 − φ)·ρ·r·s, τ = q_A/q",
+          "latex": "q_A = (1 - \\varphi) \\rho r s, \\quad \\tau = \\frac{q_A}{q}"
+        },
+        {
+          "text": "Δt = q·s/k_e, t_p = t_m + Δt",
+          "latex": "\\Delta t = \\frac{q s}{k_e}, \\quad t_p = t_m + \\Delta t"
+        },
+        {
+          "text": "φ_b = 1/2 − k/(2·(k_f − k)), at least 0",
+          "latex": "\\varphi_b = \\frac{1}{2} - \\frac{k}{2 (k_f - k)} \\ge 0"
+        },
+        {
+          "text": "s_a = k_e·Δt_a/q, τ_a = (1 − φ)·ρ·r·s_a/q",
+          "latex": "s_a = \\frac{k_e \\Delta t_a}{q}, \\quad \\tau_a = \\frac{(1 - \\varphi) \\rho r s_a}{q}"
+        }
+      ],
+      "assumptions": [
+        "The layer starts at its melting temperature and melts evenly from the heated plate; the other side is insulated.",
+        "Heat passes the melt by conduction; heat that warms melt, filler and plate is left out, which is on the safe side."
+      ],
+      "limitations": [
+        "The filler has to be so fine that it and the material beside it have the same temperature; coarse fins need a finer model.",
+        "Convection in the melt lowers the temperature of the plate; voids left by freezing raise it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Melting of a layer under constant heat flux",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of latent heat with quasi-steady conduction through the melt, with the filler in parallel; the best share follows from the maximum of (1 − φ)·k_e."
+        },
+        {
+          "title": "NASA TP-1074, A Design Handbook for Phase Change Thermal Control and Energy Storage Devices",
+          "license_status": "method_cited",
+          "publisher": "W. R. Humphries and E. I. Griggs, NASA Marshall Space Flight Center",
+          "year": 1977,
+          "url": "https://ntrs.nasa.gov/api/citations/19780007491/downloads/19780007491.pdf",
+          "note": "Read for the properties that size a store of phase change material and for the use of fins, honeycomb and other metal fillers; its computed charts of the melting of finned packages are not used."
+        }
+      ],
+      "related": [
+        "mechanical/H-2301",
+        "mechanical/H-2201",
+        "mechanical/H-2001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-2303.yaml"
+      },
+      "name_zh": "平板相变散热器的熔化时间与温升",
+      "keywords": [
+        "PCM heat sink",
+        "phase change thermal control",
+        "melting time constant heat flux",
+        "PCM honeycomb filler",
+        "electronics transient cooling PCM",
+        "相变散热器",
+        "相变材料温控",
+        "恒热流熔化时间",
+        "泡沫金属相变材料",
+        "电池相变冷却",
+        "phase change cooling electronics",
+        "PCM metal foam filler share",
+        "相变冷却",
+        "泡沫金属填充",
+        "恒热流相变"
+      ],
+      "group": "freezing-heat-storage",
+      "slug": "h-2303-phase-change-plate",
+      "guidance": "Use this for devices that work for minutes and then rest. A thin layer keeps the plate cool, a thick one lasts longer; a filler of about half the layer stores the most heat for a permitted rise, but less already helps much.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-2303-V1"
     },
     {
       "id": "mechanical/H-2305",
@@ -625118,6 +627891,252 @@
       "featured_case": "H-3208-V1"
     },
     {
+      "id": "mechanical/H-3401",
+      "name": "Viscosity, thermal conductivity and Prandtl number of water and steam",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Dynamic and kinematic viscosity, thermal conductivity, density, specific heat, Prandtl number and thermal expansion of water and steam from temperature and pressure, or of boiling water and saturated steam, after the IAPWS releases of 2008 and 2011.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "state",
+          "description": "Water or steam at a temperature and pressure, boiling water, or saturated steam.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "single_phase",
+            "boiling_water",
+            "saturated_steam"
+          ],
+          "default": {
+            "value": "single_phase",
+            "reason": "water or steam away from boiling"
+          }
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature; for boiling water or saturated steam give this or the pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity.",
+          "unit": "mPa*s",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "kinematic_viscosity",
+          "description": "Kinematic viscosity.",
+          "unit": "mm**2/s",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity.",
+          "unit": "W/(m*K)",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "density",
+          "description": "Density.",
+          "unit": "kg/m**3",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat at constant pressure.",
+          "unit": "J/(kg*K)",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "prandtl",
+          "description": "Prandtl number.",
+          "unit": "1",
+          "symbol": "Pr",
+          "symbol_latex": "Pr"
+        },
+        {
+          "name": "expansion",
+          "description": "Coefficient of thermal expansion.",
+          "unit": "1/K",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "diffusivity",
+          "description": "Thermal diffusivity.",
+          "unit": "mm**2/s",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "state_temperature",
+          "description": "Temperature of this state.",
+          "unit": "degC",
+          "symbol": "t_x",
+          "symbol_latex": "t_{x}"
+        },
+        {
+          "name": "state_pressure",
+          "description": "Absolute pressure of this state.",
+          "unit": "MPa",
+          "symbol": "p_x",
+          "symbol_latex": "p_x"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "τ = T/647.096 K, δ = ρ/322 kg/m³, T = t + 273.15 K; ρ, c, c_v, (∂ρ/∂p)_T from IAPWS-IF97",
+          "latex": "\\tau = \\frac{T}{647.096\\ \\mathrm{K}}, \\quad \\delta = \\frac{\\rho}{322\\ \\mathrm{kg/m^3}}, \\quad T = t + 273.15"
+        },
+        {
+          "text": "μ = 100·√τ/(Σ H_i/τ^i)·exp(δ·Σ Σ H_ij·(1/τ − 1)^i·(δ − 1)^j) µPa·s",
+          "latex": "\\mu = \\frac{100 \\sqrt{\\tau}}{\\sum H_i / \\tau^i} \\exp \\left[ \\delta \\sum_i \\sum_j H_{ij} \\left( \\frac{1}{\\tau} - 1 \\right)^i (\\delta - 1)^j \\right] \\mathrm{\\mu Pa\\,s}"
+        },
+        {
+          "text": "k = (√τ/(Σ L_k/τ^k)·exp(δ·Σ Σ L_ij·(1/τ − 1)^i·(δ − 1)^j) + k_2) mW/(m·K)",
+          "latex": "k = \\frac{\\sqrt{\\tau}}{\\sum L_k / \\tau^k} \\exp \\left[ \\delta \\sum_i \\sum_j L_{ij} \\left( \\frac{1}{\\tau} - 1 \\right)^i (\\delta - 1)^j \\right] + k_2"
+        },
+        {
+          "text": "k_2 = 177.8514·δ·(c/R)·τ/μ·Z(y), y = ξ/0.4 nm, ξ = 0.13 nm·(Δχ/0.06)^(0.63/1.239)",
+          "latex": "k_2 = 177.8514\\, \\delta \\frac{c}{R} \\frac{\\tau}{\\mu} Z(y), \\quad y = \\frac{\\xi}{0.4\\ \\mathrm{nm}}, \\quad \\xi = 0.13\\ \\mathrm{nm} \\left( \\frac{\\Delta \\chi}{0.06} \\right)^{0.63 / 1.239}"
+        },
+        {
+          "text": "Z(y) = 2/(π·y)·((1 − 1/κ)·arctan(y) + y/κ − 1 + exp(−1/(1/y + y²/(3·δ²)))), κ = c/c_v",
+          "latex": "Z = \\frac{2}{\\pi y} \\left[ \\left( 1 - \\frac{1}{\\kappa} \\right) \\arctan y + \\frac{y}{\\kappa} - 1 + \\exp \\frac{-1}{1 / y + y^2 / (3 \\delta^2)} \\right], \\quad \\kappa = \\frac{c}{c_v}"
+        },
+        {
+          "text": "Δχ = δ·(ζ(T, δ) − ζ(970.644 K, δ)·1.5/τ) ≥ 0, ζ = (∂δ/∂(p/22.064 MPa))_T",
+          "latex": "\\Delta \\chi = \\delta \\left[ \\zeta(T, \\delta) - \\zeta(970.644\\ \\mathrm{K}, \\delta) \\frac{1.5}{\\tau} \\right] \\ge 0, \\quad \\zeta = \\left( \\frac{\\partial \\delta}{\\partial (p / 22.064\\ \\mathrm{MPa})} \\right)_T"
+        },
+        {
+          "text": "ν = μ/ρ, a = k/(ρ·c), Pr = μ·c/k, β = −(∂ρ/∂T)_p/ρ",
+          "latex": "\\nu = \\frac{\\mu}{\\rho}, \\quad a = \\frac{k}{\\rho c}, \\quad Pr = \\frac{\\mu c}{k}, \\quad \\beta = -\\frac{1}{\\rho} \\left( \\frac{\\partial \\rho}{\\partial T} \\right)_p"
+        }
+      ],
+      "assumptions": [
+        "Pure water in equilibrium; the coefficients H, L and those of ζ at 970.644 K are taken from the releases."
+      ],
+      "limitations": [
+        "Range: 0 to 800 °C and up to 100 MPa, without region 3 of IAPWS-IF97 near and above the critical point.",
+        "The critical enhancement of the viscosity is left out, as the release permits for industrial use.",
+        "Seawater, brine and glycol mixtures need their own data."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IAPWS R12-08, Release on the IAPWS Formulation 2008 for the Viscosity of Ordinary Water Substance",
+          "license_status": "method_cited",
+          "publisher": "International Association for the Properties of Water and Steam",
+          "year": 2008,
+          "section": "Equations 10 to 12, tables 1, 2 and 4, section 3",
+          "url": "https://iapws.org/technical-guidance/release/viscosity.download",
+          "note": "Read for the correlation without critical enhancement, as recommended for industrial use; the check values of table 4 are reproduced."
+        },
+        {
+          "title": "IAPWS R15-11, Release on the IAPWS Formulation 2011 for the Thermal Conductivity of Ordinary Water Substance",
+          "license_status": "method_cited",
+          "publisher": "International Association for the Properties of Water and Steam",
+          "year": 2011,
+          "section": "Equations 15 to 25, tables 1 to 3 and 6 to 8",
+          "url": "https://iapws.org/technical-guidance/release/ThCond.download",
+          "note": "Read for the correlation in its industrial form with IAPWS-IF97; the check values of tables 7 and 8 are used as verification cases."
+        },
+        {
+          "title": "IAPWS, Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam (IAPWS-IF97), 2007",
+          "license_status": "method_cited",
+          "url": "http://www.iapws.org/relguide/IF97-Rev.html",
+          "note": "Region 1 (liquid) and region 2 (vapour) Gibbs energy equations, the region 4 saturation equations and the boundary between regions 2 and 3. The coefficient tables were taken from the open source 'iapws' Python package, which transcribes the release, and this implementation reproduces the verification values of the release (for example v = 0.00100215168 m³/kg and h = 115.331273 kJ/kg at 300 K and 3 MPa; v = 39.4913866 m³/kg and h = 2549.91145 kJ/kg at 300 K and 0.0035 MPa) as quoted in that package. The release itself was not read here."
+        }
+      ],
+      "related": [
+        "mechanical/P-123",
+        "mechanical/H-3402",
+        "mechanical/H-3106",
+        "mechanical/H-3101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "published": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-3401.yaml"
+      },
+      "name_zh": "水和水蒸气的导热系数与粘度",
+      "keywords": [
+        "water viscosity",
+        "water thermal conductivity",
+        "steam viscosity",
+        "steam thermal conductivity",
+        "Prandtl number water",
+        "IAPWS transport properties",
+        "水的粘度",
+        "水的导热系数",
+        "水蒸气粘度",
+        "水蒸气导热系数",
+        "水的普朗特数",
+        "水物性",
+        "steam viscosity conductivity",
+        "water Prandtl number table",
+        "水的动力粘度",
+        "水的运动粘度",
+        "水的物性参数"
+      ],
+      "group": "convection",
+      "slug": "h-3401-water-steam-transport",
+      "guidance": "Use this for the properties of water and steam that the other calculations of this group ask for. Take the mean temperature of wall and fluid. Enthalpy and entropy are in mechanical/P-123, air in mechanical/H-3402.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-3401-V1"
+    },
+    {
       "id": "mechanical/H-3402",
       "name": "Properties of air for heat transfer: conductivity, viscosity and Prandtl number",
       "version": "1.0.0",
@@ -627364,6 +630383,241 @@
       "featured_case": "H-4102-V1"
     },
     {
+      "id": "mechanical/H-4103",
+      "name": "View factors between two concentric cylinders of finite length",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "All view factors between an inner cylinder, the shell around it and the two open ends of the gap: heaters in a tube, crucibles in a furnace, fuel rods, vacuum vessels with a shield, short annular gaps.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inner_diameter",
+          "description": "Outer diameter of the inner cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Inner diameter of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{2}"
+        },
+        {
+          "name": "length",
+          "description": "Length of both cylinders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inner_to_outer",
+          "description": "From the inner cylinder to the shell.",
+          "unit": "1",
+          "symbol": "F_12",
+          "symbol_latex": "F_{12}"
+        },
+        {
+          "name": "outer_to_inner",
+          "description": "From the shell to the inner cylinder.",
+          "unit": "1",
+          "symbol": "F_21",
+          "symbol_latex": "F_{21}"
+        },
+        {
+          "name": "outer_to_outer",
+          "description": "From the shell to itself.",
+          "unit": "1",
+          "symbol": "F_22",
+          "symbol_latex": "F_{\\mathrm{22}}"
+        },
+        {
+          "name": "inner_to_end",
+          "description": "From the inner cylinder to one end of the gap.",
+          "unit": "1",
+          "symbol": "F_13",
+          "symbol_latex": "F_{\\mathrm{13}}"
+        },
+        {
+          "name": "outer_to_end",
+          "description": "From the shell to one end.",
+          "unit": "1",
+          "symbol": "F_23",
+          "symbol_latex": "F_{\\mathrm{23}}"
+        },
+        {
+          "name": "end_to_inner",
+          "description": "From one end to the inner cylinder.",
+          "unit": "1",
+          "symbol": "F_31",
+          "symbol_latex": "F_{\\mathrm{31}}"
+        },
+        {
+          "name": "end_to_outer",
+          "description": "From one end to the shell.",
+          "unit": "1",
+          "symbol": "F_32",
+          "symbol_latex": "F_{\\mathrm{32}}"
+        },
+        {
+          "name": "end_to_end",
+          "description": "From one end to the other.",
+          "unit": "1",
+          "symbol": "F_34",
+          "symbol_latex": "F_{\\mathrm{34}}"
+        },
+        {
+          "name": "area_inner",
+          "description": "Area of the inner cylinder.",
+          "unit": "m**2",
+          "symbol": "A_1",
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "area_outer",
+          "description": "Area of the shell.",
+          "unit": "m**2",
+          "symbol": "A_2",
+          "symbol_latex": "A_2"
+        },
+        {
+          "name": "area_end",
+          "description": "Area of one end of the gap.",
+          "unit": "m**2",
+          "symbol": "A_3",
+          "symbol_latex": "A_3"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_1 = D_1/(2·L), R_2 = D_2/(2·L), A = R_2 + R_1, B = R_2 − R_1",
+          "latex": "R_1 = \\frac{D_1}{2 L}, \\quad R_2 = \\frac{D_2}{2 L}, \\quad A = R_2 + R_1, \\quad B = R_2 - R_1"
+        },
+        {
+          "text": "F_12 = 1/(π·R_1)·(½·(R_2² − R_1² − 1)·arccos(R_1/R_2) + π·R_1 − π·A·B/2 − 2·R_1·arctan(√(R_2² − R_1²)) + √((1 + A²)·(1 + B²))·arctan(√((1 + A²)·B/((1 + B²)·A))))",
+          "latex": "\\begin{gathered} F_{12} = \\frac{1}{\\pi R_1} \\left[ \\frac{R_2^2 - R_1^2 - 1}{2} \\arccos \\frac{R_1}{R_2} + \\pi R_1 - \\frac{\\pi A B}{2} \\right. \\\\ \\left. - 2 R_1 \\arctan \\sqrt{R_2^2 - R_1^2} + \\sqrt{(1 + A^2)(1 + B^2)} \\arctan \\sqrt{\\frac{(1 + A^2) B}{(1 + B^2) A}} \\right] \\end{gathered}"
+        },
+        {
+          "text": "F_22 = 1/(π·R_2)·(π·(R_2 − R_1) + arccos(R_1/R_2) − √(1 + 4·R_2²)·arctan(√((1 + 4·R_2²)·(R_2² − R_1²))/R_1) + 2·R_1·arctan(2·√(R_2² − R_1²)))",
+          "latex": "\\begin{gathered} F_{22} = \\frac{1}{\\pi R_2} \\left[ \\pi (R_2 - R_1) + \\arccos \\frac{R_1}{R_2} + 2 R_1 \\arctan \\left( 2 \\sqrt{R_2^2 - R_1^2} \\right) \\right. \\\\ \\left. - \\sqrt{1 + 4 R_2^2} \\arctan \\frac{\\sqrt{(1 + 4 R_2^2)(R_2^2 - R_1^2)}}{R_1} \\right] \\end{gathered}"
+        },
+        {
+          "text": "F_21 = F_12·A_1/A_2, F_13 = (1 − F_12)/2, F_23 = (1 − F_21 − F_22)/2",
+          "latex": "F_{21} = F_{12} \\frac{A_1}{A_2}, \\quad F_{13} = \\frac{1 - F_{12}}{2}, \\quad F_{23} = \\frac{1 - F_{21} - F_{22}}{2}"
+        },
+        {
+          "text": "F_31 = F_13·A_1/A_3, F_32 = F_23·A_2/A_3, F_34 = 1 − F_31 − F_32",
+          "latex": "F_{31} = F_{13} \\frac{A_1}{A_3}, \\quad F_{32} = F_{23} \\frac{A_2}{A_3}, \\quad F_{34} = 1 - F_{31} - F_{32}"
+        },
+        {
+          "text": "A_1 = π·D_1·L, A_2 = π·D_2·L, A_3 = π·(D_2² − D_1²)/4",
+          "latex": "A_1 = \\pi D_1 L, \\quad A_2 = \\pi D_2 L, \\quad A_3 = \\frac{\\pi (D_2^2 - D_1^2)}{4}"
+        }
+      ],
+      "assumptions": [
+        "Both cylinders begin and end at the same planes, share their axis and radiate diffusely."
+      ],
+      "limitations": [
+        "Cylinders of different length or off their axis are not covered.",
+        "A cylinder without an inner body is in mechanical/H-4102."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A Catalog of Radiation Heat Transfer Configuration Factors, 3rd edition",
+          "license_status": "method_cited",
+          "publisher": "J. R. Howell, The University of Texas at Austin",
+          "section": "Factors C-91 and C-92",
+          "url": "https://www.thermalradiation.net/indexCat.html",
+          "note": "Read for the factor of the outer cylinder to itself and that of the inner to the outer one; the factors of the ends follow from sum and reciprocity and were checked against factor C-93."
+        },
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Section 10.3, equations 10.12 and 10.15, tables 10.2 and 10.3, examples 10.2 to 10.4",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for the view factors, their sum and their reciprocity; the numbers of the examples are used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/H-4102",
+        "mechanical/H-4004",
+        "mechanical/H-4003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-4103.yaml"
+      },
+      "name_zh": "同心圆柱(有限长)的角系数",
+      "keywords": [
+        "view factor concentric cylinders",
+        "configuration factor annulus",
+        "coaxial cylinders finite length view factor",
+        "shape factor heater in tube",
+        "annular gap radiation",
+        "同心圆柱角系数",
+        "套管辐射角系数",
+        "有限长圆筒角系数",
+        "环形间隙辐射",
+        "内外筒角系数",
+        "annular gap view factors",
+        "coaxial cylinder shape factor",
+        "套管角系数",
+        "环隙角系数",
+        "有限长同心圆筒"
+      ],
+      "group": "thermal-radiation",
+      "slug": "h-4103-concentric-cylinders",
+      "guidance": "Use this for the exchange factors of an annular gap that is open or closed at its ends, then feed them into mechanical/H-4004. For a gap that is long beside its width the factor from inner to outer cylinder is 1.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-4103-V1"
+    },
+    {
       "id": "mechanical/H-4104",
       "name": "View factor between two long strips in any position (crossed strings)",
       "version": "1.0.0",
@@ -627620,6 +630874,1968 @@
         }
       ],
       "featured_case": "H-4104-V1"
+    },
+    {
+      "id": "mechanical/H-4105",
+      "name": "View factor from a small surface to a rectangle, disc, cylinder or sphere",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Share of the radiation of a small surface, such as a sensor, a person or a point on a wall, that reaches a rectangle or disc facing it or standing at a right angle, a cylinder in front of it, or a sphere in any direction, and what it receives from a black body there.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "target",
+          "description": "What the small surface sees: rectangle or disc parallel to it, rectangle or disc at a right angle to it, cylinder across its normal, or sphere.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "parallel_rectangle",
+            "perpendicular_rectangle",
+            "parallel_disc",
+            "perpendicular_disc",
+            "cylinder",
+            "sphere"
+          ]
+        },
+        {
+          "name": "distance",
+          "description": "Distance along the normal of the small surface to the plane of the parallel target, to the plane of the perpendicular rectangle or to the axis of the cylinder; for a sphere to its centre. For a perpendicular disc the height of its centre line, see offset.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "width",
+          "description": "Side of the rectangle; for a perpendicular one the side along the plane of the small surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "height",
+          "description": "Other side of the rectangle; for a perpendicular one the side that rises from that plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "width_start",
+          "description": "Where the width begins, from the foot of the small surface; half the width with a minus sign centres it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_0",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "the foot lies at the corner",
+            "unit": "mm"
+          },
+          "symbol_latex": "a_0"
+        },
+        {
+          "name": "height_start",
+          "description": "Where the height begins, from the foot of the small surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_0",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "the foot lies at the corner",
+            "unit": "mm"
+          },
+          "symbol_latex": "b_0"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the disc, cylinder or sphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "offset",
+          "description": "Distance of the small surface from the axis of the disc.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "on the axis",
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "length",
+          "description": "Length of the cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "length_start",
+          "description": "Where the cylinder begins, from the foot of the small surface along its axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_0",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "the foot lies at the end of the cylinder",
+            "unit": "mm"
+          },
+          "symbol_latex": "l_0"
+        },
+        {
+          "name": "tilt",
+          "description": "Angle between the normal of the small surface and the line to the centre of the sphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "facing the sphere",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "target_temperature",
+          "description": "Temperature of the target, for the irradiation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "target_emissivity",
+          "description": "Emissivity of the target.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "black target",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_2"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "view_factor",
+          "description": "View factor from the small surface to the target.",
+          "unit": "1",
+          "symbol": "F_d2",
+          "symbol_latex": "F_{\\mathrm{d2}}"
+        },
+        {
+          "name": "irradiation",
+          "description": "Radiation of the target that reaches the small surface.",
+          "unit": "W/m**2",
+          "symbol": "E",
+          "symbol_latex": "E"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "parallel_rectangle: F_d2 = f(x_2, y_2) − f(x_1, y_2) − f(x_2, y_1) + f(x_1, y_1), x_1 = a_0/c, x_2 = (a_0 + a)/c, y_1 = b_0/c, y_2 = (b_0 + b)/c, f(x, y) = 1/(2·π)·(x/√(1 + x²)·arctan(y/√(1 + x²)) + y/√(1 + y²)·arctan(x/√(1 + y²)))",
+          "latex": "\\begin{gathered} F_{d2} = f(x_2, y_2) - f(x_1, y_2) - f(x_2, y_1) + f(x_1, y_1) \\quad \\text{(parallel rectangle)} \\\\ f = \\frac{1}{2 \\pi} \\left[ \\frac{x}{\\sqrt{1 + x^2}} \\arctan \\frac{y}{\\sqrt{1 + x^2}} + \\frac{y}{\\sqrt{1 + y^2}} \\arctan \\frac{x}{\\sqrt{1 + y^2}} \\right] \\\\ x_1 = \\frac{a_0}{c}, \\quad x_2 = \\frac{a_0 + a}{c}, \\quad y_1 = \\frac{b_0}{c}, \\quad y_2 = \\frac{b_0 + b}{c} \\end{gathered}"
+        },
+        {
+          "text": "perpendicular_rectangle: F_d2 = g(x_2, y_2) − g(x_1, y_2) − g(x_2, y_1) + g(x_1, y_1), g(x, y) = 1/(2·π)·(arctan(x) − arctan(x/√(1 + y²))/√(1 + y²))",
+          "latex": "\\begin{gathered} F_{d2} = g(x_2, y_2) - g(x_1, y_2) - g(x_2, y_1) + g(x_1, y_1) \\quad \\text{(perpendicular rectangle)} \\\\ g = \\frac{1}{2 \\pi} \\left[ \\arctan x - \\frac{1}{\\sqrt{1 + y^2}} \\arctan \\frac{x}{\\sqrt{1 + y^2}} \\right] \\end{gathered}"
+        },
+        {
+          "text": "parallel_disc: F_d2 = ½·(1 − (Z − 2·r²)/√(Z² − 4·e²·r²)), Z = c² + e² + r², r = D/2",
+          "latex": "F_{d2} = \\frac{1}{2} \\left( 1 - \\frac{Z - 2 r^2}{\\sqrt{Z^2 - 4 e^2 r^2}} \\right), \\quad Z = c^2 + e^2 + r^2 \\quad \\text{(parallel disc)}"
+        },
+        {
+          "text": "perpendicular_disc: F_d2 = c/(2·e)·(Z/√(Z² − 4·e²·r²) − 1), e ≥ r",
+          "latex": "F_{d2} = \\frac{c}{2 e} \\left( \\frac{Z}{\\sqrt{Z^2 - 4 e^2 r^2}} - 1 \\right), \\quad e \\ge r \\quad \\text{(perpendicular disc)}"
+        },
+        {
+          "text": "cylinder: F_d2 = G((l_0 + l)/r) − G(l_0/r), H = c/r, X = (1 + H)² + λ², Y = (1 − H)² + λ², G(λ) = 1/(π·H)·arctan(λ/√(H² − 1)) + λ/π·((X − 2·H)/(H·√(X·Y))·arctan(√(X·(H − 1)/(Y·(H + 1)))) − 1/H·arctan(√((H − 1)/(H + 1))))",
+          "latex": "\\begin{gathered} F_{d2} = G \\left( \\frac{l_0 + l}{r} \\right) - G \\left( \\frac{l_0}{r} \\right), \\quad H = \\frac{c}{r} \\quad \\text{(cylinder)} \\\\ G = \\frac{1}{\\pi H} \\arctan \\frac{\\lambda}{\\sqrt{H^2 - 1}} + \\frac{\\lambda}{\\pi} \\left[ \\frac{X - 2 H}{H \\sqrt{X Y}} \\arctan \\sqrt{\\frac{X (H - 1)}{Y (H + 1)}} - \\frac{1}{H} \\arctan \\sqrt{\\frac{H - 1}{H + 1}} \\right] \\\\ X = (1 + H)^2 + \\lambda^2, \\quad Y = (1 - H)^2 + \\lambda^2 \\end{gathered}"
+        },
+        {
+          "text": "sphere, S = c/r, cos θ ≥ 1/S: F_d2 = cos θ/S²",
+          "latex": "F_{d2} = \\frac{\\cos \\theta}{S^2}, \\quad S = \\frac{c}{r}, \\quad \\cos \\theta \\ge \\frac{1}{S} \\quad \\text{(sphere)}"
+        },
+        {
+          "text": "sphere cut by the horizon of the small surface, |cos θ| < 1/S: F_d2 = −√(S² − 1)·sin θ/(π·S²)·√(1 − (S² − 1)·cot² θ) + 1/π·arctan(sin θ·√(1 − (S² − 1)·cot² θ)/√(S² − 1)) + cos θ/(π·S²)·(π − arccos(√(S² − 1)·cot θ))",
+          "latex": "\\begin{gathered} F_{d2} = -\\frac{\\sqrt{S^2 - 1} \\sin \\theta}{\\pi S^2} C + \\frac{1}{\\pi} \\arctan \\frac{C \\sin \\theta}{\\sqrt{S^2 - 1}} + \\frac{\\cos \\theta}{\\pi S^2} \\left[ \\pi - \\arccos \\left( \\sqrt{S^2 - 1} \\cot \\theta \\right) \\right] \\\\ C = \\sqrt{1 - (S^2 - 1) \\cot^2 \\theta}, \\quad |\\cos \\theta| < \\frac{1}{S} \\quad \\text{(sphere)} \\end{gathered}"
+        },
+        {
+          "text": "E = F_d2·ε_2·σ·T_2⁴, T_2 = t_2 + 273.15 K",
+          "latex": "E = F_{d2}\\, \\varepsilon_2 \\sigma T_2^4, \\quad T_2 = t_2 + 273.15"
+        }
+      ],
+      "assumptions": [
+        "The small surface is small beside its distance, and the target radiates diffusely.",
+        "The perpendicular rectangle stands on the plane of the small surface or above it."
+      ],
+      "limitations": [
+        "Nothing stands between the two; radiation that the target reflects is left out of the irradiation.",
+        "The part of a target behind the plane of the small surface is counted for the sphere only.",
+        "For flames use the emissive power of their own code in place of temperature and emissivity."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A Catalog of Radiation Heat Transfer Configuration Factors, 3rd edition",
+          "license_status": "method_cited",
+          "publisher": "J. R. Howell, The University of Texas at Austin",
+          "section": "Factors B-3, B-4, B-14, B-15, B-31, B-41 and B-42",
+          "url": "https://www.thermalradiation.net/indexCat.html",
+          "note": "Read for the closed forms; those of rectangles and of the cylinder are combined here for a small surface that is not opposite a corner or an end. All of them were checked by numerical integration. It showed that the first term of factor B-42 (sphere cut by the horizon) is printed with the wrong sign; it is taken as negative here."
+        }
+      ],
+      "related": [
+        "mechanical/H-4101",
+        "mechanical/H-4102",
+        "mechanical/H-4104",
+        "mechanical/H-4004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-4105.yaml"
+      },
+      "name_zh": "微元面对矩形、圆盘、圆柱、球的角系数",
+      "keywords": [
+        "view factor differential element",
+        "configuration factor point to rectangle",
+        "small surface to disc view factor",
+        "element to cylinder view factor",
+        "element to sphere view factor",
+        "radiation on a point from a flame",
+        "微元面角系数",
+        "点对矩形角系数",
+        "点对圆盘角系数",
+        "点对圆柱角系数",
+        "点对球角系数",
+        "火焰对目标角系数",
+        "point receiver radiation cylinder flame",
+        "differential element configuration factor",
+        "点对面角系数",
+        "目标受到的热辐射",
+        "炉门辐射"
+      ],
+      "group": "thermal-radiation",
+      "slug": "h-4105-small-surface-factor",
+      "guidance": "Use this for the radiation on a sensor, a person, a bolt or one point of a wall. Add the factors of several targets that do not cover each other. Between whole surfaces use mechanical/H-4101 or H-4102.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-4105-V1"
+    },
+    {
+      "id": "mechanical/H-4106",
+      "name": "Radiation from a furnace or wall to rows of tubes",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Share of the radiation of a plane that rows of tubes in front of it catch, directly and with an insulated wall behind them, and the heat flux to tubes of given temperature and emissivity: fired heaters, boiler screens, radiant panels.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Outer diameter of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pitch",
+          "description": "Distance between the axes of neighbouring tubes in a row.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "rows",
+          "description": "Rows of tubes one behind the other.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 10,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one row",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "back",
+          "description": "What is behind the tubes: an insulated wall that sends all heat back, or nothing.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "reradiating",
+            "open"
+          ]
+        },
+        {
+          "name": "source_temperature",
+          "description": "Temperature of the plane, such as flame front or hot wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "tube_temperature",
+          "description": "Surface temperature of the tubes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "source_emissivity",
+          "description": "Emissivity of the plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "black plane",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_1"
+        },
+        {
+          "name": "tube_emissivity",
+          "description": "Emissivity of the tubes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "black tubes",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_2"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "direct_factor",
+          "description": "View factor from the plane to one row.",
+          "unit": "1",
+          "symbol": "F_1",
+          "symbol_latex": "F_1"
+        },
+        {
+          "name": "rows_factor",
+          "description": "View factor from the plane to all rows.",
+          "unit": "1",
+          "symbol": "F_n",
+          "symbol_latex": "F_n"
+        },
+        {
+          "name": "effective_factor",
+          "description": "Share of the radiation of the plane that the tubes catch with what is behind them.",
+          "unit": "1",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        },
+        {
+          "name": "exchange_factor",
+          "description": "Factor of the net exchange with both emissivities, per area of the plane.",
+          "unit": "1",
+          "symbol": "F_g",
+          "symbol_latex": "F_g"
+        },
+        {
+          "name": "heat_flux",
+          "description": "Net heat flux per area of the plane.",
+          "unit": "W/m**2",
+          "symbol": "q_1",
+          "symbol_latex": "q_{1}"
+        },
+        {
+          "name": "tube_flux",
+          "description": "Net heat flux per area of the tubes, mean over their surface.",
+          "unit": "W/m**2",
+          "symbol": "q_2",
+          "symbol_latex": "q_{2}"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Surface of the tubes over the area of the plane.",
+          "unit": "1",
+          "symbol": "x_A",
+          "symbol_latex": "x_A"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x = D/s, F_1 = 1 − √(1 − x²) + x·arctan(√(1 − x²)/x)",
+          "latex": "x = \\frac{D}{s}, \\quad F_1 = 1 - \\sqrt{1 - x^2} + x \\arctan \\frac{\\sqrt{1 - x^2}}{x}"
+        },
+        {
+          "text": "F_n = 1 − (1 − F_1)^n",
+          "latex": "F_n = 1 - (1 - F_1)^n"
+        },
+        {
+          "text": "F_e = F_n + (1 − F_n)·F_n (reradiating), F_n (open)",
+          "latex": "F_e = F_n + (1 - F_n) F_n \\ \\text{(reradiating)}, \\quad F_n \\ \\text{(open)}"
+        },
+        {
+          "text": "x_A = n·π·D/s, 1/F_g = 1/ε_1 − 1 + 1/F_e + (1/ε_2 − 1)/x_A",
+          "latex": "x_A = \\frac{n \\pi D}{s}, \\quad \\frac{1}{F_g} = \\frac{1}{\\varepsilon_1} - 1 + \\frac{1}{F_e} + \\frac{1 / \\varepsilon_2 - 1}{x_A}"
+        },
+        {
+          "text": "q_1 = F_g·σ·(T_1⁴ − T_2⁴), q_2 = q_1/x_A, T = t + 273.15 K",
+          "latex": "q_1 = F_g \\sigma (T_1^4 - T_2^4), \\quad q_2 = \\frac{q_1}{x_A}, \\quad T = t + 273.15"
+        }
+      ],
+      "assumptions": [
+        "The rows are long and wide beside the pitch, and all tubes have the same temperature.",
+        "Each further row catches the same share of what passes the one before it, as with staggered rows.",
+        "The wall behind is well insulated and has one temperature."
+      ],
+      "limitations": [
+        "The side of the tubes that faces the plane gets much more than the mean flux.",
+        "Gas between plane and tubes also radiates: see mechanical/H-4203.",
+        "With an open back, what the tubes send out backwards is left out."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A Catalog of Radiation Heat Transfer Configuration Factors, 3rd edition",
+          "license_status": "method_cited",
+          "publisher": "J. R. Howell, The University of Texas at Austin",
+          "section": "Factor C-7",
+          "url": "https://www.thermalradiation.net/indexCat.html",
+          "note": "Read for the factor from an infinite plane to a row of tubes in front of it."
+        },
+        {
+          "title": "Rows of tubes before a wall as a network of radiation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Several rows, the wall behind and the emissivities are combined with surface and space resistances in series and parallel; one row with a reradiating wall is exact for diffuse surfaces of even radiosity."
+        }
+      ],
+      "related": [
+        "mechanical/H-4104",
+        "mechanical/H-4005",
+        "mechanical/H-4203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-4106.yaml"
+      },
+      "name_zh": "管排对平面的角系数与有效发射率",
+      "keywords": [
+        "tube row view factor",
+        "effective emissivity tube bank",
+        "cold plane absorption efficiency",
+        "furnace radiation to tubes",
+        "fired heater radiant section",
+        "管排角系数",
+        "炉管辐射",
+        "有效辐射面积",
+        "加热炉辐射段",
+        "水冷壁角系数",
+        "tube bank radiant absorption",
+        "fired heater tubes refractory back",
+        "炉管角系数",
+        "水冷壁有效角系数",
+        "辐射段炉管"
+      ],
+      "group": "thermal-radiation",
+      "slug": "h-4106-tube-rows-radiation",
+      "guidance": "Use this for tubes in front of a refractory wall or in the exit of a furnace. One row at twice the diameter before an insulated wall already catches 88 %. Radiation of the gas in between comes from mechanical/H-4203.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-4106-V1"
+    },
+    {
+      "id": "mechanical/H-4109",
+      "name": "Effective emissivity of a hole or cavity",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Emissivity that the opening of a hole, cone or hollow sphere shows, always higher than that of its wall, the power it sends out and the error a pyrometer makes: calibration sources, sight holes, blind holes for measuring temperature, furnace doors.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Cylindrical hole, cone, sphere with a round opening, or any cavity given by its areas.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylinder",
+            "cone",
+            "sphere",
+            "areas"
+          ]
+        },
+        {
+          "name": "wall_emissivity",
+          "description": "Emissivity of the wall of the cavity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the hole, of the mouth of the cone, or of the sphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the hole or cone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "opening_diameter",
+          "description": "Diameter of the opening, if it is smaller than the hole, or that of the sphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "wall_area",
+          "description": "Area of the wall of another cavity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_a",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_a"
+        },
+        {
+          "name": "opening_area",
+          "description": "Area of its opening, flat.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_b",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "wall_temperature",
+          "description": "Temperature of the wall, for power and reading.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_emissivity",
+          "description": "Emissivity of the opening.",
+          "unit": "1",
+          "symbol": "ε_e",
+          "symbol_latex": "\\varepsilon_e"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Area of the opening over that of the wall.",
+          "unit": "1",
+          "symbol": "x_A",
+          "symbol_latex": "x_A"
+        },
+        {
+          "name": "inner_area",
+          "description": "Area of the wall.",
+          "unit": "cm**2",
+          "symbol": "A_w",
+          "symbol_latex": "A_w"
+        },
+        {
+          "name": "mouth_area",
+          "description": "Area of the opening.",
+          "unit": "cm**2",
+          "symbol": "A_o",
+          "symbol_latex": "A_o"
+        },
+        {
+          "name": "power",
+          "description": "Radiation that leaves the opening, in cold surroundings.",
+          "unit": "W",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "black_temperature",
+          "description": "Temperature that a total radiation pyrometer set to emissivity 1 reads.",
+          "unit": "degC",
+          "symbol": "t_r",
+          "symbol_latex": "t_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "cylinder: A_w = π·D·L + π·D²/4 + π·(D² − d²)/4, A_o = π·d²/4",
+          "latex": "A_w = \\pi D L + \\frac{\\pi D^2}{4} + \\frac{\\pi (D^2 - d^2)}{4}, \\quad A_o = \\frac{\\pi d^2}{4} \\quad \\text{(cylinder)}"
+        },
+        {
+          "text": "cone: A_w = π·D/2·√(L² + D²/4), A_o = π·D²/4",
+          "latex": "A_w = \\frac{\\pi D}{2} \\sqrt{L^2 + \\frac{D^2}{4}}, \\quad A_o = \\frac{\\pi D^2}{4} \\quad \\text{(cone)}"
+        },
+        {
+          "text": "sphere: A_w = π·D²/2·(1 + √(1 − (d/D)²)), A_o = π·d²/4",
+          "latex": "A_w = \\frac{\\pi D^2}{2} \\left( 1 + \\sqrt{1 - \\frac{d^2}{D^2}} \\right), \\quad A_o = \\frac{\\pi d^2}{4} \\quad \\text{(sphere)}"
+        },
+        {
+          "text": "areas: A_w = A_a, A_o = A_b; x_A = A_o/A_w",
+          "latex": "A_w = A_a, \\quad A_o = A_b \\quad \\text{(areas)}, \\quad x_A = \\frac{A_o}{A_w}"
+        },
+        {
+          "text": "ε_e = 1/(1 + x_A·(1/ε − 1))",
+          "latex": "\\varepsilon_e = \\frac{1}{1 + x_A (1 / \\varepsilon - 1)}"
+        },
+        {
+          "text": "P = A_o·ε_e·σ·T⁴, T_r = ε_e^(1/4)·T, T = t + 273.15 K",
+          "latex": "P = A_o \\varepsilon_e \\sigma T^4, \\quad T_r = \\varepsilon_e^{1/4} T, \\quad T = t + 273.15"
+        }
+      ],
+      "assumptions": [
+        "The wall has one temperature and reflects diffusely, and what falls on it is spread evenly over it; for a sphere this is exact."
+      ],
+      "limitations": [
+        "A deep hole seen straight on looks blacker at its bottom than the mean of its opening; a wall that cools towards the mouth looks less black.",
+        "Mirror-like walls need another method."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Opening of a cavity as one grey surface",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of a grey wall that sees itself and its opening: the opening acts as a black surface of cold surroundings joined to the wall by one surface and one space resistance."
+        }
+      ],
+      "related": [
+        "mechanical/H-4001",
+        "mechanical/H-4004",
+        "mechanical/H-4102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-4109.yaml"
+      },
+      "name_zh": "开孔与空腔的等效发射率",
+      "keywords": [
+        "cavity effective emissivity",
+        "blackbody cavity",
+        "hohlraum emissivity",
+        "blind hole emissivity",
+        "pyrometer sight hole",
+        "空腔等效发射率",
+        "黑体空腔",
+        "盲孔发射率",
+        "开孔发射率",
+        "测温孔",
+        "black body calibration cavity",
+        "sight hole emissivity",
+        "黑体炉空腔",
+        "测温盲孔",
+        "小孔黑体"
+      ],
+      "group": "thermal-radiation",
+      "slug": "h-4109-cavity-emissivity",
+      "guidance": "Use this for sight holes, blind holes drilled to measure a temperature and calibration sources. A hole six diameters deep in oxidised steel is almost black. For the exchange inside a cavity use mechanical/H-4004.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-4109-V1"
+    },
+    {
+      "id": "mechanical/H-4201",
+      "name": "Mean beam length of a gas space",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Length that stands for the size of a body of hot gas when it radiates to its walls: sphere, cylinder, box, gap between plates, space between tubes, or any volume with its surface, with the corrected value for real gas.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Shape of the gas space: sphere, cylinder with its ends, very long cylinder, box, gap between large plates, space between long tubes, or other.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sphere",
+            "cylinder",
+            "long_cylinder",
+            "box",
+            "slab",
+            "tube_bank",
+            "other"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of sphere or cylinder, or outer diameter of the tubes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "length",
+          "description": "Length of the cylinder, or first side of the box.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "width",
+          "description": "Second side of the box, or width of the gap.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Third side of the box.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "pitch_across",
+          "description": "Distance of neighbouring tubes in a row.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "s_{1}"
+        },
+        {
+          "name": "pitch_along",
+          "description": "Distance from row to row.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "s_{2}"
+        },
+        {
+          "name": "volume",
+          "description": "Volume of another gas space.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_o",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_{o}"
+        },
+        {
+          "name": "surface",
+          "description": "Surface of its boundary that receives the radiation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_o",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_o"
+        },
+        {
+          "name": "correction",
+          "description": "Factor for gas that absorbs a good part of its own radiation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "10 % less, for combustion gas",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mean_beam_length",
+          "description": "Mean beam length to use for the emissivity.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "geometric_length",
+          "description": "Mean beam length of a gas that hardly absorbs.",
+          "unit": "m",
+          "symbol": "L_0",
+          "symbol_latex": "L_0"
+        },
+        {
+          "name": "gas_volume",
+          "description": "Volume of the gas, per metre for long cylinders and tubes and per area for a gap.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "wall_surface",
+          "description": "Surface around it, on the same base.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "sphere: V = π·D³/6, A = π·D²",
+          "latex": "V = \\frac{\\pi D^3}{6}, \\quad A = \\pi D^2 \\quad \\text{(sphere)}"
+        },
+        {
+          "text": "cylinder: V = π·D²·l/4, A = π·D·l + π·D²/2",
+          "latex": "V = \\frac{\\pi D^2 l}{4}, \\quad A = \\pi D l + \\frac{\\pi D^2}{2} \\quad \\text{(cylinder)}"
+        },
+        {
+          "text": "long_cylinder, per metre: V = π·D²/4, A = π·D",
+          "latex": "V = \\frac{\\pi D^2}{4}, \\quad A = \\pi D \\quad \\text{(long cylinder, per metre)}"
+        },
+        {
+          "text": "box: V = l·b·H, A = 2·(l·b + b·H + H·l)",
+          "latex": "V = l b H, \\quad A = 2 (l b + b H + H l) \\quad \\text{(box)}"
+        },
+        {
+          "text": "slab, per area: V = b, A = 2",
+          "latex": "V = b, \\quad A = 2 \\quad \\text{(slab, per area)}"
+        },
+        {
+          "text": "tube_bank, per tube and metre: V = s_1·s_2 − π·D²/4, A = π·D",
+          "latex": "V = s_1 s_2 - \\frac{\\pi D^2}{4}, \\quad A = \\pi D \\quad \\text{(tube bank, per tube and metre)}"
+        },
+        {
+          "text": "other: V = V_o, A = A_o",
+          "latex": "V = V_o, \\quad A = A_o \\quad \\text{(other)}"
+        },
+        {
+          "text": "L_0 = 4·V/A, L = C·L_0",
+          "latex": "L_0 = \\frac{4 V}{A}, \\quad L = C L_0"
+        }
+      ],
+      "assumptions": [
+        "The gas has one temperature and composition and radiates to its whole boundary."
+      ],
+      "limitations": [
+        "For the radiation to one small part of the wall, such as the bottom only, the length differs.",
+        "The factor of 0.9 is a mean; it lies nearer 1 for thin gas."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Section 10.5, equations 10.57 and 10.58, table 10.4, example 10.11",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for the mean beam length, its reduction by 10 %, the absorptivity of a gas for the radiation of a colder wall and the combustor of the example."
+        }
+      ],
+      "related": [
+        "mechanical/H-4202",
+        "mechanical/H-4203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-4201.yaml"
+      },
+      "name_zh": "气体容积的平均射线长度",
+      "keywords": [
+        "mean beam length",
+        "radiating gas layer thickness",
+        "gas emissivity path length",
+        "furnace volume to surface",
+        "tube bank gas radiation length",
+        "平均射线长度",
+        "有效辐射层厚度",
+        "气体辐射行程",
+        "炉膛有效辐射层",
+        "管束射线长度",
+        "radiating gas volume length",
+        "tube bank gas layer",
+        "炉膛容积射线",
+        "气体层厚度"
+      ],
+      "group": "thermal-radiation",
+      "slug": "h-4201-mean-beam-length",
+      "guidance": "Use this before mechanical/H-4202 and H-4203, which ask for the mean beam length. For a furnace chamber of odd shape take other with its volume and its wall area.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-4201-V1"
+    },
+    {
+      "id": "mechanical/H-4202",
+      "name": "Emissivity of combustion gas (water vapour and carbon dioxide)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Total emissivity of a gas with water vapour and carbon dioxide at atmospheric pressure, from their partial pressures, the mean beam length and the temperature, and its absorptivity for the radiation of a colder wall.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vapour_pressure",
+          "description": "Partial pressure of the water vapour: its volume share times the total pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_w",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{w}"
+        },
+        {
+          "name": "dioxide_pressure",
+          "description": "Partial pressure of the carbon dioxide.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_c"
+        },
+        {
+          "name": "beam_length",
+          "description": "Mean beam length of the gas body, see mechanical/H-4201.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "gas_temperature",
+          "description": "Temperature of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_g",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "wall_temperature",
+          "description": "Temperature of the wall, for the absorptivity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the gas.",
+          "unit": "1",
+          "symbol": "ε_g",
+          "symbol_latex": "\\varepsilon_g"
+        },
+        {
+          "name": "absorptivity",
+          "description": "Absorptivity of the gas for the radiation of the wall.",
+          "unit": "1",
+          "symbol": "α_g",
+          "symbol_latex": "\\alpha_g"
+        },
+        {
+          "name": "path",
+          "description": "Partial pressures times mean beam length.",
+          "unit": "atm*m",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "vapour_ratio",
+          "description": "Share of water vapour in both gases.",
+          "unit": "1",
+          "symbol": "x_w",
+          "symbol_latex": "x_{w}"
+        },
+        {
+          "name": "emissive_flux",
+          "description": "Radiation of the gas that reaches the wall.",
+          "unit": "W/m**2",
+          "symbol": "q_g",
+          "symbol_latex": "q_{g}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "X = (p_w + p_c)·L, x_w = p_w/(p_w + p_c)",
+          "latex": "X = (p_w + p_c) L, \\quad x_w = \\frac{p_w}{p_w + p_c}"
+        },
+        {
+          "text": "ε_g(X, T) = Σ a_i·(1 − exp(−k_i·X)), a_i = Σ b_ij·T^(j−1), i = 1 to 3, j = 1 to 4",
+          "latex": "\\varepsilon_g(X, T) = \\sum_{i=1}^{3} a_i \\left( 1 - e^{-k_i X} \\right), \\quad a_i = \\sum_{j=1}^{4} b_{ij} T^{j-1}"
+        },
+        {
+          "text": "k_i, b_ij: straight interpolation over x_w between the coefficients of the source for x_w = 0, 1/2, 2/3 and 1; for x_w = 1 one set up to p_w = 0.5 atm and one above",
+          "latex": "k_i, b_{ij}: \\ \\text{linear in} \\ x_w \\ \\text{between} \\ 0, \\tfrac{1}{2}, \\tfrac{2}{3}, 1"
+        },
+        {
+          "text": "α_g = ε_g(X·T_w/T_g, T_w)·√(T_g/T_w), T = t + 273.15 K",
+          "latex": "\\alpha_g = \\varepsilon_g \\left( X \\frac{T_w}{T_g}, T_w \\right) \\sqrt{\\frac{T_g}{T_w}}, \\quad T = t + 273.15"
+        },
+        {
+          "text": "q_g = ε_g·σ·T_g⁴",
+          "latex": "q_g = \\varepsilon_g \\sigma T_g^4"
+        }
+      ],
+      "assumptions": [
+        "Total pressure near 1 atm; the gas has one temperature and composition.",
+        "The overlap of the bands of both gases is contained in the coefficients."
+      ],
+      "limitations": [
+        "Range of the model: 600 to 2400 K and 0.001 to 10 atm·m; it follows measured values to several percent, not better.",
+        "Soot, ash and coal dust make a flame radiate more and are not included.",
+        "Firing with oxygen instead of air at high carbon dioxide shares lies outside the data of the model."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "New Weighted Sum of Gray Gases (WSGG) Models for Radiation Calculation in Carbon Capture Simulations: Evaluation and Different Implementation Techniques",
+          "license_status": "method_cited",
+          "publisher": "O. A. Marzouk and E. D. Huckaby, 7th U.S. National Combustion Meeting, Atlanta",
+          "year": 2011,
+          "section": "Appendices A and B, table 7",
+          "url": "https://arxiv.org/abs/2411.18467",
+          "note": "Read for the coefficients of the model of Smith, Shen and Friedman (1982) for air firing, three grey gases and one clear gas, and for the straight interpolation between the ratios of water vapour to carbon dioxide."
+        },
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Section 10.5, equations 10.57 and 10.58, table 10.4, example 10.11",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for the mean beam length, its reduction by 10 %, the absorptivity of a gas for the radiation of a colder wall and the combustor of the example."
+        }
+      ],
+      "related": [
+        "mechanical/H-4201",
+        "mechanical/H-4203",
+        "mechanical/H-4001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-4202.yaml"
+      },
+      "name_zh": "水蒸气与二氧化碳的发射率(加权灰气体模型)",
+      "keywords": [
+        "gas emissivity water vapour carbon dioxide",
+        "weighted sum of gray gases",
+        "WSGG model",
+        "flue gas emissivity",
+        "gas absorptivity wall temperature",
+        "烟气黑度",
+        "气体发射率",
+        "水蒸气二氧化碳发射率",
+        "加权灰气体模型",
+        "三原子气体辐射",
+        "weighted sum of grey gases",
+        "combustion gas absorptivity",
+        "三原子气体黑度",
+        "灰气体加权模型"
+      ],
+      "group": "thermal-radiation",
+      "slug": "h-4202-gas-emissivity",
+      "guidance": "Use this for clean flue gas of oil and gas firing. Partial pressure is the volume share times the total pressure, so 10 % at 1 atm is 10.13 kPa. The mean beam length comes from mechanical/H-4201, the heat to the walls from H-4203.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-4202-V1"
+    },
+    {
+      "id": "mechanical/H-4203",
+      "name": "Radiation of combustion gas to furnace walls and tubes",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat flux from hot gas with water vapour and carbon dioxide to a grey wall around it, the equivalent surface coefficient to add to convection, and the total with convection: furnaces, boiler passes, waste heat boilers, exhaust ducts.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vapour_pressure",
+          "description": "Partial pressure of the water vapour: its volume share times the total pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_w",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{w}"
+        },
+        {
+          "name": "dioxide_pressure",
+          "description": "Partial pressure of the carbon dioxide.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_c"
+        },
+        {
+          "name": "beam_length",
+          "description": "Mean beam length of the gas body, see mechanical/H-4201.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "gas_temperature",
+          "description": "Temperature of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_g",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "wall_temperature",
+          "description": "Surface temperature of wall or tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "wall_emissivity",
+          "description": "Emissivity of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_w"
+        },
+        {
+          "name": "convection_coefficient",
+          "description": "Coefficient of convection between gas and wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "radiation only",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "area",
+          "description": "Surface of the wall, for the heat flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "radiant_flux",
+          "description": "Net heat flux by radiation into the wall.",
+          "unit": "W/m**2",
+          "symbol": "q_r",
+          "symbol_latex": "q_{r}"
+        },
+        {
+          "name": "total_flux",
+          "description": "Heat flux with convection.",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "heat_flow",
+          "description": "Heat flow with convection.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "radiation_coefficient",
+          "description": "Equivalent coefficient of the radiation.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_r",
+          "symbol_latex": "h_r"
+        },
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the gas.",
+          "unit": "1",
+          "symbol": "ε_g",
+          "symbol_latex": "\\varepsilon_g"
+        },
+        {
+          "name": "absorptivity",
+          "description": "Absorptivity of the gas for the radiation of the wall.",
+          "unit": "1",
+          "symbol": "α_g",
+          "symbol_latex": "\\alpha_g"
+        },
+        {
+          "name": "black_wall_flux",
+          "description": "Heat flux by radiation if the wall were black.",
+          "unit": "W/m**2",
+          "symbol": "q_b",
+          "symbol_latex": "q_b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ε_g, α_g: from p_w, p_c, L, t_g and t_w as in mechanical/H-4202",
+          "latex": "\\varepsilon_g, \\alpha_g \\ \\text{from} \\ p_w, p_c, L, t_g, t_w"
+        },
+        {
+          "text": "q_b = ε_g·σ·T_g⁴ − α_g·σ·T_w⁴, T = t + 273.15 K",
+          "latex": "q_b = \\varepsilon_g \\sigma T_g^4 - \\alpha_g \\sigma T_w^4, \\quad T = t + 273.15"
+        },
+        {
+          "text": "q_r = ε_w·q_b/(1 − (1 − α_g)·(1 − ε_w))",
+          "latex": "q_r = \\frac{\\varepsilon_w q_b}{1 - (1 - \\alpha_g)(1 - \\varepsilon_w)}"
+        },
+        {
+          "text": "h_r = q_r/(t_g − t_w), q = q_r + h_c·(t_g − t_w), Q = q·A",
+          "latex": "h_r = \\frac{q_r}{t_g - t_w}, \\quad q = q_r + h_c (t_g - t_w), \\quad Q = q A"
+        }
+      ],
+      "assumptions": [
+        "Gas and wall have one temperature each, and the wall surrounds the gas.",
+        "The part that the wall reflects is absorbed by the gas with the same absorptivity α_g."
+      ],
+      "limitations": [
+        "Soot and dust in the gas are not included; luminous flames radiate much more.",
+        "In a large furnace the gas is not mixed to one temperature: divide it into zones.",
+        "Range as in mechanical/H-4202: 600 to 2400 K and 0.001 to 10 atm·m near 1 atm."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Exchange between a grey gas and a grey wall",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of emitted, reflected and absorbed radiation of an even wall around an even gas."
+        },
+        {
+          "title": "New Weighted Sum of Gray Gases (WSGG) Models for Radiation Calculation in Carbon Capture Simulations: Evaluation and Different Implementation Techniques",
+          "license_status": "method_cited",
+          "publisher": "O. A. Marzouk and E. D. Huckaby, 7th U.S. National Combustion Meeting, Atlanta",
+          "year": 2011,
+          "section": "Appendices A and B, table 7",
+          "url": "https://arxiv.org/abs/2411.18467",
+          "note": "Read for the coefficients of the model of Smith, Shen and Friedman (1982) for air firing, three grey gases and one clear gas, and for the straight interpolation between the ratios of water vapour to carbon dioxide."
+        },
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Section 10.5, equations 10.57 and 10.58, table 10.4, example 10.11",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for the mean beam length, its reduction by 10 %, the absorptivity of a gas for the radiation of a colder wall and the combustor of the example."
+        }
+      ],
+      "related": [
+        "mechanical/H-4202",
+        "mechanical/H-4201",
+        "mechanical/H-4106",
+        "mechanical/H-3003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-4203.yaml"
+      },
+      "name_zh": "高温烟气对炉墙和管束的辐射",
+      "keywords": [
+        "gas radiation to wall",
+        "flue gas radiation heat transfer",
+        "radiant heat flux combustion gas",
+        "equivalent radiation coefficient flue gas",
+        "boiler gas radiation",
+        "烟气辐射换热",
+        "炉墙辐射",
+        "烟气对管束辐射",
+        "气体与壁面辐射",
+        "锅炉烟道辐射",
+        "combustion gas radiant heat flux",
+        "furnace gas radiation coefficient",
+        "炉膛烟气辐射",
+        "烟气辐射放热系数",
+        "余热锅炉辐射"
+      ],
+      "group": "thermal-radiation",
+      "slug": "h-4203-gas-to-wall",
+      "guidance": "Use this for heating chambers, boiler passes and waste heat boilers with clean gas, and add the coefficient of convection to get the whole heat flux. Above about 900 °C and with beam lengths of a metre radiation is the larger part.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-4203-V1"
+    },
+    {
+      "id": "mechanical/H-4302",
+      "name": "Solar irradiance on a wall, roof or tilted panel",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Sunshine on a surface of any tilt and direction from the direct, diffuse and ground reflected parts, for a given height and direction of the sun: walls, windows, roofs, solar panels, tanks.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "solar_elevation",
+          "description": "Height of the sun above the horizon.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_s",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\gamma_s"
+        },
+        {
+          "name": "solar_azimuth",
+          "description": "Compass direction of the sun, clockwise from north (south is 180°).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_s",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 360.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "a_s"
+        },
+        {
+          "name": "tilt",
+          "description": "Tilt of the surface: 0 flat and facing up, 90° a wall, 180° facing down.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "surface_azimuth",
+          "description": "Compass direction the surface faces, clockwise from north.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_w",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 360.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "a_{w}"
+        },
+        {
+          "name": "direct_normal",
+          "description": "Direct irradiance on a surface square to the sun.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_n",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1400.0,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "G_{n}"
+        },
+        {
+          "name": "global_horizontal",
+          "description": "Global irradiance on the horizontal, if the direct one is not known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_h",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1800.0,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "G_{h}"
+        },
+        {
+          "name": "diffuse_horizontal",
+          "description": "Diffuse irradiance of the sky on the horizontal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_d",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "G_{d}"
+        },
+        {
+          "name": "ground_reflectance",
+          "description": "Share of the sunshine that the ground reflects.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho_g"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "irradiance",
+          "description": "Irradiance on the surface.",
+          "unit": "W/m**2",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "direct_part",
+          "description": "Direct part of it.",
+          "unit": "W/m**2",
+          "symbol": "G_1",
+          "symbol_latex": "G_1"
+        },
+        {
+          "name": "diffuse_part",
+          "description": "Part from the sky.",
+          "unit": "W/m**2",
+          "symbol": "G_2",
+          "symbol_latex": "G_2"
+        },
+        {
+          "name": "reflected_part",
+          "description": "Part from the ground.",
+          "unit": "W/m**2",
+          "symbol": "G_3",
+          "symbol_latex": "G_{3}"
+        },
+        {
+          "name": "incidence_angle",
+          "description": "Angle between sun and normal of the surface.",
+          "unit": "deg",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "horizontal_irradiance",
+          "description": "Global irradiance on the horizontal.",
+          "unit": "W/m**2",
+          "symbol": "G_0",
+          "symbol_latex": "G_0"
+        },
+        {
+          "name": "direct_irradiance",
+          "description": "Direct irradiance square to the sun.",
+          "unit": "W/m**2",
+          "symbol": "G_b",
+          "symbol_latex": "G_{b}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "cos θ = sin γ_s·cos β + cos γ_s·sin β·cos(a_s − a_w)",
+          "latex": "\\cos \\theta = \\sin \\gamma_s \\cos \\beta + \\cos \\gamma_s \\sin \\beta \\cos(a_s - a_w)"
+        },
+        {
+          "text": "G_b = G_n or (G_h − G_d)/sin γ_s, G_0 = G_b·sin γ_s + G_d",
+          "latex": "G_b = G_n \\ \\text{or} \\ \\frac{G_h - G_d}{\\sin \\gamma_s}, \\quad G_0 = G_b \\sin \\gamma_s + G_d"
+        },
+        {
+          "text": "G_1 = G_b·max(cos θ, 0)",
+          "latex": "G_1 = G_b \\max(\\cos \\theta, 0)"
+        },
+        {
+          "text": "G_2 = G_d·(1 + cos β)/2",
+          "latex": "G_2 = G_d \\frac{1 + \\cos \\beta}{2}"
+        },
+        {
+          "text": "G_3 = ρ_g·G_0·(1 − cos β)/2",
+          "latex": "G_3 = \\rho_g G_0 \\frac{1 - \\cos \\beta}{2}"
+        },
+        {
+          "text": "G = G_1 + G_2 + G_3",
+          "latex": "G = G_1 + G_2 + G_3"
+        }
+      ],
+      "assumptions": [
+        "The sky is equally bright everywhere, and the ground is flat, wide and reflects diffusely.",
+        "Nothing shades the surface."
+      ],
+      "limitations": [
+        "On clear days the sky is brighter near the sun, so surfaces that face it get a little more.",
+        "Irradiances and the position of the sun have to come from weather data or an almanac.",
+        "What the surface then heats up to is in mechanical/H-4303."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Geometry of sunshine on a tilted surface",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the angle between two directions and from the view factors of a tilted surface to an even sky and to an even ground, (1 + cos β)/2 and (1 − cos β)/2; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/H-4303",
+        "mechanical/H-4304",
+        "mechanical/H-7006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-4302.yaml"
+      },
+      "name_zh": "任意朝向表面的太阳辐射强度",
+      "keywords": [
+        "solar irradiance tilted surface",
+        "plane of array irradiance",
+        "incidence angle sun",
+        "solar radiation on vertical wall",
+        "isotropic sky model",
+        "倾斜面太阳辐射",
+        "墙面太阳辐射强度",
+        "太阳入射角",
+        "光伏板辐照度",
+        "朝向太阳辐射",
+        "立面日照强度",
+        "irradiance on wall orientation",
+        "solar panel tilt irradiance",
+        "光伏板倾角辐照",
+        "各朝向太阳辐射",
+        "墙面日照辐射"
+      ],
+      "group": "thermal-radiation",
+      "slug": "h-4302-sun-tilted-surface",
+      "guidance": "Use this for the irradiance that solar gain, sunlit surfaces and panels need. The direction of sun and surface counts clockwise from north. Position of the sun and irradiances come from weather data of the site and hour.",
+      "updated": "2026-12-25T00:57:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-4302-V1"
     },
     {
       "id": "mechanical/H-4303",
