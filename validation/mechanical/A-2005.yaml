@@ -1,0 +1,270 @@
+calculation: mechanical/A-2005
+cases:
+- id: A-2005-V1
+  title: Flat bar with bolt holes
+  kind: hand_calculation
+  source: 900·120/1000 = 108 kN; 80/108 = 0.7407.
+  inputs:
+    force:
+      value: 80.0
+      unit: kN
+    gross_area:
+      value: 1100.0
+      unit: mm**2
+    net_area:
+      value: 900.0
+      unit: mm**2
+    design_strength:
+      value: 120.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 108.0
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.740740741
+        unit: '1'
+        rel_tol: 2.0e-06
+      stress:
+        value: 88.8888889
+        unit: MPa
+        rel_tol: 2.0e-06
+      design_area:
+        value: 900.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+      needed_area:
+        value: 666.666667
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-2005-V2
+  title: Friction bolts, small loss
+  kind: hand_calculation
+  source: '950/1100 = 0.864: the gross area counts.'
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    gross_area:
+      value: 1100.0
+      unit: mm**2
+    net_area:
+      value: 950.0
+      unit: mm**2
+    design_strength:
+      value: 120.0
+      unit: MPa
+    joint: friction_bolts
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 132.0
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.757575758
+        unit: '1'
+        rel_tol: 2.0e-06
+      stress:
+        value: 90.9090909
+        unit: MPa
+        rel_tol: 2.0e-06
+      design_area:
+        value: 1100.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+      needed_area:
+        value: 833.333333
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-2005-V3
+  title: Friction bolts, large loss
+  kind: hand_calculation
+  source: '800/1100 = 0.727: 1.18·800 = 944 mm².'
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    gross_area:
+      value: 1100.0
+      unit: mm**2
+    net_area:
+      value: 800.0
+      unit: mm**2
+    design_strength:
+      value: 120.0
+      unit: MPa
+    working_factor:
+      value: 0.9
+      unit: '1'
+    joint: friction_bolts
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 101.952
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.980853735
+        unit: '1'
+        rel_tol: 2.0e-06
+      stress:
+        value: 105.932203
+        unit: MPa
+        rel_tol: 2.0e-06
+      design_area:
+        value: 944.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+      needed_area:
+        value: 925.925926
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-2005-V4
+  title: Too much force
+  kind: hand_calculation
+  source: 0.9·100·500 = 45 kN.
+  inputs:
+    force:
+      value: 60.0
+      unit: kN
+    gross_area:
+      value: 600.0
+      unit: mm**2
+    net_area:
+      value: 500.0
+      unit: mm**2
+    design_strength:
+      value: 100.0
+      unit: MPa
+    working_factor:
+      value: 0.9
+      unit: '1'
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      resistance:
+        value: 45.0
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      stress:
+        value: 120.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      design_area:
+        value: 500.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+      needed_area:
+        value: 666.666667
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-2005-B1
+  title: Net area of 85 %
+  kind: boundary
+  source: The gross area still counts.
+  inputs:
+    force:
+      value: 90.0
+      unit: kN
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    net_area:
+      value: 850.0
+      unit: mm**2
+    design_strength:
+      value: 120.0
+      unit: MPa
+    joint: friction_bolts
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 120.0
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 2.0e-06
+      stress:
+        value: 90.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      design_area:
+        value: 1000.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+      needed_area:
+        value: 750.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-2005-B2
+  title: No holes, fully used
+  kind: boundary
+  source: 1000·120 = 120 kN.
+  inputs:
+    force:
+      value: 120.0
+      unit: kN
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    net_area:
+      value: 1000.0
+      unit: mm**2
+    design_strength:
+      value: 120.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 120.0
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      stress:
+        value: 120.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      design_area:
+        value: 1000.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+      needed_area:
+        value: 1000.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-2005-R1
+  title: Net area above the gross area
+  kind: reject
+  source: Areas swapped.
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    gross_area:
+      value: 900.0
+      unit: mm**2
+    net_area:
+      value: 1000.0
+      unit: mm**2
+    design_strength:
+      value: 120.0
+      unit: MPa
+  expect_error: invalid_value

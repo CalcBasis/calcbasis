@@ -6652,6 +6652,54 @@ _PLANNED = (
         related=("mechanical/G-7406", "mechanical/A-4502", "mechanical/G-7108",),
     ),
     PlannedCalculation(
+        id="mechanical/A-2406",
+        name="Aluminium member in axial compression, factor φ (Russian code SP 128)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Buckling factor φ and compression that an aluminium member can carry by SP 128.13330, for eleven Russian alloys, with twisting of open U-sections."
+        ),
+        methods=("SP 128.13330.2016 clause 7.1, tables Г.1 to Г.3",),
+        keywords=("SP 128.13330 aluminium compression buckling factor", "Russian code aluminium column phi", "AD31T1 column buckling coefficient", "коэффициент устойчивости центрально сжатых элементов алюминий СП 128", "продольный изгиб алюминиевые стержни", "俄标 铝合金 受压 稳定系数", "俄罗斯规范 铝结构 轴心受压 АД31",),
+        related=("mechanical/A-2101", "mechanical/A-2405",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-4304",
+        name="Aluminium member in compression and bending (Russian code SP 128)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Check of an aluminium member with compression and a moment about one axis by SP 128.13330: strength, buckling in the plane of bending with φ_e, and buckling out of it."
+        ),
+        methods=("SP 128.13330.2016 clause 7.4, tables 16, 17 and Е.1 to Е.3",),
+        keywords=("SP 128.13330 aluminium beam-column eccentric compression", "Russian code aluminium compression and bending phi e", "внецентренно сжатые сжато-изгибаемые элементы алюминий СП 128", "приведенный относительный эксцентриситет алюминий", "俄标 铝合金 压弯 偏心受压", "俄罗斯规范 铝结构 偏心受压 稳定系数",),
+        related=("mechanical/A-2406", "mechanical/A-4301", "mechanical/A-4303",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9301",
+        name="Round gusset plate joint of an aluminium lattice shell (TEMCOR type)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Force that the round top and bottom plates of a joint with six aluminium I-beams can carry: block tearing at the bolts and buckling of the middle of the plate, cold or in a fire."
+        ),
+        methods=("Formulas of Guo and others for aluminium gusset joints",),
+        keywords=("aluminium gusset joint reticulated shell resistance", "TEMCOR joint aluminium dome gusset plate", "gusset plate block tearing buckling aluminium", "aluminium gusset joint elevated temperature", "铝合金板式节点 承载力", "盘形节点 铝合金网壳 节点板", "节点板 块状拉剪 中心区屈曲",),
+        related=("mechanical/A-9304", "mechanical/A-9305",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9608",
+        name="Aluminium beam that acts together with a concrete slab: plastic moment",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Plastic moment of an aluminium I-beam with a concrete slab on top, position of the neutral axis, number of shear connectors for full interaction, and stiffness of the pair."
+        ),
+        methods=("EN 1994-1-1 method applied to aluminium (Polus and Szumigala)",),
+        keywords=("aluminium concrete composite beam moment resistance", "aluminium beam concrete slab shear connectors", "composite aluminium girder plastic neutral axis", "铝合金 混凝土 组合梁", "铝梁 混凝土板 组合 抗弯承载力", "铝合金-混凝土组合梁 剪力连接件 数量",),
+        related=("mechanical/A-3105", "mechanical/A-1308",),
+    ),
+    PlannedCalculation(
         id="mechanical/R-1201",
         name="Durability of concrete for carbonation and frost (GB/T 50476)",
         tier="cloud",
@@ -6842,6 +6890,270 @@ _PLANNED = (
         methods=("JGJ/T 23-2011",),
         keywords=("rebound hammer", "Schmidt hammer strength", "in-situ concrete strength", "carbonation depth correction", "JGJ/T 23", "回弹法", "回弹值 强度换算", "混凝土强度推定值", "泵送混凝土 测强曲线", "碳化深度 修正",),
         related=("mechanical/R-9802", "mechanical/R-9803",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-1414",
+        name="Forces in a plane concrete frame (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, shear and axial forces and drifts of a regular plane concrete frame with up to 8 bays and 20 storeys by the displacement method, with factors for cracked sections, flanges, rigid joints and shear deformation, and with the live load in the worst bays."
+        ),
+        methods=("Displacement method; GB/T 50010-2010; JGJ 3-2010",),
+        keywords=("frame analysis", "plane frame", "stiffness method", "matrix displacement method", "rigid end zone", "cracked stiffness", "live load pattern", "storey drift", "GB/T 50010", "JGJ 3", "平面框架内力", "矩阵位移法", "刚域", "刚度折减", "活荷载不利布置", "层间位移",),
+        related=("mechanical/R-1411", "mechanical/R-1413", "mechanical/R-4102", "mechanical/R-1403", "mechanical/G-4314",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-2404",
+        name="Least height of a beam and its bars for strength, cracks and deflection (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the lowest rectangular or T-beam that meets bending strength, crack width and deflection together, and the bars with the least steel for it, to GB/T 50010."
+        ),
+        methods=("GB/T 50010-2010, 6.2, 7.1 and 7.2",),
+        keywords=("beam depth selection", "least beam height", "beam size for deflection", "bars for crack control", "梁高 反算", "满足挠度 裂缝 梁高", "梁截面 自动选择", "梁配筋 选择", "GB 50010",),
+        related=("mechanical/R-2001", "mechanical/R-2401", "mechanical/R-2403", "mechanical/R-2908",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-2908",
+        name="Complete design of a continuous beam (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments and shears of a continuous beam of up to seven spans with live load in the worst places and redistribution, and from them the bars, stirrups, cracks and deflections, to GB/T 50010."
+        ),
+        methods=("GB/T 50010-2010, chapters 5 to 8",),
+        keywords=("continuous beam design", "multi-span beam", "live load patterns envelope", "moment redistribution design", "beam reinforcement schedule", "连续梁 成套设计", "多跨连续梁 配筋", "活荷载最不利布置", "弯矩调幅 配筋", "连续梁 裂缝 挠度", "GB 50010",),
+        related=("mechanical/R-1403", "mechanical/R-2001", "mechanical/R-2102", "mechanical/R-2401", "mechanical/R-2403",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-2909",
+        name="Complete design of a continuous beam (EN 1992-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments and shears of a continuous beam of up to seven spans with live load in the worst places and redistribution, and from them the bars, links, cracks and deflections, to EN 1992-1-1."
+        ),
+        methods=("EN 1992-1-1:2004, chapters 5 to 9",),
+        keywords=("continuous beam design", "multi-span beam Eurocode", "live load patterns envelope", "moment redistribution design", "EN 1992", "Eurocode 2", "欧标 连续梁 成套设计", "欧洲规范 多跨连续梁 配筋", "活荷载最不利布置", "弯矩重分布",),
+        related=("mechanical/R-1404", "mechanical/R-2501", "mechanical/R-2502", "mechanical/R-2509", "mechanical/R-2513",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-2910",
+        name="Complete design of a continuous beam (IS 456)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments and shears of a continuous beam of up to seven spans with live load in the worst places and redistribution, and from them the bars, links, cracks and deflections, to IS 456."
+        ),
+        methods=("IS 456:2000",),
+        keywords=("continuous beam design", "multi-span beam IS 456", "live load patterns envelope", "moment redistribution design", "IS 456", "印度标准 连续梁 成套设计", "印标 多跨连续梁 配筋", "活荷载最不利布置", "弯矩重分布",),
+        related=("mechanical/R-2701", "mechanical/R-2702", "mechanical/R-2704", "mechanical/R-2705",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-2911",
+        name="One beam section to four codes: GB/T 50010, EN 1992, ACI 318-95 and IS 456",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending steel and stirrups of the same beam section under the same dead and live load to GB/T 50010, Eurocode 2, ACI 318-95 and IS 456, each with its own load and strength factors."
+        ),
+        methods=("GB/T 50010, EN 1992-1-1, ACI 318-95 and IS 456",),
+        keywords=("compare concrete codes", "beam GB against Eurocode", "reinforcement by code", "code comparison beam", "多规范对比", "梁 配筋 中欧美对比", "国标 欧标 美标 印度 对比", "规范比较 梁截面", "同一弯矩 配筋差别",),
+        related=("mechanical/R-2001", "mechanical/R-2102", "mechanical/R-2501", "mechanical/R-2502", "mechanical/R-2601", "mechanical/R-2602", "mechanical/R-2701", "mechanical/R-2702",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-3009",
+        name="Thickness and bars of a one-way slab, chosen automatically (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the thinnest one-way slab of one to five equal spans that meets bending, shear, crack width and deflection, and the bar size and spacing with the least steel, to GB/T 50010."
+        ),
+        methods=("GB/T 50010-2010",),
+        keywords=("one-way slab design", "slab thickness selection", "slab bar spacing choice", "least steel slab", "单向板 自动配筋", "板厚 选择", "楼板 配筋方案", "连续板 设计", "GB 50010",),
+        related=("mechanical/R-3001", "mechanical/R-3002", "mechanical/R-2908", "mechanical/R-3110",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-3110",
+        name="Complete design of a two-way slab (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Elastic moments with live load on alternate panels, spacing of the bottom and top bars, crack widths, deflection and shear of a rectangular two-way slab with simple or fixed edges, to GB/T 50010."
+        ),
+        methods=("GB/T 50010-2010; elastic plate theory",),
+        keywords=("two-way slab design", "slab reinforcement", "rectangular slab fixed edges", "panel slab bars", "双向板 成套设计", "双向板 配筋", "楼板 弹性内力 配筋", "双向板 裂缝 挠度", "GB 50010",),
+        related=("mechanical/R-3101", "mechanical/R-3109", "mechanical/R-3002", "mechanical/R-3009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-3111",
+        name="Slab with openings or an odd shape by finite elements",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, deflection and support forces of a slab with openings, cut-out corners, columns and walls under even and patch loads, by finite elements for thin plates, with design moments for bars both ways."
+        ),
+        methods=("Finite elements for thin plates; design moments after Wood and Armer",),
+        keywords=("slab with opening", "finite element slab", "L-shaped slab", "irregular slab", "slab on columns and walls", "plate with hole moments", "开洞板", "楼板开大洞 内力", "异形板 有限元", "L形板 弯矩", "不规则楼板",),
+        related=("mechanical/R-3101", "mechanical/R-3110", "mechanical/R-2001", "mechanical/R-3301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-3312",
+        name="Punching design of a slab at a column, with stirrups, studs or a drop panel (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Checks a flat slab at an inner, edge or corner column for punching with the moment, and sizes stirrups, headed studs and a drop panel to choose from, to GB/T 50010 and JGJ 92."
+        ),
+        methods=("GB/T 50010-2010, 6.5 and Annex F; JGJ 92-2016",),
+        keywords=("punching shear design", "flat slab column joint", "drop panel size", "headed studs punching", "punching stirrups", "冲切 成套设计", "板柱节点 设计", "托板 尺寸", "抗冲切 箍筋 栓钉", "无梁楼盖 冲切", "GB 50010",),
+        related=("mechanical/R-3301", "mechanical/R-3302", "mechanical/R-3303", "mechanical/R-3310",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-4310",
+        name="Complete seismic design of a frame column (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Raised moments and shears, number of bars for biaxial bending, axial force ratio, ties at the ends and between them for a rectangular frame column under up to 20 load combinations with an earthquake, to GB/T 50010."
+        ),
+        methods=("GB/T 50010-2010, 6.2 and 11.4",),
+        keywords=("seismic column design", "frame column reinforcement", "biaxial column bars", "strong column weak beam", "column ties design", "抗震柱 成套设计", "框架柱 配筋设计", "双向压弯 柱配筋", "柱箍筋加密区 设计", "强柱弱梁 强剪弱弯", "GB 50010",),
+        related=("mechanical/R-4301", "mechanical/R-4303", "mechanical/R-4306", "mechanical/R-4111",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-4510",
+        name="Complete design of a rectangular column (EN 1992-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Slenderness, imperfections, second-order moments, number of bars for bending about both axes and ties of a rectangular column under up to 20 load combinations, to EN 1992-1-1."
+        ),
+        methods=("EN 1992-1-1:2004, 5.2, 5.8, 6.1 and 9.5",),
+        keywords=("column design Eurocode 2", "slender column reinforcement", "biaxial column bars EC2", "nominal curvature method", "欧标柱 成套设计", "欧标 柱配筋", "欧标 细长柱 二阶弯矩", "双向压弯 欧标", "EN 1992-1-1",),
+        related=("mechanical/R-4501", "mechanical/R-4504", "mechanical/R-4505", "mechanical/R-4506",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-5109",
+        name="Complete design of a shear wall (JGJ 3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Raised forces, axial force ratio, kind and length of the ends, bars at the ends, level and upright spread bars, sliding and buckling of a straight concrete wall under up to 20 load combinations, to JGJ 3-2010."
+        ),
+        methods=("JGJ 3-2010, chapter 7",),
+        keywords=("shear wall design", "structural wall reinforcement", "boundary element design", "wall end bars", "剪力墙 成套设计", "剪力墙 配筋设计", "约束边缘构件 设计", "构造边缘构件", "剪力墙 分布钢筋", "墙肢 内力调整", "JGJ 3",),
+        related=("mechanical/R-5001", "mechanical/R-5003", "mechanical/R-5004", "mechanical/R-5103", "mechanical/R-5010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-6304",
+        name="Deep beam with web openings by strut and tie (EN 1992-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Struts above and below an opening in each half of a simply supported deep beam, the ties at the bottom and above the opening, and the largest load whose struts fit around it, with the limits of EN 1992-1-1, 6.5."
+        ),
+        methods=("EN 1992-1-1:2004, 6.5",),
+        keywords=("deep beam with opening", "web opening strut and tie", "transfer beam with hole", "load path around opening", "wall beam door opening", "开洞深梁", "带洞口深梁 拉压杆模型", "深梁开洞 压杆绕洞口", "转换梁 洞口",),
+        related=("mechanical/R-6301", "mechanical/R-6302", "mechanical/R-6303", "mechanical/R-2706",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-7209",
+        name="Design of a prestressed continuous beam with bonded tendons (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of strands, bars, losses, secondary moments, cracks, shear, deflection and the stresses while stressing of a post-tensioned beam with one to seven spans, to GB/T 50010 and JGJ 369."
+        ),
+        methods=("GB/T 50010-2010, chapter 10; JGJ 369-2016",),
+        keywords=("post-tensioned continuous beam design", "prestressed beam number of strands", "secondary moment prestress design", "bonded tendon beam", "预应力连续梁 设计", "后张法 有粘结 连续梁", "预应力梁 钢绞线 根数", "次弯矩 预应力 成套", "预应力框架梁", "GB 50010 prestress",),
+        related=("mechanical/R-7208", "mechanical/R-7111", "mechanical/R-7101", "mechanical/R-7204", "mechanical/R-2908",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-8408",
+        name="Slender column in a fire, curvature method (EN 1992-1-2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "First order moment that a rectangular concrete column with fire on four sides can still take next to its load, with second order effects from the curvature of the hot section, to EN 1992-1-2, Annex B.3. The temperatures come from the flow of heat in two directions."
+        ),
+        methods=("EN 1992-1-2:2004, Annex B.3",),
+        keywords=("fire", "slender column", "buckling", "second order", "moment-curvature", "nominal curvature", "concrete column", "EN 1992-1-2", "Annex B.3", "Annex C", "抗火", "火灾下细长柱", "二阶弯矩", "弯矩曲率", "柱抗火",),
+        related=("mechanical/R-8411", "mechanical/R-8401", "mechanical/R-8407", "mechanical/R-8404", "mechanical/R-8413",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-8411",
+        name="Temperatures inside a concrete section in a fire (EN 1992-1-2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Temperature field of a rectangular concrete slab, wall, beam or column in the standard fire from the flow of heat in two directions, with the concrete properties of EN 1992-1-2: temperatures of bars and points, depth of the 500 °C isotherm, and zone temperatures."
+        ),
+        methods=("EN 1992-1-2:2004, 3.3; finite volumes in two directions",),
+        keywords=("fire", "temperature field", "temperature profile", "500 °C isotherm", "heat conduction", "concrete", "EN 1992-1-2", "Annex A", "ISO 834", "抗火", "截面温度场", "二维导热", "标准火", "等温线", "钢筋温度",),
+        related=("mechanical/R-8405", "mechanical/R-8406", "mechanical/R-8407", "mechanical/R-8409", "mechanical/R-8410",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-8611",
+        name="Ways to strengthen one concrete beam or column side by side (GB 50367)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "How much of each method one weak beam or column needs: new concrete and bars, glued steel plate or angles, carbon fibre and external tendons, with the added weight and size."
+        ),
+        methods=("GB 50367-2013",),
+        keywords=("compare strengthening methods", "concrete beam retrofit options", "column strengthening options", "steel plate or carbon fibre", "加固方案比选", "梁加固方案比较", "柱加固方案比较", "增大截面 粘钢 碳纤维 对比", "外包型钢 围束 对比",),
+        related=("mechanical/R-8501", "mechanical/R-8503", "mechanical/R-8505", "mechanical/R-8601", "mechanical/R-8602", "mechanical/R-8606", "mechanical/R-8608",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-9108",
+        name="Complete design of an open rectangular concrete tank (GB 50069, GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bars of the walls and the base slab of an open rectangular tank when it is full, and when it is empty with soil and ground water outside, with crack widths, shear, floating and soil pressure, to GB 50069 and GB/T 50010."
+        ),
+        methods=("GB 50069-2002; GB/T 50010-2010",),
+        keywords=("rectangular water tank design", "concrete tank wall reinforcement", "pool wall and base slab", "tank floating check", "矩形水池 成套设计", "水池 池壁 配筋", "水池 抗浮", "水池 裂缝", "GB 50069",),
+        related=("mechanical/R-9102", "mechanical/R-9103", "mechanical/R-9110", "mechanical/R-9109",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-9109",
+        name="Complete design of an open round concrete tank (GB 50069, GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Ring bars, upright bars and slab bars of an open round tank when it is full, and when it is empty with soil and ground water outside, with crack checks, shear, floating and soil pressure, to GB 50069 and GB/T 50010."
+        ),
+        methods=("GB 50069-2002; GB/T 50010-2010",),
+        keywords=("round water tank design", "circular concrete tank reinforcement", "ring bars of a tank wall", "cylindrical reservoir design", "圆形水池 成套设计", "圆形水池 环向配筋", "水池 抗裂 抗浮", "GB 50069",),
+        related=("mechanical/R-9101", "mechanical/R-9103", "mechanical/R-9104", "mechanical/R-9108",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-9509",
+        name="Check list of a tall concrete building: storeys and whole structure (JGJ 3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Checks a tall concrete building from its table of storeys: drift, torsion, soft and weak storeys, mass, least earthquake shear, stability, height and slenderness, to JGJ 3 and GB 55002."
+        ),
+        methods=("JGJ 3-2010, chapters 3 to 5; GB 55002-2021",),
+        keywords=("tall building check list", "storey table check", "global indices of a building", "shear weight ratio", "soft storey check", "高层 整体指标", "整体指标 检查表", "剪重比", "层间位移角 刚度比 受剪承载力比", "刚重比 周期比 位移比", "超限 判断", "JGJ 3",),
+        related=("mechanical/R-9501", "mechanical/R-9502", "mechanical/R-9503", "mechanical/R-9504", "mechanical/R-9505", "mechanical/R-9506",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-9604",
+        name="Pushover analysis of a concrete frame (EN 1998-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Nonlinear static (pushover) analysis of a plane concrete frame with plastic hinges at the bar ends: capacity curve, target displacement for the elastic spectrum of EN 1998-1 (Annex B), and the drifts, hinges and plastic turns at that displacement."
+        ),
+        methods=("EN 1998-1:2004, 4.3.3.4.2 and Annex B",),
+        keywords=("pushover", "nonlinear static analysis", "plastic hinge", "capacity curve", "capacity spectrum", "target displacement", "N2 method", "concrete frame", "performance based design", "EN 1998-1", "推覆分析", "静力弹塑性分析", "能力谱法", "塑性铰", "目标位移", "性能化设计",),
+        related=("mechanical/L-7114", "mechanical/R-9603", "mechanical/R-9605", "mechanical/R-9601", "mechanical/R-1414",),
     ),
 )  # fmt: skip
 

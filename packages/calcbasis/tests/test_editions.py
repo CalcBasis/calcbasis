@@ -48,6 +48,12 @@ def cite(*titles, note=None, year=None):
             "Aluminum Design Manual 2020",
             "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
         ),
+        (
+            "DNV-OS-E401, Helicopter Decks, October 2008",
+            None,
+            "DNV-OS-E401 (October 2008)",
+            "DNV-OS-E401 (July 2022)",
+        ),
         ("ISO 9083:2001, Calculation of load capacity", None, "ISO 9083:2001", None),
         (
             "ANSI/AISC 360, section E3",
