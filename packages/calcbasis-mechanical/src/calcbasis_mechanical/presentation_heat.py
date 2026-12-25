@@ -63,6 +63,16 @@ HEAT_GROUPS = {
             "temperature of a clear sky."
         ),
     },
+    "convection": {
+        "name": "Convection",
+        "name_zh": "对流换热",
+        "description": (
+            "Forced convection along plates, across cylinders and wires and inside tubes and rectangular "
+            "channels, laminar with its entry length, turbulent in smooth and rough tubes and for liquid "
+            "metals; temperature of a fluid along a duct and of air in insulated ducts; natural "
+            "convection on inclined plates and closed cabinets; and the properties of air they need."
+        ),
+    },
 }
 
 HEAT_SYMBOLS = {
@@ -117,6 +127,10 @@ HEAT_SYMBOLS = {
     "L_p2": r"L_{p2}",
     "Δt_o": r"\Delta t_o",
     "ε_k": r"\varepsilon_k",
+    "t_we": r"t_{we}",
+    "Re_ε": r"Re_\varepsilon",
+    "Nu_s": r"Nu_s",
+    "Nu_r": r"Nu_r",
 }
 
 HEAT = {
@@ -841,6 +855,281 @@ HEAT = {
             r"T_k = T_f\, \varepsilon_k^{1/4}, \quad \Delta t_k = t_f - t_k",
             r"q_0 = \varepsilon \sigma (T_f^4 - T_k^4)",
             r"h (t_f - t_s) + q_b = \varepsilon \sigma (T_s^4 - T_k^4), \quad \Delta t_s = t_f - t_s",
+        ],
+    },
+    "mechanical/H-1010": {
+        "group": "heat-conduction",
+        "slug": "h-1010-measured-thermal-resistance",
+        "featured_case": "H-1010-V1",
+        "guidance": (
+            "Use this for a heat flow meter, a guarded hot plate or sensors on a wall. For a wall "
+            "outdoors take readings over several whole days. The resistance of a wall from its layers is "
+            "in mechanical/H-1001."
+        ),
+        "formulas_latex": [
+            r"q_A = \frac{1}{n} \sum q_j, \quad \Delta t = \frac{1}{n} \sum (t_{1j} - t_{2j})",
+            r"R = \frac{\Delta t}{q_A}, \quad k = \frac{d}{R}, \quad U = \frac{1}{R + R_s}",
+            r"R_e = R \ \text{of the first two thirds of the readings}, \quad x_e = \frac{R}{R_e} - 1",
+            r"u_R = \sqrt{u_q^2 + 2 \left( \frac{u_t}{\Delta t} \right)^2}, \quad u_k = \sqrt{u_R^2 + u_d^2}",
+        ],
+    },
+    "mechanical/H-1304": {
+        "group": "fins",
+        "slug": "h-1304-tapered-fins",
+        "featured_case": "H-1304-V1",
+        "guidance": (
+            "Use this for cast and forged fins that taper to an edge and for pointed spines. Fins of "
+            "constant section are in mechanical/H-1301, round fins on tubes in mechanical/V-9402. The "
+            "best size follows from mechanical/H-1305."
+        ),
+        "formulas_latex": [
+            r"x_m = L \sqrt{\frac{2 h}{k t_0}} \ \text{(straight)}, \quad x_m = L \sqrt{\frac{4 h}{k t_0}} \ \text{(cone)}",
+            r"\eta_f = \frac{I_1(2 x_m)}{x_m I_0(2 x_m)}, \quad t_t = t_f + \frac{t_b - t_f}{I_0(2 x_m)} \quad \text{(triangular)}",
+            r"\eta_f = \frac{2}{1 + \sqrt{1 + 4 x_m^2}}, \quad t_t = t_f \quad \text{(parabolic)}",
+            r"\eta_f = \frac{2 I_2(2 x_m)}{x_m I_1(2 x_m)}, \quad t_t = t_f + \frac{(t_b - t_f)\, x_m}{I_1(2 x_m)} \quad \text{(cone)}",
+            r"\begin{gathered} Q = \eta_f h A_f (t_b - t_f), \quad \varepsilon_f = \frac{Q}{h A_0 (t_b - t_f)} \\ A_f = 2 w L \ \text{(straight)}, \quad \frac{\pi t_0 L}{2} \ \text{(cone)} \end{gathered}",
+            r"\begin{gathered} V = \frac{w t_0 L}{2} \ \text{(triangular)}, \quad \frac{w t_0 L}{3} \ \text{(parabolic)}, \quad \frac{\pi t_0^2 L}{12} \ \text{(cone)} \\ m = \rho V \end{gathered}",
+            r"Q_r = h A_r (t_b - t_f) \frac{\tanh x_m}{x_m}, \quad A_r = 2 w L \ \text{or} \ \pi t_0 L",
+        ],
+    },
+    "mechanical/H-1305": {
+        "group": "fins",
+        "slug": "h-1305-optimum-fin-size",
+        "featured_case": "H-1305-V1",
+        "guidance": (
+            "Use this to choose thickness and length of a fin when weight or material counts. Near the "
+            "optimum the heat flow changes little, so round to sizes that can be made and check them with "
+            "mechanical/H-1301 or H-1304."
+        ),
+        "formulas_latex": [
+            r"x_m = L \sqrt{\frac{2 h}{k t_0}} \ \text{(straight, triangular)}, \quad L \sqrt{\frac{4 h}{k t_0}} \ \text{(pin)}",
+            r"\tanh x_m = \frac{3 x_m}{\cosh^2 x_m}, \quad x_m = 1.4192 \quad \text{(straight)}",
+            r"\tanh x_m = \frac{5}{3} \frac{x_m}{\cosh^2 x_m}, \quad x_m = 0.9193 \quad \text{(pin)}",
+            r"\frac{I_1(2 x_m)}{I_0(2 x_m)\, x_m^{1/3}} = \max, \quad x_m = 1.3094 \quad \text{(triangular)}",
+            r"\begin{gathered} t_0 = \left( \frac{A_n}{x_m} \sqrt{\frac{2 h}{k}} \right)^{2/3} \text{(straight)}, \quad \left( \frac{2 A_n}{x_m} \sqrt{\frac{2 h}{k}} \right)^{2/3} \text{(triangular)} \\ t_0 = \left( \frac{8 V_n}{\pi x_m} \sqrt{\frac{h}{k}} \right)^{2/5} \text{(pin)} \end{gathered}",
+            r"\begin{gathered} t_0 = \frac{1}{2 h k} \left( \frac{Q_d}{\Delta t\, f} \right)^2 \text{(straight, triangular)} \\ t_0 = \left( \frac{2 Q_d}{\pi \Delta t\, f \sqrt{h k}} \right)^{2/3} \text{(pin)}, \quad f = \eta_f x_m \end{gathered}",
+            r"A_n = t_0 L \ \text{(straight)}, \ \frac{t_0 L}{2} \ \text{(triangular)}, \quad V_n = \frac{\pi t_0^2 L}{4} \ \text{(pin)}",
+            r"\begin{gathered} Q = \eta_f h A_f \Delta t, \quad \varepsilon_f = \frac{Q}{h A_0 \Delta t} \\ A_f = 2 L \ \text{per metre (straight, triangular)}, \quad \pi t_0 L \ \text{(pin)} \end{gathered}",
+        ],
+    },
+    "mechanical/H-3001": {
+        "group": "convection",
+        "slug": "h-3001-flat-plate-forced-convection",
+        "featured_case": "H-3001-V1",
+        "guidance": (
+            "Use this for wind along walls, roofs, panels and hulls. The start of the transition matters "
+            "most: try 40 000 and 500 000. When only the rear part is heated and the flow is laminar take "
+            "mechanical/H-3002."
+        ),
+        "formulas_latex": [
+            r"Re_x = \frac{\rho v x}{\mu}, \quad Pr = \frac{\mu c}{k}, \quad x_l = \frac{Re_l\, \mu}{\rho v}",
+            r"Nu_l = C \sqrt{Re_x}\, Pr^{1/3}, \quad C = 0.332 \ \text{(temperature)}, \ 0.4587 \ \text{(flux)}",
+            r"Nu_t = Nu_l(Re_l) \left( \frac{Re_x}{Re_l} \right)^n, \quad n = 0.9922 \log_{10} Re_l - 3.013",
+            r"\begin{gathered} c_f = \frac{0.455}{[\ln (0.06 Re_x)]^2} \\ Nu_u = \frac{Re_x Pr\, c_f / 2}{1 + 12.7 (Pr^{2/3} - 1) \sqrt{c_f / 2}} \end{gathered}",
+            r"\begin{gathered} Nu_x = \left[ Nu_l^5 + \left( Nu_t^{-10} + Nu_u^{-10} \right)^{-1/2} \right]^{1/5} \\ h_x = \frac{Nu_x k}{x}, \quad h_e = h_x(L) \end{gathered}",
+            r"h_a = \frac{1}{L} \int_0^L h_x\, \mathrm{d}x, \quad Q = h_a w L (t_s - t_f) \quad \text{(temperature)}",
+            r"\begin{gathered} \frac{1}{h_a} = \frac{1}{L} \int_0^L \frac{\mathrm{d}x}{h_x}, \quad Q = q_w w L \quad \text{(flux)} \\ t_a = t_f + \frac{q_w}{h_a}, \quad t_e = t_f + \frac{q_w}{h_e} \end{gathered}",
+            r"Nu = \frac{h_a L}{k}",
+        ],
+    },
+    "mechanical/H-3002": {
+        "group": "convection",
+        "slug": "h-3002-plate-with-unheated-start",
+        "featured_case": "H-3002-V1",
+        "guidance": (
+            "Use this for chips, film heaters and sensors that sit some way behind the front edge. The "
+            "thermal layer starts anew there, so the coefficient is higher than on a plate heated from "
+            "the front. Turbulent flow is in mechanical/H-3001."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho v (x_0 + L)}{\mu}, \quad Pr = \frac{\mu c}{k}, \quad x_e = x_0 + L",
+            r"\begin{gathered} h_x = \frac{C k \sqrt{\rho v / (\mu x)}\, Pr^{1/3}}{\left[ 1 - (x_0 / x)^{3/4} \right]^{1/3}}, \quad h_e = h_x(x_e) \\ C = 0.332 \ \text{(temperature)}, \quad 0.4587 \ \text{(flux)} \end{gathered}",
+            r"h_a = \frac{2 C k}{L} \sqrt{\frac{\rho v}{\mu}}\, Pr^{1/3} \left( x_e^{3/4} - x_0^{3/4} \right)^{2/3} \quad \text{(temperature)}",
+            r"\frac{1}{h_a} = \frac{1}{L} \int_{x_0}^{x_e} \frac{\mathrm{d}x}{h_x} \quad \text{(flux)}",
+            r"\begin{gathered} q_A = h_a (t_s - t_f) \ \text{(temperature)}, \quad q_w \ \text{(flux)} \\ t_a = t_f + \frac{q_A}{h_a}, \quad t_e = t_f + \frac{q_A}{h_e} \ \text{(flux)} \end{gathered}",
+            r"x_g = \frac{h_a}{h_{a0}}, \quad h_{a0} \ \text{with} \ x_0 = 0 \ \text{in the bracket only}",
+        ],
+    },
+    "mechanical/H-3003": {
+        "group": "convection",
+        "slug": "h-3003-cylinder-in-cross-flow",
+        "featured_case": "H-3003-V1",
+        "guidance": (
+            "Use this for pipes, rods and wires with the wind or a stream across them. With the heat "
+            "given in place of the speed it evaluates a hot wire. In still air take mechanical/V-9016, "
+            "for a bundle of tubes mechanical/V-9203."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho v_f D}{\mu}, \quad Pr = \frac{\mu c}{k}, \quad Pe = Re\, Pr",
+            r"Nu_0 = \frac{0.62 \sqrt{Re}\, Pr^{1/3}}{\left[ 1 + (0.4 / Pr)^{2/3} \right]^{1/4}}",
+            r"Nu = 0.3 + Nu_0 \left[ 1 + \left( \frac{Re}{282\,000} \right)^{5/8} \right]^{4/5} \quad (Pe > 0.2)",
+            r"Nu = 0.3 + Nu_0 \left[ 1 + \sqrt{\frac{Re}{282\,000}} \right] \quad (40\,000 < Re < 400\,000)",
+            r"Nu = \frac{1}{0.8237 - \ln \sqrt{Pe}} \quad (Pe \le 0.2)",
+            r"h = \frac{Nu\, k}{D}, \quad q_A = h (t_s - t_f), \quad Q_L = \pi D q_A",
+            r"Nu = \frac{q_L}{\pi k (t_s - t_f)} \ \text{solved for} \ Re < 40\,000 \quad \text{(speed wanted)}",
+        ],
+    },
+    "mechanical/H-3101": {
+        "group": "convection",
+        "slug": "h-3101-laminar-tube-entry-length",
+        "featured_case": "H-3101-V1",
+        "guidance": (
+            "Use this for oil, glycol and air at low speed and for fine channels. The coefficient near "
+            "the entrance is several times that far down the tube. For turbulent flow take "
+            "mechanical/V-9102 or H-3106."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho v D}{\mu}, \quad Pr = \frac{\mu c}{k}, \quad Gz = \frac{Re\, Pr\, D}{L}",
+            r"\begin{gathered} L_e = 0.034\, Re\, Pr\, D \quad \text{(temperature)} \\ L_e = 0.043\, Re\, Pr\, D \quad \text{(flux)} \end{gathered}",
+            r"\begin{gathered} Nu_e = 3.657 + 0.2362\, Gz^{0.488} e^{-57.2 / Gz} \quad (Gz \le 1000) \\ Nu_e = 1.077\, Gz^{1/3} - 0.7 \quad (Gz > 1000) \\ \text{(temperature)} \end{gathered}",
+            r"\begin{gathered} Nu_a = \frac{3.657}{\tanh \left( 2.264\, Gz^{-1/3} + 1.7\, Gz^{-2/3} \right)} \\ + 0.0499\, Gz \tanh \frac{1}{Gz} \quad \text{(temperature)} \end{gathered}",
+            r"\begin{gathered} Nu_e = 4.364 + 0.263\, Gz^{0.506} e^{-41 / Gz} \quad (Gz \le 667) \\ Nu_e = 1.302\, Gz^{1/3} - 0.5 \quad (Gz \le 20\,000) \\ Nu_e = 1.302\, Gz^{1/3} - 1 \quad (Gz > 20\,000) \quad \text{(flux)} \end{gathered}",
+            r"h_e = \frac{Nu_e k}{D}, \quad h_a = \frac{Nu_a k}{D}",
+            r"\begin{gathered} t_2 = t_w + (t_1 - t_w) \exp \left( - \frac{4 h_a L}{\rho v c D} \right) \\ Q = \rho v c \frac{\pi D^2}{4} (t_2 - t_1) \quad \text{(temperature)} \end{gathered}",
+            r"\begin{gathered} Q = q_w \pi D L, \quad t_2 = t_1 + \frac{4 q_w L}{\rho v c D} \\ t_{we} = t_2 + \frac{q_w}{h_e} \quad \text{(flux)} \end{gathered}",
+        ],
+    },
+    "mechanical/H-3104": {
+        "group": "convection",
+        "slug": "h-3104-laminar-rectangular-ducts",
+        "featured_case": "H-3104-V1",
+        "guidance": (
+            "Use this for cold plates, plate-fin passages and narrow gaps with developed laminar flow. "
+            "The entry length tells if the channel is long enough. Pressure drop of water passages of any "
+            "flow regime is in mechanical/V-9505."
+        ),
+        "formulas_latex": [
+            r"D_h = \frac{2 a b}{a + b} \ \text{(rectangle)}, \ 2 b \ \text{(plates)}, \quad Re = \frac{\rho v D_h}{\mu}, \quad x_b = \frac{b}{a}",
+            r"Nu = 7.541 \ \text{(temperature)}, \quad 8.235 \ \text{(flux)}, \quad 5.385 \ \text{(one side)} \quad \text{(plates)}",
+            r"\begin{gathered} Nu = \text{polynomial in} \ \frac{x_b}{1 + x_b^2} \ \text{through, at} \ x_b = 0, \tfrac{1}{8}, \tfrac{1}{4}, \tfrac{1}{2}, 1 \\ 7.541, \ 5.597, \ 4.439, \ 3.391, \ 2.976 \quad \text{(temperature)} \\ 8.235, \ 6.490, \ 5.331, \ 4.123, \ 3.608 \quad \text{(flux)} \end{gathered}",
+            r"f = \frac{96}{Re} \quad \text{(plates)}",
+            r"f = \frac{96}{Re\, (1 + x_b)^2 \left[ 1 - \dfrac{192\, x_b}{\pi^5} \displaystyle\sum_{n = 1, 3, 5} \dfrac{1}{n^5} \tanh \dfrac{n \pi}{2 x_b} \right]} \quad \text{(rectangle)}",
+            r"\begin{gathered} h = \frac{Nu\, k}{D_h}, \quad p_L = \frac{f \rho v^2}{2 D_h} \\ L_e = 0.034\, Re\, Pr\, D_h \ \text{(temperature)}, \quad 0.043\, Re\, Pr\, D_h \ \text{(flux)} \end{gathered}",
+        ],
+    },
+    "mechanical/H-3105": {
+        "group": "convection",
+        "slug": "h-3105-liquid-metal-in-tubes",
+        "featured_case": "H-3105-V1",
+        "guidance": (
+            "Use this for sodium, lead-bismuth, mercury and other metals with a Prandtl number below "
+            "about 0.06. Equations for water and gases, as in mechanical/V-9102, do not hold for them."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho v D}{\mu}, \quad Pr = \frac{\mu c}{k}, \quad Pe = Re\, Pr",
+            r"Nu = 4.82 + 0.0185\, Pe^{0.827} \quad \text{(flux)}",
+            r"Nu = 5.0 + 0.025\, Pe^{0.8} \quad \text{(temperature)}",
+            r"h = \frac{Nu\, k}{D}, \quad \Delta t = \frac{q_w}{h}, \quad t_w = t_m + \Delta t",
+        ],
+    },
+    "mechanical/H-3106": {
+        "group": "convection",
+        "slug": "h-3106-rough-tube-heat-transfer",
+        "featured_case": "H-3106-V1",
+        "guidance": (
+            "Use this to see how far a rough or corroded wall raises heat transfer and pumping power. For "
+            "a smooth tube without the correction for the wall mechanical/V-9102 needs less input."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho v D}{\mu}, \quad Pr = \frac{\mu c}{k}, \quad Re_\varepsilon = Re\, \frac{\varepsilon}{D} \sqrt{\frac{f_r}{8}}",
+            r"\begin{gathered} f_s = (1.82 \log_{10} Re - 1.64)^{-2} \\ f_r = \left\{ 1.8 \log_{10} \left[ \frac{6.9}{Re} + \left( \frac{\varepsilon}{3.7 D} \right)^{1.11} \right] \right\}^{-2} \end{gathered}",
+            r"\begin{gathered} Nu_s = \frac{(f_s / 8)(Re - 1000) Pr}{1 + 12.7 \sqrt{f_s / 8}\, (Pr^{2/3} - 1)}\, x_\mu^n, \quad x_\mu = \frac{\mu}{\mu_w} \\ n = 0.11 \ (x_\mu > 1), \quad 0.25 \ (x_\mu < 1) \end{gathered}",
+            r"Nu_r = \frac{(f_r / 8) Re\, Pr}{1 + \sqrt{f_r / 8} \left( 4.5\, Re_\varepsilon^{0.2} \sqrt{Pr} - 8.48 \right)}",
+            r"\begin{gathered} h = \frac{Nu_r k}{D} \ (Re_\varepsilon > 70), \quad \frac{Nu_s k}{D} \ \text{(else)} \\ f = f_r \ (Re_\varepsilon \ge 5), \quad f_s K \ (Re_\varepsilon < 5) \end{gathered}",
+            r"K = \frac{7 - x_\mu}{6} \ (x_\mu > 1), \quad x_\mu^{-0.24} \ (x_\mu < 1), \quad p_L = \frac{f \rho v^2}{2 D}",
+            r"x_h = \frac{h D}{k Nu_s}, \quad x_f = \frac{f}{f_s}",
+        ],
+    },
+    "mechanical/H-3107": {
+        "group": "convection",
+        "slug": "h-3107-duct-outlet-temperature",
+        "featured_case": "H-3107-V1",
+        "guidance": (
+            "Use this for one fluid in a pipe, channel or duct with a wall that is warmed or cooled from "
+            "outside. The coefficient comes from the other calculations of this group. Insulated pipes in "
+            "the open are in mechanical/P-808."
+        ),
+        "formulas_latex": [
+            r"NTU = \frac{h P_h L}{q_m c}, \quad \varepsilon_h = 1 - e^{-NTU} \quad \text{(temperature)}",
+            r"t_2 = t_1 + \varepsilon_h (t_w - t_1), \quad \Delta t_m = \frac{(t_w - t_1)\, \varepsilon_h}{NTU} \quad \text{(temperature)}",
+            r"t_2 = t_1 + \frac{q_w P_h L}{q_m c}, \quad t_{we} = t_2 + \frac{q_w}{h} \quad \text{(flux)}",
+            r"Q = q_m c (t_2 - t_1)",
+            r"\begin{gathered} L_n = \frac{q_m c}{h P_h} \ln \frac{t_w - t_1}{t_w - t_d} \quad \text{(temperature)} \\ L_n = \frac{q_m c (t_d - t_1)}{q_w P_h} \quad \text{(flux)} \end{gathered}",
+        ],
+    },
+    "mechanical/H-3108": {
+        "group": "convection",
+        "slug": "h-3108-air-duct-temperature-change",
+        "featured_case": "H-3108-V1",
+        "guidance": (
+            "Use this for supply, exhaust and warm air ducts. It also says whether water condenses on the "
+            "outside. The outer coefficient, with radiation, comes from mechanical/H-4008; 8 to 10 "
+            "W/(m²·K) is common indoors."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} v = \frac{q_V}{A}, \quad A = a b, \quad P = 2 (a + b), \quad D_h = \frac{2 a b}{a + b} \quad \text{(rectangle)} \\ A = \frac{\pi a^2}{4}, \quad P = \pi a, \quad D_h = a \quad \text{(round)} \end{gathered}",
+            r"\begin{gathered} h_1 = h_i \ \text{or} \ \frac{Nu\, k}{D_h}, \quad f = (1.82 \log_{10} Re - 1.64)^{-2} \\ Nu = \frac{(f / 8)(Re - 1000) Pr}{1 + 12.7 \sqrt{f / 8}\, (Pr^{2/3} - 1)} \end{gathered}",
+            r"R_s = \frac{s}{k_s (P + 4 s)}, \quad P_o = P + 8 s \quad \text{(rectangle)}",
+            r"R_s = \frac{\ln (1 + 2 s / a)}{2 \pi k_s}, \quad P_o = \pi (a + 2 s) \quad \text{(round)}",
+            r"R = \frac{1}{h_1 P} + R_s + \frac{1}{h_o P_o}, \quad U = \frac{1}{R P}",
+            r"\begin{gathered} t_2 = t_o + (t_1 - t_o) \exp \left( - \frac{L}{R \rho q_V c} \right) \\ \Delta t = t_2 - t_1, \quad Q = \rho q_V c\, \Delta t \end{gathered}",
+            r"t_s = t_o + \frac{t_1 - t_o}{R h_o P_o}, \quad \Delta t_p = t_s - t_p",
+            r"|\Delta t(s_n)| = \Delta t_d",
+        ],
+    },
+    "mechanical/H-3201": {
+        "group": "convection",
+        "slug": "h-3201-inclined-plate-natural-convection",
+        "featured_case": "H-3201-V1",
+        "guidance": (
+            "Use this for roofs, collectors, sloping casings and ceilings. A warm face that looks up lets "
+            "the air rise and gives the higher value. Walls, level plates and pipes alone are also in "
+            "mechanical/V-9016. Add radiation with mechanical/H-4008."
+        ),
+        "formulas_latex": [
+            r"Ra = \frac{g \beta |t_s - t_f| L^3 \rho^2 Pr}{\mu^2}, \quad Pr = \frac{\mu c}{k}",
+            r"h_1 = \frac{k}{L} \left\{ 0.68 + \frac{0.670 (Ra \cos \theta)^{1/4}}{\left[ 1 + (0.492 / Pr)^{9/16} \right]^{4/9}} \right\}",
+            r"h_2 = \frac{k}{L}\, 0.14 (Ra \sin \theta)^{1/3} \frac{1 + 0.0107 Pr}{1 + 0.01 Pr} \quad \text{(free layer,} \ Ra \sin \theta \ge 10^7)",
+            r"\begin{gathered} L_a = \frac{L w}{2 (L + w)}, \quad Ra_a = Ra \sin \theta \left( \frac{L_a}{L} \right)^3 \\ Nu_1 = \frac{0.560\, Ra_a^{1/4}}{\left[ 1 + (0.492 / Pr)^{9/16} \right]^{4/9}} \quad \text{(free layer,} \ Ra \sin \theta < 10^7) \\ h_2 = \frac{k}{L_a} Nu_1 \quad \text{or} \quad \frac{k}{L_a} \frac{1.4}{\ln (1 + 1.4 / Nu_1)} \ (Nu_1 < 10) \end{gathered}",
+            r"\begin{gathered} h = h_1 \quad (\theta < 88°) \\ h = h_2 = \frac{k}{L}\, 0.58\, Ra^{1/5} \quad (\theta \ge 88°) \quad \text{(held layer)} \end{gathered}",
+            r"h = \max (h_1, h_2) \quad \text{(free layer)}",
+            r"q_A = h (t_s - t_f), \quad Q = q_A L w",
+        ],
+    },
+    "mechanical/H-3208": {
+        "group": "convection",
+        "slug": "h-3208-cabinet-natural-cooling",
+        "featured_case": "H-3208-V1",
+        "guidance": (
+            "Use this for closed control cabinets, electronics boxes and machine housings without a fan. "
+            "The air inside is warmer still. For sunshine on the outside take mechanical/H-4303, for a "
+            "hydraulic tank mechanical/F-7004."
+        ),
+        "formulas_latex": [
+            r"t_a = \frac{t_s + t_f}{2}, \quad \beta = \frac{1}{T_a}, \quad Ra = \frac{g \beta \Delta t\, x^3 Pr}{\nu^2}",
+            r"\begin{gathered} h_1: \ Nu = 0.68 + \frac{0.670 Ra^{1/4}}{\left[ 1 + (0.492 / Pr)^{9/16} \right]^{4/9}} \quad (Ra \le 10^9) \\ Nu = \left\{ 0.825 + \frac{0.387 Ra^{1/6}}{\left[ 1 + (0.492 / Pr)^{9/16} \right]^{8/27}} \right\}^2 \quad (Ra > 10^9), \quad x = H \end{gathered}",
+            r"\begin{gathered} h_2: \ Nu_1 = \frac{0.560 Ra^{1/4}}{\left[ 1 + (0.492 / Pr)^{9/16} \right]^{4/9}}, \quad x = \frac{B T}{2 (B + T)} \\ Nu = \frac{1.4}{\ln (1 + 1.4 / Nu_1)} \ (Nu_1 < 10), \ \text{else} \ Nu_1 \quad (Ra < 10^7) \\ Nu = 0.14 Ra^{1/3} \frac{1 + 0.0107 Pr}{1 + 0.01 Pr} \quad (Ra \ge 10^7) \end{gathered}",
+            r"h_3: \ Nu = 0.58 Ra^{1/5}, \quad x = \min (B, T)",
+            r"h_r = \varepsilon \sigma (T_s^2 + T_f^2)(T_s + T_f)",
+            r"\begin{gathered} Q = \Delta t \left[ (h_1 + h_r) A_1 + (h_2 + h_r) A_2 + (h_3 + h_r) A_3 \right] \\ A_1 = 2 H (B + T), \quad A_2 = B T, \quad A_3 = B T \ \text{(0 when closed)} \end{gathered}",
+            r"x_r = \frac{\Delta t\, h_r (A_1 + A_2 + A_3)}{Q}, \quad x_s = \frac{\Delta t (h_1 + h_r) A_1}{Q}",
+        ],
+    },
+    "mechanical/H-3402": {
+        "group": "convection",
+        "slug": "h-3402-air-properties",
+        "featured_case": "H-3402-V1",
+        "guidance": (
+            "Use this for the density, viscosity, specific heat and conductivity that the other "
+            "calculations of this group ask for. Take the mean of surface and air temperature. Other "
+            "gases need tables or a gas data program."
+        ),
+        "formulas_latex": [
+            r"T = t + 273.15, \quad p_a = p \ \text{or} \ 101.325 \left( 1 - \frac{0.0065 H_a}{288.15} \right)^{5.25588} \text{kPa}",
+            r"\rho = \frac{p_a}{287.053\, T}, \quad c = 3.5 \times 287.053",
+            r"\mu = \frac{1.458 \times 10^{-6}\, T^{1.5}}{T + 110.4}",
+            r"k = \frac{2.64638 \times 10^{-3}\, T^{1.5}}{T + 245.4 \times 10^{-12 / T}}",
+            r"\nu = \frac{\mu}{\rho}, \quad Pr = \frac{\mu c}{k}, \quad \alpha = \frac{k}{\rho c}, \quad \beta = \frac{1}{T}",
         ],
     },
     "mechanical/H-7001": {

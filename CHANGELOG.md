@@ -165,6 +165,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-1005` 1.0.0 · added · First release.
 - `mechanical/H-1006` 1.0.0 · added · First release.
 - `mechanical/H-1007` 1.0.0 · added · First release.
+- `mechanical/H-1010` 1.0.0 · added · First release.
 - `mechanical/H-1101` 1.0.0 · added · First release.
 - `mechanical/H-1102` 1.0.0 · added · First release.
 - `mechanical/H-1103` 1.0.0 · added · First release.
@@ -172,6 +173,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-1301` 1.0.0 · added · First release.
 - `mechanical/H-1302` 1.0.0 · added · First release.
 - `mechanical/H-1303` 1.0.0 · added · First release.
+- `mechanical/H-1304` 1.0.0 · added · First release.
+- `mechanical/H-1305` 1.0.0 · added · First release.
 - `mechanical/H-1306` 1.0.0 · added · First release.
 - `mechanical/H-2001` 1.0.0 · added · First release.
 - `mechanical/H-2002` 1.0.0 · added · First release.
@@ -191,6 +194,18 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-2207` 1.0.0 · added · First release.
 - `mechanical/H-2208` 1.0.0 · added · First release.
 - `mechanical/H-2305` 1.0.0 · added · First release.
+- `mechanical/H-3001` 1.0.0 · added · First release.
+- `mechanical/H-3002` 1.0.0 · added · First release.
+- `mechanical/H-3003` 1.0.0 · added · First release.
+- `mechanical/H-3101` 1.0.0 · added · First release.
+- `mechanical/H-3104` 1.0.0 · added · First release.
+- `mechanical/H-3105` 1.0.0 · added · First release.
+- `mechanical/H-3106` 1.0.0 · added · First release.
+- `mechanical/H-3107` 1.0.0 · added · First release.
+- `mechanical/H-3108` 1.0.0 · added · First release.
+- `mechanical/H-3201` 1.0.0 · added · First release.
+- `mechanical/H-3208` 1.0.0 · added · First release.
+- `mechanical/H-3402` 1.0.0 · added · First release.
 - `mechanical/H-4001` 1.0.0 · added · First release.
 - `mechanical/H-4003` 1.0.0 · added · First release.
 - `mechanical/H-4004` 1.0.0 · added · First release.

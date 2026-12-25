@@ -1,0 +1,133 @@
+calculation: mechanical/H-1010
+cases:
+- id: H-1010-V1
+  title: Insulation board in a heat flow meter
+  kind: hand_calculation
+  source: 'Mean flux 50 W/m², mean difference 61.5/3 = 20.5 K: R = 0.41 m²·K/W; k = 0.02/0.41. The first two readings give
+    40.5/100.'
+  inputs:
+    readings:
+    - heat_flux: 48 W/m**2
+      warm_surface: 35 degC
+      cold_surface: 15 degC
+    - heat_flux: 52 W/m**2
+      warm_surface: 36 degC
+      cold_surface: 15.5 degC
+    - heat_flux: 50 W/m**2
+      warm_surface: 35.5 degC
+      cold_surface: 14.5 degC
+    thickness: 20 mm
+    flux_uncertainty: 0.03
+    temperature_uncertainty: 0.2 delta_degC
+    thickness_uncertainty: 0.01
+  expect:
+    no_warnings: true
+    results:
+      mean_flux:
+        value: 50.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 20.5
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.41
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 0.0487804878
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      early_resistance:
+        value: 0.405
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      drift:
+        value: 0.012345679
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_uncertainty:
+        value: 0.0330206432
+        unit: '1'
+        rel_tol: 1.0e-06
+      conductivity_uncertainty:
+        value: 0.0345016359
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-1010-V2
+  title: Wall of a house
+  kind: hand_calculation
+  source: R = (19 − 3)/8 = 2 m²·K/W and U = 1/(2 + 0.17).
+  inputs:
+    readings:
+    - heat_flux: 7 W/m**2
+      warm_surface: 18.5 degC
+      cold_surface: 4.5 degC
+    - heat_flux: 9 W/m**2
+      warm_surface: 19.5 degC
+      cold_surface: 1.5 degC
+    surface_resistances: 0.17 m**2*K/W
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 2.0
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      transmittance:
+        value: 0.460829493
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      resistance_uncertainty:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-1010-B1
+  title: One reading
+  kind: boundary
+  source: 'One steady reading is enough: R = 10/25.'
+  inputs:
+    readings:
+    - heat_flux: 25 W/m**2
+      warm_surface: 30 degC
+      cold_surface: 20 degC
+  expect:
+    results:
+      resistance:
+        value: 0.4
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-1010-R1
+  title: Heat from the cold to the warm side
+  kind: reject
+  source: Sensor mounted the wrong way round.
+  inputs:
+    readings:
+    - heat_flux: -25 W/m**2
+      warm_surface: 30 degC
+      cold_surface: 20 degC
+  expect_error: out_of_scope
+- id: H-1010-W1
+  title: Readings that still drift
+  kind: boundary
+  source: The last reading moves the resistance from 0.4 to 0.475.
+  inputs:
+    readings:
+    - heat_flux: 25 W/m**2
+      warm_surface: 30 degC
+      cold_surface: 20 degC
+    - heat_flux: 25 W/m**2
+      warm_surface: 30 degC
+      cold_surface: 20 degC
+    - heat_flux: 20 W/m**2
+      warm_surface: 30 degC
+      cold_surface: 17.5 degC
+  expect:
+    warnings:
+    - not_settled
+    results:
+      resistance:
+        value: 0.464285714
+        unit: m**2*K/W
+        rel_tol: 1.0e-06

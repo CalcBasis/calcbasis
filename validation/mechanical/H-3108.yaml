@@ -1,0 +1,178 @@
+calculation: mechanical/H-3108
+cases:
+- id: H-3108-P1
+  title: Chilled air in a bare duct outdoors
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 7.7: h = 4.371 W/(m²·K) inside, U = 2.332 W/(m²·K), 23.3 °C at the end.
+    The air properties here differ by up to 2 %.'
+  inputs:
+    shape: rectangle
+    width: 300 mm
+    height: 300 mm
+    length: 15 m
+    volume_flow: 324 m**3/h
+    inlet_temperature: 17 degC
+    outer_temperature: 37 degC
+    outer_coefficient: 5 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      air_velocity:
+        value: 1.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      inside_coefficient:
+        value: 4.371
+        unit: W/(m**2*K)
+        rel_tol: 0.02
+      transmittance:
+        value: 2.332
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      outlet_temperature:
+        value: 23.3
+        unit: degC
+        rel_tol: 0.005
+- id: H-3108-V1
+  title: Insulated supply duct
+  kind: hand_calculation
+  source: 'Resistance of one metre: 1/27 + 0.03/(0.04·1.92) + 1/(8·2.04) K·m/W; insulation for a rise of 1 K by bisection.'
+  inputs:
+    shape: rectangle
+    width: 600 mm
+    height: 300 mm
+    length: 40 m
+    volume_flow: 1800 m**3/h
+    inlet_temperature: 17 degC
+    outer_temperature: 37 degC
+    inner_coefficient: 15 W/(m**2*K)
+    outer_coefficient: 8 W/(m**2*K)
+    insulation_thickness: 30 mm
+    insulation_conductivity: 0.04 W/(m*K)
+    allowed_change: 1 delta_degC
+    dew_point: 24 degC
+  expect:
+    no_warnings: true
+    results:
+      temperature_change:
+        value: 2.50588225
+        unit: delta_degC
+        rel_tol: 1.0e-05
+      outlet_temperature:
+        value: 19.5058822
+        unit: degC
+        rel_tol: 1.0e-05
+      heat_gain:
+        value: 1531.41447
+        unit: W
+        rel_tol: 1.0e-05
+      transmittance:
+        value: 1.13625287
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 34.4935598
+        unit: degC
+        rel_tol: 1.0e-06
+      above_dew_point:
+        value: 10.4935598
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      needed_insulation:
+        value: 106.028995
+        unit: mm
+        rel_tol: 0.0001
+- id: H-3108-V2
+  title: Warm air in a round duct
+  kind: hand_calculation
+  source: Resistance with the logarithm of 500/400.
+  inputs:
+    shape: round
+    width: 400 mm
+    length: 25 m
+    volume_flow: 1440 m**3/h
+    inlet_temperature: 60 degC
+    outer_temperature: 15 degC
+    inner_coefficient: 20 W/(m**2*K)
+    outer_coefficient: 10 W/(m**2*K)
+    insulation_thickness: 50 mm
+    insulation_conductivity: 0.035 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      temperature_change:
+        value: -2.30195122
+        unit: delta_degC
+        rel_tol: 1.0e-05
+      heat_gain:
+        value: -980.168962
+        unit: W
+        rel_tol: 1.0e-05
+      surface_temperature:
+        value: 17.5620843
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-3108-B1
+  title: Bare duct within the limit
+  kind: boundary
+  source: A limit of 10 K needs no insulation; the bare sheet is below the dew point.
+  inputs:
+    shape: rectangle
+    width: 600 mm
+    height: 300 mm
+    length: 5 m
+    volume_flow: 1800 m**3/h
+    inlet_temperature: 17 degC
+    outer_temperature: 37 degC
+    inner_coefficient: 15 W/(m**2*K)
+    outer_coefficient: 8 W/(m**2*K)
+    insulation_thickness: 0 mm
+    insulation_conductivity: 0.04 W/(m*K)
+    allowed_change: 10 delta_degC
+    dew_point: 32 degC
+  expect:
+    warnings:
+    - condensation
+    results:
+      needed_insulation:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      surface_temperature:
+        value: 23.9565217
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-3108-R1
+  title: Insulation without its conductivity
+  kind: reject
+  source: It is needed.
+  inputs:
+    shape: rectangle
+    width: 600 mm
+    height: 300 mm
+    length: 40 m
+    volume_flow: 1800 m**3/h
+    inlet_temperature: 17 degC
+    outer_temperature: 37 degC
+    inner_coefficient: 15 W/(m**2*K)
+    outer_coefficient: 8 W/(m**2*K)
+    insulation_thickness: 30 mm
+  expect_error: missing_input
+- id: H-3108-R2
+  title: Limit that cannot be met
+  kind: reject
+  source: A trickle of air over 40 m cannot stay within 0.01 K.
+  inputs:
+    shape: rectangle
+    width: 600 mm
+    height: 300 mm
+    length: 40 m
+    volume_flow: 50 m**3/h
+    inlet_temperature: 17 degC
+    outer_temperature: 37 degC
+    inner_coefficient: 15 W/(m**2*K)
+    outer_coefficient: 8 W/(m**2*K)
+    insulation_thickness: 30 mm
+    insulation_conductivity: 0.04 W/(m*K)
+    allowed_change: 0.01 delta_degC
+  expect_error: out_of_scope

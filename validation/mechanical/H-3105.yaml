@@ -1,0 +1,104 @@
+calculation: mechanical/H-3105
+cases:
+- id: H-3105-P1
+  title: Lead-bismuth
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 7.5: Pe = 4470, Nu = 24.2, h = 15.9 kW/(m²·K), wall 3.2 K above 441.5 K.
+    The viscosity is not used there; it does not change the result.'
+  inputs:
+    diameter: 16.6 mm
+    velocity: 1.75 m/s
+    density: 10400 kg/m**3
+    dynamic_viscosity: 2.4 mPa*s
+    specific_heat: 161.24260355 J/(kg*K)
+    conductivity: 10.9 W/(m*K)
+    heating: flux
+    bulk_temperature: 168.35 degC
+    heat_flux: 50.4 kW/m**2
+  expect:
+    no_warnings: true
+    results:
+      peclet:
+        value: 4470.0
+        unit: '1'
+        rel_tol: 0.001
+      nusselt:
+        value: 24.2
+        unit: '1'
+        rel_tol: 0.004
+      coefficient:
+        value: 15.9
+        unit: kW/(m**2*K)
+        rel_tol: 0.004
+      wall_excess:
+        value: 3.2
+        unit: delta_degC
+        rel_tol: 0.015
+      wall_temperature:
+        value: 171.55
+        unit: degC
+        rel_tol: 0.001
+- id: H-3105-V1
+  title: Sodium in a tube at an even temperature
+  kind: hand_calculation
+  source: Pe = ρ·v·D·c/k = 1191; Nu = 5 + 0.025·Pe^0.8.
+  inputs:
+    diameter: 25 mm
+    velocity: 3 m/s
+    density: 850 kg/m**3
+    dynamic_viscosity: 0.28 mPa*s
+    specific_heat: 1270 J/(kg*K)
+    conductivity: 68 W/(m*K)
+    heating: temperature
+  expect:
+    no_warnings: true
+    results:
+      peclet:
+        value: 1190.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 12.2203792
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 33.2394314
+        unit: kW/(m**2*K)
+        rel_tol: 1.0e-06
+      prandtl:
+        value: 0.00522941176
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3105-B1
+  title: Low Péclet number
+  kind: boundary
+  source: 'Near the lower end: Nu = 4.82 + 0.0185·Pe^0.827 comes close to the value 4.82 without turbulence.'
+  inputs:
+    diameter: 25 mm
+    velocity: 0.3 m/s
+    density: 850 kg/m**3
+    dynamic_viscosity: 0.28 mPa*s
+    specific_heat: 1270 J/(kg*K)
+    conductivity: 68 W/(m*K)
+    heating: flux
+  expect:
+    warnings:
+    - low_peclet
+    results:
+      nusselt:
+        value: 5.78346879
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3105-R1
+  title: Water
+  kind: reject
+  source: Pr = 7 is far above that of a metal.
+  inputs:
+    heating: flux
+    diameter: 25 mm
+    velocity: 1 m/s
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+  expect_error: out_of_scope
