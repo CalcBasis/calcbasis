@@ -23570,7 +23570,7 @@
     {
       "id": "mechanical/C-6212",
       "name": "Pile driving by the wave equation: blow count, stresses and energy (FHWA)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "One blow of an impact hammer on a pile, followed in time through ram, cushions, helmet, pile and soil: movement per blow, blow count, largest compression and tension in the pile, energy into the pile, and the driving resistance for an observed movement per blow.",
@@ -24127,15 +24127,15 @@
         "mechanical/C-8504"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 12,
+        "cases": 13,
         "by_kind": {
           "boundary": 1,
           "cross_check": 3,
           "hand_calculation": 4,
-          "reject": 4
+          "reject": 5
         }
       },
       "keywords": [
@@ -24154,8 +24154,18 @@
       "group": "foundation-piles",
       "slug": "c-6212-wave-equation",
       "guidance": "Use this to see whether a hammer can drive a pile to the resistance that is needed, and with which stresses. Take the allowed stresses from mechanical/C-6210. For a quick look at the blow count use mechanical/C-6211. It is part of the hosted service.",
-      "updated": "2026-12-24T05:44:50+00:00",
+      "updated": "2026-12-25T20:38:54+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Inputs that need more than 200 000 time steps for one blow are refused.",
+          "reason": "A very light or very stiff part makes the stable time step tiny, and the run did not finish.",
+          "effect_on_results": "No result changes. Such inputs did not finish and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -24164,7 +24174,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "bd3e73e7d575a442",
+      "definition_fingerprint": "22d09752def82370",
       "featured_case": "C-6212-H1",
       "featured_cases": [
         {
@@ -46418,7 +46428,7 @@
     {
       "id": "mechanical/D-4208",
       "name": "Rotary dryer: complete design in counter flow",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "From the material and the gas temperatures to the whole dryer: gas flow, heater duty, shell diameter, heat transfer in three zones, length, speed, flights, residence time and filling, with checks of every step.",
@@ -46982,15 +46992,15 @@
         "mechanical/D-4207"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 1,
           "cross_check": 2,
           "published": 1,
-          "reject": 3
+          "reject": 4
         }
       },
       "keywords": [
@@ -47008,8 +47018,18 @@
       "group": "drying",
       "slug": "d-4208-rotary-dryer-design",
       "guidance": "Use this to size a direct heat rotary dryer in one run, from the feed to the shell, the flights and the filling. Round the diameter and length to a standard shell and run it again. If the filling falls outside 5 to 15 %, change the slope or the speed. It is part of the hosted service.",
-      "updated": "2026-12-23T23:34:48+00:00",
+      "updated": "2026-12-25T20:38:54+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "velocity_share of zero gives the invalid_value message.",
+          "reason": "The allowed range included zero, which ended in a division by zero.",
+          "effect_on_results": "No result changes. A share of zero returned an internal error and now returns invalid_value.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -47018,7 +47038,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "41b2e39dd03e499c",
+      "definition_fingerprint": "a5760e2526940428",
       "featured_case": "D-4208-P1",
       "featured_cases": [
         {
@@ -110253,7 +110273,7 @@
     {
       "id": "mechanical/G-8204",
       "name": "Crane actions on runway beams: dynamic factors, drive and skewing forces (EN 1991-3)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Characteristic crane actions to EN 1991-3: dynamic factors φ_1 to φ_7 (tables 2.4, 2.5, 2.6, 2.10, (2.13)), drive force K (2.5) with the longitudinal and transverse forces H_L and H_T (2.2) to (2.4), skewing forces S and H_S (2.6) to (2.12) with tables 2.7 to 2.9, and the buffer force H_B,1 (2.15).",
@@ -111025,14 +111045,14 @@
         "mechanical/G-8212"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 9,
+        "cases": 10,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 6,
-          "reject": 2
+          "reject": 3
         }
       },
       "keywords": [
@@ -111046,8 +111066,18 @@
       "group": "steel-beams",
       "slug": "g-8204-en-crane-actions",
       "guidance": "Use this for the loads an overhead crane puts on its runway beams to Eurocode 1 Part 3 when the crane supplier has not given them: the dynamic factors φ_1 to φ_7, the drive force with its longitudinal and transverse forces, the skewing guide force S and H_S, and the buffer force. It is part of the hosted service.",
-      "updated": "2026-12-22T09:08:57+00:00",
+      "updated": "2026-12-25T20:38:54+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "All wheel pairs at the guidance means give the invalid_value message.",
+          "reason": "With every distance e_j at zero the centre of rotation is 0/0, which ended in an internal error.",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return invalid_value.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -111056,7 +111086,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "47f09293b3dabacf",
+      "definition_fingerprint": "6b4ba23514c72d74",
       "featured_case": "G-8204-V1",
       "featured_cases": [
         {
@@ -161703,7 +161733,7 @@
     {
       "id": "mechanical/M-1313",
       "name": "Fatigue check with the local elastic stress at a notch (FKM)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Fatigue limit of the notch surface for the elastic stress of a finite element model, from tensile strength, size, stress gradient and roughness, and the damage, life and stress reserve for one load or a load spectrum.",
@@ -162206,16 +162236,16 @@
         "mechanical/M-1310"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 15,
+        "cases": 16,
         "by_kind": {
           "boundary": 3,
           "cross_check": 2,
           "hand_calculation": 3,
           "published": 3,
-          "reject": 4
+          "reject": 5
         }
       },
       "keywords": [
@@ -162235,8 +162265,18 @@
       "group": "machine-fatigue",
       "slug": "m-1313-fkm-local-stress",
       "guidance": "Use this when a finite element model gives the elastic stress at a notch and no nominal stress is known. Take the stress amplitude and the mean stress of the most stressed point, and a second stress just below it for the gradient. Then compare the stress reserve with the safety factor that your rules ask for. It is part of the hosted service.",
-      "updated": "2026-12-23T18:34:30+00:00",
+      "updated": "2026-12-25T20:38:54+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A strength at which the roughness factor is zero or less is refused.",
+          "reason": "At very large strengths the roughness factor turned negative, and the search for the allowed stress factor never ended.",
+          "effect_on_results": "No result changes. Such inputs did not finish and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -162245,7 +162285,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "446e169f3a785913",
+      "definition_fingerprint": "9cf3991b54cee4f8",
       "featured_case": "M-1313-P1",
       "featured_cases": [
         {
@@ -165510,7 +165550,7 @@
     {
       "id": "mechanical/M-2020",
       "name": "Crankshaft fatigue strength by IACS UR M53",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Stress concentration factors, equivalent alternating stress, fatigue strength and acceptability factor of a crankthrow at the pin fillet, the journal fillet and the oil bore.",
@@ -166096,16 +166136,16 @@
         "mechanical/M-1301"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 10,
+        "cases": 11,
         "by_kind": {
           "boundary": 3,
           "cross_check": 2,
           "hand_calculation": 2,
           "published": 1,
-          "reject": 2
+          "reject": 3
         }
       },
       "keywords": [
@@ -166125,8 +166165,18 @@
       "group": "shafts",
       "slug": "m-2020-crankshaft-fatigue",
       "guidance": "Use this for the crankshaft of a marine or stationary diesel engine when the moments of the crankthrow are known. For other shafts take mechanical/M-2012. It is part of the hosted service.",
-      "updated": "2026-12-23T14:37:01+00:00",
+      "updated": "2026-12-25T20:38:54+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A shaft without any alternating stress at the pin gives the invalid_value message.",
+          "reason": "With additional_stress of zero and no moment or torque the acceptability factor is a division by zero, which ended in an internal error.",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return invalid_value.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -166135,7 +166185,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "a32a350dd8d03fa3",
+      "definition_fingerprint": "baf8db3e701b7c69",
       "featured_case": "M-2020-P1",
       "featured_cases": [
         {
@@ -345592,7 +345642,7 @@
     {
       "id": "mechanical/K-3010",
       "name": "Crane box girder: distortion between diaphragms",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Stresses in a box girder that loses its shape when the crane rail stands over one web: warping stress along the girder, bending in the corners, and shear in the diaphragms.",
@@ -345975,15 +346025,15 @@
         "mechanical/K-2314"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 9,
+        "cases": 10,
         "by_kind": {
           "boundary": 2,
           "cross_check": 4,
           "hand_calculation": 1,
-          "reject": 2
+          "reject": 3
         }
       },
       "keywords": [
@@ -346000,8 +346050,18 @@
       "group": "crane-girders",
       "slug": "k-3010-box-girder-distortion",
       "guidance": "Use this when the crane rail stands over one web of a box girder, or to choose the distance and thickness of the diaphragms. Without diaphragms a thin box loses its shape easily. A few thin full plates near the wheels are enough to hold it. It is part of the hosted service.",
-      "updated": "2026-12-25T05:15:02+00:00",
+      "updated": "2026-12-25T20:38:54+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A span of more than about 1700 decay lengths of the distortion is refused.",
+          "reason": "The number of pieces along the girder grew with the span without a limit, so very long spans did not finish.",
+          "effect_on_results": "No result changes for girders of usual proportions. Longer spans now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -346010,7 +346070,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "434a5ebfc9a9624f",
+      "definition_fingerprint": "25eb130dc6aa4fd4",
       "featured_case": "K-3010-7",
       "featured_cases": [
         {
@@ -358756,7 +358816,7 @@
     {
       "id": "mechanical/Q-8402",
       "name": "Multistage steam ejector with intercondensers",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Motive steam, cooling water and pressures of a steam ejector set with one to six stages that draws moist air from a vacuum, with condensers between the stages wherever they can condense steam.",
@@ -359195,15 +359255,15 @@
         "mechanical/Q-8301"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 1,
           "cross_check": 2,
           "hand_calculation": 1,
-          "reject": 3
+          "reject": 4
         }
       },
       "keywords": [
@@ -359224,8 +359284,18 @@
       "group": "vacuum-systems",
       "slug": "q-8402-multistage-steam-ejector",
       "guidance": "Use this to compare numbers of stages and to size steam and cooling water of a vacuum set. Lower the condenser temperature to see how fast the steam falls. Set search to yes for better pressures between the stages. It is part of the hosted service.",
-      "updated": "2026-12-25T15:12:09+00:00",
+      "updated": "2026-12-25T20:38:54+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Vapour without air is refused when a condenser takes all of it before a later stage.",
+          "reason": "With no air the condenser left nothing for the next stage, and the gas properties of an empty flow ended in an internal error.",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -359234,7 +359304,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "15aa447a5bff529b",
+      "definition_fingerprint": "d427375e93639869",
       "featured_case": "Q-8402-3",
       "featured_cases": [
         {

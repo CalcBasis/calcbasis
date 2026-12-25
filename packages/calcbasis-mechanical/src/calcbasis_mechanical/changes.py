@@ -86,6 +86,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Q-8402": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Vapour without air is refused when a condenser takes all of it before a later stage.",
+            "reason": "With no air the condenser left nothing for the next stage, and the gas properties of an empty flow ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/Q-2007": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
@@ -134,6 +143,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-3010": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A span of more than about 1700 decay lengths of the distortion is refused.",
+            "reason": "The number of pieces along the girder grew with the span without a limit, so very long spans did not finish.",
+            "effect_on_results": "No result changes for girders of usual proportions. Longer spans now return out_of_scope.",
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/K-4014": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
@@ -1100,6 +1118,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-6212": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Inputs that need more than 200 000 time steps for one blow are refused.",
+            "reason": "A very light or very stiff part makes the stable time step tiny, and the run did not finish.",
+            "effect_on_results": "No result changes. Such inputs did not finish and now return out_of_scope.",
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-6605": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
@@ -1311,6 +1338,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/D-4208": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "velocity_share of zero gives the invalid_value message.",
+            "reason": "The allowed range included zero, which ended in a division by zero.",
+            "effect_on_results": "No result changes. A share of zero returned an internal error and now returns invalid_value.",
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/D-4305": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
@@ -2494,6 +2530,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-2020": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A shaft without any alternating stress at the pin gives the invalid_value message.",
+            "reason": "With additional_stress of zero and no moment or torque the acceptability factor is a division by zero, which ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return invalid_value.",
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-2021": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
@@ -9569,6 +9614,15 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-8204': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "All wheel pairs at the guidance means give the invalid_value message.",
+            "reason": "With every distance e_j at zero the centre of rotation is 0/0, which ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return invalid_value.",
+            "reported_by": "Found in our own review",
+        },
     ],
     'mechanical/G-1216': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -14503,6 +14557,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-1313": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A strength at which the roughness factor is zero or less is refused.",
+            "reason": "At very large strengths the roughness factor turned negative, and the search for the allowed stress factor never ended.",
+            "effect_on_results": "No result changes. Such inputs did not finish and now return out_of_scope.",
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-1314": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
