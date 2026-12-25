@@ -1,0 +1,572 @@
+calculation: mechanical/A-2505
+cases:
+- id: A-2505-V1
+  title: Two channels with battens
+  kind: hand_calculation
+  source: n = 2·10⁵·200/(8·10⁵·600) = 0.08333; λ_ef = √(50² + 0.82·1.08333·30²) = 57.446; n small.
+  inputs:
+    section_type: two_branches
+    connection: battens
+    slenderness:
+      value: 50.0
+      unit: '1'
+    branch_slenderness:
+      value: 30.0
+      unit: '1'
+    branch_spacing:
+      value: 200.0
+      unit: mm
+    panel_length:
+      value: 600.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    branch_inertia:
+      value: 200000.0
+      unit: mm**4
+    batten_inertia:
+      value: 800000.0
+      unit: mm**4
+    force:
+      value: 150.0
+      unit: kN
+    buckling_factor:
+      value: 0.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 0.0833333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_slenderness:
+        value: 57.4412744
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 2.37829471
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_relative:
+        value: 1.24211801
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_limit:
+        value: 1.4
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_utilization:
+        value: 0.887227148
+        unit: '1'
+        rel_tol: 2.0e-06
+      fictitious_shear:
+        value: 3.5875
+        unit: kN
+        rel_tol: 2.0e-06
+      plane_shear:
+        value: 1.79375
+        unit: kN
+        rel_tol: 2.0e-06
+      batten_force:
+        value: 5.38125
+        unit: kN
+        rel_tol: 2.0e-06
+      batten_moment:
+        value: 0.538125
+        unit: kN*m
+        rel_tol: 2.0e-06
+- id: A-2505-V2
+  title: Four angles with battens
+  kind: hand_calculation
+  source: The share of the battens counts twice.
+  inputs:
+    section_type: four_angles
+    connection: battens
+    slenderness:
+      value: 40.0
+      unit: '1'
+    branch_slenderness:
+      value: 25.0
+      unit: '1'
+    branch_spacing:
+      value: 250.0
+      unit: mm
+    panel_length:
+      value: 500.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    branch_inertia:
+      value: 60000.0
+      unit: mm**4
+    batten_inertia:
+      value: 500000.0
+      unit: mm**4
+    force:
+      value: 80.0
+      unit: kN
+    buckling_factor:
+      value: 0.7
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 0.06
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_slenderness:
+        value: 51.8314576
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 1.95904496
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_relative:
+        value: 0.944911182
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_limit:
+        value: 1.4
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_utilization:
+        value: 0.674936559
+        unit: '1'
+        rel_tol: 2.0e-06
+      fictitious_shear:
+        value: 1.584
+        unit: kN
+        rel_tol: 2.0e-06
+      plane_shear:
+        value: 0.792
+        unit: kN
+        rel_tol: 2.0e-06
+      batten_force:
+        value: 1.584
+        unit: kN
+        rel_tol: 2.0e-06
+      batten_moment:
+        value: 0.198
+        unit: kN*m
+        rel_tol: 2.0e-06
+- id: A-2505-V3
+  title: Three branches with battens
+  kind: hand_calculation
+  source: 0.8 of the shear force in each face.
+  inputs:
+    section_type: three_sided
+    connection: battens
+    slenderness:
+      value: 45.0
+      unit: '1'
+    branch_slenderness:
+      value: 28.0
+      unit: '1'
+    branch_spacing:
+      value: 220.0
+      unit: mm
+    panel_length:
+      value: 550.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    branch_inertia:
+      value: 80000.0
+      unit: mm**4
+    batten_inertia:
+      value: 400000.0
+      unit: mm**4
+    force:
+      value: 80.0
+      unit: kN
+    buckling_factor:
+      value: 0.65
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 0.08
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_slenderness:
+        value: 52.1470076
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 1.97097162
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_relative:
+        value: 1.05830052
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_limit:
+        value: 1.4
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_utilization:
+        value: 0.755928946
+        unit: '1'
+        rel_tol: 2.0e-06
+      fictitious_shear:
+        value: 1.70584615
+        unit: kN
+        rel_tol: 2.0e-06
+      plane_shear:
+        value: 1.36467692
+        unit: kN
+        rel_tol: 2.0e-06
+      batten_force:
+        value: 3.41169231
+        unit: kN
+        rel_tol: 2.0e-06
+      batten_moment:
+        value: 0.375286154
+        unit: kN*m
+        rel_tol: 2.0e-06
+- id: A-2505-V4
+  title: Two channels with triangular lacing
+  kind: hand_calculation
+  source: α = 10·250³/(200²·300) = 13.02; 13.02·3000/400 = 97.66; λ_ef = √(50² + 97.66) = 50.97.
+  inputs:
+    section_type: two_branches
+    connection: lacing
+    slenderness:
+      value: 50.0
+      unit: '1'
+    branch_slenderness:
+      value: 25.0
+      unit: '1'
+    branch_spacing:
+      value: 200.0
+      unit: mm
+    panel_length:
+      value: 300.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    area:
+      value: 3000.0
+      unit: mm**2
+    diagonal_area:
+      value: 400.0
+      unit: mm**2
+    diagonal_length:
+      value: 250.0
+      unit: mm
+    force:
+      value: 150.0
+      unit: kN
+    buckling_factor:
+      value: 0.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      lacing_factor:
+        value: 13.0208333
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_slenderness:
+        value: 50.9672076
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 2.11024288
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_relative:
+        value: 1.03509834
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_limit:
+        value: 2.11024288
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_utilization:
+        value: 0.490511472
+        unit: '1'
+        rel_tol: 2.0e-06
+      fictitious_shear:
+        value: 3.5875
+        unit: kN
+        rel_tol: 2.0e-06
+      plane_shear:
+        value: 1.79375
+        unit: kN
+        rel_tol: 2.0e-06
+      diagonal_force:
+        value: 2.2421875
+        unit: kN
+        rel_tol: 2.0e-06
+- id: A-2505-V5
+  title: Four angles, crossed lacing
+  kind: hand_calculation
+  source: Half of the force in each diagonal.
+  inputs:
+    section_type: four_angles
+    connection: lacing
+    slenderness:
+      value: 60.0
+      unit: '1'
+    branch_slenderness:
+      value: 40.0
+      unit: '1'
+    branch_spacing:
+      value: 300.0
+      unit: mm
+    panel_length:
+      value: 300.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    area:
+      value: 2400.0
+      unit: mm**2
+    diagonal_area:
+      value: 300.0
+      unit: mm**2
+    diagonal_length:
+      value: 424.264
+      unit: mm
+    lacing: crossed
+    force:
+      value: 90.0
+      unit: kN
+    buckling_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      lacing_factor:
+        value: 28.2842575
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_slenderness:
+        value: 63.6596271
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 2.63575897
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_relative:
+        value: 1.65615734
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_limit:
+        value: 2.63575897
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_utilization:
+        value: 0.628341727
+        unit: '1'
+        rel_tol: 2.0e-06
+      fictitious_shear:
+        value: 2.583
+        unit: kN
+        rel_tol: 2.0e-06
+      plane_shear:
+        value: 1.2915
+        unit: kN
+        rel_tol: 2.0e-06
+      diagonal_force:
+        value: 0.91322826
+        unit: kN
+        rel_tol: 2.0e-06
+- id: A-2505-V6
+  title: Three branches, slender branch
+  kind: hand_calculation
+  source: The branch is more slender than the whole column.
+  inputs:
+    section_type: three_sided
+    connection: lacing
+    slenderness:
+      value: 30.0
+      unit: '1'
+    branch_slenderness:
+      value: 60.0
+      unit: '1'
+    branch_spacing:
+      value: 250.0
+      unit: mm
+    panel_length:
+      value: 500.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    area:
+      value: 1800.0
+      unit: mm**2
+    diagonal_area:
+      value: 200.0
+      unit: mm**2
+    diagonal_length:
+      value: 354.0
+      unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      lacing_factor:
+        value: 14.1957965
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_slenderness:
+        value: 31.3942774
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 1.18659215
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_relative:
+        value: 2.26778684
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_limit:
+        value: 1.18659215
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_utilization:
+        value: 1.91117633
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2505-B1
+  title: Branch exactly at 1.4
+  kind: boundary
+  source: λ_b = 1.4/√(R/E) = 1.4·√(70 000/112) = 35.
+  inputs:
+    section_type: two_branches
+    connection: battens
+    slenderness:
+      value: 50.0
+      unit: '1'
+    branch_slenderness:
+      value: 35.0
+      unit: '1'
+    branch_spacing:
+      value: 200.0
+      unit: mm
+    panel_length:
+      value: 600.0
+      unit: mm
+    design_strength:
+      value: 112.0
+      unit: MPa
+    branch_inertia:
+      value: 200000.0
+      unit: mm**4
+    batten_inertia:
+      value: 800000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 0.0833333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_slenderness:
+        value: 59.9016555
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 2.39606622
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_relative:
+        value: 1.4
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_limit:
+        value: 1.4
+        unit: '1'
+        rel_tol: 2.0e-06
+      branch_utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2505-R1
+  title: Battens without their stiffness
+  kind: reject
+  source: I_b and I_s are needed.
+  inputs:
+    section_type: two_branches
+    connection: battens
+    slenderness: &id001
+      value: 50.0
+      unit: '1'
+    branch_slenderness: &id002
+      value: 30.0
+      unit: '1'
+    branch_spacing: &id003
+      value: 200.0
+      unit: mm
+    panel_length: &id004
+      value: 600.0
+      unit: mm
+    design_strength: &id005
+      value: 120.0
+      unit: MPa
+  expect_error: missing_input
+- id: A-2505-R2
+  title: Diagonal shorter than the column is wide
+  kind: reject
+  source: Not possible.
+  inputs:
+    section_type: two_branches
+    connection: lacing
+    slenderness: *id001
+    branch_slenderness: *id002
+    branch_spacing: *id003
+    panel_length: *id004
+    design_strength: *id005
+    area:
+      value: 3000.0
+      unit: mm**2
+    diagonal_area:
+      value: 300.0
+      unit: mm**2
+    diagonal_length:
+      value: 150.0
+      unit: mm
+  expect_error: invalid_value
+- id: A-2505-R3
+  title: Strength far too low
+  kind: reject
+  source: E/R ≥ 4000.
+  inputs:
+    section_type: two_branches
+    connection: battens
+    slenderness: *id001
+    branch_slenderness: *id002
+    branch_spacing: *id003
+    panel_length: *id004
+    design_strength:
+      value: 10.0
+      unit: MPa
+    branch_inertia:
+      value: 200000.0
+      unit: mm**4
+    batten_inertia:
+      value: 800000.0
+      unit: mm**4
+    force:
+      value: 10.0
+      unit: kN
+    buckling_factor:
+      value: 0.5
+      unit: '1'
+  expect_error: out_of_scope

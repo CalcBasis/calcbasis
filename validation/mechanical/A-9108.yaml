@@ -1,0 +1,520 @@
+calculation: mechanical/A-9108
+cases:
+- id: A-9108-V1
+  title: Flat sheet in compression
+  kind: hand_calculation
+  source: 'c = 1.16·2·√(70 000/100) = 61.38 mm; 122.8 of 300 mm work: 40.9 MPa.'
+  inputs:
+    profile: flat
+    action: compression
+    thickness:
+      value: 2.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    stress:
+      value: 30.0
+      unit: MPa
+    sheet_width:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_strip:
+        value: 61.3814304
+        unit: mm
+        rel_tol: 2.0e-06
+      working_width:
+        value: 122.762861
+        unit: mm
+        rel_tol: 2.0e-06
+      average_strength:
+        value: 40.9209536
+        unit: MPa
+        rel_tol: 2.0e-06
+      limit_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.733120745
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-9108-V2
+  title: Trapezoidal sheet in bending
+  kind: hand_calculation
+  source: 'b/a = 1: 4.88·70 000/60² = 94.89 MPa; /100 = 0.949.'
+  inputs:
+    profile: trapezoidal
+    action: bending
+    thickness:
+      value: 1.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    stress:
+      value: 60.0
+      unit: MPa
+    flat_width:
+      value: 60.0
+      unit: mm
+    side_width:
+      value: 60.0
+      unit: mm
+    side_angle:
+      value: 60.0
+      unit: degree
+    beam_deflection:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_strip:
+        value: 30.6907152
+        unit: mm
+        rel_tol: 2.0e-06
+      face_factor:
+        value: 4.88
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_stress:
+        value: 94.8888889
+        unit: MPa
+        rel_tol: 2.0e-06
+      limit_stress:
+        value: 74.5404938
+        unit: MPa
+        rel_tol: 2.0e-06
+      plasticity_factor:
+        value: 0.785555556
+        unit: '1'
+        rel_tol: 2.0e-06
+      deflection_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 2.0e-06
+      deflection:
+        value: 12.5
+        unit: mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.804931614
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-9108-V3
+  title: Trapezoidal sheet, between rows and angles
+  kind: hand_calculation
+  source: b/a = 0.75, 70°.
+  inputs:
+    profile: trapezoidal
+    action: bending
+    thickness:
+      value: 1.2
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    flat_width:
+      value: 60.0
+      unit: mm
+    side_width:
+      value: 45.0
+      unit: mm
+    side_angle:
+      value: 70.0
+      unit: degree
+    beam_deflection:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_strip:
+        value: 33.6199941
+        unit: mm
+        rel_tol: 2.0e-06
+      face_factor:
+        value: 5.025
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_stress:
+        value: 140.7
+        unit: MPa
+        rel_tol: 2.0e-06
+      limit_stress:
+        value: 96.0101625
+        unit: MPa
+        rel_tol: 2.0e-06
+      plasticity_factor:
+        value: 0.682375
+        unit: '1'
+        rel_tol: 2.0e-06
+      deflection_factor:
+        value: 1.34166667
+        unit: '1'
+        rel_tol: 2.0e-06
+      deflection:
+        value: 10.7333333
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-9108-V4
+  title: Trapezoidal sheet in compression
+  kind: hand_calculation
+  source: 3.6·70 000·(1/50)² = 100.8 MPa; ζ about 0.76.
+  inputs:
+    profile: trapezoidal
+    action: compression
+    thickness:
+      value: 1.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    stress:
+      value: 90.0
+      unit: MPa
+    flat_width:
+      value: 40.0
+      unit: mm
+    side_width:
+      value: 50.0
+      unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      working_strip:
+        value: 30.6907152
+        unit: mm
+        rel_tol: 2.0e-06
+      elastic_stress:
+        value: 100.8
+        unit: MPa
+        rel_tol: 2.0e-06
+      limit_stress:
+        value: 76.24512
+        unit: MPa
+        rel_tol: 2.0e-06
+      plasticity_factor:
+        value: 0.7564
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.18040342
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-9108-V5
+  title: Wavy sheet in bending
+  kind: hand_calculation
+  source: '0.22·70 000·0.8/40 = 308 MPa: past the table, so R.'
+  inputs:
+    profile: wavy
+    action: bending
+    thickness:
+      value: 0.8
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    stress:
+      value: 80.0
+      unit: MPa
+    wave_radius:
+      value: 40.0
+      unit: mm
+    beam_deflection:
+      value: 5.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_strip:
+        value: 24.5525722
+        unit: mm
+        rel_tol: 2.0e-06
+      elastic_stress:
+        value: 308.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      limit_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      plasticity_factor:
+        value: 0.324675325
+        unit: '1'
+        rel_tol: 2.0e-06
+      deflection_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      deflection:
+        value: 5.0
+        unit: mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-9108-V6
+  title: Wavy sheet in compression
+  kind: hand_calculation
+  source: 0.12·70 000·0.8/40 = 168 MPa.
+  inputs:
+    profile: wavy
+    action: compression
+    thickness:
+      value: 0.8
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    stress:
+      value: 50.0
+      unit: MPa
+    wave_radius:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_strip:
+        value: 24.5525722
+        unit: mm
+        rel_tol: 2.0e-06
+      elastic_stress:
+        value: 168.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      limit_stress:
+        value: 91.392
+        unit: MPa
+        rel_tol: 2.0e-06
+      plasticity_factor:
+        value: 0.544
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.547093837
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-9108-V7
+  title: Trapezoidal sheet with a foam core
+  kind: hand_calculation
+  source: The deflection does not rise.
+  inputs:
+    profile: trapezoidal
+    action: bending
+    thickness:
+      value: 0.8
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    stress:
+      value: 20.0
+      unit: MPa
+    flat_width:
+      value: 60.0
+      unit: mm
+    side_width:
+      value: 60.0
+      unit: mm
+    side_angle:
+      value: 60.0
+      unit: degree
+    foam_core: 'yes'
+    beam_deflection:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_strip:
+        value: 24.5525722
+        unit: mm
+        rel_tol: 2.0e-06
+      face_factor:
+        value: 4.88
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_stress:
+        value: 60.7288889
+        unit: MPa
+        rel_tol: 2.0e-06
+      limit_stress:
+        value: 60.7288889
+        unit: MPa
+        rel_tol: 2.0e-06
+      plasticity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      deflection_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      deflection:
+        value: 10.0
+        unit: mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.329332553
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-9108-B1
+  title: Narrow flat sheet works in full
+  kind: boundary
+  source: 2·61.4 mm is more than 100 mm.
+  inputs:
+    profile: flat
+    action: compression
+    thickness:
+      value: 2.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    stress:
+      value: 100.0
+      unit: MPa
+    sheet_width:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_strip:
+        value: 61.3814304
+        unit: mm
+        rel_tol: 2.0e-06
+      working_width:
+        value: 100.0
+        unit: mm
+        rel_tol: 2.0e-06
+      average_strength:
+        value: 100.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      limit_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-9108-B2
+  title: b/a = 1.4, angle 90°
+  kind: boundary
+  source: Last value of table 36.
+  inputs:
+    profile: trapezoidal
+    action: bending
+    thickness:
+      value: 1.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    flat_width:
+      value: 50.0
+      unit: mm
+    side_width:
+      value: 70.0
+      unit: mm
+    side_angle:
+      value: 90.0
+      unit: degree
+    beam_deflection:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_strip:
+        value: 30.6907152
+        unit: mm
+        rel_tol: 2.0e-06
+      face_factor:
+        value: 4.72
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_stress:
+        value: 132.16
+        unit: MPa
+        rel_tol: 2.0e-06
+      limit_stress:
+        value: 83.7260032
+        unit: MPa
+        rel_tol: 2.0e-06
+      plasticity_factor:
+        value: 0.63352
+        unit: '1'
+        rel_tol: 2.0e-06
+      deflection_factor:
+        value: 1.41
+        unit: '1'
+        rel_tol: 2.0e-06
+      deflection:
+        value: 14.1
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-9108-R1
+  title: Side much wider than the flat face
+  kind: reject
+  source: b/a = 1.8.
+  inputs:
+    profile: trapezoidal
+    action: bending
+    thickness:
+      value: 1.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    flat_width:
+      value: 50.0
+      unit: mm
+    side_width:
+      value: 90.0
+      unit: mm
+    side_angle:
+      value: 60.0
+      unit: degree
+  expect_error: out_of_scope
+- id: A-9108-R2
+  title: Flat sheet in bending
+  kind: reject
+  source: No rule.
+  inputs:
+    profile: flat
+    action: bending
+    thickness:
+      value: 2.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    sheet_width:
+      value: 300.0
+      unit: mm
+  expect_error: invalid_value
+- id: A-9108-R3
+  title: No radius for a wavy sheet
+  kind: reject
+  source: It is needed.
+  inputs:
+    profile: wavy
+    action: bending
+    thickness:
+      value: 1.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+  expect_error: missing_input

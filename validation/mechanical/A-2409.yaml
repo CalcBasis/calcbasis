@@ -1,0 +1,262 @@
+calculation: mechanical/A-2409
+cases:
+- id: A-2409-V1
+  title: 6061-T6 tube with both loads
+  kind: hand_calculation
+  source: 'R/t = 25: λ = 4·5·(1 + 0.15) = 23; λ_r = 23/π·√(240/70 000) = 0.4287: class 2.'
+  inputs:
+    outer_diameter:
+      value: 150.0
+      unit: mm
+    thickness:
+      value: 3.0
+      unit: mm
+    yield_strength:
+      value: 240.0
+      unit: MPa
+    alloy_type: heat_treated
+    resistance_factor:
+      value: 0.9
+      unit: '1'
+    force:
+      value: 100.0
+      unit: kN
+    moment:
+      value: 4.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_resistance:
+        value: 299.25555
+        unit: kN
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 10.7821775
+        unit: kN*m
+        rel_tol: 2.0e-06
+      section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 0.428681325
+        unit: '1'
+        rel_tol: 2.0e-06
+      buckling_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.705145137
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2409-V2
+  title: Thin tube
+  kind: hand_calculation
+  source: 'R/t = 80: λ_r above 0.5, class 3.'
+  inputs:
+    outer_diameter:
+      value: 160.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    yield_strength:
+      value: 240.0
+      unit: MPa
+    alloy_type: heat_treated
+    resistance_factor:
+      value: 0.9
+      unit: '1'
+    force:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      axial_resistance:
+        value: 91.7147347
+        unit: kN
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 3.62301863
+        unit: kN*m
+        rel_tol: 2.0e-06
+      section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 0.845752611
+        unit: '1'
+        rel_tol: 2.0e-06
+      buckling_factor:
+        value: 0.850038049
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.436134937
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2409-V3
+  title: Thin tube of a 5xxx alloy
+  kind: hand_calculation
+  source: a = 0.4.
+  inputs:
+    outer_diameter:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 1.5
+      unit: mm
+    yield_strength:
+      value: 215.0
+      unit: MPa
+    alloy_type: not_heat_treated
+    resistance_factor:
+      value: 0.9
+      unit: '1'
+    modulus:
+      value: 69000.0
+      unit: MPa
+    moment:
+      value: 20.0
+      unit: kN*m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      axial_resistance:
+        value: 191.196403
+        unit: kN
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 14.1970499
+        unit: kN*m
+        rel_tol: 2.0e-06
+      section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 0.923949331
+        unit: '1'
+        rel_tol: 2.0e-06
+      buckling_factor:
+        value: 0.702446544
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.40874338
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2409-V4
+  title: Thick tube
+  kind: hand_calculation
+  source: 'R/t = 5: class 1 with the plastic modulus.'
+  inputs:
+    outer_diameter:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    yield_strength:
+      value: 240.0
+      unit: MPa
+    alloy_type: heat_treated
+    resistance_factor:
+      value: 0.9
+      unit: '1'
+    moment:
+      value: 4.0
+      unit: kN*m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      axial_resistance:
+        value: 219.86122
+        unit: kN
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 3.794688
+        unit: kN*m
+        rel_tol: 2.0e-06
+      section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 0.177889179
+        unit: '1'
+        rel_tol: 2.0e-06
+      buckling_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.05410511
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2409-B1
+  title: Wall slenderness exactly 0.5
+  kind: boundary
+  source: The yield strength still counts in full.
+  inputs:
+    outer_diameter:
+      value: 230.2890887
+      unit: mm
+    thickness:
+      value: 3.0
+      unit: mm
+    yield_strength:
+      value: 200.0
+      unit: MPa
+    alloy_type: heat_treated
+    resistance_factor:
+      value: 0.9
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      axial_resistance:
+        value: 385.586855
+        unit: kN
+        rel_tol: 2.0e-06
+      moment_resistance:
+        value: 21.6282657
+        unit: kN*m
+        rel_tol: 2.0e-06
+      section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      relative_slenderness:
+        value: 0.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      buckling_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2409-R1
+  title: Wall thicker than the radius
+  kind: reject
+  source: Not a tube.
+  inputs:
+    outer_diameter:
+      value: 20.0
+      unit: mm
+    thickness:
+      value: 12.0
+      unit: mm
+    yield_strength:
+      value: 240.0
+      unit: MPa
+    alloy_type: heat_treated
+    resistance_factor:
+      value: 0.9
+      unit: '1'
+  expect_error: invalid_value
