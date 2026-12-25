@@ -1,0 +1,179 @@
+calculation: mechanical/Q-4208
+cases:
+- id: Q-4208-V1
+  title: Well of 25 m with a lever
+  kind: hand_calculation
+  source: Leakage, friction, rods of 10 kg, lever 6 to 1.
+  inputs:
+    bore: 63 mm
+    piston_stroke: 150 mm
+    stroke_rate: 40 1/min
+    lift: 25 m
+    friction_head: 1 m
+    volumetric_efficiency: 0.9
+    lever_ratio: 6
+    lever_efficiency: 0.85
+    rod_mass: 10 kg
+    allowed_force: 200 N
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 16.8331247
+        unit: L/min
+        rel_tol: 1.0e-06
+      rod_force:
+        value: 891.289951
+        unit: N
+        rel_tol: 1.0e-06
+      handle_force:
+        value: 174.762735
+        unit: N
+        rel_tol: 1.0e-06
+      handle_travel:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      human_power:
+        value: 104.857641
+        unit: W
+        rel_tol: 1.0e-06
+      useful_power:
+        value: 68.6443371
+        unit: W
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.654643155
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_lift:
+        value: 29.2188128
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-4208-V2
+  title: Direct pull
+  kind: hand_calculation
+  source: 'No lever and no losses: efficiency one.'
+  inputs:
+    bore: 63 mm
+    piston_stroke: 150 mm
+    stroke_rate: 40 1/min
+    lift: 25 m
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 18.7034719
+        unit: L/min
+        rel_tol: 1.0e-06
+      rod_force:
+        value: 762.714856
+        unit: N
+        rel_tol: 1.0e-06
+      handle_force:
+        value: 762.714856
+        unit: N
+        rel_tol: 1.0e-06
+      handle_travel:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      human_power:
+        value: 76.2714856
+        unit: W
+        rel_tol: 1.0e-06
+      useful_power:
+        value: 76.2714856
+        unit: W
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4208-V3
+  title: Too heavy and too long
+  kind: hand_calculation
+  source: Bore 100 mm, lever 9 to 1.
+  inputs:
+    bore: 100 mm
+    piston_stroke: 150 mm
+    stroke_rate: 40 1/min
+    lift: 45 m
+    lever_ratio: 9
+    allowed_force: 300 N
+  expect:
+    warnings:
+    - long_travel
+    - too_heavy
+    results:
+      flow:
+        value: 47.1238898
+        unit: L/min
+        rel_tol: 1.0e-06
+      rod_force:
+        value: 3459.02429
+        unit: N
+        rel_tol: 1.0e-06
+      handle_force:
+        value: 384.336032
+        unit: N
+        rel_tol: 1.0e-06
+      handle_travel:
+        value: 1350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      human_power:
+        value: 345.902429
+        unit: W
+        rel_tol: 1.0e-06
+      useful_power:
+        value: 345.902429
+        unit: W
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_lift:
+        value: 35.1255122
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-4208-B1
+  title: Allowed force just enough
+  kind: boundary
+  source: The greatest lift is the lift.
+  inputs:
+    bore: 63 mm
+    piston_stroke: 150 mm
+    stroke_rate: 40 1/min
+    lift: 25 m
+    allowed_force: 762.714856425148 N
+  expect:
+    no_warnings: true
+    results:
+      largest_lift:
+        value: 25.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-4208-R1
+  title: Rods too heavy
+  kind: reject
+  source: 50 kg of rods against 200 N.
+  inputs:
+    bore: 63 mm
+    piston_stroke: 150 mm
+    stroke_rate: 40 1/min
+    lift: 25 m
+    rod_mass: 50 kg
+    allowed_force: 200 N
+  expect_error: out_of_scope
+- id: Q-4208-R2
+  title: No bore
+  kind: reject
+  source: Zero.
+  inputs:
+    bore: 0 mm
+    piston_stroke: 150 mm
+    stroke_rate: 40 1/min
+    lift: 25 m
+  expect_error: out_of_scope

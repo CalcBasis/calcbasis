@@ -1,0 +1,14 @@
+---
+/** A heated plate with a layer of phase change material and metal fins as filler. Slots: q, tp, tm, s, k, kf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="The melt grows from the heated plate. Fins carry the heat past it.">
+  <Defs />
+
+  <rect x="60" y="180" width="340" height="18" fill="#eaa58c" stroke="#14232b" stroke-width="2" /><rect x="60" y="60" width="340" height="120" fill="#cfe3ee" /><path d="M60 120 Q100 108 145 124 T230 122 T315 122 T400 120 V180 H60 Z" fill="#f3d9cf" /><g fill="#d7dee2" stroke="#14232b" stroke-width="1.2"><rect x="141" y="60" width="8" height="120" /><rect x="226" y="60" width="8" height="120" /><rect x="311" y="60" width="8" height="120" /></g><rect x="60" y="60" width="340" height="120" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="110" y1="232" x2="110" y2="204" marker-end="url(#af)" /><line x1="230" y1="232" x2="230" y2="204" marker-end="url(#af)" /><line x1="350" y1="232" x2="350" y2="204" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="30" y1="62" x2="30" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="24" y1="60" x2="56" y2="60"  /><line x1="24" y1="180" x2="56" y2="180"  /></g>
+  <g class="sym"><Sym s={l.q} x={240} y={226} /><Sym s={l.tp} x={410} y={194} /><Sym s={l.tm} x={410} y={124} /><Sym s={l.s} x={20} y={124} anchor="end" /><Sym s={l.k} x={100} y={160} anchor="middle" /><Sym s={l.kf} x={230} y={50} anchor="middle" /></g><g class="note"><text x="272" y="160" text-anchor="middle">melt</text><text x="272" y="90" text-anchor="middle">solid</text></g>
+</svg>

@@ -1,0 +1,125 @@
+calculation: mechanical/H-4302
+cases:
+- id: H-4302-V1
+  title: Panel at 60° facing south, sun in the south-west
+  kind: cross_check
+  source: Angle from the unit vectors of sun and surface; the share of the sky integrated over the dome.
+  inputs:
+    solar_elevation: 35 deg
+    solar_azimuth: 220 deg
+    tilt: 60 deg
+    surface_azimuth: 180 deg
+    direct_normal: 700 W/m**2
+    diffuse_horizontal: 120 W/m**2
+    ground_reflectance: 0.2
+  expect:
+    no_warnings: true
+    results:
+      incidence_angle:
+        value: 33.8781308
+        unit: deg
+        rel_tol: 1.0e-06
+      direct_part:
+        value: 581.157577
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      diffuse_part:
+        value: 90.0000053
+        unit: W/m**2
+        rel_tol: 0.0001
+      reflected_part:
+        value: 26.0751753
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      irradiance:
+        value: 697.232752
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      horizontal_irradiance:
+        value: 521.503505
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-4302-V2
+  title: North wall from the global irradiance
+  kind: hand_calculation
+  source: 'The sun stands behind the wall: half the sky and half the ground remain, 50 + 0.25·600/2.'
+  inputs:
+    solar_elevation: 50 deg
+    solar_azimuth: 180 deg
+    tilt: 90 deg
+    surface_azimuth: 0 deg
+    global_horizontal: 600 W/m**2
+    diffuse_horizontal: 100 W/m**2
+    ground_reflectance: 0.25
+  expect:
+    no_warnings: true
+    results:
+      irradiance:
+        value: 125.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      direct_part:
+        value: 0.0
+        unit: W/m**2
+        abs_tol: 1.0e-09
+      incidence_angle:
+        value: 130.0
+        unit: deg
+        rel_tol: 1.0e-06
+      direct_irradiance:
+        value: 652.703645
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-4302-B1
+  title: Flat roof
+  kind: boundary
+  source: A flat surface gets the global irradiance.
+  inputs:
+    solar_elevation: 50 deg
+    solar_azimuth: 180 deg
+    tilt: 0 deg
+    surface_azimuth: 0 deg
+    global_horizontal: 600 W/m**2
+    diffuse_horizontal: 100 W/m**2
+    ground_reflectance: 0.25
+  expect:
+    results:
+      irradiance:
+        value: 600.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      incidence_angle:
+        value: 40.0
+        unit: deg
+        rel_tol: 1.0e-06
+      reflected_part:
+        value: 0.0
+        unit: W/m**2
+        abs_tol: 1.0e-09
+- id: H-4302-R1
+  title: Sun on the horizon
+  kind: reject
+  source: The direct part cannot be found from the horizontal value.
+  inputs:
+    solar_elevation: 2 deg
+    solar_azimuth: 90 deg
+    tilt: 90 deg
+    surface_azimuth: 90 deg
+    global_horizontal: 60 W/m**2
+    diffuse_horizontal: 50 W/m**2
+    ground_reflectance: 0.2
+  expect_error: out_of_scope
+- id: H-4302-R2
+  title: Both irradiances
+  kind: reject
+  source: One of them is enough.
+  inputs:
+    solar_elevation: 50 deg
+    solar_azimuth: 180 deg
+    tilt: 0 deg
+    surface_azimuth: 0 deg
+    direct_normal: 500 W/m**2
+    global_horizontal: 600 W/m**2
+    diffuse_horizontal: 100 W/m**2
+    ground_reflectance: 0.2
+  expect_error: missing_input

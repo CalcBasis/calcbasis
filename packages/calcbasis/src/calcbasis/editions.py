@@ -360,6 +360,13 @@ EDITIONS: tuple[Edition, ...] = (
     ),
     # Europe
     Edition(
+        "DNV-OS-E401 (October 2008)",
+        r"DNV-OS-E401\b.*\b2008\b",
+        "DNV-OS-E401 (July 2022)",
+        "https://standards.globalspec.com/std/14535479/dnv-os-e401",
+        "2026-12-25",
+    ),
+    Edition(
         "DNV-RP-C203 (2016)",
         r"DNV(?:GL)?-RP-C203\b.*\b2016\b",
         "DNV-RP-C203 (2024-10, amended 2025-10)",

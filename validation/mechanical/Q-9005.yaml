@@ -1,0 +1,170 @@
+calculation: mechanical/Q-9005
+cases:
+- id: Q-9005-V1
+  title: Back pressure turbine 40 to 5 bar
+  kind: cross_check
+  source: States from the iapws package.
+  inputs:
+    shaft_power: 500 kW
+    inlet_pressure: 4000 kPa
+    inlet_temperature: 400 degC
+    isentropic_efficiency: 0.6
+    exhaust_pressure: 500 kPa
+    mechanical_efficiency: 0.97
+    return_temperature: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      steam_flow:
+        value: 6347.35559
+        unit: kg/hour
+        rel_tol: 0.0002
+      steam_rate:
+        value: 12.6947112
+        unit: kg/(kW*hour)
+        rel_tol: 0.0002
+      isentropic_drop:
+        value: 487.255434
+        unit: kJ/kg
+        rel_tol: 0.0002
+      enthalpy_drop:
+        value: 292.353261
+        unit: kJ/kg
+        rel_tol: 0.0002
+      exhaust_enthalpy:
+        value: 2922.02025
+        unit: kJ/kg
+        rel_tol: 0.0002
+      exhaust_quality:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.0002
+      exhaust_temperature:
+        value: 231.246529
+        unit: degC
+        rel_tol: 0.0002
+      exhaust_heat:
+        value: 4560.77134
+        unit: kW
+        rel_tol: 0.0002
+- id: Q-9005-V2
+  title: Condensing turbine
+  kind: cross_check
+  source: 8 kPa, efficiency 0.75.
+  inputs:
+    shaft_power: 500 kW
+    inlet_pressure: 4000 kPa
+    inlet_temperature: 400 degC
+    isentropic_efficiency: 0.75
+    exhaust_pressure: 8 kPa
+  expect:
+    no_warnings: true
+    results:
+      steam_rate:
+        value: 4.3781723
+        unit: kg/(kW*hour)
+        rel_tol: 0.0002
+      isentropic_drop:
+        value: 1096.3479
+        unit: kJ/kg
+        rel_tol: 0.0002
+      exhaust_quality:
+        value: 0.923357035
+        unit: '1'
+        rel_tol: 0.0002
+      exhaust_temperature:
+        value: 41.5100527
+        unit: degC
+        rel_tol: 0.0002
+- id: Q-9005-V3
+  title: Wet exhaust
+  kind: cross_check
+  source: Steam of 250 °C into 8 kPa.
+  inputs:
+    shaft_power: 500 kW
+    inlet_pressure: 3000 kPa
+    inlet_temperature: 250 degC
+    isentropic_efficiency: 0.85
+    exhaust_pressure: 8 kPa
+  expect:
+    warnings:
+    - wet_exhaust
+    results:
+      exhaust_quality:
+        value: 0.801728326
+        unit: '1'
+        rel_tol: 0.0002
+      steam_rate:
+        value: 4.75790776
+        unit: kg/(kW*hour)
+        rel_tol: 0.0002
+- id: Q-9005-B1
+  title: High pressure, no losses
+  kind: boundary
+  source: 165 bar and efficiency one.
+  inputs:
+    shaft_power: 500 kW
+    inlet_pressure: 16500 kPa
+    inlet_temperature: 560 degC
+    isentropic_efficiency: 1
+    exhaust_pressure: 1000 kPa
+  expect:
+    no_warnings: true
+    results:
+      enthalpy_drop:
+        value: 724.711046
+        unit: kJ/kg
+        rel_tol: 0.0003
+      exhaust_enthalpy:
+        value: 2737.4387
+        unit: kJ/kg
+        rel_tol: 0.0003
+      exhaust_quality:
+        value: 0.980301769
+        unit: '1'
+        rel_tol: 0.0003
+- id: Q-9005-R1
+  title: Wet steam at the inlet
+  kind: reject
+  source: 240 °C at 40 bar.
+  inputs:
+    shaft_power: 500 kW
+    inlet_pressure: 4000 kPa
+    inlet_temperature: 240 degC
+    isentropic_efficiency: 0.6
+    exhaust_pressure: 500 kPa
+  expect_error: out_of_scope
+- id: Q-9005-R2
+  title: No fall of the pressure
+  kind: reject
+  source: Exhaust above the inlet.
+  inputs:
+    shaft_power: 500 kW
+    inlet_pressure: 4000 kPa
+    inlet_temperature: 400 degC
+    isentropic_efficiency: 0.6
+    exhaust_pressure: 5000 kPa
+  expect_error: invalid_value
+- id: Q-9005-R3
+  title: Condensate hotter than the exhaust
+  kind: reject
+  source: 100 °C at 8 kPa.
+  inputs:
+    shaft_power: 500 kW
+    inlet_pressure: 4000 kPa
+    inlet_temperature: 400 degC
+    isentropic_efficiency: 0.75
+    exhaust_pressure: 8 kPa
+    return_temperature: 100 degC
+  expect_error: invalid_value
+- id: Q-9005-R4
+  title: Hardly any work
+  kind: reject
+  source: Exhaust 0.1 kPa below the inlet.
+  inputs:
+    shaft_power: 500 kW
+    inlet_pressure: 4000 kPa
+    inlet_temperature: 400 degC
+    isentropic_efficiency: 0.6
+    exhaust_pressure: 3999.9 kPa
+  expect_error: out_of_scope

@@ -1,0 +1,160 @@
+calculation: mechanical/Q-4007
+cases:
+- id: Q-4007-V1
+  title: Long rod, flat valve
+  kind: hand_calculation
+  source: π/4·0.1²·0.075·20.94 = 12.3 L/s; full opening at a quarter of the bore.
+  inputs:
+    plunger_diameter: 100 mm
+    stroke: 150 mm
+    speed: 200 rpm
+    seat_diameter: 80 mm
+    lift: 15 mm
+    allowed_gap_velocity: 4 m/s
+  expect:
+    no_warnings: true
+    results:
+      peak_flow:
+        value: 740.22033
+        unit: L/min
+        rel_tol: 1.0e-06
+      seat_velocity:
+        value: 2.45436926
+        unit: m/s
+        rel_tol: 1.0e-06
+      gap_velocity:
+        value: 3.27249235
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_lift:
+        value: 12.2718463
+        unit: mm
+        rel_tol: 1.0e-06
+      full_opening_lift:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stroke_time:
+        value: 150.0
+        unit: ms
+        rel_tol: 1.0e-06
+- id: Q-4007-V2
+  title: Two cone valves, rod ratio 0.25
+  kind: cross_check
+  source: Peak velocity from the numeric slope of the plunger position.
+  inputs:
+    plunger_diameter: 100 mm
+    stroke: 150 mm
+    speed: 200 rpm
+    seat_diameter: 50 mm
+    rod_ratio: 0.25
+    valves: 2
+    seat_angle: 45 deg
+    web_share: 0.2
+    lift: 8 mm
+    allowed_gap_velocity: 8 m/s
+  expect:
+    no_warnings: true
+    results:
+      peak_flow:
+        value: 381.540165
+        unit: L/min
+        rel_tol: 1.0e-05
+      seat_velocity:
+        value: 4.04826688
+        unit: m/s
+        rel_tol: 1.0e-05
+      gap_velocity:
+        value: 7.15639241
+        unit: m/s
+        rel_tol: 1.0e-05
+      needed_lift:
+        value: 7.15639241
+        unit: mm
+        rel_tol: 1.0e-05
+      full_opening_lift:
+        value: 14.1421356
+        unit: mm
+        rel_tol: 1.0e-05
+- id: Q-4007-V3
+  title: Seat too small
+  kind: hand_calculation
+  source: 2 m/s asks for more than the full opening.
+  inputs:
+    plunger_diameter: 100 mm
+    stroke: 150 mm
+    speed: 200 rpm
+    seat_diameter: 80 mm
+    lift: 10 mm
+    allowed_gap_velocity: 2 m/s
+  expect:
+    warnings:
+    - gap_too_fast
+    - seat_too_small
+    results:
+      needed_lift:
+        value: 24.5436926
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-4007-V4
+  title: Lift beyond the full opening
+  kind: hand_calculation
+  source: 25 mm at a bore of 80 mm.
+  inputs:
+    plunger_diameter: 100 mm
+    stroke: 150 mm
+    speed: 200 rpm
+    seat_diameter: 80 mm
+    lift: 25 mm
+  expect:
+    warnings:
+    - useless_lift
+    results:
+      gap_velocity:
+        value: 1.96349541
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-4007-B1
+  title: Rod ratio at its limit
+  kind: boundary
+  source: 0.5 with the lift at the full opening.
+  inputs:
+    plunger_diameter: 100 mm
+    stroke: 150 mm
+    speed: 200 rpm
+    seat_diameter: 80 mm
+    rod_ratio: 0.5
+    lift: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      peak_flow:
+        value: 831.421395
+        unit: L/min
+        rel_tol: 1.0e-05
+      gap_velocity:
+        value: 2.75676718
+        unit: m/s
+        rel_tol: 1.0e-05
+- id: Q-4007-R1
+  title: Seat closed by webs
+  kind: reject
+  source: 95 % covered.
+  inputs:
+    plunger_diameter: 100 mm
+    stroke: 150 mm
+    speed: 200 rpm
+    seat_diameter: 80 mm
+    web_share: 0.95
+  expect_error: out_of_scope
+- id: Q-4007-R2
+  title: Half a valve
+  kind: reject
+  source: 1.5 valves.
+  inputs:
+    plunger_diameter: 100 mm
+    stroke: 150 mm
+    speed: 200 rpm
+    seat_diameter: 80 mm
+    valves: 1.5
+  expect_error: out_of_scope

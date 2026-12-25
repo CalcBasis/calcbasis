@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,558** in total: 3,968 open source, 590 closed source in the hosted service |
-| **Verification cases** | **27,838**: 1,985 from published literature, 10,973 hand calculations, 1,809 cross-checks, 5,912 boundary and 7,159 reject cases |
+| **Calculations** | **4,639** in total: 4,045 open source, 594 closed source in the hosted service |
+| **Verification cases** | **28,377**: 2,009 from published literature, 11,179 hand calculations, 1,873 cross-checks, 6,001 boundary and 7,315 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -312,26 +312,26 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 279 open, 40 hosted, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 296 open, 44 hosted, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 33 |
+| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 36 |
 | [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 22 |
-| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 34 |
-| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 38 |
+| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 38 |
+| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 39 |
 | [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 19 |
-| [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 19 |
-| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 38 |
-| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 19 |
+| [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 20 |
+| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 42 |
+| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 20 |
 | [Aluminium: fire](https://calcbasis.com/calculations/mechanical/aluminium-fire/) | 11 |
-| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 18 |
+| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 19 |
 | [Aluminium: shells and tanks](https://calcbasis.com/calculations/mechanical/aluminium-shells/) | 8 |
-| [Aluminium: curtain walls and railings](https://calcbasis.com/calculations/mechanical/aluminium-facades/) | 8 |
+| [Aluminium: curtain walls and railings](https://calcbasis.com/calculations/mechanical/aluminium-facades/) | 9 |
 | [Aluminium: formwork and temporary structures](https://calcbasis.com/calculations/mechanical/aluminium-formwork/) | 6 |
-| [Aluminium: bridges, decks and walkways](https://calcbasis.com/calculations/mechanical/aluminium-decks/) | 6 |
+| [Aluminium: bridges, decks and walkways](https://calcbasis.com/calculations/mechanical/aluminium-decks/) | 7 |
 
 Design strengths, deflection and slenderness limits, strength and width of the heat-affected zone, width-to-thickness
 limits, effective thickness of slender and of welded plates, tension members, columns with one or two axes of symmetry,
@@ -625,53 +625,55 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 68 open, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 86 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 12 |
+| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 14 |
 | [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 6 |
-| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 13 |
-| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 5 |
-| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 10 |
-| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 12 |
+| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 14 |
+| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 11 |
+| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 18 |
+| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 13 |
 | [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 10 |
 
 Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes
-with temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the highest
-temperature of plates, rods, tubes and spheres with a heat source; resistance from readings of a heat flux sensor. Fins:
-temperature and heat flow, effectiveness and useful length, finned surfaces, rods between two temperatures, tapered fins,
-the best size. Heating and cooling over time: bodies with a heater,
-radiation or changing surroundings, plates, cylinders, spheres and short bodies, time to a wanted temperature, heat
-exchanged, thick bodies, contact, temperature waves and ground temperature. Freezing and melting of flat and round
-layers, freezing time of food, heat stores. Radiation: black body bands, view factors, enclosures of grey surfaces,
-reradiating walls, shields, combined coefficient, sunlit surfaces and the clear sky. Convection: plates, cylinders and
-hot wires, laminar and turbulent tubes, rough tubes, rectangular channels, liquid metals, air ducts, inclined plates,
-closed cabinets, properties of air. Buildings to GB 50176-2016:
-resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal inertia, sol-air temperature, least
-resistance of walls, roofs, floors and basement walls, surface condensation, vapour pressure and condensation inside
-the wall.
+with temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the
+highest temperature of plates, rods, tubes and spheres with a heat source; layered and anisotropic materials,
+temperature rise of conductors and busbars; resistance from readings of a heat flux sensor. Fins: temperature and heat
+flow, effectiveness and useful length, finned surfaces, rods between two temperatures, tapered fins, the best size.
+Heating and cooling over time: bodies with a heater, radiation or changing surroundings, plates, cylinders, spheres
+and short bodies, time to a wanted temperature, heat exchanged, thick bodies, contact, temperature waves and ground
+temperature, moving heat sources. Freezing and melting of flat and round layers, freezing time of food, ice on water,
+frost depth in uniform ground and under pavements, freezing index, heat stores and phase change materials. Radiation:
+black body bands, view factors, enclosures of grey surfaces, reradiating walls, shields, combined coefficient, sunlit
+surfaces, sun on tilted surfaces and the clear sky, concentric cylinders, small surfaces, tube rows, cavities, water
+vapour and carbon dioxide in furnaces. Convection: plates, cylinders and hot wires, laminar and turbulent tubes, rough
+tubes, rectangular channels, liquid metals, air ducts, inclined plates, closed cabinets, properties of air, water and
+steam. Buildings to GB 50176-2016: resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal
+inertia, sol-air temperature, least resistance of walls, roofs, floors and basement walls, surface condensation,
+vapour pressure and condensation inside the wall.
 
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 85 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 127 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 11 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 15 |
-| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 7 |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 11 |
-| [Fans and ducts](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 9 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 10 |
-| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 12 |
-| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 4 |
-| [Expanders, drives, upkeep and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 6 |
+| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 13 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 21 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 14 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 13 |
+| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 16 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 13 |
+| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 15 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 8 |
+| [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 14 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
@@ -687,7 +689,14 @@ pump-down time and leak rate, fluid couplings, acceleration head in the suction 
 pumps, bypass orifices, dissolved gas, irrigation pumps, duct runs and static regain, blowers at site conditions,
 indicated power, motors on frequency converters, tip speed and Mach number, stability of a head curve, test
 uncertainty, volutes, wear rings, high pressure plunger pumps, boiler feed pumps, choke flow, rod load reversal, valve
-losses, compressor sequencing, condensers before vacuum pumps and power from gas letdown.
+losses, compressor sequencing, condensers before vacuum pumps, power from gas letdown, energy over a load profile, the least pump
+efficiency of the European Union and compressor efficiency of the United States, axial thrust, exhaust hoods, dust ducts,
+stacks, gas mixtures, compressor curves with another gas, a lower air pressure, vacuum conductance, outgassing, gas
+ballast, motor load, thermodynamic pump tests, Thoma number, balance drums, seal flush, pump valves, air operated
+diaphragm pumps, peristaltic pumps, priming time, primary and secondary loops, pressure zones of tall buildings,
+refrigeration compressors, liquid ring pumps, steam turbine drives, loads on foundations, liquid jet pumps, hand pumps,
+hydraulic power recovery, fan laws, the fan efficiency of the European Union, axial fan thrust, duct thrust, acoustic
+resonance of compressor pipes, air cycle refrigeration, and the noise of pumps, fans, motors and plant rooms.
 
 </details>
 
@@ -823,7 +832,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 3,968 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,045 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

@@ -1,0 +1,138 @@
+calculation: mechanical/Q-9201
+cases:
+- id: Q-9201-V1
+  title: 37 kW at 1750 rpm
+  kind: hand_calculation
+  source: 74 + 10·lg 49.6 = 91.0 dB.
+  inputs:
+    motor_power: 37 kW
+    speed: 1750 rpm
+  expect:
+    no_warnings: true
+    results:
+      overall_level:
+        value: 90.9563766
+        unit: dB
+        rel_tol: 1.0e-06
+      weighted_level:
+        value: 88.9563766
+        unit: dB
+        rel_tol: 1.0e-06
+      level_31:
+        value: 77.9563766
+        unit: dB
+        rel_tol: 1.0e-06
+      level_63:
+        value: 78.9563766
+        unit: dB
+        rel_tol: 1.0e-06
+      level_125:
+        value: 79.9563766
+        unit: dB
+        rel_tol: 1.0e-06
+      level_250:
+        value: 81.9563766
+        unit: dB
+        rel_tol: 1.0e-06
+      level_500:
+        value: 81.9563766
+        unit: dB
+        rel_tol: 1.0e-06
+      level_1000:
+        value: 84.9563766
+        unit: dB
+        rel_tol: 1.0e-06
+      level_2000:
+        value: 81.9563766
+        unit: dB
+        rel_tol: 1.0e-06
+      level_4000:
+        value: 77.9563766
+        unit: dB
+        rel_tol: 1.0e-06
+      level_8000:
+        value: 71.9563766
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9201-V2
+  title: 250 kW at 2980 rpm, just below a range
+  kind: hand_calculation
+  source: 'Louder of two ranges: 88 + 3·lg 335.'
+  inputs:
+    motor_power: 250 kW
+    speed: 2980 rpm
+  expect:
+    warnings:
+    - between_ranges
+    results:
+      overall_level:
+        value: 95.5761278
+        unit: dB
+        rel_tol: 1.0e-06
+      weighted_level:
+        value: 93.5761278
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9201-V3
+  title: 250 kW at 3000 rpm
+  kind: hand_calculation
+  source: A-weighting takes 3 dB in this row.
+  inputs:
+    motor_power: 250 kW
+    speed: 3000 rpm
+  expect:
+    no_warnings: true
+    results:
+      overall_level:
+        value: 92.5761278
+        unit: dB
+        rel_tol: 1.0e-06
+      weighted_level:
+        value: 89.5761278
+        unit: dB
+        rel_tol: 1.0e-06
+      level_1000:
+        value: 86.5761278
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9201-V4
+  title: Slow small pump
+  kind: hand_calculation
+  source: 0.5 kW at 700 rpm.
+  inputs:
+    motor_power: 0.5 kW
+    speed: 700 rpm
+  expect:
+    warnings:
+    - small_pump
+    results:
+      overall_level:
+        value: 65.2640594
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9201-B1
+  title: Exactly 100 hp
+  kind: boundary
+  source: 'The smaller formula still holds: 69 + 20 dB.'
+  inputs:
+    motor_power: 100 hp
+    speed: 1450 rpm
+  expect:
+    no_warnings: true
+    results:
+      overall_level:
+        value: 89.0
+        unit: dB
+        rel_tol: 1.0e-06
+      weighted_level:
+        value: 87.0
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9201-R1
+  title: Too fast
+  kind: reject
+  source: 6000 rpm.
+  inputs:
+    motor_power: 100 kW
+    speed: 6000 rpm
+  expect_error: out_of_scope

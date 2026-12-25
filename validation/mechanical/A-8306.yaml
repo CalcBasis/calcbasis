@@ -1,0 +1,217 @@
+calculation: mechanical/A-8306
+cases:
+- id: A-8306-P1
+  title: Steel and aluminium, ratio 1.32
+  kind: published
+  source: 'Sinergi 22 (1), table 6: from the rate at ratio 1.08 (3.4 units) the test gave 3.8 at 1.32.'
+  inputs:
+    cathode_area:
+      value: 1320.0
+      unit: mm**2
+    aluminium_area:
+      value: 1000.0
+      unit: mm**2
+    measured_rate:
+      value: 3.4
+      unit: mm/year
+    measured_ratio:
+      value: 1.08
+      unit: '1'
+  expect:
+    warnings:
+    - large_cathode
+    results:
+      corrosion_rate:
+        value: 3.8
+        unit: mm/year
+        rel_tol: 0.005
+- id: A-8306-P2
+  title: Steel and aluminium, ratio 1.56
+  kind: published
+  source: 'Sinergi 22 (1), table 6: from the rate at ratio 1.08 (3.4 units) the test gave 4.3 at 1.56.'
+  inputs:
+    cathode_area:
+      value: 1560.0
+      unit: mm**2
+    aluminium_area:
+      value: 1000.0
+      unit: mm**2
+    measured_rate:
+      value: 3.4
+      unit: mm/year
+    measured_ratio:
+      value: 1.08
+      unit: '1'
+  expect:
+    warnings:
+    - large_cathode
+    results:
+      corrosion_rate:
+        value: 4.3
+        unit: mm/year
+        rel_tol: 0.03
+- id: A-8306-V1
+  title: Steel bolts in a large plate
+  kind: hand_calculation
+  source: 'a = 0.1: r = 0.02/2·1.1 = 0.011 mm/year.'
+  inputs:
+    cathode_area:
+      value: 1000.0
+      unit: mm**2
+    aluminium_area:
+      value: 10000.0
+      unit: mm**2
+    measured_rate:
+      value: 0.02
+      unit: mm/year
+    measured_ratio:
+      value: 1.0
+      unit: '1'
+    time:
+      value: 20.0
+      unit: year
+    allowed_loss:
+      value: 1.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      corrosion_rate:
+        value: 0.011
+        unit: mm/year
+        rel_tol: 2.0e-06
+      area_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant:
+        value: 0.01
+        unit: mm/year
+        rel_tol: 2.0e-06
+      rate_ratio:
+        value: 0.55
+        unit: '1'
+        rel_tol: 2.0e-06
+      metal_loss:
+        value: 0.22
+        unit: mm
+        rel_tol: 2.0e-06
+      service_time:
+        value: 90.9090909
+        unit: year
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.22
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-8306-V2
+  title: Small aluminium part on steel
+  kind: hand_calculation
+  source: 'a = 20: r = 0.21 mm/year; far from the measurement.'
+  inputs:
+    cathode_area:
+      value: 20000.0
+      unit: mm**2
+    aluminium_area:
+      value: 1000.0
+      unit: mm**2
+    measured_rate:
+      value: 0.02
+      unit: mm/year
+    measured_ratio:
+      value: 1.0
+      unit: '1'
+    time:
+      value: 10.0
+      unit: year
+    allowed_loss:
+      value: 1.0
+      unit: mm
+  expect:
+    warnings:
+    - far_from_measurement
+    - large_cathode
+    - limit_exceeded
+    results:
+      corrosion_rate:
+        value: 0.21
+        unit: mm/year
+        rel_tol: 2.0e-06
+      area_ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant:
+        value: 0.01
+        unit: mm/year
+        rel_tol: 2.0e-06
+      rate_ratio:
+        value: 10.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      metal_loss:
+        value: 2.1
+        unit: mm
+        rel_tol: 2.0e-06
+      service_time:
+        value: 4.76190476
+        unit: year
+        rel_tol: 2.0e-06
+      utilization:
+        value: 2.1
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-8306-B1
+  title: Same ratio as measured
+  kind: boundary
+  source: The measured rate comes back.
+  inputs:
+    cathode_area:
+      value: 5000.0
+      unit: mm**2
+    aluminium_area:
+      value: 5000.0
+      unit: mm**2
+    measured_rate:
+      value: 0.02
+      unit: mm/year
+    measured_ratio:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      corrosion_rate:
+        value: 0.02
+        unit: mm/year
+        rel_tol: 2.0e-06
+      area_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant:
+        value: 0.01
+        unit: mm/year
+        rel_tol: 2.0e-06
+      rate_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-8306-R1
+  title: No aluminium area
+  kind: reject
+  source: It must be above 0.
+  inputs:
+    cathode_area:
+      value: 100.0
+      unit: mm**2
+    aluminium_area:
+      value: 0.0
+      unit: mm**2
+    measured_rate:
+      value: 0.02
+      unit: mm/year
+    measured_ratio:
+      value: 1.0
+      unit: '1'
+  expect_error: out_of_scope

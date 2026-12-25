@@ -6652,6 +6652,54 @@ _PLANNED = (
         related=("mechanical/G-7406", "mechanical/A-4502", "mechanical/G-7108",),
     ),
     PlannedCalculation(
+        id="mechanical/A-2406",
+        name="Aluminium member in axial compression, factor φ (Russian code SP 128)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Buckling factor φ and compression that an aluminium member can carry by SP 128.13330, for eleven Russian alloys, with twisting of open U-sections."
+        ),
+        methods=("SP 128.13330.2016 clause 7.1, tables Г.1 to Г.3",),
+        keywords=("SP 128.13330 aluminium compression buckling factor", "Russian code aluminium column phi", "AD31T1 column buckling coefficient", "коэффициент устойчивости центрально сжатых элементов алюминий СП 128", "продольный изгиб алюминиевые стержни", "俄标 铝合金 受压 稳定系数", "俄罗斯规范 铝结构 轴心受压 АД31",),
+        related=("mechanical/A-2101", "mechanical/A-2405",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-4304",
+        name="Aluminium member in compression and bending (Russian code SP 128)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Check of an aluminium member with compression and a moment about one axis by SP 128.13330: strength, buckling in the plane of bending with φ_e, and buckling out of it."
+        ),
+        methods=("SP 128.13330.2016 clause 7.4, tables 16, 17 and Е.1 to Е.3",),
+        keywords=("SP 128.13330 aluminium beam-column eccentric compression", "Russian code aluminium compression and bending phi e", "внецентренно сжатые сжато-изгибаемые элементы алюминий СП 128", "приведенный относительный эксцентриситет алюминий", "俄标 铝合金 压弯 偏心受压", "俄罗斯规范 铝结构 偏心受压 稳定系数",),
+        related=("mechanical/A-2406", "mechanical/A-4301", "mechanical/A-4303",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9301",
+        name="Round gusset plate joint of an aluminium lattice shell (TEMCOR type)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Force that the round top and bottom plates of a joint with six aluminium I-beams can carry: block tearing at the bolts and buckling of the middle of the plate, cold or in a fire."
+        ),
+        methods=("Formulas of Guo and others for aluminium gusset joints",),
+        keywords=("aluminium gusset joint reticulated shell resistance", "TEMCOR joint aluminium dome gusset plate", "gusset plate block tearing buckling aluminium", "aluminium gusset joint elevated temperature", "铝合金板式节点 承载力", "盘形节点 铝合金网壳 节点板", "节点板 块状拉剪 中心区屈曲",),
+        related=("mechanical/A-9304", "mechanical/A-9305",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9608",
+        name="Aluminium beam that acts together with a concrete slab: plastic moment",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Plastic moment of an aluminium I-beam with a concrete slab on top, position of the neutral axis, number of shear connectors for full interaction, and stiffness of the pair."
+        ),
+        methods=("EN 1994-1-1 method applied to aluminium (Polus and Szumigala)",),
+        keywords=("aluminium concrete composite beam moment resistance", "aluminium beam concrete slab shear connectors", "composite aluminium girder plastic neutral axis", "铝合金 混凝土 组合梁", "铝梁 混凝土板 组合 抗弯承载力", "铝合金-混凝土组合梁 剪力连接件 数量",),
+        related=("mechanical/A-3105", "mechanical/A-1308",),
+    ),
+    PlannedCalculation(
         id="mechanical/R-1201",
         name="Durability of concrete for carbonation and frost (GB/T 50476)",
         tier="cloud",

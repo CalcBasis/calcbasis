@@ -1,0 +1,95 @@
+calculation: mechanical/H-4203
+cases:
+- id: H-4203-V1
+  title: Furnace wall with emissivity 0.8
+  kind: cross_check
+  source: Radiation leaving the wall found by following its reflections until they die out.
+  inputs:
+    vapour_pressure: 10.1325 kPa
+    dioxide_pressure: 10.1325 kPa
+    beam_length: 1.5 m
+    gas_temperature: 1226.85 degC
+    wall_temperature: 626.85 degC
+    wall_emissivity: 0.8
+    convection_coefficient: 15 W/(m**2*K)
+    area: 20 m**2
+  expect:
+    no_warnings: true
+    results:
+      radiant_flux:
+        value: 52428.618
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      total_flux:
+        value: 61428.618
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 1228.57236
+        unit: kW
+        rel_tol: 1.0e-06
+      radiation_coefficient:
+        value: 87.3810299
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      black_wall_flux:
+        value: 56793.2814
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      emissivity:
+        value: 0.240999385
+        unit: '1'
+        rel_tol: 1.0e-06
+      absorptivity:
+        value: 0.332998554
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4203-P1
+  title: Combustor with black walls
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 10.11, from charts: 27 kW per metre of a cylinder of 0.4 m.'
+  inputs:
+    vapour_pressure: 0 kPa
+    dioxide_pressure: 20.265 kPa
+    beam_length: 0.4 m
+    gas_temperature: 1200 degC
+    wall_temperature: 300 degC
+    wall_emissivity: 1
+    area: 1.256637 m**2
+  expect:
+    warnings:
+    - cold_wall
+    results:
+      heat_flow:
+        value: 27.0
+        unit: kW
+        rel_tol: 0.08
+- id: H-4203-B1
+  title: Black wall
+  kind: boundary
+  source: The factor of reflection is 1.
+  inputs:
+    vapour_pressure: 10.1325 kPa
+    dioxide_pressure: 10.1325 kPa
+    beam_length: 1.5 m
+    gas_temperature: 1226.85 degC
+    wall_temperature: 626.85 degC
+    wall_emissivity: 1
+  expect:
+    results:
+      radiant_flux:
+        value: 56793.2814
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-4203-R1
+  title: Wall hotter than the gas
+  kind: reject
+  source: The model is written for hot gas.
+  inputs:
+    vapour_pressure: 10.1325 kPa
+    dioxide_pressure: 10.1325 kPa
+    beam_length: 1.5 m
+    gas_temperature: 1226.85 degC
+    wall_temperature: 1300 degC
+    wall_emissivity: 0.8
+  expect_error: out_of_scope

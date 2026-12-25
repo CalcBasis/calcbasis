@@ -1,0 +1,204 @@
+calculation: mechanical/A-6415
+cases:
+- id: A-6415-P1
+  title: At all three limits
+  kind: published
+  source: 'PRC-0001: 121 °C, 2 hours, 177 °C.'
+  inputs:
+    preheat_temperature:
+      value: 121.0
+      unit: degC
+    interpass_temperature:
+      value: 177.0
+      unit: degC
+    hold_time:
+      value: 2.0
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      preheat_margin:
+        value: 0.0
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      interpass_limit:
+        value: 177.0
+        unit: degC
+        rel_tol: 2.0e-06
+      interpass_margin:
+        value: 0.0
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      time_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      failed_limits:
+        value: 0.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6415-V1
+  title: Thick plate, 50 kg
+  kind: hand_calculation
+  source: 50·900·80 = 3.6 MJ.
+  inputs:
+    preheat_temperature:
+      value: 100.0
+      unit: degC
+    interpass_temperature:
+      value: 150.0
+      unit: degC
+    hold_time:
+      value: 1.0
+      unit: h
+    mass:
+      value: 50.0
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      preheat_margin:
+        value: 21.0
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      interpass_limit:
+        value: 177.0
+        unit: degC
+        rel_tol: 2.0e-06
+      interpass_margin:
+        value: 27.0
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      time_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      failed_limits:
+        value: 0.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      preheat_heat:
+        value: 3.6
+        unit: MJ
+        rel_tol: 2.0e-06
+- id: A-6415-V2
+  title: All limits broken
+  kind: hand_calculation
+  source: 150 °C for 3 hours, 200 °C between runs.
+  inputs:
+    preheat_temperature:
+      value: 150.0
+      unit: degC
+    interpass_temperature:
+      value: 200.0
+      unit: degC
+    hold_time:
+      value: 3.0
+      unit: h
+  expect:
+    warnings:
+    - preheat_too_hot
+    - interpass_too_hot
+    - held_too_long
+    results:
+      preheat_margin:
+        value: -29.0
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      interpass_limit:
+        value: 177.0
+        unit: degC
+        rel_tol: 2.0e-06
+      interpass_margin:
+        value: -23.0
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      time_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      failed_limits:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6415-V3
+  title: Part heat treated after welding
+  kind: hand_calculation
+  source: Limit 343 °C.
+  inputs:
+    preheat_temperature:
+      value: 120.0
+      unit: degC
+    interpass_temperature:
+      value: 300.0
+      unit: degC
+    heat_treated_after: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      preheat_margin:
+        value: 1.0
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      interpass_limit:
+        value: 343.0
+        unit: degC
+        rel_tol: 2.0e-06
+      interpass_margin:
+        value: 43.0
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      time_ratio:
+        value: 0.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      failed_limits:
+        value: 0.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6415-B1
+  title: No preheat
+  kind: boundary
+  source: 'Part at 20 °C: no heat, 101 °C of room.'
+  inputs:
+    preheat_temperature:
+      value: 20.0
+      unit: degC
+    interpass_temperature:
+      value: 20.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      preheat_margin:
+        value: 101.0
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      interpass_limit:
+        value: 177.0
+        unit: degC
+        rel_tol: 2.0e-06
+      interpass_margin:
+        value: 157.0
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      time_ratio:
+        value: 0.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      failed_limits:
+        value: 0.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6415-R1
+  title: Temperature near melting
+  kind: reject
+  source: Above 600 °C.
+  inputs:
+    preheat_temperature:
+      value: 650.0
+      unit: degC
+    interpass_temperature:
+      value: 150.0
+      unit: degC
+  expect_error: out_of_scope

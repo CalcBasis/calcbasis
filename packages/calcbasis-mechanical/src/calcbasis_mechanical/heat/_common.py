@@ -257,3 +257,14 @@ def vapor_profile(calc_id: str, v) -> dict:
         t = t_in - (t_in - t_out) * passed / whole
         interfaces.append((t, inside - (inside - outside) * crossed / total, saturation_pressure(calc_id, t)))
     return {"inside": inside, "outside": outside, "total": total, "each": each, "interfaces": interfaces}
+
+
+PCM_HANDBOOK = Source(
+    title="NASA TP-1074, A Design Handbook for Phase Change Thermal Control and Energy Storage Devices",
+    publisher="W. R. Humphries and E. I. Griggs, NASA Marshall Space Flight Center",
+    year=1977,
+    license_status="method_cited",
+    url="https://ntrs.nasa.gov/api/citations/19780007491/downloads/19780007491.pdf",
+    note="Read for the properties that size a store of phase change material and for the use of fins, honeycomb and "
+    "other metal fillers; its computed charts of the melting of finned packages are not used.",
+)

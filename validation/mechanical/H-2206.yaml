@@ -1,0 +1,137 @@
+calculation: mechanical/H-2206
+cases:
+- id: H-2206-V1
+  title: Twelve monthly means
+  kind: hand_calculation
+  source: 31·12 + 28·9 + 31·2 + 30·3 + 31·10 = 1086 K·day below 0 °C.
+  inputs:
+    periods: &id001
+    - days: 31 day
+      mean_temperature: -12 degC
+    - days: 28 day
+      mean_temperature: -9 degC
+    - days: 31 day
+      mean_temperature: -2 degC
+    - days: 30 day
+      mean_temperature: 5 degC
+    - days: 31 day
+      mean_temperature: 12 degC
+    - days: 30 day
+      mean_temperature: 17 degC
+    - days: 31 day
+      mean_temperature: 20 degC
+    - days: 31 day
+      mean_temperature: 18 degC
+    - days: 30 day
+      mean_temperature: 12 degC
+    - days: 31 day
+      mean_temperature: 5 degC
+    - days: 30 day
+      mean_temperature: -3 degC
+    - days: 31 day
+      mean_temperature: -10 degC
+    freezing_factor: 0.7
+    thawing_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      freezing_index:
+        value: 1086.0
+        unit: K*day
+        rel_tol: 1.0e-06
+      thawing_index:
+        value: 2725.0
+        unit: K*day
+        rel_tol: 1.0e-06
+      freezing_season:
+        value: 151.0
+        unit: day
+        rel_tol: 1.0e-06
+      thawing_season:
+        value: 214.0
+        unit: day
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 4.49041096
+        unit: degC
+        rel_tol: 1.0e-06
+      surface_freezing_index:
+        value: 760.2
+        unit: K*day
+        rel_tol: 1.0e-06
+      surface_thawing_index:
+        value: 4087.5
+        unit: K*day
+        rel_tol: 1.0e-06
+- id: H-2206-V2
+  title: Sine wave with a mean of 2 °C
+  kind: cross_check
+  source: Integral of the wave below 0 °C by Simpson's rule.
+  inputs:
+    annual_mean: 2 degC
+    amplitude: 15 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      freezing_index:
+        value: 1393.26078
+        unit: K*day
+        rel_tol: 1.0e-06
+      thawing_index:
+        value: 2123.26078
+        unit: K*day
+        rel_tol: 1.0e-06
+      freezing_season:
+        value: 166.962648
+        unit: day
+        rel_tol: 1.0e-06
+- id: H-2206-B1
+  title: Mild climate
+  kind: boundary
+  source: The wave stays above 0 °C.
+  inputs:
+    annual_mean: 12 degC
+    amplitude: 8 delta_degC
+  expect:
+    results:
+      freezing_index:
+        value: 0.0
+        unit: K*day
+        abs_tol: 1.0e-09
+      thawing_index:
+        value: 4380.0
+        unit: K*day
+        rel_tol: 1.0e-06
+      freezing_season:
+        value: 0.0
+        unit: day
+        abs_tol: 1.0e-09
+- id: H-2206-B2
+  title: Always frozen
+  kind: boundary
+  source: The wave stays below 0 °C.
+  inputs:
+    annual_mean: -20 degC
+    amplitude: 15 delta_degC
+  expect:
+    results:
+      freezing_index:
+        value: 7300.0
+        unit: K*day
+        rel_tol: 1.0e-06
+      thawing_index:
+        value: 0.0
+        unit: K*day
+        abs_tol: 1.0e-09
+      thawing_season:
+        value: 0.0
+        unit: day
+        abs_tol: 1.0e-09
+- id: H-2206-R1
+  title: Table and wave together
+  kind: reject
+  source: Only one of them may be given.
+  inputs:
+    periods: *id001
+    annual_mean: 2 degC
+  expect_error: missing_input

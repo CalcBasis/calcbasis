@@ -1,0 +1,15 @@
+---
+/** Stack with its inlet and exit. Slots: H (height above the inlet), De (diameter at the exit), ue (exit velocity), tg (mean gas temperature), ta (outside air), dpn (draft). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Hot gas in a stack is lighter than the air outside, which pushes it up from the inlet to the exit.">
+  <Defs />
+  <path d="M210 262 V40 M250 262 V40 M210 210 H130 M210 236 H130 M190 262 H270" fill="none" stroke="#14232b" stroke-width="2" /><path d="M211 40 H249 V260 H211 Z" fill="#fbeee8" /><path d="M130 211 H211 V235 H130 Z" fill="#fbeee8" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="170" x2="230" y2="90" marker-end="url(#ah)" /><line x1="230" y1="38" x2="230" y2="10" marker-end="url(#ah)" /><line x1="140" y1="223" x2="196" y2="223" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="300" y1="41" x2="300" y2="222" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="252" y1="40" x2="308" y2="40" /><line x1="252" y1="223" x2="308" y2="223" /><line x1="211" y1="54" x2="249" y2="54" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.H} x={308} y={136} /><Sym s={l.De} x={204} y={58} anchor="end" /><Sym s={l.ue} x={240} y={22} /><Sym s={l.tg} x={236} y={140} /><Sym s={l.ta} x={380} y={136} /><Sym s={l.dpn} x={122} y={228} anchor="end" /></g>
+  <g class="note"><text x="380" y="156" text-anchor="middle">outside air</text></g>
+</svg>
