@@ -304,3 +304,46 @@ cases:
       value: 30.0
       unit: mm
   expect_error: missing_input
+- id: A-5201-R3
+  title: Holes wider than the tension flange
+  kind: reject
+  source: No net section is left; before 1.0.1 a negative yield resistance was returned.
+  inputs:
+    moment:
+      value: 500.0
+      unit: kN*m
+    top_width:
+      value: 300.0
+      unit: mm
+    top_thickness:
+      value: 20.0
+      unit: mm
+    bottom_width:
+      value: 220.0
+      unit: mm
+    bottom_thickness:
+      value: 15.0
+      unit: mm
+    web_depth:
+      value: 1000.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    haz_extent:
+      value: 25.0
+      unit: mm
+    haz_proof_factor:
+      value: 0.6
+      unit: '1'
+    hole_width:
+      value: 400.0
+      unit: mm
+    bay_moment:
+      value: 450.0
+      unit: kN*m
+  expect_error: out_of_scope

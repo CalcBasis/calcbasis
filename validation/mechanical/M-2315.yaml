@@ -348,3 +348,30 @@ cases:
       value: 500.0
       unit: N*m
   expect_error: invalid_value
+- id: M-2315-R3
+  title: Profile that does not close
+  kind: reject
+  source: Before 1.0.1 a negative area was returned.
+  inputs:
+    inner_diameter:
+      value: 0.26
+      unit: mm
+    outer_diameter:
+      value: 30.0
+      unit: mm
+    eccentricity:
+      value: 4.0
+      unit: mm
+    length:
+      value: 40.0
+      unit: mm
+    torque:
+      value: 200.0
+      unit: N*m
+    bending_moment:
+      value: 150.0
+      unit: N*m
+    yield_strength:
+      value: 600.0
+      unit: MPa
+  expect_error: out_of_scope

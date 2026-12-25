@@ -1,0 +1,199 @@
+calculation: mechanical/H-2011
+cases:
+- id: H-2011-V1
+  title: Gamma rays taken up in a concrete wall
+  kind: cross_check
+  source: Eigenvalues of a finite volume grid of 400 and 800 layers, extrapolated.
+  inputs:
+    source_shape: exponential
+    source_cooled: 5000 kW/m**3
+    source_insulated: 500 kW/m**3
+    thickness: 50 mm
+    conductivity: 2 W/(m*K)
+    density: 2400 kg/m**3
+    specific_heat: 900 J/(kg*K)
+    initial_temperature: 20 degC
+    fluid_temperature: 40 degC
+    coefficient: 300 W/(m**2*K)
+    time: 600 s
+    depth: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      cooled_face:
+        value: 214.784937
+        unit: degC
+        rel_tol: 1.0e-05
+      insulated_face:
+        value: 336.501372
+        unit: degC
+        rel_tol: 1.0e-05
+      point_temperature:
+        value: 378.441826
+        unit: degC
+        rel_tol: 1.0e-05
+      final_insulated_face:
+        value: 1155.22761
+        unit: degC
+        rel_tol: 1.0e-05
+      heat_set_free:
+        value: 97.7162584
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 52.4354811
+        unit: kW/m**2
+        rel_tol: 0.0001
+- id: H-2011-V2
+  title: Source that grows in a straight line from zero
+  kind: cross_check
+  source: The same grid.
+  inputs:
+    source_shape: linear
+    source_cooled: 0 kW/m**3
+    source_insulated: 1000 kW/m**3
+    thickness: 50 mm
+    conductivity: 2 W/(m*K)
+    density: 2400 kg/m**3
+    specific_heat: 900 J/(kg*K)
+    initial_temperature: 20 degC
+    fluid_temperature: 40 degC
+    coefficient: 300 W/(m**2*K)
+    time: 1500 s
+    depth: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      cooled_face:
+        value: 91.2896058
+        unit: degC
+        rel_tol: 1.0e-05
+      insulated_face:
+        value: 363.890515
+        unit: degC
+        rel_tol: 1.0e-05
+      point_temperature:
+        value: 168.398568
+        unit: degC
+        rel_tol: 1.0e-05
+      final_insulated_face:
+        value: 540.0
+        unit: degC
+        rel_tol: 1.0e-05
+- id: H-2011-V3
+  title: Even source, both states in the end
+  kind: hand_calculation
+  source: 'q_G = 10 kW/m²; the insulated face is q·L²/(2·k) warmer than the held one: 125 K.'
+  inputs:
+    source_shape: even
+    source_cooled: 200 kW/m**3
+    thickness: 50 mm
+    conductivity: 2 W/(m*K)
+    density: 2400 kg/m**3
+    specific_heat: 900 J/(kg*K)
+    initial_temperature: 20 degC
+    fluid_temperature: 20 degC
+    time: 100000 s
+  expect:
+    no_warnings: true
+    results:
+      cooled_face:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      insulated_face:
+        value: 145.0
+        unit: degC
+        rel_tol: 1.0e-06
+      final_insulated_face:
+        value: 145.0
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 10.0
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+- id: H-2011-B1
+  title: Without a source
+  kind: boundary
+  source: The plate of H-2010 with Bi 1 and Fo 1, table 8 of JPL Technical Report 32-1588.
+  inputs:
+    source_shape: even
+    source_cooled: 0 kW/m**3
+    thickness: 20 mm
+    conductivity: 20 W/(m*K)
+    density: 8000 kg/m**3
+    specific_heat: 500 J/(kg*K)
+    initial_temperature: 1000 degC
+    fluid_temperature: 0 degC
+    coefficient: 1000 W/(m**2*K)
+    time: 80 s
+  expect:
+    results:
+      cooled_face:
+        value: 348.18
+        unit: degC
+        rel_tol: 3.0e-05
+      insulated_face:
+        value: 533.86
+        unit: degC
+        rel_tol: 3.0e-05
+      heat_set_free:
+        value: 0.0
+        unit: kW/m**2
+        abs_tol: 1.0e-09
+- id: H-2011-B2
+  title: 'Early: every layer warms by itself'
+  kind: boundary
+  source: Far from the cooled face the slab warms by G·τ/(ρ·c).
+  inputs:
+    source_shape: even
+    source_cooled: 200 kW/m**3
+    thickness: 50 mm
+    conductivity: 2 W/(m*K)
+    density: 2400 kg/m**3
+    specific_heat: 900 J/(kg*K)
+    initial_temperature: 20 degC
+    fluid_temperature: 20 degC
+    time: 1 s
+  expect:
+    results:
+      insulated_face:
+        value: 20.0925926
+        unit: degC
+        rel_tol: 1.0e-07
+- id: H-2011-R1
+  title: Second value left out
+  kind: reject
+  source: A linear source needs both ends.
+  inputs:
+    source_shape: linear
+    source_cooled: 5000 kW/m**3
+    thickness: 50 mm
+    conductivity: 2 W/(m*K)
+    density: 2400 kg/m**3
+    specific_heat: 900 J/(kg*K)
+    initial_temperature: 20 degC
+    fluid_temperature: 40 degC
+    coefficient: 300 W/(m**2*K)
+    time: 600 s
+    depth: 10 mm
+  expect_error: missing_input
+- id: H-2011-R2
+  title: Exponential source that is zero
+  kind: reject
+  source: It cannot reach zero.
+  inputs:
+    source_shape: exponential
+    source_cooled: 5000 kW/m**3
+    source_insulated: 0 kW/m**3
+    thickness: 50 mm
+    conductivity: 2 W/(m*K)
+    density: 2400 kg/m**3
+    specific_heat: 900 J/(kg*K)
+    initial_temperature: 20 degC
+    fluid_temperature: 40 degC
+    coefficient: 300 W/(m**2*K)
+    time: 600 s
+    depth: 10 mm
+  expect_error: out_of_scope

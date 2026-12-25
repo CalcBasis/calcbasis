@@ -187,6 +187,127 @@ ROTATING_SYMBOLS = {
 }
 
 ROTATING = {
+    "mechanical/Q-4203": {
+        "group": "displacement-pumps",
+        "slug": "q-4203-deep-well-jet-pump",
+        "guidance": (
+            "Use this to match a jet pump in a well with the pump at the surface. Lower the water level step "
+            "by step to see when the flow ends. If the jet cavitates, hang it deeper or take a larger "
+            "throat. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-5209": {
+        "group": "pump-stations",
+        "slug": "q-5209-pump-stations-in-network",
+        "guidance": (
+            "Use this to find the pumps to run for one demand, and repeat it for the demands of a day. Give "
+            "running to look at one combination, for example with a station out of service. Set "
+            "least_storage when the tanks must fill. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-7302": {
+        "group": "gas-compression",
+        "slug": "q-7302-centrifugal-compressor-losses",
+        "guidance": (
+            "Use this after the main sizes of the impeller are known, to see which loss is largest and what "
+            "a change of width, blades or backsweep brings. Repeat it at other flows and speeds for the "
+            "shape of the curve. Give recovery to include the diffuser. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-8402": {
+        "group": "vacuum-systems",
+        "slug": "q-8402-multistage-steam-ejector",
+        "guidance": (
+            "Use this to compare numbers of stages and to size steam and cooling water of a vacuum set. "
+            "Lower the condenser temperature to see how fast the steam falls. Set search to yes for better "
+            "pressures between the stages. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-2007": {
+        "group": "centrifugal-pumps",
+        "slug": "q-2007-best-number-of-pumps",
+        "guidance": (
+            "Use this to set the switching points of a pump group or to see whether speed control pays. Move "
+            "the flow up and down to find where the best number changes. Take the limits of the flow for one "
+            "pump from its data sheet. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-2305": {
+        "group": "centrifugal-pumps",
+        "slug": "q-2305-pump-efficiency-gb13007",
+        "guidance": (
+            "Use this for the efficiency to ask for in a pump specification, or for a first shaft power when "
+            "no curve of a maker is at hand. Take the end of the range for the lowest efficiency over the "
+            "allowable flows. For the legal limit in China use the calculation of GB 19762. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/Q-6108": {
+        "group": "fans-ducts",
+        "slug": "q-6108-duct-branch-balancing",
+        "guidance": (
+            "Use this after the duct sizes are chosen. Number the sections from the fan outwards and run it "
+            "once for each outlet to get all damper settings. The flows without dampers show how much "
+            "balancing the system needs. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-6301": {
+        "group": "fans-ducts",
+        "slug": "q-6301-fan-efficiency-grades",
+        "guidance": (
+            "Use this to choose a fan for the Chinese market or to rate one from its test. Take flow and "
+            "pressure at the point of best efficiency, not at the duty point. Grade 1 is the best and grade "
+            "3 is the lowest that the standard allows. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-6306": {
+        "group": "fans-ducts",
+        "slug": "q-6306-blower-efficiency-grades",
+        "guidance": (
+            "Use this to choose or rate an aeration or process blower for the Chinese market from 1 April "
+            "2027. Turbo blowers are rated by their efficiency, Roots and screw blowers by the work per "
+            "cubic metre of inlet air. Grade 1 is the best and grade 3 is the lowest that the standard "
+            "allows. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-8013": {
+        "group": "displacement-compressors",
+        "slug": "q-8013-piston-compressor-off-design",
+        "guidance": (
+            "Use this when an existing piston compressor gets another suction or discharge pressure, speed "
+            "or cooling. A lower suction pressure moves the pressure ratio to the last stage, so look at its "
+            "temperature and rod load first. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-8014": {
+        "group": "displacement-compressors",
+        "slug": "q-8014-piston-compressor-package",
+        "guidance": (
+            "Use this for the first layout of a piston compressor. Let the discharge temperature set the "
+            "number of stages, then round the cylinders to sizes that exist and check the rod load. Change "
+            "stroke or speed when the piston speed or the load is too high. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/Q-8201": {
+        "group": "displacement-compressors",
+        "slug": "q-8201-air-compressor-efficiency-grades",
+        "guidance": (
+            "Use this to compare offers for air compressors or to write the wanted grade into an order. "
+            "Enter the input power of the whole package without a dryer. For a variable speed machine all "
+            "three test points are needed, because the point at 70 percent counts half. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/Q-9103": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9103-motor-efficiency-grades",
+        "guidance": (
+            "Use this to choose a motor for a pump, fan or compressor in China, or to see what a better "
+            "grade saves. The three input powers show the difference at full load. Grade 3 is the lowest "
+            "that the standard allows. It is part of the hosted service."
+        ),
+    },
     "mechanical/Q-1001": {
         "group": "machine-selection",
         "slug": "q-1001-flow-head-power-coefficients",

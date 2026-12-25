@@ -1,0 +1,208 @@
+calculation: mechanical/H-2010
+cases:
+- id: H-2010-V1
+  title: Plate, Bi 1, Fo 1
+  kind: published
+  source: 'JPL Technical Report 32-1588, tables 2 and 8: 0.46614 behind and 0.65182 at the face.'
+  inputs:
+    shape: plate
+    wall_thickness: 20 mm
+    conductivity: 20 W/(m*K)
+    density: 8000 kg/m**3
+    specific_heat: 500 J/(kg*K)
+    initial_temperature: 0 degC
+    gas_temperature: 1000 degC
+    coefficient: 1000 W/(m**2*K)
+    time: 80 s
+  expect:
+    no_warnings: true
+    results:
+      insulated_face:
+        value: 466.14
+        unit: degC
+        rel_tol: 2.0e-05
+      heated_face:
+        value: 651.82
+        unit: degC
+        rel_tol: 2.0e-05
+      fourier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      biot:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-2010-V2
+  title: Tube, L/R 1.303, Bi 1, Fo 1
+  kind: published
+  source: 'JPL Technical Report 32-1588, table 12: 0.524 at the face (finite differences of the report, three digits).'
+  inputs:
+    shape: tube_inside
+    wall_thickness: 20 mm
+    conductivity: 20 W/(m*K)
+    density: 8000 kg/m**3
+    specific_heat: 500 J/(kg*K)
+    initial_temperature: 0 degC
+    gas_temperature: 1000 degC
+    coefficient: 1000 W/(m**2*K)
+    time: 80 s
+    inner_diameter: 30.69838833 mm
+  expect:
+    no_warnings: true
+    results:
+      heated_face:
+        value: 524.0
+        unit: degC
+        rel_tol: 0.003
+- id: H-2010-V3
+  title: Tube, L/R 0.214, Bi 2, Fo 1.4, inside the wall
+  kind: published
+  source: 'JPL Technical Report 32-1588, tables 4 and 9: 0.779 at x/L = 0.55 and 0.872 at the face.'
+  inputs:
+    shape: tube_inside
+    wall_thickness: 20 mm
+    conductivity: 20 W/(m*K)
+    density: 8000 kg/m**3
+    specific_heat: 500 J/(kg*K)
+    initial_temperature: 0 degC
+    gas_temperature: 1000 degC
+    coefficient: 2000 W/(m**2*K)
+    time: 112 s
+    inner_diameter: 186.9158879 mm
+    depth: 9 mm
+  expect:
+    no_warnings: true
+    results:
+      point_temperature:
+        value: 779.0
+        unit: degC
+        rel_tol: 0.003
+      heated_face:
+        value: 872.0
+        unit: degC
+        rel_tol: 0.003
+- id: H-2010-V4
+  title: Tube heated outside
+  kind: cross_check
+  source: Eigenvalues of a finite volume grid of 400 and 800 rings, extrapolated.
+  inputs:
+    shape: tube_outside
+    wall_thickness: 20 mm
+    conductivity: 20 W/(m*K)
+    density: 8000 kg/m**3
+    specific_heat: 500 J/(kg*K)
+    initial_temperature: 0 degC
+    gas_temperature: 1000 degC
+    coefficient: 1500 W/(m**2*K)
+    time: 40 s
+    inner_diameter: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      heated_face:
+        value: 656.848556
+        unit: degC
+        rel_tol: 1.0e-05
+      insulated_face:
+        value: 352.161817
+        unit: degC
+        rel_tol: 1.0e-05
+      mean_temperature:
+        value: 474.478674
+        unit: degC
+        rel_tol: 1.0e-05
+      heat_flux:
+        value: 514.727166
+        unit: kW/m**2
+        rel_tol: 1.0e-05
+      heat_taken_up:
+        value: 30366.6352
+        unit: kJ/m**2
+        rel_tol: 1.0e-05
+- id: H-2010-V5
+  title: Narrow bore, fierce heating, short time
+  kind: cross_check
+  source: The same grid; Bi 50, Fo 0.05.
+  inputs:
+    shape: tube_inside
+    wall_thickness: 20 mm
+    conductivity: 20 W/(m*K)
+    density: 8000 kg/m**3
+    specific_heat: 500 J/(kg*K)
+    initial_temperature: 0 degC
+    gas_temperature: 1000 degC
+    coefficient: 50000 W/(m**2*K)
+    time: 4 s
+    inner_diameter: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      heated_face:
+        value: 896.453885
+        unit: degC
+        rel_tol: 0.0001
+      insulated_face:
+        value: 0.890075569
+        unit: degC
+        rel_tol: 0.02
+      mean_temperature:
+        value: 72.3728143
+        unit: degC
+        rel_tol: 0.0001
+- id: H-2010-B1
+  title: Very wide tube
+  kind: boundary
+  source: L/R 0.002 comes close to the plate of the first case.
+  inputs:
+    shape: tube_inside
+    wall_thickness: 20 mm
+    conductivity: 20 W/(m*K)
+    density: 8000 kg/m**3
+    specific_heat: 500 J/(kg*K)
+    initial_temperature: 0 degC
+    gas_temperature: 1000 degC
+    coefficient: 1000 W/(m**2*K)
+    time: 80 s
+    inner_diameter: 20000 mm
+  expect:
+    results:
+      insulated_face:
+        value: 466.14
+        unit: degC
+        rel_tol: 0.0015
+      heated_face:
+        value: 651.82
+        unit: degC
+        rel_tol: 0.0015
+- id: H-2010-R1
+  title: Too early for a tube
+  kind: reject
+  source: Fourier number 0.001.
+  inputs:
+    shape: tube_inside
+    wall_thickness: 20 mm
+    conductivity: 20 W/(m*K)
+    density: 8000 kg/m**3
+    specific_heat: 500 J/(kg*K)
+    initial_temperature: 0 degC
+    gas_temperature: 1000 degC
+    coefficient: 1000 W/(m**2*K)
+    time: 0.08 s
+    inner_diameter: 80 mm
+  expect_error: out_of_scope
+- id: H-2010-R2
+  title: Bore left out
+  kind: reject
+  source: A tube needs it.
+  inputs:
+    shape: tube_inside
+    wall_thickness: 20 mm
+    conductivity: 20 W/(m*K)
+    density: 8000 kg/m**3
+    specific_heat: 500 J/(kg*K)
+    initial_temperature: 0 degC
+    gas_temperature: 1000 degC
+    coefficient: 1000 W/(m**2*K)
+    time: 80 s
+  expect_error: missing_input

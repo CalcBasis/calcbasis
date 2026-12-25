@@ -104,3 +104,24 @@ cases:
       web_thickness: {value: 10, unit: mm}
       outer_corner_radius: {value: 15, unit: mm}
     expect_error: out_of_scope
+  - id: G-1202-R2
+    title: Wall far thinner than the corner radii
+    kind: reject
+    source: Before 1.0.1 a negative area was returned.
+    inputs:
+      depth:
+        value: 100
+        unit: mm
+      width:
+        value: 100
+        unit: mm
+      flange_thickness:
+        value: 0.05
+        unit: mm
+      outer_corner_radius:
+        value: 7.5
+        unit: mm
+      inner_corner_radius:
+        value: 5
+        unit: mm
+    expect_error: out_of_scope
