@@ -1,0 +1,337 @@
+calculation: mechanical/K-6311
+cases:
+- id: K-6311-V1
+  title: Hoist for 2 t with ten ties
+  kind: cross_check
+  source: Mast with beam elements and four legs as points, in the script of this page.
+  inputs:
+    cage_mass:
+      value: 1.9
+      unit: t
+    load_mass:
+      value: 2.0
+      unit: t
+    cage_offset:
+      value: 1.05
+      unit: m
+    roller_distance:
+      value: 2.6
+      unit: m
+    ties: 10
+    tie_spacing:
+      value: 9.0
+      unit: m
+    free_length:
+      value: 7.5
+      unit: m
+    mast_mass:
+      value: 98.0
+      unit: kg/m
+    leg_spacing:
+      value: 0.65
+      unit: m
+    load_factor:
+      value: 1.1
+      unit: '1'
+    side_offset:
+      value: 0.3
+      unit: m
+    rack_offset:
+      value: 0.36
+      unit: m
+    cage_height:
+      value: 4.5
+      unit: m
+    mast_wind:
+      value: 0.18
+      unit: kN/m
+    cage_wind:
+      value: 1.9
+      unit: kN
+  expect:
+    warnings:
+    - leg_pull
+    results:
+      top_moment:
+        value: 57.7865549
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 12.6211585
+        unit: kN*m
+        rel_tol: 1.0e-06
+      leg_force:
+        value: 66.4793837
+        unit: kN
+        rel_tol: 1.0e-06
+      least_leg_force:
+        value: -41.8401755
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_pull:
+        value: 12.0299833
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_side_force:
+        value: 1.77810975
+        unit: kN
+        rel_tol: 1.0e-06
+      base_load:
+        value: 135.773069
+        unit: kN
+        rel_tol: 1.0e-06
+      base_leg_force:
+        value: 33.9432673
+        unit: kN
+        rel_tol: 1.0e-06
+      roller_force:
+        value: 11.164871
+        unit: kN
+        rel_tol: 1.0e-06
+      next_tie:
+        value: -8.48552962
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6311-V2
+  title: Small hoist with two ties
+  kind: cross_check
+  source: Mast with beam elements and four legs as points, in the script of this page.
+  inputs:
+    cage_mass:
+      value: 0.6
+      unit: t
+    load_mass:
+      value: 0.5
+      unit: t
+    cage_offset:
+      value: 0.5
+      unit: m
+    roller_distance:
+      value: 1.8
+      unit: m
+    ties: 2
+    tie_spacing:
+      value: 6.0
+      unit: m
+    free_length:
+      value: 3.0
+      unit: m
+    mast_mass:
+      value: 60.0
+      unit: kg/m
+    leg_spacing:
+      value: 0.65
+      unit: m
+    cage_height:
+      value: 1.5
+      unit: m
+    mast_wind:
+      value: 0.1
+      unit: kN/m
+    cage_wind:
+      value: 0.6
+      unit: kN
+  expect:
+    warnings:
+    - leg_pull
+    results:
+      top_moment:
+        value: 6.7436575
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      leg_force:
+        value: 8.32555685
+        unit: kN
+        rel_tol: 1.0e-06
+      least_leg_force:
+        value: -2.04930085
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_pull:
+        value: 2.52992865
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_side_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      base_load:
+        value: 19.6133
+        unit: kN
+        rel_tol: 1.0e-06
+      base_leg_force:
+        value: 4.903325
+        unit: kN
+        rel_tol: 1.0e-06
+      roller_force:
+        value: 2.99647639
+        unit: kN
+        rel_tol: 1.0e-06
+      next_tie:
+        value: -0.935914375
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6311-V3
+  title: Wide mast that stays pressed
+  kind: cross_check
+  source: Mast with beam elements and four legs as points, in the script of this page.
+  inputs:
+    cage_mass:
+      value: 1.0
+      unit: t
+    load_mass:
+      value: 1.0
+      unit: t
+    cage_offset:
+      value: 0.4
+      unit: m
+    roller_distance:
+      value: 2.0
+      unit: m
+    ties: 4
+    tie_spacing:
+      value: 8.0
+      unit: m
+    free_length:
+      value: 3.0
+      unit: m
+    mast_mass:
+      value: 150.0
+      unit: kg/m
+    leg_spacing:
+      value: 0.9
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      top_moment:
+        value: 7.84532
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      leg_force:
+        value: 10.3650842
+        unit: kN
+        rel_tol: 1.0e-06
+      least_leg_force:
+        value: 1.64806201
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_pull:
+        value: 1.24334312
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_side_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      base_load:
+        value: 71.0982125
+        unit: kN
+        rel_tol: 1.0e-06
+      base_leg_force:
+        value: 17.7745531
+        unit: kN
+        rel_tol: 1.0e-06
+      roller_force:
+        value: 3.92266
+        unit: kN
+        rel_tol: 1.0e-06
+      next_tie:
+        value: -1.57606875
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6311-B1
+  title: One tie and no wind
+  kind: boundary
+  source: With one tie its force is the moment over the height, G·e/L.
+  inputs:
+    cage_mass:
+      value: 1.0
+      unit: t
+    load_mass:
+      value: 1.0
+      unit: t
+    cage_offset:
+      value: 0.2
+      unit: m
+    roller_distance:
+      value: 2.0
+      unit: m
+    ties: 1
+    tie_spacing:
+      value: 8.0
+      unit: m
+    free_length:
+      value: 2.0
+      unit: m
+    mast_mass:
+      value: 100.0
+      unit: kg/m
+    leg_spacing:
+      value: 0.65
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      tie_pull:
+        value: 0.4903325
+        unit: kN
+        rel_tol: 1.0e-06
+      top_moment:
+        value: 3.92266
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tie_side_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      roller_force:
+        value: 1.96133
+        unit: kN
+        rel_tol: 1.0e-06
+      base_load:
+        value: 29.41995
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6311-R1
+  title: Cage above the mast
+  kind: reject
+  source: The cage must stay on the mast.
+  inputs:
+    cage_mass:
+      value: 1.0
+      unit: t
+    load_mass:
+      value: 1.0
+      unit: t
+    cage_offset:
+      value: 1.0
+      unit: m
+    roller_distance:
+      value: 2.0
+      unit: m
+    ties: 3
+    tie_spacing:
+      value: 8.0
+      unit: m
+    free_length:
+      value: 2.0
+      unit: m
+    mast_mass:
+      value: 100.0
+      unit: kg/m
+    leg_spacing:
+      value: 0.65
+      unit: m
+    cage_height:
+      value: 3.0
+      unit: m
+  expect_error: invalid_value

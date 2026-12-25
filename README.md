@@ -220,7 +220,7 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 191 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 198 open, 24 hosted, more being added</summary>
 
 <br>
 
@@ -228,10 +228,10 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 | --- | ---: |
 | [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 29 |
 | [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 22 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 41 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 40 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 25 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 34 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 44 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 41 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 26 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 36 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -281,6 +281,14 @@ Loads that fall into a slack rope, girder camber from cutting to full load, leve
 track frames of crawler cranes, trolleys on the four girders of ladle cranes and guyed lifting towers.
 Torsion from a walkway beside the girder, gantry cranes on tyres, boom sag, tower cranes on rails, beams below climbing
 cranes, festoon cables, and air pressure and water in closed box girders.
+Boom stops when the load is lost, storm ties that share the uplift unevenly, light rails on hangers, legs of hydraulic
+gantries, and heat straightening of girders that sag.
+Light gantries that are pushed by hand, and masts and wall ties of construction hoists.
+In the hosted service: lattice booms, tower crane masts, elastic wall ties and telescopic booms with the forces on the bent
+shape, outriggers on a soft frame, guyed masts, track ropes, jibs on booms, trolley frames, and bridge cranes, gantry legs
+and Vierendeel girders as frames and grids. Box girders of bridge cranes in full: strength, web panels, lightest section, fatigue
+life and a report with all checks. Four-truss bridges, quay crane girders, boom strength, climbing cages, mobile crane chassis,
+and uprating of old cranes.
 
 </details>
 
@@ -840,7 +848,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,045 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,052 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
