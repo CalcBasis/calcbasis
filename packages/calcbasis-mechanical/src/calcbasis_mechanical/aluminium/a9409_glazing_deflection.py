@@ -43,7 +43,7 @@ register(
             "AAMA TIR-A11 deflection L/240 + 1/4 inch",
             "IBC 2018 framing supporting glass deflection",
             "storefront window mullion wind deflection US",
-            "美标 幕墙 立柱 挠度限值",
+            "美标 幕墙 立柱 L/175 挠度",
             "美国 门窗 竖梃 挠度 L/175",
             "幕墙横梁 立柱 IBC 挠度",
         ),

@@ -475,7 +475,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/A-6411": ("Russian code aluminium butt fillet weld strength", "俄标铝合金焊缝计算"),
     "mechanical/A-6412": ("aluminium fillet weld size equal strength EN 1999", "欧标铝合金等强角焊缝焊脚"),
     "mechanical/A-6413": ("aluminium weld group in-plane torsion EN 1999", "欧标铝合金偏心焊缝群"),
-    "mechanical/A-6415": ("preheat and interpass limit for aluminium", "铝合金焊前预热温度和道间温度上限"),
+    "mechanical/A-6415": (
+        "how hot aluminium may be before the next weld run, preheat and interpass limit",
+        "铝合金焊前预热温度和道间温度上限",
+    ),
     "mechanical/A-6501": ("aluminium adhesive bonded glue annex M", "欧标铝合金胶接搭接"),
     "mechanical/A-6502": ("aluminium hybrid connection weld and preloaded bolts", "铝合金栓焊混合连接"),
     "mechanical/A-6503": ("aluminium joint class rigid full strength ductile", "铝合金节点刚度强度延性分类"),
