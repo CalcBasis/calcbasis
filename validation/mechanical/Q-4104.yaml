@@ -1,0 +1,163 @@
+calculation: mechanical/Q-4104
+cases:
+- id: Q-4104-V1
+  title: Gear pump against a closed valve
+  kind: hand_calculation
+  source: 0.01 m³/s times 1100 kPa over 0.75 = 14.67 kW into 5 litres.
+  inputs:
+    pump_flow: 36 m**3/h
+    set_pressure: 1000 kPa
+    efficiency: 0.75
+    density: 900 kg/m**3
+    specific_heat: 1.9 kJ/(kg*K)
+    return_velocity: 2 m/s
+    loop_volume: 5 L
+    allowed_rise: 40 K
+    allowed_pressure: 1600 kPa
+  expect:
+    warnings:
+    - fast_heating
+    results:
+      relief_flow:
+        value: 36.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      full_pressure:
+        value: 1100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 14.6666667
+        unit: kW
+        rel_tol: 1.0e-06
+      heat:
+        value: 14.6666667
+        unit: kW
+        rel_tol: 1.0e-06
+      rise_per_pass:
+        value: 0.857699805
+        unit: K
+        rel_tol: 1.0e-06
+      return_bore:
+        value: 79.7884561
+        unit: mm
+        rel_tol: 1.0e-06
+      heating_rate:
+        value: 102.923977
+        unit: K/min
+        rel_tol: 1.0e-06
+      time_allowed:
+        value: 0.388636364
+        unit: min
+        rel_tol: 1.0e-06
+      pressure_use:
+        value: 0.6875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4104-V2
+  title: Line half closed, large tank
+  kind: hand_calculation
+  source: A third returns to 3 m³, suction at 100 kPa.
+  inputs:
+    pump_flow: 36 m**3/h
+    set_pressure: 1000 kPa
+    efficiency: 0.75
+    density: 900 kg/m**3
+    specific_heat: 1.9 kJ/(kg*K)
+    line_flow: 24 m**3/h
+    suction_pressure: 100 kPa
+    accumulation: 0.25
+    loop_volume: 3000 L
+    allowed_rise: 10 K
+    allowed_pressure: 1200 kPa
+  expect:
+    warnings:
+    - too_high
+    results:
+      relief_flow:
+        value: 12.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      full_pressure:
+        value: 1250.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 15.3333333
+        unit: kW
+        rel_tol: 1.0e-06
+      heat:
+        value: 5.11111111
+        unit: kW
+        rel_tol: 1.0e-06
+      time_allowed:
+        value: 167.282609
+        unit: min
+        rel_tol: 1.0e-06
+      pressure_use:
+        value: 1.04166667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4104-B1
+  title: No accumulation, no losses
+  kind: boundary
+  source: The pressure of the valve is the set pressure.
+  inputs:
+    pump_flow: 36 m**3/h
+    set_pressure: 1000 kPa
+    efficiency: 1
+    density: 900 kg/m**3
+    specific_heat: 1.9 kJ/(kg*K)
+    accumulation: 0
+    allowed_pressure: 1000 kPa
+  expect:
+    no_warnings: true
+    results:
+      full_pressure:
+        value: 1000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+      pressure_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4104-R1
+  title: Line takes everything
+  kind: reject
+  source: 36 m³/h.
+  inputs:
+    pump_flow: 36 m**3/h
+    set_pressure: 1000 kPa
+    efficiency: 0.75
+    density: 900 kg/m**3
+    specific_heat: 1.9 kJ/(kg*K)
+    line_flow: 36 m**3/h
+  expect_error: invalid_value
+- id: Q-4104-R2
+  title: Time without volume
+  kind: reject
+  source: The heating needs the liquid.
+  inputs:
+    pump_flow: 36 m**3/h
+    set_pressure: 1000 kPa
+    efficiency: 0.75
+    density: 900 kg/m**3
+    specific_heat: 1.9 kJ/(kg*K)
+    allowed_rise: 10 K
+  expect_error: missing_input
+- id: Q-4104-R3
+  title: Suction above the set pressure
+  kind: reject
+  source: 2000 kPa.
+  inputs:
+    pump_flow: 36 m**3/h
+    set_pressure: 1000 kPa
+    efficiency: 0.75
+    density: 900 kg/m**3
+    specific_heat: 1.9 kJ/(kg*K)
+    suction_pressure: 2000 kPa
+  expect_error: invalid_value

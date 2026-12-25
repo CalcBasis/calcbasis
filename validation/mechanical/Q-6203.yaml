@@ -1,0 +1,136 @@
+calculation: mechanical/Q-6203
+cases:
+- id: Q-6203-V1
+  title: Backward blade with hinged ends
+  kind: hand_calculation
+  source: Beam of 300 mm under its own load of 356 kPa; deflection by virtual work.
+  inputs:
+    radius: 400 mm
+    speed: 1500 rpm
+    width: 300 mm
+    thickness: 6 mm
+    chord: 350 mm
+    blade_angle: 40 deg
+    allowed_stress: 160 MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      stress:
+        value: 667.691567
+        unit: MPa
+        rel_tol: 1.0e-06
+      use:
+        value: 4.17307229
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 10.1288162
+        unit: mm
+        rel_tol: 1.0e-06
+      load:
+        value: 356.102169
+        unit: kPa
+        rel_tol: 1.0e-06
+      centrifugal_acceleration:
+        value: 1006.41956
+        unit: '1'
+        rel_tol: 1.0e-06
+      blade_force:
+        value: 48.8101286
+        unit: kN
+        rel_tol: 1.0e-06
+      allowed_speed:
+        value: 734.282715
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-6203-V2
+  title: Clamped ends with air load
+  kind: hand_calculation
+  source: 2 kPa of air pressure added.
+  inputs:
+    radius: 400 mm
+    speed: 1500 rpm
+    width: 300 mm
+    thickness: 6 mm
+    chord: 350 mm
+    blade_angle: 40 deg
+    fixation: clamped
+    air_pressure: 2000 Pa
+    allowed_stress: 100 MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      stress:
+        value: 447.627711
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.03714068
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_speed:
+        value: 702.022854
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-6203-V3
+  title: Thin short blade
+  kind: hand_calculation
+  source: 3 mm thick and 200 mm long.
+  inputs:
+    radius: 400 mm
+    speed: 1500 rpm
+    width: 300 mm
+    thickness: 3 mm
+    chord: 200 mm
+    blade_angle: 40 deg
+    allowed_stress: 160 MPa
+  expect:
+    warnings:
+    - short_blade
+    - overstressed
+    - large_deflection
+    results:
+      stress:
+        value: 1335.38313
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 40.515265
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-6203-B1
+  title: Radial blade
+  kind: boundary
+  source: No bending from its own mass.
+  inputs:
+    radius: 400 mm
+    speed: 1500 rpm
+    width: 300 mm
+    thickness: 6 mm
+    chord: 350 mm
+    blade_angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-06
+- id: Q-6203-R1
+  title: Block instead of a blade
+  kind: reject
+  source: 80 mm thick.
+  inputs:
+    radius: 400 mm
+    speed: 1500 rpm
+    width: 300 mm
+    thickness: 80 mm
+    chord: 350 mm
+    blade_angle: 40 deg
+  expect_error: out_of_scope

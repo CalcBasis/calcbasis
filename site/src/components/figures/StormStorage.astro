@@ -1,0 +1,18 @@
+---
+/** Inflow, pumped flow and stored volume of a pump station over time. Slots: Qi (inflow), Qo (pumped flow), Vp (peak volume), tp (time of the peak). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 288" role="img" aria-label="While more water comes in than the pumps take, the storage fills; it peaks where the inflow falls to the pumped flow.">
+  <Defs />
+  <path d="M50 14 V130 H440" fill="none" stroke="#3a4a52" stroke-width="1.5" /><path d="M50 150 V262 H440" fill="none" stroke="#3a4a52" stroke-width="1.5" />
+  <path d="M130 78 V63 L170 30 L274 78 Z" fill="#cfe3ee" /><path d="M50 130 L170 30 L390 130" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <path d="M50 130 H84 V110 H130 V78 H330 V110 H372 V130 H440" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M50 262 Q70 260 84 250 Q104 240 130 226 Q180 176 274 172 Q316 176 330 236 Q350 244 372 254 L390 252 H440" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M50 250 H84 V110 M50 226 H130 V78 M50 172 H274 V78" /></g><circle cx="274" cy="78" r="4" fill="#b93a0a" /><circle cx="274" cy="172" r="4" fill="#b93a0a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M274 172 V262" stroke-dasharray="3 3" /></g>
+  <g class="sym"><Sym s={l.Qi} x={196} y={32} /><Sym s={l.Qo} x={338} y={96} /><Sym s={l.Vp} x={44} y={176} anchor="end" /><Sym s={l.tp} x={274} y={278} anchor="middle" /></g>
+  <g class="note"><text x="436" y="146" text-anchor="end">time</text><text x="436" y="280" text-anchor="end">time</text><text x="58" y="22">flow</text><text x="58" y="160">stored volume</text><text x="136" y="224">second pump starts</text><text x="92" y="248">first pump starts</text></g>
+</svg>

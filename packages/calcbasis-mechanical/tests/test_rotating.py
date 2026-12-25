@@ -448,3 +448,235 @@ def test_fan_laws_go_back_to_the_start():
     )
     assert back["new_power"] == pytest.approx(3.0, rel=1e-12)
     assert back["sound_change"] == pytest.approx(-there["sound_change"], rel=1e-12)
+
+
+def test_opposed_stages_cancel_the_thrust():
+    base = {"stage_pressure": "500 kPa", "seal_diameter": "200 mm", "hub_diameter": "90 mm"}
+    assert _run("Q-3104", stages=4, opposed_stages=4, **base)["bearing_load"] == pytest.approx(0.0, abs=1e-12)
+
+
+def test_vaneless_diffusers_in_a_row_equal_one_long_diffuser():
+    k = 1.33
+    whole = _run("Q-7303", inlet_mach=0.95, inlet_angle="28 deg", radius_ratio=1.8, heat_capacity_ratio=k)
+    first = _run("Q-7303", inlet_mach=0.95, inlet_angle="28 deg", radius_ratio=1.2, heat_capacity_ratio=k)
+    second = _run(
+        "Q-7303",
+        inlet_mach=first["outlet_mach"],
+        inlet_angle=f"{first['outlet_angle']} deg",
+        radius_ratio=1.5,
+        heat_capacity_ratio=k,
+    )
+    assert second["outlet_mach"] == pytest.approx(whole["outlet_mach"], rel=1e-9)
+    assert first["pressure_ratio"] * second["pressure_ratio"] == pytest.approx(whole["pressure_ratio"], rel=1e-9)
+
+
+def test_diffuser_follows_the_impeller():
+    # the state behind the impeller of Q-7301 brought to rest again gives its total pressure
+    wheel = _run(
+        "Q-7301",
+        mass_flow="18000 kg/hour",
+        diameter="400 mm",
+        speed="15000 rpm",
+        blade_angle="50 deg",
+        slip_factor=0.88,
+        flow_ratio=0.28,
+        inlet_pressure="100 kPa",
+        inlet_temperature="20 degC",
+        heat_capacity_ratio=1.4,
+        molar_mass="28.96 g/mol",
+        efficiency=0.88,
+    )
+    total = wheel["static_pressure"] * (1.0 + 0.2 * wheel["outlet_mach"] ** 2) ** 3.5
+    assert total == pytest.approx(100.0 * wheel["total_pressure_ratio"], rel=1e-12)
+
+
+def test_indicated_work_agrees_with_the_flywheel_calculation():
+    base = {"bore": "250 mm", "stroke": "180 mm", "rod_length": "450 mm", "clearance": 0.08}
+    base |= {"suction_pressure": "100 kPa", "discharge_pressure": "400 kPa", "speed": "500 rpm"}
+    one = _run("Q-8005", compression_exponent=1.3, **base)
+    two = _run("Q-8008", exponent=1.3, acting="single", cranks=[{"angle": "0 deg"}], irregularity=0.02, **base)
+    assert two["work_per_turn"] == pytest.approx(one["work"], rel=1e-12)
+
+
+def test_moving_masses_do_no_work_over_a_turn():
+    base = {"bore": "250 mm", "stroke": "180 mm", "rod_length": "450 mm", "clearance": 0.08, "exponent": 1.3}
+    base |= {"suction_pressure": "100 kPa", "discharge_pressure": "400 kPa", "speed": "500 rpm", "irregularity": 0.02}
+    light = _run("Q-8008", acting="double", cranks=[{"angle": "0 deg"}], **base)
+    heavy = _run("Q-8008", acting="double", cranks=[{"angle": "0 deg"}], moving_mass="80 kg", **base)
+    assert heavy["work_per_turn"] == pytest.approx(light["work_per_turn"], rel=1e-12)
+    assert heavy["energy_swing"] != pytest.approx(light["energy_swing"], rel=1e-3)
+
+
+def test_ram_with_many_waves_gives_the_energy_of_a_rigid_column():
+    # with many pressure waves the lifted volume times the head difference equals the kinetic energy of the column
+    r = _run(
+        "Q-4205",
+        drive_head="2 m",
+        delivery_head="6 m",
+        pipe_length="20 m",
+        pipe_diameter="100 mm",
+        steady_velocity="3 m/s",
+        closing_velocity="2 m/s",
+    )
+    lifted = r["daily_volume"] / (1440.0 * r["beats"])
+    area = math.pi / 4.0 * 0.1**2
+    assert r["delivery_steps"] > 20
+    assert lifted == pytest.approx(area * 20.0 * 2.0**2 / (2.0 * 9.80665 * 4.0), rel=1e-3)
+
+
+def test_recycle_brings_the_machine_to_its_control_line():
+    r = _run(
+        "Q-7202",
+        surge_flow="8000 m**3/h",
+        net_mass_flow="30000 kg/hour",
+        suction_pressure="500 kPa",
+        suction_temperature="25 degC",
+        recycle_temperature="45 degC",
+        molar_mass="28.96 g/mol",
+    )
+    density = 500.0 * 28.96 / (8.314462618 * (r["mixed_temperature"] + 273.15))
+    assert r["suction_mass_flow"] / density == pytest.approx(r["control_flow"], rel=1e-9)
+
+
+def test_more_vanes_raise_the_displacement():
+    base = {"cylinder_diameter": "200 mm", "rotor_diameter": "170 mm", "length": "250 mm", "outlet_angle": "40 deg"}
+    base |= {"speed": "1450 rpm", "volumetric_efficiency": 0.9, "exponent": 1.3}
+    sizes = [_run("Q-8105", vanes=z, **base)["displacement"] for z in (4, 6, 8, 12)]
+    assert sizes == sorted(sizes)
+
+
+def test_polytropic_work_lies_between_the_isentropic_and_the_real_work():
+    r = _run(
+        "Q-7004",
+        suction_pressure="100 kPa",
+        discharge_pressure="300 kPa",
+        suction_volume="0.8 m**3/kg",
+        discharge_volume="0.39 m**3/kg",
+        isentropic_volume=f"{0.8 * 3 ** (-1 / 1.4)} m**3/kg",
+        suction_enthalpy="280 kJ/kg",
+        discharge_enthalpy=f"{3.5 * 300 * 0.39} kJ/kg",
+        isentropic_enthalpy=f"{3.5 * 300 * 0.8 * 3 ** (-1 / 1.4)} kJ/kg",
+    )
+    assert r["isentropic_efficiency"] < r["polytropic_efficiency"] < 1.0
+
+
+def test_storage_keeps_the_water_balance():
+    inflow = [
+        {"time": f"{t} min", "flow": f"{q} m**3/h"} for t, q in ((0, 100), (20, 900), (50, 1500), (90, 300), (300, 0))
+    ]
+    pumps = [
+        {"flow": "350 m**3/h", "start_volume": "15 m**3", "stop_volume": "3 m**3"},
+        {"flow": "350 m**3/h", "start_volume": "40 m**3", "stop_volume": "10 m**3"},
+        {"flow": "350 m**3/h", "start_volume": "60 m**3", "stop_volume": "20 m**3"},
+    ]
+    r = _run("Q-5005", inflow=inflow, pumps=pumps, capacity="120 m**3", initial_volume="8 m**3")
+    assert r["spilled_volume"] > 0.0
+    left = 8.0 + r["inflow_volume"] - r["pumped_volume"] - r["spilled_volume"]
+    assert r["final_volume"] == pytest.approx(left, abs=1e-6)
+
+
+def test_ejector_draws_less_against_a_higher_back_pressure():
+    base = {"primary_flow": "300 m**3/h", "nozzle_diameter": "50 mm", "tube_diameter": "120 mm", "recovery": 0.7}
+    flows = [_run("Q-8404", back_pressure=f"{p} Pa", **base)["entrained_flow"] for p in (0, 50, 100, 200)]
+    assert flows == sorted(flows, reverse=True)
+
+
+def test_compressor_stages_keep_the_work_and_the_tip_speed_limit():
+    for limit in (180, 240, 330):
+        r = _run(
+            "Q-7101",
+            suction_flow="8000 m**3/h",
+            polytropic_work="95 kJ/kg",
+            head_coefficient=0.48,
+            flow_coefficient=0.07,
+            largest_tip_speed=f"{limit} m/s",
+            suction_temperature="30 degC",
+            molar_mass="19 g/mol",
+            heat_capacity_ratio=1.27,
+            polytropic_efficiency=0.79,
+        )
+        assert r["tip_speed"] <= limit * (1.0 + 1e-12)
+        assert r["stages"] * 0.48 * r["tip_speed"] ** 2 == pytest.approx(95000.0, rel=1e-9)
+
+
+def test_disc_friction_regimes_meet_without_a_jump():
+    base = {"disc_diameter": "300 mm", "gap": "5 mm", "density": "900 kg/m**3", "viscosity": "60 mPa*s"}
+    runs = [_run("Q-3008", speed=f"{30.0 * 1.02**i} rpm", **base) for i in range(320)]
+    assert {r["regime"] for r in runs} >= {1, 2, 3}
+    for slow, fast in zip(runs, runs[1:], strict=False):
+        assert 1.0 < fast["torque"] / slow["torque"] < 1.05
+
+
+def test_equivalent_duct_goes_back_and_forth():
+    for shape in ("rectangular", "flat_oval"):
+        there = _run("Q-6102", shape=shape, height="250 mm", width="700 mm")
+        back = _run("Q-6102", shape=shape, height="250 mm", equivalent_diameter=f"{there['diameter']!r} mm")
+        assert back["duct_width"] == pytest.approx(700.0, rel=1e-9)
+
+
+def test_surge_disturbance_changes_sign_at_the_dynamic_limit():
+    base = {
+        "tip_speed": "300 m/s",
+        "sound_speed": "340 m/s",
+        "plenum_volume": "1.2 m**3",
+        "duct_area": "0.02 m**2",
+        "duct_length": "2 m",
+        "throttle_slope": 5.0,
+    }
+    limit = _run("Q-7205", compressor_slope=0.1, **base)["dynamic_limit"]
+    assert _run("Q-7205", compressor_slope=0.99 * limit, **base)["growth_rate"] < 0.0
+    assert _run("Q-7205", compressor_slope=1.01 * limit, **base)["growth_rate"] > 0.0
+
+
+def test_pump_runs_where_the_curves_cross():
+    base = {"duty_flow": "80 m**3/h", "static_head": "12 m", "friction_head": "9 m", "flow_margin": 1.15}
+    r = _run("Q-2001", pump_head="27 m", shutoff_head="33 m", **base)
+    system = 12.0 + 9.0 * (r["running_flow"] / 80.0) ** 2
+    pump = 33.0 - 6.0 * (r["running_flow"] / r["rated_flow"]) ** 2
+    assert r["running_head"] == pytest.approx(system, rel=1e-12) == pytest.approx(pump, rel=1e-12)
+
+
+def test_inducer_diameter_is_the_best_one():
+    r = _run("Q-2108", flow="120 m**3/h", speed="3550 rpm", npsh="2 m", hub_ratio=0.25)
+    back = _run(
+        "Q-2108",
+        flow="120 m**3/h",
+        speed="3550 rpm",
+        npsh="2 m",
+        hub_ratio=0.25,
+        known_cavitation_number=r["cavitation_number"],
+    )
+    assert back["least_npsh"] == pytest.approx(2.0, rel=1e-9)
+    assert back["least_diameter"] == pytest.approx(r["tip_diameter"], rel=1e-9)
+
+
+def test_impeller_eye_is_at_the_least_npsh():
+    base = {"flow": "150 m**3/h", "speed": "1480 rpm", "hub_diameter": "40 mm", "velocity_coefficient": 1.2}
+    best = _run("Q-3001", blade_coefficient=0.25, **base)
+    for factor in (0.97, 1.03):
+        other = _run("Q-3001", blade_coefficient=0.25, eye_diameter=f"{factor * best['best_diameter']} mm", **base)
+        assert other["npsh"] > best["npsh"]
+
+
+def test_air_lift_needs_less_air_with_more_submergence():
+    base = {"water_flow": "20 m**3/h", "diameter": "100 mm", "lift": "3 m"}
+    air = [_run("Q-4204", submergence=f"{s} m", **base)["air_flow"] for s in (4, 6, 8, 10)]
+    assert air == sorted(air, reverse=True)
+
+
+def test_repeated_motor_starts_settle_at_the_limit():
+    r = _run(
+        "Q-9105",
+        inertia="2 kg*m**2",
+        speed="1480 rpm",
+        motor_torque="500 N*m",
+        load_torque="100 N*m",
+        rotor_heat_capacity="8 kJ/K",
+        allowed_rise="70 delta_degC",
+        cooling_time="25 min",
+    )
+    rise = 0.0
+    for _ in range(500):
+        peak = rise + r["rotor_rise"]
+        rise = peak * math.exp(-r["time_between_starts"] / 25.0)
+    assert peak == pytest.approx(70.0, rel=1e-9)

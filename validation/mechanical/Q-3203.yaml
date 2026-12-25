@@ -1,0 +1,129 @@
+calculation: mechanical/Q-3203
+cases:
+- id: Q-3203-V1
+  title: Two critical speeds and three multiples
+  kind: hand_calculation
+  source: Seventh order of 9000 rpm at 1285.7 rpm is 14.3 % below, 2100 rpm is 16.7 % above.
+  inputs:
+    criticals: &id001
+    - speed: 2100 rpm
+    - speed: 9000 rpm
+    least_speed: 1500 rpm
+    largest_speed: 1800 rpm
+    excitations: &id002
+    - multiple: 1
+    - multiple: 2
+    - multiple: 7
+    needed_margin: 0.15
+  expect:
+    warnings:
+    - small_margin
+    results:
+      least_margin:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      nearest_resonance:
+        value: 1285.71429
+        unit: rpm
+        rel_tol: 1.0e-06
+      nearest_critical:
+        value: 9000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      nearest_multiple:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonances_inside:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-3203-V2
+  title: Less distance wanted
+  kind: hand_calculation
+  source: 10 % leaves a free range.
+  inputs:
+    criticals: *id001
+    least_speed: 1500 rpm
+    largest_speed: 1800 rpm
+    excitations: *id002
+    needed_margin: 0.1
+  expect:
+    no_warnings: true
+    results:
+      least_margin:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_low:
+        value: 1428.57143
+        unit: rpm
+        rel_tol: 1.0e-06
+      free_high:
+        value: 1909.09091
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-3203-V3
+  title: Resonance inside
+  kind: hand_calculation
+  source: 1000 to 1800 rpm holds 1050 and 1285.7 rpm.
+  inputs:
+    criticals: *id001
+    least_speed: 1000 rpm
+    largest_speed: 1800 rpm
+    excitations: *id002
+    needed_margin: 0.15
+  expect:
+    warnings:
+    - resonance
+    results:
+      least_margin:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      resonances_inside:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      nearest_resonance:
+        value: 1285.71429
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-3203-B1
+  title: One speed, one critical speed above
+  kind: boundary
+  source: Exactly the distance that is wanted.
+  inputs:
+    criticals:
+    - speed: 1800 rpm
+    least_speed: 1500 rpm
+    excitations:
+    - multiple: 1
+    needed_margin: 0.2
+  expect:
+    no_warnings: true
+    results:
+      least_margin:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_low:
+        value: 0.0
+        unit: rpm
+        abs_tol: 1.0e-06
+      free_high:
+        value: 1500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-3203-R1
+  title: Range upside down
+  kind: reject
+  source: 1200 rpm as the largest speed.
+  inputs:
+    criticals: *id001
+    least_speed: 1500 rpm
+    largest_speed: 1200 rpm
+    excitations: *id002
+    needed_margin: 0.15
+  expect_error: invalid_value

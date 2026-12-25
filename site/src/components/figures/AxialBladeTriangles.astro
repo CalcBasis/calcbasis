@@ -1,0 +1,18 @@
+---
+/** Row of axial fan blades with the velocity triangles before and behind it. Slots: cm and cm2 (axial velocity), b1 and b2 (flow angles), cu (swirl). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 236" role="img" aria-label="Air meets the moving blades at a steep angle and leaves them turned towards the axial direction, with some swirl.">
+  <Defs />
+  <g fill="#dfe7ea" stroke="#14232b" stroke-width="2"><path d="M176 72 C196 48 220 32 252 28 C226 42 200 58 176 72 Z" /><path d="M176 128 C196 104 220 88 252 84 C226 98 200 114 176 128 Z" /><path d="M176 184 C196 160 220 144 252 140 C226 154 200 170 176 184 Z" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="214" y1="190" x2="214" y2="226" marker-end="url(#ah)" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="30" y1="150" x2="120" y2="150" marker-end="url(#ah)" /><line x1="310" y1="150" x2="400" y2="150" marker-end="url(#ah)" /></g>
+  <g stroke="#14232b" stroke-width="2" fill="none"><line x1="30" y1="150" x2="120" y2="40" marker-end="url(#ah)" /><line x1="310" y1="150" x2="400" y2="92" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="400" y1="40" x2="400" y2="90" marker-end="url(#ah)" /></g><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M120 150 V40 M400 150 V92" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M58 150 A28 28 0 0 0 47.7 128.3" /><path d="M340 150 A30 30 0 0 0 335.2 133.7" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M310 150 L400 40" /></g></g>
+  <g class="sym"><Sym s={l.cm} x={75} y={168} anchor="middle" /><Sym s={l.cm2} x={355} y={168} anchor="middle" /><Sym s={l.b1} x={64} y={134} /><Sym s={l.b2} x={346} y={140} /><Sym s={l.cu} x={408} y={68} /></g>
+  <g class="note"><text x="75" y="200" text-anchor="middle">before the blades</text><text x="355" y="200" text-anchor="middle">behind the blades</text><text x="222" y="214">motion</text></g>
+</svg>

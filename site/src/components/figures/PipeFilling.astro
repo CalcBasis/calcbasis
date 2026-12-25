@@ -1,0 +1,17 @@
+---
+/** Pump that fills an empty rising pipeline. Slots: z (height), L (length), D (diameter), Qa (flow at the start), hv (head of the throttle valve). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 266" role="img" aria-label="The water front climbs in the pipe, so the pump works against little head at first.">
+  <Defs />
+  <rect x="16" y="196" width="76" height="46" fill="#cfe3ee" /><path d="M16 180 V242 H92 V180" fill="none" stroke="#14232b" stroke-width="2" /><path d="M16 196 H92" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M92 226 H126" stroke="#14232b" stroke-width="2" /><circle cx="142" cy="222" r="16" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M134 212 L154 222 L134 232 Z" fill="#14232b" />
+  <path d="M158 222 H176 M176 212 V232 L198 212 V232 Z M198 222 H212" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M212 214 L320 132 L327 141 L219 224 Z" fill="#8fbdd2" /><path d="M212 214 L426 52 M219 224 L433 62" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="300" y1="154" x2="352" y2="115" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="446" y1="58" x2="446" y2="195" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M94 196 H452 M434 57 H452" /><line x1="236" y1="234" x2="446" y2="76" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.z} x={440} y={132} anchor="end" /><Sym s={l.L} x={352} y={178} /><Sym s={l.D} x={268} y={162} anchor="end" /><Sym s={l.Qa} x={290} y={118} anchor="end" /><Sym s={l.hv} x={187} y={250} anchor="middle" /></g>
+  <g class="note"><text x="142" y="258" text-anchor="middle">pump</text><text x="270" y="96" text-anchor="middle">water front</text></g>
+</svg>

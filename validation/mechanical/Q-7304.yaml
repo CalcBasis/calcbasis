@@ -1,0 +1,208 @@
+calculation: mechanical/Q-7304
+cases:
+- id: Q-7304-V1
+  title: Subsonic stage
+  kind: hand_calculation
+  source: Diffusion factors from the angles, equation (266) of SP-36; reaction from the kinetic energies.
+  inputs:
+    diameter: 500 mm
+    speed: 8000 rpm
+    axial_velocity: 130 m/s
+    inlet_angle: 15 deg
+    relative_outlet_angle: 35 deg
+    rotor_solidity: 1.2
+    stator_solidity: 1.1
+    total_temperature: 15 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.96 g/mol
+    efficiency: 0.88
+  expect:
+    no_warnings: true
+    results:
+      blade_speed:
+        value: 209.43951
+        unit: m/s
+        rel_tol: 1.0e-06
+      work:
+        value: 17.5047732
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 1.1989164
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 17.4201871
+        unit: K
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.620704278
+        unit: '1'
+        rel_tol: 1.0e-06
+      work_coefficient:
+        value: 0.399060975
+        unit: '1'
+        rel_tol: 1.0e-06
+      reaction:
+        value: 0.634152302
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotor_diffusion:
+        value: 0.43094216
+        unit: '1'
+        rel_tol: 1.0e-06
+      stator_diffusion:
+        value: 0.450679357
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotor_velocity_ratio:
+        value: 0.729034148
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_inlet_angle:
+        value: 53.3311032
+        unit: deg
+        rel_tol: 1.0e-06
+      outlet_angle:
+        value: 42.3293126
+        unit: deg
+        rel_tol: 1.0e-06
+      relative_mach:
+        value: 0.649890762
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7304-V2
+  title: Too much turning and high speed
+  kind: hand_calculation
+  source: Wide spacing, no inlet swirl.
+  inputs:
+    diameter: 500 mm
+    speed: 11000 rpm
+    axial_velocity: 130 m/s
+    inlet_angle: 0 deg
+    relative_outlet_angle: 20 deg
+    rotor_solidity: 0.8
+    stator_solidity: 0.8
+    total_temperature: 15 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.96 g/mol
+    efficiency: 0.88
+  expect:
+    warnings:
+    - rotor_overloaded
+    - stator_overloaded
+    - high_mach
+    results:
+      blade_speed:
+        value: 287.979327
+        unit: m/s
+        rel_tol: 1.0e-06
+      work:
+        value: 69.3060252
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 1.95230108
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 68.9711266
+        unit: K
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.451421293
+        unit: '1'
+        rel_tol: 1.0e-06
+      work_coefficient:
+        value: 0.835696086
+        unit: '1'
+        rel_tol: 1.0e-06
+      reaction:
+        value: 0.582151957
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotor_diffusion:
+        value: 1.03820517
+        unit: '1'
+        rel_tol: 1.0e-06
+      stator_diffusion:
+        value: 1.07463343
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotor_velocity_ratio:
+        value: 0.437847071
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_inlet_angle:
+        value: 65.70457
+        unit: deg
+        rel_tol: 1.0e-06
+      outlet_angle:
+        value: 61.6232358
+        unit: deg
+        rel_tol: 1.0e-06
+      relative_mach:
+        value: 0.942269914
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7304-B1
+  title: Reaction of one half
+  kind: boundary
+  source: Symmetric triangles load rotor and stator alike.
+  inputs:
+    diameter: 500 mm
+    speed: 8000 rpm
+    axial_velocity: 130 m/s
+    inlet_angle: 25 deg
+    relative_outlet_angle: 25 deg
+    rotor_solidity: 1.2
+    stator_solidity: 1.2
+    total_temperature: 15 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.96 g/mol
+    efficiency: 0.88
+  expect:
+    no_warnings: true
+    results:
+      reaction:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotor_diffusion:
+        value: 0.460084529
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7304-R1
+  title: Rotor without work
+  kind: reject
+  source: Relative angle of 70°.
+  inputs:
+    diameter: 500 mm
+    speed: 8000 rpm
+    axial_velocity: 130 m/s
+    inlet_angle: 15 deg
+    relative_outlet_angle: 70 deg
+    rotor_solidity: 1.2
+    stator_solidity: 1.1
+    total_temperature: 15 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.96 g/mol
+    efficiency: 0.88
+  expect_error: out_of_scope
+- id: Q-7304-R2
+  title: Axial velocity impossible
+  kind: reject
+  source: 900 m/s.
+  inputs:
+    diameter: 500 mm
+    speed: 8000 rpm
+    axial_velocity: 900 m/s
+    inlet_angle: 15 deg
+    relative_outlet_angle: -20 deg
+    rotor_solidity: 1.2
+    stator_solidity: 1.1
+    total_temperature: 15 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.96 g/mol
+    efficiency: 0.88
+  expect_error: out_of_scope

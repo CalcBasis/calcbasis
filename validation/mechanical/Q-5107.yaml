@@ -1,0 +1,157 @@
+calculation: mechanical/Q-5107
+cases:
+- id: Q-5107-V1
+  title: Two kilometres of 250 mm
+  kind: hand_calculation
+  source: Flow by root search at each front position, time by quadrature (scipy).
+  inputs:
+    shutoff_head: 60 m
+    duty_flow: 300 m**3/h
+    duty_head: 45 m
+    static_height: 25 m
+    length: 2000 m
+    diameter: 250 mm
+    shutoff_power: 25 kW
+    duty_power: 55 kW
+    motor_power: 110 kW
+    largest_flow: 700 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      start_flow:
+        value: 597.08257
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      start_flow_ratio:
+        value: 1.99027523
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_flow:
+        value: 285.454669
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      filling_time:
+        value: 14.9322417
+        unit: min
+        rel_tol: 1.0e-06
+      fill_volume:
+        value: 98.1747704
+        unit: m**3
+        rel_tol: 1.0e-06
+      fill_velocity:
+        value: 3.37879618
+        unit: m/s
+        rel_tol: 1.0e-06
+      throttle_head:
+        value: 44.8530576
+        unit: m
+        rel_tol: 1.0e-06
+      start_power:
+        value: 84.708257
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_load:
+        value: 0.770075064
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5107-V2
+  title: Steep line, small motor
+  kind: hand_calculation
+  source: Fittings count, the pump runs out and the motor is too small.
+  inputs:
+    shutoff_head: 60 m
+    duty_flow: 300 m**3/h
+    duty_head: 45 m
+    static_height: 55 m
+    length: 800 m
+    diameter: 200 mm
+    friction_factor: 0.025
+    station_loss: 3
+    shutoff_power: 25 kW
+    duty_power: 55 kW
+    motor_power: 60 kW
+    largest_flow: 400 m**3/h
+  expect:
+    warnings:
+    - runout
+    - motor_overload
+    results:
+      start_flow:
+        value: 573.207991
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      final_flow:
+        value: 92.7503624
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      filling_time:
+        value: 6.11521699
+        unit: min
+        rel_tol: 1.0e-06
+      throttle_head:
+        value: 43.5650159
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-5107-B1
+  title: Short level pipe
+  kind: boundary
+  source: 'One metre: start and end nearly agree.'
+  inputs:
+    shutoff_head: 60 m
+    duty_flow: 300 m**3/h
+    duty_head: 45 m
+    static_height: 0 m
+    length: 1 m
+    diameter: 250 mm
+  expect:
+    no_warnings: true
+    results:
+      start_flow:
+        value: 597.08257
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      final_flow:
+        value: 596.85101
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      filling_time:
+        value: 0.00493368025
+        unit: min
+        rel_tol: 1.0e-06
+- id: Q-5107-R1
+  title: Pump too weak
+  kind: reject
+  source: 70 m to climb.
+  inputs:
+    shutoff_head: 60 m
+    duty_flow: 300 m**3/h
+    duty_head: 45 m
+    static_height: 70 m
+    length: 2000 m
+    diameter: 250 mm
+  expect_error: out_of_scope
+- id: Q-5107-R2
+  title: Pipe shorter than its height
+  kind: reject
+  source: 20 m.
+  inputs:
+    shutoff_head: 60 m
+    duty_flow: 300 m**3/h
+    duty_head: 45 m
+    static_height: 25 m
+    length: 20 m
+    diameter: 250 mm
+  expect_error: invalid_value
+- id: Q-5107-R3
+  title: Motor without powers
+  kind: reject
+  source: The load needs the power curve.
+  inputs:
+    shutoff_head: 60 m
+    duty_flow: 300 m**3/h
+    duty_head: 45 m
+    static_height: 25 m
+    length: 2000 m
+    diameter: 250 mm
+    motor_power: 110 kW
+  expect_error: missing_input

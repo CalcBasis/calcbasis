@@ -1,0 +1,192 @@
+calculation: mechanical/Q-3105
+cases:
+- id: Q-3105-V1
+  title: Volute pump at low flow
+  kind: hand_calculation
+  source: Deflection by integration of the bending energy.
+  inputs:
+    head: 60 m
+    impeller_diameter: 320 mm
+    outlet_width: 30 mm
+    radial_coefficient: 0.3
+    overhang: 180 mm
+    bearing_span: 300 mm
+    overhang_diameter: 50 mm
+    span_diameter: 60 mm
+    impeller_mass: 12 kg
+    ring_clearance: 0.5 mm
+  expect:
+    no_warnings: true
+    results:
+      radial_thrust:
+        value: 1694.58912
+        unit: N
+        rel_tol: 1.0e-06
+      total_load:
+        value: 1812.26892
+        unit: N
+        rel_tol: 1.0e-06
+      near_bearing:
+        value: 2899.63027
+        unit: N
+        rel_tol: 1.0e-06
+      far_bearing:
+        value: 1087.36135
+        unit: N
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 326.208406
+        unit: N*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 26.5818523
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.100549369
+        unit: mm
+        rel_tol: 1.0e-06
+      clearance_use:
+        value: 0.402197476
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3105-V2
+  title: Slim shaft that touches
+  kind: hand_calculation
+  source: Head of 120 m, shaft of 35 mm.
+  inputs:
+    head: 120 m
+    impeller_diameter: 320 mm
+    outlet_width: 30 mm
+    radial_coefficient: 0.3
+    overhang: 180 mm
+    bearing_span: 300 mm
+    overhang_diameter: 35 mm
+    span_diameter: 60 mm
+    ring_clearance: 0.4 mm
+    density: 900 kg/m**3
+    elastic_modulus: 200 GPa
+  expect:
+    warnings:
+    - contact
+    results:
+      radial_thrust:
+        value: 3050.26042
+        unit: N
+        rel_tol: 1.0e-06
+      total_load:
+        value: 3050.26042
+        unit: N
+        rel_tol: 1.0e-06
+      near_bearing:
+        value: 4880.41667
+        unit: N
+        rel_tol: 1.0e-06
+      far_bearing:
+        value: 1830.15625
+        unit: N
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 549.046875
+        unit: N*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 130.43838
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.480169816
+        unit: mm
+        rel_tol: 1.0e-06
+      clearance_use:
+        value: 2.40084908
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3105-V3
+  title: Pump with a vaned diffuser
+  kind: hand_calculation
+  source: Upper estimate of 0.09 for the coefficient; short overhang.
+  inputs:
+    head: 60 m
+    impeller_diameter: 320 mm
+    outlet_width: 30 mm
+    radial_coefficient: 0.09
+    overhang: 60 mm
+    bearing_span: 300 mm
+    overhang_diameter: 50 mm
+    span_diameter: 60 mm
+  expect:
+    warnings:
+    - short_overhang
+    results:
+      radial_thrust:
+        value: 508.376736
+        unit: N
+        rel_tol: 1.0e-06
+      total_load:
+        value: 508.376736
+        unit: N
+        rel_tol: 1.0e-06
+      near_bearing:
+        value: 610.052083
+        unit: N
+        rel_tol: 1.0e-06
+      far_bearing:
+        value: 101.675347
+        unit: N
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 30.5026042
+        unit: N*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 2.4855758
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.00197567972
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-3105-B1
+  title: No radial thrust
+  kind: boundary
+  source: Only the weight of 10 kg is left.
+  inputs:
+    head: 60 m
+    impeller_diameter: 320 mm
+    outlet_width: 30 mm
+    radial_coefficient: 0
+    overhang: 180 mm
+    bearing_span: 300 mm
+    overhang_diameter: 50 mm
+    span_diameter: 60 mm
+    impeller_mass: 10 kg
+  expect:
+    no_warnings: true
+    results:
+      radial_thrust:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      total_load:
+        value: 98.0665
+        unit: N
+        rel_tol: 1.0e-06
+      near_bearing:
+        value: 156.9064
+        unit: N
+        rel_tol: 1.0e-06
+- id: Q-3105-R1
+  title: Outlet wider than the impeller
+  kind: reject
+  source: 400 mm.
+  inputs:
+    head: 60 m
+    impeller_diameter: 320 mm
+    outlet_width: 400 mm
+    radial_coefficient: 0.3
+    overhang: 180 mm
+    bearing_span: 300 mm
+    overhang_diameter: 50 mm
+    span_diameter: 60 mm
+  expect_error: invalid_value

@@ -1,0 +1,140 @@
+calculation: mechanical/Q-7108
+cases:
+- id: Q-7108-V1
+  title: Geared compressor
+  kind: hand_calculation
+  source: Oil 4.3 kg/s times 2 times 18 = 154.8 kW.
+  inputs:
+    gas_power: 5000 kW
+    oil_flow: 300 L/min
+    oil_rise: 18 K
+    leakage_share: 0.02
+    seal_loss: 5 kW
+    gear_efficiency: 0.98
+    driver_power: 6500 kW
+  expect:
+    no_warnings: true
+    results:
+      inner_power:
+        value: 5100.0
+        unit: kW
+        rel_tol: 1.0e-06
+      mechanical_loss:
+        value: 159.8
+        unit: kW
+        rel_tol: 1.0e-06
+      coupling_power:
+        value: 5259.8
+        unit: kW
+        rel_tol: 1.0e-06
+      driver_output:
+        value: 5367.14286
+        unit: kW
+        rel_tol: 1.0e-06
+      gear_loss:
+        value: 107.342857
+        unit: kW
+        rel_tol: 1.0e-06
+      mechanical_efficiency:
+        value: 0.969618617
+        unit: '1'
+        rel_tol: 1.0e-06
+      overall_efficiency:
+        value: 0.931594357
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_rating:
+        value: 5903.85714
+        unit: kW
+        rel_tol: 1.0e-06
+      driver_load:
+        value: 0.825714286
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7108-V2
+  title: Driver with little reserve
+  kind: hand_calculation
+  source: Bearing loss given.
+  inputs:
+    gas_power: 950 kW
+    bearing_loss: 30 kW
+    driver_power: 1000 kW
+  expect:
+    warnings:
+    - small_reserve
+    results:
+      coupling_power:
+        value: 980.0
+        unit: kW
+        rel_tol: 1.0e-06
+      driver_load:
+        value: 0.98
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_rating:
+        value: 1078.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-7108-V3
+  title: Small machine with a large loss
+  kind: hand_calculation
+  source: 200 kW of gas power.
+  inputs:
+    gas_power: 200 kW
+    bearing_loss: 40 kW
+    driver_power: 220 kW
+  expect:
+    warnings:
+    - large_loss
+    - driver_overload
+    results:
+      mechanical_efficiency:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      driver_load:
+        value: 1.09090909
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7108-B1
+  title: Magnetic bearings without gear
+  kind: boundary
+  source: No loss at all.
+  inputs:
+    gas_power: 200 kW
+    bearing_loss: 0 kW
+    driver_reserve: 0
+    driver_power: 200 kW
+  expect:
+    no_warnings: true
+    results:
+      driver_output:
+        value: 200.0
+        unit: kW
+        rel_tol: 1.0e-06
+      overall_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      driver_load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7108-R1
+  title: Oil flow without its rise
+  kind: reject
+  source: Both are needed.
+  inputs:
+    gas_power: 200 kW
+    oil_flow: 50 L/min
+  expect_error: missing_input
+- id: Q-7108-R2
+  title: Loss given twice
+  kind: reject
+  source: Oil and bearing loss.
+  inputs:
+    gas_power: 5000 kW
+    oil_flow: 300 L/min
+    oil_rise: 18 K
+    bearing_loss: 40 kW
+  expect_error: missing_input

@@ -426,3 +426,318 @@ def octave_levels(overall: float, corrections) -> dict:
 
 
 OCTAVES = (31, 63, 125, 250, 500, 1000, 2000, 4000, 8000)
+
+
+SLURRY_TRAIN = _own(
+    "Pumps in series",
+    "Each pump adds density times gravity times its head to the pressure that arrives; the last casing carries the sum.",
+)
+PRESSURE_FORCE = _own(
+    "Balance of the axial forces on a pump rotor",
+    "Pressure difference times ring area for each impeller, weight less buoyancy, and the axial momentum of the inflow.",
+)
+HEAT_BALANCE = _own("Heat balance of a liquid stream", "The lost power warms the liquid that carries it away.")
+FILLING = _own(
+    "Pump that fills an empty pipeline",
+    "At every position of the water front the head of the pump equals the height and the friction reached so far; the "
+    "time follows from the volume over the flow.",
+)
+GAS_NETWORK = _own(
+    "Compressors on one gas line",
+    "Machines side by side share suction and discharge pressure; in a gas line the difference of the squares of the "
+    "pressures grows with the square of the flow.",
+)
+COMPRESSIBLE_VORTEX = _own(
+    "Free vortex of a gas between parallel walls",
+    "Constant moment of the swirl, continuity and constant total temperature of an ideal gas.",
+)
+CLEARANCE_CYCLE = _own(
+    "Cycle of a piston compressor with clearance",
+    "Compression and expansion along p·V^n between two constant pressures; the enclosed area is the indicated work.",
+)
+FLYWHEEL = _own(
+    "Energy swing over one turn",
+    "The motor gives a constant torque; the difference to the work of the pistons is stored in the rotating masses.",
+)
+
+
+def cycle_volumes(clearance: float, ratio: float, compression: float, expansion: float) -> tuple[float, float]:
+    """Volumes over the swept volume at which the discharge and the suction valve open."""
+    return (1.0 + clearance) * ratio ** (-1.0 / compression), clearance * ratio ** (1.0 / expansion)
+
+
+def path_work(p: float, start: float, end: float, n: float) -> float:
+    """Work p·V^n takes in from volume start (pressure p) to end; positive when the gas is compressed."""
+    if abs(n - 1.0) < 1e-9:
+        return p * start * math.log(start / end)
+    return p * start / (n - 1.0) * ((start / end) ** (n - 1.0) - 1.0)
+
+
+def between(rows, x: float, name: str) -> float:
+    """Linear interpolation of the column name over the column flow."""
+    i = next((i for i, r in enumerate(rows[1:]) if r["flow"] >= x), len(rows) - 2)
+    a, b = rows[i], rows[i + 1]
+    return a[name] + (x - a["flow"]) / (b["flow"] - a["flow"]) * (b[name] - a[name])
+
+
+RAM_CYCLE = _own(
+    "Cycle of a hydraulic ram",
+    "Water column that speeds up against its own friction, then slows down in steps while it feeds the delivery pipe.",
+)
+SCHULTZ = Source(
+    title="Polytropic analysis of centrifugal compressors",
+    publisher="American Society of Mechanical Engineers",
+    year=1962,
+    section="Polytropic work factor",
+    license_status="citation_only",
+    note="J. M. Schultz, Journal of Engineering for Power. The equations were read as restated in M. S. Evans and S. Huble, "
+    "Centrifugal compressor performance: making enlightened analysis decisions, Texas A&M University, 2017, equations "
+    "(3) to (10): https://oaktrust.library.tamu.edu/bitstream/1969.1/166782/1/11_Evans.pdf",
+)
+BOTROS = Source(
+    title="A new approach to designing centrifugal compressor surge control systems",
+    publisher="Texas A&M University",
+    section="Inertia number, table 6",
+    license_status="citation_only",
+    url="https://oaktrust.library.tamu.edu/bitstream/1969.1/162142/1/T12.pdf",
+    note="K. Botros, J. Grose and S. Hill. Limits of 30 and 100 for the inertia number; station 8 of table 6 is a "
+    "verification case.",
+)
+COASTDOWN = _own(
+    "Coastdown of a compressor after a trip",
+    "The rotor gives its energy to the gas; the power falls with the cube of the speed and the surge head with its square.",
+)
+NASA_SP36 = Source(
+    title="NASA SP-36: Aerodynamic design of axial-flow compressors",
+    publisher="National Aeronautics and Space Administration",
+    year=1965,
+    section="Equations (54) and (266)",
+    license_status="public_domain",
+    url="https://ntrs.nasa.gov/citations/19650013744",
+    note="Diffusion factor, read on the printed page 203, and its limit of about 0.6 for the blades tested.",
+)
+RECYCLE = _own("Mass and heat balance of a recycle line", "The machine moves the net flow and the flow that goes back.")
+VANE_CELL = _own(
+    "Cell between two vanes of an eccentric rotor",
+    "Area between rotor and cylinder over the angle between two vanes, integrated without simplification.",
+)
+RESONANCE = _own("Resonance diagram", "Speeds at which a multiple of the shaft speed meets a natural frequency.")
+BLADE_LOAD = _own(
+    "Fan blade under centrifugal load",
+    "The blade is a flat strip between two plates; its own mass times the centrifugal acceleration bends it.",
+)
+RADIAL_THRUST = Source(
+    title="Radial thrust",
+    publisher="KSB, Centrifugal Pump Lexicon",
+    section="Radial force on the impeller",
+    license_status="citation_only",
+    url="https://ksb.com/en-global/centrifugal-pump-lexicon/article/radial-thrust-1115816",
+    note="Force from the head, the outer diameter and the outlet width with a coefficient. For pumps with a vaned "
+    "diffuser 0.09 is the upper estimate; for volutes the page only has a chart, so the user enters the value.",
+)
+OVERHANG_BEAM = _own(
+    "Shaft with an overhung impeller", "Beam on two bearings with a load beyond one of them, by the energy method."
+)
+SLURRY = _own(
+    "Mixture of solids and liquid in a pump",
+    "Mass balance of the mixture; the pump gives less head of mixture than of water, and the power follows from both ratios.",
+)
+HOUSING_HEAT = _own(
+    "Heat balance of a bearing housing",
+    "Heat made or conducted in equals heat to the air plus heat to the cooling water.",
+)
+DAMPENER = Source(
+    title="Sizing pulsation dampeners for reciprocating pumps",
+    publisher="Pumps & Systems",
+    section="Dampener volume from the pump constant",
+    license_status="citation_only",
+    url="https://www.pumpsandsystems.com/sizing-pulsation-dampeners-reciprocating-pumps",
+    note="Constants of 1.5, 2 and 7 for one, two and three cylinders, correction for temperature and pressure. Its "
+    "example with three cylinders is a verification case.",
+)
+PUMP_AS_TURBINE = Source(
+    title="Using a statistical-numerical procedure for the selection of pumps running as turbines to be applied in water pipelines: study cases",
+    publisher="Journal of Sustainable Development of Energy, Water and Environment Systems",
+    year=2018,
+    section="Equations (1) to (5), tables 2 and 4",
+    license_status="citation_only",
+    url="https://hrcak.srce.hr/file/295885",
+    note="S. Barbarelli, M. Amelio and G. Florio, volume 6, issue 2, pages 323 to 340. Fits to tested pumps with specific speeds of 10 to 70; head within "
+    "about 20 % and flow within about 15 %. Its two site examples are verification cases within 3 %.",
+)
+STORAGE = _own(
+    "Storage between a varying inflow and pumps",
+    "The volume changes by inflow less pumped flow; pumps start and stop at fixed volumes.",
+)
+JET_MIXING = _own(
+    "Momentum balance of a jet that mixes in a tube",
+    "Continuity, momentum and energy of a jet and the air around it in a tube of constant area.",
+)
+MOTOR_LOSSES = _own(
+    "Two-part loss model of a motor",
+    "Losses are a constant part plus a part that grows with the square of the load.",
+)
+STAGE_LIMITS = _own(
+    "Head per stage of a multistage machine",
+    "The specific speed and the tip speed each limit the head of a stage; the stages share the head equally.",
+)
+STODOLA = _own(
+    "Slip after Stodola",
+    "The eddy in a blade passage turns against the impeller; its speed at the outlet is taken over half the width of the passage.",
+)
+SLIP_NASA = Source(
+    title="NASA TP-2199: Computer code for off-design performance analysis of radial-inflow turbines with rotor blade sweep",
+    publisher="NASA",
+    section="Equations (B71) to (B73)",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19830024536",
+    note="Wiesner's correlation with its radius limit, with blade angles from the radial direction, and Stanitz's 1 − 1.98/Z "
+    "for radial blades. NASA CR-195454, equations (4) to (7), prints the same.",
+)
+ROTATING_FLOW = Source(
+    title="Rotating Flow",
+    publisher="P. R. N. Childs, Elsevier",
+    section="Chapter 5, equations 5.4 to 5.9, examples 5.1 and 5.2",
+    license_status="citation_only",
+    note="Moment coefficients of Daily and Nece (1960) for one face of a disc in a housing. Both examples are verification cases.",
+)
+DISC_NASA = Source(
+    title="NASA TN D-6729: Analytical correlation of centrifugal compressor design geometry for maximum efficiency with specific speed",
+    publisher="NASA",
+    section="Equations (6), (B35) and (B37)",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19720011352",
+    note="Loss of the back face of a compressor impeller, 0.01356·ρ·u³·D²/Re^0.2, given for comparison.",
+)
+TRASHRACK = Source(
+    title="Calculation of the head loss on a water intake trashrack",
+    publisher="INRAE and OFB, Cassiopée",
+    section="Conventional trashrack, formula of Raynal et al. (2012)",
+    license_status="citation_only",
+    url="https://cassiopee.g-eau.fr/assets/docs/en/calculators/devalaison/grille.html",
+    note="Coefficient from the blocked share, the bar shape and the angle. Raynal et al., La Houille Blanche 3 (2015), "
+    "pages 31 to 36, gives the same exponent and shape coefficients and counts the angle from the floor.",
+)
+EQUIVALENT_DUCT = Source(
+    title="Equivalent diameter of rectangular and flat oval ducts",
+    publisher="The Engineering ToolBox",
+    section="Formulas of Huebscher and of Heyt and Diaz",
+    license_status="citation_only",
+    url="https://engineeringtoolbox.com/equivalent-diameter-d_205.html",
+    note="The round duct with the same loss at the same flow. Its duct of 300 mm by 500 mm is a verification case. Area and "
+    "perimeter of the oval follow here from its two half circles and flat sides.",
+)
+DUCT_LEAKAGE = Source(
+    title="Ventilation information papers and webinars on ductwork airtightness",
+    publisher="AIVC, INIVE and TightVent Europe",
+    section="VIP 40, table 1; webinar of 25 April 2019, limits at 400 Pa",
+    license_status="citation_only",
+    url="https://www.aivc.org/sites/default/files/AIVC%20VIP%20no.40%20-DE.pdf",
+    note="Limits of classes A to D as a coefficient times pressure to the power 0.65. The limits at 400 Pa are verification cases.",
+)
+LEAKAGE_US = Source(
+    title="ASHRAE Handbook, HVAC Systems and Equipment, chapter 19: Duct construction",
+    publisher="ASHRAE",
+    year=2020,
+    section="Definition of the leakage class",
+    license_status="citation_only",
+    url="https://handbook.ashrae.org/Handbooks/S20/IP/s20_ch19/s20_ch19_ip.aspx",
+    note="Cubic feet per minute from 100 square feet of duct at 1 inch of water, with pressure to the power 0.65.",
+)
+GREITZER = Source(
+    title="NASA CR-191625: Active stabilization to prevent surge in centrifugal compression systems",
+    publisher="NASA",
+    section="Definition of the B parameter",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19930009673",
+    note="B = u/(2·a)·√(V/(A·L)), after Greitzer.",
+)
+SURGE_MODEL = _own(
+    "Small disturbances of a compressor, plenum and throttle",
+    "Momentum of the gas in the duct and mass balance of the plenum, linearised about the working point.",
+)
+LEYBOLD_ROOTS = Source(
+    title="Fundamentals of vacuum technology",
+    publisher="Leybold",
+    license_status="method_cited",
+    section="Section 2.1.3.1, equations 2.5 to 2.21 and table 2.3",
+    url="https://www3.nd.edu/~wzech/Resources_LEYBOLD_FUNDAMENTALS.pdf",
+    note="Roots pump with a backing pump. Rows of table 2.3 are verification cases within the rounding of the table.",
+)
+RADIAL_TURBINE = _own(
+    "Radial inflow turbine with radial blades",
+    "Euler's equation without swirl at the outlet, ideal gas, and the definitions of velocity ratio and specific speed. "
+    "NASA TN D-8164 uses the same quantities.",
+)
+RATED_POINT = _own(
+    "Rated point and operating point of a pump",
+    "System curve as static head plus a square law, pump curve as a parabola through the shut-off head and one point.",
+)
+INDUCER = Source(
+    title="NASA SP-8052: Liquid rocket engine turbopump inducers",
+    publisher="NASA",
+    year=1971,
+    section="Equations (2) to (8) and (62) to (67)",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19710025474",
+    note="Brumfield's criterion for the inlet diameter with the best suction performance. The largest suction specific speed "
+    "that it prints for a cavitation number is a verification case.",
+)
+THERMAL_CAVITATION = _own(
+    "Heat balance of a cavity",
+    "The liquid at the cavity gives the heat of evaporation, cools and lowers the vapour pressure after Clausius and "
+    "Clapeyron. NASA SP-8052, equation (14), has the same group of fluid properties.",
+)
+IMPELLER_EYE = _own(
+    "Impeller eye with the least relative velocity",
+    "Axial velocity from continuity and blade speed at the tip of the eye; the diameter follows from the minimum of "
+    "λ_c·c² + λ_w·w².",
+)
+TORUS_SHELL = _own(
+    "Membrane stress in a cylinder and a torus",
+    "Equilibrium of a thin shell under internal pressure; the highest hoop stress of a torus is on its inner side.",
+)
+AIR_LIFT = _own(
+    "Momentum balance of an air lift",
+    "Pressure at the foot against the weight of the mixture, wall friction and acceleration of the water by the air.",
+)
+SLUG_DRIFT = Source(
+    title="Hydro-pneumatic conveying of liquid by means of an airlift pump",
+    publisher="University of Cape Town, MSc thesis of R. R. Berg",
+    year=1988,
+    section="Equation 2.33",
+    license_status="citation_only",
+    url="https://open.uct.ac.za/items/95fb8d5b-206f-4860-b734-f18c46303755",
+    note="Drift of gas slugs in a pipe with the coefficients 1.2 and 0.35, after Clark, Zuber and Findlay.",
+)
+FREE_VORTEX = _own(
+    "Axial fan rotor with a free vortex",
+    "Euler's equation with equal work at every radius, axial inflow and constant axial velocity; blade lift without drag.",
+)
+SCREW_ROTORS = _own(
+    "Displacement of twin rotors",
+    "Area of one lobe space of both rotors times length, lobes and speed.",
+)
+VOLTAGE_UNBALANCE = Source(
+    title="Eliminate voltage unbalance",
+    publisher="US Department of Energy, Office of Industrial Technologies",
+    year=2000,
+    section="Motor Tip Sheet #2",
+    license_status="public_domain",
+    url="https://nrel.gov/docs/fy00osti/27832.pdf",
+    note="NEMA's definition with an example of 462, 463 and 455 V, extra temperature rise of twice the square of the "
+    "unbalance in per cent, and half the insulation life for each 10 °C.",
+)
+STARTING_HEAT = _own(
+    "Heat of a motor start",
+    "The slip loss in the rotor equals the kinetic energy gained times motor torque over accelerating torque.",
+)
+UNBALANCE_LIMIT = Source(
+    title="Three-Phase Voltage Imbalances",
+    publisher="ABB",
+    year=2022,
+    section="LVD-EOTKN113U-EN Rev. A",
+    license_status="citation_only",
+    url="https://library.e.abb.com/public/772bbffb5d6f41ffb88fc5d9da927dfd/LVD-EOTKN113U-EN_Three_Phase_Voltage_Imbalance_A.pdf",
+    note="Refers to NEMA MG 1, 14.36, for the limit of 5 %.",
+)

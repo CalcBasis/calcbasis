@@ -1,0 +1,146 @@
+calculation: mechanical/Q-3003
+cases:
+- id: Q-3003-V1
+  title: Pump impeller with seven blades
+  kind: hand_calculation
+  source: Angles from the radial direction as in the source; blades counted up.
+  inputs:
+    blades: 7
+    blade_angle: 25 deg
+    radius_ratio: 0.45
+    tip_speed: 30 m/s
+    meridional_velocity: 3 m/s
+    wanted_slip_factor: 0.85
+  expect:
+    no_warnings: true
+    results:
+      wiesner:
+        value: 0.833503349
+        unit: '1'
+        rel_tol: 1.0e-06
+      stodola:
+        value: 0.810329368
+        unit: '1'
+        rel_tol: 1.0e-06
+      limiting_ratio:
+        value: 0.611003773
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tangential_velocity:
+        value: 18.5715797
+        unit: m/s
+        rel_tol: 1.0e-06
+      theoretical_head:
+        value: 56.8132228
+        unit: m
+        rel_tol: 1.0e-06
+      needed_blades:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3003-V2
+  title: Radial blades of a compressor
+  kind: hand_calculation
+  source: 18 blades at 90°, all three methods.
+  inputs:
+    blades: 18
+    blade_angle: 90 deg
+    tip_speed: 400 m/s
+    meridional_velocity: 110 m/s
+  expect:
+    no_warnings: true
+    results:
+      wiesner:
+        value: 0.867776318
+        unit: '1'
+        rel_tol: 1.0e-06
+      stodola:
+        value: 0.825467075
+        unit: '1'
+        rel_tol: 1.0e-06
+      limiting_ratio:
+        value: 0.635506263
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stanitz:
+        value: 0.89
+        unit: '1'
+        rel_tol: 1.0e-06
+      tangential_velocity:
+        value: 347.110527
+        unit: m/s
+        rel_tol: 1.0e-06
+      theoretical_head:
+        value: 14158.1693
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-3003-V3
+  title: Short blades
+  kind: hand_calculation
+  source: Radius ratio of 0.8.
+  inputs:
+    blades: 7
+    blade_angle: 25 deg
+    radius_ratio: 0.8
+  expect:
+    warnings:
+    - long_radius
+    results:
+      wiesner:
+        value: 0.73790936
+        unit: '1'
+        rel_tol: 1.0e-06
+      stodola:
+        value: 0.810329368
+        unit: '1'
+        rel_tol: 1.0e-06
+      limiting_ratio:
+        value: 0.611003773
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_correction:
+        value: 0.885310612
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3003-B1
+  title: At the radius limit
+  kind: boundary
+  source: The ratio equals the limit, so nothing is taken off.
+  inputs:
+    blades: 7
+    blade_angle: 25 deg
+    radius_ratio: 0.611003162
+  expect:
+    no_warnings: true
+    results:
+      radius_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3003-R1
+  title: No head
+  kind: reject
+  source: Meridional velocity of 20 m/s at a tip speed of 30 m/s.
+  inputs:
+    blades: 7
+    blade_angle: 25 deg
+    tip_speed: 30 m/s
+    meridional_velocity: 20 m/s
+  expect_error: out_of_scope
+- id: Q-3003-R2
+  title: Flow velocity missing
+  kind: reject
+  source: A head was asked for.
+  inputs:
+    blades: 7
+    blade_angle: 25 deg
+    tip_speed: 30 m/s
+  expect_error: missing_input

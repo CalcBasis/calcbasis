@@ -1,0 +1,19 @@
+---
+/** Bar rack in a channel, from the side and from above. Slots: H1 (water depth), V1 (approach velocity), dh (head loss), beta (angle to the floor), b (bar thickness), e (clear space). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 200" role="img" aria-label="Water passes a sloping bar rack and stands lower behind it; seen from above, the bars block part of the channel.">
+  <Defs />
+  <path d="M14 78 H172 L150 160 H14 Z" fill="#cfe3ee" /><path d="M166 102 H270 V160 H150 Z" fill="#cfe3ee" /><path d="M14 160 H270" stroke="#14232b" stroke-width="2" />
+  <path d="M14 78 H172 M166 102 H270" stroke="#2f6f8f" stroke-width="2" fill="none" /><path d="M150 160 L184 34" stroke="#14232b" stroke-width="6" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="84" y1="120" x2="138" y2="120" marker-end="url(#ah)" /><line x1="204" y1="132" x2="250" y2="132" marker-end="url(#ah)" /></g><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M172 78 H262" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="30" y1="80" x2="30" y2="158" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="250" y1="79" x2="250" y2="101" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M190 160 A40 40 0 0 0 160.5 121.4" /></g>
+  <g fill="#14232b"><rect x="330" y="28" width="46" height="12" /><rect x="330" y="62" width="46" height="12" /><rect x="330" y="96" width="46" height="12" /><rect x="330" y="130" width="46" height="12" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="294" y1="51" x2="322" y2="51" marker-end="url(#ah)" /><line x1="294" y1="85" x2="322" y2="85" marker-end="url(#ah)" /><line x1="294" y1="119" x2="322" y2="119" marker-end="url(#ah)" /><line x1="384" y1="51" x2="416" y2="51" marker-end="url(#ah)" /><line x1="384" y1="85" x2="416" y2="85" marker-end="url(#ah)" /><line x1="384" y1="119" x2="416" y2="119" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="424" y1="96" x2="424" y2="108" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="424" y1="109" x2="424" y2="129" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M378 96 H430 M378 108 H430 M378 130 H430" /></g>
+  <g class="sym"><Sym s={l.H1} x={38} y={126} /><Sym s={l.V1} x={110} y={112} anchor="middle" /><Sym s={l.dh} x={256} y={95} /><Sym s={l.beta} x={192} y={142} /><Sym s={l.b} x={434} y={106} /><Sym s={l.e} x={434} y={124} /></g>
+  <g class="note"><text x="142" y="186" text-anchor="middle">side view</text><text x="354" y="186" text-anchor="middle">from above</text></g>
+</svg>
