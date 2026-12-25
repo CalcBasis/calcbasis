@@ -9,11 +9,11 @@ ROTATING_GROUPS = {
         "name": "Selection, power and test data of pumps and fans",
         "name_zh": "泵与风机选型、功率和实测",
         "description": (
-            "Dimensionless coefficients and specific speeds of pumps and fans in five systems, tip speed "
-            "and Mach number, the power chain from the fluid to the mains, energy over a load profile, "
-            "speed control against throttling and bypass, life cycle cost and payback, the efficiency of "
-            "a pump set from site readings or from the rise of the temperature, test points converted to "
-            "rated speed, and the stability of a head curve."
+            "Dimensionless coefficients and specific speeds of pumps and fans in five systems, the number "
+            "of stages, tip speed and Mach number, the power chain from the fluid to the mains, energy "
+            "over a load profile, speed control against throttling and bypass, life cycle cost and "
+            "payback, the efficiency of a pump set from site readings or from the rise of the "
+            "temperature, test points converted to rated speed, and the stability of a head curve."
         ),
     },
     "centrifugal-pumps": {
@@ -24,9 +24,10 @@ ROTATING_GROUPS = {
             "bypass lines for the least flow, the share of a control valve, liquids of other density or "
             "with dissolved gas, height above the water, Thoma number, the largest speed for a suction "
             "head, head from gauge readings and the uncertainty of a test, the least efficiency of the "
-            "European Union, theoretical head from the velocity triangles, volute sections, leakage of "
-            "wear rings, slurry pumps, axial and radial thrust, balance drums, the temperature of bearing "
-            "housings, seal flush, motor overload over the curve, and the blade pass frequency."
+            "European Union, theoretical head from the velocity triangles, slip factors, disc friction, "
+            "volute sections, leakage of wear rings, slurry pumps, axial and radial thrust, balance "
+            "drums, the temperature of bearing housings, seal flush, motor overload over the curve, and "
+            "the blade pass frequency."
         ),
     },
     "displacement-pumps": {
@@ -44,10 +45,11 @@ ROTATING_GROUPS = {
         "name": "Pump stations",
         "name_zh": "泵站",
         "description": (
-            "Wet wells with their volume and switching levels, storage during a storm, starting time and "
-            "run-down of pumps, pressure tanks, pressure zones of tall buildings, closed loops with their "
-            "expansion vessel, primary and secondary pumping, boiler feed pumps, irrigation and solar "
-            "pumps, booster stations on long pipelines, and pumping from tank to tank."
+            "Wet wells with their volume and switching levels, storage during a storm, trash racks, "
+            "starting time and run-down of pumps, pressure tanks, pressure zones of tall buildings, "
+            "closed loops with their expansion vessel, primary and secondary pumping, boiler feed pumps, "
+            "irrigation and solar pumps, booster stations on long pipelines, and pumping from tank to "
+            "tank."
         ),
     },
     "fans-ducts": {
@@ -58,8 +60,8 @@ ROTATING_GROUPS = {
             "Union and the operating point, fan laws for speed, size and density, the thrust of axial "
             "fans and on bends and flexible connectors, the correction for altitude, temperature and "
             "compressibility, the heat that a fan gives the air, pressure loss of a duct run, duct sizes "
-            "by equal friction and static regain, exhaust hoods, ducts that carry dust, stacks with their "
-            "draft, air ejectors, and jet fans in tunnels."
+            "by equal friction and static regain, equivalent diameters, leakage classes, exhaust hoods, "
+            "ducts that carry dust, stacks with their draft, air ejectors, and jet fans in tunnels."
         ),
     },
     "gas-compression": {
@@ -69,8 +71,9 @@ ROTATING_GROUPS = {
             "Work and discharge temperature of a compression, properties of gas mixtures, efficiencies, "
             "the first choice of a centrifugal compressor, flow at actual, normal and standard "
             "conditions, stages with intercooling, heat and condensate of coolers, settle-out pressure, "
-            "compressor curves with another gas or speed, surge margin and recycle flow, choke flow, "
-            "refrigeration compressors, and aeration blowers with their site conditions."
+            "compressor curves with another gas or speed, surge margin and recycle flow, stability of "
+            "compressor and plenum, choke flow, refrigeration compressors, and aeration blowers with "
+            "their site conditions."
         ),
     },
     "displacement-compressors": {
@@ -89,21 +92,22 @@ ROTATING_GROUPS = {
         "name_zh": "真空系统",
         "description": (
             "Conductance of vacuum pipes from molecular to laminar flow, pumping speed that a line leaves "
-            "at the vessel, the time to pump a vessel down, outgassing and the pressure it leaves, leak "
-            "rate from the rise of the pressure, gas ballast against water vapour, seal water of liquid "
-            "ring pumps, and condensers before vacuum pumps."
+            "at the vessel, Roots pumps with a backing pump, the time to pump a vessel down, outgassing "
+            "and the pressure it leaves, leak rate from the rise of the pressure, gas ballast against "
+            "water vapour, seal water of liquid ring pumps, and condensers before vacuum pumps."
         ),
     },
     "expanders-drives-noise": {
         "name": "Expanders, drives, upkeep and noise",
         "name_zh": "膨胀机、驱动、维护与噪声",
         "description": (
-            "Power and outlet temperature of gas expanders, power from the pressure drop at gas stations, "
-            "steam turbines as drives, pumps that run as turbines, the load of motors from measurements "
-            "and their efficiency at part load, motors on frequency converters, fluid couplings for speed "
-            "control, the best time to overhaul a worn machine, loads on the base of a machine set, "
-            "cooling with expanded air, the noise of pumps, fans, motors and air compressors, and the "
-            "sound level of several machines outdoors or in a plant room."
+            "Power and outlet temperature of gas expanders, first sizing of radial inflow turbines, power "
+            "from the pressure drop at gas stations, steam turbines as drives, pumps that run as "
+            "turbines, the load of motors from measurements and their efficiency at part load, motors on "
+            "frequency converters, fluid couplings for speed control, the best time to overhaul a worn "
+            "machine, loads on the base of a machine set, cooling with expanded air, the noise of pumps, "
+            "fans, motors and air compressors, and the sound level of several machines outdoors or in a "
+            "plant room."
         ),
     },
 }
@@ -131,6 +135,11 @@ ROTATING_SYMBOLS = {
     "Q_15": r"Q_{15}",
     "Q_20": r"Q_{20}",
     "Q_60": r"Q_{60}",
+    "n_q,min": r"n_{q,min}",
+    "Δp_max": r"\Delta p_{max}",
+    "Δh_max": r"\Delta h_{max}",
+    "Δh_0": r"\Delta h_0",
+    "ε_lim": r"\varepsilon_{lim}",
     "ΔT_0": r"\Delta T_0",
     "Δt_o": r"\Delta t_o",
     "Δt_z": r"\Delta t_z",
@@ -194,6 +203,22 @@ ROTATING = {
             r"a_1 = \sqrt{\frac{k Z R T_1}{M}}",
             r"M_w = \frac{\sqrt{(\pi D_1 N)^2 + c_1^2}}{a_1}",
             r"N_{max} = \frac{\min(u_z, M_z a_1)}{\pi D_2}",
+        ],
+    },
+    "mechanical/Q-1008": {
+        "group": "machine-selection",
+        "slug": "q-1008-number-of-stages",
+        "featured_case": "Q-1008-V1",
+        "guidance": (
+            "Start with the speed of a two-pole motor. If the specific speed asks for many stages, the "
+            "flow is small for the head: a higher speed cuts the number of stages fast. If the tip speed "
+            "decides, a stage with a higher head coefficient helps."
+        ),
+        "formulas_latex": [
+            r"i_1 = \left\lceil H \left(\frac{n_{q,min}}{n \sqrt{Q}}\right)^{4/3} \right\rceil",
+            r"i_2 = \left\lceil \frac{g H}{\psi u^2} \right\rceil, \quad u = \min(u_{max}, \pi D_{max} n)",
+            r"i = \max(i_1, i_2), \quad H_s = \frac{H}{i}, \quad n_q = \frac{n \sqrt{Q}}{H_s^{0.75}}",
+            r"u = \sqrt{\frac{g H_s}{\psi}}, \quad D = \frac{u}{\pi n}",
         ],
     },
     "mechanical/Q-1101": {
@@ -625,6 +650,22 @@ ROTATING = {
             r"H = \eta_h H_t",
         ],
     },
+    "mechanical/Q-3003": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3003-impeller-slip-factor",
+        "featured_case": "Q-3003-V1",
+        "guidance": (
+            "Use Wiesner's value for a first design and look at the spread of the others as a measure of "
+            "the uncertainty. Some books define the slip factor with the ideal swirl instead of the tip "
+            "speed; do not mix the two. Enter the result in the calculation of the velocity triangle."
+        ),
+        "formulas_latex": [
+            r"\sigma_W = k \left(1 - \frac{\sqrt{\sin \beta}}{Z^{0.7}}\right)",
+            r"\varepsilon_{lim} = e^{-8.16 \sin \beta / Z}, \quad k = 1 - \left(\frac{\varepsilon - \varepsilon_{lim}}{1 - \varepsilon_{lim}}\right)^3 \text{ for } \varepsilon > \varepsilon_{lim}",
+            r"\sigma_S = 1 - \frac{\pi \sin \beta}{Z}, \quad \sigma_T = 1 - \frac{1.98}{Z}",
+            r"c_u = \sigma_W u - \frac{c_m}{\tan \beta}, \quad H_{th} = \frac{u c_u}{g}",
+        ],
+    },
     "mechanical/Q-3005": {
         "group": "centrifugal-pumps",
         "slug": "q-3005-volute-casing-sections",
@@ -639,6 +680,23 @@ ROTATING = {
             r"\text{circle, constant } K: \ X = \frac{Q_\varphi}{2 \pi K}, \quad \rho = X + \sqrt{2 r_3 X}, \quad A = \pi \rho^2",
             r"\text{width } b, \text{ constant } K: \ R = r_3 \exp\left( \frac{Q_\varphi}{K b} \right), \quad A = b (R - r_3)",
             r"\text{constant velocity: } A = \frac{Q_\varphi}{c_3}",
+        ],
+    },
+    "mechanical/Q-3008": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3008-impeller-disc-friction",
+        "featured_case": "Q-3008-V1",
+        "guidance": (
+            "The power grows with the third power of the speed and the fifth of the diameter, so for a "
+            "given head a small fast impeller loses less than a large slow one. This is why pumps of low "
+            "specific speed have a poor efficiency. Do not add this loss again if it is already in a "
+            "measured efficiency."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho \omega R^2}{\mu}, \quad G_s = \frac{s}{R}",
+            r"C_m = \max\left[\frac{\pi}{G_s Re},\ \frac{1.85\, G_s^{0.1}}{Re^{0.5}},\ \frac{0.040}{G_s^{1/6} Re^{0.25}},\ \frac{0.051\, G_s^{0.1}}{Re^{0.2}}\right]",
+            r"T = \frac{z}{2} C_m \rho \omega^2 R^5, \quad P_d = T \omega",
+            r"P_N = \frac{0.01356\, \rho u^3 D^2}{(\rho u D / \mu)^{0.2}}",
         ],
     },
     "mechanical/Q-3009": {
@@ -1173,6 +1231,22 @@ ROTATING = {
             r"V_e = V_0 + V_{in} - V_{out} - V_s",
         ],
     },
+    "mechanical/Q-5009": {
+        "group": "pump-stations",
+        "slug": "q-5009-trash-rack-head-loss",
+        "featured_case": "Q-5009-V1",
+        "guidance": (
+            "Design the pump sump for the rack in its dirty state: at half clogging the loss is several "
+            "times that of the clean rack. Take the loss off the level at the pump when you check the "
+            "NPSH and the submergence, and use the allowed loss as the signal to clean the rack."
+        ),
+        "formulas_latex": [
+            r"O = 1 - (1 - O_s) \frac{e}{b + e}, \quad O_C = O + (1 - O) C",
+            r"\xi = a \left(\frac{O_C}{1 - O_C}\right)^{1.6} (1 - \cos \beta)^{0.39}, \quad a = 2.89\ \text{or}\ 1.70",
+            r"V_1 = \frac{Q}{B H_1}, \quad \Delta h = \xi \frac{V_1^2}{2 g}",
+            r"V_g = \frac{V_1}{1 - O_C}",
+        ],
+    },
     "mechanical/Q-5101": {
         "group": "pump-stations",
         "slug": "q-5101-pump-trip-run-down",
@@ -1446,6 +1520,22 @@ ROTATING = {
             r"s_t = \frac{\Delta t}{p_{tF}}",
         ],
     },
+    "mechanical/Q-6102": {
+        "group": "fans-ducts",
+        "slug": "q-6102-equivalent-duct-diameter",
+        "featured_case": "Q-6102-V1",
+        "guidance": (
+            "Take the equivalent diameter with the air flow into a friction chart or a pipe calculation. "
+            "The hydraulic diameter is a different thing: it goes with the real velocity. A duct near "
+            "square needs the least sheet, so make it flat only where the ceiling asks for it."
+        ),
+        "formulas_latex": [
+            r"D = \frac{1.30 (a b)^{0.625}}{(a + b)^{0.25}} \quad \text{(rectangular)}",
+            r"D = \frac{1.55 A^{0.625}}{P^{0.25}}, \quad A = \frac{\pi}{4} b^2 + b (a - b), \quad P = \pi b + 2 (a - b) \quad \text{(flat oval)}",
+            r"D_h = \frac{4 A}{P}",
+            r"v = \frac{Q}{A}, \quad v_o = \frac{4 Q}{\pi D^2}",
+        ],
+    },
     "mechanical/Q-6104": {
         "group": "fans-ducts",
         "slug": "q-6104-duct-system-pressure-loss",
@@ -1491,6 +1581,23 @@ ROTATING = {
             r"R \frac{\rho}{2} (v_1^2 - v_2^2) = \left( f \frac{L}{D_h} + \zeta \right) \frac{\rho}{2} v_2^2",
             r"Q = v_2 \frac{\pi D^2}{4} \ \text{or} \ v_2 a b",
             r"D_h = D \ \text{or} \ \frac{2 a b}{a + b}",
+        ],
+    },
+    "mechanical/Q-6107": {
+        "group": "fans-ducts",
+        "slug": "q-6107-duct-leakage-class",
+        "featured_case": "Q-6107-V1",
+        "guidance": (
+            "Each European class leaks a third of the one before. Use the mean pressure in the ducts, not "
+            "the pressure at the fan, for the leakage in use, and the test pressure for the acceptance "
+            "test. The lost air costs more than its share of the flow, because the fan power grows with "
+            "about the third power of the flow."
+        ),
+        "formulas_latex": [
+            r"f = c\, p^{0.65}, \quad c = 0.027,\ 0.009,\ 0.003,\ 0.001",
+            r"c = \frac{0.0508\, C_L}{249.1^{0.65}}",
+            r"Q_L = f A, \quad x = \frac{Q_L}{Q}",
+            r"Q_m = Q_t \left(\frac{p}{p_t}\right)^{0.65}, \quad u = \frac{Q_t}{c\, p_t^{0.65} A}",
         ],
     },
     "mechanical/Q-6109": {
@@ -1920,6 +2027,23 @@ ROTATING = {
             r"n_s = \sqrt{\frac{H_o}{H_{so}}}, \quad P = \frac{m H_o}{\eta}",
             r"I \omega \frac{d\omega}{dt} = -P \left( \frac{\omega}{\omega_o} \right)^3, \quad t_s = \frac{I \omega_o^2}{P} \left( \frac{1}{n_s} - 1 \right)",
             r"\tau = t_v + \frac{L}{a}, \quad N_I = \frac{I \omega_o^2}{m_{so} H_{so} \tau}",
+        ],
+    },
+    "mechanical/Q-7205": {
+        "group": "gas-compression",
+        "slug": "q-7205-greitzer-b-parameter-surge",
+        "featured_case": "Q-7205-V1",
+        "guidance": (
+            "The plenum is the volume up to the first check valve or throttle, so a check valve close to "
+            "the compressor makes the system stiffer and calmer. With a high speed or a large volume B "
+            "grows and surge starts right at the peak of the curve; with a small B the machine can run "
+            "some way left of it. The throttle curve ψ = k·φ² has the slope 2·ψ/φ."
+        ),
+        "formulas_latex": [
+            r"B = \frac{u}{2 a} \sqrt{\frac{V}{A L}}, \quad f_H = \frac{a}{2 \pi} \sqrt{\frac{A}{V L}}",
+            r"\frac{d\varphi}{d\tau} = B (\psi_c - \psi), \quad \frac{d\psi}{d\tau} = \frac{\varphi - \varphi_t}{B}, \quad \tau = 2 \pi f_H t",
+            r"m_c < m_d = \frac{1}{B^2 m_t} \quad \text{and} \quad m_c < m_t",
+            r"\sigma = \frac{1}{2} \left(B m_c - \frac{1}{B m_t}\right), \quad \lambda = \sigma \pm \sqrt{\sigma^2 - 1 + \frac{m_c}{m_t}}",
         ],
     },
     "mechanical/Q-7208": {
@@ -2357,6 +2481,23 @@ ROTATING = {
             r"C_n = \frac{S_w\, n S}{n S - S_w}",
         ],
     },
+    "mechanical/Q-8304": {
+        "group": "vacuum-systems",
+        "slug": "q-8304-roots-pump-combination",
+        "featured_case": "Q-8304-V1",
+        "guidance": (
+            "Pick several forevacuum pressures, read the speed of the backing pump and the compression "
+            "without flow at each, and plot the effective speed over the inlet pressure. The compression "
+            "without flow is highest near 1 mbar and falls to both sides. Start the Roots pump only when "
+            "the pressure difference is allowed."
+        ),
+        "formulas_latex": [
+            r"k_{th} = \frac{S_{th}}{S_v}, \quad \eta = \frac{k_0}{k_0 + k_{th}}",
+            r"S_{eff} = \eta S_{th}, \quad p_a = \frac{p_v S_v}{S_{eff}}",
+            r"k = \frac{p_v}{p_a} = \eta k_{th}",
+            r"P_c = S_{th} (p_v - p_a), \quad P = P_c + c S_{th}",
+        ],
+    },
     "mechanical/Q-8305": {
         "group": "vacuum-systems",
         "slug": "q-8305-outgassing-ultimate-pressure",
@@ -2451,6 +2592,23 @@ ROTATING = {
             r"w = \eta_s w_s, \quad P = \frac{m\, w\, \eta_m}{3600}",
             r"T_2 = T_1 \left\{ 1 - \eta_s \left[ 1 - \left( \frac{p_2}{p_1} \right)^{(k-1)/k} \right] \right\}",
             r"T_n = T_x \frac{T_1}{T_2}, \quad q_v = \frac{m}{3600} \cdot \frac{Z R}{M} \cdot \frac{k}{k - 1} (T_n - T_1)",
+        ],
+    },
+    "mechanical/Q-9002": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9002-radial-inflow-turbine-sizing",
+        "featured_case": "Q-9002-V1",
+        "guidance": (
+            "With radial blades and no swirl at the outlet the work coefficient is 1 when the tip speed "
+            "equals the swirl, which gives a velocity ratio of about 0.7 at a high efficiency. A higher "
+            "specific speed makes the rotor smaller and faster. If the tip speed is too high for the "
+            "material, split the pressure drop over two stages."
+        ),
+        "formulas_latex": [
+            r"\Delta h = c_p T_0 \left[1 - \left(\frac{p_2}{p_0}\right)^{(k-1)/k}\right], \quad c_0 = \sqrt{2 \Delta h}, \quad u = \nu c_0",
+            r"w = \eta \Delta h, \quad \lambda = \frac{w}{u^2} = \frac{\eta}{2 \nu^2}, \quad c_u = \lambda u",
+            r"\omega = \frac{\omega_s \Delta h^{0.75}}{\sqrt{Q_2}}, \quad D = \frac{2 u}{\omega}",
+            r"b_1 = \frac{m}{\rho_1 \pi D c_u / \tan \alpha}, \quad c_1 = \frac{c_u}{\sin \alpha}",
         ],
     },
     "mechanical/Q-9004": {

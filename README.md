@@ -657,21 +657,21 @@ the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 157 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 166 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 13 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 29 |
+| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 14 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 31 |
 | [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 17 |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 15 |
-| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 18 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 23 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 16 |
+| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 20 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 24 |
 | [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 18 |
-| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 8 |
-| [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 16 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 9 |
+| [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 17 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
@@ -699,7 +699,9 @@ in series, thrust of multistage and vertical pumps, sealless pumps, pipeline fil
 reduced flow, compressor impellers and vaneless diffusers, indicator diagrams, compressor flywheels, hydraulic rams,
 real gas polytropic work, anti-surge recycle, surge at a trip, axial compressor stages, sliding vane compressors, fan
 blade stress, separation of critical speeds, radial thrust, slurry pumps, bearing housings, pulsation dampeners, pumps as
-turbines, storm water storage, the first choice of a centrifugal compressor, air ejectors, and motors at part load.
+turbines, storm water storage, the first choice of a centrifugal compressor, air ejectors, motors at part load,
+the number of stages, slip factors, disc friction, trash racks, equivalent duct diameters, duct leakage classes, surge
+stability, Roots pumps with a backing pump, and radial inflow turbines.
 
 </details>
 

@@ -1,0 +1,277 @@
+calculation: mechanical/Q-9002
+cases:
+- id: Q-9002-V1
+  title: Air turbine by specific speed
+  kind: hand_calculation
+  source: Ideal work by integration of the volume over the pressure.
+  inputs:
+    mass_flow: 1.5 kg/s
+    inlet_pressure: 500 kPa
+    inlet_temperature: 150 degC
+    outlet_pressure: 120 kPa
+    molar_mass: 28.96 g/mol
+    heat_capacity_ratio: 1.4
+    efficiency: 0.85
+    velocity_ratio: 0.68
+    specific_speed: 0.6
+    nozzle_angle: 72 deg
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 181.535962
+        unit: kW
+        rel_tol: 1.0e-06
+      rotor_diameter:
+        value: 171.999164
+        unit: mm
+        rel_tol: 1.0e-06
+      rotor_speed:
+        value: 40292.591
+        unit: rpm
+        rel_tol: 1.0e-06
+      dimensionless_speed:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 362.869239
+        unit: m/s
+        rel_tol: 1.0e-06
+      spouting_velocity:
+        value: 533.631234
+        unit: m/s
+        rel_tol: 1.0e-06
+      ideal_work:
+        value: 142.381147
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      work:
+        value: 121.023975
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      work_coefficient:
+        value: 0.919117647
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 29.5608335
+        unit: degC
+        rel_tol: 1.0e-06
+      outlet_flow:
+        value: 1.08635959
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      inlet_swirl:
+        value: 333.519521
+        unit: m/s
+        rel_tol: 1.0e-06
+      inlet_velocity:
+        value: 350.683178
+        unit: m/s
+        rel_tol: 1.0e-06
+      inlet_mach:
+        value: 0.919399245
+        unit: '1'
+        rel_tol: 1.0e-06
+      blade_height:
+        value: 9.19747869
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-9002-V2
+  title: Natural gas expander at 30 000 rpm
+  kind: hand_calculation
+  source: Molar mass of 18, 40 to 20 bar.
+  inputs:
+    mass_flow: 8 kg/s
+    inlet_pressure: 4000 kPa
+    inlet_temperature: 40 degC
+    outlet_pressure: 2000 kPa
+    molar_mass: 18 g/mol
+    heat_capacity_ratio: 1.3
+    efficiency: 0.85
+    velocity_ratio: 0.7
+    speed: 30000 rpm
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 630.053081
+        unit: kW
+        rel_tol: 1.0e-06
+      rotor_diameter:
+        value: 191.834747
+        unit: mm
+        rel_tol: 1.0e-06
+      rotor_speed:
+        value: 30000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      dimensionless_speed:
+        value: 0.420754948
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 301.333316
+        unit: m/s
+        rel_tol: 1.0e-06
+      spouting_velocity:
+        value: 430.476166
+        unit: m/s
+        rel_tol: 1.0e-06
+      ideal_work:
+        value: 92.6548648
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      work:
+        value: 78.7566351
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      work_coefficient:
+        value: 0.867346939
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 0.65374747
+        unit: degC
+        rel_tol: 1.0e-06
+      outlet_flow:
+        value: 0.505895783
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: Q-9002-V3
+  title: Low velocity ratio
+  kind: hand_calculation
+  source: '0.55 with a steep nozzle: overloaded rotor and supersonic inlet.'
+  inputs:
+    mass_flow: 1.5 kg/s
+    inlet_pressure: 500 kPa
+    inlet_temperature: 150 degC
+    outlet_pressure: 60 kPa
+    molar_mass: 28.96 g/mol
+    heat_capacity_ratio: 1.4
+    efficiency: 0.85
+    velocity_ratio: 0.55
+    specific_speed: 0.6
+    nozzle_angle: 75 deg
+  expect:
+    warnings:
+    - overloaded
+    - supersonic
+    results:
+      power:
+        value: 246.32303
+        unit: kW
+        rel_tol: 1.0e-06
+      rotor_diameter:
+        value: 168.851555
+        unit: mm
+        rel_tol: 1.0e-06
+      rotor_speed:
+        value: 38669.7547
+        unit: rpm
+        rel_tol: 1.0e-06
+      dimensionless_speed:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 341.881109
+        unit: m/s
+        rel_tol: 1.0e-06
+      spouting_velocity:
+        value: 621.602016
+        unit: m/s
+        rel_tol: 1.0e-06
+      ideal_work:
+        value: 193.194533
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      work:
+        value: 164.215353
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      work_coefficient:
+        value: 1.40495868
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: -13.4218365
+        unit: degC
+        rel_tol: 1.0e-06
+      outlet_flow:
+        value: 1.86420935
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      inlet_swirl:
+        value: 480.32883
+        unit: m/s
+        rel_tol: 1.0e-06
+      inlet_velocity:
+        value: 497.272997
+        unit: m/s
+        rel_tol: 1.0e-06
+      inlet_mach:
+        value: 1.43177513
+        unit: '1'
+        rel_tol: 1.0e-06
+      blade_height:
+        value: 12.6023021
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-9002-B1
+  title: Ideal rotor
+  kind: boundary
+  source: Efficiency 1 at a velocity ratio of √½ gives a work coefficient of 1.
+  inputs:
+    mass_flow: 1.5 kg/s
+    inlet_pressure: 500 kPa
+    inlet_temperature: 150 degC
+    outlet_pressure: 120 kPa
+    molar_mass: 28.96 g/mol
+    heat_capacity_ratio: 1.4
+    efficiency: 1
+    velocity_ratio: 0.707106781186548
+    specific_speed: 0.6
+  expect:
+    no_warnings: true
+    results:
+      work_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      dimensionless_speed:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9002-R1
+  title: Pressure that rises
+  kind: reject
+  source: Outlet of 600 kPa.
+  inputs:
+    mass_flow: 1.5 kg/s
+    inlet_pressure: 500 kPa
+    inlet_temperature: 150 degC
+    outlet_pressure: 600 kPa
+    molar_mass: 28.96 g/mol
+    heat_capacity_ratio: 1.4
+    efficiency: 0.85
+    velocity_ratio: 0.68
+    specific_speed: 0.6
+  expect_error: invalid_value
+- id: Q-9002-R2
+  title: Nozzle speed not possible
+  kind: reject
+  source: Velocity ratio of 0.3.
+  inputs:
+    mass_flow: 1.5 kg/s
+    inlet_pressure: 500 kPa
+    inlet_temperature: 150 degC
+    outlet_pressure: 120 kPa
+    molar_mass: 28.96 g/mol
+    heat_capacity_ratio: 1.4
+    efficiency: 0.85
+    velocity_ratio: 0.3
+    specific_speed: 0.6
+    nozzle_angle: 70 deg
+  expect_error: out_of_scope

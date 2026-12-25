@@ -597,3 +597,32 @@ def test_compressor_stages_keep_the_work_and_the_tip_speed_limit():
         )
         assert r["tip_speed"] <= limit * (1.0 + 1e-12)
         assert r["stages"] * 0.48 * r["tip_speed"] ** 2 == pytest.approx(95000.0, rel=1e-9)
+
+
+def test_disc_friction_regimes_meet_without_a_jump():
+    base = {"disc_diameter": "300 mm", "gap": "5 mm", "density": "900 kg/m**3", "viscosity": "60 mPa*s"}
+    runs = [_run("Q-3008", speed=f"{30.0 * 1.02**i} rpm", **base) for i in range(320)]
+    assert {r["regime"] for r in runs} >= {1, 2, 3}
+    for slow, fast in zip(runs, runs[1:], strict=False):
+        assert 1.0 < fast["torque"] / slow["torque"] < 1.05
+
+
+def test_equivalent_duct_goes_back_and_forth():
+    for shape in ("rectangular", "flat_oval"):
+        there = _run("Q-6102", shape=shape, height="250 mm", width="700 mm")
+        back = _run("Q-6102", shape=shape, height="250 mm", equivalent_diameter=f"{there['diameter']!r} mm")
+        assert back["duct_width"] == pytest.approx(700.0, rel=1e-9)
+
+
+def test_surge_disturbance_changes_sign_at_the_dynamic_limit():
+    base = {
+        "tip_speed": "300 m/s",
+        "sound_speed": "340 m/s",
+        "plenum_volume": "1.2 m**3",
+        "duct_area": "0.02 m**2",
+        "duct_length": "2 m",
+        "throttle_slope": 5.0,
+    }
+    limit = _run("Q-7205", compressor_slope=0.1, **base)["dynamic_limit"]
+    assert _run("Q-7205", compressor_slope=0.99 * limit, **base)["growth_rate"] < 0.0
+    assert _run("Q-7205", compressor_slope=1.01 * limit, **base)["growth_rate"] > 0.0

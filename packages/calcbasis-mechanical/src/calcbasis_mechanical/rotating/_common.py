@@ -577,3 +577,95 @@ MOTOR_LOSSES = _own(
     "Two-part loss model of a motor",
     "Losses are a constant part plus a part that grows with the square of the load.",
 )
+STAGE_LIMITS = _own(
+    "Head per stage of a multistage machine",
+    "The specific speed and the tip speed each limit the head of a stage; the stages share the head equally.",
+)
+STODOLA = _own(
+    "Slip after Stodola",
+    "The eddy in a blade passage turns against the impeller; its speed at the outlet is taken over half the width of the passage.",
+)
+SLIP_NASA = Source(
+    title="NASA TP-2199: Computer code for off-design performance analysis of radial-inflow turbines with rotor blade sweep",
+    publisher="NASA",
+    section="Equations (B71) to (B73)",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19830024536",
+    note="Wiesner's correlation with its radius limit, with blade angles from the radial direction, and Stanitz's 1 − 1.98/Z "
+    "for radial blades. NASA CR-195454, equations (4) to (7), prints the same.",
+)
+ROTATING_FLOW = Source(
+    title="Rotating Flow",
+    publisher="P. R. N. Childs, Elsevier",
+    section="Chapter 5, equations 5.4 to 5.9, examples 5.1 and 5.2",
+    license_status="citation_only",
+    note="Moment coefficients of Daily and Nece (1960) for one face of a disc in a housing. Both examples are verification cases.",
+)
+DISC_NASA = Source(
+    title="NASA TN D-6729: Analytical correlation of centrifugal compressor design geometry for maximum efficiency with specific speed",
+    publisher="NASA",
+    section="Equations (6), (B35) and (B37)",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19720011352",
+    note="Loss of the back face of a compressor impeller, 0.01356·ρ·u³·D²/Re^0.2, given for comparison.",
+)
+TRASHRACK = Source(
+    title="Calculation of the head loss on a water intake trashrack",
+    publisher="INRAE and OFB, Cassiopée",
+    section="Conventional trashrack, formula of Raynal et al. (2012)",
+    license_status="citation_only",
+    url="https://cassiopee.g-eau.fr/assets/docs/en/calculators/devalaison/grille.html",
+    note="Coefficient from the blocked share, the bar shape and the angle. Raynal et al., La Houille Blanche 3 (2015), "
+    "pages 31 to 36, gives the same exponent and shape coefficients and counts the angle from the floor.",
+)
+EQUIVALENT_DUCT = Source(
+    title="Equivalent diameter of rectangular and flat oval ducts",
+    publisher="The Engineering ToolBox",
+    section="Formulas of Huebscher and of Heyt and Diaz",
+    license_status="citation_only",
+    url="https://engineeringtoolbox.com/equivalent-diameter-d_205.html",
+    note="The round duct with the same loss at the same flow. Its duct of 300 mm by 500 mm is a verification case. Area and "
+    "perimeter of the oval follow here from its two half circles and flat sides.",
+)
+DUCT_LEAKAGE = Source(
+    title="Ventilation information papers and webinars on ductwork airtightness",
+    publisher="AIVC, INIVE and TightVent Europe",
+    section="VIP 40, table 1; webinar of 25 April 2019, limits at 400 Pa",
+    license_status="citation_only",
+    url="https://www.aivc.org/sites/default/files/AIVC%20VIP%20no.40%20-DE.pdf",
+    note="Limits of classes A to D as a coefficient times pressure to the power 0.65. The limits at 400 Pa are verification cases.",
+)
+LEAKAGE_US = Source(
+    title="ASHRAE Handbook, HVAC Systems and Equipment, chapter 19: Duct construction",
+    publisher="ASHRAE",
+    year=2020,
+    section="Definition of the leakage class",
+    license_status="citation_only",
+    url="https://handbook.ashrae.org/Handbooks/S20/IP/s20_ch19/s20_ch19_ip.aspx",
+    note="Cubic feet per minute from 100 square feet of duct at 1 inch of water, with pressure to the power 0.65.",
+)
+GREITZER = Source(
+    title="NASA CR-191625: Active stabilization to prevent surge in centrifugal compression systems",
+    publisher="NASA",
+    section="Definition of the B parameter",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19930009673",
+    note="B = u/(2·a)·√(V/(A·L)), after Greitzer.",
+)
+SURGE_MODEL = _own(
+    "Small disturbances of a compressor, plenum and throttle",
+    "Momentum of the gas in the duct and mass balance of the plenum, linearised about the working point.",
+)
+LEYBOLD_ROOTS = Source(
+    title="Fundamentals of vacuum technology",
+    publisher="Leybold",
+    license_status="method_cited",
+    section="Section 2.1.3.1, equations 2.5 to 2.21 and table 2.3",
+    url="https://www3.nd.edu/~wzech/Resources_LEYBOLD_FUNDAMENTALS.pdf",
+    note="Roots pump with a backing pump. Rows of table 2.3 are verification cases within the rounding of the table.",
+)
+RADIAL_TURBINE = _own(
+    "Radial inflow turbine with radial blades",
+    "Euler's equation without swirl at the outlet, ideal gas, and the definitions of velocity ratio and specific speed. "
+    "NASA TN D-8164 uses the same quantities.",
+)

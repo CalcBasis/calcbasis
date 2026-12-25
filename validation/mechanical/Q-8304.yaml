@@ -1,0 +1,197 @@
+calculation: mechanical/Q-8304
+cases:
+- id: Q-8304-P1
+  title: WA 2001 with E 250 at 100 mbar
+  kind: published
+  source: 'Row of Leybold''s table 2.3: efficiency 0.61, 1220 m³/h, 21 mbar.'
+  inputs:
+    roots_speed: 2000 m**3/h
+    backing_speed: 250 m**3/h
+    forevacuum_pressure: 100 mbar
+    zero_flow_compression: 12.5
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 0.61
+        unit: '1'
+        rel_tol: 0.01
+      effective_speed:
+        value: 1220.0
+        unit: m**3/h
+        rel_tol: 0.01
+      inlet_pressure:
+        value: 2100.0
+        unit: Pa
+        rel_tol: 0.03
+- id: Q-8304-P2
+  title: WA 2001 with E 250 at 10 mbar
+  kind: published
+  source: 'Row of Leybold''s table 2.3: efficiency 0.8, 1600 m³/h, 1.6 mbar.'
+  inputs:
+    roots_speed: 2000 m**3/h
+    backing_speed: 250 m**3/h
+    forevacuum_pressure: 10 mbar
+    zero_flow_compression: 33
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 0.8
+        unit: '1'
+        rel_tol: 0.01
+      effective_speed:
+        value: 1600.0
+        unit: m**3/h
+        rel_tol: 0.01
+      inlet_pressure:
+        value: 160.0
+        unit: Pa
+        rel_tol: 0.03
+- id: Q-8304-P3
+  title: WA 2001 with E 250 at 0.04 mbar
+  kind: published
+  source: 'Row of Leybold''s table 2.3: efficiency 0.21, 420 m³/h, 0.003 mbar.'
+  inputs:
+    roots_speed: 2000 m**3/h
+    backing_speed: 30 m**3/h
+    forevacuum_pressure: 0.04 mbar
+    zero_flow_compression: 18
+  expect:
+    warnings:
+    - poor_match
+    results:
+      volumetric_efficiency:
+        value: 0.21
+        unit: '1'
+        rel_tol: 0.02
+      effective_speed:
+        value: 420.0
+        unit: m**3/h
+        rel_tol: 0.02
+      inlet_pressure:
+        value: 0.3
+        unit: Pa
+        rel_tol: 0.07
+- id: Q-8304-V1
+  title: Booster of 1000 m³/h
+  kind: hand_calculation
+  source: Gas balance with the backflow.
+  inputs:
+    roots_speed: 1000 m**3/h
+    backing_speed: 160 m**3/h
+    forevacuum_pressure: 500 Pa
+    zero_flow_compression: 45
+    loss_energy: 1 W*hour/m**3
+    largest_difference: 80 mbar
+  expect:
+    no_warnings: true
+    results:
+      effective_speed:
+        value: 878.04878
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      inlet_pressure:
+        value: 91.1111111
+        unit: Pa
+        rel_tol: 1.0e-06
+      volumetric_efficiency:
+        value: 0.87804878
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression:
+        value: 5.48780488
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 6.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      throughput:
+        value: 22.2222222
+        unit: Pa*m**3/s
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 408.888889
+        unit: Pa
+        rel_tol: 1.0e-06
+      compression_power:
+        value: 113.580247
+        unit: W
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 1113.58025
+        unit: W
+        rel_tol: 1.0e-06
+- id: Q-8304-V2
+  title: Pressure difference too high
+  kind: hand_calculation
+  source: 50 mbar against 30 mbar allowed.
+  inputs:
+    roots_speed: 1000 m**3/h
+    backing_speed: 160 m**3/h
+    forevacuum_pressure: 5000 Pa
+    zero_flow_compression: 20
+    largest_difference: 3000 Pa
+  expect:
+    warnings:
+    - overload
+    results:
+      effective_speed:
+        value: 761.904762
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      inlet_pressure:
+        value: 1050.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      volumetric_efficiency:
+        value: 0.761904762
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression:
+        value: 4.76190476
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 6.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      throughput:
+        value: 222.222222
+        unit: Pa*m**3/s
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 3950.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      compression_power:
+        value: 1097.22222
+        unit: W
+        rel_tol: 1.0e-06
+- id: Q-8304-B1
+  title: No backflow
+  kind: boundary
+  source: A very large compression gives the swept volume.
+  inputs:
+    roots_speed: 1000 m**3/h
+    backing_speed: 900 m**3/h
+    forevacuum_pressure: 500 Pa
+    zero_flow_compression: 1000
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 0.998890122
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8304-R1
+  title: Backing pump larger than the booster
+  kind: reject
+  source: 1200 m³/h.
+  inputs:
+    roots_speed: 1000 m**3/h
+    backing_speed: 1200 m**3/h
+    forevacuum_pressure: 500 Pa
+    zero_flow_compression: 45
+  expect_error: out_of_scope

@@ -1,0 +1,222 @@
+calculation: mechanical/Q-7205
+cases:
+- id: Q-7205-V1
+  title: Large plenum, unstable
+  kind: hand_calculation
+  source: Eigenvalues of the balance in metres and seconds; volume by root search.
+  inputs:
+    tip_speed: 250 m/s
+    sound_speed: 360 m/s
+    plenum_volume: 2 m**3
+    duct_area: 0.03 m**2
+    duct_length: 3 m
+    compressor_slope: 0.4
+    throttle_slope: 4
+  expect:
+    warnings:
+    - dynamic_instability
+    results:
+      b_parameter:
+        value: 1.63682125
+        unit: '1'
+        rel_tol: 1.0e-06
+      helmholtz_frequency:
+        value: 4.05142342
+        unit: Hz
+        rel_tol: 1.0e-06
+      dynamic_limit:
+        value: 0.093312
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_slope:
+        value: 0.093312
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth_rate:
+        value: 6.38933333
+        unit: 1/s
+        rel_tol: 1.0e-06
+      oscillation_frequency:
+        value: 3.70655571
+        unit: Hz
+        rel_tol: 1.0e-06
+      largest_volume:
+        value: 0.46656
+        unit: m**3
+        rel_tol: 1.0e-06
+      critical_b:
+        value: 0.790569415
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7205-V2
+  title: Right of the peak
+  kind: hand_calculation
+  source: Falling curve.
+  inputs:
+    tip_speed: 250 m/s
+    sound_speed: 360 m/s
+    plenum_volume: 2 m**3
+    duct_area: 0.03 m**2
+    duct_length: 3 m
+    compressor_slope: -1.5
+    throttle_slope: 4
+  expect:
+    no_warnings: true
+    results:
+      b_parameter:
+        value: 1.63682125
+        unit: '1'
+        rel_tol: 1.0e-06
+      helmholtz_frequency:
+        value: 4.05142342
+        unit: Hz
+        rel_tol: 1.0e-06
+      dynamic_limit:
+        value: 0.093312
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_slope:
+        value: 0.093312
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth_rate:
+        value: -18.6736131
+        unit: 1/s
+        rel_tol: 1.0e-06
+      oscillation_frequency:
+        value: 0.0
+        unit: Hz
+        abs_tol: 1.0e-06
+- id: Q-7205-V3
+  title: Small plenum left of the peak
+  kind: hand_calculation
+  source: 0.1 m³.
+  inputs:
+    tip_speed: 250 m/s
+    sound_speed: 360 m/s
+    plenum_volume: 0.1 m**3
+    duct_area: 0.03 m**2
+    duct_length: 3 m
+    compressor_slope: 0.4
+    throttle_slope: 4
+  expect:
+    warnings:
+    - left_of_peak
+    results:
+      b_parameter:
+        value: 0.366004359
+        unit: '1'
+        rel_tol: 1.0e-06
+      helmholtz_frequency:
+        value: 18.1185164
+        unit: Hz
+        rel_tol: 1.0e-06
+      dynamic_limit:
+        value: 1.86624
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_slope:
+        value: 1.86624
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth_rate:
+        value: -30.5466667
+        unit: 1/s
+        rel_tol: 1.0e-06
+      oscillation_frequency:
+        value: 16.4868706
+        unit: Hz
+        rel_tol: 1.0e-06
+      largest_volume:
+        value: 0.46656
+        unit: m**3
+        rel_tol: 1.0e-06
+      critical_b:
+        value: 0.790569415
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7205-V4
+  title: Steeper than the throttle
+  kind: hand_calculation
+  source: Slope of 1.2 against 0.8, small plenum.
+  inputs:
+    tip_speed: 250 m/s
+    sound_speed: 360 m/s
+    plenum_volume: 0.1 m**3
+    duct_area: 0.03 m**2
+    duct_length: 3 m
+    compressor_slope: 1.2
+    throttle_slope: 0.8
+  expect:
+    warnings:
+    - static_instability
+    results:
+      b_parameter:
+        value: 0.366004359
+        unit: '1'
+        rel_tol: 1.0e-06
+      helmholtz_frequency:
+        value: 18.1185164
+        unit: Hz
+        rel_tol: 1.0e-06
+      dynamic_limit:
+        value: 9.3312
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_slope:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth_rate:
+        value: 18.153619
+        unit: 1/s
+        rel_tol: 1.0e-06
+      oscillation_frequency:
+        value: 0.0
+        unit: Hz
+        abs_tol: 1.0e-06
+      largest_volume:
+        value: 0.7776
+        unit: m**3
+        rel_tol: 1.0e-06
+      critical_b:
+        value: 1.02062073
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7205-B1
+  title: At the limit
+  kind: boundary
+  source: A volume with B² = 1/(m_c·m_t) neither grows nor dies out.
+  inputs:
+    tip_speed: 250 m/s
+    sound_speed: 360 m/s
+    plenum_volume: 0.4665599999533 m**3
+    duct_area: 0.03 m**2
+    duct_length: 3 m
+    compressor_slope: 0.4
+    throttle_slope: 4
+  expect:
+    warnings:
+    - left_of_peak
+    results:
+      growth_rate:
+        value: 0.0
+        unit: 1/s
+        abs_tol: 1.0e-06
+      dynamic_limit:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7205-R1
+  title: Throttle slope far too small
+  kind: reject
+  source: 1e-6.
+  inputs:
+    tip_speed: 250 m/s
+    sound_speed: 360 m/s
+    plenum_volume: 2 m**3
+    duct_area: 0.03 m**2
+    duct_length: 3 m
+    compressor_slope: 0.4
+    throttle_slope: 1.0e-06
+  expect_error: out_of_scope

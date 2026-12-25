@@ -2916,6 +2916,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "how fast does the tip of the impeller move",
         "speed of the impeller tip",
     ),
+    "mechanical/Q-1008": ("stages from specific speed", "head per stage of a pump", "多级泵 级数 选择"),
     "mechanical/Q-1101": (
         "wire power of a machine",
         "kWh per cubic metre",
@@ -3029,7 +3030,9 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "欧盟 水泵 效率 要求",
     ),
     "mechanical/Q-3002": ("Euler pump equation", "outlet triangle centrifugal pump", "欧拉扬程"),
+    "mechanical/Q-3003": ("wiesner slip factor formula", "滑移系数 计算"),
     "mechanical/Q-3005": ("spiral case of a fan size", "离心泵蜗壳", "蜗壳各断面"),
+    "mechanical/Q-3008": ("windage of a rotating disc in a housing", "disk friction power", "圆盘摩擦损失 计算"),
     "mechanical/Q-3009": ("worn impeller ring internal leak", "水泵 内漏 口环 磨损"),
     "mechanical/Q-3101": ("impeller thrust on bearing", "离心泵 轴向力 推力轴承"),
     "mechanical/Q-3103": (
@@ -3122,6 +3125,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Q-5003": ("float switch levels", "lag pump on level", "浮球开关高度", "启停水位"),
     "mechanical/Q-5005": ("storm water pump station storage routing", "泵站 调蓄 演算"),
+    "mechanical/Q-5009": ("bar screen head loss", "coarse screen pump station", "拦污栅 计算"),
     "mechanical/Q-5101": ("pump coast down", "pump rundown power failure", "水泵惰走时间"),
     "mechanical/Q-5106": (
         "run up time fan",
@@ -3202,6 +3206,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "风机使空气升温",
         "送风升温",
     ),
+    "mechanical/Q-6102": (
+        "flat oval duct equivalent round",
+        "rectangular to round duct conversion",
+        "风管 当量直径 计算",
+        "which round duct equals a rectangular duct",
+    ),
     "mechanical/Q-6104": ("fan pressure for a duct system", "风管系统阻力", "风管阻力 选风机"),
     "mechanical/Q-6105": (
         "ductwork size",
@@ -3213,6 +3223,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "duct diameter m3/h Pa per metre",
     ),
     "mechanical/Q-6106": ("均匀送风 风管 尺寸"),
+    "mechanical/Q-6107": ("duct leakage test limit", "leakage class cfm per 100 square feet", "风管 漏风率 计算"),
     "mechanical/Q-6109": (
         "hood air flow capture velocity",
         "吸尘罩 风量",
@@ -3312,6 +3323,11 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "压缩机 防喘振 回流",
     ),
     "mechanical/Q-7203": ("compressor trip coastdown surge time", "紧急停车 压缩机 喘振 热旁通"),
+    "mechanical/Q-7205": (
+        "plenum volume surge compressor",
+        "压缩系统 稳定性 B 参数",
+        "does a large discharge volume cause surge",
+    ),
     "mechanical/Q-7208": ("stonewall of a centrifugal compressor", "离心压缩机 最大流量 堵塞"),
     "mechanical/Q-7209": ("settling out pressure", "SOP compressor", "equalised pressure after shutdown", "停机均压"),
     "mechanical/Q-7301": (
@@ -3403,6 +3419,13 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "管道流导计算",
     ),
     "mechanical/Q-8303": ("vacuum line conductance", "pumping speed at the chamber", "抽气管道流导"),
+    "mechanical/Q-8304": (
+        "vacuum booster sizing",
+        "roots pump volumetric efficiency",
+        "罗茨真空机组 抽速",
+        "roots blower evacuate with backing pump",
+        "how fast does a roots blower evacuate",
+    ),
     "mechanical/Q-8305": ("outgassing ultimate pressure", "gas load from chamber walls", "真空室 材料放气 抽到多少帕"),
     "mechanical/Q-8306": (
         "gas ballast water vapour tolerance",
@@ -3411,6 +3434,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Q-8310": ("cold trap condenser vacuum pump size", "真空泵 冷凝器 抽气量"),
     "mechanical/Q-8404": ("venturi air mover entrainment", "引射器 计算"),
+    "mechanical/Q-9002": ("turboexpander rotor diameter speed", "spouting velocity ratio u/c0", "向心透平 初步设计"),
     "mechanical/Q-9004": ("generate power from gas pressure drop", "门站 压差 发电", "天然气 压差 发多少电"),
     "mechanical/Q-9005": (
         "steam consumption of a turbine driven pump",

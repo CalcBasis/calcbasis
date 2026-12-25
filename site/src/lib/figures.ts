@@ -37,6 +37,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'stage-thrust' | 'vertical-pump' | 'sealless-pump' | 'pipe-filling' | 'vaneless-diffuser' | 'valve-events'
   | 'hydraulic-ram' | 'recycle-loop' | 'axial-stage' | 'vane-compressor' | 'fan-blade'
   | 'impeller-side-load' | 'storm-storage' | 'air-ejector'
+  | 'trash-rack-intake' | 'roots-with-backing' | 'compressor-plenum' | 'disc-in-housing'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8687,6 +8688,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { r3: 'r_3', dphi: 'd_φ', dth: 'd_th', Rmax: 'R_max' },
     caption: 'The section grows with the flow it has collected, from the tongue to the throat.',
   },
+  'mechanical/Q-3008': {
+    figure: 'disc-in-housing', title: 'Impeller as a disc in its casing',
+    labels: { D: 'D', s: 's', n: 'n', P: 'P_d' },
+    caption: 'The fluid at the disc is thrown outward and flows back along the wall. An open impeller has only one such face.',
+  },
   'mechanical/Q-3009': {
     figure: 'wear-ring', title: 'Gap of a wear ring',
     labels: { s: 's', L: 'L', Dp: 'Δ p', QL: 'Q_L', D: 'D' },
@@ -8771,6 +8777,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'storm-storage', title: 'Inflow, pumped flow and storage',
     labels: { Qi: 'Q_p', Qo: 'Q_o', Vp: 'V_p', tp: 't_p' },
     caption: 'Example with two pumps that start one after the other. The storage peaks where the inflow falls to the pumped flow.',
+  },
+  'mechanical/Q-5009': {
+    figure: 'trash-rack-intake', title: 'Trash rack from the side and from above',
+    labels: { H1: 'H_1', V1: 'V_1', dh: 'Δh', beta: 'β', b: 'b', e: 'e' },
+    caption: 'The head loss is drawn larger than it is in most intakes.',
   },
   'mechanical/Q-5107': {
     figure: 'pipe-filling', title: 'Water front in a rising pipeline',
@@ -8857,6 +8868,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { mn: 'm_n', mr: 'm_r', t1: 't_1', tr: 't_r', tm: 't_m', Qc: 'Q_c' },
     caption: 'The machine moves the gas for the plant and the gas that goes back.',
   },
+  'mechanical/Q-7205': {
+    figure: 'compressor-plenum', title: 'Compressor, duct, plenum and throttle',
+    labels: { u: 'u', A: 'A', L: 'L', V: 'V', a: 'a' },
+    caption: 'The gas in the duct is the mass and the gas in the plenum is the spring of the oscillation.',
+  },
   'mechanical/Q-7303': {
     figure: 'vaneless-diffuser', title: 'Spiral path in the diffuser',
     labels: { M2: 'M_2', a2: 'α_2', M3: 'M_3', a3: 'α_3', p2: 'p_2', p3: 'p_3', R: 'R' },
@@ -8901,6 +8917,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'vane-compressor', title: 'Rotor, vanes and cells',
     labels: { D: 'D', d: 'd', Vc: 'V_c', ex: 'e_x', to: 'θ_o' },
     caption: 'The dark cell has its largest volume. The outlet angle counts from the line of contact at the top.',
+  },
+  'mechanical/Q-8304': {
+    figure: 'roots-with-backing', title: 'Roots pump and backing pump',
+    labels: { pa: 'p_a', Seff: 'S_eff', Sth: 'S_th', pv: 'p_v', Sv: 'S_v' },
+    caption: 'The same gas flow passes both pumps, so the pumping speed falls as the pressure rises.',
   },
   'mechanical/Q-8305': {
     figure: 'outgassing-decay', title: 'Outgassing over the time',

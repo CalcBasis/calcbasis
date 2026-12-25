@@ -1,0 +1,19 @@
+---
+/** Roots pump between a vessel and a backing pump. Slots: pa (inlet pressure), Seff (pumping speed at the inlet), Sth (Roots pump), pv (forevacuum pressure), Sv (backing pump). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 206" role="img" aria-label="Gas flows from the vessel through the Roots pump, which raises its pressure for the smaller backing pump.">
+  <Defs />
+  <rect x="16" y="62" width="82" height="96" rx="14" fill="#f6f9fa" stroke="#14232b" stroke-width="2" />
+  <path d="M98 100 H150 M98 120 H150 M250 100 H330 M250 120 H330 M400 100 H444 M400 120 H444" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="150" y="50" width="100" height="120" rx="48" fill="#f6f9fa" stroke="#14232b" stroke-width="2" />
+  <path d="M200 60 C222 60 222 82 208 88 C222 94 222 110 200 110 C178 110 178 94 192 88 C178 82 178 60 200 60 Z" fill="#dfe7ea" stroke="#14232b" stroke-width="2" />
+  <path d="M176 136 C176 116 196 116 200 130 C206 116 226 116 226 136 C226 156 206 156 200 142 C196 156 176 156 176 136 Z" fill="#dfe7ea" stroke="#14232b" stroke-width="2" />
+  <circle cx="365" cy="110" r="36" fill="#f6f9fa" stroke="#14232b" stroke-width="2" /><circle cx="365" cy="118" r="24" fill="#dfe7ea" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="106" y1="110" x2="142" y2="110" marker-end="url(#ah)" /><line x1="262" y1="110" x2="318" y2="110" marker-end="url(#ah)" /><line x1="408" y1="110" x2="440" y2="110" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.pa} x={57} y={116} anchor="middle" /><Sym s={l.Seff} x={124} y={90} anchor="middle" /><Sym s={l.Sth} x={200} y={40} anchor="middle" /><Sym s={l.pv} x={290} y={90} anchor="middle" /><Sym s={l.Sv} x={365} y={64} anchor="middle" /></g>
+  <g class="note"><text x="57" y="180" text-anchor="middle">vessel</text><text x="200" y="192" text-anchor="middle">Roots pump</text><text x="365" y="170" text-anchor="middle">backing pump</text></g>
+</svg>
