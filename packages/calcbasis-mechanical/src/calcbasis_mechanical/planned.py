@@ -6999,6 +6999,138 @@ _PLANNED = (
         keywords=("track rope tension temperature change load", "cable crane rope state equation", "cableway rope sag anchored both ends", "suspended rope tension from stringing to loaded", "缆索起重机 承载索 张力 温度", "承载索 状态方程", "缆索吊 主索 垂度 张力", "主索 安装张力 荷载 温度 变化",),
         related=("mechanical/K-6306", "mechanical/K-6307", "mechanical/K-6302",),
     ),
+    PlannedCalculation(
+        id="mechanical/K-2214",
+        name="Fatigue life of a crane girder under a moving trolley",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of lifts and years until a welded detail of a crane girder fails in fatigue, from the lifts of a working day, the stress history while the trolley moves, rainflow counting and the damage sum."
+        ),
+        methods=("EN 1993-1-9:2005 fatigue lines; linear damage sum with rainflow counting",),
+        keywords=("crane girder fatigue life moving trolley", "rainflow miner damage crane girder", "remaining fatigue life overhead crane girder", "load spectrum trolley stress history", "起重机主梁 疲劳寿命", "主梁 设计寿命 雨流计数 累积损伤", "移动小车 应力谱 Miner", "桥式起重机 疲劳 载荷谱",),
+        related=("mechanical/K-2201", "mechanical/K-2208", "mechanical/K-3012", "mechanical/K-8206", "mechanical/G-8301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-2314",
+        name="Web panels of a crane box girder: buckling along the whole span",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Buckling safety of every web panel and of the top flange of a crane box girder, panel by panel along the span, with the worst place of the trolley for each panel, by IS 807."
+        ),
+        methods=("IS 807:2006",),
+        keywords=("crane box girder web panel buckling along span", "moving trolley web plate stability check", "IS 807 clause 16 web panels stiffeners", "longitudinal stiffener box girder buckling", "主梁 腹板 区格 稳定 逐格", "箱形梁 腹板 局部稳定 移动小车", "横向加劲肋 纵向加劲肋 区格校核", "起重机 主梁 腹板 屈曲",),
+        related=("mechanical/K-2301", "mechanical/K-3012", "mechanical/K-2309", "mechanical/K-3102", "mechanical/K-3015",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-3012",
+        name="Box girder of a bridge crane: strength at several sections",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending, shear, wheel pressure and combined stress of a crane box girder at middle, quarter, support and other sections, each with the worst trolley place and the factors of IS 807."
+        ),
+        methods=("IS 807:2006",),
+        keywords=("crane box girder strength check middle quarter support", "bridge crane girder stress moving trolley sections", "IS 807 girder strength impact duty factor", "box girder combined stress wheel load", "起重机主梁 强度 成套校核", "箱形主梁 跨中 四分之一跨 支承处", "桥式起重机 主梁 应力 移动小车", "主梁 截面 强度 利用率",),
+        related=("mechanical/K-3007", "mechanical/K-2314", "mechanical/K-2002", "mechanical/K-3101", "mechanical/K-3015", "mechanical/K-2501",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-3015",
+        name="Lightest box girder for a bridge crane",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Depth, width and plate thicknesses of the lightest box girder of a bridge crane that meets strength, plate buckling, deflection and the proportions of IS 807 at the same time."
+        ),
+        methods=("IS 807:2006",),
+        keywords=("lightest crane box girder design", "minimum weight bridge crane girder optimization", "optimum box girder depth plate thickness", "crane girder sizing strength deflection buckling", "箱形主梁 最小自重 优化", "起重机主梁 截面 选型 自动", "主梁 梁高 板厚 优化设计", "桥式起重机 主梁 轻量化",),
+        related=("mechanical/K-3012", "mechanical/K-2314", "mechanical/K-2501", "mechanical/K-2309", "mechanical/K-2214",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-3208",
+        name="Bridge crane girder made of four trusses: member forces",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Forces in the main truss below the rail, the outer truss at the walkway and the two horizontal trusses of a four-truss bridge crane, with the bending of the rail chord between the nodes."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("four truss bridge crane girder", "lattice bridge crane main truss auxiliary truss", "horizontal truss of a crane bridge", "crane truss girder rail chord bending", "crane lattice girder member forces trolley", "四桁架 桥架 内力", "主桁架 辅助桁架 水平桁架", "桁架式桥式起重机 杆件内力", "起重机 桁架主梁 上弦 局部弯曲",),
+        related=("mechanical/K-3305", "mechanical/K-3007", "mechanical/K-2406", "mechanical/K-3012", "mechanical/K-2002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-4013",
+        name="Lattice boom: load by the strength of the chords",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Load that a lattice boom can carry at a given angle before its most loaded chord reaches its limit, with own weight, luffing ropes, side load, wind and the bent shape in both planes, and the largest radius for a wanted load."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("lattice boom load chart strength", "crawler crane boom capacity chord force", "boom rated load structural limit radius", "lattice boom second order side load capacity", "桁架臂 起重量 特性曲线 强度", "履带吊 臂架 强度控制 起重量", "起重臂 主弦杆 承载 起重量 幅度", "起重性能表 结构强度 段",),
+        related=("mechanical/K-4005", "mechanical/K-4001", "mechanical/K-4003", "mechanical/K-4010", "mechanical/K-7003", "mechanical/K-5004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-5211",
+        name="Tower crane climbing cage: rollers, crossbeam and steps",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Roller forces of the climbing cage of a tower crane, and the strength of the crossbeam below the ram, the steps on the mast with their welds, and the cage legs."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("tower crane climbing cage strength", "climbing frame guide roller force", "tower crane climbing crossbeam", "mast step climbing lug weld", "jacking of a tower crane unbalanced moment", "塔机 顶升套架 强度", "顶升横梁 计算", "踏步 焊缝 强度", "顶升 滚轮 反力 不平衡力矩",),
+        related=("mechanical/K-5210", "mechanical/K-5208", "mechanical/K-5201", "mechanical/K-5003", "mechanical/K-2101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6005",
+        name="Mobile crane chassis on four jacks: bending and torsion",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending, torsion and combined stress of the chassis frame of a mobile crane on four jacks for all slewing angles, with the loads on the jacks and the moment of the outrigger beams."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("mobile crane chassis frame strength", "carrier frame torsion outriggers", "truck crane frame bending and torsion", "outrigger jack loads elastic frame", "one outrigger lifts off mobile crane", "汽车起重机 车架 强度 计算", "底盘大梁 弯扭", "支腿反力 车架扭转刚度", "起重机 车架 四支腿 三支腿",),
+        related=("mechanical/K-6001", "mechanical/K-6003", "mechanical/K-6004", "mechanical/K-6002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6105",
+        name="Quay crane: moments of girder and hinged boom, stays and supports",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest moments of the girder and of the hinged boom of a ship to shore crane while the trolley moves from the back reach to the tip, with the forces of fore stays, back stay, mast and legs."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("ship to shore crane boom girder moment", "quay crane girder moving trolley moment envelope", "container crane forestay force boom hinge", "STS crane boom tip deflection", "岸桥 前大梁 后大梁 内力", "岸边集装箱起重机 大梁 弯矩包络", "岸桥 前拉杆 小车 移动载荷", "岸桥 大梁 铰点 挠度",),
+        related=("mechanical/K-6106", "mechanical/K-6109", "mechanical/K-3405", "mechanical/K-3004", "mechanical/K-2214",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-8207",
+        name="Uprating a crane: structure at a higher rated load",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Checks the results of an old calculation at a higher rated load, gives the largest load that every check allows, and the lifts that are left before fatigue ends the life."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("crane uprating structural check", "increase rated capacity of a crane", "crane modernization higher load", "crane derating largest allowable load", "remaining life after uprating", "起重机 增容 改造 结构复核", "提高额定起重量 校核", "起重机 降载使用 允许起重量", "改造后 剩余寿命",),
+        related=("mechanical/K-8206", "mechanical/K-8201", "mechanical/K-8209", "mechanical/K-8210", "mechanical/K-2214",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-8211",
+        name="Bridge crane girder: full check report",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Strength, wheel pressure, plate buckling, deflection, proportions and fatigue of a welded box girder of a bridge crane in one report, with the governing check."
+        ),
+        methods=("IS 807:2006",),
+        keywords=("bridge crane girder calculation report", "complete check of a crane box girder", "IS 807 crane girder verification", "overhead crane girder strength stability deflection fatigue", "crane structure check summary", "桥式起重机 主梁 校核报告", "起重机 金属结构 成套计算", "箱形主梁 强度 稳定 刚度 疲劳", "主梁 计算书",),
+        related=("mechanical/K-3012", "mechanical/K-2314", "mechanical/K-3015", "mechanical/K-2214", "mechanical/K-2501",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

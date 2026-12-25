@@ -97,6 +97,109 @@ CRANE_GROUPS = {
 }
 
 CRANES = {
+    "mechanical/K-2214": {
+        "group": "crane-members",
+        "slug": "k-2214-girder-fatigue-life",
+        "guidance": (
+            "Use this for a crane whose lifts are known, for example a process crane or an old crane with a "
+            "log of its loads. One row for each kind of lift is enough. The worst row shows which lifts use "
+            "up the life, and often a lower load or another path of the trolley there helps most. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/K-2314": {
+        "group": "crane-girders",
+        "slug": "k-2314-web-panels-span",
+        "guidance": (
+            "Use this to place cross stiffeners and long stiffeners on the webs of a crane box girder. If "
+            "the panels at midspan fail, a long stiffener near the top helps more than closer diaphragms. If "
+            "the end panels fail, use closer stiffeners or a thicker web there. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-3012": {
+        "group": "crane-girders",
+        "slug": "k-3012-box-girder-sections",
+        "guidance": (
+            "Use this for the strength check of a welded box girder. Enter one row for midspan, one for each "
+            "place where a plate gets thinner and one near the support, where shear is largest. Rows with a "
+            "large reserve show where thinner plates are enough. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-3015": {
+        "group": "crane-girders",
+        "slug": "k-3015-lightest-box-girder",
+        "guidance": (
+            "Use this for the first size of a box girder. Look at the limit that governs: if it is "
+            "deflection, a higher strength of steel saves nothing, and more depth does. Then refine the "
+            "plates along the span with K-3012 and the stiffeners with K-2314. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-3208": {
+        "group": "crane-girders",
+        "slug": "k-3208-four-truss-bridge",
+        "guidance": (
+            "Use this for old and light bridge cranes with a walkway beside the rail. The rail chord usually "
+            "governs, because it bends between the nodes as well. Shorter panels or extra posts below the "
+            "rail lower this bending more than a larger area does. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-4013": {
+        "group": "crane-booms",
+        "slug": "k-4013-boom-strength-load",
+        "guidance": (
+            "Use this to see which part of a load chart comes from the strength of the boom, and how much "
+            "side load, wind and lean take away. If the axial part is small, bending to the side governs, "
+            "and a wider boom helps more than stronger chords. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-5211": {
+        "group": "crane-towers",
+        "slug": "k-5211-climbing-cage-strength",
+        "guidance": (
+            "Use this before a tower crane climbs, or to check a repaired crossbeam or step. First bring the "
+            "offset of the lifted parts close to the balance offset with K-5210. Then look at the step and "
+            "its weld, because one step carries half of the crane top. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-6005": {
+        "group": "crane-stability",
+        "slug": "k-6005-mobile-crane-chassis",
+        "guidance": (
+            "Use this for the box frame of a truck crane or all-terrain crane on its jacks. Look at the "
+            "angle and the place that govern. A frame that is stiff in torsion spreads the side moment over "
+            "both axles, and a soft one leaves it with the nearer and stiffer axle. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-6105": {
+        "group": "crane-girders",
+        "slug": "k-6105-quay-crane-girder",
+        "guidance": (
+            "Use this for the first sizes of girder, boom and stays of a ship-to-shore crane. Move the "
+            "anchors of the stays until the sagging and hogging moments of the boom are alike. Take the "
+            "loads on the legs into the wheel loads and the uplift check. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-8207": {
+        "group": "crane-stability",
+        "slug": "k-8207-crane-uprating-check",
+        "guidance": (
+            "Use this when a plant wants a higher rated load on an old crane, or to find the load to which a "
+            "weak crane must be derated. Copy one row for each check from the old calculation. The limiting "
+            "row shows which part to strengthen first. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-8211": {
+        "group": "crane-girders",
+        "slug": "k-8211-bridge-girder-report",
+        "guidance": (
+            "Use this as the last step of a girder design or for a quick review of a girder that exists. It "
+            "runs all checks with one set of inputs and names those that fail. Open the single pages for the "
+            "panel, section or lift that governs. It is part of the hosted service."
+        ),
+    },
     "mechanical/K-3210": {
         "group": "crane-girders",
         "slug": "k-3210-vierendeel-crane-girder",

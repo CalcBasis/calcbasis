@@ -220,7 +220,7 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 198 open, 13 hosted, more being added</summary>
+<summary><b>🪝 Cranes</b> · 198 open, 24 hosted, more being added</summary>
 
 <br>
 
@@ -286,7 +286,9 @@ gantries, and heat straightening of girders that sag.
 Light gantries that are pushed by hand, and masts and wall ties of construction hoists.
 In the hosted service: lattice booms, tower crane masts, elastic wall ties and telescopic booms with the forces on the bent
 shape, outriggers on a soft frame, guyed masts, track ropes, jibs on booms, trolley frames, and bridge cranes, gantry legs
-and Vierendeel girders as frames and grids.
+and Vierendeel girders as frames and grids. Box girders of bridge cranes in full: strength, web panels, lightest section, fatigue
+life and a report with all checks. Four-truss bridges, quay crane girders, boom strength, climbing cages, mobile crane chassis,
+and uprating of old cranes.
 
 </details>
 
