@@ -28,6 +28,12 @@ def _formula(v, ctx):
     area = layers * math.pi * d**2 / 4.0
     largest = min(area / needed, 300.0)
     spacing = v["spacing"] if v["spacing"] is not None else math.floor(largest / 10.0 + 1e-9) * 10.0
+    if spacing <= 0.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: bars of {d:g} mm would need a spacing below 10 mm in a wall of {b:g} mm.",
+            hint="Use thicker bars or two layers.",
+        )
     result = {
         "least_thickness": 120.0,
         "needed_steel": 1000.0 * needed,
@@ -54,7 +60,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Walls of low buildings with few bars (GB/T 50010)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Least thickness and spread bars of the concrete walls of a building up to 10 m high and up to three storeys, to GB/T 50010, 9.4.5.",
         keywords=(
             "low-rise wall",

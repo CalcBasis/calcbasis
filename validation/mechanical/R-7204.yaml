@@ -790,3 +790,53 @@ cases:
     bar_diameter: *id014
     bar_edge: *id015
   expect_error: out_of_scope
+- id: R-7204-R5
+  title: Bars without a diameter
+  kind: reject
+  source: Before 1.0.1 this ended in an internal error instead of missing_input.
+  inputs:
+    concrete: C40
+    tendon_type: grouted_strand
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    zero_force:
+      value: 1300.0
+      unit: kN
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    cover:
+      value: 35.0
+      unit: mm
+    moment:
+      value: 820.0
+      unit: kN*m
+    zero_eccentricity:
+      value: 300.0
+      unit: mm
+    bottom_distance:
+      value: 480.0
+      unit: mm
+    tendon_edge:
+      value: 130.0
+      unit: mm
+    bundles:
+      value: 2.0
+      unit: '1'
+    strands_per_bundle:
+      value: 5.0
+      unit: '1'
+    strand_diameter:
+      value: 15.2
+      unit: mm
+    bar_count:
+      value: 4.0
+      unit: '1'
+    bar_edge:
+      value: 50.0
+      unit: mm
+  expect_error: missing_input

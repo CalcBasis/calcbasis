@@ -14,6 +14,8 @@ def _checked(out, v, ctx):
     ratios = []
     for given, needed in (("brace_strength", "required_force"), ("brace_stiffness", "required_stiffness")):
         if v[given] is not None and needed in out:
+            if v[given] <= 0.0:
+                raise bad(f"{given} must be above zero.", "Leave it out to get the required value alone.")
             ratios.append(out[needed] / v[given])
     if ratios:
         out["utilization"] = max(ratios)
@@ -76,7 +78,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bracing of aluminium beams: strength and stiffness of the braces (US manual 2020)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Force and stiffness that panel braces, point braces and torsional braces need so that an aluminium I-beam counts "
             "as held sideways, by appendix 6 of the Aluminum Design Manual 2020."

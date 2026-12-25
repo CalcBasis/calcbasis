@@ -474,3 +474,24 @@ cases:
       value: 120.0
       unit: mm
   expect_error: invalid_value
+- id: R-8409-R3
+  title: Bars with no strength left
+  kind: reject
+  source: k_s = 0 at 1200 °C and above; before 1.0.1 this ended in an internal error.
+  inputs:
+    fire_load:
+      value: 20.0
+      unit: kN/m
+    span:
+      value: 6.0
+      unit: m
+    cold_moment:
+      value: 150.0
+      unit: kN*m
+    bar_temperature:
+      value: 1440.0
+      unit: degC
+    steel_ratio:
+      value: 1.1
+      unit: '1'
+  expect_error: out_of_scope

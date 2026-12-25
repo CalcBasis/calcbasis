@@ -154,3 +154,18 @@ cases:
     heat_capacity_ratio: 1.4
     stages: 2
   expect_error: out_of_scope
+- id: Q-7009-R3
+  title: Heat capacity ratio practically 1
+  kind: reject
+  source: Before 1.0.1 this ended in an internal error.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 3000 kPa
+    suction_temperature: 20 degC
+    intercooled_temperature: 40 degC
+    molar_mass: 28.9647 g/mol
+    heat_capacity_ratio: 1.000000001
+    polytropic_efficiency: 0.8
+    stages: 3
+    cooler_loss: 0.02
+  expect_error: out_of_scope

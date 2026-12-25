@@ -103,7 +103,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bending stress in a vessel lifted horizontally at two points",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Sling loads, bending moments and the longitudinal bending stress in the shell of a vessel or "
             "column lifted or carried horizontally at two points, treated as a uniformly loaded beam with "
@@ -124,7 +124,14 @@ register(
             "运输鞍座",
         ),
         inputs=(
-            Param("mass", "Mass lifted (the vessel as lifted, with internals).", unit="kg", symbol="m", hard_min=0.0),
+            Param(
+                "mass",
+                "Mass lifted (the vessel as lifted, with internals).",
+                unit="kg",
+                symbol="m",
+                hard_min=0.0,
+                hard_min_exclusive=True,
+            ),
             _positive("length", "Overall length over which the mass is spread.", "m", "L"),
             Param(
                 "first_lift_position",

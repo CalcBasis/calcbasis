@@ -540,3 +540,61 @@ cases:
     edge_beam_depth: *id005
     edge_beam_width: *id006
   expect_error: invalid_value
+- id: R-9306-V5
+  title: 'Deep edge beams: the centre of the section lies below the springing line'
+  kind: hand_calculation
+  source: 'Independent numerical integration of the section (arc r = 6.0625 m, half angle 47.925°, t = 80 mm; two edge beams 0.4 m x 2.0 m below the springing): A = 2.41136 m², centre 0.22026 m below the springing, I = 3.71789 m⁴, first moment above the centre line S = 1.26699 m³. M = 40·32²/8 = 5120 kN·m, V = 640 kN: T = M·S/I = 1744.80 kN, shear flow V·S/(2·I) = 109.050 kN/m, top stress 3.0576 MPa, bottom stress 2.4509 MPa. Version 1.0.0 returned T = 1725.17 kN.'
+  inputs:
+    width:
+      value: 9.0
+      unit: m
+    rise:
+      value: 2.0
+      unit: m
+    thickness:
+      value: 80.0
+      unit: mm
+    span:
+      value: 32.0
+      unit: m
+    load:
+      value: 40.0
+      unit: kN/m
+    concrete: C30
+    steel: HRB400
+    edge_beam_depth:
+      value: 2.0
+      unit: m
+    edge_beam_width:
+      value: 400.0
+      unit: mm
+  expect:
+    results:
+      tension:
+        value: 1744.7976654
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 109.0498541
+        unit: kN/m
+        rel_tol: 1.0e-06
+      top_stress:
+        value: 3.05757644
+        unit: MPa
+        rel_tol: 1.0e-06
+      bottom_stress:
+        value: 2.4509196
+        unit: MPa
+        rel_tol: 1.0e-06
+      centre_height:
+        value: -0.22026224
+        unit: m
+        rel_tol: 1.0e-06
+      area:
+        value: 2.4113552
+        unit: m**2
+        rel_tol: 1.0e-06
+      inertia:
+        value: 3.7178932
+        unit: m**4
+        rel_tol: 1.0e-06

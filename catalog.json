@@ -27494,7 +27494,7 @@
     {
       "id": "mechanical/A-3105",
       "name": "Aluminium bending resistance beyond the elastic limit (EN 1999-1-1)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Moment that an aluminium section carries when its hardening is used, with a correction factor for classes 1 to 4 and the rotation capacity, by annexes F and G of Eurocode 9.",
@@ -27751,12 +27751,12 @@
         "mechanical/A-1302"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
-          "boundary": 1,
+          "boundary": 2,
           "hand_calculation": 4,
           "reject": 1
         },
@@ -27775,8 +27775,24 @@
       "group": "aluminium-beams",
       "slug": "a-3105-en-post-elastic-bending",
       "guidance": "Use this when a stocky section may bend beyond the elastic limit. Aluminium hardens as it stretches, so it carries more than the plastic moment of steel theory. The beam bends a lot before it gets there.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "The rotation capacity is left out when the shape factor is outside the fitted range.",
+          "reason": "With a shape factor far above the usual range (for example a mistyped section modulus) the fitted formula for the rotation capacity took the logarithm of a negative number and the call ended in an internal error.",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return the other results without rotation_capacity.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -42986,7 +43002,7 @@
     {
       "id": "mechanical/A-4407",
       "name": "Bracing of aluminium beams: strength and stiffness of the braces (US manual 2020)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Force and stiffness that panel braces, point braces and torsional braces need so that an aluminium I-beam counts as held sideways, by appendix 6 of the Aluminum Design Manual 2020.",
@@ -43343,15 +43359,15 @@
         "mechanical/A-4202"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 11,
+        "cases": 12,
         "by_kind": {
           "boundary": 1,
           "cross_check": 1,
           "hand_calculation": 5,
-          "reject": 4
+          "reject": 5
         },
         "file": "validation/mechanical/A-4407.yaml"
       },
@@ -43368,8 +43384,24 @@
       "group": "aluminium-combined",
       "slug": "a-4407-adm-beam-bracing",
       "guidance": "Use this to size the purlins, struts or cross frames that hold a beam sideways. A brace needs little strength, but it must be stiff enough. A soft brace does not count as a support.",
-      "updated": "2026-12-24T18:42:56+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "brace_strength and brace_stiffness of zero are refused.",
+          "reason": "A value of zero was accepted and ended in a division by zero (internal error).",
+          "effect_on_results": "No result changes. Zero returned an internal error and is now refused with a message.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -80290,7 +80322,7 @@
     {
       "id": "mechanical/A-9202",
       "name": "External pressure on aluminium cylinders (EN 1999-1-5)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Buckling resistance of a smooth aluminium cylinder under external pressure, vacuum or wind by Eurocode 9 part 1-5.",
@@ -80650,15 +80682,15 @@
         "mechanical/A-1203"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 9,
         "by_kind": {
           "boundary": 1,
           "cross_check": 1,
           "hand_calculation": 4,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/A-9202.yaml"
       },
@@ -80675,8 +80707,24 @@
       "group": "aluminium-shells",
       "slug": "a-9202-en-shell-pressure",
       "guidance": "Use this for tanks under vacuum, empty silos in the wind and pipes under outside pressure. Rings help most: half the free length gives about twice the pressure. Wind counts as a smaller even pressure.",
-      "updated": "2026-12-24T03:06:44+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A cylinder that is too short for the buckling formula is refused.",
+          "reason": "For a very short cylinder the short-cylinder factor turns negative and the call ended in an internal error.",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -88917,7 +88965,7 @@
     {
       "id": "mechanical/A-9604",
       "name": "Leaning aluminium ladder: rails and grip of the foot",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Bending stress and deflection of the side rails of an aluminium ladder that leans on a wall, and the friction its foot needs so that it does not slide.",
@@ -89224,15 +89272,15 @@
         "mechanical/A-9603"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 1,
           "cross_check": 2,
           "hand_calculation": 2,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/A-9604.yaml"
       },
@@ -89249,8 +89297,24 @@
       "group": "aluminium-decks",
       "slug": "a-9604-leaning-ladder",
       "guidance": "Use this to check the side rails of a ladder and the angle at which its foot holds. The need for grip is largest when the user stands at the top.",
-      "updated": "2026-12-24T03:06:44+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A ladder with neither load nor weight is refused.",
+          "reason": "With load and weight both zero the friction ratio divided by zero (internal error).",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and are now refused with a message.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -119217,7 +119281,7 @@
     {
       "id": "mechanical/C-1414",
       "name": "Crack width of reinforced concrete (GB/T 50010)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Largest crack width of a rectangular reinforced concrete section in bending, tension or eccentric compression under the quasi-permanent load, from GB/T 50010, 7.1.2 and 7.1.4.",
@@ -119562,14 +119626,14 @@
         "mechanical/C-4101"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 12,
+        "cases": 14,
         "by_kind": {
           "boundary": 3,
           "hand_calculation": 5,
-          "reject": 4
+          "reject": 6
         },
         "file": "validation/mechanical/C-1414.yaml"
       },
@@ -119599,8 +119663,24 @@
       "group": "foundation-concrete",
       "slug": "c-1414-concrete-crack-width",
       "guidance": "Use this to check that cracks in a footing, raft or wall stay narrow enough. Wide cracks let water reach the steel, and it rusts. Take the load of normal use, not the factored one.",
-      "updated": "2026-12-24T03:50:21+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Loads that leave the bars without tension are refused.",
+          "reason": "A moment of zero ended in a division by zero (internal error). In eccentric compression with a deep section the formula gave a negative steel stress, and with it a negative crack width and utilization.",
+          "effect_on_results": "A moment of zero returned an internal error; a negative steel stress returned a negative crack width. Both are now refused with out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -252901,7 +252981,7 @@
     {
       "id": "mechanical/C-9313",
       "name": "Silicate and lye grouting of soil: amount of solution (JGJ 79)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Amount of sodium silicate solution to strengthen a volume of loess, the water to dilute it, or the amount of lye for each hole with the reach and the depth of the treatment, to JGJ 79-2012, 8.2 and 8.3.",
@@ -253167,14 +253247,14 @@
         "mechanical/C-9308"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 2,
           "hand_calculation": 3,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/C-9313.yaml"
       },
@@ -253203,8 +253283,24 @@
       "group": "foundation-ground-treatment",
       "slug": "c-9313-silicate-lye-grouting",
       "guidance": "Use this when a liquid is pumped into soil to make it stronger. It covers sodium silicate and lye. The result gives how much liquid you need and how much water to add.",
-      "updated": "2026-12-24T03:50:21+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A porosity or a lye purity of zero is refused.",
+          "reason": "Zero was accepted and ended in a division by zero (internal error).",
+          "effect_on_results": "No result changes. Zero returned an internal error and is now refused with a message.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -366753,7 +366849,7 @@
     {
       "id": "mechanical/F-8205",
       "name": "Diesel effect: temperature of an air bubble pressed together in oil",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Temperature an air bubble in hydraulic oil reaches when the pressure rises so fast that no heat escapes, how small it becomes, and the pressure at which it gets as hot as the ignition temperature of the oil mist.",
@@ -366949,12 +367045,12 @@
         "mechanical/F-8204"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 4,
+        "cases": 5,
         "by_kind": {
-          "boundary": 1,
+          "boundary": 2,
           "hand_calculation": 2,
           "reject": 1
         },
@@ -366979,8 +367075,24 @@
       "group": "fluid-power-basics",
       "slug": "f-8205-air-bubble-compression",
       "guidance": "Use this to explain black oil and charred seals. The remedy is less air in the oil, not a lower temperature: bleed the cylinder, seal the suction line and give the oil time in the tank, see mechanical/F-7003.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "An exponent just above 1 no longer fails when ignition_temperature is given.",
+          "reason": "For nearly isothermal compression the pressure at which the ignition temperature is reached is beyond any number, and the call ended in an internal error.",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return the results without ignition_pressure.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -703008,7 +703120,7 @@
     {
       "id": "mechanical/K-7106",
       "name": "Storm lashing of a crane: rope and anchor forces",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Force that sloping ropes or rods need so that a parked crane neither tips nor slides in a storm, with the uplift and pull on the ground anchors.",
@@ -703309,15 +703421,15 @@
         "mechanical/K-1402"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 1,
           "cross_check": 2,
           "hand_calculation": 2,
-          "reject": 1
+          "reject": 2
         },
         "file": "validation/mechanical/K-7106.yaml"
       },
@@ -703336,8 +703448,24 @@
       "group": "crane-stability",
       "slug": "k-7106-crane-storm-lashing",
       "guidance": "Use this for a port or yard crane that has to sit out a typhoon or hurricane. Flat ropes hold well against sliding, and steep ones hold well against tipping. Work out both wind directions, since the center is seldom in the middle. Size the anchors for the uplift, and tighten the ropes before the storm so that no jerk can build up.",
-      "updated": "2026-12-24T06:10:10+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A level rope fixed at rail height is refused.",
+          "reason": "With rope_angle and rope_height both zero the rope has no lever arm against tipping and the call divided by zero (internal error).",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -826569,7 +826697,7 @@
     {
       "id": "mechanical/M-3306",
       "name": "Working temperature of a journal bearing",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Film temperature, viscosity, oil film and friction power of a plain journal bearing when friction heat and cooling by air or by the oil flow agree.",
@@ -826988,14 +827116,14 @@
         "mechanical/F-1103"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 10,
         "by_kind": {
           "boundary": 1,
           "cross_check": 5,
-          "reject": 2
+          "reject": 4
         },
         "file": "validation/mechanical/M-3306.yaml"
       },
@@ -827018,8 +827146,24 @@
       "group": "plain-bearings",
       "slug": "m-3306-journal-heat-balance",
       "guidance": "Use this when you do not know how hot a plain bearing will run. Friction heats the oil, the oil gets thinner, and thinner oil rubs less, so the bearing finds its own balance. A slow bearing can give its heat to the air. A fast one needs a flow of cool oil. Check the thinnest film at the temperature found here.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Inputs whose heat balance has no solution with a real oil are refused with a message.",
+          "reason": "When the working point needed a viscosity outside 0.5 to 100000 mm²/s (for example at an extreme speed), or when a viscosity of 0.3 mm²/s or less was given, the call ended in an internal error.",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -943769,7 +943913,7 @@
     {
       "id": "mechanical/P-342",
       "name": "Pumps in series and parallel",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Operating point of several identical pumps working together: in parallel the flows add at equal head, in series the heads add at equal flow. The combined curve is met with the system curve H = H_s + h_ref·(Q/Q_ref)^n, and the result is compared with one pump running alone, which shows how much flow the extra pumps really add.",
@@ -943973,12 +944117,12 @@
         "mechanical/P-337"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 4,
+        "cases": 5,
         "by_kind": {
-          "boundary": 1,
+          "boundary": 2,
           "hand_calculation": 2,
           "reject": 1
         },
@@ -943998,8 +944142,24 @@
       "group": "liquid-flow",
       "slug": "p-342-pumps-series-parallel",
       "guidance": "Use this to see what a second or third identical pump adds. In parallel the gain in flow is always less than the number of pumps and can be small in a friction-dominated system; in series the pumps add head. The comparison with one pump running alone also shows whether a single pump would run off the end of its curve.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A system curve that a single pump cannot overcome no longer fails.",
+          "reason": "When the static head equals the shut-off head of one pump its flow is zero, and the flow gain divided by zero (internal error).",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return the results without flow_gain.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -1004748,7 +1004908,7 @@
     {
       "id": "mechanical/Q-7009",
       "name": "Stages and interstage pressures of an intercooled compressor",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Pressure ratio of each stage for the least total work with intercooling back to a given temperature, also when that differs from the suction temperature and the coolers lose pressure, the stages needed for a discharge temperature limit, and the work saved.",
@@ -1005020,15 +1005180,15 @@
         "mechanical/Q-8002"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 2,
           "cross_check": 1,
           "hand_calculation": 1,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/Q-7009.yaml"
       },
@@ -1005057,8 +1005217,24 @@
       "group": "gas-compression",
       "slug": "q-7009-multistage-compression-intercooling",
       "guidance": "Use this to choose the number of stages and the pressures between them for a reciprocating, screw or centrifugal compressor. Continue with mechanical/Q-8002 for the size of each cylinder.",
-      "updated": "2026-12-24T17:45:45+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A heat_capacity_ratio practically equal to 1 is refused.",
+          "reason": "With a ratio within 1e-6 of 1 the stage pressure ratios overflowed and the call ended in an internal error.",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1039904,7 +1040080,7 @@
     {
       "id": "mechanical/R-2101",
       "name": "Least section of a beam for shear (GB/T 50010)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Largest shear force that the section of a concrete beam allows, whatever its stirrups are, and the least width for a given force, to GB/T 50010, 6.3.1.",
@@ -1040160,12 +1040336,12 @@
         "mechanical/C-1406"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 9,
         "by_kind": {
-          "boundary": 3,
+          "boundary": 4,
           "cross_check": 1,
           "hand_calculation": 2,
           "reject": 2
@@ -1040194,8 +1040370,24 @@
       "group": "concrete-shear",
       "slug": "r-2101-shear-section-limit",
       "guidance": "Use this before you size any stirrups. The concrete of the web is squeezed between the sloping cracks, and no amount of stirrups helps when it crushes. The least width tells you at once how much wider the beam has to be. Thin webs of I-beams get a lower limit.",
-      "updated": "2026-12-24T16:49:32+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A shear force of zero no longer fails.",
+          "reason": "With shear = 0 the search for the least width divided by zero (internal error).",
+          "effect_on_results": "No result changes. shear = 0 returned an internal error and now returns a utilization and a least width of zero.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1064567,7 +1064759,7 @@
     {
       "id": "mechanical/R-2904",
       "name": "Beam that carries a canopy (GB/T 50010)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Bending moment, shear force and torsion of a beam in a wall that carries a cantilever canopy slab, the checks whether shear or torsion may be left out, and the safety against tipping over.",
@@ -1064943,14 +1065135,14 @@
         "mechanical/R-2203"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 9,
         "by_kind": {
           "boundary": 2,
           "hand_calculation": 3,
-          "reject": 3
+          "reject": 4
         },
         "file": "validation/mechanical/R-2904.yaml"
       },
@@ -1064974,8 +1065166,24 @@
       "group": "concrete-torsion",
       "slug": "r-2904-canopy-beam",
       "guidance": "Use this for the beam over a door or a window that carries a canopy. The canopy twists the beam. Check the canopy with the load at the edge too, and check that the wall above holds it.",
-      "updated": "2026-12-24T20:41:09+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A holding_weight of zero is refused.",
+          "reason": "Zero was accepted and the tipping utilization divided by zero (internal error).",
+          "effect_on_results": "No result changes. Zero returned an internal error and is now refused with a message.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1109565,7 +1109773,7 @@
     {
       "id": "mechanical/R-5009",
       "name": "Walls of low buildings with few bars (GB/T 50010)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Least thickness and spread bars of the concrete walls of a building up to 10 m high and up to three storeys, to GB/T 50010, 9.4.5.",
@@ -1109794,14 +1110002,14 @@
         "mechanical/R-5007"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 9,
         "by_kind": {
           "boundary": 2,
           "hand_calculation": 3,
-          "reject": 3
+          "reject": 4
         },
         "file": "validation/mechanical/R-5009.yaml"
       },
@@ -1109824,8 +1110032,24 @@
       "group": "concrete-walls",
       "slug": "r-5009-low-building-wall",
       "guidance": "Use this for the concrete walls of a house or another low building. It shows how thin the wall may be and how few bars are enough.",
-      "updated": "2026-12-24T20:41:09+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Bars too thin for the wall are refused.",
+          "reason": "When the bars would need a spacing below 10 mm, the spacing was rounded down to zero and the call divided by zero (internal error).",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1141207,7 +1141431,7 @@
     {
       "id": "mechanical/R-7008",
       "name": "Losses of prestress (EN 1992-1-1)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Losses of a tendon from friction, anchor slip, shortening, relaxation, creep and shrinkage, and the prestress before and after the lasting losses, to EN 1992-1-1, 5.10.",
@@ -1141758,12 +1141982,12 @@
         "mechanical/R-1102"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 11,
+        "cases": 12,
         "by_kind": {
-          "boundary": 3,
+          "boundary": 4,
           "hand_calculation": 5,
           "reject": 3
         },
@@ -1141791,8 +1142015,24 @@
       "group": "concrete-prestress",
       "slug": "r-7008-prestress-losses-en1992",
       "guidance": "Use this for the stress of a tendon at one section, right after anchoring and at the end of the life. Friction, wobble and slip come from the papers of the prestressing system. Run it again for each section that you check.",
-      "updated": "2026-12-24T20:41:09+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "turn_per_length may be left out for a post-tensioned tendon; it then counts as zero (straight tendon).",
+          "reason": "The input is optional, but leaving it out ended in an internal error.",
+          "effect_on_results": "No result changes. Calls without turn_per_length returned an internal error and now return results for a straight tendon.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1149412,7 +1149652,7 @@
     {
       "id": "mechanical/R-7204",
       "name": "Crack width of a prestressed member (GB/T 50010)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Largest crack width of a prestressed member in bending or tension with bonded or unbonded tendons and plain bars under the characteristic load, to GB/T 50010, 7.1.2 and 7.1.4.",
@@ -1149981,14 +1150221,14 @@
         "mechanical/R-2401"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 12,
+        "cases": 13,
         "by_kind": {
           "boundary": 3,
           "hand_calculation": 5,
-          "reject": 4
+          "reject": 5
         },
         "file": "validation/mechanical/R-7204.yaml"
       },
@@ -1150011,8 +1150251,24 @@
       "group": "concrete-prestress",
       "slug": "r-7204-prestressed-crack-width",
       "guidance": "Use this for prestressed members that may crack. Take the force N_p0 and its place from mechanical/R-7201. Strands hold the cracks less well than ribbed bars, so a few plain bars near the edge help a lot.",
-      "updated": "2026-12-24T20:41:09+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "bar_count without bar_diameter gives the missing_input message.",
+          "reason": "The check for the missing diameter came after its first use, so the call ended in an internal error.",
+          "effect_on_results": "No result changes. Such calls returned an internal error and now return missing_input.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1170749,7 +1171005,7 @@
     {
       "id": "mechanical/R-8407",
       "name": "Strength in a fire, zone method (EN 1992-1-2)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Depth of the damaged concrete at a surface in a fire from the mean temperatures of zones, and the strength of the smaller section that is left, by the zone method of EN 1992-1-2, Annex B.2.",
@@ -1171185,14 +1171441,14 @@
         "mechanical/R-8409"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 9,
         "by_kind": {
           "boundary": 2,
           "hand_calculation": 3,
-          "reject": 3
+          "reject": 4
         },
         "file": "validation/mechanical/R-8407.yaml"
       },
@@ -1171216,8 +1171472,24 @@
       "group": "concrete-fire",
       "slug": "r-8407-fire-zone-method",
       "guidance": "Use this when you know the temperatures inside a beam, wall or column in a fire. It takes the damaged outer concrete away and works with the smaller section that is left.",
-      "updated": "2026-12-24T20:41:09+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Bars at a temperature where steel has no strength left are refused.",
+          "reason": "At 1200 °C or more the strength factor of the bars is zero and the utilization divided by zero (internal error).",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1171286,7 +1171558,7 @@
     {
       "id": "mechanical/R-8409",
       "name": "Beam or slab in a fire, simple method (EN 1992-1-2)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Bending strength in a fire of beams and slabs with mostly even loads from their strength when cold and the temperature of the bars, for single and continuous spans, by Annex E of EN 1992-1-2.",
@@ -1171700,14 +1171972,14 @@
         "mechanical/R-8401"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 9,
+        "cases": 10,
         "by_kind": {
           "boundary": 3,
           "hand_calculation": 4,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/R-8409.yaml"
       },
@@ -1171732,8 +1172004,24 @@
       "group": "concrete-fire",
       "slug": "r-8409-simple-fire-check",
       "guidance": "Use this when the bars of a beam or slab have less cover than the fire tables ask for. It shows if the cooler bars over the supports, or spare bars in the span, make up for it.",
-      "updated": "2026-12-24T20:41:09+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Bars at a temperature where steel has no strength left are refused.",
+          "reason": "At 1200 °C or more the strength of the bars is zero and the utilization divided by zero (internal error).",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1171753,7 +1172041,7 @@
     {
       "id": "mechanical/R-8410",
       "name": "Shear, torsion and anchorage in a fire (EN 1992-1-2)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Shear strength, torsion strength and anchorage length of a concrete beam in a fire, with the smaller section and the strength of the hot links and concrete, to EN 1992-1-2, Annex D.",
@@ -1172245,14 +1172533,14 @@
         "mechanical/R-2505"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 9,
+        "cases": 10,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 5,
-          "reject": 3
+          "reject": 4
         },
         "file": "validation/mechanical/R-8410.yaml"
       },
@@ -1172279,8 +1172567,24 @@
       "group": "concrete-fire",
       "slug": "r-8410-fire-shear",
       "guidance": "Use this when a fire design by R-8406 or R-8407 covers bending, and you also want to know what the hot links can carry.",
-      "updated": "2026-12-24T20:41:09+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A section with no shear strength left is refused.",
+          "reason": "With links at 1200 °C or more the shear strength is zero and the utilization divided by zero (internal error).",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1173102,11 +1173406,11 @@
         "1.0.0"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 9,
         "by_kind": {
           "boundary": 2,
           "hand_calculation": 4,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/R-8501.yaml"
       },
@@ -1173130,7 +1173434,7 @@
       "group": "concrete-strengthening",
       "slug": "r-8501-enlarged-beam-bending",
       "guidance": "Use this when an old beam or slab may become deeper. The new bars start without stress while the old bars already carry the load of that day. Take as much load off as you can before the work.",
-      "updated": "2026-12-24T20:41:09+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1191438,7 +1191742,7 @@
     {
       "id": "mechanical/R-9306",
       "name": "Long barrel shell roof as a beam (JGJ 22)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Stresses along a long concrete barrel shell with or without edge beams, the bars at its lower edges, the shear flow and the check against buckling, to JGJ 22.",
@@ -1191793,13 +1192097,13 @@
         "mechanical/R-9301"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 9,
+        "cases": 10,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 4,
+          "hand_calculation": 5,
           "reject": 4
         },
         "file": "validation/mechanical/R-9306.yaml"
@@ -1191823,8 +1192127,25 @@
       "group": "concrete-shells",
       "slug": "r-9306-barrel-shell",
       "guidance": "Use this for a first design of long barrel roofs. The curved plate and its edge beams work together like one large beam.",
-      "updated": "2026-12-24T20:41:09+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "correction",
+          "summary": "The first moment of area, and with it tension, bars, shear_flow and shear_stress, is now correct when the centre of the section lies in the edge beams.",
+          "reason": "When deep or wide edge beams pull the centre of the section below the springing line (centre_height below zero), the first moment of the part above the centre line was integrated over an arc longer than the shell and left out the top of the edge beams.",
+          "effect_on_results": "Only for centre_height < 0: tension, bars, shear_flow and shear_stress were too low, by about 1 % for edge beams of 2.0 m x 0.4 m on a shell 9 m wide with a rise of 2 m, and by more for deeper beams. Stresses, sag and utilization were correct. A depth so large that the old formula left the range of the arc cosine ended in an internal error.",
+          "erratum": "E-0022",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1214045,7 +1214366,7 @@
     {
       "id": "mechanical/S-4001",
       "name": "Tray column diameter from the flooding velocity",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Inside diameter that a distillation or absorption column with trays needs so that the vapour stays below flooding. From the capacity factor of Fair's chart, corrected for surface tension. For a column you have, the approach to flooding.",
@@ -1214309,15 +1214630,15 @@
         "mechanical/S-1003"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 2,
           "published": 2,
-          "reject": 1
+          "reject": 2
         },
         "file": "validation/mechanical/S-4001.yaml"
       },
@@ -1214344,8 +1214665,24 @@
       "group": "tray-columns",
       "slug": "s-4001-tray-column-diameter",
       "guidance": "Use this for the first size of a distillation or absorption column with trays. Leave out the diameter for a new column, or give it to see how close an existing one is to flooding. Then check pressure loss, downcomer and weeping with mechanical/S-4004, mechanical/S-4003 and mechanical/S-4005.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A downcomer_share of 1 is refused.",
+          "reason": "A share of exactly 1 was accepted and ended in a division by zero (internal error).",
+          "effect_on_results": "No result changes. A share of 1 returned an internal error and is now refused.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -1292848,7 +1293185,7 @@
     {
       "id": "mechanical/V-6603",
       "name": "Bending stress in a vessel lifted horizontally at two points",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Sling loads, bending moments and the longitudinal bending stress in the shell of a vessel or column lifted or carried horizontally at two points, treated as a uniformly loaded beam with overhangs, with a dynamic factor.",
@@ -1292863,7 +1293200,7 @@
           "unit": "kg",
           "range": {
             "hard_min": 0.0,
-            "hard_min_exclusive": false,
+            "hard_min_exclusive": true,
             "unit": "kg"
           },
           "symbol_latex": "m"
@@ -1293075,14 +1293412,14 @@
         "mechanical/V-6308"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 2,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/V-6603.yaml"
       },
@@ -1293104,8 +1293441,24 @@
       "group": "vessel-supports",
       "slug": "v-6603-lifting-bending-stress",
       "guidance": "Use this when a vessel or column is lifted or transported lying down on two points: it gives the load in each sling and the bending stress in the shell, so you can choose where to put the lifting lugs or transport saddles. Overhangs of about a fifth of the length give the smallest stress.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A mass of zero is refused.",
+          "reason": "Zero was accepted and ended in a division by zero (internal error).",
+          "effect_on_results": "No result changes. Zero returned an internal error and is now refused.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -1321484,7 +1321837,7 @@
     {
       "id": "mechanical/W-101",
       "name": "Groove weld cross-section from the joint preparation (V, X, bevel, K, U, J)",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "tier": "open",
       "availability": "available",
       "summary": "Cross-section area of a full-penetration groove weld between two plates of equal thickness, from the joint preparation: square, single-V, double-V (X), single-bevel, double-bevel (K), single-U and single-J, with root gap, root face, groove angle, root radius and an optional weld cap. Gives the groove area, the cap area, the top width and the weld metal volume and mass per metre, which feed the filler and cost estimate (mechanical/W-22) and the shrinkage estimate (mechanical/W-800).",
@@ -1321720,14 +1322073,14 @@
         "mechanical/W-800"
       ],
       "available_versions": [
-        "1.1.0"
+        "1.1.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 9,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 5,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/W-101.yaml"
       },
@@ -1321750,8 +1322103,24 @@
       "group": "welds",
       "slug": "w-101-groove-weld-geometry",
       "guidance": "Use this for the weld metal area of a butt weld from its joint preparation (V, X, bevel, K, U, J), with root gap, root face and cap. The area feeds the filler and cost estimate (mechanical/W-22), the travel speed (W-700) and the shrinkage estimate (W-800).",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T07:16:53+00:00",
       "changes": [
+        {
+          "version": "1.1.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A bevel angle of 90° or more is refused for bevel, K, U and J preparations.",
+          "reason": "groove_angle is allowed up to 120° because for V preparations it is the included angle. For the other preparations it is the angle of one face, and values from 90° to 120° went into the tangent and gave negative or absurd groove areas.",
+          "effect_on_results": "For single_bevel, double_bevel, single_u and single_j with groove_angle of 90° or more, the calculation returned a negative or absurd area and now returns out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-16",

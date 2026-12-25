@@ -51,7 +51,8 @@ def _formula(v, ctx):
         q_one, h_one = crossings[-1]
         out["single_pump_flow"] = q_one
         out["single_pump_head"] = h_one
-        out["flow_gain"] = q / q_one
+        if q_one > 0.0:
+            out["flow_gain"] = q / q_one
     elif first < 0.0:
         ctx.warn(
             "single_pump_cannot_deliver",
@@ -77,7 +78,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Pumps in series and parallel",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Operating point of several identical pumps working together: in parallel the flows add at equal "
             "head, in series the heads add at equal flow. The combined curve is met with the system curve "

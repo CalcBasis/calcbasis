@@ -481,3 +481,36 @@ cases:
       value: 300.0
       unit: MPa
   expect_error: missing_input
+- id: R-8501-R3
+  title: Inputs that give a negative utilization
+  kind: reject
+  source: The engine refuses a negative utilization (runner rule added with this change).
+  inputs:
+    moment:
+      value: 220.0
+      unit: kN*m
+    first_moment:
+      value: 6000.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    old_effective_depth:
+      value: 460.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    old_bars:
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    new_bars:
+      value: 763.0
+      unit: mm**2
+  expect_error: out_of_scope
