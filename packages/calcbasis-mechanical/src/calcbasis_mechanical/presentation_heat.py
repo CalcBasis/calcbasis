@@ -93,6 +93,24 @@ HEAT_GROUPS = {
             "preheated air, and the time to heat billets and the size of heating elements."
         ),
     },
+    "cryogenic-insulation": {
+        "name": "Cryogenic insulation",
+        "name_zh": "低温绝热",
+        "description": (
+            "Heat that reaches cryogenic liquids: multilayer insulation, residual gas in a vacuum, "
+            "supports and necks with a shield or cooled by vapour, properties of metals and plastics down "
+            "to 4 K, boil-off and hold time of dewars and tank containers, and cooldown of transfer "
+            "lines."
+        ),
+    },
+    "electronics-cooling": {
+        "name": "Electronics cooling",
+        "name_zh": "电子设备散热",
+        "description": (
+            "Heat sinks in still air and with a fan, the sink a semiconductor needs, liquid cold plates, "
+            "ventilation and temperature of cabinets, and thermoelectric coolers."
+        ),
+    },
 }
 
 HEAT_SYMBOLS = {
@@ -2094,6 +2112,246 @@ HEAT = {
             r"\varepsilon \sigma (T_e^4 - T_f^4) = p",
             r"p \sim \frac{1}{size^3}: \quad d_m = d \left( \frac{p}{p_m} \right)^{1/3}, \quad L_m = L \left( \frac{d_m}{d} \right)^2",
             r"p_t = \varepsilon \sigma (T_m^4 - T_f^4)",
+        ],
+    },
+    "mechanical/H-9001": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9001-multilayer-insulation-flux",
+        "featured_case": "H-9001-V1",
+        "guidance": (
+            "Use this for blankets on cryogenic tanks, lines and cryostats. More layers in the same space "
+            "help only up to the best density. Then add seams with installation_factor and supports from "
+            "mechanical/H-9007."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} q_s = \frac{7.30 \cdot 10^{-8} \, n^{2.63} \, T_m (T_h - T_c)}{N} \quad \text{(glass tissue)} \\ q_r = \frac{7.07 \cdot 10^{-10} \, \varepsilon (T_h^{4.67} - T_c^{4.67})}{N} \end{gathered}",
+            r"\begin{gathered} q_s = \frac{2.4 \cdot 10^{-4} \, k_s n^{2.63} (T_h - T_c)}{N} \quad \text{(Dacron net)} \\ k_s = 0.017 + 7 \cdot 10^{-6} (800 - T_m) + 0.0228 \ln T_m \\ q_r = \frac{4.944 \cdot 10^{-10} \, \varepsilon (T_h^{4.67} - T_c^{4.67})}{N} \end{gathered}",
+            r"q_g = 1.46 \cdot 10^4 \, \frac{p}{133.322} \, \frac{T_h^{0.52} - T_c^{0.52}}{N}, \quad T_m = \frac{T_h + T_c}{2}",
+            r"q = f (q_s + q_r + q_g), \quad s = \frac{N}{n}, \quad k_e = \frac{q s}{T_h - T_c}",
+            r"n_b = n \left( \frac{q_r + q_g}{1.63 \, q_s} \right)^{1/2.63}",
+        ],
+    },
+    "mechanical/H-9003": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9003-residual-gas-conduction",
+        "featured_case": "H-9003-V1",
+        "guidance": (
+            "Use this to find how good the vacuum of a jacket has to be: aim for a tenth of "
+            "transition_pressure or less. Radiation then leads, and shields or mechanical/H-9001 are the "
+            "next step."
+        ),
+        "formulas_latex": [
+            r"C = \frac{\gamma + 1}{\gamma - 1} \sqrt{\frac{R}{8 \pi M T_g}}",
+            r"\begin{gathered} F = \frac{1}{\frac{1}{a_1} + \frac{A_1}{A_2} \left( \frac{1}{a_2} - 1 \right)} \\ \frac{A_1}{A_2} = 1, \quad \frac{D}{D + 2 s}, \quad \left( \frac{D}{D + 2 s} \right)^2 \quad \text{(plates, cylinders, spheres)} \end{gathered}",
+            r"q_m = C F p \, \Delta T",
+            r"\begin{gathered} q_c = \frac{k_g \Delta T}{s_e} \\ s_e = s, \quad \frac{D}{2} \ln \left( 1 + \frac{2 s}{D} \right), \quad \frac{D s}{D + 2 s} \end{gathered}",
+            r"\frac{1}{q_g} = \frac{1}{q_m} + \frac{1}{q_c}, \quad p_t = p \frac{q_c}{q_m}, \quad x = \frac{q_g}{q_c}",
+            r"q_r = \frac{\sigma |T_1^4 - T_2^4|}{\frac{1}{\varepsilon_1} + \frac{A_1}{A_2} \left( \frac{1}{\varepsilon_2} - 1 \right)}",
+        ],
+    },
+    "mechanical/H-9006": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9006-cryogenic-solid-properties",
+        "featured_case": "H-9006-V1",
+        "guidance": (
+            "Use this to look up metals and plastics between 4 K and 300 K and to compare materials for a "
+            "support: the least integral over strength wins. The heat leak of a real member is in "
+            "mechanical/H-9007."
+        ),
+        "formulas_latex": [
+            r"\log_{10} y = a + b x + c x^2 + \dots + i x^8, \quad x = \log_{10} T, \quad y = k, \ c_p",
+            r"\log_{10} k_{Cu} = \frac{a + c T^{0.5} + e T + g T^{1.5} + i T^2}{1 + b T^{0.5} + d T + f T^{1.5} + h T^2}",
+            r"I = \int_{T_c}^{T_h} k \, dT, \quad k_m = \frac{I}{T_h - T_c}, \quad Q = \frac{A}{L} I",
+            r"\Delta h = \int_{T_c}^{T_h} c_p \, dT, \quad c_m = \frac{\Delta h}{T_h - T_c}",
+        ],
+    },
+    "mechanical/H-9007": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9007-cryogenic-support-leak",
+        "featured_case": "H-9007-V1",
+        "guidance": (
+            "Use this for struts, straps, neck tubes and pipes of cold vessels. A shield cooled by "
+            "nitrogen, tied to the member at the best place, saves most of the heat at the cold end. "
+            "Vapour that rises along the neck is in mechanical/H-9009."
+        ),
+        "formulas_latex": [
+            r"A = n A_1, \quad A_1 = \pi (D - s) s \ \text{(tube)}",
+            r"Q_0 = \frac{A}{L} \int_{T_c}^{T_h} k \, dT",
+            r"Q_c = \frac{A I_1}{x L}, \quad I_1 = \int_{T_c}^{T_i} k \, dT",
+            r"Q_i = \frac{A I_2}{(1 - x) L} - Q_c, \quad I_2 = \int_{T_i}^{T_h} k \, dT",
+            r"W = Q_c \left( \frac{T_h}{T_c} - 1 \right) + Q_i \left( \frac{T_h}{T_i} - 1 \right)",
+            r"x_b = \frac{1}{1 + \sqrt{\frac{(T_h / T_i - 1) I_2}{(T_h / T_c - T_h / T_i) I_1}}}",
+        ],
+    },
+    "mechanical/H-9008": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9008-dewar-hold-time",
+        "featured_case": "H-9008-V1",
+        "guidance": (
+            "Use this for dewars, tank containers and storage tanks. Take the insulation from "
+            "mechanical/H-9001 and the supports from mechanical/H-9007. For the closed vessel read the "
+            "densities and energies from one table of the fluid."
+        ),
+        "formulas_latex": [
+            r"Q = q A + Q_s + Q_o",
+            r"m_v = \frac{Q}{r} \left( 1 - \frac{\rho_v}{\rho_l} \right), \quad b = \frac{Q}{r \rho_l V}",
+            r"\tau_v = \frac{(x_1 - x_2) V \rho_l r}{Q}",
+            r"\rho = x_1 \rho_l + (1 - x_1) \rho_v = x_3 \rho_{l2} + (1 - x_3) \rho_{v2}",
+            r"\begin{gathered} \tau_c = \frac{V (e_2 - e_1)}{Q} \\ e_1 = x_1 \rho_l u_{l1} + (1 - x_1) \rho_v u_{v1} \\ e_2 = x_3 \rho_{l2} u_{l2} + (1 - x_3) \rho_{v2} u_{v2} \end{gathered}",
+        ],
+    },
+    "mechanical/H-9009": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9009-vapor-cooled-support",
+        "featured_case": "H-9009-V1",
+        "guidance": (
+            "Use this for the neck of a helium dewar, vapour cooled shields and gas cooled leads. With "
+            "helium the gain is ten times and more, with nitrogen much less. Without vapour take "
+            "mechanical/H-9007."
+        ),
+        "formulas_latex": [
+            r"k A \frac{dT}{dz} = Q_c + e m c_p (T - T_c)",
+            r"\frac{L}{A} = \int_{T_c}^{T_h} \frac{k \, dT}{Q_c + e m c_p (T - T_c)} \quad \text{gives} \ Q_c",
+            r"m = \frac{Q_c + Q_o}{r}, \ \text{or as given}",
+            r"\begin{gathered} Q_0 = \frac{A}{L} \int_{T_c}^{T_h} k \, dT, \quad Q_h = Q_c + e m c_p (T_h - T_c) \\ T_o = T_c + e (T_h - T_c) \end{gathered}",
+            r"\text{constant} \ k: \quad Q_c = \frac{k A r}{L c_p} \ln \left( 1 + \frac{c_p (T_h - T_c)}{r} \right)",
+        ],
+    },
+    "mechanical/H-9010": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9010-cryogenic-line-cooldown",
+        "featured_case": "H-9010-V1",
+        "guidance": (
+            "Use this to plan the first filling of a transfer line and to see whether liquid or vapour "
+            "arrives in service. Short lines use close to liquid_most. The heat leak comes from "
+            "mechanical/H-9001 or H-9003."
+        ),
+        "formulas_latex": [
+            r"m_p = \pi (D - s) s L \rho + m_f, \quad E = m_p \int_{T_c}^{T_h} c \, dT",
+            r"m_1 = \frac{E}{r + c_p (T_h - T_c)}, \quad m_3 = \frac{E}{r}",
+            r"m_2 = m_p \int_{T_c}^{T_h} \frac{c \, dT}{r + c_p (T - T_c)}",
+            r"Q = q L, \quad m_v = \frac{Q}{r}",
+            r"\Delta t = \min \left( \frac{Q}{m c_l}, \Delta t_s \right), \quad x_v = \frac{\max (Q / m - c_l \Delta t_s, 0)}{r}",
+        ],
+    },
+    "mechanical/H-9101": {
+        "group": "electronics-cooling",
+        "slug": "h-9101-natural-heat-sink",
+        "featured_case": "H-9101-V1",
+        "guidance": (
+            "Use this for heat sinks without a fan. Compare fin_gap with best_gap: fins closer than that "
+            "choke the air. If the resistance is still too large, a higher or wider sink helps more than "
+            "thicker fins; else use a fan, mechanical/H-9102."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} s = \frac{B - n t}{n - 1} \\ z = \frac{g \beta (T_s - T_a) s^4 Pr}{\nu^2 L} \end{gathered}",
+            r"\frac{h s}{k_a} = \left( \frac{576}{z^2} + \frac{2.87}{\sqrt{z}} \right)^{-1/2}",
+            r"h_o: \ \text{upright plate of height} \ L \ \text{(outer fins and tips)}",
+            r"m = \sqrt{\frac{2 h}{k t}}, \quad \eta = \frac{\tanh(m H)}{m H}",
+            r"\begin{gathered} Q = \Delta t \, h (n - 1)(2 H \eta + s) L \\ + \, \Delta t \, h_o (2 H \eta + n t) L + Q_r \end{gathered}",
+            r"\begin{gathered} Q_r = \eta \sigma (T_s^4 - T_a^4) [\varepsilon_c (n - 1) s (L + 2 H) + \varepsilon (2 H + n t) L] \\ \frac{1}{\varepsilon_c} = 1 + \frac{(L + 2 H) s}{(2 H + s) L} \left( \frac{1}{\varepsilon} - 1 \right) \end{gathered}",
+            r"s_b = \frac{2.714 \, s}{z^{1/4}}, \quad R = \frac{T_s - T_a}{Q}",
+        ],
+    },
+    "mechanical/H-9102": {
+        "group": "electronics-cooling",
+        "slug": "h-9102-forced-heat-sink",
+        "featured_case": "H-9102-V1",
+        "guidance": (
+            "Use this for sinks in a duct or with a shroud. Draw the pressure loss for a few flows into "
+            "the curve of the fan: where they cross is the working point. If flow_part is large, more air "
+            "helps, not more fins."
+        ),
+        "formulas_latex": [
+            r"s = \frac{B - n t}{n - 1}, \quad v = \frac{V}{(n - 1) s H}, \quad Re = \frac{2 s v}{\nu}",
+            r"\begin{gathered} \frac{h s}{k_a} = \left( N_1^{4.3} + 3.7705^{4.3} \right)^{1/4.3} \quad \text{(laminar)} \\ N_1 = 0.664 \, Pr^{1/3} \sqrt{\frac{1 + 5.6 \sqrt{x}}{x}}, \quad x = \frac{L \nu}{s^2 v} \end{gathered}",
+            r"\begin{gathered} f = (1.82 \lg Re - 1.64)^{-2}, \quad Re \ge 4000 \\ \frac{2 h s}{k_a} = \frac{(f / 8)(Re - 1000) Pr}{1 + 12.7 \sqrt{f / 8} \, (Pr^{2/3} - 1)} \end{gathered}",
+            r"\begin{gathered} \Delta p = (\lambda + \zeta) \frac{\rho v^2}{2}, \quad \lambda = \frac{f L}{2 s} \ \text{(turbulent)} \\ \lambda = 24 x + \left[ (6.5 \sqrt{x})^{-2.1} + 0.671^{-2.1} \right]^{-1/2.1} \ \text{(laminar)} \end{gathered}",
+            r"\begin{gathered} m = \sqrt{\frac{2 h}{k t}}, \quad \eta = \frac{\tanh(m H)}{m H} \\ G = h (n - 1)(2 H \eta + s) L \end{gathered}",
+            r"R = \frac{1}{W (1 - e^{-G / W})}, \quad W = \rho V c, \quad t_s = t_a + P R",
+        ],
+    },
+    "mechanical/H-9104": {
+        "group": "electronics-cooling",
+        "slug": "h-9104-required-heat-sink",
+        "featured_case": "H-9104-V1",
+        "guidance": (
+            "Use this first when a transistor, diode, module or processor needs cooling. Then design a "
+            "sink for the resistance found with mechanical/H-9101, H-9102 or H-9105, and check the grease "
+            "with mechanical/H-1402."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} Q = n P + P_o, \quad t_n = t_j - P (R_c + R_i) \\ R_n = \frac{t_n - t_a}{Q} \end{gathered}",
+            r"\begin{gathered} t_s = t_a + Q R_s, \quad t_c = t_s + P R_i \\ t_x = t_c + P R_c \end{gathered}",
+            r"P_x = \frac{t_j - t_a - P_o R_s}{R_c + R_i + n R_s}",
+        ],
+    },
+    "mechanical/H-9105": {
+        "group": "electronics-cooling",
+        "slug": "h-9105-liquid-cold-plate",
+        "featured_case": "H-9105-V1",
+        "guidance": (
+            "Use this for milled, extruded and brazed cold plates. If flow_part is large raise the flow; "
+            "if the coefficient is small use finer channels or more passes and watch the pressure loss. "
+            "Single hot modules: mechanical/H-1406."
+        ),
+        "formulas_latex": [
+            r"v = \frac{V z}{n w H}, \quad d_h = \frac{2 w H}{w + H}, \quad Re = \frac{\rho v d_h}{\mu}",
+            r"\begin{gathered} Nu = \left[ Nu_d^3 + (N_1 - 0.7)^3 \right]^{1/3}, \quad f = \frac{C}{Re} \quad \text{(laminar)} \\ N_1 = 1.615 \left( \frac{C}{64} \frac{Re \, Pr \, d_h}{L} \right)^{1/3} \\ Nu_d = 2.976 \ \text{(square) to} \ 7.541, \quad C = 56.9 \ \text{to} \ 96 \end{gathered}",
+            r"\begin{gathered} f = (1.82 \lg Re - 1.64)^{-2}, \quad Re \ge 4000 \\ Nu = \frac{(f / 8)(Re - 1000) Pr}{1 + 12.7 \sqrt{f / 8} \, (Pr^{2/3} - 1)} \end{gathered}",
+            r"\begin{gathered} t_r = \frac{B}{n} - w, \quad m = \sqrt{\frac{2 h}{k_s t_r}}, \quad \eta = \frac{\tanh(m H)}{m H} \\ G = h n L (w + 2 H \eta) \end{gathered}",
+            r"\begin{gathered} R = \frac{d}{k_s B L} + \frac{1}{W (1 - e^{-G / W})}, \quad W = \rho V c \\ t_s = t_1 + P R \end{gathered}",
+            r"\Delta p = \left( \frac{f z L}{d_h} + \zeta \right) \frac{\rho v^2}{2}",
+        ],
+    },
+    "mechanical/H-9106": {
+        "group": "electronics-cooling",
+        "slug": "h-9106-cabinet-ventilation",
+        "featured_case": "H-9106-V1",
+        "guidance": (
+            "Use this to choose the fan of a cabinet, or to size vents without one. If the outside air is "
+            "nearly as warm as allowed inside, ventilation cannot do it: see the closed cabinet in "
+            "mechanical/H-9107."
+        ),
+        "formulas_latex": [
+            r"m = \frac{P - Q_w}{c \, \Delta t}, \quad V = \frac{m}{\rho}, \quad V_2 = \frac{m}{\rho_2}",
+            r"\Delta t = \frac{P - Q_w}{c \rho V_f} \quad \text{(given fan)}",
+            r"\Delta p = (\rho - \rho_m) g H, \quad \rho_m \ \text{at} \ t_a + x_m \Delta t",
+            r"A = \frac{m}{C_d} \sqrt{\frac{1 / \rho + 1 / \rho_2}{2 \Delta p}}",
+        ],
+    },
+    "mechanical/H-9107": {
+        "group": "electronics-cooling",
+        "slug": "h-9107-closed-cabinet",
+        "featured_case": "H-9107-V1",
+        "guidance": (
+            "Use this for dust and water tight cabinets. If the inside gets too warm, a fan that stirs "
+            "the inside air helps at little cost; next come heat exchangers and cooling units with "
+            "cooling_power. Vents are in mechanical/H-9106."
+        ),
+        "formulas_latex": [
+            r"A = (1 + x_b) B H + 2 x_s T H + B T",
+            r"P = \sum A_j q_j, \quad q_j = h_i (t_i - t_j)",
+            r"q_j + \frac{Q_s}{A} = h_o (t_j - t_a) + \varepsilon \sigma (T_j^4 - T_a^4)",
+            r"\begin{gathered} h_i, h_o: \ \text{natural convection} \\ \text{upright plate} \ H, \quad \text{roof} \ \frac{B T}{2 (B + T)} \end{gathered}",
+            r"Q_c = P - Q_p, \quad Q_p = \sum A_j q_j \ \text{at} \ t_i = t_p",
+        ],
+    },
+    "mechanical/H-9108": {
+        "group": "electronics-cooling",
+        "slug": "h-9108-thermoelectric-cooler",
+        "featured_case": "H-9108-V1",
+        "guidance": (
+            "Use this to choose the number of modules and the current. Work near best_current, not at the "
+            "largest current: more, larger modules at low current save power and shrink the hot side sink "
+            "of mechanical/H-9101 or H-9102."
+        ),
+        "formulas_latex": [
+            r"\frac{Q}{n} = \alpha I T_c - \frac{I^2 R}{2} - K (T_h - T_c)",
+            r"\frac{P}{n} = \alpha I (T_h - T_c) + I^2 R, \quad U = \alpha (T_h - T_c) + I R",
+            r"\begin{gathered} \alpha = \frac{U_m}{T_m}, \quad R = \frac{U_m (T_m - \Delta T_m)}{T_m I_m} \\ K = \frac{U_m I_m (T_m - \Delta T_m)}{2 T_m \Delta T_m} \end{gathered}",
+            r"\begin{gathered} I_x = \frac{\alpha T_c}{R}, \quad I_b = \frac{\alpha (T_h - T_c)}{R \left( \sqrt{1 + Z T_{mean}} - 1 \right)} \\ Z = \frac{\alpha^2}{R K} \end{gathered}",
+            r"Q_h = Q + P, \quad R_n = \frac{t_h - t_a}{Q_h}",
         ],
     },
     "mechanical/H-7001": {

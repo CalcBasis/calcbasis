@@ -354,3 +354,53 @@ def test_best_fin_loses_heat_when_its_length_changes(shape):
                 conductivity=material["conductivity"],
             )["efficiency"]
         assert efficiency * change < best["efficiency"]
+
+
+def test_forced_heat_sink_does_not_jump_between_laminar_and_turbulent_flow():
+    sink = {
+        "width": "121 mm",
+        "length": "200 mm",
+        "fin_height": "50 mm",
+        "fin_thickness": "1 mm",
+        "fins": 13,
+        "conductivity": "200 W/(m*K)",
+        "heat": "1 W",
+        "air_temperature": "25 degC",
+    }
+    base = _run("H-9102", **sink, air_flow="40 m**3/h")["reynolds"] / 40.0
+    for edge in (2300.0, 4000.0):
+        below, above = (_run("H-9102", **sink, air_flow=f"{edge / base * x} m**3/h") for x in (0.9999, 1.0001))
+        for name in ("resistance", "pressure_loss", "coefficient"):
+            assert above[name] == pytest.approx(below[name], rel=2e-3), (edge, name)
+
+
+def test_vapor_cooled_support_meets_the_closed_solution_for_a_constant_conductivity():
+    """Between 280 K and 281 K the conductivity of steel is nearly constant."""
+    got = _run(
+        "H-9009",
+        material="stainless_304",
+        section_area="300 mm**2",
+        length="500 mm",
+        cold_temperature="280 K",
+        warm_temperature="281 K",
+        vapor_specific_heat="5000 J/(kg*K)",
+        latent_heat="1 kJ/kg",
+    )
+    assert got["ratio"] == pytest.approx(math.log(6.0) / 5.0, rel=1e-3)
+
+
+def test_closed_cabinet_and_cooling_power_agree():
+    """At the temperature the cabinet reaches by itself no cooling unit is needed."""
+    cabinet = {
+        "height": "1.2 m",
+        "width": "0.8 m",
+        "depth": "0.4 m",
+        "heat": "200 W",
+        "ambient_temperature": "25 degC",
+        "emissivity": 0.9,
+        "sun_heat": "150 W",
+    }
+    inside = _run("H-9107", **cabinet)["inside"]
+    assert _run("H-9107", **cabinet, permitted_temperature=f"{inside} degC")["wall_flow"] == pytest.approx(
+        200, rel=1e-4
+    )

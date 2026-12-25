@@ -1,0 +1,105 @@
+calculation: mechanical/H-9106
+cases:
+- id: H-9106-V1
+  title: Cabinet with 1 kW and 10 K
+  kind: hand_calculation
+  source: m = 1000/(1004.7·10) kg/s; ideal gas densities; area by searching the one that lets this mass through.
+  inputs:
+    heat: 1000 W
+    ambient_temperature: 35 degC
+    rise: 10 delta_degC
+    vent_height: 1.6 m
+  expect:
+    no_warnings: true
+    results:
+      air_mass:
+        value: 358.315915
+        unit: kg/h
+        rel_tol: 0.001
+      air_flow:
+        value: 312.805045
+        unit: m**3/h
+        rel_tol: 0.001
+      air_flow_out:
+        value: 322.956109
+        unit: m**3/h
+        rel_tol: 0.001
+      outlet:
+        value: 45.0
+        unit: degC
+        rel_tol: 1.0e-06
+      density:
+        value: 1.14549276
+        unit: kg/m**3
+        rel_tol: 0.001
+      lift:
+        value: 0.286979316
+        unit: Pa
+        rel_tol: 0.001
+      vent_area:
+        value: 2868.84716
+        unit: cm**2
+        rel_tol: 0.002
+- id: H-9106-V2
+  title: Given fan at 80 kPa, 200 W through the walls
+  kind: hand_calculation
+  source: 800 W on 300 m³/h of thin air.
+  inputs:
+    heat: 1000 W
+    ambient_temperature: 35 degC
+    fan_flow: 300 m**3/h
+    pressure: 80 kPa
+    wall_heat: 200 W
+  expect:
+    no_warnings: true
+    results:
+      outlet:
+        value: 45.5649904
+        unit: degC
+        rel_tol: 0.001
+      air_flow:
+        value: 300.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      density:
+        value: 0.904410769
+        unit: kg/m**3
+        rel_tol: 0.001
+      air_mass:
+        value: 271.323231
+        unit: kg/h
+        rel_tol: 0.001
+- id: H-9106-B1
+  title: Large warming
+  kind: boundary
+  source: 1 kW on 100 m³/h.
+  inputs:
+    heat: 1000 W
+    ambient_temperature: 35 degC
+    fan_flow: 100 m**3/h
+  expect:
+    warnings:
+    - large_rise
+    results:
+      outlet:
+        value: 66.2805045
+        unit: degC
+        rel_tol: 0.001
+- id: H-9106-R1
+  title: Walls that carry everything
+  kind: reject
+  source: Nothing is left for the air.
+  inputs:
+    heat: 1000 W
+    ambient_temperature: 35 degC
+    rise: 10 delta_degC
+    wall_heat: 1000 W
+  expect_error: out_of_scope
+- id: H-9106-R2
+  title: Neither warming nor fan
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    heat: 1000 W
+    ambient_temperature: 35 degC
+  expect_error: missing_input

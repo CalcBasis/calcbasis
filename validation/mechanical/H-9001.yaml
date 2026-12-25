@@ -1,0 +1,108 @@
+calculation: mechanical/H-9001
+cases:
+- id: H-9001-V1
+  title: Outer part of a blanket tested on a hydrogen tank
+  kind: published
+  source: 'NASA/TM-2004-213175: a blanket of 45 shields in three parts of 8, 12 and 16 layers per cm let 0.28 W/m² through
+    from 305 K to 20 K in the first test series and 0.22 W/m² in the second. The temperature on the inner face of the outer
+    part follows from the three parts in series.'
+  inputs:
+    spacer: dacron_net
+    shields: 20
+    layer_density: 16 1/cm
+    warm_temperature: 305 K
+    cold_temperature: 267.24 K
+  expect:
+    no_warnings: true
+    results:
+      heat_flux:
+        value: 0.28
+        unit: W/m**2
+        rel_tol: 0.02
+      thickness:
+        value: 12.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-9001-V2
+  title: Glass tissue, nitrogen temperature and some gas
+  kind: hand_calculation
+  source: The three terms by hand; the best density by trying densities in steps of 0.005 at the same thickness.
+  inputs:
+    spacer: glass_tissue
+    shields: 40
+    layer_density: 20 1/cm
+    warm_temperature: 300 K
+    cold_temperature: 77 K
+    pressure: 1e-3 Pa
+    shield_emissivity: 0.035
+    installation_factor: 1.5
+    area: 12 m**2
+  expect:
+    no_warnings: true
+    results:
+      spacer_flux:
+        value: 0.303863988
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      radiant_flux:
+        value: 0.342701929
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      gas_flux:
+        value: 0.0404173286
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 0.686983247
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      thickness:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_conductivity:
+        value: 0.0616128472
+        unit: mW/(m*K)
+        rel_tol: 1.0e-06
+      best_density:
+        value: 18.14
+        unit: 1/cm
+        rel_tol: 0.001
+      best_flux:
+        value: 0.681569358
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 8.24379896
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-9001-B1
+  title: Poor vacuum
+  kind: boundary
+  source: At 0.1 Pa the gas leads by far and the equation of free molecular flow overstates it.
+  inputs:
+    spacer: dacron_net
+    shields: 30
+    layer_density: 15 1/cm
+    warm_temperature: 300 K
+    cold_temperature: 90 K
+    pressure: 0.1 Pa
+  expect:
+    warnings:
+    - poor_vacuum
+    results:
+      gas_flux:
+        value: 3.29740948
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-9001-R1
+  title: Warm face at 500 K
+  kind: reject
+  source: No tests behind the equation there.
+  inputs:
+    spacer: dacron_net
+    shields: 30
+    layer_density: 15 1/cm
+    warm_temperature: 500 K
+    cold_temperature: 90 K
+  expect_error: out_of_scope

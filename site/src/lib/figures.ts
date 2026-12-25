@@ -47,6 +47,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'mli-blanket' | 'vacuum-gap' | 'property-integral' | 'cold-neck' | 'cryo-vessel' | 'cryo-line' | 'plate-fin-sink' | 'junction-chain' | 'cold-plate-channels' | 'cabinet-air' | 'peltier-module'
   | 'furnace-lining' | 'kiln-shell' | 'lining-anchor' | 'furnace-opening' | 'furnace-leak' | 'furnace-balance' | 'cooled-pipe' | 'billet-heating' | 'heating-element' | 'pressed-faces' | 'filled-joint' | 'spreading-plate'
   | 'insulated-vessel' | 'insulated-wall' | 'support-ring' | 'bare-and-covered' | 'cold-insulation-wet' | 'hot-cold-service' | 'cold-support' | 'finger-contact' | 'touch-limits' | 'wet-cold-surface' | 'heated-water-tank' | 'open-basin' | 'borehole-test'
   | 'layered-stack' | 'heated-conductor' | 'moving-source' | 'ice-cover' | 'ground-frost' | 'freezing-index' | 'phase-change-store' | 'phase-change-plate' | 'water-properties' | 'annulus-factors' | 'small-surface' | 'tube-row-radiation' | 'cavity-hole' | 'gas-space' | 'tilted-sun'
@@ -7318,6 +7319,76 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'heating-element', title: 'Wire in the furnace',
     labels: { U: 'U', I: 'I', d: 'd', L: 'L', tf: 't_f', te: 't_e', p: 'p' },
     caption: 'A thicker wire has to be longer for the same power, and both lower its surface load.',
+  },
+  'mechanical/H-9001': {
+    figure: 'mli-blanket', title: 'Shields and spacers in vacuum',
+    labels: { Th: 'T_h', Tc: 'T_c', s: 's', N: 'N', q: 'q', p: 'p' },
+    caption: 'A blanket squeezed to half its thickness can leak more than one with fewer shields.',
+  },
+  'mechanical/H-9003': {
+    figure: 'vacuum-gap', title: 'Gas in a vacuum space',
+    labels: { T1: 'T_1', T2: 'T_2', s: 's', p: 'p', q: 'q_g', a1: 'a_1', a2: 'a_2' },
+    caption: 'Above the transition pressure the molecules hinder each other, and pumping brings little.',
+  },
+  'mechanical/H-9006': {
+    figure: 'property-integral', title: 'Integral of the conductivity',
+    labels: { Tc: 'T_c', Th: 'T_h', kc: 'k_c', kh: 'k_h', km: 'k_m', I: 'I' },
+    caption: 'Most of the area lies at the warm end, so a support leaks least when its warm part is long.',
+  },
+  'mechanical/H-9007': {
+    figure: 'cold-neck', title: 'Support with a shield tied to it',
+    labels: { Th: 'T_h', Tc: 'T_c', Ti: 'T_i', L: 'L', x: 'x', Qc: 'Q_c', Qi: 'Q_i' },
+    caption: 'The shield takes the larger part of the heat at a temperature where cooling is cheap.',
+  },
+  'mechanical/H-9008': {
+    figure: 'cryo-vessel', title: 'Heat into a cold vessel',
+    labels: { V: 'V', q: 'q', Qs: 'Q_s', mv: 'm_v', x1: 'x_1', rl: 'ρ_l', rv: 'ρ_v' },
+    caption: 'Supports and pipes often leak as much as the whole insulation.',
+  },
+  'mechanical/H-9009': {
+    figure: 'cold-neck', title: 'Neck with rising vapour',
+    labels: { Th: 'T_h', Tc: 'T_c', L: 'L', Qc: 'Q_c', Qh: 'Q_h', m: 'm_v', A: 'A' },
+    caption: 'The vapour warms up beside the neck and takes the heat out with it.',
+  },
+  'mechanical/H-9010': {
+    figure: 'cryo-line', title: 'Line while it cools down',
+    labels: { D: 'D', s: 's', L: 'L', Th: 'T_h', Tc: 'T_c', q: 'q', m: 'm', mv: 'm_v' },
+    caption: 'Slow cooling lets the vapour do more of the work and saves liquid.',
+  },
+  'mechanical/H-9101': {
+    figure: 'plate-fin-sink', title: 'Heat sink in still air',
+    labels: { B: 'B', L: 'L', H: 'H', t: 't', s: 's', ts: 't_s', ta: 't_a', Q: 'Q' },
+    caption: 'The air rises between the fins, so they have to stand upright.',
+  },
+  'mechanical/H-9102': {
+    figure: 'plate-fin-sink', title: 'Heat sink with a fan',
+    labels: { B: 'B', Lf: 'L', H: 'H', t: 't', s: 's', ts: 't_s', ta: 't_a', Q: 'P', V: 'V' },
+    caption: 'A shroud over the fins keeps the air from going round them.',
+  },
+  'mechanical/H-9104': {
+    figure: 'junction-chain', title: 'From the junction to the air',
+    labels: { tj: 't_j', tc: 't_c', ts: 't_s', ta: 't_a', Rc: 'R_c', Ri: 'R_i', Rs: 'R_s', P: 'P' },
+    caption: 'Several parts on one sink add their heat in the last resistance only.',
+  },
+  'mechanical/H-9105': {
+    figure: 'cold-plate-channels', title: 'Section through the plate',
+    labels: { B: 'B', d: 'd', w: 'w', H: 'H', ts: 't_s', Q: 'P', v: 'v', t1: 't_1' },
+    caption: 'More, finer channels cool better and need more pressure.',
+  },
+  'mechanical/H-9106': {
+    figure: 'cabinet-air', title: 'Vents low and high',
+    labels: { open: 'V', P: 'P', ta: 't_a', t2: 't_o', H: 'H', V: 'V', A: 'A' },
+    caption: 'The higher the upper vent stands above the lower one, the stronger the draught.',
+  },
+  'mechanical/H-9107': {
+    figure: 'cabinet-air', title: 'Heat through the walls',
+    labels: { P: 'P', ta: 't_a', ti: 't_i', H: 'H', B: 'B', Qs: 'Q_s', tw: 't_w' },
+    caption: 'Each square metre of wall carries only a few watts per degree.',
+  },
+  'mechanical/H-9108': {
+    figure: 'peltier-module', title: 'Module between two plates',
+    labels: { Q: 'Q', Qh: 'Q_h', tc: 't_c', th: 't_h', I: 'I', U: 'U', Rn: 'R_n', ta: 't_a' },
+    caption: 'If the hot side gets warmer, the module pumps less and needs more power.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

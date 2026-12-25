@@ -1,0 +1,110 @@
+calculation: mechanical/H-9009
+cases:
+- id: H-9009-V1
+  title: Neck of a helium dewar with its own boil-off
+  kind: cross_check
+  source: Temperature marched from the liquid to the warm end by Runge-Kutta, heat searched by bisection.
+  inputs:
+    material: stainless_304
+    section_area: 300 mm**2
+    length: 500 mm
+    cold_temperature: 4.2 K
+    warm_temperature: 300 K
+    vapor_specific_heat: 5200 J/(kg*K)
+    latent_heat: 20.7 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      heat_cold:
+        value: 0.0558541763
+        unit: W
+        rel_tol: 0.003
+      heat_plain:
+        value: 1.81847236
+        unit: W
+        rel_tol: 0.001
+      ratio:
+        value: 0.0307148887
+        unit: '1'
+        rel_tol: 0.003
+      vapor_used:
+        value: 0.00971376979
+        unit: kg/h
+        rel_tol: 0.003
+      heat_warm:
+        value: 4.20622421
+        unit: W
+        rel_tol: 0.003
+      vapor_outlet:
+        value: 300.0
+        unit: K
+        rel_tol: 1.0e-06
+      plain_boil_off:
+        value: 0.316256063
+        unit: kg/h
+        rel_tol: 0.001
+- id: H-9009-V2
+  title: Given vapour flow with 80 % exchange
+  kind: cross_check
+  source: As before with 0.8·m·c_p.
+  inputs:
+    material: stainless_304
+    section_area: 300 mm**2
+    length: 500 mm
+    cold_temperature: 4.2 K
+    warm_temperature: 300 K
+    vapor_specific_heat: 5200 J/(kg*K)
+    vapor_flow: 0.004 kg/h
+    contact: 0.8
+  expect:
+    no_warnings: true
+    results:
+      heat_cold:
+        value: 1.06190907
+        unit: W
+        rel_tol: 0.003
+      vapor_used:
+        value: 0.004
+        unit: kg/h
+        rel_tol: 1.0e-06
+      vapor_outlet:
+        value: 240.84
+        unit: K
+        rel_tol: 1.0e-06
+- id: H-9009-B1
+  title: Vapour without any exchange
+  kind: boundary
+  source: 'Nothing is taken up: plain conduction.'
+  inputs:
+    material: stainless_304
+    section_area: 300 mm**2
+    length: 500 mm
+    cold_temperature: 4.2 K
+    warm_temperature: 300 K
+    vapor_specific_heat: 5200 J/(kg*K)
+    vapor_flow: 0.05 kg/h
+    contact: 0
+  expect:
+    results:
+      heat_cold:
+        value: 1.81847236
+        unit: W
+        rel_tol: 0.001
+      ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9009-R1
+  title: Latent heat and vapour flow together
+  kind: reject
+  source: Only one of them can set the flow.
+  inputs:
+    material: stainless_304
+    section_area: 300 mm**2
+    length: 500 mm
+    cold_temperature: 4.2 K
+    warm_temperature: 300 K
+    vapor_specific_heat: 5200 J/(kg*K)
+    latent_heat: 20.7 kJ/kg
+    vapor_flow: 0.05 kg/h
+  expect_error: missing_input
