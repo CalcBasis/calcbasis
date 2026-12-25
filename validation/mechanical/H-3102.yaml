@@ -1,0 +1,145 @@
+calculation: mechanical/H-3102
+cases:
+- id: H-3102-V1
+  title: Oil past a heated rod
+  kind: cross_check
+  source: The balance of energy solved as a differential equation from wall to wall.
+  inputs:
+    inner_diameter: 20 mm
+    outer_diameter: 40 mm
+    length: 6 m
+    velocity: 0.5 m/s
+    density: 850 kg/m**3
+    dynamic_viscosity: 20 mPa*s
+    specific_heat: 2000 J/(kg*K)
+    conductivity: 0.13 W/(m*K)
+    inner_flux: 2 kW/m**2
+    outer_flux: 0 kW/m**2
+    inlet_temperature: 40 degC
+  expect:
+    warnings:
+    - not_developed
+    results:
+      inner_nusselt:
+        value: 6.18101467
+        unit: '1'
+        rel_tol: 1.0e-05
+      outer_nusselt:
+        value: 5.03653297
+        unit: '1'
+        rel_tol: 1.0e-05
+      inner_influence:
+        value: 0.528558435
+        unit: '1'
+        rel_tol: 1.0e-05
+      outer_influence:
+        value: 0.215345063
+        unit: '1'
+        rel_tol: 1.0e-05
+      outlet_temperature:
+        value: 40.9411765
+        unit: degC
+        rel_tol: 1.0e-06
+      inner_wall_temperature:
+        value: 90.7214026
+        unit: degC
+        rel_tol: 1.0e-05
+      outer_wall_temperature:
+        value: 27.7852973
+        unit: degC
+        rel_tol: 1.0e-05
+      reynolds:
+        value: 425.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 7.14376205
+        unit: kPa
+        rel_tol: 1.0e-06
+      entry_length:
+        value: 112461.538
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-3102-V2
+  title: Thin rod, both walls heated
+  kind: cross_check
+  source: The same with a ratio of 0.1.
+  inputs:
+    inner_diameter: 4 mm
+    outer_diameter: 40 mm
+    length: 6 m
+    velocity: 0.5 m/s
+    density: 850 kg/m**3
+    dynamic_viscosity: 20 mPa*s
+    specific_heat: 2000 J/(kg*K)
+    conductivity: 0.13 W/(m*K)
+    inner_flux: 0.5 kW/m**2
+    outer_flux: 1 kW/m**2
+    inlet_temperature: 40 degC
+  expect:
+    warnings:
+    - not_developed
+    results:
+      inner_nusselt:
+        value: 11.905784
+        unit: '1'
+        rel_tol: 0.0001
+      outer_nusselt:
+        value: 4.83421168
+        unit: '1'
+        rel_tol: 0.0001
+      inner_wall_temperature:
+        value: 20.1962212
+        unit: degC
+        rel_tol: 0.0001
+      outer_wall_temperature:
+        value: 96.4235722
+        unit: degC
+        rel_tol: 0.0001
+- id: H-3102-B1
+  title: Narrow gap
+  kind: boundary
+  source: 'The limit is the plane gap: Nu = 140/26 with one wall heated and 9/26 for the influence.'
+  inputs:
+    inner_diameter: 39.9 mm
+    outer_diameter: 40 mm
+    length: 6 m
+    velocity: 0.5 m/s
+    density: 850 kg/m**3
+    dynamic_viscosity: 20 mPa*s
+    specific_heat: 2000 J/(kg*K)
+    conductivity: 0.13 W/(m*K)
+    inner_flux: 0.01 kW/m**2
+    outer_flux: 0 kW/m**2
+    inlet_temperature: 40 degC
+  expect:
+    results:
+      inner_nusselt:
+        value: 5.38461538
+        unit: '1'
+        rel_tol: 0.003
+      outer_nusselt:
+        value: 5.38461538
+        unit: '1'
+        rel_tol: 0.003
+      inner_influence:
+        value: 0.346153846
+        unit: '1'
+        rel_tol: 0.003
+- id: H-3102-R1
+  title: Turbulent
+  kind: reject
+  source: Re = 42 500.
+  inputs:
+    inner_diameter: 20 mm
+    outer_diameter: 40 mm
+    length: 6 m
+    velocity: 50 m/s
+    density: 850 kg/m**3
+    dynamic_viscosity: 20 mPa*s
+    specific_heat: 2000 J/(kg*K)
+    conductivity: 0.13 W/(m*K)
+    inner_flux: 2 kW/m**2
+    outer_flux: 0 kW/m**2
+    inlet_temperature: 40 degC
+  expect_error: out_of_scope

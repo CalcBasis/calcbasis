@@ -1,0 +1,114 @@
+calculation: mechanical/H-6010
+cases:
+- id: H-6010-V1
+  title: Town network of 7 km
+  kind: hand_calculation
+  source: Sums over the two sections by hand.
+  inputs:
+    sections: &id001
+    - length: 2000 m
+      supply_loss: 0.35 W/(m*K)
+      return_loss: 0.3 W/(m*K)
+    - length: 5000 m
+      supply_loss: 0.2 W/(m*K)
+      return_loss: 0.18 W/(m*K)
+    supply_temperature: 85 degC
+    return_temperature: 45 degC
+    ground_temperature: 10 degC
+    operating_time: 8760 h
+    delivered_heat: 12000 MWh
+  expect:
+    no_warnings: true
+    results:
+      yearly_loss:
+        value: 1576.8
+        unit: MWh
+        rel_tol: 1.0e-06
+      loss_power:
+        value: 180.0
+        unit: kW
+        rel_tol: 1.0e-06
+      fed_heat:
+        value: 13576.8
+        unit: MWh
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 0.116139296
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.883860704
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_density:
+        value: 1.71428571
+        unit: MWh/m
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 8.93414686
+        unit: kg/s
+        rel_tol: 1.0e-06
+      supply_drop:
+        value: 3.4059877
+        unit: K
+        rel_tol: 1.0e-06
+- id: H-6010-V2
+  title: Hot water main without a return
+  kind: hand_calculation
+  source: 0.2·100·50·1.2 = 1200 W over 2000 h.
+  inputs:
+    sections:
+    - length: 100 m
+      supply_loss: 0.2 W/(m*K)
+    supply_temperature: 60 degC
+    return_temperature: 15 degC
+    ground_temperature: 10 degC
+    operating_time: 2000 h
+    delivered_heat: 20 MWh
+    fittings_share: 0.2
+  expect:
+    no_warnings: true
+    results:
+      yearly_loss:
+        value: 2.4
+        unit: MWh
+        rel_tol: 1.0e-06
+      loss_power:
+        value: 1.2
+        unit: kW
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 0.107142857
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-6010-B1
+  title: Hardly any customers
+  kind: boundary
+  source: More than 30 % lost.
+  inputs:
+    sections: *id001
+    supply_temperature: 85 degC
+    return_temperature: 45 degC
+    ground_temperature: 10 degC
+    operating_time: 8760 h
+    delivered_heat: 1000 MWh
+  expect:
+    warnings:
+    - large_loss
+    results:
+      yearly_loss:
+        value: 1576.8
+        unit: MWh
+        rel_tol: 1.0e-06
+- id: H-6010-R1
+  title: Return as warm as the supply
+  kind: reject
+  source: No heat could be delivered.
+  inputs:
+    sections: *id001
+    supply_temperature: 85 degC
+    return_temperature: 85 degC
+    ground_temperature: 10 degC
+    operating_time: 8760 h
+    delivered_heat: 12000 MWh
+  expect_error: out_of_scope

@@ -1,0 +1,14 @@
+---
+/** A tank with hot water over cold water and the temperature along its height. Slots: th, tc, tu, ta, H, D, Vu, delta, U, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="The boundary between hot and cold widens with time and eats into the useful water.">
+  <Defs />
+
+  <rect x="90" y="24" width="120" height="226" fill="#f3b9a2" stroke="#14232b" stroke-width="2" /><rect x="91" y="150" width="118" height="99" fill="#8fb9cf" /><rect x="91" y="118" width="118" height="22" fill="#e9c3b4" /><rect x="91" y="140" width="118" height="22" fill="#b9c4cc" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="214" y1="64" x2="252" y2="64" marker-end="url(#af)" /><line x1="214" y1="96" x2="252" y2="96" marker-end="url(#af)" /><line x1="150" y1="20" x2="150" y2="4" marker-end="url(#af)" /></g>
+  <path d="M290 24 V250 H440" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M412 26 V104 Q412 124 360 140 Q310 156 310 178 V248" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="376" y1="136" x2="376" y2="250" stroke-dasharray="4 4" /><line x1="214" y1="135" x2="372" y2="135" stroke-dasharray="4 4" /><line x1="28" y1="24" x2="86" y2="24"  /><line x1="28" y1="250" x2="86" y2="250"  /><line x1="38" y1="26" x2="38" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="90" y1="254" x2="90" y2="284"  /><line x1="210" y1="254" x2="210" y2="284"  /><line x1="92" y1="276" x2="208" y2="276" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="268" y1="112" x2="268" y2="166" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.th} x={150} y={60} anchor="middle" /><Sym s={l.tc} x={150} y={214} anchor="middle" /><Sym s={l.H} x={32} y={140} anchor="end" /><Sym s={l.D} x={150} y={292} anchor="middle" /><Sym s={l.Vu} x={150} y={96} anchor="middle" /><Sym s={l.delta} x={262} y={180} anchor="end" /><Sym s={l.tu} x={376} y={268} anchor="middle" /><Sym s={l.ta} x={252} y={40} /><Sym s={l.t1} x={420} y={60} /><Sym s={l.t2} x={318} y={232} /></g><g class="note"><text x="440" y="290" text-anchor="end">temperature</text></g>
+</svg>
