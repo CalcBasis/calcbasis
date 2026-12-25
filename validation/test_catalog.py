@@ -2878,6 +2878,8 @@ def test_published_slugs_never_change():
         "mechanical/H-7301": "h-7301-surface-condensation-gb",
         "mechanical/H-7302": "h-7302-vapor-pressure-profile-gb",
         "mechanical/H-7303": "h-7303-interstitial-condensation-gb",
+        "mechanical/K-4111": "k-4111-telescopic-boom-supports",
+        "mechanical/K-8212": "k-8212-luffing-boom-report",
         "mechanical/K-3010": "k-3010-box-girder-distortion",
         "mechanical/K-4014": "k-4014-superlift-boom-mast",
         "mechanical/K-6006": "k-6006-turntable-frame-strength",

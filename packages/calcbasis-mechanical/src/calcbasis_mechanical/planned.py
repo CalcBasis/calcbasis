@@ -7527,6 +7527,30 @@ _PLANNED = (
         keywords=("slewing ring raceway contact pressure", "four point contact ball slewing bearing load", "slewing bearing limiting load curve", "static capacity slewing ring crane", "ball load distribution slewing bearing", "回转支承 滚道 接触应力", "四点接触球 回转支承 承载曲线", "回转支承 最大 滚球 载荷", "回转支承 静承载 能力 倾覆力矩",),
         related=("mechanical/K-8001", "mechanical/K-8006", "mechanical/M-1403", "mechanical/M-1404", "mechanical/K-6006",),
     ),
+    PlannedCalculation(
+        id="mechanical/K-4111",
+        name="Telescopic boom buckling with extension cylinder and ropes",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Buckling factors of a telescopic boom to the side and in the luffing plane when extension cylinders, extension ropes and the hoist rope take part of the push or add to it."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("telescopic boom extension cylinder buckling", "extension rope effect on boom stability", "telescopic boom buckling factor luffing plane", "hoist rope force stabilizes boom", "stepped column with inner cylinder", "伸缩臂 伸缩油缸 稳定", "伸缩绳 对 伸缩臂 稳定 影响", "伸缩臂 变幅平面 屈曲", "起升绳 稳定作用 吊臂",),
+        related=("mechanical/K-4106", "mechanical/K-4110", "mechanical/K-4101", "mechanical/K-4109", "mechanical/K-4004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-8212",
+        name="Lattice luffing boom: full check report",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Chords, diagonals, buckling in both planes, slenderness, luffing ropes, foot pins and head shift of a lattice crane boom in one report, with the governing check."
+        ),
+        methods=("IS 807:2006; own statics",),
+        keywords=("luffing boom calculation report", "complete check of a lattice crane boom", "IS 807 jib structure verification", "crane boom chord lacing pin rope check", "boom type crane structure check summary", "臂架 校核报告", "臂架型起重机 金属结构 成套计算", "桁架臂 弦杆 腹杆 稳定 销轴 校核", "起重臂 计算书",),
+        related=("mechanical/K-4013", "mechanical/K-4005", "mechanical/K-5004", "mechanical/K-2406", "mechanical/K-7008", "mechanical/K-8211",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

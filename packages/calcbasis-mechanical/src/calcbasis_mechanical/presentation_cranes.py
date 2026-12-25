@@ -97,6 +97,25 @@ CRANE_GROUPS = {
 }
 
 CRANES = {
+    "mechanical/K-4111": {
+        "group": "crane-booms",
+        "slug": "k-4111-telescopic-boom-supports",
+        "guidance": (
+            "Use this for a truck crane boom that an inner cylinder and ropes extend. First run it without "
+            "cylinders and ropes, then add them to see how much they change the buckling factors. The hoist "
+            "rope helps to the side, because its pull points back to the foot. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-8212": {
+        "group": "crane-booms",
+        "slug": "k-8212-luffing-boom-report",
+        "guidance": (
+            "Use this as the last step of a boom design or for a quick review of a boom that exists. It runs "
+            "all checks with one set of inputs and names those that fail. Run it for the longest radius, for "
+            "the steepest boom and with wind. It is part of the hosted service."
+        ),
+    },
     "mechanical/K-3010": {
         "group": "crane-girders",
         "slug": "k-3010-box-girder-distortion",
