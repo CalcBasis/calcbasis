@@ -5727,7 +5727,7 @@ ALUMINIUM = {
     },
     "mechanical/A-9607": {
         "group": "aluminium-decks",
-        "slug": "a-9607-flagpole",
+        "slug": "a-9607-aluminium-flagpole",
         "featured_case": "A-9607-P1",
         "guidance": (
             "Use this for a flagpole or a light pole that stands free. The flag often pulls harder than the "

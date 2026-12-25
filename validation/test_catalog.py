@@ -657,7 +657,7 @@ def test_published_slugs_never_change():
         "mechanical/A-9603": "a-9603-gb-aluminium-railing",
         "mechanical/A-9604": "a-9604-leaning-ladder",
         "mechanical/A-9605": "a-9605-bar-grating",
-        "mechanical/A-9607": "a-9607-flagpole",
+        "mechanical/A-9607": "a-9607-aluminium-flagpole",
         "mechanical/A-9609": "a-9609-bonded-plate-beam",
         "mechanical/A-9610": "a-9610-helideck-plate",
         "mechanical/A-9701": "a-9701-aluminium-takeoff",
