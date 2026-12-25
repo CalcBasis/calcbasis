@@ -875,7 +875,7 @@
     "centrifugal-pumps": {
       "name": "Centrifugal pumps",
       "name_zh": "离心泵",
-      "description": "Speed control and impeller trimming against a system curve, unequal pumps in parallel, bypass lines for the least flow, the share of a control valve, liquids of other density or with dissolved gas, height above the water, Thoma number, the largest speed for a suction head, margins of the rated point, inducers, less NPSH with hot liquids, the impeller eye, the wall of the casing, head from gauge readings and the uncertainty of a test, the least efficiency of the European Union, theoretical head from the velocity triangles, slip factors, disc friction, volute sections, leakage of wear rings, slurry pumps, axial and radial thrust, balance drums, the temperature of bearing housings, seal flush, motor overload over the curve, and the blade pass frequency."
+      "description": "Speed control and impeller trimming against a system curve, unequal pumps in parallel, bypass lines for the least flow, the share of a control valve, liquids of other density or with dissolved gas, height above the water, Thoma number, the largest speed for a suction head, NPSH at another speed, margins of the rated point, inducers, less NPSH with hot liquids, the impeller eye, main dimensions of the impeller, vaned diffusers, the wall of the casing, head from gauge readings and the uncertainty of a test, the least efficiency of the European Union, theoretical head from the velocity triangles, slip factors, disc friction, volute sections, leakage of wear rings, slurry pumps, axial and radial thrust, balance drums, the temperature of bearing housings, seal flush, motor overload over the curve, and the blade pass frequency."
     },
     "displacement-pumps": {
       "name": "Positive displacement and metering pumps",
@@ -895,7 +895,7 @@
     "gas-compression": {
       "name": "Gas compression",
       "name_zh": "气体压缩",
-      "description": "Work and discharge temperature of a compression, properties of gas mixtures, efficiencies, the first choice of a centrifugal compressor, flow at actual, normal and standard conditions, stages with intercooling, heat and condensate of coolers, settle-out pressure, compressor curves with another gas or speed, surge margin and recycle flow, stability of compressor and plenum, choke flow, refrigeration compressors, and aeration blowers with their site conditions."
+      "description": "Work and discharge temperature of a compression, properties of gas mixtures, efficiencies, the first choice of a centrifugal compressor, flow at actual, normal and standard conditions, stages with intercooling, heat and condensate of coolers, settle-out pressure, compressor curves with another gas or speed, surge margin and recycle flow, stability of compressor and plenum, rotating stall and blade resonance, choke flow, refrigeration compressors, and aeration blowers with their site conditions."
     },
     "displacement-compressors": {
       "name": "Reciprocating and rotary compressors, blowers",
@@ -905,12 +905,12 @@
     "vacuum-systems": {
       "name": "Vacuum systems",
       "name_zh": "真空系统",
-      "description": "Conductance of vacuum pipes from molecular to laminar flow, pumping speed that a line leaves at the vessel, Roots pumps with a backing pump, the time to pump a vessel down, outgassing and the pressure it leaves, leak rate from the rise of the pressure, gas ballast against water vapour, seal water of liquid ring pumps, and condensers before vacuum pumps."
+      "description": "Conductance of vacuum pipes from molecular to laminar flow, pumping speed that a line leaves at the vessel, Roots pumps with a backing pump, steam and gas ejectors, the time to pump a vessel down, outgassing and the pressure it leaves, leak rate from the rise of the pressure, gas ballast against water vapour, seal water of liquid ring pumps, and condensers before vacuum pumps."
     },
     "expanders-drives-noise": {
       "name": "Expanders, drives, upkeep and noise",
       "name_zh": "膨胀机、驱动、维护与噪声",
-      "description": "Power and outlet temperature of gas expanders, first sizing of radial inflow turbines, power from the pressure drop at gas stations, steam turbines as drives, pumps that run as turbines, the load of motors from measurements and their efficiency at part load, voltage unbalance, the heat of motor starts, motors on frequency converters, fluid couplings for speed control, the best time to overhaul a worn machine, loads on the base of a machine set, cooling with expanded air, the noise of pumps, fans, motors and air compressors, and the sound level of several machines outdoors or in a plant room."
+      "description": "Power and outlet temperature of gas expanders, first sizing of radial inflow turbines, power from the pressure drop at gas stations, steam turbines as drives, pumps that run as turbines, the load of motors from measurements and their efficiency at part load, voltage unbalance, the heat of motor starts, motors on frequency converters, fluid couplings for speed control, the best time to overhaul a worn machine, loads on the base of a machine set, cooling with expanded air, the noise of pumps, fans, motors and air compressors, the noise value of fans in the European Union, sound attenuation of ducts and silencers, and the sound level of several machines outdoors or in a plant room."
     },
     "humid-air": {
       "name": "Humid air",
@@ -974,7 +974,7 @@
     }
   },
   "counts": {
-    "available": 4101,
+    "available": 4108,
     "hosted": 618,
     "planned": 0
   },
@@ -979265,6 +979265,277 @@
       "featured_case": "Q-2102-V1"
     },
     {
+      "id": "mechanical/Q-2104",
+      "name": "NPSH a pump needs at another speed",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "NPSH that a pump needs after its speed is changed, with the flow that belongs to it, the suction specific speed, its value corrected for the hub, and the largest speed that an available NPSH allows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow",
+          "description": "Flow at the known point, for the whole pump.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "speed",
+          "description": "Speed at the known point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "npsh",
+          "description": "NPSH that the pump needs there.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "NPSH",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "\\mathrm{NPSH}"
+        },
+        {
+          "name": "new_speed",
+          "description": "New speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_2",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "npsh_available",
+          "description": "NPSH that the system gives.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "NPSH_a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "\\mathrm{NPSH}_{a}"
+        },
+        {
+          "name": "exponent",
+          "description": "Power of the speed with which the NPSH changes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "similar flow",
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "suction",
+          "description": "Single or double suction impeller.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "single",
+            "double"
+          ],
+          "default": {
+            "value": "single",
+            "reason": "one eye takes the whole flow"
+          }
+        },
+        {
+          "name": "hub_ratio",
+          "description": "Hub over tip diameter at the inlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.9,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no hub in the eye",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "suction_specific_speed",
+          "description": "Suction specific speed n·√q/NPSH^0.75 with rpm, m³/s and m, for one eye.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "corrected_specific_speed",
+          "description": "The same for an inlet without a hub.",
+          "unit": "1",
+          "symbol": "S_c",
+          "symbol_latex": "S_c"
+        },
+        {
+          "name": "us_specific_speed",
+          "description": "Suction specific speed with rpm, US gpm and ft.",
+          "unit": "1",
+          "symbol": "S_US",
+          "symbol_latex": "S_{US}"
+        },
+        {
+          "name": "new_flow",
+          "description": "Flow of the similar point at the new speed.",
+          "unit": "m**3/h",
+          "symbol": "Q_2",
+          "symbol_latex": "Q_2"
+        },
+        {
+          "name": "new_npsh",
+          "description": "NPSH needed at the new speed and flow.",
+          "unit": "m",
+          "symbol": "NPSH_2",
+          "symbol_latex": "\\mathrm{NPSH}_{2}"
+        },
+        {
+          "name": "largest_speed",
+          "description": "Largest speed for the NPSH of the system when the flow rises with the speed.",
+          "unit": "rpm",
+          "symbol": "n_m",
+          "symbol_latex": "n_{m}"
+        },
+        {
+          "name": "largest_speed_same_flow",
+          "description": "Largest speed for a pump with the same suction specific speed built for the same flow.",
+          "unit": "rpm",
+          "symbol": "n_c",
+          "symbol_latex": "n_c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_2 = Q·n_2/n, NPSH_2 = NPSH·(n_2/n)^x",
+          "latex": "Q_2 = Q \\frac{n_2}{n}, \\quad NPSH_2 = NPSH \\left(\\frac{n_2}{n}\\right)^x"
+        },
+        {
+          "text": "S = n·√q/NPSH^0.75, S_c = S/√(1 − ν²)",
+          "latex": "S = \\frac{n \\sqrt{q}}{NPSH^{0.75}}, \\quad S_c = \\frac{S}{\\sqrt{1 - \\nu^2}}"
+        },
+        {
+          "text": "n_m = n·(NPSH_a/NPSH)^(1/x), n_c = S·NPSH_a^0.75/√q",
+          "latex": "n_m = n \\left(\\frac{NPSH_a}{NPSH}\\right)^{1/x}, \\quad n_c = \\frac{S\\, NPSH_a^{0.75}}{\\sqrt{q}}"
+        }
+      ],
+      "assumptions": [
+        "The flow pattern at the inlet stays similar, so the flow changes with the speed.",
+        "The liquid and its temperature stay the same."
+      ],
+      "limitations": [
+        "The result holds for the similar point only; at another flow read the NPSH curve first and then convert.",
+        "Gas in the liquid and the cooling of the vapour bubbles upset the square law; use an exponent from tests when there is one.",
+        "The NPSH for 3 % loss of head does not protect against erosion: add a margin."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NASA SP-8107: Turbopump systems for liquid rocket engines",
+          "license_status": "citation_only",
+          "publisher": "NASA",
+          "year": 1974,
+          "section": "Section 2.2.1.1, equations (5) and (6)",
+          "url": "https://ntrs.nasa.gov/citations/19750012398",
+          "note": "Suction specific speed and its correction to an inlet without a hub. That it stays the same at another speed is the similarity of the flow."
+        }
+      ],
+      "related": [
+        "mechanical/Q-2102",
+        "mechanical/Q-2108",
+        "mechanical/P-340"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Q-2104.yaml"
+      },
+      "name_zh": "必需汽蚀余量按转速和流量换算",
+      "keywords": [
+        "NPSH required",
+        "speed change",
+        "affinity laws",
+        "suction specific speed",
+        "variable speed pump",
+        "cavitation",
+        "必需汽蚀余量",
+        "变速",
+        "相似定律",
+        "汽蚀比转速",
+        "变频水泵",
+        "最高转速",
+        "npshr affinity law variable speed",
+        "suction specific speed double suction",
+        "NPSHr 变频 换算"
+      ],
+      "group": "centrifugal-pumps",
+      "slug": "q-2104-npsh-at-another-speed",
+      "guidance": "Take the known point from the NPSH curve of the maker. When a pump is slowed down at a constant flow, the point moves to the right on its curve, so convert the point that has the new flow after the change. Give the NPSH of the system to see how fast the pump may turn.",
+      "updated": "2026-12-25T06:25:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-2104-V1"
+    },
+    {
       "id": "mechanical/Q-2105",
       "name": "Largest pump speed from the suction specific speed",
       "version": "1.0.0",
@@ -982940,6 +983211,327 @@
       "featured_case": "Q-3003-V1"
     },
     {
+      "id": "mechanical/Q-3004",
+      "name": "Main dimensions of a pump impeller",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Outlet diameter and outlet width of a radial impeller for a flow, head and speed from the blade number, the blade angle and a chosen flow coefficient, with the slip factor, the head coefficient and the angle at which the liquid leaves.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow",
+          "description": "Flow of the pump.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "head",
+          "description": "Head of one stage.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "speed",
+          "description": "Speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "blades",
+          "description": "Number of blades at the outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "blade_angle",
+          "description": "Blade angle at the outlet, from the tangential direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β_2",
+          "unit": "deg",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta_2"
+        },
+        {
+          "name": "flow_coefficient",
+          "description": "Meridional velocity at the outlet over the tip speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.01,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "hydraulic_efficiency",
+          "description": "Head over the head after Euler.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_h"
+        },
+        {
+          "name": "volumetric_efficiency",
+          "description": "Flow of the pump over the flow through the impeller.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no leakage counted",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "blade_thickness",
+          "description": "Thickness of the blades at the outlet, normal to the blade.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "thin blades",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outlet_diameter",
+          "description": "Outlet diameter.",
+          "unit": "mm",
+          "symbol": "D_2",
+          "symbol_latex": "D_{2}"
+        },
+        {
+          "name": "outlet_width",
+          "description": "Outlet width.",
+          "unit": "mm",
+          "symbol": "b_2",
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "tip_speed",
+          "description": "Tip speed.",
+          "unit": "m/s",
+          "symbol": "u_2",
+          "symbol_latex": "u_{2}"
+        },
+        {
+          "name": "slip_factor",
+          "description": "Slip factor after Wiesner.",
+          "unit": "1",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_s"
+        },
+        {
+          "name": "head_coefficient",
+          "description": "Head coefficient g·H/u_2².",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "meridional_velocity",
+          "description": "Meridional velocity at the outlet.",
+          "unit": "m/s",
+          "symbol": "c_m",
+          "symbol_latex": "c_{m}"
+        },
+        {
+          "name": "swirl_velocity",
+          "description": "Tangential velocity of the liquid at the outlet.",
+          "unit": "m/s",
+          "symbol": "c_u",
+          "symbol_latex": "c_{u}"
+        },
+        {
+          "name": "outflow_angle",
+          "description": "Angle of the absolute flow from the tangential direction.",
+          "unit": "deg",
+          "symbol": "α_2",
+          "symbol_latex": "\\alpha_2"
+        },
+        {
+          "name": "open_share",
+          "description": "Share of the circumference left free by the blades.",
+          "unit": "1",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "width_ratio",
+          "description": "Outlet width over outlet diameter.",
+          "unit": "1",
+          "symbol": "b_r",
+          "symbol_latex": "b_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "σ_s = 1 − √(sin β_2)/Z^0.7",
+          "latex": "\\sigma_s = 1 - \\frac{\\sqrt{\\sin \\beta_2}}{Z^{0.7}}"
+        },
+        {
+          "text": "u_2 = √{g·H/[η_h·(σ_s − φ·cot β_2)]}, D_2 = u_2/(π·n)",
+          "latex": "u_2 = \\sqrt{\\frac{g H}{\\eta_h (\\sigma_s - \\varphi \\cot \\beta_2)}}, \\quad D_2 = \\frac{u_2}{\\pi n}"
+        },
+        {
+          "text": "c_m = φ·u_2, c_u = g·H/(η_h·u_2)",
+          "latex": "c_m = \\varphi u_2, \\quad c_u = \\frac{g H}{\\eta_h u_2}"
+        },
+        {
+          "text": "b_2 = Q/(η_v·π·D_2·τ·c_m), τ = 1 − Z·s/(π·D_2·sin β_2)",
+          "latex": "b_2 = \\frac{Q}{\\eta_v \\pi D_2 \\tau c_m}, \\quad \\tau = 1 - \\frac{Z s}{\\pi D_2 \\sin \\beta_2}"
+        }
+      ],
+      "assumptions": [
+        "The liquid enters the impeller without swirl.",
+        "The blades reach far enough inward for Wiesner's slip factor without its radius correction.",
+        "The meridional velocity is even over the outlet width."
+      ],
+      "limitations": [
+        "This is a first size: the efficiency has to be assumed and checked later.",
+        "The inlet, the strength and the shape of the blades between inlet and outlet are not covered.",
+        "The head at zero flow and a stable curve need their own check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Main dimensions of a radial impeller",
+          "license_status": "own_derivation",
+          "note": "Euler's equation with a slip factor and a chosen flow coefficient gives the tip speed; continuity gives the width."
+        },
+        {
+          "title": "NASA TP-2199: Computer code for off-design performance analysis of radial-inflow turbines with rotor blade sweep",
+          "license_status": "citation_only",
+          "publisher": "NASA",
+          "section": "Equations (B71) to (B73)",
+          "url": "https://ntrs.nasa.gov/citations/19830024536",
+          "note": "Wiesner's correlation with its radius limit, with blade angles from the radial direction, and Stanitz's 1 − 1.98/Z for radial blades. NASA CR-195454, equations (4) to (7), prints the same."
+        }
+      ],
+      "related": [
+        "mechanical/Q-3001",
+        "mechanical/Q-3002",
+        "mechanical/Q-3003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/Q-3004.yaml"
+      },
+      "name_zh": "离心泵叶轮主要尺寸初算",
+      "keywords": [
+        "impeller design",
+        "outlet diameter",
+        "outlet width",
+        "blade number",
+        "flow coefficient",
+        "head coefficient",
+        "叶轮设计",
+        "叶轮外径",
+        "叶轮出口宽度",
+        "叶片数",
+        "流量系数",
+        "扬程系数",
+        "centrifugal impeller sizing",
+        "impeller design from flow head speed",
+        "叶轮 主要尺寸 计算",
+        "根据 流量 扬程 转速 确定 叶轮 直径",
+        "叶轮直径 怎么确定"
+      ],
+      "group": "centrifugal-pumps",
+      "slug": "q-3004-impeller-main-dimensions",
+      "guidance": "Blade number, blade angle and flow coefficient are the choices of the designer: a steeper angle makes the impeller smaller but the head curve flatter. Take the flow through one impeller side for a double suction pump and add both widths. Then size the eye and check the slip factor for short blades.",
+      "updated": "2026-12-25T06:25:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-3004-V1"
+    },
+    {
       "id": "mechanical/Q-3005",
       "name": "Sections of a volute casing",
       "version": "1.0.0",
@@ -983208,6 +983800,366 @@
         }
       ],
       "featured_case": "Q-3005-V1"
+    },
+    {
+      "id": "mechanical/Q-3006",
+      "name": "Vaned diffuser of a pump: throat and channel",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow angle at the vanes of a pump diffuser, throat area and throat width of each channel, length of the channel for a chosen cone angle or the cone angle of a given length, and the head that the diffuser can recover.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow",
+          "description": "Flow through the diffuser.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "impeller_diameter",
+          "description": "Outlet diameter of the impeller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{2}"
+        },
+        {
+          "name": "impeller_width",
+          "description": "Outlet width of the impeller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "swirl_velocity",
+          "description": "Tangential velocity of the liquid behind the impeller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_u",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "c_{u}"
+        },
+        {
+          "name": "vane_diameter",
+          "description": "Diameter at the leading edges of the vanes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_3"
+        },
+        {
+          "name": "vane_width",
+          "description": "Width of the diffuser channels.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_3"
+        },
+        {
+          "name": "vanes",
+          "description": "Number of vanes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "throat_velocity_ratio",
+          "description": "Velocity in the throat over the velocity that leaves the impeller. The source gives it as a chart over the flow angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "symbol_latex": "k_t"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Area at the end of a channel over its throat area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "cone_angle",
+          "description": "Full angle of the cone with the same areas and length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 8.0,
+            "reason": "value used in the source",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "channel_length",
+          "description": "Length of the channel that is present, from the throat to the end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "leaving_velocity",
+          "description": "Velocity behind the impeller.",
+          "unit": "m/s",
+          "symbol": "c_2",
+          "symbol_latex": "c_{2}"
+        },
+        {
+          "name": "leaving_angle",
+          "description": "Flow angle there, from the tangential direction.",
+          "unit": "deg",
+          "symbol": "α_2",
+          "symbol_latex": "\\alpha_2"
+        },
+        {
+          "name": "vane_angle",
+          "description": "Flow angle at the vanes, which is the vane angle for the least loss.",
+          "unit": "deg",
+          "symbol": "α_3",
+          "symbol_latex": "\\alpha_3"
+        },
+        {
+          "name": "vane_velocity",
+          "description": "Velocity at the leading edges.",
+          "unit": "m/s",
+          "symbol": "c_3",
+          "symbol_latex": "c_{3}"
+        },
+        {
+          "name": "throat_velocity",
+          "description": "Velocity in the throats.",
+          "unit": "m/s",
+          "symbol": "c_t",
+          "symbol_latex": "c_{t}"
+        },
+        {
+          "name": "throat_area",
+          "description": "Area of all throats together.",
+          "unit": "mm**2",
+          "symbol": "A_t",
+          "symbol_latex": "A_t"
+        },
+        {
+          "name": "throat_width",
+          "description": "Width of one throat.",
+          "unit": "mm",
+          "symbol": "a_t",
+          "symbol_latex": "a_t"
+        },
+        {
+          "name": "needed_length",
+          "description": "Length of a channel for the cone angle.",
+          "unit": "mm",
+          "symbol": "L_o",
+          "symbol_latex": "L_o"
+        },
+        {
+          "name": "present_cone_angle",
+          "description": "Cone angle of the channel that is present.",
+          "unit": "deg",
+          "symbol": "θ_o",
+          "symbol_latex": "\\theta_{o}"
+        },
+        {
+          "name": "exit_velocity",
+          "description": "Velocity at the end of the channels.",
+          "unit": "m/s",
+          "symbol": "c_4",
+          "symbol_latex": "c_{4}"
+        },
+        {
+          "name": "ideal_head",
+          "description": "Head that the diffuser would recover without loss.",
+          "unit": "m",
+          "symbol": "H_r",
+          "symbol_latex": "H_{r}"
+        },
+        {
+          "name": "ideal_recovery",
+          "description": "The same over the velocity head behind the impeller.",
+          "unit": "1",
+          "symbol": "c_p",
+          "symbol_latex": "c_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "c_2 = √(c_u² + c_m²), c_m = Q/(π·D_2·b_2), tan α_2 = c_m/c_u",
+          "latex": "c_2 = \\sqrt{c_u^2 + c_m^2}, \\quad c_m = \\frac{Q}{\\pi D_2 b_2}, \\quad \\tan \\alpha_2 = \\frac{c_m}{c_u}"
+        },
+        {
+          "text": "tan α_3 = Q/(π·b_3·c_u·D_2)",
+          "latex": "\\tan \\alpha_3 = \\frac{Q}{\\pi b_3 c_u D_2}"
+        },
+        {
+          "text": "c_t = k_t·c_2, A_t = Q/c_t, a_t = A_t/(Z·b_3)",
+          "latex": "c_t = k_t c_2, \\quad A_t = \\frac{Q}{c_t}, \\quad a_t = \\frac{A_t}{Z b_3}"
+        },
+        {
+          "text": "L_o = √(A_t/(π·Z))·(√A_r − 1)/tan(θ/2)",
+          "latex": "L_o = \\sqrt{\\frac{A_t}{\\pi Z}} \\frac{\\sqrt{A_r} - 1}{\\tan(\\theta / 2)}"
+        },
+        {
+          "text": "c_4 = c_t/A_r, H_r = (c_2² − c_4²)/(2·g), c_p = 1 − c_4²/c_2²",
+          "latex": "c_4 = \\frac{c_t}{A_r}, \\quad H_r = \\frac{c_2^2 - c_4^2}{2 g}, \\quad c_p = 1 - \\frac{c_4^2}{c_2^2}"
+        }
+      ],
+      "assumptions": [
+        "Between impeller and vanes the swirl keeps its moment and there is no friction.",
+        "All channels carry the same flow.",
+        "The velocity is even over throat and channel end."
+      ],
+      "limitations": [
+        "The throat velocity ratio decides the match with the impeller and must come from the chart of the source or from tests.",
+        "Real recovery is lower than the ideal one.",
+        "Pressure pulses from the gap to the impeller and from the pairing of blade and vane numbers are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NASA SP-8109: Liquid rocket engine centrifugal flow turbopumps",
+          "license_status": "citation_only",
+          "publisher": "NASA",
+          "year": 1973,
+          "section": "Section 2.4.1.2.2, figures 25 to 27",
+          "url": "https://ntrs.nasa.gov/citations/19740020848",
+          "note": "Throat velocity over impeller velocity as a chart, vane inlet angle equal to the flow angle, and cone angles that normally are 7° to 10°."
+        },
+        {
+          "title": "Channels of a vaned diffuser",
+          "license_status": "own_derivation",
+          "note": "Constant moment of the swirl up to the vanes, continuity in the throats, and a cone with the same areas and length."
+        }
+      ],
+      "related": [
+        "mechanical/Q-3002",
+        "mechanical/Q-3005",
+        "mechanical/Q-7303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Q-3006.yaml"
+      },
+      "name_zh": "导叶扩压器喉部与通道尺寸",
+      "keywords": [
+        "vaned diffuser",
+        "diffuser throat",
+        "cone angle",
+        "guide vanes",
+        "multistage pump",
+        "pressure recovery",
+        "导叶",
+        "扩压器",
+        "喉部面积",
+        "扩散角",
+        "多级泵",
+        "压力恢复",
+        "diffuser vane inlet angle",
+        "diffuser cone angle channel length",
+        "导叶 扩散角 计算"
+      ],
+      "group": "centrifugal-pumps",
+      "slug": "q-3006-vaned-diffuser-throat",
+      "guidance": "Read the throat velocity ratio from figure 25 of the source at the flow angle behind the impeller. Set the inlet angle of the vanes to the flow angle found here. If the channel comes out too long for the casing, use more vanes or a smaller area ratio.",
+      "updated": "2026-12-25T06:25:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-3006-V1"
     },
     {
       "id": "mechanical/Q-3008",
@@ -1010717,6 +1011669,264 @@
       "featured_case": "Q-7304-V1"
     },
     {
+      "id": "mechanical/Q-7307",
+      "name": "Rotating stall: frequency on the blades and resonance",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Frequency with which the zones of a rotating stall strike the rotor and stator blades of an axial compressor or fan, their first two harmonics, and the speeds at which they meet the natural frequency of a blade.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "speed",
+          "description": "Speed of the rotor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "zones",
+          "description": "Number of stall zones.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "z"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Speed of the stall zones over the speed of the rotor, both seen from the casing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.01,
+            "hard_min_exclusive": false,
+            "hard_max": 0.99,
+            "unit": "1"
+          },
+          "symbol_latex": "r_s"
+        },
+        {
+          "name": "blade_frequency",
+          "description": "Natural frequency of the blade.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_b",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "blade",
+          "description": "Row to which the natural frequency belongs.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rotor",
+            "stator"
+          ],
+          "default": {
+            "value": "rotor",
+            "reason": "rotor blade"
+          }
+        },
+        {
+          "name": "needed_margin",
+          "description": "Least distance from resonance that is wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "value to be set by the designer",
+            "unit": "1"
+          },
+          "symbol_latex": "m_{z}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stall_speed",
+          "description": "Speed of the stall zones seen from the casing.",
+          "unit": "rpm",
+          "symbol": "n_s",
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "stator_frequency",
+          "description": "Frequency on the stator blades and on a probe in the casing.",
+          "unit": "Hz",
+          "symbol": "f_s",
+          "symbol_latex": "f_s"
+        },
+        {
+          "name": "rotor_frequency",
+          "description": "Frequency on the rotor blades.",
+          "unit": "Hz",
+          "symbol": "f_r",
+          "symbol_latex": "f_r"
+        },
+        {
+          "name": "rotor_second",
+          "description": "Its first harmonic.",
+          "unit": "Hz",
+          "symbol": "f_r2",
+          "symbol_latex": "f_{\\mathrm{r2}}"
+        },
+        {
+          "name": "rotor_third",
+          "description": "Its second harmonic.",
+          "unit": "Hz",
+          "symbol": "f_r3",
+          "symbol_latex": "f_{\\mathrm{r3}}"
+        },
+        {
+          "name": "resonance_first",
+          "description": "Rotor speed at which the fundamental meets the blade.",
+          "unit": "rpm",
+          "symbol": "n_1",
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "resonance_second",
+          "description": "Rotor speed for the first harmonic.",
+          "unit": "rpm",
+          "symbol": "n_2",
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "resonance_third",
+          "description": "Rotor speed for the second harmonic.",
+          "unit": "rpm",
+          "symbol": "n_3",
+          "symbol_latex": "n_{3}"
+        },
+        {
+          "name": "margin",
+          "description": "Distance of the running speed from the nearest of the three.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "n_s = r_s·n, f_s = z·n_s, f_r = z·(n − n_s)",
+          "latex": "n_s = r_s n, \\quad f_s = z n_s, \\quad f_r = z (n - n_s)"
+        },
+        {
+          "text": "f_r2 = 2·f_r, f_r3 = 3·f_r",
+          "latex": "f_{\\mathrm{r2}} = 2 f_r, \\quad f_{\\mathrm{r3}} = 3 f_r"
+        },
+        {
+          "text": "n_k = f_b/[k·z·(1 − r_s)] for a rotor, f_b/(k·z·r_s) for a stator",
+          "latex": "n_k = \\frac{f_b}{k z (1 - r_s)} \\text{ (rotor)}, \\quad \\frac{f_b}{k z r_s} \\text{ (stator)}"
+        },
+        {
+          "text": "m = min|n/n_k − 1|",
+          "latex": "m = \\min \\left|\\frac{n}{n_k} - 1\\right|"
+        }
+      ],
+      "assumptions": [
+        "The zones are alike, evenly spaced and turn in the direction of the rotor at one speed.",
+        "The natural frequency of the blade does not change with the speed."
+      ],
+      "limitations": [
+        "Number and speed of the zones cannot be predicted here; take them from tests or try the range of the source.",
+        "The amplitude of the vibration and the stress are not calculated.",
+        "Several patterns can follow each other as the flow falls: check each."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NASA SP-36: Aerodynamic design of axial-flow compressors",
+          "license_status": "citation_only",
+          "publisher": "NASA",
+          "year": 1965,
+          "section": "Chapter XI",
+          "url": "https://ntrs.nasa.gov/citations/19650013744",
+          "note": "Number and speed of stall zones seen in tests, and blade resonance with the first two harmonics. The frequencies follow from counting the zones that pass a blade."
+        }
+      ],
+      "related": [
+        "mechanical/Q-7203",
+        "mechanical/Q-7304",
+        "mechanical/Q-9002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Q-7307.yaml"
+      },
+      "name_zh": "旋转失速频率与叶片共振",
+      "keywords": [
+        "rotating stall",
+        "stall zones",
+        "blade vibration",
+        "resonance",
+        "axial compressor",
+        "harmonics",
+        "旋转失速",
+        "失速团",
+        "叶片振动",
+        "共振",
+        "轴流压缩机",
+        "谐波",
+        "stall cell frequency",
+        "stall zones rotor speed",
+        "失速团 频率 计算"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7307-rotating-stall-blade-frequency",
+      "guidance": "Tests in the source showed one to twelve zones in single stages, which turned at 10 to 85 % of the rotor speed, and one to seven zones at 43 to 57 % in multistage compressors. Try these values when nothing is measured. Two probes in the casing at different angles give both the number and the speed.",
+      "updated": "2026-12-25T06:25:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-7307-V1"
+    },
+    {
       "id": "mechanical/Q-8002",
       "name": "Capacity and power of a reciprocating compressor cylinder",
       "version": "1.0.0",
@@ -1019169,6 +1020379,433 @@
       "featured_case": "Q-8310-V1"
     },
     {
+      "id": "mechanical/Q-8401",
+      "name": "Steam or gas ejector in one dimension",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Suction flow that a supersonic jet of steam or gas draws against a discharge pressure, or the discharge pressure for a given suction flow, with the nozzle throat, the Mach numbers before and after the shock and the size of the mixing tube.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "motive_flow",
+          "description": "Mass flow of the motive gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_1",
+          "unit": "kg/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/hour"
+          },
+          "symbol_latex": "m_1"
+        },
+        {
+          "name": "motive_pressure",
+          "description": "Its pressure before the nozzle, absolute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "motive_temperature",
+          "description": "Its temperature before the nozzle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "motive_heat_ratio",
+          "description": "Its ratio of specific heats.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "motive_molar_mass",
+          "description": "Its molar mass.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_1",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_1"
+        },
+        {
+          "name": "suction_pressure",
+          "description": "Pressure of the suction gas, absolute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "suction_temperature",
+          "description": "Temperature of the suction gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "suction_heat_ratio",
+          "description": "Its ratio of specific heats.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{2}"
+        },
+        {
+          "name": "suction_molar_mass",
+          "description": "Its molar mass.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_2",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_2"
+        },
+        {
+          "name": "discharge_pressure",
+          "description": "Pressure to reach, absolute. Give this or entrainment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_d",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{d}"
+        },
+        {
+          "name": "entrainment",
+          "description": "Suction flow over motive flow. Give this or discharge_pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ω",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\omega"
+        },
+        {
+          "name": "mixing_ratio",
+          "description": "Pressure of the mixing over the suction pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "suction gas enters slowly",
+            "unit": "1"
+          },
+          "symbol_latex": "r_m"
+        },
+        {
+          "name": "nozzle_efficiency",
+          "description": "Isentropic efficiency of the nozzle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_n"
+        },
+        {
+          "name": "mixing_efficiency",
+          "description": "Velocity after the mixing over that without friction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_m"
+        },
+        {
+          "name": "diffuser_efficiency",
+          "description": "Isentropic efficiency of the diffuser.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "entrainment_ratio",
+          "description": "Suction flow over motive flow.",
+          "unit": "1",
+          "symbol": "ω_o",
+          "symbol_latex": "ω_{o}"
+        },
+        {
+          "name": "suction_flow",
+          "description": "Suction flow.",
+          "unit": "kg/hour",
+          "symbol": "m_2",
+          "symbol_latex": "m_{2}"
+        },
+        {
+          "name": "reached_pressure",
+          "description": "Discharge pressure, absolute.",
+          "unit": "kPa",
+          "symbol": "p_o",
+          "symbol_latex": "p_{o}"
+        },
+        {
+          "name": "compression_ratio",
+          "description": "Discharge over suction pressure.",
+          "unit": "1",
+          "symbol": "r_c",
+          "symbol_latex": "r_c"
+        },
+        {
+          "name": "jet_velocity",
+          "description": "Velocity of the jet at the end of the nozzle.",
+          "unit": "m/s",
+          "symbol": "v_1",
+          "symbol_latex": "v_1"
+        },
+        {
+          "name": "jet_mach",
+          "description": "Mach number there.",
+          "unit": "1",
+          "symbol": "Ma_1",
+          "symbol_latex": "\\mathrm{Ma}_1"
+        },
+        {
+          "name": "mixed_velocity",
+          "description": "Velocity after the mixing.",
+          "unit": "m/s",
+          "symbol": "v_3",
+          "symbol_latex": "v_{3}"
+        },
+        {
+          "name": "mixed_mach",
+          "description": "Mach number after the mixing.",
+          "unit": "1",
+          "symbol": "Ma_3",
+          "symbol_latex": "\\mathrm{Ma}_{3}"
+        },
+        {
+          "name": "mach_after_shock",
+          "description": "Mach number after the shock.",
+          "unit": "1",
+          "symbol": "Ma_4",
+          "symbol_latex": "\\mathrm{Ma}_{4}"
+        },
+        {
+          "name": "shock_pressure",
+          "description": "Pressure after the shock, absolute.",
+          "unit": "kPa",
+          "symbol": "p_4",
+          "symbol_latex": "p_{4}"
+        },
+        {
+          "name": "throat_diameter",
+          "description": "Throat of the nozzle.",
+          "unit": "mm",
+          "symbol": "d_t",
+          "symbol_latex": "d_{t}"
+        },
+        {
+          "name": "nozzle_exit_diameter",
+          "description": "End of the nozzle.",
+          "unit": "mm",
+          "symbol": "d_1",
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "mixing_diameter",
+          "description": "Mixing tube.",
+          "unit": "mm",
+          "symbol": "d_3",
+          "symbol_latex": "d_{3}"
+        },
+        {
+          "name": "discharge_temperature",
+          "description": "Temperature of the mixture at rest.",
+          "unit": "degC",
+          "symbol": "t_o",
+          "symbol_latex": "t_{o}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_1 = √{2·η_n·c_p1·T_1·[1 − (p_m/p_1)^((k_1−1)/k_1)]}, p_m = r_m·p_2",
+          "latex": "v_1 = \\sqrt{2 \\eta_n c_{p1} T_1 \\left[1 - \\left(\\frac{p_m}{p_1}\\right)^{\\frac{k_1 - 1}{k_1}}\\right]}, \\quad p_m = r_m p_2"
+        },
+        {
+          "text": "v_3 = η_m·(v_1 + ω·v_2)/(1 + ω)",
+          "latex": "v_3 = \\eta_m \\frac{v_1 + \\omega v_2}{1 + \\omega}"
+        },
+        {
+          "text": "T_o = (c_p1·T_1 + ω·c_p2·T_2)/(c_p1 + ω·c_p2), T_3 = T_o − v_3²/(2·c_p)",
+          "latex": "T_o = \\frac{c_{p1} T_1 + \\omega c_{p2} T_2}{c_{p1} + \\omega c_{p2}}, \\quad T_3 = T_o - \\frac{v_3^2}{2 c_p}"
+        },
+        {
+          "text": "p_4/p_m = 1 + 2·k/(k + 1)·(Ma_3² − 1), Ma_4² = [2 + (k − 1)·Ma_3²]/[2·k·Ma_3² − (k − 1)]",
+          "latex": "\\frac{p_4}{p_m} = 1 + \\frac{2 k}{k + 1} (Ma_3^2 - 1), \\quad Ma_4^2 = \\frac{2 + (k - 1) Ma_3^2}{2 k Ma_3^2 - (k - 1)}"
+        },
+        {
+          "text": "p_o = p_4·[1 + η_d·(k − 1)/2·Ma_4²]^(k/(k−1))",
+          "latex": "p_o = p_4 \\left[1 + \\eta_d \\frac{k - 1}{2} Ma_4^2\\right]^{\\frac{k}{k - 1}}"
+        }
+      ],
+      "assumptions": [
+        "Both gases are ideal with constant specific heats.",
+        "They mix at constant pressure and are fully mixed before the shock.",
+        "The shock stands in the mixing tube and nothing is lost to the outside."
+      ],
+      "limitations": [
+        "Steam that expands from saturation gets wet, which the ideal gas leaves out: use superheated steam or a chart of the maker for a purchase.",
+        "The best nozzle position, the length of the mixing tube and the behaviour away from the design point are not covered.",
+        "The three efficiencies decide the result and must come from tests of like ejectors."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Gas ejector in one dimension",
+          "license_status": "own_derivation",
+          "note": "Mass, momentum and energy of two ideal gases that mix at constant pressure, a normal shock and a diffuser."
+        }
+      ],
+      "related": [
+        "mechanical/Q-8404",
+        "mechanical/D-2303",
+        "mechanical/F-9505"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/Q-8401.yaml"
+      },
+      "name_zh": "蒸汽或气体喷射器一维计算",
+      "keywords": [
+        "steam ejector",
+        "gas ejector",
+        "entrainment ratio",
+        "vacuum ejector",
+        "supersonic nozzle",
+        "normal shock",
+        "蒸汽喷射器",
+        "气体喷射器",
+        "引射系数",
+        "喷射真空泵",
+        "拉伐尔喷嘴",
+        "正激波",
+        "supersonic ejector design",
+        "ejector nozzle throat mixing tube",
+        "喷射器 喷嘴 喉部 计算",
+        "蒸汽喷射器 抽气量",
+        "蒸汽喷射器 能抽多少气体"
+      ],
+      "group": "vacuum-systems",
+      "slug": "q-8401-gas-ejector-pressure-entrainment",
+      "guidance": "Give the discharge pressure to find the suction flow, or the entrainment ratio to find the pressure. For steam at low pressure a ratio of specific heats near 1.3 fits. A discharge pressure above the result makes the shock move into the nozzle region and the suction breaks down, so keep a reserve.",
+      "updated": "2026-12-25T06:25:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-8401-V1"
+    },
+    {
       "id": "mechanical/Q-8404",
       "name": "Air ejector that draws air with a jet",
       "version": "1.0.0",
@@ -1024153,6 +1025790,887 @@
         }
       ],
       "featured_case": "Q-9205-V1"
+    },
+    {
+      "id": "mechanical/Q-9206",
+      "name": "Sound attenuation of a duct run with a silencer",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Sound power that leaves the end of a duct in octave bands, from the sound power of the fan less the losses in unlined ducts, at branches, elbows and the open end, and in a silencer, by the tables of the American noise manual UFC 3-450-01.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fan_63",
+          "description": "Sound power level that enters the duct in the octave band of 63 Hz.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_63",
+          "unit": "dB",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "dB"
+          },
+          "symbol_latex": "L_{\\mathrm{63}}"
+        },
+        {
+          "name": "fan_125",
+          "description": "Sound power level that enters the duct in the octave band of 125 Hz.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_125",
+          "unit": "dB",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "dB"
+          },
+          "symbol_latex": "L_{\\mathrm{125}}"
+        },
+        {
+          "name": "fan_250",
+          "description": "Sound power level that enters the duct in the octave band of 250 Hz.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_250",
+          "unit": "dB",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "dB"
+          },
+          "symbol_latex": "L_{\\mathrm{250}}"
+        },
+        {
+          "name": "fan_500",
+          "description": "Sound power level that enters the duct in the octave band of 500 Hz.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_500",
+          "unit": "dB",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "dB"
+          },
+          "symbol_latex": "L_{\\mathrm{500}}"
+        },
+        {
+          "name": "fan_1000",
+          "description": "Sound power level that enters the duct in the octave band of 1000 Hz.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_1000",
+          "unit": "dB",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "dB"
+          },
+          "symbol_latex": "L_{\\mathrm{1000}}"
+        },
+        {
+          "name": "fan_2000",
+          "description": "Sound power level that enters the duct in the octave band of 2000 Hz.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_2000",
+          "unit": "dB",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "dB"
+          },
+          "symbol_latex": "L_{\\mathrm{2000}}"
+        },
+        {
+          "name": "fan_4000",
+          "description": "Sound power level that enters the duct in the octave band of 4000 Hz.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_4000",
+          "unit": "dB",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "dB"
+          },
+          "symbol_latex": "L_{\\mathrm{4000}}"
+        },
+        {
+          "name": "fan_8000",
+          "description": "Sound power level that enters the duct in the octave band of 8000 Hz.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_8000",
+          "unit": "dB",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "dB"
+          },
+          "symbol_latex": "L_{\\mathrm{8000}}"
+        },
+        {
+          "name": "ducts",
+          "description": "Straight rectangular ducts of thin sheet metal without lining.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "width",
+              "description": "Inner width.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "height",
+              "description": "Inner height.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "length",
+              "description": "Length.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "insulation",
+          "description": "Glass fibre insulation on the outside of these ducts.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "bare ducts"
+          }
+        },
+        {
+          "name": "unlined_elbows",
+          "description": "Number of 90° elbows without lining: round, or rectangular with turning vanes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0,
+            "reason": "none",
+            "unit": "1"
+          },
+          "symbol_latex": "N_e"
+        },
+        {
+          "name": "lined_elbows",
+          "description": "90° elbows with 25 mm lining, also in the ducts next to them.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "diameter",
+              "description": "Diameter, or side of the duct in the plane of the turn.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 127.0,
+                "hard_min_exclusive": false,
+                "hard_max": 2032.0,
+                "unit": "mm"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "branches",
+          "description": "Branches that the sound follows.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "branch_area",
+              "description": "Area of the branch that is followed.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**2"
+              }
+            },
+            {
+              "name": "other_area",
+              "description": "Area of all other ducts behind the branch.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m**2"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "end_diameter",
+          "description": "Diameter of the open end, or its mean width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 152.4,
+            "hard_min_exclusive": false,
+            "hard_max": 1828.8,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "end_mounting",
+          "description": "Open end in an acoustic ceiling or free, or flush in a hard surface.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "free",
+            "hard"
+          ],
+          "default": {
+            "value": "free",
+            "reason": "acoustic ceiling"
+          }
+        },
+        {
+          "name": "silencer",
+          "description": "Silencer: low or standard pressure drop and its length in feet.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "low_3ft",
+            "low_5ft",
+            "low_7ft",
+            "low_10ft",
+            "standard_3ft",
+            "standard_5ft",
+            "standard_7ft",
+            "standard_10ft"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "no silencer"
+          }
+        },
+        {
+          "name": "other_losses",
+          "description": "Losses of other parts from their makers, such as lined ducts, one row for each part.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "loss_63",
+              "description": "Loss at 63 Hz.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "dB",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "dB"
+              }
+            },
+            {
+              "name": "loss_125",
+              "description": "Loss at 125 Hz.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "dB",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "dB"
+              }
+            },
+            {
+              "name": "loss_250",
+              "description": "Loss at 250 Hz.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "dB",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "dB"
+              }
+            },
+            {
+              "name": "loss_500",
+              "description": "Loss at 500 Hz.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "dB",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "dB"
+              }
+            },
+            {
+              "name": "loss_1000",
+              "description": "Loss at 1000 Hz.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "dB",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "dB"
+              }
+            },
+            {
+              "name": "loss_2000",
+              "description": "Loss at 2000 Hz.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "dB",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "dB"
+              }
+            },
+            {
+              "name": "loss_4000",
+              "description": "Loss at 4000 Hz.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "dB",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "dB"
+              }
+            },
+            {
+              "name": "loss_8000",
+              "description": "Loss at 8000 Hz.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "dB",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "dB"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "loss_63",
+          "description": "Loss of the whole run at 63 Hz.",
+          "unit": "dB",
+          "symbol": "ΔL_63",
+          "symbol_latex": "\\Delta L_{63}"
+        },
+        {
+          "name": "loss_125",
+          "description": "Loss of the whole run at 125 Hz.",
+          "unit": "dB",
+          "symbol": "ΔL_125",
+          "symbol_latex": "\\Delta L_{125}"
+        },
+        {
+          "name": "loss_250",
+          "description": "Loss of the whole run at 250 Hz.",
+          "unit": "dB",
+          "symbol": "ΔL_250",
+          "symbol_latex": "\\Delta L_{250}"
+        },
+        {
+          "name": "loss_500",
+          "description": "Loss of the whole run at 500 Hz.",
+          "unit": "dB",
+          "symbol": "ΔL_500",
+          "symbol_latex": "\\Delta L_{500}"
+        },
+        {
+          "name": "loss_1000",
+          "description": "Loss of the whole run at 1000 Hz.",
+          "unit": "dB",
+          "symbol": "ΔL_1000",
+          "symbol_latex": "\\Delta L_{1000}"
+        },
+        {
+          "name": "loss_2000",
+          "description": "Loss of the whole run at 2000 Hz.",
+          "unit": "dB",
+          "symbol": "ΔL_2000",
+          "symbol_latex": "\\Delta L_{2000}"
+        },
+        {
+          "name": "loss_4000",
+          "description": "Loss of the whole run at 4000 Hz.",
+          "unit": "dB",
+          "symbol": "ΔL_4000",
+          "symbol_latex": "\\Delta L_{4000}"
+        },
+        {
+          "name": "loss_8000",
+          "description": "Loss of the whole run at 8000 Hz.",
+          "unit": "dB",
+          "symbol": "ΔL_8000",
+          "symbol_latex": "\\Delta L_{8000}"
+        },
+        {
+          "name": "level_63",
+          "description": "Sound power level that leaves the end at 63 Hz.",
+          "unit": "dB",
+          "symbol": "L_o63",
+          "symbol_latex": "L_{o63}"
+        },
+        {
+          "name": "level_125",
+          "description": "Sound power level that leaves the end at 125 Hz.",
+          "unit": "dB",
+          "symbol": "L_o125",
+          "symbol_latex": "L_{o125}"
+        },
+        {
+          "name": "level_250",
+          "description": "Sound power level that leaves the end at 250 Hz.",
+          "unit": "dB",
+          "symbol": "L_o250",
+          "symbol_latex": "L_{o250}"
+        },
+        {
+          "name": "level_500",
+          "description": "Sound power level that leaves the end at 500 Hz.",
+          "unit": "dB",
+          "symbol": "L_o500",
+          "symbol_latex": "L_{o500}"
+        },
+        {
+          "name": "level_1000",
+          "description": "Sound power level that leaves the end at 1000 Hz.",
+          "unit": "dB",
+          "symbol": "L_o1000",
+          "symbol_latex": "L_{o1000}"
+        },
+        {
+          "name": "level_2000",
+          "description": "Sound power level that leaves the end at 2000 Hz.",
+          "unit": "dB",
+          "symbol": "L_o2000",
+          "symbol_latex": "L_{o2000}"
+        },
+        {
+          "name": "level_4000",
+          "description": "Sound power level that leaves the end at 4000 Hz.",
+          "unit": "dB",
+          "symbol": "L_o4000",
+          "symbol_latex": "L_{o4000}"
+        },
+        {
+          "name": "level_8000",
+          "description": "Sound power level that leaves the end at 8000 Hz.",
+          "unit": "dB",
+          "symbol": "L_o8000",
+          "symbol_latex": "L_{o8000}"
+        },
+        {
+          "name": "branch_loss",
+          "description": "Loss of all branches, the same in every band.",
+          "unit": "dB",
+          "symbol": "ΔL_B",
+          "symbol_latex": "\\Delta L_B"
+        },
+        {
+          "name": "fan_weighted",
+          "description": "Sound power level at the fan, A-weighted.",
+          "unit": "dB",
+          "symbol": "L_WA",
+          "symbol_latex": "L_{\\mathrm{WA}}"
+        },
+        {
+          "name": "weighted_level",
+          "description": "Sound power level at the end, A-weighted.",
+          "unit": "dB",
+          "symbol": "L_oA",
+          "symbol_latex": "L_{oA}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L_o = L − Σ ΔL in each octave band",
+          "latex": "L_o = L - \\sum \\Delta L \\text{ in each octave band}"
+        },
+        {
+          "text": "ΔL_B = −10·lg[B/(B + O)] for each branch",
+          "latex": "\\Delta L_B = -10 \\log_{10} \\frac{B}{B + O} \\text{ for each branch}"
+        },
+        {
+          "text": "ΔL_duct = a·l, a from the table for 2·(w + h)/(w·h)",
+          "latex": "\\Delta L_{duct} = a\\, l, \\quad a \\text{ from the table for } \\frac{2 (w + h)}{w h}"
+        },
+        {
+          "text": "L_oA = 10·lg Σ 10^((L_o + A)/10)",
+          "latex": "L_{oA} = 10 \\log_{10} \\sum 10^{(L_o + A) / 10}"
+        }
+      ],
+      "assumptions": [
+        "The losses of the parts add up in each octave band.",
+        "At a branch the sound splits by the areas.",
+        "Between the widths of the table the loss at the open end changes evenly."
+      ],
+      "limitations": [
+        "Sound that the air makes in elbows, dampers, silencers and grilles is not included and often governs at high velocity.",
+        "The duct table holds for rectangular ducts of usual thin sheet metal, not for round or thick ones; the end loss does not hold when the last duct is shorter than 3 to 5 diameters or flexible.",
+        "Values of silencers are typical ones for about 5 m/s: use the figures of the maker for a purchase."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-450-01: noise and vibration control",
+          "license_status": "public_domain",
+          "publisher": "U.S. Department of Defense",
+          "year": 2022,
+          "section": "Appendix C, section C-10.2, tables C-33 and C-36 to C-38",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ufc_3_450_01_2022.pdf",
+          "note": "Read on the printed pages and compared with the edition of 1995 (TM 5-805-4). Both print 3 dB for a 10 inch duct in a hard wall at 250 Hz, less than for 12 inch."
+        }
+      ],
+      "related": [
+        "mechanical/Q-9202",
+        "mechanical/Q-9205",
+        "mechanical/Q-9204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Q-9206.yaml"
+      },
+      "name_zh": "风管系统与消声器的消声量",
+      "keywords": [
+        "duct attenuation",
+        "duct silencer",
+        "sound attenuator",
+        "insertion loss",
+        "end reflection",
+        "elbow loss",
+        "风管消声",
+        "消声器",
+        "插入损失",
+        "末端反射",
+        "弯头衰减",
+        "风机噪声",
+        "duct sound attenuation elbows branches",
+        "end reflection loss",
+        "风管 噪声 衰减 计算",
+        "noise reduction of ductwork before the outlet",
+        "how much noise ductwork takes away"
+      ],
+      "group": "expanders-drives-noise",
+      "slug": "q-9206-duct-sound-attenuation-silencer",
+      "guidance": "Take the sound power of the fan from its maker or from the fan calculation. Follow one path from the fan to the outlet that is nearest to it. Enter lined and round ducts with the figures of their maker as other losses. The manual forbids lining inside ducts unless it is approved. Then add the noise of the grille and find the level in the room.",
+      "updated": "2026-12-25T06:25:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-9206-V1"
+    },
+    {
+      "id": "mechanical/Q-9207",
+      "name": "Characteristic noise value of a fan in the EU",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Characteristic noise emission value of a fan after Regulation (EU) 2024/1834 from its sound power, tip speed, flow, static pressure and diameter, the check whether it counts as a low noise fan, and the sound power that the limit allows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "power_level",
+          "description": "Sound power level of the impeller at the best efficiency point, A-weighted.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_W",
+          "unit": "dB",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "dB"
+          },
+          "symbol_latex": "L_{W}"
+        },
+        {
+          "name": "diameter",
+          "description": "Impeller diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "speed",
+          "description": "Speed at the best efficiency point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "flow",
+          "description": "Flow at the best efficiency point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_v",
+          "unit": "m**3/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/s"
+          },
+          "symbol_latex": "q_{v}"
+        },
+        {
+          "name": "static_pressure",
+          "description": "Fan static pressure at the best efficiency point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_fs",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "p_{\\mathrm{fs}}"
+        },
+        {
+          "name": "fan_type",
+          "description": "Direction of the flow through the impeller.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "axial",
+            "other"
+          ]
+        },
+        {
+          "name": "electric_power",
+          "description": "Electric input power at the best efficiency point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_e",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_e"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "noise_value",
+          "description": "Characteristic noise emission value.",
+          "unit": "dB",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "tip_speed",
+          "description": "Tip speed.",
+          "unit": "m/s",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "largest_power_level",
+          "description": "Sound power level at which the value is 32 dB.",
+          "unit": "dB",
+          "symbol": "L_Wz",
+          "symbol_latex": "L_{Wz}"
+        },
+        {
+          "name": "reserve",
+          "description": "Limit of 32 dB less the value.",
+          "unit": "dB",
+          "symbol": "ΔL",
+          "symbol_latex": "\\Delta L"
+        },
+        {
+          "name": "low_noise_fan",
+          "description": "1 when the fan meets the definition of a low noise fan, else 0.",
+          "unit": "1",
+          "symbol": "J",
+          "symbol_latex": "J"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L = L_W − 30·lg u − 10·lg(0.001·q_v·p_fs) + 5·lg D",
+          "latex": "L = L_W - 30 \\log_{10} u - 10 \\log_{10}(0.001\\, q_v p_{fs}) + 5 \\log_{10} D"
+        },
+        {
+          "text": "u = π·D·n",
+          "latex": "u = \\pi D n"
+        },
+        {
+          "text": "J = 1 when axial, P_e ≥ 10 kW and L ≤ 32 dB",
+          "latex": "J = 1 \\text{ when axial, } P_e \\ge 10 \\text{ kW and } L \\le 32 \\text{ dB}"
+        }
+      ],
+      "assumptions": [
+        "All values belong to the best efficiency point.",
+        "The sound power level refers to 1 pW and is that of the impeller."
+      ],
+      "limitations": [
+        "The regulation sets out how the values are measured; this only evaluates the formula.",
+        "The tolerance of 3 dB in the regulation is for market checks by the authorities and not for the maker.",
+        "The noise in a room or outdoors needs its own calculation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Commission Regulation (EU) 2024/1834: ecodesign requirements for fans",
+          "license_status": "open_license",
+          "publisher": "European Union",
+          "year": 2024,
+          "section": "Annex I point 27 and Annex III point 7",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1834/oj",
+          "note": "Characteristic noise emission value and the limit of 32 dB(A) for a low noise fan, read in the Official Journal text."
+        }
+      ],
+      "related": [
+        "mechanical/Q-9202",
+        "mechanical/Q-6112",
+        "mechanical/Q-9204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Q-9207.yaml"
+      },
+      "name_zh": "欧盟风机特征噪声值与低噪声风机判定",
+      "keywords": [
+        "low noise fan",
+        "characteristic noise emission value",
+        "EU 2024/1834",
+        "ecodesign fan",
+        "axial fan noise",
+        "sound power level",
+        "低噪声风机",
+        "特征噪声值",
+        "欧盟生态设计",
+        "轴流风机",
+        "声功率级",
+        "风机噪声",
+        "fan noise emission value formula",
+        "ecodesign low noise fan 32 dB",
+        "风机 特征噪声 计算"
+      ],
+      "group": "expanders-drives-noise",
+      "slug": "q-9207-fan-characteristic-noise-value",
+      "guidance": "The value takes out size, speed and duty, so it compares how quiet fans are for what they do. A low value does not mean a quiet installation. The regulation asks less efficiency of a low noise fan, so check the efficiency with the grade for such fans.",
+      "updated": "2026-12-25T06:25:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-9207-V1"
     },
     {
       "id": "mechanical/Q-9303",
