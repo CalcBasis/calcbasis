@@ -625,27 +625,31 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 53 open, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 68 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 11 |
-| [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 4 |
+| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 12 |
+| [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 6 |
 | [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 13 |
 | [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 5 |
 | [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 10 |
+| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 12 |
 | [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 10 |
 
 Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes
 with temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the highest
-temperature of plates, rods, tubes and spheres with a heat source. Fins: temperature and heat flow, effectiveness and
-useful length, finned surfaces, rods between two temperatures. Heating and cooling over time: bodies with a heater,
+temperature of plates, rods, tubes and spheres with a heat source; resistance from readings of a heat flux sensor. Fins:
+temperature and heat flow, effectiveness and useful length, finned surfaces, rods between two temperatures, tapered fins,
+the best size. Heating and cooling over time: bodies with a heater,
 radiation or changing surroundings, plates, cylinders, spheres and short bodies, time to a wanted temperature, heat
 exchanged, thick bodies, contact, temperature waves and ground temperature. Freezing and melting of flat and round
 layers, freezing time of food, heat stores. Radiation: black body bands, view factors, enclosures of grey surfaces,
-reradiating walls, shields, combined coefficient, sunlit surfaces and the clear sky. Buildings to GB 50176-2016:
+reradiating walls, shields, combined coefficient, sunlit surfaces and the clear sky. Convection: plates, cylinders and
+hot wires, laminar and turbulent tubes, rough tubes, rectangular channels, liquid metals, air ducts, inclined plates,
+closed cabinets, properties of air. Buildings to GB 50176-2016:
 resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal inertia, sol-air temperature, least
 resistance of walls, roofs, floors and basement walls, surface condensation, vapour pressure and condensation inside
 the wall.
@@ -653,21 +657,21 @@ the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 71 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 85 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 9 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 12 |
-| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 5 |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 10 |
+| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 11 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 15 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 7 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 11 |
 | [Fans and ducts](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 9 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 9 |
-| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 9 |
-| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 3 |
-| [Expanders, drives, upkeep and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 5 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 10 |
+| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 12 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 4 |
+| [Expanders, drives, upkeep and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 6 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
@@ -681,7 +685,9 @@ Life cycle cost, payback and the best time for an overhaul, unequal pumps in par
 closed loops with their expansion vessel, solar pumps, jet fans in tunnels, surge margin, clearance pockets, vacuum
 pump-down time and leak rate, fluid couplings, acceleration head in the suction line of plunger pumps, slip of rotary
 pumps, bypass orifices, dissolved gas, irrigation pumps, duct runs and static regain, blowers at site conditions,
-indicated power and motors on frequency converters.
+indicated power, motors on frequency converters, tip speed and Mach number, stability of a head curve, test
+uncertainty, volutes, wear rings, high pressure plunger pumps, boiler feed pumps, choke flow, rod load reversal, valve
+losses, compressor sequencing, condensers before vacuum pumps and power from gas letdown.
 
 </details>
 

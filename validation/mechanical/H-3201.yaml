@@ -1,0 +1,157 @@
+calculation: mechanical/H-3201
+cases:
+- id: H-3201-P1
+  title: Vertical wall
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 8.1: Ra = 6.78·10⁷, h = 4.22 W/(m²·K).'
+  inputs:
+    length: 300 mm
+    width: 1000 mm
+    face: up
+    surface_temperature: 50 degC
+    fluid_temperature: 20 degC
+    density: 1.146 kg/m**3
+    dynamic_viscosity: 0.01882878 mPa*s
+    specific_heat: 1007.16550006 J/(kg*K)
+    conductivity: 0.02672 W/(m*K)
+    tilt: 0 deg
+    expansion_coefficient: 0.00325 1/K
+  expect:
+    no_warnings: true
+    results:
+      rayleigh:
+        value: 67800000.0
+        unit: '1'
+        rel_tol: 0.002
+      coefficient:
+        value: 4.22
+        unit: W/(m**2*K)
+        rel_tol: 0.002
+- id: H-3201-V1
+  title: Collector at 45°, warm face up
+  kind: hand_calculation
+  source: Both equations with the part of gravity along and across the plate; the larger one counts.
+  inputs:
+    length: 1000 mm
+    width: 2000 mm
+    surface_temperature: 50 degC
+    fluid_temperature: 20 degC
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+    tilt: 45 deg
+    face: up
+  expect:
+    no_warnings: true
+    results:
+      rayleigh:
+        value: 2958188660.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      along_coefficient:
+        value: 2.87118974
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      off_coefficient:
+        value: 4.657456
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 4.657456
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 279.44736
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-3201-V2
+  title: The same plate, warm face down
+  kind: hand_calculation
+  source: 'The layer is held: vertical plate with g·cos θ.'
+  inputs:
+    length: 1000 mm
+    width: 2000 mm
+    surface_temperature: 50 degC
+    fluid_temperature: 20 degC
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+    tilt: 45 deg
+    face: down
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 2.87118974
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 86.1356921
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-3201-V3
+  title: Warm ceiling
+  kind: hand_calculation
+  source: Nu = 0.58·Ra^(1/5) for a warm face that looks down.
+  inputs:
+    length: 1000 mm
+    width: 2000 mm
+    surface_temperature: 50 degC
+    fluid_temperature: 20 degC
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+    tilt: 90 deg
+    face: down
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 1.18197017
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-3201-B1
+  title: Small level plate, cold face down
+  kind: boundary
+  source: A cold face that looks down behaves like a warm one that looks up; area over perimeter 25 mm, thin-layer value
+    below 10 corrected.
+  inputs:
+    length: 100 mm
+    width: 100 mm
+    surface_temperature: 20 degC
+    fluid_temperature: 50 degC
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+    tilt: 90 deg
+    face: down
+  expect:
+    results:
+      coefficient:
+        value: 7.2445131
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: -217.335393
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-3201-R1
+  title: Too small a plate
+  kind: reject
+  source: Ra is below 10⁵.
+  inputs:
+    length: 10 mm
+    width: 2000 mm
+    surface_temperature: 50 degC
+    fluid_temperature: 20 degC
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+    tilt: 0 deg
+    face: up
+  expect_error: out_of_scope

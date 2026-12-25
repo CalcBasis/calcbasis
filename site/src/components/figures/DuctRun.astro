@@ -1,0 +1,15 @@
+---
+/** A fluid that passes a warmed duct and its temperature along the way. Slots: m (flow), t1, t2, tw, q, P (perimeter), L, h, dtm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="The fluid comes closer to the temperature of the wall the longer the way.">
+  <Defs />
+
+  <rect x="70" y="30" width="320" height="50" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M20 55 h44" marker-end="url(#ah)" /><path d="M396 55 h44" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="130" y1="14" x2="130" y2="28" marker-end="url(#af)" /><line x1="230" y1="14" x2="230" y2="28" marker-end="url(#af)" /><line x1="330" y1="14" x2="330" y2="28" marker-end="url(#af)" /><line x1="130" y1="98" x2="130" y2="84" marker-end="url(#af)" /><line x1="230" y1="98" x2="230" y2="84" marker-end="url(#af)" /><line x1="330" y1="98" x2="330" y2="84" marker-end="url(#af)" /></g>
+  <path d="M70 116 V250 H430" stroke="#14232b" stroke-width="1.5" fill="none" />{l.tw ? <><line x1="70" y1="134" x2="390" y2="134" stroke="#b93a0a" stroke-width="2.5" /><path d="M70.0 232.0 L75.3 228.7 L80.7 225.5 L86.0 222.4 L91.3 219.4 L96.7 216.6 L102.0 213.8 L107.3 211.2 L112.7 208.6 L118.0 206.1 L123.3 203.8 L128.7 201.5 L134.0 199.3 L139.3 197.1 L144.7 195.1 L150.0 193.1 L155.3 191.2 L160.7 189.3 L166.0 187.6 L171.3 185.8 L176.7 184.2 L182.0 182.6 L187.3 181.1 L192.7 179.6 L198.0 178.2 L203.3 176.8 L208.7 175.5 L214.0 174.2 L219.3 173.0 L224.7 171.8 L230.0 170.6 L235.3 169.5 L240.7 168.5 L246.0 167.4 L251.3 166.4 L256.7 165.5 L262.0 164.6 L267.3 163.7 L272.7 162.8 L278.0 162.0 L283.3 161.2 L288.7 160.5 L294.0 159.7 L299.3 159.0 L304.7 158.3 L310.0 157.7 L315.3 157.0 L320.7 156.4 L326.0 155.8 L331.3 155.3 L336.7 154.7 L342.0 154.2 L347.3 153.7 L352.7 153.2 L358.0 152.7 L363.3 152.2 L368.7 151.8 L374.0 151.4 L379.3 151.0 L384.7 150.6 L390.0 150.2" stroke="#2f6f8f" stroke-width="2" fill="none" /></> : <><path d="M70 196 L390 128" stroke="#b93a0a" stroke-width="2.5" fill="none" /><path d="M70 232 L390 164" stroke="#2f6f8f" stroke-width="2" fill="none" /></>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="390" y1="84" x2="390" y2="274"  /><line x1="70" y1="254" x2="70" y2="274"  /><line x1="72" y1="266" x2="388" y2="266" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.m} x={36} y={46} anchor="middle" /><Sym s={l.t1} x={64} y={236} anchor="end" /><Sym s={l.t2} x={396} y={l.tw ? 156 : 168} /><Sym s={l.tw} x={396} y={130} /><Sym s={l.twe} x={396} y={132} /><Sym s={l.q} x={240} y={22} /><Sym s={l.L} x={230} y={282} anchor="middle" /><Sym s={l.h} x={230} y={60} anchor="middle" /><Sym s={l.dtm} x={180} y={168} anchor="middle" /></g>
+</svg>

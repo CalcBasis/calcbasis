@@ -1,0 +1,169 @@
+calculation: mechanical/Q-8310
+cases:
+- id: Q-8310-V1
+  title: Steam and air at 100 mbar
+  kind: cross_check
+  source: Vapour that stays by root search on Dalton's law; vapour pressure of water from IAPWS-IF97.
+  inputs:
+    gas_flow: 10 kg/hour
+    vapour_flow: 100 kg/hour
+    inlet_pressure: 10 kPa
+    inlet_temperature: 60 degC
+    outlet_temperature: 25 degC
+    outlet_vapour_pressure: 3.16974685495 kPa
+    heat_of_vaporization: 2440 kJ/kg
+    pressure_drop: 1 kPa
+    vapour_heat_capacity: 1.9 kJ/(kg*K)
+    gas_heat_capacity: 1.005 kJ/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      condensate:
+        value: 96.6180057
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      vapour_left:
+        value: 3.38199434
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      condensed_share:
+        value: 0.966180057
+        unit: '1'
+        rel_tol: 1.0e-06
+      duty:
+        value: 67.4304677
+        unit: kW
+        rel_tol: 1.0e-06
+      inlet_volume_flow:
+        value: 1633.23503
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pump_volume_flow:
+        value: 146.819259
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 0.0898947527
+        unit: '1'
+        rel_tol: 1.0e-06
+      inlet_vapour_pressure:
+        value: 9.41436536
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-8310-V2
+  title: Toluene and nitrogen
+  kind: cross_check
+  source: Vapour pressure of 1.66 kPa at the outlet given by the user.
+  inputs:
+    gas_flow: 5 kg/hour
+    gas_molar_mass: 28.0134 g/mol
+    vapour_flow: 80 kg/hour
+    vapour_molar_mass: 92.14 g/mol
+    inlet_pressure: 5 kPa
+    inlet_temperature: 50 degC
+    pressure_drop: 0.3 kPa
+    outlet_temperature: 10 degC
+    outlet_vapour_pressure: 1.66 kPa
+    heat_of_vaporization: 430 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      condensate:
+        value: 71.0197817
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      vapour_left:
+        value: 8.9802183
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      condensed_share:
+        value: 0.887747271
+        unit: '1'
+        rel_tol: 1.0e-06
+      duty:
+        value: 8.48291837
+        unit: kW
+        rel_tol: 1.0e-06
+      inlet_volume_flow:
+        value: 562.474719
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pump_volume_flow:
+        value: 138.223329
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 0.245741408
+        unit: '1'
+        rel_tol: 1.0e-06
+      inlet_vapour_pressure:
+        value: 4.1474114
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-8310-B1
+  title: Close to the boiling pressure
+  kind: boundary
+  source: 3.7 kPa with a vapour pressure of 3.17 kPa.
+  inputs:
+    gas_flow: 10 kg/hour
+    vapour_flow: 100 kg/hour
+    inlet_pressure: 3.7 kPa
+    inlet_temperature: 60 degC
+    outlet_temperature: 25 degC
+    outlet_vapour_pressure: 3.16974685495 kPa
+    heat_of_vaporization: 2440 kJ/kg
+  expect:
+    warnings:
+    - near_limit
+    results:
+      condensate:
+        value: 62.814208
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      vapour_left:
+        value: 37.185792
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 0.365712854
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8310-R1
+  title: No condensation at this pressure
+  kind: reject
+  source: 2 kPa are below the vapour pressure.
+  inputs:
+    gas_flow: 10 kg/hour
+    vapour_flow: 100 kg/hour
+    inlet_pressure: 2 kPa
+    inlet_temperature: 60 degC
+    outlet_temperature: 25 degC
+    outlet_vapour_pressure: 3.16974685495 kPa
+    heat_of_vaporization: 2440 kJ/kg
+  expect_error: out_of_scope
+- id: Q-8310-R2
+  title: Hardly any vapour
+  kind: reject
+  source: The air carries it all.
+  inputs:
+    gas_flow: 10 kg/hour
+    vapour_flow: 1 kg/hour
+    inlet_pressure: 10 kPa
+    inlet_temperature: 60 degC
+    outlet_temperature: 25 degC
+    outlet_vapour_pressure: 3.16974685495 kPa
+    heat_of_vaporization: 2440 kJ/kg
+  expect_error: out_of_scope
+- id: Q-8310-R3
+  title: Outlet warmer than the inlet
+  kind: reject
+  source: 70 °C against 60 °C.
+  inputs:
+    gas_flow: 10 kg/hour
+    vapour_flow: 100 kg/hour
+    inlet_pressure: 10 kPa
+    inlet_temperature: 60 degC
+    outlet_temperature: 70 degC
+    outlet_vapour_pressure: 3.16974685495 kPa
+    heat_of_vaporization: 2440 kJ/kg
+  expect_error: invalid_value

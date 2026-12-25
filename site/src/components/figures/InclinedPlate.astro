@@ -1,0 +1,15 @@
+---
+/** A warm plate leaning from the vertical, with free air on its upper face and air held under its lower face. Slots: th (angle), L, w, ts, tf, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Warm air leaves the upper face freely and creeps along under the lower face.">
+  <Defs />
+
+  <path d="M130 220 L300 60 L310 70 L140 230 Z" fill="#eaa58c" stroke="#14232b" stroke-width="2" /><line x1="135" y1="225" x2="135" y2="50" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" fill="none" /><path d="M135 120 A105 105 0 0 1 207 148" stroke="#3a4a52" stroke-width="1" fill="none" />
+  <g stroke="#b93a0a" stroke-width="1.8" fill="none">{l.up ? <><path d="M170 178 q-14 -14 -4 -28 t-4 -30" marker-end="url(#af)" /><path d="M215 136 q-14 -14 -4 -28 t-4 -30" marker-end="url(#af)" /><path d="M262 92 q-14 -14 -4 -28 t-4 -30" marker-end="url(#af)" /></> : <path d="M156 228 L322 72 Q330 60 330 34" marker-end="url(#af)" />}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="146" y1="236" x2="166" y2="256"  /><line x1="316" y1="76" x2="336" y2="96"  /><line x1="161" y1="250" x2="330" y2="91" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.th} x={166} y={112} anchor="middle" /><Sym s={l.L} x={256} y={188} /><Sym s={l.ts} x={322} y={64} /><Sym s={l.tf} x={400} y={120} anchor="middle" /><Sym s={l.h} x={l.up ? 172 : 342} y={l.up ? 68 : 40} anchor="middle" /></g>
+</svg>

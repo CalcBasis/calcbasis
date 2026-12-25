@@ -1,0 +1,125 @@
+calculation: mechanical/Q-1006
+cases:
+- id: Q-1006-V1
+  title: Air compressor wheel
+  kind: hand_calculation
+  source: '200 turns a second of 0.4 m: 80·π = 251.3 m/s.'
+  inputs:
+    diameter: 400 mm
+    speed: 12000 rpm
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.9647 g/mol
+    temperature: 20 degC
+    inlet_tip_diameter: 220 mm
+    inlet_velocity: 120 m/s
+    allowed_mach: 0.9
+    allowed_tip_speed: 350 m/s
+  expect:
+    no_warnings: true
+    results:
+      tip_speed:
+        value: 251.327412
+        unit: m/s
+        rel_tol: 1.0e-06
+      sound_speed_used:
+        value: 343.234981
+        unit: m/s
+        rel_tol: 1.0e-06
+      tip_mach:
+        value: 0.732231347
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_mach:
+        value: 0.533310116
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_speed:
+        value: 14749.4368
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-1006-V2
+  title: Pump impeller
+  kind: hand_calculation
+  source: No Mach number; the limit of the material alone.
+  inputs:
+    diameter: 300 mm
+    speed: 3000 rpm
+    allowed_tip_speed: 40 m/s
+  expect:
+    warnings:
+    - too_fast
+    results:
+      tip_speed:
+        value: 47.1238898
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_speed:
+        value: 2546.47909
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-1006-V3
+  title: Refrigerant with a low speed of sound
+  kind: hand_calculation
+  source: 150 m/s at the inlet.
+  inputs:
+    diameter: 400 mm
+    speed: 12000 rpm
+    sound_speed: 150 m/s
+    inlet_tip_diameter: 200 mm
+    inlet_velocity: 90 m/s
+  expect:
+    warnings:
+    - supersonic_inlet
+    results:
+      tip_mach:
+        value: 1.67551608
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_mach:
+        value: 1.0304555
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1006-B1
+  title: Speed at the limit
+  kind: boundary
+  source: The largest speed equals the speed.
+  inputs:
+    diameter: 400 mm
+    speed: 12000 rpm
+    allowed_tip_speed: 251.327412287183 m/s
+  expect:
+    no_warnings: true
+    results:
+      largest_speed:
+        value: 12000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-1006-R1
+  title: Gas and speed of sound
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    diameter: 400 mm
+    speed: 12000 rpm
+    sound_speed: 340 m/s
+    temperature: 20 degC
+  expect_error: invalid_value
+- id: Q-1006-R2
+  title: Mach limit without a gas
+  kind: reject
+  source: The speed of sound is missing.
+  inputs:
+    diameter: 400 mm
+    speed: 12000 rpm
+    allowed_mach: 0.8
+  expect_error: missing_input
+- id: Q-1006-R3
+  title: Gas without molar mass
+  kind: reject
+  source: Two of three values.
+  inputs:
+    diameter: 400 mm
+    speed: 12000 rpm
+    heat_capacity_ratio: 1.4
+    temperature: 20 degC
+  expect_error: missing_input

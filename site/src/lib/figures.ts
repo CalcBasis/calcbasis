@@ -30,12 +30,14 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
   | 'suction-acceleration' | 'static-regain' | 'converter-motor'
+  | 'curve-hump' | 'volute-sections' | 'wear-ring' | 'crank-torque' | 'rod-reversal'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'heat-flow-meter' | 'tapered-fin' | 'plate-flow' | 'cross-flow-cylinder' | 'tube-entry' | 'duct-section' | 'rough-tube-wall' | 'duct-run' | 'insulated-air-duct' | 'inclined-plate' | 'cabinet-cooling' | 'air-properties'
   | 'lumped-body' | 'sensor-lag' | 'plate-cooling' | 'round-cooling' | 'short-bodies' | 'thick-body' | 'contact-pair' | 'ground-wave' | 'freezing-layer' | 'round-freezing' | 'freezing-food' | 'heat-store' | 'radiation-spectrum' | 'radiation-shields' | 'radiant-enclosure' | 'reradiating-walls' | 'surface-exchange' | 'view-factor-rectangles' | 'view-factor-discs' | 'crossed-strings' | 'night-sky'
   | 'double-barrel'
   | 'gas-coalescer' | 'steam-drum' | 'fibre-bed' | 'bed-support' | 'float-valve' | 'pulsation-bottle' | 'reflux-drum' | 'structured-packing'
@@ -6909,6 +6911,81 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { tk: 't_k', tf: 't_f', td: 't_d', ts: 't_s', h: 'h', q: 'q_0', qb: 'q_b' },
     caption: 'The clear sky acts like a cold surface. Dry air lets more heat out than humid air.',
   },
+  'mechanical/H-1010': {
+    figure: 'heat-flow-meter', title: 'Flux and two temperatures',
+    labels: { t1: 't_1j', t2: 't_2j', q: 'q_j', d: 'd', k: 'k', R: 'R' },
+    caption: 'The same heat passes the sensor and the sample. Difference of temperature over flux gives the resistance.',
+  },
+  'mechanical/H-1304': {
+    figure: 'tapered-fin', title: 'Three tapering fins',
+    labels: { t0: 't_0', L: 'L', tb: 't_b', tf: 't_f', tt: 't_t', h: 'h', A: 'η_f' },
+    caption: 'Little heat is left near the tip, so little material is needed there.',
+  },
+  'mechanical/H-1305': {
+    figure: 'tapered-fin', title: 'Thickness against length',
+    labels: { t0: 't_0', L: 'L', h: 'h' },
+    caption: 'For the same material a thick fin has too little surface and a long thin one is cold at its tip. The best lies between.',
+  },
+  'mechanical/H-3001': {
+    figure: 'plate-flow', title: 'Laminar first, turbulent later',
+    labels: { v: 'v', tf: 't_f', ts: 't_s', L: 'L', xl: 'x_l', he: 'h_e', hm: 'h_a' },
+    caption: 'Where the layer turns turbulent the coefficient rises steeply.',
+  },
+  'mechanical/H-3002': {
+    figure: 'plate-flow', title: 'A heated strip behind a cold start',
+    labels: { v: 'v', tf: 't_f', ts: 't_s', L: 'L', x0: 'x_0', he: 'h_e', hm: 'h_a' },
+    caption: 'The warm layer starts anew at the strip and is thin there, so the heat passes easily.',
+  },
+  'mechanical/H-3003': {
+    figure: 'cross-flow-cylinder', title: 'A cylinder in the stream',
+    labels: { v: 'v', tf: 't_f', ts: 't_s', D: 'D', h: 'h', Q: 'Q_L' },
+    caption: 'The coefficient is an average round the surface: high in front, low where the flow breaks away.',
+  },
+  'mechanical/H-3101': {
+    figure: 'tube-entry', title: 'The profile grows from the wall',
+    labels: { v: 'v', t1: 't_1', tw: 't_w', t2: 't_2', D: 'D', L: 'L', Le: 'L_e', h: 'h_a' },
+    caption: 'Near the start only a thin layer has changed its temperature, so the coefficient is high.',
+  },
+  'mechanical/H-3104': {
+    figure: 'duct-section', title: 'Channel and gap',
+    labels: { a: 'a', b: 'b', v: 'v', k: 'k', h: 'h' },
+    caption: 'The fluid hardly moves in the corners. A wide flat channel has the higher coefficient.',
+  },
+  'mechanical/H-3105': {
+    figure: 'tube-entry', title: 'Metal conducts across the whole tube',
+    labels: { v: 'v', q: 'q_w', D: 'D', h: 'h' },
+    caption: 'Liquid metal conducts so well that heat reaches the middle without turbulence.',
+  },
+  'mechanical/H-3106': {
+    figure: 'rough-tube-wall', title: 'Smooth and rough wall',
+    labels: { v: 'v', D: 'D', e: 'ε', h: 'h' },
+    caption: 'Roughness counts once its peaks stand out of the slow layer at the wall.',
+  },
+  'mechanical/H-3107': {
+    figure: 'duct-run', title: 'Temperature along the duct',
+    labels: { m: 'q_m', t1: 't_1', t2: 't_2', tw: 't_w', L: 'L', h: 'h', dtm: 'Δ t_m' },
+    caption: 'The difference to the wall falls by the same share on each metre.',
+  },
+  'mechanical/H-3108': {
+    figure: 'insulated-air-duct', title: 'Heat on its way into the air',
+    labels: { a: 'a', b: 'b', s: 's', t1: 't_1', v: 'v', hi: 'h_1', to: 't_o', ts: 't_s', ho: 'h_o', tp: 't_p' },
+    caption: 'Insulation slows the heat down and keeps the outer surface above the dew point.',
+  },
+  'mechanical/H-3201': {
+    figure: 'inclined-plate', title: 'A leaning warm plate',
+    labels: { th: 'θ', L: 'L', ts: 't_s', tf: 't_f', h: 'h', up: 'h' },
+    caption: 'From the upper face warm air can leave anywhere. Under the lower face it has to follow the plate.',
+  },
+  'mechanical/H-3208': {
+    figure: 'cabinet-cooling', title: 'Ways out of a closed cabinet',
+    labels: { P: 'P', ts: 't_s', tf: 't_f', H: 'H', B: 'B', T: 'T', h1: 'h_1', h2: 'h_2', hr: 'h_r' },
+    caption: 'Rising air and radiation both count: from a painted cabinet more than half leaves by radiation.',
+  },
+  'mechanical/H-3402': {
+    figure: 'air-properties', title: 'Air over the temperature',
+    labels: { k: 'k', nu: 'ν', rho: 'ρ', t: 't' },
+    caption: 'Take the values at the mean of surface and air temperature.',
+  },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',
     labels: { h1: 'R_i', h2: 'R_e', R: 'R' },
@@ -8579,6 +8656,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { P: 'P', n: 'n' },
     caption: 'The load P and the number of revolutions wanted set the dynamic load rating to look for in the catalogue. A higher reliability than 90 % calls for a larger rating.',
   },
+  'mechanical/Q-1204': {
+    figure: 'curve-hump', title: 'Head curve with a hump',
+    labels: { H0: 'H_0', Hmax: 'H_max', Hr: 'H_r', Qr: 'Q_r', Qst: 'Q_st' },
+    caption: 'Left of the top one head belongs to two flows. There the pump can hunt.',
+  },
   'mechanical/Q-2003': {
     figure: 'speed-curves', title: 'Two speeds on one system',
     labels: { Hs: 'H_s', H0: 'H_0', H1: 'H_1', Q1: 'Q_1', H2: 'H_2', Q2: 'Q_2' },
@@ -8594,10 +8676,25 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { u: 'u_2', cu: 'c_u2', cm: 'c_m2', c: 'c_2', w: 'w_2', b: 'β_f', a: 'α_2' },
     caption: 'The absolute velocity is the tip speed plus the velocity along the blade. Its part along the tip speed makes the head.',
   },
+  'mechanical/Q-3005': {
+    figure: 'volute-sections', title: 'Volute around the base circle',
+    labels: { r3: 'r_3', dphi: 'd_φ', dth: 'd_th', Rmax: 'R_max' },
+    caption: 'The section grows with the flow it has collected, from the tongue to the throat.',
+  },
+  'mechanical/Q-3009': {
+    figure: 'wear-ring', title: 'Gap of a wear ring',
+    labels: { s: 's', L: 'L', Dp: 'Δ p', QL: 'Q_L', D: 'D' },
+    caption: 'The gap is s on the radius. What leaks through it has to be pumped again.',
+  },
   'mechanical/Q-4003': {
     figure: 'triplex-flow', title: 'Flow over one turn',
     labels: { qx: 'q_max', qm: 'Q' },
     caption: 'Each plunger delivers for half a turn. The sum of three ripples about the mean; the thin lines are single plungers.',
+  },
+  'mechanical/Q-4004': {
+    figure: 'crank-torque', title: 'Torque over one turn',
+    labels: { Tmax: 'T_max', Tm: 'T_m', Tmin: 'T_min' },
+    caption: 'Three plungers share the work so evenly that the torque hardly varies.',
   },
   'mechanical/Q-4005': {
     figure: 'suction-acceleration', title: 'Head to speed up the liquid',
@@ -8668,6 +8765,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'compressor-rod', title: 'Forces on the piston rod',
     labels: { D: 'D', d: 'd', p1: 'p_1', p2: 'p_2', p0: 'p_0', m: 'm', s: 's', l: 'l', N: 'N' },
     caption: 'Shown while the head side discharges: the gas presses the rod. On the way back it pulls, and the load changes its sign.',
+  },
+  'mechanical/Q-8007': {
+    figure: 'rod-reversal', title: 'Load of the crosshead pin over one turn',
+    labels: { Fc: 'F_c', Ft: 'F_t' },
+    caption: 'The load must change its direction for long enough to let oil in on both sides of the pin.',
   },
   'mechanical/Q-8101': {
     figure: 'lobe-blower', title: 'Gas carried between lobes and casing',

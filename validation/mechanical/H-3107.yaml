@@ -1,0 +1,148 @@
+calculation: mechanical/H-3107
+cases:
+- id: H-3107-P1
+  title: Air in a warm pipe
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 7.6 with h = 11.5 W/(m²·K): the air covers 0.764 of the way to 60 °C and
+    leaves at 50.6 °C.'
+  inputs:
+    heating: temperature
+    mass_flow: 6.21249947247e-05 kg/s
+    specific_heat: 1007 J/(kg*K)
+    inlet_temperature: 20 degC
+    heated_perimeter: 31.4159265359 mm
+    length: 0.25 m
+    coefficient: 11.5 W/(m**2*K)
+    outer_temperature: 60 degC
+  expect:
+    no_warnings: true
+    results:
+      effectiveness:
+        value: 0.764
+        unit: '1'
+        rel_tol: 0.001
+      outlet_temperature:
+        value: 50.6
+        unit: degC
+        rel_tol: 0.001
+- id: H-3107-V1
+  title: Water heated by steam outside
+  kind: cross_check
+  source: Runge-Kutta solution along the pipe; the length for 60 °C by putting it back.
+  inputs:
+    mass_flow: 0.2 kg/s
+    specific_heat: 4180 J/(kg*K)
+    inlet_temperature: 15 degC
+    heated_perimeter: 80 mm
+    length: 10 m
+    heating: temperature
+    coefficient: 1500 W/(m**2*K)
+    outer_temperature: 90 degC
+    wanted_temperature: 72.1486093104 degC
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature:
+        value: 72.1486093
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 47776.2374
+        unit: W
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 1.4354067
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 39.8135312
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-3107-V2
+  title: Even heat flux
+  kind: hand_calculation
+  source: 20 kW/m² on 0.8 m² are 16 kW; 16 000/836 = 19.14 K.
+  inputs:
+    mass_flow: 0.2 kg/s
+    specific_heat: 4180 J/(kg*K)
+    inlet_temperature: 15 degC
+    heated_perimeter: 80 mm
+    length: 10 m
+    heating: flux
+    heat_flux: 20000 W/m**2
+    coefficient: 2000 W/(m**2*K)
+    wanted_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 16000.0
+        unit: W
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 34.138756
+        unit: degC
+        rel_tol: 1.0e-06
+      end_wall_temperature:
+        value: 44.138756
+        unit: degC
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 5.225
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-3107-B1
+  title: Very long pipe
+  kind: boundary
+  source: The fluid reaches the outer temperature.
+  inputs:
+    mass_flow: 0.2 kg/s
+    specific_heat: 4180 J/(kg*K)
+    inlet_temperature: 15 degC
+    heated_perimeter: 80 mm
+    length: 1000 m
+    heating: temperature
+    coefficient: 1500 W/(m**2*K)
+    outer_temperature: 90 degC
+  expect:
+    results:
+      outlet_temperature:
+        value: 90.0
+        unit: degC
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3107-R1
+  title: Temperature that cannot be reached
+  kind: reject
+  source: 95 °C lies above the 90 °C outside.
+  inputs:
+    mass_flow: 0.2 kg/s
+    specific_heat: 4180 J/(kg*K)
+    inlet_temperature: 15 degC
+    heated_perimeter: 80 mm
+    length: 10 m
+    heating: temperature
+    coefficient: 1500 W/(m**2*K)
+    outer_temperature: 90 degC
+    wanted_temperature: 95 degC
+  expect_error: out_of_scope
+- id: H-3107-R2
+  title: No coefficient
+  kind: reject
+  source: It is needed for an even temperature.
+  inputs:
+    mass_flow: 0.2 kg/s
+    specific_heat: 4180 J/(kg*K)
+    inlet_temperature: 15 degC
+    heated_perimeter: 80 mm
+    length: 10 m
+    heating: temperature
+    outer_temperature: 90 degC
+  expect_error: missing_input

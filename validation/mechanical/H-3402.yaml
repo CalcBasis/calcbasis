@@ -1,0 +1,130 @@
+calculation: mechanical/H-3402
+cases:
+- id: H-3402-P1
+  title: Air at 300 K
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table A.6 (after another set of measurements): ρ = 1.177, μ = 1.854·10⁻⁵, ν = 1.575·10⁻⁵,
+    k = 0.0264, c = 1006, Pr = 0.707.'
+  inputs:
+    temperature: 26.85 degC
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 1.177
+        unit: kg/m**3
+        rel_tol: 0.001
+      dynamic_viscosity:
+        value: 0.01854
+        unit: mPa*s
+        rel_tol: 0.005
+      kinematic_viscosity:
+        value: 15.75
+        unit: mm**2/s
+        rel_tol: 0.005
+      conductivity:
+        value: 0.0264
+        unit: W/(m*K)
+        rel_tol: 0.008
+      specific_heat:
+        value: 1006.0
+        unit: J/(kg*K)
+        rel_tol: 0.002
+      prandtl:
+        value: 0.707
+        unit: '1'
+        rel_tol: 0.005
+      diffusivity:
+        value: 22.3
+        unit: mm**2/s
+        rel_tol: 0.01
+      expansion:
+        value: 0.00333333333
+        unit: 1/K
+        rel_tol: 1.0e-06
+- id: H-3402-P2
+  title: Standard atmosphere at 5000 m
+  kind: published
+  source: 'U.S. Standard Atmosphere, 1976, table III, page 102, at 255.65 K: μ = 1.6281·10⁻⁵ N·s/m², 2.2118·10⁻⁵ m²/s and
+    2.2763·10⁻² W/(m·K). The table lies 0.15 % above equation 53 of the same document for the conductivity.'
+  inputs:
+    temperature: -17.5 degC
+    altitude: 5000 m
+  expect:
+    no_warnings: true
+    results:
+      dynamic_viscosity:
+        value: 0.016281
+        unit: mPa*s
+        rel_tol: 5.0e-05
+      kinematic_viscosity:
+        value: 22.118
+        unit: mm**2/s
+        rel_tol: 0.0001
+      conductivity:
+        value: 0.022763
+        unit: W/(m*K)
+        rel_tol: 0.002
+- id: H-3402-V1
+  title: Compressed air at 80 °C and 5 bar
+  kind: hand_calculation
+  source: Viscosity and conductivity do not depend on the pressure, density does.
+  inputs:
+    temperature: 80 degC
+    pressure: 500 kPa
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 4.93229457
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+      dynamic_viscosity:
+        value: 0.0208737152
+        unit: mPa*s
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 0.030276248
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      prandtl:
+        value: 0.692671841
+        unit: '1'
+        rel_tol: 1.0e-05
+      air_pressure:
+        value: 500.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: H-3402-B1
+  title: Sea level
+  kind: boundary
+  source: An altitude of 0 gives 101.325 kPa.
+  inputs:
+    temperature: 15 degC
+    altitude: 0 m
+  expect:
+    results:
+      air_pressure:
+        value: 101.325
+        unit: kPa
+        rel_tol: 1.0e-06
+      density:
+        value: 1.225
+        unit: kg/m**3
+        rel_tol: 0.0001
+- id: H-3402-R1
+  title: Hot gas
+  kind: reject
+  source: 400 °C is outside the range.
+  inputs:
+    temperature: 400 degC
+  expect_error: out_of_scope
+- id: H-3402-R2
+  title: Pressure and altitude
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    temperature: 15 degC
+    altitude: 0 m
+    pressure: 100 kPa
+  expect_error: missing_input

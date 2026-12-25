@@ -277,3 +277,80 @@ def test_surface_without_sun_is_the_surface_at_night():
         coefficient="6 W/(m**2*K)",
     )
     assert day["surface_temperature"] == pytest.approx(night["surface_temperature"])
+
+
+AIR = {
+    "density": "1.2 kg/m**3",
+    "dynamic_viscosity": "0.018 mPa*s",
+    "specific_heat": "1007 J/(kg*K)",
+    "conductivity": "0.026 W/(m*K)",
+}
+
+
+def test_plate_is_laminar_far_below_the_transition():
+    stream = {
+        "heating": "temperature",
+        "velocity": "1 m/s",
+        "fluid_temperature": "20 degC",
+        "surface_temperature": "50 degC",
+    }
+    whole = _run("H-3001", length="150 mm", transition_reynolds=500000, **stream, **AIR)
+    laminar = _run("H-3002", unheated_length="0 mm", heated_length="150 mm", **stream, **AIR)
+    assert whole["mean_coefficient"] == pytest.approx(laminar["mean_coefficient"], rel=1e-3)
+
+
+def test_wire_speed_returns_the_heat_loss():
+    wire = {"diameter": "0.5 mm", "surface_temperature": "80 degC", "fluid_temperature": "20 degC", **AIR}
+    loss = _run("H-3003", velocity="7 m/s", **wire)["loss_per_length"]
+    assert _run("H-3003", heat_loss=f"{loss:.12g} W/m", **wire)["stream_velocity"] == pytest.approx(7.0)
+
+
+def test_laminar_tube_and_duct_balance_agree():
+    tube = {"heating": "temperature", "inlet_temperature": "80 degC", "length": "2 m"}
+    flow = _run("H-3101", diameter="10 mm", velocity="1 m/s", wall_temperature="20 degC", **tube, **AIR)
+    duct = _run(
+        "H-3107",
+        mass_flow=f"{1.2 * math.pi * 0.01**2 / 4:.12g} kg/s",
+        specific_heat=AIR["specific_heat"],
+        heated_perimeter=f"{math.pi * 10:.12g} mm",
+        coefficient=f"{flow['mean_coefficient']:.12g} W/(m**2*K)",
+        outer_temperature="20 degC",
+        **tube,
+    )
+    assert duct["outlet_temperature"] == pytest.approx(flow["outlet_temperature"])
+    assert duct["heat_flow"] == pytest.approx(flow["heat_flow"])
+
+
+def test_cabinet_temperature_returns_its_heat():
+    box = {"width": "500 mm", "depth": "300 mm", "height": "800 mm", "air_temperature": "25 degC", "emissivity": 0.9}
+    surface = _run("H-3208", heat_input="150 W", **box)["surface"]
+    assert _run("H-3208", surface_temperature=f"{surface:.12g} degC", **box)["heat_flow"] == pytest.approx(150.0)
+
+
+@pytest.mark.parametrize("shape", ["straight", "triangular"])
+def test_best_fin_loses_heat_when_its_length_changes(shape):
+    material = {
+        "coefficient": "40 W/(m**2*K)",
+        "conductivity": "200 W/(m*K)",
+        "temperature_difference": "50 delta_degC",
+    }
+    best = _run("H-1305", profile=shape, section_area="80 mm**2", **material)
+    x = best["fin_parameter"]
+    # At constant volume the parameter goes with the length to the power 3/2, the heat flow with efficiency times length.
+    for change in (0.9, 1.1):
+        length = best["length"] * change
+        if shape == "straight":
+            y = x * change**1.5
+            efficiency = math.tanh(y) / y
+        else:
+            efficiency = _run(
+                "H-1304",
+                profile="triangular",
+                base_thickness=f"{best['thickness'] / change:.12g} mm",
+                length=f"{length:.12g} mm",
+                base_temperature="70 degC",
+                fluid_temperature="20 degC",
+                coefficient=material["coefficient"],
+                conductivity=material["conductivity"],
+            )["efficiency"]
+        assert efficiency * change < best["efficiency"]
