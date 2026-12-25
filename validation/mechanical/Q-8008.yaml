@@ -1,0 +1,218 @@
+calculation: mechanical/Q-8008
+cases:
+- id: Q-8008-V1
+  title: One single acting cylinder
+  kind: hand_calculation
+  source: Torque from pressure and acceleration at 720,000 angles, summed over the turn.
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    rod_length: 500 mm
+    clearance: 0.1
+    acting: single
+    cranks: &id001
+    - angle: 0 deg
+    suction_pressure: 100 kPa
+    discharge_pressure: 350 kPa
+    exponent: 1.35
+    speed: 600 rpm
+    irregularity: 0.02
+    moving_mass: 30 kg
+    present_inertia: 5 kg*m**2
+  expect:
+    no_warnings: true
+    results:
+      energy_swing:
+        value: 2.53683397
+        unit: kJ
+        rel_tol: 0.0001
+      work_per_turn:
+        value: 1.77247963
+        unit: kJ
+        rel_tol: 0.0001
+      swing_share:
+        value: 1.43123448
+        unit: '1'
+        rel_tol: 0.0001
+      mean_torque:
+        value: 0.282098895
+        unit: kN*m
+        rel_tol: 0.0001
+      power:
+        value: 17.7247963
+        unit: kW
+        rel_tol: 0.0001
+      needed_inertia:
+        value: 32.1293775
+        unit: kg*m**2
+        rel_tol: 0.0001
+      flywheel_inertia:
+        value: 27.1293775
+        unit: kg*m**2
+        rel_tol: 0.00030000000000000003
+      present_irregularity:
+        value: 0.12851751
+        unit: '1'
+        rel_tol: 0.0001
+- id: Q-8008-V2
+  title: Two double acting cylinders at 90°
+  kind: hand_calculation
+  source: Rod of 60 mm.
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    rod_length: 500 mm
+    clearance: 0.1
+    acting: double
+    cranks:
+    - angle: 0 deg
+    - angle: 90 deg
+    suction_pressure: 100 kPa
+    discharge_pressure: 350 kPa
+    exponent: 1.35
+    speed: 600 rpm
+    irregularity: 0.02
+    rod_diameter: 60 mm
+    moving_mass: 60 kg
+  expect:
+    no_warnings: true
+    results:
+      energy_swing:
+        value: 0.693299664
+        unit: kJ
+        rel_tol: 0.0001
+      work_per_turn:
+        value: 6.94812016
+        unit: kJ
+        rel_tol: 0.0001
+      swing_share:
+        value: 0.0997823364
+        unit: '1'
+        rel_tol: 0.0001
+      mean_torque:
+        value: 1.10582767
+        unit: kN*m
+        rel_tol: 0.0001
+      power:
+        value: 69.4812016
+        unit: kW
+        rel_tol: 0.0001
+      needed_inertia:
+        value: 8.78074282
+        unit: kg*m**2
+        rel_tol: 0.0001
+      flywheel_inertia:
+        value: 8.78074282
+        unit: kg*m**2
+        rel_tol: 0.00030000000000000003
+- id: Q-8008-V3
+  title: Little inertia in the drive
+  kind: hand_calculation
+  source: The machine alone would stop at the dead centre.
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    rod_length: 500 mm
+    clearance: 0.1
+    acting: single
+    cranks: *id001
+    suction_pressure: 100 kPa
+    discharge_pressure: 350 kPa
+    exponent: 1.35
+    speed: 600 rpm
+    irregularity: 0.02
+    present_inertia: 0.2 kg*m**2
+  expect:
+    warnings:
+    - stops
+    results:
+      energy_swing:
+        value: 2.55797201
+        unit: kJ
+        rel_tol: 0.0001
+      work_per_turn:
+        value: 1.77247963
+        unit: kJ
+        rel_tol: 0.0001
+      swing_share:
+        value: 1.44316017
+        unit: '1'
+        rel_tol: 0.0001
+      mean_torque:
+        value: 0.282098895
+        unit: kN*m
+        rel_tol: 0.0001
+      power:
+        value: 17.7247963
+        unit: kW
+        rel_tol: 0.0001
+      needed_inertia:
+        value: 32.3970939
+        unit: kg*m**2
+        rel_tol: 0.0001
+      flywheel_inertia:
+        value: 32.1970939
+        unit: kg*m**2
+        rel_tol: 0.00030000000000000003
+      present_irregularity:
+        value: 3.23970939
+        unit: '1'
+        rel_tol: 0.0001
+- id: Q-8008-B1
+  title: Enough inertia already
+  kind: boundary
+  source: No flywheel is needed.
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    rod_length: 500 mm
+    clearance: 0.1
+    acting: single
+    cranks: *id001
+    suction_pressure: 100 kPa
+    discharge_pressure: 350 kPa
+    exponent: 1.35
+    speed: 600 rpm
+    irregularity: 0.02
+    present_inertia: 500 kg*m**2
+  expect:
+    no_warnings: true
+    results:
+      flywheel_inertia:
+        value: 0.0
+        unit: kg*m**2
+        abs_tol: 1.0e-06
+- id: Q-8008-R1
+  title: Rod shorter than the stroke
+  kind: reject
+  source: 150 mm.
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    rod_length: 150 mm
+    clearance: 0.1
+    acting: single
+    cranks: *id001
+    suction_pressure: 100 kPa
+    discharge_pressure: 350 kPa
+    exponent: 1.35
+    speed: 600 rpm
+    irregularity: 0.02
+  expect_error: out_of_scope
+- id: Q-8008-R2
+  title: Pressure falls
+  kind: reject
+  source: Discharge below suction.
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    rod_length: 500 mm
+    clearance: 0.1
+    acting: single
+    cranks: *id001
+    suction_pressure: 100 kPa
+    discharge_pressure: 80 kPa
+    exponent: 1.35
+    speed: 600 rpm
+    irregularity: 0.02
+  expect_error: invalid_value

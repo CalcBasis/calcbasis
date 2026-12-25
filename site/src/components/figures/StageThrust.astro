@@ -1,0 +1,17 @@
+---
+/** Rotor of a multistage pump with impellers in line and a balance drum behind the last one. Slots: Ds (wear ring), dh (hub), F1 (thrust of an impeller), Fd (force of the drum), Db (drum). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Each impeller pushes the rotor towards the suction side on the left, and the drum behind the last stage pulls it back.">
+  <Defs />
+  <rect x="24" y="143" width="416" height="14" fill="#dfe7ea" stroke="#14232b" stroke-width="2" /><path d="M92 92 H102 V136 H126 V143 H74 V136 L86 126 Z M92 208 H102 V164 H126 V157 H74 V164 L86 174 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M162 92 H172 V136 H196 V143 H144 V136 L156 126 Z M162 208 H172 V164 H196 V157 H144 V164 L156 174 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M232 92 H242 V136 H266 V143 H214 V136 L226 126 Z M232 208 H242 V164 H266 V157 H214 V164 L226 174 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" />
+  <rect x="306" y="112" width="60" height="76" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M300 108 H372 M300 192 H372" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="3" fill="none"><line x1="100" y1="232" x2="50" y2="232" marker-end="url(#ah)" /><line x1="336" y1="232" x2="392" y2="232" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="127" x2="60" y2="173" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M54 126 H86 M54 174 H86" /><line x1="424" y1="113" x2="424" y2="187" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M368 112 H430 M368 188 H430" /><line x1="286" y1="137" x2="286" y2="163" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M268 136 H292 M268 164 H292" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="30" y1="122" x2="64" y2="112" marker-end="url(#ah)" /></g><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M12 150 H452" /></g>
+  <g class="sym"><Sym s={l.F1} x={74} y={254} anchor="middle" /><Sym s={l.Fd} x={364} y={254} anchor="middle" /><Sym s={l.Ds} x={52} y={184} anchor="end" /><Sym s={l.Db} x={430} y={108} /><Sym s={l.dh} x={286} y={128} anchor="middle" /></g>
+  <g class="note"><text x="28" y="106" text-anchor="middle">suction</text><text x="182" y="72" text-anchor="middle">stages</text><text x="336" y="92" text-anchor="middle">balance drum</text></g>
+</svg>

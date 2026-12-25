@@ -1,0 +1,207 @@
+calculation: mechanical/Q-7107
+cases:
+- id: Q-7107-V1
+  title: Air at three quarters of the flow
+  kind: hand_calculation
+  source: Work by quadrature of v dp, states by root search (scipy).
+  inputs:
+    curve: &id001
+    - flow: 6000 m**3/h
+      work: 82 kJ/kg
+      efficiency: 0.76
+    - &id002
+      flow: 7500 m**3/h
+      work: 78 kJ/kg
+      efficiency: 0.8
+    - flow: 9000 m**3/h
+      work: 68 kJ/kg
+      efficiency: 0.79
+    - flow: 10500 m**3/h
+      work: 50 kJ/kg
+      efficiency: 0.72
+    mass_flow: 9000 kg/hour
+    suction_pressure: 100 kPa
+    discharge_pressure: 195 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.96 g/mol
+  expect:
+    no_warnings: true
+    results:
+      speed_ratio:
+        value: 0.928803801
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_power:
+        value: 199.588728
+        unit: kW
+        rel_tol: 1.0e-06
+      throttled_pressure:
+        value: 91.7068846
+        unit: kPa
+        rel_tol: 1.0e-06
+      throttle_power:
+        value: 229.374392
+        unit: kW
+        rel_tol: 1.0e-06
+      recycle_share:
+        value: 0.190248289
+        unit: '1'
+        rel_tol: 1.0e-06
+      recycle_power:
+        value: 254.454639
+        unit: kW
+        rel_tol: 1.0e-06
+      throttle_extra:
+        value: 0.149235202
+        unit: '1'
+        rel_tol: 1.0e-06
+      recycle_extra:
+        value: 0.274894836
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7107-V2
+  title: Warm suction, other gas
+  kind: hand_calculation
+  source: Nitrogen like gas at 40 °C.
+  inputs:
+    curve: *id001
+    mass_flow: 8400 kg/hour
+    suction_pressure: 100 kPa
+    discharge_pressure: 185 kPa
+    suction_temperature: 40 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.0 g/mol
+  expect:
+    no_warnings: true
+    results:
+      speed_ratio:
+        value: 0.939332321
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_power:
+        value: 188.019922
+        unit: kW
+        rel_tol: 1.0e-06
+      throttled_pressure:
+        value: 93.2945499
+        unit: kPa
+        rel_tol: 1.0e-06
+      throttle_power:
+        value: 212.077924
+        unit: kW
+        rel_tol: 1.0e-06
+      recycle_share:
+        value: 0.161539615
+        unit: '1'
+        rel_tol: 1.0e-06
+      recycle_power:
+        value: 230.486059
+        unit: kW
+        rel_tol: 1.0e-06
+      throttle_extra:
+        value: 0.127954535
+        unit: '1'
+        rel_tol: 1.0e-06
+      recycle_extra:
+        value: 0.225859774
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7107-V3
+  title: Less than the surge flow
+  kind: hand_calculation
+  source: Only throttling and recycle are left, or recycle alone.
+  inputs:
+    curve: *id001
+    mass_flow: 5000 kg/hour
+    suction_pressure: 100 kPa
+    discharge_pressure: 195 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.96 g/mol
+  expect:
+    warnings:
+    - speed_not_possible
+    results:
+      recycle_share:
+        value: 0.550137938
+        unit: '1'
+        rel_tol: 1.0e-06
+      recycle_power:
+        value: 254.454639
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-7107-B1
+  title: Full flow
+  kind: boundary
+  source: 'The point of the curve itself: three times the same power.'
+  inputs:
+    curve: *id001
+    mass_flow: 8911.19069273804 kg/hour
+    suction_pressure: 100 kPa
+    discharge_pressure: 222.682841276211 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.96 g/mol
+  expect:
+    no_warnings: true
+    results:
+      speed_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      recycle_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      throttled_pressure:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      throttle_extra:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-7107-R1
+  title: Pressure out of reach
+  kind: reject
+  source: 300 kPa.
+  inputs:
+    curve: *id001
+    mass_flow: 9000 kg/hour
+    suction_pressure: 100 kPa
+    discharge_pressure: 300 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.96 g/mol
+  expect_error: out_of_scope
+- id: Q-7107-R2
+  title: More than the curve
+  kind: reject
+  source: 15000 kg/h.
+  inputs:
+    curve: *id001
+    mass_flow: 15000 kg/hour
+    suction_pressure: 100 kPa
+    discharge_pressure: 195 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.96 g/mol
+  expect_error: out_of_scope
+- id: Q-7107-R3
+  title: Curve that rises
+  kind: reject
+  source: Work must fall.
+  inputs:
+    curve:
+    - *id002
+    - flow: 9000 m**3/h
+      work: 80 kJ/kg
+      efficiency: 0.79
+    mass_flow: 9000 kg/hour
+    suction_pressure: 100 kPa
+    discharge_pressure: 195 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.96 g/mol
+  expect_error: invalid_value

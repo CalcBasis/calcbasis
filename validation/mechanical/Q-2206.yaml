@@ -1,0 +1,152 @@
+calculation: mechanical/Q-2206
+cases:
+- id: Q-2206-V1
+  title: Four pumps on slurry
+  kind: hand_calculation
+  source: 'Pressure added pump by pump: 45 m of slurry each.'
+  inputs:
+    pumps: 4
+    water_head: 50 m
+    head_ratio: 0.9
+    slurry_density: 1300 kg/m**3
+    suction_pressure: 20 kPa
+    shutoff_head: 60 m
+    height_between: 2 m
+    loss_between: 1 m
+    allowed_pressure: 3500 kPa
+    flow: 500 m**3/h
+    efficiency: 0.7
+  expect:
+    no_warnings: true
+    results:
+      first_pressure:
+        value: 593.689025
+        unit: kPa
+        rel_tol: 1.0e-06
+      last_pressure:
+        value: 2200.01829
+        unit: kPa
+        rel_tol: 1.0e-06
+      water_pressure:
+        value: 1889.32401
+        unit: kPa
+        rel_tol: 1.0e-06
+      closed_pressure:
+        value: 3003.18293
+        unit: kPa
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 3003.18293
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_use:
+        value: 0.858052266
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_pumps:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 113.827187
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-2206-V2
+  title: Casing overloaded
+  kind: hand_calculation
+  source: 1600 kPa allowed.
+  inputs:
+    pumps: 4
+    water_head: 50 m
+    head_ratio: 0.9
+    slurry_density: 1300 kg/m**3
+    suction_pressure: 20 kPa
+    allowed_pressure: 1600 kPa
+  expect:
+    warnings:
+    - casing_overload
+    results:
+      last_pressure:
+        value: 2314.7561
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_use:
+        value: 1.44672256
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_pumps:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2206-V3
+  title: Pumps far apart on a rising line
+  kind: hand_calculation
+  source: '60 m from pump to pump: the first casing is the worst.'
+  inputs:
+    pumps: 4
+    water_head: 50 m
+    head_ratio: 0.9
+    slurry_density: 1300 kg/m**3
+    suction_pressure: 20 kPa
+    height_between: 50 m
+    loss_between: 10 m
+  expect:
+    warnings:
+    - falling_pressure
+    results:
+      last_pressure:
+        value: 20.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 593.689025
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-2206-B1
+  title: One pump at the limit
+  kind: boundary
+  source: Allowed pressure equal to that of one pump.
+  inputs:
+    pumps: 1
+    water_head: 50 m
+    slurry_density: 1300 kg/m**3
+    allowed_pressure: 637.43225 kPa
+  expect:
+    no_warnings: true
+    results:
+      last_pressure:
+        value: 637.43225
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_pumps:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2206-R1
+  title: Falling curve upside down
+  kind: reject
+  source: Head at zero flow below the duty head.
+  inputs:
+    pumps: 4
+    water_head: 50 m
+    head_ratio: 0.9
+    slurry_density: 1300 kg/m**3
+    suction_pressure: 20 kPa
+    shutoff_head: 40 m
+  expect_error: invalid_value
+- id: Q-2206-R2
+  title: Flow without efficiency
+  kind: reject
+  source: The power needs both.
+  inputs:
+    pumps: 4
+    water_head: 50 m
+    head_ratio: 0.9
+    slurry_density: 1300 kg/m**3
+    suction_pressure: 20 kPa
+    flow: 500 m**3/h
+  expect_error: missing_input

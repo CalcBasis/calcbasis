@@ -1,0 +1,18 @@
+---
+/** Impeller of a pump in section and the velocity triangle at the tip of its eye. Slots: D (eye), dh (hub), cm (axial velocity), u (blade speed), w (relative velocity), b (blade angle). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Liquid enters the eye of the impeller axially; blade speed and axial velocity give the relative velocity.">
+  <Defs />
+  <path d="M110 22 V60 C110 76 96 84 70 84 V94 C108 94 122 80 122 60 V22 Z" fill="#dfe7ea" stroke="#14232b" stroke-width="2" /><path d="M150 22 V100 C150 116 140 118 122 118 H70 V162 H122 C140 162 150 164 150 180 V258 H166 V22 Z" fill="#dfe7ea" stroke="#14232b" stroke-width="2" />
+  <path d="M110 258 V220 C110 204 96 196 70 196 V186 C108 186 122 200 122 220 V258 Z" fill="#dfe7ea" stroke="#14232b" stroke-width="2" /><path d="M56 140 H190" stroke="#60727b" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="30" y1="106" x2="64" y2="106" marker-end="url(#ah)" /><line x1="30" y1="174" x2="64" y2="174" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="22" y1="95" x2="22" y2="185" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M16 95 H68 M16 185 H68" /><line x1="100" y1="119" x2="100" y2="161" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="400" y1="190" x2="240" y2="190" marker-end="url(#ah)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="400" y1="96" x2="400" y2="188" marker-end="url(#ah)" /></g><g stroke="#14232b" stroke-width="2" fill="none"><line x1="400" y1="96" x2="242" y2="188" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M288 190 A48 48 0 0 0 281.5 165.8" /></g>
+  <g class="sym"><Sym s={l.D} x={30} y={150} /><Sym s={l.dh} x={106} y={146} /><Sym s={l.cm} x={410} y={146} /><Sym s={l.u} x={320} y={210} anchor="middle" /><Sym s={l.w} x={310} y={134} anchor="end" /><Sym s={l.b} x={294} y={180} /></g>
+  <g class="note"><text x="320" y="236" text-anchor="middle">at the tip of the eye</text></g>
+</svg>

@@ -1,0 +1,265 @@
+calculation: mechanical/Q-2108
+cases:
+- id: Q-2108-V1
+  title: Inducer of a process pump
+  kind: hand_calculation
+  source: Diameter found by a search for the largest cavitation number, without the closed form.
+  inputs:
+    flow: 200 m**3/h
+    speed: 2950 rpm
+    npsh: 1.5 m
+    known_cavitation_number: 0.03
+  expect:
+    no_warnings: true
+    results:
+      cavitation_number:
+        value: 0.0325918612
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_diameter:
+        value: 158.818143
+        unit: mm
+        rel_tol: 1.0e-05
+      flow_coefficient:
+        value: 0.125624758
+        unit: '1'
+        rel_tol: 3.0e-05
+      tip_speed:
+        value: 24.5313107
+        unit: m/s
+        rel_tol: 1.0e-05
+      inlet_velocity:
+        value: 3.08173997
+        unit: m/s
+        rel_tol: 2.0e-05
+      flow_angle:
+        value: 7.16025893
+        unit: deg
+        rel_tol: 3.0e-05
+      suction_specific_speed:
+        value: 512.999946
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_npsh:
+        value: 1.41819352
+        unit: m
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 160.959342
+        unit: mm
+        rel_tol: 1.0e-05
+- id: Q-2108-V2
+  title: Thick hub
+  kind: hand_calculation
+  source: Diameter found by a search for the largest cavitation number, without the closed form.
+  inputs:
+    flow: 60 m**3/h
+    speed: 6000 rpm
+    npsh: 6 m
+    hub_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      cavitation_number:
+        value: 0.163149545
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_diameter:
+        value: 69.8011415
+        unit: mm
+        rel_tol: 1.0e-05
+      flow_coefficient:
+        value: 0.264825717
+        unit: '1'
+        rel_tol: 3.0e-05
+      tip_speed:
+        value: 21.9286753
+        unit: m/s
+        rel_tol: 1.0e-05
+      inlet_velocity:
+        value: 5.80727717
+        unit: m/s
+        rel_tol: 2.0e-05
+      flow_angle:
+        value: 14.8328962
+        unit: deg
+        rel_tol: 3.0e-05
+      suction_specific_speed:
+        value: 202.05155
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2108-P1
+  title: Printed equations (6) to (8) of NASA SP-8052
+  kind: published
+  source: 1000 gpm at 8000 rpm with a cavitation number of 0.01; the printed constants 5055 and 0.37843 give NPSH
+    and diameter.
+  inputs:
+    flow: 227.124707 m**3/h
+    speed: 8000 rpm
+    npsh: 2.78774425 m
+    hub_ratio: 0.3
+  expect:
+    no_warnings: true
+    results:
+      cavitation_number:
+        value: 0.01
+        unit: '1'
+        rel_tol: 0.001
+      flow_coefficient:
+        value: 0.0703597545
+        unit: '1'
+        rel_tol: 0.0005
+      tip_diameter:
+        value: 144.161278
+        unit: mm
+        rel_tol: 0.0005
+      suction_specific_speed:
+        value: 931.38927
+        unit: '1'
+        rel_tol: 0.0005
+- id: Q-2108-P2
+  title: The same without a hub
+  kind: published
+  source: 500 gpm at 3550 rpm with a cavitation number of 0.03.
+  inputs:
+    flow: 113.562354 m**3/h
+    speed: 3550 rpm
+    npsh: 1.16868589 m
+    hub_ratio: 0
+  expect:
+    no_warnings: true
+    results:
+      cavitation_number:
+        value: 0.03
+        unit: '1'
+        rel_tol: 0.001
+      flow_coefficient:
+        value: 0.120677698
+        unit: '1'
+        rel_tol: 0.0005
+      tip_diameter:
+        value: 121.442882
+        unit: mm
+        rel_tol: 0.0005
+      suction_specific_speed:
+        value: 560.945856
+        unit: '1'
+        rel_tol: 0.0005
+- id: Q-2108-V3
+  title: NPSH too low for the blades
+  kind: hand_calculation
+  source: The blades need more than 0.5 m.
+  inputs:
+    flow: 200 m**3/h
+    speed: 2950 rpm
+    npsh: 0.5 m
+    known_cavitation_number: 0.03
+  expect:
+    warnings:
+    - npsh_too_low
+    results:
+      cavitation_number:
+        value: 0.00635354833
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_diameter:
+        value: 207.675805
+        unit: mm
+        rel_tol: 1.0e-05
+      flow_coefficient:
+        value: 0.0561846755
+        unit: '1'
+        rel_tol: 3.0e-05
+      tip_speed:
+        value: 32.0779451
+        unit: m/s
+        rel_tol: 1.0e-05
+      inlet_velocity:
+        value: 1.80228894
+        unit: m/s
+        rel_tol: 2.0e-05
+      flow_angle:
+        value: 3.21576387
+        unit: deg
+        rel_tol: 3.0e-05
+      suction_specific_speed:
+        value: 1169.387
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_npsh:
+        value: 1.41819352
+        unit: m
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 160.959342
+        unit: mm
+        rel_tol: 1.0e-05
+- id: Q-2108-V4
+  title: Below the tests of the source
+  kind: hand_calculation
+  source: 0.25 m at 200 m³/h.
+  inputs:
+    flow: 200 m**3/h
+    speed: 2950 rpm
+    npsh: 0.2 m
+  expect:
+    warnings:
+    - beyond_tests
+    results:
+      cavitation_number:
+        value: 0.00161113541
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_diameter:
+        value: 260.830301
+        unit: mm
+        rel_tol: 1.0e-05
+      flow_coefficient:
+        value: 0.0283596884
+        unit: '1'
+        rel_tol: 3.0e-05
+      tip_speed:
+        value: 40.2882757
+        unit: m/s
+        rel_tol: 1.0e-05
+      inlet_velocity:
+        value: 1.14256295
+        unit: m/s
+        rel_tol: 2.0e-05
+      flow_angle:
+        value: 1.62445505
+        unit: deg
+        rel_tol: 3.0e-05
+      suction_specific_speed:
+        value: 2324.94812
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2108-R1
+  title: NPSH far too large
+  kind: reject
+  source: 1000 m at a low speed.
+  inputs:
+    flow: 1 m**3/h
+    speed: 100 rpm
+    npsh: 1000 m
+  expect_error: out_of_scope
+- id: Q-2108-B1
+  title: Upper end of the range
+  kind: boundary
+  source: A cavitation number of just under 1 goes with a flow coefficient of one half.
+  inputs:
+    flow: 200 m**3/h
+    speed: 2950 rpm
+    npsh: 18.32534699 m
+    hub_ratio: 0.3
+  expect:
+    no_warnings: true
+    results:
+      cavitation_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flow_coefficient:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05

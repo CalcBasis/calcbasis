@@ -1,0 +1,184 @@
+calculation: mechanical/Q-8404
+cases:
+- id: Q-8404-V1
+  title: Plain tube with a free outlet
+  kind: hand_calculation
+  source: Force balance on the tube in newtons.
+  inputs: &id001
+    primary_flow: 300 m**3/h
+    nozzle_diameter: 50 mm
+    tube_diameter: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      entrained_flow:
+        value: 738.461538
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 2.46153846
+        unit: '1'
+        rel_tol: 1.0e-06
+      jet_velocity:
+        value: 42.4413182
+        unit: m/s
+        rel_tol: 1.0e-06
+      secondary_velocity:
+        value: 13.0588671
+        unit: m/s
+        rel_tol: 1.0e-06
+      mixed_velocity:
+        value: 16.3235839
+        unit: m/s
+        rel_tol: 1.0e-06
+      mixed_density:
+        value: 1.2
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      suction_pressure:
+        value: -102.320406
+        unit: Pa
+        rel_tol: 1.0e-06
+      nozzle_pressure:
+        value: 978.438886
+        unit: Pa
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-8404-V2
+  title: Hot gas against a back pressure
+  kind: hand_calculation
+  source: Gas of 0.8 kg/m³, losses and a diffuser.
+  inputs:
+    primary_flow: 300 m**3/h
+    nozzle_diameter: 50 mm
+    tube_diameter: 150 mm
+    back_pressure: 50 Pa
+    secondary_density: 0.8 kg/m**3
+    inlet_loss: 0.2
+    tube_loss: 0.15
+    recovery: 0.7
+  expect:
+    no_warnings: true
+    results:
+      entrained_flow:
+        value: 968.874997
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 3.22958332
+        unit: '1'
+        rel_tol: 1.0e-06
+      jet_velocity:
+        value: 42.4413182
+        unit: m/s
+        rel_tol: 1.0e-06
+      secondary_velocity:
+        value: 17.1334717
+        unit: m/s
+        rel_tol: 1.0e-06
+      mixed_velocity:
+        value: 19.9454546
+        unit: m/s
+        rel_tol: 1.0e-06
+      mixed_density:
+        value: 0.894571964
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      suction_pressure:
+        value: -140.906809
+        unit: Pa
+        rel_tol: 1.0e-06
+      nozzle_pressure:
+        value: 939.852483
+        unit: Pa
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.181467343
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8404-V3
+  title: Fast jet
+  kind: hand_calculation
+  source: 120 m/s.
+  inputs:
+    primary_flow: 848.230016469 m**3/h
+    nozzle_diameter: 50 mm
+    tube_diameter: 150 mm
+  expect:
+    warnings:
+    - fast_jet
+    results:
+      entrained_flow:
+        value: 2087.95081
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 2.46153846
+        unit: '1'
+        rel_tol: 1.0e-06
+      jet_velocity:
+        value: 120.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      secondary_velocity:
+        value: 36.9230769
+        unit: m/s
+        rel_tol: 1.0e-06
+      mixed_velocity:
+        value: 46.1538462
+        unit: m/s
+        rel_tol: 1.0e-06
+      mixed_density:
+        value: 1.2
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      suction_pressure:
+        value: -817.988166
+        unit: Pa
+        rel_tol: 1.0e-06
+      nozzle_pressure:
+        value: 7822.01183
+        unit: Pa
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-8404-B1
+  title: Closed form without losses
+  kind: boundary
+  source: Quadratic for c_2/c_1 at an area ratio of 1/9.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      flow_ratio:
+        value: 2.46153846
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-8404-R1
+  title: Back pressure too high
+  kind: reject
+  source: 2000 Pa.
+  inputs:
+    primary_flow: 300 m**3/h
+    nozzle_diameter: 50 mm
+    tube_diameter: 150 mm
+    back_pressure: 2000 Pa
+  expect_error: out_of_scope
+- id: Q-8404-R2
+  title: Supersonic jet
+  kind: reject
+  source: 5000 m³/h through 50 mm.
+  inputs:
+    primary_flow: 5000 m**3/h
+    nozzle_diameter: 50 mm
+    tube_diameter: 150 mm
+  expect_error: out_of_scope
