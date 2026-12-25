@@ -160,8 +160,6 @@ ROTATING_SYMBOLS = {
     "L_oA": r"L_{oA}",
     "L_Wz": r"L_{Wz}",
     "S_US": r"S_{US}",
-    "f_r2": r"f_{r2}",
-    "f_r3": r"f_{r3}",
     "w_2/w_1": r"w_2/w_1",
     "c_L·σ": r"c_L \sigma",
     "n_q,min": r"n_{q,min}",
@@ -2331,7 +2329,7 @@ ROTATING = {
         ),
         "formulas_latex": [
             r"n_s = r_s n, \quad f_s = z n_s, \quad f_r = z (n - n_s)",
-            r"f_{r2} = 2 f_r, \quad f_{r3} = 3 f_r",
+            r"f_{\mathrm{r2}} = 2 f_r, \quad f_{\mathrm{r3}} = 3 f_r",
             r"n_k = \frac{f_b}{k z (1 - r_s)} \text{ (rotor)}, \quad \frac{f_b}{k z r_s} \text{ (stator)}",
             r"m = \min \left|\frac{n}{n_k} - 1\right|",
         ],
