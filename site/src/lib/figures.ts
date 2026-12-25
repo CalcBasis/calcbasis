@@ -34,6 +34,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'impeller-thrust' | 'canopy-hood' | 'stack-draft' | 'outgassing-decay'
   | 'balance-drum' | 'decoupler-loop' | 'building-zones' | 'priming-line' | 'machine-base'
   | 'jet-pump' | 'plant-room' | 'duct-bend-thrust' | 'choke-filter' | 'hand-pump'
+  | 'stage-thrust' | 'vertical-pump' | 'sealless-pump' | 'pipe-filling' | 'vaneless-diffuser' | 'indicator-diagram'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8634,6 +8635,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Fa: 'F_a', Fb: 'F_b', Dh: 'D_h', Db: 'D_b', L: 'L', s: 's', dp: 'Δ p_b', QL: 'Q_L' },
     caption: 'The ring between hub and drum counts for the force. The liquid that passes the gap goes back to the suction.',
   },
+  'mechanical/Q-3104': {
+    figure: 'stage-thrust', title: 'Thrust of the impellers and the drum',
+    labels: { F1: 'F_1', Fd: 'F_d', Ds: 'D_s', Db: 'D_b', dh: 'd_h' },
+    caption: 'All stages push to the suction side unless some are turned round. The drum feels the pressure of the whole pump on one side and the suction pressure on the other.',
+  },
+  'mechanical/Q-3106': {
+    figure: 'vertical-pump', title: 'Axial forces on a vertical pump',
+    labels: { Fa: 'F_a', W: 'W', Fh: 'F_h', Fm: 'F_m', z: 'z' },
+    caption: 'At the start the pressure force is missing, so the inflow can lift a light rotor.',
+  },
+  'mechanical/Q-3304': {
+    figure: 'sealless-pump', title: 'Path of the cooling flow',
+    labels: { Q: 'Q', Qc: 'Q_c', t1: 't_1', t2: 't_2', Pe: 'P_e' },
+    caption: 'Eddy currents heat the containment shell, and the cooling flow carries this heat away.',
+  },
   'mechanical/Q-4003': {
     figure: 'triplex-flow', title: 'Flow over one turn',
     labels: { qx: 'q_max', qm: 'Q' },
@@ -8673,6 +8689,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'wet-well-levels', title: 'Switching levels',
     labels: { z0: 'z_0', zs2: 'z_s2', z1: 'z_1', z2: 'z_2', za: 'z_a', zf: 'z_f', A: 'A' },
     caption: 'Each pump has its own volume between start and stop. The second one starts above the first and stops before it.',
+  },
+  'mechanical/Q-5107': {
+    figure: 'pipe-filling', title: 'Water front in a rising pipeline',
+    labels: { z: 'z', L: 'L', D: 'D', Qa: 'Q_a', hv: 'h_v' },
+    caption: 'The valve behind the pump takes the head that the empty pipe does not need yet.',
   },
   'mechanical/Q-5201': {
     figure: 'heating-loop', title: 'Closed loop with expansion vessel',
@@ -8744,10 +8765,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { H: 'H', Q: 'Q', Qsg: 'Q_sg', Qr: 'Q_r' },
     caption: 'At the same head the machine surges at the flow on the red line. Left of the control line the recycle valve opens.',
   },
+  'mechanical/Q-7303': {
+    figure: 'vaneless-diffuser', title: 'Spiral path in the diffuser',
+    labels: { M2: 'M_2', a2: 'α_2', M3: 'M_3', a3: 'α_3', p2: 'p_2', p3: 'p_3', R: 'R' },
+    caption: 'The angles are measured against the circumference. R is the outlet radius over the inlet radius.',
+  },
   'mechanical/Q-8002': {
     figure: 'indicator-diagram', title: 'Pressure in the cylinder',
     labels: { p1: 'p_1', p2: 'p_2', Vh: 'V_h', c: 'c', Q1: 'Q_1', Pi: 'P_i' },
     caption: 'The gas left in the clearance expands first, so new gas enters only over a part of the stroke. The area of the loop is the work.',
+  },
+  'mechanical/Q-8005': {
+    figure: 'indicator-diagram', title: 'Pressure and volume over one turn',
+    labels: { pb: 'p_b', pa: 'p_a', v2: 'v_2', v4: 'v_4', W: 'W', Vh: 'V_h', e: 'ε' },
+    caption: 'The dots mark where the valves open. The area inside the lines is the indicated work.',
   },
   'mechanical/Q-8006': {
     figure: 'compressor-rod', title: 'Forces on the piston rod',

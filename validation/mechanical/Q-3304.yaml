@@ -1,0 +1,163 @@
+calculation: mechanical/Q-3304
+cases:
+- id: Q-3304-V1
+  title: Volatile liquid, 1 m³/h
+  kind: hand_calculation
+  source: Mass flow 0.167 kg/s takes up 1.8 kW.
+  inputs:
+    eddy_loss: 1.5 kW
+    inlet_temperature: 20 degC
+    boiling_temperature: 45 degC
+    density: 600 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    friction_loss: 0.3 kW
+    cooling_flow: 1 m**3/h
+    reserve: 10 K
+    pump_flow: 40 m**3/h
+    shaft_power: 12 kW
+    trapped_volume: 0.5 L
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 1.8
+        unit: kW
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 4.32
+        unit: K
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 24.32
+        unit: degC
+        rel_tol: 1.0e-06
+      boiling_reserve:
+        value: 20.68
+        unit: K
+        rel_tol: 1.0e-06
+      least_flow:
+        value: 0.288
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 0.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_to_boiling:
+        value: 10.4166667
+        unit: s
+        rel_tol: 1.0e-06
+- id: Q-3304-V2
+  title: Too little flow
+  kind: hand_calculation
+  source: 0.1 m³/h boils.
+  inputs:
+    eddy_loss: 1.5 kW
+    inlet_temperature: 20 degC
+    boiling_temperature: 45 degC
+    density: 600 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    cooling_flow: 0.1 m**3/h
+  expect:
+    warnings:
+    - boiling
+    results:
+      temperature_rise:
+        value: 36.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: Q-3304-V3
+  title: Reserve missed
+  kind: hand_calculation
+  source: 15 K wanted.
+  inputs:
+    eddy_loss: 1.5 kW
+    inlet_temperature: 20 degC
+    boiling_temperature: 45 degC
+    density: 600 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    cooling_flow: 0.3 m**3/h
+    reserve: 15 K
+  expect:
+    warnings:
+    - small_reserve
+    results:
+      temperature_rise:
+        value: 12.0
+        unit: K
+        rel_tol: 1.0e-06
+      least_flow:
+        value: 0.36
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-3304-B1
+  title: Exactly the least flow
+  kind: boundary
+  source: The outlet meets the reserve.
+  inputs:
+    eddy_loss: 1.5 kW
+    inlet_temperature: 20 degC
+    boiling_temperature: 45 degC
+    density: 600 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    cooling_flow: 0.24 m**3/h
+    reserve: 10 K
+  expect:
+    no_warnings: true
+    results:
+      boiling_reserve:
+        value: 10.0
+        unit: K
+        rel_tol: 1.0e-06
+      least_flow:
+        value: 0.24
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-3304-B2
+  title: No flow given
+  kind: boundary
+  source: Only the least flow, and its share.
+  inputs:
+    eddy_loss: 1.5 kW
+    inlet_temperature: 20 degC
+    boiling_temperature: 45 degC
+    density: 600 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    pump_flow: 14.4 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      least_flow:
+        value: 0.144
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 0.01
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3304-R1
+  title: Boiling at the inlet
+  kind: reject
+  source: 50 °C.
+  inputs:
+    eddy_loss: 1.5 kW
+    inlet_temperature: 50 degC
+    boiling_temperature: 45 degC
+    density: 600 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+  expect_error: out_of_scope
+- id: Q-3304-R2
+  title: No heat
+  kind: reject
+  source: Ceramic shell without friction.
+  inputs:
+    eddy_loss: 0 kW
+    inlet_temperature: 20 degC
+    boiling_temperature: 45 degC
+    density: 600 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+  expect_error: invalid_value

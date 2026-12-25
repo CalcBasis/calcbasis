@@ -448,3 +448,60 @@ def test_fan_laws_go_back_to_the_start():
     )
     assert back["new_power"] == pytest.approx(3.0, rel=1e-12)
     assert back["sound_change"] == pytest.approx(-there["sound_change"], rel=1e-12)
+
+
+def test_opposed_stages_cancel_the_thrust():
+    base = {"stage_pressure": "500 kPa", "seal_diameter": "200 mm", "hub_diameter": "90 mm"}
+    assert _run("Q-3104", stages=4, opposed_stages=4, **base)["bearing_load"] == pytest.approx(0.0, abs=1e-12)
+
+
+def test_vaneless_diffusers_in_a_row_equal_one_long_diffuser():
+    k = 1.33
+    whole = _run("Q-7303", inlet_mach=0.95, inlet_angle="28 deg", radius_ratio=1.8, heat_capacity_ratio=k)
+    first = _run("Q-7303", inlet_mach=0.95, inlet_angle="28 deg", radius_ratio=1.2, heat_capacity_ratio=k)
+    second = _run(
+        "Q-7303",
+        inlet_mach=first["outlet_mach"],
+        inlet_angle=f"{first['outlet_angle']} deg",
+        radius_ratio=1.5,
+        heat_capacity_ratio=k,
+    )
+    assert second["outlet_mach"] == pytest.approx(whole["outlet_mach"], rel=1e-9)
+    assert first["pressure_ratio"] * second["pressure_ratio"] == pytest.approx(whole["pressure_ratio"], rel=1e-9)
+
+
+def test_diffuser_follows_the_impeller():
+    # the state behind the impeller of Q-7301 brought to rest again gives its total pressure
+    wheel = _run(
+        "Q-7301",
+        mass_flow="18000 kg/hour",
+        diameter="400 mm",
+        speed="15000 rpm",
+        blade_angle="50 deg",
+        slip_factor=0.88,
+        flow_ratio=0.28,
+        inlet_pressure="100 kPa",
+        inlet_temperature="20 degC",
+        heat_capacity_ratio=1.4,
+        molar_mass="28.96 g/mol",
+        efficiency=0.88,
+    )
+    total = wheel["static_pressure"] * (1.0 + 0.2 * wheel["outlet_mach"] ** 2) ** 3.5
+    assert total == pytest.approx(100.0 * wheel["total_pressure_ratio"], rel=1e-12)
+
+
+def test_indicated_work_agrees_with_the_flywheel_calculation():
+    base = {"bore": "250 mm", "stroke": "180 mm", "rod_length": "450 mm", "clearance": 0.08}
+    base |= {"suction_pressure": "100 kPa", "discharge_pressure": "400 kPa", "speed": "500 rpm"}
+    one = _run("Q-8005", compression_exponent=1.3, **base)
+    two = _run("Q-8008", exponent=1.3, acting="single", cranks=[{"angle": "0 deg"}], irregularity=0.02, **base)
+    assert two["work_per_turn"] == pytest.approx(one["work"], rel=1e-12)
+
+
+def test_moving_masses_do_no_work_over_a_turn():
+    base = {"bore": "250 mm", "stroke": "180 mm", "rod_length": "450 mm", "clearance": 0.08, "exponent": 1.3}
+    base |= {"suction_pressure": "100 kPa", "discharge_pressure": "400 kPa", "speed": "500 rpm", "irregularity": 0.02}
+    light = _run("Q-8008", acting="double", cranks=[{"angle": "0 deg"}], **base)
+    heavy = _run("Q-8008", acting="double", cranks=[{"angle": "0 deg"}], moving_mass="80 kg", **base)
+    assert heavy["work_per_turn"] == pytest.approx(light["work_per_turn"], rel=1e-12)
+    assert heavy["energy_swing"] != pytest.approx(light["energy_swing"], rel=1e-3)

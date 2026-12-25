@@ -525,6 +525,23 @@ ROTATING = {
             r"NPSH_g = \frac{p_1 - p_g}{\rho g}",
         ],
     },
+    "mechanical/Q-2206": {
+        "group": "centrifugal-pumps",
+        "slug": "q-2206-slurry-pumps-in-series",
+        "featured_case": "Q-2206-V1",
+        "guidance": (
+            "The last pump of the train carries the full pressure, so it decides about casing, seal and "
+            "flanges. Start-up on water and a plugged line both count. When the casing does not allow all "
+            "pumps in one place, spread them along the pipeline, where friction takes the pressure down "
+            "before the next pump."
+        ),
+        "formulas_latex": [
+            r"H_m = R_H H_w, \quad p_1 = p_s + \rho_m g H_m",
+            r"p_n = p_s + \rho_m g \left[ z H_m - (z - 1)(z_p + h_f) \right]",
+            r"p_c = p_s + \rho_m g \left[ z H_0 - (z - 1) z_p \right]",
+            r"P = \frac{\rho_m g Q H_m}{\eta}",
+        ],
+    },
     "mechanical/Q-2302": {
         "group": "centrifugal-pumps",
         "slug": "q-2302-pump-head-from-gauges",
@@ -656,6 +673,39 @@ ROTATING = {
             r"P_L = Q_L \Delta p_b",
         ],
     },
+    "mechanical/Q-3104": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3104-multistage-pump-axial-thrust",
+        "featured_case": "Q-3104-V1",
+        "guidance": (
+            "Use mechanical/Q-3101 for the pressure beside the shrouds when you know more than the "
+            "pressure rise. Leave a part of the thrust on the bearing, so that the rotor always leans to "
+            "one side. Back to back stages cancel most of the thrust, but then a long sleeve must hold "
+            "half of the pressure."
+        ),
+        "formulas_latex": [
+            r"F_1 = k_s \Delta p \frac{\pi}{4} (D_s^2 - d_h^2), \quad F_i = (z_1 - z_2) F_1",
+            r"F_d = k_d (z_1 + z_2) \Delta p \frac{\pi}{4} (D_b^2 - d_h^2)",
+            r"F_a = F_i + F_x - F_d",
+        ],
+    },
+    "mechanical/Q-3106": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3106-vertical-pump-thrust",
+        "featured_case": "Q-3106-V1",
+        "guidance": (
+            "The head nearly vanishes while the column fills, but the flow is large, so light rotors jump "
+            "up for a moment. Throttle the start, or fit a bearing that holds upthrust. Check the "
+            "downward load at the head of a closed valve, since that is what the motor bearing has to "
+            "survive."
+        ),
+        "formulas_latex": [
+            r"F_h = z k_s \rho g H_1 \frac{\pi}{4} (D_s^2 - d_s^2)",
+            r"W = m g \left( 1 - s_l \frac{\rho}{\rho_r} \right)",
+            r"F_m = \frac{z \rho Q^2}{A_0}, \quad A_0 = \frac{\pi}{4} (D_0^2 - d_s^2)",
+            r"F_a = F_h + W - F_m, \quad F_s = s_a F_h + W - \frac{z \rho Q_a^2}{A_0}",
+        ],
+    },
     "mechanical/Q-3206": {
         "group": "centrifugal-pumps",
         "slug": "q-3206-blade-pass-frequency",
@@ -685,6 +735,22 @@ ROTATING = {
             r"q_n = \frac{P_f + P_h}{\rho c \Delta T}",
             r"\Delta T_a = \frac{P_f + P_h}{\rho c q_f}, \quad t_o = t_f + \Delta T_a",
             r"d = \sqrt{\frac{4 q_f}{\pi C_d \sqrt{2 \Delta p/\rho}}}",
+        ],
+    },
+    "mechanical/Q-3304": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3304-magnetic-drive-pump-cooling",
+        "featured_case": "Q-3304-V1",
+        "guidance": (
+            "Liquids close to their boiling point, such as liquefied gases and solvents, need the most "
+            "care. Return the cooling flow to the discharge side or to the suction vessel rather than to "
+            "the impeller eye when the reserve is small. A shell of ceramic or plastic has no eddy "
+            "losses, so only the friction is left."
+        ),
+        "formulas_latex": [
+            r"P_h = P_e + P_f, \quad \Delta t = \frac{P_h}{\rho Q_c c}",
+            r"Q_{min} = \frac{P_h}{\rho c (t_s - \Delta t_r - t_1)}",
+            r"t_b = \frac{\rho V c (t_s - t_1)}{P_h}",
         ],
     },
     "mechanical/Q-4001": {
@@ -829,6 +895,23 @@ ROTATING = {
             r"\text{laminar: } Q_s = Q_{s0} \frac{\Delta p}{\Delta p_0} \cdot \frac{\mu_0}{\mu}",
             r"\text{turbulent: } Q_s = Q_{s0} \sqrt{\frac{\Delta p}{\Delta p_0}}",
             r"P_h = \Delta p\, Q, \quad P = \frac{\Delta p\, Q_{th}}{\eta_m}, \quad N_0 = \frac{Q_s}{V_g}",
+        ],
+    },
+    "mechanical/Q-4104": {
+        "group": "displacement-pumps",
+        "slug": "q-4104-displacement-pump-relief-return",
+        "featured_case": "Q-4104-V1",
+        "guidance": (
+            "A displacement pump never may run against a closed line without a relief valve before the "
+            "first shut-off valve. An internal valve protects the pump for a short time only, because the "
+            "few litres inside heat up quickly: compare the time with that until somebody notices. Lead "
+            "the return line to the tank, away from the suction pipe."
+        ),
+        "formulas_latex": [
+            r"Q_r = Q_p - Q_l, \quad p_m = p_o (1 + a)",
+            r"P = \frac{Q_p (p_m - p_s)}{\eta}, \quad P_h = P \frac{Q_r}{Q_p}",
+            r"\Delta t_1 = \frac{p_m - p_s}{\eta \rho c_l}, \quad d = \sqrt{\frac{4 Q_r}{\pi c}}",
+            r"r_t = \frac{P_h}{\rho V c_l}, \quad t_z = \frac{\Delta t_z}{r_t}",
         ],
     },
     "mechanical/Q-4105": {
@@ -992,6 +1075,22 @@ ROTATING = {
             r"t_s = \frac{J \omega}{\sqrt{M_m M_L}} \operatorname{artanh} \sqrt{\frac{M_L}{M_m}}",
             r"m_0 = \frac{M_L}{u^2 M_N}",
             r"M_r = M_L + \frac{J \omega}{t_r}, \quad r_r = \frac{M_r}{M_N}",
+        ],
+    },
+    "mechanical/Q-5107": {
+        "group": "pump-stations",
+        "slug": "q-5107-pump-start-empty-pipeline",
+        "featured_case": "Q-5107-V1",
+        "guidance": (
+            "Start against an almost closed valve and open it slowly while the line fills. The throttle "
+            "head says how much pressure the valve has to take at first. When a line is often emptied, a "
+            "check valve at its foot that keeps it full saves water, time and shocks."
+        ),
+        "formulas_latex": [
+            r"H = H_0 - (H_0 - H_n) \left( \frac{Q}{Q_n} \right)^2",
+            r"H = z \frac{x}{L} + \left( 1 + \zeta + f \frac{x}{D} \right) \frac{c^2}{2 g}",
+            r"t_f = \int_0^L \frac{A}{Q(x)} \, dx",
+            r"P = P_0 + (P_n - P_0) \frac{Q}{Q_n}",
         ],
     },
     "mechanical/Q-5201": {
@@ -1496,6 +1595,38 @@ ROTATING = {
             r"M_u = \frac{\pi D_2 N}{a_1}, \quad a_1 = \sqrt{\frac{k Z R T_1}{M}}",
         ],
     },
+    "mechanical/Q-7106": {
+        "group": "gas-compression",
+        "slug": "q-7106-compressors-in-parallel",
+        "featured_case": "Q-7106-V1",
+        "guidance": (
+            "A second equal machine never doubles the flow, because the line needs more pressure. Unequal "
+            "machines are at risk: the one with the lower pressure at its surge limit is pushed towards "
+            "surge when the line pressure rises. Steep curves share the load better than flat ones."
+        ),
+        "formulas_latex": [
+            r"p_2^2 = p_e^2 + (p_k^2 - p_e^2) \left( \frac{Q}{Q_k} \right)^2",
+            r"Q = n_1 Q_1\!\left( \frac{p_2}{p_1} \right) + Q_2\!\left( \frac{p_2}{p_1} \right)",
+            r"m = 1 - \frac{Q_{surge}}{Q}",
+        ],
+    },
+    "mechanical/Q-7107": {
+        "group": "gas-compression",
+        "slug": "q-7107-compressor-control-power",
+        "featured_case": "Q-7107-V1",
+        "guidance": (
+            "With constant discharge pressure the speed can fall only a little before surge comes, so the "
+            "saving is smaller than for a pump with friction only. Throttling the suction moves the "
+            "machine away from surge and costs far less than throttling behind it. Recycle costs the full "
+            "power and belongs to the protection against surge."
+        ),
+        "formulas_latex": [
+            r"w = \frac{Z R T_1}{M} \frac{\eta}{e} \left[ \left( \frac{p_2}{p_1} \right)^{e/\eta} - 1 \right], \quad e = \frac{k - 1}{k}",
+            r"\text{speed: } n^2 w_c(Q/n) = w, \quad P_n = \frac{m w}{\eta}",
+            r"\text{throttle: } w_c\!\left( Q \frac{p_1}{p_{1t}} \right) = w\!\left( \frac{p_2}{p_{1t}} \right)",
+            r"\text{recycle: } w_c(Q_r) = w, \quad x_r = 1 - \frac{Q}{Q_r}",
+        ],
+    },
     "mechanical/Q-7109": {
         "group": "gas-compression",
         "slug": "q-7109-blower-site-correction",
@@ -1592,6 +1723,38 @@ ROTATING = {
             r"p_a = p_s \frac{T_a}{T_s}, \quad m = M \sum n_i, \quad r_d = \frac{\max(p_s;\ p_a)}{p_d}",
         ],
     },
+    "mechanical/Q-7301": {
+        "group": "gas-compression",
+        "slug": "q-7301-centrifugal-compressor-impeller",
+        "featured_case": "Q-7301-V1",
+        "guidance": (
+            "Backswept blades give less work than radial ones at the same tip speed but a steadier curve "
+            "and more static pressure in the wheel. Check the outlet width: very narrow wheels lose "
+            "efficiency by friction. Go on with mechanical/Q-7303 for the diffuser."
+        ),
+        "formulas_latex": [
+            r"c_{m2} = \varphi_2 u_2, \quad c_{u2} = \sigma u_2 - \frac{c_{m2}}{\tan \beta_2}, \quad w = u_2 c_{u2}",
+            r"T_{02} = T_{01} + \frac{w}{c_p}, \quad \Pi = \left( 1 + \frac{\eta w}{c_p T_{01}} \right)^{k/(k-1)}",
+            r"T_2 = T_{02} - \frac{c_2^2}{2 c_p}, \quad p_2 = p_{02} \left( \frac{T_2}{T_{02}} \right)^{k/(k-1)}",
+            r"b_2 = \frac{m}{\pi D_2 \tau \rho_2 c_{m2}}, \quad r = 1 - \frac{c_2^2 - c_1^2}{2 w}",
+        ],
+    },
+    "mechanical/Q-7303": {
+        "group": "gas-compression",
+        "slug": "q-7303-vaneless-diffuser",
+        "featured_case": "Q-7303-V1",
+        "guidance": (
+            "Try several radius ratios: each step outward recovers less than the one before, because the "
+            "velocity already is low. A narrower outlet makes the flow steeper, which delays stall but "
+            "recovers less. Take the inlet state from mechanical/Q-7301."
+        ),
+        "formulas_latex": [
+            r"c_{u3} = \frac{c_{u2}}{R}",
+            r"\rho_3 c_{m3} R B = \rho_2 c_{m2}",
+            r"p_{03} = p_{02} - \omega (p_{02} - p_2), \quad T_{03} = T_{02}",
+            r"C_p = \frac{p_3 - p_2}{p_{02} - p_2}",
+        ],
+    },
     "mechanical/Q-8002": {
         "group": "displacement-compressors",
         "slug": "q-8002-reciprocating-compressor-capacity",
@@ -1640,6 +1803,23 @@ ROTATING = {
             r"p_f = \frac{P_f}{N \sum_j A_j s_j}",
         ],
     },
+    "mechanical/Q-8005": {
+        "group": "displacement-compressors",
+        "slug": "q-8005-indicator-diagram-piston-compressor",
+        "featured_case": "Q-8005-V1",
+        "guidance": (
+            "Compare the calculated corner points with a measured diagram: suction that starts too late "
+            "means leaking discharge valves or too much clearance, and a compression line that is too "
+            "steep means a leak into the cylinder. The area between measured and ideal lines above and "
+            "below is the loss of the valves."
+        ),
+        "formulas_latex": [
+            r"p_a = p_1 - \Delta p_1, \quad p_b = p_2 + \Delta p_2",
+            r"v_2 = (1 + \varepsilon) \left( \frac{p_a}{p_b} \right)^{1/n}, \quad v_4 = \varepsilon \left( \frac{p_b}{p_a} \right)^{1/m}",
+            r"\lambda_V = 1 + \varepsilon - v_4, \quad W = \oint V \, dp, \quad p_m = \frac{W}{V_h}",
+            r"\frac{x}{s} = \frac{1}{2} \left\{ 1 - \cos\theta + \frac{l}{r} \left[ 1 - \sqrt{1 - (r/l)^2 \sin^2\theta} \right] \right\}",
+        ],
+    },
     "mechanical/Q-8006": {
         "group": "displacement-compressors",
         "slug": "q-8006-compressor-rod-load",
@@ -1671,6 +1851,21 @@ ROTATING = {
             r"x(\varphi) = r (1 - \cos \varphi) + l - \sqrt{l^2 - r^2 \sin^2 \varphi}, \quad r = \frac{s}{2}",
             r"p = \min\left\{ p_2,\ p_1 \left[ \frac{(1 + c) V_s}{V} \right]^{n_p} \right\} \text{ when } V \text{ falls}, \quad p = \max\left\{ p_1,\ p_2 \left[ \frac{c V_s}{V} \right]^{n_p} \right\} \text{ when } V \text{ grows}",
             r"F(\varphi) = p_h A_h - p_c A_c - p_0 A_r - m\, a(\varphi)",
+        ],
+    },
+    "mechanical/Q-8008": {
+        "group": "displacement-compressors",
+        "slug": "q-8008-compressor-flywheel-inertia",
+        "featured_case": "Q-8008-V1",
+        "guidance": (
+            "Ask the makers of motor and belt which irregularity they accept. Compare crank arrangements "
+            "before you enlarge the wheel, because cranks that share the turn evenly can lower the swing "
+            "a lot. Stress in the rim of the wheel follows with mechanical/M-7310."
+        ),
+        "formulas_latex": [
+            r"\Delta E = \max \left[ W_m(\theta) - W_g(\theta) - W_k(\theta) \right] - \min [\ldots]",
+            r"W_m = W \frac{\theta}{2 \pi}, \quad W_k = \sum \frac{m v^2}{2}",
+            r"J = \frac{\Delta E}{\delta \omega^2}, \quad J_f = J - J_0",
         ],
     },
     "mechanical/Q-8009": {

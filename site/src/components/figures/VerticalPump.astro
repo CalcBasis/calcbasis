@@ -1,0 +1,19 @@
+---
+/** Vertical line shaft pump with the motor on top and impellers in the water. Slots: Fa (load on the bearing), W (rotor weight), Fh (pressure force), Fm (force of the inflow), z (stages). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 374" role="img" aria-label="Weight and pressure pull the rotor down, and the water that enters from below pushes it up.">
+  <Defs />
+  <rect x="196" y="16" width="68" height="56" fill="#dfe7ea" stroke="#14232b" stroke-width="2" /><path d="M60 98 H196 M264 98 H420" stroke="#8b7a45" stroke-width="2" />
+  <path d="M206 72 V230 M254 72 V84 H330 M254 230 V108 H330" fill="none" stroke="#14232b" stroke-width="2" /><rect x="225" y="72" width="10" height="236" fill="#dfe7ea" stroke="#14232b" stroke-width="2" />
+  <path d="M60 186 H206 M254 186 H420" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M206 230 L186 246 V274 L206 284 L186 300 V322 L204 336 M254 230 L274 246 V274 L254 284 L274 300 V322 L256 336" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M212 270 L225 250 H235 L248 270 L240 274 H220 Z M212 324 L225 304 H235 L248 324 L240 328 H220 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="290" y1="96" x2="326" y2="96" marker-end="url(#ah)" /><line x1="230" y1="366" x2="230" y2="336" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="3" fill="none"><line x1="150" y1="30" x2="150" y2="74" marker-end="url(#ah)" /><line x1="300" y1="130" x2="300" y2="174" marker-end="url(#ah)" /><line x1="300" y1="246" x2="300" y2="290" marker-end="url(#ah)" /><line x1="166" y1="344" x2="166" y2="300" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Fa} x={142} y={56} anchor="end" /><Sym s={l.W} x={310} y={158} /><Sym s={l.Fh} x={310} y={274} /><Sym s={l.Fm} x={156} y={328} anchor="end" /><Sym s={l.z} x={322} y={316} /></g>
+  <g class="note"><text x="230" y="48" text-anchor="middle">motor</text><text x="372" y="92" text-anchor="middle">outlet</text><text x="96" y="180" text-anchor="middle">water</text><text x="360" y="316" text-anchor="middle">stages</text></g>
+</svg>

@@ -426,3 +426,55 @@ def octave_levels(overall: float, corrections) -> dict:
 
 
 OCTAVES = (31, 63, 125, 250, 500, 1000, 2000, 4000, 8000)
+
+
+SLURRY_TRAIN = _own(
+    "Pumps in series",
+    "Each pump adds density times gravity times its head to the pressure that arrives; the last casing carries the sum.",
+)
+PRESSURE_FORCE = _own(
+    "Balance of the axial forces on a pump rotor",
+    "Pressure difference times ring area for each impeller, weight less buoyancy, and the axial momentum of the inflow.",
+)
+HEAT_BALANCE = _own("Heat balance of a liquid stream", "The lost power warms the liquid that carries it away.")
+FILLING = _own(
+    "Pump that fills an empty pipeline",
+    "At every position of the water front the head of the pump equals the height and the friction reached so far; the "
+    "time follows from the volume over the flow.",
+)
+GAS_NETWORK = _own(
+    "Compressors on one gas line",
+    "Machines side by side share suction and discharge pressure; in a gas line the difference of the squares of the "
+    "pressures grows with the square of the flow.",
+)
+COMPRESSIBLE_VORTEX = _own(
+    "Free vortex of a gas between parallel walls",
+    "Constant moment of the swirl, continuity and constant total temperature of an ideal gas.",
+)
+CLEARANCE_CYCLE = _own(
+    "Cycle of a piston compressor with clearance",
+    "Compression and expansion along p·V^n between two constant pressures; the enclosed area is the indicated work.",
+)
+FLYWHEEL = _own(
+    "Energy swing over one turn",
+    "The motor gives a constant torque; the difference to the work of the pistons is stored in the rotating masses.",
+)
+
+
+def cycle_volumes(clearance: float, ratio: float, compression: float, expansion: float) -> tuple[float, float]:
+    """Volumes over the swept volume at which the discharge and the suction valve open."""
+    return (1.0 + clearance) * ratio ** (-1.0 / compression), clearance * ratio ** (1.0 / expansion)
+
+
+def path_work(p: float, start: float, end: float, n: float) -> float:
+    """Work p·V^n takes in from volume start (pressure p) to end; positive when the gas is compressed."""
+    if abs(n - 1.0) < 1e-9:
+        return p * start * math.log(start / end)
+    return p * start / (n - 1.0) * ((start / end) ** (n - 1.0) - 1.0)
+
+
+def between(rows, x: float, name: str) -> float:
+    """Linear interpolation of the column name over the column flow."""
+    i = next((i for i, r in enumerate(rows[1:]) if r["flow"] >= x), len(rows) - 2)
+    a, b = rows[i], rows[i + 1]
+    return a[name] + (x - a["flow"]) / (b["flow"] - a["flow"]) * (b[name] - a[name])
