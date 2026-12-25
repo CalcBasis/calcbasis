@@ -1,0 +1,289 @@
+calculation: mechanical/G-7778
+cases:
+- id: G-7778-V1
+  title: Half of a 50 mm flange unwelded, compression and bending
+  kind: hand_calculation
+  source: F = 1.5·2.3 = 3.45, σ_f = 3500/(3.45·√(π·25)) = 114.5 MPa.
+  inputs:
+    knowledge_factor: 1.0
+    flange_thickness: 50.0 mm
+    unwelded_depth: 25.0 mm
+    fracture_toughness: 110.68 MPa*m^0.5
+    yield_strength: 275.0 MPa
+    tensile_strength: 440.0 MPa
+    tension: -800.0 kN
+    moment_x: 600.0 kN*m
+    moment_y: 30.0 kN*m
+    area: 400.0 cm^2
+    section_modulus_x: 6000.0 cm^3
+    section_modulus_y: 2000.0 cm^3
+  expect:
+    warnings:
+    - fracture_governs
+    results:
+      splice_strength:
+        value: 114.474
+        unit: MPa
+        rel_tol: 1.0e-05
+      demand_stress:
+        value: 95.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      use:
+        value: 0.829886
+        unit: '1'
+        rel_tol: 1.0e-05
+      fracture_stress:
+        value: 114.474
+        unit: MPa
+        rel_tol: 1.0e-05
+      net_section_stress:
+        value: 220.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      geometry_factor:
+        value: 3.45
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7778-V2
+  title: Tough steel, a quarter unwelded
+  kind: hand_calculation
+  source: F = 1.9·1.15 = 2.185, σ_f = 10000/(2.185·√(31.4)) = 816 MPa; 0.75·440 = 330 MPa; yielding governs.
+  inputs:
+    knowledge_factor: 1.0
+    flange_thickness: 40.0 mm
+    unwelded_depth: 10.0 mm
+    fracture_toughness: 316.2 MPa*m^0.5
+    yield_strength: 275.0 MPa
+    tensile_strength: 440.0 MPa
+    tension: 300.0 kN
+    moment_x: 0.0 kN*m
+    moment_y: 0.0 kN*m
+    area: 300.0 cm^2
+  expect:
+    no_warnings: true
+    results:
+      splice_strength:
+        value: 275.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      demand_stress:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      use:
+        value: 0.0363636
+        unit: '1'
+        rel_tol: 1.0e-05
+      fracture_stress:
+        value: 816.461
+        unit: MPa
+        rel_tol: 1.0e-05
+      net_section_stress:
+        value: 330.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      geometry_factor:
+        value: 2.185
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7778-V3
+  title: Very small gap, knowledge factor 0.75
+  kind: hand_calculation
+  source: The yield stress governs.
+  inputs:
+    knowledge_factor: 0.75
+    flange_thickness: 20.0 mm
+    unwelded_depth: 1.0 mm
+    fracture_toughness: 202.4 MPa*m^0.5
+    yield_strength: 275.0 MPa
+    tensile_strength: 440.0 MPa
+    tension: 100.0 kN
+    moment_x: 0.0 kN*m
+    moment_y: 0.0 kN*m
+    area: 300.0 cm^2
+  expect:
+    no_warnings: true
+    results:
+      splice_strength:
+        value: 275.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      demand_stress:
+        value: 3.33333
+        unit: MPa
+        rel_tol: 1.0e-05
+      use:
+        value: 0.0161616
+        unit: '1'
+        rel_tol: 1.0e-05
+      fracture_stress:
+        value: 7072.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      net_section_stress:
+        value: 418.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      geometry_factor:
+        value: 0.5106
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7778-V4
+  title: Brittle steel, too much tension
+  kind: hand_calculation
+  source: σ_f = 1700/(3.45·8.862) = 55.6 MPa.
+  inputs:
+    knowledge_factor: 1.0
+    flange_thickness: 50.0 mm
+    unwelded_depth: 25.0 mm
+    fracture_toughness: 53.76 MPa*m^0.5
+    yield_strength: 275.0 MPa
+    tensile_strength: 440.0 MPa
+    tension: 900.0 kN
+    moment_x: 700.0 kN*m
+    moment_y: 0.0 kN*m
+    area: 400.0 cm^2
+    section_modulus_x: 6000.0 cm^3
+  expect:
+    warnings:
+    - fracture_governs
+    - strength_exceeded
+    results:
+      splice_strength:
+        value: 55.6026
+        unit: MPa
+        rel_tol: 1.0e-05
+      demand_stress:
+        value: 139.167
+        unit: MPa
+        rel_tol: 1.0e-05
+      use:
+        value: 2.50288
+        unit: '1'
+        rel_tol: 1.0e-05
+      fracture_stress:
+        value: 55.6026
+        unit: MPa
+        rel_tol: 1.0e-05
+      net_section_stress:
+        value: 220.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      geometry_factor:
+        value: 3.45
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7778-B1
+  title: Whole section in compression
+  kind: boundary
+  source: No tensile stress, use is zero.
+  inputs:
+    knowledge_factor: 1.0
+    flange_thickness: 30.0 mm
+    unwelded_depth: 15.0 mm
+    fracture_toughness: 110.68 MPa*m^0.5
+    yield_strength: 275.0 MPa
+    tensile_strength: 440.0 MPa
+    tension: -2000.0 kN
+    moment_x: 100.0 kN*m
+    moment_y: 0.0 kN*m
+    area: 400.0 cm^2
+    section_modulus_x: 6000.0 cm^3
+  expect:
+    warnings:
+    - fracture_governs
+    results:
+      splice_strength:
+        value: 147.785
+        unit: MPa
+        rel_tol: 1.0e-05
+      demand_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      use:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      fracture_stress:
+        value: 147.785
+        unit: MPa
+        rel_tol: 1.0e-05
+      net_section_stress:
+        value: 220.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      geometry_factor:
+        value: 3.45
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7778-B2
+  title: Strength only
+  kind: boundary
+  source: Without the column no demand is returned.
+  inputs:
+    knowledge_factor: 1.0
+    flange_thickness: 50.0 mm
+    unwelded_depth: 25.0 mm
+    fracture_toughness: 110.68 MPa*m^0.5
+    yield_strength: 275.0 MPa
+    tensile_strength: 440.0 MPa
+    tension: 0.0 kN
+    moment_x: 0.0 kN*m
+    moment_y: 0.0 kN*m
+  expect:
+    warnings:
+    - fracture_governs
+    results:
+      splice_strength:
+        value: 114.474
+        unit: MPa
+        rel_tol: 1.0e-05
+      fracture_stress:
+        value: 114.474
+        unit: MPa
+        rel_tol: 1.0e-05
+      net_section_stress:
+        value: 220.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      geometry_factor:
+        value: 3.45
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7778-R1
+  title: Nothing welded
+  kind: reject
+  source: a_0 equals the thickness.
+  inputs:
+    knowledge_factor: 1.0
+    flange_thickness: 50.0 mm
+    unwelded_depth: 50 mm
+    fracture_toughness: 110.68 MPa*m^0.5
+    yield_strength: 275.0 MPa
+    tensile_strength: 440.0 MPa
+    tension: -800.0 kN
+    moment_x: 600.0 kN*m
+    moment_y: 30.0 kN*m
+    area: 400.0 cm^2
+    section_modulus_x: 6000.0 cm^3
+    section_modulus_y: 2000.0 cm^3
+  expect_error: invalid_value
+- id: G-7778-R2
+  title: Force without the area
+  kind: reject
+  source: The stress cannot be found.
+  inputs:
+    knowledge_factor: 1.0
+    flange_thickness: 50.0 mm
+    unwelded_depth: 25.0 mm
+    fracture_toughness: 110.68 MPa*m^0.5
+    yield_strength: 275.0 MPa
+    tensile_strength: 440.0 MPa
+    tension: -800.0 kN
+    moment_x: 600.0 kN*m
+    moment_y: 30.0 kN*m
+    section_modulus_x: 6000.0 cm^3
+    section_modulus_y: 2000.0 cm^3
+  expect_error: missing_input

@@ -1,0 +1,441 @@
+calculation: mechanical/G-7782
+cases:
+- id: G-7782-V1
+  title: Interior wall 900 mm
+  kind: hand_calculation
+  source: b/t_p = 16.7, limit 1.2·√(200000/345) = 28.9; s_2 = √(2.5·90000·900/4140) = 221 mm.
+  inputs:
+    location: interior
+    region: interior
+    connector_type: yielding
+    design_method: LRFD
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    tensile_strength: 450.0 MPa
+    largest_width: 200.0 mm
+    connector_spacing: 200.0 mm
+    tie_spacing: 400.0 mm
+    connector_strength: 90.0 kN
+    tie_yield_force: 170.0 kN
+    tie_rupture_force: 220.0 kN
+    tie_area: 500.0 mm^2
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.904311
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0266667
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 16.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 28.8926
+        unit: '1'
+        rel_tol: 1.0e-05
+      connector_spacing_limit:
+        value: 221.163
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_spacing_limit:
+        value: 550.981
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_yield_ratio:
+        value: 0.772727
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_wall_thickness:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-05
+      least_concrete_strength:
+        value: 28.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      spacing_development:
+        value: 242.272
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_shear:
+        value: 221.163
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_factor:
+        value: 6.34946
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7782-V2
+  title: Joint region of an exterior wall, ASD, mixed connectors
+  kind: hand_calculation
+  source: All three limits are exceeded, the ties count as nonyielding.
+  inputs:
+    location: exterior
+    region: connection
+    connector_type: nonyielding
+    design_method: ASD
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    tensile_strength: 450.0 MPa
+    largest_width: 320.0 mm
+    connector_spacing: 250.0 mm
+    tie_spacing: 600.0 mm
+    connector_strength: 90.0 kN
+    tie_yield_force: 170.0 kN
+    tie_rupture_force: 190.0 kN
+    tie_area: 500.0 mm^2
+  expect:
+    warnings:
+    - connectors_too_far
+    - nonyielding_ties
+    - slender_faceplate
+    - ties_too_far
+    results:
+      use:
+        value: 1.61484
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0266667
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 26.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 24.0772
+        unit: '1'
+        rel_tol: 1.0e-05
+      connector_spacing_limit:
+        value: 154.814
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_spacing_limit:
+        value: 550.981
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_yield_ratio:
+        value: 0.894737
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_wall_thickness:
+        value: 380.0
+        unit: mm
+        rel_tol: 1.0e-05
+      least_concrete_strength:
+        value: 28.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      spacing_development:
+        value: 207.705
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_shear:
+        value: 154.814
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_factor:
+        value: 6.34946
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7782-V3
+  title: Austenitic faceplates with holes
+  kind: hand_calculation
+  source: 620·0.7 = 434 MPa is below 1.1·450 MPa; E = 193000 MPa.
+  inputs:
+    location: interior
+    region: interior
+    connector_type: yielding
+    design_method: LRFD
+    faceplate_steel: austenitic
+    wall_thickness: 600.0 mm
+    faceplate_thickness: 20.0 mm
+    yield_strength: 450.0 MPa
+    concrete_strength: 45.0 MPa
+    net_area_ratio: 0.7
+    tensile_strength: 620.0 MPa
+    largest_width: 250.0 mm
+    development_length: 900.0 mm
+    connector_strength: 120.0 kN
+    tie_yield_force: 300.0 kN
+    tie_rupture_force: 400.0 kN
+    tie_area: 800.0 mm^2
+  expect:
+    warnings:
+    - holes_too_large
+    results:
+      use:
+        value: 0.502987
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 24.8516
+        unit: '1'
+        rel_tol: 1.0e-05
+      connector_spacing_limit:
+        value: 109.545
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_spacing_limit:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_yield_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_wall_thickness:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-05
+      least_concrete_strength:
+        value: 42.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      spacing_development:
+        value: 109.545
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_shear:
+        value: 141.421
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_factor:
+        value: 7.34052
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7782-V4
+  title: Thin exterior wall of high-strength steel
+  kind: hand_calculation
+  source: 360 mm < 380 mm; f'_c ≥ (0.04 + 0.8·0.0667)·500 = 46.7 MPa; 580/500 < 1.2.
+  inputs:
+    location: exterior
+    region: interior
+    connector_type: yielding
+    design_method: LRFD
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 360.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 500.0 MPa
+    concrete_strength: 30.0 MPa
+    tensile_strength: 580.0 MPa
+    largest_width: 150.0 mm
+    connector_strength: 90.0 kN
+    tie_yield_force: 170.0 kN
+    tie_rupture_force: 220.0 kN
+    tie_area: 500.0 mm^2
+  expect:
+    warnings:
+    - concrete_too_weak
+    - steel_not_ductile
+    - wall_too_thin
+    results:
+      use:
+        value: 0.520833
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      connector_spacing_limit:
+        value: 116.19
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_spacing_limit:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_yield_ratio:
+        value: 0.772727
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_wall_thickness:
+        value: 380.0
+        unit: mm
+        rel_tol: 1.0e-05
+      least_concrete_strength:
+        value: 46.6667
+        unit: MPa
+        rel_tol: 1.0e-05
+      spacing_development:
+        value: 127.279
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_shear:
+        value: 116.19
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_factor:
+        value: 2.43541
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7782-B1
+  title: Least steel ratio and tie yield ratio of exactly 0.85
+  kind: boundary
+  source: 2·6/800 = 0.015, 170/200 = 0.85.
+  inputs:
+    location: interior
+    region: interior
+    connector_type: yielding
+    design_method: LRFD
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 800.0 mm
+    faceplate_thickness: 6.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    tensile_strength: 450.0 MPa
+    largest_width: 100.0 mm
+    connector_strength: 90.0 kN
+    tie_yield_force: 170.0 kN
+    tie_rupture_force: 200.0 kN
+    tie_area: 500.0 mm^2
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.576849
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.015
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 16.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 28.8926
+        unit: '1'
+        rel_tol: 1.0e-05
+      connector_spacing_limit:
+        value: 294.884
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_spacing_limit:
+        value: 654.386
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_yield_ratio:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_wall_thickness:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-05
+      least_concrete_strength:
+        value: 28.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      spacing_development:
+        value: 323.029
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_shear:
+        value: 294.884
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_factor:
+        value: 0.713951
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7782-R1
+  title: Too little steel
+  kind: reject
+  source: 2·6/900 is below 0.015.
+  inputs:
+    location: interior
+    region: interior
+    connector_type: yielding
+    design_method: LRFD
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 6 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    tensile_strength: 450.0 MPa
+    largest_width: 200.0 mm
+    connector_spacing: 200.0 mm
+    tie_spacing: 400.0 mm
+    connector_strength: 90.0 kN
+    tie_yield_force: 170.0 kN
+    tie_rupture_force: 220.0 kN
+    tie_area: 500.0 mm^2
+  expect_error: out_of_scope
+- id: G-7782-R2
+  title: Long development length
+  kind: reject
+  source: Above three wall thicknesses.
+  inputs:
+    location: interior
+    region: interior
+    connector_type: yielding
+    design_method: LRFD
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    tensile_strength: 450.0 MPa
+    largest_width: 200.0 mm
+    connector_spacing: 200.0 mm
+    tie_spacing: 400.0 mm
+    connector_strength: 90.0 kN
+    tie_yield_force: 170.0 kN
+    tie_rupture_force: 220.0 kN
+    tie_area: 500.0 mm^2
+    development_length: 3000 mm
+  expect_error: out_of_scope
+- id: G-7782-R3
+  title: Faceplates as thick as the wall
+  kind: reject
+  source: No concrete is left.
+  inputs:
+    location: interior
+    region: interior
+    connector_type: yielding
+    design_method: LRFD
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 24 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    tensile_strength: 450.0 MPa
+    largest_width: 200.0 mm
+    connector_spacing: 200.0 mm
+    tie_spacing: 400.0 mm
+    connector_strength: 90.0 kN
+    tie_yield_force: 170.0 kN
+    tie_rupture_force: 220.0 kN
+    tie_area: 500.0 mm^2
+  expect_error: invalid_value
