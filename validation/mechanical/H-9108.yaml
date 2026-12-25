@@ -1,0 +1,165 @@
+calculation: mechanical/H-9108
+cases:
+- id: H-9108-V1
+  title: Module with 20 W from 5 °C to 40 °C
+  kind: cross_check
+  source: Current by bisection, the two optima by trying currents in steps of 0.2 mA.
+  inputs:
+    cold_side: 5 degC
+    hot_side: 40 degC
+    max_difference: 68 delta_degC
+    max_current: 6 A
+    max_voltage: 15.4 V
+    heat: 20 W
+    ambient_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      current:
+        value: 3.58314563
+        unit: A
+        rel_tol: 1.0e-06
+      voltage:
+        value: 8.90895651
+        unit: V
+        rel_tol: 1.0e-06
+      power:
+        value: 31.9220886
+        unit: W
+        rel_tol: 1.0e-06
+      cop:
+        value: 0.626525422
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_heat:
+        value: 51.9220886
+        unit: W
+        rel_tol: 1.0e-06
+      sink_needed:
+        value: 0.288894388
+        unit: K/W
+        rel_tol: 1.0e-06
+      max_heat:
+        value: 32.9050247
+        unit: W
+        rel_tol: 1.0e-06
+      max_heat_current:
+        value: 7.1888
+        unit: A
+        rel_tol: 0.001
+      best_current:
+        value: 2.8146
+        unit: A
+        rel_tol: 0.001
+      best_heat:
+        value: 13.9124316
+        unit: W
+        rel_tol: 0.001
+      best_cop:
+        value: 0.669481328
+        unit: '1'
+        rel_tol: 1.0e-06
+      figure_of_merit:
+        value: 0.00252348968
+        unit: 1/K
+        rel_tol: 1.0e-06
+- id: H-9108-V2
+  title: Data sheet point given back
+  kind: hand_calculation
+  source: At 27 °C hot side and 68 K the module takes up no heat at 6 A and 15.4 V.
+  inputs:
+    cold_side: -40.99 degC
+    hot_side: 27 degC
+    max_difference: 68 delta_degC
+    max_current: 6 A
+    max_voltage: 15.4 V
+    heat: 0 W
+  expect:
+    warnings:
+    - near_maximum
+    results:
+      max_heat_current:
+        value: 6.0
+        unit: A
+        rel_tol: 0.001
+- id: H-9108-V3
+  title: Two modules from their constants
+  kind: hand_calculation
+  source: 'No difference: Q = α·I·T − I²·R/2 with α = 0.05 V/K, R = 2 Ω, T = 300 K: 14 W each at 1 A.'
+  inputs:
+    count: 2
+    cold_side: 26.85 degC
+    hot_side: 26.85 degC
+    heat: 28 W
+    seebeck: 0.05 V/K
+    resistance: 2 ohm
+    conductance: 0.6 W/K
+  expect:
+    no_warnings: true
+    results:
+      current:
+        value: 1.0
+        unit: A
+        rel_tol: 1.0e-06
+      voltage:
+        value: 2.0
+        unit: V
+        rel_tol: 1.0e-06
+      power:
+        value: 4.0
+        unit: W
+        rel_tol: 1.0e-06
+      cop:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      max_heat:
+        value: 112.5
+        unit: W
+        rel_tol: 1.0e-06
+      max_heat_current:
+        value: 7.5
+        unit: A
+        rel_tol: 1.0e-06
+- id: H-9108-B1
+  title: More heat than the module can take
+  kind: boundary
+  source: 32.9 W at most.
+  inputs:
+    cold_side: 5 degC
+    hot_side: 40 degC
+    max_difference: 68 delta_degC
+    max_current: 6 A
+    max_voltage: 15.4 V
+    heat: 40 W
+  expect:
+    warnings:
+    - too_little
+    results:
+      max_heat:
+        value: 32.9050247
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-9108-R1
+  title: Difference beyond the module
+  kind: reject
+  source: 90 K are above the largest difference.
+  inputs:
+    cold_side: -50 degC
+    hot_side: 40 degC
+    max_difference: 68 delta_degC
+    max_current: 6 A
+    max_voltage: 15.4 V
+    heat: 1 W
+  expect_error: out_of_scope
+- id: H-9108-R2
+  title: Data sheet without the voltage
+  kind: reject
+  source: Three values are needed.
+  inputs:
+    cold_side: 5 degC
+    hot_side: 40 degC
+    max_difference: 68 delta_degC
+    max_current: 6 A
+    heat: 20 W
+  expect_error: missing_input

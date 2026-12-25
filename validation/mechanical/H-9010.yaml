@@ -1,0 +1,136 @@
+calculation: mechanical/H-9010
+cases:
+- id: H-9010-V1
+  title: Line of 50 m for liquid nitrogen
+  kind: cross_check
+  source: Heat of the steel by the trapezoid rule; 75 W in service.
+  inputs:
+    material: stainless_304
+    outer_diameter: 60.3 mm
+    wall: 2 mm
+    length: 50 m
+    density: 7900 kg/m**3
+    fittings_mass: 20 kg
+    start_temperature: 300 K
+    liquid_temperature: 77.4 K
+    latent_heat: 199.2 kJ/kg
+    vapor_specific_heat: 1040 J/(kg*K)
+    heat_leak: 1.5 W/m
+    flow: 600 kg/h
+    liquid_specific_heat: 2040 J/(kg*K)
+    subcooling: 0.1 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      cold_mass:
+        value: 164.692333
+        unit: kg
+        rel_tol: 1.0e-06
+      heat_stored:
+        value: 14.245638
+        unit: MJ
+        rel_tol: 0.001
+      liquid_least:
+        value: 33.0752397
+        unit: kg
+        rel_tol: 0.001
+      liquid_mixed:
+        value: 45.4547295
+        unit: kg
+        rel_tol: 0.001
+      liquid_most:
+        value: 71.5142471
+        unit: kg
+        rel_tol: 0.001
+      pipe_content_share:
+        value: 1.16216867
+        unit: '1'
+        rel_tol: 1.0e-06
+      service_heat:
+        value: 75.0
+        unit: W
+        rel_tol: 1.0e-06
+      service_vapor:
+        value: 1.35542169
+        unit: kg/h
+        rel_tol: 1.0e-06
+      vapor_share:
+        value: 0.00123493976
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 0.1
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: H-9010-V2
+  title: Liquid that stays below its boiling point
+  kind: hand_calculation
+  source: 450 J/kg over 2040 J/(kg·K) = 0.2206 K.
+  inputs:
+    material: stainless_304
+    outer_diameter: 60.3 mm
+    wall: 2 mm
+    length: 50 m
+    density: 7900 kg/m**3
+    fittings_mass: 20 kg
+    start_temperature: 300 K
+    liquid_temperature: 77.4 K
+    latent_heat: 199.2 kJ/kg
+    vapor_specific_heat: 1040 J/(kg*K)
+    heat_leak: 1.5 W/m
+    flow: 600 kg/h
+    liquid_specific_heat: 2040 J/(kg*K)
+    subcooling: 3 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      vapor_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      temperature_rise:
+        value: 0.220588235
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: H-9010-B1
+  title: Small flow with much vapour
+  kind: boundary
+  source: '75 W on 20 kg/h: 13 500 J/kg.'
+  inputs:
+    material: stainless_304
+    outer_diameter: 60.3 mm
+    wall: 2 mm
+    length: 50 m
+    density: 7900 kg/m**3
+    fittings_mass: 20 kg
+    start_temperature: 300 K
+    liquid_temperature: 77.4 K
+    latent_heat: 199.2 kJ/kg
+    vapor_specific_heat: 1040 J/(kg*K)
+    heat_leak: 1.5 W/m
+    flow: 20 kg/h
+  expect:
+    warnings:
+    - much_vapor
+    results:
+      vapor_share:
+        value: 0.0677710843
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9010-R1
+  title: Material without a specific heat in the source
+  kind: reject
+  source: Invar has a conductivity only.
+  inputs:
+    material: invar
+    outer_diameter: 60.3 mm
+    wall: 2 mm
+    length: 50 m
+    density: 7900 kg/m**3
+    fittings_mass: 20 kg
+    start_temperature: 300 K
+    liquid_temperature: 77.4 K
+    latent_heat: 199.2 kJ/kg
+    vapor_specific_heat: 1040 J/(kg*K)
+    heat_leak: 1.5 W/m
+  expect_error: out_of_scope

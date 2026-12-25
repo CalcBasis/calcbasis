@@ -1,0 +1,132 @@
+calculation: mechanical/H-9007
+cases:
+- id: H-9007-V1
+  title: Four glass fibre tubes on a hydrogen tank
+  kind: cross_check
+  source: Integral by the trapezoid rule, the middle temperature by bisection.
+  inputs:
+    material: g10_warp
+    section: tube
+    outer_diameter: 60 mm
+    wall: 3 mm
+    length: 400 mm
+    count: 4
+    cold_temperature: 20 K
+    warm_temperature: 300 K
+  expect:
+    no_warnings: true
+    results:
+      heat_cold:
+        value: 0.861013771
+        unit: W
+        rel_tol: 0.001
+      heat_plain:
+        value: 0.861013771
+        unit: W
+        rel_tol: 0.001
+      total_area:
+        value: 2148.84938
+        unit: mm**2
+        rel_tol: 1.0e-06
+      middle_temperature:
+        value: 195.468009
+        unit: K
+        rel_tol: 0.001
+      mean_conductivity:
+        value: 0.572408512
+        unit: W/(m*K)
+        rel_tol: 0.001
+      work_plain:
+        value: 12.0541928
+        unit: W
+        rel_tol: 0.001
+- id: H-9007-V2
+  title: The same with a shield at 80 K at the best place
+  kind: cross_check
+  source: Least work found by trying 19 600 places.
+  inputs:
+    material: g10_warp
+    section: tube
+    outer_diameter: 60 mm
+    wall: 3 mm
+    length: 400 mm
+    count: 4
+    cold_temperature: 20 K
+    warm_temperature: 300 K
+    intercept_temperature: 80 K
+  expect:
+    no_warnings: true
+    results:
+      best_place:
+        value: 0.4199
+        unit: '1'
+        rel_tol: 0.001
+      heat_cold:
+        value: 0.232821001
+        unit: W
+        rel_tol: 0.002
+      heat_intercept:
+        value: 1.08290428
+        unit: W
+        rel_tol: 0.002
+      work_intercept:
+        value: 6.23748077
+        unit: W
+        rel_tol: 0.001
+      heat_plain:
+        value: 0.861013771
+        unit: W
+        rel_tol: 0.001
+- id: H-9007-B1
+  title: Intercept given at mid-length
+  kind: boundary
+  source: Two halves, each with its own integral.
+  inputs:
+    material: g10_warp
+    section: tube
+    outer_diameter: 60 mm
+    wall: 3 mm
+    length: 400 mm
+    count: 4
+    cold_temperature: 20 K
+    warm_temperature: 300 K
+    intercept_temperature: 80 K
+    intercept_place: 0.5
+  expect:
+    results:
+      heat_cold:
+        value: 0.195523076
+        unit: W
+        rel_tol: 0.001
+      heat_intercept:
+        value: 1.33098139
+        unit: W
+        rel_tol: 0.001
+- id: H-9007-R1
+  title: Intercept warmer than the warm end
+  kind: reject
+  source: It has to lie between the ends.
+  inputs:
+    material: g10_warp
+    section: tube
+    outer_diameter: 60 mm
+    wall: 3 mm
+    length: 400 mm
+    count: 4
+    cold_temperature: 20 K
+    warm_temperature: 300 K
+    intercept_temperature: 310 K
+  expect_error: out_of_scope
+- id: H-9007-R2
+  title: Tube without its wall
+  kind: reject
+  source: The section is unknown.
+  inputs:
+    material: g10_warp
+    section: tube
+    outer_diameter: 60 mm
+    length: 400 mm
+    count: 4
+    cold_temperature: 20 K
+    warm_temperature: 300 K
+  expect_error: missing_input

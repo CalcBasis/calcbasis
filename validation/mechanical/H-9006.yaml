@@ -1,0 +1,118 @@
+calculation: mechanical/H-9006
+cases:
+- id: H-9006-V1
+  title: Stainless steel 304 from 4 K to 300 K
+  kind: published
+  source: 'NIST: 0.272 W/(m·K) at 4 K and 15.3 at 300 K; integrals by the trapezoid rule in 20 000 steps.'
+  inputs:
+    material: stainless_304
+    cold_temperature: 4 K
+    warm_temperature: 300 K
+  expect:
+    no_warnings: true
+    results:
+      conductivity_integral:
+        value: 3030.84358
+        unit: W/m
+        rel_tol: 0.001
+      mean_conductivity:
+        value: 10.2393364
+        unit: W/(m*K)
+        rel_tol: 0.001
+      cold_conductivity:
+        value: 0.2724
+        unit: W/(m*K)
+        rel_tol: 0.001
+      warm_conductivity:
+        value: 15.31
+        unit: W/(m*K)
+        rel_tol: 0.001
+      heat_content:
+        value: 92.1807442
+        unit: kJ/kg
+        rel_tol: 0.001
+      mean_specific_heat:
+        value: 311.421433
+        unit: J/(kg*K)
+        rel_tol: 0.001
+      cold_specific_heat:
+        value: 2.06598568
+        unit: J/(kg*K)
+        rel_tol: 1.0e-06
+      warm_specific_heat:
+        value: 469.448841
+        unit: J/(kg*K)
+        rel_tol: 1.0e-06
+- id: H-9006-V2
+  title: Pure copper from 20 K to 80 K
+  kind: cross_check
+  source: Rational fit written out again, trapezoid rule.
+  inputs:
+    material: copper_rrr100
+    cold_temperature: 20 K
+    warm_temperature: 80 K
+  expect:
+    no_warnings: true
+    results:
+      conductivity_integral:
+        value: 74756.4039
+        unit: W/m
+        rel_tol: 0.001
+      mean_conductivity:
+        value: 1245.94006
+        unit: W/(m*K)
+        rel_tol: 0.001
+      cold_conductivity:
+        value: 2422.51026
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      warm_conductivity:
+        value: 529.276984
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      heat_content:
+        value: 5.9405004
+        unit: kJ/kg
+        rel_tol: 0.001
+      mean_specific_heat:
+        value: 99.0083401
+        unit: J/(kg*K)
+        rel_tol: 0.001
+      cold_specific_heat:
+        value: 7.5060729
+        unit: J/(kg*K)
+        rel_tol: 1.0e-06
+      warm_specific_heat:
+        value: 205.102349
+        unit: J/(kg*K)
+        rel_tol: 1.0e-06
+- id: H-9006-B1
+  title: Titanium alloy up to 310 K
+  kind: boundary
+  source: Beyond 300 K the last value is kept; there is no specific heat in the source.
+  inputs:
+    material: titanium_6al4v
+    cold_temperature: 77 K
+    warm_temperature: 310 K
+  expect:
+    warnings:
+    - above_data
+    - no_specific_heat
+    results:
+      conductivity_integral:
+        value: 1288.04292
+        unit: W/m
+        rel_tol: 0.001
+      warm_conductivity:
+        value: 7.55457238
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-9006-R1
+  title: Inconel at 4 K
+  kind: reject
+  source: The data start at 6 K.
+  inputs:
+    material: inconel_718
+    cold_temperature: 4 K
+    warm_temperature: 200 K
+  expect_error: out_of_scope

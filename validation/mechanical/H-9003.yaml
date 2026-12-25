@@ -1,0 +1,146 @@
+calculation: mechanical/H-9003
+cases:
+- id: H-9003-V1
+  title: Helium in free molecular flow
+  kind: published
+  source: 'NASA paper of 2000: 2.0998 W/(m²·K·Pa) for helium.'
+  inputs:
+    gas: helium
+    pressure: 0.01 Pa
+    gap: 10 mm
+    inner_temperature: 77 K
+    outer_temperature: 300 K
+    gas_conductivity: 0.11 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      molecular_coefficient:
+        value: 2.0998
+        unit: W/(m**2*K*Pa)
+        rel_tol: 0.002
+      molecular_flux:
+        value: 4.682554
+        unit: W/m**2
+        rel_tol: 0.002
+- id: H-9003-V2
+  title: Air between two pipes, with radiation
+  kind: hand_calculation
+  source: A_1/A_2 = 0.5; the published constant for air is 1.1666, here 1.171 with γ = 1.4.
+  inputs:
+    gas: air
+    pressure: 1 Pa
+    shape: cylinders
+    gap: 50 mm
+    inner_diameter: 100 mm
+    inner_temperature: 80 K
+    outer_temperature: 300 K
+    inner_accommodation: 0.9
+    outer_accommodation: 0.8
+    gas_conductivity: 0.0181 W/(m*K)
+    inner_emissivity: 0.05
+    outer_emissivity: 0.1
+    inner_area: 2 m**2
+  expect:
+    warnings:
+    - little_gain
+    results:
+      molecular_coefficient:
+        value: 1.1666
+        unit: W/(m**2*K*Pa)
+        rel_tol: 0.005
+      molecular_flux:
+        value: 208.363041
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      continuum_flux:
+        value: 114.896233
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      gas_flux:
+        value: 74.0585977
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      transition_pressure:
+        value: 0.551423286
+        unit: Pa
+        rel_tol: 1.0e-06
+      gas_share:
+        value: 0.644569415
+        unit: '1'
+        rel_tol: 1.0e-06
+      radiant_flux:
+        value: 18.6521528
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      total_flux:
+        value: 92.7107505
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 185.421501
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-9003-B1
+  title: Air at ordinary pressure
+  kind: boundary
+  source: 'Nearly ordinary conduction: 0.0262·200/... with the conductivity of still air at 300 K.'
+  inputs:
+    gas: air
+    pressure: 101325 Pa
+    gap: 5 mm
+    inner_temperature: 290 K
+    outer_temperature: 310 K
+  expect:
+    warnings:
+    - little_gain
+    results:
+      gas_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.001
+      gas_flux:
+        value: 105.6
+        unit: W/m**2
+        rel_tol: 0.01
+- id: H-9003-B2
+  title: Sphere
+  kind: boundary
+  source: 's_e = s·r/(r + s): 0.02·0.1/0.12 m.'
+  inputs:
+    gas: helium
+    pressure: 0.01 Pa
+    gap: 20 mm
+    inner_temperature: 77 K
+    outer_temperature: 300 K
+    gas_conductivity: 0.11 W/(m*K)
+    shape: spheres
+    inner_diameter: 200 mm
+  expect:
+    results:
+      continuum_flux:
+        value: 1471.8
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-9003-R1
+  title: Hydrogen without its conductivity
+  kind: reject
+  source: Only that of air is built in.
+  inputs:
+    gas: hydrogen
+    pressure: 0.01 Pa
+    gap: 10 mm
+    inner_temperature: 77 K
+    outer_temperature: 300 K
+  expect_error: missing_input
+- id: H-9003-R2
+  title: Equal temperatures
+  kind: reject
+  source: No heat flows.
+  inputs:
+    gas: helium
+    pressure: 0.01 Pa
+    gap: 10 mm
+    inner_temperature: 77 K
+    outer_temperature: 77 K
+    gas_conductivity: 0.11 W/(m*K)
+  expect_error: out_of_scope

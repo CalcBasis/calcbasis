@@ -1,0 +1,168 @@
+calculation: mechanical/H-9102
+cases:
+- id: H-9102-V1
+  title: Processor cooler with 30 m³/h
+  kind: cross_check
+  source: Flow and temperature that start between two plates, marched along the fins in finite differences. Air properties
+    of Table A.6 of A Heat Transfer Textbook.
+  inputs:
+    width: 60 mm
+    length: 60 mm
+    fin_height: 25 mm
+    fin_thickness: 0.5 mm
+    fins: 30
+    conductivity: 200 W/(m*K)
+    air_flow: 30 m**3/h
+    heat: 60 W
+    air_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 0.238439228
+        unit: K/W
+        rel_tol: 0.02
+      base:
+        value: 39.3063537
+        unit: degC
+        rel_tol: 0.02
+      air_outlet:
+        value: 31.0451944
+        unit: degC
+        rel_tol: 0.01
+      pressure_loss:
+        value: 112.547495
+        unit: Pa
+        rel_tol: 0.03
+      air_power:
+        value: 0.937895792
+        unit: W
+        rel_tol: 0.03
+      fin_gap:
+        value: 1.55172414
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 7.48250252
+        unit: m/s
+        rel_tol: 0.01
+      reynolds:
+        value: 1464.02993
+        unit: '1'
+        rel_tol: 0.015
+      coefficient:
+        value: 78.7770248
+        unit: W/(m**2*K)
+        rel_tol: 0.035
+      fin_efficiency:
+        value: 0.764216661
+        unit: '1'
+        rel_tol: 0.02
+      flow_part:
+        value: 0.422553119
+        unit: '1'
+        rel_tol: 0.02
+- id: H-9102-V2
+  title: Larger sink of 120 × 150 mm
+  kind: cross_check
+  source: The same numerical solution.
+  inputs:
+    width: 120 mm
+    length: 150 mm
+    fin_height: 40 mm
+    fin_thickness: 1 mm
+    fins: 31
+    conductivity: 180 W/(m*K)
+    air_flow: 60 m**3/h
+    heat: 150 W
+    air_temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 0.107967834
+        unit: K/W
+        rel_tol: 0.02
+      base:
+        value: 56.1951751
+        unit: degC
+        rel_tol: 0.02
+      air_outlet:
+        value: 47.936662
+        unit: degC
+        rel_tol: 0.01
+      pressure_loss:
+        value: 45.866974
+        unit: Pa
+        rel_tol: 0.03
+      air_power:
+        value: 0.764449566
+        unit: W
+        rel_tol: 0.03
+      fin_gap:
+        value: 2.96666667
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 4.74097519
+        unit: m/s
+        rel_tol: 0.01
+      reynolds:
+        value: 1618.20192
+        unit: '1'
+        rel_tol: 0.015
+      coefficient:
+        value: 41.7916353
+        unit: W/(m**2*K)
+        rel_tol: 0.035
+      fin_efficiency:
+        value: 0.808933477
+        unit: '1'
+        rel_tol: 0.02
+      flow_part:
+        value: 0.490063364
+        unit: '1'
+        rel_tol: 0.02
+- id: H-9102-B1
+  title: Wide gaps with turbulent flow
+  kind: boundary
+  source: Equation of Gnielinski by hand at Re = 23 000.
+  inputs:
+    width: 121 mm
+    length: 200 mm
+    fin_height: 50 mm
+    fin_thickness: 1 mm
+    fins: 13
+    conductivity: 200 W/(m*K)
+    air_flow: 400 m**3/h
+    heat: 100 W
+    air_temperature: 25 degC
+  expect:
+    results:
+      reynolds:
+        value: 23751.8499
+        unit: '1'
+        rel_tol: 0.01
+      coefficient:
+        value: 86.0300066
+        unit: W/(m**2*K)
+        rel_tol: 0.015
+      pressure_loss:
+        value: 446.134756
+        unit: Pa
+        rel_tol: 0.01
+- id: H-9102-R1
+  title: Hardly any air
+  kind: reject
+  source: 60 W would warm 0.5 m³/h by more than 200 K.
+  inputs:
+    width: 60 mm
+    length: 60 mm
+    fin_height: 25 mm
+    fin_thickness: 0.5 mm
+    fins: 30
+    conductivity: 200 W/(m*K)
+    air_flow: 0.5 m**3/h
+    heat: 60 W
+    air_temperature: 25 degC
+  expect_error: out_of_scope
