@@ -1,0 +1,213 @@
+calculation: mechanical/H-6105
+cases:
+- id: H-6105-V1
+  title: Loop of 1 km at −40 °C
+  kind: cross_check
+  source: Temperature along the pipe by numerical integration, the flow by root finding; times by quadrature.
+  inputs:
+    length: 1000 m
+    bore: 102.3 mm
+    pipe_diameter: 114.3 mm
+    insulation_thickness: 50 mm
+    insulation_conductivity: 0.035 W/(m*K)
+    ambient_temperature: -40 degC
+    inlet_temperature: 7 degC
+    end_temperature: 4 degC
+    flow: 3000 kg/h
+  expect:
+    no_warnings: true
+    results:
+      needed_flow:
+        value: 4432.97646
+        unit: kg/h
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 15.5893005
+        unit: kW
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.149813785
+        unit: m/s
+        rel_tol: 1.0e-06
+      loss_per_kelvin:
+        value: 0.342746194
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      time_to_zero:
+        value: 2.67927781
+        unit: h
+        rel_tol: 1.0e-07
+      time_to_ice:
+        value: 11.1012357
+        unit: h
+        rel_tol: 1.0e-06
+      actual_end:
+        value: 2.63537164
+        unit: degC
+        rel_tol: 1.0e-06
+      actual_heat:
+        value: 15.3489431
+        unit: kW
+        rel_tol: 1.0e-06
+      safe_length:
+        value: 1654.65388
+        unit: m
+        rel_tol: 1.0e-07
+- id: H-6105-V2
+  title: Bare service line with a running tap
+  kind: cross_check
+  source: The same for a bare pipe with a flow that is too small.
+  inputs:
+    length: 30 m
+    bore: 20.9 mm
+    pipe_diameter: 26.7 mm
+    ambient_temperature: -10 degC
+    inlet_temperature: 8 degC
+    flow: 20 kg/h
+  expect:
+    warnings:
+    - freezes
+    results:
+      needed_flow:
+        value: 132.360671
+        unit: kg/h
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 0.930936719
+        unit: kW
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.107170191
+        unit: m/s
+        rel_tol: 1.0e-06
+      loss_per_kelvin:
+        value: 2.0970131
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      time_to_zero:
+        value: 0.0349646578
+        unit: h
+        rel_tol: 1.0e-07
+      time_to_ice:
+        value: 0.30293128
+        unit: h
+        rel_tol: 1.0e-06
+      actual_end:
+        value: -8.77002964
+        unit: degC
+        rel_tol: 1.0e-06
+      actual_heat:
+        value: 0.393164028
+        unit: kW
+        rel_tol: 1.0e-06
+      safe_length:
+        value: 6.57140951
+        unit: m
+        rel_tol: 1.0e-07
+- id: H-6105-V3
+  title: By hand
+  kind: hand_calculation
+  source: m_n = U_l·L/[c·ln(47/44)].
+  inputs:
+    length: 1000 m
+    bore: 102.3 mm
+    pipe_diameter: 114.3 mm
+    insulation_thickness: 50 mm
+    insulation_conductivity: 0.035 W/(m*K)
+    ambient_temperature: -40 degC
+    inlet_temperature: 7 degC
+    end_temperature: 4 degC
+  expect:
+    no_warnings: true
+    results:
+      needed_flow:
+        value: 4432.97646
+        unit: kg/h
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 15.5893005
+        unit: kW
+        rel_tol: 1.0e-06
+      time_to_zero:
+        value: 2.67927781
+        unit: h
+        rel_tol: 1.0e-06
+- id: H-6105-B1
+  title: Checked flow equal to the needed one
+  kind: boundary
+  source: The water ends at the wanted temperature.
+  inputs:
+    length: 1000 m
+    bore: 102.3 mm
+    pipe_diameter: 114.3 mm
+    insulation_thickness: 50 mm
+    insulation_conductivity: 0.035 W/(m*K)
+    ambient_temperature: -40 degC
+    inlet_temperature: 7 degC
+    end_temperature: 4 degC
+    flow: 4432.976455 kg/h
+  expect:
+    results:
+      actual_end:
+        value: 4.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-6105-P1
+  title: Very long bare pipe
+  kind: hand_calculation
+  source: Warning above 3 m/s.
+  inputs:
+    length: 20 km
+    bore: 100 mm
+    pipe_diameter: 110 mm
+    ambient_temperature: -30 degC
+    inlet_temperature: 5 degC
+  expect:
+    warnings:
+    - fast
+    results:
+      needed_flow:
+        value: 1644885.5
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: H-6105-R1
+  title: No frost
+  kind: reject
+  source: The air is above 0 °C.
+  inputs:
+    length: 1000 m
+    bore: 102.3 mm
+    pipe_diameter: 114.3 mm
+    insulation_thickness: 50 mm
+    insulation_conductivity: 0.035 W/(m*K)
+    ambient_temperature: 3 degC
+    inlet_temperature: 7 degC
+    end_temperature: 4 degC
+  expect_error: out_of_scope
+- id: H-6105-R2
+  title: End warmer than the inlet
+  kind: reject
+  source: Water does not warm up in cold air.
+  inputs:
+    length: 1000 m
+    bore: 102.3 mm
+    pipe_diameter: 114.3 mm
+    insulation_thickness: 50 mm
+    insulation_conductivity: 0.035 W/(m*K)
+    ambient_temperature: -40 degC
+    inlet_temperature: 7 degC
+    end_temperature: 9 degC
+  expect_error: out_of_scope
+- id: H-6105-R3
+  title: Insulation without conductivity
+  kind: reject
+  source: It is needed.
+  inputs:
+    length: 1000 m
+    bore: 102.3 mm
+    pipe_diameter: 114.3 mm
+    insulation_thickness: 50 mm
+    ambient_temperature: -40 degC
+    inlet_temperature: 7 degC
+    end_temperature: 4 degC
+  expect_error: missing_input
