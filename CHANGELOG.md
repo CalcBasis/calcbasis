@@ -16,6 +16,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-25
 
+- **Engine** · search_calculations understands Chinese typed with wrong characters that sound right (焊逢 for 焊缝) and pinyin (luoshuan for 螺栓), and reports what it read in spelling_corrections. The search box on the website does the same and knows the synonyms of the engine. Reason: Most Chinese is typed by sound: such slips led to unrelated calculations, and pinyin found nothing.
 - `mechanical/A-1008` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-2005` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-2406` 1.0.0 · added · First release.
@@ -246,6 +247,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-1202` 1.0.0 · added · First release.
 - `mechanical/H-1204` 1.0.0 · added · First release.
 - `mechanical/H-1205` 1.0.0 · added · First release.
+- `mechanical/H-1206` 1.0.0 · added · First release.
 - `mechanical/H-1307` 1.0.0 · added · First release.
 - `mechanical/H-1401` 1.0.0 · added · First release.
 - `mechanical/H-1402` 1.0.0 · added · First release.
@@ -253,6 +255,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-1406` 1.0.0 · added · First release.
 - `mechanical/H-2010` 1.0.0 · added · First release.
 - `mechanical/H-2011` 1.0.0 · added · First release.
+- `mechanical/H-2012` 1.0.0 · added · First release.
 - `mechanical/H-2105` 1.0.0 · added · First release.
 - `mechanical/H-2106` 1.0.0 · added · First release.
 - `mechanical/H-2203` 1.0.0 · added · First release.
@@ -280,10 +283,13 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-4103` 1.0.0 · added · First release.
 - `mechanical/H-4105` 1.0.0 · added · First release.
 - `mechanical/H-4106` 1.0.0 · added · First release.
+- `mechanical/H-4107` 1.0.0 · added · First release.
+- `mechanical/H-4108` 1.0.0 · added · First release.
 - `mechanical/H-4109` 1.0.0 · added · First release.
 - `mechanical/H-4201` 1.0.0 · added · First release.
 - `mechanical/H-4202` 1.0.0 · added · First release.
 - `mechanical/H-4203` 1.0.0 · added · First release.
+- `mechanical/H-4204` 1.0.0 · added · First release.
 - `mechanical/H-4302` 1.0.0 · added · First release.
 - `mechanical/H-4305` 1.0.0 · added · First release.
 - `mechanical/H-5101` 1.0.0 · added · First release.
@@ -306,7 +312,11 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-6107` 1.0.0 · added · First release.
 - `mechanical/H-6203` 1.0.0 · added · First release.
 - `mechanical/H-6204` 1.0.0 · added · First release.
+- `mechanical/H-7004` 1.0.0 · added · First release.
 - `mechanical/H-7007` 1.0.0 · added · First release.
+- `mechanical/H-7008` 1.0.0 · added · First release.
+- `mechanical/H-7103` 1.0.0 · added · First release.
+- `mechanical/H-7104` 1.0.0 · added · First release.
 - `mechanical/H-7105` 1.0.0 · added · First release.
 - `mechanical/H-7201` 1.0.0 · added · First release.
 - `mechanical/H-7202` 1.0.0 · added · First release.
@@ -322,6 +332,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-8004` 1.0.0 · added · First release.
 - `mechanical/H-8005` 1.0.0 · added · First release.
 - `mechanical/H-8007` 1.0.0 · added · First release.
+- `mechanical/H-8008` 1.0.0 · added · First release.
 - `mechanical/H-8101` 1.0.0 · added · First release.
 - `mechanical/H-8102` 1.0.0 · added · First release.
 - `mechanical/H-8103` 1.0.0 · added · First release.
@@ -333,6 +344,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-8203` 1.0.0 · added · First release.
 - `mechanical/H-8204` 1.0.0 · added · First release.
 - `mechanical/H-9001` 1.0.0 · added · First release.
+- `mechanical/H-9002` 1.0.0 · added · First release.
 - `mechanical/H-9003` 1.0.0 · added · First release.
 - `mechanical/H-9005` 1.0.0 · added · First release.
 - `mechanical/H-9006` 1.0.0 · added · First release.
@@ -352,6 +364,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-9202` 1.0.0 · added · First release.
 - `mechanical/H-9203` 1.0.0 · added · First release.
 - `mechanical/H-9204` 1.0.0 · added · First release.
+- `mechanical/H-9205` 1.0.0 · added · First release.
 - `mechanical/H-9301` 1.0.0 · added · First release.
 - `mechanical/H-9302` 1.0.0 · added · First release.
 - `mechanical/H-9303` 1.0.0 · added · First release.

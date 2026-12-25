@@ -20,6 +20,8 @@ import calcbasis_mechanical  # noqa: F401  (registers the pack)
 from calcbasis import api, editions, validation
 from calcbasis.model import Source
 from calcbasis.registry import default_registry
+from calcbasis_mechanical.pinyin import PINYIN
+from calcbasis_mechanical.search_terms import SYNONYMS
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
@@ -151,6 +153,7 @@ def main() -> int:
                 "errata": errata(),
                 "notes": note_runs(),
                 "keywords": keywords,
+                "search_terms": {"synonyms": SYNONYMS, "pinyin": PINYIN.strip()},
                 "short_id_pages": redirects,
             },
             ensure_ascii=False,
