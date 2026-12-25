@@ -1,0 +1,108 @@
+calculation: mechanical/H-2204
+cases:
+- id: H-2204-V1
+  title: Frost in moist silt
+  kind: cross_check
+  source: Freezing followed with a finite volume model that carries the latent heat, 1200 cells.
+  inputs:
+    surface_index: 1000 K*day
+    duration: 150 day
+    ground_offset: 4 delta_degC
+    conductivity: 1.8 W/(m*K)
+    dry_density: 1700 kg/m**3
+    water_content: 0.15
+    solid_specific_heat: 840 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 1.63896593
+        unit: m
+        rel_tol: 0.005
+      stefan_depth:
+        value: 1.91302381
+        unit: m
+        rel_tol: 1.0e-06
+      thermal_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      fusion_parameter:
+        value: 0.175217522
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_difference:
+        value: 6.66666667
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      latent_heat_volume:
+        value: 84.9915
+        unit: MJ/m**3
+        rel_tol: 1.0e-06
+      heat_capacity:
+        value: 2.2338
+        unit: MJ/(m**3*K)
+        rel_tol: 1.0e-06
+- id: H-2204-V2
+  title: Dry gravel, where stored heat counts
+  kind: cross_check
+  source: The same model; the factor falls to about 0.7.
+  inputs:
+    surface_index: 1500 K*day
+    duration: 200 day
+    ground_offset: 3 delta_degC
+    conductivity: 1.2 W/(m*K)
+    dry_density: 1400 kg/m**3
+    water_content: 0.05
+    solid_specific_heat: 840 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 2.94922148
+        unit: m
+        rel_tol: 0.005
+- id: H-2204-B1
+  title: Very wet peat at 0 °C
+  kind: boundary
+  source: 'With much water and no offset the Stefan depth holds: λ → 1 − μ/6.'
+  inputs:
+    surface_index: 100 K*day
+    duration: 150 day
+    ground_offset: 0 delta_degC
+    conductivity: 1.8 W/(m*K)
+    dry_density: 200 kg/m**3
+    water_content: 4
+    solid_specific_heat: 840 J/(kg*K)
+  expect:
+    results:
+      depth_factor:
+        value: 0.998876554
+        unit: '1'
+        rel_tol: 0.0001
+- id: H-2204-R1
+  title: Dry ground
+  kind: reject
+  source: Without water nothing freezes.
+  inputs:
+    surface_index: 1000 K*day
+    duration: 150 day
+    ground_offset: 4 delta_degC
+    conductivity: 1.8 W/(m*K)
+    dry_density: 1700 kg/m**3
+    water_content: 0
+    solid_specific_heat: 840 J/(kg*K)
+  expect_error: out_of_scope
+- id: H-2204-R2
+  title: Frost of one degree-day on warm ground
+  kind: reject
+  source: The season is far too weak for the method.
+  inputs:
+    surface_index: 1 K*day
+    duration: 150 day
+    ground_offset: 10 delta_degC
+    conductivity: 1.8 W/(m*K)
+    dry_density: 1700 kg/m**3
+    water_content: 0.15
+    solid_specific_heat: 840 J/(kg*K)
+  expect_error: out_of_scope

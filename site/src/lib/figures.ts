@@ -19,7 +19,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'tower-ring' | 'antenna-tower-legs' | 'tower-pier' | 'solar-support' | 'water-behind-wall' | 'u-trench' | 'anchor-pockets' | 'cave-below-footing' | 'sump-in-raft' | 'layered-soil-stress' | 'liquefaction-settlement' | 'settlement-forecast' | 'hot-chimney-base' | 'shell-footing' | 'box-wall-opening' | 'floor-joints' | 'movement-joints' | 'turbine-forces' | 'turbine-frame-sizes' | 'hillside-wall' | 'growing-building-piles' | 'cone-wave-test' | 'cracked-rock-footing' | 'composite-pile' | 'small-piles' | 'uplift-h-pile' | 'frozen-pile' | 'scour-pile' | 'spreading-ground' | 'press-block' | 'wave-trench' | 'pile-vibration' | 'tower-surface-base' | 'motor-frames' | 'two-machine-slab' | 'crusher-walls' | 'mill-foundation' | 'shaking-table' | 'load-cell-test' | 'displacement-pile' | 'pile-on-rock' | 'thaw-footing' | 'vented-footing'
   | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift'
   | 'crane-equalizer' | 'crane-gantry-frame' | 'crane-overhang-girder' | 'crane-lattice-boom' | 'crane-boom-overlap' | 'crane-luffing-cylinder' | 'crane-a-frame' | 'crane-wall-jib' | 'crane-mast-panel' | 'crane-mast-ties' | 'crane-tie-rods' | 'crane-crawler-pressure' | 'crane-tandem-lift' | 'crane-cableway' | 'crane-friction-bolts' | 'crane-girder-moments' | 'crane-offset-rail' | 'crane-boom-sideways' | 'crane-boom-forces' | 'crane-stepped-boom' | 'crane-mast-foot' | 'crane-load-curve' | 'crane-crawler-mats' | 'crane-portal-corners' | 'crane-load-history' | 'crane-box-section' | 'crane-lattice-section' | 'crane-boom-luffing-plane' | 'crane-column-base' | 'crane-tipping-edges' | 'crane-tipping-load' | 'crane-walkway' | 'crane-load-swing' | 'crane-collision' | 'crane-uneven-rail' | 'crane-knuckle-boom' | 'crane-stiff-leg-derrick' | 'crane-storm-lashing' | 'crane-weathervaning' | 'crane-girder-strengthening' | 'crane-hoist-shock' | 'crane-frame-temperature' | 'crane-combined-stress' | 'crane-side-trolley' | 'crane-level-luffing' | 'crane-floor-ceiling-jib' | 'crane-wall-travelling-jib' | 'crane-quay-legs' | 'crane-cable-tower' | 'crane-gantry-deflection' | 'crane-boom-raising' | 'crane-double-lever-forces' | 'crane-cross-base' | 'crane-internal-climbing' | 'crane-bridge-launcher' | 'crane-stacker-mast' | 'crane-rail-on-ground' | 'crane-slew-inertia' | 'crane-vibration-decay' | 'crane-jib-push' | 'crane-luffing-tower' | 'crane-outrigger-beam' | 'crane-pick-carry' | 'crane-slewing-column' | 'crane-center-pivot' | 'crane-gantry-sway' | 'crane-articulated-jib' | 'crane-flat-top-jib' | 'crane-tower-head' | 'crane-union-purchase' | 'crane-floating-heel' | 'crane-anchor-pin' | 'crane-hook-crosshead' | 'crane-sill-beam' | 'crane-quay-stays' | 'crane-rail-clamp' | 'crane-wheel-slip' | 'crane-rail-line-load' | 'crane-drum-support' | 'crane-container-spreader' | 'crane-strain-rosette' | 'crane-skew-frame' | 'crane-girder-diaphragm' | 'crane-underslung-hanger' | 'crane-boom-foot' | 'crane-boom-balance' | 'crane-jib-rollers' | 'crane-girder-erector' | 'crane-support-loads' | 'crane-luffing-inertia' | 'crane-load-cases' | 'crane-stepped-girder-end' | 'crane-load-boom-gap' | 'crane-stability-checks' | 'crane-test-load' | 'crane-hoist-life' | 'crane-corroded-girder' | 'crane-earthquake' | 'crane-total-wind' | 'crane-web-splice' | 'crane-gantry-braking' | 'crane-leg-flange' | 'crane-embedded-leg' | 'crane-magnet-beam' | 'crane-girder-frequency' | 'crane-gantry-corners' | 'crane-boom-section' | 'crane-pillar-jib' | 'crane-jib-two-ties' | 'crane-chord-bending' | 'crane-climbing-balance' | 'crane-gin-pole' | 'crane-ballast-range' | 'crane-slewing-ring' | 'crane-trolley-wheels' | 'crane-boom-geometry' | 'crane-mast-sway' | 'crane-jib-single-tie' | 'crane-jib-chords' | 'crane-counterweight' | 'crane-four-ties' | 'crane-guyed-derrick' | 'crane-travel-inertia' | 'crane-slewing' | 'crane-stress' | 'crane-weld-joint' | 'crane-fatigue' | 'crane-panel' | 'crane-strut' | 'crane-built-up' | 'crane-taper' | 'crane-box-stress' | 'crane-wheel-spread' | 'crane-rail-diaphragms' | 'crane-wheel-base' | 'crane-end-carriage'
-  | 'crane-japan-combinations' | 'crane-japan-wind' | 'crane-japan-stress' | 'ship-crane-hoist' | 'ship-crane-heel' | 'ship-crane-pedestal' | 'crane-japan-stability' | 'crane-tipping-angle' | 'crane-iso-hoist-factor' | 'crane-rail-step' | 'crane-rigid-mast' | 'crane-block-turning' | 'crane-portal-jib' | 'tower-erection-stability' | 'mobile-crane-slope' | 'crane-tipping-curve' | 'crane-slip-centre' | 'crane-gust-height' | 'crane-buckling-coefficient' | 'crane-semi-gantry' | 'crane-lattice-mast' | 'crane-rail-skate' | 'crane-strain-test' | 'crane-drive-factor' | 'crane-girder-joint' | 'crane-chord-panel' | 'crane-tie-rod-pin' | 'crane-wall-anchor'
+  | 'crane-japan-combinations' | 'crane-japan-wind' | 'crane-japan-stress' | 'ship-crane-hoist' | 'ship-crane-heel' | 'ship-crane-pedestal' | 'crane-japan-stability' | 'crane-tipping-angle' | 'crane-iso-hoist-factor' | 'crane-rail-step' | 'crane-rigid-mast' | 'crane-block-turning' | 'crane-portal-jib' | 'tower-erection-stability' | 'mobile-crane-slope' | 'crane-tipping-curve' | 'crane-slip-centre' | 'crane-gust-height' | 'crane-buckling-coefficient' | 'crane-semi-gantry' | 'crane-lattice-mast' | 'crane-rail-skate' | 'crane-strain-test' | 'crane-drive-factor' | 'crane-girder-joint' | 'crane-chord-panel' | 'crane-tie-rod-pin' | 'crane-wall-anchor' | 'crane-rope-drop' | 'crane-camber-stages' | 'crane-guide-pulley' | 'crane-crawler-frame' | 'crane-four-girders' | 'crane-lift-tower' | 'crane-side-loads' | 'crane-tyre-gantry' | 'crane-boom-sag' | 'crane-rail-base' | 'crane-climb-beams' | 'crane-festoon' | 'crane-box-pressure'
   | 'footing-pressure' | 'footing-depth' | 'rock-footing' | 'weak-layer' | 'plain-footing' | 'wall-footing' | 'footing-punch' | 'footing-shear' | 'footing-moment' | 'footing-bars' | 'footing-details'
   | 'building-on-layers' | 'frame-settlement' | 'combined-footing' | 'strip-beam' | 'strip-section' | 'tie-beam' | 'socket-footing' | 'starter-bars' | 'embedded-plate' | 'slab-bars' | 'pad-shear' | 'column-dowels' | 'footing-bar-end' | 'punching-moment' | 'inclined-footing' | 'pressure-settlement' | 'tilted-footing' | 'base-depth' | 'frost-depth' | 'rebar-section' | 'slab-shear' | 'local-pressure' | 'rebar-anchorage' | 'phase-block' | 'plasticity-scale' | 'blow-count' | 'oedometer-curve' | 'soil-modulus' | 'bearing-failure' | 'seismic-footing' | 'liquefaction-layers' | 'soil-column' | 'point-load' | 'stress-below' | 'load-spread' | 'settlement-layers' | 'neighbour-footings' | 'settlement-dish' | 'strain-influence' | 'clay-layer' | 'footing-weight' | 'column-loads' | 'round-base' | 'ring-base' | 'octagon-base' | 'effective-area' | 'lift-off' | 'footing-forces' | 'slope-edge' | 'uplift-cone' | 'floating-basement' | 'top-bars'
   | 'wind-profile'
@@ -31,12 +31,16 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
   | 'suction-acceleration' | 'static-regain' | 'converter-motor'
   | 'curve-hump' | 'volute-sections' | 'wear-ring' | 'crank-torque' | 'rod-reversal'
+  | 'impeller-thrust' | 'canopy-hood' | 'stack-draft' | 'outgassing-decay'
+  | 'balance-drum' | 'decoupler-loop' | 'building-zones' | 'priming-line' | 'machine-base'
+  | 'jet-pump' | 'plant-room' | 'duct-bend-thrust' | 'choke-filter' | 'hand-pump'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'layered-stack' | 'heated-conductor' | 'moving-source' | 'ice-cover' | 'ground-frost' | 'freezing-index' | 'phase-change-store' | 'phase-change-plate' | 'water-properties' | 'annulus-factors' | 'small-surface' | 'tube-row-radiation' | 'cavity-hole' | 'gas-space' | 'tilted-sun'
   | 'heat-flow-meter' | 'tapered-fin' | 'plate-flow' | 'cross-flow-cylinder' | 'tube-entry' | 'duct-section' | 'rough-tube-wall' | 'duct-run' | 'insulated-air-duct' | 'inclined-plate' | 'cabinet-cooling' | 'air-properties'
   | 'lumped-body' | 'sensor-lag' | 'plate-cooling' | 'round-cooling' | 'short-bodies' | 'thick-body' | 'contact-pair' | 'ground-wave' | 'freezing-layer' | 'round-freezing' | 'freezing-food' | 'heat-store' | 'radiation-spectrum' | 'radiation-shields' | 'radiant-enclosure' | 'reradiating-walls' | 'surface-exchange' | 'view-factor-rectangles' | 'view-factor-discs' | 'crossed-strings' | 'night-sky'
   | 'double-barrel'
@@ -6576,6 +6580,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { l: 'l', sp: 's_p', hp: 'h_p', P: 'P', q: 'q', FH: 'F_H' },
     caption: 'Left the moving load on the walkway, right the side force on the hand rail.',
   },
+  'mechanical/K-8104': {
+    figure: 'crane-festoon', title: 'Cable loops, parked and stretched',
+    labels: { h: 'h', w: 'w', d: 'd', a: 'a', f: 'f' },
+    caption: 'Parked loops hang deep and load a short piece of the rail. Stretched loops are flat and pull more.',
+  },
   'mechanical/K-8105': {
     figure: 'crane-drum-support', title: 'Drum on two supports',
     labels: { l: 'l', x1: 'x_1', x2: 'x_2', S: 'S', D: 'D', de: 'δ', h: 'h' },
@@ -6595,6 +6604,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-magnet-beam', title: 'Lifting beam with four magnets',
     labels: { S: 'S', h: 'h', s: 's', x: 'x_i', q: 'q_i', L: 'L' },
     caption: 'The slings hold the beam at two points, and each magnet pulls it down with its own load.',
+  },
+  'mechanical/K-8109': {
+    figure: 'crane-box-pressure', title: 'Box girder with air pressure and water',
+    labels: { h: 'h', B: 'B', b: 'b', dp: 'Δ p' },
+    caption: 'Warm air presses on all plates. Water adds weight at the bottom.',
   },
   'mechanical/K-8201': {
     figure: 'crane-test-load', title: 'Jib with fly jib and test load',
@@ -7016,6 +7030,96 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { k: 'k', nu: 'ν', rho: 'ρ', t: 't' },
     caption: 'Take the values at the mean of surface and air temperature.',
   },
+  'mechanical/H-1008': {
+    figure: 'layered-stack', title: 'Across, along and at an angle',
+    labels: { kn: 'k_n', kp: 'k_p', th: 'θ', di: 'd_i' },
+    caption: 'A thin layer of glue across the way of the heat counts more than thick metal beside it.',
+  },
+  'mechanical/H-1104': {
+    figure: 'heated-conductor', title: 'Insulated wire and flat bar',
+    labels: { D: 'D', s: 's', tx: 't_x', k: 'k', ta: 't_a', h: 'h', b: 'b', a: 'a', q: 'q_L' },
+    caption: 'The conductor gets hotter until it gives off as much heat as the current produces.',
+  },
+  'mechanical/H-2105': {
+    figure: 'moving-source', title: 'Heat trails behind the source',
+    labels: { Q: 'Q', v: 'v', r: 'r', tp: 't_p', xp: 'x_p', ti: 't_i' },
+    caption: 'The faster the source, the longer and narrower the hot zone.',
+  },
+  'mechanical/H-2203': {
+    figure: 'ice-cover', title: 'Ice under snow',
+    labels: { ds: 'd_s', x: 'x', ks: 'k_s', k: 'k', h: 'h' },
+    caption: 'Snow conducts far worse than ice, so a thin cover counts more than much ice.',
+  },
+  'mechanical/H-2204': {
+    figure: 'ground-frost', title: 'The front in uniform ground',
+    labels: { X: 'X', k: 'k', Is: 'I_s', dt0: 'Δ t_0' },
+    caption: 'The water in the soil gives off its heat of freezing at the front. This heat has to leave through the frozen part.',
+  },
+  'mechanical/H-2205': {
+    figure: 'ground-frost', title: 'Pavement, insulation and soil',
+    labels: { lay: 'X', X: 'X', xn: 'x_n', Is: 'I_s', dt0: 'Δ t_0', ld: 'd_i' },
+    caption: 'Each layer uses up part of the frost of the winter. What is left decides how far the front goes in the next one.',
+  },
+  'mechanical/H-2206': {
+    figure: 'freezing-index', title: 'Cold and warm season',
+    labels: { If: 'I_f', It: 'I_t', tm: 't_m', A: 'A', tf: 'τ_f' },
+    caption: 'Both indices are areas under the wave of the temperature. Their difference is the yearly mean times 365 days.',
+  },
+  'mechanical/H-2301': {
+    figure: 'phase-change-store', title: 'Heat taken up at one temperature',
+    labels: { t1: 't_1', tm: 't_m', t2: 't_2', Qs: 'Q_s', Qr: 'Q_r', Ql: 'Q_l' },
+    caption: 'The closer the two temperatures lie to the melting point, the larger the share of latent heat.',
+  },
+  'mechanical/H-2303': {
+    figure: 'phase-change-plate', title: 'Melt between the fins',
+    labels: { q: 'q', tp: 't_p', tm: 't_m', s: 's', k: 'k', kf: 'k_f' },
+    caption: 'The plate stays near the melting temperature as long as there is solid left.',
+  },
+  'mechanical/H-3401': {
+    figure: 'water-properties', title: 'Water over the temperature',
+    labels: { mu: 'μ', k: 'k', rho: 'ρ', t: 't' },
+    caption: 'From 0 to 100 °C the viscosity falls to a sixth. Pressure matters little for the liquid.',
+  },
+  'mechanical/H-4103': {
+    figure: 'annulus-factors', title: 'Cylinder in a shell',
+    labels: { F12: 'F_12', F13: 'F_13', F22: 'F_22', L: 'L', D1: 'D_1', D2: 'D_2' },
+    caption: 'The shorter the gap beside its width, the more radiation leaves through the ends.',
+  },
+  'mechanical/H-4105': {
+    figure: 'small-surface', title: 'What a small surface sees',
+    labels: { a: 'a', b: 'b', D: 'D', c: 'c', th: 'θ', F: 'F_d2', E: 'E' },
+    caption: 'The factor is the share of the view that the target fills, weighted with the angle to the normal.',
+  },
+  'mechanical/H-4106': {
+    figure: 'tube-row-radiation', title: 'Tubes before a wall',
+    labels: { back: 'F_e', t1: 't_1', q1: 'q_1', D: 'D', s: 's', t2: 't_2', F1: 'F_1', Fe: 'F_e' },
+    caption: 'What passes between the tubes is sent back by the insulated wall and gets a second chance.',
+  },
+  'mechanical/H-4109': {
+    figure: 'cavity-hole', title: 'Hole and hollow sphere',
+    labels: { L: 'L', D: 'D', e: 'ε', ee: 'ε_e', d: 'd', t: 't' },
+    caption: 'The smaller the opening beside the wall, the blacker it looks.',
+  },
+  'mechanical/H-4201': {
+    figure: 'gas-space', title: 'Gas in a chamber',
+    labels: { L: 'L', V: 'V', A: 'A' },
+    caption: 'Four times the volume over the surface, less a tenth, stands for all the different ways to the wall.',
+  },
+  'mechanical/H-4202': {
+    figure: 'gas-space', title: 'Two gases that radiate',
+    labels: { L: 'L', tg: 't_g', tw: 't_w', eg: 'ε_g', pw: 'p_w', pc: 'p_c' },
+    caption: 'More gas along the way makes the body of gas blacker, but never quite black.',
+  },
+  'mechanical/H-4203': {
+    figure: 'gas-space', title: 'From the gas into the wall',
+    labels: { L: 'L', tg: 't_g', tw: 't_w', eg: 'ε_g', ew: 'ε_w', q: 'q', hc: 'h_c' },
+    caption: 'The wall takes up part of the radiation and reflects the rest into the gas.',
+  },
+  'mechanical/H-4302': {
+    figure: 'tilted-sun', title: 'Three kinds of light',
+    labels: { Gn: 'G_n', Gd: 'G_d', G3: 'G_3', be: 'β', th: 'θ', G: 'G' },
+    caption: 'A wall sees half the sky and the ground in front of it.',
+  },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',
     labels: { h1: 'R_i', h2: 'R_e', R: 'R' },
@@ -7095,6 +7199,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-hoist-shock', title: 'Load on a rope below a girder',
     labels: { m1: 'm_1', mQ: 'm_Q', c1: 'c_1', c2: 'c_2', v: 'v', t1: 't_1', F: 'F_max' },
     caption: 'The rope pulls more and more until the load leaves the ground. Then the load swings up and down.',
+  },
+  'mechanical/K-1111': {
+    figure: 'crane-rope-drop', title: 'Load that falls into a slack rope',
+    labels: { h: 'h', x: 'x', F: 'F', m: 'm' },
+    caption: 'The load falls freely until the rope is tight. Then the rope must stop it over a short way.',
   },
   'mechanical/K-1201': {
     figure: 'crane-travel-inertia', title: 'Trolley that starts to move',
@@ -7266,6 +7375,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { l: 'l', a: 'a', c0: 'c_0', mQ: 'm_Q', d: 'δ' },
     caption: 'Upper dashed line: camber made in the shop. Red dashed line: deflection under load. Both are drawn much too large.',
   },
+  'mechanical/K-2503': {
+    figure: 'crane-camber-stages', title: 'Camber of a girder from cutting to full load',
+    labels: { c1: 'c_1', c3: 'c_3', c5: 'c_5', l: 'l' },
+    caption: 'Each step lowers the camber. The curves are drawn much higher than they are.',
+  },
   'mechanical/K-2505': {
     figure: 'crane-girder-frequency', title: 'Girder and load as two masses',
     labels: { S: 'S', kg: 'k_g', m1: 'm_1', kr: 'k_r', lr: 'l_r', mQ: 'm_Q' },
@@ -7325,6 +7439,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-girder-diaphragm', title: 'Box girder cut across at a diaphragm',
     labels: { P: 'P', s: 's', x: 'x', b: 'b', d: 'd', bo: 'b_o', hs: 'h_s' },
     caption: 'The wheel load spreads in the flange and reaches the diaphragm on a short width.',
+  },
+  'mechanical/K-3110': {
+    figure: 'crane-side-loads', title: 'Box girder with a walkway on one side',
+    labels: { ew: 'e_w', ep: 'e_p', Am: 'A_m', mw: 'm_w', mp: 'm_p' },
+    caption: 'The walkway twists the box. Pipes on the other side twist it back a little.',
   },
   'mechanical/K-3212': {
     figure: 'crane-underslung-hanger', title: 'Runway with two trolleys, and one hanger',
@@ -7416,6 +7535,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { F1: 'F_1', F2: 'F_2', e: 'e', th: 'θ', m: 'm' },
     caption: 'As the block turns, the hooks come closer in plan and the upper one takes more weight.',
   },
+  'mechanical/K-3415': {
+    figure: 'crane-tyre-gantry', title: 'Gantry crane on tyres from the front',
+    labels: { y: 'y', S: 'S', mt: 'm_t', mQ: 'm_Q', R: 'R' },
+    caption: 'The closer the trolley is to one side, the more load goes to the tyres there.',
+  },
   'mechanical/K-4001': {
     figure: 'crane-lattice-boom', title: 'Boom on luffing ropes',
     labels: { L: 'L', th: 'θ', be: 'β', T: 'T', FQ: 'F_Q' },
@@ -7445,6 +7569,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-boom-raising', title: 'Boom at its first lift',
     labels: { L: 'L', a: 'a', yA: 'y_A', xA: 'x_A', S: 'S', V: 'V', mb: 'm_b', mh: 'm_h', be: 'β' },
     caption: 'The ropes pull at a flat angle and press the boom against its foot.',
+  },
+  'mechanical/K-4012': {
+    figure: 'crane-boom-sag', title: 'Boom that sags between foot and head',
+    labels: { th: 'θ', de: 'δ', L: 'L', N0: 'N_0', q: 'q' },
+    caption: 'The weight bends the boom. The axial force then acts beside its axis and bends it more.',
   },
   'mechanical/K-4015': {
     figure: 'crane-boom-geometry', title: 'Boom with a jib beside a building',
@@ -7505,6 +7634,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-double-lever-forces', title: 'Forces in boom, jib and tie bar',
     labels: { L: 'L', f: 'f', r: 'r', mQ: 'm_Q', Fs: 'F_s', Z: 'Z', N: 'N', Fz: 'F_z', MO: 'M_O' },
     caption: 'The tie bar holds the rear end of the jib down. Load and tie bar together press on the boom.',
+  },
+  'mechanical/K-4209': {
+    figure: 'crane-guide-pulley', title: 'Boom with a guide pulley on the tower',
+    labels: { L: 'L', th: 'θ', H: 'H', d: 'd', m: 'm' },
+    caption: 'When the boom rises, the distance d gets shorter and lets out rope, so the hook stays level.',
   },
   'mechanical/K-4301': {
     figure: 'crane-pillar-jib', title: 'Column and jib under load',
@@ -7575,6 +7709,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-cross-base', title: 'Cross base from the side and from above',
     labels: { V: 'V', M: 'M', H: 'H', h: 'h', mB: 'm_B', b: 'b', s: 's', R1: 'R_1', R2: 'R_2', R3: 'R_3' },
     caption: 'With the jib over a corner, this corner gets the most and the opposite one the least.',
+  },
+  'mechanical/K-5012': {
+    figure: 'crane-rail-base', title: 'Travelling base from above',
+    labels: { a: 'a', b: 'b', th: 'θ', R1: 'R_1', R2: 'R_2', R3: 'R_3', R4: 'R_4', M: 'M' },
+    caption: 'The jib points to the right. The corner next to it gets the most load.',
   },
   'mechanical/K-5101': {
     figure: 'crane-jib-single-tie', title: 'Jib with one tie',
@@ -7651,6 +7790,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { V: 'V', M: 'M', H: 'H', a: 'a', l: 'l', b: 'b', Fo: 'F_o', Fu: 'F_u' },
     caption: 'The two frames press on opposite walls and hold the moment. The beams below carry the weight.',
   },
+  'mechanical/K-5209': {
+    figure: 'crane-climb-beams', title: 'Tower legs on a beam between two walls',
+    labels: { l: 'l', a: 'a', s: 's', P1: 'P_1', P2: 'P_2', A: 'A', B: 'B' },
+    caption: 'Two legs of the tower stand on each beam. Brackets carry the beam at the walls.',
+  },
   'mechanical/K-5210': {
     figure: 'crane-climbing-balance', title: 'Upper part of the crane on the climbing cylinder',
     labels: { mj: 'm_j', xj: 'x_j', mb: 'm_b', x0: 'x_0', mg: 'm_g', mc: 'm_c', Fc: 'F_c', hr: 'h_r' },
@@ -7685,6 +7829,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-crawler-mats', title: 'Mat across a track',
     labels: { b: 'b', c: 'c', Le: 'L_e', Lm: 'L_m', t: 't', p: 'p', pg: 'p_g' },
     caption: 'The ground presses only on the useful length. The ends of a weak mat carry nothing.',
+  },
+  'mechanical/K-6009': {
+    figure: 'crane-crawler-frame', title: 'Track frame of a crawler crane from the side',
+    labels: { R1: 'R_1', R2: 'R_2', a: 'a', l: 'l', p: 'p' },
+    caption: 'With the load to the front, the front cross beam and the ground below it carry the most.',
   },
   'mechanical/K-6010': {
     figure: 'crane-pick-carry', title: 'Crane that drives with a load',
@@ -7776,10 +7925,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { L: 'L', x1: 'x_i', Rf: 'R_f', Rr: 'R_r', e: 'e', B: 'B', R1: 'R_1', R2: 'R_2', Fw: 'F_w' },
     caption: 'From the side and from the front. A girder set to one side loads the feet on that side.',
   },
+  'mechanical/K-6312': {
+    figure: 'crane-four-girders', title: 'Trolley on four girders',
+    labels: { b1: 'b_1', b2: 'b_2', e: 'e', mQ: 'm_Q' },
+    caption: 'The main trolley rests on two outer and two inner girders. The load can hang off the middle.',
+  },
   'mechanical/K-6313': {
     figure: 'crane-stacker-mast', title: 'Stacker crane that speeds up',
     labels: { h: 'h', z: 'z', e: 'e', a: 'a', u2: 'u_2', mQ: 'm_Q', mt: 'm_t', kt: 'k_θ' },
     caption: 'The masses stay behind and bend the mast. The load on the forks bends it as well.',
+  },
+  'mechanical/K-6317': {
+    figure: 'crane-lift-tower', title: 'Lifting tower between its guys',
+    labels: { P: 'P', T1: 'T_1', T2: 'T_2', h: 'h', al: 'α', w: 'w' },
+    caption: 'Wind and lean pull on the guys of one side and unload the other side.',
   },
   'mechanical/K-7001': {
     figure: 'crane-tipping-edges', title: 'Supports and tipping edges from above',
@@ -8661,6 +8820,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { s: 's', L: 'L', Dp: 'Δ p', QL: 'Q_L', D: 'D' },
     caption: 'The gap is s on the radius. What leaks through it has to be pumped again.',
   },
+  'mechanical/Q-3101': {
+    figure: 'impeller-thrust', title: 'Pressure on the shrouds of an impeller',
+    labels: { D2: 'D_2', Dw: 'D_w', Db: 'D_b', Fa: 'F_a', dp: 'Δ p_2' },
+    caption: 'Outside the front ring the pressures balance. Inside it only the back is loaded.',
+  },
+  'mechanical/Q-3103': {
+    figure: 'balance-drum', title: 'Drum behind the last impeller',
+    labels: { Fa: 'F_a', Fb: 'F_b', Dh: 'D_h', Db: 'D_b', L: 'L', s: 's', dp: 'Δ p_b', QL: 'Q_L' },
+    caption: 'The ring between hub and drum counts for the force. The liquid that passes the gap goes back to the suction.',
+  },
   'mechanical/Q-4003': {
     figure: 'triplex-flow', title: 'Flow over one turn',
     labels: { qx: 'q_max', qm: 'Q' },
@@ -8676,6 +8845,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { ha: 'h_a' },
     caption: 'Each time a plunger starts to draw, the whole suction column must be sped up. The largest value adds to the friction.',
   },
+  'mechanical/Q-4201': {
+    figure: 'jet-pump', title: 'Liquid jet pump',
+    labels: { p1: 'p_1', Q1: 'Q_1', p2: 'p_2', Q2: 'Q_2', dn: 'd_n', dt: 'd_t', pD: 'p_D' },
+    caption: 'The jet drags the suction liquid along, and both mix in the throat. The area ratio is that of the nozzle to the throat.',
+  },
+  'mechanical/Q-4206': {
+    figure: 'priming-line', title: 'Air in the suction pipe',
+    labels: { Hs: 'H_s', D: 'D', V0: 'V_0', S: 'S', pa: 'p_a' },
+    caption: 'The air has to leave before the water can reach the pump.',
+  },
+  'mechanical/Q-4208': {
+    figure: 'hand-pump', title: 'Lever, rods and cylinder',
+    labels: { Fh: 'F_h', Fr: 'F_r', H: 'H', d: 'd', s: 's' },
+    caption: 'The lever ratio compares the two arms on both sides of the pivot.',
+  },
   'mechanical/Q-5001': {
     figure: 'wet-well', title: 'Volume between start and stop',
     labels: { Qi: 'Q_i', Qp: 'Q_p', V: 'V_a', dh: 'h_a', A: 'A' },
@@ -8690,6 +8874,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'heating-loop', title: 'Closed loop with expansion vessel',
     labels: { h: 'h', pt: 'p_t', p0: 'p_0', Q: 'Q', dp: 'Δ p_f' },
     caption: 'The pump works against friction only. The height of the building sets the pressure of the gas in the vessel.',
+  },
+  'mechanical/Q-5202': {
+    figure: 'decoupler-loop', title: 'Two loops with a common pipe',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', Qb: 'Q_b', ts: 't_s', t1: 't_1', t2: 't_2', tr: 't_r' },
+    caption: 'With more primary than secondary flow the surplus goes down the common pipe. With less, return water comes up and warms the supply.',
+  },
+  'mechanical/Q-5204': {
+    figure: 'building-zones', title: 'Zones of a tall building',
+    labels: { zn: 'z_n', hz: 'h_z', pmin: 'p_min', pst: 'p_st' },
+    caption: 'The highest tap of a zone needs the least pressure, and the lowest one must stand the largest.',
   },
   'mechanical/Q-5205': {
     figure: 'grade-line', title: 'Grade line over the ground',
@@ -8715,6 +8909,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'static-regain', title: 'Duct behind a branch',
     labels: { v1: 'v_1', v2: 'v_2', Q: 'Q', L: 'L', D: 'D' },
     caption: 'Behind the branch the air is slower. The pressure won back pays for the way to the next outlet.',
+  },
+  'mechanical/Q-6109': {
+    figure: 'canopy-hood', title: 'Canopy above a tank',
+    labels: { x: 'x', P: 'P', uc: 'u_c', Q: 'Q', D: 'D' },
+    caption: 'The air has to reach the velocity all around the gap between tank and hood.',
+  },
+  'mechanical/Q-6111': {
+    figure: 'stack-draft', title: 'Draft of a stack',
+    labels: { H: 'H', De: 'D_e', ue: 'u_e', tg: 't_g', ta: 't_a', dpn: 'Δ p_n' },
+    caption: 'Count the height from the inlet of the gas to the exit.',
+  },
+  'mechanical/Q-6112': {
+    figure: 'duct-bend-thrust', title: 'Forces at a bend and a flexible connector',
+    labels: { p: 'p', Q: 'Q', A: 'A', Fp: 'F_p', Fb: 'F_b', th: 'θ' },
+    caption: 'The supports must take the force on the bend, and the mounts of the fan the force at the connector.',
   },
   'mechanical/Q-6206': {
     figure: 'tunnel-jet-fans', title: 'Jet fans in a tunnel',
@@ -8746,10 +8955,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Fc: 'F_c', Ft: 'F_t' },
     caption: 'The load must change its direction for long enough to let oil in on both sides of the pin.',
   },
+  'mechanical/Q-8012': {
+    figure: 'choke-filter', title: 'Two bottles with a choke tube',
+    labels: { V1: 'V_1', V2: 'V_2', Lc: 'L_c', dc: 'd_c', L: 'L', a: 'a' },
+    caption: 'The gas in the thin tube is the mass and that in the bottles the spring of a filter against pulsation.',
+  },
   'mechanical/Q-8101': {
     figure: 'lobe-blower', title: 'Gas carried between lobes and casing',
     labels: { Q1: 'Q_1', t1: 't_1', p1: 'p_1', p2: 'p_2', t2: 't_2', N: 'N', Vg: 'V_g' },
     caption: 'Nothing is compressed on the way. The gas on the discharge side flows back into each pocket and compresses it at once.',
+  },
+  'mechanical/Q-8305': {
+    figure: 'outgassing-decay', title: 'Outgassing over the time',
+    labels: { qs: 'q_s', t: 't' },
+    caption: 'Metal gives off less and less gas. Seals fall more slowly and decide the end pressure.',
   },
   'mechanical/Q-9106': {
     figure: 'converter-motor', title: 'Torque of motor and fan',
@@ -8760,6 +8979,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'coupling-loss', title: 'Heat in the coupling',
     labels: { PN: 'P_N', P1: 'P_1', P2: 'P_2', n1: 'n_1', nw: 'n_w' },
     caption: 'Input follows the square, output the cube of the speed. The gap between them warms the oil.',
+  },
+  'mechanical/Q-9205': {
+    figure: 'plant-room', title: 'Direct and reverberant sound',
+    labels: { LW: 'L_W', r: 'r', Lp: 'L_p', a: 'α_m' },
+    caption: 'Absorbing surfaces weaken only the sound that is thrown back, not the direct sound.',
+  },
+  'mechanical/Q-9304': {
+    figure: 'machine-base', title: 'Loads on the base',
+    labels: { W: 'W', Tn: 'T_n', Fu: 'F_u', h: 'h', b: 'b', Rmin: 'R_min', Rmax: 'R_max' },
+    caption: 'The torque and the turning unbalance force load one row of feet and relieve the other.',
   },
   'mechanical/R-1001': {
     figure: 'con-falling-curve', title: 'Stress of concrete over its strain',

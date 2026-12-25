@@ -1,0 +1,134 @@
+calculation: mechanical/Q-8202
+cases:
+- id: Q-8202-V1
+  title: Air cooled, fixed speed, 400 cfm
+  kind: hand_calculation
+  source: η = η_reg − 0.15·(1 − η_reg).
+  inputs:
+    flow: 11.3267386368 m**3/min
+    cooling: air
+    speed_control: fixed
+    full_load_pressure: 800 kPa
+    package_efficiency: 0.75
+  expect:
+    no_warnings: true
+    results:
+      least_efficiency:
+        value: 0.70703728
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_efficiency:
+        value: 0.745249809
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss_factor:
+        value: -15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.0429627202
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8202-V2
+  title: Air cooled, variable speed
+  kind: hand_calculation
+  source: d = −10.
+  inputs:
+    flow: 11.3267386368 m**3/min
+    cooling: air
+    speed_control: variable
+    full_load_pressure: 800 kPa
+  expect:
+    no_warnings: true
+    results:
+      least_efficiency:
+        value: 0.685600649
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_efficiency:
+        value: 0.714182408
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss_factor:
+        value: -10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8202-V3
+  title: Liquid cooled, fixed speed
+  kind: hand_calculation
+  source: 0.02349 more.
+  inputs:
+    flow: 11.3267386368 m**3/min
+    cooling: liquid
+    speed_control: fixed
+    full_load_pressure: 800 kPa
+    package_efficiency: 0.6
+  expect:
+    warnings:
+    - below_limit
+    results:
+      least_efficiency:
+        value: 0.73052728
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: -0.13052728
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8202-V4
+  title: Liquid cooled, variable speed
+  kind: hand_calculation
+  source: d = −15 as with fixed speed.
+  inputs:
+    flow: 11.3267386368 m**3/min
+    cooling: liquid
+    speed_control: variable
+    full_load_pressure: 800 kPa
+  expect:
+    no_warnings: true
+    results:
+      least_efficiency:
+        value: 0.694799769
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss_factor:
+        value: -15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8202-B1
+  title: Small flow with a 10 hp motor
+  kind: boundary
+  source: The motor power brings it into the rule.
+  inputs:
+    flow: 0.84950539776 m**3/min
+    cooling: air
+    speed_control: fixed
+    full_load_pressure: 800 kPa
+    motor_power: 7.45699872 kW
+  expect:
+    no_warnings: true
+    results:
+      reference_efficiency:
+        value: 0.574591512
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8202-R1
+  title: Small flow
+  kind: reject
+  source: 30 cfm without a motor power.
+  inputs:
+    flow: 0.84950539776 m**3/min
+    cooling: air
+    speed_control: fixed
+    full_load_pressure: 800 kPa
+  expect_error: out_of_scope
+- id: Q-8202-R2
+  title: Low pressure
+  kind: reject
+  source: 300 kPa is below 75 psi.
+  inputs:
+    flow: 11.3267386368 m**3/min
+    cooling: air
+    speed_control: fixed
+    full_load_pressure: 300 kPa
+  expect_error: out_of_scope

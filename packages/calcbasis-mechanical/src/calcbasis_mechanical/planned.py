@@ -6699,6 +6699,198 @@ _PLANNED = (
         keywords=("aluminium concrete composite beam moment resistance", "aluminium beam concrete slab shear connectors", "composite aluminium girder plastic neutral axis", "铝合金 混凝土 组合梁", "铝梁 混凝土板 组合 抗弯承载力", "铝合金-混凝土组合梁 剪力连接件 数量",),
         related=("mechanical/A-3105", "mechanical/A-1308",),
     ),
+    PlannedCalculation(
+        id="mechanical/R-1201",
+        name="Durability of concrete for carbonation and frost (GB/T 50476)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Lowest concrete grade, largest water-binder ratio, least cover and crack width for a service life of 30, 50 or 100 years in the general environment and in frost, to GB/T 50476-2019."
+        ),
+        methods=("GB/T 50476-2019, chapters 4 and 5",),
+        keywords=("durability cover GB/T 50476", "carbonation cover", "freeze thaw concrete", "air entrained concrete grade", "100 year service life cover", "混凝土耐久性设计", "一般环境 保护层", "冻融环境 混凝土", "引气混凝土 含气量", "最大水胶比",),
+        related=("mechanical/R-1202", "mechanical/C-1416", "mechanical/C-1417",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-1202",
+        name="Durability of concrete in sea water and de-icing salt (GB/T 50476)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Exposure class, lowest concrete grade, largest water-binder ratio, least cover, crack width and chloride diffusion for a service life of 30, 50 or 100 years in chlorides, to GB/T 50476-2019."
+        ),
+        methods=("GB/T 50476-2019, chapter 6",),
+        keywords=("chloride cover GB/T 50476", "marine concrete durability", "de-icing salt cover", "splash zone concrete", "chloride diffusion coefficient limit", "氯化物环境 保护层", "海洋环境 混凝土耐久性", "除冰盐 混凝土", "浪溅区 保护层", "氯离子扩散系数 限值",),
+        related=("mechanical/R-1201", "mechanical/C-1417",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-3105",
+        name="Two-way slab by moment coefficients (IS 456 Annex D)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments in the middle and over the edges of a rectangular slab on four sides, for nine kinds of edges with held corners and for corners that may lift, and the bars with the torsion bars of the corners, to IS 456:2000."
+        ),
+        methods=("IS 456:2000, Annex D",),
+        keywords=("two-way slab moment coefficients", "IS 456 Table 26", "IS 456 Table 27", "restrained slab", "torsion reinforcement corner", "Annex D", "印度规范 双向板", "双向板 弯矩系数", "角部抗扭钢筋", "IS 456 附录D",),
+        related=("mechanical/R-3101", "mechanical/R-2701", "mechanical/R-2704", "mechanical/R-3107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-4111",
+        name="Section of any shape under force and moments about two axes (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Strength of a reinforced concrete section with any outline, a hole and any bars, for an axial force together with moments about two axes, to GB/T 50010, annex E."
+        ),
+        methods=("GB/T 50010, Annex E, exact integration along the edges",),
+        keywords=("biaxial bending any section", "fibre section analysis", "P-M-M interaction surface", "arbitrary concrete section strength", "hollow section column", "任意截面 双向压弯", "纤维法 正截面承载力", "N-Mx-My 曲面", "双向偏心受压", "GB 50010 附录E",),
+        related=("mechanical/R-4109", "mechanical/R-4401", "mechanical/R-5010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-4401",
+        name="L-, T- and cross-shaped column under biaxial bending (JGJ 149)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Strength of an L-, T- or cross-shaped concrete column with any bars, for an axial force together with moments about two axes, with the added eccentricity and the bending of the column, to JGJ 149-2017."
+        ),
+        methods=("JGJ 149-2017, chapter 5",),
+        keywords=("L-shaped column biaxial bending", "T-shaped column strength", "specially shaped column", "cross-shaped column interaction", "异形柱 双向偏心受压", "异形柱 正截面承载力", "L形柱 承载力", "T形柱 纤维法", "十字形柱 压弯", "JGJ 149",),
+        related=("mechanical/R-4402", "mechanical/R-4403", "mechanical/R-4404", "mechanical/R-4111",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-4802",
+        name="Seismic factors for the bent of a one-storey factory (GB/T 50011)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Period, and factors on the seismic shear and moment of the concrete columns, for the action in space, the twist, the step between high and low bays and the crane bridge, when a one-storey factory is analysed as a flat bent."
+        ),
+        methods=("GB/T 50011-2010, Annex J",),
+        keywords=("one-storey factory earthquake", "industrial building bent seismic factor", "space action factor", "crane bridge seismic factor", "high low bay column", "单层厂房 抗震", "横向平面排架 地震作用调整", "空间工作 扭转影响 调整系数", "高低跨 上柱 增大系数", "GB/T 50011 附录J",),
+        related=("mechanical/R-4801", "mechanical/R-4805",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-4805",
+        name="Seismic forces along a one-storey factory (GB/T 50011)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Period along the building and the seismic force at the top and at the crane girder of each row of columns, by the corrected stiffness method for one-storey factories with concrete columns."
+        ),
+        methods=("GB/T 50011-2010, Annex K",),
+        keywords=("factory longitudinal earthquake", "corrected stiffness method", "column row seismic force", "bracing between columns seismic", "industrial building period", "单层厂房 纵向抗震", "修正刚度法", "柱列 地震作用", "柱间支撑 影响系数", "GB/T 50011 附录K",),
+        related=("mechanical/R-4802", "mechanical/R-4801",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-5010",
+        name="Wall group or core under biaxial bending (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Strength of a group of concrete walls that act as one section, such as an L, T, U, a core or a tube, for an axial force together with moments about two axes, to GB/T 50010, annex E."
+        ),
+        methods=("GB/T 50010, Annex E, exact integration along the edges",),
+        keywords=("core wall biaxial bending", "wall group interaction", "flanged shear wall strength", "U-shaped wall", "composite wall section P-M", "组合墙肢 压弯", "核心筒 双向压弯", "带翼缘剪力墙 正截面承载力", "任意形状墙肢 纤维法", "剪力墙 组合截面",),
+        related=("mechanical/R-5001", "mechanical/R-5003", "mechanical/R-4111",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-8402",
+        name="Fire resistance of a concrete beam by table (EN 1992-1-2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Least width, axis distance and web of a reinforced or prestressed concrete beam for a standard fire of 30 to 240 minutes, simply supported or continuous, and the highest class that the beam reaches."
+        ),
+        methods=("EN 1992-1-2:2004, 5.6",),
+        keywords=("fire resistance beam table", "minimum width axis distance", "R 60", "R 90", "R 120", "EN 1992-1-2 Table 5.5", "EN 1992-1-2 Table 5.6", "tabulated data", "梁 耐火极限", "查表法 梁", "轴线距离", "欧标 抗火 梁",),
+        related=("mechanical/R-8401", "mechanical/R-8403", "mechanical/R-8406", "mechanical/R-8409", "mechanical/R-8410",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-8403",
+        name="Fire resistance of slabs, walls and ties by table (EN 1992-1-2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Least thickness and axis distance of solid, flat and ribbed slabs, partitions, bearing walls, fire walls and concrete ties for a standard fire of 30 to 240 minutes, and the highest class that the member reaches."
+        ),
+        methods=("EN 1992-1-2:2004, 5.4, 5.5 and 5.7",),
+        keywords=("fire resistance slab table", "fire resistance wall thickness", "REI 60", "REI 90", "REI 120", "flat slab fire", "ribbed slab fire", "fire wall", "EN 1992-1-2 Table 5.8", "EN 1992-1-2 Table 5.4", "板 耐火极限", "墙 耐火极限", "防火墙 厚度", "查表法 板",),
+        related=("mechanical/R-8402", "mechanical/R-8401", "mechanical/R-8406", "mechanical/R-8409",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-8412",
+        name="Fire resistance of concrete members by table (IS 456)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Least size and nominal cover of beams, slabs, ribbed floors, columns and walls for a fire resistance of half an hour to four hours, and the time that the member reaches, to IS 456:2000."
+        ),
+        methods=("IS 456:2000, 21 and Table 16A",),
+        keywords=("fire resistance IS 456", "nominal cover fire", "Table 16A", "minimum dimensions fire", "2 hour fire rating", "印度规范 耐火", "耐火极限 保护层", "最小尺寸 耐火", "IS 456 表16A",),
+        related=("mechanical/R-8402", "mechanical/R-8403", "mechanical/R-8401",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-9009",
+        name="Stress and extra bars at an opening in a silo wall (GB 50077)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Stress along the edge and near the corners of a square or oblong opening in the wall of a round concrete silo, and the extra bars beside it, to GB 50077-2017."
+        ),
+        methods=("GB 50077-2017, Annex G",),
+        keywords=("silo wall opening", "stress around rectangular opening", "opening reinforcement silo", "corner stress concentration opening", "筒仓 仓壁洞口", "洞口应力", "洞口附加钢筋", "矩形洞口 应力集中", "GB 50077 附录G",),
+        related=("mechanical/R-9001", "mechanical/R-9004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-9506",
+        name="Largest height and slenderness of tall concrete buildings (JGJ 3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest height of class A and class B and largest ratio of height to width of a tall concrete building, by structural system and earthquake zone, to JGJ 3-2010, 3.3."
+        ),
+        methods=("JGJ 3-2010, 3.3",),
+        keywords=("maximum building height", "height to width ratio", "tall building class A height", "class B height", "JGJ 3 Table 3.3.1", "最大适用高度", "高宽比", "A级高度", "B级高度", "超限高层", "高层建筑",),
+        related=("mechanical/L-8116", "mechanical/R-9501", "mechanical/R-9502", "mechanical/R-9505",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-9602",
+        name="Moment-curvature curve and ductility of a section (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments and curvatures at yield, at the largest moment and at the end for a rectangular or T-shaped concrete section with an axial force, and its curvature ductility, with the material curves of GB/T 50010, annex C."
+        ),
+        methods=("GB/T 50010, Annex C, equilibrium of plane sections",),
+        keywords=("moment curvature", "curvature ductility", "yield curvature", "ultimate curvature", "section ductility factor", "plastic hinge section analysis", "弯矩曲率", "曲率延性系数", "屈服曲率", "极限曲率", "截面延性", "GB 50010 附录C",),
+        related=("mechanical/R-1002", "mechanical/R-4109", "mechanical/R-9601", "mechanical/R-4111",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-9708",
+        name="Properties of concrete at low temperature (GB 51081)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Strength, elastic modulus, stress-strain curve, thermal expansion, conductivity, specific heat and Poisson's ratio of concrete from −40 °C to −197 °C, as in tanks for liquid natural gas, to GB 51081-2015."
+        ),
+        methods=("GB 51081-2015",),
+        keywords=("cryogenic concrete", "LNG tank concrete properties", "low temperature concrete strength", "concrete at -165 C", "thermal conductivity cold concrete", "低温环境混凝土", "液化天然气储罐 混凝土", "低温 弹性模量", "低温 热膨胀系数", "GB 51081",),
+        related=("mechanical/R-1002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-9801",
+        name="Concrete strength from rebound hammer readings (JGJ/T 23)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Estimated compressive strength of the concrete in a member or a batch from rebound numbers and carbonation depth, with the corrections for the angle of the hammer, to JGJ/T 23-2011."
+        ),
+        methods=("JGJ/T 23-2011",),
+        keywords=("rebound hammer", "Schmidt hammer strength", "in-situ concrete strength", "carbonation depth correction", "JGJ/T 23", "回弹法", "回弹值 强度换算", "混凝土强度推定值", "泵送混凝土 测强曲线", "碳化深度 修正",),
+        related=("mechanical/R-9802", "mechanical/R-9803",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

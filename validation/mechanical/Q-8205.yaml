@@ -1,0 +1,156 @@
+calculation: mechanical/Q-8205
+cases:
+- id: Q-8205-V1
+  title: One bar less
+  kind: cross_check
+  source: Work as the integral of the volume over the pressure.
+  inputs:
+    power: 90 kW
+    pressure: 700 kPa
+    lower_pressure: 600 kPa
+    unregulated_share: 0.4
+    hours: 6000 hour
+    energy_price: 0.15 1/(kW*hour)
+  expect:
+    no_warnings: true
+    results:
+      work_ratio:
+        value: 0.916240426
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 0.950082676
+        unit: '1'
+        rel_tol: 1.0e-06
+      saved_share:
+        value: 0.129495845
+        unit: '1'
+        rel_tol: 1.0e-06
+      saved_power:
+        value: 11.654626
+        unit: kW
+        rel_tol: 1.0e-06
+      share_per_bar:
+        value: 0.129495845
+        unit: '1'
+        rel_tol: 1.0e-06
+      saved_energy:
+        value: 69927.7563
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      saved_cost:
+        value: 10489.1634
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8205-V2
+  title: Two stages, all uses regulated
+  kind: cross_check
+  source: Equal ratios per stage.
+  inputs:
+    power: 250 kW
+    pressure: 1000 kPa
+    lower_pressure: 800 kPa
+    exponent: 1.35
+    stages: 2
+  expect:
+    no_warnings: true
+    results:
+      work_ratio:
+        value: 0.903606279
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      saved_power:
+        value: 24.0984304
+        unit: kW
+        rel_tol: 1.0e-06
+      share_per_bar:
+        value: 0.0481968607
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8205-V3
+  title: Isothermal compression
+  kind: hand_calculation
+  source: ln 7/ln 8 with 100 kPa at the inlet; idling machines keep the saved flow.
+  inputs:
+    power: 90 kW
+    pressure: 700 kPa
+    lower_pressure: 600 kPa
+    exponent: 1
+    atmospheric_pressure: 100 kPa
+    unregulated_share: 0.5
+    part_load_factor: 0
+  expect:
+    no_warnings: true
+    results:
+      work_ratio:
+        value: 0.935784974
+        unit: '1'
+        rel_tol: 1.0e-06
+      saved_share:
+        value: 0.064215026
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 0.9375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8205-V4
+  title: Very low pressure
+  kind: cross_check
+  source: Leaks are not choked any more.
+  inputs:
+    power: 10 kW
+    pressure: 150 kPa
+    lower_pressure: 50 kPa
+    unregulated_share: 0.2
+  expect:
+    warnings:
+    - no_choke
+    results:
+      work_ratio:
+        value: 0.409741223
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8205-R1
+  title: Pressure raised
+  kind: reject
+  source: 700 to 800 kPa.
+  inputs:
+    power: 90 kW
+    pressure: 700 kPa
+    lower_pressure: 800 kPa
+  expect_error: invalid_value
+- id: Q-8205-R2
+  title: Price without hours
+  kind: reject
+  source: No energy to pay for.
+  inputs:
+    power: 90 kW
+    pressure: 700 kPa
+    lower_pressure: 600 kPa
+    energy_price: 0.15 1/(kW*hour)
+  expect_error: missing_input
+- id: Q-8205-B1
+  title: No use has a regulator
+  kind: boundary
+  source: 'The flow falls with the absolute pressure: 701.325/801.325.'
+  inputs:
+    power: 90 kW
+    pressure: 700 kPa
+    lower_pressure: 600 kPa
+    unregulated_share: 1
+  expect:
+    no_warnings: true
+    results:
+      flow_ratio:
+        value: 0.875206689
+        unit: '1'
+        rel_tol: 1.0e-06
+      saved_share:
+        value: 0.198100251
+        unit: '1'
+        rel_tol: 1.0e-06

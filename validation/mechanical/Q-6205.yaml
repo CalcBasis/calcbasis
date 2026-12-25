@@ -1,0 +1,197 @@
+calculation: mechanical/Q-6205
+cases:
+- id: Q-6205-V1
+  title: Fan of one metre
+  kind: hand_calculation
+  source: Swirl from the Euler equation, thrust over the full circle.
+  inputs:
+    tip_diameter: 1000 mm
+    hub_diameter: 400 mm
+    flow: 40000 m**3/h
+    total_rise: 300 Pa
+    hydraulic_efficiency: 0.85
+    speed: 1450 rpm
+    blades: 8
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 235.619449
+        unit: N
+        rel_tol: 1.0e-06
+      blade_thrust:
+        value: 24.7400421
+        unit: N
+        rel_tol: 1.0e-06
+      torque:
+        value: 25.8263599
+        unit: N*m
+        rel_tol: 1.0e-06
+      blade_tangential_force:
+        value: 8.47791799
+        unit: N
+        rel_tol: 1.0e-06
+      power:
+        value: 3.92156863
+        unit: kW
+        rel_tol: 1.0e-06
+      axial_velocity:
+        value: 16.8417929
+        unit: m/s
+        rel_tol: 1.0e-06
+      swirl_velocity:
+        value: 5.08675079
+        unit: m/s
+        rel_tol: 1.0e-06
+      blade_force:
+        value: 26.1523379
+        unit: N
+        rel_tol: 1.0e-06
+- id: Q-6205-V2
+  title: Rotor with guide vanes behind it
+  kind: hand_calculation
+  source: Static share 0.8, half the pressure on the hub.
+  inputs:
+    tip_diameter: 1000 mm
+    hub_diameter: 400 mm
+    flow: 40000 m**3/h
+    total_rise: 300 Pa
+    hydraulic_efficiency: 0.85
+    speed: 1450 rpm
+    blades: 8
+    rotor_share: 0.8
+    hub_pressure_share: 0.5
+    density: 1.1 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 173.415914
+        unit: N
+        rel_tol: 1.0e-06
+      blade_thrust:
+        value: 19.7920337
+        unit: N
+        rel_tol: 1.0e-06
+      torque:
+        value: 25.8263599
+        unit: N*m
+        rel_tol: 1.0e-06
+      blade_tangential_force:
+        value: 8.47791799
+        unit: N
+        rel_tol: 1.0e-06
+      power:
+        value: 3.92156863
+        unit: kW
+        rel_tol: 1.0e-06
+      axial_velocity:
+        value: 16.8417929
+        unit: m/s
+        rel_tol: 1.0e-06
+      swirl_velocity:
+        value: 5.54918269
+        unit: m/s
+        rel_tol: 1.0e-06
+      blade_force:
+        value: 21.5313653
+        unit: N
+        rel_tol: 1.0e-06
+- id: Q-6205-V3
+  title: Much swirl
+  kind: hand_calculation
+  source: Little flow at 900 Pa.
+  inputs:
+    tip_diameter: 1000 mm
+    hub_diameter: 400 mm
+    flow: 20000 m**3/h
+    total_rise: 900 Pa
+    hydraulic_efficiency: 0.85
+    speed: 1450 rpm
+    blades: 8
+  expect:
+    warnings:
+    - much_swirl
+    results:
+      thrust:
+        value: 706.858347
+        unit: N
+        rel_tol: 1.0e-06
+      blade_thrust:
+        value: 74.2201264
+        unit: N
+        rel_tol: 1.0e-06
+      torque:
+        value: 38.7395399
+        unit: N*m
+        rel_tol: 1.0e-06
+      blade_tangential_force:
+        value: 12.716877
+        unit: N
+        rel_tol: 1.0e-06
+      power:
+        value: 5.88235294
+        unit: kW
+        rel_tol: 1.0e-06
+      axial_velocity:
+        value: 8.42089646
+        unit: m/s
+        rel_tol: 1.0e-06
+      swirl_velocity:
+        value: 15.2602524
+        unit: m/s
+        rel_tol: 1.0e-06
+      blade_force:
+        value: 75.3017007
+        unit: N
+        rel_tol: 1.0e-06
+- id: Q-6205-B1
+  title: No static rise in the rotor
+  kind: boundary
+  source: 'Pure impulse wheel: no thrust.'
+  inputs:
+    tip_diameter: 1000 mm
+    hub_diameter: 400 mm
+    flow: 40000 m**3/h
+    total_rise: 300 Pa
+    hydraulic_efficiency: 0.85
+    speed: 1450 rpm
+    blades: 8
+    rotor_share: 0
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      blade_thrust:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+- id: Q-6205-R1
+  title: Hub as large as the wheel
+  kind: reject
+  source: 1000 mm.
+  inputs:
+    tip_diameter: 1000 mm
+    hub_diameter: 1000 mm
+    flow: 40000 m**3/h
+    total_rise: 300 Pa
+    hydraulic_efficiency: 0.85
+    speed: 1450 rpm
+    blades: 8
+  expect_error: invalid_value
+- id: Q-6205-R2
+  title: Pressure beyond this wheel
+  kind: reject
+  source: 5000 Pa at 1450 rpm.
+  inputs:
+    tip_diameter: 1000 mm
+    hub_diameter: 400 mm
+    flow: 40000 m**3/h
+    total_rise: 5000 Pa
+    hydraulic_efficiency: 0.85
+    speed: 1450 rpm
+    blades: 8
+  expect_error: out_of_scope

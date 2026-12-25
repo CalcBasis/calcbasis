@@ -1,0 +1,17 @@
+---
+/** End view of a machine on its base. Slots: W (weight), Tn (torque left on the base), Fu (unbalance force), h (shaft height), b (spacing of the feet), Rmax, Rmin (side loads). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="Weight, torque and unbalance force act on a machine whose two rows of feet carry unequal loads.">
+  <Defs />
+  <path d="M130 200 H330 V216 H130 Z" fill="#dfe7ea" stroke="#14232b" stroke-width="2" /><path d="M170 200 L184 150 H276 L290 200" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><circle cx="230" cy="110" r="58" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><circle cx="230" cy="110" r="9" fill="#14232b" />
+  <path d="M194 128 A40 40 0 1 1 262 134" fill="none" stroke="#b93a0a" stroke-width="2" marker-end="url(#ah)" />
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none"><line x1="230" y1="110" x2="330" y2="110" marker-end="url(#ah)" /><line x1="230" y1="122" x2="230" y2="182" marker-end="url(#ah)" /></g>
+  <g stroke="#2f6f8f" stroke-width="2.5" fill="none"><line x1="150" y1="256" x2="150" y2="222" marker-end="url(#ah)" /><line x1="310" y1="272" x2="310" y2="220" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="151" y1="285" x2="309" y2="285" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="150" y1="274" x2="150" y2="291" /><line x1="310" y1="274" x2="310" y2="291" /><line x1="378" y1="111" x2="378" y2="199" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="334" y1="200" x2="386" y2="200" /><line x1="334" y1="110" x2="386" y2="110" /></g>
+  <g class="sym"><Sym s={l.Tn} x={166} y={96} anchor="end" /><Sym s={l.Fu} x={318} y={102} anchor="middle" /><Sym s={l.W} x={238} y={192} /><Sym s={l.h} x={386} y={160} /><Sym s={l.b} x={230} y={280} anchor="middle" /><Sym s={l.Rmin} x={142} y={250} anchor="end" /><Sym s={l.Rmax} x={318} y={256} /></g>
+  <g class="note"></g>
+</svg>

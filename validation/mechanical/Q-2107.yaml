@@ -1,0 +1,127 @@
+calculation: mechanical/Q-2107
+cases:
+- id: Q-2107-V1
+  title: Pump turbine two metres below the water
+  kind: hand_calculation
+  source: NPSH = 10.11 + 2 − 0.3 m.
+  inputs:
+    head: 50 m
+    critical_number: 0.12
+    vapour_pressure: 2.339 kPa
+    density: 998.2 kg/m**3
+    setting_height: -2 m
+    friction_loss: 0.3 m
+    reserve: 1.5
+  expect:
+    no_warnings: true
+    results:
+      plant_number:
+        value: 0.236239289
+        unit: '1'
+        rel_tol: 1.0e-06
+      available_suction_head:
+        value: 11.8119644
+        unit: m
+        rel_tol: 1.0e-06
+      critical_suction_head:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      highest_setting:
+        value: 0.811964442
+        unit: m
+        rel_tol: 1.0e-06
+      number_ratio:
+        value: 1.96866074
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2107-V2
+  title: Too high
+  kind: hand_calculation
+  source: Six metres above the water.
+  inputs:
+    head: 50 m
+    critical_number: 0.12
+    vapour_pressure: 2.339 kPa
+    density: 998.2 kg/m**3
+    setting_height: 6 m
+  expect:
+    warnings:
+    - cavitation
+    results:
+      plant_number:
+        value: 0.0822392888
+        unit: '1'
+        rel_tol: 1.0e-06
+      number_ratio:
+        value: 0.685327407
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2107-V3
+  title: Reserve missed
+  kind: hand_calculation
+  source: At 3 m, 1.18 instead of 1.5.
+  inputs:
+    head: 50 m
+    critical_number: 0.12
+    vapour_pressure: 2.339 kPa
+    density: 998.2 kg/m**3
+    setting_height: 3 m
+    reserve: 1.5
+  expect:
+    warnings:
+    - small_reserve
+    results:
+      number_ratio:
+        value: 1.18532741
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_setting:
+        value: 1.11196444
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-2107-B1
+  title: Set at the highest height
+  kind: boundary
+  source: The reserve is just met.
+  inputs:
+    head: 50 m
+    critical_number: 0.1
+    reserve: 1.25
+    setting_height: 3.94716212977928 m
+    atmospheric_pressure: 100 kPa
+    vapour_pressure: 0 kPa
+    density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      number_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_setting:
+        value: 3.94716213
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-2107-R1
+  title: Above the barometric height
+  kind: reject
+  source: 11 m.
+  inputs:
+    head: 50 m
+    critical_number: 0.12
+    vapour_pressure: 2.339 kPa
+    density: 998.2 kg/m**3
+    setting_height: 11 m
+  expect_error: out_of_scope
+- id: Q-2107-R2
+  title: Boiling liquid
+  kind: reject
+  source: Vapour pressure above the atmosphere.
+  inputs:
+    head: 50 m
+    critical_number: 0.12
+    vapour_pressure: 120 kPa
+    density: 998.2 kg/m**3
+    setting_height: 0 m
+  expect_error: out_of_scope

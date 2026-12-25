@@ -1,0 +1,248 @@
+calculation: mechanical/Q-9006
+cases:
+- id: Q-9006-V1
+  title: 1 kg/s of air at a pressure ratio of 3
+  kind: hand_calculation
+  source: Ideal end temperatures from the entropy balance.
+  inputs:
+    mass_flow: 3600 kg/hour
+    low_pressure: 100 kPa
+    high_pressure: 300 kPa
+    compressor_inlet_temperature: 20 degC
+    expander_inlet_temperature: 30 degC
+    room_temperature: -20 degC
+    compressor_efficiency: 0.8
+    expander_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      expander_outlet_temperature:
+        value: -39.4183299
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_capacity:
+        value: 19.5154216
+        unit: kW
+        rel_tol: 1.0e-06
+      compressor_power:
+        value: 135.795067
+        unit: kW
+        rel_tol: 1.0e-06
+      expander_power:
+        value: 69.7654216
+        unit: kW
+        rel_tol: 1.0e-06
+      net_power:
+        value: 135.795067
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 0.143712301
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressor_outlet_temperature:
+        value: 155.11947
+        unit: degC
+        rel_tol: 1.0e-06
+      cooler_duty:
+        value: 125.745067
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-9006-V2
+  title: Expander on the compressor shaft
+  kind: hand_calculation
+  source: 95 % recovered, 10 kPa lost in the cooler.
+  inputs:
+    mass_flow: 3600 kg/hour
+    low_pressure: 100 kPa
+    high_pressure: 300 kPa
+    compressor_inlet_temperature: 20 degC
+    expander_inlet_temperature: 30 degC
+    room_temperature: -20 degC
+    compressor_efficiency: 0.8
+    expander_efficiency: 0.85
+    recovery_efficiency: 0.95
+    pressure_loss: 10 kPa
+  expect:
+    no_warnings: true
+    results:
+      expander_outlet_temperature:
+        value: -37.585962
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_capacity:
+        value: 17.6738918
+        unit: kW
+        rel_tol: 1.0e-06
+      compressor_power:
+        value: 135.795067
+        unit: kW
+        rel_tol: 1.0e-06
+      expander_power:
+        value: 67.9238918
+        unit: kW
+        rel_tol: 1.0e-06
+      net_power:
+        value: 71.2673701
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 0.247994163
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressor_outlet_temperature:
+        value: 155.11947
+        unit: degC
+        rel_tol: 1.0e-06
+      cooler_duty:
+        value: 125.745067
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-9006-V3
+  title: High ratio, nitrogen
+  kind: hand_calculation
+  source: Hot discharge above 200 °C.
+  inputs:
+    mass_flow: 3600 kg/hour
+    low_pressure: 100 kPa
+    high_pressure: 800 kPa
+    compressor_inlet_temperature: 20 degC
+    expander_inlet_temperature: 30 degC
+    room_temperature: -20 degC
+    compressor_efficiency: 0.8
+    expander_efficiency: 0.85
+    specific_heat: 1.04 kJ/(kg*K)
+  expect:
+    warnings:
+    - hot_discharge
+    results:
+      expander_outlet_temperature:
+        value: -85.4279872
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_capacity:
+        value: 68.0451067
+        unit: kW
+        rel_tol: 1.0e-06
+      compressor_power:
+        value: 309.23852
+        unit: kW
+        rel_tol: 1.0e-06
+      expander_power:
+        value: 120.045107
+        unit: kW
+        rel_tol: 1.0e-06
+      net_power:
+        value: 309.23852
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 0.22004085
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressor_outlet_temperature:
+        value: 317.34473
+        unit: degC
+        rel_tol: 1.0e-06
+      cooler_duty:
+        value: 298.83852
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-9006-V4
+  title: Expander inlet hotter than the discharge
+  kind: hand_calculation
+  source: The cooler would have to heat.
+  inputs:
+    mass_flow: 3600 kg/hour
+    low_pressure: 100 kPa
+    high_pressure: 250 kPa
+    compressor_inlet_temperature: 20 degC
+    expander_inlet_temperature: 160 degC
+    room_temperature: 120 degC
+    compressor_efficiency: 0.8
+    expander_efficiency: 0.85
+  expect:
+    warnings:
+    - heated
+    results:
+      expander_outlet_temperature:
+        value: 75.1965643
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_capacity:
+        value: 45.0274529
+        unit: kW
+        rel_tol: 1.0e-06
+      compressor_power:
+        value: 110.209573
+        unit: kW
+        rel_tol: 1.0e-06
+      expander_power:
+        value: 85.2274529
+        unit: kW
+        rel_tol: 1.0e-06
+      net_power:
+        value: 110.209573
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 0.408562083
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressor_outlet_temperature:
+        value: 129.661267
+        unit: degC
+        rel_tol: 1.0e-06
+      cooler_duty:
+        value: -30.4904265
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-9006-B1
+  title: Gas only just colder than the room
+  kind: boundary
+  source: Room 1 K above the outlet temperature.
+  inputs:
+    mass_flow: 3600 kg/hour
+    low_pressure: 100 kPa
+    high_pressure: 300 kPa
+    compressor_inlet_temperature: 20 degC
+    expander_inlet_temperature: 30 degC
+    room_temperature: -38.4183299297 degC
+    compressor_efficiency: 0.8
+    expander_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      cooling_capacity:
+        value: 1.005
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-9006-R1
+  title: No pressure left
+  kind: reject
+  source: The cooler takes 200 kPa.
+  inputs:
+    mass_flow: 3600 kg/hour
+    low_pressure: 100 kPa
+    high_pressure: 300 kPa
+    compressor_inlet_temperature: 20 degC
+    expander_inlet_temperature: 30 degC
+    room_temperature: -20 degC
+    compressor_efficiency: 0.8
+    expander_efficiency: 0.85
+    pressure_loss: 200 kPa
+  expect_error: invalid_value
+- id: Q-9006-R2
+  title: Room colder than the gas
+  kind: reject
+  source: -100 °C.
+  inputs:
+    mass_flow: 3600 kg/hour
+    low_pressure: 100 kPa
+    high_pressure: 300 kPa
+    compressor_inlet_temperature: 20 degC
+    expander_inlet_temperature: 30 degC
+    room_temperature: -100 degC
+    compressor_efficiency: 0.8
+    expander_efficiency: 0.85
+  expect_error: out_of_scope

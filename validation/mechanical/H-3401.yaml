@@ -1,0 +1,162 @@
+calculation: mechanical/H-3401
+cases:
+- id: H-3401-P1
+  title: Water at 620 K and 20 MPa
+  kind: published
+  source: IAPWS R15-11, table 7.
+  inputs:
+    temperature: 346.85 degC
+    pressure: 20 MPa
+  expect:
+    no_warnings: true
+    results:
+      conductivity:
+        value: 0.481485195
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      density:
+        value: 613.227777
+        unit: kg/m**3
+        rel_tol: 1.0e-07
+      specific_heat:
+        value: 7634.33705
+        unit: J/(kg*K)
+        rel_tol: 1.0e-07
+      dynamic_viscosity:
+        value: 0.0709051068
+        unit: mPa*s
+        rel_tol: 1.0e-07
+- id: H-3401-P2
+  title: Water at 620 K and 50 MPa
+  kind: published
+  source: IAPWS R15-11, table 7.
+  inputs:
+    temperature: 346.85 degC
+    pressure: 50 MPa
+  expect:
+    no_warnings: true
+    results:
+      conductivity:
+        value: 0.54503894
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      density:
+        value: 699.226043
+        unit: kg/m**3
+        rel_tol: 1.0e-07
+      dynamic_viscosity:
+        value: 0.0841527945
+        unit: mPa*s
+        rel_tol: 1.0e-07
+- id: H-3401-P3
+  title: Steam at 650 K and 0.3 MPa
+  kind: published
+  source: IAPWS R15-11, table 8.
+  inputs:
+    temperature: 376.85 degC
+    pressure: 0.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      conductivity:
+        value: 0.0522311024
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      density:
+        value: 1.00452141
+        unit: kg/m**3
+        rel_tol: 1.0e-07
+      dynamic_viscosity:
+        value: 0.0234877453
+        unit: mPa*s
+        rel_tol: 1.0e-07
+- id: H-3401-P4
+  title: Steam at 800 K and 50 MPa
+  kind: published
+  source: IAPWS R15-11, table 8.
+  inputs:
+    temperature: 526.85 degC
+    pressure: 50 MPa
+  expect:
+    no_warnings: true
+    results:
+      conductivity:
+        value: 0.177709914
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      density:
+        value: 218.030012
+        unit: kg/m**3
+        rel_tol: 1.0e-07
+      dynamic_viscosity:
+        value: 0.0393727534
+        unit: mPa*s
+        rel_tol: 1.0e-07
+- id: H-3401-V1
+  title: Water at 26.85 °C and 0.1 MPa
+  kind: cross_check
+  source: 'A Heat Transfer Textbook 6e, table A.3, 300 K: 996.5 kg/m³, 4180 J/(kg·K), 0.6097 W/(m·K), Pr 5.87 (its own fits
+    of the same data).'
+  inputs:
+    temperature: 26.85 degC
+    pressure: 0.1 MPa
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 996.5
+        unit: kg/m**3
+        rel_tol: 0.001
+      specific_heat:
+        value: 4181.0
+        unit: J/(kg*K)
+        rel_tol: 0.002
+      dynamic_viscosity:
+        value: 0.8538
+        unit: mPa*s
+        rel_tol: 0.003
+- id: H-3401-B1
+  title: Boiling water and its steam at 100 °C
+  kind: boundary
+  source: The saturation pressure of IAPWS-IF97 is 0.101418 MPa.
+  inputs:
+    state: boiling_water
+    temperature: 100 degC
+  expect:
+    results:
+      state_pressure:
+        value: 0.101418
+        unit: MPa
+        rel_tol: 1.0e-05
+      state_temperature:
+        value: 100.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-3401-B2
+  title: Saturated steam at 1 MPa
+  kind: boundary
+  source: Saturation temperature 179.886 °C.
+  inputs:
+    state: saturated_steam
+    pressure: 1 MPa
+  expect:
+    results:
+      state_temperature:
+        value: 179.886
+        unit: degC
+        rel_tol: 1.0e-05
+- id: H-3401-R1
+  title: Close to the critical point
+  kind: reject
+  source: 380 °C and 30 MPa lie in region 3.
+  inputs:
+    temperature: 380 degC
+    pressure: 30 MPa
+  expect_error: out_of_scope
+- id: H-3401-R2
+  title: Pressure missing
+  kind: reject
+  source: Water or steam needs both.
+  inputs:
+    temperature: 60 degC
+  expect_error: missing_input

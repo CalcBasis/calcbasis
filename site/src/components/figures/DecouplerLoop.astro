@@ -1,0 +1,17 @@
+---
+/** Primary loop with machines on the left and secondary loop with the load on the right, joined by a common pipe. Slots: Q1 (flow of one machine), Q2 (secondary flow), Qb (common pipe), ts, t1, t2, tr (temperatures). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 272" role="img" aria-label="The common pipe carries the difference between the flow of the primary pumps and that of the secondary pumps.">
+  <Defs />
+  <path d="M70 100 V50 H390 V100 M390 170 V230 H70 V170 M150 50 V100 M150 170 V230 M250 50 V230" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="42" y="100" width="56" height="70" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="122" y="100" width="56" height="70" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="362" y="100" width="56" height="70" fill="#fbeee8" stroke="#14232b" stroke-width="2" />
+  <circle cx="70" cy="200" r="11" fill="#fff" stroke="#14232b" stroke-width="2" /><circle cx="150" cy="200" r="11" fill="#fff" stroke="#14232b" stroke-width="2" /><circle cx="320" cy="50" r="11" fill="#fff" stroke="#14232b" stroke-width="2" />
+  <path d="M63 205 L70 191 L77 205 Z M143 205 L150 191 L157 205 Z M315 43 L329 50 L315 57 Z" fill="#14232b" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="180" y1="40" x2="232" y2="40" marker-end="url(#ah)" /><line x1="342" y1="40" x2="394" y2="40" marker-end="url(#ah)" /><line x1="240" y1="112" x2="240" y2="166" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="380" y1="242" x2="328" y2="242" marker-end="url(#ah)" /><line x1="228" y1="242" x2="176" y2="242" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Q1} x={166} y={204} /><Sym s={l.Qb} x={232} y={144} anchor="end" /><Sym s={l.Q2} x={320} y={30} anchor="middle" /><Sym s={l.ts} x={206} y={32} anchor="middle" /><Sym s={l.t2} x={370} y={32} anchor="middle" /><Sym s={l.tr} x={354} y={260} anchor="middle" /><Sym s={l.t1} x={202} y={260} anchor="middle" /></g>
+  <g class="note"><text x="70" y="140" text-anchor="middle">machine</text><text x="150" y="140" text-anchor="middle">machine</text><text x="390" y="140" text-anchor="middle">load</text><text x="260" y="196">common pipe</text></g>
+</svg>

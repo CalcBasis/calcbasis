@@ -1,0 +1,143 @@
+calculation: mechanical/Q-2105
+cases:
+- id: Q-2105-V1
+  title: Motor at 50 Hz
+  kind: hand_calculation
+  source: '200·8.1^0.75/√0.1 = 3036 rpm: two poles fit; with 3 % slip 2910 rpm.'
+  inputs:
+    flow: 360 m**3/h
+    available_suction_head: 8.1 m
+    suction_specific_speed: 200
+    frequency: 50 Hz
+    slip: 0.03
+    speed: 1450 rpm
+  expect:
+    no_warnings: true
+    results:
+      largest_speed:
+        value: 3036.64316
+        unit: rpm
+        rel_tol: 1.0e-06
+      least_poles:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 2910.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      specific_speed_at_motor_speed:
+        value: 191.659003
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_suction_head:
+        value: 3.02308721
+        unit: m
+        rel_tol: 1.0e-06
+      specific_speed_at_speed:
+        value: 95.5001905
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2105-V2
+  title: Double suction, sixteen metres
+  kind: hand_calculation
+  source: '16^0.75 = 8 and √(0.18/2) = 0.3: 180·8/0.3 = 4800 rpm.'
+  inputs:
+    flow: 648 m**3/h
+    available_suction_head: 16 m
+    suction_specific_speed: 180
+    inlets: 2
+  expect:
+    no_warnings: true
+    results:
+      largest_speed:
+        value: 4800.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-2105-V3
+  title: Little suction head
+  kind: hand_calculation
+  source: '1 m with a reserve of 1.25: too fast at 1450 rpm.'
+  inputs:
+    flow: 360 m**3/h
+    available_suction_head: 1 m
+    suction_specific_speed: 200
+    reserve: 1.25
+    frequency: 50 Hz
+    speed: 1450 rpm
+  expect:
+    warnings:
+    - cavitation
+    results:
+      largest_speed:
+        value: 534.992244
+        unit: rpm
+        rel_tol: 1.0e-06
+      least_poles:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      needed_suction_head:
+        value: 3.77885901
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-2105-V4
+  title: Very slow pump
+  kind: hand_calculation
+  source: More than twelve poles.
+  inputs:
+    flow: 3600 m**3/h
+    available_suction_head: 1 m
+    suction_specific_speed: 200
+    frequency: 50 Hz
+  expect:
+    warnings:
+    - slow_motor
+    results:
+      largest_speed:
+        value: 200.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      least_poles:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 200.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-2105-R1
+  title: Hardly any suction head
+  kind: reject
+  source: More than 100 poles.
+  inputs:
+    flow: 360 m**3/h
+    available_suction_head: 0.01 m
+    suction_specific_speed: 200
+    frequency: 50 Hz
+  expect_error: out_of_scope
+- id: Q-2105-B1
+  title: Speed at the limit
+  kind: boundary
+  source: The suction head on offer is just what the largest speed needs.
+  inputs:
+    flow: 648 m**3/h
+    available_suction_head: 16 m
+    suction_specific_speed: 180
+    inlets: 2
+    speed: 4800 rpm
+  expect:
+    no_warnings: true
+    results:
+      needed_suction_head:
+        value: 16.0
+        unit: m
+        rel_tol: 1.0e-06
+      specific_speed_at_speed:
+        value: 180.0
+        unit: '1'
+        rel_tol: 1.0e-06

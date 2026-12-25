@@ -1,0 +1,171 @@
+calculation: mechanical/Q-9304
+cases:
+- id: Q-9304-V1
+  title: Direct drive
+  kind: hand_calculation
+  source: The torques cancel in the base; unbalance of 6.3 mm/s.
+  inputs:
+    machine_mass: 1200 kg
+    motor_mass: 800 kg
+    base_mass: 500 kg
+    shaft_power: 160 kW
+    speed: 1480 rpm
+    foot_spacing: 0.8 m
+    rotor_mass: 300 kg
+    balance_grade: 6.3 mm/s
+    shaft_height: 0.6 m
+  expect:
+    no_warnings: true
+    results:
+      weight:
+        value: 24.516625
+        unit: kN
+        rel_tol: 1.0e-06
+      torque:
+        value: 1032.35639
+        unit: N*m
+        rel_tol: 1.0e-06
+      net_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-06
+      unbalance_force:
+        value: 0.292922099
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_side_load:
+        value: 12.6244651
+        unit: kN
+        rel_tol: 1.0e-06
+      least_side_load:
+        value: 11.8921599
+        unit: kN
+        rel_tol: 1.0e-06
+      motor_side_change:
+        value: 1.29044548
+        unit: kN
+        rel_tol: 1.0e-06
+      excitation_frequency:
+        value: 24.6666667
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: Q-9304-V2
+  title: Gear between motor and machine
+  kind: hand_calculation
+  source: Half the torque stays in the base, 2.5 times at the start.
+  inputs:
+    machine_mass: 1200 kg
+    motor_mass: 800 kg
+    base_mass: 500 kg
+    shaft_power: 160 kW
+    speed: 1480 rpm
+    foot_spacing: 0.8 m
+    motor_speed: 2960 rpm
+    torque_factor: 2.5
+  expect:
+    no_warnings: true
+    results:
+      net_torque:
+        value: 1290.44548
+        unit: N*m
+        rel_tol: 1.0e-06
+      largest_side_load:
+        value: 13.8713694
+        unit: kN
+        rel_tol: 1.0e-06
+      least_side_load:
+        value: 10.6452556
+        unit: kN
+        rel_tol: 1.0e-06
+      motor_side_change:
+        value: 1.61305686
+        unit: kN
+        rel_tol: 1.0e-06
+      unbalance_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: Q-9304-V3
+  title: Short circuit
+  kind: hand_calculation
+  source: Eight times the torque lifts motor and base.
+  inputs:
+    machine_mass: 1200 kg
+    motor_mass: 800 kg
+    base_mass: 500 kg
+    shaft_power: 160 kW
+    speed: 1480 rpm
+    foot_spacing: 0.3 m
+    motor_speed: 2960 rpm
+    torque_factor: 8
+  expect:
+    warnings:
+    - uplift
+    - motor_uplift
+    results:
+      least_side_load:
+        value: -1.50643933
+        unit: kN
+        rel_tol: 1.0e-06
+      motor_side_change:
+        value: 13.7647518
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Q-9304-B1
+  title: Uplift just avoided
+  kind: boundary
+  source: Side load exactly zero.
+  inputs:
+    machine_mass: 1000 kg
+    motor_mass: 1000 kg
+    shaft_power: 6161.69991926527 kW
+    speed: 3000 rpm
+    motor_speed: 6000 rpm
+    foot_spacing: 1 m
+  expect:
+    warnings:
+    - motor_uplift
+    results:
+      torque:
+        value: 19613.3
+        unit: N*m
+        rel_tol: 1.0e-06
+      net_torque:
+        value: 9806.65
+        unit: N*m
+        rel_tol: 1.0e-06
+      largest_side_load:
+        value: 19.6133
+        unit: kN
+        rel_tol: 1.0e-06
+      least_side_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: Q-9304-R1
+  title: Rotors heavier than the machines
+  kind: reject
+  source: 3000 kg.
+  inputs:
+    machine_mass: 1200 kg
+    motor_mass: 800 kg
+    base_mass: 500 kg
+    shaft_power: 160 kW
+    speed: 1480 rpm
+    foot_spacing: 0.8 m
+    rotor_mass: 3000 kg
+    balance_grade: 6.3 mm/s
+  expect_error: invalid_value
+- id: Q-9304-R2
+  title: Grade without rotor mass
+  kind: reject
+  source: The force needs both.
+  inputs:
+    machine_mass: 1200 kg
+    motor_mass: 800 kg
+    base_mass: 500 kg
+    shaft_power: 160 kW
+    speed: 1480 rpm
+    foot_spacing: 0.8 m
+    balance_grade: 6.3 mm/s
+  expect_error: missing_input
