@@ -1,0 +1,468 @@
+calculation: mechanical/A-4503
+cases:
+- id: A-4503-X1
+  title: Worked example of a Eurocode 9 lecture
+  kind: cross_check
+  source: 'JRC lecture of 2025 on EN 1999-1-1:2023 (A. Formisano): 6061-T6 with λ = 0.55, α = 0.203 and L_s/b = 17.9 gives M_max/M_0
+    = 1.18, R_0 = 0.83 and R = 1.46, cut off after two digits. The section here is chosen to have these three ratios.'
+  inputs:
+    flange_width:
+      value: 140.0
+      unit: mm
+    flange_thickness:
+      value: 12.0281
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    height:
+      value: 241.377
+      unit: mm
+    shear_length:
+      value: 2506.0
+      unit: mm
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    exponent:
+      value: 55.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      moment_ratio:
+        value: 1.18
+        unit: '1'
+        rel_tol: 0.01
+      stable_capacity:
+        value: 0.83
+        unit: '1'
+        rel_tol: 0.01
+      total_capacity:
+        value: 1.46
+        unit: '1'
+        rel_tol: 0.01
+- id: A-4503-V1
+  title: 6082-T6 beam with a load at midspan
+  kind: hand_calculation
+  source: λ = 0.807·(120/9)·√(260/70000) = 0.656.
+  inputs:
+    flange_width:
+      value: 120.0
+      unit: mm
+    flange_thickness:
+      value: 9.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    height:
+      value: 200.0
+      unit: mm
+    shear_length:
+      value: 1000.0
+      unit: mm
+    proof_strength:
+      value: 260.0
+      unit: MPa
+    exponent:
+      value: 25.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      flange_slenderness:
+        value: 0.655767555
+        unit: '1'
+        rel_tol: 2.0e-06
+      web_ratio:
+        value: 0.209424084
+        unit: '1'
+        rel_tol: 2.0e-06
+      span_ratio:
+        value: 8.33333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_moment:
+        value: 63.11786
+        unit: kN*m
+        rel_tol: 2.0e-06
+      moment_ratio:
+        value: 1.24462716
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_moment:
+        value: 78.5582026
+        unit: kN*m
+        rel_tol: 2.0e-06
+      stable_capacity:
+        value: 1.68650609
+        unit: '1'
+        rel_tol: 2.0e-06
+      total_capacity:
+        value: 6.36520673
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_rotation:
+        value: 0.0194465221
+        unit: rad
+        rel_tol: 2.0e-06
+      peak_rotation:
+        value: 0.0522431999
+        unit: rad
+        rel_tol: 2.0e-06
+      ultimate_rotation:
+        value: 0.143227655
+        unit: rad
+        rel_tol: 2.0e-06
+- id: A-4503-V2
+  title: T4 beam with strong hardening
+  kind: hand_calculation
+  source: n = 8.
+  inputs:
+    flange_width:
+      value: 170.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    height:
+      value: 250.0
+      unit: mm
+    shear_length:
+      value: 1500.0
+      unit: mm
+    proof_strength:
+      value: 110.0
+      unit: MPa
+    exponent:
+      value: 8.0
+      unit: '1'
+    needed_capacity:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      flange_slenderness:
+        value: 0.543838286
+        unit: '1'
+        rel_tol: 2.0e-06
+      web_ratio:
+        value: 0.283333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      span_ratio:
+        value: 8.82352941
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_moment:
+        value: 53.328
+        unit: kN*m
+        rel_tol: 2.0e-06
+      moment_ratio:
+        value: 1.34729628
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_moment:
+        value: 71.8486162
+        unit: kN*m
+        rel_tol: 2.0e-06
+      stable_capacity:
+        value: 5.00736408
+        unit: '1'
+        rel_tol: 2.0e-06
+      total_capacity:
+        value: 29.1703166
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_rotation:
+        value: 0.00982142857
+        unit: rad
+        rel_tol: 2.0e-06
+      peak_rotation:
+        value: 0.0590008972
+        unit: rad
+        rel_tol: 2.0e-06
+      ultimate_rotation:
+        value: 0.296315609
+        unit: rad
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.39941174
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4503-V3
+  title: Slender flange, needed rotation too high
+  kind: hand_calculation
+  source: R_0 is small.
+  inputs:
+    flange_width:
+      value: 160.0
+      unit: mm
+    flange_thickness:
+      value: 8.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    height:
+      value: 220.0
+      unit: mm
+    shear_length:
+      value: 1600.0
+      unit: mm
+    proof_strength:
+      value: 215.0
+      unit: MPa
+    exponent:
+      value: 40.0
+      unit: '1'
+    needed_capacity:
+      value: 0.5
+      unit: '1'
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      flange_slenderness:
+        value: 0.894486397
+        unit: '1'
+        rel_tol: 2.0e-06
+      web_ratio:
+        value: 0.283018868
+        unit: '1'
+        rel_tol: 2.0e-06
+      span_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_moment:
+        value: 68.00536
+        unit: kN*m
+        rel_tol: 2.0e-06
+      moment_ratio:
+        value: 1.12315028
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_moment:
+        value: 76.3802391
+        unit: kN*m
+        rel_tol: 2.0e-06
+      stable_capacity:
+        value: 0.23955289
+        unit: '1'
+        rel_tol: 2.0e-06
+      total_capacity:
+        value: 1.16375485
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_rotation:
+        value: 0.023180593
+        unit: rad
+        rel_tol: 2.0e-06
+      peak_rotation:
+        value: 0.028733571
+        unit: rad
+        rel_tol: 2.0e-06
+      ultimate_rotation:
+        value: 0.0501571204
+        unit: rad
+        rel_tol: 2.0e-06
+      utilization:
+        value: 2.08722174
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4503-V4
+  title: Long beam
+  kind: hand_calculation
+  source: L_s/b = 18.
+  inputs:
+    flange_width:
+      value: 120.0
+      unit: mm
+    flange_thickness:
+      value: 8.0
+      unit: mm
+    web_thickness:
+      value: 7.0
+      unit: mm
+    height:
+      value: 240.0
+      unit: mm
+    shear_length:
+      value: 2160.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    exponent:
+      value: 16.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      flange_slenderness:
+        value: 0.578729693
+        unit: '1'
+        rel_tol: 2.0e-06
+      web_ratio:
+        value: 0.226293103
+        unit: '1'
+        rel_tol: 2.0e-06
+      span_ratio:
+        value: 18.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_moment:
+        value: 45.6823467
+        unit: kN*m
+        rel_tol: 2.0e-06
+      moment_ratio:
+        value: 1.23455129
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_moment:
+        value: 56.3971999
+        unit: kN*m
+        rel_tol: 2.0e-06
+      stable_capacity:
+        value: 1.46726624
+        unit: '1'
+        rel_tol: 2.0e-06
+      total_capacity:
+        value: 3.9676383
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_rotation:
+        value: 0.0212807882
+        unit: rad
+        rel_tol: 2.0e-06
+      peak_rotation:
+        value: 0.0525053702
+        unit: rad
+        rel_tol: 2.0e-06
+      ultimate_rotation:
+        value: 0.105715259
+        unit: rad
+        rel_tol: 2.0e-06
+- id: A-4503-B1
+  title: Shortest beam of the study
+  kind: boundary
+  source: L_s/b = 6.25.
+  inputs:
+    flange_width:
+      value: 120.0
+      unit: mm
+    flange_thickness:
+      value: 9.5
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    height:
+      value: 200.0
+      unit: mm
+    shear_length:
+      value: 750.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    exponent:
+      value: 20.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      flange_slenderness:
+        value: 0.54487534
+        unit: '1'
+        rel_tol: 2.0e-06
+      web_ratio:
+        value: 0.265230004
+        unit: '1'
+        rel_tol: 2.0e-06
+      span_ratio:
+        value: 6.25
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_moment:
+        value: 53.1114
+        unit: kN*m
+        rel_tol: 2.0e-06
+      moment_ratio:
+        value: 1.31084309
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_moment:
+        value: 69.6207117
+        unit: kN*m
+        rel_tol: 2.0e-06
+      stable_capacity:
+        value: 4.58841148
+        unit: '1'
+        rel_tol: 2.0e-06
+      total_capacity:
+        value: 22.0864715
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_rotation:
+        value: 0.0112485939
+        unit: rad
+        rel_tol: 2.0e-06
+      peak_rotation:
+        value: 0.0628617714
+        unit: rad
+        rel_tol: 2.0e-06
+      ultimate_rotation:
+        value: 0.259690343
+        unit: rad
+        rel_tol: 2.0e-06
+- id: A-4503-R1
+  title: Very long beam
+  kind: reject
+  source: L_s/b = 30.
+  inputs:
+    flange_width: &id001
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 9.0
+      unit: mm
+    web_thickness: &id002
+      value: 6.0
+      unit: mm
+    height: &id003
+      value: 200.0
+      unit: mm
+    shear_length:
+      value: 3000.0
+      unit: mm
+    proof_strength: &id004
+      value: 260.0
+      unit: MPa
+    exponent: &id005
+      value: 25.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: A-4503-R2
+  title: Thick flange
+  kind: reject
+  source: λ = 0.22.
+  inputs:
+    flange_width: *id001
+    flange_thickness:
+      value: 20.0
+      unit: mm
+    web_thickness: *id002
+    height: *id003
+    shear_length:
+      value: 1000.0
+      unit: mm
+    proof_strength: *id004
+    exponent: *id005
+  expect_error: out_of_scope

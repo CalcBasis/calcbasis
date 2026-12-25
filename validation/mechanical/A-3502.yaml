@@ -1,0 +1,573 @@
+calculation: mechanical/A-3502
+cases:
+- id: A-3502-X1
+  title: Test ETF-15030-N50 with bolted flanges
+  kind: cross_check
+  source: 'Table 1 of the paper: the channel failed at 7.84 kN. Rule and tests differ by 6 to 8 % on average.'
+  inputs:
+    section: lipped_channel
+    position: end
+    web_thickness:
+      value: 2.93
+      unit: mm
+    corner_radius:
+      value: 5.0
+      unit: mm
+    bearing_length:
+      value: 50.0
+      unit: mm
+    web_height:
+      value: 141.74
+      unit: mm
+    flanges: fastened
+    proof_strength:
+      value: 206.0
+      unit: MPa
+    modulus:
+      value: 63550.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      channel_strength:
+        value: 7.84
+        unit: kN
+        rel_tol: 0.12
+- id: A-3502-X2
+  title: Test ETF-20025-N50 with bolted flanges
+  kind: cross_check
+  source: 'Table 1 of the paper: the channel failed at 5.15 kN. Rule and tests differ by 6 to 8 % on average.'
+  inputs:
+    section: lipped_channel
+    position: end
+    web_thickness:
+      value: 2.43
+      unit: mm
+    corner_radius:
+      value: 4.9
+      unit: mm
+    bearing_length:
+      value: 50.0
+      unit: mm
+    web_height:
+      value: 193.34
+      unit: mm
+    flanges: fastened
+    proof_strength:
+      value: 214.0
+      unit: MPa
+    modulus:
+      value: 63950.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      channel_strength:
+        value: 5.15
+        unit: kN
+        rel_tol: 0.12
+- id: A-3502-X3
+  title: Test ETF-25025-N100 with bolted flanges
+  kind: cross_check
+  source: 'Table 1 of the paper: the channel failed at 6.2 kN. Rule and tests differ by 6 to 8 % on average.'
+  inputs:
+    section: lipped_channel
+    position: end
+    web_thickness:
+      value: 2.44
+      unit: mm
+    corner_radius:
+      value: 4.8
+      unit: mm
+    bearing_length:
+      value: 100.0
+      unit: mm
+    web_height:
+      value: 247.72
+      unit: mm
+    flanges: fastened
+    proof_strength:
+      value: 216.0
+      unit: MPa
+    modulus:
+      value: 64340.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      channel_strength:
+        value: 6.2
+        unit: kN
+        rel_tol: 0.12
+- id: A-3502-X4
+  title: Test ITF-20025-N50 with bolted flanges
+  kind: cross_check
+  source: 'Table 2 of the paper: the channel failed at 13.93 kN. Rule and tests differ by 6 to 8 % on average.'
+  inputs:
+    section: lipped_channel
+    position: interior
+    web_thickness:
+      value: 2.44
+      unit: mm
+    corner_radius:
+      value: 4.9
+      unit: mm
+    bearing_length:
+      value: 50.0
+      unit: mm
+    web_height:
+      value: 192.62
+      unit: mm
+    flanges: fastened
+    proof_strength:
+      value: 214.0
+      unit: MPa
+    modulus:
+      value: 63950.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      channel_strength:
+        value: 13.93
+        unit: kN
+        rel_tol: 0.12
+- id: A-3502-X5
+  title: Test ITF-15030-N100 with bolted flanges
+  kind: cross_check
+  source: 'Table 2 of the paper: the channel failed at 22.99 kN. Rule and tests differ by 6 to 8 % on average.'
+  inputs:
+    section: lipped_channel
+    position: interior
+    web_thickness:
+      value: 2.92
+      unit: mm
+    corner_radius:
+      value: 4.8
+      unit: mm
+    bearing_length:
+      value: 100.0
+      unit: mm
+    web_height:
+      value: 140.86
+      unit: mm
+    flanges: fastened
+    proof_strength:
+      value: 206.0
+      unit: MPa
+    modulus:
+      value: 63550.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      channel_strength:
+        value: 22.99
+        unit: kN
+        rel_tol: 0.12
+- id: A-3502-X6
+  title: Test ITF-25025-N50 with bolted flanges
+  kind: cross_check
+  source: 'Table 2 of the paper: the channel failed at 14.05 kN. Rule and tests differ by 6 to 8 % on average.'
+  inputs:
+    section: lipped_channel
+    position: interior
+    web_thickness:
+      value: 2.42
+      unit: mm
+    corner_radius:
+      value: 4.5
+      unit: mm
+    bearing_length:
+      value: 50.0
+      unit: mm
+    web_height:
+      value: 246.26
+      unit: mm
+    flanges: fastened
+    proof_strength:
+      value: 216.0
+      unit: MPa
+    modulus:
+      value: 64340.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      channel_strength:
+        value: 14.05
+        unit: kN
+        rel_tol: 0.12
+- id: A-3502-V1
+  title: I-section over an end support
+  kind: hand_calculation
+  source: σ_w = 0.46·240 + 0.02·√(70000·240) = 192.4 MPa.
+  inputs:
+    section: symmetric
+    position: end
+    web_thickness:
+      value: 6.0
+      unit: mm
+    corner_radius:
+      value: 3.0
+      unit: mm
+    bearing_length:
+      value: 80.0
+      unit: mm
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    force:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      working_stress:
+        value: 192.375606
+        unit: MPa
+        rel_tol: 2.0e-06
+      code_strength:
+        value: 72.2385199
+        unit: kN
+        rel_tol: 2.0e-06
+      design_strength:
+        value: 65.0146679
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.615245779
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3502-V2
+  title: Rectangular tube under a wheel, two webs
+  kind: hand_calculation
+  source: t = 4 mm, N = 60 mm.
+  inputs:
+    section: symmetric
+    position: interior
+    web_thickness:
+      value: 4.0
+      unit: mm
+    corner_radius:
+      value: 0.0
+      unit: mm
+    bearing_length:
+      value: 60.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    webs:
+      value: 2.0
+      unit: '1'
+    force:
+      value: 50.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      working_stress:
+        value: 140.532802
+        unit: MPa
+        rel_tol: 2.0e-06
+      code_strength:
+        value: 44.9704967
+        unit: kN
+        rel_tol: 2.0e-06
+      design_strength:
+        value: 40.473447
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.617688926
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3502-V3
+  title: Channel with free flanges at its end
+  kind: hand_calculation
+  source: Much weaker than the code rule.
+  inputs:
+    section: lipped_channel
+    position: end
+    web_thickness:
+      value: 2.5
+      unit: mm
+    corner_radius:
+      value: 5.0
+      unit: mm
+    bearing_length:
+      value: 75.0
+      unit: mm
+    proof_strength:
+      value: 179.0
+      unit: MPa
+    modulus:
+      value: 69300.0
+      unit: MPa
+    web_height:
+      value: 180.0
+      unit: mm
+    force:
+      value: 5.0
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      working_stress:
+        value: 152.780613
+        unit: MPa
+        rel_tol: 2.0e-06
+      code_strength:
+        value: 8.25015312
+        unit: kN
+        rel_tol: 2.0e-06
+      fastening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      channel_strength:
+        value: 3.5562016
+        unit: kN
+        rel_tol: 2.0e-06
+      design_strength:
+        value: 3.20058144
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.56221615
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3502-V4
+  title: Channel with bolted flanges, interior
+  kind: hand_calculation
+  source: k_f above 1.
+  inputs:
+    section: lipped_channel
+    position: interior
+    web_thickness:
+      value: 3.0
+      unit: mm
+    corner_radius:
+      value: 5.0
+      unit: mm
+    bearing_length:
+      value: 100.0
+      unit: mm
+    proof_strength:
+      value: 179.0
+      unit: MPa
+    modulus:
+      value: 69300.0
+      unit: MPa
+    web_height:
+      value: 140.0
+      unit: mm
+    flanges: fastened
+  expect:
+    no_warnings: true
+    results:
+      working_stress:
+        value: 152.780613
+        unit: MPa
+        rel_tol: 2.0e-06
+      code_strength:
+        value: 22.0004083
+        unit: kN
+        rel_tol: 2.0e-06
+      fastening_factor:
+        value: 1.20609183
+        unit: '1'
+        rel_tol: 2.0e-06
+      channel_strength:
+        value: 20.8147263
+        unit: kN
+        rel_tol: 2.0e-06
+      design_strength:
+        value: 18.7332537
+        unit: kN
+        rel_tol: 2.0e-06
+- id: A-3502-V5
+  title: Sloping web of a trapezium section
+  kind: hand_calculation
+  source: θ = 60°.
+  inputs:
+    section: symmetric
+    position: interior
+    web_thickness:
+      value: 1.5
+      unit: mm
+    corner_radius:
+      value: 4.0
+      unit: mm
+    bearing_length:
+      value: 60.0
+      unit: mm
+    proof_strength:
+      value: 185.0
+      unit: MPa
+    angle:
+      value: 60.0
+      unit: degree
+    resistance_factor:
+      value: 0.8
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      working_stress:
+        value: 157.072217
+        unit: MPa
+        rel_tol: 2.0e-06
+      code_strength:
+        value: 5.10106988
+        unit: kN
+        rel_tol: 2.0e-06
+      design_strength:
+        value: 4.0808559
+        unit: kN
+        rel_tol: 2.0e-06
+- id: A-3502-V6
+  title: Bolted flanges with a small effect
+  kind: hand_calculation
+  source: N·h/t² = 24·..., k_f stays 1.
+  inputs:
+    section: lipped_channel
+    position: end
+    web_thickness:
+      value: 8.0
+      unit: mm
+    corner_radius:
+      value: 3.0
+      unit: mm
+    bearing_length:
+      value: 20.0
+      unit: mm
+    proof_strength:
+      value: 150.0
+      unit: MPa
+    web_height:
+      value: 220.0
+      unit: mm
+    flanges: fastened
+  expect:
+    no_warnings: true
+    results:
+      working_stress:
+        value: 133.807407
+        unit: MPa
+        rel_tol: 2.0e-06
+      code_strength:
+        value: 41.8961284
+        unit: kN
+        rel_tol: 2.0e-06
+      fastening_factor:
+        value: 1.02246302
+        unit: '1'
+        rel_tol: 2.0e-06
+      channel_strength:
+        value: 39.7450581
+        unit: kN
+        rel_tol: 2.0e-06
+      design_strength:
+        value: 35.7705523
+        unit: kN
+        rel_tol: 2.0e-06
+- id: A-3502-B1
+  title: Tallest channel web of the tests
+  kind: boundary
+  source: h/t = 130.
+  inputs:
+    section: lipped_channel
+    position: end
+    web_thickness:
+      value: 2.0
+      unit: mm
+    corner_radius:
+      value: 2.0
+      unit: mm
+    bearing_length:
+      value: 50.0
+      unit: mm
+    proof_strength:
+      value: 145.0
+      unit: MPa
+    web_height:
+      value: 260.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_stress:
+        value: 130.418129
+        unit: MPa
+        rel_tol: 2.0e-06
+      code_strength:
+        value: 4.32988189
+        unit: kN
+        rel_tol: 2.0e-06
+      fastening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      channel_strength:
+        value: 1.66859428
+        unit: kN
+        rel_tol: 2.0e-06
+      design_strength:
+        value: 1.50173486
+        unit: kN
+        rel_tol: 2.0e-06
+- id: A-3502-R1
+  title: Channel without web height
+  kind: reject
+  source: Height is needed.
+  inputs:
+    section: lipped_channel
+    position: end
+    web_thickness: &id001
+      value: 2.5
+      unit: mm
+    corner_radius: &id002
+      value: 5.0
+      unit: mm
+    bearing_length: &id003
+      value: 75.0
+      unit: mm
+    proof_strength: &id004
+      value: 179.0
+      unit: MPa
+  expect_error: missing_input
+- id: A-3502-R2
+  title: Slender channel web
+  kind: reject
+  source: h/t = 160.
+  inputs:
+    section: lipped_channel
+    position: end
+    web_thickness: *id001
+    corner_radius: *id002
+    bearing_length: *id003
+    proof_strength: *id004
+    web_height:
+      value: 400.0
+      unit: mm
+  expect_error: out_of_scope
+- id: A-3502-R3
+  title: Large corner radius
+  kind: reject
+  source: r = 12 mm.
+  inputs:
+    section: lipped_channel
+    position: end
+    web_thickness: *id001
+    corner_radius:
+      value: 12.0
+      unit: mm
+    bearing_length: *id003
+    proof_strength: *id004
+    web_height:
+      value: 200.0
+      unit: mm
+  expect_error: out_of_scope
