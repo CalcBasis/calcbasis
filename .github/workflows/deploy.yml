@@ -55,6 +55,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         if: steps.secrets.outputs.ready == 'true'
         with:
+          # One of the versions that the pull request checks run (ci.yml). Without a pin uv takes the newest
+          # Python, and a test could then fail here for the first time, after the merge.
+          python-version: "3.13"
           enable-cache: true
       - uses: actions/setup-node@v4
         if: steps.secrets.outputs.ready == 'true'
