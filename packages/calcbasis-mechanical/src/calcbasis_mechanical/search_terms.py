@@ -456,7 +456,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/A-6201": ("aluminum rivet allowable shear bearing load", "美标铝合金铆钉螺栓许用荷载"),
     "mechanical/A-6202": ("aluminum plate punched holes net width", "美标铝合金板错列孔净截面"),
     "mechanical/A-6203": ("aluminium semi-tubular hollow end rivet shear", "铝合金半空心铆钉受剪"),
-    "mechanical/A-6204": ("Aluminum Design Manual bolt bearing block shear", "美国铝设计手册 螺栓 承压 块状撕裂"),
+    "mechanical/A-6204": ("Aluminum Design Manual bolt bearing block shear", "美国铝设计手册 铝板螺栓搭接 承压 块状撕裂"),
     "mechanical/A-6205": ("self-drilling screw aluminum shear bearing tilting", "铝合金自攻螺钉连接受剪 承压 倾斜"),
     "mechanical/A-6206": (
         "screw pulled out of the groove of an aluminium extrusion pressure plate",
@@ -510,8 +510,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "aluminium weld toe burr grinding peening longer fatigue life",
         "铝合金焊缝焊后处理提高疲劳寿命",
     ),
-    "mechanical/A-7101": ("Aluminum Design Manual fatigue category A to F", "美国铝结构规范 细节类别 应力幅"),
-    "mechanical/A-7102": ("Aluminum Design Manual equivalent stress range spectrum", "美国铝结构规范 变幅 等效应力幅"),
+    "mechanical/A-7101": ("Aluminum Design Manual fatigue category A to F", "美标铝结构 细节类别 应力幅"),
+    "mechanical/A-7102": ("Aluminum Design Manual equivalent stress range spectrum", "美标铝结构 变幅 等效应力幅"),
     "mechanical/A-7103": (
         "aluminium number of repetitions no fatigue check 100000 20000",
         "铝合金平台每天加载次数要不要疲劳验算 界限次数",
