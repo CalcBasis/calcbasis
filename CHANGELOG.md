@@ -16,6 +16,24 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-25
 
+- `mechanical/H-1008` 1.0.0 · added · First release.
+- `mechanical/H-1104` 1.0.0 · added · First release.
+- `mechanical/H-2105` 1.0.0 · added · First release.
+- `mechanical/H-2203` 1.0.0 · added · First release.
+- `mechanical/H-2204` 1.0.0 · added · First release.
+- `mechanical/H-2205` 1.0.0 · added · First release.
+- `mechanical/H-2206` 1.0.0 · added · First release.
+- `mechanical/H-2301` 1.0.0 · added · First release.
+- `mechanical/H-2303` 1.0.0 · added · First release.
+- `mechanical/H-3401` 1.0.0 · added · First release.
+- `mechanical/H-4103` 1.0.0 · added · First release.
+- `mechanical/H-4105` 1.0.0 · added · First release.
+- `mechanical/H-4106` 1.0.0 · added · First release.
+- `mechanical/H-4109` 1.0.0 · added · First release.
+- `mechanical/H-4201` 1.0.0 · added · First release.
+- `mechanical/H-4202` 1.0.0 · added · First release.
+- `mechanical/H-4203` 1.0.0 · added · First release.
+- `mechanical/H-4302` 1.0.0 · added · First release.
 - `mechanical/K-1111` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-2503` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-3110` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))

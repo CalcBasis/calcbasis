@@ -1,0 +1,133 @@
+calculation: mechanical/H-2301
+cases:
+- id: H-2301-V1
+  title: Paraffin for 10 MJ
+  kind: hand_calculation
+  source: 16 + 200 + 26.4 = 242.4 kJ/kg.
+  inputs:
+    low_temperature: 20 degC
+    melting_temperature: 28 degC
+    high_temperature: 40 degC
+    latent_heat: 200 kJ/kg
+    specific_heat_solid: 2000 J/(kg*K)
+    specific_heat_liquid: 2200 J/(kg*K)
+    density_solid: 880 kg/m**3
+    density_liquid: 770 kg/m**3
+    heat: 10 MJ
+    free_space: 0.05
+  expect:
+    no_warnings: true
+    results:
+      mass_needed:
+        value: 41.2541254
+        unit: kg
+        rel_tol: 1.0e-06
+      heat_stored:
+        value: 10.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      latent_share:
+        value: 0.825082508
+        unit: '1'
+        rel_tol: 1.0e-06
+      solid_part:
+        value: 0.660066007
+        unit: MJ
+        rel_tol: 1.0e-06
+      liquid_part:
+        value: 1.08910891
+        unit: MJ
+        rel_tol: 1.0e-06
+      solid_volume:
+        value: 46.879688
+        unit: L
+        rel_tol: 1.0e-06
+      liquid_volume:
+        value: 53.5767863
+        unit: L
+        rel_tol: 1.0e-06
+      container_volume:
+        value: 56.3966171
+        unit: L
+        rel_tol: 1.0e-06
+      volume_change:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_density:
+        value: 177.3156
+        unit: MJ/m**3
+        rel_tol: 1.0e-06
+- id: H-2301-V2
+  title: Ice store of 1000 kg
+  kind: hand_calculation
+  source: 80 % of 333.3 kJ/kg and 4220 J/(kg·K) over 6 K; ice takes more room than water.
+  inputs:
+    mass: 1000 kg
+    low_temperature: 0 degC
+    melting_temperature: 0 degC
+    high_temperature: 6 degC
+    latent_heat: 333.3 kJ/kg
+    specific_heat_solid: 2100 J/(kg*K)
+    specific_heat_liquid: 4220 J/(kg*K)
+    density_solid: 917 kg/m**3
+    density_liquid: 1000 kg/m**3
+    usable_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      heat_stored:
+        value: 291.96
+        unit: MJ
+        rel_tol: 1.0e-06
+      latent_part:
+        value: 266.64
+        unit: MJ
+        rel_tol: 1.0e-06
+      container_volume:
+        value: 1090.51254
+        unit: L
+        rel_tol: 1.0e-06
+      volume_change:
+        value: -0.083
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-2301-B1
+  title: Held at the melting temperature
+  kind: boundary
+  source: Only latent heat is left.
+  inputs:
+    low_temperature: 28 degC
+    melting_temperature: 28 degC
+    high_temperature: 28 degC
+    latent_heat: 200 kJ/kg
+    specific_heat_solid: 2000 J/(kg*K)
+    specific_heat_liquid: 2200 J/(kg*K)
+    density_solid: 880 kg/m**3
+    density_liquid: 770 kg/m**3
+    mass: 5 kg
+  expect:
+    results:
+      heat_stored:
+        value: 1.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      latent_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-2301-R1
+  title: Melting temperature outside
+  kind: reject
+  source: The material stays liquid.
+  inputs:
+    low_temperature: 20 degC
+    melting_temperature: 10 degC
+    high_temperature: 40 degC
+    latent_heat: 200 kJ/kg
+    specific_heat_solid: 2000 J/(kg*K)
+    specific_heat_liquid: 2200 J/(kg*K)
+    density_solid: 880 kg/m**3
+    density_liquid: 770 kg/m**3
+    mass: 5 kg
+  expect_error: out_of_scope

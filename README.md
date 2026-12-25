@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,578** in total: 4,010 open source, 568 closed source in the hosted service |
-| **Verification cases** | **28,136**: 1,986 from published literature, 11,085 hand calculations, 1,850 cross-checks, 5,956 boundary and 7,259 reject cases |
+| **Calculations** | **4,596** in total: 4,028 open source, 568 closed source in the hosted service |
+| **Verification cases** | **28,238**: 1,997 from published literature, 11,104 hand calculations, 1,873 cross-checks, 5,978 boundary and 7,286 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -625,34 +625,36 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 68 open, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 86 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 12 |
+| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 14 |
 | [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 6 |
-| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 13 |
-| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 5 |
-| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 10 |
-| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 12 |
+| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 14 |
+| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 11 |
+| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 18 |
+| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 13 |
 | [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 10 |
 
 Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes
-with temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the highest
-temperature of plates, rods, tubes and spheres with a heat source; resistance from readings of a heat flux sensor. Fins:
-temperature and heat flow, effectiveness and useful length, finned surfaces, rods between two temperatures, tapered fins,
-the best size. Heating and cooling over time: bodies with a heater,
-radiation or changing surroundings, plates, cylinders, spheres and short bodies, time to a wanted temperature, heat
-exchanged, thick bodies, contact, temperature waves and ground temperature. Freezing and melting of flat and round
-layers, freezing time of food, heat stores. Radiation: black body bands, view factors, enclosures of grey surfaces,
-reradiating walls, shields, combined coefficient, sunlit surfaces and the clear sky. Convection: plates, cylinders and
-hot wires, laminar and turbulent tubes, rough tubes, rectangular channels, liquid metals, air ducts, inclined plates,
-closed cabinets, properties of air. Buildings to GB 50176-2016:
-resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal inertia, sol-air temperature, least
-resistance of walls, roofs, floors and basement walls, surface condensation, vapour pressure and condensation inside
-the wall.
+with temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the
+highest temperature of plates, rods, tubes and spheres with a heat source; layered and anisotropic materials,
+temperature rise of conductors and busbars; resistance from readings of a heat flux sensor. Fins: temperature and heat
+flow, effectiveness and useful length, finned surfaces, rods between two temperatures, tapered fins, the best size.
+Heating and cooling over time: bodies with a heater, radiation or changing surroundings, plates, cylinders, spheres
+and short bodies, time to a wanted temperature, heat exchanged, thick bodies, contact, temperature waves and ground
+temperature, moving heat sources. Freezing and melting of flat and round layers, freezing time of food, ice on water,
+frost depth in uniform ground and under pavements, freezing index, heat stores and phase change materials. Radiation:
+black body bands, view factors, enclosures of grey surfaces, reradiating walls, shields, combined coefficient, sunlit
+surfaces, sun on tilted surfaces and the clear sky, concentric cylinders, small surfaces, tube rows, cavities, water
+vapour and carbon dioxide in furnaces. Convection: plates, cylinders and hot wires, laminar and turbulent tubes, rough
+tubes, rectangular channels, liquid metals, air ducts, inclined plates, closed cabinets, properties of air, water and
+steam. Buildings to GB 50176-2016: resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal
+inertia, sol-air temperature, least resistance of walls, roofs, floors and basement walls, surface condensation,
+vapour pressure and condensation inside the wall.
 
 </details>
 
@@ -830,7 +832,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 3,968 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,028 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
