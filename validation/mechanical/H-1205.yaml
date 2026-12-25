@@ -1,0 +1,114 @@
+calculation: mechanical/H-1205
+cases:
+- id: H-1205-V1
+  title: Four different sides
+  kind: cross_check
+  source: Finite differences on two grids, extrapolated.
+  inputs:
+    width: 80 mm
+    height: 40 mm
+    left_temperature: 100 degC
+    right_temperature: 20 degC
+    lower_temperature: 50 degC
+    upper_temperature: 200 degC
+    point_x: 20 mm
+    point_y: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 154.877394
+        unit: degC
+        rel_tol: 0.0001
+      centre_temperature:
+        value: 117.864961
+        unit: degC
+        rel_tol: 0.0001
+      source_rise:
+        value: 0.0
+        unit: K
+        abs_tol: 1.0e-09
+- id: H-1205-V2
+  title: With 2 MW/m³ set free
+  kind: cross_check
+  source: The same grids with the source.
+  inputs:
+    width: 80 mm
+    height: 40 mm
+    left_temperature: 100 degC
+    right_temperature: 20 degC
+    lower_temperature: 50 degC
+    upper_temperature: 200 degC
+    point_x: 20 mm
+    point_y: 30 mm
+    heat_source: 2000 kW/m**3
+    conductivity: 1.5 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 312.689307
+        unit: degC
+        rel_tol: 0.0001
+      centre_temperature:
+        value: 360.791535
+        unit: degC
+        rel_tol: 0.0001
+      source_rise:
+        value: 157.811913
+        unit: K
+        rel_tol: 0.0001
+- id: H-1205-B1
+  title: Square bar, all sides alike
+  kind: boundary
+  source: 'Finite differences: the middle is 0.0737·q·a²/k warmer.'
+  inputs:
+    width: 40 mm
+    height: 40 mm
+    left_temperature: 60 degC
+    right_temperature: 60 degC
+    lower_temperature: 60 degC
+    upper_temperature: 60 degC
+    point_x: 20 mm
+    point_y: 20 mm
+    heat_source: 1000 kW/m**3
+    conductivity: 2 W/(m*K)
+  expect:
+    results:
+      temperature:
+        value: 118.937086
+        unit: degC
+        rel_tol: 0.0001
+      centre_temperature:
+        value: 118.937086
+        unit: degC
+        rel_tol: 0.0001
+- id: H-1205-R1
+  title: Point on the edge
+  kind: reject
+  source: The temperature jumps at the corners.
+  inputs:
+    width: 80 mm
+    height: 40 mm
+    left_temperature: 100 degC
+    right_temperature: 20 degC
+    lower_temperature: 50 degC
+    upper_temperature: 200 degC
+    point_x: 0 mm
+    point_y: 30 mm
+  expect_error: out_of_scope
+- id: H-1205-R2
+  title: Source without a conductivity
+  kind: reject
+  source: The rise depends on it.
+  inputs:
+    width: 80 mm
+    height: 40 mm
+    left_temperature: 100 degC
+    right_temperature: 20 degC
+    lower_temperature: 50 degC
+    upper_temperature: 200 degC
+    point_x: 20 mm
+    point_y: 30 mm
+    heat_source: 1 kW/m**3
+  expect_error: missing_input

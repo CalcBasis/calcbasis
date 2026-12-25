@@ -1,0 +1,142 @@
+calculation: mechanical/H-8202
+cases:
+- id: H-8202-V1
+  title: Thin plate in oil
+  kind: cross_check
+  source: The integral by quadrature and the highest rate by a search over 750 000 temperatures.
+  inputs:
+    start_temperature: 850 degC
+    end_temperature: 100 degC
+    bath_temperature: 40 degC
+    volume_to_surface: 2 mm
+    density: 7800 kg/m**3
+    specific_heat: 600 J/(kg*K)
+    conductivity: 30 W/(m*K)
+    curve: &id001
+    - temperature: 50 degC
+      coefficient: 300 W/(m**2*K)
+    - temperature: 200 degC
+      coefficient: 800 W/(m**2*K)
+    - temperature: 400 degC
+      coefficient: 3000 W/(m**2*K)
+    - temperature: 500 degC
+      coefficient: 3500 W/(m**2*K)
+    - temperature: 650 degC
+      coefficient: 1200 W/(m**2*K)
+    - temperature: 800 degC
+      coefficient: 500 W/(m**2*K)
+    - temperature: 900 degC
+      coefficient: 400 W/(m**2*K)
+    upper_temperature: 800 degC
+    lower_temperature: 500 degC
+  expect:
+    warnings:
+    - inner_differences
+    results:
+      cooling_time:
+        value: 26.1876836
+        unit: s
+        rel_tol: 1.0e-06
+      time_between:
+        value: 3.73322873
+        unit: s
+        rel_tol: 1.0e-06
+      highest_rate:
+        value: 172.008547
+        unit: K/s
+        rel_tol: 1.0e-06
+      rate_temperature:
+        value: 500.0
+        unit: degC
+        rel_tol: 1.0e-05
+      highest_flux:
+        value: 1610.0
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+      highest_biot:
+        value: 0.233333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_coefficient:
+        value: 930.25316
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-8202-V2
+  title: Constant coefficient
+  kind: hand_calculation
+  source: ρ·c·s/h·ln[(500 − 20)/(100 − 20)].
+  inputs:
+    start_temperature: 500 degC
+    end_temperature: 100 degC
+    bath_temperature: 20 degC
+    volume_to_surface: 5 mm
+    density: 2700 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    conductivity: 180 W/(m*K)
+    curve:
+    - temperature: 20 degC
+      coefficient: 100 W/(m**2*K)
+    - temperature: 600 degC
+      coefficient: 100 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      cooling_time:
+        value: 241.887528
+        unit: s
+        rel_tol: 1.0e-06
+      mean_coefficient:
+        value: 100.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      highest_rate:
+        value: 3.55555556
+        unit: K/s
+        rel_tol: 1.0e-06
+      rate_temperature:
+        value: 500.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-8202-B1
+  title: Coefficient that falls to nothing with the difference
+  kind: boundary
+  source: 'h = 1·(t − 20): time = ρ·c·s·(1/80 − 1/480).'
+  inputs:
+    start_temperature: 500 degC
+    end_temperature: 100 degC
+    bath_temperature: 20 degC
+    volume_to_surface: 1 mm
+    density: 2700 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    conductivity: 180 W/(m*K)
+    curve:
+    - temperature: 100 degC
+      coefficient: 80 W/(m**2*K)
+    - temperature: 500 degC
+      coefficient: 480 W/(m**2*K)
+  expect:
+    results:
+      cooling_time:
+        value: 28.125
+        unit: s
+        rel_tol: 1.0e-06
+      highest_rate:
+        value: 85.3333333
+        unit: K/s
+        rel_tol: 1.0e-06
+- id: H-8202-R1
+  title: Curve too short
+  kind: reject
+  source: It ends at 900 °C.
+  inputs:
+    start_temperature: 950 degC
+    end_temperature: 100 degC
+    bath_temperature: 40 degC
+    volume_to_surface: 2 mm
+    density: 7800 kg/m**3
+    specific_heat: 600 J/(kg*K)
+    conductivity: 30 W/(m*K)
+    curve: *id001
+    upper_temperature: 800 degC
+    lower_temperature: 500 degC
+  expect_error: out_of_scope

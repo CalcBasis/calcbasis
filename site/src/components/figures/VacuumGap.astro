@@ -1,0 +1,14 @@
+---
+/** Gas molecules that fly between two walls in a vacuum space. Slots: T1, T2, s, p, q, a1, a2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="In a good vacuum the molecules fly from wall to wall without meeting. Half the pressure then carries half the heat.">
+  <Defs />
+
+  <rect x="40" y="24" width="60" height="180" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="360" y="24" width="60" height="180" fill="#eaa58c" stroke="#14232b" stroke-width="2" /><rect x="101" y="24" width="258" height="180" fill="#f7fafb" /><path d="M356 50 L104 84" stroke="#2f6f8f" stroke-width="2" fill="none" marker-end="url(#ah)" /><path d="M104 100 L356 126" stroke="#2f6f8f" stroke-width="2" fill="none" marker-end="url(#ah)" /><path d="M356 142 L104 178" stroke="#2f6f8f" stroke-width="2" fill="none" marker-end="url(#ah)" />
+  <circle cx="270" cy="62" r="5" fill="#2f6f8f" /><circle cx="190" cy="109" r="5" fill="#2f6f8f" /><circle cx="300" cy="150" r="5" fill="#2f6f8f" /><circle cx="150" cy="52" r="5" fill="#2f6f8f" /><circle cx="210" cy="190" r="5" fill="#2f6f8f" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="260" y1="100" x2="200" y2="100" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="100" y1="208" x2="100" y2="240"  /><line x1="360" y1="208" x2="360" y2="240"  /><line x1="102" y1="232" x2="358" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.T1} x={70} y={118} anchor="middle" /><Sym s={l.T2} x={390} y={118} anchor="middle" /><Sym s={l.s} x={230} y={250} anchor="middle" /><Sym s={l.p} x={300} y={190} anchor="middle" /><Sym s={l.q} x={230} y={90} anchor="middle" /><Sym s={l.a1} x={112} y={40} /><Sym s={l.a2} x={348} y={40} anchor="end" /></g>
+</svg>

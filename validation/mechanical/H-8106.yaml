@@ -1,0 +1,133 @@
+calculation: mechanical/H-8106
+cases:
+- id: H-8106-V1
+  title: Skid pipe covered over 90 % of its length
+  kind: hand_calculation
+  source: q_0 = 0.8·σ·(1523.15⁴ − 308.15⁴) + 20·1215 = 268 kW/m²; surface of the cover by bisection.
+  inputs:
+    furnace_temperature: 1250 degC
+    pipe_diameter: 114 mm
+    bore: 90 mm
+    length: 10 m
+    exchange_factor: 0.8
+    water_in: 25 degC
+    water_out: 45 degC
+    convection_coefficient: 20 W/(m**2*K)
+    cover_thickness: 50 mm
+    cover_conductivity: 1 W/(m*K)
+    covered_share: 0.9
+    available_share: 0.5
+  expect:
+    no_warnings: true
+    results:
+      heat_taken:
+        value: 202.639581
+        unit: kW
+        rel_tol: 1.0e-06
+      bare_heat:
+        value: 959.997733
+        unit: kW
+        rel_tol: 1.0e-06
+      saved_share:
+        value: 0.788916605
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 8.78918665
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      water_velocity:
+        value: 0.383770233
+        unit: m/s
+        rel_tol: 1.0e-06
+      bare_flux:
+        value: 268.049798
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+      cover_surface:
+        value: 1222.63821
+        unit: degC
+        rel_tol: 1.0e-06
+      covered_flux:
+        value: 33.0843129
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+      fuel_power:
+        value: 405.279162
+        unit: kW
+        rel_tol: 1.0e-06
+- id: H-8106-V2
+  title: Water by the heat balance
+  kind: hand_calculation
+  source: '992.2 kg/m³ and 4.18 kJ/(kg·K) of water near 35 to 40 °C: V = Q/(ρ·c·Δt).'
+  inputs:
+    furnace_temperature: 1250 degC
+    pipe_diameter: 114 mm
+    bore: 90 mm
+    length: 10 m
+    exchange_factor: 0.8
+    water_in: 25 degC
+    water_out: 45 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_taken:
+        value: 872.969334
+        unit: kW
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 37.8875034
+        unit: m**3/h
+        rel_tol: 0.005
+- id: H-8106-B1
+  title: Cover without effect
+  kind: boundary
+  source: With no part covered the cover saves nothing.
+  inputs:
+    furnace_temperature: 1250 degC
+    pipe_diameter: 114 mm
+    bore: 90 mm
+    length: 10 m
+    exchange_factor: 0.8
+    water_in: 25 degC
+    water_out: 45 degC
+    cover_thickness: 50 mm
+    cover_conductivity: 1 W/(m*K)
+    covered_share: 0
+  expect:
+    results:
+      saved_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      heat_taken:
+        value: 872.969334
+        unit: kW
+        rel_tol: 1.0e-06
+- id: H-8106-R1
+  title: Water that cools
+  kind: reject
+  source: The outlet has to be warmer.
+  inputs:
+    furnace_temperature: 1250 degC
+    pipe_diameter: 114 mm
+    bore: 90 mm
+    length: 10 m
+    exchange_factor: 0.8
+    water_in: 25 degC
+    water_out: 20 degC
+  expect_error: out_of_scope
+- id: H-8106-R2
+  title: Cover without a conductivity
+  kind: reject
+  source: Both belong together.
+  inputs:
+    furnace_temperature: 1250 degC
+    pipe_diameter: 114 mm
+    bore: 90 mm
+    length: 10 m
+    exchange_factor: 0.8
+    water_in: 25 degC
+    water_out: 45 degC
+    cover_thickness: 50 mm
+  expect_error: missing_input

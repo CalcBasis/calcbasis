@@ -1,0 +1,150 @@
+calculation: mechanical/H-9302
+cases:
+- id: H-9302-V1
+  title: Bare thermocouple in flue gas
+  kind: hand_calculation
+  source: h·(T_g − T_i) = ε·σ·(T_i⁴ − T_w⁴) by hand.
+  inputs:
+    temperature: 800 degC
+    wall_temperature: 500 degC
+    coefficient: 150 W/(m**2*K)
+    sensor_emissivity: 0.8
+  expect:
+    warnings:
+    - large_correction
+    results:
+      gas_temperature:
+        value: 1093.03942
+        unit: degC
+        rel_tol: 1.0e-06
+      error:
+        value: -293.039424
+        unit: K
+        rel_tol: 1.0e-06
+      radiation_coefficient:
+        value: 146.519712
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-9302-V2
+  title: With a shield, reading from the gas temperature
+  kind: cross_check
+  source: Shield first, then the sensor, each by bisection.
+  inputs:
+    temperature: 1000 degC
+    wall_temperature: 500 degC
+    coefficient: 150 W/(m**2*K)
+    sensor_emissivity: 0.8
+    reading: gas
+    shield_coefficient: 100 W/(m**2*K)
+    shield_emissivity: 0.8
+  expect:
+    warnings:
+    - large_correction
+    results:
+      shield_temperature:
+        value: 790.61088
+        unit: degC
+        rel_tol: 1.0e-06
+      indicated_temperature:
+        value: 870.285457
+        unit: degC
+        rel_tol: 1.0e-06
+      error:
+        value: -129.714543
+        unit: K
+        rel_tol: 1.0e-06
+- id: H-9302-V3
+  title: The same shield from the reading
+  kind: cross_check
+  source: The reading of V2 gives the gas back.
+  inputs:
+    temperature: 870.285456809 degC
+    wall_temperature: 500 degC
+    coefficient: 150 W/(m**2*K)
+    sensor_emissivity: 0.8
+    reading: indicated
+    shield_coefficient: 100 W/(m**2*K)
+    shield_emissivity: 0.8
+  expect:
+    warnings:
+    - large_correction
+    results:
+      gas_temperature:
+        value: 1000.0
+        unit: degC
+        rel_tol: 1.0e-07
+      shield_temperature:
+        value: 790.61088
+        unit: degC
+        rel_tol: 1.0e-07
+- id: H-9302-V4
+  title: Bare NASA probe with a wire of 1.02 mm
+  kind: published
+  source: 'Table V: the test gave K_r = 2.52 K for this size, the fitted equation gives 2.52 K.'
+  inputs:
+    method: nasa_bare
+    temperature: 1200 K
+    wall_temperature: 600 K
+    mach: 0.5
+    total_pressure: 0.2 MPa
+    wire_diameter: 1.02 mm
+  expect:
+    no_warnings: true
+    results:
+      error:
+        value: -44.9412328
+        unit: K
+        rel_tol: 0.005
+      gas_temperature:
+        value: 971.791233
+        unit: degC
+        rel_tol: 0.0002
+- id: H-9302-V5
+  title: Shielded NASA probe
+  kind: hand_calculation
+  source: 0.8 of the bare probe.
+  inputs:
+    method: nasa_shielded
+    temperature: 1200 K
+    wall_temperature: 600 K
+    mach: 0.5
+    total_pressure: 0.2 MPa
+    wire_diameter: 0.32 mm
+  expect:
+    no_warnings: true
+    results:
+      error:
+        value: -21.3595415
+        unit: K
+        rel_tol: 1.0e-06
+- id: H-9302-B1
+  title: Walls as hot as the gas
+  kind: boundary
+  source: No error.
+  inputs:
+    temperature: 800 degC
+    wall_temperature: 800 degC
+    coefficient: 150 W/(m**2*K)
+    sensor_emissivity: 0.8
+  expect:
+    results:
+      error:
+        value: 0.0
+        unit: K
+        abs_tol: 1.0e-09
+      gas_temperature:
+        value: 800.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-9302-R1
+  title: Shield without its emissivity
+  kind: reject
+  source: Both are needed.
+  inputs:
+    temperature: 1000 degC
+    wall_temperature: 500 degC
+    coefficient: 150 W/(m**2*K)
+    sensor_emissivity: 0.8
+    reading: gas
+    shield_coefficient: 100 W/(m**2*K)
+  expect_error: missing_input

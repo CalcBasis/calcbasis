@@ -1,0 +1,172 @@
+calculation: mechanical/H-9201
+cases:
+- id: H-9201-V1
+  title: Level water pipe of 0.5 m
+  kind: cross_check
+  source: Losses summed over 20 000 slices of the pipe, with the flow growing in the evaporator and falling in the condenser.
+  inputs:
+    vapor_diameter: 16 mm
+    wick_thickness: 1 mm
+    evaporator_length: 150 mm
+    adiabatic_length: 200 mm
+    condenser_length: 150 mm
+    permeability: 150 um**2
+    pore_radius: 60 um
+    surface_tension: 58.9 mN/m
+    latent_heat: 2257 kJ/kg
+    liquid_density: 958 kg/m**3
+    liquid_viscosity: 0.282 mPa*s
+    vapor_density: 0.598 kg/m**3
+    vapor_viscosity: 12.1 uPa*s
+  expect:
+    no_warnings: true
+    results:
+      heat_limit:
+        value: 314.773971
+        unit: W
+        rel_tol: 1.0e-06
+      liquid_loss:
+        value: 1793.61342
+        unit: Pa
+        rel_tol: 1.0e-06
+      vapor_loss:
+        value: 0.614044224
+        unit: Pa
+        rel_tol: 1.0e-06
+      capillary_head:
+        value: 1963.33333
+        unit: Pa
+        rel_tol: 1.0e-06
+      body_head:
+        value: 169.105873
+        unit: Pa
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-9201-V2
+  title: Evaporator 10 degrees above the condenser
+  kind: cross_check
+  source: The same slices; the steepest tilt by bisection.
+  inputs:
+    vapor_diameter: 16 mm
+    wick_thickness: 1 mm
+    evaporator_length: 150 mm
+    adiabatic_length: 200 mm
+    condenser_length: 150 mm
+    permeability: 150 um**2
+    pore_radius: 60 um
+    surface_tension: 58.9 mN/m
+    latent_heat: 2257 kJ/kg
+    liquid_density: 958 kg/m**3
+    liquid_viscosity: 0.282 mPa*s
+    vapor_density: 0.598 kg/m**3
+    vapor_viscosity: 12.1 uPa*s
+    tilt: 10 deg
+    heat: 60 W
+  expect:
+    no_warnings: true
+    results:
+      heat_limit:
+        value: 172.122017
+        unit: W
+        rel_tol: 1.0e-06
+      body_head:
+        value: 982.22918
+        unit: Pa
+        rel_tol: 1.0e-06
+      steepest_tilt:
+        value: 22.6272291
+        unit: deg
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 0.348589919
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9201-V3
+  title: In space, with a wetting angle of 30 degrees
+  kind: hand_calculation
+  source: No weight; the head falls to 0.866 of the full one.
+  inputs:
+    vapor_diameter: 16 mm
+    wick_thickness: 1 mm
+    evaporator_length: 150 mm
+    adiabatic_length: 200 mm
+    condenser_length: 150 mm
+    permeability: 150 um**2
+    pore_radius: 60 um
+    surface_tension: 58.9 mN/m
+    latent_heat: 2257 kJ/kg
+    liquid_density: 958 kg/m**3
+    liquid_viscosity: 0.282 mPa*s
+    vapor_density: 0.598 kg/m**3
+    vapor_viscosity: 12.1 uPa*s
+    gravity: 0 m/s**2
+    contact_angle: 30 deg
+  expect:
+    no_warnings: true
+    results:
+      heat_limit:
+        value: 298.295008
+        unit: W
+        rel_tol: 1.0e-06
+      body_head:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-09
+      merit:
+        value: 451609693000.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      vapor_reynolds:
+        value: 869.198947
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9201-B1
+  title: Condenser on top
+  kind: boundary
+  source: 'Gravity helps: the limit rises and a warning says that others may lead.'
+  inputs:
+    vapor_diameter: 16 mm
+    wick_thickness: 1 mm
+    evaporator_length: 150 mm
+    adiabatic_length: 200 mm
+    condenser_length: 150 mm
+    permeability: 150 um**2
+    pore_radius: 60 um
+    surface_tension: 58.9 mN/m
+    latent_heat: 2257 kJ/kg
+    liquid_density: 958 kg/m**3
+    liquid_viscosity: 0.282 mPa*s
+    vapor_density: 0.598 kg/m**3
+    vapor_viscosity: 12.1 uPa*s
+    tilt: -5 deg
+  expect:
+    warnings:
+    - gravity_helps
+    results:
+      heat_limit:
+        value: 386.711513
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-9201-R1
+  title: Too steep
+  kind: reject
+  source: 958·9.81·0.5·sin 30° = 2350 Pa are more than the 1963 Pa of the wick.
+  inputs:
+    vapor_diameter: 16 mm
+    wick_thickness: 1 mm
+    evaporator_length: 150 mm
+    adiabatic_length: 200 mm
+    condenser_length: 150 mm
+    permeability: 150 um**2
+    pore_radius: 60 um
+    surface_tension: 58.9 mN/m
+    latent_heat: 2257 kJ/kg
+    liquid_density: 958 kg/m**3
+    liquid_viscosity: 0.282 mPa*s
+    vapor_density: 0.598 kg/m**3
+    vapor_viscosity: 12.1 uPa*s
+    tilt: 30 deg
+  expect_error: out_of_scope

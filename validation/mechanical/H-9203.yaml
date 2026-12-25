@@ -1,0 +1,162 @@
+calculation: mechanical/H-9203
+cases:
+- id: H-9203-V1
+  title: Two or more layers of 200 mesh screen
+  kind: hand_calculation
+  source: Pitch 0.127 mm, opening 0.077 mm; equations 4-8, 4-20 and 4-21 by hand.
+  inputs:
+    wick: wrapped_screen
+    wire_diameter: 0.05 mm
+    mesh: 200 1/inch
+    solid_conductivity: 16 W/(m*K)
+    liquid_conductivity: 0.68 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      wick_porosity:
+        value: 0.675327531
+        unit: '1'
+        rel_tol: 1.0e-06
+      permeability:
+        value: 59.8732199
+        unit: um**2
+        rel_tol: 1.0e-06
+      pore_radius:
+        value: 38.5
+        unit: um
+        rel_tol: 1.0e-06
+      opening:
+        value: 0.077
+        unit: mm
+        rel_tol: 1.0e-06
+      conductivity_low:
+        value: 0.98675698
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      conductivity_high:
+        value: 5.65398223
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-9203-V2
+  title: One layer of the same screen
+  kind: hand_calculation
+  source: r_e = (0.05 + 0.077)/2 mm.
+  inputs:
+    wick: single_screen
+    wire_diameter: 0.05 mm
+    mesh: 200 1/inch
+  expect:
+    no_warnings: true
+    results:
+      pore_radius:
+        value: 63.5
+        unit: um
+        rel_tol: 1.0e-06
+      permeability:
+        value: 59.8732199
+        unit: um**2
+        rel_tol: 1.0e-06
+      pumping:
+        value: 0.942885353
+        unit: um
+        rel_tol: 1.0e-06
+- id: H-9203-V3
+  title: Rectangular grooves
+  kind: cross_check
+  source: Flow with a free surface solved on two grids of finite differences and extrapolated.
+  inputs:
+    wick: grooves
+    groove_width: 0.3 mm
+    groove_depth: 0.6 mm
+    land_width: 0.2 mm
+  expect:
+    no_warnings: true
+    results:
+      permeability:
+        value: 3790.97494
+        unit: um**2
+        rel_tol: 0.001
+      pore_radius:
+        value: 300.0
+        unit: um
+        rel_tol: 1.0e-06
+      wick_porosity:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9203-V4
+  title: Sintered spheres
+  kind: hand_calculation
+  source: r_e = 0.41·100 µm, K = 200²·0.4³/(150·0.6²).
+  inputs:
+    wick: sintered_spheres
+    sphere_diameter: 0.2 mm
+    porosity: 0.4
+  expect:
+    no_warnings: true
+    results:
+      pore_radius:
+        value: 41.0
+        unit: um
+        rel_tol: 1.0e-06
+      permeability:
+        value: 47.4074074
+        unit: um**2
+        rel_tol: 1.0e-06
+- id: H-9203-V5
+  title: Felt with a measured permeability
+  kind: hand_calculation
+  source: (20 + (32·100/0.8)^0.5)/2 µm.
+  inputs:
+    wick: felt
+    wire_diameter: 0.02 mm
+    porosity: 0.8
+    measured_permeability: 100 um**2
+  expect:
+    no_warnings: true
+    results:
+      pore_radius:
+        value: 41.6227766
+        unit: um
+        rel_tol: 1.0e-06
+      permeability:
+        value: 100.0
+        unit: um**2
+        rel_tol: 1.0e-06
+- id: H-9203-B1
+  title: Holes
+  kind: boundary
+  source: 'Hagen and Poiseuille: K = 0.3·100²/32.'
+  inputs:
+    wick: round_holes
+    hole_diameter: 0.1 mm
+    porosity: 0.3
+  expect:
+    results:
+      permeability:
+        value: 93.75
+        unit: um**2
+        rel_tol: 1.0e-06
+      pore_radius:
+        value: 50.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: H-9203-R1
+  title: Shallow grooves
+  kind: reject
+  source: Less deep than half their width.
+  inputs:
+    wick: grooves
+    groove_width: 0.3 mm
+    groove_depth: 0.1 mm
+    land_width: 0.2 mm
+  expect_error: out_of_scope
+- id: H-9203-R2
+  title: Felt without a test
+  kind: reject
+  source: The report gives no equation for its permeability from the fibre alone.
+  inputs:
+    wick: felt
+    wire_diameter: 0.02 mm
+    porosity: 0.8
+  expect_error: missing_input

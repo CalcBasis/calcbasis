@@ -1,0 +1,15 @@
+---
+/** Slow flow in the gap between two tubes with heat from one or both walls. Slots: Di, Do, v, qi, qo, twi, two, t1, t2, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The fluid is fastest in the middle of the gap and hottest at the heated wall.">
+  <Defs />
+
+  <rect x="60" y="34" width="340" height="16" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="60" y="210" width="340" height="16" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="60" y="50" width="340" height="160" fill="#8fb9cf" opacity="0.4" /><rect x="60" y="104" width="340" height="52" fill="#eaa58c" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M150 51 Q206 70 150 103 M150 157 Q206 190 150 209" /><line x1="150" y1="66" x2="168" y2="66" marker-end="url(#ah)" /><line x1="150" y1="78" x2="176" y2="78" marker-end="url(#ah)" /><line x1="150" y1="90" x2="170" y2="90" marker-end="url(#ah)" /><line x1="150" y1="170" x2="170" y2="170" marker-end="url(#ah)" /><line x1="150" y1="182" x2="176" y2="182" marker-end="url(#ah)" /><line x1="150" y1="194" x2="168" y2="194" marker-end="url(#ah)" /><line x1="150" y1="51" x2="150" y2="103"  /><line x1="150" y1="157" x2="150" y2="209"  /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="290" y1="104" x2="290" y2="82" marker-end="url(#af)" /><line x1="330" y1="104" x2="330" y2="82" marker-end="url(#af)" /><line x1="290" y1="156" x2="290" y2="178" marker-end="url(#af)" /><line x1="330" y1="156" x2="330" y2="178" marker-end="url(#af)" />{l.qo && <><line x1="240" y1="24" x2="240" y2="48" marker-end="url(#af)" /><line x1="270" y1="24" x2="270" y2="48" marker-end="url(#af)" /><line x1="240" y1="236" x2="240" y2="212" marker-end="url(#af)" /><line x1="270" y1="236" x2="270" y2="212" marker-end="url(#af)" /></>}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="28" y1="104" x2="56" y2="104"  /><line x1="28" y1="156" x2="56" y2="156"  /><line x1="38" y1="106" x2="38" y2="154" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="404" y1="50" x2="436" y2="50"  /><line x1="404" y1="210" x2="436" y2="210"  /><line x1="424" y1="52" x2="424" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="60" y1="230" x2="60" y2="264"  /><line x1="400" y1="230" x2="400" y2="264"  /><line x1="62" y1="256" x2="398" y2="256" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Di} x={32} y={134} anchor="end" /><Sym s={l.Do} x={430} y={134} /><Sym s={l.v} x={188} y={82} /><Sym s={l.qi} x={344} y={94} /><Sym s={l.qo} x={282} y={24} /><Sym s={l.twi} x={230} y={134} anchor="middle" /><Sym s={l.two} x={130} y={28} anchor="end" /><Sym s={l.t1} x={70} y={82} /><Sym s={l.t2} x={366} y={82} anchor="middle" /><Sym s={l.L} x={230} y={274} anchor="middle" /></g>
+</svg>

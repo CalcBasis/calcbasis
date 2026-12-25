@@ -1,0 +1,143 @@
+calculation: mechanical/H-8001
+cases:
+- id: H-8001-V1
+  title: Firebrick, insulating brick and steel shell
+  kind: cross_check
+  source: Fourier's law stepped through each layer by Runge-Kutta, flux searched by bisection.
+  inputs:
+    layers: &id001
+    - thickness: 230 mm
+      conductivity: 1.2 W/(m*K)
+      conductivity_slope: 0.0004 W/(m*K**2)
+      service_limit: 1400 degC
+    - thickness: 115 mm
+      conductivity: 0.25 W/(m*K)
+      conductivity_slope: 0.0002 W/(m*K**2)
+      service_limit: 1000 degC
+    - thickness: 10 mm
+      conductivity: 50 W/(m*K)
+      service_limit: 400 degC
+    hot_face: 1200 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.85
+    convection_coefficient: 6 W/(m**2*K)
+    area: 12 m**2
+  expect:
+    no_warnings: true
+    results:
+      heat_flux:
+        value: 2220.15463
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 26.6418556
+        unit: kW
+        rel_tol: 1.0e-06
+      interface_1:
+        value: 884.175868
+        unit: degC
+        rel_tol: 1.0e-06
+      interface_2:
+        value: 164.753973
+        unit: degC
+        rel_tol: 1.0e-06
+      shell_temperature:
+        value: 164.309942
+        unit: degC
+        rel_tol: 1.0e-06
+      outer_coefficient:
+        value: 15.9367997
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      convection_used:
+        value: 6.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      radiant_share:
+        value: 0.623512868
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_resistance:
+        value: 0.466494559
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-8001-V2
+  title: Fibre lining with still air outside
+  kind: cross_check
+  source: Coefficient from the correlation of Churchill and Chu with the air properties of Table A.6 of A Heat Transfer
+    Textbook.
+  inputs:
+    layers:
+    - thickness: 300 mm
+      conductivity: 0.2 W/(m*K)
+    hot_face: 900 degC
+    ambient_temperature: 20 degC
+    emissivity: 0.9
+    height: 3 m
+  expect:
+    no_warnings: true
+    results:
+      heat_flux:
+        value: 554.095278
+        unit: W/m**2
+        rel_tol: 0.002
+      shell_temperature:
+        value: 68.857083
+        unit: degC
+        rel_tol: 0.004
+      convection_used:
+        value: 4.76411591
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+- id: H-8001-B1
+  title: Layer at its service limit
+  kind: boundary
+  source: 'The second layer sees 884 °C: a limit of 850 °C is passed.'
+  inputs:
+    layers:
+    - thickness: 230 mm
+      conductivity: 1.2 W/(m*K)
+      conductivity_slope: 0.0004 W/(m*K**2)
+      service_limit: 1400 degC
+    - thickness: 115 mm
+      conductivity: 0.25 W/(m*K)
+      conductivity_slope: 0.0002 W/(m*K**2)
+      service_limit: 850 degC
+    - thickness: 10 mm
+      conductivity: 50 W/(m*K)
+      service_limit: 400 degC
+    hot_face: 1200 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.85
+    convection_coefficient: 6 W/(m**2*K)
+  expect:
+    warnings:
+    - too_hot
+    results:
+      interface_1:
+        value: 884.175868
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-8001-R1
+  title: Hot face colder than the air
+  kind: reject
+  source: No heat flows outwards.
+  inputs:
+    layers: *id001
+    hot_face: 10 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.85
+  expect_error: out_of_scope
+- id: H-8001-R2
+  title: Conductivity that becomes negative
+  kind: reject
+  source: 1 − 0.001·1200 is below zero.
+  inputs:
+    layers:
+    - thickness: 230 mm
+      conductivity: 1 W/(m*K)
+      conductivity_slope: -0.001 W/(m*K**2)
+    hot_face: 1200 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.85
+  expect_error: out_of_scope

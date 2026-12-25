@@ -1,0 +1,149 @@
+calculation: mechanical/H-2306
+cases:
+- id: H-2306-V1
+  title: One day without loss, steel wall
+  kind: cross_check
+  source: Heat equation along the height in 4000 cells.
+  inputs:
+    diameter: 600 mm
+    height: 1800 mm
+    hot_share: 0.6
+    hot_temperature: 65 degC
+    cold_temperature: 12 degC
+    least_temperature: 45 degC
+    ambient_temperature: 20 degC
+    standing_time: 24 h
+    loss_coefficient: 0 W/(m**2*K)
+    wall_thickness: 3 mm
+    wall_conductivity: 50 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      usable_volume:
+        value: 0.282333361
+        unit: m**3
+        rel_tol: 0.0015
+      usable_heat:
+        value: 16.0227202
+        unit: kWh
+        rel_tol: 0.0015
+      mean_temperature:
+        value: 61.3702214
+        unit: degC
+        rel_tol: 0.001
+      hot_end_temperature:
+        value: 65.0
+        unit: degC
+        rel_tol: 1.0e-06
+      boundary_thickness:
+        value: 668.691971
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-2306-V2
+  title: With loss through 40 mm of foam
+  kind: hand_calculation
+  source: The two exponentials by hand.
+  inputs:
+    diameter: 600 mm
+    height: 1800 mm
+    hot_share: 0.6
+    hot_temperature: 65 degC
+    cold_temperature: 12 degC
+    least_temperature: 45 degC
+    ambient_temperature: 20 degC
+    standing_time: 24 h
+    loss_coefficient: 1.2 W/(m**2*K)
+    wall_thickness: 3 mm
+    wall_conductivity: 50 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      hot_end_temperature:
+        value: 57.204691
+        unit: degC
+        rel_tol: 1.0e-06
+      cold_end_temperature:
+        value: 13.2306004
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-2306-B1
+  title: Fresh boundary
+  kind: boundary
+  source: Without time all of the hot water counts.
+  inputs:
+    diameter: 600 mm
+    height: 1800 mm
+    hot_share: 0.6
+    hot_temperature: 65 degC
+    cold_temperature: 12 degC
+    least_temperature: 45 degC
+    ambient_temperature: 20 degC
+    standing_time: 0 h
+    loss_coefficient: 0 W/(m**2*K)
+    wall_thickness: 3 mm
+    wall_conductivity: 50 W/(m*K)
+  expect:
+    results:
+      usable_volume:
+        value: 0.305362806
+        unit: m**3
+        rel_tol: 1.0e-06
+      store_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 65.0
+        unit: degC
+        rel_tol: 1.0e-06
+      boundary_thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      usable_heat:
+        value: 18.6037709
+        unit: kWh
+        rel_tol: 1.0e-06
+- id: H-2306-B2
+  title: Full tank
+  kind: boundary
+  source: 'No boundary: one temperature.'
+  inputs:
+    diameter: 600 mm
+    height: 1800 mm
+    hot_share: 1
+    hot_temperature: 65 degC
+    cold_temperature: 12 degC
+    least_temperature: 45 degC
+    ambient_temperature: 20 degC
+    standing_time: 24 h
+    loss_coefficient: 1.2 W/(m**2*K)
+    wall_thickness: 3 mm
+    wall_conductivity: 50 W/(m*K)
+  expect:
+    results:
+      hot_end_temperature:
+        value: 57.5515348
+        unit: degC
+        rel_tol: 1.0e-06
+      usable_volume:
+        value: 0.50893801
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: H-2306-R1
+  title: Useful temperature above the hot water
+  kind: reject
+  source: Nothing could be used.
+  inputs:
+    diameter: 600 mm
+    height: 1800 mm
+    hot_share: 0.6
+    hot_temperature: 65 degC
+    cold_temperature: 12 degC
+    least_temperature: 70 degC
+    ambient_temperature: 20 degC
+    standing_time: 24 h
+    loss_coefficient: 0 W/(m**2*K)
+    wall_thickness: 3 mm
+    wall_conductivity: 50 W/(m*K)
+  expect_error: out_of_scope

@@ -1,0 +1,14 @@
+---
+/** Section through a double pane in its frame between cold and warm air. Slots: te, ti, td, tm (coldest surface), Ki, ai, I (draws the sun), Sg, Sf, S. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="The edge of the glass and the frame are the coldest places, and the frame passes sun heat too.">
+  <Defs />
+
+  <rect x="30" y="24" width="160" height="230" fill="#cfe3ee" opacity="0.6" /><rect x="262" y="24" width="168" height="230" fill="#f3d9cf" opacity="0.7" /><rect x="196" y="24" width="10" height="182" fill="#cfe6ee" stroke="#14232b" stroke-width="2" /><rect x="244" y="24" width="10" height="182" fill="#cfe6ee" stroke="#14232b" stroke-width="2" /><rect x="206" y="24" width="38" height="182" fill="#fff" /><rect x="206" y="190" width="38" height="14" fill="#6b7c85" /><rect x="182" y="198" width="86" height="56" fill="#9fb0b8" stroke="#14232b" stroke-width="2" />
+  {l.I ? <><g stroke="#d98a1f" stroke-width="2.5" fill="none"><line x1="60" y1="40" x2="186" y2="92" marker-end="url(#ah)" /><line x1="60" y1="90" x2="186" y2="142" marker-end="url(#ah)" /><line x1="60" y1="178" x2="176" y2="226" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="260" y1="110" x2="350" y2="146" marker-end="url(#af)" /><line x1="274" y1="226" x2="350" y2="226" marker-end="url(#af)" /></g></> : <><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="340" y1="70" x2="262" y2="70" marker-end="url(#af)" /><line x1="340" y1="120" x2="262" y2="120" marker-end="url(#af)" /><line x1="180" y1="70" x2="110" y2="70" marker-end="url(#af)" /><line x1="180" y1="120" x2="110" y2="120" marker-end="url(#af)" /></g><circle cx="260" cy="176" r="3.5" fill="#2f6f8f" /><circle cx="259" cy="186" r="3.5" fill="#2f6f8f" /><circle cx="260" cy="196" r="3.5" fill="#2f6f8f" /><circle cx="273" cy="208" r="3.5" fill="#2f6f8f" /><circle cx="273" cy="220" r="3.5" fill="#2f6f8f" /></>}
+  <g class="sym"><Sym s={l.te} x={70} y={150} anchor="middle" /><Sym s={l.ti} x={390} y={54} anchor="middle" /><Sym s={l.tm} x={284} y={190} /><Sym s={l.td} x={340} y={216} /><Sym s={l.Ki} x={225} y={116} anchor="middle" /><Sym s={l.ai} x={300} y={60} anchor="middle" /><Sym s={l.I} x={70} y={30} anchor="middle" /><Sym s={l.Sg} x={360} y={152} /><Sym s={l.Sf} x={360} y={231} /><Sym s={l.rho} x={150} y={250} anchor="middle" /></g>
+</svg>

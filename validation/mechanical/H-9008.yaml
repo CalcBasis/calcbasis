@@ -1,0 +1,144 @@
+calculation: mechanical/H-9008
+cases:
+- id: H-9008-V1
+  title: Tank of 10 m³ for liquid nitrogen with the vent open
+  kind: hand_calculation
+  source: 24 + 6 + 2 = 32 W over 199.18 kJ/kg; saturated nitrogen at 101.325 kPa from the equation of state of Span and
+    others.
+  inputs:
+    volume: 10 m**3
+    fill: 0.9
+    insulation_flux: 0.8 W/m**2
+    insulation_area: 30 m**2
+    support_heat: 6 W
+    other_heat: 2 W
+    liquid_density: 806.0844 kg/m**3
+    vapor_density: 4.61214 kg/m**3
+    latent_heat: 199.18 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      heat_leak:
+        value: 32.0
+        unit: W
+        rel_tol: 1.0e-06
+      boil_off:
+        value: 0.575062079
+        unit: kg/h
+        rel_tol: 1.0e-06
+      boil_off_volume:
+        value: 0.124684437
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      daily_loss:
+        value: 0.00172201717
+        unit: '1'
+        rel_tol: 1.0e-06
+      vented_time:
+        value: 522.642874
+        unit: day
+        rel_tol: 1.0e-06
+      liquid_mass:
+        value: 7254.7596
+        unit: kg
+        rel_tol: 1.0e-06
+      support_share:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9008-V2
+  title: The same, closed until 1.4 MPa
+  kind: cross_check
+  source: Energy of the whole filling at constant volume from the equation of state (CoolProp 8.1), 101.325 kPa to 1.4 MPa.
+  inputs:
+    volume: 10 m**3
+    fill: 0.7
+    insulation_flux: 0.8 W/m**2
+    insulation_area: 30 m**2
+    support_heat: 6 W
+    other_heat: 2 W
+    liquid_density: 806.0844 kg/m**3
+    vapor_density: 4.61214 kg/m**3
+    latent_heat: 199.18 kJ/kg
+    liquid_energy_start: -122.14403 kJ/kg
+    vapor_energy_start: 55.18851 kJ/kg
+    relief_liquid_density: 627.4917 kg/m**3
+    relief_vapor_density: 59.41852 kg/m**3
+    liquid_energy_relief: -52.80086 kJ/kg
+    vapor_energy_relief: 62.66746 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      closed_time:
+        value: 143.681578
+        unit: day
+        rel_tol: 0.001
+      relief_fill:
+        value: 0.89112501
+        unit: '1'
+        rel_tol: 0.0001
+- id: H-9008-B1
+  title: Overfilled vessel at the relief pressure
+  kind: boundary
+  source: 0.77 of the volume at the start is 0.985 at 1.4 MPa.
+  inputs:
+    volume: 10 m**3
+    fill: 0.77
+    insulation_flux: 0.8 W/m**2
+    insulation_area: 30 m**2
+    support_heat: 6 W
+    other_heat: 2 W
+    liquid_density: 806.0844 kg/m**3
+    vapor_density: 4.61214 kg/m**3
+    latent_heat: 199.18 kJ/kg
+    liquid_energy_start: -122.14403 kJ/kg
+    vapor_energy_start: 55.18851 kJ/kg
+    relief_liquid_density: 627.4917 kg/m**3
+    relief_vapor_density: 59.41852 kg/m**3
+    liquid_energy_relief: -52.80086 kJ/kg
+    vapor_energy_relief: 62.66746 kJ/kg
+  expect:
+    warnings:
+    - nearly_solid
+    results:
+      relief_fill:
+        value: 0.989885247
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9008-R1
+  title: Liquid fills the vessel before relief
+  kind: reject
+  source: 90 % at the start leaves no room.
+  inputs:
+    volume: 10 m**3
+    fill: 0.9
+    insulation_flux: 0.8 W/m**2
+    insulation_area: 30 m**2
+    support_heat: 6 W
+    other_heat: 2 W
+    liquid_density: 806.0844 kg/m**3
+    vapor_density: 4.61214 kg/m**3
+    latent_heat: 199.18 kJ/kg
+    liquid_energy_start: -122.14403 kJ/kg
+    vapor_energy_start: 55.18851 kJ/kg
+    relief_liquid_density: 627.4917 kg/m**3
+    relief_vapor_density: 59.41852 kg/m**3
+    liquid_energy_relief: -52.80086 kJ/kg
+    vapor_energy_relief: 62.66746 kJ/kg
+  expect_error: out_of_scope
+- id: H-9008-R2
+  title: Closed vessel with half of the values
+  kind: reject
+  source: All six are needed.
+  inputs:
+    volume: 10 m**3
+    fill: 0.7
+    insulation_flux: 0.8 W/m**2
+    insulation_area: 30 m**2
+    support_heat: 6 W
+    other_heat: 2 W
+    liquid_density: 806.0844 kg/m**3
+    vapor_density: 4.61214 kg/m**3
+    latent_heat: 199.18 kJ/kg
+    liquid_energy_start: -122.14403 kJ/kg
+  expect_error: missing_input

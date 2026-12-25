@@ -1,0 +1,112 @@
+calculation: mechanical/H-1402
+cases:
+- id: H-1402-V1
+  title: Grease with voids filled with air
+  kind: hand_calculation
+  source: r_1 = 50/3 + 2·2 = 20.7 mm²·K/W; 90 % of the area is wetted.
+  inputs:
+    thickness: 50 µm
+    conductivity: 3 W/(m*K)
+    area: 9 cm**2
+    heat_flow: 100 W
+    face_resistance: 2 mm**2*K/W
+    wetted_share: 0.9
+    void_conductivity: 0.03 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      area_resistance:
+        value: 22.9313686
+        unit: mm**2*K/W
+        rel_tol: 1.0e-06
+      joint_resistance:
+        value: 0.0254792985
+        unit: K/W
+        rel_tol: 1.0e-06
+      conductance:
+        value: 43608.3871
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      filler_share:
+        value: 0.806451613
+        unit: '1'
+        rel_tol: 1.0e-06
+      void_factor:
+        value: 1.10958235
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 11.1111111
+        unit: W/cm**2
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: 2.54792985
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: H-1402-V2
+  title: Gap filler with a permitted drop
+  kind: hand_calculation
+  source: 'Δt = 100/9e-4·s/3 = 20 K: s = 540 µm; 1 mm gives 37 K.'
+  inputs:
+    thickness: 1000 µm
+    conductivity: 3 W/(m*K)
+    area: 9 cm**2
+    heat_flow: 100 W
+    drop_limit: 20 delta_degC
+  expect:
+    warnings:
+    - drop_too_large
+    results:
+      temperature_drop:
+        value: 37.037037
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      thickness_limit:
+        value: 540.0
+        unit: µm
+        rel_tol: 1.0e-06
+- id: H-1402-B1
+  title: Full wetting without face resistance
+  kind: boundary
+  source: Only s/k is left.
+  inputs:
+    thickness: 50 µm
+    conductivity: 3 W/(m*K)
+    area: 9 cm**2
+    heat_flow: 100 W
+  expect:
+    results:
+      area_resistance:
+        value: 16.6666667
+        unit: mm**2*K/W
+        rel_tol: 1.0e-06
+      filler_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      void_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-1402-R1
+  title: Limit that the faces alone pass
+  kind: reject
+  source: 2·50 mm²·K/W at 11.1 W/cm² are 11 K.
+  inputs:
+    thickness: 50 µm
+    conductivity: 3 W/(m*K)
+    area: 9 cm**2
+    heat_flow: 100 W
+    face_resistance: 50 mm**2*K/W
+    drop_limit: 5 delta_degC
+  expect_error: out_of_scope
+- id: H-1402-R2
+  title: Limit without a heat flow
+  kind: reject
+  source: The drop needs the heat flow.
+  inputs:
+    thickness: 50 µm
+    conductivity: 3 W/(m*K)
+    area: 9 cm**2
+    drop_limit: 5 delta_degC
+  expect_error: missing_input

@@ -1,0 +1,103 @@
+calculation: mechanical/H-9301
+cases:
+- id: H-9301-V1
+  title: Steel well in steam
+  kind: cross_check
+  source: Stem solved by finite differences with 40 000 steps.
+  inputs:
+    reading: indicated
+    temperature: 180 degC
+    root_temperature: 120 degC
+    immersion: 75 mm
+    outer_diameter: 16 mm
+    wall_thickness: 4 mm
+    conductivity: 16 W/(m*K)
+    coefficient: 120 W/(m**2*K)
+    allowed_error: 0.5 K
+  expect:
+    warnings:
+    - error_too_large
+    results:
+      fluid_temperature:
+        value: 182.959704
+        unit: degC
+        rel_tol: 1.0e-05
+      error:
+        value: -2.95970366
+        unit: K
+        rel_tol: 0.0002
+      error_ratio:
+        value: 0.0470094916
+        unit: '1'
+        rel_tol: 0.0002
+      needed_immersion:
+        value: 110.575479
+        unit: mm
+        rel_tol: 0.001
+- id: H-9301-V2
+  title: Solid probe with a still part and a long element
+  kind: cross_check
+  source: The same way; the element is 20 mm long.
+  inputs:
+    reading: fluid
+    temperature: 300 degC
+    root_temperature: 50 degC
+    immersion: 100 mm
+    still_length: 50 mm
+    sensing_length: 20 mm
+    outer_diameter: 6 mm
+    conductivity: 15 W/(m*K)
+    coefficient: 60 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      error:
+        value: -1.26330295
+        unit: K
+        rel_tol: 0.001
+      indicated_temperature:
+        value: 298.736697
+        unit: degC
+        rel_tol: 1.0e-05
+      error_ratio:
+        value: 0.00505321178
+        unit: '1'
+        rel_tol: 0.001
+- id: H-9301-B1
+  title: Root as warm as the fluid
+  kind: boundary
+  source: No error, whatever the immersion.
+  inputs:
+    reading: fluid
+    temperature: 120 degC
+    root_temperature: 120 degC
+    immersion: 75 mm
+    outer_diameter: 16 mm
+    wall_thickness: 4 mm
+    conductivity: 16 W/(m*K)
+    coefficient: 120 W/(m**2*K)
+    allowed_error: 0.1 K
+  expect:
+    results:
+      error:
+        value: 0.0
+        unit: K
+        abs_tol: 1.0e-09
+      needed_immersion:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: H-9301-R1
+  title: Hardly immersed
+  kind: reject
+  source: The sensor shows the temperature of the pipe.
+  inputs:
+    reading: indicated
+    temperature: 180 degC
+    root_temperature: 120 degC
+    immersion: 3 mm
+    outer_diameter: 16 mm
+    wall_thickness: 4 mm
+    conductivity: 16 W/(m*K)
+    coefficient: 120 W/(m**2*K)
+  expect_error: out_of_scope

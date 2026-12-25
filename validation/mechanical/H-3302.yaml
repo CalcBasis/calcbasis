@@ -1,0 +1,142 @@
+calculation: mechanical/H-3302
+cases:
+- id: H-3302-V1
+  title: Dryer with slots every 100 mm
+  kind: hand_calculation
+  source: Re_a = 2.65·G·x²/[μ·(B·z)^0.5] as printed in the survey, with G per area of plate.
+  inputs:
+    arrangement: slot_array
+    nozzle_size: 3 mm
+    spacing: 100 mm
+    distance: 36 mm
+    velocity: 30 m/s
+    jet_temperature: 120 degC
+    plate_temperature: 60 degC
+  expect:
+    no_warnings: true
+    results:
+      arrival_reynolds:
+        value: 104694.56
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_coefficient:
+        value: 144.598801
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: -8.67592805
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+      air_flux:
+        value: 2908.98273
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-06
+      open_share:
+        value: 0.03
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_heating:
+        value: 10.683443
+        unit: K
+        rel_tol: 1.0e-06
+- id: H-3302-V2
+  title: Holes of 5 mm in a square pattern
+  kind: hand_calculation
+  source: Re_a = 8.45·G'·x³/(z·D·μ) as printed; the survey rounds 6.63·4/π = 8.44.
+  inputs:
+    arrangement: hole_array
+    nozzle_size: 5 mm
+    spacing: 30 mm
+    distance: 50 mm
+    velocity: 40 m/s
+    jet_temperature: 20 degC
+    plate_temperature: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      arrival_reynolds:
+        value: 44530.0841
+        unit: '1'
+        rel_tol: 0.002
+      mean_coefficient:
+        value: 214.923198
+        unit: W/(m**2*K)
+        rel_tol: 0.002
+      open_share:
+        value: 0.0218166156
+        unit: '1'
+        rel_tol: 1.0e-06
+      arrival_velocity:
+        value: 26.52
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: H-3302-V3
+  title: One slot over a strip of 50 mm
+  kind: hand_calculation
+  source: U_a = 2.65·40·0.1^0.5.
+  inputs:
+    arrangement: single_slot
+    nozzle_size: 2 mm
+    cooled_width: 50 mm
+    distance: 20 mm
+    velocity: 40 m/s
+    jet_temperature: 20 degC
+    plate_temperature: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      arrival_velocity:
+        value: 33.5201432
+        unit: m/s
+        rel_tol: 1.0e-06
+      arrival_reynolds:
+        value: 93713.3685
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_coefficient:
+        value: 244.050401
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-3302-B1
+  title: Slots at the closest spacing
+  kind: boundary
+  source: 16 widths, the limit that the survey names.
+  inputs:
+    arrangement: slot_array
+    nozzle_size: 3 mm
+    spacing: 48 mm
+    distance: 36 mm
+    velocity: 30 m/s
+    jet_temperature: 120 degC
+    plate_temperature: 60 degC
+  expect:
+    results:
+      open_share:
+        value: 0.0625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3302-R1
+  title: Slots too close to each other
+  kind: reject
+  source: 10 widths.
+  inputs:
+    arrangement: slot_array
+    nozzle_size: 3 mm
+    spacing: 30 mm
+    distance: 36 mm
+    velocity: 30 m/s
+    jet_temperature: 120 degC
+    plate_temperature: 60 degC
+  expect_error: out_of_scope
+- id: H-3302-R2
+  title: Spacing left out
+  kind: reject
+  source: An array needs it.
+  inputs:
+    arrangement: slot_array
+    nozzle_size: 3 mm
+    distance: 36 mm
+    velocity: 30 m/s
+    jet_temperature: 120 degC
+    plate_temperature: 60 degC
+  expect_error: missing_input
