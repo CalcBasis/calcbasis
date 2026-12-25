@@ -1,0 +1,149 @@
+calculation: mechanical/Q-5204
+cases:
+- id: Q-5204-V1
+  title: Ninety metres, speed control
+  kind: hand_calculation
+  source: '320 kPa are left for the height: 32.7 m, three zones of 30 m.'
+  inputs:
+    lowest_tap: 3 m
+    highest_tap: 93 m
+    least_pressure: 100 kPa
+    largest_pressure: 450 kPa
+    friction_loss: 30 kPa
+    flow: 20 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      zones:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_height:
+        value: 30.0
+        unit: m
+        rel_tol: 1.0e-06
+      largest_zone_height:
+        value: 32.6963114
+        unit: m
+        rel_tol: 1.0e-06
+      static_pressure:
+        value: 423.611101
+        unit: kPa
+        rel_tol: 1.0e-06
+      low_zone_head:
+        value: 46.2828765
+        unit: m
+        rel_tol: 1.0e-06
+      high_zone_head:
+        value: 106.282877
+        unit: m
+        rel_tol: 1.0e-06
+      useful_power:
+        value: 12.4430552
+        unit: kW
+        rel_tol: 1.0e-06
+      single_pump_power:
+        value: 17.3365736
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-5204-V2
+  title: Fixed speed
+  kind: hand_calculation
+  source: 15 % rise to shutoff takes 156 kPa of the highest zone.
+  inputs:
+    lowest_tap: 3 m
+    highest_tap: 93 m
+    least_pressure: 100 kPa
+    largest_pressure: 450 kPa
+    friction_loss: 30 kPa
+    pump_rise_to_shutoff: 0.15
+  expect:
+    no_warnings: true
+    results:
+      zones:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_zone_height:
+        value: 16.75388
+        unit: m
+        rel_tol: 1.0e-06
+      static_pressure:
+        value: 432.834712
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-5204-V3
+  title: Mains pressure serves the lowest zone
+  kind: hand_calculation
+  source: 600 kPa before the pump.
+  inputs:
+    lowest_tap: 3 m
+    highest_tap: 93 m
+    least_pressure: 100 kPa
+    largest_pressure: 450 kPa
+    friction_loss: 30 kPa
+    inlet_pressure: 600 kPa
+    flow: 20 m**3/h
+  expect:
+    warnings:
+    - no_pump_needed
+    results:
+      low_zone_head:
+        value: -15.0227074
+        unit: m
+        rel_tol: 1.0e-06
+      useful_power:
+        value: 3.25987625
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-5204-B1
+  title: One zone that just fits
+  kind: boundary
+  source: Height at the limit.
+  inputs:
+    lowest_tap: 0 m
+    highest_tap: 32.69631143817 m
+    least_pressure: 100 kPa
+    largest_pressure: 450 kPa
+    friction_loss: 30 kPa
+  expect:
+    no_warnings: true
+    results:
+      zones:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_pressure:
+        value: 450.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      low_zone_head:
+        value: 45.979188
+        unit: m
+        rel_tol: 1.0e-06
+      high_zone_head:
+        value: 45.979188
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-5204-R1
+  title: Heights exchanged
+  kind: reject
+  source: Highest below lowest.
+  inputs:
+    lowest_tap: 3 m
+    highest_tap: 2 m
+    least_pressure: 100 kPa
+    largest_pressure: 450 kPa
+    friction_loss: 30 kPa
+  expect_error: invalid_value
+- id: Q-5204-R2
+  title: Pressures leave no height
+  kind: reject
+  source: Least 430 kPa, friction 30 kPa.
+  inputs:
+    lowest_tap: 3 m
+    highest_tap: 93 m
+    least_pressure: 430 kPa
+    largest_pressure: 450 kPa
+    friction_loss: 30 kPa
+  expect_error: out_of_scope

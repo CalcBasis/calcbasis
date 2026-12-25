@@ -264,3 +264,106 @@ DALTON = _own(
     "Gas and vapour in a condenser",
     "Dalton's law: the vapour that leaves with the gas has the vapour pressure at the outlet temperature.",
 )
+
+
+MEI = Source(
+    title="Commission Regulation (EU) No 547/2012: ecodesign requirements for water pumps",
+    publisher="European Union",
+    year=2012,
+    section="Article 2, Annexes I to III",
+    license_status="open_license",
+    url="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32012R0547",
+    note="Formula for the least efficiency at the best point, the factors 0.947 and 0.985 and the table of C values, "
+    "read in the Official Journal text.",
+)
+DOE_COMPRESSORS = Source(
+    title="10 CFR 431.345: energy conservation standards for compressors",
+    publisher="U.S. Department of Energy",
+    year=2025,
+    section="Table 1",
+    license_status="public_domain",
+    url="https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-431/subpart-T/section-431.345",
+    note="Reference curves, loss factors d and scope for compressors made from 10 January 2025.",
+)
+EPA_DUCTS = Source(
+    title="EPA air pollution control cost manual, section 2, chapter 1: hoods, ductwork and stacks",
+    publisher="U.S. Environmental Protection Agency",
+    year=2002,
+    section="Tables 1.1, 1.3 and 1.4, Eq. 1.22 to 1.34",
+    license_status="public_domain",
+    url="https://www.epa.gov/sites/default/files/2020-07/documents/cs2ch1.pdf",
+    note="Flow equations and loss factors of hoods, least transport velocities, exit velocity and height of stacks. The "
+    "draft is derived here from the hydrostatics of an ideal gas: the factor 0.034 printed in Eq. 1.35 belongs to "
+    "metres and kelvins, not to the feet and degrees Rankine of that equation.",
+)
+MOTOR_LOAD = Source(
+    title="Determining electric motor load and efficiency (fact sheet)",
+    publisher="U.S. Department of Energy, Motor Challenge",
+    license_status="public_domain",
+    section="Eq. 1 to 6",
+    url="https://www.energy.gov/sites/prod/files/2014/04/f15/10097517.pdf",
+    note="Load from input power, from line current and from slip with the correction for the voltage.",
+)
+LEYBOLD = Source(
+    title="Fundamentals of vacuum technology",
+    publisher="Leybold",
+    license_status="method_cited",
+    section="Eq. 1.26 and 2.2 to 2.4",
+    url="https://www3.nd.edu/~wzech/Resources_LEYBOLD_FUNDAMENTALS.pdf",
+    note="Knudsen's term between molecular and laminar flow, and the condition for vapour in a pump with gas ballast.",
+)
+KINETIC = _own(
+    "Kinetic theory of gases",
+    "Mean speed of the molecules √(8·R·T/(π·M)); long pipe in free molecular flow π·d³·v/(12·L), opening A·v/4, and "
+    "laminar flow after Poiseuille π·d⁴·p/(128·μ·L).",
+)
+OUTGASSING = _own(
+    "Balance of gas released by the walls",
+    "The pressure is the gas load over the pumping speed; the released gas falls with a power of the time.",
+)
+SHROUDS = _own(
+    "Pressure on the shrouds of an impeller",
+    "Integral of the pressure in the side gaps, where the liquid turns with a constant share of the speed.",
+)
+GAS_MIXTURE = _own(
+    "Mixture of ideal gases",
+    "Molar mass and heat capacity add with the mole fractions; pseudocritical values are mole averages (Kay's rule).",
+)
+LOAD_PROFILE = _own(
+    "Energy over a load profile",
+    "Sum of power times hours over the operating states; the power follows from flow, head and the efficiencies.",
+)
+
+
+STEAM_TABLES = Source(
+    title="Water and steam (IAPWS-IF97), as implemented in mechanical/P-123",
+    license_status="method_cited",
+    url="http://www.iapws.org/relguide/IF97-Rev.html",
+    note="Enthalpy, entropy and volume from regions 1 and 2 and the saturation line; see the sources there.",
+)
+CONTINUITY = _own(
+    "Continuity and swept volume",
+    "The flow is the volume swept per turn or stroke times the speed; in a gap it is velocity times free area.",
+)
+DRUM = _own(
+    "Balance of the axial thrust by a drum",
+    "Pressure difference times the ring area of the drum against the thrust; the leak follows the gap flow of "
+    "mechanical/Q-3009.",
+)
+HYDROSTATICS = _own("Hydrostatics", "The pressure in a riser falls by density times gravity per metre of height.")
+CAVITATION = _own(
+    "Thoma number",
+    "Ratio of the net positive suction head to the head; equal values give similar cavitation at equal shape.",
+)
+ORIFICE = _own(
+    "Flow through a small orifice",
+    "Velocity from the energy balance, times area and flow coefficient.",
+)
+VAPOUR_CYCLE = _own(
+    "Vapour compression cycle",
+    "Energy balances of evaporator, compressor and condenser with the enthalpies at their inlets and outlets.",
+)
+UNBALANCE = _own(
+    "Loads of a rotating machine on its base",
+    "Weight, torque reaction of drive and machine, and the centrifugal force of a permissible unbalance e·ω = G.",
+)

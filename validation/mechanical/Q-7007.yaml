@@ -1,0 +1,237 @@
+calculation: mechanical/Q-7007
+cases:
+- id: Q-7007-V1
+  title: Natural gas
+  kind: cross_check
+  source: Specific heat added by mass shares.
+  inputs:
+    components:
+    - fraction: 0.9
+      molar_mass: 16.043 g/mol
+      specific_heat: 2.25 kJ/(kg*K)
+      critical_temperature: 190.56 K
+      critical_pressure: 4599 kPa
+    - fraction: 0.06
+      molar_mass: 30.069 g/mol
+      specific_heat: 1.77 kJ/(kg*K)
+      critical_temperature: 305.32 K
+      critical_pressure: 4872 kPa
+    - fraction: 0.04
+      molar_mass: 44.01 g/mol
+      specific_heat: 0.85 kJ/(kg*K)
+      critical_temperature: 304.13 K
+      critical_pressure: 7377 kPa
+    temperature: 40 degC
+    pressure: 5000 kPa
+    compressibility: 0.91
+  expect:
+    no_warnings: true
+    results:
+      molar_mass:
+        value: 18.00324
+        unit: g/mol
+        rel_tol: 1.0e-06
+      gas_constant:
+        value: 0.46183146
+        unit: kJ/(kg*K)
+        rel_tol: 1.0e-06
+      specific_heat:
+        value: 2.0650029
+        unit: kJ/(kg*K)
+        rel_tol: 1.0e-06
+      heat_capacity_ratio:
+        value: 1.28807366
+        unit: '1'
+        rel_tol: 1.0e-06
+      pseudocritical_temperature:
+        value: 201.9884
+        unit: K
+        rel_tol: 1.0e-06
+      pseudocritical_pressure:
+        value: 4726.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      reduced_temperature:
+        value: 1.55033655
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_pressure:
+        value: 1.05786523
+        unit: '1'
+        rel_tol: 1.0e-06
+      density:
+        value: 37.992046
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: Q-7007-V2
+  title: The same gas by mass
+  kind: cross_check
+  source: Mass shares lead back to the same values.
+  inputs:
+    components:
+    - fraction: 0.8020056389849828
+      molar_mass: 16.043 g/mol
+      specific_heat: 2.25 kJ/(kg*K)
+      critical_temperature: 190.56 K
+      critical_pressure: 4599 kPa
+    - fraction: 0.10021196184686756
+      molar_mass: 30.069 g/mol
+      specific_heat: 1.77 kJ/(kg*K)
+      critical_temperature: 305.32 K
+      critical_pressure: 4872 kPa
+    - fraction: 0.09778239916814974
+      molar_mass: 44.01 g/mol
+      specific_heat: 0.85 kJ/(kg*K)
+      critical_temperature: 304.13 K
+      critical_pressure: 7377 kPa
+    basis: mass
+  expect:
+    no_warnings: true
+    results:
+      molar_mass:
+        value: 18.00324
+        unit: g/mol
+        rel_tol: 1.0e-06
+      gas_constant:
+        value: 0.46183146
+        unit: kJ/(kg*K)
+        rel_tol: 1.0e-06
+      specific_heat:
+        value: 2.0650029
+        unit: kJ/(kg*K)
+        rel_tol: 1.0e-06
+      heat_capacity_ratio:
+        value: 1.28807366
+        unit: '1'
+        rel_tol: 1.0e-06
+      pseudocritical_temperature:
+        value: 201.9884
+        unit: K
+        rel_tol: 1.0e-06
+      pseudocritical_pressure:
+        value: 4726.5
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-7007-V3
+  title: Fractions in percent
+  kind: hand_calculation
+  source: Scaled to one, with a warning.
+  inputs:
+    components:
+    - fraction: 90.0
+      molar_mass: 16.043 g/mol
+      specific_heat: 2.25 kJ/(kg*K)
+      critical_temperature: 190.56 K
+      critical_pressure: 4599 kPa
+    - fraction: 6.0
+      molar_mass: 30.069 g/mol
+      specific_heat: 1.77 kJ/(kg*K)
+      critical_temperature: 305.32 K
+      critical_pressure: 4872 kPa
+    - fraction: 4.0
+      molar_mass: 44.01 g/mol
+      specific_heat: 0.85 kJ/(kg*K)
+      critical_temperature: 304.13 K
+      critical_pressure: 7377 kPa
+  expect:
+    warnings:
+    - fractions_scaled
+    results:
+      molar_mass:
+        value: 18.00324
+        unit: g/mol
+        rel_tol: 1.0e-06
+      gas_constant:
+        value: 0.46183146
+        unit: kJ/(kg*K)
+        rel_tol: 1.0e-06
+      specific_heat:
+        value: 2.0650029
+        unit: kJ/(kg*K)
+        rel_tol: 1.0e-06
+      heat_capacity_ratio:
+        value: 1.28807366
+        unit: '1'
+        rel_tol: 1.0e-06
+      pseudocritical_temperature:
+        value: 201.9884
+        unit: K
+        rel_tol: 1.0e-06
+      pseudocritical_pressure:
+        value: 4726.5
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-7007-B1
+  title: One gas
+  kind: boundary
+  source: The mixture is the gas itself.
+  inputs:
+    components:
+    - fraction: 1
+      molar_mass: 28.0134 g/mol
+      specific_heat: 1.04 kJ/(kg*K)
+      critical_temperature: 126.19 K
+      critical_pressure: 3396 kPa
+  expect:
+    no_warnings: true
+    results:
+      molar_mass:
+        value: 28.0134
+        unit: g/mol
+        rel_tol: 1.0e-06
+      pseudocritical_temperature:
+        value: 126.19
+        unit: K
+        rel_tol: 1.0e-06
+      heat_capacity_ratio:
+        value: 1.39935989
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7007-R1
+  title: Specific heat too small
+  kind: reject
+  source: 0.2 kJ/(kg·K) for methane.
+  inputs:
+    components:
+    - fraction: 1
+      molar_mass: 16.043 g/mol
+      specific_heat: 0.2 kJ/(kg*K)
+      critical_temperature: 190.56 K
+      critical_pressure: 4599 kPa
+  expect_error: out_of_scope
+- id: Q-7007-R2
+  title: Density without a pressure
+  kind: reject
+  source: Only the temperature is given.
+  inputs:
+    components:
+    - fraction: 0.9
+      molar_mass: 16.043 g/mol
+      specific_heat: 2.25 kJ/(kg*K)
+      critical_temperature: 190.56 K
+      critical_pressure: 4599 kPa
+    - fraction: 0.06
+      molar_mass: 30.069 g/mol
+      specific_heat: 1.77 kJ/(kg*K)
+      critical_temperature: 305.32 K
+      critical_pressure: 4872 kPa
+    - fraction: 0.04
+      molar_mass: 44.01 g/mol
+      specific_heat: 0.85 kJ/(kg*K)
+      critical_temperature: 304.13 K
+      critical_pressure: 7377 kPa
+    temperature: 40 degC
+    compressibility: 0.91
+  expect_error: missing_input
+- id: Q-7007-R3
+  title: Empty composition
+  kind: reject
+  source: All fractions zero.
+  inputs:
+    components:
+    - fraction: 0
+      molar_mass: 16.043 g/mol
+      specific_heat: 2.25 kJ/(kg*K)
+      critical_temperature: 190.56 K
+      critical_pressure: 4599 kPa
+  expect_error: invalid_value

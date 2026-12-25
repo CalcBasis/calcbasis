@@ -31,6 +31,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
   | 'suction-acceleration' | 'static-regain' | 'converter-motor'
   | 'curve-hump' | 'volute-sections' | 'wear-ring' | 'crank-torque' | 'rod-reversal'
+  | 'impeller-thrust' | 'canopy-hood' | 'stack-draft' | 'outgassing-decay'
+  | 'balance-drum' | 'decoupler-loop' | 'building-zones' | 'priming-line' | 'machine-base'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8621,6 +8623,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { s: 's', L: 'L', Dp: 'Δ p', QL: 'Q_L', D: 'D' },
     caption: 'The gap is s on the radius. What leaks through it has to be pumped again.',
   },
+  'mechanical/Q-3101': {
+    figure: 'impeller-thrust', title: 'Pressure on the shrouds of an impeller',
+    labels: { D2: 'D_2', Dw: 'D_w', Db: 'D_b', Fa: 'F_a', dp: 'Δ p_2' },
+    caption: 'Outside the front ring the pressures balance. Inside it only the back is loaded.',
+  },
+  'mechanical/Q-3103': {
+    figure: 'balance-drum', title: 'Drum behind the last impeller',
+    labels: { Fa: 'F_a', Fb: 'F_b', Dh: 'D_h', Db: 'D_b', L: 'L', s: 's', dp: 'Δ p_b', QL: 'Q_L' },
+    caption: 'The ring between hub and drum counts for the force. The liquid that passes the gap goes back to the suction.',
+  },
   'mechanical/Q-4003': {
     figure: 'triplex-flow', title: 'Flow over one turn',
     labels: { qx: 'q_max', qm: 'Q' },
@@ -8636,6 +8648,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { ha: 'h_a' },
     caption: 'Each time a plunger starts to draw, the whole suction column must be sped up. The largest value adds to the friction.',
   },
+  'mechanical/Q-4206': {
+    figure: 'priming-line', title: 'Air in the suction pipe',
+    labels: { Hs: 'H_s', D: 'D', V0: 'V_0', S: 'S', pa: 'p_a' },
+    caption: 'The air has to leave before the water can reach the pump.',
+  },
   'mechanical/Q-5001': {
     figure: 'wet-well', title: 'Volume between start and stop',
     labels: { Qi: 'Q_i', Qp: 'Q_p', V: 'V_a', dh: 'h_a', A: 'A' },
@@ -8650,6 +8667,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'heating-loop', title: 'Closed loop with expansion vessel',
     labels: { h: 'h', pt: 'p_t', p0: 'p_0', Q: 'Q', dp: 'Δ p_f' },
     caption: 'The pump works against friction only. The height of the building sets the pressure of the gas in the vessel.',
+  },
+  'mechanical/Q-5202': {
+    figure: 'decoupler-loop', title: 'Two loops with a common pipe',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', Qb: 'Q_b', ts: 't_s', t1: 't_1', t2: 't_2', tr: 't_r' },
+    caption: 'With more primary than secondary flow the surplus goes down the common pipe. With less, return water comes up and warms the supply.',
+  },
+  'mechanical/Q-5204': {
+    figure: 'building-zones', title: 'Zones of a tall building',
+    labels: { zn: 'z_n', hz: 'h_z', pmin: 'p_min', pst: 'p_st' },
+    caption: 'The highest tap of a zone needs the least pressure, and the lowest one must stand the largest.',
   },
   'mechanical/Q-5205': {
     figure: 'grade-line', title: 'Grade line over the ground',
@@ -8675,6 +8702,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'static-regain', title: 'Duct behind a branch',
     labels: { v1: 'v_1', v2: 'v_2', Q: 'Q', L: 'L', D: 'D' },
     caption: 'Behind the branch the air is slower. The pressure won back pays for the way to the next outlet.',
+  },
+  'mechanical/Q-6109': {
+    figure: 'canopy-hood', title: 'Canopy above a tank',
+    labels: { x: 'x', P: 'P', uc: 'u_c', Q: 'Q', D: 'D' },
+    caption: 'The air has to reach the velocity all around the gap between tank and hood.',
+  },
+  'mechanical/Q-6111': {
+    figure: 'stack-draft', title: 'Draft of a stack',
+    labels: { H: 'H', De: 'D_e', ue: 'u_e', tg: 't_g', ta: 't_a', dpn: 'Δ p_n' },
+    caption: 'Count the height from the inlet of the gas to the exit.',
   },
   'mechanical/Q-6206': {
     figure: 'tunnel-jet-fans', title: 'Jet fans in a tunnel',
@@ -8711,6 +8748,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Q1: 'Q_1', t1: 't_1', p1: 'p_1', p2: 'p_2', t2: 't_2', N: 'N', Vg: 'V_g' },
     caption: 'Nothing is compressed on the way. The gas on the discharge side flows back into each pocket and compresses it at once.',
   },
+  'mechanical/Q-8305': {
+    figure: 'outgassing-decay', title: 'Outgassing over the time',
+    labels: { qs: 'q_s', t: 't' },
+    caption: 'Metal gives off less and less gas. Seals fall more slowly and decide the end pressure.',
+  },
   'mechanical/Q-9106': {
     figure: 'converter-motor', title: 'Torque of motor and fan',
     labels: { nN: 'n_N', nmax: 'n_max', Tmax: 'T_max' },
@@ -8720,6 +8762,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'coupling-loss', title: 'Heat in the coupling',
     labels: { PN: 'P_N', P1: 'P_1', P2: 'P_2', n1: 'n_1', nw: 'n_w' },
     caption: 'Input follows the square, output the cube of the speed. The gap between them warms the oil.',
+  },
+  'mechanical/Q-9304': {
+    figure: 'machine-base', title: 'Loads on the base',
+    labels: { W: 'W', Tn: 'T_n', Fu: 'F_u', h: 'h', b: 'b', Rmin: 'R_min', Rmax: 'R_max' },
+    caption: 'The torque and the turning unbalance force load one row of feet and relieve the other.',
   },
   'mechanical/R-1001': {
     figure: 'con-falling-curve', title: 'Stress of concrete over its strain',

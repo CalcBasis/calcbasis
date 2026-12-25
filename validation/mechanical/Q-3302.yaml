@@ -1,0 +1,143 @@
+calculation: mechanical/Q-3302
+cases:
+- id: Q-3302-V1
+  title: Water flush
+  kind: hand_calculation
+  source: 2.1 kW over 6 K.
+  inputs:
+    face_heat: 1.5 kW
+    soak_heat: 0.6 kW
+    temperature_rise: 6 K
+    flush_temperature: 40 degC
+    density: 992 kg/m**3
+    specific_heat: 4.18 kJ/(kg*K)
+    pressure_difference: 300 kPa
+    chamber_pressure: 500 kPa
+    vapour_pressure: 9.6 kPa
+  expect:
+    warnings:
+    - small_orifice
+    results:
+      needed_flow:
+        value: 5.06443896
+        unit: L/min
+        rel_tol: 1.0e-06
+      actual_rise:
+        value: 6.0
+        unit: K
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 46.0
+        unit: degC
+        rel_tol: 1.0e-06
+      orifice_diameter:
+        value: 2.67651876
+        unit: mm
+        rel_tol: 1.0e-06
+      boiling_margin:
+        value: 490.4
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-3302-V2
+  title: Given flow, larger orifice
+  kind: hand_calculation
+  source: 12 L/min through one bore.
+  inputs:
+    face_heat: 1.5 kW
+    soak_heat: 0.6 kW
+    temperature_rise: 6 K
+    flush_temperature: 40 degC
+    density: 992 kg/m**3
+    specific_heat: 4.18 kJ/(kg*K)
+    flush_flow: 12 L/min
+    pressure_difference: 300 kPa
+  expect:
+    no_warnings: true
+    results:
+      actual_rise:
+        value: 2.53221948
+        unit: K
+        rel_tol: 1.0e-06
+      orifice_diameter:
+        value: 4.1199813
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-3302-V3
+  title: Too little flush, boiling
+  kind: hand_calculation
+  source: 4 L/min.
+  inputs:
+    face_heat: 1.5 kW
+    soak_heat: 0.6 kW
+    temperature_rise: 6 K
+    flush_temperature: 40 degC
+    density: 992 kg/m**3
+    specific_heat: 4.18 kJ/(kg*K)
+    flush_flow: 4 L/min
+    chamber_pressure: 10 kPa
+    vapour_pressure: 11 kPa
+  expect:
+    warnings:
+    - too_little_flush
+    - boiling
+    results:
+      actual_rise:
+        value: 7.59665843
+        unit: K
+        rel_tol: 1.0e-06
+      boiling_margin:
+        value: -1.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-3302-B1
+  title: Just enough
+  kind: boundary
+  source: '1000 kg/m³, 4 kJ/(kg·K), 1 K, 4 kW: 1 L/s.'
+  inputs:
+    face_heat: 4 kW
+    temperature_rise: 1 K
+    flush_temperature: 20 degC
+    density: 1000 kg/m**3
+    specific_heat: 4 kJ/(kg*K)
+    flush_flow: 60 L/min
+  expect:
+    no_warnings: true
+    results:
+      needed_flow:
+        value: 60.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      actual_rise:
+        value: 1.0
+        unit: K
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 21.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Q-3302-R1
+  title: Hardly any flush
+  kind: reject
+  source: 0.1 L/min.
+  inputs:
+    face_heat: 1.5 kW
+    soak_heat: 0.6 kW
+    temperature_rise: 6 K
+    flush_temperature: 40 degC
+    density: 992 kg/m**3
+    specific_heat: 4.18 kJ/(kg*K)
+    flush_flow: 0.1 L/min
+  expect_error: out_of_scope
+- id: Q-3302-R2
+  title: Margin half given
+  kind: reject
+  source: No vapour pressure.
+  inputs:
+    face_heat: 1.5 kW
+    soak_heat: 0.6 kW
+    temperature_rise: 6 K
+    flush_temperature: 40 degC
+    density: 992 kg/m**3
+    specific_heat: 4.18 kJ/(kg*K)
+    chamber_pressure: 500 kPa
+  expect_error: missing_input

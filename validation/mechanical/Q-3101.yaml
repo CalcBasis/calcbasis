@@ -1,0 +1,160 @@
+calculation: mechanical/Q-3101
+cases:
+- id: Q-3101-V1
+  title: Impeller without a back ring
+  kind: cross_check
+  source: Pressure integrated over the ring area by quadrature.
+  inputs:
+    impeller_diameter: 300 mm
+    ring_diameter: 160 mm
+    inner_diameter: 50 mm
+    shaft_diameter: 50 mm
+    static_rise: 350 kPa
+    speed: 1450 rpm
+    density: 1000 kg/m**3
+    flow: 200 m**3/h
+    eye_diameter: 150 mm
+    suction_pressure: 100 kPa
+  expect:
+    no_warnings: true
+    results:
+      shroud_force:
+        value: 5.3571187
+        unit: kN
+        rel_tol: 1.0e-06
+      momentum_force:
+        value: 0.17465563
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_force:
+        value: 0.196349541
+        unit: kN
+        rel_tol: 1.0e-06
+      thrust:
+        value: 4.98611353
+        unit: kN
+        rel_tol: 1.0e-06
+      pressure_at_ring:
+        value: 303.598809
+        unit: kPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 295.276856
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-3101-V2
+  title: Liquid at rest in the gaps
+  kind: hand_calculation
+  source: 'The full pressure on the ring area: 350 kPa on π/4·(0.16² − 0.05²).'
+  inputs:
+    impeller_diameter: 300 mm
+    ring_diameter: 160 mm
+    inner_diameter: 50 mm
+    shaft_diameter: 50 mm
+    static_rise: 350 kPa
+    speed: 1450 rpm
+    density: 1000 kg/m**3
+    rotation_factor: 0
+    stages: 4
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 25.3997766
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 350.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-3101-V3
+  title: Balance holes and equal rings
+  kind: hand_calculation
+  source: Only momentum and shaft are left.
+  inputs:
+    impeller_diameter: 300 mm
+    ring_diameter: 160 mm
+    inner_diameter: 160 mm
+    shaft_diameter: 50 mm
+    static_rise: 350 kPa
+    speed: 1450 rpm
+    density: 1000 kg/m**3
+    flow: 200 m**3/h
+    eye_diameter: 150 mm
+    suction_pressure: 100 kPa
+  expect:
+    warnings:
+    - reversed
+    results:
+      shroud_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      thrust:
+        value: -0.371005171
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Q-3101-B1
+  title: Suction below atmosphere
+  kind: boundary
+  source: −50 kPa pulls the shaft in.
+  inputs:
+    impeller_diameter: 300 mm
+    ring_diameter: 160 mm
+    inner_diameter: 50 mm
+    shaft_diameter: 50 mm
+    static_rise: 350 kPa
+    speed: 1450 rpm
+    density: 1000 kg/m**3
+    suction_pressure: -50 kPa
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 5.45529347
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_force:
+        value: -0.0981747704
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Q-3101-R1
+  title: Pressure falls below the inlet
+  kind: reject
+  source: 20 kPa at the edge is less than the turning needs.
+  inputs:
+    impeller_diameter: 300 mm
+    ring_diameter: 160 mm
+    inner_diameter: 50 mm
+    shaft_diameter: 50 mm
+    static_rise: 20 kPa
+    speed: 2900 rpm
+    density: 1000 kg/m**3
+  expect_error: out_of_scope
+- id: Q-3101-R2
+  title: Ring wider than the impeller
+  kind: reject
+  source: 310 against 300 mm.
+  inputs:
+    impeller_diameter: 300 mm
+    ring_diameter: 310 mm
+    inner_diameter: 50 mm
+    shaft_diameter: 50 mm
+    static_rise: 350 kPa
+    speed: 1450 rpm
+    density: 1000 kg/m**3
+  expect_error: invalid_value
+- id: Q-3101-R3
+  title: Flow without an eye
+  kind: reject
+  source: The momentum needs both.
+  inputs:
+    impeller_diameter: 300 mm
+    ring_diameter: 160 mm
+    inner_diameter: 50 mm
+    shaft_diameter: 50 mm
+    static_rise: 350 kPa
+    speed: 1450 rpm
+    density: 1000 kg/m**3
+    flow: 200 m**3/h
+  expect_error: missing_input

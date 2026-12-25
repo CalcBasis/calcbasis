@@ -1,0 +1,160 @@
+calculation: mechanical/Q-8106
+cases:
+- id: Q-8106-V1
+  title: 30 kW, once through
+  kind: cross_check
+  source: Vapour pressure and density from the iapws package.
+  inputs:
+    shaft_power: 30 kW
+    supply_temperature: 20 degC
+    temperature_rise: 8 K
+    suction_pressure: 10 kPa
+    pumping_speed: 1000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 30.0
+        unit: kW
+        rel_tol: 1.0e-06
+      fresh_water:
+        value: 3.23083165
+        unit: m**3/h
+        rel_tol: 0.0001
+      recirculated:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-06
+      ring_inlet_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      ring_outlet_temperature:
+        value: 28.0
+        unit: degC
+        rel_tol: 1.0e-06
+      vapour_pressure:
+        value: 3.78281263
+        unit: kPa
+        rel_tol: 0.002
+      speed_factor:
+        value: 0.749577542
+        unit: '1'
+        rel_tol: 0.002
+      corrected_speed:
+        value: 749.577542
+        unit: m**3/h
+        rel_tol: 0.002
+- id: Q-8106-V2
+  title: Ring flow of 8 m³/h with recirculation, steam in the gas
+  kind: cross_check
+  source: 20 kg/h condense; a tenth of the heat leaves with the gas.
+  inputs:
+    shaft_power: 30 kW
+    supply_temperature: 20 degC
+    temperature_rise: 8 K
+    suction_pressure: 10 kPa
+    condensed_vapour: 20 kg/hour
+    gas_heat_share: 0.1
+    ring_flow: 8 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 39.25
+        unit: kW
+        rel_tol: 1.0e-06
+      fresh_water:
+        value: 4.22700474
+        unit: m**3/h
+        rel_tol: 0.0001
+      recirculated:
+        value: 3.77299526
+        unit: m**3/h
+        rel_tol: 0.0001
+      ring_inlet_temperature:
+        value: 23.7729953
+        unit: degC
+        rel_tol: 0.0001
+- id: Q-8106-V3
+  title: Warm water at a deep vacuum
+  kind: cross_check
+  source: 25 °C plus 6 K at 6 kPa.
+  inputs:
+    shaft_power: 30 kW
+    supply_temperature: 25 degC
+    temperature_rise: 6 K
+    suction_pressure: 6 kPa
+  expect:
+    warnings:
+    - much_loss
+    - cavitation
+    results:
+      speed_factor:
+        value: 0.350089495
+        unit: '1'
+        rel_tol: 0.005
+- id: Q-8106-V4
+  title: Little ring water
+  kind: cross_check
+  source: 2 m³/h.
+  inputs:
+    shaft_power: 30 kW
+    supply_temperature: 20 degC
+    temperature_rise: 8 K
+    suction_pressure: 10 kPa
+    ring_flow: 2 m**3/h
+  expect:
+    warnings:
+    - ring_too_small
+    results:
+      fresh_water:
+        value: 3.23083165
+        unit: m**3/h
+        rel_tol: 0.0001
+      speed_factor:
+        value: 0.749577542
+        unit: '1'
+        rel_tol: 0.002
+- id: Q-8106-B1
+  title: Liquid leaves at the reference temperature
+  kind: boundary
+  source: The catalogue speed holds.
+  inputs:
+    shaft_power: 30 kW
+    supply_temperature: 10 degC
+    temperature_rise: 5 K
+    suction_pressure: 10 kPa
+    pumping_speed: 1000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      speed_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_speed:
+        value: 1000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-8106-R1
+  title: Boiling ring
+  kind: reject
+  source: 28 °C at 3 kPa.
+  inputs:
+    shaft_power: 30 kW
+    supply_temperature: 20 degC
+    temperature_rise: 8 K
+    suction_pressure: 3 kPa
+  expect_error: out_of_scope
+- id: Q-8106-R2
+  title: Boils at the reference temperature too
+  kind: reject
+  source: Reference 60 °C at 10 kPa.
+  inputs:
+    shaft_power: 30 kW
+    supply_temperature: 20 degC
+    temperature_rise: 8 K
+    suction_pressure: 10 kPa
+    reference_temperature: 60 degC
+  expect_error: out_of_scope
