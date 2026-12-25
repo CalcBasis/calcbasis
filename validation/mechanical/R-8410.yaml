@@ -455,3 +455,30 @@ cases:
       value: 10.0
       unit: kN*m
   expect_error: missing_input
+- id: R-8410-R4
+  title: Links with no strength left
+  kind: reject
+  source: Before 1.0.1 this ended in an internal error.
+  inputs:
+    reduced_width:
+      value: 240.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    link_temperature:
+      value: 1200.0
+      unit: degC
+    shear_force:
+      value: 120.0
+      unit: kN
+    link_area:
+      value: 101.0
+      unit: mm**2
+    link_spacing:
+      value: 150.0
+      unit: mm
+  expect_error: out_of_scope

@@ -49,7 +49,11 @@ def _formula(v, ctx):
                 "ignition_below_oil_temperature",
                 "The ignition temperature lies below that of the oil: check the inputs.",
             )
-        out["ignition_pressure"] = (v["start_pressure"] + atm) * ((limit + 273.15) / start) ** (1.0 / warmer) - atm
+        try:
+            out["ignition_pressure"] = (v["start_pressure"] + atm) * ((limit + 273.15) / start) ** (1.0 / warmer) - atm
+        except OverflowError:
+            # nearly isothermal compression: no real pressure heats the bubble that far
+            pass
         if end - 273.15 >= limit:
             ctx.warn(
                 "bubble_can_ignite",
@@ -63,7 +67,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Diesel effect: temperature of an air bubble pressed together in oil",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Temperature an air bubble in hydraulic oil reaches when the pressure rises so fast that no heat "
             "escapes, how small it becomes, and the pressure at which it gets as hot as the ignition temperature "

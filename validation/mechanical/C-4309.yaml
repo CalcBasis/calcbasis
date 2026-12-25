@@ -258,6 +258,57 @@ cases:
         value: 37.7664696
         unit: percent
         rel_tol: 0.0001
+- id: C-4309-V3
+  title: Small footing where the cone reaches the edge (GB 50007 shear at the column face)
+  kind: hand_calculation
+  source: '0.4 + 2·0.54 = 1.48 m is wider than 1.2 m, so 8.2.9 applies: p = 410/1.44 = 284.72 kPa; V_s = 284.72·0.4·1.2 = 136.67 kN; V_c = 0.7·1.0·1.27·1200·540 = 576.07 kN; 136.67/576.07 = 23.72 %. Bars: 0.0015·1200·600 = 1080 mm².'
+  inputs:
+    dead_load:
+      value: 200.0
+      unit: kN
+    imposed_load:
+      value: 100.0
+      unit: kN
+    width:
+      value: 1.2
+      unit: m
+    length:
+      value: 1.2
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete: C25
+    steel: '400'
+  expect:
+    warnings:
+    - no_result_hk
+    results:
+      load_gb:
+        value: 410.0
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization_gb:
+        value: 23.7238864
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_l_gb:
+        value: 1080.0
+        unit: mm**2
+        rel_tol: 1.0e-09
+      steel_b_gb:
+        value: 1080.0
+        unit: mm**2
+        rel_tol: 1.0e-09
 - id: C-4309-B1
   title: Rectangular footing
   kind: boundary

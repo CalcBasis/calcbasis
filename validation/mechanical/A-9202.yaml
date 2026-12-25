@@ -256,3 +256,24 @@ cases:
       value: 0.7
       unit: '1'
   expect_error: missing_input
+- id: A-9202-R3
+  title: Cylinder too short for the buckling formula
+  kind: reject
+  source: The short-cylinder factor turns negative; before 1.0.1 this ended in an internal error.
+  inputs:
+    radius:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 10.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+    ends: bc1_bc1
+  expect_error: out_of_scope

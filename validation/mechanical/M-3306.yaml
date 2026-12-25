@@ -464,3 +464,83 @@ cases:
       value: 6.8
       unit: mm**2/s
   expect_error: out_of_scope
+- id: M-3306-R3
+  title: No oil satisfies the heat balance
+  kind: reject
+  source: The balance needs a viscosity outside 0.5 to 100000 mm²/s; before 1.0.1 this ended in an internal error.
+  inputs:
+    cooling: air
+    cooling_area:
+      value: 0.3
+      unit: m**2
+    air_temperature:
+      value: 20.0
+      unit: degC
+    allowed_temperature:
+      value: 70.0
+      unit: degC
+    allowed_film_thickness:
+      value: 9.0
+      unit: um
+    load:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 100000.0
+      unit: rpm
+    viscosity_40:
+      value: 46.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 6.8
+      unit: mm**2/s
+  expect_error: out_of_scope
+- id: M-3306-R4
+  title: Viscosity too low for the viscosity equation
+  kind: reject
+  source: lg lg(ν + 0.7) needs ν + 0.7 > 1; before 1.0.1 this ended in an internal error.
+  inputs:
+    cooling: air
+    cooling_area:
+      value: 0.3
+      unit: m**2
+    air_temperature:
+      value: 20.0
+      unit: degC
+    allowed_temperature:
+      value: 70.0
+      unit: degC
+    allowed_film_thickness:
+      value: 9.0
+      unit: um
+    load:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 1000.0
+      unit: rpm
+    viscosity_40:
+      value: 46.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 0.068
+      unit: mm**2/s
+  expect_error: out_of_scope

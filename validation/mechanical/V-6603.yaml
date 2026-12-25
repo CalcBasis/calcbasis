@@ -103,3 +103,28 @@ cases:
       first_lift_position: {value: 4, unit: m}
       dynamic_factor: 0.8
     expect_error: out_of_scope
+  - id: V-6603-R3
+    title: Mass of zero
+    kind: reject
+    source: Before 1.0.1 this ended in an internal error.
+    inputs:
+      mass:
+        value: 0.0
+        unit: kg
+      length:
+        value: 20
+        unit: m
+      outside_diameter:
+        value: 2000
+        unit: mm
+      thickness:
+        value: 12
+        unit: mm
+      first_lift_position:
+        value: 4
+        unit: m
+      dynamic_factor: 1.5
+      allowable_stress:
+        value: 100
+        unit: MPa
+    expect_error: out_of_scope

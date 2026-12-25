@@ -43,7 +43,7 @@ def _formula(v, ctx):
     early = v["early_modulus"] * 1000.0 if v["early_modulus"] is not None else ecm
     friction, slipped, reach = 0.0, 0.0, None
     if post:
-        turn = v["friction"] * (v["turn_per_length"] + v["wobble"])
+        turn = v["friction"] * ((v["turn_per_length"] or 0.0) + v["wobble"])
         friction = jack * (1.0 - math.exp(-turn * x))
         fall = jack * turn
         if slip > 0.0:
@@ -108,7 +108,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Losses of prestress (EN 1992-1-1)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Losses of a tendon from friction, anchor slip, shortening, relaxation, creep and shrinkage, and the prestress before and after the lasting losses, to EN 1992-1-1, 5.10.",
         keywords=(
             "prestress losses",
