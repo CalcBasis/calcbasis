@@ -29,6 +29,12 @@ def _formula(v, ctx):
     web_area = v["web_depth"] * v["web_thickness"]
     full = v["plastic_modulus"] * v["yield_strength"] / v["gamma_m0"] / 1.0e6
     reduced_modulus = v["plastic_modulus"] - rho * web_area**2 / (4.0 * v["web_thickness"])
+    if reduced_modulus <= 0.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: the web alone has a larger plastic modulus than plastic_modulus. No result is returned.",
+            hint="Check plastic_modulus, web_depth and web_thickness: they must belong to one section.",
+        )
     resistance = min(full, reduced_modulus * v["yield_strength"] / v["gamma_m0"] / 1.0e6)
     out = {"bending_resistance": resistance, "rho": rho, "unreduced_resistance": full, "shear_ratio": ratio}
     if v["design_moment"] is not None:
@@ -45,7 +51,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bending resistance reduced for shear M_y,V,Rd (EN 1993-1-1)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Design bending resistance of an I section with equal flanges, bent about its major axis, in the "
             "presence of shear by EN 1993-1-1 clause 6.2.8. Up to half the plastic shear resistance the shear "

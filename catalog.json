@@ -27815,7 +27815,7 @@
       "group": "aluminium-beams",
       "slug": "a-3105-en-post-elastic-bending",
       "guidance": "Use this when a stocky section may bend beyond the elastic limit. Aluminium hardens as it stretches, so it carries more than the plastic moment of steel theory. The beam bends a lot before it gets there.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -44035,7 +44035,7 @@
       "group": "aluminium-combined",
       "slug": "a-4407-adm-beam-bracing",
       "guidance": "Use this to size the purlins, struts or cross frames that hold a beam sideways. A brace needs little strength, but it must be stiff enough. A soft brace does not count as a support.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -47334,7 +47334,7 @@
     {
       "id": "mechanical/A-5201",
       "name": "Aluminium plate girders in bending (EN 1999-1-1)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Bending resistance of a welded aluminium I-girder with a slender web and unequal flanges, by Eurocode 9: yielding at the most stressed section, and local buckling with softening from the welds within a bay.",
@@ -47689,14 +47689,14 @@
         "mechanical/A-5206"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 1,
           "cross_check": 3,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/A-5201.yaml"
       },
@@ -47713,8 +47713,24 @@
       "group": "aluminium-girders",
       "slug": "a-5201-en-girder-bending",
       "guidance": "Use this for deep girders welded from plates. The slender web folds in its pressed part, and the metal beside the welds is soft. Most of the moment goes through the flanges, so put the metal there.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T14:28:08+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Holes that leave no net section in the tension flange are refused.",
+          "reason": "With hole_width at or above the flange width the net section modulus was negative. The yield resistance was then negative, dropped out of the utilization, and the girder could be reported as passing.",
+          "effect_on_results": "Only for holes that remove the whole tension flange: the calculation returned a negative yield_resistance with a utilization from buckling alone and now returns out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 612,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/612"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -82581,7 +82597,7 @@
       "group": "aluminium-shells",
       "slug": "a-9202-en-shell-pressure",
       "guidance": "Use this for tanks under vacuum, empty silos in the wind and pipes under outside pressure. Rings help most: half the free length gives about twice the pressure. Wind counts as a smaller even pressure.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -91828,7 +91844,7 @@
       "group": "aluminium-decks",
       "slug": "a-9604-leaning-ladder",
       "guidance": "Use this to check the side rails of a ladder and the angle at which its foot holds. The need for grip is largest when the user stands at the top.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -123284,7 +123300,7 @@
       "group": "foundation-concrete",
       "slug": "c-1414-concrete-crack-width",
       "guidance": "Use this to check that cracks in a footing, raft or wall stay narrow enough. Wide cracks let water reach the steel, and it rusts. Take the load of normal use, not the factored one.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -130493,7 +130509,7 @@
       "group": "foundation-bearing",
       "slug": "c-2206-footing-near-slope",
       "guidance": "Use this for a footing in a slope or close to its edge, such as the footing of a bridge abutment. The soil can break out sideways into the slope, so the ground carries less than level ground. The result also shows how much is lost.",
-      "updated": "2026-12-25T06:54:41+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -157965,7 +157981,7 @@
       "group": "foundation-footings",
       "slug": "c-4309-pad-codes-compared",
       "guidance": "Use this to compare five codes for one footing. Each code has its own load factors and its own rules for shear. The result gives the height and the bars that each code asks for.",
-      "updated": "2026-12-25T06:54:41+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -187597,7 +187613,7 @@
     {
       "id": "mechanical/C-6209",
       "name": "Open pipe pile: plugged or not, and gain with time (FHWA GEC 12)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Nominal resistance of an open steel pipe pile as the smaller one of the plugged and the unplugged case, and the change of a measured resistance with the time after driving, to FHWA GEC 12, 7.10.7 and 7.2.4.",
@@ -187881,14 +187897,14 @@
         "mechanical/C-6211"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 3,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/C-6209.yaml"
       },
@@ -187919,8 +187935,24 @@
       "group": "foundation-piles",
       "slug": "c-6209-open-pipe-pile-plug",
       "guidance": "Use this for a steel pipe pile that is open at its foot. Soil can fill the pipe and stick, or the pipe can cut through the soil. The result gives the load for both cases and the gain in the days after driving.",
-      "updated": "2026-12-24T03:50:21+00:00",
+      "updated": "2026-12-25T14:28:08+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "An unplugged resistance of zero or less is refused.",
+          "reason": "With a very long or heavy soil core its weight exceeded the unplugged resistance, and a negative nominal resistance was returned.",
+          "effect_on_results": "Such inputs returned a negative nominal_resistance and now return out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 612,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/612"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -255941,7 +255973,7 @@
     {
       "id": "mechanical/C-9311",
       "name": "Preloading of soft ground: strength, settlement and time (JGJ 79)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Gain of undrained strength below a preload, final settlement of the preloaded layers, and the time until the load may be removed, to JGJ 79-2012, 5.2.7, 5.2.11, 5.2.12 and 5.2.16.",
@@ -256079,6 +256111,7 @@
           "range": {
             "hard_min": 0.0,
             "hard_min_exclusive": true,
+            "hard_max": 89.0,
             "unit": "deg"
           },
           "symbol_latex": "\\varphi_{cu}"
@@ -256264,15 +256297,15 @@
         "mechanical/C-3001"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 1,
           "cross_check": 2,
           "hand_calculation": 1,
-          "reject": 1
+          "reject": 2
         },
         "file": "validation/mechanical/C-9311.yaml"
       },
@@ -256300,8 +256333,24 @@
       "group": "foundation-ground-treatment",
       "slug": "c-9311-preload-strength-time",
       "guidance": "Use this when you press soft clay with a bank of soil or a vacuum before you build. The clay gets stronger and sinks early. The result tells you how strong it is now and when you may take the load away.",
-      "updated": "2026-12-24T03:50:21+00:00",
+      "updated": "2026-12-25T14:28:08+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "friction_angle is limited to 89°.",
+          "reason": "The angle had no upper limit; beyond 90° the tangent is negative and a negative strength gain was returned.",
+          "effect_on_results": "A friction_angle above 89° returned a negative or absurd strength gain and is now refused. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 612,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/612"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -256904,7 +256953,7 @@
       "group": "foundation-ground-treatment",
       "slug": "c-9313-silicate-lye-grouting",
       "guidance": "Use this when a liquid is pumped into soil to make it stronger. It covers sodium silicate and lye. The result gives how much liquid you need and how much water to add.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -370708,7 +370757,7 @@
       "group": "fluid-power-basics",
       "slug": "f-8205-air-bubble-compression",
       "guidance": "Use this to explain black oil and charred seals. The remedy is less air in the oil, not a lower temperature: bleed the cylinder, seal the suction line and give the oil time in the tank, see mechanical/F-7003.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -392483,7 +392532,7 @@
     {
       "id": "mechanical/G-1202",
       "name": "Box and rectangular hollow section properties",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Geometric properties of a rectangular box: area and mass, second moments of area, elastic and plastic section moduli and radii of gyration about both axes, and the torsion constant. It covers a welded box with different flange and web plates (sharp corners) and a square or rectangular hollow section with a uniform wall and rounded corners. With the corner radii of the product standard it reproduces the tabulated properties of structural hollow sections.",
@@ -392744,15 +392793,15 @@
         "mechanical/G-2202"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 1,
           "published": 2,
-          "reject": 1
+          "reject": 2
         },
         "file": "validation/mechanical/G-1202.yaml"
       },
@@ -392782,8 +392831,24 @@
       "group": "steel-sections",
       "slug": "g-1202-box-hollow-section-properties",
       "guidance": "Use this for a rectangular box. For a box welded from four plates give the flange and web thickness and leave the corner radius at zero. For a square or rectangular hollow section give one wall thickness and the corner radii: EN 10210-2 calculates hot-finished sections with 1.5 t outside and 1.0 t inside, and with those radii the result matches the section tables. The torsion constant is the closed-section (Bredt) value, which is why a box is so much stiffer in torsion than an I section of the same size.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T14:28:08+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Corner radii that do not fit the wall thickness are refused.",
+          "reason": "With a wall much thinner than the corner radii the inner outline was larger than the outer one, and a negative area and negative second moments were returned.",
+          "effect_on_results": "Such inputs returned negative section properties and now return out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 612,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/612"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-16",
@@ -420344,7 +420409,7 @@
     {
       "id": "mechanical/G-3103",
       "name": "Bending resistance reduced for shear M_y,V,Rd (EN 1993-1-1)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Design bending resistance of an I section with equal flanges, bent about its major axis, in the presence of shear by EN 1993-1-1 clause 6.2.8. Up to half the plastic shear resistance the shear has no effect. Above it the factor ρ = (2·V_Ed/V_pl,Rd − 1)² reduces the contribution of the web: M_y,V,Rd = (W_pl,y − ρ·A_w²/(4·t_w))·f_y/γ_M0, with A_w = h_w·t_w.",
@@ -420544,14 +420609,14 @@
         "mechanical/G-3104"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 4,
+        "cases": 5,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 2,
-          "reject": 1
+          "reject": 2
         },
         "file": "validation/mechanical/G-3103.yaml"
       },
@@ -420573,8 +420638,24 @@
       "group": "steel-beams",
       "slug": "g-3103-en-bending-shear-interaction",
       "guidance": "Use this when a Eurocode 3 beam section carries a large shear together with its bending moment, typically at an internal support or under a point load. Give the design shear, the plastic shear resistance from G-3406, the plastic modulus and the web dimensions. Up to half the shear resistance nothing changes; above it the web's share of the bending resistance is reduced. It is for class 1 and 2 I sections with equal flanges bent about the major axis.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T14:28:08+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A plastic_modulus smaller than that of the web alone is refused.",
+          "reason": "When plastic_modulus, web_depth and web_thickness do not belong to one section, the reduced modulus turned negative and a negative bending resistance was returned.",
+          "effect_on_results": "Such inputs returned a negative bending_resistance and now return out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 612,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/612"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-18",
@@ -579135,7 +579216,7 @@
     {
       "id": "mechanical/G-7706",
       "name": "Column of a cold-formed steel strap-braced panel: axial force, bending and stitch welds, TI 809-07",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Check of the stud pack or tube at the edge of a shear panel with diagonal straps, for the greatest strap force: axial strength with holes, combined bending from the sway, shear strength and the spacing of the welds between the studs.",
@@ -579640,14 +579721,14 @@
         "mechanical/G-7708"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 1,
           "published": 3,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/G-7706.yaml"
       },
@@ -579664,8 +579745,24 @@
       "group": "steel-cold-formed",
       "slug": "g-7706-strap-panel-column",
       "guidance": "Take the section values of the stud pack from the maker or from a section calculation, with the bending in the plane of the wall first.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T14:28:08+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A column whose effective area is zero or less is refused.",
+          "reason": "With many studs on a small gross area the effective area turned negative. The axial strength and axial_use were then negative and the combined check could still pass.",
+          "effect_on_results": "Such inputs returned a negative axial_strength and now return out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 612,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/612"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -752204,7 +752301,7 @@
       "group": "crane-stability",
       "slug": "k-7106-crane-storm-lashing",
       "guidance": "Use this for a port or yard crane that has to sit out a typhoon or hurricane. Flat ropes hold well against sliding, and steep ones hold well against tipping. Work out both wind directions, since the center is seldom in the middle. Size the anchors for the uplift, and tighten the ropes before the storm so that no jerk can build up.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -854959,7 +855056,7 @@
     {
       "id": "mechanical/M-2315",
       "name": "Four-sided polygon shaft (P4C)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Pressure between shaft and hub and shaft stresses of the four-sided profile with corners on a circle.",
@@ -855224,14 +855321,14 @@
         "mechanical/M-2307"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 4,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/M-2315.yaml"
       },
@@ -855254,8 +855351,24 @@
       "group": "shafts",
       "slug": "m-2315-polygon-p4c",
       "guidance": "Use this for hubs that have to slide on the shaft, also under torque, and for change parts. The four sides are nearly flat, so the pressure sits near the corners and is high. The more the corners stand out over the sides, the better the profile carries. For a joint that does not slide, three sides center better.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T14:28:08+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Diameters and eccentricity that do not give a closed profile are refused.",
+          "reason": "With an inner diameter far too small for the eccentricity the outline crossed itself, and a negative area and negative stresses were returned.",
+          "effect_on_results": "Such inputs returned a negative area and now return out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 612,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/612"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -875989,7 +876102,7 @@
       "group": "plain-bearings",
       "slug": "m-3306-journal-heat-balance",
       "guidance": "Use this when you do not know how hot a plain bearing will run. Friction heats the oil, the oil gets thinner, and thinner oil rubs less, so the bearing finds its own balance. A slow bearing can give its heat to the air. A fast one needs a flow of cool oil. Check the thinnest film at the temperature found here.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -992995,7 +993108,7 @@
       "group": "liquid-flow",
       "slug": "p-342-pumps-series-parallel",
       "guidance": "Use this to see what a second or third identical pump adds. In parallel the gain in flow is always less than the number of pumps and can be small in a friction-dominated system; in series the pumps add head. The comparison with one pump running alone also shows whether a single pump would run off the end of its curve.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1056271,7 +1056384,7 @@
       "group": "gas-compression",
       "slug": "q-7009-multistage-compression-intercooling",
       "guidance": "Use this to choose the number of stages and the pressures between them for a reciprocating, screw or centrifugal compressor. Continue with mechanical/Q-8002 for the size of each cylinder.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1092990,7 +1093103,7 @@
       "group": "concrete-shear",
       "slug": "r-2101-shear-section-limit",
       "guidance": "Use this before you size any stirrups. The concrete of the web is squeezed between the sloping cracks, and no amount of stirrups helps when it crushes. The least width tells you at once how much wider the beam has to be. Thin webs of I-beams get a lower limit.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1117786,7 +1117899,7 @@
       "group": "concrete-torsion",
       "slug": "r-2904-canopy-beam",
       "guidance": "Use this for the beam over a door or a window that carries a canopy. The canopy twists the beam. Check the canopy with the load at the edge too, and check that the wall above holds it.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1162652,7 +1162765,7 @@
       "group": "concrete-walls",
       "slug": "r-5009-low-building-wall",
       "guidance": "Use this for the concrete walls of a house or another low building. It shows how thin the wall may be and how few bars are enough.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1194635,7 +1194748,7 @@
       "group": "concrete-prestress",
       "slug": "r-7008-prestress-losses-en1992",
       "guidance": "Use this for the stress of a tendon at one section, right after anchoring and at the end of the life. Friction, wobble and slip come from the papers of the prestressing system. Run it again for each section that you check.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1202871,7 +1202984,7 @@
       "group": "concrete-prestress",
       "slug": "r-7204-prestressed-crack-width",
       "guidance": "Use this for prestressed members that may crack. Take the force N_p0 and its place from mechanical/R-7201. Strands hold the cracks less well than ribbed bars, so a few plain bars near the edge help a lot.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1224092,7 +1224205,7 @@
       "group": "concrete-fire",
       "slug": "r-8407-fire-zone-method",
       "guidance": "Use this when you know the temperatures inside a beam, wall or column in a fire. It takes the damaged outer concrete away and works with the smaller section that is left.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1224624,7 +1224737,7 @@
       "group": "concrete-fire",
       "slug": "r-8409-simple-fire-check",
       "guidance": "Use this when the bars of a beam or slab have less cover than the fire tables ask for. It shows if the cooler bars over the supports, or spare bars in the span, make up for it.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1225187,7 +1225300,7 @@
       "group": "concrete-fire",
       "slug": "r-8410-fire-shear",
       "guidance": "Use this when a fire design by R-8406 or R-8407 covers bending, and you also want to know what the hot links can carry.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1226054,7 +1226167,7 @@
       "group": "concrete-strengthening",
       "slug": "r-8501-enlarged-beam-bending",
       "guidance": "Use this when an old beam or slab may become deeper. The new bars start without stress while the old bars already carry the load of that day. Take as much load off as you can before the work.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1244747,7 +1244860,7 @@
       "group": "concrete-shells",
       "slug": "r-9306-barrel-shell",
       "guidance": "Use this for a first design of long barrel roofs. The curved plate and its edge beams work together like one large beam.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1267285,7 +1267398,7 @@
       "group": "tray-columns",
       "slug": "s-4001-tray-column-diameter",
       "guidance": "Use this for the first size of a distillation or absorption column with trays. Leave out the diameter for a new column, or give it to see how close an existing one is to flooding. Then check pressure loss, downcomer and weeping with mechanical/S-4004, mechanical/S-4003 and mechanical/S-4005.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1346061,7 +1346174,7 @@
       "group": "vessel-supports",
       "slug": "v-6603-lifting-bending-stress",
       "guidance": "Use this when a vessel or column is lifted or transported lying down on two points: it gives the load in each sling and the bending stress in the shell, so you can choose where to put the lifting lugs or transport saddles. Overhangs of about a fifth of the length give the smallest stress.",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1374725,7 +1374838,7 @@
       "group": "welds",
       "slug": "w-101-groove-weld-geometry",
       "guidance": "Use this for the weld metal area of a butt weld from its joint preparation (V, X, bevel, K, U, J), with root gap, root face and cap. The area feeds the filler and cost estimate (mechanical/W-22), the travel speed (W-700) and the shrinkage estimate (W-800).",
-      "updated": "2026-12-25T07:25:19+00:00",
+      "updated": "2026-12-25T13:57:50+00:00",
       "changes": [
         {
           "version": "1.1.1",

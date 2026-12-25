@@ -35,6 +35,12 @@ def _formula(v, ctx):
     plate = 1.052 / 2.0 * flat / t * sqrt(stress / E_STEEL)
     width = flat - hole if plate <= 0.673 else flat * (1.0 - 0.22 / plate - 0.8 * hole / flat) / plate
     effective = gross - v["stud_count"] * t * (flat - width)
+    if effective <= 0.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: the ineffective widths of the studs are more than the gross area. No result is returned.",
+            hint="Check stud_count against the gross area of the column.",
+        )
     strength = 0.85 * effective * stress / 1e3
     # Bending together with the axial force
     sway = fy_max / E_STEEL * height / (sine * cosine)
@@ -84,7 +90,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Column of a cold-formed steel strap-braced panel: axial force, bending and stitch welds, TI 809-07",
-        version="1.0.0",
+        version="1.0.1",
         summary="Check of the stud pack or tube at the edge of a shear panel with diagonal straps, for the greatest strap force: axial strength with holes, combined bending from the sway, shear strength and the spacing of the welds between the studs.",
         keywords=(
             "strap braced panel chord stud pack",
