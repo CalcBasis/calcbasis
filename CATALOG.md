@@ -21978,7 +21978,7 @@ Related: `mechanical/A-8103`, `mechanical/A-8102`, `mechanical/A-8001`, `mechani
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-23 · 1.0.0 · added · First release. ([#544](https://github.com/CalcBasis/calcbasis/pull/544))
 
 ## mechanical/A-8102
@@ -22045,7 +22045,7 @@ Related: `mechanical/A-8103`, `mechanical/A-8101`, `mechanical/A-8001`, `mechani
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-23 · 1.0.0 · added · First release. ([#544](https://github.com/CalcBasis/calcbasis/pull/544))
 
 ## mechanical/A-8103
@@ -22171,7 +22171,7 @@ Related: `mechanical/A-8101`, `mechanical/A-8102`, `mechanical/A-8103`
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-24 · 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 
 ## mechanical/A-8105
@@ -35602,7 +35602,7 @@ Related: `mechanical/C-2201`, `mechanical/C-2202`, `mechanical/C-2007`, `mechani
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · With a vertical load of zero the safety is left out. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · With a vertical load of zero the safety is left out. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-23 · 1.0.0 · added · First release. ([#547](https://github.com/CalcBasis/calcbasis/pull/547))
 
 ## mechanical/C-2205
@@ -68097,7 +68097,7 @@ Related: `mechanical/D-3006`, `mechanical/D-3104`, `mechanical/D-3107`, `mechani
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · Where the supersaturation ratio for the noticeable rate would be above 10^300, metastable_ratio is left out and the warning no_metastable_limit is given. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · Where the supersaturation ratio for the noticeable rate would be above 10^300, metastable_ratio is left out and the warning no_metastable_limit is given. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-3104
@@ -78033,7 +78033,7 @@ Related: `mechanical/F-2202`, `mechanical/F-2201`, `mechanical/F-2301`
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A pressure of zero is refused: pressure_difference must be above 0. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · A pressure of zero is refused: pressure_difference must be above 0. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-22 · 1.0.0 · added · First release. ([#458](https://github.com/CalcBasis/calcbasis/pull/458))
 
 ## mechanical/F-2205
@@ -78608,7 +78608,7 @@ Related: `mechanical/F-2301`, `mechanical/F-2210`, `mechanical/F-2202`, `mechani
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A pressure of zero is refused: maximum_pressure must be above 0. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · A pressure of zero is refused: maximum_pressure must be above 0. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-2307
@@ -84873,7 +84873,7 @@ Related: `mechanical/F-6005`, `mechanical/F-6101`, `mechanical/F-6102`
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A working pressure or a chosen precharge of zero is refused: both must be above 0. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · A working pressure or a chosen precharge of zero is refused: both must be above 0. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-6005
@@ -86214,7 +86214,7 @@ Related: `mechanical/F-7105`, `mechanical/F-7103`, `mechanical/F-1003`
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A pressure of zero is refused: pressure must be above 0. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · A pressure of zero is refused: pressure must be above 0. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-22 · 1.0.0 · added · First release. ([#458](https://github.com/CalcBasis/calcbasis/pull/458))
 
 ## mechanical/F-7103
@@ -110921,7 +110921,7 @@ Related: `mechanical/G-6005`, `mechanical/G-5105`, `mechanical/G-6506`
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · An axial force ratio of 1 is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · An axial force ratio of 1 is refused. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-19 · 1.0.0 · added · First release. ([#342](https://github.com/CalcBasis/calcbasis/pull/342))
 
 ## mechanical/G-6005
@@ -115390,7 +115390,7 @@ Related: `mechanical/G-7105`, `mechanical/G-7106`, `mechanical/G-7113`
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A depth or flange of more than 2000 times the thickness is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · A depth or flange of more than 2000 times the thickness is refused. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-22 · 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 
 ## mechanical/G-7108
@@ -134067,7 +134067,7 @@ Related: `mechanical/G-7160`, `mechanical/G-8106`
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A joist spacing so small that more than 10000 joists would share the load is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · A joist spacing so small that more than 10000 joists would share the load is refused. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7712
@@ -142167,7 +142167,7 @@ When to use: Use this to find the temperature of an unprotected steel member aft
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-19 · 1.0.0 · added · First release. ([#373](https://github.com/CalcBasis/calcbasis/pull/373))
 
 ## mechanical/G-8404
@@ -142234,7 +142234,7 @@ When to use: Use this to find the temperature of a steel member insulated by a f
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-19 · 1.0.0 · added · First release. ([#374](https://github.com/CalcBasis/calcbasis/pull/374))
 
 ## mechanical/G-8405
@@ -142634,7 +142634,7 @@ When to use: Use this to find the thickness of a fire protection material needed
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-19 · 1.0.0 · added · First release. ([#374](https://github.com/CalcBasis/calcbasis/pull/374))
 
 ## mechanical/G-8412
@@ -142850,7 +142850,7 @@ Related: `mechanical/G-8414`, `mechanical/G-8405`, `mechanical/G-8408`, `mechani
 
 **History**
 
-- 2026-12-25 · 1.1.1 · change · A steel temperature of 1000 °C is refused in the load-bearing method. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.1.1 · change · A steel temperature of 1000 °C is refused in the load-bearing method. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-21 · 1.1.0 · change · Adds the critical temperature method of GB 51249 7.2: the load ratios R and R' of 7.2.1 to 7.2.7, the strength critical temperature from R and the check of the steel temperature against the lowest critical temperature. ([#435](https://github.com/CalcBasis/calcbasis/pull/435))
 - 2026-12-21 · 1.0.0 · added · First release. ([#433](https://github.com/CalcBasis/calcbasis/pull/433))
 
@@ -170342,7 +170342,7 @@ Related: `mechanical/K-5103`, `mechanical/K-5101`, `mechanical/K-3308`
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · Wheels spread over more than 1000 panels are refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · Wheels spread over more than 1000 panels are refused. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-23 · 1.0.0 · added · First release. ([#553](https://github.com/CalcBasis/calcbasis/pull/553))
 
 ## mechanical/K-5106
@@ -203587,7 +203587,7 @@ Related: `mechanical/M-1401`, `mechanical/M-1402`, `mechanical/M-3101`
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · More than 1000 rolling elements in one row are refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · More than 1000 rolling elements in one row are refused. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-22 · 1.0.0 · added · First release. ([#488](https://github.com/CalcBasis/calcbasis/pull/488))
 
 ## mechanical/M-3115
@@ -215423,7 +215423,7 @@ Related: `mechanical/M-5602`, `mechanical/M-5604`, `mechanical/M-5605`
 
 **History**
 
-- 2026-12-25 · 1.0.1 · change · For very thin round layers the ratio of the Bessel functions comes from its asymptotic series. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.0.1 · change · For very thin round layers the ratio of the Bessel functions comes from its asymptotic series. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-22 · 1.0.0 · added · First release. ([#499](https://github.com/CalcBasis/calcbasis/pull/499))
 
 ## mechanical/M-5602
@@ -233817,7 +233817,7 @@ Related: `mechanical/P-501`, `mechanical/P-502`, `mechanical/P-504`, `mechanical
 
 **History**
 
-- 2026-12-25 · 1.1.1 · change · A closure that takes more than 5000 pipe periods is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.1.1 · change · A closure that takes more than 5000 pipe periods is refused. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-16 · 1.1.0 · correction · The Allievi result now follows Allievi's interlocked equations step by step through the closure and the period after it, instead of taking the larger of the first-phase and the limiting-phase formula. ([#160](https://github.com/CalcBasis/calcbasis/issues/160))
 - 2026-12-15 · 1.0.0 · added · First release. ([#64](https://github.com/CalcBasis/calcbasis/pull/64))
 
@@ -233881,7 +233881,7 @@ Related: `mechanical/P-501`, `mechanical/P-502`, `mechanical/P-503`
 
 **History**
 
-- 2026-12-25 · 1.1.1 · change · An allowable surge so small that the closure would take more than 5000 pipe periods is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-25 · 1.1.1 · change · An allowable surge so small that the closure would take more than 5000 pipe periods is refused. ([#625](https://github.com/CalcBasis/calcbasis/pull/625))
 - 2026-12-16 · 1.1.0 · correction · closure_time_allievi is found with the corrected Allievi head rise of mechanical/P-503. ([#160](https://github.com/CalcBasis/calcbasis/issues/160))
 - 2026-12-15 · 1.0.0 · added · First release. ([#64](https://github.com/CalcBasis/calcbasis/pull/64))
 
