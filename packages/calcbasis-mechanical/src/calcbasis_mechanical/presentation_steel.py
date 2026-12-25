@@ -2159,7 +2159,7 @@ STEEL = {
             r"\text{tee stem: } 0.84\sqrt{\frac{E}{F_y}},\ 1.52\sqrt{\frac{E}{F_y}}",
             r"\text{I-shape web: } 3.76\sqrt{\frac{E}{F_y}},\ 5.70\sqrt{\frac{E}{F_y}}",
             r"\text{HSS flange: } 1.12\sqrt{\frac{E}{F_y}},\ 1.40\sqrt{\frac{E}{F_y}}",
-            r"\text{cover or diaphragm plate: } 1.12\sqrt{\frac{E}{F_y}},\ 1.40\sqrt{\frac{E}{F_y}}",
+            r"\text{cover plate: } 1.12\sqrt{\frac{E}{F_y}},\ 1.40\sqrt{\frac{E}{F_y}}",
             r"\text{box flange: } 1.12\sqrt{\frac{E}{F_y}},\ 1.49\sqrt{\frac{E}{F_y}}",
             r"\text{HSS or box web: } 2.42\sqrt{\frac{E}{F_y}},\ 5.70\sqrt{\frac{E}{F_y}}",
             r"\text{round HSS: } \lambda_p = 0.07\,\frac{E}{F_y},\quad \lambda_r = 0.31\,\frac{E}{F_y}",
@@ -2962,10 +2962,10 @@ STEEL = {
         "slug": "g-3502-aisc-hss-combined-torsion",
         "featured_case": "G-3502-V1",
         "guidance": (
-            "Use this for an HSS that carries torsion together with shear, bending and perhaps axial force, to AISC 360. Give each required strength with its available strength, all LRFD or all ASD: torsion from G-3501, shear from G-3404, flexure from G-3006 or G-3007. A result of 1.0 or less passes."
+            "Use this for an HSS that carries torsion together with shear, bending about one or both axes and perhaps axial force, to AISC 360. Give each required strength with its available strength, all LRFD or all ASD: torsion from G-3501, shear from G-3404, flexure from G-3006 or G-3007. A result of 1.0 or less passes."
         ),
         "formulas_latex": [
-            r"\left(\frac{P_r}{P_c} + \frac{M_r}{M_c}\right) + \left(\frac{V_r}{V_c} + \frac{T_r}{T_c}\right)^2 \le 1.0",
+            r"\left(\frac{P_r}{P_c} + \frac{M_{rx}}{M_{cx}} + \frac{M_{ry}}{M_{cy}}\right) + \left(\frac{V_r}{V_c} + \frac{T_r}{T_c}\right)^2 \le 1.0",
         ],
     },
     "mechanical/G-3506": {
@@ -3382,11 +3382,12 @@ STEEL = {
         "slug": "g-4304-aisc-analysis-method-limits",
         "featured_case": "G-4304-V1",
         "guidance": (
-            "Use this to see whether a frame may be designed by the effective length method or the first-order analysis method of AISC 360 appendix 7 instead of the direct analysis method. Give the largest ratio of second-order to first-order drift (or B2 from G-4302); add the column axial force and yield strength to check the first-order method, and the first-order drift to get its additional lateral load."
+            "Use this to see whether a frame may be designed by the effective length method or the first-order analysis method of AISC 360 appendix 7 instead of the direct analysis method. Give the largest ratio of second-order to first-order drift (or B2 from G-4302); add the column axial force and yield strength and the beam axial force and Euler load to check the first-order method, and the first-order drift to get its additional lateral load."
         ),
         "formulas_latex": [
             r"\frac{\Delta_{2nd}}{\Delta_{1st}} \le 1.5",
             r"\alpha P_r \le 0.5\,P_{ns}",
+            r"\alpha P_r \le 0.08\,P_e,\quad P_e = \frac{\pi^2 E I}{L^2}\ \text{(beams of moment frames)}",
             r"N_i = 2.1\,\alpha\,\frac{\Delta}{L}\,Y_i \ge 0.0042\,Y_i",
         ],
     },
@@ -3395,12 +3396,12 @@ STEEL = {
         "slug": "g-4403-aisc-torsional-bracing",
         "featured_case": "G-4403-V1",
         "guidance": (
-            "Use this to size cross-frames or diaphragms that brace a beam against twist to AISC 360 appendix 6. Give the largest beam moment, the span, the number of braces and the out-of-plane inertia; add the web and stiffener dimensions so that web distortion is included. Compare the required stiffness with that of your brace."
+            "Use this to size cross-frames or diaphragms that brace a beam against twist to AISC 360 appendix 6. Give the largest beam moment, the span, the number of braces, the out-of-plane inertia and the distance between flange centroids; add the web thickness and stiffener dimensions so that web distortion is included. Compare the required stiffness with that of your brace."
         ),
         "formulas_latex": [
-            r"M_{br} = 0.02\,M_r",
+            r"M_{br} = \frac{3.6\,L}{n\,E\,I_{yeff}}\left(\frac{M_r}{C_b}\right)^2 \frac{L_{br}}{500\,h_o} \ge 0.02\,M_r",
             r"\beta_{br} = \frac{\beta_T}{1 - \beta_T/\beta_{sec}}",
-            r"\beta_T = \frac{1}{\phi}\,\frac{2.4\,L}{n\,E\,I_{yeff}}\left(\frac{M_r}{C_b}\right)^2,\qquad \phi = 0.75",
+            r"\beta_T = \frac{1}{\phi}\,\frac{3.6\,L}{n\,E\,I_{yeff}}\left(\frac{M_r}{C_b}\right)^2,\qquad \phi = 0.75",
             r"\beta_{sec} = \frac{3.3\,E}{h_o}\left(\frac{1.5\,h_o t_w^3}{12} + \frac{t_{st} b_s^3}{12}\right)",
         ],
     },
@@ -5822,7 +5823,7 @@ STEEL = {
         "slug": "g-1215-en-shear-area",
         "featured_case": "G-1215-V1",
         "guidance": (
-            "Use this to get the shear area A_v of a steel section for the plastic shear resistance to Eurocode 3. Pick the section type and load direction and give the area and the plate sizes from the section table. It returns A_v by clause 6.2.6(3), V_pl,Rd if f_y is given, and the web area AISC 360-16 uses for the same shape so the two codes can be compared."
+            "Use this to get the shear area A_v of a steel section for the plastic shear resistance to Eurocode 3. Pick the section type and load direction and give the area and the plate sizes from the section table. It returns A_v by clause 6.2.6(3), V_pl,Rd if f_y is given, and the web area AISC 360-22 uses for the same shape so the two codes can be compared."
         ),
         "formulas_latex": [
             r"\text{rolled I, H: } A_v = A - 2bt_f + (t_w + 2r)t_f \ge \eta h_w t_w",
@@ -6004,7 +6005,7 @@ STEEL = {
         "slug": "g-2505-aisc-alignment-chart-adjusted",
         "featured_case": "G-2505-V1",
         "guidance": (
-            "Use this to find the effective length factor K of a column in a moment frame from the alignment chart equations with the adjustments to G in the AISC 360-16 commentary on appendix 7. Enter each column and girder that frames rigidly into the top joint (1) and the bottom joint (2), with its second moment of area and length. For columns give αP_r/P_ns to apply the inelastic reduction τ_b; for girders give the far-end condition, M_F/M_N in sway frames and Q/Q_cr for axial load. A footing can be set to G = 10 (pinned) or G = 1 (fixed)."
+            "Use this to find the effective length factor K of a column in a moment frame from the alignment chart equations with the adjustments to G in the AISC 360-22 commentary on appendix 7. Enter each column and girder that frames rigidly into the top joint (1) and the bottom joint (2), with its second moment of area and length. For columns give αP_r/P_ns to apply the inelastic reduction τ_b; for girders give the far-end condition, M_F/M_N in sway frames and Q/Q_cr for axial load. A footing can be set to G = 10 (pinned) or G = 1 (fixed)."
         ),
         "formulas_latex": [
             r"G = \dfrac{\Sigma(\tau_b EI/L)_{\mathrm{col}}}{\Sigma(EI/L)'_g}",
@@ -6020,7 +6021,7 @@ STEEL = {
         "slug": "g-2506-aisc-story-effective-length",
         "featured_case": "G-2506-V1",
         "guidance": (
-            "Use this to find the effective length factor K_2 of a column in a sway story that also carries leaning (gravity-only) columns, by one of the three approaches in the AISC 360-16 commentary on appendix 7: story stiffness, story buckling or LeMessurier's simplified formula. Give the total story load P_story and the data the chosen approach needs; the result also gives the elastic buckling load P_e2 where the approach defines it."
+            "Use this to find the effective length factor K_2 of a column in a sway story that also carries leaning (gravity-only) columns, by one of the three approaches in the AISC 360-22 commentary on appendix 7: story stiffness, story buckling or LeMessurier's simplified formula. Give the total story load P_story and the data the chosen approach needs; the result also gives the elastic buckling load P_e2 where the approach defines it."
         ),
         "formulas_latex": [
             r"K_2 = \sqrt{\dfrac{P_{\mathrm{story}}}{R_M P_r}\dfrac{\pi^2 EI}{L^2}\dfrac{\Delta_H}{HL}}",
@@ -6990,7 +6991,7 @@ STEEL = {
         "slug": "g-2106-aisc-double-angle-compression",
         "featured_case": "G-2106-V1",
         "guidance": (
-            "Use this for the available compressive strength of two angles back-to-back by AISC 360-16 E3, E4 and E6, from the leg sizes, thickness, gap and connector spacing."
+            "Use this for the available compressive strength of two angles back-to-back by AISC 360-22 E3, E4 and E6, from the leg sizes, thickness, gap and connector spacing."
         ),
         "formulas_latex": [
             r"A_g = 2t(d + b - t); \ I_y = 2\left(I_{y1} + A(\bar{x} + s/2)^2\right); \ J = \tfrac{2}{3}(d + b - t)t^3",
@@ -7119,7 +7120,7 @@ STEEL = {
         "slug": "g-1009-aisc-roof-ponding",
         "featured_case": "G-1009-V2",
         "guidance": (
-            "Use this to check a flat steel roof for ponding by AISC 360-16 Appendix 2: the simplified conditions on the flexibility coefficients and the deck stiffness, and the improved check comparing the ponding deflection ratios with the stress indexes."
+            "Use this to check a flat steel roof for ponding by Appendix 2 of AISC 360-16, which the 2022 edition no longer has: the simplified conditions on the flexibility coefficients and the deck stiffness, and the improved check comparing the ponding deflection ratios with the stress indexes."
         ),
         "formulas_latex": [
             r"C_p = \dfrac{504L_sL_p^4}{I_p}, \quad C_s = \dfrac{504SL_s^4}{I_s} \quad (\text{m, mm}^4)",

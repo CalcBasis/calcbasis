@@ -8,18 +8,18 @@ CALC_ID = "mechanical/G-2007"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_D4 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter D, section D4 (built-up members)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter D, section D4 (built-up members)",
     publisher="AISC",
     license_status="method_cited",
     section="D4",
-    note="Tie plates on open sides of built-up tension members: length not less than two-thirds of the distance "
-    "between the lines of welds or fasteners connecting them to the components; thickness not less than "
-    "one-fiftieth of that distance; longitudinal spacing of intermittent welds or fasteners at tie plates not "
-    "more than 6 in. (150 mm). User Note: the spacing of connectors between components should preferably "
-    "limit the slenderness of any component between connectors to 300. Spacing of connectors between "
-    "elements in continuous contact is in J3.5 (not covered). Method cited; text not reproduced. Checked "
-    "against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not "
-    "read.",
+    note="Tie plates on open sides of built-up tension members: length not less than two-thirds of the "
+    "distance between the lines of welds or fasteners connecting them to the components; thickness not "
+    "less than one-fiftieth of that distance; longitudinal spacing of intermittent welds or fasteners "
+    "at tie plates not more than 6 in. (150 mm). User Note: the spacing of connectors between "
+    "components should preferably limit the slenderness of any component between connectors to 300. "
+    "Spacing of connectors between elements in continuous contact is in J3.6 (not covered). Method "
+    "cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as "
+    "revised in January 2025) on 2026-12-25.",
 )
 MAX_SPACING = 150.0
 
@@ -63,7 +63,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Tie plates of built-up tension members (AISC 360 D4)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Checks the tie plates on the open sides of a built-up tension member by AISC 360 section D4: length "
             "at least two-thirds of the distance between the lines of welds or fasteners, thickness at least "
@@ -125,8 +125,8 @@ register(
         limitations=(
             "The strength of the member is checked separately (section D2).",
             "Lacing and perforated cover plates are not covered; connector spacing between elements in "
-            "continuous contact (J3.5) is not covered.",
-            "AISC 360-22 was not read; check the edition your project uses.",
+            "continuous contact (J3.6) is not covered.",
+            "Pin-connected members and eyebars (sections D5 and D6) are not covered.",
         ),
         sources=(AISC_D4,),
         related=("mechanical/G-2005", "mechanical/G-2408"),

@@ -15,14 +15,14 @@ from .g1406_gb_compression_plate_slenderness import basic_limit as gb_compressio
 CALC_ID = "mechanical/G-1409"
 
 AISC = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, table B4.1a and table B4.1b (round HSS), "
-    "and section F8",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, table B4.1a and table B4.1b "
+    "(round HSS), and section F8",
     publisher="AISC",
     license_status="method_cited",
     section="Table B4.1a case 9, table B4.1b case 20, F8",
     note="Round HSS D/t: axial compression λ_r = 0.11·E/F_y; flexure λ_p = 0.07·E/F_y, λ_r = 0.31·E/F_y; "
-    "section F8 applies to D/t < 0.45·E/F_y. Method cited; text not reproduced. Checked against the text of "
-    "ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-20; the 2022 edition was not read.",
+    "section F8 applies to D/t < 0.45·E/F_y. Method cited; text not reproduced. Checked against the "
+    "text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 EN = Source(
     title="EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings, table 5.2 "
@@ -101,7 +101,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Diameter-to-thickness limits of circular tubes: AISC 360, EN 1993-1-1 and GB 50017 compared",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Puts the diameter-to-thickness limits of a circular hollow section from three codes side by side for "
             "one D/t and yield strength: AISC 360 table B4.1 (0.11·E/F_y for axial compression, 0.07 and "

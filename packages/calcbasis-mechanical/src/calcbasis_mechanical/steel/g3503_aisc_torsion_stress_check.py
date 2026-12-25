@@ -8,15 +8,14 @@ CALC_ID = "mechanical/G-3503"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_H33 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H3.3 (non-HSS members "
-    "under torsion and combined stress)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter H, section H3.3 (non-HSS "
+    "members under torsion and combined stress)",
     publisher="AISC",
     license_status="method_cited",
-    note="Available stress φ_T·F_n or F_n/Ω_T with φ_T = 0.90 and Ω_T = 1.67. F_n = F_y for the limit state of "
-    "yielding under normal stress, 0.6·F_y for shear yielding under shear stress, and F_cr for buckling, with "
-    "F_cr found by analysis. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Available stress φ_T·F_n or F_n/Ω_T with φ_T = 0.90 and Ω_T = 1.67. F_n = F_y for the limit state "
+    "of yielding under normal stress, 0.6·F_y for shear yielding under shear stress, and F_cr for "
+    "buckling, with F_cr found by analysis. Method cited; text not reproduced. Checked against the text "
+    "of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -52,7 +51,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Stress check of open sections under torsion and combined stress (AISC 360 H3.3)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Check of total normal and shear stresses in a non-HSS member (W-shape, channel, tee, angle) under "
             "torsion combined with bending, shear and axial force, by AISC 360 section H3.3. The available "
@@ -147,8 +146,9 @@ register(
         ),
         limitations=(
             "The stresses themselves are inputs; see G-3506 and G-3507 for warping torsion of I-sections.",
-            "Some constrained local yielding next to areas that stay elastic is permitted by the section; it "
-            "is not evaluated here.",
+            "Local yielding is not allowed for: the highest stress at a point is compared with the available "
+            "stress. The 2016 edition permitted some constrained local yielding; the 2022 edition does not "
+            "have that sentence.",
             "HSS under torsion are covered by G-3501 and G-3502.",
         ),
         sources=(AISC_H33,),

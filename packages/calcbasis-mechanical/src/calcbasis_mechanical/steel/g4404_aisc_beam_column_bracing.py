@@ -12,20 +12,20 @@ CALC_ID = "mechanical/G-4404"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_APP6 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 6 (Member stability bracing), "
-    "section 6.4 (Beam-column bracing)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, appendix 6 (Member stability "
+    "bracing), section 6.4 (Beam-column bracing)",
     publisher="AISC",
     license_status="method_cited",
     section="Appendix 6.4 (a), (b), (d); equations A-6-1 to A-6-8 of sections 6.2 and 6.3.1",
-    note="The axial part follows 6.2 and the flexural part 6.3. Panel bracing: required strength = A-6-1 + A-6-5 "
-    "= 0.005·P_r + 0.01·M_r·C_d/h_o, required stiffness = A-6-2 + A-6-6 = (1/φ)·(2·P_r + 4·M_r·C_d/h_o)/L_br. "
-    "Point bracing: A-6-3 + A-6-7 = 0.01·P_r + 0.02·M_r·C_d/h_o and A-6-4 + A-6-8 = (1/φ)·(8·P_r + "
-    "10·M_r·C_d/h_o)/L_br, with L_br the actual unbraced length (the 'need not be taken less than' provisions of "
-    "6.2.2 and 6.3.1b do not apply). φ = 0.75 (LRFD); Ω = 2.00 replaces 1/φ for ASD. Torsional bracing for "
-    "flexure (6.4(c)) is combined to suit the actual details. When both flanges are in compression, both need "
-    "lateral bracing or a combination of lateral and torsional bracing (6.4(d)). Method cited; text not "
-    "reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 "
-    "edition was not read.",
+    note="The axial part follows 6.2 and the flexural part 6.3. Panel bracing: required strength = A-6-1 + "
+    "A-6-5 = 0.005·P_r + 0.01·M_r·C_d/h_o, required stiffness = A-6-2 + A-6-6 = (1/φ)·(2·P_r + "
+    "4·M_r·C_d/h_o)/L_br. Point bracing: A-6-3 + A-6-7 = 0.01·P_r + 0.02·M_r·C_d/h_o and A-6-4 + A-6-8 "
+    "= (1/φ)·(8·P_r + 10·M_r·C_d/h_o)/L_br, with L_br the actual unbraced length (the 'need not be "
+    "taken less than' provisions of 6.2.2 and 6.3.1b do not apply). φ = 0.75 (LRFD); Ω = 2.00 replaces "
+    "1/φ for ASD. Torsional bracing for flexure (6.4(c)) is combined to suit the actual details. When "
+    "both flanges are in compression, both need lateral bracing or a combination of lateral and "
+    "torsional bracing (6.4(d)). Method cited; text not reproduced. Checked against the text of "
+    "ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -75,7 +75,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Beam-column bracing: required strength and stiffness (AISC 360 appendix 6.4)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Strength and stiffness that a lateral brace needs in order to hold a member carrying both axial "
             "compression and bending, by AISC 360 appendix 6.4. The column part (appendix 6.2) and the beam part "
@@ -190,7 +190,7 @@ register(
         ),
         limitations=(
             "Torsional bracing for the flexural part (appendix 6.4(c)) is not combined here; see G-4403.",
-            "This follows the 2016 edition; AISC 360-22 was not read, so check the edition your project uses.",
+            "The combined axial force and moment check of the member itself (section H1, G-4001) is separate.",
         ),
         sources=(AISC_APP6,),
         related=("mechanical/G-4401", "mechanical/G-4402", "mechanical/G-4403"),

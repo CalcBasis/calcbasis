@@ -1,4 +1,4 @@
-"""mechanical/G-1009 — ponding stability of a flat roof, AISC 360 Appendix 2 (simplified 2.1 and improved 2.2)."""
+"""mechanical/G-1009 — ponding stability of a flat roof, AISC 360-16 Appendix 2 (simplified 2.1 and improved 2.2)."""
 
 from __future__ import annotations
 
@@ -10,18 +10,18 @@ CALC_ID = "mechanical/G-1009"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_APP2 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, Appendix 2, Design for Ponding",
+    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings, Appendix 2, Design for Ponding",
     publisher="AISC",
     license_status="method_cited",
     section="Appendix 2 introduction; 2.1, equations A-2-1, A-2-2M, A-2-3M, A-2-4M; 2.2, equations A-2-5 and A-2-6",
-    note="Valid for flat roofs with rectangular bays, uniformly spaced beams and uniformly loaded girders. The roof "
-    "is stable for ponding with no further investigation when C_p + 0.9·C_s ≤ 0.25 and I_d ≥ 3940·S⁴ (mm⁴ per m, "
-    "S in m), with C_p = 504·L_s·L_p⁴/I_p and C_s = 504·S·L_s⁴/I_s (lengths in m, I in mm⁴). For trusses and "
-    "joists I_p and I_s include web member strain (user note: about 15 % below the chord-only value). A steel "
-    "deck directly supported by the primary members is a secondary member. Improved method: stress indexes "
-    "U = (0.8·F_y − f_o)/f_o for the primary and secondary members, used with Figures A-2.1 and A-2.2. Method "
-    "cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on "
-    "2026-12-20; the 2022 edition was not read.",
+    note="Valid for flat roofs with rectangular bays, uniformly spaced beams and uniformly loaded girders. "
+    "The roof is stable for ponding with no further investigation when C_p + 0.9·C_s ≤ 0.25 and I_d ≥ "
+    "3940·S⁴ (mm⁴ per m, S in m), with C_p = 504·L_s·L_p⁴/I_p and C_s = 504·S·L_s⁴/I_s (lengths in m, I "
+    "in mm⁴). For trusses and joists I_p and I_s include web member strain (user note: about 15 % below "
+    "the chord-only value). A steel deck directly supported by the primary members is a secondary "
+    "member. Improved method: stress indexes U = (0.8·F_y − f_o)/f_o for the primary and secondary "
+    "members, used with Figures A-2.1 and A-2.2. Method cited; text not reproduced. Checked against the "
+    "text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-20.",
 )
 
 AISC_COMM = Source(
@@ -146,13 +146,14 @@ def _p(name, description, unit, symbol, **k):
 register(
     Calculation(
         id=CALC_ID,
-        name="Roof ponding check, simplified and improved methods (AISC 360 Appendix 2)",
-        version="1.0.0",
+        name="Roof ponding check, simplified and improved methods (AISC 360-16 Appendix 2)",
+        version="1.1.0",
         summary=(
-            "Checks a flat roof for ponding by the simplified method of AISC 360 Appendix 2.1: flexibility "
-            "coefficients C_p of the girders and C_s of the beams, the condition C_p + 0.9·C_s ≤ 0.25, and the "
-            "least deck stiffness I_d ≥ 3940·S⁴. With F_y and f_o it also makes the improved check of 2.2, "
-            "comparing the ponding deflection ratios of the commentary with the stress indexes U_p and U_s."
+            "Checks a flat roof for ponding by the simplified method of AISC 360-16 Appendix 2.1: "
+            "flexibility coefficients C_p of the girders and C_s of the beams, the condition C_p + 0.9·C_s ≤ "
+            "0.25, and the least deck stiffness I_d ≥ 3940·S⁴. With F_y and f_o it also makes the improved "
+            "check of 2.2, comparing the ponding deflection ratios of the commentary with the stress indexes "
+            "U_p and U_s."
         ),
         keywords=(
             "AISC 360",
@@ -254,7 +255,10 @@ register(
             "The improved check uses the commentary equations behind Figures A-2.1 and A-2.2 rather than reading "
             "the charts; results near a chart curve can differ slightly from a chart reading.",
             "Web member strain of trusses and joists must be included in I_p and I_s by the user.",
-            "This follows the 2016 edition; AISC 360-22 was not read, so check the edition your project uses.",
+            "AISC 360-22 no longer has this method. Its section B3.10 asks for a structural analysis of "
+            "ponding stability and strength, unless the roof is shaped so that water cannot collect; its "
+            "Commentary says the old method fitted only a limited class of roofs and points to SJI Technical "
+            "Digest 3. Use this check for reference or for work under the 2016 edition.",
         ),
         sources=(AISC_APP2, AISC_COMM, OWN),
         related=("mechanical/G-8006",),

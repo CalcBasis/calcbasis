@@ -8,16 +8,15 @@ CALC_ID = "mechanical/G-4402"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_APP6 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 6 (Member stability bracing), "
-    "section 6.3.1 (Lateral bracing of beams)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, appendix 6 (Member stability "
+    "bracing), section 6.3.1 (Lateral bracing of beams)",
     publisher="AISC",
     license_status="method_cited",
     note="Panel bracing: V_br = 0.01·(M_r·C_d/h_o) and β_br = (1/φ)·(4·M_r·C_d/(L_br·h_o)). Point bracing: "
-    "P_br = 0.02·(M_r·C_d/h_o) and β_br = (1/φ)·(10·M_r·C_d/(L_br·h_o)). φ = 0.75 (LRFD); Ω = 2.00 replaces "
-    "1/φ for ASD. C_d = 1.0, or 2.0 for the brace closest to the inflection point of a beam in reverse "
-    "curvature. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    "P_br = 0.02·(M_r·C_d/h_o) and β_br = (1/φ)·(10·M_r·C_d/(L_br·h_o)). φ = 0.75 (LRFD); Ω = 2.00 "
+    "replaces 1/φ for ASD. C_d = 1.0, or 2.0 for the brace closest to the inflection point of a beam in "
+    "reverse curvature. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 "
+    "(August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 KINDS = {"panel": (0.01, 4.0), "point": (0.02, 10.0)}
@@ -48,7 +47,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Lateral bracing of beams: required strength and stiffness (AISC 360 appendix 6.3.1)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Strength and stiffness that a lateral brace needs in order to hold the compression flange of a "
             "beam, by AISC 360 appendix 6.3.1. The flange force is taken as M_r·C_d/h_o. Panel bracing needs "
