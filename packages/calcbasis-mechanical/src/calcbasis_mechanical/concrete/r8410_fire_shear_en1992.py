@@ -67,6 +67,12 @@ def _formula(v, ctx):
             "Without links the strength hangs on the tension strength of the hot concrete. EN 1992-1-2 asks for special care here.",
         )
     result["shear_strength"] = strength
+    if strength <= 0.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: at these temperatures the section has no shear strength left.",
+            hint="Check the temperatures of the links and of the concrete.",
+        )
     use = v["shear_force"] / strength
     if v["torsion"] is not None:
         if v["tube_area"] is None or v["tube_wall"] is None or v["leg_area"] is None or v["link_spacing"] is None:
@@ -111,7 +117,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Shear, torsion and anchorage in a fire (EN 1992-1-2)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Shear strength, torsion strength and anchorage length of a concrete beam in a fire, with the smaller section and the strength of the hot links and concrete, to EN 1992-1-2, Annex D.",
         keywords=(
             "fire",

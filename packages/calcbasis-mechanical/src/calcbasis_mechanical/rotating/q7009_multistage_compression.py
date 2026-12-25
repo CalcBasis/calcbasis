@@ -21,6 +21,8 @@ def _formula(v, ctx):
     ordered(CALC_ID, v["suction_pressure"], v["discharge_pressure"])
     kappa = isentropic_exponent(v["heat_capacity_ratio"])
     exponent = kappa / v["polytropic_efficiency"]
+    if exponent < 1e-6:
+        raise scope_error(CALC_ID, "heat_capacity_ratio is too close to 1.", "Gases have about 1.05 to 1.67.")
     if one_of(CALC_ID, v, ("stages", "temperature_limit")) == "stages":
         n = int(v["stages"])
     else:
@@ -61,7 +63,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Stages and interstage pressures of an intercooled compressor",
-        version="1.0.0",
+        version="1.0.1",
         summary="Pressure ratio of each stage for the least total work with intercooling back to a given temperature, also when that differs from the suction temperature and the coolers lose pressure, the stages needed for a discharge temperature limit, and the work saved.",
         keywords=(
             "multistage compression",

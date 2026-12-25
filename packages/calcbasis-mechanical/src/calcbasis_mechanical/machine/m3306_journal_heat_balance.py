@@ -83,6 +83,12 @@ def _formula(v, ctx):
             break
     eccentricity = (low + high) / 2.0
     s = state(eccentricity)
+    if "temperature" not in s:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: at the working point the oil would need a viscosity outside 0.5 to 100000 mm²/s.",
+            hint="Check the speed, the load and the clearance; the heat balance has no solution with a real oil.",
+        )
     out = {
         "film_temperature": s["temperature"],
         "viscosity_result": s["eta"] * 1e3,
@@ -115,7 +121,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Working temperature of a journal bearing",
-        version="1.0.0",
+        version="1.0.1",
         summary="Film temperature, viscosity, oil film and friction power of a plain journal bearing when friction heat and cooling by "
         "air or by the oil flow agree.",
         keywords=(

@@ -60,7 +60,7 @@ def _formula(v, ctx):
     if v["shear"] is not None:
         force = v["shear"]
         low, high = 0.0, force / (0.20 * unit)
-        for _ in range(100):
+        for _ in range(100 if force > 0.0 else 0):
             middle = 0.5 * (low + high)
             low, high = (middle, high) if limit(middle) < force else (low, middle)
         result.update({"utilization": 100.0 * force / limit(b), "least_width": high})
@@ -76,7 +76,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Least section of a beam for shear (GB/T 50010)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Largest shear force that the section of a concrete beam allows, whatever its stirrups are, and the least width for a given force, to GB/T 50010, 6.3.1.",
         keywords=(
             "shear",

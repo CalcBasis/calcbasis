@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from calcbasis import Calculation, Output, register
+from calcbasis import CalcError, Calculation, Output, register
 
 from ._common import NPTEL_TRAY, TRIESTE, liquid_heavier, positive, share
 
@@ -27,6 +27,12 @@ def _formula(v, ctx):
     flood = v["capacity_factor"] * (v["surface_tension"] / 20.0) ** 0.2 * math.sqrt((rl - rv) / rv)
     design = v["flooding_share"] * flood
     net = qv / design
+    if v["downcomer_share"] >= 1.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: a downcomer_share of 1 leaves no area for the vapour. No result is returned.",
+            hint="It is a fraction of the column area, usually 0.08 to 0.15.",
+        )
     total = net / (1.0 - v["downcomer_share"])
     least = math.sqrt(4.0 * total / math.pi)
     diameter = v["column_diameter"] or least
@@ -50,7 +56,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Tray column diameter from the flooding velocity",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Inside diameter that a distillation or absorption column with trays needs so that the vapour stays "
             "below flooding. From the capacity factor of Fair's chart, corrected for surface tension. For a "

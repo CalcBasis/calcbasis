@@ -76,3 +76,23 @@ cases:
     end_pressure: 50 bar
     oil_temperature: 50 degC
   expect_error: out_of_scope
+- id: F-8205-B2
+  title: Nearly isothermal compression with an ignition temperature
+  kind: boundary
+  source: 'n → 1: the gas stays at its initial temperature and the ignition temperature is never reached. Regression case for the internal error before 1.0.1.'
+  inputs:
+    start_pressure: -0.2 bar
+    end_pressure: 20 bar
+    oil_temperature: 40 degC
+    exponent: 1.000000001
+    ignition_temperature: 350 degC
+  expect:
+    results:
+      bubble_temperature:
+        value: 40.00000101832313
+        unit: degC
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 25.83861051337227
+        unit: '1'
+        rel_tol: 1.0e-06

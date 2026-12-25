@@ -28,6 +28,12 @@ class WaltherLine:
 
     def __init__(self, calc_id: str, first: tuple[float, float], second: tuple[float, float]):
         (t_1, nu_1), (t_2, nu_2) = first, second
+        if min(nu_1, nu_2) + CONSTANT <= 1.0:
+            raise CalcError(
+                "out_of_scope",
+                f"{calc_id}: the viscosity equation needs more than {1.0 - CONSTANT:g} mm²/s.",
+                hint="Kinematic viscosities are in mm²/s (cSt); oils have about 2 mm²/s or more.",
+            )
         if t_1 == t_2 or (t_1 < t_2) != (nu_1 > nu_2):
             raise CalcError(
                 "conflicting_inputs",

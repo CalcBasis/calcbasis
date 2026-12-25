@@ -96,3 +96,42 @@ cases:
       reference_flow: {value: 100, unit: m**3/h}
       reference_friction_head: {value: 15, unit: m}
     expect_error: invalid_value
+  - id: P-342-B2
+    title: Static head equal to the shut-off head
+    kind: boundary
+    source: 'No flow: the operating point is Q = 0 at the static head; before 1.0.1 this ended in an internal error.'
+    inputs:
+      pump_curve:
+      - flow: 0 m**3/h
+        head: 60 m
+      - flow: 40 m**3/h
+        head: 56.8 m
+      - flow: 80 m**3/h
+        head: 47.2 m
+      - flow: 120 m**3/h
+        head: 31.2 m
+      - flow: 160 m**3/h
+        head: 8.8 m
+      number_of_pumps:
+        value: 2
+        unit: '1'
+      arrangement: parallel
+      static_head:
+        value: 60.0
+        unit: m
+      reference_flow:
+        value: 100
+        unit: m**3/h
+      reference_friction_head:
+        value: 15
+        unit: m
+    expect:
+      results:
+        operating_flow:
+          value: 0.0
+          unit: m**3/h
+          abs_tol: 1.0e-09
+        operating_head:
+          value: 60.0
+          unit: m
+          rel_tol: 1.0e-06

@@ -6,7 +6,7 @@ from math import sqrt
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._en1999 import CLASS, GAMMA_1, PROOF, YOUNG, choice, load, need, passes, positive
+from ._en1999 import CLASS, GAMMA_1, PROOF, YOUNG, choice, load, need, outside, passes, positive
 from ._sheet_shell import SHELL_NOTE, TOLERANCE, en1999_5, imperfection, weld_factor
 
 CALC_ID = "mechanical/A-9202"
@@ -34,6 +34,12 @@ def _formula(v, ctx):
         critical = YOUNG / slim**2 * (0.275 + 2.03 * (middle * slim / omega) ** 4)
     else:
         critical = 0.92 * YOUNG * factor / omega / slim
+    if critical <= 0.0:
+        raise outside(
+            CALC_ID,
+            "the cylinder is too short for the buckling formula of this end condition.",
+            "Check length; the formula needs a length of several times √(r·t).",
+        )
     slender = sqrt(proof / critical)
     dent, chi = imperfection(LOAD, v["buckling_class"], v["tolerance_class"], slender)
     limit = 0.21 * sqrt(YOUNG / proof)
@@ -71,7 +77,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="External pressure on aluminium cylinders (EN 1999-1-5)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Buckling resistance of a smooth aluminium cylinder under external pressure, vacuum or wind by "
             "Eurocode 9 part 1-5."

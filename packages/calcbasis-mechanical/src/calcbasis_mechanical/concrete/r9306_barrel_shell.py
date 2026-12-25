@@ -63,8 +63,12 @@ def _formula(v, ctx):
     push = moment * top / inertia / 1000.0
     pull = moment * bottom / inertia / 1000.0
     # part of the section above the centre line
-    cut = math.acos(min((centre + base) / r, 1.0))
-    first = 2.0 * r * t * (r * math.sin(cut) - (centre + base) * cut)
+    if centre >= 0.0:
+        cut = math.acos(min((centre + base) / r, 1.0))
+        first = 2.0 * r * t * (r * math.sin(cut) - (centre + base) * cut)
+    else:
+        # the centre line lies in the edge beams: the whole arc and the top of both beams are above it
+        first = arc_first - arc * centre + beam * centre**2
     tension = moment * first / inertia
     flow = shear * first / (2.0 * inertia)
     fy = STEEL[v["steel"]][1]
@@ -104,7 +108,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Long barrel shell roof as a beam (JGJ 22)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Stresses along a long concrete barrel shell with or without edge beams, the bars at its lower edges, the shear flow and the check against buckling, to JGJ 22.",
         keywords=(
             "barrel shell",
