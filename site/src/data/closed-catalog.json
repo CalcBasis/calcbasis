@@ -43282,7 +43282,7 @@
     {
       "id": "mechanical/D-2205",
       "name": "Multiple effect distillation of seawater: gain ratio and area",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Low temperature multiple effect distillation with the same feed to each effect: distillate per steam, heating surface per effect and per distillate, brine, condenser and cooling water. Brine and distillate flash from effect to effect.",
@@ -43679,15 +43679,15 @@
         "mechanical/D-1201"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 9,
+        "cases": 10,
         "by_kind": {
           "boundary": 2,
           "cross_check": 3,
           "hand_calculation": 1,
-          "reject": 3
+          "reject": 4
         }
       },
       "keywords": [
@@ -43706,8 +43706,18 @@
       "group": "evaporators",
       "slug": "d-2205-multiple-effect-distillation-seawater",
       "guidance": "Use this to choose the number of effects of a low temperature plant for seawater. Each effect adds a little less than 1 kg of distillate per kg of steam and takes some of the temperature difference, so the area rises steeply at the end. Keep the first effect at or below about 70 °C against scale. It is part of the hosted service.",
-      "updated": "2026-12-24T00:13:46+00:00",
+      "updated": "2026-12-25T07:41:50+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Equal feed and brine salinity gives the invalid_value message.",
+          "reason": "The check that the brine holds more salt than the seawater came after the first use of the difference, so equal values ended in an internal error.",
+          "effect_on_results": "No result changes. Equal salinities returned an internal error and now return invalid_value.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -43716,7 +43726,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "9334f4b1a92856b1",
+      "definition_fingerprint": "05565493508065f0",
       "featured_case": "D-2205-H1",
       "featured_cases": [
         {
@@ -223095,7 +223105,7 @@
     {
       "id": "mechanical/M-6111",
       "name": "V-ribbed belts and pulleys PH, PJ, PK, PL, PM: dimensions and drive geometry",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Groove and belt dimensions, pulley tolerances and belt length tolerances of V-ribbed belts after ISO 9982 and ISO 9981, with speed ratio, centre distance and arc of contact.",
@@ -223504,16 +223514,16 @@
         "mechanical/M-6109"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 17,
+        "cases": 18,
         "by_kind": {
           "boundary": 6,
           "cross_check": 1,
           "hand_calculation": 1,
           "published": 3,
-          "reject": 6
+          "reject": 7
         }
       },
       "keywords": [
@@ -223534,8 +223544,18 @@
       "group": "belt-drives",
       "slug": "m-6111-v-ribbed-belt",
       "guidance": "Use this for V-ribbed (poly-V) belts and their pulleys. For classical and narrow V-belt pulleys take mechanical/M-6101, for automotive V-belts mechanical/M-6110. It is part of the hosted service.",
-      "updated": "2026-12-23T05:39:52+00:00",
+      "updated": "2026-12-25T07:41:50+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A call without ribs gives the missing_input message.",
+          "reason": "ribs is needed in every call but was not checked, so leaving it out ended in an internal error.",
+          "effect_on_results": "No result changes. Calls without ribs returned an internal error and now return missing_input.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -223544,7 +223564,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "dbfaf812743e4c19",
+      "definition_fingerprint": "b2e53465bf3a7a09",
       "featured_case": "M-6111-P1",
       "featured_cases": [
         {

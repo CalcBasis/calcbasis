@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from calcbasis import Calculation, Output, Param, register
+from calcbasis import CalcError, Calculation, Output, Param, register
 
 from ._common import GRAVITY, STATICS, optional_zero, positive
 
@@ -19,6 +19,12 @@ def _formula(v, ctx):
     tip = wind * v["wind_height"]
     hold = weight * v["center_distance"]
     lever = span * math.sin(slope) + v["rope_height"] * math.cos(slope)
+    if lever <= 0.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: a level rope fixed at the height of the rail has no lever arm against tipping.",
+            hint="Give rope_height, or a rope_angle above zero.",
+        )
     for_tip = max(0.0, (safe * tip - hold) / lever)
     grip = v["friction"]
     for_slide = max(0.0, (safe * wind - grip * weight) / (math.cos(slope) + grip * math.sin(slope)))
@@ -48,7 +54,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Storm lashing of a crane: rope and anchor forces",
-        version="1.0.0",
+        version="1.0.1",
         summary="Force that sloping ropes or rods need so that a parked crane neither tips nor slides in a storm, with the uplift and pull on the ground anchors.",
         keywords=(
             "crane storm tie down",

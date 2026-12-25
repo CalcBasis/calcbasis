@@ -50,7 +50,7 @@ def _check(code: str, v: dict, height: float) -> tuple[float, float, float]:
         ):
             one = {
                 "width": b, "length": side, "column_width": bt / 1e3, "column_length": at / 1e3, "height": height, "effective_depth": d,
-                "net_pressure": net, "tensile_strength": CONCRETE[v["concrete"]][1], "top_width": None, "edge_height": None, "section": "flat",
+                "net_pressure": net, "tensile_strength": CONCRETE[v["concrete"]][1], "top_width": None, "upper_depth": None, "edge_height": None, "section": "rectangle",
                 "maximum_pressure": net, "minimum_pressure": None, "footing_weight": 0.0,
             }  # fmt: skip
             check = gb_punching if at + 2.0 * d < side * 1e3 else gb_shear
@@ -153,7 +153,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Pad footing under the same column load by five codes side by side",
-        version="1.0.0",
+        version="1.0.1",
         summary="Shear check, bars and needed height of one square or rectangular pad footing under a centred column load by GB 50007, Eurocode 2, ACI 318-95, IS 456 and the Hong Kong code, each with its own load factors.",
         keywords=(
             "同一个独立基础 哪国规范",

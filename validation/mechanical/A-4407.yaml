@@ -357,3 +357,25 @@ cases:
       value: 4.0
       unit: kN
   expect_error: invalid_value
+- id: A-4407-R5
+  title: Brace strength of zero
+  kind: reject
+  source: A check against a brace with no strength has no meaning; before 1.0.1 this ended in an internal error.
+  inputs:
+    bracing: point
+    moment:
+      value: 40.0
+      unit: kN*m
+    unbraced_length:
+      value: 2000.0
+      unit: mm
+    flange_distance:
+      value: 280.0
+      unit: mm
+    brace_strength:
+      value: 0.0
+      unit: kN
+    brace_stiffness:
+      value: 2000.0
+      unit: N/mm
+  expect_error: invalid_value

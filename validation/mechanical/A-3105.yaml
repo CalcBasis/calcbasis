@@ -180,3 +180,37 @@ cases:
       value: 3.0
       unit: percent
   expect_error: out_of_scope
+- id: A-3105-B2
+  title: Shape factor outside the fitted range
+  kind: boundary
+  source: 'Regression case: the values are those of this implementation; the case guards that the call returns without rotation_capacity instead of an internal error (before 1.0.1).'
+  inputs:
+    section_class: '1'
+    elastic_modulus:
+      value: 1000.0
+      unit: mm**3
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    plastic_modulus:
+      value: 115000.0
+      unit: mm**3
+    hardening_exponent:
+      value: 10.0
+      unit: '1'
+    ultimate_strain:
+      value: 10.0
+      unit: percent
+    moment:
+      value: 20.0
+      unit: kN*m
+  expect:
+    results:
+      utilization:
+        value: 1.5467275248520571
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 12.930525692890207
+        unit: kN*m
+        rel_tol: 1.0e-06

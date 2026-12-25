@@ -485,3 +485,46 @@ cases:
       value: 60.0
       unit: mm
   expect_error: invalid_value
+- id: R-2904-R4
+  title: Holding weight of zero
+  kind: reject
+  source: Before 1.0.1 this ended in an internal error.
+  inputs:
+    concrete: C30
+    projection:
+      value: 1.5
+      unit: m
+    clear_span:
+      value: 3.0
+      unit: m
+    width:
+      value: 370.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 360.0
+      unit: mm
+    slab_load:
+      value: 7.0
+      unit: kN/m**2
+    edge_load:
+      value: 1.4
+      unit: kN/m
+    beam_load:
+      value: 15.0
+      unit: kN/m
+    holding_weight:
+      value: 0.0
+      unit: kN
+    holding_distance:
+      value: 0.185
+      unit: m
+    pivot_distance:
+      value: 50.0
+      unit: mm
+    canopy_width:
+      value: 3.2
+      unit: m
+  expect_error: invalid_value

@@ -27,6 +27,8 @@ def _formula(v, ctx):
             spot = (foot - point) / own
     moment = foot * spot - own * spot**2 / 2.0 - point * max(0.0, spot - place)
     down = v["load"] + v["weight"]
+    if down <= 0.0:
+        raise bad("load and weight are both zero.", "Give the load on the ladder or its weight.")
     push = (v["load"] * place + v["weight"] * length / 2.0) * lean / (length * rise)
     worst = (v["load"] + v["weight"] / 2.0) * lean / rise
     share, near = v["rail_share"], min(place, length - place)
@@ -66,7 +68,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Leaning aluminium ladder: rails and grip of the foot",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Bending stress and deflection of the side rails of an aluminium ladder that leans on a wall, "
             "and the friction its foot needs so that it does not slide."

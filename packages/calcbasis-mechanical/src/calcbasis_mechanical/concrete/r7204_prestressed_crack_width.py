@@ -37,13 +37,13 @@ def _formula(v, ctx):
     tension = v["member"] == "tension"
     bond = BOND[v["tendon_type"]]
     ap = v["tendon_area"]
-    bars = v["bar_count"] * math.pi * v["bar_diameter"] ** 2 / 4.0 if v["bar_count"] else 0.0
     if v["bar_count"] and v["bar_diameter"] is None:
         raise CalcError(
             "missing_input",
             f"{CALC_ID}: the bars need bar_diameter.",
             hint="Enter the diameter, or leave the bars out.",
         )
+    bars = v["bar_count"] * math.pi * v["bar_diameter"] ** 2 / 4.0 if v["bar_count"] else 0.0
     if bond is None and not bars:
         raise CalcError(
             "missing_input",
@@ -156,7 +156,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Crack width of a prestressed member (GB/T 50010)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Largest crack width of a prestressed member in bending or tension with bonded or unbonded tendons and plain bars under the characteristic load, to GB/T 50010, 7.1.2 and 7.1.4.",
         keywords=(
             "crack width",

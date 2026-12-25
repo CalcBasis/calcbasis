@@ -979,3 +979,66 @@ cases:
       unit: rad/m
     tendon_count: 1
   expect_error: missing_input
+- id: R-7008-B4
+  title: Post-tensioned tendon without turn_per_length
+  kind: boundary
+  source: 'Leaving turn_per_length out counts as a straight tendon: the results equal those with turn_per_length = 0. Before 1.0.1 this ended in an internal error.'
+  inputs:
+    method: post_tensioned
+    jacking_stress:
+      value: 1395.0
+      unit: MPa
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    tendon_area:
+      value: 1500.0
+      unit: mm**2
+    tendon_length:
+      value: 30.0
+      unit: m
+    distance:
+      value: 15.0
+      unit: m
+    anchor_slip:
+      value: 6.0
+      unit: mm
+    transfer_stress:
+      value: 5.0
+      unit: MPa
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    shrinkage:
+      value: 0.3
+      unit: mm/m
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+    lasting_stress:
+      value: 6.0
+      unit: MPa
+    concrete_area:
+      value: 300000.0
+      unit: mm**2
+    second_moment:
+      value: 20000000000.0
+      unit: mm**4
+    tendon_offset:
+      value: 350.0
+      unit: mm
+    tendon_count: 4
+  expect:
+    results:
+      stress_after_transfer:
+        value: 1313.5628883972672
+        unit: MPa
+        rel_tol: 1.0e-09
+      stress_after_losses:
+        value: 1174.8165597046018
+        unit: MPa
+        rel_tol: 1.0e-09
+      total_loss:
+        value: 15.783759160960445
+        unit: percent
+        rel_tol: 1.0e-09
