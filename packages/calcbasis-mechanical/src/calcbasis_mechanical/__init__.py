@@ -24,6 +24,7 @@ from . import (  # noqa: F401  (import registers the calculations)
 )
 from .changes import CATALOG_CHANGES  # noqa: F401  (read by calcbasis.catalog)
 from .names_zh import NAMES_ZH
+from .pinyin import PINYIN
 from .presentation import CATALOG_PRESENTATION  # noqa: F401  (read by calcbasis.catalog)
 from .search_terms import EXTRA_KEYWORDS, QUERY_HINTS, SYNONYMS
 
@@ -34,6 +35,7 @@ _registry.add_search_terms(
     synonyms=SYNONYMS,
     names_zh=NAMES_ZH,
     query_hints=QUERY_HINTS,
+    pinyin=PINYIN,
 )
 
 __version__ = "0.1.0.dev0"
