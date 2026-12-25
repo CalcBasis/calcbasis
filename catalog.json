@@ -277404,6 +277404,22 @@
       "updated": "2026-12-25T09:44:07+00:00",
       "changes": [
         {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Equal feed and brine salinity gives the invalid_value message.",
+          "reason": "The check that the brine holds more salt than the seawater came after the first use of the difference, so equal values ended in an internal error.",
+          "effect_on_results": "No result changes. Equal salinities returned an internal error and now return invalid_value.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-24",
           "kind": "added",
@@ -930241,6 +930257,22 @@
       "guidance": "Use this for V-ribbed (poly-V) belts and their pulleys. For classical and narrow V-belt pulleys take mechanical/M-6101, for automotive V-belts mechanical/M-6110. It is part of the hosted service.",
       "updated": "2026-12-25T09:44:07+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A call without ribs gives the missing_input message.",
+          "reason": "ribs is needed in every call but was not checked, so leaving it out ended in an internal error.",
+          "effect_on_results": "No result changes. Calls without ribs returned an internal error and now return missing_input.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 603,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/603"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",

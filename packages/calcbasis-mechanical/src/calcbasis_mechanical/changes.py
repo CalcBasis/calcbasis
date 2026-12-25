@@ -1055,6 +1055,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/D-2205": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Equal feed and brine salinity gives the invalid_value message.",
+            "reason": "The check that the brine holds more salt than the seawater came after the first use of the difference, so equal values ended in an internal error.",
+            "effect_on_results": "No result changes. Equal salinities returned an internal error and now return invalid_value.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/D-2302": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
@@ -2278,6 +2288,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-6111": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A call without ribs gives the missing_input message.",
+            "reason": "ribs is needed in every call but was not checked, so leaving it out ended in an internal error.",
+            "effect_on_results": "No result changes. Calls without ribs returned an internal error and now return missing_input.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-6112": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
