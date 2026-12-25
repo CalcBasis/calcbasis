@@ -23,11 +23,11 @@ cases:
         unit: '1'
         rel_tol: 1.0e-12
 - id: G-8405-P2
-  title: AISC 360-16 table A-4.2.1 at 1200 °F (649 °C)
+  title: AISC 360-22 table A-4.2.1 at 1200 °F (649 °C)
   kind: published
   source: 'Row 1200 °F (650 °C): k_E = 0.22, k_p = 0.13, k_y = 0.35. Input 648.888… °C = 1200 °F exactly.'
   inputs:
-    standard: aisc_360_16
+    standard: aisc_360_22
     temperature: 648.8888888889 degC
   expect:
     no_warnings: true
@@ -86,7 +86,7 @@ cases:
   kind: hand_calculation
   source: 'Halfway between 800 °F and 1000 °F: k_y = (0.94 + 0.66)/2 = 0.80, k_p = 0.345, k_E = 0.58.'
   inputs:
-    standard: aisc_360_16
+    standard: aisc_360_22
     temperature: 482.2222222222 degC
     yield_strength: 345 MPa
   expect:
@@ -118,7 +118,7 @@ cases:
   source: '300 °C = 572 °F between 400 °F and 600 °F: k_y = 1 (ambient), k_E = 0.90 − 0.12·172/200 = 0.7968, k_p
     = 0.80 − 0.22·0.86 = 0.6108.'
   inputs:
-    standard: aisc_360_16
+    standard: aisc_360_22
     temperature: 300 degC
   expect:
     no_warnings: true
@@ -194,7 +194,7 @@ cases:
   kind: reject
   source: Beyond the table.
   inputs:
-    standard: aisc_360_16
+    standard: aisc_360_22
     temperature: 1250 degC
   expect_error: out_of_scope
 - id: G-8405-R2
@@ -204,4 +204,12 @@ cases:
   inputs:
     standard: en_1993_1_2
     temperature: 0 degC
+  expect_error: out_of_scope
+- id: G-8405-R9
+  title: "Reject: AISC steel above 450 MPa"
+  kind: reject
+  inputs:
+    standard: aisc_360_22
+    temperature: 500 degC
+    yield_strength: 485 MPa
   expect_error: out_of_scope

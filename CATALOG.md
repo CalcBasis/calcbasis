@@ -1843,12 +1843,12 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-7502`](#mechanicalg-7502) | Composite beam plastic sagging moment capacity, full shear connection (GB 50017) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/G-7503`](#mechanicalg-7503) | Composite beam sagging moment capacity with partial shear connection (GB 50017) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/G-7504`](#mechanicalg-7504) | Composite beam hogging moment capacity (GB 50017) | `open` | available | 1.0.0 | 9 |
-| [`mechanical/G-7505`](#mechanicalg-7505) | Headed stud anchor shear strength in a composite beam (AISC 360 I8.2a) | `open` | available | 1.0.0 | 13 |
+| [`mechanical/G-7505`](#mechanicalg-7505) | Headed stud anchor shear strength in a composite beam (AISC 360 I8.2a) | `open` | available | 1.1.0 | 13 |
 | [`mechanical/G-7506`](#mechanicalg-7506) | Number of shear connectors in a shear span of a composite beam (GB 50017) | `open` | available | 1.0.0 | 11 |
 | [`mechanical/G-7507`](#mechanicalg-7507) | Shear strength of headed studs and channel connectors (GB 50017) | `open` | available | 1.0.0 | 12 |
-| [`mechanical/G-7508`](#mechanicalg-7508) | Lower bound and equivalent moment of inertia of composite beams (AISC 360) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/G-7508`](#mechanicalg-7508) | Lower bound and equivalent moment of inertia of composite beams (AISC 360) | `open` | available | 1.1.0 | 9 |
 | [`mechanical/G-7509`](#mechanicalg-7509) | Creep and shrinkage of composite beams: long-term modular ratios, section stiffness and deflection (EN 1994-1-1 5.4.2.2) | `open` | available | 1.0.0 | 9 |
-| [`mechanical/G-7510`](#mechanicalg-7510) | Unshored steel beam of a composite floor at the wet concrete stage | `open` | available | 1.0.0 | 8 |
+| [`mechanical/G-7510`](#mechanicalg-7510) | Unshored steel beam of a composite floor at the wet concrete stage | `open` | available | 1.1.0 | 8 |
 | [`mechanical/G-7511`](#mechanicalg-7511) | Longitudinal shear of the concrete flange of a composite beam (GB 50017) | `open` | available | 1.0.0 | 11 |
 | [`mechanical/G-7512`](#mechanicalg-7512) | Reinforcement stress in the cracked hogging section of a composite beam (GB 50017) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/G-7513`](#mechanicalg-7513) | Connector spacing for plastic design of a composite beam with a slender top flange (GB 50017) | `open` | available | 1.0.0 | 7 |
@@ -1857,13 +1857,13 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-7516`](#mechanicalg-7516) | Effective width of composite slabs under concentrated point and line loads (EN 1994-1-1 9.4.3) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/G-7517`](#mechanicalg-7517) | Composite beam with headed studs: bending, shear, studs, construction stage, deflection (AISC 360 I) | `cloud` | hosted | — | — |
 | [`mechanical/G-7518`](#mechanicalg-7518) | Large web opening in a composite steel beam (SCI P355) | `cloud` | hosted | — | — |
-| [`mechanical/G-7519`](#mechanicalg-7519) | Shear strength of composite members: steel section, reinforced concrete or both (AISC 360 I4) | `open` | available | 1.0.0 | 10 |
-| [`mechanical/G-7601`](#mechanicalg-7601) | Filled composite column (concrete-filled HSS), axial strength (AISC 360 I2.2) | `open` | available | 1.0.0 | 12 |
-| [`mechanical/G-7602`](#mechanicalg-7602) | Encased composite column, axial strength (AISC 360 I2.1) | `open` | available | 1.0.0 | 11 |
+| [`mechanical/G-7519`](#mechanicalg-7519) | Shear strength of composite members: encased, filled, and beams with deck (AISC 360 I4) | `open` | available | 2.0.0 | 17 |
+| [`mechanical/G-7601`](#mechanicalg-7601) | Filled composite column (concrete-filled HSS), axial strength (AISC 360 I2.2) | `open` | available | 1.1.0 | 12 |
+| [`mechanical/G-7602`](#mechanicalg-7602) | Encased composite column, axial strength (AISC 360 I2.1) | `open` | available | 1.1.0 | 11 |
 | [`mechanical/G-7603`](#mechanicalg-7603) | Concrete-filled HSS beam-column: axial force and bending, plastic interaction curve (AISC 360 I5) | `cloud` | hosted | — | — |
 | [`mechanical/G-7604`](#mechanicalg-7604) | Composite column by the simplified method (EN 1994-1-1 6.7.3) | `cloud` | hosted | — | — |
 | [`mechanical/G-7605`](#mechanicalg-7605) | Concrete-filled steel tube column resistance (JGJ 138) | `open` | available | 1.0.0 | 14 |
-| [`mechanical/G-7606`](#mechanicalg-7606) | Load transfer in composite columns (AISC 360 I6) | `open` | available | 1.0.0 | 11 |
+| [`mechanical/G-7606`](#mechanicalg-7606) | Load transfer in composite columns (AISC 360 I6) | `open` | available | 1.1.0 | 11 |
 | [`mechanical/G-7607`](#mechanicalg-7607) | Steel-reinforced concrete beam or column with encased steel (JGJ 138) | `cloud` | hosted | — | — |
 | [`mechanical/G-7608`](#mechanicalg-7608) | Composite column of a bridge: concrete-filled tube or encased section (AASHTO LRFD) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-7609`](#mechanicalg-7609) | Bending of a closed box member or arch rib (AASHTO LRFD) | `open` | available | 1.0.0 | 5 |
@@ -1974,7 +1974,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-7714`](#mechanicalg-7714) | Standard class of a steel transmission pole: needed tip load and check of the class, USDA RUS | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-7715`](#mechanicalg-7715) | Thin web in incomplete diagonal tension: stiffener force, web stress and flange forces, NACA TN 2661 | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-7716`](#mechanicalg-7716) | Skin plate and intercostals of a steel water gate: thickness, deflection and bending, EM 1110-2-2105 | `open` | available | 1.0.0 | 7 |
-| [`mechanical/G-7717`](#mechanicalg-7717) | Horizontal girder of a miter lock gate: thrust, bending and beam-column check, EM 1110-2-2105 | `open` | available | 1.0.0 | 7 |
+| [`mechanical/G-7717`](#mechanicalg-7717) | Horizontal girder of a miter lock gate: thrust, bending and beam-column check, EM 1110-2-2105 | `open` | available | 1.1.0 | 7 |
 | [`mechanical/G-7718`](#mechanicalg-7718) | Buckling-restrained brace: core area, core strain and adjusted strengths for the frame, NIST GCR 15-917-34 | `open` | available | 1.0.0 | 5 |
 | [`mechanical/G-7719`](#mechanicalg-7719) | Critical moment of a rafter held by fly braces (GB 51022) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/G-7720`](#mechanicalg-7720) | Effective width of a slender part in a stainless column (AISC 370) | `open` | available | 1.0.0 | 6 |
@@ -2012,8 +2012,8 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-8213`](#mechanicalg-8213) | Crane rail clips and end stop: forces in clips and bolts | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-8214`](#mechanicalg-8214) | Crane runway girder: complete check (GB 50017) | `cloud` | hosted | — | — |
 | [`mechanical/G-8215`](#mechanicalg-8215) | Bent with stepped columns under crane loads | `open` | available | 1.0.0 | 9 |
-| [`mechanical/G-8301`](#mechanicalg-8301) | Fatigue of plain material: rolled products, cut edges, copes and holes (EN 1993-1-9, AISC 360) | `open` | available | 1.0.0 | 16 |
-| [`mechanical/G-8302`](#mechanicalg-8302) | Whether a fatigue check is needed (GB 50017, AISC 360) | `open` | available | 1.0.0 | 13 |
+| [`mechanical/G-8301`](#mechanicalg-8301) | Fatigue of plain material: rolled products, cut edges, copes and holes (EN 1993-1-9, AISC 360) | `open` | available | 2.0.0 | 16 |
+| [`mechanical/G-8302`](#mechanicalg-8302) | Whether a fatigue check is needed (GB 50017, AISC 360) | `open` | available | 1.1.0 | 13 |
 | [`mechanical/G-8304`](#mechanicalg-8304) | Fatigue moment range and cycles of a road bridge girder (EN 1991-2 Fatigue Load Model 3) | `cloud` | hosted | — | — |
 | [`mechanical/G-8305`](#mechanicalg-8305) | Fatigue of base metal at bolted joints (EN 1993-1-9) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/G-8306`](#mechanicalg-8306) | Detailing against brittle fracture at low temperature (GB 50017) | `open` | available | 1.0.0 | 9 |
@@ -2021,14 +2021,14 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-8402`](#mechanicalg-8402) | Section factor A_m/V, A_p/V and shadow factor k_sh of steel members in fire (EN 1993-1-2 tables 4.2, 4.3) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-8403`](#mechanicalg-8403) | Unprotected steel member temperature in fire, step method (EN 1993-1-2 4.2.5.1) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-8404`](#mechanicalg-8404) | Fire-protected (insulated) steel member temperature, step method (EN 1993-1-2 4.2.5.2) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/G-8405`](#mechanicalg-8405) | Steel properties at elevated temperature: k_y, k_p, k_E (AISC 360 table A-4.2.1, EN 1993-1-2 table 3.1) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/G-8405`](#mechanicalg-8405) | Steel properties at elevated temperature: k_y, k_p, k_E (AISC 360 table A-4.2.1, EN 1993-1-2 table 3.1) | `open` | available | 2.0.0 | 10 |
 | [`mechanical/G-8406`](#mechanicalg-8406) | Thermal properties of carbon steel in fire: elongation, specific heat, conductivity (EN 1993-1-2 3.4) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-8407`](#mechanicalg-8407) | Critical temperature θ_a,cr of steel members from the degree of utilization μ_0 (EN 1993-1-2 4.2.4) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-8408`](#mechanicalg-8408) | Steel member resistance in fire, uniform temperature: tension, buckling, bending, LTB (EN 1993-1-2 4.2.3) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-8409`](#mechanicalg-8409) | Steel beam-column in fire, class 1 to 3 sections: buckling and lateral-torsional interaction (EN 1993-1-2) | `cloud` | hosted | — | — |
 | [`mechanical/G-8410`](#mechanicalg-8410) | Fire load level reduction factor η_fi and E_d,fi = η_fi·E_d (EN 1993-1-2 2.4.2) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-8411`](#mechanicalg-8411) | Required fire protection thickness for a fire resistance time and critical temperature (EN 1993-1-2 4.2.5.2) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/G-8412`](#mechanicalg-8412) | Member strength in fire by the AISC simple method: tension, compression, flexure (AISC 360 appendix 4.2.4d) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/G-8412`](#mechanicalg-8412) | Member strength in fire by the AISC simple method: tension, compression, flexure (AISC 360 appendix 4.2.4d) | `open` | available | 2.0.0 | 8 |
 | [`mechanical/G-8413`](#mechanicalg-8413) | Fire resistance of steel members by the load-bearing capacity method (GB 51249) | `open` | available | 1.1.0 | 27 |
 | [`mechanical/G-8414`](#mechanicalg-8414) | Steel member heating in fire and fire protection thickness (GB 51249) | `open` | available | 1.0.0 | 14 |
 | [`mechanical/G-8415`](#mechanicalg-8415) | Composite beam in fire (EN 1994-1-2) | `cloud` | hosted | — | — |
@@ -2077,7 +2077,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-9206`](#mechanicalg-9206) | Steel platform: first sizes of beams, girders, columns and bracing (AISC 360-16) | `cloud` | hosted | — | — |
 | [`mechanical/G-9207`](#mechanicalg-9207) | Live load on industrial platforms, stairs and corridors to GB 50009 | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-9208`](#mechanicalg-9208) | Steel lintel over a masonry opening | `open` | available | 1.0.0 | 7 |
-| [`mechanical/G-9301`](#mechanicalg-9301) | Lifting beam and spreader beam: sling force, compression, bending and strength | `open` | available | 1.0.0 | 6 |
+| [`mechanical/G-9301`](#mechanicalg-9301) | Lifting beam and spreader beam: sling force, compression, bending and strength | `open` | available | 1.1.0 | 6 |
 | [`mechanical/G-9303`](#mechanicalg-9303) | Pinned plate of a lifting device: net section, splitting, tear-out, bearing | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-9306`](#mechanicalg-9306) | Sling leg tension and compression in the lifted member | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-9307`](#mechanicalg-9307) | Load at each lifting point of a multi-point lift | `open` | available | 1.0.0 | 8 |
@@ -2109,7 +2109,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-9607`](#mechanicalg-9607) | Single column under wind during erection | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-9608`](#mechanicalg-9608) | Road transport size of steel pieces: legal limits and segmenting | `open` | available | 1.0.0 | 10 |
 | [`mechanical/G-9609`](#mechanicalg-9609) | Execution class EXC1 to EXC4 of a steel structure (EN 1993-1-1, EN 1090-2) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-9610`](#mechanicalg-9610) | Live load rating of an existing floor or roof by load test (AISC 360 Appendix 5) | `open` | available | 1.0.0 | 10 |
+| [`mechanical/G-9610`](#mechanicalg-9610) | Live load rating of an existing floor or roof by load test (AISC 360 Appendix 5) | `open` | available | 1.1.0 | 10 |
 | [`mechanical/H-1001`](#mechanicalh-1001) | Heat flow through a plane wall of several layers | `open` | available | 1.0.0 | 5 |
 | [`mechanical/H-1002`](#mechanicalh-1002) | Heat flow through a cylinder of several layers | `open` | available | 1.0.0 | 5 |
 | [`mechanical/H-1003`](#mechanicalh-1003) | Heat flow through a spherical shell of several layers | `open` | available | 1.0.0 | 4 |
@@ -4230,14 +4230,14 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/T-4006`](#mechanicalt-4006) | API 650 maximum design pressure and roof failure pressure | `open` | available | 1.0.0 | 7 |
 | [`mechanical/T-4007`](#mechanicalt-4007) | API 650 pressure uplift and tank counterweight | `open` | available | 1.0.0 | 5 |
 | [`mechanical/T-4101`](#mechanicalt-4101) | API 650 rafter spacing of a supported cone roof | `open` | available | 1.0.0 | 5 |
-| [`mechanical/T-4102`](#mechanicalt-4102) | API 650 rafter of a supported cone roof | `open` | available | 1.0.0 | 7 |
-| [`mechanical/T-4103`](#mechanicalt-4103) | API 650 girder of a supported cone roof | `open` | available | 1.0.0 | 6 |
-| [`mechanical/T-4104`](#mechanicalt-4104) | API 650 column of a supported cone roof | `open` | available | 1.0.0 | 6 |
+| [`mechanical/T-4102`](#mechanicalt-4102) | API 650 rafter of a supported cone roof | `open` | available | 1.1.0 | 7 |
+| [`mechanical/T-4103`](#mechanicalt-4103) | API 650 girder of a supported cone roof | `open` | available | 1.1.0 | 6 |
+| [`mechanical/T-4104`](#mechanicalt-4104) | API 650 column of a supported cone roof | `open` | available | 1.1.0 | 6 |
 | [`mechanical/T-4105`](#mechanicalt-4105) | API 650 framing layout of a supported cone roof | `cloud` | hosted | — | — |
 | [`mechanical/T-4201`](#mechanicalt-4201) | API 650 Appendix C pontoon roof buoyancy | `open` | available | 1.0.0 | 7 |
 | [`mechanical/T-4202`](#mechanicalt-4202) | API 650 Appendix C double-deck roof buoyancy | `open` | available | 1.0.0 | 6 |
 | [`mechanical/T-4206`](#mechanicalt-4206) | API 650 Appendix C floating roof drains | `open` | available | 1.0.0 | 6 |
-| [`mechanical/T-4207`](#mechanicalt-4207) | API 650 floating roof support legs | `open` | available | 1.0.0 | 7 |
+| [`mechanical/T-4207`](#mechanicalt-4207) | API 650 floating roof support legs | `open` | available | 1.1.0 | 7 |
 | [`mechanical/T-4208`](#mechanicalt-4208) | Automatic bleeder vents of a floating roof | `open` | available | 1.0.0 | 6 |
 | [`mechanical/T-4209`](#mechanicalt-4209) | Rolling ladder of a floating roof | `open` | available | 1.0.0 | 5 |
 | [`mechanical/T-4210`](#mechanicalt-4210) | API 650 Appendix H internal floating roof buoyancy | `open` | available | 1.0.0 | 6 |
@@ -4249,7 +4249,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/T-5101`](#mechanicalt-5101) | API 650 wind overturning of an unanchored tank | `open` | available | 1.0.0 | 5 |
 | [`mechanical/T-5102`](#mechanicalt-5102) | Wind sliding of a storage tank | `open` | available | 1.0.0 | 5 |
 | [`mechanical/T-5103`](#mechanicalt-5103) | API 650 anchor loads of a storage tank | `open` | available | 1.0.0 | 12 |
-| [`mechanical/T-5105`](#mechanicalt-5105) | API 650 anchor strap of a storage tank | `open` | available | 1.0.0 | 6 |
+| [`mechanical/T-5105`](#mechanicalt-5105) | API 650 anchor strap of a storage tank | `open` | available | 1.1.0 | 6 |
 | [`mechanical/T-5201`](#mechanicalt-5201) | API 650 Appendix V design external pressure | `open` | available | 1.0.0 | 6 |
 | [`mechanical/T-5202`](#mechanicalt-5202) | API 650 Appendix V stiffening rings: number and spacing | `cloud` | hosted | — | — |
 | [`mechanical/T-5203`](#mechanicalt-5203) | API 650 Appendix V stiffening rings: size and weld | `cloud` | hosted | — | — |
@@ -122084,7 +122084,7 @@ Related: `mechanical/G-7502`, `mechanical/G-7503`, `mechanical/G-7501`
 
 **Headed stud anchor shear strength in a composite beam (AISC 360 I8.2a)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Nominal shear strength Q_n of one steel headed stud anchor in a solid slab or a slab on formed steel deck, by AISC 360 section I8.2a: the concrete limit 0.5·A_sa·√(f'c·E_c) and the stud limit R_g·R_p·A_sa·F_u, with R_g and R_p chosen from the deck orientation, studs per rib and stud position. Also checks the I8.1 diameter limits, the 4·d_sa length and the I3.2c.1 deck limits.
 
@@ -122144,11 +122144,11 @@ When to use: Use this for the shear strength of one headed stud in a composite b
 - Channel anchors (I8.2b) are not covered.
 - Spacing, edge distance and cover (I8.2d) are checked in G-7506, not here.
 - With parallel deck and w_r/h_r < 1.5, I8.2a gives R_g only for one stud; more studs are refused.
-- AISC 360-22 was not read; check the edition your project uses.
+- The performance-based alternative of I8.4 for other anchors and configurations is not covered.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter I, sections I1.3, I3.2c, I8.1, I8.2 and I8.2a (AISC). Status: method_cited. Q_n = 0.5·A_sa·√(f'c·E_c) ≤ R_g·R_p·A_sa·F_u, E_c = 0.043·w_c^1.5·√f'c (MPa). R_g = 1.0 for one stud per rib with the deck perpendicular, any number in a row welded directly to the steel shape, or any number in a row through deck parallel to the beam with w_r/h_r ≥ 1.5; 0.85 for two studs per rib with the deck perpendicular, or one stud through parallel deck with w_r/h_r < 1.5; 0.7 for three or more per rib with the deck perpendicular. R_p = 0.75 for studs welded directly to the steel shape, through deck parallel to the beam, or with the deck perpendicular and e_mid-ht ≥ 50 mm; 0.6 with the deck perpendicular and e_mid-ht < 50 mm. I8.1: d_sa ≤ 19 mm, except 22 and 25 mm for shear transfer in solid slabs; d_sa ≤ 2.5·t of the base metal unless welded over the web. I8.2: installed length ≥ 4·d_sa. I3.2c.1: rib height ≤ 75 mm, w_r ≥ 50 mm, studs at least 38 mm above the deck. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter I, sections I1.3, I3.2c, I8.1, I8.2 and I8.2a (AISC). Status: method_cited. Q_n = 0.5·A_sa·√(f'c·E_c) ≤ R_g·R_p·A_sa·F_u, E_c = 0.043·w_c^1.5·√f'c (MPa). R_g = 1.0 for one stud per rib with the deck perpendicular, any number in a row welded directly to the steel shape, or any number in a row through deck parallel to the beam with w_r/h_r ≥ 1.5; 0.85 for two studs per rib with the deck perpendicular, or one stud through parallel deck with w_r/h_r < 1.5; 0.7 for three or more per rib with the deck perpendicular. R_p = 0.75 for studs welded directly to the steel shape, through deck parallel to the beam, or with the deck perpendicular and e_mid-ht ≥ 50 mm; 0.6 with the deck perpendicular and e_mid-ht < 50 mm. I8.1: d_sa ≤ 19 mm, except 22 and 25 mm for shear transfer in solid slabs; d_sa ≤ 2.5·t of the base metal unless welded over the web. I8.2: installed length ≥ 4·d_sa. I3.2c.1: rib height ≤ 75 mm, w_r ≥ 50 mm, studs at least 38 mm above the deck. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 13 cases (3 boundary, 6 hand_calculation, 4 reject), in [`validation/mechanical/G-7505.yaml`](validation/mechanical/G-7505.yaml).
 
@@ -122156,6 +122156,7 @@ Related: `mechanical/G-7506`, `mechanical/G-7507`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section I8.2a of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#358](https://github.com/CalcBasis/calcbasis/pull/358))
 
 ## mechanical/G-7506
@@ -122301,7 +122302,7 @@ Related: `mechanical/G-7506`, `mechanical/G-7501`
 
 **Lower bound and equivalent moment of inertia of composite beams (AISC 360)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Lower bound moment of inertia I_LB of a composite beam with steel anchors, and the equivalent moment of inertia and effective section modulus of a partially composite beam, per the AISC 360 commentary to I3.2, for deflection checks.
 
@@ -122357,7 +122358,7 @@ When to use: Use this for the deflection stiffness of a composite beam with stee
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, commentary I3.2 (AISC). Status: method_cited. Lower bound moment of inertia I_LB = I_s + A_s(Y_ENA − d_3)² + (ΣQ_n/F_y)(2d_3 + d_1 − Y_ENA)² (C-I3-1), Y_ENA = [A_s·d_3 + (ΣQ_n/F_y)(2d_3 + d_1)]/[A_s + ΣQ_n/F_y] (C-I3-2); d_1 from the concrete compression force and d_3 from the resultant steel tension force for full yield, both to the top of the steel. I_LB is conservative, about the mean plus one standard deviation of 120 tests. Equivalent moment of inertia I_equiv = I_s + √(ΣQ_n/C_f)(I_tr − I_s) (C-I3-3), effective section modulus S_eff = S_s + √(ΣQ_n/C_f)(S_tr − S_s) (C-I3-4), C_f the smaller of A_s·F_y and 0.85f'_c·A_c; C-I3-3 and C-I3-4 should not be used for ΣQ_n/C_f < 0.25. The former 0.75 factor on I_equiv was removed. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 with commentary (printing of July 7, 2016) on 2026-12-20.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, commentary I3.2 (AISC). Status: method_cited. Lower bound moment of inertia I_LB = I_s + A_s(Y_ENA − d_3)² + (ΣQ_n/F_y)(2d_3 + d_1 − Y_ENA)² (C-I3-1), Y_ENA = [A_s·d_3 + (ΣQ_n/F_y)(2d_3 + d_1)]/[A_s + ΣQ_n/F_y] (C-I3-2); d_1 from the concrete compression force and d_3 from the resultant steel tension force for full yield, both to the top of the steel. I_LB is conservative, about the mean plus one standard deviation of 120 tests. Equivalent moment of inertia I_equiv = I_s + √(ΣQ_n/C_f)(I_tr − I_s) (C-I3-3), effective section modulus S_eff = S_s + √(ΣQ_n/C_f)(S_tr − S_s) (C-I3-4), C_f the smaller of A_s·F_y and 0.85f'_c·A_c; C-I3-3 and C-I3-4 should not be used for ΣQ_n/C_f < 0.25. The former 0.75 factor on I_equiv was removed. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 - CalcBasis note on the reference axis of Y_ENA (CalcBasis). Status: own_derivation. The commentary does not name the axis Y_ENA is measured from. Reading C-I3-1 and C-I3-2, the steel force acts at d_3 and the anchor force ΣQ_n/F_y at 2d_3 + d_1, which is the bottom of the steel when 2d_3 equals the steel depth, as for a doubly symmetric shape. Y_ENA is reported from the bottom of the steel on that reading.
 
 **Verification**: 9 cases (1 boundary, 6 hand_calculation, 2 reject), in [`validation/mechanical/G-7508.yaml`](validation/mechanical/G-7508.yaml).
@@ -122366,6 +122367,7 @@ Related: `mechanical/G-7505`, `mechanical/G-7503`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows Commentary I3.2 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-20 · 1.0.0 · added · First release. ([#384](https://github.com/CalcBasis/calcbasis/pull/384))
 
 ## mechanical/G-7509
@@ -122456,7 +122458,7 @@ Related: `mechanical/G-7508`, `mechanical/G-7502`
 
 **Unshored steel beam of a composite floor at the wet concrete stage**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Construction stage check of a simply supported steel beam that carries a composite slab without props: wet concrete (with the EN 1994-1-1 9.3.2 ponding allowance when the sheeting sags by 1/10 of the slab depth or more), deck, beam weight and construction load over the beam spacing; design moment and shear against the steel beam's own resistance (AISC 360 I3.1b or EN 1993-1-1), and the deflection under the wet concrete.
 
@@ -122525,7 +122527,7 @@ When to use: Use this to check the steel beam of a composite floor built without
 
 - EN 1994-1-1:2004, Eurocode 4: Design of composite steel and concrete structures, part 1-1 (CEN). Status: method_cited. Actions on profiled sheeting used as shuttering: weight of concrete and deck, construction loads, storage and ponding (9.3.2(1)). Ponding may be ignored if the central deflection δ of the sheeting under its own weight and the wet concrete is less than 1/10 of the slab depth; otherwise the nominal concrete thickness may be taken as increased over the whole span by 0.7δ (9.3.2(2)). Sheeting deflection under its own weight and the wet concrete, excluding the construction load, should not exceed δ_s,max, recommended L/180 (9.6(2)). Read from the page image (page 98) of the BS EN copy on 2026-12-22. Method cited; text not reproduced.
 - EN 1991-1-1:2002, Eurocode 1: Actions on structures, part 1-1, densities and self-weight (CEN). Status: method_cited. Normal weight concrete 24.0 kN/m³, increased by 1 kN/m³ for the normal percentage of reinforcement and by 1 kN/m³ for unhardened concrete, which gives the default 26 kN/m³.
-- ANSI/AISC 360-16, Specification for Structural Steel Buildings (AISC). Status: method_cited. When temporary shores are not used, the steel section alone shall support all loads applied before the concrete reaches 75 % of f'c; its available flexural strength follows chapter F.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings (AISC). Status: method_cited. When temporary shores are not used, the steel section alone shall support all loads applied before the concrete reaches 75 % of f'c; its available flexural strength follows chapter F. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 - Simply supported beam under uniform load: M = wL²/8, V = wL/2, δ = 5wL⁴/(384EI) (own derivation). Status: own_derivation. Applying the 0.7δ ponding allowance of EN 1994-1-1 9.3.2(2) also to the load carried by the beam is our conservative reading; the clause itself addresses the sheeting.
 
 **Verification**: 8 cases (1 boundary, 5 hand_calculation, 2 reject), in [`validation/mechanical/G-7510.yaml`](validation/mechanical/G-7510.yaml).
@@ -122534,6 +122536,7 @@ Related: `mechanical/G-7516`, `mechanical/G-7509`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section I3.1b of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-22 · 1.0.0 · added · First release. ([#470](https://github.com/CalcBasis/calcbasis/pull/470))
 
 ## mechanical/G-7511
@@ -123006,24 +123009,31 @@ Related: `mechanical/G-7501`, `mechanical/G-7510`, `mechanical/G-5407`
 
 ## mechanical/G-7519
 
-**Shear strength of composite members: steel section, reinforced concrete or both (AISC 360 I4)**
+**Shear strength of composite members: encased, filled, and beams with deck (AISC 360 I4)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
-Available shear strength of filled and encased composite members and of composite beams with steel deck by AISC 360-16 section I4. For filled and encased members it compares the three permitted options: the steel section alone by chapter G, the reinforced concrete alone by ACI 318 with φv = 0.75 (Ωv = 2.00), and the steel section plus the reinforcing steel with the same factor, and reports the largest. Composite beams with deck use the steel section alone.
+Available shear strength of composite members by AISC 360-22 section I4. Filled members: the tube and the concrete fill together, V_n = 0.6·A_v·F_y + 0.06·K_c·A_c·√f'c (I4-1). Encased members: the largest of three permitted options, the steel section alone by chapter G, the reinforced concrete alone by ACI 318, or the steel section plus the transverse reinforcement. Composite beams with deck use the steel section alone.
 
-When to use: Use this for the available shear strength of a filled or encased composite member, or a composite beam with steel deck, by AISC 360-16 section I4, comparing the permitted options.
+When to use: Use this for the available shear strength of an encased or concrete-filled composite member, or a composite beam with steel deck, by AISC 360-22 section I4. For encased members it compares the three permitted options.
 
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `member_type` | — | yes | one of: `filled_or_encased`, `composite_beam_with_deck` | filled_or_encased: filled or encased composite member (I4.1). composite_beam_with_deck: composite beam with steel headed stud or channel anchors and formed steel deck (I4.2). |
+| `member_type` | — | yes | one of: `encased`, `filled`, `composite_beam_with_deck` | encased: steel shape encased in reinforced concrete (I4.1). filled: concrete-filled tube (I4.2). composite_beam_with_deck: composite beam with steel headed stud or channel anchors and formed steel deck (I4.3). |
 | `design_basis` | — | yes | one of: `LRFD`, `ASD` | LRFD: design strength, to compare with factored loads. ASD: allowable strength, to compare with service loads. No default: it must match the loads. |
-| `steel_shear` | kN | yes | > 0 | Nominal shear strength V_n of the steel section alone by chapter G (for example G-3401 to G-3405). |
-| `steel_web_case` | — | yes | one of: `rolled_i_g2_1a`, `other` | rolled_i_g2_1a: web of a rolled I-shape with h/t_w ≤ 2.24√(E/F_y) (φv = 1.00, Ωv = 1.50). other: any other chapter G case (φv = 0.90, Ωv = 1.67). |
-| `reinforced_concrete_shear` | kN | no | > 0 | Nominal shear strength of the reinforced concrete portion (concrete plus reinforcement) by ACI 318, for option (b). Leave out to skip option (b). |
-| `reinforcement_shear` | kN | no | ≥ 0 | Nominal shear strength of the reinforcing steel alone by ACI 318, for option (c). Leave out to skip option (c). |
+| `steel_shear` | kN | no | > 0 | Encased members and beams: nominal shear strength V_n of the steel section alone by chapter G (for example G-3401 to G-3405). |
+| `steel_web_case` | — | no | one of: `rolled_i_g2_1a`, `other` | Encased members and beams. rolled_i_g2_1a: web of a rolled I-shape with h/t_w ≤ 2.24√(E/F_y) (φv = 1.00, Ωv = 1.50). other: any other chapter G case (φv = 0.90, Ωv = 1.67). |
+| `reinforced_concrete_shear` | kN | no | > 0 | Encased members: nominal shear strength of the reinforced concrete portion (concrete plus reinforcement) by ACI 318, for option (b). Leave out to skip option (b). |
+| `reinforcement_shear` | kN | no | ≥ 0 | Encased members: nominal shear strength of the transverse reinforcement alone by ACI 318, for option (c). Leave out to skip option (c). |
+| `shape` | — | no | one of: `rectangular`, `round` | Filled members: shape of the tube, rectangular or round. |
+| `wall_class` | — | no | one of: `compact`, `other` | Filled members: compact when the tube is a compact composite section by Table I1.1 (G-7601 gives the class for axial load), otherwise other. Only a compact section can have K_c above 1. |
+| `yield_strength` | MPa | no | > 0, ≤ 525 | Filled members: minimum yield stress of the tube. I1.3 allows up to 525 MPa. |
+| `steel_shear_area` | mm**2 | no | > 0 | Filled members: shear area of the tube. Rectangular: area of the webs parallel to the shear. Round: 2A_s/π. |
+| `concrete_area` | mm**2 | no | > 0 | Filled members: area of the concrete fill. |
+| `concrete_strength` | MPa | no | ≥ 21, ≤ 69 | Filled members: specified compressive strength of the fill. I1.3 allows 21 to 69 MPa, and up to 41 MPa for lightweight concrete. |
+| `shear_span_ratio` | — | no | ≥ 0 | Filled members: shear span to depth ratio (M_u/V_u)/d from the largest moment and shear along the member. Leave out to use K_c = 1. |
 | `required_shear` | kN | no | ≥ 0 | Required shear strength on the same basis. Optional. |
 
 **Outputs**
@@ -123034,44 +123044,53 @@ When to use: Use this for the available shear strength of a filled or encased co
 | `concrete_available` | kN | Option (b): reinforced concrete alone, 0.75V_n,rc or V_n,rc/2.00 (0 if not used). |
 | `combined_available` | kN | Option (c): 0.75(V_n,s + V_n,sr) or (V_n,s + V_n,sr)/2.00 (0 if not used). |
 | `governing_option` | — | 1 = (a), 2 = (b), 3 = (c): the option giving the largest strength. |
-| `available_shear` | kN | The largest of the options used. |
+| `available_shear` | kN | Encased members and beams: the largest of the options used. Filled members: 0.90V_n or V_n/1.67. |
 | `utilization` | — | Required over available shear strength. |
+| `nominal_shear` | kN | Filled members: nominal shear strength (I4-1). |
+| `steel_contribution` | kN | Filled members: 0.6·A_v·F_y. |
+| `concrete_contribution` | kN | Filled members: concrete term of I4-1. |
+| `shear_span_factor` | — | Filled members: factor for the shear span. |
 
 **Formulas**
 
-- `(a) φv·V_n,s or V_n,s/Ωv (φv = 0.90 or 1.00, Ωv = 1.67 or 1.50)`
-- `(b) 0.75·V_n,rc or V_n,rc/2.00`
-- `(c) 0.75·(V_n,s + V_n,sr) or (V_n,s + V_n,sr)/2.00`
-- `available = max of the options used`
-- `deck beams (I4.2): (a) only`
+- `encased (a): φv·V_n,s or V_n,s/Ωv (φv = 0.90 or 1.00, Ωv = 1.67 or 1.50)`
+- `encased (b): 0.75·V_n,rc or V_n,rc/2.00`
+- `encased (c): 0.75·(V_n,s + V_n,sr) or (V_n,s + V_n,sr)/2.00`
+- `encased: available = max of the options used`
+- `deck beams (I4.3): (a) only`
+- `filled: V_n = 0.6·A_v·F_y + 0.1575·K_c·A_c·√f'_c (MPa); 0.90·V_n or V_n/1.67`
+- `K_c = 10 (rectangular) or 9 (round) for (M_u/V_u)/d ≤ 0.5, 1 for ≥ 0.7, linear between`
 
 **Assumptions**
 
 - V_n,s, V_n,rc and V_n,sr are computed separately by chapter G and ACI 318; this calculation applies the factors and the choice of I4.
-- Any one of the three options may be used; reporting the largest is the designer's choice.
+- Encased members: any one of the three options may be used; reporting the largest is the designer's choice.
+- 0.1575 is 0.06 changed from ksi to MPa. K_c is 1 when the shear span ratio is not given or the tube is not compact composite.
 
 **Limitations**
 
-- The steel section and the whole reinforced concrete portion may not be added (commentary I4.1).
+- For encased members the steel section and the whole reinforced concrete portion are not added (commentary I4.1).
+- Composite plate shear walls (I4.4) are not covered. Bars inside a filled tube are not counted.
 - The ACI 318 shear strengths themselves are not computed.
 
 **Methods and sources**
 
-- ANSI/AISC 360-16, Specification for Structural Steel Buildings, section I4 and commentary; section G1, G2.1(a) (AISC). Status: method_cited. Filled and encased members: (a) the available shear strength of the steel section alone by chapter G; (b) the reinforced concrete portion alone by ACI 318 with φv = 0.75, Ωv = 2.00; (c) the nominal shear strength of the steel section by chapter G plus the nominal strength of the reinforcing steel by ACI 318 with φv = 0.75, Ωv = 2.00. Composite beams with formed steel deck: the steel section alone by chapter G. Chapter G factors φv = 0.90, Ωv = 1.67, except φv = 1.00, Ωv = 1.50 for webs of rolled I-shapes with h/t_w ≤ 2.24√(E/F_y) (G2.1(a)). The commentary states that superposing the steel section and the full reinforced concrete is not permitted for lack of research. Checked against the text of AISC 360-16 (June 2019 print with commentary) on 2026-12-20.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, section I4 and commentary; section G1, G2.1(a) (AISC). Status: method_cited. Encased members: (a) the available shear strength of the steel section alone by chapter G; (b) the reinforced concrete portion alone by ACI 318 with φv = 0.75, Ωv = 2.00; (c) the nominal shear strength of the steel section by chapter G plus the nominal strength of the transverse reinforcement by ACI 318 with φv = 0.75, Ωv = 2.00. Filled members: V_n = 0.6·A_v·F_y + 0.06·K_c·A_c·√f'c (ksi), φv = 0.90, Ωv = 1.67; A_v is the area of the webs of a rectangular tube, or 2A_s/π for a round one; K_c = 1 for a shear span ratio (M_u/V_u)/d of 0.7 or more and for walls that are not compact composite, 10 (rectangular) or 9 (round) below 0.5, linear between. Composite beams with formed steel deck: the steel section alone by chapter G. Chapter G factors φv = 0.90, Ωv = 1.67, except φv = 1.00, Ωv = 1.50 for webs of rolled I-shapes with h/t_w ≤ 2.24√(E/F_y) (G2.1(a)). The commentary gives no method that adds the steel section and the full reinforced concrete of encased members, for lack of research. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
-**Verification**: 10 cases (2 boundary, 6 hand_calculation, 2 reject), in [`validation/mechanical/G-7519.yaml`](validation/mechanical/G-7519.yaml).
+**Verification**: 17 cases (3 boundary, 10 hand_calculation, 4 reject), in [`validation/mechanical/G-7519.yaml`](validation/mechanical/G-7519.yaml).
 
-Related: `mechanical/G-3401`, `mechanical/G-3404`, `mechanical/G-7505`
+Related: `mechanical/G-3401`, `mechanical/G-3404`, `mechanical/G-7505`, `mechanical/G-7601`
 
 **History**
 
+- 2026-12-25 · 2.0.0 · change · Follows section I4 of ANSI/AISC 360-22. Filled members now have their own rule, equation I4-1, with new inputs for the tube and the fill. The choice filled_or_encased is split into encased and filled. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-20 · 1.0.0 · added · First release. ([#389](https://github.com/CalcBasis/calcbasis/pull/389))
 
 ## mechanical/G-7601
 
 **Filled composite column (concrete-filled HSS), axial strength (AISC 360 I2.2)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Axial compressive and tensile strength of a concrete-filled rectangular or round HSS or box section by AISC 360 section I2.2: local buckling class by Table I1.1a, P_no for compact, noncompact and slender walls, effective stiffness EI_eff and the column curve of I2.1b. Section properties are inputs, taken about the axis that governs buckling.
 
@@ -123160,11 +123179,11 @@ When to use: Use this for a steel tube (square, rectangular or round HSS, or a b
 - Width-to-thickness ratios follow section B4.1b; for HSS with unknown corner radius b is taken as the outside dimension less three times the wall thickness. This is the user's input.
 - Load transfer (I6), combined axial force and flexure (I5) and shear (I4) are not covered.
 - The bare steel strength by chapter E (E7 for slender walls) is not computed here; give it if you want it considered.
-- AISC 360-22 was not read; check the edition your project uses.
+- Stronger materials than I1.3 allows (Appendix 2 of the 2022 edition) are not covered.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter I, sections I1.3, I1.4 and I2.2 (AISC). Status: method_cited. Table I1.1a (axial compression): walls of rectangular HSS and box sections b/t with λ_p = 2.26√(E/F_y), λ_r = 3.00√(E/F_y), maximum 5.00√(E/F_y); round HSS D/t with λ_p = 0.15E/F_y, λ_r = 0.19E/F_y, maximum 0.31E/F_y. Compact: P_no = P_p = F_y·A_s + C2·f'c·(A_c + A_sr·E_s/E_c), C2 = 0.85 rectangular, 0.95 round. Noncompact: P_no = P_p − (P_p − P_y)/(λ_r − λ_p)²·(λ − λ_p)², P_y = F_y·A_s + 0.7·f'c·(A_c + A_sr·E_s/E_c). Slender: P_no = F_cr·A_s + 0.7·f'c·(A_c + A_sr·E_s/E_c), F_cr = 9E_s/(b/t)² rectangular, 0.72F_y/((D/t)·F_y/E_s)^0.2 round. EI_eff = E_s·I_s + E_s·I_sr + C3·E_c·I_c, C3 = 0.45 + 3(A_s + A_sr)/A_g ≤ 0.9. Column curve, φ_c, Ω_c and E_c as in I2.1b; steel at least 1 % of the gross area; the bare steel strength may be used when larger. Tension: P_n = A_s·F_y + A_sr·F_ysr, φ_t = 0.90, Ω_t = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter I, sections I1.3, I1.4 and I2.2 (AISC). Status: method_cited. Table I1.1a (axial compression): walls of rectangular HSS and box sections b/t with λ_p = 2.26√(E/F_y), λ_r = 3.00√(E/F_y), maximum 5.00√(E/F_y); round HSS D/t with λ_p = 0.15E/F_y, λ_r = 0.19E/F_y, maximum 0.31E/F_y. Compact: P_no = P_p = F_y·A_s + C2·f'c·(A_c + A_sr·E_s/E_c), C2 = 0.85 rectangular, 0.95 round. Noncompact: P_no = P_p − (P_p − P_y)/(λ_r − λ_p)²·(λ − λ_p)², P_y = F_y·A_s + 0.7·f'c·(A_c + A_sr·E_s/E_c). Slender: P_no = F_cr·A_s + 0.7·f'c·(A_c + A_sr·E_s/E_c), F_cr = 9E_s/(b/t)² rectangular, 0.72F_y/((D/t)·F_y/E_s)^0.2 round (F_n in the 2022 edition). EI_eff = E_s·I_s + E_s·I_sr + C3·E_c·I_c, C3 = 0.45 + 3(A_s + A_sr)/A_g ≤ 0.9. Column curve, φ_c, Ω_c and E_c as in I2.1b; steel at least 1 % of the gross area; the bare steel strength may be used when larger. Tension: P_n = A_s·F_y + A_sr·F_ysr, φ_t = 0.90, Ω_t = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 12 cases (2 boundary, 6 hand_calculation, 4 reject), in [`validation/mechanical/G-7601.yaml`](validation/mechanical/G-7601.yaml).
 
@@ -123172,13 +123191,14 @@ Related: `mechanical/G-7602`, `mechanical/G-2105`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows sections I1.3, I1.4, I2.2 and Table I1.1a of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#357](https://github.com/CalcBasis/calcbasis/pull/357))
 
 ## mechanical/G-7602
 
 **Encased composite column, axial strength (AISC 360 I2.1)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Axial compressive and tensile strength of a steel shape encased in reinforced concrete by AISC 360 section I2.1: squash load P_no, effective stiffness EI_eff, elastic buckling load and the column curve, with the I1.3 material limits and the I2.1a minimum steel and bar ratios. Section properties are inputs, taken about the axis that governs buckling.
 
@@ -123250,11 +123270,11 @@ When to use: Use this for a steel shape encased in reinforced concrete and loade
 - Lateral ties, bar spacing and clear cover (I2.1a(b), I2.1e and ACI 318) are not checked.
 - Load transfer (I6), combined axial force and flexure (I5) and shear (I4) are not covered.
 - The bare steel strength by chapter E is not computed here; give it if you want it considered.
-- AISC 360-22 was not read; check the edition your project uses.
+- The largest longitudinal bar ratio follows ACI 318 (I2.1a(d)) and is not checked. Stronger materials than I1.3 allows (Appendix 2 of the 2022 edition) are not covered.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter I, sections I1.3 and I2.1 (AISC). Status: method_cited. Limits: steel core at least 1 % of the gross area; continuous longitudinal bars with ρ_sr = A_sr/A_g ≥ 0.004; f'c from 21 to 69 MPa for normal weight and 21 to 41 MPa for lightweight concrete; F_y ≤ 525 MPa; F_ysr ≤ 550 MPa. Compression: φ_c = 0.75, Ω_c = 2.00; P_no = F_y·A_s + F_ysr·A_sr + 0.85·f'c·A_c; P_e = π²·EI_eff/L_c²; P_n = P_no·0.658^(P_no/P_e) when P_no/P_e ≤ 2.25, otherwise 0.877·P_e; EI_eff = E_s·I_s + E_s·I_sr + C1·E_c·I_c with C1 = 0.25 + 3(A_s + A_sr)/A_g ≤ 0.7; E_c = 0.043·w_c^1.5·√f'c (MPa), 1500 ≤ w_c ≤ 2500 kg/m³; E_s = 200 000 MPa; the available strength need not be less than that of the bare steel member by chapter E. Tension: P_n = F_y·A_s + F_ysr·A_sr, φ_t = 0.90, Ω_t = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter I, sections I1.3 and I2.1 (AISC). Status: method_cited. Limits: steel core at least 1 % of the gross area; continuous longitudinal bars with ρ_sr = A_sr/A_g ≥ 0.004; f'c from 21 to 69 MPa for normal weight and 21 to 41 MPa for lightweight concrete; F_y ≤ 525 MPa; F_ysr ≤ 550 MPa. Compression: φ_c = 0.75, Ω_c = 2.00; P_no = F_y·A_s + F_ysr·A_sr + 0.85·f'c·A_c; P_e = π²·EI_eff/L_c²; P_n = P_no·0.658^(P_no/P_e) when P_no/P_e ≤ 2.25, otherwise 0.877·P_e; EI_eff = E_s·I_s + E_s·I_sr + C1·E_c·I_c with C1 = 0.25 + 3(A_s + A_sr)/A_g ≤ 0.7; E_c = 0.043·w_c^1.5·√f'c (MPa), 1500 ≤ w_c ≤ 2500 kg/m³; E_s = 200 000 MPa; the available strength need not be less than that of the bare steel member by chapter E. Tension: P_n = F_y·A_s + F_ysr·A_sr, φ_t = 0.90, Ω_t = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 11 cases (3 boundary, 4 hand_calculation, 4 reject), in [`validation/mechanical/G-7602.yaml`](validation/mechanical/G-7602.yaml).
 
@@ -123262,6 +123282,7 @@ Related: `mechanical/G-7601`, `mechanical/G-2101`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows sections I1.3 and I2.1 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#357](https://github.com/CalcBasis/calcbasis/pull/357))
 
 ## mechanical/G-7603
@@ -123394,7 +123415,7 @@ Related: `mechanical/G-7601`, `mechanical/G-2503`, `mechanical/G-7606`
 
 **Load transfer in composite columns (AISC 360 I6)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Longitudinal shear V'r that must pass between the steel and the concrete where an external force enters an encased or filled composite column, by AISC 360 section I6, and the available strength of direct bearing, shear connection and direct bond (filled members). The strongest single mechanism is used; mechanisms are not added.
 
@@ -123409,8 +123430,8 @@ When to use: Use this where a beam or bracket delivers force into a composite co
 | `required_force` | kN | yes | > 0 | Required external force P_r applied to the member, on the design basis chosen. |
 | `steel_area` | mm**2 | yes | > 0 | Area of the steel section. |
 | `yield_strength` | MPa | yes | > 0 | Specified minimum yield stress of the steel section. |
-| `squash_load` | kN | yes | > 0 | P_no without length effects: I2-4 for encased members; for filled members I2-9a (P_p) or I2-9c when loading the steel, I2-9a when loading the concrete. G-7601 and G-7602 report it. |
-| `wall_critical_stress` | MPa | no | > 0 | F_cr of the slender wall (I2-10 or I2-11), for slender filled members loaded through the concrete. |
+| `squash_load` | kN | yes | > 0 | P_no without length effects: I2-7 for encased members; for filled members I2-9a (compact), I2-9c (noncompact) or I2-9e (slender walls, force on the concrete). G-7601 and G-7602 report it. |
+| `wall_critical_stress` | MPa | no | > 0 | F_cr (F_n in the 2022 edition) of the slender wall (I2-10 or I2-11), for slender filled members loaded through the concrete. |
 | `design_basis` | — | yes | one of: `LRFD`, `ASD` | LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads. |
 | `bearing_area` | mm**2 | no | > 0 | Loaded concrete area A_1 of an internal bearing mechanism (direct bearing). |
 | `concrete_strength` | MPa | no | ≥ 21, ≤ 69 | Specified compressive strength of the concrete, for direct bearing. |
@@ -123458,11 +123479,11 @@ When to use: Use this where a beam or bracket delivers force into a composite co
 
 - The anchor strengths ΣQ_cv by I8.3 are inputs; they are not computed here.
 - Bearing of external forces on the concrete (J8) and anchor spacing (I8.3e) are not checked.
-- AISC 360-22 was not read; check the edition your project uses.
+- Direct bond may not be used where a bond failure would let the concrete slip without control (I6.3). The calculation cannot see this.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter I, section I6 (AISC). Status: method_cited. Force to be transferred: external force on the steel section V'r = P_r·(1 − F_y·A_s/P_no); on the concrete V'r = P_r·F_y·A_s/P_no (encased, compact or noncompact filled) or P_r·F_cr·A_s/P_no (slender filled), P_no by I2-4 (encased), I2-9a or I2-9c (filled; I2-9a in I6-2). Mechanisms, not superimposed, the largest may be used: direct bearing R_n = 1.7·f'c·A_1, φ_B = 0.65, Ω_B = 2.31; shear connection R_c = ΣQ_cv (available strengths of the anchors by I8.3); direct bond, filled members only, R_n = p_b·L_in·F_in with F_in = 2100·t/H² ≤ 0.7 MPa (rectangular) or 5300·t/D² ≤ 1.4 MPa (round), φ = 0.50, Ω = 3.00. Load introduction length not more than twice the minimum transverse dimension (rectangular) or the diameter (round) above and below the load transfer region. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter I, section I6 (AISC). Status: method_cited. Force to be transferred: external force on the steel section V'r = P_r·(1 − F_y·A_s/P_no); on the concrete V'r = P_r·F_y·A_s/P_no (encased, compact or noncompact filled) or P_r·F_cr·A_s/P_no (slender filled), P_no by I2-7 (encased), I2-9a or I2-9c (filled, compact or noncompact) or I2-9e (filled, slender). The 2022 edition writes F_n for F_cr. Mechanisms, not superimposed, the largest may be used: direct bearing R_n = 1.7·f'c·A_1, φ_B = 0.65, Ω_B = 2.31; shear connection R_c = ΣQ_cv (available strengths of the anchors by I8.3); direct bond, filled members only, R_n = p_b·L_in·F_in with F_in = 2100·t/H² ≤ 0.7 MPa (rectangular) or 5300·t/D² ≤ 1.4 MPa (round), φ = 0.50, Ω = 3.00. Load introduction length not more than twice the minimum transverse dimension (rectangular) or the diameter (round) above and below the load transfer region. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 11 cases (2 boundary, 4 hand_calculation, 5 reject), in [`validation/mechanical/G-7606.yaml`](validation/mechanical/G-7606.yaml).
 
@@ -123470,6 +123491,7 @@ Related: `mechanical/G-7601`, `mechanical/G-7602`, `mechanical/G-7505`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section I6 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#358](https://github.com/CalcBasis/calcbasis/pull/358))
 
 ## mechanical/G-7607
@@ -132012,7 +132034,7 @@ Related: `mechanical/G-7717`, `mechanical/G-7634`
 
 **Horizontal girder of a miter lock gate: thrust, bending and beam-column check, EM 1110-2-2105**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Girder of a closed miter gate leaf that presses against the other leaf and the lock wall like a three-hinged arch: axial force, bending moment, end shear and the check of the section.
 
@@ -132085,7 +132107,7 @@ When to use: Move the work line towards the neutral axis to raise the moment, or
 **Methods and sources**
 
 - EM 1110-2-2105, Design of Hydraulic Steel Structures, with Change 1 (US Army Corps of Engineers, 1993). Status: public_domain. Approved for public release. The forces are derived from statics and compared with the worked example. <https://apps.dtic.mil/sti/pdfs/ADA402910.pdf>
-- ANSI/AISC 360-16, Specification for Structural Steel Buildings (American Institute of Steel Construction). Status: method_cited.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings (American Institute of Steel Construction). Status: method_cited. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 7 cases (1 boundary, 3 hand_calculation, 1 published, 2 reject), in [`validation/mechanical/G-7717.yaml`](validation/mechanical/G-7717.yaml).
 
@@ -132093,6 +132115,7 @@ Related: `mechanical/G-7716`, `mechanical/G-4401`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows sections E3 and H1.1 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-23 · 1.0.0 · added · First release. ([#538](https://github.com/CalcBasis/calcbasis/pull/538))
 
 ## mechanical/G-7718
@@ -134440,7 +134463,7 @@ Related: `mechanical/G-9104`, `mechanical/G-8205`, `mechanical/G-9101`
 
 **Fatigue of plain material: rolled products, cut edges, copes and holes (EN 1993-1-9, AISC 360)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
 Fatigue check of plain steel base metal: rolled plates and sections, seamless hollow sections, cut edges, copes, weld access holes and holes. EN 1993-1-9 Table 8.1 details 1 to 7 give the detail category (one lower for weathering steel) and the S-N curve of 7.1 the fatigue strength at the design cycles; AISC 360 Table A-3.1 section 1 gives the stress category and (A-3-1M) the allowable stress range above the threshold F_TH.
 
@@ -134497,7 +134520,7 @@ When to use: Use this to check fatigue of plain steel base metal: pick the EN 19
 **Methods and sources**
 
 - EN 1993-1-9:2005, Eurocode 3, Design of steel structures, Part 1-9: Fatigue (CEN). Status: method_cited. Table 8.1 plain members: 1) plates and flats with as-rolled edges, 2) rolled sections with as-rolled edges, 3) seamless hollow sections 160; 4) machine gas cut or sheared material with subsequent dressing 140; 5) machine gas cut edges with shallow regular drag lines, or manual gas cut and dressed, 125; 6) and 7) rolled or extruded products in shear 100 with m = 5. For details 1) to 5) of weathering steel use the next lower category. Direct stress: Δσ_R^m·N_R = Δσ_C^m·2×10⁶ with m = 3 up to 5×10⁶, Δσ_D = 0.737Δσ_C the constant amplitude fatigue limit; for spectra m = 5 from 5×10⁶ to 10⁸ and cut-off Δσ_L = 0.549Δσ_D. Shear: m = 5 up to 10⁸, cut-off Δτ_L = 0.457Δτ_C. Compressive part of the range counts 60 % for non-welded details (7.2.1). Δσ ≤ 1.5f_y, Δτ ≤ 1.5f_y/√3 (8(1)). γ_Mf by Table 3.1. Method cited; detail categories reproduced as numbers. Checked against a public copy of EN 1993-1-9:2005 (PDF pages 16, 17 and 22) on 2026-12-21.
-- ANSI/AISC 360-16, Specification for Structural Steel Buildings, Appendix 3 (American Institute of Steel Construction). Status: method_cited. Table A-3.1 section 1, plain material away from any welding: 1.1 base metal (not noncoated weathering steel), as-rolled or cleaned, flame-cut edges with roughness ≤ 25 μm, no reentrant corners: A, C_f = 25, F_TH = 165 MPa; 1.2 the same in noncoated weathering steel: B, 12, 110 MPa; 1.3 reentrant corners at copes, cuts or block-outs and 1.4 weld access holes: R ≥ 25 mm formed by drilling and reaming or thermally cut and ground bright, C, 4.4, 69 MPa; R ≥ 10 mm not ground, E′, 0.39, 18 MPa; 1.5 drilled or reamed holes: with pretensioned bolts C, open holes D, 2.2, 48 MPa. F_SR = 6900·(C_f/n_SR)^0.333 ≥ F_TH (MPa). Fatigue is evaluated when live load cycles exceed 20 000; no further evaluation below F_TH; peak cyclic stress ≤ 0.66F_y; with reversal the range is the numerical sum of tension and compression. Method cited; categories reproduced as numbers. Checked against a public copy of AISC 360-16 on 2026-12-21.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, Appendix 3 (American Institute of Steel Construction). Status: method_cited. Table A-3.1 section 1, plain material away from any welding: 1.1 base metal (not noncoated weathering steel), as-rolled or cleaned, flame-cut edges with roughness ≤ 25 μm, no reentrant corners: A, C_f = 25, F_TH = 170 MPa; 1.2 the same in noncoated weathering steel: B, 12, 110 MPa; 1.3 reentrant corners at copes, cuts or block-outs and 1.4 weld access holes: R ≥ 25 mm formed by drilling, or subpunching and reaming, or thermally cut and ground bright (at copes also by water-jet cutting), C, 4.4, 69 MPa; R ≥ 10 mm not ground, E′, 0.39, 18 MPa; 1.5 drilled or reamed holes: with pretensioned bolts C, open holes D, 2.2, 48 MPa. F_SR = 6900·(C_f/n_SR)^0.333 ≥ F_TH (MPa). Fatigue is evaluated when live load cycles exceed 20 000; no further evaluation below F_TH; peak cyclic stress ≤ 0.66F_y; with reversal the range is the numerical sum of tension and compression. Method cited; categories reproduced as numbers. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 16 cases (3 boundary, 10 hand_calculation, 3 reject), in [`validation/mechanical/G-8301.yaml`](validation/mechanical/G-8301.yaml).
 
@@ -134505,13 +134528,14 @@ Related: `mechanical/G-8302`, `mechanical/G-8305`
 
 **History**
 
+- 2026-12-25 · 2.0.0 · change · Follows Appendix 3 and Table A-3.1 of ANSI/AISC 360-22. The threshold of stress category A in MPa is 170 instead of 165. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-21 · 1.0.0 · added · First release. ([#422](https://github.com/CalcBasis/calcbasis/pull/422))
 
 ## mechanical/G-8302
 
 **Whether a fatigue check is needed (GB 50017, AISC 360)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Decides whether a steel member or connection needs a fatigue check from the number of stress cycles (GB 50017 16.1.1, AISC 360 Appendix 3.1) and whether the stress range is below the cut-off limit (GB 50017 16.2.1) or the threshold F_TH (AISC), so that no further evaluation is needed.
 
@@ -134567,7 +134591,7 @@ When to use: Use this to decide whether a steel member or connection needs a fat
 **Methods and sources**
 
 - GB 50017-2017, Standard for design of steel structures (钢结构设计标准), 16.1 and 16.2.1 (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Members and connections directly under repeated dynamic load need a fatigue check when the number of stress cycles n ≥ 5×10^4 (16.1.1). Not applicable above 150 °C, in sea water, after stress-relief heat treatment or in low-cycle high-strain fatigue (16.1.2). Non-welded details with no tensile stress in the cycle need no check (16.1.3). Under 16.2.1 the fatigue strength is adequate when the stress range is below the cut-off limit at 10^8 cycles: Δσ = σ_max − σ_min for welded and σ_max − 0.7σ_min for non-welded details, Δτ = τ_max − τ_min or τ_max − 0.7τ_min. The image of (16.2.1-1) is cut at the top in the public copy; it is read here as Δσ < γ_t·[Δσ_L]_1×10^8, since 16.2.1 item 3 defines γ_t (16.2.1-7, -8) for this check and the text calls (16.2.1-1) and (16.2.1-4) the low-stress-range quick check. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-20. Cut-off limits are those of mechanical/W-606.
-- ANSI/AISC 360, Specification for Structural Steel Buildings, Appendix 3.1 (AISC). Status: method_cited. Fatigue resistance of members of shapes or plate shall be determined when live load is applied more than 20,000 times. HSS in building-type structures under code-mandated wind need no fatigue evaluation. When the applied cyclic stress range is below the threshold F_TH of Table A-3.1, no further evaluation is required. The maximum stress from peak cyclic loads is 0.66F_y. With stress reversal the range is the numerical sum of the maximum tensile and compressive stresses. Applies with suitable corrosion protection or mild atmospheres and up to 150 °C. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-20.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, Appendix 3.1 (AISC). Status: method_cited. Fatigue resistance of members of shapes or plate shall be determined when live load is applied more than 20,000 times. HSS in building-type structures under code-mandated wind need no fatigue evaluation. When the applied cyclic stress range is below the threshold F_TH of Table A-3.1, no further evaluation is required. The maximum stress from peak cyclic loads is 0.66F_y. With stress reversal the range is the numerical sum of the maximum tensile and compressive stresses. Applies with suitable corrosion protection or mild atmospheres and up to 150 °C. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 13 cases (2 boundary, 9 hand_calculation, 2 reject), in [`validation/mechanical/G-8302.yaml`](validation/mechanical/G-8302.yaml).
 
@@ -134575,6 +134599,7 @@ Related: `mechanical/W-606`, `mechanical/G-8211`, `mechanical/W-602`, `mechanica
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows Appendix 3.1 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-20 · 1.0.0 · added · First release. ([#384](https://github.com/CalcBasis/calcbasis/pull/384))
 
 ## mechanical/G-8304
@@ -135009,17 +135034,17 @@ When to use: Use this to find the temperature of a steel member insulated by a f
 
 **Steel properties at elevated temperature: k_y, k_p, k_E (AISC 360 table A-4.2.1, EN 1993-1-2 table 3.1)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
-Reduction factors for the yield strength k_y, proportional limit k_p and elastic modulus k_E of carbon steel at a given temperature, interpolated linearly in AISC 360-16 table A-4.2.1 or EN 1993-1-2 table 3.1, with the reduced F_y(T), F_p(T) and E(T) when the ambient values are given.
+Reduction factors for the yield strength k_y, proportional limit k_p and elastic modulus k_E of carbon steel at a given temperature, interpolated linearly in AISC 360-22 table A-4.2.1 or EN 1993-1-2 table 3.1, with the reduced F_y(T), F_p(T) and E(T) when the ambient values are given.
 
-When to use: Use this to find how much of its yield strength, proportional limit and elastic modulus carbon steel keeps at a given temperature, from AISC 360-16 table A-4.2.1 or EN 1993-1-2 table 3.1. Give the standard and the steel temperature; add the ambient F_y and E to get the reduced values. Between table rows the factors are interpolated linearly.
+When to use: Use this to find how much of its yield strength, proportional limit and elastic modulus carbon steel keeps at a given temperature, from AISC 360-22 table A-4.2.1 or EN 1993-1-2 table 3.1. Give the standard and the steel temperature; add the ambient F_y and E to get the reduced values. Between table rows the factors are interpolated linearly.
 
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `standard` | — | yes | one of: `aisc_360_16`, `en_1993_1_2` | aisc_360_16 (table A-4.2.1) or en_1993_1_2 (table 3.1). |
+| `standard` | — | yes | one of: `aisc_360_22`, `en_1993_1_2` | aisc_360_22 (table A-4.2.1) or en_1993_1_2 (table 3.1). |
 | `temperature` | degC | yes | ≥ 20 | Steel temperature. |
 | `yield_strength` | MPa | no | > 0 | Ambient yield strength F_y. |
 | `elastic_modulus` | MPa | no | > 0 | Ambient elastic modulus E. |
@@ -135053,13 +135078,14 @@ When to use: Use this to find how much of its yield strength, proportional limit
 
 **Methods and sources**
 
-- ANSI/AISC 360-16, Specification for Structural Steel Buildings (AISC). Status: method_cited. k_E = E(T)/E = G(T)/G, k_p = F_p(T)/F_y, k_y = F_y(T)/F_y tabulated from 68°F (20°C) to 2200°F (1200°C); ambient properties are used for k_y up to 750°F (400°C); interpolation between the tabulated values is permitted. Values used as printed in the 2016-07-07 printing, read on 2026-12-19.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings (AISC). Status: method_cited. k_E = E(T)/E = G(T)/G, k_p = F_p(T)/F_y, k_y = F_y(T)/F_y tabulated from 68°F (20°C) to 2200°F (1200°C); ambient properties are used for k_y up to 750°F (400°C); interpolation between the tabulated values is permitted. For steels with F_y up to 450 MPa. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 - EN 1993-1-2:2005, Eurocode 3: Design of steel structures, Part 1-2: Structural fire design (CEN). Status: method_cited. k_y,θ = f_y,θ/f_y, k_p,θ = f_p,θ/f_y and k_E,θ = E_a,θ/E_a for carbon steel from 20°C to 1200°C; linear interpolation may be used for intermediate temperatures. Values used as printed in the public copy, read on 2026-12-19.
 
-**Verification**: 9 cases (2 boundary, 3 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/G-8405.yaml`](validation/mechanical/G-8405.yaml).
+**Verification**: 10 cases (2 boundary, 3 hand_calculation, 2 published, 3 reject), in [`validation/mechanical/G-8405.yaml`](validation/mechanical/G-8405.yaml).
 
 **History**
 
+- 2026-12-25 · 2.0.0 · change · Follows Table A-4.2.1 of ANSI/AISC 360-22. The choice aisc_360_16 is now aisc_360_22, and AISC steels above 450 MPa are refused, as Appendix 4.2.3b covers only up to 450 MPa. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#371](https://github.com/CalcBasis/calcbasis/pull/371))
 
 ## mechanical/G-8406
@@ -135407,11 +135433,11 @@ When to use: Use this to find the thickness of a fire protection material needed
 
 **Member strength in fire by the AISC simple method: tension, compression, flexure (AISC 360 appendix 4.2.4d)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
-Design strength at elevated temperature of a steel member by the simple method of AISC 360-16 appendix 4.2.4d, with table A-4.2.1 properties: tension yielding with F_y(T), flexural buckling with F_cr(T) = 0.42^√(F_y(T)/F_e(T))·F_y(T), and lateral-torsional buckling of doubly symmetric I shapes with equations (A-4-3) to (A-4-10M), φ = 0.90.
+Design strength at elevated temperature of a steel member by the simple method of AISC 360-22 appendix 4.2.4d, with table A-4.2.1 properties: tension yielding with F_y(T), flexural buckling with F_cr(T) = 0.42^√(F_y(T)/F_e(T))·F_y(T), and lateral-torsional buckling of doubly symmetric I shapes with equations (A-4-13) to (A-4-19M), φ = 0.90.
 
-When to use: Use this to find the design strength of a steel member at elevated temperature by the simple method of AISC 360-16 appendix 4.2.4d: tension yielding, flexural buckling of a column, or lateral-torsional buckling of a doubly symmetric I beam. Give the steel temperature (above 200 °C), F_y and the section data for the check; properties at temperature come from table A-4.2.1.
+When to use: Use this to find the design strength of a steel member at elevated temperature by the simple method of AISC 360-22 appendix 4.2.4d: tension yielding, flexural buckling of a column, or lateral-torsional buckling of a doubly symmetric I beam. Give the steel temperature (above 200 °C), F_y and the section data for the check; properties at temperature come from table A-4.2.1.
 
 **Inputs**
 
@@ -135476,20 +135502,21 @@ When to use: Use this to find the design strength of a steel member at elevated 
 
 **Limitations**
 
-- Tension rupture, shear, torsion, combined forces and composite beams (A-4-11) are not covered.
-- Compression is flexural buckling of members without slender elements; flexure is lateral-torsional buckling of compact, doubly symmetric I shapes.
+- Tension rupture, shear, torsion, combined forces, filled composite columns and walls, composite beams and the critical temperature method are not covered.
+- Compression is flexural buckling of members without slender elements; flexure is lateral-torsional buckling of compact, doubly symmetric rolled wide-flange shapes. The help of cooler columns above and below a gravity column (A-4-10) is left out, on the safe side.
 - The steel temperature is an input; heat transfer is not calculated. The required strength comes from load combination (A-4-1).
 
 **Methods and sources**
 
-- ANSI/AISC 360-16, Specification for Structural Steel Buildings (AISC). Status: method_cited. Design by analysis is LRFD (section B3.1). At or below 400°F (200°C) member strengths are found without temperature effects. Tension: chapter D with F_y(T). Compression: F_cr(T) = [0.42^√(F_y(T)/F_e(T))]·F_y(T), F_e(T) from (E3-4) with E(T). Flexure, doubly symmetric members, lateral-torsional buckling: L_b ≤ L_r(T): M_n(T) = C_b{M_r(T) + [M_p(T) − M_r(T)][1 − L_b/L_r(T)]^c_x} ≤ M_p(T); L_b > L_r(T): M_n(T) = F_cr(T)S_x ≤ M_p(T), F_cr(T) = C_bπ²E(T)/(L_b/r_ts)²·√(1 + 0.078(Jc/(S_xh_o))(L_b/r_ts)²); L_r(T) = 1.95r_ts(E(T)/F_L(T))√(Jc/(S_xh_o) + √((Jc/(S_xh_o))² + 6.76(F_L(T)/E(T))²)); M_r(T) = F_L(T)S_x; F_L(T) = F_y(k_p − 0.3k_y); M_p(T) = F_y(T)Z_x; c_x = 0.6 + T/250 ≤ 3.0 (T in °C). Method cited; text not reproduced. Checked against the AISC 360-16 text (2016-07-07 printing) on 2026-12-19.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings (AISC). Status: method_cited. Design by analysis is LRFD (section B3.1). At or below 400°F (200°C) member strengths are found without temperature effects. Tension: chapter D with F_y(T). Compression: F_cr(T) = [0.42^√(F_y(T)/F_e(T))]·F_y(T), F_e(T) from (E3-4) with E(T). Flexure, doubly symmetric members, lateral-torsional buckling: L_b ≤ L_r(T): M_n(T) = C_b{M_r(T) + [M_p(T) − M_r(T)][1 − L_b/L_r(T)]^c_x} ≤ M_p(T); L_b > L_r(T): M_n(T) = F_cr(T)S_x ≤ M_p(T), F_cr(T) = C_bπ²E(T)/(L_b/r_ts)²·√(1 + 0.078(Jc/(S_xh_o))(L_b/r_ts)²); L_r(T) = 1.95r_ts(E(T)/F_L(T))√(Jc/(S_xh_o) + √((Jc/(S_xh_o))² + 6.76(F_L(T)/E(T))²)); M_r(T) = F_L(T)S_x; F_L(T) = F_y(k_p − 0.3k_y); M_p(T) = F_y(T)Z_x; c_x = 0.6 + T/250 ≤ 3.0 (T in °C). Method cited; text not reproduced. The 2022 edition writes F_n(T) for F_cr(T) in compression. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
-**Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/G-8412.yaml`](validation/mechanical/G-8412.yaml).
+**Verification**: 8 cases (1 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/G-8412.yaml`](validation/mechanical/G-8412.yaml).
 
 Related: `mechanical/G-8405`, `mechanical/G-2101`, `mechanical/G-3001`
 
 **History**
 
+- 2026-12-25 · 2.0.0 · change · Follows the simple method of Appendix 4.2.4d of ANSI/AISC 360-22. Steels above 450 MPa are refused, as Appendix 4.2.3b covers only up to 450 MPa. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#372](https://github.com/CalcBasis/calcbasis/pull/372))
 
 ## mechanical/G-8413
@@ -138693,7 +138720,7 @@ Related: `mechanical/G-3401`, `mechanical/G-1204`
 
 **Lifting beam and spreader beam: sling force, compression, bending and strength**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Forces in a lifting beam (one hook in the middle) or a spreader beam (two slings to the hook) with the load at the ends, and the check of compression and bending with a design factor on the strength.
 
@@ -138769,6 +138796,7 @@ Related: `mechanical/G-9306`, `mechanical/G-9307`, `mechanical/G-9308`, `mechani
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-22 · 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 
 ## mechanical/G-9303
@@ -140422,7 +140450,7 @@ Related: `mechanical/G-9601`, `mechanical/G-1106`
 
 **Live load rating of an existing floor or roof by load test (AISC 360 Appendix 5)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Tested strength (maximum test load plus in-situ dead load), the live load rating from 1.2D + 1.6L, and the 10 % limit on deformation growth during the one-hour hold, per AISC 360 Appendix 5.4.
 
@@ -140467,7 +140495,7 @@ When to use: Use this to rate the live load capacity of an existing steel floor 
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, Appendix 5 (AISC). Status: method_cited. The tested strength of a floor or roof is the maximum applied test load plus the in-situ dead load. The live load rating is found by setting the tested strength equal to 1.2D + 1.6L, with L_r, S or R in place of L for roofs; more severe combinations are used where building codes require. While the maximum test load is held for one hour, the deformation shall not increase by more than 10 % above that at the start of the holding period; the sequence may be repeated. Permanent set is recorded 24 hours after unloading, with no limit specified. Unidentified bolts may be assumed ASTM A307 and rivets ASTM A502 Grade 1 (5.2.6). Applies to static vertical gravity loads only. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-20.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, Appendix 5 (AISC). Status: method_cited. The tested strength of a floor or roof is the maximum applied test load plus the in-situ dead load. The live load rating is found by setting the tested strength equal to 1.2D + 1.6L, with L_r, S or R in place of L for roofs; more severe combinations are used where building codes require. While the maximum test load is held for one hour, the deformation shall not increase by more than 10 % above that at the start of the holding period; the sequence may be repeated. Permanent set is recorded 24 hours after unloading. Before the test the engineer analyses the structure and writes a test plan. Unidentified bolts may be assumed ASTM A307 and rivets are taken as ASTM A502 Grade 1 unless shown otherwise (5.2.6). Applies to static vertical gravity loads only. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 10 cases (1 boundary, 6 hand_calculation, 3 reject), in [`validation/mechanical/G-9610.yaml`](validation/mechanical/G-9610.yaml).
 
@@ -140475,6 +140503,7 @@ Related: `mechanical/G-1006`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows Appendix 5.4.2 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-20 · 1.0.0 · added · First release. ([#386](https://github.com/CalcBasis/calcbasis/pull/386))
 
 ## mechanical/H-1001
@@ -274411,7 +274440,7 @@ Related: `mechanical/T-4001`, `mechanical/T-5204`, `mechanical/G-2101`, `mechani
 
 **API 650 rafter of a supported cone roof**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Bending moment, end reactions and strength of a rafter under the roof plates of a supported cone roof, with the side support rules of API 650, 5.10.4.3 and the bending strength of AISC 360.
 
@@ -274482,13 +274511,14 @@ Related: `mechanical/T-4101`, `mechanical/T-4103`, `mechanical/G-3001`, `mechani
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-22 · 1.0.0 · added · First release. ([#509](https://github.com/CalcBasis/calcbasis/pull/509))
 
 ## mechanical/T-4103
 
 **API 650 girder of a supported cone roof**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Bending moment and strength of the girders between the columns of a supported cone roof, loaded by the ends of the rafters, and the load they put on each column.
 
@@ -274559,13 +274589,14 @@ Related: `mechanical/T-4102`, `mechanical/T-4104`, `mechanical/G-3001`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-22 · 1.0.0 · added · First release. ([#509](https://github.com/CalcBasis/calcbasis/pull/509))
 
 ## mechanical/T-4104
 
 **API 650 column of a supported cone roof**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Buckling strength and slenderness limit of a column that carries the roof of a storage tank, with the area that spreads its load on the ground.
 
@@ -274627,6 +274658,7 @@ Related: `mechanical/T-4103`, `mechanical/T-4207`, `mechanical/G-2101`, `mechani
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-22 · 1.0.0 · added · First release. ([#509](https://github.com/CalcBasis/calcbasis/pull/509))
 
 ## mechanical/T-4105
@@ -274862,7 +274894,7 @@ Related: `mechanical/T-4201`, `mechanical/T-4202`, `mechanical/L-1305`
 
 **API 650 floating roof support legs**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Load on the pipe legs of a floating roof that rests on the tank bottom, with the live loads of API 650, Appendix C or H, and the buckling strength of the leg by AISC 360.
 
@@ -274929,6 +274961,7 @@ Related: `mechanical/T-4201`, `mechanical/T-4210`, `mechanical/G-2101`, `mechani
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-22 · 1.0.0 · added · First release. ([#502](https://github.com/CalcBasis/calcbasis/pull/502))
 
 ## mechanical/T-4208
@@ -275674,7 +275707,7 @@ Related: `mechanical/T-5101`, `mechanical/T-6008`, `mechanical/T-1006`
 
 **API 650 anchor strap of a storage tank**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Tension in the anchor straps of a storage tank against the allowable stress of API 650, thickness with corrosion allowance, weld length to the shell and the force that the concrete must hold.
 
@@ -275731,7 +275764,7 @@ When to use: Use this when flat straps hold the tank down instead of bolts. The 
 **Methods and sources**
 
 - API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011 (American Petroleum Institute, 2011). Status: method_cited. Load per anchor, allowable stresses, corrosion allowance and embedment for the yield strength. Read in the copy that US federal regulations incorporate by reference (49 CFR 195). <https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf>
-- ANSI/AISC 360-16, Specification for Structural Steel Buildings (American Institute of Steel Construction, 2016). Status: method_cited. Fillet weld strength 0.60·F_EXX on the throat, with Ω = 2.00 for the load and φ = 0.75 for the yield force.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings (American Institute of Steel Construction, 2022). Status: method_cited. Fillet weld strength 0.60·F_EXX on the throat, with Ω = 2.00 for the load and φ = 0.75 for the yield force. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 6 cases (2 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/T-5105.yaml`](validation/mechanical/T-5105.yaml).
 
@@ -275739,6 +275772,7 @@ Related: `mechanical/T-5103`, `mechanical/T-3107`, `mechanical/T-6008`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section J2.4 and Table J2.5 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-23 · 1.0.0 · added · First release. ([#520](https://github.com/CalcBasis/calcbasis/pull/520))
 
 ## mechanical/T-5201

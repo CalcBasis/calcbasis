@@ -3440,7 +3440,7 @@ def test_fire_factors_return_table_rows_and_critical_temperatures_match_table_4_
     for row in EN_TABLE:
         assert factors("en_1993_1_2", row[0]) == pytest.approx(row[1:], abs=1e-12)
     for row in AISC_TABLE[1:]:
-        assert factors("aisc_360_16", (row[0] - 32.0) * 5.0 / 9.0) == pytest.approx(row[1:], abs=1e-9)
+        assert factors("aisc_360_22", (row[0] - 32.0) * 5.0 / 9.0) == pytest.approx(row[1:], abs=1e-9)
     for mu0, theta in ((0.22, 711), (0.30, 664), (0.40, 620), (0.50, 585), (0.60, 554), (0.62, 549), (0.70, 526)):
         assert abs(critical_temperature(mu0) - theta) <= 0.5
 
@@ -4022,7 +4022,7 @@ def test_batch89_joint_stiffness_class_column_base_stiffness_composite_shear():
     assert reduced["rotational_stiffness"] == pytest.approx(reduced["initial_stiffness"] / 1.25**2.7)
     shear = _run(
         "G-7519",
-        member_type="filled_or_encased",
+        member_type="encased",
         design_basis="LRFD",
         steel_shear="500 kN",
         steel_web_case="other",

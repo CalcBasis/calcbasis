@@ -6053,7 +6053,7 @@ STEEL = {
         "slug": "g-8405-steel-fire-retention-factors",
         "featured_case": "G-8405-P1",
         "guidance": (
-            "Use this to find how much of its yield strength, proportional limit and elastic modulus carbon steel keeps at a given temperature, from AISC 360-16 table A-4.2.1 or EN 1993-1-2 table 3.1. Give the standard and the steel temperature; add the ambient F_y and E to get the reduced values. Between table rows the factors are interpolated linearly."
+            "Use this to find how much of its yield strength, proportional limit and elastic modulus carbon steel keeps at a given temperature, from AISC 360-22 table A-4.2.1 or EN 1993-1-2 table 3.1. Give the standard and the steel temperature; add the ambient F_y and E to get the reduced values. Between table rows the factors are interpolated linearly."
         ),
         "formulas_latex": [
             r"F_y(T) = k_y F_y, \quad F_p(T) = k_p F_y, \quad E(T) = k_E E",
@@ -6126,7 +6126,7 @@ STEEL = {
         "slug": "g-8412-aisc-fire-simple-method",
         "featured_case": "G-8412-V1",
         "guidance": (
-            "Use this to find the design strength of a steel member at elevated temperature by the simple method of AISC 360-16 appendix 4.2.4d: tension yielding, flexural buckling of a column, or lateral-torsional buckling of a doubly symmetric I beam. Give the steel temperature (above 200 °C), F_y and the section data for the check; properties at temperature come from table A-4.2.1."
+            "Use this to find the design strength of a steel member at elevated temperature by the simple method of AISC 360-22 appendix 4.2.4d: tension yielding, flexural buckling of a column, or lateral-torsional buckling of a doubly symmetric I beam. Give the steel temperature (above 200 °C), F_y and the section data for the check; properties at temperature come from table A-4.2.1."
         ),
         "formulas_latex": [
             r"\text{tension: } P_n(T) = F_y(T) A_g",
@@ -6927,14 +6927,16 @@ STEEL = {
         "slug": "g-7519-aisc-composite-shear",
         "featured_case": "G-7519-V1",
         "guidance": (
-            "Use this for the available shear strength of a filled or encased composite member, or a composite beam with steel deck, by AISC 360-16 section I4, comparing the permitted options."
+            "Use this for the available shear strength of an encased or concrete-filled composite member, or a composite beam with steel deck, by AISC 360-22 section I4. For encased members it compares the three permitted options."
         ),
         "formulas_latex": [
             r"(a)\ \phi_v V_{n,s} \text{ or } V_{n,s}/\Omega_v \quad (\phi_v = 0.90 \text{ or } 1.00)",
             r"(b)\ 0.75\, V_{n,rc} \text{ or } V_{n,rc}/2.00",
             r"(c)\ 0.75\,(V_{n,s} + V_{n,sr}) \text{ or } (V_{n,s} + V_{n,sr})/2.00",
             r"V_{avail} = \max \text{ of the options used}",
-            r"\text{deck beams (I4.2): (a) only}",
+            r"\text{deck beams (I4.3): (a) only}",
+            r"\text{filled: } V_n = 0.6\,A_v F_y + 0.1575\,K_c A_c \sqrt{f'_c} \text{ (MPa)};\quad 0.90\,V_n \text{ or } V_n/1.67",
+            r"K_c = 10 \text{ or } 9 \ ((M_u/V_u)/d \le 0.5),\quad 1 \ (\ge 0.7),\quad \text{linear between}",
         ],
     },
     "mechanical/G-7509": {
