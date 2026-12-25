@@ -749,14 +749,14 @@ def test_chinese_pump_grades_are_in_order(flow):
         ("petrochemical_single_stage", 1),
         ("petrochemical_multistage", 4),
     ):
-        r = _run("Q-2304", pump_type=kind, flow=flow, head=f"{40 * stages} m", speed="1480 rpm", stages=stages)
+        r = _run("Q-2304", pump_type=kind, flow=flow, head=f"{40 * stages} m", speed="1180 rpm", stages=stages)
         assert r["grade_1"] > r["grade_2"] > r["grade_3"]
         at_limit = _run(
             "Q-2304",
             pump_type=kind,
             flow=flow,
             head=f"{40 * stages} m",
-            speed="1480 rpm",
+            speed="1180 rpm",
             stages=stages,
             measured_efficiency=r["grade_2"],
         )
