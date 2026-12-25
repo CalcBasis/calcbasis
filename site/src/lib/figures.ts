@@ -9153,7 +9153,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/Q-9206': {
     figure: 'duct-sound-path', title: 'Path of the sound from the fan to the outlet',
-    labels: { L1: 'L_250', L2: 'L_o250', D: 'D', B: 'ΔL_B' },
+    labels: { L1: 'L_250', L2: 'L_o250', D: 'D', B: 'Δ L_B' },
     caption: 'Shown for the octave band of 250 Hz.',
   },
   'mechanical/Q-9304': {
