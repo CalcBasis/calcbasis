@@ -227,3 +227,32 @@ def test_index_leaves_nothing_out(query: str, monkeypatch: pytest.MonkeyPatch) -
     quick = index.search(query, limit=50)
     monkeypatch.setattr(index, "_candidates", lambda unit: range(len(index.documents)))
     assert index.search(query, limit=50) == quick
+
+
+@pytest.mark.parametrize(
+    ("query", "read", "expect"),
+    [
+        ("焊逢强度", "焊缝强度", "焊缝"),
+        ("轴成寿命", "轴承寿命", "轴承"),
+        ("齿论接触应力", "齿轮", "齿轮"),
+        ("弹黄刚度", "弹簧刚度", "弹簧"),
+        ("压力溶器壁厚", "压力容器", "压力容器"),
+        ("luoshuan niuju", "螺栓 扭矩", "螺栓"),
+        ("luo shuan niu ju", "螺栓 扭矩", "螺栓"),
+        ("fenghezai", "风荷载", "风荷载"),
+    ],
+)
+def test_chinese_by_sound(query: str, read: str, expect: str) -> None:
+    found = api.search_calculations(query)
+    assert read in [c["to"] for c in found["spelling_corrections"]]
+    index = default_registry.index()
+    first = next(d for d in index.documents if d.id == found["calculations"][0]["id"])
+    assert any(expect in fld.cjk for fld in first.fields)
+
+
+def test_correct_chinese_is_left_alone() -> None:
+    """Words of a question that happen to sound like a term must rarely be taken for a slip."""
+    index = default_registry.index()
+    queries = [case["query"] for case in QUESTIONS if any("㐀" <= ch <= "鿿" for ch in case["query"])]
+    changed = [q for q in queries if any("㐀" <= ch <= "鿿" for c in index.parse(q)[1] for ch in c["to"])]
+    assert len(changed) / len(queries) < 0.01, changed
