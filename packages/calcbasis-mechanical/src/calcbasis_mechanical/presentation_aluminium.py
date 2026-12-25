@@ -119,6 +119,42 @@ ALUMINIUM_GROUPS = {
 }
 
 ALUMINIUM = {
+    "mechanical/A-2406": {
+        "group": "aluminium-members",
+        "slug": "a-2406-russian-aluminium-column",
+        "guidance": (
+            "Use this for a column that must follow the Russian code. Start with type 1 for tubes, box and "
+            "I-sections, and type 2 for tees, angles and channels. An open U-section can twist: close it "
+            "with battens if the result warns you. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-4304": {
+        "group": "aluminium-combined",
+        "slug": "a-4304-russian-aluminium-beam-column",
+        "guidance": (
+            "Use this for a column with a moment that must follow the Russian code. Give the slenderness out "
+            "of the plane of bending as well, because an open I-section often fails that way first. If it "
+            "does, add a side support or close the section. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-9301": {
+        "group": "aluminium-shells",
+        "slug": "a-9301-aluminium-gusset-joint",
+        "guidance": (
+            "Use this for a first size of the round plates in an aluminium lattice shell. If buckling "
+            "governs, a thicker plate or a smaller free middle helps much more than a stronger alloy. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/A-9608": {
+        "group": "aluminium-decks",
+        "slug": "a-9608-aluminium-concrete-composite-beam",
+        "guidance": (
+            "Use this to see what a concrete slab adds to an aluminium beam. The moment often doubles, but "
+            "only if the connectors carry the full force between slab and beam, so check their number first. "
+            "It is part of the hosted service."
+        ),
+    },
     "mechanical/A-1613": {
         "group": "aluminium-beams",
         "slug": "a-1613-csm-aluminium-continuous-beam",
