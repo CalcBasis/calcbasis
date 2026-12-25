@@ -3025,6 +3025,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Q-3104": ("multistage pump thrust balance opposed impellers", "多级泵 总轴向力"),
     "mechanical/Q-3106": ("line shaft pump down thrust", "立式长轴泵 推力"),
+    "mechanical/Q-3203": ("rotor resonance margin variable speed", "转子 临界转速 裕度 变频"),
     "mechanical/Q-3206": ("vane passing frequency", "fan tone frequency", "叶频"),
     "mechanical/Q-3302": (
         "mechanical seal flush flow",
@@ -3067,6 +3068,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Q-4105": ("peristaltic pump flow", "tube pump rpm to flow", "蠕动泵 转速 流量"),
     "mechanical/Q-4201": ("eductor sizing", "water jet pump efficiency", "喷射泵 流量比 扬程比"),
+    "mechanical/Q-4205": (
+        "ram pump delivery",
+        "水锤泵 计算",
+        "hydraulic ram pump",
+        "hydraulic ram pump flow efficiency",
+    ),
     "mechanical/Q-4206": (
         "priming time suction pipe",
         "真空泵 引水 时间",
@@ -3201,6 +3208,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "fan flexible connection thrust restraint",
         "风管 弯头 推力",
     ),
+    "mechanical/Q-6203": ("fan wheel maximum safe speed blade", "风机 叶轮 强度 超速"),
     "mechanical/Q-6205": ("axial fan blade force", "轴流风机 叶片 受力"),
     "mechanical/Q-6206": ("jet fans road tunnel", "公路隧道 射流风机"),
     "mechanical/Q-6302": (
@@ -3226,6 +3234,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "压缩机效率",
         "compressor efficiency from temperature",
     ),
+    "mechanical/Q-7004": ("polytropic efficiency real gas compressor test", "真实气体 多变效率"),
     "mechanical/Q-7007": (
         "gas mixture properties from composition",
         "混合气 平均分子量",
@@ -3269,10 +3278,20 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Q-7106": ("two compressors on one pipeline load sharing", "离心压缩机 并联 喘振"),
     "mechanical/Q-7107": ("centrifugal compressor capacity control power", "压缩机 部分负荷 功率 对比"),
+    "mechanical/Q-7108": ("centrifugal compressor coupling power bearing loss", "压缩机 轴功率 轴承损失"),
     "mechanical/Q-7109": ("aeration blower hot humid altitude", "高原 鼓风机 风量", "鼓风机 夏天"),
     "mechanical/Q-7110": ("diffused aeration pressure", "sewage works blower", "曝气风机选型"),
     "mechanical/Q-7111": ("chiller compressor cooling capacity from displacement", "制冷 压缩机 排量 COP"),
     "mechanical/Q-7201": ("near surge", "离喘振多远"),
+    "mechanical/Q-7202": (
+        "surge control line recycle mass flow",
+        "防喘振阀 流量",
+        "gas recycled to keep compressor out of surge",
+        "keep compressor out of surge recycle",
+        "防喘振 回流 多少 气体",
+        "压缩机 防喘振 回流",
+    ),
+    "mechanical/Q-7203": ("compressor trip coastdown surge time", "紧急停车 压缩机 喘振 热旁通"),
     "mechanical/Q-7208": ("stonewall of a centrifugal compressor", "离心压缩机 最大流量 堵塞"),
     "mechanical/Q-7209": ("settling out pressure", "SOP compressor", "equalised pressure after shutdown", "停机均压"),
     "mechanical/Q-7301": (
@@ -3282,6 +3301,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "centrifugal compressor wheel pressure ratio",
     ),
     "mechanical/Q-7303": ("vaneless diffuser outlet Mach number radius ratio", "扩压器 出口马赫数"),
+    "mechanical/Q-7304": ("axial compressor velocity triangle reaction", "轴流压缩机 级 速度三角形"),
     "mechanical/Q-8002": ("piston compressor displacement", "clearance pocket", "活塞式压缩机排气量"),
     "mechanical/Q-8003": ("compressor bore from capacity", "cylinder diameter compressor stage", "压缩机缸径"),
     "mechanical/Q-8004": ("平均有效压力 指示功率"),
@@ -3326,6 +3346,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "oil cooler heat load compressor",
         "螺杆机高温",
     ),
+    "mechanical/Q-8105": ("rotary vane compressor cell volume", "滑片 压缩机 计算"),
     "mechanical/Q-8106": (
         "water ring pump service liquid flow",
         "水环泵 水温 抽气量",

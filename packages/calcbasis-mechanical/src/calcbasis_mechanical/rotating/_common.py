@@ -478,3 +478,51 @@ def between(rows, x: float, name: str) -> float:
     i = next((i for i, r in enumerate(rows[1:]) if r["flow"] >= x), len(rows) - 2)
     a, b = rows[i], rows[i + 1]
     return a[name] + (x - a["flow"]) / (b["flow"] - a["flow"]) * (b[name] - a[name])
+
+
+RAM_CYCLE = _own(
+    "Cycle of a hydraulic ram",
+    "Water column that speeds up against its own friction, then slows down in steps while it feeds the delivery pipe.",
+)
+SCHULTZ = Source(
+    title="Polytropic analysis of centrifugal compressors",
+    publisher="American Society of Mechanical Engineers",
+    year=1962,
+    section="Polytropic work factor",
+    license_status="citation_only",
+    note="J. M. Schultz, Journal of Engineering for Power. The equations were read as restated in M. S. Evans and S. Huble, "
+    "Centrifugal compressor performance: making enlightened analysis decisions, Texas A&M University, 2017, equations "
+    "(3) to (10): https://oaktrust.library.tamu.edu/bitstream/1969.1/166782/1/11_Evans.pdf",
+)
+BOTROS = Source(
+    title="A new approach to designing centrifugal compressor surge control systems",
+    publisher="Texas A&M University",
+    section="Inertia number, table 6",
+    license_status="citation_only",
+    url="https://oaktrust.library.tamu.edu/bitstream/1969.1/162142/1/T12.pdf",
+    note="K. Botros, J. Grose and S. Hill. Limits of 30 and 100 for the inertia number; station 8 of table 6 is a "
+    "verification case.",
+)
+COASTDOWN = _own(
+    "Coastdown of a compressor after a trip",
+    "The rotor gives its energy to the gas; the power falls with the cube of the speed and the surge head with its square.",
+)
+NASA_SP36 = Source(
+    title="NASA SP-36: Aerodynamic design of axial-flow compressors",
+    publisher="National Aeronautics and Space Administration",
+    year=1965,
+    section="Equations (54) and (266)",
+    license_status="public_domain",
+    url="https://ntrs.nasa.gov/citations/19650013744",
+    note="Diffusion factor, read on the printed page 203, and its limit of about 0.6 for the blades tested.",
+)
+RECYCLE = _own("Mass and heat balance of a recycle line", "The machine moves the net flow and the flow that goes back.")
+VANE_CELL = _own(
+    "Cell between two vanes of an eccentric rotor",
+    "Area between rotor and cylinder over the angle between two vanes, integrated without simplification.",
+)
+RESONANCE = _own("Resonance diagram", "Speeds at which a multiple of the shaft speed meets a natural frequency.")
+BLADE_LOAD = _own(
+    "Fan blade under centrifugal load",
+    "The blade is a flat strip between two plates; its own mass times the centrifugal acceleration bends it.",
+)

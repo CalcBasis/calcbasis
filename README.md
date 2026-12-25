@@ -653,19 +653,19 @@ the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 139 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 148 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 13 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 25 |
-| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 15 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 26 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 16 |
 | [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 14 |
-| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 16 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 17 |
-| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 17 |
+| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 17 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 22 |
+| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 18 |
 | [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 8 |
 | [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 14 |
 
@@ -692,7 +692,9 @@ refrigeration compressors, liquid ring pumps, steam turbine drives, loads on fou
 hydraulic power recovery, fan laws, the fan efficiency of the European Union, axial fan thrust, duct thrust, acoustic
 resonance of compressor pipes, air cycle refrigeration, the noise of pumps, fans, motors and plant rooms, slurry pumps
 in series, thrust of multistage and vertical pumps, sealless pumps, pipeline filling, compressors in parallel and at
-reduced flow, compressor impellers and vaneless diffusers, indicator diagrams, and compressor flywheels.
+reduced flow, compressor impellers and vaneless diffusers, indicator diagrams, compressor flywheels, hydraulic rams,
+real gas polytropic work, anti-surge recycle, surge at a trip, axial compressor stages, sliding vane compressors, fan
+blade stress, and separation of critical speeds.
 
 </details>
 

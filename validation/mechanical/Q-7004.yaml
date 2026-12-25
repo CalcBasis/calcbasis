@@ -1,0 +1,168 @@
+calculation: mechanical/Q-7004
+cases:
+- id: Q-7004-V1
+  title: Dense van der Waals gas
+  kind: hand_calculation
+  source: States from the van der Waals equation, work by quadrature of v dp (scipy).
+  inputs:
+    suction_pressure: 6000 kPa
+    discharge_pressure: 12000 kPa
+    suction_volume: 0.0231889928631278 m**3/kg
+    discharge_volume: 0.0146473948740003 m**3/kg
+    isentropic_volume: 0.0140668620561434 m**3/kg
+    suction_enthalpy: 615.887533432861 kJ/kg
+    discharge_enthalpy: 749.011974420029 kJ/kg
+    isentropic_enthalpy: 721.850607365237 kJ/kg
+    mass_flow: 90000 kg/hour
+  expect:
+    no_warnings: true
+    results:
+      polytropic_work:
+        value: 108.205263
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      polytropic_efficiency:
+        value: 0.8128129
+        unit: '1'
+        rel_tol: 1.0e-06
+      isentropic_efficiency:
+        value: 0.795970095
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_work:
+        value: 133.124441
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      schultz_factor:
+        value: 0.99597265
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_exponent:
+        value: 1.50875971
+        unit: '1'
+        rel_tol: 1.0e-06
+      isentropic_volume_exponent:
+        value: 1.38669401
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_power:
+        value: 3328.11102
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-7004-V2
+  title: Thin gas
+  kind: hand_calculation
+  source: The factor is close to 1.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 300 kPa
+    suction_volume: 1.51636089048121 m**3/kg
+    discharge_volume: 0.686303959124393 m**3/kg
+    isentropic_volume: 0.653376545632486 m**3/kg
+    suction_enthalpy: 649.400775656785 kJ/kg
+    discharge_enthalpy: 881.441914131068 kJ/kg
+    isentropic_enthalpy: 839.315305504067 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      polytropic_work:
+        value: 194.865307
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      polytropic_efficiency:
+        value: 0.839787755
+        unit: '1'
+        rel_tol: 1.0e-06
+      isentropic_efficiency:
+        value: 0.818451983
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_work:
+        value: 232.041138
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      schultz_factor:
+        value: 0.999950096
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_exponent:
+        value: 1.38582794
+        unit: '1'
+        rel_tol: 1.0e-06
+      isentropic_volume_exponent:
+        value: 1.30489693
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7004-B1
+  title: Ideal gas without losses
+  kind: boundary
+  source: All efficiencies and the factor are 1.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 300 kPa
+    suction_volume: 0.8 m**3/kg
+    discharge_volume: 0.3649968284379205 m**3/kg
+    isentropic_volume: 0.3649968284379205 m**3/kg
+    suction_enthalpy: 280.0000000000001 kJ/kg
+    discharge_enthalpy: 383.2466698598166 kJ/kg
+    isentropic_enthalpy: 383.2466698598166 kJ/kg
+  expect:
+    results:
+      schultz_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      polytropic_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      isentropic_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_exponent:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7004-R1
+  title: Volume that grows
+  kind: reject
+  source: Discharge volume above the suction volume.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 300 kPa
+    suction_volume: 1.51636089048121 m**3/kg
+    discharge_volume: 9 m**3/kg
+    isentropic_volume: 0.653376545632486 m**3/kg
+    suction_enthalpy: 649.400775656785 kJ/kg
+    discharge_enthalpy: 881.441914131068 kJ/kg
+    isentropic_enthalpy: 839.315305504067 kJ/kg
+  expect_error: invalid_value
+- id: Q-7004-R2
+  title: Enthalpies out of order
+  kind: reject
+  source: Isentropic end above the real one.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 300 kPa
+    suction_volume: 1.51636089048121 m**3/kg
+    discharge_volume: 0.686303959124393 m**3/kg
+    isentropic_volume: 0.653376545632486 m**3/kg
+    suction_enthalpy: 649.400775656785 kJ/kg
+    discharge_enthalpy: 881.441914131068 kJ/kg
+    isentropic_enthalpy: 9000 kJ/kg
+  expect_error: invalid_value
+- id: Q-7004-R3
+  title: Volumes in the wrong unit
+  kind: reject
+  source: Ten times too large.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 300 kPa
+    suction_volume: 15.1636089048121 m**3/kg
+    discharge_volume: 6.86303959124393 m**3/kg
+    isentropic_volume: 6.53376545632486 m**3/kg
+    suction_enthalpy: 649.400775656785 kJ/kg
+    discharge_enthalpy: 881.441914131068 kJ/kg
+    isentropic_enthalpy: 839.315305504067 kJ/kg
+  expect_error: out_of_scope

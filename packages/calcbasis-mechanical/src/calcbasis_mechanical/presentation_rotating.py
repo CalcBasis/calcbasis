@@ -131,6 +131,7 @@ ROTATING_SYMBOLS = {
     "Q_15": r"Q_{15}",
     "Q_20": r"Q_{20}",
     "Q_60": r"Q_{60}",
+    "Δt_o": r"\Delta t_o",
     "Δt_z": r"\Delta t_z",
     "ΔL_b": r"\Delta L_b",
     "Δη": r"\Delta \eta",
@@ -707,6 +708,20 @@ ROTATING = {
             r"F_a = F_h + W - F_m, \quad F_s = s_a F_h + W - \frac{z \rho Q_a^2}{A_0}",
         ],
     },
+    "mechanical/Q-3203": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3203-critical-speed-separation-margin",
+        "featured_case": "Q-3203-V1",
+        "guidance": (
+            "Calculate the critical speeds with mechanical/M-2104 to M-2108 first. For a drive with "
+            "variable speed enter the whole range, since a resonance somewhere inside can hardly be "
+            "avoided by operators; lock out a band of speeds if nothing else helps."
+        ),
+        "formulas_latex": [
+            r"N_r = \frac{N_c}{k}",
+            r"m = \frac{N_a - N_r}{N_a} \;\text{below}, \quad m = \frac{N_r - N_b}{N_b} \;\text{above}",
+        ],
+    },
     "mechanical/Q-3206": {
         "group": "centrifugal-pumps",
         "slug": "q-3206-blade-pass-frequency",
@@ -947,6 +962,24 @@ ROTATING = {
             r"\eta = M N, \quad p_D = \frac{N p_1 + p_2}{1 + N}",
             r"c_n = \sqrt{\frac{2 (p_1 - p_2)/\rho}{(1 + K_p) - (1 + K_s) m^2}}",
             r"p_{2r} = p_v + \sigma_L \frac{\rho}{2} (m c_n)^2",
+        ],
+    },
+    "mechanical/Q-4205": {
+        "group": "displacement-pumps",
+        "slug": "q-4205-hydraulic-ram-pump",
+        "featured_case": "Q-4205-V1",
+        "guidance": (
+            "Measure the steady velocity with the waste valve held open. A valve that closes early gives "
+            "a good efficiency but little water; a late closure gives more water and wastes more. Set the "
+            "closing velocity by the weight or the stroke of the waste valve, and compare the strokes per "
+            "minute with the pump on site."
+        ),
+        "formulas_latex": [
+            r"t_a = \frac{L c_M}{2 g H} \ln \frac{1 + \lambda}{1 - \lambda}, \quad \lambda = \frac{c_p}{c_M}",
+            r"V_w = \frac{A L c_M^2}{2 g H} \ln \frac{1}{1 - \lambda^2}",
+            r"c_J = \frac{g (h + h_f - H)}{a}, \quad k = \left\lfloor \frac{c_p/c_J + 1}{2} \right\rfloor",
+            r"t_d = \frac{2 k L}{a}, \quad V_q = A t_d (c_p - k c_J)",
+            r"q = \frac{V_q}{t_a + t_d + t_r}, \quad \eta = \frac{V_q h}{(V_w + V_q) H}",
         ],
     },
     "mechanical/Q-4206": {
@@ -1430,6 +1463,22 @@ ROTATING = {
             r"F_b = 2 F_s \sin\frac{\theta}{2}, \quad F_x = F_s (1 - \cos\theta), \quad F_y = F_s \sin\theta",
         ],
     },
+    "mechanical/Q-6203": {
+        "group": "fans-ducts",
+        "slug": "q-6203-fan-blade-centrifugal-stress",
+        "featured_case": "Q-6203-V1",
+        "guidance": (
+            "Radial blades carry their load as a pull and hardly bend, which is why they stand high "
+            "speeds; flat backward blades bend most. Use the largest speed the drive can reach, not only "
+            "the rated one. When the speed of an old fan is to be raised, the stress grows with its "
+            "square, so ask the maker for the largest safe speed."
+        ),
+        "formulas_latex": [
+            r"q = \rho_m t \omega^2 r \cos \beta + \Delta p_b",
+            r"\sigma_b = \frac{3 q b^2}{4 t^2} \;\text{hinged}, \quad \frac{q b^2}{2 t^2} \;\text{clamped}",
+            r"f = \frac{5 q b^4}{32 E t^3} \;\text{hinged}, \quad \frac{q b^4}{32 E t^3} \;\text{clamped}",
+        ],
+    },
     "mechanical/Q-6205": {
         "group": "fans-ducts",
         "slug": "q-6205-axial-fan-rotor-thrust",
@@ -1511,6 +1560,23 @@ ROTATING = {
             r"r_T = \frac{T_2}{T_1} = r^{\kappa / \eta_p} = 1 + \frac{r^\kappa - 1}{\eta_s}",
             r"e_p = \frac{\kappa \ln r}{\ln r_T}, \quad e_s = \frac{r^\kappa - 1}{r_T - 1}",
             r"n = \frac{1}{1 - \kappa / e_p}",
+        ],
+    },
+    "mechanical/Q-7004": {
+        "group": "gas-compression",
+        "slug": "q-7004-schultz-polytropic-work",
+        "featured_case": "Q-7004-V1",
+        "guidance": (
+            "Take the three states from a gas property program: suction from pressure and temperature, "
+            "discharge from pressure and temperature, and the isentropic end from the discharge pressure "
+            "and the suction entropy. Use mechanical/Q-7001 when the gas is nearly ideal. An efficiency "
+            "that looks too good most often comes from a wrong discharge temperature."
+        ),
+        "formulas_latex": [
+            r"n = \frac{\ln(p_2/p_1)}{\ln(v_1/v_2)}, \quad n_s = \frac{\ln(p_2/p_1)}{\ln(v_1/v_{2s})}",
+            r"f = \frac{h_{2s} - h_1}{\frac{n_s}{n_s - 1} (p_2 v_{2s} - p_1 v_1)}",
+            r"w_p = f \frac{n}{n - 1} (p_2 v_2 - p_1 v_1)",
+            r"\eta_p = \frac{w_p}{h_2 - h_1}, \quad \eta_s = \frac{h_{2s} - h_1}{h_2 - h_1}",
         ],
     },
     "mechanical/Q-7007": {
@@ -1628,6 +1694,22 @@ ROTATING = {
             r"\text{recycle: } w_c(Q_r) = w, \quad x_r = 1 - \frac{Q}{Q_r}",
         ],
     },
+    "mechanical/Q-7108": {
+        "group": "gas-compression",
+        "slug": "q-7108-compressor-shaft-power",
+        "featured_case": "Q-7108-V1",
+        "guidance": (
+            "On a machine in service the flow and the temperature rise of the oil give the bearing loss "
+            "within a few percent. Take the largest gas power of all duty points, mostly the one with "
+            "cold suction or heavy gas. Count the oil of the gear separately, since its loss is in the "
+            "gear efficiency."
+        ),
+        "formulas_latex": [
+            r"P_i = P_g (1 + x_l), \quad P_b = \rho_o Q_o c_o \Delta t_o",
+            r"P_c = P_i + P_b + P_s, \quad P_d = \frac{P_c}{\eta_g}",
+            r"\eta_m = \frac{P_i}{P_c}, \quad P_n = (1 + r) P_d",
+        ],
+    },
     "mechanical/Q-7109": {
         "group": "gas-compression",
         "slug": "q-7109-blower-site-correction",
@@ -1693,6 +1775,39 @@ ROTATING = {
             r"H_{max} = H_s \left( \frac{Q}{Q_s} \right)^2, \quad t_d = 1 - \frac{Q_c}{Q}",
         ],
     },
+    "mechanical/Q-7202": {
+        "group": "gas-compression",
+        "slug": "q-7202-anti-surge-recycle-flow",
+        "featured_case": "Q-7202-V1",
+        "guidance": (
+            "The opening flow tells the plant how far it can turn down before power is wasted. Every "
+            "machine or section with a surge limit of its own needs its own recycle. Ask the maker of the "
+            "control system for the factor of the valve; a valve that is far too large is hard to control "
+            "at small openings."
+        ),
+        "formulas_latex": [
+            r"Q_c = (1 + b) Q_{su}",
+            r"Q = \frac{Z R (m_n T_1 + m_r T_r)}{M p_1}",
+            r"m_r = \frac{M p_1 Q_c/(Z R) - m_n T_1}{T_r}",
+            r"P_r = m_r w, \quad m_v = \frac{k_v M p_1 Q_{su}}{Z R T_r}",
+        ],
+    },
+    "mechanical/Q-7203": {
+        "group": "gas-compression",
+        "slug": "q-7203-compressor-surge-at-trip",
+        "featured_case": "Q-7203-V1",
+        "guidance": (
+            "Count only the parts that turn with the compressor: for a gas turbine with two shafts the "
+            "power turbine, not the gas generator. The way of the wave counts from the recycle valve to "
+            "the flange that it reaches first. Placing the valve close to the machine helps more than a "
+            "larger valve."
+        ),
+        "formulas_latex": [
+            r"n_s = \sqrt{\frac{H_o}{H_{so}}}, \quad P = \frac{m H_o}{\eta}",
+            r"I \omega \frac{d\omega}{dt} = -P \left( \frac{\omega}{\omega_o} \right)^3, \quad t_s = \frac{I \omega_o^2}{P} \left( \frac{1}{n_s} - 1 \right)",
+            r"\tau = t_v + \frac{L}{a}, \quad N_I = \frac{I \omega_o^2}{m_{so} H_{so} \tau}",
+        ],
+    },
     "mechanical/Q-7208": {
         "group": "gas-compression",
         "slug": "q-7208-compressor-choke-flow",
@@ -1754,6 +1869,23 @@ ROTATING = {
             r"\rho_3 c_{m3} R B = \rho_2 c_{m2}",
             r"p_{03} = p_{02} - \omega (p_{02} - p_2), \quad T_{03} = T_{02}",
             r"C_p = \frac{p_3 - p_2}{p_{02} - p_2}",
+        ],
+    },
+    "mechanical/Q-7304": {
+        "group": "gas-compression",
+        "slug": "q-7304-axial-compressor-stage",
+        "featured_case": "Q-7304-V1",
+        "guidance": (
+            "Start at the mean diameter with a reaction near one half, where rotor and stator share the "
+            "load. Then check the hub, where the blades move slowest, and the tip, where the Mach number "
+            "is highest. More blades lower the diffusion factor but add friction."
+        ),
+        "formulas_latex": [
+            r"c_{u1} = c_a \tan \alpha_1, \quad c_{u2} = u - c_a \tan \beta_2, \quad w = u (c_{u2} - c_{u1})",
+            r"\Pi = \left( 1 + \frac{\eta w}{c_p T_{01}} \right)^{k/(k-1)}",
+            r"r = 1 - \frac{c_{u1} + c_{u2}}{2 u}",
+            r"D_r = 1 - \frac{w_2}{w_1} + \frac{c_{u2} - c_{u1}}{2 \sigma_r w_1}",
+            r"D_s = 1 - \frac{c_1}{c_2} + \frac{c_{u2} - c_{u1}}{2 \sigma_s c_2}",
         ],
     },
     "mechanical/Q-8002": {
@@ -1965,6 +2097,23 @@ ROTATING = {
             r"m_o = \rho_o Q_o",
             r"q_o = m_o c_o (t_2 - t_o), \quad y_o = \frac{q_o}{P}",
             r"p_v(t_{dp}) = \varphi\, p_v(t_1) \frac{p_2}{p_1}",
+        ],
+    },
+    "mechanical/Q-8105": {
+        "group": "displacement-compressors",
+        "slug": "q-8105-sliding-vane-compressor",
+        "featured_case": "Q-8105-V1",
+        "guidance": (
+            "The edge of the outlet port sets the built-in ratio. Choose it for the pressure at which the "
+            "machine runs most of the time: both compressing too far and too little cost work. More vanes "
+            "give a higher ratio with the same port and share the pressure difference among more cells, "
+            "but they add friction."
+        ),
+        "formulas_latex": [
+            r"e_x = \frac{D - d}{2}, \quad \rho(\theta) = e_x \cos\theta + \sqrt{(D/2)^2 - e_x^2 \sin^2\theta}",
+            r"V(\theta) = L \left\{ \int_{\theta - \pi/z}^{\theta + \pi/z} \frac{\rho^2 - (d/2)^2}{2} \, d\varphi - s \, \frac{h_1 + h_2}{2} \right\}",
+            r"V_h = z V(0), \quad Q = \lambda N V_h",
+            r"v_i = \frac{V(0)}{V(\theta_{open})}, \quad \pi_i = v_i^n",
         ],
     },
     "mechanical/Q-8106": {

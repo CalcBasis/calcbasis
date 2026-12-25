@@ -505,3 +505,56 @@ def test_moving_masses_do_no_work_over_a_turn():
     heavy = _run("Q-8008", acting="double", cranks=[{"angle": "0 deg"}], moving_mass="80 kg", **base)
     assert heavy["work_per_turn"] == pytest.approx(light["work_per_turn"], rel=1e-12)
     assert heavy["energy_swing"] != pytest.approx(light["energy_swing"], rel=1e-3)
+
+
+def test_ram_with_many_waves_gives_the_energy_of_a_rigid_column():
+    # with many pressure waves the lifted volume times the head difference equals the kinetic energy of the column
+    r = _run(
+        "Q-4205",
+        drive_head="2 m",
+        delivery_head="6 m",
+        pipe_length="20 m",
+        pipe_diameter="100 mm",
+        steady_velocity="3 m/s",
+        closing_velocity="2 m/s",
+    )
+    lifted = r["daily_volume"] / (1440.0 * r["beats"])
+    area = math.pi / 4.0 * 0.1**2
+    assert r["delivery_steps"] > 20
+    assert lifted == pytest.approx(area * 20.0 * 2.0**2 / (2.0 * 9.80665 * 4.0), rel=1e-3)
+
+
+def test_recycle_brings_the_machine_to_its_control_line():
+    r = _run(
+        "Q-7202",
+        surge_flow="8000 m**3/h",
+        net_mass_flow="30000 kg/hour",
+        suction_pressure="500 kPa",
+        suction_temperature="25 degC",
+        recycle_temperature="45 degC",
+        molar_mass="28.96 g/mol",
+    )
+    density = 500.0 * 28.96 / (8.314462618 * (r["mixed_temperature"] + 273.15))
+    assert r["suction_mass_flow"] / density == pytest.approx(r["control_flow"], rel=1e-9)
+
+
+def test_more_vanes_raise_the_displacement():
+    base = {"cylinder_diameter": "200 mm", "rotor_diameter": "170 mm", "length": "250 mm", "outlet_angle": "40 deg"}
+    base |= {"speed": "1450 rpm", "volumetric_efficiency": 0.9, "exponent": 1.3}
+    sizes = [_run("Q-8105", vanes=z, **base)["displacement"] for z in (4, 6, 8, 12)]
+    assert sizes == sorted(sizes)
+
+
+def test_polytropic_work_lies_between_the_isentropic_and_the_real_work():
+    r = _run(
+        "Q-7004",
+        suction_pressure="100 kPa",
+        discharge_pressure="300 kPa",
+        suction_volume="0.8 m**3/kg",
+        discharge_volume="0.39 m**3/kg",
+        isentropic_volume=f"{0.8 * 3 ** (-1 / 1.4)} m**3/kg",
+        suction_enthalpy="280 kJ/kg",
+        discharge_enthalpy=f"{3.5 * 300 * 0.39} kJ/kg",
+        isentropic_enthalpy=f"{3.5 * 300 * 0.8 * 3 ** (-1 / 1.4)} kJ/kg",
+    )
+    assert r["isentropic_efficiency"] < r["polytropic_efficiency"] < 1.0

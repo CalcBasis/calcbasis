@@ -1,0 +1,19 @@
+---
+/** Hydraulic ram between a supply basin and a tank. Slots: H (drive head), h (delivery head), L (drive pipe), D (its bore), Qw (spilled water), q (lifted water). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 272" role="img" aria-label="Water runs down the drive pipe and spills until the waste valve closes; its momentum then lifts a part of it to the tank.">
+  <Defs />
+  <path d="M16 104 V150 H72 V104" fill="none" stroke="#14232b" stroke-width="2" /><rect x="17" y="114" width="54" height="35" fill="#cfe3ee" /><path d="M16 114 H72" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M72 134 L196 236 H292 V252 H190 L72 150 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" />
+  <path d="M214 236 V222 M234 236 V222 M206 218 H242" stroke="#14232b" stroke-width="2" /><path d="M224 218 V200" stroke="#14232b" stroke-width="2" />
+  <path d="M262 236 V222 H252 V172 Q252 156 270 156 Q288 156 288 172 V222 H278 V236" fill="#f6f9fa" stroke="#14232b" stroke-width="2" /><path d="M253 200 H287 V221 H253 Z" fill="#cfe3ee" /><path d="M262 228 H278" stroke="#14232b" stroke-width="2" stroke-width="3" />
+  <path d="M288 206 H344 V44 M288 216 H354 V44" fill="none" stroke="#14232b" stroke-width="2" /><path d="M330 44 V22 M330 44 H400 V22" fill="none" stroke="#14232b" stroke-width="2" /><rect x="331" y="28" width="68" height="15" fill="#cfe3ee" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="98" y1="163" x2="142" y2="200" marker-end="url(#ah)" /><line x1="204" y1="214" x2="186" y2="196" marker-end="url(#ah)" /><line x1="349" y1="150" x2="349" y2="96" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="30" y1="152" x2="30" y2="236" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M24 236 H190" /><line x1="424" y1="30" x2="424" y2="235" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M296 236 H432 M402 29 H432" /><line x1="64" y1="166" x2="166" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.H} x={22} y={200} anchor="end" /><Sym s={l.h} x={432} y={136} /><Sym s={l.L} x={102} y={222} anchor="end" /><Sym s={l.D} x={132} y={176} /><Sym s={l.Qw} x={180} y={190} anchor="end" /><Sym s={l.q} x={360} y={120} /></g>
+  <g class="note"><text x="44" y="96" text-anchor="middle">supply</text><text x="216" y="176" text-anchor="middle">waste valve</text><text x="270" y="148" text-anchor="middle">air vessel</text><text x="366" y="14" text-anchor="middle">tank</text></g>
+</svg>

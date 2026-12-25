@@ -35,6 +35,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'balance-drum' | 'decoupler-loop' | 'building-zones' | 'priming-line' | 'machine-base'
   | 'jet-pump' | 'plant-room' | 'duct-bend-thrust' | 'choke-filter' | 'hand-pump'
   | 'stage-thrust' | 'vertical-pump' | 'sealless-pump' | 'pipe-filling' | 'vaneless-diffuser' | 'valve-events'
+  | 'hydraulic-ram' | 'recycle-loop' | 'axial-stage' | 'vane-compressor' | 'fan-blade'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8670,6 +8671,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { p1: 'p_1', Q1: 'Q_1', p2: 'p_2', Q2: 'Q_2', dn: 'd_n', dt: 'd_t', pD: 'p_D' },
     caption: 'The jet drags the suction liquid along, and both mix in the throat. The area ratio is that of the nozzle to the throat.',
   },
+  'mechanical/Q-4205': {
+    figure: 'hydraulic-ram', title: 'Drive pipe, valves and tank',
+    labels: { H: 'H', h: 'h', L: 'L', D: 'D', Qw: 'Q_w', q: 'q' },
+    caption: 'Both heads count from the waste valve. The air vessel smooths the flow to the tank.',
+  },
   'mechanical/Q-4206': {
     figure: 'priming-line', title: 'Air in the suction pipe',
     labels: { Hs: 'H_s', D: 'D', V0: 'V_0', S: 'S', pa: 'p_a' },
@@ -8750,6 +8756,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { p: 'p', Q: 'Q', A: 'A', Fp: 'F_p', Fb: 'F_b', th: 'θ' },
     caption: 'The supports must take the force on the bend, and the mounts of the fan the force at the connector.',
   },
+  'mechanical/Q-6203': {
+    figure: 'fan-blade', title: 'Blade between back plate and shroud',
+    labels: { r: 'r', b: 'b', t: 't', l: 'l', be: 'β', N: 'N', f: 'f' },
+    caption: 'Left: section through the axis with the bent blade in red. Right: blades that lean backward.',
+  },
   'mechanical/Q-6206': {
     figure: 'tunnel-jet-fans', title: 'Jet fans in a tunnel',
     labels: { L: 'L', vt: 'v_t', vj: 'v_j', pa: 'Δ p_a', At: 'A_t' },
@@ -8765,10 +8776,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { H: 'H', Q: 'Q', Qsg: 'Q_sg', Qr: 'Q_r' },
     caption: 'At the same head the machine surges at the flow on the red line. Left of the control line the recycle valve opens.',
   },
+  'mechanical/Q-7202': {
+    figure: 'recycle-loop', title: 'Recycle line with valve and cooler',
+    labels: { mn: 'm_n', mr: 'm_r', t1: 't_1', tr: 't_r', tm: 't_m', Qc: 'Q_c' },
+    caption: 'The machine moves the gas for the plant and the gas that goes back.',
+  },
   'mechanical/Q-7303': {
     figure: 'vaneless-diffuser', title: 'Spiral path in the diffuser',
     labels: { M2: 'M_2', a2: 'α_2', M3: 'M_3', a3: 'α_3', p2: 'p_2', p3: 'p_3', R: 'R' },
     caption: 'The angles are measured against the circumference. R is the outlet radius over the inlet radius.',
+  },
+  'mechanical/Q-7304': {
+    figure: 'axial-stage', title: 'Rotor and stator blades',
+    labels: { ca: 'c_a', u: 'u', b1: 'β_1', b2: 'β_2', a1: 'α_1', a2: 'α_2' },
+    caption: 'Angles count from the axis. β belongs to the velocity seen from the rotor, α to that seen from the casing.',
   },
   'mechanical/Q-8002': {
     figure: 'indicator-diagram', title: 'Pressure in the cylinder',
@@ -8799,6 +8820,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'lobe-blower', title: 'Gas carried between lobes and casing',
     labels: { Q1: 'Q_1', t1: 't_1', p1: 'p_1', p2: 'p_2', t2: 't_2', N: 'N', Vg: 'V_g' },
     caption: 'Nothing is compressed on the way. The gas on the discharge side flows back into each pocket and compresses it at once.',
+  },
+  'mechanical/Q-8105': {
+    figure: 'vane-compressor', title: 'Rotor, vanes and cells',
+    labels: { D: 'D', d: 'd', Vc: 'V_c', ex: 'e_x', to: 'θ_o' },
+    caption: 'The dark cell has its largest volume. The outlet angle counts from the line of contact at the top.',
   },
   'mechanical/Q-8305': {
     figure: 'outgassing-decay', title: 'Outgassing over the time',
