@@ -1839,6 +1839,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-6110": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "The prying force is no longer reported below zero.",
+            "reason": "When mode 2a ruled with a resistance above the sum of the elastic bolt forces, the difference was returned as a negative prying force.",
+            "effect_on_results": "Only prying_force in that case: it is now 0. Resistance, utilization and failure mode do not change.",
+            "pr": 616,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-6201": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
@@ -2181,6 +2191,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-9506": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 600},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A pin hole that leaves no net section in the spigot or the receiver is refused.",
+            "reason": "With a pin wider than about 0.79 of the spigot diameter the net section was negative. The negative tension resistance then dropped out of the utilization, and the coupling could be reported as passing.",
+            "effect_on_results": "Only for such pins: the calculation returned a negative spigot_tension with a utilization from the other modes alone and now returns invalid_value. No other result changes.",
+            "pr": 616,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-9507": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
@@ -4721,6 +4741,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-7603": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "No crack outputs when the whole section stays pressed under the frequent combination.",
+            "reason": "With tendons very close to the bottom the cracked section could have its neutral axis below the section. crack_ratio was then negative and the crack spacing had no meaning.",
+            "effect_on_results": "Only in that case: neutral_axis, crack_stress, crack_ratio and crack_spacing are no longer returned. The crack width was 0 and stays 0; no other result changes.",
+            "pr": 616,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-7604": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -14942,6 +14972,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-5405": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Discs for which the rule of equal force gives no reduced thickness are refused.",
+            "reason": "For very narrow discs no thickness between half and all of the plain one gives the same force at 0.75·h. The search then returned an end of its range without saying so, with a force ratio far from 1.",
+            "effect_on_results": "Only for such discs when reduced_thickness is not given: the calculation returned results for an arbitrary thickness and now returns out_of_scope. No other result changes.",
+            "pr": 616,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-5406": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
@@ -15179,6 +15219,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-7113": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Blocking teeth that lock themselves are refused.",
+            "reason": "With the tooth angle plus the friction angle at or above 90° the index torque was negative. The blocking safety was then negative and the warning no_blocking was given, the opposite of what happens.",
+            "effect_on_results": "Only for such teeth: the calculation returned a negative blocking_safety and now returns out_of_scope. No other result changes.",
+            "pr": 616,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-7114": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},

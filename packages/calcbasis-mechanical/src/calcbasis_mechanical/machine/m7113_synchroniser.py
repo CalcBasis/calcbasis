@@ -51,6 +51,12 @@ def _formula(v, ctx):
                 hint="Use more force, more cones or less drag.",
             )
         time = v["inertia"] * omega / (torque + drag)
+    if theta + math.atan(v["tooth_friction"]) >= math.pi / 2.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: with this tooth angle and friction the blocking teeth lock themselves.",
+            hint="The sleeve could never turn the ring aside. Blocking teeth have 45° to 65° from the shaft axis.",
+        )
     index = v["tooth_diameter"] / 2.0 / math.tan(theta + math.atan(v["tooth_friction"]))
     work = torque * omega * time / 2.0
     area = cones * math.pi * v["cone_diameter"] * v["cone_width"]  # mm², along the cone
@@ -85,7 +91,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Gearbox synchroniser: force, time and blocking",
-        version="1.0.0",
+        version="1.0.1",
         summary="Shift force or time of a cone synchroniser, whether its blocking teeth hold the sleeve back until the speeds are equal, and the friction work "
         "per area.",
         keywords=(
