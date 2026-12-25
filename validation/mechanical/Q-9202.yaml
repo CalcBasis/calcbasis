@@ -1,0 +1,417 @@
+calculation: mechanical/Q-9202
+cases:
+- id: Q-9202-V1
+  title: Backward curved fan of 900 mm
+  kind: hand_calculation
+  source: '9 blades at 1480 rpm give 222 Hz: 3 dB in the band of 250 Hz.'
+  inputs:
+    flow: 20000 m**3/h
+    static_pressure: 1000 Pa
+    fan_type: backward
+    wheel_diameter: 900 mm
+    speed: 1480 rpm
+    blades: 9
+  expect:
+    no_warnings: true
+    results:
+      overall_level:
+        value: 95.7680507
+        unit: dB
+        rel_tol: 1.0e-06
+      weighted_level:
+        value: 86.8239719
+        unit: dB
+        rel_tol: 0.002
+      off_peak_correction:
+        value: 0.0
+        unit: dB
+        abs_tol: 1.0e-06
+      level_63:
+        value: 89.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_125:
+        value: 89.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_250:
+        value: 91.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_500:
+        value: 83.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_1000:
+        value: 79.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_2000:
+        value: 72.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_4000:
+        value: 68.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_8000:
+        value: 66.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      blade_frequency:
+        value: 222.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: Q-9202-V2
+  title: Small forward curved fan away from its best point
+  kind: hand_calculation
+  source: Usual band 500 Hz, 9 dB for 70 % of the best efficiency.
+  inputs:
+    fan_type: forward
+    flow: 3000 m**3/h
+    static_pressure: 400 Pa
+    efficiency_share: 0.7
+  expect:
+    warnings:
+    - off_peak
+    results:
+      overall_level:
+        value: 98.9289287
+        unit: dB
+        rel_tol: 1.0e-06
+      weighted_level:
+        value: 84.9864013
+        unit: dB
+        rel_tol: 0.002
+      off_peak_correction:
+        value: 9.0
+        unit: dB
+        rel_tol: 1.0e-06
+      level_63:
+        value: 95.5833635
+        unit: dB
+        rel_tol: 1.0e-06
+      level_125:
+        value: 95.5833635
+        unit: dB
+        rel_tol: 1.0e-06
+      level_250:
+        value: 85.5833635
+        unit: dB
+        rel_tol: 1.0e-06
+      level_500:
+        value: 80.5833635
+        unit: dB
+        rel_tol: 1.0e-06
+      level_1000:
+        value: 78.5833635
+        unit: dB
+        rel_tol: 1.0e-06
+      level_2000:
+        value: 73.5833635
+        unit: dB
+        rel_tol: 1.0e-06
+      level_4000:
+        value: 68.5833635
+        unit: dB
+        rel_tol: 1.0e-06
+      level_8000:
+        value: 63.5833635
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9202-V3
+  title: Backward curved fan of 500 mm, two poles
+  kind: hand_calculation
+  source: 9 blades at 2950 rpm give 442.5 Hz.
+  inputs:
+    flow: 20000 m**3/h
+    static_pressure: 1000 Pa
+    fan_type: backward
+    wheel_diameter: 500 mm
+    speed: 2950 rpm
+    blades: 9
+  expect:
+    no_warnings: true
+    results:
+      overall_level:
+        value: 99.8893613
+        unit: dB
+        rel_tol: 1.0e-06
+      weighted_level:
+        value: 91.5170896
+        unit: dB
+        rel_tol: 0.002
+      off_peak_correction:
+        value: 0.0
+        unit: dB
+        abs_tol: 1.0e-06
+      level_63:
+        value: 94.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_125:
+        value: 94.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_250:
+        value: 92.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_500:
+        value: 91.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_1000:
+        value: 83.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_2000:
+        value: 77.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_4000:
+        value: 73.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_8000:
+        value: 68.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9202-V4
+  title: Own specific levels
+  kind: hand_calculation
+  source: Vane axial fan with 6 dB in the band of the tone, 12 blades at 1480 rpm.
+  inputs:
+    flow: 20000 m**3/h
+    static_pressure: 1000 Pa
+    fan_type: given
+    specific_levels:
+    - frequency: 63 Hz
+      level: 46 dB
+    - frequency: 125 Hz
+      level: 43 dB
+    - frequency: 250 Hz
+      level: 43 dB
+    - frequency: 500 Hz
+      level: 38 dB
+    - frequency: 1000 Hz
+      level: 37 dB
+    - frequency: 2000 Hz
+      level: 32 dB
+    - frequency: 4000 Hz
+      level: 28 dB
+    - frequency: 8000 Hz
+      level: 25 dB
+    blade_increment: 6 dB
+    speed: 1480 rpm
+    blades: 12
+  expect:
+    no_warnings: true
+    results:
+      overall_level:
+        value: 104.629576
+        unit: dB
+        rel_tol: 1.0e-06
+      weighted_level:
+        value: 96.3436097
+        unit: dB
+        rel_tol: 0.002
+      off_peak_correction:
+        value: 0.0
+        unit: dB
+        abs_tol: 1.0e-06
+      level_63:
+        value: 98.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_125:
+        value: 95.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_250:
+        value: 101.781251
+        unit: dB
+        rel_tol: 1.0e-06
+      level_500:
+        value: 90.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_1000:
+        value: 89.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_2000:
+        value: 84.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_4000:
+        value: 80.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_8000:
+        value: 77.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9202-B1
+  title: Wheel of exactly 30 inches
+  kind: boundary
+  source: Counts as small; 90 % of the best efficiency costs nothing.
+  inputs:
+    flow: 20000 m**3/h
+    static_pressure: 1000 Pa
+    fan_type: backward
+    wheel_diameter: 762 mm
+    efficiency_share: 0.9
+  expect:
+    no_warnings: true
+    results:
+      overall_level:
+        value: 100.368282
+        unit: dB
+        rel_tol: 1.0e-06
+      weighted_level:
+        value: 91.2023116
+        unit: dB
+        rel_tol: 0.002
+      off_peak_correction:
+        value: 0.0
+        unit: dB
+        abs_tol: 1.0e-06
+      level_63:
+        value: 94.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_125:
+        value: 94.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_250:
+        value: 95.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_500:
+        value: 88.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_1000:
+        value: 83.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_2000:
+        value: 77.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_4000:
+        value: 73.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_8000:
+        value: 68.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9202-B2
+  title: Tone below the bands
+  kind: boundary
+  source: 2 blades at 600 rpm give 20 Hz.
+  inputs:
+    flow: 20000 m**3/h
+    static_pressure: 1000 Pa
+    fan_type: backward
+    wheel_diameter: 900 mm
+    speed: 600 rpm
+    blades: 2
+  expect:
+    warnings:
+    - blade_frequency
+    results:
+      overall_level:
+        value: 95.9864498
+        unit: dB
+        rel_tol: 1.0e-06
+      weighted_level:
+        value: 85.7953402
+        unit: dB
+        rel_tol: 0.002
+      off_peak_correction:
+        value: 0.0
+        unit: dB
+        abs_tol: 1.0e-06
+      level_63:
+        value: 92.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_125:
+        value: 89.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_250:
+        value: 88.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_500:
+        value: 83.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_1000:
+        value: 79.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_2000:
+        value: 72.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_4000:
+        value: 68.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+      level_8000:
+        value: 66.7812511
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9202-R1
+  title: No wheel diameter
+  kind: reject
+  source: Backward curved fans need it.
+  inputs:
+    flow: 20000 m**3/h
+    static_pressure: 1000 Pa
+    fan_type: backward
+  expect_error: missing_input
+- id: Q-9202-R2
+  title: Own levels missing
+  kind: reject
+  source: fan_type given.
+  inputs:
+    flow: 20000 m**3/h
+    static_pressure: 1000 Pa
+    fan_type: given
+  expect_error: missing_input
+- id: Q-9202-R3
+  title: A band twice
+  kind: reject
+  source: 63 Hz appears two times.
+  inputs:
+    flow: 20000 m**3/h
+    static_pressure: 1000 Pa
+    fan_type: given
+    specific_levels:
+    - frequency: 63 Hz
+      level: 40 dB
+    - frequency: 63 Hz
+      level: 40 dB
+    - frequency: 250 Hz
+      level: 40 dB
+    - frequency: 500 Hz
+      level: 40 dB
+    - frequency: 1000 Hz
+      level: 40 dB
+    - frequency: 2000 Hz
+      level: 40 dB
+    - frequency: 4000 Hz
+      level: 40 dB
+    - frequency: 8000 Hz
+      level: 40 dB
+    blade_increment: 6 dB
+    speed: 1480 rpm
+    blades: 12
+  expect_error: invalid_value

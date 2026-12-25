@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import KINEMATICS
+from ._common import ROTATION
 
 CALC_ID = "mechanical/Q-3206"
 
@@ -86,7 +86,7 @@ register(
             "Vanes of the casing, bearings, belts, gears and the electrical supply add frequencies of their own.",
             "The size of the vibration is not calculated.",
         ),
-        sources=(KINEMATICS,),
+        sources=(ROTATION,),
         related=("mechanical/Q-3002",),
         formula=_formula,
     )

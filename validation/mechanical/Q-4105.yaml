@@ -1,0 +1,141 @@
+calculation: mechanical/Q-4105
+cases:
+- id: Q-4105-V1
+  title: 50 mm hose at 40 rpm
+  kind: hand_calculation
+  source: π²/4·0.05²·0.6 = 3.70 L per turn.
+  inputs:
+    hose_bore: 50 mm
+    track_diameter: 600 mm
+    rollers: 2
+    speed: 40 rpm
+    pressure: 600 kPa
+    total_efficiency: 0.6
+    squeezes_to_failure: 5000000.0
+  expect:
+    no_warnings: true
+    results:
+      volume_per_turn:
+        value: 3.70110165
+        unit: L
+        rel_tol: 1.0e-06
+      flow_result:
+        value: 8.88264396
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 1.25663706
+        unit: m/s
+        rel_tol: 1.0e-06
+      squeezes_per_hour:
+        value: 4800.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      hose_life:
+        value: 1041.66667
+        unit: hour
+        rel_tol: 1.0e-06
+      volume_per_hose:
+        value: 9252.75413
+        unit: m**3
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 2.4674011
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-4105-V2
+  title: Speed from the flow
+  kind: hand_calculation
+  source: Rollers close 100 mm each, 10 % slip.
+  inputs:
+    hose_bore: 50 mm
+    track_diameter: 600 mm
+    rollers: 2
+    closed_length: 100 mm
+    slip: 0.1
+    flow: 5 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      volume_per_turn:
+        value: 3.30840257
+        unit: L
+        rel_tol: 1.0e-06
+      speed_result:
+        value: 27.9870997
+        unit: rpm
+        rel_tol: 1.0e-06
+      flow_result:
+        value: 5.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-4105-V3
+  title: One roller
+  kind: hand_calculation
+  source: The hose is open during a part of the turn.
+  inputs:
+    hose_bore: 50 mm
+    track_diameter: 600 mm
+    rollers: 1
+    speed: 40 rpm
+  expect:
+    warnings:
+    - one_roller
+    results:
+      squeezes_per_hour:
+        value: 2400.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      flow_result:
+        value: 8.88264396
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-4105-B1
+  title: Largest slip
+  kind: boundary
+  source: 95 % lost.
+  inputs:
+    hose_bore: 50 mm
+    track_diameter: 600 mm
+    rollers: 2
+    speed: 40 rpm
+    slip: 0.95
+  expect:
+    no_warnings: true
+    results:
+      flow_result:
+        value: 0.444132198
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-4105-R1
+  title: Speed and flow
+  kind: reject
+  source: Only one of them.
+  inputs:
+    hose_bore: 50 mm
+    track_diameter: 600 mm
+    rollers: 2
+    speed: 40 rpm
+    flow: 5 m**3/h
+  expect_error: invalid_value
+- id: Q-4105-R2
+  title: Hose wider than the track
+  kind: reject
+  source: 700 mm on 600 mm.
+  inputs:
+    hose_bore: 700 mm
+    track_diameter: 600 mm
+    rollers: 2
+    speed: 40 rpm
+  expect_error: invalid_value
+- id: Q-4105-R3
+  title: Efficiency without pressure
+  kind: reject
+  source: No power possible.
+  inputs:
+    hose_bore: 50 mm
+    track_diameter: 600 mm
+    rollers: 2
+    speed: 40 rpm
+    total_efficiency: 0.6
+  expect_error: missing_input

@@ -1,0 +1,156 @@
+calculation: mechanical/Q-1104
+cases:
+- id: Q-1104-V1
+  title: Three states
+  kind: cross_check
+  source: Each state summed in SI units.
+  inputs:
+    states:
+    - flow: 100 m**3/h
+      head: 40 m
+      efficiency: 0.78
+      hours: 2000 hour
+    - flow: 75 m**3/h
+      head: 34 m
+      efficiency: 0.75
+      hours: 4000 hour
+    - flow: 50 m**3/h
+      head: 30 m
+      efficiency: 0.65
+      hours: 1000 hour
+    density: 998 kg/m**3
+    motor_efficiency: 0.93
+    drive_efficiency: 0.96
+    energy_price: 0.12 1/(kW*hour)
+    emission_factor: 0.4 kg/(kW*hour)
+  expect:
+    no_warnings: true
+    results:
+      energy:
+        value: 79671.02
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      cost:
+        value: 9560.5224
+        unit: '1'
+        rel_tol: 1.0e-06
+      emissions:
+        value: 31868.408
+        unit: kg
+        rel_tol: 1.0e-06
+      volume:
+        value: 550000.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      specific_energy:
+        value: 0.1448564
+        unit: kW*hour/m**3
+        rel_tol: 1.0e-06
+      running_hours:
+        value: 7000.0
+        unit: hour
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 11.3815743
+        unit: kW
+        rel_tol: 1.0e-06
+      largest_power:
+        value: 15.6156448
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_pump_efficiency:
+        value: 0.752940024
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 0.519796158
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1104-V2
+  title: One state
+  kind: hand_calculation
+  source: '367.1 m³·m per kWh: 100 m³/h over 36.71 m need 10 kW in the water, 20 kW with one half.'
+  inputs:
+    states:
+    - flow: 100 m**3/h
+      head: 36.7097836672054 m
+      efficiency: 0.5
+      hours: 1000 hour
+    density: 1000 kg/m**3
+    motor_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      energy:
+        value: 20000.0
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      largest_power:
+        value: 20.0
+        unit: kW
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_pump_efficiency:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1104-B1
+  title: State without hours
+  kind: boundary
+  source: It must not set the largest power.
+  inputs:
+    states:
+    - flow: 200 m**3/h
+      head: 60 m
+      efficiency: 0.8
+      hours: 0 hour
+    - flow: 100 m**3/h
+      head: 40 m
+      efficiency: 0.78
+      hours: 8784 hour
+    density: 998 kg/m**3
+    motor_efficiency: 0.93
+  expect:
+    no_warnings: true
+    results:
+      largest_power:
+        value: 14.9910191
+        unit: kW
+        rel_tol: 1.0e-06
+      running_hours:
+        value: 8784.0
+        unit: hour
+        rel_tol: 1.0e-06
+- id: Q-1104-R1
+  title: More hours than a year
+  kind: reject
+  source: 9000 hours.
+  inputs:
+    states:
+    - flow: 100 m**3/h
+      head: 40 m
+      efficiency: 0.78
+      hours: 5000 hour
+    - flow: 80 m**3/h
+      head: 40 m
+      efficiency: 0.78
+      hours: 4000 hour
+    density: 998 kg/m**3
+    motor_efficiency: 0.93
+  expect_error: invalid_value
+- id: Q-1104-R2
+  title: No hours at all
+  kind: reject
+  source: The energy would be zero.
+  inputs:
+    states:
+    - flow: 100 m**3/h
+      head: 40 m
+      efficiency: 0.78
+      hours: 0 hour
+    density: 998 kg/m**3
+    motor_efficiency: 0.93
+  expect_error: invalid_value

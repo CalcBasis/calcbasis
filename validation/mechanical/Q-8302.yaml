@@ -1,0 +1,160 @@
+calculation: mechanical/Q-8302
+cases:
+- id: Q-8302-V1
+  title: High vacuum
+  kind: cross_check
+  source: 'Pipe DN 50, 1 m: 12.1·d³/L = 15.1 l/s in the usual formula for air in cm.'
+  inputs:
+    diameter: 50 mm
+    length: 1 m
+    pressure: 0.001 Pa
+    outlet_pressure: 0.0001 Pa
+  expect:
+    no_warnings: true
+    results:
+      conductance_litres:
+        value: 14.1895159
+        unit: L/s
+        rel_tol: 1.0e-06
+      conductance:
+        value: 51.0822573
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      molecular_conductance:
+        value: 15.1487299
+        unit: L/s
+        rel_tol: 1.0e-06
+      entry_conductance:
+        value: 227.230948
+        unit: L/s
+        rel_tol: 1.0e-06
+      knudsen_number:
+        value: 240.616917
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_free_path:
+        value: 12030.8458
+        unit: mm
+        rel_tol: 1.0e-06
+      gas_flow:
+        value: 1.27705643e-05
+        unit: Pa*m**3/s
+        rel_tol: 1.0e-06
+- id: Q-8302-V2
+  title: Rough vacuum
+  kind: cross_check
+  source: 'Laminar flow: Knudsen number near 0.001.'
+  inputs:
+    diameter: 25 mm
+    length: 2 m
+    pressure: 300 Pa
+    outlet_pressure: 250 Pa
+  expect:
+    no_warnings: true
+    results:
+      conductance_litres:
+        value: 73.1992623
+        unit: L/s
+        rel_tol: 1.0e-06
+      laminar_conductance:
+        value: 72.4321285
+        unit: L/s
+        rel_tol: 1.0e-06
+      knudsen_number:
+        value: 0.000962467666
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_flow:
+        value: 3.65996311
+        unit: Pa*m**3/s
+        rel_tol: 1.0e-06
+- id: Q-8302-V3
+  title: Between the regimes
+  kind: cross_check
+  source: Mean pressure 1.5 Pa.
+  inputs:
+    diameter: 40 mm
+    length: 1 m
+    pressure: 2 Pa
+    outlet_pressure: 1 Pa
+  expect:
+    warnings:
+    - transition
+    results:
+      conductance_litres:
+        value: 10.7070465
+        unit: L/s
+        rel_tol: 1.0e-06
+      knudsen_number:
+        value: 0.110282753
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8302-V4
+  title: Fast gas
+  kind: cross_check
+  source: At 100 Pa the gas leaves with more than 200 m/s.
+  inputs:
+    diameter: 25 mm
+    length: 2 m
+    pressure: 300 Pa
+    outlet_pressure: 100 Pa
+  expect:
+    warnings:
+    - fast_flow
+    results:
+      conductance_litres:
+        value: 53.4450864
+        unit: L/s
+        rel_tol: 1.0e-06
+- id: Q-8302-B1
+  title: Thin opening, helium
+  kind: boundary
+  source: A·v/4 with the speed of helium.
+  inputs:
+    diameter: 100 mm
+    length: 0 m
+    pressure: 0.001 Pa
+    outlet_pressure: 0 Pa
+    molar_mass: 4.0026 g/mol
+    viscosity: 19.6 uPa*s
+  expect:
+    no_warnings: true
+    results:
+      conductance_litres:
+        value: 2445.06773
+        unit: L/s
+        rel_tol: 1.0e-06
+      knudsen_number:
+        value: 383.38662
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8302-R1
+  title: Pressure rises along the pipe
+  kind: reject
+  source: 1 to 2 Pa.
+  inputs:
+    diameter: 40 mm
+    length: 1 m
+    pressure: 1 Pa
+    outlet_pressure: 2 Pa
+  expect_error: invalid_value
+- id: Q-8302-R2
+  title: Turbulent
+  kind: reject
+  source: Near atmospheric pressure in a wide pipe.
+  inputs:
+    diameter: 100 mm
+    length: 2 m
+    pressure: 100000 Pa
+    outlet_pressure: 50000 Pa
+  expect_error: out_of_scope
+- id: Q-8302-R3
+  title: Thin opening at high pressure
+  kind: reject
+  source: Not molecular.
+  inputs:
+    diameter: 100 mm
+    length: 0 m
+    pressure: 100 Pa
+    outlet_pressure: 10 Pa
+  expect_error: out_of_scope
