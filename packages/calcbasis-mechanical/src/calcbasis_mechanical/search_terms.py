@@ -3192,7 +3192,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "heat distribution system trench",
         "UFC exterior mechanical utility distribution",
         "地沟蒸汽管散热",
-        "管沟保温厚度",
+        "管沟保温选多厚",
         "热力管沟热损失",
         "地沟里的蒸汽管保温多厚",
     ),
