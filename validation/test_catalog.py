@@ -2881,6 +2881,7 @@ def test_published_slugs_never_change():
         "mechanical/L-5211": "l-5211-nbc-canada-climatic-data",
         "mechanical/L-8303": "l-8303-nbc-canada-static-forces",
         "mechanical/L-8304": "l-8304-as-1170-static-forces",
+        "mechanical/H-4009": "h-4009-solar-absorptance-table",
         "mechanical/H-6202": "h-6202-borehole-field-length",
         "mechanical/H-1206": "h-1206-thermal-bridge-section",
         "mechanical/H-2012": "h-2012-layered-transient-conduction",

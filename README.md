@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,966** in total: 4,292 open source, 674 closed source in the hosted service |
-| **Verification cases** | **30,087**: 2,102 from published literature, 11,806 hand calculations, 2,056 cross-checks, 6,282 boundary and 7,841 reject cases |
+| **Calculations** | **4,967** in total: 4,292 open source, 675 closed source in the hosted service |
+| **Verification cases** | **30,109**: 2,102 from published literature, 11,806 hand calculations, 2,056 cross-checks, 6,285 boundary and 7,860 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -634,7 +634,7 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 199 open, 13 hosted, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 199 open, 14 hosted, more being added</summary>
 
 <br>
 
@@ -644,7 +644,7 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 | [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 7 | – |
 | [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 19 | 1 |
 | [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 18 | – |
-| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 23 | 2 |
+| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 23 | 3 |
 | [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 26 | – |
 | [Insulation of equipment](https://calcbasis.com/calculations/mechanical/equipment-insulation/) | 15 | – |
 | [Furnaces and linings](https://calcbasis.com/calculations/mechanical/furnaces/) | 15 | 2 |
@@ -701,7 +701,7 @@ Hosted: heat flow through a thermal bridge section of any rectangles, unsteady c
 of polygons in any position and with screens in between, the fired chamber as one well stirred gas, linings of
 intermittent furnaces, foam with multilayer insulation of variable density, heat pipes with control gas, and to GB
 50176 the tables of materials and air layers, planted roofs, and the highest inner surface temperature in summer; the
-length of a field of boreholes for a ground source heat pump.
+length of a field of boreholes for a ground source heat pump; the solar absorptance of outer surfaces.
 
 </details>
 

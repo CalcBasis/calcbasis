@@ -8115,6 +8115,18 @@ _PLANNED = (
         keywords=("borehole heat exchanger length", "ground source heat pump sizing", "borehole field sizing", "vertical ground loop length", "finite line source", "geothermal borehole depth", "thermal interference of boreholes", "g-function rectangular field", "地埋管长度", "地源热泵钻孔长度", "垂直地埋管换热器设计", "钻孔间距热干扰", "有限长线热源",),
         related=("mechanical/H-6203",),
     ),
+    PlannedCalculation(
+        id="mechanical/H-4009",
+        name="Solar absorptance of outer surfaces of buildings (GB 50176)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Solar absorptance of 27 finishes of walls and roofs from table B.5 of GB 50176-2016, and with the irradiance the heat absorbed and the rise of the sol-air temperature above the air."
+        ),
+        methods=("GB 50176-2016, table B.5 and clause 3.4.11",),
+        keywords=("solar absorptance table", "solar absorptance of building materials", "absorptance of roof finish", "absorptivity of wall paint", "GB 50176 table B.5", "solar reflectance opaque surface", "太阳辐射吸收系数表", "太阳辐射吸收系数", "常用围护结构表面吸收系数", "外墙涂料吸收系数", "屋面太阳吸收率",),
+        related=("mechanical/H-7006", "mechanical/H-7005", "mechanical/H-7103",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
