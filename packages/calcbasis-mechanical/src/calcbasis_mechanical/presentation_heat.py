@@ -235,6 +235,118 @@ HEAT_SYMBOLS = {
 }
 
 HEAT = {
+    "mechanical/H-1206": {
+        "group": "heat-conduction",
+        "slug": "h-1206-thermal-bridge-section",
+        "guidance": (
+            "Use this for wall corners, slab edges, frames, brackets and inserts in insulation. Draw half of "
+            "a symmetric detail and leave the line of symmetry without a surface. Compare the lowest inner "
+            "surface temperature with the dew point. It is part of the hosted service."
+        ),
+    },
+    "mechanical/H-2012": {
+        "group": "transient-heating",
+        "slug": "h-2012-layered-transient-conduction",
+        "guidance": (
+            "Use this when a wall has several layers or its conductivity changes with the temperature. For "
+            "one even material the series in mechanical/H-2004 to H-2006 are exact. Leave a surface "
+            "coefficient out to hold that face at the temperature, and set it to 0 for an insulated face. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/H-4107": {
+        "group": "thermal-radiation",
+        "slug": "h-4107-polygon-view-factor",
+        "guidance": (
+            "Use this for tilted, shifted or oddly shaped surfaces that the closed formulas do not cover. "
+            "Give the corners in order around the rim in one system of coordinates. The sum of the view "
+            "factors from one surface to a closed enclosure is 1, a good check. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/H-4108": {
+        "group": "thermal-radiation",
+        "slug": "h-4108-view-factor-with-screens",
+        "guidance": (
+            "Use this when a pipe, a beam or a shield stands between a hot surface and the surface to "
+            "protect. Move or widen the screen until the blocked share is large enough. Without screens "
+            "mechanical/H-4107 is exact. It is part of the hosted service."
+        ),
+    },
+    "mechanical/H-4204": {
+        "group": "furnaces",
+        "slug": "h-4204-well-stirred-furnace",
+        "guidance": (
+            "Use this for the first sizing of a fired heater, boiler furnace or batch furnace. Take the flue "
+            "gas flow and its specific heat from the combustion calculation, then repeat it with the gas "
+            "temperature found. Change the area of the load to see what the efficiency gains. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/H-7004": {
+        "group": "building-thermal-gb",
+        "slug": "h-7004-closed-air-layer-gb",
+        "guidance": (
+            "Use this for cavity walls, double roofs and reflective foil. Start with a guess of the "
+            "temperatures of the layer and repeat it with those from the whole wall. Use "
+            "equivalent_conductivity to enter the layer in other calculations. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/H-7008": {
+        "group": "building-thermal-gb",
+        "slug": "h-7008-material-properties-gb",
+        "guidance": (
+            "Use this to look up a material before a calculation to GB 50176. For insulation name its kind, "
+            "the climate and its place, so that the correction of table B.2 is applied. Give a thickness to "
+            "get the resistance and the thermal inertia of the layer. It is part of the hosted service."
+        ),
+    },
+    "mechanical/H-7103": {
+        "group": "building-thermal-gb",
+        "slug": "h-7103-summer-inner-surface-gb",
+        "guidance": (
+            "Use this to check the outer walls and the roof for the hottest summer day. West walls and roofs "
+            "decide in most cases. If the limit is exceeded, take a lighter colour, more insulation on the "
+            "outside or a heavier inner layer. It is part of the hosted service."
+        ),
+    },
+    "mechanical/H-7104": {
+        "group": "building-thermal-gb",
+        "slug": "h-7104-planted-roof-gb",
+        "guidance": (
+            "Use this for the thermal transmittance of a green roof in summer and in winter. Run it once for "
+            "each season, because plants and soil change. Do not count on the plants alone: in winter they "
+            "give very little. It is part of the hosted service."
+        ),
+    },
+    "mechanical/H-8008": {
+        "group": "furnaces",
+        "slug": "h-8008-intermittent-lining-heating",
+        "guidance": (
+            "Use this for kilns and batch furnaces that are fired and cooled again and again. Compare brick "
+            "with fibre by the heat taken up in each cycle. Raise the number of cycles until the results no "
+            "longer change to get the steady rhythm. It is part of the hosted service."
+        ),
+    },
+    "mechanical/H-9002": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9002-variable-density-insulation",
+        "guidance": (
+            "Use this to share a number of shields between blankets, with few layers per centimetre next to "
+            "the cold tank and more outside. Both models should agree within some ten per cent near room "
+            "temperature. Add seams and penetrations on top. It is part of the hosted service."
+        ),
+    },
+    "mechanical/H-9205": {
+        "group": "heat-pipes",
+        "slug": "h-9205-gas-loaded-heat-pipe",
+        "guidance": (
+            "Use this to size the gas reservoir of a heat pipe that keeps a device at an even temperature. "
+            "Compare the vapour temperature at full load and warm sink with that at low load and cold sink. "
+            "A larger reservoir or a heated one narrows the range. It is part of the hosted service."
+        ),
+    },
     "mechanical/H-1001": {
         "group": "heat-conduction",
         "slug": "h-1001-plane-wall-heat-flow",
