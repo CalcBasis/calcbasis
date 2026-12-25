@@ -8780,7 +8780,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/Q-5009': {
     figure: 'trash-rack-intake', title: 'Trash rack from the side and from above',
-    labels: { H1: 'H_1', V1: 'V_1', dh: 'Δh', beta: 'β', b: 'b', e: 'e' },
+    labels: { H1: 'H_1', V1: 'V_1', dh: 'Δ h', beta: 'β', b: 'b', e: 'e' },
     caption: 'The head loss is drawn larger than it is in most intakes.',
   },
   'mechanical/Q-5107': {
