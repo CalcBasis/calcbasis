@@ -152,7 +152,8 @@ register(
         formulas=(
             "λ = L_c/r, F_e = π²·E/λ²",
             "cast iron, E = 138000 MPa: F_cr = 117 MPa for λ ≤ 108, F_e above",
-            "wrought iron, E = 170000 MPa: F_cr = 0.658^(F_yL/F_e)·F_yL for F_yL/F_e ≤ 2.25, else 0.877·F_e",
+            "wrought iron, E = 170000 MPa, F_yL/F_e ≤ 2.25: F_cr = 0.658^(F_yL/F_e)·F_yL",
+            "wrought iron, F_yL/F_e > 2.25: F_cr = 0.877·F_e",
             "P_CL = F_cr·A_g, U = P_UF/(κ·P_CL)",
             "σ_min = P_UF/A_g − M_UF/S, σ_max = P_UF/A_g + M_UF/S",
             "cast iron: σ_min ≥ 0, M_0 = P_UF·S/A_g",

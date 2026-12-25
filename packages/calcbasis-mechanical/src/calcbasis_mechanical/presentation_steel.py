@@ -13735,7 +13735,7 @@ STEEL = {
         "formulas_latex": [
             r"F_L = F_{avg} - k \sigma_t",
             r"F_e = F_{avg}",
-            r"P(T \le k \sqrt{n}) = 0.90, \quad T \text{: noncentral } t, \ n - 1 \text{ degrees of freedom}, \ \delta = 1.645 \sqrt{n}",
+            r"\begin{gathered} P(T \le k \sqrt{n}) = 0.90, \\ T \text{: noncentral } t, \ n - 1 \text{ degrees of freedom}, \ \delta = 1.645 \sqrt{n} \end{gathered}",
         ],
     },
     "mechanical/G-7776": {
@@ -13821,7 +13821,8 @@ STEEL = {
             r"Q_1 = (T_{CE} - 0.3 P_{CE}) \sin\theta, \quad H_1 = (T_{CE} + 0.3 P_{CE}) \cos\theta",
             r"Q_2 = (T_{CE} - P_{CE}) \sin\theta, \quad H_2 = (T_{CE} + P_{CE}) \cos\theta",
             r"M_{beam} = \frac{w L^2}{8} \pm \frac{Q L}{4} \quad (+ \text{ inverted V}, \ - \text{ V})",
-            r"\begin{gathered} m = 2.5 - 1.5 s, \quad s = \max\left(\frac{\lambda - \lambda_p}{\lambda_r - \lambda_p}, \frac{L_b - L_p}{L_r - L_p}\right), \quad 0 \le s \le 1; \\ m = 1 \text{ for immediate occupancy} \end{gathered}",
+            r"m = 2.5 - 1.5 s, \quad m = 1 \text{ for immediate occupancy}",
+            r"s = \max\left(\frac{\lambda - \lambda_p}{\lambda_r - \lambda_p}, \frac{L_b - L_p}{L_r - L_p}\right), \quad 0 \le s \le 1",
             r"U = \frac{M_{beam}}{m \kappa M_C}",
             r"V_{link} = \min\left(V_{CE}, \frac{2 M_{CE}}{e}\right), \quad V_{cap} = 1.25 V_{link}, \quad M_{cap} = \frac{V_{cap} e}{2}",
             r"\rho_e = \frac{e V_{CE}}{M_{CE}}",
@@ -13838,7 +13839,8 @@ STEEL = {
         "formulas_latex": [
             r"\lambda = \frac{L_c}{r}, \quad F_e = \frac{\pi^2 E}{\lambda^2}",
             r"\text{cast iron, } E = 138\,000 \text{ MPa: } F_{cr} = 117 \text{ MPa for } \lambda \le 108, \quad F_e \text{ above}",
-            r"\begin{gathered} \text{wrought iron, } E = 170\,000 \text{ MPa: } F_{cr} = 0.658^{F_{yL}/F_e} F_{yL} \text{ for } \frac{F_{yL}}{F_e} \le 2.25, \\ \text{else } 0.877 F_e \end{gathered}",
+            r"\text{wrought iron, } E = 170\,000 \text{ MPa, } \frac{F_{yL}}{F_e} \le 2.25: \ F_{cr} = 0.658^{F_{yL}/F_e} F_{yL}",
+            r"\text{wrought iron, } \frac{F_{yL}}{F_e} > 2.25: \ F_{cr} = 0.877 F_e",
             r"P_{CL} = F_{cr} A_g, \quad U = \frac{P_{UF}}{\kappa P_{CL}}",
             r"\sigma_{min} = \frac{P_{UF}}{A_g} - \frac{M_{UF}}{S}, \quad \sigma_{max} = \frac{P_{UF}}{A_g} + \frac{M_{UF}}{S}",
             r"\text{cast iron: } \sigma_{min} \ge 0, \quad M_0 = \frac{P_{UF} S}{A_g}",
@@ -13903,7 +13905,7 @@ STEEL = {
             r"V_{conc} = 0.166 \sqrt{f'_c} \, t_c, \quad \text{ties up to } \frac{t_{sc}}{2} \text{ apart: } V_{no} = V_{conc} + V_s",
             r"V_s = \xi \frac{t_c}{s_{tl}} \frac{F_t}{s_{tt}}, \quad \xi = 1.0 \text{ (yielding)}, \ 0.5 \text{ (nonyielding)}",
             r"\text{ties further apart: } V_{no} = \max\left(V_{conc}, \frac{F_t}{s_{tt}}\right)",
-            r"\text{out of plane: } \phi = 0.90, \ \Omega = 1.67 \text{ with yielding ties}, \ 0.75 \text{ and } 2.00 \text{ otherwise}",
+            r"\begin{gathered} \text{out of plane: } \phi = 0.90, \ \Omega = 1.67 \text{ with yielding ties}, \\ 0.75 \text{ and } 2.00 \text{ otherwise} \end{gathered}",
         ],
     },
     "mechanical/G-7785": {
@@ -13914,7 +13916,8 @@ STEEL = {
             "Take the forces from the elastic model with the stiffness of mechanical/G-7783, averaged over a panel no larger than twice the wall thickness (once near openings and joints). Take the strengths from mechanical/G-7784. Run every load combination of mechanical/G-7788, because the worst one is not always the largest force."
         ),
         "formulas_latex": [
-            r"S'_x = \frac{S_{rx}}{2} \pm \frac{M_{rx}}{j_x t_{sc}}, \quad S'_y = \frac{S_{ry}}{2} \pm \frac{M_{ry}}{j_y t_{sc}}, \quad S'_{xy} = \frac{S_{rxy}}{2} \pm \frac{M_{rxy}}{0.67 t_{sc}}",
+            r"S'_x = \frac{S_{rx}}{2} \pm \frac{M_{rx}}{j_x t_{sc}}, \quad S'_y = \frac{S_{ry}}{2} \pm \frac{M_{ry}}{j_y t_{sc}}",
+            r"S'_{xy} = \frac{S_{rxy}}{2} \pm \frac{M_{rxy}}{0.67 t_{sc}}",
             r"j = 0.9, \text{ or } 0.67 \text{ for a membrane force} \le -0.6 P_{no}",
             r"S_{max}, S_{min} = \frac{S'_x + S'_y}{2} \pm \sqrt{\left(\frac{S'_x - S'_y}{2}\right)^2 + S'^2_{xy}}",
             r"\begin{gathered} T_{ci} = \frac{1.00 T_{ni}}{2}, \quad P_{ci} = \frac{0.80 P_{no}}{2}, \quad V_{ci} = \frac{0.95 V_{ni}}{2} \\ \text{ASD: } \frac{T_{ni}}{3.00}, \ \frac{P_{no}}{3.76}, \ \frac{V_{ni}}{3.16} \end{gathered}",

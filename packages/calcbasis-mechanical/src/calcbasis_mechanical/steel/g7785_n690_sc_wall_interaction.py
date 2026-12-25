@@ -274,7 +274,8 @@ register(
             Output("connector_part", "Part of the connectors in the interaction.", "1", "r_s", intermediate=True),
         ),
         formulas=(
-            "S'_x = S_rx/2 ± M_rx/(j_x·t_sc), S'_y = S_ry/2 ± M_ry/(j_y·t_sc), S'_xy = S_rxy/2 ± M_rxy/(0.67·t_sc)",
+            "S'_x = S_rx/2 ± M_rx/(j_x·t_sc), S'_y = S_ry/2 ± M_ry/(j_y·t_sc)",
+            "S'_xy = S_rxy/2 ± M_rxy/(0.67·t_sc)",
             "j = 0.9, or 0.67 for a membrane force ≤ −0.6·P_no",
             "S_max, S_min = (S'_x + S'_y)/2 ± √(((S'_x − S'_y)/2)² + S'_xy²)",
             "T_ci = 1.00·T_ni/2, P_ci = 0.80·P_no/2, V_ci = 0.95·V_ni/2 (ASD: T_ni/3.00, P_no/3.76, V_ni/3.16)",
