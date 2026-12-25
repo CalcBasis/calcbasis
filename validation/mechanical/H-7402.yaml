@@ -1,0 +1,162 @@
+calculation: mechanical/H-7402
+cases:
+- id: H-7402-V1
+  title: Wall of the handbook, corrected
+  kind: published
+  source: 'SP 41, worked example: (93 − 50)·0.55 + 50 = 73.7.'
+  inputs:
+    part: wall
+    zone: hot_dry
+    index: 93 %
+    correction: 0.55
+  expect:
+    no_warnings: true
+    results:
+      corrected_index:
+        value: 73.7
+        unit: '%'
+        rel_tol: 0.001
+      largest_index:
+        value: 125.0
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: H-7402-V2
+  title: The same with another factor
+  kind: published
+  source: 'SP 41: 70.2 with 0.47.'
+  inputs:
+    part: wall
+    zone: hot_dry
+    index: 93 %
+    correction: 0.47
+  expect:
+    no_warnings: true
+    results:
+      corrected_index:
+        value: 70.2
+        unit: '%'
+        rel_tol: 0.001
+- id: H-7402-V3
+  title: Peak temperature and heat gain
+  kind: published
+  source: 'SP 41: 40.7 °C for an index of 134.'
+  inputs:
+    part: roof
+    zone: warm_humid
+    index: 134 %
+  expect:
+    warnings:
+    - index_high
+    results:
+      inside_surface:
+        value: 40.7
+        unit: degC
+        rel_tol: 0.001
+- id: H-7402-V4
+  title: Peak heat gain
+  kind: published
+  source: 'SP 41: 65.8 W/m² for an index of 143.'
+  inputs:
+    part: roof
+    zone: warm_humid
+    index: 143 %
+    area: 20 m**2
+  expect:
+    warnings:
+    - index_high
+    results:
+      peak_flux:
+        value: 65.8
+        unit: W/m**2
+        rel_tol: 0.001
+      peak_heat:
+        value: 1315.6
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-7402-P1
+  title: From a measured temperature, with a window
+  kind: hand_calculation
+  source: 12.5·(38 − 30) = 100; window 0.4·500 + 6·5 = 230 W/m².
+  inputs:
+    part: roof
+    zone: hot_humid
+    peak_temperature: 38 degC
+    shade_factor: 0.4
+    window_transmittance: 6 W/(m**2*K)
+    solar_gain: 500 W/m**2
+    temperature_difference: 5 K
+  expect:
+    no_warnings: true
+    results:
+      corrected_index:
+        value: 100.0
+        unit: '%'
+        rel_tol: 1.0e-06
+      largest_index:
+        value: 100.0
+        unit: '%'
+        rel_tol: 1.0e-06
+      window_gain:
+        value: 230.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-7402-P2
+  title: Cooled building
+  kind: hand_calculation
+  source: The limit of the shade factor falls to 0.3.
+  inputs:
+    part: wall
+    zone: hot_dry
+    index: 93 %
+    correction: 0.55
+    shade_factor: 0.4
+    cooling: air_conditioned
+    window_transmittance: 6.6 W/(m**2*K)
+  expect:
+    warnings:
+    - shade_factor_high
+    - window_transmittance_high
+    results:
+      corrected_index:
+        value: 73.65
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: H-7402-B1
+  title: Index of 50
+  kind: boundary
+  source: 'The factor changes nothing: 34 °C.'
+  inputs:
+    part: wall
+    zone: hot_dry
+    index: 50 %
+    correction: 0.55
+  expect:
+    results:
+      corrected_index:
+        value: 50.0
+        unit: '%'
+        rel_tol: 1.0e-06
+      inside_surface:
+        value: 34.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-7402-R1
+  title: Index and temperature
+  kind: reject
+  source: One of them.
+  inputs:
+    part: wall
+    zone: hot_dry
+    index: 93 %
+    correction: 0.55
+    peak_temperature: 38 degC
+  expect_error: missing_input
+- id: H-7402-R2
+  title: Cool inside surface
+  kind: reject
+  source: 25 °C is below the start of the scale.
+  inputs:
+    part: wall
+    zone: hot_dry
+    peak_temperature: 25 degC
+  expect_error: out_of_scope

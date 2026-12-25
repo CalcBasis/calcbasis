@@ -1,0 +1,187 @@
+calculation: mechanical/H-7205
+cases:
+- id: H-7205-V1
+  title: Slats at 30 degrees, sun at 45 degrees
+  kind: cross_check
+  source: Four million rays followed between the slats by chance (Monte Carlo) for each kind of light.
+  inputs:
+    slat_width: 80 mm
+    slat_spacing: 70 mm
+    slat_angle: 30 deg
+    profile_angle: 45 deg
+    upper_reflectance: 0.6
+    lower_reflectance: 0.5
+    direct_irradiance: 500 W/m**2
+    diffuse_irradiance: 120 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      direct_direct:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      direct_diffuse:
+        value: 0.1006655
+        unit: '1'
+        rel_tol: 0.004
+      direct_reflected:
+        value: 0.3712485
+        unit: '1'
+        rel_tol: 0.004
+      diffuse_transmittance:
+        value: 0.419426
+        unit: '1'
+        rel_tol: 0.004
+      diffuse_reflectance:
+        value: 0.20452375
+        unit: '1'
+        rel_tol: 0.004
+      diffuse_absorbed:
+        value: 0.37605025
+        unit: '1'
+        rel_tol: 0.004
+      transmitted:
+        value: 100.66387
+        unit: W/m**2
+        rel_tol: 0.004
+      shading_coefficient:
+        value: 0.162361081
+        unit: '1'
+        rel_tol: 0.004
+- id: H-7205-V2
+  title: Slats that let light through, inner edge down
+  kind: cross_check
+  source: The same method; the faces differ, a fifth of the light passes the slats.
+  inputs:
+    slat_width: 100 mm
+    slat_spacing: 100 mm
+    slat_angle: -20 deg
+    profile_angle: 50 deg
+    upper_reflectance: 0.3
+    lower_reflectance: 0.7
+    slat_transmittance: 0.2
+  expect:
+    no_warnings: true
+    results:
+      direct_direct:
+        value: 0.222138
+        unit: '1'
+        rel_tol: 0.002
+      direct_diffuse:
+        value: 0.16846625
+        unit: '1'
+        rel_tol: 0.004
+      direct_reflected:
+        value: 0.1589505
+        unit: '1'
+        rel_tol: 0.004
+      diffuse_transmittance:
+        value: 0.54199725
+        unit: '1'
+        rel_tol: 0.004
+      diffuse_reflectance:
+        value: 0.23701925
+        unit: '1'
+        rel_tol: 0.004
+- id: H-7205-V3
+  title: Light from below on the lower faces
+  kind: cross_check
+  source: The same method with light thrown up from the ground.
+  inputs:
+    slat_width: 80 mm
+    slat_spacing: 100 mm
+    slat_angle: 60 deg
+    profile_angle: -75 deg
+    upper_reflectance: 0.8
+    lower_reflectance: 0.4
+  expect:
+    no_warnings: true
+    results:
+      direct_direct:
+        value: 0.2
+        unit: '1'
+        rel_tol: 0.002
+      direct_diffuse:
+        value: 0.263243
+        unit: '1'
+        rel_tol: 0.004
+      direct_reflected:
+        value: 0.04183125
+        unit: '1'
+        rel_tol: 0.004
+- id: H-7205-B1
+  title: Black slats edge-on to the sun
+  kind: boundary
+  source: All direct light passes; of the diffuse light the view factor between two openings, (1 + 1)^0.5 − 1.
+  inputs:
+    slat_width: 100 mm
+    slat_spacing: 100 mm
+    slat_angle: 0 deg
+    profile_angle: 0 deg
+    upper_reflectance: 0
+    lower_reflectance: 0
+  expect:
+    results:
+      direct_direct:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      direct_diffuse:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      diffuse_transmittance:
+        value: 0.414213562
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffuse_reflectance:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-7205-B2
+  title: White slats
+  kind: boundary
+  source: Nothing is taken up.
+  inputs:
+    slat_width: 80 mm
+    slat_spacing: 70 mm
+    slat_angle: 30 deg
+    profile_angle: 45 deg
+    upper_reflectance: 1
+    lower_reflectance: 1
+  expect:
+    results:
+      direct_absorbed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      diffuse_absorbed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-7205-R1
+  title: Slats that give off more than they get
+  kind: reject
+  source: 0.6 + 0.5 is above 1.
+  inputs:
+    slat_width: 80 mm
+    slat_spacing: 70 mm
+    slat_angle: 30 deg
+    profile_angle: 45 deg
+    upper_reflectance: 0.6
+    lower_reflectance: 0.5
+    slat_transmittance: 0.5
+  expect_error: out_of_scope
+- id: H-7205-R2
+  title: Diffuse light left out
+  kind: reject
+  source: The shading coefficient needs both.
+  inputs:
+    slat_width: 80 mm
+    slat_spacing: 70 mm
+    slat_angle: 30 deg
+    profile_angle: 45 deg
+    upper_reflectance: 0.6
+    lower_reflectance: 0.5
+    direct_irradiance: 500 W/m**2
+  expect_error: missing_input

@@ -1,0 +1,142 @@
+calculation: mechanical/H-3006
+cases:
+- id: H-3006-V1
+  title: Laminar layer in air
+  kind: published
+  source: The survey gives r = 0.845 for air. Total temperature from the isentropic relation T_0 = T·(1 + 0.2·Ma²).
+  inputs:
+    layer: laminar
+    gas_temperature: -50 degC
+    velocity: 600 m/s
+    specific_heat: 1005 J/(kg*K)
+    heat_ratio: 1.4
+    prandtl: 0.714
+  expect:
+    no_warnings: true
+    results:
+      recovery_factor:
+        value: 0.845
+        unit: '1'
+        rel_tol: 0.001
+      total_temperature:
+        value: 129.104478
+        unit: degC
+        rel_tol: 1.0e-06
+      mach:
+        value: 2.00327134
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_temperature:
+        value: 101.340634
+        unit: degC
+        rel_tol: 1.0e-06
+      reference_temperature:
+        value: 58.9652565
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-3006-V2
+  title: Turbulent layer at Mach 2 with a cooled wall
+  kind: hand_calculation
+  source: v = 2·299.5 m/s; the wall at 60 °C is warmer than the gas and still takes up heat.
+  inputs:
+    layer: turbulent
+    gas_temperature: -50 degC
+    specific_heat: 1005 J/(kg*K)
+    heat_ratio: 1.4
+    prandtl: 0.71
+    mach_number: 2
+    wall_temperature: 60 degC
+    coefficient: 150 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      speed:
+        value: 599.0202
+        unit: m/s
+        rel_tol: 1.0e-06
+      recovery_factor:
+        value: 0.89211214
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_temperature:
+        value: 109.259859
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 7388.9789
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      apparent_flux:
+        value: -16500.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-3006-B1
+  title: Prandtl number of 1
+  kind: boundary
+  source: Laminar and turbulent agree and the wall takes the total temperature.
+  inputs:
+    layer: turbulent
+    gas_temperature: -50 degC
+    velocity: 600 m/s
+    specific_heat: 1005 J/(kg*K)
+    heat_ratio: 1.4
+    prandtl: 1
+  expect:
+    results:
+      recovery_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_temperature:
+        value: 129.104478
+        unit: degC
+        rel_tol: 1.0e-06
+      total_temperature:
+        value: 129.104478
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-3006-P1
+  title: Mach 6
+  kind: hand_calculation
+  source: A warning for the changing specific heat.
+  inputs:
+    layer: laminar
+    gas_temperature: -50 degC
+    specific_heat: 1005 J/(kg*K)
+    heat_ratio: 1.4
+    prandtl: 0.714
+    mach_number: 6
+  expect:
+    warnings:
+    - very_fast
+    results:
+      mach:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3006-R1
+  title: Velocity and Mach number
+  kind: reject
+  source: One of them.
+  inputs:
+    layer: laminar
+    gas_temperature: -50 degC
+    velocity: 600 m/s
+    specific_heat: 1005 J/(kg*K)
+    heat_ratio: 1.4
+    prandtl: 0.714
+    mach_number: 2
+  expect_error: missing_input
+- id: H-3006-R2
+  title: Wall without a coefficient
+  kind: reject
+  source: The heat flux needs both.
+  inputs:
+    layer: laminar
+    gas_temperature: -50 degC
+    velocity: 600 m/s
+    specific_heat: 1005 J/(kg*K)
+    heat_ratio: 1.4
+    prandtl: 0.714
+    wall_temperature: 60 degC
+  expect_error: missing_input

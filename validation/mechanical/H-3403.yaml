@@ -1,0 +1,150 @@
+calculation: mechanical/H-3403
+cases:
+- id: H-3403-V1
+  title: Air from its gases
+  kind: published
+  source: 'Example 11.17 of the textbook with the calculated properties of the gases: 18.51 µPa·s, 0.02531 W/(m·K) and 1006
+    J/(kg·K); measured in air 18.54 and 0.0264. The book works out Pr with other values than these two; here 18.51e-6·1006/0.02531
+    = 0.736.'
+  inputs:
+    gases: &id001
+    - share: 0.7808
+      molar_mass: 28.02 g/mol
+      viscosity: 17.87 uPa*s
+      conductivity: 0.02525 W/(m*K)
+      specific_heat: 1041 J/(kg*K)
+    - share: 0.2095
+      molar_mass: 32.0 g/mol
+      viscosity: 20.69 uPa*s
+      conductivity: 0.02583 W/(m*K)
+      specific_heat: 919.9 J/(kg*K)
+    - share: 0.0093
+      molar_mass: 39.95 g/mol
+      viscosity: 22.82 uPa*s
+      conductivity: 0.01785 W/(m*K)
+      specific_heat: 521.5 J/(kg*K)
+    temperature: 300 K
+    pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      viscosity:
+        value: 18.51
+        unit: uPa*s
+        rel_tol: 0.001
+      specific_heat:
+        value: 1006.0
+        unit: J/(kg*K)
+        rel_tol: 0.002
+      conductivity:
+        value: 0.02531
+        unit: W/(m*K)
+        rel_tol: 0.001
+      prandtl:
+        value: 0.7357
+        unit: '1'
+        rel_tol: 0.002
+      molar_mass:
+        value: 28.97
+        unit: g/mol
+        rel_tol: 0.001
+      density:
+        value: 1.17662145
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      kinematic_viscosity:
+        value: 15.7342542
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      mean_viscosity:
+        value: 18.5070798
+        unit: uPa*s
+        rel_tol: 1.0e-06
+- id: H-3403-V2
+  title: Helium and xenon
+  kind: cross_check
+  source: The sums as a product of matrices. The mixture is more viscous than both gases.
+  inputs:
+    gases:
+    - share: 0.6
+      molar_mass: 4.0026 g/mol
+      viscosity: 19.9 uPa*s
+      conductivity: 0.155 W/(m*K)
+      specific_heat: 5193 J/(kg*K)
+    - share: 0.4
+      molar_mass: 131.29 g/mol
+      viscosity: 23.2 uPa*s
+      conductivity: 0.0055 W/(m*K)
+      specific_heat: 158 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      viscosity:
+        value: 25.3108279
+        unit: uPa*s
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 0.050173748
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      molar_mass:
+        value: 54.91756
+        unit: g/mol
+        rel_tol: 1.0e-06
+      prandtl:
+        value: 0.190779007
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3403-B1
+  title: One gas under two names
+  kind: boundary
+  source: Properties of the pure gas.
+  inputs:
+    gases:
+    - share: 0.3
+      molar_mass: 28 g/mol
+      viscosity: 17.9 uPa*s
+      conductivity: 0.026 W/(m*K)
+      specific_heat: 1041 J/(kg*K)
+    - share: 0.7
+      molar_mass: 28 g/mol
+      viscosity: 17.9 uPa*s
+      conductivity: 0.026 W/(m*K)
+      specific_heat: 1041 J/(kg*K)
+  expect:
+    results:
+      viscosity:
+        value: 17.9
+        unit: uPa*s
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 0.026
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      mean_viscosity:
+        value: 17.9
+        unit: uPa*s
+        rel_tol: 1.0e-06
+- id: H-3403-R1
+  title: Shares that do not add up
+  kind: reject
+  source: 0.8 in place of 1.
+  inputs:
+    gases:
+    - share: 0.6
+      molar_mass: 28 g/mol
+      viscosity: 17.9 uPa*s
+      conductivity: 0.026 W/(m*K)
+    - share: 0.2
+      molar_mass: 32 g/mol
+      viscosity: 20.7 uPa*s
+      conductivity: 0.0265 W/(m*K)
+  expect_error: out_of_scope
+- id: H-3403-R2
+  title: Pressure left out
+  kind: reject
+  source: The density needs it.
+  inputs:
+    gases: *id001
+    temperature: 300 K
+  expect_error: missing_input

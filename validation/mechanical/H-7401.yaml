@@ -1,0 +1,198 @@
+calculation: mechanical/H-7401
+cases:
+- id: H-7401-V1
+  title: Brick wall of 19 cm, plastered
+  kind: published
+  source: 'Appendix D of the guide, example 1 of D-1.2 and of D-2.2: 2.385 W/(m²·K) and 60 256 s.'
+  inputs:
+    part: wall
+    zone: hot_dry
+    layers: &id004
+    - &id001
+      thickness: 10 mm
+      conductivity: 0.721 W/(m*K)
+      density: 1648 kg/m**3
+      specific_heat: 0.84 kJ/(kg*K)
+    - thickness: 190 mm
+      conductivity: 0.811 W/(m*K)
+      density: 1820 kg/m**3
+      specific_heat: 0.88 kJ/(kg*K)
+    - *id001
+  expect:
+    no_warnings: true
+    results:
+      transmittance:
+        value: 2.385
+        unit: W/(m**2*K)
+        rel_tol: 0.001
+      resistance:
+        value: 0.4193
+        unit: m**2*K/W
+        rel_tol: 0.001
+      time_constant:
+        value: 16.7378306
+        unit: hour
+        rel_tol: 0.001
+      largest_transmittance:
+        value: 2.56
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      smallest_time_constant:
+        value: 16.0
+        unit: hour
+        rel_tol: 1.0e-06
+      smallest_damping:
+        value: 60.0
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: H-7401-V2
+  title: Cavity wall
+  kind: published
+  source: 'Example 2 of D-1.2: 0.5678 m²·K/W, 1.76 W/(m²·K).'
+  inputs:
+    part: wall
+    zone: hot_dry
+    layers:
+    - *id001
+    - &id002
+      thickness: 90 mm
+      conductivity: 0.811 W/(m*K)
+      density: 1820 kg/m**3
+      specific_heat: 0.88 kJ/(kg*K)
+    - &id003
+      thickness: 50 mm
+      conductance: 6.22 W/(m**2*K)
+    - *id002
+    - *id001
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 0.5678
+        unit: m**2*K/W
+        rel_tol: 0.001
+      transmittance:
+        value: 1.761
+        unit: W/(m**2*K)
+        rel_tol: 0.001
+- id: H-7401-V3
+  title: Insulated concrete roof with measured temperatures
+  kind: cross_check
+  source: The time constant summed over 2000 slices of every layer.
+  inputs:
+    part: roof
+    zone: warm_humid
+    layers:
+    - thickness: 20.0 mm
+      conductivity: 0.8 W/(m*K)
+      density: 1900 kg/m**3
+      specific_heat: 0.9 kJ/(kg*K)
+    - thickness: 50.0 mm
+      conductivity: 0.035 W/(m*K)
+      density: 24 kg/m**3
+      specific_heat: 1.34 kJ/(kg*K)
+    - thickness: 100.0 mm
+      conductivity: 1.58 W/(m*K)
+      density: 2288 kg/m**3
+      specific_heat: 0.88 kJ/(kg*K)
+    - thickness: 10.0 mm
+      conductivity: 0.721 W/(m*K)
+      density: 1648 kg/m**3
+      specific_heat: 0.84 kJ/(kg*K)
+    outside_range: 14 K
+    inside_range: 2.8 K
+  expect:
+    no_warnings: true
+    results:
+      transmittance:
+        value: 0.592444344
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 92.8856284
+        unit: hour
+        rel_tol: 1.0e-06
+      damping:
+        value: 80.0
+        unit: '%'
+        rel_tol: 1.0e-06
+      largest_transmittance:
+        value: 2.33
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7401-P1
+  title: Sheet roof with a false ceiling
+  kind: hand_calculation
+  source: Example 2 of D-2.2 leaves out the resistance of the air space and gets 1294.8 s; with 1/6.22 m²·K/W it is 503.9
+    + (0.2036 + 0.1608)·3884.4 = 1919 s.
+  inputs:
+    part: roof
+    zone: hot_dry
+    layers:
+    - thickness: 6.25 mm
+      conductivity: 0.245 W/(m*K)
+      density: 1520 kg/m**3
+      specific_heat: 0.84 kJ/(kg*K)
+    - *id003
+    - thickness: 12 mm
+      conductivity: 0.047 W/(m*K)
+      density: 249 kg/m**3
+      specific_heat: 1.3 kJ/(kg*K)
+  expect:
+    warnings:
+    - time_constant_low
+    results:
+      time_constant:
+        value: 0.532961617
+        unit: hour
+        rel_tol: 1.0e-06
+- id: H-7401-P2
+  title: Damping below the limit
+  kind: hand_calculation
+  source: 100·(14 − 7)/14 = 50 % against 60 %.
+  inputs:
+    part: wall
+    zone: hot_dry
+    layers: *id004
+    outside_range: 14 K
+    inside_range: 7 K
+  expect:
+    warnings:
+    - damping_low
+    results:
+      damping:
+        value: 50.0
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: H-7401-B1
+  title: Only an air space
+  kind: boundary
+  source: No heat is stored.
+  inputs:
+    part: wall
+    zone: hot_dry
+    layers:
+    - *id003
+  expect:
+    warnings:
+    - transmittance_high
+    - time_constant_low
+    results:
+      time_constant:
+        value: 0.0
+        unit: hour
+        abs_tol: 1.0e-09
+      resistance:
+        value: 0.317961778
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-7401-R1
+  title: Layer without a conductivity
+  kind: reject
+  source: One of the two values is needed.
+  inputs:
+    part: wall
+    zone: hot_dry
+    layers:
+    - thickness: 100 mm
+  expect_error: missing_input

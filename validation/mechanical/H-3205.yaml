@@ -1,0 +1,189 @@
+calculation: mechanical/H-3205
+cases:
+- id: H-3205-V1
+  title: Nitrogen under pressure
+  kind: published
+  source: 'Tubes and gas of a test of Kuehn and Goldstein from the Sandia report at a Rayleigh number of 2.5e6: figure 5
+    shows a measured mean ratio of 7.9; the equation gives 8.2. The other values come from the same equations solved with
+    a bracketing solver.'
+  inputs:
+    inner_diameter: 35.6 mm
+    outer_diameter: 92.6 mm
+    inner_temperature: 28 degC
+    outer_temperature: 27.1 degC
+    gas: other
+    conductivity: 0.02735 W/(m*K)
+    kinematic_viscosity: 0.4462 mm**2/s
+    prandtl: 0.731
+    length: 1 m
+  expect:
+    no_warnings: true
+    results:
+      nusselt:
+        value: 17.0945881
+        unit: '1'
+        rel_tol: 1.0e-06
+      conductivity_ratio:
+        value: 7.9
+        unit: '1'
+        rel_tol: 0.04
+      heat_flow:
+        value: 1.32192968
+        unit: W
+        rel_tol: 1.0e-06
+      conduction_heat:
+        value: 0.161788438
+        unit: W
+        rel_tol: 1.0e-06
+      bulk_temperature:
+        value: 27.3286219
+        unit: degC
+        rel_tol: 1.0e-06
+      rayleigh:
+        value: 2494724.44
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3205-V2
+  title: Steam pipe in a casing tube, air
+  kind: cross_check
+  source: Properties of air from CoolProp, solver as before; radiation by hand.
+  inputs:
+    inner_diameter: 114.3 mm
+    outer_diameter: 200 mm
+    inner_temperature: 120 degC
+    outer_temperature: 40 degC
+    gas: air
+    length: 2 m
+    inner_emissivity: 0.8
+    outer_emissivity: 0.3
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 244.65157
+        unit: W
+        rel_tol: 0.01
+      conductivity_ratio:
+        value: 4.50474628
+        unit: '1'
+        rel_tol: 0.01
+      rayleigh:
+        value: 277585.586
+        unit: '1'
+        rel_tol: 0.03
+      radiation_heat:
+        value: 225.005544
+        unit: W
+        rel_tol: 1.0e-06
+      total_heat:
+        value: 469.657113
+        unit: W
+        rel_tol: 0.01
+- id: H-3205-V3
+  title: Cold inner cylinder
+  kind: cross_check
+  source: The same equations with the temperatures exchanged; the heat flows inwards.
+  inputs:
+    inner_diameter: 35.6 mm
+    outer_diameter: 92.6 mm
+    inner_temperature: 27.1 degC
+    outer_temperature: 28 degC
+    gas: other
+    conductivity: 0.02735 W/(m*K)
+    kinematic_viscosity: 0.4462 mm**2/s
+    prandtl: 0.731
+    length: 1 m
+  expect:
+    no_warnings: true
+    results:
+      nusselt:
+        value: 17.0945226
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: -1.32192462
+        unit: W
+        rel_tol: 1.0e-06
+      bulk_temperature:
+        value: 27.7712755
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-3205-B1
+  title: Narrow gap
+  kind: boundary
+  source: 'Conduction alone: Q = 2·π·k·L·Δt/ln(D_o/D_i).'
+  inputs:
+    inner_diameter: 35.6 mm
+    outer_diameter: 36.6 mm
+    inner_temperature: 28 degC
+    outer_temperature: 27.1 degC
+    gas: other
+    conductivity: 0.02735 W/(m*K)
+    kinematic_viscosity: 0.4462 mm**2/s
+    prandtl: 0.731
+    length: 1 m
+  expect:
+    warnings:
+    - ratio_range
+    results:
+      conductivity_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 5.58289085
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-3205-B2
+  title: Equal temperatures
+  kind: boundary
+  source: No heat flows.
+  inputs:
+    inner_diameter: 35.6 mm
+    outer_diameter: 92.6 mm
+    inner_temperature: 28 degC
+    outer_temperature: 28 degC
+    gas: other
+    conductivity: 0.02735 W/(m*K)
+    kinematic_viscosity: 0.4462 mm**2/s
+    prandtl: 0.731
+    length: 1 m
+  expect:
+    results:
+      heat_flow:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      conductivity_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3205-R1
+  title: Properties left out
+  kind: reject
+  source: Another gas needs them.
+  inputs:
+    inner_diameter: 35.6 mm
+    outer_diameter: 92.6 mm
+    inner_temperature: 28 degC
+    outer_temperature: 27.1 degC
+    gas: other
+    conductivity: 0.02735 W/(m*K)
+    kinematic_viscosity: 0.4462 mm**2/s
+    length: 1 m
+  expect_error: missing_input
+- id: H-3205-R2
+  title: No gap
+  kind: reject
+  source: The outer cylinder is smaller.
+  inputs:
+    inner_diameter: 35.6 mm
+    outer_diameter: 30 mm
+    inner_temperature: 28 degC
+    outer_temperature: 27.1 degC
+    gas: other
+    conductivity: 0.02735 W/(m*K)
+    kinematic_viscosity: 0.4462 mm**2/s
+    prandtl: 0.731
+    length: 1 m
+  expect_error: out_of_scope
