@@ -1,0 +1,17 @@
+---
+/** Compressor in a duct with plenum and throttle. Slots: u (tip speed), A (duct area), L (duct length), V (plenum volume), a (speed of sound). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="Gas moves through the compressor duct into a plenum and leaves through a throttle valve.">
+  <Defs />
+  <path d="M20 90 H220 V40 H370 V90 H440 M20 140 H220 V190 H370 V140 H440" fill="none" stroke="#14232b" stroke-width="2" /><path d="M221 41 H369 V189 H221 Z" fill="#cfe3ee" />
+  <path d="M20 90 H220 V40 H370 V90 H440 M20 140 H220 V190 H370 V140 H440" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M96 92 L132 102 V128 L96 138 Z" fill="#dfe7ea" stroke="#14232b" stroke-width="2" /><path d="M394 96 L420 134 V96 L394 134 Z" fill="#dfe7ea" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="30" y1="115" x2="82" y2="115" marker-end="url(#ah)" /><line x1="142" y1="115" x2="206" y2="115" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="20" y1="212" x2="220" y2="212" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M20 146 V218 M220 194 V218" /><line x1="170" y1="91" x2="170" y2="139" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.u} x={114} y={82} anchor="middle" /><Sym s={l.A} x={178} y={106} /><Sym s={l.L} x={120} y={230} anchor="middle" /><Sym s={l.V} x={295} y={110} anchor="middle" /><Sym s={l.a} x={295} y={136} anchor="middle" /></g>
+  <g class="note"><text x="114" y="162" text-anchor="middle">compressor</text><text x="295" y="30" text-anchor="middle">plenum</text><text x="407" y="164" text-anchor="middle">throttle</text></g>
+</svg>

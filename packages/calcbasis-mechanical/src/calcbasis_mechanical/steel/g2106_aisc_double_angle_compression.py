@@ -13,17 +13,19 @@ CALC_ID = "mechanical/G-2106"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings, sections B4.1, E1, E3, E4, E6",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, sections B4.1, E1, E3, E4, E6",
     publisher="AISC",
     license_status="method_cited",
     section="Table B4.1a case 3; E1; E3-2, E3-3; E4-3, E4-5 to E4-9 and the user note on tees and double angles; E6.1, E6.2",
-    note="P_n = F_cr·A_g; F_cr = 0.658^(F_y/F_e)·F_y if F_y/F_e ≤ 2.25, else 0.877F_e. Singly symmetric members "
-    "with y the axis of symmetry: F_e = (F_ey + F_ez)/(2H)·[1 − √(1 − 4F_ey·F_ez·H/(F_ey + F_ez)²)]; for double "
-    "angles the C_w term of F_ez is omitted and x_o = 0: F_ez = G·J/(A_g·r̄_o²), r̄_o² = y_o² + (I_x + I_y)/A_g, "
-    "H = 1 − y_o²/r̄_o², G = 77200 MPa. Built-up members: (L_c/r)_m replaces L_c/r for the mode that shears the "
-    "connectors (E6.1), K_i = 0.50 for angles back-to-back; a/r_i ≤ 3/4 of the governing slenderness (E6.2). "
-    "Angle legs are nonslender if b/t ≤ 0.45√(E/F_y). φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of AISC 360-16 (June 2019 print with commentary) on 2026-12-20.",
+    note="P_n = F_cr·A_g; F_cr = 0.658^(F_y/F_e)·F_y if F_y/F_e ≤ 2.25, else 0.877F_e. Singly symmetric "
+    "members with y the axis of symmetry: F_e = (F_ey + F_ez)/(2H)·[1 − √(1 − 4F_ey·F_ez·H/(F_ey + "
+    "F_ez)²)]; for double angles the C_w term of F_ez is omitted and x_o = 0: F_ez = G·J/(A_g·r̄_o²), "
+    "r̄_o² = y_o² + (I_x + I_y)/A_g, H = 1 − y_o²/r̄_o², G = 77200 MPa. Built-up members: (L_c/r)_m "
+    "replaces L_c/r for the mode that shears the connectors (E6.1), K_i = 0.50 for angles back-to-back; "
+    "a/r_i ≤ 3/4 of the governing slenderness (E6.2). Angle legs are nonslender if b/t ≤ 0.45√(E/F_y). "
+    "φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. The 2022 edition writes the nominal "
+    "stress as F_n; F_cr is kept here. Checked against the text of AISC 360-22 (June 2019 print with "
+    "commentary) on 2026-12-20.",
 )
 
 OWN = Source(
@@ -134,12 +136,13 @@ register(
     Calculation(
         id=CALC_ID,
         name="Double angles back-to-back in compression: flexural and flexural-torsional buckling (AISC 360 E3, E4, E6)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
-            "Available compressive strength of two angles back-to-back by AISC 360-16: section properties of the "
-            "pair from the leg sizes and gap, flexural buckling about the axis normal to the symmetry axis (E3), "
-            "flexural-torsional buckling about the axis of symmetry with C_w omitted (E4), and the modified "
-            "slenderness of built-up members with intermittent connectors (E6). Legs must be nonslender."
+            "Available compressive strength of two angles back-to-back by AISC 360-22: section properties of "
+            "the pair from the leg sizes and gap, flexural buckling about the axis normal to the symmetry "
+            "axis (E3), flexural-torsional buckling about the axis of symmetry with C_w omitted (E4), and "
+            "the modified slenderness of built-up members with intermittent connectors (E6). Legs must be "
+            "nonslender."
         ),
         keywords=(
             "AISC 360 E4",
@@ -180,7 +183,7 @@ register(
                 unit="MPa",
                 symbol="E",
                 default=200000.0,
-                default_reason="AISC 360-16 value for steel.",
+                default_reason="AISC 360-22 value for steel.",
                 **_POS,
             ),
             Param(
@@ -189,7 +192,7 @@ register(
                 unit="MPa",
                 symbol="G",
                 default=77200.0,
-                default_reason="AISC 360-16 E4 value for steel.",
+                default_reason="AISC 360-22 E4 value for steel.",
                 **_POS,
             ),
             Param(

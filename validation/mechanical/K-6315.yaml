@@ -1,0 +1,278 @@
+calculation: mechanical/K-6315
+cases:
+- id: K-6315-V1
+  title: Steel rail for 500 kg
+  kind: cross_check
+  source: Trolley moved in small steps and deflection from the unit load theorem, in the script of this page.
+  inputs:
+    load:
+      value: 6.8
+      unit: kN
+    rail_mass:
+      value: 9.5
+      unit: kg/m
+    inertia:
+      value: 420.0
+      unit: cm**4
+    section_modulus:
+      value: 61.0
+      unit: cm**3
+    permissible_stress:
+      value: 140.0
+      unit: MPa
+    deflection_ratio:
+      value: 350.0
+      unit: '1'
+    wheel_distance:
+      value: 0.16
+      unit: m
+    span:
+      value: 4.0
+      unit: m
+    end_length:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress_span:
+        value: 5.01029055
+        unit: m
+        rel_tol: 1.0e-05
+      sag_span:
+        value: 4.14904249
+        unit: m
+        rel_tol: 1.0e-05
+      longest_span:
+        value: 4.14904249
+        unit: m
+        rel_tol: 1.0e-05
+      moment:
+        value: 6.71704635
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stress:
+        value: 110.115514
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection:
+        value: 10.6074158
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_load:
+        value: 7.3444838
+        unit: kN
+        rel_tol: 1.0e-05
+      hanger_load:
+        value: 7.0366527
+        unit: kN
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 2.18345305
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-6315-V2
+  title: Aluminium rail with a load bar
+  kind: cross_check
+  source: Trolley moved in small steps and deflection from the unit load theorem, in the script of this page.
+  inputs:
+    load:
+      value: 5.0
+      unit: kN
+    rail_mass:
+      value: 6.2
+      unit: kg/m
+    inertia:
+      value: 650.0
+      unit: cm**4
+    section_modulus:
+      value: 72.0
+      unit: cm**3
+    permissible_stress:
+      value: 60.0
+      unit: MPa
+    deflection_ratio:
+      value: 250.0
+      unit: '1'
+    wheel_distance:
+      value: 1.5
+      unit: m
+    span:
+      value: 6.5
+      unit: m
+    elastic_modulus:
+      value: 70.0
+      unit: GPa
+  expect:
+    warnings:
+    - span_too_long
+    results:
+      stress_span:
+        value: 4.70194747
+        unit: m
+        rel_tol: 1.0e-05
+      sag_span:
+        value: 4.44952
+        unit: m
+        rel_tol: 1.0e-05
+      longest_span:
+        value: 4.44952
+        unit: m
+        rel_tol: 1.0e-05
+      moment:
+        value: 6.67927957
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stress:
+        value: 92.7677718
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection:
+        value: 61.3419756
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_load:
+        value: 1.96562655
+        unit: kN
+        rel_tol: 1.0e-05
+      hanger_load:
+        value: 4.81828492
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6315-V3
+  title: Wheel pairs far apart
+  kind: cross_check
+  source: Trolley moved in small steps and deflection from the unit load theorem, in the script of this page.
+  inputs:
+    load:
+      value: 12.0
+      unit: kN
+    rail_mass:
+      value: 8.0
+      unit: kg/m
+    inertia:
+      value: 300.0
+      unit: cm**4
+    section_modulus:
+      value: 45.0
+      unit: cm**3
+    permissible_stress:
+      value: 120.0
+      unit: MPa
+    deflection_ratio:
+      value: 300.0
+      unit: '1'
+    wheel_distance:
+      value: 3.0
+      unit: m
+    span:
+      value: 3.5
+      unit: m
+    end_length:
+      value: 1.2
+      unit: m
+  expect:
+    warnings:
+    - end_too_long
+    results:
+      stress_span:
+        value: 3.51903869
+        unit: m
+        rel_tol: 1.0e-05
+      sag_span:
+        value: 4.0328627
+        unit: m
+        rel_tol: 1.0e-05
+      longest_span:
+        value: 3.51903869
+        unit: m
+        rel_tol: 1.0e-05
+      moment:
+        value: 5.37013146
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stress:
+        value: 119.336255
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection:
+        value: 8.75026627
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_load:
+        value: 12.0682709
+        unit: kN
+        rel_tol: 1.0e-05
+      hanger_load:
+        value: 7.13172906
+        unit: kN
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 7.2564863
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-6315-B1
+  title: One point load at the largest load
+  kind: boundary
+  source: With e = 0 the moment is P·a/4 + q·g·a²/8.
+  inputs:
+    load:
+      value: 10.0
+      unit: kN
+    rail_mass:
+      value: 10.0
+      unit: kg/m
+    inertia:
+      value: 10000.0
+      unit: cm**4
+    section_modulus:
+      value: 40.0
+      unit: cm**3
+    permissible_stress:
+      value: 150.0
+      unit: MPa
+    deflection_ratio:
+      value: 300.0
+      unit: '1'
+    span:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 5.04903325
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hanger_load:
+        value: 10.196133
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 11.9019335
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6315-R1
+  title: No deflection limit
+  kind: reject
+  source: The limit must be above zero.
+  inputs:
+    load:
+      value: 10.0
+      unit: kN
+    rail_mass:
+      value: 10.0
+      unit: kg/m
+    inertia:
+      value: 10000.0
+      unit: cm**4
+    section_modulus:
+      value: 40.0
+      unit: cm**3
+    permissible_stress:
+      value: 150.0
+      unit: MPa
+    deflection_ratio:
+      value: 0.0
+      unit: '1'
+  expect_error: out_of_scope

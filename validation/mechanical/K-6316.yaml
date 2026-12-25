@@ -1,0 +1,261 @@
+calculation: mechanical/K-6316
+cases:
+- id: K-6316-V1
+  title: Leg of 6 m with side force and lean
+  kind: cross_check
+  source: Differential equation of the leg solved with scipy solve_bvp, in the script of this page.
+  inputs:
+    leg_load:
+      value: 900.0
+      unit: kN
+    height:
+      value: 6.0
+      unit: m
+    inertia:
+      value: 90000.0
+      unit: cm**4
+    base_stiffness:
+      value: 35.0
+      unit: kN*m/mrad
+    side_force:
+      value: 13.5
+      unit: kN
+    lean:
+      value: 4.0
+      unit: mm/m
+    base_width:
+      value: 1.4
+      unit: m
+    area:
+      value: 380.0
+      unit: cm**2
+    section_modulus:
+      value: 4500.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      top_shift:
+        value: 54.6870314
+        unit: mm
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 130.218328
+        unit: kN*m
+        rel_tol: 1.0e-05
+      first_moment:
+        value: 102.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      load_shift:
+        value: 144.687031
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 4191.47889
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 4.65719877
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth:
+        value: 1.26918449
+        unit: '1'
+        rel_tol: 1.0e-05
+      base_share:
+        value: 20.6695759
+        unit: percent
+        rel_tol: 1.0e-05
+      leg_stress:
+        value: 52.6216168
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: K-6316-V2
+  title: High leg on soft ground
+  kind: cross_check
+  source: Differential equation of the leg solved with scipy solve_bvp, in the script of this page.
+  inputs:
+    leg_load:
+      value: 400.0
+      unit: kN
+    height:
+      value: 9.0
+      unit: m
+    inertia:
+      value: 60000.0
+      unit: cm**4
+    base_stiffness:
+      value: 8.0
+      unit: kN*m/mrad
+    side_force:
+      value: 8.0
+      unit: kN
+    lean:
+      value: 6.0
+      unit: mm/m
+    base_width:
+      value: 1.5
+      unit: m
+  expect:
+    warnings:
+    - base_lifts
+    results:
+      top_shift:
+        value: 325.640494
+        unit: mm
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 202.256198
+        unit: kN*m
+        rel_tol: 1.0e-05
+      first_moment:
+        value: 93.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      load_shift:
+        value: 505.640494
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 742.703585
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.85675896
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth:
+        value: 2.16085681
+        unit: '1'
+        rel_tol: 1.0e-05
+      base_share:
+        value: 67.4187325
+        unit: percent
+        rel_tol: 1.0e-05
+- id: K-6316-V3
+  title: Leaning leg without side force
+  kind: cross_check
+  source: Differential equation of the leg solved with scipy solve_bvp, in the script of this page.
+  inputs:
+    leg_load:
+      value: 500.0
+      unit: kN
+    height:
+      value: 4.0
+      unit: m
+    inertia:
+      value: 50000.0
+      unit: cm**4
+    base_stiffness:
+      value: 20.0
+      unit: kN*m/mrad
+    lean:
+      value: 5.0
+      unit: mm/m
+  expect:
+    no_warnings: true
+    results:
+      top_shift:
+        value: 22.8709116
+        unit: mm
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 11.4354558
+        unit: kN*m
+        rel_tol: 1.0e-05
+      first_moment:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      load_shift:
+        value: 22.8709116
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 3953.22471
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 7.90644943
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth:
+        value: 1.14354558
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: K-6316-B1
+  title: Straight leg without side force
+  kind: boundary
+  source: No moment without lean and side force. A base that hardly turns gives the buckling load of a fixed column,
+    π²·E·I/(4·h²).
+  inputs:
+    leg_load:
+      value: 300.0
+      unit: kN
+    height:
+      value: 5.0
+      unit: m
+    inertia:
+      value: 40000.0
+      unit: cm**4
+    base_stiffness:
+      value: 1000000000.0
+      unit: kN*m/mrad
+  expect:
+    no_warnings: true
+    results:
+      base_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      top_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      critical_load:
+        value: 8290.4677
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6316-R1
+  title: Load above the buckling load
+  kind: reject
+  source: The leg falls over.
+  inputs:
+    leg_load:
+      value: 3000.0
+      unit: kN
+    height:
+      value: 9.0
+      unit: m
+    inertia:
+      value: 60000.0
+      unit: cm**4
+    base_stiffness:
+      value: 8.0
+      unit: kN*m/mrad
+  expect_error: out_of_scope
+- id: K-6316-R2
+  title: Base too narrow
+  kind: reject
+  source: The ground force leaves the base.
+  inputs:
+    leg_load:
+      value: 400.0
+      unit: kN
+    height:
+      value: 9.0
+      unit: m
+    inertia:
+      value: 60000.0
+      unit: cm**4
+    base_stiffness:
+      value: 8.0
+      unit: kN*m/mrad
+    side_force:
+      value: 20.0
+      unit: kN
+    base_width:
+      value: 1.0
+      unit: m
+  expect_error: out_of_scope

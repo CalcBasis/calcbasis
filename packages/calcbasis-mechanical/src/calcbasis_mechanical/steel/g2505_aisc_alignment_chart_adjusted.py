@@ -11,16 +11,17 @@ _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 E_AISC = 199947.96
 
 AISC = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings, Commentary",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, Commentary",
     publisher="AISC",
     license_status="method_cited",
     section="Commentary appendix 7.2 (C-A-7-1) to (C-A-7-4) and the adjustments that follow; section C2.3 (C2-2)",
-    note="G = Σ(EI/L)col/Σ(EI/L)g. Footing not rigidly connected: G = 10; rigidly attached footing: G = 1.0. Girder far "
-    "end, sidesway inhibited: fixed ×2, pinned ×1.5; sidesway uninhibited: fixed ×2/3, pinned ×1/2, otherwise L_g′ = "
-    "L_g(2 − M_F/M_N). Girder axial load: ×(1 − Q/Q_cr). Column inelasticity: τ_b·EI with τ_b = 1 for αP_r/P_ns ≤ 0.5, "
-    "4(αP_r/P_ns)[1 − αP_r/P_ns] above (C2-2). Shear-only connections are left out of Σ(EI/L)g. K from the chart "
-    "equations (C-A-7-1) and (C-A-7-2). Method cited; text not reproduced. Checked against the AISC 360-16 text "
-    "(2016-07-07 printing) on 2026-12-19.",
+    note="G = Σ(EI/L)col/Σ(EI/L)g. Footing not rigidly connected: G = 10; rigidly attached footing: G = 1.0. "
+    "Girder far end, sidesway inhibited: fixed ×2, pinned ×1.5; sidesway uninhibited: fixed ×2/3, "
+    "pinned ×1/2, otherwise L_g′ = L_g(2 − M_F/M_N). Girder axial load: ×(1 − Q/Q_cr). Column "
+    "inelasticity: τ_b·EI with τ_b = 1 for αP_r/P_ns ≤ 0.5, 4(αP_r/P_ns)[1 − αP_r/P_ns] above (C2-2). "
+    "Shear-only connections are left out of Σ(EI/L)g. K from the chart equations (C-A-7-1) and "
+    "(C-A-7-2). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August "
+    "1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -113,11 +114,12 @@ register(
     Calculation(
         id=CALC_ID,
         name="Alignment chart K with Commentary adjustments: τ_b, girder far ends, L_g′, girder axial load (AISC 360 appendix 7)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
-            "Effective length factor K from the alignment chart equations with the AISC 360-16 Commentary "
-            "adjustments to G: column inelasticity through τ_b, girders with fixed or pinned far ends, the modified "
-            "girder length L_g′ = L_g(2 − M_F/M_N) in sway frames, girder axial load and footing values G = 10 or 1."
+            "Effective length factor K from the alignment chart equations with the AISC 360-22 Commentary "
+            "adjustments to G: column inelasticity through τ_b, girders with fixed or pinned far ends, the "
+            "modified girder length L_g′ = L_g(2 − M_F/M_N) in sway frames, girder axial load and footing "
+            "values G = 10 or 1."
         ),
         keywords=(
             "AISC 360 appendix 7 commentary",

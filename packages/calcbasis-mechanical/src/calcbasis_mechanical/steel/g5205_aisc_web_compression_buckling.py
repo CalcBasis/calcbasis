@@ -13,16 +13,16 @@ CALC_ID = "mechanical/G-5205"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J10_5 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.5 "
-    "(web compression buckling)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J10.5 (web "
+    "compression buckling)",
     publisher="AISC",
     license_status="method_cited",
     section="J10.5, equation J10-8",
-    note="R_n = 24·t_w³·√(E·F_yw)/h·Q_f for a pair of compressive concentrated forces applied at both flanges "
-    "at the same location; φ = 0.90, Ω = 1.67. R_n is halved when the pair is closer to the member end than "
-    "d/2. Q_f = 1.0 for wide-flange sections. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 "
-    "edition was not read.",
+    note="R_n = 24·t_w³·√(E·F_yw)/h·Q_f for a pair of compressive concentrated forces applied at both "
+    "flanges at the same location; φ = 0.90, Ω = 1.67. R_n is halved when the pair is closer to the "
+    "member end than d/2. Q_f = 1.0 for wide-flange sections, channels, box sections and HSS with the "
+    "connecting surface in tension. Method cited; text not reproduced. Checked against the text of "
+    "ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -40,7 +40,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Web compression buckling under opposed concentrated forces (AISC 360 J10.5)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Strength of an unstiffened web squeezed between a pair of compressive concentrated forces "
             "applied at both flanges at the same location, by AISC 360 section J10.5: "
@@ -110,7 +110,7 @@ register(
         ),
         limitations=(
             "Web local yielding (G-5202) and web local crippling (G-5203) must be checked as well.",
-            "Q_f for HSS (Table K3.2) is an input and is not calculated.",
+            "Q_f for HSS in compression (section K1.3) is an input and is not calculated.",
             "The design of stiffeners or doubler plates is not covered.",
         ),
         sources=(AISC_J10_5,),

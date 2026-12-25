@@ -28,12 +28,13 @@ EN_1991 = Source(
     "1 kN/m³ for unhardened concrete, which gives the default 26 kN/m³.",
 )
 AISC_360 = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings",
     publisher="AISC",
     license_status="method_cited",
     section="I3.1b; E = 200 000 MPa (symbols list)",
-    note="When temporary shores are not used, the steel section alone shall support all loads applied before the "
-    "concrete reaches 75 % of f'c; its available flexural strength follows chapter F.",
+    note="When temporary shores are not used, the steel section alone shall support all loads applied before "
+    "the concrete reaches 75 % of f'c; its available flexural strength follows chapter F. Checked "
+    "against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 STATICS = Source(
     title="Simply supported beam under uniform load: M = wL²/8, V = wL/2, δ = 5wL⁴/(384EI) (own derivation)",
@@ -113,7 +114,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Unshored steel beam of a composite floor at the wet concrete stage",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Construction stage check of a simply supported steel beam that carries a composite slab without props: "
             "wet concrete (with the EN 1994-1-1 9.3.2 ponding allowance when the sheeting sags by 1/10 of the slab "

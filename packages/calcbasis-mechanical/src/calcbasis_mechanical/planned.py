@@ -1389,9 +1389,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Available axial strength of the branches of welded hollow-section truss connections by AISC 360-16 Section K3, LRFD or ASD: round T, Y, cross, gapped K and overlapped K (chord plastification, punching), and rectangular gapped K (plastification, punching, chord side wall shear, uneven load) and overlapped K, with the chord stress factor and every limit of tables K3.1A and K3.2A.'
+            'Available axial strength of the branches of welded hollow-section truss connections by AISC 360-22 Section K3, LRFD or ASD: round T, Y, cross, gapped K and overlapped K (chord plastification, punching), and rectangular gapped K (plastification, punching, chord side wall shear, uneven load) and overlapped K, with the chord stress factor and every limit of tables K3.1A and K3.2A.'
         ),
-        methods=('AISC 360-16 Section K3, tables K3.1 to K3.2A',),
+        methods=('AISC 360-22 Section K3, tables K3.1 to K3.2A',),
         keywords=('HSS truss connection', 'AISC 360 K3', 'HSS K-connection gap overlap', 'chord plastification', 'round HSS T Y cross connection', '美标 HSS 桁架节点', '空心型钢 K 形节点 美标', '钢管桁架 相贯节点 AISC'),
         related=('mechanical/G-6401', 'mechanical/G-6404', 'mechanical/G-6405'),
     ),
@@ -1401,9 +1401,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Available flexural strength of welded hollow-section moment connections by AISC 360-16 Section K4, LRFD or ASD: round T, Y and cross-connections in and out of plane (chord plastification, punching) with the axial strength of table K3.1 and the interaction of axial force and both moments; rectangular T-connections out of plane by chord distortional failure. Limits of tables K4.1A and K4.2A enforced.'
+            'Available flexural strength of welded hollow-section moment connections by AISC 360-22 Section K4, LRFD or ASD: round T, Y and cross-connections in and out of plane (chord plastification, punching) with the axial strength of table K3.1 and the interaction of axial force and both moments; rectangular T and cross-connections by chord sidewall yielding and chord distortional failure. Limits of tables K4.1A and K4.2A enforced.'
         ),
-        methods=('AISC 360-16 Section K4, tables K4.1 to K4.2A',),
+        methods=('AISC 360-22 Section K4, tables K4.1 to K4.2A',),
         keywords=('HSS moment connection', 'AISC 360 K4', 'Vierendeel girder HSS joint', 'in-plane out-of-plane bending branch', 'chord distortional failure', '美标 HSS 抗弯节点', '空心型钢 支管受弯 美标', '空腹桁架 钢管节点 AISC'),
         related=('mechanical/G-6402', 'mechanical/G-6401', 'mechanical/G-6407'),
     ),
@@ -1413,9 +1413,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Combined compression and bending of compact concrete-filled rectangular, square and round steel tubes by AISC 360-16, LRFD or ASD: points A, B, C and D of the plastic stress distribution, slenderness reduction, the simplified interaction curve of Commentary I5 (method 2, uniaxial or biaxial) and, for comparison, the interaction equations of Section H1.1.'
+            'Combined compression and bending of compact concrete-filled rectangular, square and round steel tubes by AISC 360-22, LRFD or ASD: points A, B, C and D of the plastic stress distribution, slenderness reduction, the simplified interaction curve of Commentary I5 (method 2, uniaxial or biaxial) and, for comparison, the interaction equations of Section H1.1.'
         ),
-        methods=('AISC 360-16 Section I5, Commentary I5 method 2, plastic stress distribution method I1.2a',),
+        methods=('AISC 360-22 Section I5, Commentary I5 method 2, plastic stress distribution method I1.2a',),
         keywords=('concrete filled HSS beam-column', 'composite column N-M interaction', 'AISC 360 I5', 'plastic stress distribution method', 'CFT column bending', '钢管混凝土柱 压弯 美标', '组合柱 N-M 曲线', '矩形钢管混凝土 压弯相关'),
         related=('mechanical/G-7601', 'mechanical/G-7606', 'mechanical/G-7604', 'mechanical/G-4001'),
     ),
@@ -1425,9 +1425,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Complete check of a doubly symmetric rolled or built-up I shape in compression and bending about one or both axes by AISC 360-16, LRFD or ASD: section class, column strength with slender plates (E3, E4, E7), major-axis bending by the section of chapter F that applies (F2 to F5), minor-axis bending (F6), and the interaction ratio by H1.1 and, where it is permitted, H1.3.'
+            'Complete check of a doubly symmetric rolled or built-up I shape in compression and bending about one or both axes by AISC 360-22, LRFD or ASD: section class, column strength with slender plates (E3, E4, E7), major-axis bending by the section of chapter F that applies (F2 to F5), minor-axis bending (F6), and the interaction ratio by H1.1 and, where it is permitted, H1.3.'
         ),
-        methods=('AISC 360-16 chapters E (E3, E4, E7), F (F2 to F6) and H (H1.1, H1.3)',),
+        methods=('AISC 360-22 chapters E (E3, E4, E7), F (F2 to F6) and H (H1.1, H1.3)',),
         keywords=('AISC beam-column design', 'combined compression and bending W shape', 'AISC 360 H1-1a H1-1b', 'AISC 360 H1.3', 'steel column with moment check', 'wide flange beam-column', '美标 梁柱 成套校核', '压弯构件 美标', 'H型钢 压弯 AISC'),
         related=('mechanical/G-4001', 'mechanical/G-4002', 'mechanical/G-2101', 'mechanical/G-3001'),
     ),
@@ -1461,9 +1461,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Complete check of a doubly symmetric welded plate girder by AISC 360-16, LRFD or ASD: web proportion limits (F13.2), bending with slender web and flange effects (F2 to F5), shear with or without tension field action (G2), intermediate stiffeners (G2.3), web-to-flange fillet welds (J2.4) and bearing stiffeners at the support (J10.8).'
+            'Complete check of a doubly symmetric welded plate girder by AISC 360-22, LRFD or ASD: web proportion limits (F13.2), bending with slender web and flange effects (F2 to F5), shear with or without tension field action (G2), intermediate stiffeners (G2.4), web-to-flange fillet welds (J2.4) and bearing stiffeners at the support (J10.8).'
         ),
-        methods=('ANSI/AISC 360-16 sections F2 to F5, F13.2, G2, J2.4, J4 and J10.8',),
+        methods=('ANSI/AISC 360-22 sections F2 to F5, F13.2, G2, J2.4, J4 and J10.8',),
         keywords=('plate girder design AISC', 'welded plate girder check', 'slender web girder', 'tension field action girder', 'transverse stiffener plate girder', 'web to flange weld', '美标 板梁 成套设计', '焊接工字形板梁', '腹板加劲肋 翼缘焊缝'),
         related=('mechanical/G-3004', 'mechanical/G-3402', 'mechanical/G-5304', 'mechanical/G-5301'),
     ),
@@ -1473,9 +1473,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Complete check of a simply supported composite beam with a solid slab or formed steel deck by AISC 360-16, LRFD or ASD: effective slab width, headed stud strength, full or partial composite action, plastic moment, shear of the steel section, the bare steel beam during construction, and deflection with the lower bound moment of inertia.'
+            'Complete check of a simply supported composite beam with a solid slab or formed steel deck by AISC 360-22, LRFD or ASD: effective slab width, headed stud strength, full or partial composite action, plastic moment, shear of the steel section, the bare steel beam during construction, and deflection with the lower bound moment of inertia.'
         ),
-        methods=('ANSI/AISC 360-16 sections I3.1, I3.2, I4.2 and I8.2 with commentary I3.2',),
+        methods=('ANSI/AISC 360-22 sections I3.1, I3.2, I4.3 and I8.2 with commentary I3.2',),
         keywords=('composite beam design AISC', 'partial composite action', 'headed stud composite floor beam', 'steel deck composite beam', 'lower bound moment of inertia deflection', 'effective slab width', '美标 组合梁 成套设计', '钢-混凝土组合梁 栓钉', '部分抗剪连接 组合梁'),
         related=('mechanical/G-7505', 'mechanical/G-7508', 'mechanical/G-7510', 'mechanical/G-3401'),
     ),
@@ -1877,13 +1877,13 @@ _PLANNED = (
     ),
     PlannedCalculation(
         id='mechanical/G-9206',
-        name='Steel platform: first sizes of beams, girders, columns and bracing (AISC 360-16)',
+        name='Steel platform: first sizes of beams, girders, columns and bracing (AISC 360-22)',
         tier="cloud",
         availability="hosted",
         summary=(
-            'Picks the lightest sections from your own list for the beams, girders and columns of a regular steel platform or mezzanine, by strength and deflection to AISC 360-16, and gives the brace force with the area the brace needs and the steel mass per area.'
+            'Picks the lightest sections from your own list for the beams, girders and columns of a regular steel platform or mezzanine, by strength and deflection to AISC 360-22, and gives the brace force with the area the brace needs and the steel mass per area.'
         ),
-        methods=('AISC 360-16 D2, E3, F2, G2.1; ASCE 7-02 2.3 and 2.4',),
+        methods=('AISC 360-22 D2, E3, F2, G2.1; ASCE 7-02 2.3 and 2.4',),
         keywords=('steel platform design', 'mezzanine framing preliminary sizing', 'platform beam girder column selection', 'lightest section platform beams', 'equipment platform bracing force', '钢平台 初选截面', '平台梁柱 柱间支撑', '操作平台 钢结构估算', '钢平台 用钢量', '夹层平台 次梁 主梁'),
         related=('mechanical/G-3001', 'mechanical/G-2101', 'mechanical/G-9201', 'mechanical/G-8002'),
     ),
@@ -2039,31 +2039,31 @@ _PLANNED = (
         summary=(
             'Least yield and tensile strength of 59 ASTM and API structural steels by table 3.1 of AWS D1.1:2000, with the steel group, the matching weld metal and the tension strength of a member.'
         ),
-        methods=('AWS D1.1:2000 table 3.1; AISC 360-16 D2',),
+        methods=('AWS D1.1:2000 table 3.1; AISC 360-22 D2',),
         keywords=('ASTM A36 yield strength', 'ASTM A992 Fy Fu', 'A572 grade 50 yield strength', 'A500 grade B strength', 'structural steel Fy Fu table', 'matching filler metal group', '美标 钢材强度', 'A36 A992 屈服强度', 'A572 抗拉强度'),
         related=('mechanical/G-1102', 'mechanical/G-1104', 'mechanical/G-1106', 'mechanical/G-1111'),
     ),
     PlannedCalculation(
         id='mechanical/G-6102',
-        name='Bolted flange plate moment connection to a column (AISC 360-16)',
+        name='Bolted flange plate moment connection to a column (AISC 360-22)',
         tier="cloud",
         availability="hosted",
         summary=(
-            'Complete check of a moment connection with flange plates bolted to the beam and welded to the column by AISC 360-16, LRFD or ASD: bolts, plates, block shear, beam holes, weld, column stiffeners and panel zone.'
+            'Complete check of a moment connection with flange plates bolted to the beam and welded to the column by AISC 360-22, LRFD or ASD: bolts, plates, block shear, beam holes, weld, column stiffeners and panel zone.'
         ),
-        methods=('AISC 360-16 J2, J3, J4, J10 and F13.1',),
+        methods=('AISC 360-22 J2, J3, J4, J10 and F13.1',),
         keywords=('flange plate moment connection', 'bolted flange plate connection AISC', 'BFP moment connection', 'beam to column flange plate', 'block shear flange plate', 'moment connection bolts beam flange', '美标 翼缘板 抗弯连接', '栓接 翼缘盖板 梁柱刚接', '翼缘板 块状撕裂'),
         related=('mechanical/G-6103', 'mechanical/G-6101', 'mechanical/G-3012', 'mechanical/G-6001', 'mechanical/G-6006'),
     ),
     PlannedCalculation(
         id='mechanical/G-6103',
-        name='Welded flange moment connection to a column (AISC 360-16)',
+        name='Welded flange moment connection to a column (AISC 360-22)',
         tier="cloud",
         availability="hosted",
         summary=(
-            'Complete check of a moment connection with beam flanges welded to the column flange by AISC 360-16, LRFD or ASD: flange force, flange and web welds, column flange and web, stiffeners and panel zone.'
+            'Complete check of a moment connection with beam flanges welded to the column flange by AISC 360-22, LRFD or ASD: flange force, flange and web welds, column flange and web, stiffeners and panel zone.'
         ),
-        methods=('AISC 360-16 J2, J4 and J10',),
+        methods=('AISC 360-22 J2, J4 and J10',),
         keywords=('directly welded flange moment connection', 'welded beam to column moment connection AISC', 'continuity plates', 'column stiffener moment connection', 'panel zone doubler plate', 'CJP flange weld', '美标 梁柱刚接', '翼缘 焊接 抗弯连接', '节点域 加劲肋'),
         related=('mechanical/G-6102', 'mechanical/G-6101', 'mechanical/G-6001', 'mechanical/G-6006', 'mechanical/G-6009'),
     ),
@@ -2087,7 +2087,7 @@ _PLANNED = (
         summary=(
             'Dimensions and section properties of 287 W shapes from W4X13 to W44X408 and nine HP shapes, calculated from the metric nominal dimensions with the fillets.'
         ),
-        methods=('section properties from the outline of the shape; AISC 360-16 G2.1',),
+        methods=('section properties from the outline of the shape; AISC 360-22 G2.1',),
         keywords=('W shape properties', 'wide flange beam dimensions', 'W12X26 section properties', 'AISC W shapes table', 'HP bearing pile dimensions', '美标 H 型钢', 'W 型钢 截面特性', 'W12x26 惯性矩', '宽翼缘 型钢表'),
         related=('mechanical/G-1201', 'mechanical/G-1308', 'mechanical/G-1312', 'mechanical/G-3001'),
     ),
@@ -2181,9 +2181,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Finds the lightest W or HP shape whose available compressive strength by AISC 360-16 is at least the required axial force at the given effective lengths. It also gives the strength of one named shape.'
+            'Finds the lightest W or HP shape whose available compressive strength by AISC 360-22 is at least the required axial force at the given effective lengths. It also gives the strength of one named shape.'
         ),
-        methods=('AISC 360-16 E3, E4, E7',),
+        methods=('AISC 360-22 E3, E4, E7',),
         keywords=('lightest W shape column selection', 'select steel column by axial load', 'available strength in axial compression W shape', 'column load table AISC', 'KL effective length column', '美标 选柱 最轻 W 型钢', '按轴力选钢柱', '受压承载力表 W 型钢', '计算长度 选型'),
         related=('mechanical/G-2101', 'mechanical/G-2105', 'mechanical/G-3015', 'mechanical/G-4005', 'mechanical/G-1301'),
     ),
@@ -2193,9 +2193,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Finds the lightest W or HP shape whose available flexural strength by AISC 360-16, with its unbraced length, is at least the required moment. Shear, inertia and depth can be limited too. It also checks one named shape.'
+            'Finds the lightest W or HP shape whose available flexural strength by AISC 360-22, with its unbraced length, is at least the required moment. Shear, inertia and depth can be limited too. It also checks one named shape.'
         ),
-        methods=('AISC 360-16 F2 to F5, G2.1',),
+        methods=('AISC 360-22 F2 to F5, G2.1',),
         keywords=('lightest W shape beam selection', 'select W beam by required moment', 'beam design AISC unbraced length', 'Zx table beam selection', 'available flexural strength W shape', '美标 选梁 最轻 W 型钢', '按弯矩选钢梁', '按 Zx 选梁', '无支撑长度 受弯承载力'),
         related=('mechanical/G-3001', 'mechanical/G-3013', 'mechanical/G-1318', 'mechanical/G-2107'),
     ),
@@ -2291,7 +2291,7 @@ _PLANNED = (
         summary=(
             'Dimensions and section properties of 287 structural tees split from American W shapes, with the centroid, both moduli of the strong axis and the constants for flexural-torsional buckling.'
         ),
-        methods=('section properties from the outline of the shape; AISC 360-16 E4',),
+        methods=('section properties from the outline of the shape; AISC 360-22 E4',),
         keywords=('WT shape section properties', 'structural tee table', 'WT9X17.5', 'tee cut from W shape', 'split tee centroid', 'WT flexural constant H', '美标 T 型钢 WT', '剖分 T 型钢 截面特性', 'T 型钢 形心'),
         related=('mechanical/G-1301', 'mechanical/G-1201', 'mechanical/G-2103'),
     ),
@@ -4893,9 +4893,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Complete check of a gusset welded to beam and column: edge forces by the uniform force method, the plate at the end of the brace in tension and compression, block shear, both edges, both fillet welds, and yielding and crippling of the beam and column webs, AISC 360-16 chapter J.'
+            'Complete check of a gusset welded to beam and column: edge forces by the uniform force method, the plate at the end of the brace in tension and compression, block shear, both edges, both fillet welds, and yielding and crippling of the beam and column webs, AISC 360-22 chapter J.'
         ),
-        methods=('AISC 360-16, chapter J, with the uniform force method',),
+        methods=('AISC 360-22, chapter J, with the uniform force method',),
         keywords=('vertical bracing connection', 'gusset plate design', 'uniform force method complete check', 'corner gusset', 'Whitmore section', 'block shear gusset', 'gusset weld', 'web crippling at gusset', 'AISC Design Guide 29', '支撑节点板 成套设计', '垂直支撑 节点设计', '节点板 焊缝 验算', '支撑连接 美标'),
         related=('mechanical/G-6201', 'mechanical/G-6202', 'mechanical/G-6203'),
     ),
@@ -6914,6 +6914,558 @@ _PLANNED = (
         methods=("JGJ/T 23-2011",),
         keywords=("rebound hammer", "Schmidt hammer strength", "in-situ concrete strength", "carbonation depth correction", "JGJ/T 23", "回弹法", "回弹值 强度换算", "混凝土强度推定值", "泵送混凝土 测强曲线", "碳化深度 修正",),
         related=("mechanical/R-9802", "mechanical/R-9803",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-3210",
+        name="Crane girder with posts and no diagonals (Vierendeel girder)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments and forces in chords and posts of a crane bridge girder without diagonals, with a trolley load that runs along the upper chord and an even load, and its deflection."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("vierendeel girder crane bridge", "open frame girder without diagonals", "crane girder posts moment chord", "vierendeel truss moving load", "空腹桁架 主梁 起重机", "空腹梁 内力 计算", "无斜杆 桁架 桥架", "空腹桁架 移动载荷 挠度",),
+        related=("mechanical/K-5104", "mechanical/K-5103", "mechanical/K-2501",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-3309",
+        name="Trolley frame as a grid of side beams and cross beams",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, wheel loads and sinking of the frame of a crane trolley with two side beams on four wheels and any number of cross beams, with loads from the drum, the sheaves and the drives."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("crane trolley frame grid beam", "trolley frame cross beam moment", "hoist trolley side beam strength", "trolley wheel loads frame stiffness", "小车架 强度 计算", "小车架 纵梁 横梁 弯矩", "起重小车 车架 平面梁格", "小车架 刚度 变形",),
+        related=("mechanical/K-3308", "mechanical/K-3306", "mechanical/K-3307", "mechanical/K-3312", "mechanical/K-6312",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-3311",
+        name="Bridge crane with two girders and rigid end carriages as a grid",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, torque, deflections and wheel loads of a crane bridge with two girders that are joined rigidly to the end carriages, with different trolley loads on the two girders."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("double girder bridge crane grid", "rigid end carriage girder clamp moment", "load share two crane girders", "bridge crane end carriage torsion stiffness", "双梁桥架 载荷分配", "主梁 端梁 刚性连接 弯矩", "桥架 整体刚度 端梁 扭转", "桥式起重机 空间 梁格",),
+        related=("mechanical/K-3302", "mechanical/K-3006", "mechanical/K-2501", "mechanical/K-3305",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-3403",
+        name="Gantry crane leg in its own plane: L, C, U and A legs",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, forces and corner loads of a gantry crane leg in the plane across the girder, for legs in the shape of L, C, U or A, from the girder load beside the middle and a force along the rails."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("gantry crane leg plane moment", "L leg gantry crane single girder", "C leg gantry moment knee", "A frame gantry leg forces braking", "U frame gantry leg sill beam", "支腿平面 内力 门式起重机", "L形支腿 弯矩", "C形支腿 计算", "A形支腿 U形支腿 门吊",),
+        related=("mechanical/K-3402", "mechanical/K-3408", "mechanical/K-3409", "mechanical/K-3411", "mechanical/K-2407",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-4005",
+        name="Lattice boom with side load: second-order moment and shift",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Sideways shift of the head of a lattice boom and the moment at its foot, with the axial force on the bent boom, the own weight, side wind, a lean from the start and the ropes that pull the head back."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("lattice boom side load deflection second order", "boom side deflection limit 2 percent", "crane boom sideways moment p-delta", "boom amplification axial force side load", "桁架臂 侧向载荷 二阶弯矩", "起重臂 旁弯 挠度 放大", "臂架 侧载 臂头 位移", "臂架 回转平面 二阶 效应",),
+        related=("mechanical/K-4004", "mechanical/K-4001", "mechanical/K-4002", "mechanical/K-4012",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-4010",
+        name="Jib on a crane boom: stays, strut and forces on the boom head",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Forces in the front stay, back stay, strut and jib of a crane boom with a fixed or luffing jib at its head, and what they do to the boom, from the load, the jib weight and the angles."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("fixed jib crane boom stay force", "luffing jib strut back stay", "fly jib forces boom head", "jib mast pendant force crawler crane", "副臂 拉索 撑杆 内力", "固定副臂 塔式副臂 受力", "主臂 臂头 副臂 压力", "履带吊 副臂 前拉板 后拉板",),
+        related=("mechanical/K-4001", "mechanical/K-4012", "mechanical/K-4004", "mechanical/K-4205", "mechanical/K-5107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-4110",
+        name="Telescopic boom deflection with play and axial force",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Shift of the head of a telescopic boom from bending of its sections, play at the overlaps and the axial force on the bent boom, in the luffing plane or to the side, with the largest moment."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("telescopic boom deflection play overlap", "telescopic boom second order moment", "boom section clearance head deflection", "truck crane boom deflection calculation", "伸缩臂 挠度 计算", "伸缩臂 搭接间隙 附加挠度", "吊臂 二阶 弯矩 轴向力", "多节臂 臂头 位移",),
+        related=("mechanical/K-4106", "mechanical/K-4101", "mechanical/K-4102", "mechanical/K-4104", "mechanical/K-4109",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-5002",
+        name="Free standing tower crane: moments with the bent shape",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments along the mast of a free standing tower crane with the vertical load on the bent mast, own weight, wind, a lean and a base that can turn, with top shift, buckling factor and leg forces."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("tower crane mast second order moment", "free standing tower crane p-delta", "tower crane base moment deflection", "mast bending moment over height tower crane", "塔身 弯矩 二阶 效应", "塔机 独立高度 塔身 弯矩包络", "塔身 顶部 位移 附加弯矩", "塔吊 独立状态 塔身 主肢 内力",),
+        related=("mechanical/K-5201", "mechanical/K-5202", "mechanical/K-5009", "mechanical/K-4005",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-5202",
+        name="Tower crane mast on elastic wall ties",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tie forces, moments and shift of a tower crane mast when wall ties and the wall give way a little, with ties at any height and of any stiffness, compared with stiff ties."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("tower crane mast elastic ties reaction", "wall tie stiffness tower crane", "tower crane tie force spring support", "mast on elastic supports tie-in", "塔机 附着 弹性支承 反力", "附着点 刚度 塔身 弯矩", "附着杆 变形 附着力", "塔吊 附墙 弹性 支座 计算",),
+        related=("mechanical/K-5201", "mechanical/K-5203", "mechanical/K-5204", "mechanical/K-5002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-5206",
+        name="Tower crane: free height above the top tie and number of ties",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest height of a tower crane mast that stands free and above its top wall tie, from the moment that the mast can carry and a safety against buckling, and the number of ties for a wanted height."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("tower crane maximum free height above tie", "tower crane number of ties height", "free standing height mast moment limit", "tie spacing tower crane mast", "塔机 附着间距 计算", "塔吊 最大自由高度", "塔机 独立高度 反算", "附着 道数 起升高度",),
+        related=("mechanical/K-5201", "mechanical/K-5202", "mechanical/K-5002", "mechanical/K-5205", "mechanical/K-5009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6002",
+        name="Outrigger loads of a mobile crane with a chassis that twists",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Loads of the four outriggers of a mobile crane when the chassis twists and the feet give way by different amounts, for one slew angle or the worst one, compared with a stiff chassis."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("outrigger load flexible chassis", "mobile crane outrigger reaction torsion stiffness frame", "four outriggers uneven ground stiffness", "truck crane support load chassis twist", "支腿 反力 车架 柔度", "汽车吊 支腿 压力 车架 扭转", "四支点 支腿反力 弹性", "支腿 载荷 车架 刚度 分配",),
+        related=("mechanical/K-6001", "mechanical/K-6003", "mechanical/K-6004", "mechanical/K-7002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6302",
+        name="Pretension of a guy rope and its pull after the mast head moves",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pull in a guy rope when the head of the mast moves toward or away from its anchor, with stretch and sag of the rope, and sag and swing frequency for checking the pretension on site."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("guy rope pretension sag", "guyed mast rope pull displacement", "Ernst modulus guy rope", "缆风绳 初拉力", "缆风绳 垂度 张力", "桅杆 缆风 刚度",),
+        related=("mechanical/K-6301", "mechanical/K-6306", "mechanical/K-6304", "mechanical/K-7106",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6308",
+        name="Track rope of a cable crane: pull after load and temperature change",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pull and sag of the fixed track rope of a cable crane or cableway when a load comes on it, the temperature changes or an anchor moves, from the pull that was measured without load."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("track rope tension temperature change load", "cable crane rope state equation", "cableway rope sag anchored both ends", "suspended rope tension from stringing to loaded", "缆索起重机 承载索 张力 温度", "承载索 状态方程", "缆索吊 主索 垂度 张力", "主索 安装张力 荷载 温度 变化",),
+        related=("mechanical/K-6306", "mechanical/K-6307", "mechanical/K-6302",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-2214",
+        name="Fatigue life of a crane girder under a moving trolley",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of lifts and years until a welded detail of a crane girder fails in fatigue, from the lifts of a working day, the stress history while the trolley moves, rainflow counting and the damage sum."
+        ),
+        methods=("EN 1993-1-9:2005 fatigue lines; linear damage sum with rainflow counting",),
+        keywords=("行车主梁 还能用多少年", "主梁 剩余 使用年限 每年 吊几次", "crane girder fatigue life moving trolley", "rainflow miner damage crane girder", "remaining fatigue life overhead crane girder", "load spectrum trolley stress history", "起重机主梁 疲劳寿命", "主梁 设计寿命 雨流计数 累积损伤", "移动小车 应力谱 Miner", "桥式起重机 疲劳 载荷谱",),
+        related=("mechanical/K-2201", "mechanical/K-2208", "mechanical/K-3012", "mechanical/K-8206", "mechanical/G-8301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-2314",
+        name="Web panels of a crane box girder: buckling along the whole span",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Buckling safety of every web panel and of the top flange of a crane box girder, panel by panel along the span, with the worst place of the trolley for each panel, by IS 807."
+        ),
+        methods=("IS 807:2006",),
+        keywords=("行车主梁 腹板 加劲肋 间距 沿全跨 哪一格 最危险", "crane box girder web panel buckling along span", "moving trolley web plate stability check", "IS 807 clause 16 web panels stiffeners", "longitudinal stiffener box girder buckling", "主梁 腹板 区格 稳定 逐格", "箱形梁 腹板 局部稳定 移动小车", "横向加劲肋 纵向加劲肋 区格校核", "起重机 主梁 腹板 屈曲",),
+        related=("mechanical/K-2301", "mechanical/K-3012", "mechanical/K-2309", "mechanical/K-3102", "mechanical/K-3015",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-3012",
+        name="Box girder of a bridge crane: strength at several sections",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending, shear, wheel pressure and combined stress of a crane box girder at middle, quarter, support and other sections, each with the worst trolley place and the factors of IS 807."
+        ),
+        methods=("IS 807:2006",),
+        keywords=("crane box girder strength check middle quarter support", "bridge crane girder stress moving trolley sections", "IS 807 girder strength impact duty factor", "box girder combined stress wheel load", "起重机主梁 强度 成套校核", "箱形主梁 跨中 四分之一跨 支承处", "桥式起重机 主梁 应力 移动小车", "主梁 截面 强度 利用率",),
+        related=("mechanical/K-3007", "mechanical/K-2314", "mechanical/K-2002", "mechanical/K-3101", "mechanical/K-3015", "mechanical/K-2501",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-3015",
+        name="Lightest box girder for a bridge crane",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Depth, width and plate thicknesses of the lightest box girder of a bridge crane that meets strength, plate buckling, deflection and the proportions of IS 807 at the same time."
+        ),
+        methods=("IS 807:2006",),
+        keywords=("行车主梁 截面 取多大", "最轻 主梁 截面 吨 米跨", "lightest crane box girder design", "minimum weight bridge crane girder optimization", "optimum box girder depth plate thickness", "crane girder sizing strength deflection buckling", "箱形主梁 最小自重 优化", "起重机主梁 截面 选型 自动", "主梁 梁高 板厚 优化设计", "桥式起重机 主梁 轻量化",),
+        related=("mechanical/K-3012", "mechanical/K-2314", "mechanical/K-2501", "mechanical/K-2309", "mechanical/K-2214",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-3208",
+        name="Bridge crane girder made of four trusses: member forces",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Forces in the main truss below the rail, the outer truss at the walkway and the two horizontal trusses of a four-truss bridge crane, with the bending of the rail chord between the nodes."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("four truss bridge crane girder", "lattice bridge crane main truss auxiliary truss", "horizontal truss of a crane bridge", "crane truss girder rail chord bending", "crane lattice girder member forces trolley", "四桁架 桥架 内力", "主桁架 辅助桁架 水平桁架", "桁架式桥式起重机 杆件内力", "起重机 桁架主梁 上弦 局部弯曲",),
+        related=("mechanical/K-3305", "mechanical/K-3007", "mechanical/K-2406", "mechanical/K-3012", "mechanical/K-2002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-4013",
+        name="Lattice boom: load by the strength of the chords",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Load that a lattice boom can carry at a given angle before its most loaded chord reaches its limit, with own weight, luffing ropes, side load, wind and the bent shape in both planes, and the largest radius for a wanted load."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("lattice boom load chart strength", "crawler crane boom capacity chord force", "boom rated load structural limit radius", "lattice boom second order side load capacity", "桁架臂 起重量 特性曲线 强度", "履带吊 臂架 强度控制 起重量", "起重臂 主弦杆 承载 起重量 幅度", "起重性能表 结构强度 段",),
+        related=("mechanical/K-4005", "mechanical/K-4001", "mechanical/K-4003", "mechanical/K-4010", "mechanical/K-7003", "mechanical/K-5004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-5211",
+        name="Tower crane climbing cage: rollers, crossbeam and steps",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Roller forces of the climbing cage of a tower crane, and the strength of the crossbeam below the ram, the steps on the mast with their welds, and the cage legs."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("tower crane climbing cage strength", "climbing frame guide roller force", "tower crane climbing crossbeam", "mast step climbing lug weld", "jacking of a tower crane unbalanced moment", "塔机 顶升套架 强度", "顶升横梁 计算", "踏步 焊缝 强度", "顶升 滚轮 反力 不平衡力矩",),
+        related=("mechanical/K-5210", "mechanical/K-5208", "mechanical/K-5201", "mechanical/K-5003", "mechanical/K-2101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6005",
+        name="Mobile crane chassis on four jacks: bending and torsion",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending, torsion and combined stress of the chassis frame of a mobile crane on four jacks for all slewing angles, with the loads on the jacks and the moment of the outrigger beams."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("mobile crane chassis frame strength", "carrier frame torsion outriggers", "truck crane frame bending and torsion", "outrigger jack loads elastic frame", "one outrigger lifts off mobile crane", "汽车起重机 车架 强度 计算", "底盘大梁 弯扭", "支腿反力 车架扭转刚度", "起重机 车架 四支腿 三支腿",),
+        related=("mechanical/K-6001", "mechanical/K-6003", "mechanical/K-6004", "mechanical/K-6002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6105",
+        name="Quay crane: moments of girder and hinged boom, stays and supports",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest moments of the girder and of the hinged boom of a ship to shore crane while the trolley moves from the back reach to the tip, with the forces of fore stays, back stay, mast and legs."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("ship to shore crane boom girder moment", "quay crane girder moving trolley moment envelope", "container crane forestay force boom hinge", "STS crane boom tip deflection", "岸桥 前大梁 后大梁 内力", "岸边集装箱起重机 大梁 弯矩包络", "岸桥 前拉杆 小车 移动载荷", "岸桥 大梁 铰点 挠度",),
+        related=("mechanical/K-6106", "mechanical/K-6109", "mechanical/K-3405", "mechanical/K-3004", "mechanical/K-2214",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-8207",
+        name="Uprating a crane: structure at a higher rated load",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Checks the results of an old calculation at a higher rated load, gives the largest load that every check allows, and the lifts that are left before fatigue ends the life."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("旧行车 改成 更大吨位", "行车 加大 吨位 结构 重新核对", "crane uprating structural check", "increase rated capacity of a crane", "crane modernization higher load", "crane derating largest allowable load", "remaining life after uprating", "起重机 增容 改造 结构复核", "提高额定起重量 校核", "起重机 降载使用 允许起重量", "改造后 剩余寿命",),
+        related=("mechanical/K-8206", "mechanical/K-8201", "mechanical/K-8209", "mechanical/K-8210", "mechanical/K-2214",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-8211",
+        name="Bridge crane girder: full check report",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Strength, wheel pressure, plate buckling, deflection, proportions and fatigue of a welded box girder of a bridge crane in one report, with the governing check."
+        ),
+        methods=("IS 807:2006",),
+        keywords=("行车主梁 强度 稳定 挠度 疲劳 一次 校核 完", "bridge crane girder calculation report", "complete check of a crane box girder", "IS 807 crane girder verification", "overhead crane girder strength stability deflection fatigue", "crane structure check summary", "桥式起重机 主梁 校核报告", "起重机 金属结构 成套计算", "箱形主梁 强度 稳定 刚度 疲劳", "主梁 计算书",),
+        related=("mechanical/K-3012", "mechanical/K-2314", "mechanical/K-3015", "mechanical/K-2214", "mechanical/K-2501",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-1414",
+        name="Forces in a plane concrete frame (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, shear and axial forces and drifts of a regular plane concrete frame with up to 8 bays and 20 storeys by the displacement method, with factors for cracked sections, flanges, rigid joints and shear deformation, and with the live load in the worst bays."
+        ),
+        methods=("Displacement method; GB/T 50010-2010; JGJ 3-2010",),
+        keywords=("frame analysis", "plane frame", "stiffness method", "matrix displacement method", "rigid end zone", "cracked stiffness", "live load pattern", "storey drift", "GB/T 50010", "JGJ 3", "平面框架内力", "矩阵位移法", "刚域", "刚度折减", "活荷载不利布置", "层间位移",),
+        related=("mechanical/R-1411", "mechanical/R-1413", "mechanical/R-4102", "mechanical/R-1403", "mechanical/G-4314",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-2404",
+        name="Least height of a beam and its bars for strength, cracks and deflection (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the lowest rectangular or T-beam that meets bending strength, crack width and deflection together, and the bars with the least steel for it, to GB/T 50010."
+        ),
+        methods=("GB/T 50010-2010, 6.2, 7.1 and 7.2",),
+        keywords=("beam depth selection", "least beam height", "beam size for deflection", "bars for crack control", "梁高 反算", "满足挠度 裂缝 梁高", "梁截面 自动选择", "梁配筋 选择", "GB 50010",),
+        related=("mechanical/R-2001", "mechanical/R-2401", "mechanical/R-2403", "mechanical/R-2908",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-2908",
+        name="Complete design of a continuous beam (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments and shears of a continuous beam of up to seven spans with live load in the worst places and redistribution, and from them the bars, stirrups, cracks and deflections, to GB/T 50010."
+        ),
+        methods=("GB/T 50010-2010, chapters 5 to 8",),
+        keywords=("continuous beam design", "multi-span beam", "live load patterns envelope", "moment redistribution design", "beam reinforcement schedule", "连续梁 成套设计", "多跨连续梁 配筋", "活荷载最不利布置", "弯矩调幅 配筋", "连续梁 裂缝 挠度", "GB 50010",),
+        related=("mechanical/R-1403", "mechanical/R-2001", "mechanical/R-2102", "mechanical/R-2401", "mechanical/R-2403",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-2909",
+        name="Complete design of a continuous beam (EN 1992-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments and shears of a continuous beam of up to seven spans with live load in the worst places and redistribution, and from them the bars, links, cracks and deflections, to EN 1992-1-1."
+        ),
+        methods=("EN 1992-1-1:2004, chapters 5 to 9",),
+        keywords=("continuous beam design", "multi-span beam Eurocode", "live load patterns envelope", "moment redistribution design", "EN 1992", "Eurocode 2", "欧标 连续梁 成套设计", "欧洲规范 多跨连续梁 配筋", "活荷载最不利布置", "弯矩重分布",),
+        related=("mechanical/R-1404", "mechanical/R-2501", "mechanical/R-2502", "mechanical/R-2509", "mechanical/R-2513",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-2910",
+        name="Complete design of a continuous beam (IS 456)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments and shears of a continuous beam of up to seven spans with live load in the worst places and redistribution, and from them the bars, links, cracks and deflections, to IS 456."
+        ),
+        methods=("IS 456:2000",),
+        keywords=("continuous beam design", "multi-span beam IS 456", "live load patterns envelope", "moment redistribution design", "IS 456", "印度标准 连续梁 成套设计", "印标 多跨连续梁 配筋", "活荷载最不利布置", "弯矩重分布",),
+        related=("mechanical/R-2701", "mechanical/R-2702", "mechanical/R-2704", "mechanical/R-2705",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-2911",
+        name="One beam section to four codes: GB/T 50010, EN 1992, ACI 318-95 and IS 456",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending steel and stirrups of the same beam section under the same dead and live load to GB/T 50010, Eurocode 2, ACI 318-95 and IS 456, each with its own load and strength factors."
+        ),
+        methods=("GB/T 50010, EN 1992-1-1, ACI 318-95 and IS 456",),
+        keywords=("compare concrete codes", "beam GB against Eurocode", "reinforcement by code", "code comparison beam", "多规范对比", "梁 配筋 中欧美对比", "国标 欧标 美标 印度 对比", "规范比较 梁截面", "同一弯矩 配筋差别",),
+        related=("mechanical/R-2001", "mechanical/R-2102", "mechanical/R-2501", "mechanical/R-2502", "mechanical/R-2601", "mechanical/R-2602", "mechanical/R-2701", "mechanical/R-2702",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-3009",
+        name="Thickness and bars of a one-way slab, chosen automatically (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the thinnest one-way slab of one to five equal spans that meets bending, shear, crack width and deflection, and the bar size and spacing with the least steel, to GB/T 50010."
+        ),
+        methods=("GB/T 50010-2010",),
+        keywords=("one-way slab design", "slab thickness selection", "slab bar spacing choice", "least steel slab", "单向板 自动配筋", "板厚 选择", "楼板 配筋方案", "连续板 设计", "GB 50010",),
+        related=("mechanical/R-3001", "mechanical/R-3002", "mechanical/R-2908", "mechanical/R-3110",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-3110",
+        name="Complete design of a two-way slab (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Elastic moments with live load on alternate panels, spacing of the bottom and top bars, crack widths, deflection and shear of a rectangular two-way slab with simple or fixed edges, to GB/T 50010."
+        ),
+        methods=("GB/T 50010-2010; elastic plate theory",),
+        keywords=("two-way slab design", "slab reinforcement", "rectangular slab fixed edges", "panel slab bars", "双向板 成套设计", "双向板 配筋", "楼板 弹性内力 配筋", "双向板 裂缝 挠度", "GB 50010",),
+        related=("mechanical/R-3101", "mechanical/R-3109", "mechanical/R-3002", "mechanical/R-3009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-3111",
+        name="Slab with openings or an odd shape by finite elements",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, deflection and support forces of a slab with openings, cut-out corners, columns and walls under even and patch loads, by finite elements for thin plates, with design moments for bars both ways."
+        ),
+        methods=("Finite elements for thin plates; design moments after Wood and Armer",),
+        keywords=("slab with opening", "finite element slab", "L-shaped slab", "irregular slab", "slab on columns and walls", "plate with hole moments", "开洞板", "楼板开大洞 内力", "异形板 有限元", "L形板 弯矩", "不规则楼板",),
+        related=("mechanical/R-3101", "mechanical/R-3110", "mechanical/R-2001", "mechanical/R-3301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-3312",
+        name="Punching design of a slab at a column, with stirrups, studs or a drop panel (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Checks a flat slab at an inner, edge or corner column for punching with the moment, and sizes stirrups, headed studs and a drop panel to choose from, to GB/T 50010 and JGJ 92."
+        ),
+        methods=("GB/T 50010-2010, 6.5 and Annex F; JGJ 92-2016",),
+        keywords=("punching shear design", "flat slab column joint", "drop panel size", "headed studs punching", "punching stirrups", "冲切 成套设计", "板柱节点 设计", "托板 尺寸", "抗冲切 箍筋 栓钉", "无梁楼盖 冲切", "GB 50010",),
+        related=("mechanical/R-3301", "mechanical/R-3302", "mechanical/R-3303", "mechanical/R-3310",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-4310",
+        name="Complete seismic design of a frame column (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Raised moments and shears, number of bars for biaxial bending, axial force ratio, ties at the ends and between them for a rectangular frame column under up to 20 load combinations with an earthquake, to GB/T 50010."
+        ),
+        methods=("GB/T 50010-2010, 6.2 and 11.4",),
+        keywords=("seismic column design", "frame column reinforcement", "biaxial column bars", "strong column weak beam", "column ties design", "抗震柱 成套设计", "框架柱 配筋设计", "双向压弯 柱配筋", "柱箍筋加密区 设计", "强柱弱梁 强剪弱弯", "GB 50010",),
+        related=("mechanical/R-4301", "mechanical/R-4303", "mechanical/R-4306", "mechanical/R-4111",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-4510",
+        name="Complete design of a rectangular column (EN 1992-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Slenderness, imperfections, second-order moments, number of bars for bending about both axes and ties of a rectangular column under up to 20 load combinations, to EN 1992-1-1."
+        ),
+        methods=("EN 1992-1-1:2004, 5.2, 5.8, 6.1 and 9.5",),
+        keywords=("column design Eurocode 2", "slender column reinforcement", "biaxial column bars EC2", "nominal curvature method", "欧标柱 成套设计", "欧标 柱配筋", "欧标 细长柱 二阶弯矩", "双向压弯 欧标", "EN 1992-1-1",),
+        related=("mechanical/R-4501", "mechanical/R-4504", "mechanical/R-4505", "mechanical/R-4506",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-5109",
+        name="Complete design of a shear wall (JGJ 3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Raised forces, axial force ratio, kind and length of the ends, bars at the ends, level and upright spread bars, sliding and buckling of a straight concrete wall under up to 20 load combinations, to JGJ 3-2010."
+        ),
+        methods=("JGJ 3-2010, chapter 7",),
+        keywords=("shear wall design", "structural wall reinforcement", "boundary element design", "wall end bars", "剪力墙 成套设计", "剪力墙 配筋设计", "约束边缘构件 设计", "构造边缘构件", "剪力墙 分布钢筋", "墙肢 内力调整", "JGJ 3",),
+        related=("mechanical/R-5001", "mechanical/R-5003", "mechanical/R-5004", "mechanical/R-5103", "mechanical/R-5010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-6304",
+        name="Deep beam with web openings by strut and tie (EN 1992-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Struts above and below an opening in each half of a simply supported deep beam, the ties at the bottom and above the opening, and the largest load whose struts fit around it, with the limits of EN 1992-1-1, 6.5."
+        ),
+        methods=("EN 1992-1-1:2004, 6.5",),
+        keywords=("deep beam with opening", "web opening strut and tie", "transfer beam with hole", "load path around opening", "wall beam door opening", "开洞深梁", "带洞口深梁 拉压杆模型", "深梁开洞 压杆绕洞口", "转换梁 洞口",),
+        related=("mechanical/R-6301", "mechanical/R-6302", "mechanical/R-6303", "mechanical/R-2706",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-7209",
+        name="Design of a prestressed continuous beam with bonded tendons (GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of strands, bars, losses, secondary moments, cracks, shear, deflection and the stresses while stressing of a post-tensioned beam with one to seven spans, to GB/T 50010 and JGJ 369."
+        ),
+        methods=("GB/T 50010-2010, chapter 10; JGJ 369-2016",),
+        keywords=("post-tensioned continuous beam design", "prestressed beam number of strands", "secondary moment prestress design", "bonded tendon beam", "预应力连续梁 设计", "后张法 有粘结 连续梁", "预应力梁 钢绞线 根数", "次弯矩 预应力 成套", "预应力框架梁", "GB 50010 prestress",),
+        related=("mechanical/R-7208", "mechanical/R-7111", "mechanical/R-7101", "mechanical/R-7204", "mechanical/R-2908",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-8408",
+        name="Slender column in a fire, curvature method (EN 1992-1-2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "First order moment that a rectangular concrete column with fire on four sides can still take next to its load, with second order effects from the curvature of the hot section, to EN 1992-1-2, Annex B.3. The temperatures come from the flow of heat in two directions."
+        ),
+        methods=("EN 1992-1-2:2004, Annex B.3",),
+        keywords=("fire", "slender column", "buckling", "second order", "moment-curvature", "nominal curvature", "concrete column", "EN 1992-1-2", "Annex B.3", "Annex C", "抗火", "火灾下细长柱", "二阶弯矩", "弯矩曲率", "柱抗火",),
+        related=("mechanical/R-8411", "mechanical/R-8401", "mechanical/R-8407", "mechanical/R-8404", "mechanical/R-8413",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-8411",
+        name="Temperatures inside a concrete section in a fire (EN 1992-1-2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Temperature field of a rectangular concrete slab, wall, beam or column in the standard fire from the flow of heat in two directions, with the concrete properties of EN 1992-1-2: temperatures of bars and points, depth of the 500 °C isotherm, and zone temperatures."
+        ),
+        methods=("EN 1992-1-2:2004, 3.3; finite volumes in two directions",),
+        keywords=("fire", "temperature field", "temperature profile", "500 °C isotherm", "heat conduction", "concrete", "EN 1992-1-2", "Annex A", "ISO 834", "抗火", "截面温度场", "二维导热", "标准火", "等温线", "钢筋温度",),
+        related=("mechanical/R-8405", "mechanical/R-8406", "mechanical/R-8407", "mechanical/R-8409", "mechanical/R-8410",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-8611",
+        name="Ways to strengthen one concrete beam or column side by side (GB 50367)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "How much of each method one weak beam or column needs: new concrete and bars, glued steel plate or angles, carbon fibre and external tendons, with the added weight and size."
+        ),
+        methods=("GB 50367-2013",),
+        keywords=("compare strengthening methods", "concrete beam retrofit options", "column strengthening options", "steel plate or carbon fibre", "加固方案比选", "梁加固方案比较", "柱加固方案比较", "增大截面 粘钢 碳纤维 对比", "外包型钢 围束 对比",),
+        related=("mechanical/R-8501", "mechanical/R-8503", "mechanical/R-8505", "mechanical/R-8601", "mechanical/R-8602", "mechanical/R-8606", "mechanical/R-8608",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-9108",
+        name="Complete design of an open rectangular concrete tank (GB 50069, GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bars of the walls and the base slab of an open rectangular tank when it is full, and when it is empty with soil and ground water outside, with crack widths, shear, floating and soil pressure, to GB 50069 and GB/T 50010."
+        ),
+        methods=("GB 50069-2002; GB/T 50010-2010",),
+        keywords=("rectangular water tank design", "concrete tank wall reinforcement", "pool wall and base slab", "tank floating check", "矩形水池 成套设计", "水池 池壁 配筋", "水池 抗浮", "水池 裂缝", "GB 50069",),
+        related=("mechanical/R-9102", "mechanical/R-9103", "mechanical/R-9110", "mechanical/R-9109",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-9109",
+        name="Complete design of an open round concrete tank (GB 50069, GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Ring bars, upright bars and slab bars of an open round tank when it is full, and when it is empty with soil and ground water outside, with crack checks, shear, floating and soil pressure, to GB 50069 and GB/T 50010."
+        ),
+        methods=("GB 50069-2002; GB/T 50010-2010",),
+        keywords=("round water tank design", "circular concrete tank reinforcement", "ring bars of a tank wall", "cylindrical reservoir design", "圆形水池 成套设计", "圆形水池 环向配筋", "水池 抗裂 抗浮", "GB 50069",),
+        related=("mechanical/R-9101", "mechanical/R-9103", "mechanical/R-9104", "mechanical/R-9108",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-9509",
+        name="Check list of a tall concrete building: storeys and whole structure (JGJ 3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Checks a tall concrete building from its table of storeys: drift, torsion, soft and weak storeys, mass, least earthquake shear, stability, height and slenderness, to JGJ 3 and GB 55002."
+        ),
+        methods=("JGJ 3-2010, chapters 3 to 5; GB 55002-2021",),
+        keywords=("tall building check list", "storey table check", "global indices of a building", "shear weight ratio", "soft storey check", "高层 整体指标", "整体指标 检查表", "剪重比", "层间位移角 刚度比 受剪承载力比", "刚重比 周期比 位移比", "超限 判断", "JGJ 3",),
+        related=("mechanical/R-9501", "mechanical/R-9502", "mechanical/R-9503", "mechanical/R-9504", "mechanical/R-9505", "mechanical/R-9506",),
+    ),
+    PlannedCalculation(
+        id="mechanical/R-9604",
+        name="Pushover analysis of a concrete frame (EN 1998-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Nonlinear static (pushover) analysis of a plane concrete frame with plastic hinges at the bar ends: capacity curve, target displacement for the elastic spectrum of EN 1998-1 (Annex B), and the drifts, hinges and plastic turns at that displacement."
+        ),
+        methods=("EN 1998-1:2004, 4.3.3.4.2 and Annex B",),
+        keywords=("pushover", "nonlinear static analysis", "plastic hinge", "capacity curve", "capacity spectrum", "target displacement", "N2 method", "concrete frame", "performance based design", "EN 1998-1", "推覆分析", "静力弹塑性分析", "能力谱法", "塑性铰", "目标位移", "性能化设计",),
+        related=("mechanical/L-7114", "mechanical/R-9603", "mechanical/R-9605", "mechanical/R-9601", "mechanical/R-1414",),
     ),
 )  # fmt: skip
 

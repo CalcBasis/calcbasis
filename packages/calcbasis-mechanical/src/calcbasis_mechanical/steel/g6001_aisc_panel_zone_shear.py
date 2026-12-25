@@ -10,17 +10,17 @@ CALC_ID = "mechanical/G-6001"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J10_6 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.6 "
-    "(web panel-zone shear)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J10.6 (web "
+    "panel-zone shear)",
     publisher="AISC",
     license_status="method_cited",
     section="J10.6, equations J10-9 to J10-12",
-    note="φ = 0.90, Ω = 1.67. Panel-zone deformation not accounted for in the analysis: R_n = 0.60·F_y·d_c·t_w "
-    "for αP_r ≤ 0.4P_y, and 0.60·F_y·d_c·t_w·(1.4 − αP_r/P_y) above. Accounted for: R_n = 0.60·F_y·d_c·t_w·"
-    "(1 + 3b_cf·t_cf²/(d_b·d_c·t_w)) for αP_r ≤ 0.75P_y, times (1.9 − 1.2αP_r/P_y) above. P_y = F_y·A_g; "
-    "α = 1.0 (LRFD), 1.6 (ASD). Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 "
-    "edition was not read.",
+    note="φ = 0.90, Ω = 1.67. Panel-zone deformation not accounted for in the analysis: R_n = "
+    "0.60·F_y·d_c·t_w for αP_r ≤ 0.4P_y, and 0.60·F_y·d_c·t_w·(1.4 − αP_r/P_y) above. Accounted for: "
+    "R_n = 0.60·F_y·d_c·t_w·(1 + 3b_cf·t_cf²/(d_b·d_c·t_w)) for αP_r ≤ 0.75P_y, times (1.9 − "
+    "1.2αP_r/P_y) above. P_y = F_y·A_g; α = 1.0 (LRFD), 1.6 (ASD). Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on "
+    "2026-12-25.",
 )
 
 ALPHA = {"LRFD": 1.0, "ASD": 1.6}
@@ -74,7 +74,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Column web panel-zone shear (AISC 360 J10.6)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Shear strength of the column web panel zone at a moment connection by AISC 360 section J10.6, "
             "with the reduction for high axial force, in the two forms: panel-zone deformation not considered "

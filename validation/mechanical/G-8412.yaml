@@ -297,3 +297,12 @@ cases:
     torsion_constant: 6.2e5 mm**4
     flange_distance: 420 mm
   expect_error: missing_input
+- id: G-8412-R9
+  title: "Reject: steel above 450 MPa"
+  kind: reject
+  inputs:
+    member: tension
+    temperature: 500 degC
+    yield_strength: 485 MPa
+    gross_area: 10000 mm**2
+  expect_error: out_of_scope

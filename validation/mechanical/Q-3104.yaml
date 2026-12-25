@@ -1,0 +1,140 @@
+calculation: mechanical/Q-3104
+cases:
+- id: Q-3104-V1
+  title: Eight stages in line with a drum
+  kind: hand_calculation
+  source: Ring area times pressure, drum over 4800 kPa.
+  inputs:
+    stages: 8
+    stage_pressure: 600 kPa
+    seal_diameter: 180 mm
+    hub_diameter: 80 mm
+    side_share: 0.8
+    worn_side_share: 0.95
+    drum_diameter: 165 mm
+    drum_share: 0.97
+    bearing_capacity: 30 kN
+    other_force: 1 kN
+  expect:
+    no_warnings: true
+    results:
+      stage_thrust:
+        value: 9.80176908
+        unit: kN
+        rel_tol: 1.0e-06
+      impeller_thrust:
+        value: 78.4141526
+        unit: kN
+        rel_tol: 1.0e-06
+      drum_force:
+        value: 76.1531484
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_load:
+        value: 3.26100423
+        unit: kN
+        rel_tol: 1.0e-06
+      worn_bearing_load:
+        value: 17.9636579
+        unit: kN
+        rel_tol: 1.0e-06
+      balanced_diameter:
+        value: 167.680533
+        unit: mm
+        rel_tol: 1.0e-06
+      bearing_use:
+        value: 0.598788595
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3104-V2
+  title: Five against four stages
+  kind: hand_calculation
+  source: One stage is left.
+  inputs:
+    stages: 5
+    stage_pressure: 600 kPa
+    seal_diameter: 180 mm
+    hub_diameter: 80 mm
+    opposed_stages: 4
+  expect:
+    no_warnings: true
+    results:
+      impeller_thrust:
+        value: 12.2522113
+        unit: kN
+        rel_tol: 1.0e-06
+      drum_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      bearing_load:
+        value: 12.2522113
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Q-3104-V3
+  title: Drum too large
+  kind: hand_calculation
+  source: The rotor moves the other way and overloads the bearing.
+  inputs:
+    stages: 8
+    stage_pressure: 600 kPa
+    seal_diameter: 180 mm
+    hub_diameter: 80 mm
+    side_share: 0.7
+    drum_diameter: 180 mm
+    bearing_capacity: 20 kN
+  expect:
+    warnings:
+    - reversed
+    - bearing_overload
+    results:
+      bearing_load:
+        value: -29.4053072
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_use:
+        value: 1.47026536
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3104-B1
+  title: Drum as large as the wear ring
+  kind: boundary
+  source: 'Full pressure on both: nothing is left.'
+  inputs:
+    stages: 8
+    stage_pressure: 600 kPa
+    seal_diameter: 180 mm
+    hub_diameter: 80 mm
+    drum_diameter: 180 mm
+  expect:
+    no_warnings: true
+    results:
+      bearing_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      balanced_diameter:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-3104-R1
+  title: Hub larger than the ring
+  kind: reject
+  source: 200 mm.
+  inputs:
+    stages: 8
+    stage_pressure: 600 kPa
+    seal_diameter: 180 mm
+    hub_diameter: 200 mm
+  expect_error: invalid_value
+- id: Q-3104-R2
+  title: Drum smaller than the hub
+  kind: reject
+  source: 70 mm.
+  inputs:
+    stages: 8
+    stage_pressure: 600 kPa
+    seal_diameter: 180 mm
+    hub_diameter: 80 mm
+    drum_diameter: 70 mm
+  expect_error: invalid_value

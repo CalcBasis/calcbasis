@@ -15,19 +15,19 @@ PHI_C, OMEGA_C = 0.75, 2.00
 PHI_T, OMEGA_T = 0.90, 1.67
 
 AISC_I2_1 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter I, sections I1.3 and I2.1",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter I, sections I1.3 and I2.1",
     publisher="AISC",
     license_status="method_cited",
     section="I1.3 (a) to (c); I2.1a, I2.1b, equations I2-1 to I2-7; I2.1c, equation I2-8",
-    note="Limits: steel core at least 1 % of the gross area; continuous longitudinal bars with "
-    "ρ_sr = A_sr/A_g ≥ 0.004; f'c from 21 to 69 MPa for normal weight and 21 to 41 MPa for lightweight "
+    note="Limits: steel core at least 1 % of the gross area; continuous longitudinal bars with ρ_sr = "
+    "A_sr/A_g ≥ 0.004; f'c from 21 to 69 MPa for normal weight and 21 to 41 MPa for lightweight "
     "concrete; F_y ≤ 525 MPa; F_ysr ≤ 550 MPa. Compression: φ_c = 0.75, Ω_c = 2.00; P_no = F_y·A_s + "
     "F_ysr·A_sr + 0.85·f'c·A_c; P_e = π²·EI_eff/L_c²; P_n = P_no·0.658^(P_no/P_e) when P_no/P_e ≤ 2.25, "
     "otherwise 0.877·P_e; EI_eff = E_s·I_s + E_s·I_sr + C1·E_c·I_c with C1 = 0.25 + 3(A_s + A_sr)/A_g ≤ "
     "0.7; E_c = 0.043·w_c^1.5·√f'c (MPa), 1500 ≤ w_c ≤ 2500 kg/m³; E_s = 200 000 MPa; the available "
-    "strength need not be less than that of the bare steel member by chapter E. Tension: P_n = F_y·A_s + "
-    "F_ysr·A_sr, φ_t = 0.90, Ω_t = 1.67. Method cited; text not reproduced. Checked against the text of "
-    "ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.",
+    "strength need not be less than that of the bare steel member by chapter E. Tension: P_n = F_y·A_s "
+    "+ F_ysr·A_sr, φ_t = 0.90, Ω_t = 1.67. Method cited; text not reproduced. Checked against the text "
+    "of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -37,7 +37,7 @@ def concrete_modulus(wc: float, fc: float) -> float:
 
 
 def buckling_strength(pno: float, eieff: float, lc: float) -> tuple[float, float, float]:
-    """(P_e, P_no/P_e, P_n), loads in kN, EI_eff in N·mm², L_c in mm (equations I2-2, I2-3, I2-5)."""
+    """(P_e, P_no/P_e, P_n), loads in kN, EI_eff in N·mm², L_c in mm (equations I2-2 to I2-4)."""
     pe = math.pi**2 * eieff / lc**2 / 1000.0
     ratio = pno / pe
     pn = pno * 0.658**ratio if ratio <= 2.25 else 0.877 * pe
@@ -258,7 +258,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Encased composite column, axial strength (AISC 360 I2.1)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Axial compressive and tensile strength of a steel shape encased in reinforced concrete by AISC 360 "
             "section I2.1: squash load P_no, effective stiffness EI_eff, elastic buckling load and the column "
@@ -332,7 +332,8 @@ register(
             "Lateral ties, bar spacing and clear cover (I2.1a(b), I2.1e and ACI 318) are not checked.",
             "Load transfer (I6), combined axial force and flexure (I5) and shear (I4) are not covered.",
             "The bare steel strength by chapter E is not computed here; give it if you want it considered.",
-            "AISC 360-22 was not read; check the edition your project uses.",
+            "The largest longitudinal bar ratio follows ACI 318 (I2.1a(d)) and is not checked. Stronger "
+            "materials than I1.3 allows (Appendix 2 of the 2022 edition) are not covered.",
         ),
         sources=(AISC_I2_1,),
         related=("mechanical/G-7601", "mechanical/G-2101"),

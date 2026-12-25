@@ -10,15 +10,15 @@ CALC_ID = "mechanical/G-2108"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_E3 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E3 (flexural buckling "
-    "of members without slender elements)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter E, section E3 (flexural "
+    "buckling of members without slender elements)",
     publisher="AISC",
     license_status="method_cited",
-    note="F_e = π²·E/(L_c/r)², or the elastic buckling stress from an elastic buckling analysis. F_y/F_e ≤ 2.25: "
-    "F_cr = 0.658^(F_y/F_e)·F_y; otherwise F_cr = 0.877·F_e. The user note recommends L_c/r ≤ 200. Method cited; "
-    "text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="F_e = π²·E/(L_c/r)², or the elastic buckling stress from an elastic buckling analysis. F_y/F_e ≤ "
+    "2.25: F_cr = 0.658^(F_y/F_e)·F_y; otherwise F_cr = 0.877·F_e. The user note recommends L_c/r ≤ "
+    "200. Method cited; text not reproduced. The 2022 edition writes the nominal stress as F_n; F_cr is "
+    "kept here. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January "
+    "2025) on 2026-12-25.",
 )
 
 
@@ -63,7 +63,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Elastic buckling stress and critical stress of a column (AISC 360 E3)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Elastic buckling stress F_e of a compression member from its slenderness L_c/r, or from the buckling "
             "load of an elastic buckling analysis, and the critical stress F_cr that AISC 360 section E3 derives "

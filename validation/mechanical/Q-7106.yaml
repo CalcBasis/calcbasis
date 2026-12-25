@@ -1,0 +1,171 @@
+calculation: mechanical/Q-7106
+cases:
+- id: Q-7106-V1
+  title: Large and small machine
+  kind: hand_calculation
+  source: Intersection by root search on the flow of the line.
+  inputs:
+    first_curve: &id001
+    - flow: 3000 m**3/h
+      pressure_ratio: 2.0
+    - flow: 4000 m**3/h
+      pressure_ratio: 1.85
+    - flow: 5000 m**3/h
+      pressure_ratio: 1.5
+    second_curve: &id002
+    - flow: 1500 m**3/h
+      pressure_ratio: 1.95
+    - flow: 2000 m**3/h
+      pressure_ratio: 1.8
+    - flow: 2600 m**3/h
+      pressure_ratio: 1.45
+    suction_pressure: 100 kPa
+    end_pressure: 120 kPa
+    known_flow: 6000 m**3/h
+    known_pressure: 175 kPa
+  expect:
+    no_warnings: true
+    results:
+      discharge_pressure:
+        value: 178.37988
+        unit: kPa
+        rel_tol: 1.0e-06
+      total_flow:
+        value: 6216.91978
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      first_flow:
+        value: 4189.14629
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      second_flow:
+        value: 2027.77349
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      first_surge_margin:
+        value: 0.283863634
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_surge_margin:
+        value: 0.260272408
+        unit: '1'
+        rel_tol: 1.0e-06
+      alone_flow:
+        value: 4791.19
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_gain:
+        value: 0.297573209
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7106-V2
+  title: Two large machines and a small one close to surge
+  kind: hand_calculation
+  source: Two alone still share the curve.
+  inputs:
+    first_curve: *id001
+    second_curve: *id002
+    suction_pressure: 100 kPa
+    end_pressure: 120 kPa
+    known_flow: 8000 m**3/h
+    known_pressure: 190 kPa
+    first_count: 2
+  expect:
+    warnings:
+    - close_to_surge
+    results:
+      discharge_pressure:
+        value: 194.233461
+        unit: kPa
+        rel_tol: 1.0e-06
+      total_flow:
+        value: 8294.42317
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      first_flow:
+        value: 3384.43594
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      second_flow:
+        value: 1525.5513
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      first_surge_margin:
+        value: 0.113589367
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_surge_margin:
+        value: 0.0167488969
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7106-B1
+  title: Second machine at its surge limit
+  kind: boundary
+  source: The line meets the header at a ratio of 1.95.
+  inputs:
+    first_curve: *id001
+    second_curve: *id002
+    suction_pressure: 100 kPa
+    end_pressure: 120 kPa
+    known_flow: 4833.33333333333 m**3/h
+    known_pressure: 195 kPa
+  expect:
+    warnings:
+    - close_to_surge
+    results:
+      discharge_pressure:
+        value: 195.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      second_flow:
+        value: 1500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      second_surge_margin:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-7106-R1
+  title: Line too tight
+  kind: reject
+  source: Both would surge.
+  inputs:
+    first_curve: *id001
+    second_curve: *id002
+    suction_pressure: 100 kPa
+    end_pressure: 120 kPa
+    known_flow: 3000 m**3/h
+    known_pressure: 195 kPa
+  expect_error: out_of_scope
+- id: Q-7106-R2
+  title: Curve that rises
+  kind: reject
+  source: Pressure ratio must fall.
+  inputs:
+    first_curve: *id001
+    second_curve:
+    - flow: 1500 m**3/h
+      pressure_ratio: 1.8
+    - flow: 2000 m**3/h
+      pressure_ratio: 1.9
+    suction_pressure: 100 kPa
+    end_pressure: 120 kPa
+    known_flow: 6000 m**3/h
+    known_pressure: 175 kPa
+  expect_error: invalid_value
+- id: Q-7106-R3
+  title: Curves that never meet
+  kind: reject
+  source: The second machine reaches 1.4 only.
+  inputs:
+    first_curve: *id001
+    second_curve:
+    - flow: 1500 m**3/h
+      pressure_ratio: 1.4
+    - flow: 2000 m**3/h
+      pressure_ratio: 1.2
+    suction_pressure: 100 kPa
+    end_pressure: 120 kPa
+    known_flow: 6000 m**3/h
+    known_pressure: 175 kPa
+  expect_error: out_of_scope

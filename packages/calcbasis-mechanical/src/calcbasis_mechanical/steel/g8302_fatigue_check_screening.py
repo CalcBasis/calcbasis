@@ -26,17 +26,18 @@ GB_16 = Source(
     "Cut-off limits are those of mechanical/W-606.",
 )
 AISC_A3 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, Appendix 3.1",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, Appendix 3.1",
     publisher="AISC",
     license_status="method_cited",
     section="Appendix 3.1 General provisions; 3.3",
-    note="Fatigue resistance of members of shapes or plate shall be determined when live load is applied more "
-    "than 20,000 times. HSS in building-type structures under code-mandated wind need no fatigue evaluation. "
-    "When the applied cyclic stress range is below the threshold F_TH of Table A-3.1, no further evaluation "
-    "is required. The maximum stress from peak cyclic loads is 0.66F_y. With stress reversal the range is the "
-    "numerical sum of the maximum tensile and compressive stresses. Applies with suitable corrosion protection "
-    "or mild atmospheres and up to 150 °C. Method cited; text not reproduced. Checked against the text of "
-    "ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-20.",
+    note="Fatigue resistance of members of shapes or plate shall be determined when live load is applied "
+    "more than 20,000 times. HSS in building-type structures under code-mandated wind need no fatigue "
+    "evaluation. When the applied cyclic stress range is below the threshold F_TH of Table A-3.1, no "
+    "further evaluation is required. The maximum stress from peak cyclic loads is 0.66F_y. With stress "
+    "reversal the range is the numerical sum of the maximum tensile and compressive stresses. Applies "
+    "with suitable corrosion protection or mild atmospheres and up to 150 °C. Method cited; text not "
+    "reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January "
+    "2025) on 2026-12-25.",
 )
 
 
@@ -139,7 +140,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Whether a fatigue check is needed (GB 50017, AISC 360)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Decides whether a steel member or connection needs a fatigue check from the number of stress cycles "
             "(GB 50017 16.1.1, AISC 360 Appendix 3.1) and whether the stress range is below the cut-off limit "

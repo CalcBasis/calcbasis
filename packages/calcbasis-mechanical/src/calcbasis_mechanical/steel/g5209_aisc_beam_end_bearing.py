@@ -13,18 +13,18 @@ CALC_ID = "mechanical/G-5209"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J10 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, sections J10.2 (web local "
-    "yielding) and J10.3 (web local crippling)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, sections J10.2 (web "
+    "local yielding) and J10.3 (web local crippling)",
     publisher="AISC",
     license_status="method_cited",
     section="J10.2, equation J10-3; J10.3, equations J10-5a and J10-5b",
-    note="Beam end reaction, force within d of the member end: R_n = F_yw·t_w·(2.5k + l_b), with l_b not less "
-    "than k for end beam reactions; φ = 1.00, Ω = 1.50. Force within d/2 of the end: R_n = 0.40·t_w²·[1 + "
-    "3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w)·Q_f for l_b/d ≤ 0.2, and the bracket [1 + (4l_b/d − 0.2)"
-    "(t_w/t_f)^1.5] for l_b/d > 0.2; φ = 0.75, Ω = 2.00; Q_f = 1.0 for wide-flange sections. Where the "
-    "required strength exceeds the available strength, stiffeners or a doubler are required. Method cited; "
-    "text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on "
-    "2026-12-19; the 2022 edition was not read.",
+    note="Beam end reaction, force within d of the member end: R_n = F_yw·t_w·(2.5k + l_b); φ = 1.00, Ω = "
+    "1.50. Force within d/2 of the end: R_n = 0.40·t_w²·[1 + "
+    "3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w)·Q_f for l_b/d ≤ 0.2, and the bracket [1 + (4l_b/d − "
+    "0.2)(t_w/t_f)^1.5] for l_b/d > 0.2; φ = 0.75, Ω = 2.00; Q_f = 1.0 for wide-flange sections, "
+    "channels and box sections. Where the required strength exceeds the available strength, stiffeners "
+    "or a doubler are required. Method cited; text not reproduced. Checked against the text of "
+    "ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 YIELD = (1.00, 1.50)
@@ -37,7 +37,7 @@ def needed_nominal(required: float, basis: str, phi: float, omega: float) -> flo
 
 
 def yield_bearing_length(rn: float, fyw: float, tw: float, k: float) -> float:
-    """Smallest l_b (mm) with F_yw·t_w·(2.5k + l_b) ≥ R_n (rn in N); 0 when k alone suffices."""
+    """Smallest l_b (mm) with F_yw·t_w·(2.5k + l_b) ≥ R_n (rn in N); 0 when 2.5k alone suffices."""
     return max(rn / (fyw * tw) - 2.5 * k, 0.0)
 
 
@@ -64,11 +64,7 @@ def _formula(v, ctx):
             hint="k is the flange thickness plus the fillet (or weld leg), from the section table.",
         )
     lb = v["bearing_length"]
-    lb_yield = lb
-    if lb < k:
-        ctx.warn("bearing_length_raised", "For an end reaction l_b is not taken less than k in J10.2: k is used.")
-        lb_yield = k
-    yield_n = fyw * tw * (2.5 * k + lb_yield) / 1000.0
+    yield_n = fyw * tw * (2.5 * k + lb) / 1000.0
     cripple_n, _, bracket = crippling(tw, tf, d, lb, fyw, e, 0.0)
     cripple_n /= 1000.0
     out = {
@@ -105,7 +101,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Beam web at an end support without stiffeners: yielding and crippling (AISC 360 J10.2, J10.3)",
-        version="1.0.0",
+        version="2.0.0",
         summary=(
             "Checks the web of a beam that sits on a support or bearing plate at its end, without bearing "
             "stiffeners, by AISC 360 J10.2 (web local yielding, 2.5k + l_b) and J10.3 (web local crippling with "
@@ -170,7 +166,7 @@ register(
             Output("crippling_term", "Bracket term of J10-5a or J10-5b.", "1", intermediate=True),
         ),
         formulas=(
-            "R_n,y = F_yw·t_w·(2.5k + l_b),   l_b ≥ k;   φ = 1.00, Ω = 1.50",
+            "R_n,y = F_yw·t_w·(2.5k + l_b);   φ = 1.00, Ω = 1.50",
             "l_b/d ≤ 0.2: R_n,c = 0.40·t_w²·[1 + 3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w)",
             "l_b/d > 0.2: R_n,c = 0.40·t_w²·[1 + (4l_b/d − 0.2)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w)",
             "R_c = min(φ_y·R_n,y, φ_c·R_n,c);   φ_c = 0.75, Ω_c = 2.00",
@@ -184,7 +180,8 @@ register(
             "Bearing on the support material, the bearing plate itself and web sidesway buckling (G-5204) are not "
             "checked; bearing stiffeners are not designed.",
             "The EN 1993-1-5 check of the same detail is G-5206 (load type c).",
-            "This follows the 2016 edition; AISC 360-22 was not read, so check the edition your project uses.",
+            "A bearing shorter than k is accepted, as the 2022 edition sets no minimum; the 2016 edition "
+            "took l_b not less than k for end reactions.",
         ),
         sources=(AISC_J10,),
         related=("mechanical/G-5202", "mechanical/G-5203", "mechanical/G-5206", "mechanical/G-6314"),

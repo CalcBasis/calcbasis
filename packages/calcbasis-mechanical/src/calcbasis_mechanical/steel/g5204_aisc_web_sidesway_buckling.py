@@ -10,18 +10,17 @@ CALC_ID = "mechanical/G-5204"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J10_4 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.4 "
-    "(web sidesway buckling)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J10.4 (web "
+    "sidesway buckling)",
     publisher="AISC",
     license_status="method_cited",
     section="J10.4, equations J10-6 and J10-7",
-    note="With ρ = (h/t_w)/(L_b/b_f). Compression flange restrained against rotation and ρ ≤ 2.3: "
-    "R_n = C_r·t_w³·t_f/h²·(1 + 0.4ρ³). Not restrained and ρ ≤ 1.7: R_n = C_r·t_w³·t_f/h²·(0.4ρ³). Above "
-    "those values of ρ the limit state does not apply. C_r = 6.6×10⁶ MPa (960,000 ksi) when the required "
-    "moment at the force is below the yield moment (M_u < M_y, or 1.5·M_a < M_y), and 3.3×10⁶ MPa "
-    "(480,000 ksi) otherwise. φ = 0.85, Ω = 1.76. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 "
-    "edition was not read.",
+    note="With ρ = (h/t_w)/(L_b/b_f). Compression flange restrained against rotation and ρ ≤ 2.3: R_n = "
+    "C_r·t_w³·t_f/h²·(1 + 0.4ρ³). Not restrained and ρ ≤ 1.7: R_n = C_r·t_w³·t_f/h²·(0.4ρ³). Above "
+    "those values of ρ the limit state does not apply. C_r = 6.6×10⁶ MPa (960,000 ksi) when the "
+    "required moment at the force is below the yield moment (M_u < M_y, or 1.5·M_a < M_y), and 3.3×10⁶ "
+    "MPa (480,000 ksi) otherwise. φ = 0.85, Ω = 1.76. Method cited; text not reproduced. Checked "
+    "against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 CR = {"below_yield": 6.6e6, "at_or_above_yield": 3.3e6}
@@ -64,7 +63,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Web sidesway buckling under a compressive concentrated force (AISC 360 J10.4)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Strength of a web against sidesway buckling by AISC 360 section J10.4, for a compressive "
             "concentrated force where the loaded compression flange and the tension flange are not held "

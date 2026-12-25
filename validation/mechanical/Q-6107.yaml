@@ -1,0 +1,209 @@
+calculation: mechanical/Q-6107
+cases:
+- id: Q-6107-P1
+  title: Class A at 400 Pa
+  kind: published
+  source: Limit of 1.33 L/s per m² in the TightVent webinar, rounded there.
+  inputs:
+    surface: 250 m**2
+    pressure: 400 Pa
+    european_class: A
+  expect:
+    no_warnings: true
+    results:
+      specific_leakage:
+        value: 1.33
+        unit: L/(s*m**2)
+        rel_tol: 0.025
+- id: Q-6107-P2
+  title: Class B at 400 Pa
+  kind: published
+  source: Limit of 0.44 L/s per m² in the TightVent webinar, rounded there.
+  inputs:
+    surface: 250 m**2
+    pressure: 400 Pa
+    european_class: B
+  expect:
+    no_warnings: true
+    results:
+      specific_leakage:
+        value: 0.44
+        unit: L/(s*m**2)
+        rel_tol: 0.025
+- id: Q-6107-P3
+  title: Class C at 400 Pa
+  kind: published
+  source: Limit of 0.15 L/s per m² in the TightVent webinar, rounded there.
+  inputs:
+    surface: 250 m**2
+    pressure: 400 Pa
+    european_class: C
+  expect:
+    no_warnings: true
+    results:
+      specific_leakage:
+        value: 0.15
+        unit: L/(s*m**2)
+        rel_tol: 0.025
+- id: Q-6107-V1
+  title: Class C with a test
+  kind: hand_calculation
+  source: Coefficient of the test compared with that of the class.
+  inputs:
+    surface: 250 m**2
+    pressure: 400 Pa
+    european_class: C
+    system_flow: 12000 m**3/h
+    measured_leakage: 180 m**3/h
+    test_pressure: 1000 Pa
+  expect:
+    no_warnings: true
+    results:
+      leakage:
+        value: 132.648627
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      specific_leakage:
+        value: 0.147387363
+        unit: L/(s*m**2)
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.003
+        unit: '1'
+        rel_tol: 1.0e-06
+      equal_leakage_class:
+        value: 2.13249439
+        unit: '1'
+        rel_tol: 1.0e-06
+      share:
+        value: 0.0110540522
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_test_leakage:
+        value: 240.637753
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      measured_class:
+        value: 1.59513204
+        unit: '1'
+        rel_tol: 1.0e-06
+      measured_at_pressure:
+        value: 99.2228048
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      test_use:
+        value: 0.748012303
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6107-V2
+  title: American class 6
+  kind: hand_calculation
+  source: Worked in cubic feet and inches of water.
+  inputs:
+    surface: 250 m**2
+    pressure: 400 Pa
+    leakage_class: 6
+  expect:
+    no_warnings: true
+    results:
+      leakage:
+        value: 373.221034
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      equal_leakage_class:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6107-V3
+  title: Leaky ducts that fail
+  kind: hand_calculation
+  source: Class A, small fan.
+  inputs:
+    surface: 250 m**2
+    pressure: 400 Pa
+    european_class: A
+    system_flow: 8000 m**3/h
+    measured_leakage: 1500 m**3/h
+    test_pressure: 400 Pa
+  expect:
+    warnings:
+    - large_leakage
+    - test_failed
+    results:
+      leakage:
+        value: 1193.83764
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      specific_leakage:
+        value: 1.32648627
+        unit: L/(s*m**2)
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.027
+        unit: '1'
+        rel_tol: 1.0e-06
+      equal_leakage_class:
+        value: 19.1924495
+        unit: '1'
+        rel_tol: 1.0e-06
+      share:
+        value: 0.149229705
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_test_leakage:
+        value: 1193.83764
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      measured_class:
+        value: 24.1143965
+        unit: '1'
+        rel_tol: 1.0e-06
+      measured_at_pressure:
+        value: 1500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      test_use:
+        value: 1.25645226
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6107-B1
+  title: Test at the limit
+  kind: boundary
+  source: Class 6 at 1 inch of water on 100 ft² gives 6 cfm.
+  inputs:
+    surface: 100 ft**2
+    pressure: 249.08891 Pa
+    leakage_class: 6
+    measured_leakage: 10.1940647731 m**3/h
+    test_pressure: 249.08891 Pa
+  expect:
+    no_warnings: true
+    results:
+      test_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      measured_class:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6107-R1
+  title: Two classes
+  kind: reject
+  source: Both given.
+  inputs:
+    surface: 250 m**2
+    pressure: 400 Pa
+    european_class: C
+    leakage_class: 6
+  expect_error: invalid_value
+- id: Q-6107-R2
+  title: Test without pressure
+  kind: reject
+  source: Only the leakage.
+  inputs:
+    surface: 250 m**2
+    pressure: 400 Pa
+    european_class: C
+    measured_leakage: 100 m**3/h
+  expect_error: missing_input

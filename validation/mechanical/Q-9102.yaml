@@ -1,0 +1,172 @@
+calculation: mechanical/Q-9102
+cases:
+- id: Q-9102-V1
+  title: Motor of 75 kW at 60 % load
+  kind: hand_calculation
+  source: Straight line of the losses over the square of the load; best point by search.
+  inputs:
+    rated_power: 75 kW
+    rated_efficiency: 0.95
+    part_efficiency: 0.945
+    shaft_power: 45 kW
+    hours: 6000 hour
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.948538993
+        unit: '1'
+        rel_tol: 1.0e-06
+      load:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      input_power:
+        value: 47.4413812
+        unit: kW
+        rel_tol: 1.0e-06
+      losses:
+        value: 2.44138123
+        unit: kW
+        rel_tol: 1.0e-06
+      constant_losses:
+        value: 1.59426344
+        unit: kW
+        rel_tol: 1.0e-06
+      load_losses:
+        value: 2.35310498
+        unit: kW
+        rel_tol: 1.0e-06
+      best_load:
+        value: 0.823112854
+        unit: '1'
+        rel_tol: 1.0e-05
+      best_efficiency:
+        value: 0.950886798
+        unit: '1'
+        rel_tol: 1.0e-06
+      annual_losses:
+        value: 14.6482874
+        unit: MWh
+        rel_tol: 1.0e-06
+- id: Q-9102-V2
+  title: Second point at three quarters
+  kind: hand_calculation
+  source: 0.952 at 75 % load, motor nearly idle.
+  inputs:
+    rated_power: 75 kW
+    rated_efficiency: 0.95
+    part_efficiency: 0.952
+    shaft_power: 10 kW
+    part_load: 0.75
+  expect:
+    warnings:
+    - low_load
+    results:
+      efficiency:
+        value: 0.873167224
+        unit: '1'
+        rel_tol: 1.0e-06
+      load:
+        value: 0.133333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      input_power:
+        value: 11.45256
+        unit: kW
+        rel_tol: 1.0e-06
+      losses:
+        value: 1.45255997
+        unit: kW
+        rel_tol: 1.0e-06
+      constant_losses:
+        value: 1.40740507
+        unit: kW
+        rel_tol: 1.0e-06
+      load_losses:
+        value: 2.53996335
+        unit: kW
+        rel_tol: 1.0e-06
+      best_load:
+        value: 0.744381931
+        unit: '1'
+        rel_tol: 1.0e-05
+      best_efficiency:
+        value: 0.952001292
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9102-V3
+  title: Overload
+  kind: hand_calculation
+  source: 85 kW from a motor of 75 kW.
+  inputs:
+    rated_power: 75 kW
+    rated_efficiency: 0.95
+    part_efficiency: 0.945
+    shaft_power: 85 kW
+  expect:
+    warnings:
+    - overload
+    results:
+      efficiency:
+        value: 0.948483974
+        unit: '1'
+        rel_tol: 1.0e-06
+      load:
+        value: 1.13333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      input_power:
+        value: 89.6166961
+        unit: kW
+        rel_tol: 1.0e-06
+      losses:
+        value: 4.61669606
+        unit: kW
+        rel_tol: 1.0e-06
+      constant_losses:
+        value: 1.59426344
+        unit: kW
+        rel_tol: 1.0e-06
+      load_losses:
+        value: 2.35310498
+        unit: kW
+        rel_tol: 1.0e-06
+      best_load:
+        value: 0.823112854
+        unit: '1'
+        rel_tol: 1.0e-05
+      best_efficiency:
+        value: 0.950886798
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9102-B1
+  title: Full load
+  kind: boundary
+  source: Gives the data sheet back.
+  inputs:
+    rated_power: 75 kW
+    rated_efficiency: 0.95
+    part_efficiency: 0.945
+    shaft_power: 75 kW
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9102-R1
+  title: Efficiencies that do not fit
+  kind: reject
+  source: 0.98 at half load needs negative constant losses.
+  inputs:
+    rated_power: 75 kW
+    rated_efficiency: 0.95
+    part_efficiency: 0.98
+    shaft_power: 45 kW
+  expect_error: invalid_value

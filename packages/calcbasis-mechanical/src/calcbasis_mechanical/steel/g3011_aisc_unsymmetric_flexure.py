@@ -12,17 +12,18 @@ LIMIT_STATES = ("yielding", "lateral_torsional_buckling", "local_buckling")
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_F12 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, sections F1 and F12 "
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter F, sections F1 and F12 "
     "(unsymmetrical shapes)",
     publisher="AISC",
     license_status="method_cited",
     section="F1(1) (φ_b = 0.90, Ω_b = 1.67); F12, equations F12-1 to F12-4 and the user notes",
     note="F12 applies to all unsymmetrical shapes except single angles. M_n = F_n·S_min (F12-1), S_min the "
-    "minimum elastic section modulus about the axis of bending; yielding F_n = F_y (F12-2); lateral-torsional "
-    "buckling F_n = F_cr ≤ F_y (F12-3) and local buckling F_n = F_cr ≤ F_y (F12-4), each F_cr determined by "
-    "analysis. User note: for Z-shaped members F_cr may be taken as 0.5 F_cr of a channel with the same flange "
-    "and web properties; Appendix 1.3 is offered as a less conservative alternative. Method cited; text not "
-    "reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-20.",
+    "minimum elastic section modulus about the axis of bending; yielding F_n = F_y (F12-2); "
+    "lateral-torsional buckling F_n = F_cr ≤ F_y (F12-3) and local buckling F_n = F_cr ≤ F_y (F12-4), "
+    "each F_cr determined by analysis. User note: for Z-shaped members F_cr may be taken as 0.5 F_cr of "
+    "a channel with the same flange and web properties; Appendix 1.3 is offered as a less conservative "
+    "alternative. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 "
+    "(August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -66,7 +67,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Flexural strength of unsymmetrical shapes (AISC 360 F12)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Nominal and available flexural strength of an unsymmetrical shape other than a single angle "
             "(Z sections, unequal-flange built-up sections, cranked plates) by AISC 360 section F12: "

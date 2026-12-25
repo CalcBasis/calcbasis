@@ -1,0 +1,265 @@
+calculation: mechanical/K-6110
+cases:
+- id: K-6110-V1
+  title: Quay crane with four ties, one stays loose
+  kind: cross_check
+  source: Every tie as a spring with its own slack, lift by root search, in the script of this page.
+  inputs:
+    storm_moment:
+      value: 310000.0
+      unit: kN*m
+    base:
+      value: 30.5
+      unit: m
+    corner_weight:
+      value: 2900.0
+      unit: kN
+    ties: 4
+    tie_area:
+      value: 3800.0
+      unit: mm**2
+    tie_length:
+      value: 3.2
+      unit: m
+    slack_spread:
+      value: 6.0
+      unit: mm
+    wind_factor:
+      value: 1.3
+      unit: '1'
+    weight_factor:
+      value: 0.9
+      unit: '1'
+    permissible_pull:
+      value: 1300.0
+      unit: kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      uplift:
+        value: 3996.55738
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_stiffness:
+        value: 249.375
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      even_pull:
+        value: 999.139344
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_pull:
+        value: 1747.26434
+        unit: kN
+        rel_tol: 1.0e-06
+      least_pull:
+        value: 251.014344
+        unit: kN
+        rel_tol: 1.0e-06
+      active_ties:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_lift:
+        value: 7.00657381
+        unit: mm
+        rel_tol: 1.0e-06
+      unevenness:
+        value: 1.74876943
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 134.40495
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-6110-V2
+  title: Two ties with a small difference
+  kind: cross_check
+  source: Every tie as a spring with its own slack, lift by root search, in the script of this page.
+  inputs:
+    storm_moment:
+      value: 90000.0
+      unit: kN*m
+    base:
+      value: 18.0
+      unit: m
+    corner_weight:
+      value: 1800.0
+      unit: kN
+    ties: 2
+    tie_area:
+      value: 2500.0
+      unit: mm**2
+    tie_length:
+      value: 2.5
+      unit: m
+    slack_spread:
+      value: 1.0
+      unit: mm
+    permissible_pull:
+      value: 600.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      uplift:
+        value: 700.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_stiffness:
+        value: 210.0
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      even_pull:
+        value: 350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_pull:
+        value: 455.0
+        unit: kN
+        rel_tol: 1.0e-06
+      least_pull:
+        value: 245.0
+        unit: kN
+        rel_tol: 1.0e-06
+      active_ties:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_lift:
+        value: 2.16666667
+        unit: mm
+        rel_tol: 1.0e-06
+      unevenness:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.8333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-6110-V3
+  title: Corner that stays down
+  kind: cross_check
+  source: Every tie as a spring with its own slack, lift by root search, in the script of this page.
+  inputs:
+    storm_moment:
+      value: 50000.0
+      unit: kN*m
+    base:
+      value: 20.0
+      unit: m
+    corner_weight:
+      value: 1700.0
+      unit: kN
+    ties: 2
+    tie_area:
+      value: 2500.0
+      unit: mm**2
+    tie_length:
+      value: 2.5
+      unit: m
+    slack_spread:
+      value: 2.0
+      unit: mm
+    corner_share:
+      value: 0.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      uplift:
+        value: -200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_stiffness:
+        value: 210.0
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      even_pull:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      largest_pull:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      least_pull:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      active_ties:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      corner_lift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: K-6110-B1
+  title: All ties equally tight
+  kind: boundary
+  source: Without slack every tie takes the same share.
+  inputs:
+    storm_moment:
+      value: 40000.0
+      unit: kN*m
+    base:
+      value: 20.0
+      unit: m
+    corner_weight:
+      value: 400.0
+      unit: kN
+    ties: 3
+    tie_area:
+      value: 2000.0
+      unit: mm**2
+    tie_length:
+      value: 2.1
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      uplift:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_pull:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      least_pull:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      unevenness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_lift:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-6110-R1
+  title: No ties
+  kind: reject
+  source: At least one tie is needed.
+  inputs:
+    storm_moment:
+      value: 40000.0
+      unit: kN*m
+    base:
+      value: 20.0
+      unit: m
+    corner_weight:
+      value: 400.0
+      unit: kN
+    ties: 0
+    tie_area:
+      value: 2000.0
+      unit: mm**2
+    tie_length:
+      value: 2.1
+      unit: m
+  expect_error: out_of_scope

@@ -12,17 +12,17 @@ CALC_ID = "mechanical/G-5010"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_E7 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E7.1 and table E7.1, "
-    "with table B4.1a",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter E, section E7.1 and table "
+    "E7.1, with table B4.1a",
     publisher="AISC",
     license_status="method_cited",
     section="E7, equations E7-1 to E7-5; table E7.1; table B4.1a",
-    note="b_e = b when λ ≤ λ_r·√(F_y/F_cr); otherwise b_e = b·(1 − c_1·√(F_el/F_cr))·√(F_el/F_cr) with "
-    "F_el = (c_2·λ_r/λ)²·F_y and c_2 = (1 − √(1 − 4c_1))/(2c_1). c_1 = 0.18 for stiffened elements other than "
-    "walls of rectangular HSS, 0.20 for walls of square and rectangular HSS, 0.22 for all other elements. "
-    "λ_r from table B4.1a. The member strength is P_n = F_cr·A_e with A_e = A_g − Σ(b − b_e)·t. Method "
-    "cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on "
-    "2026-12-19; the 2022 edition was not read.",
+    note="b_e = b when λ ≤ λ_r·√(F_y/F_cr); otherwise b_e = b·(1 − c_1·√(F_el/F_cr))·√(F_el/F_cr) with F_el "
+    "= (c_2·λ_r/λ)²·F_y and c_2 = (1 − √(1 − 4c_1))/(2c_1). c_1 = 0.18 for stiffened elements other "
+    "than walls of rectangular HSS, 0.20 for walls of square and rectangular HSS, 0.22 for all other "
+    "elements. λ_r from table B4.1a. The member strength is P_n = F_cr·A_e (E7-1, where the 2022 "
+    "edition writes F_n) with A_e = A_g − Σ(b − b_e)·t. Method cited; text not reproduced. Checked "
+    "against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 # table E7.1 case by element of table B4.1a
@@ -88,7 +88,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Effective width of a slender compression element (AISC 360 E7.1)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Effective width b_e of one plate element of a compression member by AISC 360 section E7.1, from its "
             "width-to-thickness ratio, the limit λ_r of table B4.1a and the member's critical stress F_cr. The "
@@ -191,7 +191,7 @@ register(
         limitations=(
             "Round HSS use E7.2 instead; see G-2105.",
             "F_cr is an input; G-2105 finds it from section E3 and sums the whole section.",
-            "AISC 360-22 was not read; check the edition your project uses.",
+            "The 2022 edition writes the member's nominal stress as F_n; F_cr is kept here.",
         ),
         sources=(AISC_E7,),
         related=("mechanical/G-1401", "mechanical/G-2105", "mechanical/G-2101", "mechanical/G-2102"),

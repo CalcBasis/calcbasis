@@ -1,0 +1,256 @@
+calculation: mechanical/Q-3008
+cases:
+- id: Q-3008-P1
+  title: Disc of 400 mm at 12 000 rpm
+  kind: published
+  source: 'Childs, Rotating Flow, example 5.2: Re of 3.33e6, moment coefficient 1.952e-3, 0.595 N·m and 747 W for
+    one face.'
+  inputs:
+    disc_diameter: 400 mm
+    speed: 12000 rpm
+    gap: 15 mm
+    density: 1.205 kg/m**3
+    viscosity: 0.0182 mPa*s
+    faces: 1
+  expect:
+    no_warnings: true
+    results:
+      regime:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 3330000.0
+        unit: '1'
+        rel_tol: 0.005
+      moment_coefficient:
+        value: 0.001952
+        unit: '1'
+        rel_tol: 0.002
+      torque:
+        value: 0.595
+        unit: N*m
+        rel_tol: 0.002
+      power:
+        value: 747.0
+        unit: W
+        rel_tol: 0.002
+- id: Q-3008-P2
+  title: Disc of a hard drive
+  kind: published
+  source: 'Childs, example 5.1: laminar with separate boundary layers, 0.2 W per face.'
+  inputs:
+    disc_diameter: 88.9 mm
+    speed: 7200 rpm
+    gap: 3 mm
+    density: 1.205 kg/m**3
+    viscosity: 0.01817 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      regime:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 98800.0
+        unit: '1'
+        rel_tol: 0.005
+      gap_ratio:
+        value: 0.0675
+        unit: '1'
+        rel_tol: 0.002
+      moment_coefficient:
+        value: 0.004495
+        unit: '1'
+        rel_tol: 0.002
+      power:
+        value: 0.4
+        unit: W
+        rel_tol: 0.02
+- id: Q-3008-V1
+  title: Closed pump impeller in water
+  kind: hand_calculation
+  source: Two faces, share of 55 kW.
+  inputs:
+    disc_diameter: 320 mm
+    speed: 2950 rpm
+    gap: 8 mm
+    density: 998 kg/m**3
+    viscosity: 1.0 mPa*s
+    shaft_power: 55 kW
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 4867.49265
+        unit: W
+        rel_tol: 1.0e-06
+      torque:
+        value: 15.7563156
+        unit: N*m
+        rel_tol: 1.0e-06
+      moment_coefficient:
+        value: 0.00157769463
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 7892619.03
+        unit: '1'
+        rel_tol: 1.0e-06
+      gap_ratio:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      regime:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 49.4277244
+        unit: m/s
+        rel_tol: 1.0e-06
+      nasa_power:
+        value: 6080.67525
+        unit: W
+        rel_tol: 1.0e-06
+      share:
+        value: 0.0884998665
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3008-V2
+  title: Narrow gap in oil
+  kind: hand_calculation
+  source: Joined turbulent layers.
+  inputs:
+    disc_diameter: 320 mm
+    speed: 2950 rpm
+    gap: 2.2 mm
+    density: 870 kg/m**3
+    viscosity: 20 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 9075.46693
+        unit: W
+        rel_tol: 1.0e-06
+      torque:
+        value: 29.3777374
+        unit: N*m
+        rel_tol: 1.0e-06
+      moment_coefficient:
+        value: 0.00337441048
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 344016.962
+        unit: '1'
+        rel_tol: 1.0e-06
+      gap_ratio:
+        value: 0.01375
+        unit: '1'
+        rel_tol: 1.0e-06
+      regime:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 49.4277244
+        unit: m/s
+        rel_tol: 1.0e-06
+      nasa_power:
+        value: 9919.02028
+        unit: W
+        rel_tol: 1.0e-06
+- id: Q-3008-V3
+  title: Large fast impeller
+  kind: hand_calculation
+  source: Beyond the Reynolds numbers tested.
+  inputs:
+    disc_diameter: 600 mm
+    speed: 2950 rpm
+    gap: 8 mm
+    density: 998 kg/m**3
+    viscosity: 1.0 mPa*s
+  expect:
+    warnings:
+    - outside_tests
+    results:
+      power:
+        value: 82377.9593
+        unit: W
+        rel_tol: 1.0e-06
+      torque:
+        value: 266.661548
+        unit: N*m
+        rel_tol: 1.0e-06
+      moment_coefficient:
+        value: 0.00115218525
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 27747488.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      gap_ratio:
+        value: 0.0266666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      regime:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 92.6769833
+        unit: m/s
+        rel_tol: 1.0e-06
+      nasa_power:
+        value: 109586.653
+        unit: W
+        rel_tol: 1.0e-06
+- id: Q-3008-B1
+  title: Slow disc in thick oil
+  kind: boundary
+  source: 'Joined laminar layers follow Couette flow: torque of one face π·μ·ω·R⁴/(2·s).'
+  inputs:
+    disc_diameter: 320 mm
+    speed: 60 rpm
+    gap: 3 mm
+    density: 900 kg/m**3
+    viscosity: 100 mPa*s
+    faces: 1
+  expect:
+    no_warnings: true
+    results:
+      regime:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque:
+        value: 0.215604798
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Q-3008-R1
+  title: Gap as wide as the disc
+  kind: reject
+  source: 160 mm.
+  inputs:
+    disc_diameter: 320 mm
+    speed: 2950 rpm
+    gap: 160 mm
+    density: 998 kg/m**3
+    viscosity: 1.0 mPa*s
+  expect_error: out_of_scope
+- id: Q-3008-R2
+  title: More friction than power
+  kind: reject
+  source: Shaft power of 0.5 kW.
+  inputs:
+    disc_diameter: 320 mm
+    speed: 2950 rpm
+    gap: 8 mm
+    density: 998 kg/m**3
+    viscosity: 1.0 mPa*s
+    shaft_power: 0.5 kW
+  expect_error: out_of_scope
