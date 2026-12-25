@@ -1,0 +1,14 @@
+---
+/** A ball in a stream of fluid with its wake. Slots: v, tf, tw, D, h, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="The layer is thin at the front, where the heat transfer is best, and leaves the ball behind its widest part.">
+  <Defs />
+
+  <path d="M252 62 Q330 70 420 66 V194 Q330 190 252 198 Q270 130 252 62 Z" fill="#f6e3da" /><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="30" y1="60" x2="96" y2="60" marker-end="url(#ah)" /><line x1="30" y1="130" x2="96" y2="130" marker-end="url(#ah)" /><line x1="30" y1="200" x2="96" y2="200" marker-end="url(#ah)" /><path d="M120 60 Q190 30 260 44 T420 46" marker-end="url(#ah)" /><path d="M120 200 Q190 230 260 216 T420 214" marker-end="url(#ah)" /><path d="M300 110 Q330 84 350 106 Q352 126 322 122" marker-end="url(#ah)" /><path d="M330 172 Q362 176 368 154 Q352 138 332 150" marker-end="url(#ah)" /></g>
+  <circle cx="220" cy="130" r="66" fill="#eaa58c" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="150" y1="130" x2="124" y2="130" marker-end="url(#af)" /><line x1="170" y1="82" x2="152" y2="64" marker-end="url(#af)" /><line x1="170" y1="178" x2="152" y2="196" marker-end="url(#af)" /><line x1="292" y1="130" x2="314" y2="136" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="154" y1="136" x2="154" y2="254"  /><line x1="286" y1="136" x2="286" y2="254"  /><line x1="156" y1="246" x2="284" y2="246" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.v} x={64} y={50} anchor="middle" /><Sym s={l.tf} x={64} y={152} anchor="middle" /><Sym s={l.tw} x={220} y={135} anchor="middle" /><Sym s={l.D} x={220} y={262} anchor="middle" /><Sym s={l.h} x={136} y={122} anchor="middle" /><Sym s={l.Q} x={136} y={88} anchor="middle" /></g><g class="note"><text x="398" y="134" text-anchor="middle">wake</text></g>
+</svg>

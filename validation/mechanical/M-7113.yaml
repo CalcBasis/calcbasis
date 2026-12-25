@@ -400,3 +400,35 @@ cases:
       unit: deg
     tooth_friction: 0.08
   expect_error: out_of_scope
+- id: M-7113-R4
+  title: Blocking teeth that lock themselves
+  kind: reject
+  source: Tooth angle plus friction angle is above 90°; before 1.0.1 a negative blocking safety and the warning no_blocking were returned.
+  inputs:
+    inertia:
+      value: 0.004
+      unit: kg*m**2
+    speed_difference:
+      value: 1200.0
+      unit: rpm
+    sync_time:
+      value: 0.15
+      unit: s
+    cone_diameter:
+      value: 70.0
+      unit: mm
+    cone_width:
+      value: 9.0
+      unit: mm
+    cone_angle:
+      value: 6.5
+      unit: deg
+    cone_friction: 0.11
+    tooth_diameter:
+      value: 80.0
+      unit: mm
+    tooth_angle:
+      value: 86.0
+      unit: deg
+    tooth_friction: 0.08
+  expect_error: out_of_scope

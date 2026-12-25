@@ -41,12 +41,14 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'air-lift-pump' | 'axial-blade-triangles' | 'impeller-eye-triangle' | 'volute-torus'
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
+  | 'intake-model' | 'fan-part-load'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'sphere-in-flow' | 'recovery-skin' | 'annulus-gap' | 'bed-gas-solid' | 'bed-grains' | 'gas-blend' | 'louvre-rays' | 'wall-damping' | 'index-scale'
   | 'two-arcs' | 'radiating-fin' | 'gas-heated-wall' | 'uneven-slab' | 'melting-curve' | 'free-bodies' | 'mirror-surfaces' | 'band-emissivity' | 'plate-collector' | 'shallow-trench' | 'patch-heater'
   | 'buried-body' | 'two-cylinders' | 'rectangle-field' | 'flux-steps' | 'stratified-tank' | 'annulus-heated' | 'round-jet' | 'jet-array' | 'heat-network' | 'ground-loop-pipes' | 'hall-heat-load' | 'quench-cooling' | 'induction-bar' | 'soft-vacuum'
   | 'heat-pipe-run' | 'heat-pipe-tilt' | 'wick-kinds' | 'well-in-pipe' | 'probe-in-duct' | 'probe-fast-gas' | 'sensor-step-ramp' | 'surface-sensor' | 'wall-waves' | 'walls-by-sun' | 'window-front' | 'window-section' | 'overhang-fins'
@@ -7593,6 +7595,51 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { A: 'A', Pn: 'P_n', V: 'V_1', I: 'I', R: 'R', w: 'w', d: 'd_1', P: 'P_1' },
     caption: 'The guidance for the watt density depends on how the heater is mounted.',
   },
+  'mechanical/H-3004': {
+    figure: 'sphere-in-flow', title: 'A ball in a stream',
+    labels: { v: 'v', tf: 't_f', tw: 't_w', D: 'D', h: 'h', Q: 'Q' },
+    caption: 'A small ball has a higher coefficient than a large one in the same stream.',
+  },
+  'mechanical/H-3006': {
+    figure: 'recovery-skin', title: 'Warmed by its own speed',
+    labels: { v: 'v', tf: 't_f', tr: 't_r', t0: 't_0', tw: 't_w', q: 'q' },
+    caption: 'Heat flows into the wall as long as it is colder than the recovery temperature.',
+  },
+  'mechanical/H-3205': {
+    figure: 'annulus-gap', title: 'Gas that turns in the gap',
+    labels: { Di: 'D_i', Do: 'D_o', ti: 't_i', to: 't_o', tm: 't_m', Qg: 'Q_g', Qr: 'Q_r' },
+    caption: 'In a narrow gap the gas stands still and only conducts.',
+  },
+  'mechanical/H-3304': {
+    figure: 'bed-gas-solid', title: 'Gas on its way through the bed',
+    labels: { v0: 'v_0', t1: 't_1', t2: 't_2', ts: 't_s', L1: 'L_1', L: 'L', dp: 'd_p', eps: 'ε' },
+    caption: 'Small grains have much surface, so the transfer length is short.',
+  },
+  'mechanical/H-3305': {
+    figure: 'bed-grains', title: 'From grain to grain',
+    labels: { hw: 'h_w', ke: 'k_e', tb: 't_b', dp: 'd_p', kp: 'k_p', kg: 'k_g', hr: 'f_r', eps: 'ε' },
+    caption: 'Radiation joins in when the bed is hot and the grains are large.',
+  },
+  'mechanical/H-3403': {
+    figure: 'gas-blend', title: 'More than an average',
+    labels: { mu1: 'μ_i', mu2: 'μ_i', mum: 'μ_m', mux: 'μ_x', p: 'p', T: 't', M: 'M_m', x: 'x_i' },
+    caption: 'The larger the difference in molar mass, the further the curve leaves the line.',
+  },
+  'mechanical/H-7205': {
+    figure: 'louvre-rays', title: 'Rays between the slats',
+    labels: { s: 's', w: 'w', phi: 'φ', psi: 'ψ', ID: 'I_D', tau: 'τ_Dd', rho: 'ρ_D', rf: 'ρ_f', rb: 'ρ_b' },
+    caption: 'Dark slats cut the light that is thrown on, but they get hot.',
+  },
+  'mechanical/H-7401': {
+    figure: 'wall-damping', title: 'A wall that evens out the day',
+    labels: { dTo: 'Δ T_o', dTi: 'Δ T_i', L: 'L_i', R: 'k_i', fo: 'f_o', fi: 'f_i', T: 'T', U: 'U' },
+    caption: 'The time constant grows with the mass on the inner side of the insulation.',
+  },
+  'mechanical/H-7402': {
+    figure: 'index-scale', title: 'The scale of the index',
+    labels: { tpi: 'TPI', tpic: 'TPI_c', tpim: 'TPI_m', C: 'C', tc: 't_c' },
+    caption: 'Each 12.5 points stand for 1 K more at the inside surface.',
+  },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',
     labels: { h1: 'R_i', h2: 'R_e', R: 'R' },
@@ -9328,6 +9375,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D2: 'D_2', D3: 'D_3', c2: 'c_2' },
     caption: 'The throat between two vanes sets the flow at which diffuser and impeller fit together.',
   },
+  'mechanical/Q-3007': {
+    figure: 'axial-stage', title: 'Rotor and stator blades of the pump stage',
+    labels: { ca: 'c_a', u: 'u', b1: 'β_1', b2: 'β_2', a1: 'α_1', a2: 'α_2' },
+    caption: 'Angles count from the axis. β belongs to the velocity seen from the rotor, α to that seen from the casing.',
+  },
   'mechanical/Q-3008': {
     figure: 'disc-in-housing', title: 'Impeller as a disc in its casing',
     labels: { D: 'D', s: 's', n: 'n', P: 'P_d' },
@@ -9433,6 +9485,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Qi: 'Q_p', Qo: 'Q_o', Vp: 'V_p', tp: 't_p' },
     caption: 'Example with two pumps that start one after the other. The storage peaks where the inflow falls to the pumped flow.',
   },
+  'mechanical/Q-5006': {
+    figure: 'intake-model', title: 'Intake at full size and its model',
+    labels: { S: 'S', D: 'D', Q: 'Q', Sm: 'S_m', Dm: 'D_m', Qm: 'Q_m', n: 'n_m' },
+    caption: 'All lengths of the model are smaller by the scale λ.',
+  },
   'mechanical/Q-5009': {
     figure: 'trash-rack-intake', title: 'Trash rack from the side and from above',
     labels: { H1: 'H_1', V1: 'V_1', dh: 'Δ h', beta: 'β', b: 'b', e: 'e' },
@@ -9477,6 +9534,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'fan-system', title: 'Fan on its ducts',
     labels: { px: 'p_x', p: 'p', Q: 'Q' },
     caption: 'The fan works where the curves cross. Left of its largest pressure flow and pressure may swing.',
+  },
+  'mechanical/Q-6008': {
+    figure: 'fan-part-load', title: 'Power at part load with three kinds of control',
+    labels: { x: 'x', yd: 'y_d', yv: 'y_v', ys: 'y_s' },
+    caption: 'Drawn from the three polynomials.',
   },
   'mechanical/Q-6106': {
     figure: 'static-regain', title: 'Duct behind a branch',

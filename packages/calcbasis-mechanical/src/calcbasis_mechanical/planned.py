@@ -7779,6 +7779,42 @@ _PLANNED = (
         keywords=("multistage steam ejector", "steam jet vacuum system", "intercondenser", "barometric condenser", "motive steam consumption", "vacuum steam ejector", "aftercondenser", "多级蒸汽喷射泵", "蒸汽喷射真空系统", "中间冷凝器", "蒸汽耗量", "喷射泵级数", "冷却水量",),
         related=("mechanical/Q-8401", "mechanical/D-2304", "mechanical/Q-9205", "mechanical/Q-8301",),
     ),
+    PlannedCalculation(
+        id="mechanical/Q-7306",
+        name="First layout of a multistage axial compressor",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of stages, annulus, blade heights and stage pressure ratios of a multistage axial compressor from flow, pressure ratio and speed, with the diffusion factors of all rotors and stators kept below a limit."
+        ),
+        methods=("NASA SP-36 and balances along the mean radius (own derivation)",),
+        keywords=("axial compressor design", "number of stages", "multistage compressor", "annulus", "hub to tip ratio", "diffusion factor", "stage loading", "blade height", "mean line design", "轴流压气机设计", "多级轴流压缩机", "级数", "流道", "轮毂比", "扩散因子", "叶片高度",),
+        related=("mechanical/Q-7304", "mechanical/Q-7307", "mechanical/Q-7009", "mechanical/Q-7308",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-7308",
+        name="Working point of a compressor driven by its turbine",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Common working point of a compressor and the turbine on the same shaft from one speed line of each map, by the balance of flow, power and speed, with the pressure behind the turbine or the surplus power and the distance to surge."
+        ),
+        methods=("NASA SP-36, chapter XVII",),
+        keywords=("compressor turbine matching", "gas generator", "turbocharger matching", "gas turbine off design", "component map", "corrected flow", "surge margin", "swallowing capacity", "压气机透平匹配", "燃气发生器", "涡轮增压器匹配", "特性曲线匹配", "折合流量", "喘振裕度",),
+        related=("mechanical/Q-7304", "mechanical/Q-7002", "mechanical/Q-7202", "mechanical/Q-9003",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-9003",
+        name="Losses and efficiency of a radial inflow turbine",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Size, velocities and efficiency of a radial inflow turbine for a given power, flow and speed by the NASA design program, with the losses of nozzle vanes, rotor, disk friction, tip clearance and leaving velocity."
+        ),
+        methods=("NASA TN D-8164",),
+        keywords=("radial inflow turbine losses", "turboexpander efficiency", "radial turbine design", "tip clearance loss", "disk friction", "windage", "exit kinetic energy", "nozzle loss", "向心透平损失", "透平膨胀机效率", "径流式涡轮", "轮盘摩擦", "间隙损失", "余速损失",),
+        related=("mechanical/Q-9001", "mechanical/Q-9002", "mechanical/Q-7302",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

@@ -70,7 +70,8 @@ HEAT_GROUPS = {
             "Forced convection along plates, across cylinders and wires and inside tubes and rectangular "
             "channels, laminar with its entry length, turbulent in smooth and rough tubes and for liquid "
             "metals; temperature of a fluid along a duct and of air in insulated ducts; natural "
-            "convection on inclined plates and closed cabinets; and the properties of air they need."
+            "convection on inclined plates, spheres and closed cabinets and in the gap around a pipe; beds of "
+            "particles; fast gas; and the properties of air and gas mixtures they need."
         ),
     },
     "equipment-insulation": {
@@ -135,7 +136,7 @@ HEAT_GROUPS = {
         "description": (
             "Windows and curtain walls to the Chinese thermal design code GB 50176: heat transfer "
             "coefficient of glass, frame and edges, condensation on the inside, solar heat gain "
-            "coefficient, and shading by overhangs and side fins."
+            "coefficient, and shading by overhangs, side fins and louvres."
         ),
     },
     "heating-supply": {
@@ -145,6 +146,15 @@ HEAT_GROUPS = {
             "How much heat a hall or room needs in winter by its walls and air change, what a district "
             "heating network loses in a year and how far its supply cools, and the pipe that a heat pump "
             "needs in the ground."
+        ),
+    },
+    "building-thermal-india": {
+        "name": "Building insulation (IS 3792)",
+        "name_zh": "建筑保温（印度标准）",
+        "description": (
+            "Walls, roofs and windows of buildings in India to the guide IS 3792 and the handbook SP 41: "
+            "thermal transmittance, time constant, damping, thermal performance index, shade factor of "
+            "windows and the limits for each climatic zone."
         ),
     },
 }
@@ -3110,6 +3120,172 @@ HEAT = {
             r"P_2 = \frac{V_2^2}{R (1 - e)}, \quad I = \frac{V_2}{R (1 - e)}",
             r"w = \frac{P_2}{A}, \quad u = \frac{w}{w_a}, \quad A_n = \frac{P_2}{w_a}",
             r"w_a = 2.25, \ 4.5, \ 9 \ \text{W/in}^2 \ \text{or} \ 0.5 \ \text{W/cm}^2",
+        ],
+    },
+    "mechanical/H-3004": {
+        "group": "convection",
+        "slug": "h-3004-sphere-in-flow",
+        "featured_case": "H-3004-V1",
+        "guidance": (
+            "Use this for balls, drops, grains and round sensors in a stream. Take the velocity relative "
+            "to the body. In still air use mechanical/H-3202, in a bed of particles mechanical/H-3304."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho v D}{\mu}, \quad Pr = \frac{\mu c}{k}",
+            r"Nu = 2 + 0.6 \, Re^{1/2} Pr^{1/3} \quad (Re \le 1000)",
+            r"Nu = 2 + (0.493 \, Re^{1/2} + 0.0011 \, Re) \left( \frac{Pr}{0.71} \right)^{1/3} \quad (Re > 1000)",
+            r"h = \frac{Nu \, k}{D}, \quad f_0 = \frac{2}{Nu}",
+            r"Q = h \pi D^2 (t_w - t_f)",
+        ],
+    },
+    "mechanical/H-3006": {
+        "group": "convection",
+        "slug": "h-3006-recovery-temperature",
+        "featured_case": "H-3006-V1",
+        "guidance": (
+            "Use this from about a third of the speed of sound on, where friction in the gas starts to "
+            "count. Take the recovery temperature in place of the gas temperature. For a thermometer in "
+            "fast gas see mechanical/H-9303."
+        ),
+        "formulas_latex": [
+            r"r = Pr^{1/2} \quad \text{(laminar)}, \quad r = Pr^{1/3} \quad \text{(turbulent)}",
+            r"a = \sqrt{(\gamma - 1) c T_f}, \quad Ma_f = \frac{v_f}{a}",
+            r"t_0 = t_f + \frac{v_f^2}{2 c}",
+            r"t_r = t_f + r \frac{v_f^2}{2 c}",
+            r"t_x = t_f + 0.72 (t_r - t_f)",
+            r"q = h (t_r - t_w), \quad q_x = h (t_f - t_w)",
+        ],
+    },
+    "mechanical/H-3205": {
+        "group": "convection",
+        "slug": "h-3205-horizontal-annulus",
+        "featured_case": "H-3205-V1",
+        "guidance": (
+            "Use this for a pipe in a casing tube, double pipes with gas between them and cable ducts. "
+            "Give both emissivities, since radiation is often as large as convection. A sealed vacuum "
+            "needs mechanical/H-9003."
+        ),
+        "formulas_latex": [
+            r"Ra_L = \frac{g \beta |t_i - t_o| s^3 Pr}{\nu^2}, \quad s = \frac{D_o - D_i}{2}",
+            r"\begin{gathered} Nu_i = \frac{2}{\ln \{ 1 + 2 / [ (0.5 Ra_i^{1/4})^{15} + (0.12 Ra_i^{1/3})^{15} ]^{1/15} \}} \\ Ra_i = \frac{g \beta |t_i - t_m| D_i^3 Pr}{\nu^2} \end{gathered}",
+            r"\begin{gathered} Nu_o = \frac{-2}{\ln \{ 1 - 2 / [ Ra_o^{15/4} + (0.12 Ra_o^{1/3})^{15} ]^{1/15} \}} \\ Ra_o = \frac{g \beta |t_m - t_o| D_o^3 Pr}{\nu^2} \end{gathered}",
+            r"Nu_i (t_i - t_m) = Nu_o (t_m - t_o)",
+            r"Nu_c = \frac{2}{\ln (D_o / D_i)}, \quad \frac{1}{Nu_v} = \frac{1}{Nu_i} + \frac{1}{Nu_o}",
+            r"Nu = (Nu_c^{15} + Nu_v^{15})^{1/15}, \quad k_q = \frac{Nu}{Nu_c}",
+            r"Q_g = \pi k L Nu (t_i - t_o), \quad Q_c = \frac{Q_g}{k_q}",
+            r"Q_r = \frac{\pi D_i L \sigma (T_i^4 - T_o^4)}{1 / \varepsilon_1 + (D_i / D_o) (1 / \varepsilon_2 - 1)}, \quad Q = Q_g + Q_r",
+        ],
+    },
+    "mechanical/H-3304": {
+        "group": "convection",
+        "slug": "h-3304-packed-bed-coefficient",
+        "featured_case": "H-3304-V1",
+        "guidance": (
+            "Use this for pebble stores, catalyst beds and grain dryers. A transfer length much shorter "
+            "than the bed means that the gas leaves with the temperature of the solid. The pressure drop "
+            "is in mechanical/S-6301."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho v_0 d_p}{\mu}, \quad Pr = \frac{\mu c}{k}",
+            r"h = j_H c \rho v_0 Pr^{-2/3}, \quad Nu = \frac{h d_p}{k}",
+            r"j_H = 1.95 \, Re^{-0.51} \ (Re < 350), \quad j_H = 1.06 \, Re^{-0.41} \ (Re \ge 350) \quad \text{(gamson)}",
+            r"j_H = \frac{1.192}{[Re / (1 - \varepsilon)]^{0.41} - 1.52} \quad \text{(mcconnachie)}",
+            r"j_H = \frac{1}{\varepsilon} \left( \frac{2.786}{Re} + \frac{0.3023}{Re^{0.35}} \right) \quad \text{(gupta)}",
+            r"a_s = \frac{6 (1 - \varepsilon)}{d_p}, \quad h_V = h a_s, \quad L_1 = \frac{\rho v_0 c}{h_V}",
+            r"t_2 = t_s + (t_1 - t_s) e^{-L / L_1}, \quad q = \rho v_0 c (t_1 - t_2)",
+        ],
+    },
+    "mechanical/H-3305": {
+        "group": "convection",
+        "slug": "h-3305-packed-bed-conductivity",
+        "featured_case": "H-3305-V1",
+        "guidance": (
+            "Use this for reactors with a bed in cooled tubes, for loose fills and hot pebble beds. The "
+            "gas counts more than the solid: helium in place of air raises the value several times. "
+            "Between gas and particles see mechanical/H-3304."
+        ),
+        "formulas_latex": [
+            r"\varphi = 0.3 \, \varepsilon^{1.6} \left( \frac{k_p}{k_g} \right)^{-0.044}, \quad \varepsilon_x = \frac{\varepsilon - \varphi}{1 - \varphi}",
+            r"h_r = 4 e \sigma T_b^3",
+            r"k_0 = \varepsilon_x (k_g + d_p h_r) + \frac{1 - \varepsilon_x - \delta}{\dfrac{1}{k_g / \varphi + d_p h_r} + \dfrac{1 - \varphi}{k_p}} + \delta k_p",
+            r"k_x = \frac{k_0}{k_g}, \quad f_r = 1 - \frac{k_0(h_r = 0)}{k_0}",
+            r"k_e = k_0 + \beta_m Pr Re \, k_g",
+            r"h_w = 0.18 \, Re^{0.8} \frac{k_g}{d_p}",
+            r"\frac{1}{U} = \frac{1}{h_w} + \frac{D}{8 k_e}",
+        ],
+    },
+    "mechanical/H-3403": {
+        "group": "convection",
+        "slug": "h-3403-gas-mixture-properties",
+        "featured_case": "H-3403-V1",
+        "guidance": (
+            "Use this for flue gas, protective gas and gas in cylinders before a convection calculation. "
+            "Averaging by shares goes wrong when light and heavy gases are mixed, such as hydrogen or "
+            "helium with nitrogen."
+        ),
+        "formulas_latex": [
+            r"f_{ij} = \frac{[1 + (\mu_i / \mu_j)^{1/2} (M_j / M_i)^{1/4}]^2}{2 \sqrt{2} \, [1 + M_i / M_j]^{1/2}}",
+            r"\mu_m = \sum_i \frac{x_i \mu_i}{\sum_j x_j f_{ij}}",
+            r"k_m = \sum_i \frac{x_i k_i}{\sum_j x_j f_{ij}}",
+            r"M_m = \sum x_i M_i, \quad c_m = \frac{\sum x_i M_i c_i}{M_m}, \quad \mu_x = \sum x_i \mu_i",
+            r"Pr = \frac{\mu_m c_m}{k_m}",
+            r"\rho = \frac{p M_m}{R T}, \quad \nu = \frac{\mu_m}{\rho}",
+        ],
+    },
+    "mechanical/H-7205": {
+        "group": "windows-shading-gb",
+        "slug": "h-7205-louvres-gb-50176",
+        "featured_case": "H-7205-V1",
+        "guidance": (
+            "Use this for fixed louvres and blinds in front of windows. Turn the slats until no direct "
+            "light passes, then see how much gets in by reflection. The glass behind is in "
+            "mechanical/H-7203, overhangs in mechanical/H-7204."
+        ),
+        "formulas_latex": [
+            r"\tau_{DD} = \max \left( 0, \ 1 - \frac{w |\sin (\psi + \varphi)|}{s \cos \psi} \right)",
+            r"E_{fi} = \sum_n (E_{fn} \tau_s + E_{bn} \rho_b) F_{bn,fi} + E_{fi0}",
+            r"E_{bi} = \sum_n (E_{fn} \rho_f + E_{bn} \tau_s) F_{fn,bi} + E_{bi0}",
+            r"F_{pq} = \frac{\sum \text{crossed strings} - \sum \text{uncrossed strings}}{2 l_p}",
+            r"\tau = \sum_n (E_{fn} \tau_s + E_{bn} \rho_b) F_{bn,in} + \sum_n (E_{fn} \rho_f + E_{bn} \tau_s) F_{fn,in} + F_{out,in}",
+            r"\rho = \sum_n (E_{fn} \tau_s + E_{bn} \rho_b) F_{bn,out} + \sum_n (E_{fn} \rho_f + E_{bn} \tau_s) F_{fn,out}",
+            r"\alpha = 1 - \tau - \rho, \quad \tau = \tau_{DD} + \tau_{Dd} \ \text{for direct light}",
+            r"E_\tau = I_D (\tau_{DD} + \tau_{Dd}) + I_d \tau_d, \quad SC = \frac{E_\tau}{I_D + I_d}",
+        ],
+    },
+    "mechanical/H-7401": {
+        "group": "building-thermal-india",
+        "slug": "h-7401-wall-insulation-is-3792",
+        "featured_case": "H-7401-V1",
+        "guidance": (
+            "Use this for buildings in India without cooling. Put the insulation outside: the same layers "
+            "then give a much longer time constant. Check the thermal performance index with "
+            "mechanical/H-7402 as well."
+        ),
+        "formulas_latex": [
+            r"R_T = \frac{1}{f_o} + \sum R_i + \frac{1}{f_i}, \quad R_i = \frac{L_i}{k_i} \ \text{(solid)}, \quad R_i = \frac{1}{C_i} \ \text{(air space)}",
+            r"U = \frac{1}{R_T}",
+            r"T = \sum_i \left[ \frac{1}{f_o} + \sum_{j < i} R_j + \frac{R_i}{2} \right] L_i \rho_i c_i",
+            r"D = 100 \, \frac{\Delta T_o - \Delta T_i}{\Delta T_o}",
+            r"U \le U_m, \quad T \ge T_m, \quad D \ge D_m \quad \text{(table 2)}",
+        ],
+    },
+    "mechanical/H-7402": {
+        "group": "building-thermal-india",
+        "slug": "h-7402-is-3792-performance-index",
+        "featured_case": "H-7402-V1",
+        "guidance": (
+            "Use this to rate a wall or roof in India for its hottest hour. Read the index of the "
+            "construction and the factor in the guide, or give a measured temperature. The transmittance "
+            "and time constant are in mechanical/H-7401."
+        ),
+        "formulas_latex": [
+            r"TPI = 12.5 (t_{is} - 30)",
+            r"TPI_c = (TPI - 50) C + 50",
+            r"TPI_c \le TPI_m \ \text{(table 2)}",
+            r"t_c = 30 + 0.08 \, TPI_c",
+            r"q_p = 0.46 \, TPI_c, \quad Q_p = q_p A",
+            r"q_w = S q_s + U_w \Delta t",
+            r"S \le 0.5 \ (0.3 \ \text{with air conditioning}), \quad U_w \le 6.51 \ \text{W/(m}^2 \, \text{K)}",
         ],
     },
     "mechanical/H-7001": {
