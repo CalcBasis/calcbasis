@@ -1,0 +1,15 @@
+---
+/** A wall with insulation and the temperature across it, with an optional second layer. Slots: tw, ti, ts, ta, s, k, h, q, add (draws the added layer), s0, x. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="The temperature falls almost wholly in the insulation. What is left at the surface falls in the air.">
+  <Defs />
+
+  <rect x="110" y="30" width="24" height="190" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="134" y="30" width="140" height="190" fill="#f6ecc9" stroke="#14232b" stroke-width="2" />{l.add && <><rect x="204" y="30" width="70" height="190" fill="#f3d9cf" stroke="#14232b" stroke-width="2" /></>}
+  <path d="M40 52 H70 Q92 54 110 62 L134 64 L274 168 Q292 184 330 186 H420" stroke="#b93a0a" stroke-width="2.5" fill="none" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="60" y1="140" x2="102" y2="140" marker-end="url(#af)" /><line x1="290" y1="120" x2="334" y2="120" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="134" y1="224" x2="134" y2="250"  /><line x1="274" y1="224" x2="274" y2="250"  />{l.add ? <><line x1="204" y1="224" x2="204" y2="250"  /><line x1="136" y1="242" x2="202" y2="242" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="206" y1="242" x2="272" y2="242" marker-start="url(#ah)" marker-end="url(#ah)" /></> : <><line x1="136" y1="242" x2="272" y2="242" marker-start="url(#ah)" marker-end="url(#ah)" /></>}</g>
+  <g class="sym"><Sym s={l.tw} x={50} y={44} anchor="middle" /><Sym s={l.ti} x={100} y={84} anchor="end" /><Sym s={l.ts} x={284} y={164} /><Sym s={l.ta} x={400} y={178} anchor="middle" /><Sym s={l.s} x={204} y={258} anchor="middle" /><Sym s={l.s0} x={169} y={258} anchor="middle" /><Sym s={l.x} x={239} y={258} anchor="middle" /><Sym s={l.k} x={168} y={210} anchor="middle" /><Sym s={l.h} x={330} y={70} anchor="middle" /><Sym s={l.q} x={312} y={110} anchor="middle" /></g>
+</svg>

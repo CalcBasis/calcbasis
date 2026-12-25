@@ -1,0 +1,631 @@
+calculation: mechanical/A-7101
+cases:
+- id: A-7101-P1
+  title: Plain metal at 5 million cycles
+  kind: published
+  source: 'Table 4.8.1-1, category A: fatigue limit 10.2 ksi at 5 million cycles. The metric table is rounded, so the two differ a little.'
+  inputs:
+    detail: plain_metal
+    cycles:
+      value: 5000000.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.03
+      allowable_range:
+        value: 70.3265214
+        unit: MPa
+        rel_tol: 0.03
+- id: A-7101-P2
+  title: Built-up member
+  kind: published
+  source: 'Table 4.8.1-1, category B: fatigue limit 5.4 ksi at 5 million cycles. The metric table is rounded, so the two differ a little.'
+  inputs:
+    detail: built_up_member
+    cycles:
+      value: 5000000.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 2.0
+        unit: '1'
+        rel_tol: 0.03
+      allowable_range:
+        value: 37.2316878
+        unit: MPa
+        rel_tol: 0.03
+- id: A-7101-P3
+  title: Stiffener toe
+  kind: published
+  source: 'Table 4.8.1-1, category C: fatigue limit 4.0 ksi at 5 million cycles. The metric table is rounded, so the two differ a little.'
+  inputs:
+    detail: stiffener_toe
+    cycles:
+      value: 5000000.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 3.0
+        unit: '1'
+        rel_tol: 0.03
+      allowable_range:
+        value: 27.579028
+        unit: MPa
+        rel_tol: 0.03
+- id: A-7101-P4
+  title: Bolted joint, ratio 0.2
+  kind: published
+  source: 'Table 4.8.1-1, category D: fatigue limit 2.5 ksi at 5 million cycles. The metric table is rounded, so the two differ a little.'
+  inputs:
+    detail: bolted_joint
+    cycles:
+      value: 5000000.0
+      unit: '1'
+    stress_ratio:
+      value: 0.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 4.0
+        unit: '1'
+        rel_tol: 0.03
+      allowable_range:
+        value: 17.2368925
+        unit: MPa
+        rel_tol: 0.03
+- id: A-7101-P5
+  title: Cover plate end
+  kind: published
+  source: 'Table 4.8.1-1, category E: fatigue limit 1.8 ksi at 5 million cycles. The metric table is rounded, so the two differ a little.'
+  inputs:
+    detail: cover_plate_end
+    cycles:
+      value: 5000000.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 5.0
+        unit: '1'
+        rel_tol: 0.05
+      allowable_range:
+        value: 12.4105626
+        unit: MPa
+        rel_tol: 0.05
+- id: A-7101-P6
+  title: Fillet weld metal
+  kind: published
+  source: 'Table 4.8.1-1, category F: fatigue limit 1.9 ksi at 5 million cycles. The metric table is rounded, so the two differ a little.'
+  inputs:
+    detail: fillet_weld_metal
+    cycles:
+      value: 5000000.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 6.0
+        unit: '1'
+        rel_tol: 0.03
+      allowable_range:
+        value: 13.1000383
+        unit: MPa
+        rel_tol: 0.03
+- id: A-7101-V1
+  title: Groove weld for 500 000 cycles
+  kind: hand_calculation
+  source: 1920·500000^(−1/3.64) = 52.2 MPa.
+  inputs:
+    detail: groove_weld
+    cycles:
+      value: 500000.0
+      unit: '1'
+    stress_range:
+      value: 40.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant_a:
+        value: 1920.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      exponent:
+        value: 3.64
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 28.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 52.1975512
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.766319475
+        unit: '1'
+        rel_tol: 2.0e-06
+      life:
+        value: 1317401.35
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7101-V2
+  title: Bolted joint with stress reversal
+  kind: hand_calculation
+  source: 'R below 0: category C.'
+  inputs:
+    detail: bolted_joint
+    cycles:
+      value: 2000000.0
+      unit: '1'
+    stress_ratio:
+      value: -0.5
+      unit: '1'
+    stress_range:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant_a:
+        value: 1920.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      exponent:
+        value: 3.64
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 28.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 35.6655587
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.841147624
+        unit: '1'
+        rel_tol: 2.0e-06
+      life:
+        value: 3754007.23
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7101-V3
+  title: Bolted joint with high mean stress, overloaded
+  kind: hand_calculation
+  source: 'R = 0.6: category E.'
+  inputs:
+    detail: bolted_joint
+    cycles:
+      value: 1000000.0
+      unit: '1'
+    stress_ratio:
+      value: 0.6
+      unit: '1'
+    stress_range:
+      value: 35.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      category:
+        value: 5.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant_a:
+        value: 1100.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      exponent:
+        value: 3.45
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 13.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 20.056828
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.74504164
+        unit: '1'
+        rel_tol: 2.0e-06
+      life:
+        value: 146477.194
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7101-V4
+  title: Short attachment
+  kind: hand_calculation
+  source: 'a = 40 mm: category C.'
+  inputs:
+    detail: attachment
+    cycles:
+      value: 2000000.0
+      unit: '1'
+    attachment_length:
+      value: 40.0
+      unit: mm
+    stress_range:
+      value: 20.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant_a:
+        value: 1920.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      exponent:
+        value: 3.64
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 28.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 35.6655587
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.560765083
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7101-V5
+  title: Attachment of 90 mm, 10 mm thick
+  kind: hand_calculation
+  source: '12·10 = 120, so 100 mm counts: category D.'
+  inputs:
+    detail: attachment
+    cycles:
+      value: 2000000.0
+      unit: '1'
+    attachment_length:
+      value: 90.0
+      unit: mm
+    attachment_width:
+      value: 10.0
+      unit: mm
+    stress_range:
+      value: 20.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 4.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant_a:
+        value: 1080.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      exponent:
+        value: 3.73
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 17.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 22.0871446
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.9055041
+        unit: '1'
+        rel_tol: 2.0e-06
+      life:
+        value: 2896201.17
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7101-V6
+  title: Attachment of 90 mm, 6 mm thick
+  kind: hand_calculation
+  source: '12·6 = 72 mm: category E.'
+  inputs:
+    detail: attachment
+    cycles:
+      value: 2000000.0
+      unit: '1'
+    attachment_length:
+      value: 90.0
+      unit: mm
+    attachment_width:
+      value: 6.0
+      unit: mm
+    stress_range:
+      value: 12.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 5.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant_a:
+        value: 1100.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      exponent:
+        value: 3.45
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 13.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 16.4061689
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.731432185
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7101-V7
+  title: Attachment with a ground radius of 200 mm
+  kind: hand_calculation
+  source: Category C.
+  inputs:
+    detail: attachment
+    cycles:
+      value: 1000000.0
+      unit: '1'
+    transition_radius:
+      value: 200.0
+      unit: mm
+    weld_end: ground_smooth
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant_a:
+        value: 1920.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      exponent:
+        value: 3.64
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 28.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 43.1468982
+        unit: MPa
+        rel_tol: 2.0e-06
+- id: A-7101-V8
+  title: The same radius, not ground
+  kind: hand_calculation
+  source: 'Falls back to the length: category E.'
+  inputs:
+    detail: attachment
+    cycles:
+      value: 1000000.0
+      unit: '1'
+    transition_radius:
+      value: 200.0
+      unit: mm
+    attachment_length:
+      value: 300.0
+      unit: mm
+    attachment_width:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 5.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant_a:
+        value: 1100.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      exponent:
+        value: 3.45
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 13.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 20.056828
+        unit: MPa
+        rel_tol: 2.0e-06
+- id: A-7101-V9
+  title: Ground groove weld, few cycles
+  kind: hand_calculation
+  source: The curve stops at 100 000 cycles.
+  inputs:
+    detail: groove_weld_ground
+    cycles:
+      value: 20000.0
+      unit: '1'
+    stress_range:
+      value: 60.0
+      unit: MPa
+  expect:
+    warnings:
+    - few_cycles
+    results:
+      category:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant_a:
+        value: 900.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      exponent:
+        value: 4.84
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 37.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 83.4035734
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.719393637
+        unit: '1'
+        rel_tol: 2.0e-06
+      life:
+        value: 492358.788
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7101-B1
+  title: Bolted joint at a ratio of 0.5
+  kind: boundary
+  source: 0.5 belongs to category E.
+  inputs:
+    detail: bolted_joint
+    cycles:
+      value: 5000000.0
+      unit: '1'
+    stress_ratio:
+      value: 0.5
+      unit: '1'
+    stress_range:
+      value: 13.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 5.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant_a:
+        value: 1100.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      exponent:
+        value: 3.45
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 13.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 13.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      life:
+        value: 4463753.45
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7101-B2
+  title: Radius of 610 mm
+  kind: boundary
+  source: First radius of category B.
+  inputs:
+    detail: attachment
+    cycles:
+      value: 100000000.0
+      unit: '1'
+    transition_radius:
+      value: 610.0
+      unit: mm
+    weld_end: ground_smooth
+    stress_range:
+      value: 37.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      constant_a:
+        value: 900.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      exponent:
+        value: 4.84
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 37.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 37.1670248
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.995506102
+        unit: '1'
+        rel_tol: 2.0e-06
+      life:
+        value: 5110194.16
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7101-R1
+  title: Bolted joint without the stress ratio
+  kind: reject
+  source: The category depends on it.
+  inputs:
+    detail: bolted_joint
+    cycles:
+      value: 1000000.0
+      unit: '1'
+  expect_error: missing_input
+- id: A-7101-R2
+  title: Attachment without sizes
+  kind: reject
+  source: Length is missing.
+  inputs:
+    detail: attachment
+    cycles:
+      value: 1000000.0
+      unit: '1'
+  expect_error: missing_input

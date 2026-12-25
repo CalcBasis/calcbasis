@@ -1,0 +1,172 @@
+calculation: mechanical/H-6204
+cases:
+- id: H-6204-V1
+  title: Borehole of 100 m with 6 kW for 72 hours
+  kind: cross_check
+  source: Readings computed with the exact exponential integral for k = 2.2 W/(m·K) and R_b = 0.1 m·K/W; the logarithm gives
+    them back within its error.
+  inputs:
+    power: 6000 W
+    depth: 100 m
+    radius: 75 mm
+    ground_temperature: 13 degC
+    heat_capacity: 2.3 MJ/(m**3*K)
+    readings:
+    - time: 1 h
+      reading: 20.494332 degC
+    - time: 2 h
+      reading: 21.616745 degC
+    - time: 4 h
+      reading: 22.915606 degC
+    - time: 6 h
+      reading: 23.724779 degC
+    - time: 8 h
+      reading: 24.313282 degC
+    - time: 12 h
+      reading: 25.157106 degC
+    - time: 16 h
+      reading: 25.763268 degC
+    - time: 24 h
+      reading: 26.624977 degC
+    - time: 36 h
+      reading: 27.492733 degC
+    - time: 48 h
+      reading: 28.110964 degC
+    - time: 60 h
+      reading: 28.591572 degC
+    - time: 72 h
+      reading: 28.984809 degC
+  expect:
+    no_warnings: true
+    results:
+      conductivity:
+        value: 2.2
+        unit: W/(m*K)
+        rel_tol: 0.02
+      borehole_resistance:
+        value: 0.1
+        unit: m*K/W
+        rel_tol: 0.03
+      used_readings:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_from:
+        value: 12.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: H-6204-V2
+  title: Readings on a straight line
+  kind: hand_calculation
+  source: Slope 60/(4·π·2) K; the offset is that of R_b = 0.12 m·K/W.
+  inputs:
+    power: 6000 W
+    depth: 100 m
+    radius: 75 mm
+    ground_temperature: 13 degC
+    heat_capacity: 2.3 MJ/(m**3*K)
+    readings:
+    - time: 10 h
+      reading: 26.229461063 degC
+    - time: 20 h
+      reading: 27.884228064 degC
+    - time: 50 h
+      reading: 30.071711054 degC
+    - time: 100 h
+      reading: 31.726478055 degC
+    start_time: 10 h
+  expect:
+    no_warnings: true
+    results:
+      conductivity:
+        value: 2.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      borehole_resistance:
+        value: 0.12
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      slope:
+        value: 2.38732415
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      used_readings:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      scatter:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      diffusivity:
+        value: 8.69565217e-07
+        unit: m**2/s
+        rel_tol: 1.0e-06
+- id: H-6204-B1
+  title: Three readings with scatter
+  kind: boundary
+  source: 'The least number of readings: one degree of freedom is left for the scatter.'
+  inputs:
+    power: 6000 W
+    depth: 100 m
+    radius: 75 mm
+    ground_temperature: 13 degC
+    heat_capacity: 2.3 MJ/(m**3*K)
+    readings:
+    - time: 10 h
+      reading: 20 degC
+    - time: 20 h
+      reading: 21.5 degC
+    - time: 50 h
+      reading: 23.2 degC
+    start_time: 10 h
+  expect:
+    results:
+      conductivity:
+        value: 2.40983288
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      scatter:
+        value: 0.0991606862
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      conductivity_error:
+        value: 0.105639367
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-6204-R1
+  title: Test of one hour
+  kind: reject
+  source: The readings come before the logarithm holds.
+  inputs:
+    power: 6000 W
+    depth: 100 m
+    radius: 75 mm
+    ground_temperature: 13 degC
+    heat_capacity: 2.3 MJ/(m**3*K)
+    readings:
+    - time: 0.2 h
+      reading: 15 degC
+    - time: 0.5 h
+      reading: 16 degC
+    - time: 1 h
+      reading: 17 degC
+  expect_error: out_of_scope
+- id: H-6204-R2
+  title: Temperature that falls
+  kind: reject
+  source: The readings do not belong to a heated borehole.
+  inputs:
+    power: 6000 W
+    depth: 100 m
+    radius: 75 mm
+    ground_temperature: 13 degC
+    heat_capacity: 2.3 MJ/(m**3*K)
+    readings:
+    - time: 20 h
+      reading: 25 degC
+    - time: 30 h
+      reading: 24 degC
+    - time: 50 h
+      reading: 23 degC
+  expect_error: out_of_scope

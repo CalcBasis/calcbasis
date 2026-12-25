@@ -45,6 +45,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'insulated-vessel' | 'insulated-wall' | 'support-ring' | 'bare-and-covered' | 'cold-insulation-wet' | 'hot-cold-service' | 'cold-support' | 'finger-contact' | 'touch-limits' | 'wet-cold-surface' | 'heated-water-tank' | 'open-basin' | 'borehole-test'
   | 'layered-stack' | 'heated-conductor' | 'moving-source' | 'ice-cover' | 'ground-frost' | 'freezing-index' | 'phase-change-store' | 'phase-change-plate' | 'water-properties' | 'annulus-factors' | 'small-surface' | 'tube-row-radiation' | 'cavity-hole' | 'gas-space' | 'tilted-sun'
   | 'heat-flow-meter' | 'tapered-fin' | 'plate-flow' | 'cross-flow-cylinder' | 'tube-entry' | 'duct-section' | 'rough-tube-wall' | 'duct-run' | 'insulated-air-duct' | 'inclined-plate' | 'cabinet-cooling' | 'air-properties'
   | 'lumped-body' | 'sensor-lag' | 'plate-cooling' | 'round-cooling' | 'short-bodies' | 'thick-body' | 'contact-pair' | 'ground-wave' | 'freezing-layer' | 'round-freezing' | 'freezing-food' | 'heat-store' | 'radiation-spectrum' | 'radiation-shields' | 'radiant-enclosure' | 'reradiating-walls' | 'surface-exchange' | 'view-factor-rectangles' | 'view-factor-discs' | 'crossed-strings' | 'night-sky'
@@ -649,6 +650,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'alu-mullion', title: 'Mullion between two floors',
     labels: { l: 'L', q: 'w' },
     caption: 'The wind bends the mullion. The glass and its seals can only follow a small movement.',
+  },
+  'mechanical/A-3502': {
+    figure: 'alu-web-load', title: 'Web under a point load',
+    labels: { F: 'F', ss: 'N', hw: 'h', tw: 't' },
+    caption: 'The load presses on a short length of the web. A thin web folds there.',
   },
   'mechanical/A-6203': {
     figure: 'alu-hollow-rivet', title: 'Rivet with a hollow end',
@@ -7129,6 +7135,96 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'tilted-sun', title: 'Three kinds of light',
     labels: { Gn: 'G_n', Gd: 'G_d', G3: 'G_3', be: 'β', th: 'θ', G: 'G' },
     caption: 'A wall sees half the sky and the ground in front of it.',
+  },
+  'mechanical/H-3209': {
+    figure: 'wet-cold-surface', title: 'Water and heat from the air',
+    labels: { ts: 't_s', ta: 't_a', phi: 'φ', g: 'g', ql: 'q_l', qs: 'q_s', hc: 'h_c' },
+    caption: 'Vapour moves to the surface by the same mixing of the air as the heat, so one coefficient gives both.',
+  },
+  'mechanical/H-5101': {
+    figure: 'insulated-vessel', title: 'Shell, heads, supports and nozzle',
+    labels: { D: 'D', L: 'L', s: 's', tw: 't_w', ts: 't_s', ta: 't_a', Q1: 'Q_1', Q2: 'Q_2', Qb: 'Q_b', Qs: 'Q_s' },
+    caption: 'The better the insulation, the larger the share that supports and bare parts take.',
+  },
+  'mechanical/H-5102': {
+    figure: 'insulated-wall', title: 'Temperature through the insulation',
+    labels: { tw: 't_w', ti: 't_i', ts: 't_s', ta: 't_a', s: 's', k: 'k', h: 'h', q: 'q' },
+    caption: 'Twice the thickness gives little less than half the heat flux.',
+  },
+  'mechanical/H-5103': {
+    figure: 'support-ring', title: 'Ring and pins through the insulation',
+    labels: { tw: 't_w', ta: 't_a', s: 's', k: 'k', b: 'b', d: 'd', tb: 't_b', tp: 't_p', q: 'q_1' },
+    caption: 'Steel conducts a thousand times better than insulation, so a share of a thousandth can double the loss.',
+  },
+  'mechanical/H-5105': {
+    figure: 'insulated-wall', title: 'Two layers on a hot face',
+    labels: { add: 'Q', tw: 't_o', ts: 't_s', ta: 't_a', s0: 'd_1', x: 'd_2', k: 'k_i', h: 'F', q: 'Q' },
+    caption: 'The outer surface settles where convection and radiation give off what the layers let through.',
+  },
+  'mechanical/H-5107': {
+    figure: 'insulated-vessel', title: 'Insulation over shell and heads',
+    labels: { D: 'D', L: 'L', s: 's' },
+    caption: 'On a small vessel the outer area is much larger than the bare one, and so is the cladding.',
+  },
+  'mechanical/H-5109': {
+    figure: 'bare-and-covered', title: 'Bare flange and insulated pipe',
+    labels: { Qb: 'Q_b', Qi: 'Q_i', tw: 't_w', ta: 't_a', s: 's', D: 'D' },
+    caption: 'A square metre of bare metal often loses more in a year than its insulation costs.',
+  },
+  'mechanical/H-5111': {
+    figure: 'insulated-wall', title: 'A second layer over the first',
+    labels: { add: 'x', tw: 't_w', ta: 't_a', s0: 's_0', x: 'x', h: 'h', q: 'q' },
+    caption: 'Each further millimetre saves less than the one before, but costs the same.',
+  },
+  'mechanical/H-5113': {
+    figure: 'insulated-vessel', title: 'Vessel that stands still',
+    labels: { fill: 't', t: 't', s: 's', ta: 't_a', Q1: 'Q_0', Qs: 'G_b' },
+    caption: 'The temperature falls fast at first and then ever more slowly toward that of the air.',
+  },
+  'mechanical/H-5201': {
+    figure: 'cold-insulation-wet', title: 'Where the vapour condenses',
+    labels: { ta: 't_a', ts: 't_s', tc: 't_c', g: 'g', xc: 'x_c', s: 's', Rb: 'R_b' },
+    caption: 'The barrier on the warm side lowers the line, so it touches the curve later or only at the wall.',
+  },
+  'mechanical/H-5202': {
+    figure: 'cold-insulation-wet', title: 'Barrier on the warm side',
+    labels: { ta: 't_a', tc: 't_c', g: 'g_m', s: 's', Rb: 'R_b' },
+    caption: 'The barrier has to be on the warm side. On the cold side it would trap the water in the insulation.',
+  },
+  'mechanical/H-5203': {
+    figure: 'hot-cold-service', title: 'Two services, one thickness',
+    labels: { th: 't_h', tm: 't_m', t1: 't_1', tc: 't_c', td: 't_d', t2: 't_2', s: 's' },
+    caption: 'In damp air the dew point lies close below the air temperature, so the cold side often governs.',
+  },
+  'mechanical/H-5205': {
+    figure: 'cold-support', title: 'Block between vessel and leg',
+    labels: { tw: 't_w', l1: 'l_1', l2: 'l_2', t1: 't_1', te: 't_e', ta: 't_a', Q: 'Q_1', k: 'k_i' },
+    caption: 'The block has to reach far enough out for the steel to stay above the dew point.',
+  },
+  'mechanical/H-5301': {
+    figure: 'finger-contact', title: 'Finger on a hot body',
+    labels: { to: 't_o', th: 't_h', tx: 't_x', k: 'k', H: 'H' },
+    caption: 'A poor conductor cools at its surface as soon as it is touched. Metal brings new heat at once.',
+  },
+  'mechanical/H-5302': {
+    figure: 'touch-limits', title: 'Limits by material',
+    labels: { tmax: 't_max', tmin: 't_min', Y: 'Y' },
+    caption: 'The factor is small for metals and large for materials that insulate.',
+  },
+  'mechanical/H-6106': {
+    figure: 'heated-water-tank', title: 'Tank with heater and flow',
+    labels: { th: 't_h', ta: 't_a', s: 's', P: 'P', Q: 'Q', mi: 'm_i', xi: 'x_i' },
+    caption: 'Freezing takes as much heat as cooling the same water by 80 K, so the first ice comes long before the tank is solid.',
+  },
+  'mechanical/H-6107': {
+    figure: 'open-basin', title: 'Four ways of heat at the surface',
+    labels: { ts: 't_s', ta: 't_a', tk: 't_k', qe: 'q_e', qc: 'q_c', qr: 'q_r', qg: 'q_g', g: 'g' },
+    caption: 'Dry air and wind raise the evaporation, a clear sky the radiation.',
+  },
+  'mechanical/H-6204': {
+    figure: 'borehole-test', title: 'Straight line over the logarithm of time',
+    labels: { Q: 'Q', H: 'H', r: 'r', k: 'k', t0: 't_0', m: 'm', t1: 'τ_1' },
+    caption: 'The early readings show the borehole, the later ones the ground.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',
