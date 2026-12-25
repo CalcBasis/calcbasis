@@ -10,15 +10,15 @@ CALC_ID = "mechanical/G-3005"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_F6 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F6 "
-    "(I-shaped members and channels bent about their minor axis)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter F, section F6 (I-shaped "
+    "members and channels bent about their minor axis)",
     publisher="AISC",
     license_status="method_cited",
-    note="Yielding, M_p = F_y·Z_y ≤ 1.6·F_y·S_y, and flange local buckling: a linear transition to 0.7·F_y·S_y "
-    "for noncompact flanges and F_cr = 0.69·E/(b/t_f)² for slender flanges, with λ_pf = 0.38·√(E/F_y) and "
-    "λ_rf = 1.0·√(E/F_y). φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Yielding, M_p = F_y·Z_y ≤ 1.6·F_y·S_y, and flange local buckling: a linear transition to "
+    "0.7·F_y·S_y for noncompact flanges and F_cr = 0.70·E/(b/t_f)² for slender flanges, with λ_pf = "
+    "0.38·√(E/F_y) and λ_rf = 1.0·√(E/F_y). φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on "
+    "2026-12-25.",
 )
 
 
@@ -33,7 +33,7 @@ def _formula(v, ctx):
         nominal = plastic - (plastic - 0.7 * fy * sy / 1.0e6) * (lam - lam_p) / (lam_r - lam_p)
         ctx.warn("noncompact_flange", f"b/t_f = {lam:g} is above λ_pf = {lam_p:.2f}: flange local buckling governs.")
     else:
-        nominal = 0.69 * e / lam**2 * sy / 1.0e6
+        nominal = 0.70 * e / lam**2 * sy / 1.0e6
         ctx.warn(
             "slender_flange", f"b/t_f = {lam:g} is above λ_rf = {lam_r:.2f}: elastic flange local buckling governs."
         )
@@ -59,12 +59,12 @@ register(
     Calculation(
         id=CALC_ID,
         name="Minor-axis flexural strength of I shapes and channels (AISC 360 F6)",
-        version="1.0.0",
+        version="2.0.0",
         summary=(
-            "Flexural strength of an I-shaped member or channel bent about its minor axis by AISC 360 section F6. "
-            "Yielding gives M_p = F_y·Z_y, not more than 1.6·F_y·S_y. Flange local buckling lowers it linearly "
-            "toward 0.7·F_y·S_y for noncompact flanges and to 0.69·E·S_y/(b/t_f)² for slender flanges. There is no "
-            "lateral-torsional buckling about the minor axis."
+            "Flexural strength of an I-shaped member or channel bent about its minor axis by AISC 360 "
+            "section F6. Yielding gives M_p = F_y·Z_y, not more than 1.6·F_y·S_y. Flange local buckling "
+            "lowers it linearly toward 0.7·F_y·S_y for noncompact flanges and to 0.70·E·S_y/(b/t_f)² for "
+            "slender flanges. There is no lateral-torsional buckling about the minor axis."
         ),
         keywords=(
             "AISC 360",
@@ -145,7 +145,7 @@ register(
             "M_p = F_y·Z_y ≤ 1.6·F_y·S_y;   λ_pf = 0.38·√(E/F_y),   λ_rf = 1.0·√(E/F_y)",
             "b/t_f ≤ λ_pf: M_n = M_p",
             "λ_pf < b/t_f ≤ λ_rf: M_n = M_p − (M_p − 0.7·F_y·S_y)·(b/t_f − λ_pf)/(λ_rf − λ_pf)",
-            "b/t_f > λ_rf: M_n = F_cr·S_y,   F_cr = 0.69·E/(b/t_f)²",
+            "b/t_f > λ_rf: M_n = F_cr·S_y,   F_cr = 0.70·E/(b/t_f)²",
             "φ_b = 0.90 (LRFD),   Ω_b = 1.67 (ASD)",
         ),
         assumptions=("Bending about the minor axis only, through the shear centre.",),

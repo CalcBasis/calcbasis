@@ -2461,7 +2461,7 @@ STEEL = {
             r"M_p = F_y Z_y \le 1.6\,F_y S_y,\quad \lambda_{pf} = 0.38\sqrt{E/F_y},\quad \lambda_{rf} = 1.0\sqrt{E/F_y}",
             r"b/t_f \le \lambda_{pf}:\quad M_n = M_p",
             r"\lambda_{pf} < b/t_f \le \lambda_{rf}:\quad M_n = M_p - \left(M_p - 0.7\,F_y S_y\right)\frac{b/t_f - \lambda_{pf}}{\lambda_{rf} - \lambda_{pf}}",
-            r"b/t_f > \lambda_{rf}:\quad M_n = F_{cr} S_y,\quad F_{cr} = \frac{0.69\,E}{(b/t_f)^2}",
+            r"b/t_f > \lambda_{rf}:\quad M_n = F_{cr} S_y,\quad F_{cr} = \frac{0.70\,E}{(b/t_f)^2}",
             r"\phi_b = 0.90\ \text{(LRFD)},\quad \Omega_b = 1.67\ \text{(ASD)}",
         ],
     },
@@ -2672,14 +2672,14 @@ STEEL = {
         "slug": "g-3006-aisc-box-flexure",
         "featured_case": "G-3006-V1",
         "guidance": (
-            "Use this for the bending strength of a square or rectangular HSS or a welded box to AISC 360. Give the yield stress, the plastic and elastic moduli about the axis of bending, and the b/t of the compression flange and h/t of the webs (both tabulated in the Manual). Compact walls reach the plastic moment; noncompact walls are reduced. Sections with slender walls are refused."
+            "Use this for the bending strength of a square or rectangular HSS or a welded box to AISC 360. Give the section type, the yield stress, the plastic and elastic moduli about the axis of bending, and the b/t of the compression flange and h/t of the webs (both tabulated in the Manual). Compact walls reach the plastic moment; noncompact walls are reduced. Sections with slender walls are refused."
         ),
         "formulas_latex": [
             r"M_p = F_y Z",
-            r"b/t_f \le 1.12\sqrt{E/F_y}:\quad M_n = M_p",
-            r"M_n = M_p - \left(M_p - F_y S\right)\left(3.57\,\frac{b}{t_f}\sqrt{\frac{F_y}{E}} - 4.0\right) \le M_p",
-            r"h/t_w \le 2.42\sqrt{E/F_y}:\quad M_n = M_p",
-            r"M_n = M_p - \left(M_p - F_y S\right)\left(0.305\,\frac{h}{t_w}\sqrt{\frac{F_y}{E}} - 0.738\right) \le M_p",
+            r"\lambda_{pf} = 1.12\sqrt{E/F_y},\ \lambda_{rf} = 1.40\sqrt{E/F_y}\ \text{(HSS)},\ 1.49\sqrt{E/F_y}\ \text{(box)};\quad \lambda_{pw} = 2.42\sqrt{E/F_y},\ \lambda_{rw} = 5.70\sqrt{E/F_y}",
+            r"M_n = M_p - \left(M_p - F_y S\right)\frac{b/t_f - \lambda_{pf}}{\lambda_{rf} - \lambda_{pf}} \le M_p",
+            r"b/t_f \le \lambda_{pf},\ h/t_w \le \lambda_{pw}:\quad M_n = M_p",
+            r"M_n = M_p - \left(M_p - F_y S\right)\frac{h/t_w - \lambda_{pw}}{\lambda_{rw} - \lambda_{pw}} \le M_p",
             r"\phi_b = 0.90\ \text{(LRFD)},\quad \Omega_b = 1.67\ \text{(ASD)}",
         ],
     },
@@ -2727,7 +2727,7 @@ STEEL = {
         "slug": "g-3402-aisc-tension-field-shear",
         "featured_case": "G-3402-V1",
         "guidance": (
-            "Use this for an interior web panel of a plate girder with transverse stiffeners at a/h of 3 or less, to AISC 360, when you want to count the post-buckling strength. Give the yield stress, depth, web thickness, h/t_w, a/h and whether the flange proportions meet the three limits. End panels cannot use tension field action; check those with G-3401."
+            "Use this for an interior web panel of a plate girder with transverse stiffeners at a/h of 3 or less, to AISC 360, when you want to count the post-buckling strength. Give the yield stress, depth, web thickness, h/t_w, a/h and whether the flange proportions meet the three limits. End panels are not covered; check those with G-3401."
         ),
         "formulas_latex": [
             r"A_w = d\,t_w,\quad k_v = 5 + \frac{5}{(a/h)^2}",
@@ -2921,7 +2921,7 @@ STEEL = {
             "Use this for a solid rectangular bar or round in bending to AISC 360, for example a plate loaded on edge. Give the shape and axis, the yield stress, the depth in the plane of bending and the thickness; for a bar on edge also the unbraced length. A deep thin bar loses strength to lateral-torsional buckling as L_b·d/t² grows."
         ),
         "formulas_latex": [
-            r"M_p = F_y Z \le 1.6\,F_y S_x,\quad M_y = F_y S_x",
+            r"M_p = F_y Z \le 1.5\,F_y S_x\ \text{(rectangular)},\ 1.6\,F_y S_x\ \text{(round)},\quad M_y = F_y S_x",
             r"\text{rectangular: } S_x = \frac{t d^2}{6},\ Z = \frac{t d^2}{4};\qquad \text{round: } S = \frac{\pi d^3}{32},\ Z = \frac{d^3}{6}",
             r"\frac{L_b d}{t^2} \le \frac{0.08\,E}{F_y}:\quad M_n = M_p",
             r"\frac{0.08\,E}{F_y} < \frac{L_b d}{t^2} \le \frac{1.9\,E}{F_y}:\quad M_n = C_b\left[1.52 - 0.274\,\frac{L_b d}{t^2}\,\frac{F_y}{E}\right] M_y \le M_p",
@@ -2934,7 +2934,7 @@ STEEL = {
         "slug": "g-3012-aisc-flange-holes",
         "featured_case": "G-3012-V1",
         "guidance": (
-            "Use this when a beam has bolt holes in its tension flange, to AISC 360. Give the yield and tensile strengths, the gross and net areas of the tension flange and the elastic section modulus. A ratio of 1.0 or more means the holes can be ignored; below 1.0 the strength at the holes is capped and returned."
+            "Use this when a beam has standard, oversized or lengthwise slotted bolt holes in its tension flange, to AISC 360. Give the yield and tensile strengths, the gross and net areas of the tension flange and the elastic section modulus. A ratio of 1.0 or more means the holes can be ignored; below 1.0 the strength at the holes is capped and returned."
         ),
         "formulas_latex": [
             r"F_u A_{fn} \ge Y_t F_y A_{fg}:\quad \text{tensile rupture does not apply}",
@@ -3415,7 +3415,7 @@ STEEL = {
             r"M_n = 1.5\,M_y",
             r"\frac{M_y}{M_{cr}} \le 1.0:\quad M_n = \left(1.92 - 1.17\sqrt{\frac{M_y}{M_{cr}}}\right) M_y \le 1.5\,M_y",
             r"\frac{M_y}{M_{cr}} > 1.0:\quad M_n = \left(0.92 - 0.17\,\frac{M_{cr}}{M_y}\right) M_{cr}",
-            r"M_{cr} = \frac{9 E A r_z t C_b}{8 L_b}\left[\sqrt{1 + \left(\frac{4.4\,\beta_w r_z}{L_b t}\right)^2} + \frac{4.4\,\beta_w r_z}{L_b t}\right]",
+            r"M_{cr} = \frac{9 E A_g r_z t C_b}{8 L_b}\left[\sqrt{1 + \left(\frac{4.4\,\beta_w r_z}{L_b t}\right)^2} + \frac{4.4\,\beta_w r_z}{L_b t}\right]",
             r"M_{cr} = \frac{0.58\,E b^4 t C_b}{L_b^2}\left[\sqrt{1 + 0.88\left(\frac{L_b t}{b^2}\right)^2} \mp 1\right]",
             r"M_n = F_y S_c\left(2.43 - 1.72\,\frac{b}{t}\sqrt{\frac{F_y}{E}}\right)",
             r"M_n = \frac{0.71\,E}{(b/t)^2}\,S_c",
@@ -5331,7 +5331,7 @@ STEEL = {
             "Use this when designing the vertical stiffeners that divide the web of a plate girder into panels. Stocky webs need none. Otherwise each stiffener must be stiff enough to keep the panel edges straight while the web buckles in shear; it needs more stiffness when the panel relies on its post-buckling strength. Enter the shears in the panel to interpolate, or leave them out for the conservative upper value."
         ),
         "formulas_latex": [
-            r"\frac{h}{t_w} \le 2.46 \sqrt{\frac{E}{F_y}}: \ \text{no stiffeners needed}",
+            r"\frac{h}{t_w} \le 2.54 \sqrt{\frac{E}{F_y}}: \ \text{no stiffeners needed}",
             r"\left(\frac{b}{t}\right)_{st} \le 0.56 \sqrt{\frac{E}{F_{yst}}}",
             r"I_{st} \ge I_{st2} + (I_{st1} - I_{st2})\, \rho_w",
             r"I_{st1} = \frac{h^4 \rho_{st}^{1.3}}{40} \left(\frac{F_{yw}}{E}\right)^{1.5}",

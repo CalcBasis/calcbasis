@@ -8,15 +8,15 @@ CALC_ID = "mechanical/G-3012"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_F13 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F13.1 (strength "
-    "reductions for members with holes in the tension flange)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter F, section F13.1 "
+    "(strength reductions for members with bolt holes in the tension flange)",
     publisher="AISC",
     license_status="method_cited",
-    note="If F_u·A_fn ≥ Y_t·F_y·A_fg the limit state of tensile rupture does not apply. Otherwise the nominal "
-    "flexural strength at the holes is limited to M_n = F_u·A_fn/A_fg·S_x. Y_t = 1.0 for F_y/F_u ≤ 0.8 and 1.1 "
-    "otherwise. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="For standard and oversized bolt holes, and slots parallel to the load. If F_u·A_fn ≥ Y_t·F_y·A_fg "
+    "the limit state of tensile rupture does not apply. Otherwise the nominal flexural strength at the "
+    "holes is limited to M_n = F_u·A_fn/A_fg·S_x. Y_t = 1.0 for F_y/F_u ≤ 0.8 and 1.1 otherwise. φ_b = "
+    "0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 "
+    "(August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -41,7 +41,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Beams with holes in the tension flange (AISC 360 F13.1)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Checks whether bolt holes in the tension flange of a beam limit its flexural strength, by AISC 360 "
             "section F13.1. If the net flange can develop the yield force of the gross flange the holes are "
@@ -126,7 +126,8 @@ register(
         limitations=(
             "The other limit states of chapter F (yielding, lateral-torsional and local buckling) are checked "
             "separately; the smallest strength governs.",
-            "Holes in the web and block shear at connections are not covered.",
+            "Section F13.1 covers standard and oversized holes and slots parallel to the load; slots across "
+            "the load are outside it. Holes in the web and block shear at connections are not covered.",
         ),
         sources=(AISC_F13,),
         related=("mechanical/G-3001", "mechanical/G-3102"),

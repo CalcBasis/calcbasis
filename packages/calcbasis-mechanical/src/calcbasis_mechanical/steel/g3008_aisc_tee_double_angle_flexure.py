@@ -12,23 +12,23 @@ CALC_ID = "mechanical/G-3008"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_F9 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F9, with section "
-    "F10.2 and F10.3 and table B4.1b",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter F, section F9, with "
+    "section F10.2 and F10.3 and table B4.1b",
     publisher="AISC",
     license_status="method_cited",
     section="F9, equations F9-1 to F9-19; F10-2, F10-3, F10-6 to F10-8; table B4.1b cases 10 and 14",
     note="Yielding M_n = M_p: F_y·Z_x ≤ 1.6M_y with the stem or web legs in tension, M_y for tee stems in "
-    "compression, 1.5M_y for double-angle web legs in compression; M_y = F_y·S_x. Lateral-torsional buckling "
-    "with the stem in tension: none for L_b ≤ L_p, M_p − (M_p − M_y)(L_b − L_p)/(L_r − L_p) up to L_r, then "
-    "M_cr; L_p = 1.76·r_y·√(E/F_y), L_r = 1.95·(E/F_y)·√(I_y·J)/S_x·√(2.36·(F_y/E)·d·S_x/J + 1). M_cr = "
-    "1.95·E/L_b·√(I_y·J)·(B + √(1 + B²)), B = ±2.3·(d/L_b)·√(I_y/J), minus with the stem in compression; "
-    "then M_n = M_cr ≤ M_y for tees and F10-2/F10-3 for double angles. Tee flange local buckling: limits "
-    "0.38 and 1.0·√(E/F_y) on b_f/2t_f, M_n = M_p − (M_p − 0.7F_y·S_xc)(λ − λ_pf)/(λ_rf − λ_pf) ≤ 1.6M_y, "
-    "slender 0.7E·S_xc/(b_f/2t_f)². Tee stem local buckling: M_n = F_cr·S_x, F_cr = F_y to d/t_w = 0.84·√(E/F_y), "
-    "(1.43 − 0.515·(d/t_w)·√(F_y/E))·F_y to 1.52·√(E/F_y), then 1.52E/(d/t_w)². Double-angle legs in "
-    "compression by F10.3 (limits 0.54 and 0.91·√(E/F_y)). φ_b = 0.90, Ω_b = 1.67. Method cited; text not "
-    "reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the "
-    "2022 edition was not read.",
+    "compression, 1.5M_y for double-angle web legs in compression; M_y = F_y·S_x. Lateral-torsional "
+    "buckling with the stem in tension: none for L_b ≤ L_p, M_p − (M_p − M_y)(L_b − L_p)/(L_r − L_p) up "
+    "to L_r, then M_cr; L_p = 1.76·r_y·√(E/F_y), L_r = 1.95·(E/F_y)·√(I_y·J)/S_x·√(2.36·(F_y/E)·d·S_x/J "
+    "+ 1). M_cr = 1.95·E/L_b·√(I_y·J)·(B + √(1 + B²)), B = ±2.3·(d/L_b)·√(I_y/J), minus with the stem "
+    "in compression; then M_n = M_cr ≤ M_y for tees and F10-2/F10-3 for double angles. Tee flange local "
+    "buckling: limits 0.38 and 1.0·√(E/F_y) on b_f/2t_f, M_n = M_p − (M_p − 0.7F_y·S_xc)(λ − "
+    "λ_pf)/(λ_rf − λ_pf) ≤ 1.6M_y, slender 0.7E·S_xc/(b_f/2t_f)². Tee stem local buckling: M_n = "
+    "F_cr·S_x, F_cr = F_y to d/t_w = 0.84·√(E/F_y), (1.43 − 0.515·(d/t_w)·√(F_y/E))·F_y to "
+    "1.52·√(E/F_y), then 1.52E/(d/t_w)². Double-angle legs in compression by F10.3 (limits 0.54 and "
+    "0.91·√(E/F_y)). φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the "
+    "text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 SHAPES = ("tee", "double_angle")
@@ -180,7 +180,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Tees and double angles bent in the plane of symmetry (AISC 360 F9)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Flexural strength of a tee or a double angle bent in its plane of symmetry, by AISC 360 section F9. "
             "With the stem (or web legs) in tension it checks yielding, lateral-torsional buckling and local "
@@ -363,7 +363,7 @@ register(
             "Section properties are inputs; for double angles with a gap the properties must include the gap.",
             "Bending about the axis of symmetry, and tees or double angles loaded out of the plane of symmetry, "
             "are not covered.",
-            "AISC 360-22 was not read; check the edition your project uses.",
+            "Holes in the flange or stem are not considered.",
         ),
         sources=(AISC_F9,),
         related=("mechanical/G-3009", "mechanical/G-3403", "mechanical/G-3013", "mechanical/G-4003"),

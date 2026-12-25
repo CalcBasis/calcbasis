@@ -10,13 +10,13 @@ CALC_ID = "mechanical/G-3403"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_G3 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G3 (single angles and tees)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter G, section G3 (single "
+    "angles and tees)",
     publisher="AISC",
     license_status="method_cited",
-    note="V_n = 0.6·F_y·b·t·C_v2, with C_v2 from section G2.2 for h/t_w = b/t and k_v = 1.2. φ_v = 0.90, "
-    "Ω_v = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="V_n = 0.6·F_y·b·t·C_v2, with C_v2 from section G2.2 for h/t_w = b/t and k_v = 1.2. φ_v = 0.90, Ω_v "
+    "= 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, "
+    "2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -48,7 +48,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Shear strength of single angles and tee stems (AISC 360 G3)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Shear strength of a single-angle leg or a tee stem by AISC 360 section G3: V_n = 0.6·F_y·b·t·C_v2, "
             "where b is the width of the leg resisting the shear (or the depth of the tee stem), t its "
