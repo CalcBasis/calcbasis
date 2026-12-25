@@ -1,0 +1,195 @@
+calculation: mechanical/H-3001
+cases:
+- id: H-3001-P1
+  title: Steam-heated plate in a wind tunnel
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 6.5: Re = 384 600, h = 21.4 W/(m²·K), Q = 482 W and 10.7 W/(m²·K) at the
+    end, laminar.'
+  inputs:
+    heating: temperature
+    velocity: 15 m/s
+    length: 500 mm
+    width: 500 mm
+    fluid_temperature: 20 degC
+    surface_temperature: 110 degC
+    density: 1.04 kg/m**3
+    dynamic_viscosity: 0.02028 mPa*s
+    specific_heat: 1012.20907298 J/(kg*K)
+    conductivity: 0.0292 W/(m*K)
+    transition_reynolds: 500000.0
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 384600.0
+        unit: '1'
+        rel_tol: 0.0002
+      mean_coefficient:
+        value: 21.4
+        unit: W/(m**2*K)
+        rel_tol: 0.006
+      end_coefficient:
+        value: 10.7
+        unit: W/(m**2*K)
+        rel_tol: 0.03
+      heat_flow:
+        value: 482.0
+        unit: W
+        rel_tol: 0.006
+- id: H-3001-P2
+  title: Hull of a ship
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 6.7: Re = 2.371·10⁶, h = 7028 W/(m²·K) at 1 m from the bow.'
+  inputs:
+    heating: temperature
+    velocity: 2.572 m/s
+    length: 1000 mm
+    fluid_temperature: 10 degC
+    surface_temperature: 24 degC
+    density: 998.8 kg/m**3
+    dynamic_viscosity: 1.083698 mPa*s
+    specific_heat: 4187 J/(kg*K)
+    conductivity: 0.5927 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 2371000.0
+        unit: '1'
+        rel_tol: 0.0003
+      prandtl:
+        value: 7.66
+        unit: '1'
+        rel_tol: 0.001
+      end_coefficient:
+        value: 7028.0
+        unit: W/(m**2*K)
+        rel_tol: 0.002
+- id: H-3001-V1
+  title: Panel in a wind of 20 m/s
+  kind: cross_check
+  source: The local equation integrated along the plate by a midpoint rule on a geometric grid.
+  inputs:
+    heating: temperature
+    velocity: 20 m/s
+    length: 2 m
+    width: 1.5 m
+    fluid_temperature: 10 degC
+    surface_temperature: 40 degC
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 2666666.67
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_coefficient:
+        value: 50.60436
+        unit: W/(m**2*K)
+        rel_tol: 0.0002
+      mean_nusselt:
+        value: 3892.64308
+        unit: '1'
+        rel_tol: 0.0002
+      end_coefficient:
+        value: 42.930557
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      transition_length:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 4554.3924
+        unit: W
+        rel_tol: 0.0002
+- id: H-3001-V2
+  title: The same panel with an even heat flux
+  kind: cross_check
+  source: Mean of the temperature difference by the same rule.
+  inputs:
+    heating: flux
+    velocity: 20 m/s
+    length: 2 m
+    fluid_temperature: 10 degC
+    heat_flux: 500 W/m**2
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      mean_coefficient:
+        value: 50.3862255
+        unit: W/(m**2*K)
+        rel_tol: 0.0002
+      mean_temperature:
+        value: 19.923347
+        unit: degC
+        rel_tol: 0.0002
+      end_temperature:
+        value: 21.6461017
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 1000.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-3001-B1
+  title: Laminar plate with an even flux
+  kind: boundary
+  source: Far below the transition Nu = 0.6795·√Re·Pr^(1/3) for the mean and 0.4587 at the end.
+  inputs:
+    heating: flux
+    velocity: 0.15 m/s
+    length: 200 mm
+    fluid_temperature: 10 degC
+    heat_flux: 10 W/m**2
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+  expect:
+    results:
+      mean_nusselt:
+        value: 27.2861816
+        unit: '1'
+        rel_tol: 0.002
+      end_temperature:
+        value: 14.2289904
+        unit: degC
+        rel_tol: 0.002
+- id: H-3001-R1
+  title: Liquid metal
+  kind: reject
+  source: Pr = 0.02 is below 0.6.
+  inputs:
+    heating: temperature
+    velocity: 2.572 m/s
+    length: 1000 mm
+    fluid_temperature: 10 degC
+    surface_temperature: 24 degC
+    density: 998.8 kg/m**3
+    dynamic_viscosity: 1.083698 mPa*s
+    specific_heat: 4187 J/(kg*K)
+    conductivity: 230 W/(m*K)
+  expect_error: out_of_scope
+- id: H-3001-R2
+  title: No plate temperature
+  kind: reject
+  source: It is needed for an even temperature.
+  inputs:
+    heating: temperature
+    velocity: 2.572 m/s
+    length: 1000 mm
+    fluid_temperature: 10 degC
+    density: 998.8 kg/m**3
+    dynamic_viscosity: 1.083698 mPa*s
+    specific_heat: 4187 J/(kg*K)
+    conductivity: 0.5927 W/(m*K)
+  expect_error: missing_input

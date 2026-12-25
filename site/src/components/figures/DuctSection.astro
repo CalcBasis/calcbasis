@@ -1,0 +1,16 @@
+---
+/** A rectangular channel with its velocity profile and a gap between two plates. Slots: a, b, v, k, h, Dh. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="Heat reaches the fluid from all walls of a channel, but slowly from its corners.">
+  <Defs />
+
+  <rect x="50" y="50" width="220" height="110" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="64" y="64" width="192" height="82" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><ellipse cx="160" cy="105" rx="74" ry="27" fill="none" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4"  /><ellipse cx="160" cy="105" rx="44" ry="14" fill="none" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4"  />
+  <rect x="330" y="50" width="110" height="14" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="330" y="146" width="110" height="14" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M346 64 Q430 105 346 146" /><path d="M350 105 H382" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="110" y1="34" x2="110" y2="62" marker-end="url(#af)" /><line x1="210" y1="34" x2="210" y2="62" marker-end="url(#af)" /><line x1="110" y1="176" x2="110" y2="148" marker-end="url(#af)" /><line x1="210" y1="176" x2="210" y2="148" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="64" y1="164" x2="64" y2="214"  /><line x1="256" y1="164" x2="256" y2="214"  /><line x1="66" y1="206" x2="254" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="260" y1="64" x2="310" y2="64"  /><line x1="260" y1="146" x2="310" y2="146"  /><line x1="300" y1="66" x2="300" y2="144" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.a} x={160} y={224} anchor="middle" /><Sym s={l.b} x={292} y={110} anchor="end" /><Sym s={l.v} x={400} y={110} /><Sym s={l.k} x={160} y={109} anchor="middle" /><Sym s={l.h} x={222} y={40} /></g>
+</svg>

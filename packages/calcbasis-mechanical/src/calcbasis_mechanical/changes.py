@@ -162,6 +162,51 @@ CATALOG_CHANGES = {
     "mechanical/H-4304": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/H-1010": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1304": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1305": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3001": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3002": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3003": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3101": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3104": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3105": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3106": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3107": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3108": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3201": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3208": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3402": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/H-7001": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
     ],

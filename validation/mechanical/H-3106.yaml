@@ -1,0 +1,177 @@
+calculation: mechanical/H-3106
+cases:
+- id: H-3106-P1
+  title: Water in a smooth pipe
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 7.3: Re = 412 300, Nu = 1570, h = 8400 W/(m²·K), f = 0.0136 corrected to
+    0.0119.'
+  inputs:
+    diameter: 120 mm
+    velocity: 1.924 m/s
+    density: 988 kg/m**3
+    dynamic_viscosity: 0.55328 mPa*s
+    specific_heat: 4188.87362637 J/(kg*K)
+    conductivity: 0.642 W/(m*K)
+    roughness: 0 mm
+    wall_viscosity: 0.31616 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 412300.0
+        unit: '1'
+        rel_tol: 0.001
+      smooth_nusselt:
+        value: 1570.0
+        unit: '1'
+        rel_tol: 0.004
+      coefficient:
+        value: 8400.0
+        unit: W/(m**2*K)
+        rel_tol: 0.004
+      friction_factor:
+        value: 0.0119
+        unit: '1'
+        rel_tol: 0.005
+      friction_gain:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3106-P2
+  title: The same pipe with a rough wall
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 7.4: f = 0.02651, Re_ε = 71.2, Nu = 2959, h = 15.8 kW/(m²·K).'
+  inputs:
+    diameter: 120 mm
+    velocity: 1.924 m/s
+    density: 988 kg/m**3
+    dynamic_viscosity: 0.55328 mPa*s
+    specific_heat: 4188.87362637 J/(kg*K)
+    conductivity: 0.642 W/(m*K)
+    roughness: 0.36 mm
+  expect:
+    no_warnings: true
+    results:
+      friction_factor:
+        value: 0.02651
+        unit: '1'
+        rel_tol: 0.001
+      roughness_reynolds:
+        value: 71.2
+        unit: '1'
+        rel_tol: 0.001
+      rough_nusselt:
+        value: 2959.0
+        unit: '1'
+        rel_tol: 0.001
+      coefficient:
+        value: 15830.0
+        unit: W/(m**2*K)
+        rel_tol: 0.001
+- id: H-3106-V1
+  title: Commercial steel pipe, partly rough
+  kind: hand_calculation
+  source: Re_ε = 100·√(f/8) = 4.9 to 5 at the edge; the smooth value with the rough friction factor.
+  inputs:
+    diameter: 50 mm
+    velocity: 2 m/s
+    roughness: 0.1 mm
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+  expect:
+    warnings:
+    - partly_rough
+    results:
+      roughness_reynolds:
+        value: 11.1533653
+        unit: '1'
+        rel_tol: 1.0e-06
+      smooth_nusselt:
+        value: 596.259477
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 7155.11372
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.0249793288
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3106-V2
+  title: Water that is cooled
+  kind: hand_calculation
+  source: 'The wall is colder, μ/μ_w = 0.8: exponent 0.25 for heat and −0.24 for friction.'
+  inputs:
+    diameter: 50 mm
+    velocity: 2 m/s
+    roughness: 0 mm
+    wall_viscosity: 1.25 mPa*s
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      smooth_nusselt:
+        value: 563.907397
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.0189655313
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_gradient:
+        value: 757.104008
+        unit: Pa/m
+        rel_tol: 1.0e-06
+- id: H-3106-B1
+  title: Hydraulically smooth
+  kind: boundary
+  source: Without roughness and correction the gains are 1.
+  inputs:
+    diameter: 50 mm
+    velocity: 2 m/s
+    roughness: 0 mm
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+  expect:
+    results:
+      heat_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.0179765609
+        unit: '1'
+        rel_tol: 1.0e-06
+      roughness_reynolds:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-3106-R1
+  title: Laminar flow
+  kind: reject
+  source: Re = 998.
+  inputs:
+    diameter: 50 mm
+    velocity: 0.02 m/s
+    roughness: 0 mm
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+  expect_error: out_of_scope

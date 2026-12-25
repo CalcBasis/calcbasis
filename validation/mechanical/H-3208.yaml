@@ -1,0 +1,118 @@
+calculation: mechanical/H-3208
+cases:
+- id: H-3208-V1
+  title: Control cabinet with 300 W
+  kind: cross_check
+  source: Separate program with the same equations, solved by bisection.
+  inputs:
+    width: 600 mm
+    depth: 400 mm
+    height: 1200 mm
+    air_temperature: 35 degC
+    emissivity: 0.9
+    heat_input: 300 W
+  expect:
+    no_warnings: true
+    results:
+      surface:
+        value: 46.8915824
+        unit: degC
+        rel_tol: 1.0e-05
+      rise:
+        value: 11.8915824
+        unit: delta_degC
+        rel_tol: 1.0e-05
+      side_coefficient:
+        value: 3.20547531
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      top_coefficient:
+        value: 3.45526721
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      radiation_coefficient:
+        value: 6.32785014
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      side_share:
+        value: 0.906930603
+        unit: '1'
+        rel_tol: 1.0e-05
+      heat_flow:
+        value: 300.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-3208-V2
+  title: Hung in the air at altitude, 55 °C allowed
+  kind: cross_check
+  source: Heat it gives off with a free bottom at 80 kPa.
+  inputs:
+    width: 600 mm
+    depth: 400 mm
+    height: 1200 mm
+    air_temperature: 35 degC
+    emissivity: 0.9
+    surface_temperature: 55 degC
+    bottom: free
+    pressure: 80 kPa
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 557.571786
+        unit: W
+        rel_tol: 1.0e-05
+      bottom_coefficient:
+        value: 1.42627842
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      side_coefficient:
+        value: 3.22889412
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+- id: H-3208-B1
+  title: Polished box
+  kind: boundary
+  source: With ε = 0.05 nearly all the heat leaves by convection; above 60 °C comes a warning.
+  inputs:
+    width: 300 mm
+    depth: 200 mm
+    height: 300 mm
+    air_temperature: 20 degC
+    emissivity: 0.05
+    surface_temperature: 65 degC
+  expect:
+    warnings:
+    - hot_surface
+    results:
+      heat_flow:
+        value: 83.912132
+        unit: W
+        rel_tol: 1.0e-05
+      radiation_share:
+        value: 0.069207069
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: H-3208-R1
+  title: Too much heat
+  kind: reject
+  source: 20 kW would need more than 200 °C.
+  inputs:
+    width: 600 mm
+    depth: 400 mm
+    height: 1200 mm
+    air_temperature: 35 degC
+    emissivity: 0.9
+    heat_input: 20000 W
+  expect_error: out_of_scope
+- id: H-3208-R2
+  title: Neither heat nor temperature
+  kind: reject
+  source: One is needed.
+  inputs:
+    width: 600 mm
+    depth: 400 mm
+    height: 1200 mm
+    air_temperature: 35 degC
+    emissivity: 0.9
+  expect_error: missing_input
