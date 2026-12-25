@@ -1,0 +1,160 @@
+calculation: mechanical/H-3202
+cases:
+- id: H-3202-V1
+  title: Sphere of 100 mm in air
+  kind: hand_calculation
+  source: Equation 8.33 step by step.
+  inputs:
+    body: sphere
+    diameter: 100 mm
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+    density: 1.092 kg/m**3
+    dynamic_viscosity: 0.01963 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.0279 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      rayleigh:
+        value: 3992252.58
+        unit: '1'
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 22.2028541
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 6.1945963
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 11.6765389
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-3202-V2
+  title: Small sphere against Yuge
+  kind: published
+  source: Equation 8.32 for gases below Ra = 10⁵, Nu = 2 + 0.43·Ra^0.25; the book puts both within 5 %.
+  inputs:
+    body: sphere
+    diameter: 30 mm
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+    density: 1.092 kg/m**3
+    dynamic_viscosity: 0.01963 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.0279 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      nusselt:
+        value: 9.79137126
+        unit: '1'
+        rel_tol: 0.05
+      rayleigh:
+        value: 107790.82
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3202-V3
+  title: Upright drum, side only
+  kind: hand_calculation
+  source: Equation 8.13a with the height.
+  inputs:
+    body: vertical_cylinder
+    diameter: 400 mm
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+    density: 1.092 kg/m**3
+    dynamic_viscosity: 0.01963 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.0279 W/(m*K)
+    height: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      nusselt:
+        value: 77.522191
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 163.07649
+        unit: W
+        rel_tol: 1.0e-06
+      area:
+        value: 0.628318531
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: H-3202-V4
+  title: Sphere by the rough equation
+  kind: published
+  source: The book turns equation 8.34 into Nu = 0.464·Ra^0.25 with the diameter.
+  inputs:
+    body: other
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+    density: 1.092 kg/m**3
+    dynamic_viscosity: 0.01963 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.0279 W/(m*K)
+    path_length: 157.0796327 mm
+    surface_area: 0.03141592654 m**2
+  expect:
+    warnings:
+    - rough
+    results:
+      coefficient:
+        value: 5.78664295
+        unit: W/(m**2*K)
+        rel_tol: 0.002
+      nusselt:
+        value: 32.6135259
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3202-B1
+  title: Tiny drop
+  kind: boundary
+  source: 'Only conduction is left: Nu goes to 2.'
+  inputs:
+    body: sphere
+    diameter: 0.01 mm
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+    density: 1.092 kg/m**3
+    dynamic_viscosity: 0.01963 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.0279 W/(m*K)
+  expect:
+    results:
+      nusselt:
+        value: 2.0
+        unit: '1'
+        rel_tol: 0.02
+- id: H-3202-R1
+  title: Too hot and large
+  kind: reject
+  source: 'Sphere of 10 m: Ra above 10¹².'
+  inputs:
+    body: sphere
+    diameter: 10 m
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+    density: 1.092 kg/m**3
+    dynamic_viscosity: 0.01963 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.0279 W/(m*K)
+  expect_error: out_of_scope
+- id: H-3202-R2
+  title: Height left out
+  kind: reject
+  source: The cylinder needs it.
+  inputs:
+    body: vertical_cylinder
+    diameter: 100 mm
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+    density: 1.092 kg/m**3
+    dynamic_viscosity: 0.01963 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.0279 W/(m*K)
+  expect_error: missing_input

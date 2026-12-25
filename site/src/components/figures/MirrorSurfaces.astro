@@ -1,0 +1,16 @@
+---
+/** A body inside another one: a mirror sends its rays on past the body, a matt surface scatters them back. Slots: t1, t2, D1, D2, e1, e2, L, Qs, Qd. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A mirror around a small body sends most rays past it, so its shine helps less than on a matt surface.">
+  <Defs />
+
+  <circle cx="120" cy="120" r="92" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><circle cx="120" cy="120" r="80" fill="#fff" stroke="#14232b" stroke-width="2" /><circle cx="120" cy="120" r="30" fill="#eaa58c" stroke="#14232b" stroke-width="2" />
+  <circle cx="340" cy="120" r="92" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><circle cx="340" cy="120" r="80" fill="#fff" stroke="#14232b" stroke-width="2" /><circle cx="340" cy="120" r="30" fill="#eaa58c" stroke="#14232b" stroke-width="2" />
+  <g stroke="#d9822b" stroke-width="1.8" fill="none"><path d="M106 93 L98 46" marker-end="url(#af)" /><path d="M98 46 L52 84" marker-end="url(#af)" /><path d="M52 84 L46 142" marker-end="url(#af)" /><path d="M46 142 L84 184" marker-end="url(#af)" /><path d="M326 93 L318 46" marker-end="url(#af)" /><line x1="318" y1="46" x2="290" y2="72" marker-end="url(#af)" /><line x1="318" y1="46" x2="306" y2="84" marker-end="url(#af)" /><line x1="318" y1="46" x2="328" y2="86" marker-end="url(#af)" /><line x1="318" y1="46" x2="350" y2="74" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="90" y1="124" x2="90" y2="238"  /><line x1="150" y1="124" x2="150" y2="238"  /><line x1="92" y1="230" x2="148" y2="230" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="260" y1="124" x2="260" y2="238"  /><line x1="420" y1="124" x2="420" y2="238"  /><line x1="262" y1="230" x2="418" y2="230" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.t1} x={120} y={125} anchor="middle" /><Sym s={l.t2} x={120} y={178} anchor="middle" /><Sym s={l.D1} x={120} y={246} anchor="middle" /><Sym s={l.D2} x={340} y={246} anchor="middle" /><Sym s={l.e1} x={340} y={125} anchor="middle" /><Sym s={l.e2} x={340} y={178} anchor="middle" /><Sym s={l.Qs} x={24} y={30} anchor="middle" /><Sym s={l.Qd} x={440} y={30} anchor="middle" /></g><g class="note"><text x="120" y="270" text-anchor="middle">mirror</text><text x="340" y="270" text-anchor="middle">matt</text></g>
+</svg>

@@ -1,0 +1,162 @@
+calculation: mechanical/H-4305
+cases:
+- id: H-4305-V1
+  title: Black collector heating water
+  kind: cross_check
+  source: Balances of cover, plate and liquid written out and solved with a general solver (SciPy); the mean plate temperature
+    from the balance of the whole plate.
+  inputs:
+    area: 2 m**2
+    irradiance: 800 W/m**2
+    optical_efficiency: 0.82
+    air_temperature: 15 degC
+    inlet_temperature: 40 degC
+    mass_flow: 100 kg/h
+    specific_heat: 4180 J/(kg*K)
+    wind_coefficient: 15 W/(m**2*K)
+    gap_coefficient: 3.5 W/(m**2*K)
+    plate_emissivity: 0.95
+    cover_emissivity: 0.88
+    back_transmittance: 0.9 W/(m**2*K)
+    tube_spacing: 120 mm
+    tube_diameter: 12 mm
+    tube_bore: 10 mm
+    plate_thickness: 0.5 mm
+    plate_conductivity: 390 W/(m*K)
+    liquid_coefficient: 400 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      useful_heat:
+        value: 816.742738
+        unit: W
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 47.034148
+        unit: degC
+        rel_tol: 1.0e-06
+      loss_coefficient:
+        value: 7.22045726
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      plate_temperature:
+        value: 49.2954223
+        unit: degC
+        rel_tol: 1.0e-06
+      cover_temperature:
+        value: 25.8106079
+        unit: degC
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 0.908267641
+        unit: '1'
+        rel_tol: 1.0e-06
+      removal_factor:
+        value: 0.858845819
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.510464211
+        unit: '1'
+        rel_tol: 1.0e-06
+      stagnation_temperature:
+        value: 95.4627585
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-4305-V2
+  title: Selective coating on a cold day
+  kind: cross_check
+  source: The same equations.
+  inputs:
+    area: 2 m**2
+    irradiance: 600 W/m**2
+    optical_efficiency: 0.82
+    air_temperature: 0 degC
+    inlet_temperature: 60 degC
+    mass_flow: 40 kg/h
+    specific_heat: 4180 J/(kg*K)
+    wind_coefficient: 15 W/(m**2*K)
+    gap_coefficient: 3.5 W/(m**2*K)
+    plate_emissivity: 0.1
+    cover_emissivity: 0.88
+    back_transmittance: 0.9 W/(m**2*K)
+    tube_spacing: 120 mm
+    tube_diameter: 12 mm
+    tube_bore: 10 mm
+    plate_thickness: 0.5 mm
+    plate_conductivity: 390 W/(m*K)
+    liquid_coefficient: 400 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      useful_heat:
+        value: 399.901237
+        unit: W
+        rel_tol: 1.0e-06
+      loss_coefficient:
+        value: 4.34388975
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      plate_temperature:
+        value: 67.232227
+        unit: degC
+        rel_tol: 1.0e-06
+      stagnation_temperature:
+        value: 109.86513
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-4305-B1
+  title: Weak sun
+  kind: boundary
+  source: The collector cools the water.
+  inputs:
+    area: 2 m**2
+    irradiance: 100 W/m**2
+    optical_efficiency: 0.82
+    air_temperature: 15 degC
+    inlet_temperature: 40 degC
+    mass_flow: 100 kg/h
+    specific_heat: 4180 J/(kg*K)
+    wind_coefficient: 15 W/(m**2*K)
+    gap_coefficient: 3.5 W/(m**2*K)
+    plate_emissivity: 0.95
+    cover_emissivity: 0.88
+    back_transmittance: 0.9 W/(m**2*K)
+    tube_spacing: 120 mm
+    tube_diameter: 12 mm
+    tube_bore: 10 mm
+    plate_thickness: 0.5 mm
+    plate_conductivity: 390 W/(m*K)
+    liquid_coefficient: 400 W/(m**2*K)
+  expect:
+    warnings:
+    - no_gain
+    results:
+      useful_heat:
+        value: -161.202248
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-4305-R1
+  title: Tubes wider than their spacing
+  kind: reject
+  source: They would overlap.
+  inputs:
+    area: 2 m**2
+    irradiance: 800 W/m**2
+    optical_efficiency: 0.82
+    air_temperature: 15 degC
+    inlet_temperature: 40 degC
+    mass_flow: 100 kg/h
+    specific_heat: 4180 J/(kg*K)
+    wind_coefficient: 15 W/(m**2*K)
+    gap_coefficient: 3.5 W/(m**2*K)
+    plate_emissivity: 0.95
+    cover_emissivity: 0.88
+    back_transmittance: 0.9 W/(m**2*K)
+    tube_spacing: 10 mm
+    tube_diameter: 12 mm
+    tube_bore: 10 mm
+    plate_thickness: 0.5 mm
+    plate_conductivity: 390 W/(m*K)
+    liquid_coefficient: 400 W/(m**2*K)
+  expect_error: out_of_scope

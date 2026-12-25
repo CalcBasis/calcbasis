@@ -1,42 +1,17 @@
 /**
  * Search box on /calculations/. Fuzzy and prefix matching over IDs, names, keywords (English and
  * Chinese), outputs and symbols, standards and summaries. The documents come from /search-index.json;
- * the index is built in the browser on load. Without JavaScript the full list below stays usable.
+ * the index is built and searched in a Web Worker (calc-search.worker.ts), so that the page never waits
+ * for it. Without JavaScript the full list below stays usable.
  */
-import MiniSearch, { type SearchResult } from 'minisearch';
+import type { Answer, Doc, Hit, Query, Reply } from './calc-search.worker';
 
-interface Doc { id: string; c: string; n: string; s: string; g: string; k: string; z: string; o: string; r: string; u: string | null; t: 'open' | 'cloud'; old?: string; rel: string[] }
-
-const CJK = /[㐀-鿿豈-﫿]/;
-// A CJK run, or a word of letters and digits that may hold "." "-" "/" inside ("B31.3", "1993-1-8", "B-02").
-const WORD = /[㐀-鿿豈-﫿]+|(?:(?![㐀-鿿豈-﫿])[\p{L}\p{N}])+(?:[.\-/](?:(?![㐀-鿿豈-﫿])[\p{L}\p{N}])+)*/gu;
-const STOP = new Set(['a', 'an', 'and', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'with', 'per', 'at', 'is', 'calculation', 'calculate', 'calculator', '的', '计算']);
-
-/** Words and their parts; CJK runs become overlapping two-character pieces, since Chinese has no spaces. */
-export function tokenize(text: string): string[] {
-  const out: string[] = [];
-  for (const [w] of text.toLowerCase().matchAll(WORD)) {
-    if (CJK.test(w)) {
-      if (w.length === 1) out.push(w);
-      for (let i = 0; i + 1 < w.length; i++) out.push(w.slice(i, i + 2));
-      continue;
-    }
-    out.push(w);
-    if (/[.\-/]/.test(w)) out.push(w.replace(/[.\-/]/g, ''), ...w.split(/[.\-/]/).filter((p) => p.length > 1));
-  }
-  return out;
-}
-
-const processTerm = (t: string) => (STOP.has(t) ? null : t);
-const fuzzy = (t: string) => (CJK.test(t) || /\d/.test(t) ? false : t.length >= 8 ? 0.25 : t.length >= 4 ? 1 : false);
-const prefix = (t: string) => !CJK.test(t) && t.length >= 2;
-const boost = { c: 6, n: 3, z: 3, k: 3, o: 1.2, r: 1.5, g: 1, s: 0.6 };
-
-const areaOf = (d: Doc) => d.c[0];
+const CJK = /[㐀-鿿豈-﫿]/;
+const FIELD_ORDER = ['k', 'z', 'r', 'o', 'g', 's'];
 
 const root = document.querySelector<HTMLElement>('[data-search]');
 if (root) {
-  // The documents (about 100 kB compressed) load on first use, not with the page.
+  // The documents (more than 1 MB compressed) load on first use, not with the page.
   const box = root.querySelector<HTMLInputElement>('input[type=search]')!;
   let started = false;
   const start = () => { if (!started) { started = true; init(root); } };
@@ -59,7 +34,7 @@ if (root) {
   });
 }
 
-async function init(root: HTMLElement) {
+function init(root: HTMLElement) {
   const input = root.querySelector<HTMLInputElement>('input[type=search]')!;
   const status = root.querySelector<HTMLElement>('[data-status]')!;
   const list = root.querySelector<HTMLOListElement>('[data-results]')!;
@@ -72,15 +47,19 @@ async function init(root: HTMLElement) {
   let area = url.searchParams.get('area') ?? '';
   openOnly.checked = url.searchParams.get('open') === '1';
 
-  const docs: Doc[] = await fetch('/search-index.json').then((r) => r.json());
-  const byId = new Map(docs.map((d) => [d.id, d]));
-  const mini = new MiniSearch<Doc>({
-    fields: ['c', 'n', 'z', 'k', 'o', 'r', 'g', 's'],
-    tokenize,
-    processTerm,
-    searchOptions: { boost, fuzzy, prefix },
+  const worker = new Worker(new URL('./calc-search.worker.ts', import.meta.url), { type: 'module' });
+  let broken = false;
+  const fail = () => {
+    broken = true;
+    if (input.value.trim()) render();
+  };
+  worker.addEventListener('error', fail);
+  worker.addEventListener('message', (e: MessageEvent<Reply>) => {
+    if ('failed' in e.data) return fail();
+    // An answer to an older query is dropped: the next one is on its way.
+    const { q, area: a, openOnly: o } = e.data.query;
+    if (q === input.value.trim() && a === area && o === openOnly.checked) show(e.data);
   });
-  mini.addAll(docs);
 
   chips.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-area]');
@@ -93,51 +72,44 @@ async function init(root: HTMLElement) {
   let timer = 0;
   input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(render, 60); });
 
-  function search(q: string): SearchResult[] {
-    // Every word must match; when that leaves only a few results (or a Chinese query, where the
-    // two-character pieces across word boundaries rarely all match), partial matches follow.
-    const and = mini.search(q, { combineWith: 'AND' });
-    if (and.length >= 5 && !CJK.test(q)) return and;
-    const seen = new Set(and.map((r) => r.id));
-    return [...and, ...mini.search(q, { combineWith: 'OR' }).filter((r) => !seen.has(r.id))];
-  }
-
   function render() {
     const q = input.value.trim();
-    const all = q ? search(q) : [];
-    const pass = (d: Doc) => (!openOnly.checked || d.t === 'open');
-    const inScope = all.filter((r) => pass(byId.get(r.id)!));
-    const shown = inScope.filter((r) => !area || areaOf(byId.get(r.id)!) === area);
-
     for (const b of chips.querySelectorAll<HTMLButtonElement>('[data-area]')) {
-      const a = b.dataset.area ?? '';
-      b.setAttribute('aria-pressed', String(a === area));
-      const n = inScope.filter((r) => !a || areaOf(byId.get(r.id)!) === a).length;
-      b.querySelector('[data-count]')!.textContent = q ? ` ${n}` : '';
+      b.setAttribute('aria-pressed', String((b.dataset.area ?? '') === area));
+      if (!q) b.querySelector('[data-count]')!.textContent = '';
     }
 
     const next = new URL(location.href);
     for (const [k, v] of [['q', q], ['area', area], ['open', openOnly.checked ? '1' : '']]) v ? next.searchParams.set(k, v) : next.searchParams.delete(k);
     history.replaceState(history.state, '', next);
 
-    if (catalog) catalog.hidden = !!q;
-    list.hidden = !q;
-    if (!q) { status.textContent = ''; list.innerHTML = ''; return; }
-
-    const top = shown.slice(0, 40);
-    status.textContent = top.length
-      ? `${shown.length} ${shown.length === 1 ? 'calculation' : 'calculations'}${shown.length > top.length ? `, best ${top.length} shown` : ''}`
-      : `No calculation matches “${q}”. Try fewer words, an ID such as B-02, or a standard such as B31.3.`;
-    list.innerHTML = top.map((r, i) => item(byId.get(r.id)!, r, i === 0)).join('');
+    if (!q || broken) {
+      if (catalog) catalog.hidden = false;
+      list.hidden = true;
+      list.innerHTML = '';
+      status.textContent = q ? 'The search could not be loaded. Reload the page, or use the list below.' : '';
+      return;
+    }
+    if (list.hidden) status.textContent = 'Searching…';
+    worker.postMessage({ q, area, openOnly: openOnly.checked } satisfies Query);
   }
 
-  function item(d: Doc, r: SearchResult, first: boolean) {
-    const name = mark(d.n, r.terms);
+  function show({ query: { q }, total, counts, top, related }: Answer) {
+    for (const b of chips.querySelectorAll<HTMLButtonElement>('[data-area]')) {
+      b.querySelector('[data-count]')!.textContent = ` ${counts[b.dataset.area ?? ''] ?? 0}`;
+    }
+    if (catalog) catalog.hidden = true;
+    list.hidden = false;
+    status.textContent = top.length
+      ? `${total} ${total === 1 ? 'calculation' : 'calculations'}${total > top.length ? `, best ${top.length} shown` : ''}`
+      : `No calculation matches “${q}”. Try fewer words, an ID such as B-02, or a standard such as B31.3.`;
+    list.innerHTML = top.map((hit, i) => item(hit, i === 0 ? related : [])).join('');
+  }
+
+  function item({ doc: d, terms, fields }: Hit, related: Doc[]) {
+    const name = mark(d.n, terms);
     const title = d.u ? `<a href="${d.u}">${name}</a>` : `<span>${name}</span>`;
-    const why = matchedIn(r);
-    const related = first
-      ? d.rel.map((id) => byId.get(id)).filter((x): x is Doc => !!x && (!openOnly.checked || x.t === 'open'))
-      : [];
+    const why = matchedIn(fields);
     return `<li>
       <div class="sr-head"><span class="mono small">${esc(d.c)}</span>${title}${d.old ? `<span class="badge old">${d.old}</span>` : ''}<span class="badge${d.t === 'open' ? ' solid' : ''}">${d.t === 'open' ? 'Open' : 'Cloud'}</span></div>
       <p class="sr-sum">${esc(clip(d.s, 180))}</p>
@@ -149,12 +121,9 @@ async function init(root: HTMLElement) {
   render();
 }
 
-const FIELD: Record<string, string> = { c: 'ID', n: 'name', z: 'Chinese name', k: 'keywords', o: 'inputs and outputs', r: 'sources', g: 'group', s: 'summary' };
-function matchedIn(r: SearchResult) {
-  const fields = new Set(Object.values(r.match).flat());
-  fields.delete('n');
-  fields.delete('c');
-  return [...fields].sort((a, b) => (boost[b as keyof typeof boost] ?? 0) - (boost[a as keyof typeof boost] ?? 0)).slice(0, 2).map((f) => FIELD[f] ?? f).join(', ');
+const FIELD: Record<string, string> = { z: 'Chinese name', k: 'keywords', o: 'inputs and outputs', r: 'sources', g: 'group', s: 'summary' };
+function matchedIn(fields: string[]) {
+  return FIELD_ORDER.filter((f) => fields.includes(f)).slice(0, 2).map((f) => FIELD[f]).join(', ');
 }
 
 function esc(s: string) {

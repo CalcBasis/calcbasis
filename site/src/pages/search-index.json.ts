@@ -3,9 +3,9 @@ import generatedJson from '../data/generated.json';
 import { calculations, groups, shortId, calcUrl, isOpen, oldEdition, plainSymbol } from '../lib/catalog';
 
 /**
- * The documents behind the search box on /calculations/. The browser builds the index from them
- * on first use (about 300 documents, a few milliseconds), so nothing here depends on the search library.
- * Short keys keep the file small; search.ts names them.
+ * The documents behind the search box on /calculations/. A Web Worker of the browser builds the index from them
+ * on first use (scripts/calc-search.worker.ts), so nothing here depends on the search library.
+ * Short keys keep the file small; calc-search.worker.ts names them.
  */
 const keywords = (generatedJson as unknown as { keywords?: Record<string, string[]> }).keywords ?? {};
 

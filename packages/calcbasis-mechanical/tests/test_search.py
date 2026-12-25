@@ -207,3 +207,23 @@ def test_default_reply_is_short() -> None:
     counts = list(found["matches_by_group"].values())
     assert len(counts) == 12
     assert counts == sorted(counts, reverse=True)
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "presure vesel thicknes",
+        "螺栓拧多大扭矩",
+        "弯曲后外侧减薄",
+        "柱",
+        "EN 1993 weld",
+        "B31 pipe",
+        "beam-column 焊缝",
+    ],
+)
+def test_index_leaves_nothing_out(query: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Looking only at the documents the inverted index names gives the same answer as looking at all."""
+    index = default_registry.index()
+    quick = index.search(query, limit=50)
+    monkeypatch.setattr(index, "_candidates", lambda unit: range(len(index.documents)))
+    assert index.search(query, limit=50) == quick
