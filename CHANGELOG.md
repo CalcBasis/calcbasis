@@ -338,6 +338,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-6106` 1.0.0 · added · First release.
 - `mechanical/H-6107` 1.0.0 · added · First release.
 - `mechanical/H-6201` 1.0.0 · added · First release.
+- `mechanical/H-6202` 1.0.0 · added · First release.
 - `mechanical/H-6203` 1.0.0 · added · First release.
 - `mechanical/H-6204` 1.0.0 · added · First release.
 - `mechanical/H-6205` 1.0.0 · added · First release.
