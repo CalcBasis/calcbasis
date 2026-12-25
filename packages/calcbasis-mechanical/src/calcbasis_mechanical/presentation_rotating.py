@@ -131,6 +131,7 @@ ROTATING_SYMBOLS = {
     "Q_15": r"Q_{15}",
     "Q_20": r"Q_{20}",
     "Q_60": r"Q_{60}",
+    "ΔT_0": r"\Delta T_0",
     "Δt_o": r"\Delta t_o",
     "Δt_z": r"\Delta t_z",
     "ΔL_b": r"\Delta L_b",
