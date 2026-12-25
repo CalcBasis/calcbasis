@@ -128,7 +128,7 @@ def _sand(place, slope, angle, near, by_width):
                 continue
             low, high = (between(slope, angles, [between(x, _RATIOS, c) for c in part]) for part in (shallow, deep))
             table[phi] = low + (high - low) * near
-    if angle < min(table) - 1e-9:
+    if not table or angle < min(table) - 1e-9:
         return None
     return _over_angle(angle, table)
 
@@ -213,7 +213,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bearing capacity of a footing on or near a slope (Meyerhof, FHWA)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Ultimate bearing capacity of a strip footing in a slope or beside its crest, in clay or in sand, with the Meyerhof factors of the FHWA manual.",
         keywords=(
             "footing on slope",

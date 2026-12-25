@@ -5985,6 +5985,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-2206": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A sand slope steeper than every curve of the chart is refused with a message.",
+            "reason": "For sand with a slope_angle above the steepest curve that the chart has for the friction angle (for example 48° with 40°), the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-2208": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
@@ -6240,6 +6249,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-4309": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A footing so small that the punching cone reaches its edge now gets the GB 50007 result (shear at the column face, 8.2.9).",
+            "reason": "When column side + 2·h_0 was not smaller than the footing side, the GB 50007 branch ended in an internal error, so the whole call failed.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return results.",
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-4401": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 547},

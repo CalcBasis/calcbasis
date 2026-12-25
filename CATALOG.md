@@ -502,7 +502,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/C-2202`](#mechanicalc-2202) | Ultimate bearing capacity of a footing (Meyerhof) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/C-2203`](#mechanicalc-2203) | Ultimate bearing capacity with inclined load, base or ground (Brinch Hansen) | `open` | available | 1.0.0 | 12 |
 | [`mechanical/C-2205`](#mechanicalc-2205) | Bearing capacity of a footing on two layers | `open` | available | 1.0.0 | 8 |
-| [`mechanical/C-2206`](#mechanicalc-2206) | Bearing capacity of a footing on or near a slope (Meyerhof, FHWA) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/C-2206`](#mechanicalc-2206) | Bearing capacity of a footing on or near a slope (Meyerhof, FHWA) | `open` | available | 1.0.1 | 9 |
 | [`mechanical/C-2208`](#mechanicalc-2208) | Bearing capacity of a footing from cone tests (IS 6403) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/C-2209`](#mechanicalc-2209) | Presumed bearing pressure of rock and soil (FHWA, Hong Kong) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/C-2210`](#mechanicalc-2210) | Bearing and sliding of a footing with resistance factors (FHWA LRFD) | `open` | available | 1.0.0 | 6 |
@@ -593,7 +593,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/C-4306`](#mechanicalc-4306) | Pad footing: bending, shear and punching (Hong Kong code) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/C-4307`](#mechanicalc-4307) | Pad footing: bending, shear, punching and column joint (IS 456) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/C-4308`](#mechanicalc-4308) | Complete design of a pad footing (IS 456, IS 6403) | `cloud` | hosted | — | — |
-| [`mechanical/C-4309`](#mechanicalc-4309) | Pad footing under the same column load by five codes side by side | `open` | available | 1.0.0 | 4 |
+| [`mechanical/C-4309`](#mechanicalc-4309) | Pad footing under the same column load by five codes side by side | `open` | available | 1.0.1 | 5 |
 | [`mechanical/C-4401`](#mechanicalc-4401) | Rectangular combined footing for two columns | `open` | available | 1.0.0 | 6 |
 | [`mechanical/C-4402`](#mechanicalc-4402) | Trapezoidal combined footing for two columns | `open` | available | 1.0.0 | 6 |
 | [`mechanical/C-4403`](#mechanicalc-4403) | Strap footing: edge column tied to an inner column | `open` | available | 1.0.0 | 7 |
@@ -34664,7 +34664,7 @@ Related: `mechanical/C-2201`, `mechanical/C-2202`, `mechanical/C-2102`, `mechani
 
 **Bearing capacity of a footing on or near a slope (Meyerhof, FHWA)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Ultimate bearing capacity of a strip footing in a slope or beside its crest, in clay or in sand, with the Meyerhof factors of the FHWA manual.
 
@@ -34724,12 +34724,13 @@ When to use: Use this for a footing in a slope or close to its edge, such as the
 
 - FHWA NHI-06-089, Soils and Foundations Reference Manual, Volume II (Federal Highway Administration, 2006). Status: method_cited. Modified factors after Meyerhof (1957) for footings on and near slopes. Read from a public full-text copy. <https://rosap.ntl.bts.gov/view/dot/53656>
 
-**Verification**: 8 cases (1 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/C-2206.yaml`](validation/mechanical/C-2206.yaml).
+**Verification**: 9 cases (1 boundary, 4 hand_calculation, 4 reject), in [`validation/mechanical/C-2206.yaml`](validation/mechanical/C-2206.yaml).
 
 Related: `mechanical/C-2201`, `mechanical/C-2405`, `mechanical/C-2406`, `mechanical/C-2205`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A sand slope steeper than every curve of the chart is refused with a message.
 - 2026-12-23 · 1.0.0 · added · First release. ([#557](https://github.com/CalcBasis/calcbasis/pull/557))
 
 ## mechanical/C-2208
@@ -40731,7 +40732,7 @@ Related: `mechanical/C-4307`, `mechanical/C-2304`, `mechanical/C-2305`, `mechani
 
 **Pad footing under the same column load by five codes side by side**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Shear check, bars and needed height of one square or rectangular pad footing under a centred column load by GB 50007, Eurocode 2, ACI 318-95, IS 456 and the Hong Kong code, each with its own load factors.
 
@@ -40817,12 +40818,13 @@ When to use: Use this to compare five codes for one footing. Each code has its o
 - IS 456:2000, Plain and reinforced concrete, Code of practice (Bureau of Indian Standards, 2000). Status: method_cited. Footings and load factors. Read from a public full-text copy. <https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf>
 - Code of Practice for Structural Use of Concrete 2013 (2020 Edition) (Buildings Department, Hong Kong, 2020). Status: method_cited. Load factors, punching and footings. Read from a public full-text copy. <https://www.bd.gov.hk/>
 
-**Verification**: 4 cases (1 boundary, 2 cross_check, 1 reject), in [`validation/mechanical/C-4309.yaml`](validation/mechanical/C-4309.yaml).
+**Verification**: 5 cases (1 boundary, 2 cross_check, 1 hand_calculation, 1 reject), in [`validation/mechanical/C-4309.yaml`](validation/mechanical/C-4309.yaml).
 
 Related: `mechanical/C-4101`, `mechanical/C-4301`, `mechanical/C-4202`, `mechanical/C-4307`, `mechanical/C-4306`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A footing so small that the punching cone reaches its edge now gets the GB 50007 result (shear at the column face, 8.2.9).
 - 2026-12-23 · 1.0.0 · added · First release. ([#557](https://github.com/CalcBasis/calcbasis/pull/557))
 
 ## mechanical/C-4401
