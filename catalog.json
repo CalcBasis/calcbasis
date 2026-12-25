@@ -974,7 +974,7 @@
     }
   },
   "counts": {
-    "available": 4009,
+    "available": 4018,
     "hosted": 552,
     "planned": 0
   },
@@ -961944,6 +961944,231 @@
       "featured_case": "Q-3106-V1"
     },
     {
+      "id": "mechanical/Q-3203",
+      "name": "Separation of critical speeds from the running range",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Distance of the critical speeds of a pump, fan or compressor rotor, dry and wet, from its range of speeds, for excitation at once, twice or other multiples of the shaft speed such as the vane passing frequency, with the nearest resonance.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "criticals",
+          "description": "Critical speeds, which are natural frequencies of the rotor in turns per minute.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "speed",
+              "description": "Critical speed.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "rpm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "rpm"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "least_speed",
+          "description": "Least running speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_a",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N_a"
+        },
+        {
+          "name": "largest_speed",
+          "description": "Largest running speed. Without it the machine has one speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_b",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N_{b}"
+        },
+        {
+          "name": "excitations",
+          "description": "Excitations as multiples of the shaft speed: 1 for unbalance, 2 for misalignment, the number of vanes for the vane passing frequency.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "multiple",
+              "description": "Multiple.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.1,
+                "hard_min_exclusive": false,
+                "hard_max": 200.0,
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "needed_margin",
+          "description": "Least distance that is wanted, over the nearest end of the running range.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "m_{z}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "least_margin",
+          "description": "Least distance of a resonance from the running range, over the nearest end of the range; 0 inside it.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "nearest_resonance",
+          "description": "Speed of the nearest resonance.",
+          "unit": "rpm",
+          "symbol": "N_r",
+          "symbol_latex": "N_r"
+        },
+        {
+          "name": "nearest_critical",
+          "description": "Critical speed that belongs to it.",
+          "unit": "rpm",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "nearest_multiple",
+          "description": "Multiple that belongs to it.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "resonances_inside",
+          "description": "Number of resonances inside the running range.",
+          "unit": "1",
+          "symbol": "j",
+          "symbol_latex": "j"
+        },
+        {
+          "name": "free_low",
+          "description": "Lower end of the widest speed range around the running range that keeps the distance, or 0.",
+          "unit": "rpm",
+          "symbol": "N_1",
+          "symbol_latex": "N_1"
+        },
+        {
+          "name": "free_high",
+          "description": "Its upper end; without a resonance above, the running range itself ends here.",
+          "unit": "rpm",
+          "symbol": "N_2",
+          "symbol_latex": "N_2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "N_r = N_c/k",
+          "latex": "N_r = \\frac{N_c}{k}"
+        },
+        {
+          "text": "m = (N_a − N_r)/N_a below, (N_r − N_b)/N_b above",
+          "latex": "m = \\frac{N_a - N_r}{N_a} \\;\\text{below}, \\quad m = \\frac{N_r - N_b}{N_b} \\;\\text{above}"
+        }
+      ],
+      "assumptions": [
+        "The critical speeds do not depend on the running speed.",
+        "Every excitation in the list can meet every critical speed in the list."
+      ],
+      "limitations": [
+        "Wear rings stiffen a pump rotor in water; worn rings do so less. Enter the critical speeds dry, wet and with worn rings.",
+        "A resonance with much damping can be harmless; that needs a response calculation.",
+        "The distance that is needed comes from the standard or the contract."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Resonance diagram",
+          "license_status": "own_derivation",
+          "note": "Speeds at which a multiple of the shaft speed meets a natural frequency."
+        }
+      ],
+      "related": [
+        "mechanical/M-2104",
+        "mechanical/M-2105",
+        "mechanical/M-2108",
+        "mechanical/Q-3206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Q-3203.yaml"
+      },
+      "name_zh": "转子临界转速分离裕度（干、湿与倍频共振）",
+      "keywords": [
+        "separation margin",
+        "critical speed",
+        "resonance",
+        "Campbell diagram",
+        "wet critical speed",
+        "分离裕度",
+        "临界转速",
+        "共振",
+        "湿临界转速",
+        "坎贝尔图",
+        "rotor resonance margin variable speed",
+        "转子 临界转速 裕度 变频"
+      ],
+      "group": "centrifugal-pumps",
+      "slug": "q-3203-critical-speed-separation-margin",
+      "guidance": "Calculate the critical speeds with mechanical/M-2104 to M-2108 first. For a drive with variable speed enter the whole range, since a resonance somewhere inside can hardly be avoided by operators; lock out a band of speeds if nothing else helps.",
+      "updated": "2026-12-25T01:47:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-3203-V1"
+    },
+    {
       "id": "mechanical/Q-3206",
       "name": "Blade pass frequency and speed harmonics",
       "version": "1.0.0",
@@ -966332,6 +966557,333 @@
         }
       ],
       "featured_case": "Q-4201-V1"
+    },
+    {
+      "id": "mechanical/Q-4205",
+      "name": "Hydraulic ram pump",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water that a hydraulic ram lifts per day from the drive head, the delivery head and the drive pipe, with the duration of the cycle, the strokes per minute, the water that is spilled and the efficiency.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "drive_head",
+          "description": "Height from the supply level down to the waste valve.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "delivery_head",
+          "description": "Height from the waste valve up to the delivery tank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "delivery_loss",
+          "description": "Head lost in the delivery valve and pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "neglected",
+            "unit": "m"
+          },
+          "symbol_latex": "h_f"
+        },
+        {
+          "name": "pipe_length",
+          "description": "Length of the drive pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "pipe_diameter",
+          "description": "Inner diameter of the drive pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "steady_velocity",
+          "description": "Velocity in the drive pipe when the waste valve is held open.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_M",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "c_{M}"
+        },
+        {
+          "name": "closing_velocity",
+          "description": "Velocity at which the waste valve closes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "c_p"
+        },
+        {
+          "name": "wave_speed",
+          "description": "Speed of pressure waves in the drive pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 1300.0,
+            "reason": "steel pipe full of water",
+            "unit": "m/s"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "other_time",
+          "description": "Time of a cycle for recoil and valve movement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "s"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "neglected",
+            "unit": "s"
+          },
+          "symbol_latex": "t_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "delivered_flow",
+          "description": "Water that is lifted.",
+          "unit": "L/min",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "daily_volume",
+          "description": "The same per day.",
+          "unit": "m**3",
+          "symbol": "V_d",
+          "symbol_latex": "V_d"
+        },
+        {
+          "name": "waste_flow",
+          "description": "Water that is spilled at the waste valve.",
+          "unit": "L/min",
+          "symbol": "Q_w",
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "supply_flow",
+          "description": "Water that the source must give.",
+          "unit": "L/min",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_s"
+        },
+        {
+          "name": "efficiency",
+          "description": "Energy of the lifted water over the energy of all water from the source.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "rankine_efficiency",
+          "description": "Efficiency counted from the supply level: q·(h − H)/(Q_w·H).",
+          "unit": "1",
+          "symbol": "η_R",
+          "symbol_latex": "η_{R}"
+        },
+        {
+          "name": "acceleration_efficiency",
+          "description": "Kinetic energy at the closure over the energy spent to reach it.",
+          "unit": "1",
+          "symbol": "η_a",
+          "symbol_latex": "\\eta_a"
+        },
+        {
+          "name": "acceleration_time",
+          "description": "Time to speed up.",
+          "unit": "s",
+          "symbol": "t_a",
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "delivery_time",
+          "description": "Time during which water is lifted.",
+          "unit": "s",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "beats",
+          "description": "Strokes per minute.",
+          "unit": "1/min",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "delivery_steps",
+          "description": "Number of pressure waves that deliver water.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "joukowsky_velocity",
+          "description": "Velocity change that just opens the delivery valve.",
+          "unit": "m/s",
+          "symbol": "c_J",
+          "symbol_latex": "c_{J}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_a = L·c_M/(2·g·H)·ln[(1 + λ)/(1 − λ)], λ = c_p/c_M",
+          "latex": "t_a = \\frac{L c_M}{2 g H} \\ln \\frac{1 + \\lambda}{1 - \\lambda}, \\quad \\lambda = \\frac{c_p}{c_M}"
+        },
+        {
+          "text": "V_w = A·L·c_M²/(2·g·H)·ln[1/(1 − λ²)]",
+          "latex": "V_w = \\frac{A L c_M^2}{2 g H} \\ln \\frac{1}{1 - \\lambda^2}"
+        },
+        {
+          "text": "c_J = g·(h + h_f − H)/a, k = ⌊(c_p/c_J + 1)/2⌋",
+          "latex": "c_J = \\frac{g (h + h_f - H)}{a}, \\quad k = \\left\\lfloor \\frac{c_p/c_J + 1}{2} \\right\\rfloor"
+        },
+        {
+          "text": "t_d = 2·k·L/a, V_q = A·t_d·(c_p − k·c_J)",
+          "latex": "t_d = \\frac{2 k L}{a}, \\quad V_q = A t_d (c_p - k c_J)"
+        },
+        {
+          "text": "q = V_q/(t_a + t_d + t_r), η = V_q·h/[(V_w + V_q)·H]",
+          "latex": "q = \\frac{V_q}{t_a + t_d + t_r}, \\quad \\eta = \\frac{V_q h}{(V_w + V_q) H}"
+        }
+      ],
+      "assumptions": [
+        "The loss in the drive pipe and at the open waste valve grows with the square of the velocity.",
+        "The waste valve closes at once.",
+        "Friction in the drive pipe is neglected during the short delivery."
+      ],
+      "limitations": [
+        "Leaking valves, a waste valve that closes slowly and an air vessel without air lower the output.",
+        "The recoil that opens the waste valve again is only counted by its time.",
+        "Plastic drive pipes have much lower wave speeds: enter them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Cycle of a hydraulic ram",
+          "license_status": "own_derivation",
+          "note": "Water column that speeds up against its own friction, then slows down in steps while it feeds the delivery pipe."
+        }
+      ],
+      "related": [
+        "mechanical/P-336",
+        "mechanical/Q-4208",
+        "mechanical/F-6108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/Q-4205.yaml"
+      },
+      "name_zh": "水锤泵的扬水量、效率与循环",
+      "keywords": [
+        "hydraulic ram",
+        "ram pump",
+        "hydram",
+        "drive pipe",
+        "impulse valve",
+        "水锤泵",
+        "水力冲击泵",
+        "自动扬水泵",
+        "驱动管",
+        "ram pump delivery",
+        "水锤泵 计算",
+        "hydraulic ram pump",
+        "hydraulic ram pump flow efficiency"
+      ],
+      "group": "displacement-pumps",
+      "slug": "q-4205-hydraulic-ram-pump",
+      "guidance": "Measure the steady velocity with the waste valve held open. A valve that closes early gives a good efficiency but little water; a late closure gives more water and wastes more. Set the closing velocity by the weight or the stroke of the waste valve, and compare the strokes per minute with the pump on site.",
+      "updated": "2026-12-25T01:47:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-4205-V1"
     },
     {
       "id": "mechanical/Q-4206",
@@ -975079,6 +975631,316 @@
       "featured_case": "Q-6112-V1"
     },
     {
+      "id": "mechanical/Q-6203",
+      "name": "Bending stress of a centrifugal fan blade",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending stress and deflection of a flat blade of a centrifugal fan between its back plate and shroud under its own centrifugal force and the air load, with the utilisation and the speed that the blade allows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "radius",
+          "description": "Radius of the middle of the blade.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "speed",
+          "description": "Speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "width",
+          "description": "Width of the blade between back plate and shroud.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the blade.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "chord",
+          "description": "Length of the blade along the flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "blade_angle",
+          "description": "Angle between blade and circumference at this radius; 90° is radial.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "fixation",
+          "description": "hinged for ends that can turn, clamped for a blade welded all round into stiff plates.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "hinged",
+            "clamped"
+          ],
+          "default": {
+            "value": "hinged",
+            "reason": "on the safe side"
+          }
+        },
+        {
+          "name": "air_pressure",
+          "description": "Mean pressure difference over the blade, added on the safe side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_b",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "small beside the centrifugal load",
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p_b"
+        },
+        {
+          "name": "density",
+          "description": "Density of the blade material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_m",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "steel",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_m"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "default": {
+            "value": 206.0,
+            "reason": "steel",
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowed_stress",
+          "description": "Stress allowed in the blade.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_z",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stress",
+          "description": "Bending stress.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "use",
+          "description": "Stress over the allowed one.",
+          "unit": "1",
+          "symbol": "y",
+          "symbol_latex": "y"
+        },
+        {
+          "name": "allowed_speed",
+          "description": "Speed at which the allowed stress is reached.",
+          "unit": "rpm",
+          "symbol": "N_z",
+          "symbol_latex": "N_{z}"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection in the middle of the blade.",
+          "unit": "mm",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "centrifugal_acceleration",
+          "description": "Acceleration at the middle of the blade over that of gravity.",
+          "unit": "1",
+          "symbol": "a_g",
+          "symbol_latex": "a_g"
+        },
+        {
+          "name": "load",
+          "description": "Load of the blade per area, square to its surface.",
+          "unit": "kPa",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "blade_force",
+          "description": "Centrifugal force of one blade.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q = ρ_m·t·ω²·r·cos β + Δp_b",
+          "latex": "q = \\rho_m t \\omega^2 r \\cos \\beta + \\Delta p_b"
+        },
+        {
+          "text": "σ_b = 3·q·b²/(4·t²) hinged, q·b²/(2·t²) clamped",
+          "latex": "\\sigma_b = \\frac{3 q b^2}{4 t^2} \\;\\text{hinged}, \\quad \\frac{q b^2}{2 t^2} \\;\\text{clamped}"
+        },
+        {
+          "text": "f = 5·q·b⁴/(32·E·t³) hinged, q·b⁴/(32·E·t³) clamped",
+          "latex": "f = \\frac{5 q b^4}{32 E t^3} \\;\\text{hinged}, \\quad \\frac{q b^4}{32 E t^3} \\;\\text{clamped}"
+        }
+      ],
+      "assumptions": [
+        "The blade is a flat strip that spans the width of the wheel.",
+        "The centrifugal load is even over the blade and equal to that at its middle.",
+        "The back plate and the shroud do not give way."
+      ],
+      "limitations": [
+        "Back plate and shroud carry the blades and their own load: check them with mechanical/M-7311 or a finite element model.",
+        "Welds at the ends of the blade carry the peak of the moment and fail by fatigue after many starts.",
+        "Hot gas lowers the strength, and dust wears the blade thin."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Fan blade under centrifugal load",
+          "license_status": "own_derivation",
+          "note": "The blade is a flat strip between two plates; its own mass times the centrifugal acceleration bends it."
+        }
+      ],
+      "related": [
+        "mechanical/M-7311",
+        "mechanical/Q-6205",
+        "mechanical/Q-3206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Q-6203.yaml"
+      },
+      "name_zh": "离心风机叶片离心弯曲应力与许用转速",
+      "keywords": [
+        "fan blade stress",
+        "centrifugal fan wheel",
+        "maximum safe speed",
+        "blade bending",
+        "风机叶片应力",
+        "离心弯曲",
+        "许用转速",
+        "叶轮强度",
+        "超速",
+        "fan wheel maximum safe speed blade",
+        "风机 叶轮 强度 超速"
+      ],
+      "group": "fans-ducts",
+      "slug": "q-6203-fan-blade-centrifugal-stress",
+      "guidance": "Radial blades carry their load as a pull and hardly bend, which is why they stand high speeds; flat backward blades bend most. Use the largest speed the drive can reach, not only the rated one. When the speed of an old fan is to be raised, the stress grows with its square, so ask the maker for the largest safe speed.",
+      "updated": "2026-12-25T01:47:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-6203-V1"
+    },
+    {
       "id": "mechanical/Q-6205",
       "name": "Thrust and torque on the rotor of an axial fan",
       "version": "1.0.0",
@@ -976532,6 +977394,270 @@
         }
       ],
       "featured_case": "Q-7002-V1"
+    },
+    {
+      "id": "mechanical/Q-7004",
+      "name": "Polytropic work of a real gas (Schultz)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Polytropic work, polytropic and isentropic efficiency and gas power of a compressor for a real gas from the specific volumes and enthalpies at suction, discharge and the isentropic end point, with the factor of Schultz.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "suction_pressure",
+          "description": "Absolute suction pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "discharge_pressure",
+          "description": "Absolute discharge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "suction_volume",
+          "description": "Specific volume at the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_1",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "v_1"
+        },
+        {
+          "name": "discharge_volume",
+          "description": "Specific volume at the discharge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_2",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "v_{2}"
+        },
+        {
+          "name": "isentropic_volume",
+          "description": "Specific volume at the discharge pressure and the entropy of the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_2s",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "v_{\\mathrm{2s}}"
+        },
+        {
+          "name": "suction_enthalpy",
+          "description": "Specific enthalpy at the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_1",
+          "unit": "kJ/kg",
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "discharge_enthalpy",
+          "description": "Specific enthalpy at the discharge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_2",
+          "unit": "kJ/kg",
+          "symbol_latex": "h_2"
+        },
+        {
+          "name": "isentropic_enthalpy",
+          "description": "Specific enthalpy at the discharge pressure and the entropy of the suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_2s",
+          "unit": "kJ/kg",
+          "symbol_latex": "h_{\\mathrm{2s}}"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "kg/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/hour"
+          },
+          "symbol_latex": "m"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "polytropic_work",
+          "description": "Polytropic work.",
+          "unit": "kJ/kg",
+          "symbol": "w_p",
+          "symbol_latex": "w_{p}"
+        },
+        {
+          "name": "polytropic_efficiency",
+          "description": "Polytropic efficiency.",
+          "unit": "1",
+          "symbol": "η_p",
+          "symbol_latex": "\\eta_p"
+        },
+        {
+          "name": "isentropic_efficiency",
+          "description": "Isentropic efficiency.",
+          "unit": "1",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "gas_work",
+          "description": "Work given to the gas.",
+          "unit": "kJ/kg",
+          "symbol": "w_i",
+          "symbol_latex": "w_{i}"
+        },
+        {
+          "name": "schultz_factor",
+          "description": "Factor of Schultz.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "volume_exponent",
+          "description": "Exponent of the real path, p·v^n.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "isentropic_volume_exponent",
+          "description": "Exponent of the isentropic path.",
+          "unit": "1",
+          "symbol": "n_s",
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "gas_power",
+          "description": "Power given to the gas.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "n = ln(p_2/p_1)/ln(v_1/v_2), n_s = ln(p_2/p_1)/ln(v_1/v_2s)",
+          "latex": "n = \\frac{\\ln(p_2/p_1)}{\\ln(v_1/v_2)}, \\quad n_s = \\frac{\\ln(p_2/p_1)}{\\ln(v_1/v_{2s})}"
+        },
+        {
+          "text": "f = (h_2s − h_1)/[n_s/(n_s − 1)·(p_2·v_2s − p_1·v_1)]",
+          "latex": "f = \\frac{h_{2s} - h_1}{\\frac{n_s}{n_s - 1} (p_2 v_{2s} - p_1 v_1)}"
+        },
+        {
+          "text": "w_p = f·n/(n − 1)·(p_2·v_2 − p_1·v_1)",
+          "latex": "w_p = f \\frac{n}{n - 1} (p_2 v_2 - p_1 v_1)"
+        },
+        {
+          "text": "η_p = w_p/(h_2 − h_1), η_s = (h_2s − h_1)/(h_2 − h_1)",
+          "latex": "\\eta_p = \\frac{w_p}{h_2 - h_1}, \\quad \\eta_s = \\frac{h_{2s} - h_1}{h_2 - h_1}"
+        }
+      ],
+      "assumptions": [
+        "The exponent of the path is constant between the two end points.",
+        "Enthalpies are total enthalpies, or the velocities at both flanges are nearly equal.",
+        "The casing gives no heat to the air."
+      ],
+      "limitations": [
+        "The factor is exact only for the isentropic path. For high pressure ratios near the critical point split the path into steps.",
+        "Volumes and enthalpies must come from one equation of state."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Polytropic analysis of centrifugal compressors",
+          "license_status": "citation_only",
+          "publisher": "American Society of Mechanical Engineers",
+          "year": 1962,
+          "section": "Polytropic work factor",
+          "note": "J. M. Schultz, Journal of Engineering for Power. The equations were read as restated in M. S. Evans and S. Huble, Centrifugal compressor performance: making enlightened analysis decisions, Texas A&M University, 2017, equations (3) to (10): https://oaktrust.library.tamu.edu/bitstream/1969.1/166782/1/11_Evans.pdf"
+        }
+      ],
+      "related": [
+        "mechanical/Q-7001",
+        "mechanical/Q-7103",
+        "mechanical/Q-7008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/Q-7004.yaml"
+      },
+      "name_zh": "真实气体多变压头与效率（Schultz 法）",
+      "keywords": [
+        "Schultz",
+        "polytropic head",
+        "real gas",
+        "polytropic efficiency",
+        "performance test",
+        "多变压头",
+        "真实气体",
+        "多变效率",
+        "性能试验",
+        "polytropic efficiency real gas compressor test",
+        "真实气体 多变效率"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7004-schultz-polytropic-work",
+      "guidance": "Take the three states from a gas property program: suction from pressure and temperature, discharge from pressure and temperature, and the isentropic end from the discharge pressure and the suction entropy. Use mechanical/Q-7001 when the gas is nearly ideal. An efficiency that looks too good most often comes from a wrong discharge temperature.",
+      "updated": "2026-12-25T01:47:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-7004-V1"
     },
     {
       "id": "mechanical/Q-7007",
@@ -978752,6 +979878,349 @@
       "featured_case": "Q-7107-V1"
     },
     {
+      "id": "mechanical/Q-7108",
+      "name": "Shaft power of a turbo compressor with losses",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Power at the coupling and at the driver of a centrifugal or axial compressor from the gas power, the gas that leaks back inside, the heat that the lube oil carries away, seal losses and the gear, with the load of the driver.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_power",
+          "description": "Power given to the net flow of gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_g",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_{g}"
+        },
+        {
+          "name": "leakage_share",
+          "description": "Gas that leaks back to the suction inside the machine, over the net flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_l",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "included in the gas power",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{l}"
+        },
+        {
+          "name": "oil_flow",
+          "description": "Flow of lube oil through the bearings of the compressor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_o",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_{o}"
+        },
+        {
+          "name": "oil_rise",
+          "description": "Temperature rise of the oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_o",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t_o"
+        },
+        {
+          "name": "oil_density",
+          "description": "Density of the oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_o",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 860.0,
+            "reason": "usual mineral oil",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_o"
+        },
+        {
+          "name": "oil_heat",
+          "description": "Specific heat of the oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_o",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "usual mineral oil when warm",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_o"
+        },
+        {
+          "name": "bearing_loss",
+          "description": "Loss of the bearings, in place of the values of the oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_b",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_{b}"
+        },
+        {
+          "name": "seal_loss",
+          "description": "Loss of the shaft seals.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_s",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "gas seals, almost none",
+            "unit": "kW"
+          },
+          "symbol_latex": "P_s"
+        },
+        {
+          "name": "gear_efficiency",
+          "description": "Efficiency of the gear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no gear",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_g"
+        },
+        {
+          "name": "driver_reserve",
+          "description": "Reserve of the driver over the power that it must give.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "usual reserve",
+            "unit": "1"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "driver_power",
+          "description": "Rated power of the driver.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inner_power",
+          "description": "Power given to all gas in the impellers.",
+          "unit": "kW",
+          "symbol": "P_i",
+          "symbol_latex": "P_{i}"
+        },
+        {
+          "name": "mechanical_loss",
+          "description": "Loss of bearings and seals.",
+          "unit": "kW",
+          "symbol": "P_m",
+          "symbol_latex": "P_m"
+        },
+        {
+          "name": "coupling_power",
+          "description": "Power at the coupling of the compressor.",
+          "unit": "kW",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "driver_output",
+          "description": "Power that the driver gives.",
+          "unit": "kW",
+          "symbol": "P_d",
+          "symbol_latex": "P_{d}"
+        },
+        {
+          "name": "gear_loss",
+          "description": "Loss of the gear.",
+          "unit": "kW",
+          "symbol": "P_v",
+          "symbol_latex": "P_{v}"
+        },
+        {
+          "name": "mechanical_efficiency",
+          "description": "Power given to the gas over the power at the coupling.",
+          "unit": "1",
+          "symbol": "η_m",
+          "symbol_latex": "\\eta_m"
+        },
+        {
+          "name": "overall_efficiency",
+          "description": "Net gas power over the power of the driver.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "needed_rating",
+          "description": "Least rated power of the driver.",
+          "unit": "kW",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "driver_load",
+          "description": "Power that the driver gives over its rated power.",
+          "unit": "1",
+          "symbol": "y",
+          "symbol_latex": "y"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_i = P_g·(1 + x_l), P_b = ρ_o·Q_o·c_o·Δt_o",
+          "latex": "P_i = P_g (1 + x_l), \\quad P_b = \\rho_o Q_o c_o \\Delta t_o"
+        },
+        {
+          "text": "P_c = P_i + P_b + P_s, P_d = P_c/η_g",
+          "latex": "P_c = P_i + P_b + P_s, \\quad P_d = \\frac{P_c}{\\eta_g}"
+        },
+        {
+          "text": "η_m = P_i/P_c, P_n = (1 + r)·P_d",
+          "latex": "\\eta_m = \\frac{P_i}{P_c}, \\quad P_n = (1 + r) P_d"
+        }
+      ],
+      "assumptions": [
+        "The oil carries away the whole loss of the bearings.",
+        "The gas that leaks back needs as much work per kilogram as the net flow."
+      ],
+      "limitations": [
+        "The loss of the bearings hardly changes with the gas flow but grows fast with the speed.",
+        "Warm gas that leaks back also heats the suction, which raises the gas power; that is not included.",
+        "The losses of the driver itself follow behind this power."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of a liquid stream",
+          "license_status": "own_derivation",
+          "note": "The lost power warms the liquid that carries it away."
+        }
+      ],
+      "related": [
+        "mechanical/Q-7001",
+        "mechanical/Q-7103",
+        "mechanical/Q-1006",
+        "mechanical/Q-8302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Q-7108.yaml"
+      },
+      "name_zh": "透平压缩机轴功率：机械损失、密封与齿轮损失",
+      "keywords": [
+        "compressor shaft power",
+        "mechanical losses",
+        "lube oil heat",
+        "gear efficiency",
+        "balance piston leakage",
+        "driver rating",
+        "压缩机轴功率",
+        "机械损失",
+        "轴承损失",
+        "齿轮箱效率",
+        "平衡盘泄漏",
+        "centrifugal compressor coupling power bearing loss",
+        "压缩机 轴功率 轴承损失"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7108-compressor-shaft-power",
+      "guidance": "On a machine in service the flow and the temperature rise of the oil give the bearing loss within a few percent. Take the largest gas power of all duty points, mostly the one with cold suction or heavy gas. Count the oil of the gear separately, since its loss is in the gear efficiency.",
+      "updated": "2026-12-25T01:47:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-7108-V1"
+    },
+    {
       "id": "mechanical/Q-7109",
       "name": "Turbo blower at another altitude, temperature and humidity",
       "version": "1.0.0",
@@ -979930,6 +981399,630 @@
         }
       ],
       "featured_case": "Q-7201-V1"
+    },
+    {
+      "id": "mechanical/Q-7202",
+      "name": "Recycle flow against surge",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gas that a compressor must send back to stay to the right of its control line when the plant takes less, with the mixed suction temperature, the power that is lost, the flow for which the recycle valve must be sized and the state of the gas before it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "surge_flow",
+          "description": "Suction flow at the surge limit, for this head and speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_su",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{\\mathrm{su}}"
+        },
+        {
+          "name": "control_margin",
+          "description": "Distance of the control line from the surge limit, over the surge flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "usual distance",
+            "unit": "1"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "net_mass_flow",
+          "description": "Mass flow that the plant takes; 0 for a closed discharge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_n",
+          "unit": "kg/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/hour"
+          },
+          "symbol_latex": "m_{n}"
+        },
+        {
+          "name": "suction_pressure",
+          "description": "Absolute suction pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "suction_temperature",
+          "description": "Temperature of the gas from the plant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "recycle_temperature",
+          "description": "Temperature of the recycled gas at the suction, behind its cooler and valve.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "compressibility",
+          "description": "Compressibility factor at the suction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "work",
+          "description": "Work given to the gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "valve_factor",
+          "description": "Flow of the valve when fully open over the surge flow, both as mass.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.8,
+            "reason": "often taken so that the valve can pull the machine out of surge",
+            "unit": "1"
+          },
+          "symbol_latex": "k_v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "control_flow",
+          "description": "Suction flow at the control line.",
+          "unit": "m**3/h",
+          "symbol": "Q_c",
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "recycle_mass_flow",
+          "description": "Gas that goes back.",
+          "unit": "kg/hour",
+          "symbol": "m_r",
+          "symbol_latex": "m_r"
+        },
+        {
+          "name": "recycle_share",
+          "description": "Gas that goes back over the gas in the machine.",
+          "unit": "1",
+          "symbol": "x_r",
+          "symbol_latex": "x_r"
+        },
+        {
+          "name": "suction_mass_flow",
+          "description": "Gas in the machine.",
+          "unit": "kg/hour",
+          "symbol": "m_t",
+          "symbol_latex": "m_t"
+        },
+        {
+          "name": "mixed_temperature",
+          "description": "Temperature at the suction of the machine.",
+          "unit": "degC",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "net_flow",
+          "description": "Suction flow without recycle.",
+          "unit": "m**3/h",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_n"
+        },
+        {
+          "name": "opening_flow",
+          "description": "Mass flow of the plant below which the valve opens.",
+          "unit": "kg/hour",
+          "symbol": "m_o",
+          "symbol_latex": "m_o"
+        },
+        {
+          "name": "lost_power",
+          "description": "Power spent on the gas that goes back.",
+          "unit": "kW",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "valve_flow",
+          "description": "Mass flow for which the valve is sized.",
+          "unit": "kg/hour",
+          "symbol": "m_v",
+          "symbol_latex": "m_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_c = (1 + b)·Q_su",
+          "latex": "Q_c = (1 + b) Q_{su}"
+        },
+        {
+          "text": "Q = Z·R·(m_n·T_1 + m_r·T_r)/(M·p_1)",
+          "latex": "Q = \\frac{Z R (m_n T_1 + m_r T_r)}{M p_1}"
+        },
+        {
+          "text": "m_r = [M·p_1·Q_c/(Z·R) − m_n·T_1]/T_r",
+          "latex": "m_r = \\frac{M p_1 Q_c/(Z R) - m_n T_1}{T_r}"
+        },
+        {
+          "text": "P_r = m_r·w, m_v = k_v·M·p_1·Q_su/(Z·R·T_r)",
+          "latex": "P_r = m_r w, \\quad m_v = \\frac{k_v M p_1 Q_{su}}{Z R T_r}"
+        }
+      ],
+      "assumptions": [
+        "The gas from the plant and the recycled gas have the same specific heat and mix fully.",
+        "The surge flow belongs to the head and the speed of this state."
+      ],
+      "limitations": [
+        "The surge limit moves with speed, gas and temperature; use mechanical/Q-7201 for the distance from it.",
+        "Choose the valve for the valve flow with mechanical/P-412, and make sure that it opens fast enough.",
+        "A trip needs more: see mechanical/Q-7203."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mass and heat balance of a recycle line",
+          "license_status": "own_derivation",
+          "note": "The machine moves the net flow and the flow that goes back."
+        },
+        {
+          "title": "Compression of an ideal gas",
+          "license_status": "own_derivation",
+          "note": "Derived from the first and second law with a constant ratio of specific heats; a constant compressibility factor multiplies the work."
+        }
+      ],
+      "related": [
+        "mechanical/Q-7201",
+        "mechanical/Q-7203",
+        "mechanical/P-412",
+        "mechanical/Q-7107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Q-7202.yaml"
+      },
+      "name_zh": "防喘振回流量、回流阀流量与功率损失",
+      "keywords": [
+        "anti-surge valve",
+        "recycle flow",
+        "control line",
+        "surge control",
+        "turndown",
+        "防喘振阀",
+        "回流量",
+        "控制线",
+        "喘振控制",
+        "调节范围",
+        "surge control line recycle mass flow",
+        "防喘振阀 流量",
+        "gas recycled to keep compressor out of surge",
+        "keep compressor out of surge recycle",
+        "防喘振 回流 多少 气体",
+        "压缩机 防喘振 回流"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7202-anti-surge-recycle-flow",
+      "guidance": "The opening flow tells the plant how far it can turn down before power is wasted. Every machine or section with a surge limit of its own needs its own recycle. Ask the maker of the control system for the factor of the valve; a valve that is far too large is hard to control at small openings.",
+      "updated": "2026-12-25T01:47:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-7202-V1"
+    },
+    {
+      "id": "mechanical/Q-7203",
+      "name": "Surge of a compressor when its driver trips",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Time from the trip of the driver until a centrifugal compressor reaches surge, from the inertia of the train, the power and the head, compared with the time until the recycle valve brings relief, and the inertia number that tells whether a short hot recycle is needed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inertia",
+          "description": "Moment of inertia of compressor and driver, at the speed of the compressor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "kg*m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg*m**2"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "speed",
+          "description": "Speed at the trip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow at the trip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/hour"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "head",
+          "description": "Work given to the gas, isentropic or polytropic, at the trip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_o",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "H_{o}"
+        },
+        {
+          "name": "efficiency",
+          "description": "Efficiency for this work.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "surge_head",
+          "description": "The same work at the surge limit, at the speed of the trip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_so",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "H_{\\mathrm{so}}"
+        },
+        {
+          "name": "surge_mass_flow",
+          "description": "Mass flow at the surge limit, at the speed of the trip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_so",
+          "unit": "kg/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/hour"
+          },
+          "symbol_latex": "m_{\\mathrm{so}}"
+        },
+        {
+          "name": "valve_delay",
+          "description": "Time from the trip until the recycle valve begins to pass gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_v",
+          "unit": "ms",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "ms"
+          },
+          "symbol_latex": "t_{v}"
+        },
+        {
+          "name": "path_length",
+          "description": "Way of the pressure wave from the valve to the compressor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "sound_speed",
+          "description": "Speed of sound in the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "time_to_surge",
+          "description": "Time from the trip to surge.",
+          "unit": "ms",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "response_time",
+          "description": "Time until the wave from the valve arrives.",
+          "unit": "ms",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "time_reserve",
+          "description": "Time to surge less the response time.",
+          "unit": "ms",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "surge_speed_ratio",
+          "description": "Speed at which surge begins over the speed at the trip.",
+          "unit": "1",
+          "symbol": "n_s",
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "inertia_number",
+          "description": "Inertia number.",
+          "unit": "1",
+          "symbol": "N_I",
+          "symbol_latex": "N_{I}"
+        },
+        {
+          "name": "needed_inertia",
+          "description": "Moment of inertia with which surge would just be avoided.",
+          "unit": "kg*m**2",
+          "symbol": "I_n",
+          "symbol_latex": "I_{n}"
+        },
+        {
+          "name": "longest_path",
+          "description": "Longest way from the valve with which surge would just be avoided.",
+          "unit": "m",
+          "symbol": "L_m",
+          "symbol_latex": "L_m"
+        },
+        {
+          "name": "power",
+          "description": "Power given to the gas at the trip.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "n_s = √(H_o/H_so), P = m·H_o/η",
+          "latex": "n_s = \\sqrt{\\frac{H_o}{H_{so}}}, \\quad P = \\frac{m H_o}{\\eta}"
+        },
+        {
+          "text": "I·ω·dω/dt = −P·(ω/ω_o)³, t_s = I·ω_o²/P·(1/n_s − 1)",
+          "latex": "I \\omega \\frac{d\\omega}{dt} = -P \\left( \\frac{\\omega}{\\omega_o} \\right)^3, \\quad t_s = \\frac{I \\omega_o^2}{P} \\left( \\frac{1}{n_s} - 1 \\right)"
+        },
+        {
+          "text": "τ = t_v + L/a, N_I = I·ω_o²/(m_so·H_so·τ)",
+          "latex": "\\tau = t_v + \\frac{L}{a}, \\quad N_I = \\frac{I \\omega_o^2}{m_{so} H_{so} \\tau}"
+        }
+      ],
+      "assumptions": [
+        "The driver gives no power after the trip.",
+        "The pressures on both sides stay as they were until the wave of the valve arrives.",
+        "Head, flow and power follow the similarity laws of the speed."
+      ],
+      "limitations": [
+        "In reality the head falls a little with the flow, so surge comes somewhat later than calculated here.",
+        "Gas turbines give some power for a moment, which helps too.",
+        "Between the limits of the inertia number only a dynamic simulation gives the answer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A new approach to designing centrifugal compressor surge control systems",
+          "license_status": "citation_only",
+          "publisher": "Texas A&M University",
+          "section": "Inertia number, table 6",
+          "url": "https://oaktrust.library.tamu.edu/bitstream/1969.1/162142/1/T12.pdf",
+          "note": "K. Botros, J. Grose and S. Hill. Limits of 30 and 100 for the inertia number; station 8 of table 6 is a verification case."
+        },
+        {
+          "title": "Coastdown of a compressor after a trip",
+          "license_status": "own_derivation",
+          "note": "The rotor gives its energy to the gas; the power falls with the cube of the speed and the surge head with its square."
+        }
+      ],
+      "related": [
+        "mechanical/Q-7201",
+        "mechanical/Q-7202",
+        "mechanical/Q-7209",
+        "mechanical/P-336"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Q-7203.yaml"
+      },
+      "name_zh": "停机惯性减速是否进入喘振：时间判据与惯量数",
+      "keywords": [
+        "emergency shutdown surge",
+        "inertia number",
+        "coastdown",
+        "hot gas bypass",
+        "recycle valve delay",
+        "停机喘振",
+        "惯量数",
+        "惰走",
+        "热旁通",
+        "紧急停车",
+        "compressor trip coastdown surge time",
+        "紧急停车 压缩机 喘振 热旁通"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7203-compressor-surge-at-trip",
+      "guidance": "Count only the parts that turn with the compressor: for a gas turbine with two shafts the power turbine, not the gas generator. The way of the wave counts from the recycle valve to the flange that it reaches first. Placing the valve close to the machine helps more than a larger valve.",
+      "updated": "2026-12-25T01:47:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-7203-V1"
     },
     {
       "id": "mechanical/Q-7208",
@@ -981137,6 +983230,391 @@
         }
       ],
       "featured_case": "Q-7303-V1"
+    },
+    {
+      "id": "mechanical/Q-7304",
+      "name": "Stage of an axial compressor",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Velocity triangles of an axial compressor stage at one radius with work, pressure ratio, flow and work coefficient, degree of reaction, and the diffusion factors of rotor and stator as a check of the blade loading.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Diameter at the radius that is looked at.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "speed",
+          "description": "Speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "axial_velocity",
+          "description": "Axial velocity, the same before and behind the rotor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "c_a"
+        },
+        {
+          "name": "inlet_angle",
+          "description": "Angle of the flow before the rotor against the axis, positive with the rotation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_1",
+          "unit": "deg",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no guide vanes",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_1"
+        },
+        {
+          "name": "relative_outlet_angle",
+          "description": "Angle of the relative velocity behind the rotor against the axis, positive against the rotation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β_2",
+          "unit": "deg",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta_2"
+        },
+        {
+          "name": "rotor_solidity",
+          "description": "Chord over spacing of the rotor blades.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\sigma_r"
+        },
+        {
+          "name": "stator_solidity",
+          "description": "Chord over spacing of the stator blades.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\sigma_s"
+        },
+        {
+          "name": "total_temperature",
+          "description": "Total temperature before the stage.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_01",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{\\mathrm{01}}"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of the specific heats cp/cv of the gas at the mean temperature (1.4 for air).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "efficiency",
+          "description": "Isentropic efficiency of the stage, total to total.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "limit",
+          "description": "Diffusion factor that is allowed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 0.8,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.6,
+            "reason": "loading limit of the blades tested in NASA SP-36",
+            "unit": "1"
+          },
+          "symbol_latex": "D_{z}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "blade_speed",
+          "description": "Velocity of the blades.",
+          "unit": "m/s",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "work",
+          "description": "Work of the stage.",
+          "unit": "kJ/kg",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Ratio of the total pressures.",
+          "unit": "1",
+          "symbol": "Π",
+          "symbol_latex": "Π"
+        },
+        {
+          "name": "temperature_rise",
+          "description": "Rise of the total temperature.",
+          "unit": "K",
+          "symbol": "ΔT_0",
+          "symbol_latex": "\\mathrm{\\DeltaT}_{0}"
+        },
+        {
+          "name": "flow_coefficient",
+          "description": "Axial velocity over blade speed.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "work_coefficient",
+          "description": "Work over the square of the blade speed.",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "reaction",
+          "description": "Degree of reaction for equal axial velocity.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "rotor_diffusion",
+          "description": "Diffusion factor of the rotor.",
+          "unit": "1",
+          "symbol": "D_r",
+          "symbol_latex": "D_{r}"
+        },
+        {
+          "name": "stator_diffusion",
+          "description": "Diffusion factor of the stator, which turns the flow back to the angle before the rotor.",
+          "unit": "1",
+          "symbol": "D_s",
+          "symbol_latex": "D_s"
+        },
+        {
+          "name": "rotor_velocity_ratio",
+          "description": "Relative velocity behind the rotor over that before it.",
+          "unit": "1",
+          "symbol": "w_2/w_1",
+          "symbol_latex": "w_{\\mathrm{2/w_1}}"
+        },
+        {
+          "name": "relative_inlet_angle",
+          "description": "Angle of the relative velocity before the rotor.",
+          "unit": "deg",
+          "symbol": "β_1",
+          "symbol_latex": "\\beta_1"
+        },
+        {
+          "name": "outlet_angle",
+          "description": "Angle of the flow behind the rotor.",
+          "unit": "deg",
+          "symbol": "α_2",
+          "symbol_latex": "\\alpha_2"
+        },
+        {
+          "name": "relative_mach",
+          "description": "Mach number of the relative flow before the rotor.",
+          "unit": "1",
+          "symbol": "M_w1",
+          "symbol_latex": "M_{w1}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "c_u1 = c_a·tan α_1, c_u2 = u − c_a·tan β_2, w = u·(c_u2 − c_u1)",
+          "latex": "c_{u1} = c_a \\tan \\alpha_1, \\quad c_{u2} = u - c_a \\tan \\beta_2, \\quad w = u (c_{u2} - c_{u1})"
+        },
+        {
+          "text": "Π = [1 + η·w/(c_p·T_01)]^[k/(k − 1)]",
+          "latex": "\\Pi = \\left( 1 + \\frac{\\eta w}{c_p T_{01}} \\right)^{k/(k-1)}"
+        },
+        {
+          "text": "r = 1 − (c_u1 + c_u2)/(2·u)",
+          "latex": "r = 1 - \\frac{c_{u1} + c_{u2}}{2 u}"
+        },
+        {
+          "text": "D_r = 1 − w_2/w_1 + (c_u2 − c_u1)/(2·σ_r·w_1)",
+          "latex": "D_r = 1 - \\frac{w_2}{w_1} + \\frac{c_{u2} - c_{u1}}{2 \\sigma_r w_1}"
+        },
+        {
+          "text": "D_s = 1 − c_1/c_2 + (c_u2 − c_u1)/(2·σ_s·c_2)",
+          "latex": "D_s = 1 - \\frac{c_1}{c_2} + \\frac{c_{u2} - c_{u1}}{2 \\sigma_s c_2}"
+        }
+      ],
+      "assumptions": [
+        "The streamline keeps its radius, and the axial velocity stays constant through the stage.",
+        "The gas is ideal, and the stator turns the flow back to the angle before the rotor."
+      ],
+      "limitations": [
+        "Near the casing of a rotor the limit is lower: SP-36 names about 0.35 for some rotor tips.",
+        "The factor holds near the angle of least loss, not close to stall.",
+        "Check hub, mean diameter and tip one by one."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NASA SP-36: Aerodynamic design of axial-flow compressors",
+          "license_status": "public_domain",
+          "publisher": "National Aeronautics and Space Administration",
+          "year": 1965,
+          "section": "Equations (54) and (266)",
+          "url": "https://ntrs.nasa.gov/citations/19650013744",
+          "note": "Diffusion factor, read on the printed page 203, and its limit of about 0.6 for the blades tested."
+        },
+        {
+          "title": "Euler equation of turbomachinery",
+          "license_status": "own_derivation",
+          "note": "Derived from the moment of momentum of the flow through the impeller and the velocity triangle at its outlet."
+        }
+      ],
+      "related": [
+        "mechanical/Q-7301",
+        "mechanical/Q-3002",
+        "mechanical/Q-6205",
+        "mechanical/Q-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Q-7304.yaml"
+      },
+      "name_zh": "轴流压气机级：速度三角形、反动度与扩散因子",
+      "keywords": [
+        "axial compressor stage",
+        "diffusion factor",
+        "degree of reaction",
+        "solidity",
+        "velocity triangles",
+        "轴流压气机",
+        "扩散因子",
+        "反动度",
+        "稠度",
+        "速度三角形",
+        "axial compressor velocity triangle reaction",
+        "轴流压缩机 级 速度三角形"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7304-axial-compressor-stage",
+      "guidance": "Start at the mean diameter with a reaction near one half, where rotor and stator share the load. Then check the hub, where the blades move slowest, and the tip, where the Mach number is highest. More blades lower the diffusion factor but add friction.",
+      "updated": "2026-12-25T01:47:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-7304-V1"
     },
     {
       "id": "mechanical/Q-8002",
@@ -985281,6 +987759,328 @@
         }
       ],
       "featured_case": "Q-8104-V1"
+    },
+    {
+      "id": "mechanical/Q-8105",
+      "name": "Sliding vane compressor: displacement and built-in ratio",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Displacement of a sliding vane compressor or vacuum pump from the cylinder, the rotor and the number of vanes, the volume of a cell when the outlet opens, the built-in pressure ratio, the flow, and the extra power when the line pressure differs from the built-in one.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "cylinder_diameter",
+          "description": "Inner diameter of the cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "rotor_diameter",
+          "description": "Diameter of the rotor, which touches the cylinder at one line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of the rotor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "vanes",
+          "description": "Number of vanes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "z"
+        },
+        {
+          "name": "vane_thickness",
+          "description": "Thickness of the vanes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "neglected",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "outlet_angle",
+          "description": "Angle from the line of contact back to the edge of the outlet port.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_o",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_{o}"
+        },
+        {
+          "name": "speed",
+          "description": "Speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "volumetric_efficiency",
+          "description": "Flow over displacement.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent of the compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "suction_pressure",
+          "description": "Absolute suction pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "discharge_pressure",
+          "description": "Absolute pressure in the discharge line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_2"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cell_volume",
+          "description": "Largest volume of a cell.",
+          "unit": "cm**3",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "displacement",
+          "description": "Displacement per turn.",
+          "unit": "cm**3",
+          "symbol": "V_h",
+          "symbol_latex": "V_{h}"
+        },
+        {
+          "name": "flow",
+          "description": "Flow at the state of the suction.",
+          "unit": "m**3/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "volume_ratio",
+          "description": "Largest volume of a cell over its volume when the outlet opens.",
+          "unit": "1",
+          "symbol": "v_i",
+          "symbol_latex": "v_{i}"
+        },
+        {
+          "name": "built_in_ratio",
+          "description": "Built-in pressure ratio.",
+          "unit": "1",
+          "symbol": "π_i",
+          "symbol_latex": "\\pi_{i}"
+        },
+        {
+          "name": "inner_pressure",
+          "description": "Pressure in the cell when the outlet opens.",
+          "unit": "kPa",
+          "symbol": "p_i",
+          "symbol_latex": "p_{i}"
+        },
+        {
+          "name": "work_extra",
+          "description": "Extra work because the line pressure differs from the inner one, over the work with a matching port.",
+          "unit": "1",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Distance between the axes of rotor and cylinder.",
+          "unit": "mm",
+          "symbol": "e_x",
+          "symbol_latex": "e_x"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "e_x = (D − d)/2, ρ(θ) = e_x·cos θ + √[(D/2)² − e_x²·sin²θ]",
+          "latex": "e_x = \\frac{D - d}{2}, \\quad \\rho(\\theta) = e_x \\cos\\theta + \\sqrt{(D/2)^2 - e_x^2 \\sin^2\\theta}"
+        },
+        {
+          "text": "V(θ) = L·{∫[ρ² − (d/2)²]/2 dφ − s·(mean height of the two vanes)}",
+          "latex": "V(\\theta) = L \\left\\{ \\int_{\\theta - \\pi/z}^{\\theta + \\pi/z} \\frac{\\rho^2 - (d/2)^2}{2} \\, d\\varphi - s \\, \\frac{h_1 + h_2}{2} \\right\\}"
+        },
+        {
+          "text": "V_h = z·V(0), Q = λ·N·V_h",
+          "latex": "V_h = z V(0), \\quad Q = \\lambda N V_h"
+        },
+        {
+          "text": "v_i = V(0)/V(open), π_i = v_i^n",
+          "latex": "v_i = \\frac{V(0)}{V(\\theta_{open})}, \\quad \\pi_i = v_i^n"
+        }
+      ],
+      "assumptions": [
+        "Rotor and cylinder are round and touch at one line.",
+        "The vanes stand radially and always touch the cylinder.",
+        "The inlet closes when a cell has its largest volume."
+      ],
+      "limitations": [
+        "Leaks past vanes and end plates are in the volumetric efficiency.",
+        "Oil that is injected fills a small part of the cell and lowers the exponent.",
+        "Vanes that lean forward change the cell a little."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Cell between two vanes of an eccentric rotor",
+          "license_status": "own_derivation",
+          "note": "Area between rotor and cylinder over the angle between two vanes, integrated without simplification."
+        },
+        {
+          "title": "Cycle of a piston compressor with clearance",
+          "license_status": "own_derivation",
+          "note": "Compression and expansion along p·V^n between two constant pressures; the enclosed area is the indicated work."
+        }
+      ],
+      "related": [
+        "mechanical/F-2103",
+        "mechanical/Q-8101",
+        "mechanical/Q-8103",
+        "mechanical/Q-8104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/Q-8105.yaml"
+      },
+      "name_zh": "滑片压缩机的排量与内压比",
+      "keywords": [
+        "sliding vane compressor",
+        "rotary vane",
+        "built-in volume ratio",
+        "cell volume",
+        "over-compression",
+        "滑片压缩机",
+        "旋片",
+        "内容积比",
+        "内压比",
+        "过压缩",
+        "rotary vane compressor cell volume",
+        "滑片 压缩机 计算"
+      ],
+      "group": "displacement-compressors",
+      "slug": "q-8105-sliding-vane-compressor",
+      "guidance": "The edge of the outlet port sets the built-in ratio. Choose it for the pressure at which the machine runs most of the time: both compressing too far and too little cost work. More vanes give a higher ratio with the same port and share the pressure difference among more cells, but they add friction.",
+      "updated": "2026-12-25T01:47:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-8105-V1"
     },
     {
       "id": "mechanical/Q-8106",
