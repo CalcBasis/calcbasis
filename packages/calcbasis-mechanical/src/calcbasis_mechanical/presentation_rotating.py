@@ -187,6 +187,42 @@ ROTATING_SYMBOLS = {
 }
 
 ROTATING = {
+    "mechanical/Q-4203": {
+        "group": "displacement-pumps",
+        "slug": "q-4203-deep-well-jet-pump",
+        "guidance": (
+            "Use this to match a jet pump in a well with the pump at the surface. Lower the water level step "
+            "by step to see when the flow ends. If the jet cavitates, hang it deeper or take a larger "
+            "throat. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-5209": {
+        "group": "pump-stations",
+        "slug": "q-5209-pump-stations-in-network",
+        "guidance": (
+            "Use this to find the pumps to run for one demand, and repeat it for the demands of a day. Give "
+            "running to look at one combination, for example with a station out of service. Set "
+            "least_storage when the tanks must fill. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-7302": {
+        "group": "gas-compression",
+        "slug": "q-7302-centrifugal-compressor-losses",
+        "guidance": (
+            "Use this after the main sizes of the impeller are known, to see which loss is largest and what "
+            "a change of width, blades or backsweep brings. Repeat it at other flows and speeds for the "
+            "shape of the curve. Give recovery to include the diffuser. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-8402": {
+        "group": "vacuum-systems",
+        "slug": "q-8402-multistage-steam-ejector",
+        "guidance": (
+            "Use this to compare numbers of stages and to size steam and cooling water of a vacuum set. "
+            "Lower the condenser temperature to see how fast the steam falls. Set search to yes for better "
+            "pressures between the stages. It is part of the hosted service."
+        ),
+    },
     "mechanical/Q-2007": {
         "group": "centrifugal-pumps",
         "slug": "q-2007-best-number-of-pumps",

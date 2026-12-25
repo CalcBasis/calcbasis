@@ -80,7 +80,7 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,895** in total: 4,253 open source, 642 closed source in the hosted service |
+| **Calculations** | **4,899** in total: 4,253 open source, 646 closed source in the hosted service |
 | **Verification cases** | **29,777**: 2,074 from published literature, 11,707 hand calculations, 2,016 cross-checks, 6,230 boundary and 7,750 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
@@ -693,7 +693,7 @@ the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 187 open, 9 hosted, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 187 open, 13 hosted, more being added</summary>
 
 <br>
 
@@ -701,12 +701,12 @@ the wall.
 | --- | ---: | ---: |
 | [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 15 | – |
 | [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 41 | 2 |
-| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 18 | – |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 16 | – |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 18 | 1 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 16 | 1 |
 | [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 22 | 3 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 25 | – |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 25 | 1 |
 | [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 19 | 3 |
-| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 10 | – |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 10 | 1 |
 | [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 21 | 1 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
@@ -744,7 +744,8 @@ the pump efficiency grades of China, the fan energy index, and the centrifugal s
 
 Hosted: efficiency grades of fans, blowers, air compressors and motors to the Chinese standards GB 19761, GB 28381,
 GB 19153 and GB 18613, pump efficiency to GB/T 13007, the best number of parallel pumps, balancing of duct branches,
-and multistage piston compressors at their design point and away from it.
+multistage piston compressors at their design point and away from it, losses of centrifugal compressors, steam ejector
+sets with condensers, deep well jet pumps, and several pump stations on one pipe network.
 
 </details>
 
