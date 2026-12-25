@@ -389,3 +389,62 @@ def test_steam_turbine_gives_the_energy_that_leaves_the_steam():
     # IF97: 3214.4 kJ/kg at 40 bar and 400 °C
     assert r["exhaust_enthalpy"] + r["enthalpy_drop"] == pytest.approx(3214.4, abs=0.1)
     assert r["steam_flow"] / 3600.0 * r["enthalpy_drop"] == pytest.approx(1000.0, rel=1e-12)
+
+
+def test_jet_pump_loses_efficiency_on_both_sides_of_the_best_flow_ratio():
+    base = {"drive_pressure": "600 kPa", "suction_pressure": "100 kPa", "area_ratio": 0.25}
+    base |= {"density": "998 kg/m**3", "vapour_pressure": "2.3 kPa"}
+    best = _run("Q-4201", flow_ratio=1.0, **base)
+    top = _run("Q-4201", flow_ratio=best["best_flow_ratio"], **base)["efficiency"]
+    assert top == pytest.approx(best["best_efficiency"], rel=1e-9)
+    for factor in (0.9, 1.1):
+        assert _run("Q-4201", flow_ratio=factor * best["best_flow_ratio"], **base)["efficiency"] < top
+
+
+def test_european_fan_lines_meet_near_ten_kilowatts():
+    # the two lines of the regulation differ by less than a tenth of a percentage point at 10 kW
+    low = _run("Q-6302", fan_type="axial", input_power="9.999999 kW")["least_efficiency"]
+    high = _run("Q-6302", fan_type="axial", input_power="10 kW")["least_efficiency"]
+    assert low == pytest.approx(high, abs=1e-3)
+
+
+def test_bend_components_make_up_the_bend_force():
+    for angle in (30, 90, 135, 180):
+        r = _run("Q-6112", pressure="3000 Pa", diameter="800 mm", flow="30000 m**3/h", bend_angle=f"{angle} deg")
+        assert math.hypot(r["bend_force_along"], r["bend_force_across"]) == pytest.approx(r["bend_force"], rel=1e-12)
+
+
+def test_axial_fan_thrust_times_velocity_is_the_useful_power_without_hub():
+    # a thin hub and no losses: thrust · axial velocity = flow · pressure rise = power of the rotor
+    r = _run(
+        "Q-6205",
+        tip_diameter="1000 mm",
+        hub_diameter="1 mm",
+        flow="40000 m**3/h",
+        total_rise="300 Pa",
+        hydraulic_efficiency=0.999999,
+        speed="1450 rpm",
+        blades=8,
+    )
+    assert r["thrust"] * r["axial_velocity"] / 1000.0 == pytest.approx(r["power"], rel=1e-5)
+
+
+def test_room_sound_is_never_below_the_open_air_level():
+    walls = [{"area": "300 m**2", "absorption": 0.1}]
+    for distance in (1, 5, 20):
+        r = _run("Q-9205", power_level="95 dB", distance=f"{distance} m", surfaces=walls)
+        assert r["level"] > max(r["direct_level"], r["reverberant_level"])
+
+
+def test_fan_laws_go_back_to_the_start():
+    there = _run("Q-6003", flow="10000 m**3/h", pressure="800 Pa", power="3 kW", speed="1000 rpm", new_speed="1130 rpm")
+    back = _run(
+        "Q-6003",
+        flow=f"{there['new_flow']} m**3/h",
+        pressure=f"{there['new_pressure']} Pa",
+        power=f"{there['new_power']} kW",
+        speed="1130 rpm",
+        new_speed="1000 rpm",
+    )
+    assert back["new_power"] == pytest.approx(3.0, rel=1e-12)
+    assert back["sound_change"] == pytest.approx(-there["sound_change"], rel=1e-12)

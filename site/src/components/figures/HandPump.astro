@@ -1,0 +1,18 @@
+---
+/** Hand pump with its lever, the rods in the riser and the cylinder below the water. Slots: Fh (force of the hand), Fr (force in the rod), H (lift), d (bore), s (stroke). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 312" role="img" aria-label="A lever lifts rods and a piston in a cylinder below the water, and the water leaves at a spout above the ground.">
+  <Defs />
+  <path d="M20 112 H150 M210 112 H440" stroke="#8b7a45" stroke-width="2" /><path d="M20 206 H158 M202 206 H440" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M168 78 H192 V204 H168 Z" fill="#cfe3ee" /><path d="M168 64 V76 H132 V84 M146 98 V90 H168 V206 H158 V278 H202 V206 H192 V64" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="159" y="236" width="42" height="12" fill="#14232b" /><path d="M180 236 V30" stroke="#14232b" stroke-width="2" stroke-width="3" /><path d="M192 64 H214 V30" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M180 30 L400 44" stroke="#14232b" stroke-width="5" /><circle cx="214" cy="32" r="6" fill="#fff" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="3" fill="none"><line x1="394" y1="50" x2="394" y2="96" marker-end="url(#ah)" /><line x1="180" y1="160" x2="180" y2="196" marker-end="url(#ah)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="139" y1="88" x2="139" y2="108" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="90" y1="84" x2="90" y2="205" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="84" y1="83" x2="130" y2="83" /><line x1="159" y1="290" x2="201" y2="290" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="158" y1="280" x2="158" y2="296" /><line x1="202" y1="280" x2="202" y2="296" /><line x1="222" y1="212" x2="222" y2="242" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="203" y1="242" x2="228" y2="242" /><line x1="203" y1="212" x2="228" y2="212" /></g>
+  <g class="sym"><Sym s={l.Fh} x={402} y={82} /><Sym s={l.Fr} x={200} y={184} /><Sym s={l.H} x={82} y={150} anchor="end" /><Sym s={l.d} x={180} y={306} anchor="middle" /><Sym s={l.s} x={230} y={232} /></g>
+  <g class="note"><text x="226" y="22" text-anchor="middle">pivot</text><text x="300" y="200" text-anchor="middle">water in the well</text></g>
+</svg>

@@ -36,7 +36,8 @@ ROTATING_GROUPS = {
             "Flow and pulsation of plunger and piston pumps, their volumetric efficiency at high "
             "pressure, valves, rod load and crank torque, the acceleration head in the suction line, slip "
             "of gear, lobe and screw pumps, peristaltic and air operated diaphragm pumps, the time to "
-            "prime a suction line, and the setting of chemical metering pumps."
+            "prime a suction line, the setting of chemical metering pumps, liquid jet pumps, hand pumps, "
+            "and turbines that recover power from a liquid."
         ),
     },
     "pump-stations": {
@@ -53,10 +54,12 @@ ROTATING_GROUPS = {
         "name": "Fans and ducts",
         "name_zh": "风机与风道",
         "description": (
-            "Total and static pressure of fans, their efficiencies and operating point, the correction "
-            "for altitude, temperature and compressibility, the heat that a fan gives the air, pressure "
-            "loss of a duct run, duct sizes by equal friction and static regain, exhaust hoods, ducts "
-            "that carry dust, stacks with their draft, and jet fans in tunnels."
+            "Total and static pressure of fans, their efficiencies, the least efficiency of the European "
+            "Union and the operating point, fan laws for speed, size and density, the thrust of axial "
+            "fans and on bends and flexible connectors, the correction for altitude, temperature and "
+            "compressibility, the heat that a fan gives the air, pressure loss of a duct run, duct sizes "
+            "by equal friction and static regain, exhaust hoods, ducts that carry dust, stacks with their "
+            "draft, and jet fans in tunnels."
         ),
     },
     "gas-compression": {
@@ -76,8 +79,9 @@ ROTATING_GROUPS = {
         "description": (
             "Capacity, cylinder size, clearance pockets, valve losses, indicated and shaft power, rod "
             "load and its reversal in reciprocating compressors, volume ratio and oil injection of screw "
-            "compressors, lobe blowers, several air compressors in sequence, the least efficiency in the "
-            "United States, savings from a lower pressure, and the ventilation of compressor rooms."
+            "compressors, lobe blowers, several air compressors in sequence, acoustic resonance of the "
+            "pipes, the least efficiency in the United States, savings from a lower pressure, and the "
+            "ventilation of compressor rooms."
         ),
     },
     "vacuum-systems": {
@@ -97,7 +101,9 @@ ROTATING_GROUPS = {
             "Power and outlet temperature of gas expanders, power from the pressure drop at gas stations, "
             "steam turbines as drives, the load of motors from measurements, motors on frequency "
             "converters, fluid couplings for speed control, the best time to overhaul a worn machine, "
-            "loads on the base of a machine set, and the noise of several machines at a distance."
+            "loads on the base of a machine set, cooling with expanded air, the noise of pumps, fans, "
+            "motors and air compressors, and the sound level of several machines outdoors or in a plant "
+            "room."
         ),
     },
 }
@@ -125,6 +131,8 @@ ROTATING_SYMBOLS = {
     "Q_15": r"Q_{15}",
     "Q_20": r"Q_{20}",
     "Q_60": r"Q_{60}",
+    "ΔL_b": r"\Delta L_b",
+    "Δη": r"\Delta \eta",
     "Δh_s": r"\Delta h_s",
     "Δp_j": r"\Delta p_j",
     "ΔV/V_h": r"\Delta V / V_h",
@@ -839,6 +847,24 @@ ROTATING = {
             r"P = \frac{Q \Delta p}{\eta}",
         ],
     },
+    "mechanical/Q-4201": {
+        "group": "displacement-pumps",
+        "slug": "q-4201-liquid-jet-pump-design",
+        "featured_case": "Q-4201-V1",
+        "guidance": (
+            "Choose the head ratio that you need, then vary the area ratio: a small one draws much flow "
+            "against little head, a large one draws little flow against much head. Efficiencies around 30 "
+            "% are normal, so the jet pump is chosen for having no moving parts. Check the least suction "
+            "pressure, because cavitation limits most deep well and high lift pumps."
+        ),
+        "formulas_latex": [
+            r"m = \frac{M R}{1 - R}, \quad B = (1 + K_t + K_d) R^2 (1 + M)^2",
+            r"N = \frac{2 R + \frac{2 R^2 M^2}{1 - R} - B - (1 + K_s) m^2}{1 + K_p - 2 R - \frac{2 R^2 M^2}{1 - R} + B}",
+            r"\eta = M N, \quad p_D = \frac{N p_1 + p_2}{1 + N}",
+            r"c_n = \sqrt{\frac{2 (p_1 - p_2)/\rho}{(1 + K_p) - (1 + K_s) m^2}}",
+            r"p_{2r} = p_v + \sigma_L \frac{\rho}{2} (m c_n)^2",
+        ],
+    },
     "mechanical/Q-4206": {
         "group": "displacement-pumps",
         "slug": "q-4206-priming-time-suction-line",
@@ -869,6 +895,37 @@ ROTATING = {
             r"P_p = \frac{E_e\, G_0}{E_s f_a}, \quad G_0 = 1\ \mathrm{kW/m^2}",
             r"Q_p = \frac{P_p f_a \eta_p}{\rho g H}",
             r"A_m = \frac{P_p}{G_0 \eta_m}, \quad V_t = n_d V_d",
+        ],
+    },
+    "mechanical/Q-4208": {
+        "group": "displacement-pumps",
+        "slug": "q-4208-hand-pump-flow-effort",
+        "featured_case": "Q-4208-V1",
+        "guidance": (
+            "Deep wells need a small bore: the force grows with bore squared and lift. A longer lever "
+            "lowers the force but lengthens the way of the hand, and the power stays the same. Balance "
+            "heavy steel rods with a weight at the handle."
+        ),
+        "formulas_latex": [
+            r"Q = \frac{\pi}{4} d^2 s n \eta_v",
+            r"F_r = \rho g (H + h_f) \frac{\pi}{4} d^2 + m_r g, \quad F_h = \frac{F_r}{i \eta_m}",
+            r"P = F_h i s n, \quad P_h = \rho g Q H",
+        ],
+    },
+    "mechanical/Q-4303": {
+        "group": "displacement-pumps",
+        "slug": "q-4303-hydraulic-power-recovery-turbine",
+        "featured_case": "Q-4303-V1",
+        "guidance": (
+            "Rich solvent of gas scrubbers and the brine of reverse osmosis are the usual cases. An "
+            "overrunning clutch lets the pump run without the turbine and frees it when the flow is too "
+            "small, for below the idle flow the turbine brakes the pump. A control valve in parallel must "
+            "take the flow that the turbine cannot swallow."
+        ),
+        "formulas_latex": [
+            r"P_h = Q_t (p_1 - p_2), \quad P_t = P_h \eta_t \eta_c",
+            r"P_m = P_p - P_t, \quad r = \frac{P_t}{P_p}",
+            r"E = \frac{P_t t}{\eta_m}, \quad S = E c, \quad t_p = \frac{K}{S}",
         ],
     },
     "mechanical/Q-5001": {
@@ -1081,6 +1138,22 @@ ROTATING = {
             r"\eta = \frac{P_u}{P}, \quad \eta_s = \frac{Q\, p_{sF}}{P}",
         ],
     },
+    "mechanical/Q-6003": {
+        "group": "fans-ducts",
+        "slug": "q-6003-fan-laws-speed-density",
+        "featured_case": "Q-6003-V1",
+        "guidance": (
+            "Ten percent more flow through the same ducts needs a third more power, so check the motor "
+            "before you change a pulley. Hot thin gas gives less pressure at the same flow and needs less "
+            "power; a cold start does the opposite. For a pump use mechanical/P-339."
+        ),
+        "formulas_latex": [
+            r"Q_2 = Q_1 \frac{N_2}{N_1} r_D^3",
+            r"p_2 = p_1 \left( \frac{N_2}{N_1} \right)^2 r_D^2 \frac{\rho_2}{\rho_1}",
+            r"P_2 = P_1 \left( \frac{N_2}{N_1} \right)^3 r_D^5 \frac{\rho_2}{\rho_1}",
+            r"\Delta L = 10 \lg \frac{Q_2}{Q_1} + 20 \lg \frac{p_2}{p_1}",
+        ],
+    },
     "mechanical/Q-6004": {
         "group": "fans-ducts",
         "slug": "q-6004-fan-altitude-temperature-correction",
@@ -1241,6 +1314,38 @@ ROTATING = {
             r"H_g = H_b + 1.5 \min(H_b, W_b)",
         ],
     },
+    "mechanical/Q-6112": {
+        "group": "fans-ducts",
+        "slug": "q-6112-duct-flexible-connector-thrust",
+        "featured_case": "Q-6112-V1",
+        "guidance": (
+            "A flexible connector lets fan and duct be pushed apart by the full pressure times the area: "
+            "at 3000 Pa and one square metre that is 3 kN, which the vibration mounts and the duct "
+            "supports must take. The closed damper is often the worst case because the pressure is "
+            "highest there."
+        ),
+        "formulas_latex": [
+            r"F_p = k p A",
+            r"F_s = k p A + \rho Q c",
+            r"F_b = 2 F_s \sin\frac{\theta}{2}, \quad F_x = F_s (1 - \cos\theta), \quad F_y = F_s \sin\theta",
+        ],
+    },
+    "mechanical/Q-6205": {
+        "group": "fans-ducts",
+        "slug": "q-6205-axial-fan-rotor-thrust",
+        "featured_case": "Q-6205-V1",
+        "guidance": (
+            "The thrust pulls the rotor towards the inlet, so the bearing must take it together with the "
+            "weight when the shaft stands upright. With guide vanes behind the rotor the static rise of "
+            "the rotor is smaller than the total rise; take the share from the velocity triangles or keep "
+            "one to stay safe."
+        ),
+        "formulas_latex": [
+            r"\Delta p_r = r \Delta p_t, \quad F_a = \Delta p_r \frac{\pi}{4} (D^2 - d_h^2) + k_h \Delta p_r \frac{\pi}{4} d_h^2",
+            r"P = \frac{Q \Delta p_t}{\eta_h}, \quad T = \frac{P}{\omega}",
+            r"r_m = \sqrt{\frac{D^2 + d_h^2}{8}}, \quad F_u = \frac{T}{z r_m}, \quad c_u = \frac{T}{\rho Q r_m}",
+        ],
+    },
     "mechanical/Q-6206": {
         "group": "fans-ducts",
         "slug": "q-6206-tunnel-jet-fans",
@@ -1254,6 +1359,24 @@ ROTATING = {
             r"\Delta p = \left( \zeta + \frac{f L U}{4 A_t} \right) \frac{\rho}{2} v_t^2 + \Delta p_a",
             r"T_0 = \rho Q_j v_j, \quad T = \eta_i \rho Q_j (v_j - v_t)",
             r"\Delta p_j = \frac{T}{A_t}, \quad n = \frac{\Delta p}{\Delta p_j}",
+        ],
+    },
+    "mechanical/Q-6302": {
+        "group": "fans-ducts",
+        "slug": "q-6302-eu-fan-least-efficiency",
+        "featured_case": "Q-6302-V1",
+        "guidance": (
+            "Compare like with like: static efficiency for categories A and C, total efficiency for B and "
+            "D. For small centrifugal fans of low specific speed and total efficiency a softer line "
+            "holds, so give the specific speed of Annex III when it is below 0.12. Before 24 July 2026 "
+            "Regulation (EU) No 327/2011 applied."
+        ),
+        "formulas_latex": [
+            r"P_e < 10\ \text{kW}: \ \eta_{min} = \frac{4.56 \ln P_e - 10.5 + N}{100}",
+            r"P_e \ge 10\ \text{kW}: \ \eta_{min} = \frac{1.1 \ln P_e - 2.6 + N}{100}",
+            r"\text{jet fans: } \frac{7.32 \ln P_e - 21.25 + N}{100} \ \text{or} \ \frac{1.73 \ln P_e - 8.35 + N}{100}",
+            r"\text{mixed flow, static: } N = 57 + \frac{7 (\alpha - 45)}{25}",
+            r"\text{centrifugal, } \sigma_{BEP} < 0.12,\ P_e < 10\ \text{kW, total: } \eta_{min} = 2.95 \sigma_{BEP} + 0.2",
         ],
     },
     "mechanical/Q-7001": {
@@ -1583,6 +1706,22 @@ ROTATING = {
             r"P_v = \Delta p\, y\, A_p\, s\, N",
         ],
     },
+    "mechanical/Q-8012": {
+        "group": "displacement-compressors",
+        "slug": "q-8012-compressor-piping-acoustic-resonance",
+        "featured_case": "Q-8012-V1",
+        "guidance": (
+            "Take the speed of sound from mechanical/P-404 at the real pressure and temperature. High "
+            "harmonics lie close together, so for long pipes the nearest one is always near; then damping "
+            "by an orifice plate at a vessel helps more than another length. Give the choke tube its "
+            "length plus about 0.6 of its diameter for the ends."
+        ),
+        "formulas_latex": [
+            r"f_1 = N \ \text{or} \ 2 N \text{ when double acting}",
+            r"\text{one end closed: } f = \frac{a}{4 L} (1, 3, 5 \ldots); \quad \text{equal ends: } f = \frac{a}{2 L} (1, 2, 3 \ldots)",
+            r"f_H = \frac{a}{2 \pi} \sqrt{\frac{A_c}{L_c} \left( \frac{1}{V_1} + \frac{1}{V_2} \right)}",
+        ],
+    },
     "mechanical/Q-8101": {
         "group": "displacement-compressors",
         "slug": "q-8101-roots-blower",
@@ -1872,6 +2011,23 @@ ROTATING = {
             r"Q_2 = m (h_2 - h_c)",
         ],
     },
+    "mechanical/Q-9006": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9006-air-cycle-expander-refrigeration",
+        "featured_case": "Q-9006-V1",
+        "guidance": (
+            "Above about -50 °C a vapour compression cycle uses far less energy; air cycles win at low "
+            "temperatures, in aircraft and where air is at hand anyway. Let the expander help to drive "
+            "the compressor, since this can save a third of the power. A heat exchanger that cools the "
+            "gas before the expander with the returning cold gas lowers the temperature further: enter "
+            "its outlet temperature."
+        ),
+        "formulas_latex": [
+            r"e = \frac{k - 1}{k}, \quad T_2 = T_1 \left\{ 1 + \frac{(p_2/p_1)^e - 1}{\eta_k} \right\}",
+            r"T_4 = T_3 \left\{ 1 - \eta_e \left[ 1 - \left( \frac{p_1}{p_2 - \Delta p} \right)^e \right] \right\}",
+            r"Q_0 = m c_p (T_5 - T_4), \quad P_n = m c_p \left[ (T_2 - T_1) - \eta_r (T_3 - T_4) \right]",
+        ],
+    },
     "mechanical/Q-9101": {
         "group": "expanders-drives-noise",
         "slug": "q-9101-motor-load-from-measurements",
@@ -1920,6 +2076,52 @@ ROTATING = {
             r"Q_o = \frac{P_{smax} + P_x}{\rho c\, \Delta t}",
         ],
     },
+    "mechanical/Q-9201": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9201-pump-noise-octave-bands",
+        "featured_case": "Q-9201-V1",
+        "guidance": (
+            "Use the level of the maker when you have it. To add several machines or to go to another "
+            "distance outdoors use mechanical/Q-9204; for a plant room use mechanical/Q-9205. Hearing "
+            "protection rules usually look at the A-weighted level."
+        ),
+        "formulas_latex": [
+            r"P \le 75\ \text{kW}: \ L_p = a + 10 \lg \frac{P}{0.7457\ \text{kW}}",
+            r"P > 75\ \text{kW}: \ L_p = a + 14 + 3 \lg \frac{P}{0.7457\ \text{kW}}",
+            r"a = 67, 69, 74, 71\ \text{dB for 450–900, 1000–1500, 1600–1800, 3000–3600 rpm}",
+        ],
+    },
+    "mechanical/Q-9202": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9202-fan-sound-power-level",
+        "featured_case": "Q-9202-V1",
+        "guidance": (
+            "Pressure counts twice as much as flow: a system with half the pressure drop is 6 dB quieter. "
+            "Without speed and blade number the usual band of the tone is taken. To find what the fan "
+            "radiates into the plant room, more has to be subtracted for the casing, some 15 dB at 1000 "
+            "Hz."
+        ),
+        "formulas_latex": [
+            r"L_i = K_i + 10 \lg \frac{Q}{1\ \text{cfm}} + 20 \lg \frac{p_s}{1\ \text{inH}_2\text{O}} + \Delta L_b + C",
+            r"f_b = N z",
+            r"L_W = 10 \lg \sum 10^{L_i/10}",
+        ],
+    },
+    "mechanical/Q-9203": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9203-motor-air-compressor-noise",
+        "featured_case": "Q-9203-V1",
+        "guidance": (
+            "Use these figures only until the maker gives a level. At half the speed a motor is about 4.5 "
+            "dB quieter. Add the machines of a room with mechanical/Q-9204 and find the level farther "
+            "away in the room with mechanical/Q-9205."
+        ),
+        "formulas_latex": [
+            r"\text{enclosed: } L_p = 15 + 17 \lg P_{hp} + 15 \lg N \text{ up to 50 hp}, \ 27 + 10 \lg P_{hp} + 15 \lg N \text{ above}",
+            r"\text{open: } L_p = 10 + 17 \lg P_{hp} + 15 \lg N \text{ up to 50 hp}, \ 22 + 10 \lg P_{hp} + 15 \lg N \text{ above}",
+            r"P_{hp} = \frac{P}{0.7457\ \text{kW}} \le 400",
+        ],
+    },
     "mechanical/Q-9204": {
         "group": "expanders-drives-noise",
         "slug": "q-9204-machine-noise-distance",
@@ -1934,6 +2136,23 @@ ROTATING = {
             r"\text{pressure:} \ L_i = L_{ref} + 10 \lg n_i - 20 \lg \frac{r_i}{r_{ref}}",
             r"L_m = 10 \lg \sum 10^{L_i / 10}",
             r"L = 10 \lg \left( 10^{L_m / 10} + 10^{L_b / 10} \right), \quad \Delta L = L - L_a",
+        ],
+    },
+    "mechanical/Q-9205": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9205-plant-room-sound-level",
+        "featured_case": "Q-9205-V1",
+        "guidance": (
+            "Beyond the critical distance walking away does not help, and only absorption lowers the "
+            "level; doubling it gives 3 dB. Close to the machine absorption does nothing. When a data "
+            "sheet gives a sound pressure level at 1 m outdoors on the floor, add 8 dB for the power of a "
+            "small machine."
+        ),
+        "formulas_latex": [
+            r"L_p = L_W + 10 \lg \left( \frac{D}{4 \pi r^2} + \frac{4}{R} \right)",
+            r"\alpha_m = \frac{\sum S \alpha}{\sum S}, \quad R = \frac{\sum S \alpha}{1 - \alpha_m}",
+            r"r_c = \sqrt{\frac{D R}{16 \pi}}, \quad T_{60} = \frac{24 \ln(10)\, V}{c \sum S \alpha}",
+            r"R_z = \frac{4}{10^{(L_z - L_W)/10} - \frac{D}{4 \pi r^2}}, \quad \alpha_z = \frac{R_z}{R_z + \sum S}",
         ],
     },
     "mechanical/Q-9303": {

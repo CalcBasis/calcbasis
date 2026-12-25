@@ -1,0 +1,234 @@
+calculation: mechanical/Q-9205
+cases:
+- id: Q-9205-V1
+  title: Pump in a room with an absorbing ceiling
+  kind: hand_calculation
+  source: Intensities of direct and reverberant sound added.
+  inputs:
+    power_level: 95 dB
+    distance: 3 m
+    surfaces: &id001
+    - area: 100 m**2
+      absorption: 0.02
+    - area: 100 m**2
+      absorption: 0.6
+    - area: 120 m**2
+      absorption: 0.05
+    volume: 400 m**3
+  expect:
+    no_warnings: true
+    results:
+      level:
+        value: 83.0623027
+        unit: dB
+        rel_tol: 1.0e-06
+      direct_level:
+        value: 77.4757762
+        unit: dB
+        rel_tol: 1.0e-06
+      reverberant_level:
+        value: 81.6580164
+        unit: dB
+        rel_tol: 1.0e-06
+      room_constant:
+        value: 86.3492063
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_absorption:
+        value: 0.2125
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_distance:
+        value: 1.85357108
+        unit: m
+        rel_tol: 1.0e-06
+      reverberation_time:
+        value: 0.947728387
+        unit: s
+        rel_tol: 1.0e-06
+- id: Q-9205-V2
+  title: Limit missed
+  kind: hand_calculation
+  source: Bare room with 82 dB allowed in a corner.
+  inputs:
+    power_level: 95 dB
+    distance: 5 m
+    position: corner
+    surfaces:
+    - area: 320 m**2
+      absorption: 0.03
+    limit: 82 dB
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      level:
+        value: 91.3309607
+        unit: dB
+        rel_tol: 1.0e-06
+      direct_level:
+        value: 79.0594011
+        unit: dB
+        rel_tol: 1.0e-06
+      reverberant_level:
+        value: 91.0656049
+        unit: dB
+        rel_tol: 1.0e-06
+      room_constant:
+        value: 9.89690722
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_absorption:
+        value: 0.03
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_distance:
+        value: 1.2550465
+        unit: m
+        rel_tol: 1.0e-06
+      needed_absorption:
+        value: 0.336438142
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_room_constant:
+        value: 162.245922
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: Q-9205-V3
+  title: Limit kept
+  kind: hand_calculation
+  source: 88 dB allowed.
+  inputs:
+    power_level: 95 dB
+    distance: 3 m
+    surfaces: *id001
+    limit: 88 dB
+    position: edge
+  expect:
+    no_warnings: true
+    results:
+      level:
+        value: 84.1217578
+        unit: dB
+        rel_tol: 1.0e-06
+      direct_level:
+        value: 80.4860762
+        unit: dB
+        rel_tol: 1.0e-06
+      reverberant_level:
+        value: 81.6580164
+        unit: dB
+        rel_tol: 1.0e-06
+      room_constant:
+        value: 86.3492063
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_absorption:
+        value: 0.2125
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_distance:
+        value: 2.62134536
+        unit: m
+        rel_tol: 1.0e-06
+      needed_absorption:
+        value: 0.0707580013
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_room_constant:
+        value: 24.3666994
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: Q-9205-V4
+  title: Direct sound alone too loud
+  kind: hand_calculation
+  source: At 0.5 m.
+  inputs:
+    power_level: 95 dB
+    distance: 0.5 m
+    surfaces: *id001
+    limit: 85 dB
+  expect:
+    warnings:
+    - direct_sound
+    results:
+      level:
+        value: 93.3438465
+        unit: dB
+        rel_tol: 1.0e-06
+      direct_level:
+        value: 93.0388012
+        unit: dB
+        rel_tol: 1.0e-06
+      reverberant_level:
+        value: 81.6580164
+        unit: dB
+        rel_tol: 1.0e-06
+      room_constant:
+        value: 86.3492063
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_absorption:
+        value: 0.2125
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_distance:
+        value: 1.85357108
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-9205-B1
+  title: At the critical distance
+  kind: boundary
+  source: Total is 3.01 dB above the direct sound.
+  inputs:
+    power_level: 95 dB
+    distance: 1.3106726814187 m
+    surfaces: *id001
+    position: sphere
+  expect:
+    no_warnings: true
+    results:
+      level:
+        value: 84.6683164
+        unit: dB
+        rel_tol: 1.0e-06
+      direct_level:
+        value: 81.6580164
+        unit: dB
+        rel_tol: 1.0e-06
+      reverberant_level:
+        value: 81.6580164
+        unit: dB
+        rel_tol: 1.0e-06
+      room_constant:
+        value: 86.3492063
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_absorption:
+        value: 0.2125
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_distance:
+        value: 1.31067268
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-9205-R1
+  title: Room that absorbs everything
+  kind: reject
+  source: Coefficient 0.99.
+  inputs:
+    power_level: 95 dB
+    distance: 3 m
+    surfaces:
+    - area: 100 m**2
+      absorption: 0.99
+  expect_error: out_of_scope
+- id: Q-9205-R2
+  title: No distance
+  kind: reject
+  source: Zero is not a distance.
+  inputs:
+    power_level: 95 dB
+    distance: 0 m
+    surfaces: *id001
+  expect_error: out_of_scope

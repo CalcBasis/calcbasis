@@ -1,0 +1,18 @@
+---
+/** Compressor cylinder with two bottles joined by a choke tube and the pipe behind them. Slots: V1, V2 (bottles), Lc, dc (choke tube), L (pipe), a (speed of sound). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="A cylinder feeds a first bottle, a thin choke tube leads to a second bottle, and a pipe runs on from there.">
+  <Defs />
+  <rect x="20" y="150" width="76" height="56" fill="#dfe7ea" stroke="#14232b" stroke-width="2" /><rect x="60" y="152" width="8" height="52" fill="#14232b" /><path d="M20 178 H60" stroke="#14232b" stroke-width="2" />
+  <path d="M40 150 V112 M56 150 V112" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="24" y="62" width="106" height="50" rx="22" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="220" y="62" width="106" height="50" rx="22" fill="#cfe3ee" stroke="#14232b" stroke-width="2" />
+  <path d="M130 82 H220 M130 92 H220" fill="none" stroke="#14232b" stroke-width="2" /><path d="M326 77 H446 M326 97 H446" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="48" y1="146" x2="48" y2="120" marker-end="url(#ah)" /><line x1="392" y1="87" x2="440" y2="87" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="131" y1="130" x2="219" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="130" y1="104" x2="130" y2="136" /><line x1="220" y1="104" x2="220" y2="136" /><line x1="175" y1="60" x2="175" y2="81" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="175" y1="114" x2="175" y2="93" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="327" y1="130" x2="446" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="326" y1="104" x2="326" y2="136" /></g>
+  <g class="sym"><Sym s={l.V1} x={77} y={92} anchor="middle" /><Sym s={l.V2} x={273} y={92} anchor="middle" /><Sym s={l.Lc} x={175} y={148} anchor="middle" /><Sym s={l.dc} x={182} y={72} /><Sym s={l.L} x={386} y={148} anchor="middle" /><Sym s={l.a} x={372} y={92} anchor="middle" /></g>
+  <g class="note"><text x="58" y="226" text-anchor="middle">cylinder</text><text x="77" y="52" text-anchor="middle">first bottle</text><text x="273" y="52" text-anchor="middle">second bottle</text></g>
+</svg>

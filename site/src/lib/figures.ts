@@ -33,6 +33,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'curve-hump' | 'volute-sections' | 'wear-ring' | 'crank-torque' | 'rod-reversal'
   | 'impeller-thrust' | 'canopy-hood' | 'stack-draft' | 'outgassing-decay'
   | 'balance-drum' | 'decoupler-loop' | 'building-zones' | 'priming-line' | 'machine-base'
+  | 'jet-pump' | 'plant-room' | 'duct-bend-thrust' | 'choke-filter' | 'hand-pump'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8648,10 +8649,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { ha: 'h_a' },
     caption: 'Each time a plunger starts to draw, the whole suction column must be sped up. The largest value adds to the friction.',
   },
+  'mechanical/Q-4201': {
+    figure: 'jet-pump', title: 'Liquid jet pump',
+    labels: { p1: 'p_1', Q1: 'Q_1', p2: 'p_2', Q2: 'Q_2', dn: 'd_n', dt: 'd_t', pD: 'p_D' },
+    caption: 'The jet drags the suction liquid along, and both mix in the throat. The area ratio is that of the nozzle to the throat.',
+  },
   'mechanical/Q-4206': {
     figure: 'priming-line', title: 'Air in the suction pipe',
     labels: { Hs: 'H_s', D: 'D', V0: 'V_0', S: 'S', pa: 'p_a' },
     caption: 'The air has to leave before the water can reach the pump.',
+  },
+  'mechanical/Q-4208': {
+    figure: 'hand-pump', title: 'Lever, rods and cylinder',
+    labels: { Fh: 'F_h', Fr: 'F_r', H: 'H', d: 'd', s: 's' },
+    caption: 'The lever ratio compares the two arms on both sides of the pivot.',
   },
   'mechanical/Q-5001': {
     figure: 'wet-well', title: 'Volume between start and stop',
@@ -8713,6 +8724,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { H: 'H', De: 'D_e', ue: 'u_e', tg: 't_g', ta: 't_a', dpn: 'Δ p_n' },
     caption: 'Count the height from the inlet of the gas to the exit.',
   },
+  'mechanical/Q-6112': {
+    figure: 'duct-bend-thrust', title: 'Forces at a bend and a flexible connector',
+    labels: { p: 'p', Q: 'Q', A: 'A', Fp: 'F_p', Fb: 'F_b', th: 'θ' },
+    caption: 'The supports must take the force on the bend, and the mounts of the fan the force at the connector.',
+  },
   'mechanical/Q-6206': {
     figure: 'tunnel-jet-fans', title: 'Jet fans in a tunnel',
     labels: { L: 'L', vt: 'v_t', vj: 'v_j', pa: 'Δ p_a', At: 'A_t' },
@@ -8743,6 +8759,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Fc: 'F_c', Ft: 'F_t' },
     caption: 'The load must change its direction for long enough to let oil in on both sides of the pin.',
   },
+  'mechanical/Q-8012': {
+    figure: 'choke-filter', title: 'Two bottles with a choke tube',
+    labels: { V1: 'V_1', V2: 'V_2', Lc: 'L_c', dc: 'd_c', L: 'L', a: 'a' },
+    caption: 'The gas in the thin tube is the mass and that in the bottles the spring of a filter against pulsation.',
+  },
   'mechanical/Q-8101': {
     figure: 'lobe-blower', title: 'Gas carried between lobes and casing',
     labels: { Q1: 'Q_1', t1: 't_1', p1: 'p_1', p2: 'p_2', t2: 't_2', N: 'N', Vg: 'V_g' },
@@ -8762,6 +8783,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'coupling-loss', title: 'Heat in the coupling',
     labels: { PN: 'P_N', P1: 'P_1', P2: 'P_2', n1: 'n_1', nw: 'n_w' },
     caption: 'Input follows the square, output the cube of the speed. The gap between them warms the oil.',
+  },
+  'mechanical/Q-9205': {
+    figure: 'plant-room', title: 'Direct and reverberant sound',
+    labels: { LW: 'L_W', r: 'r', Lp: 'L_p', a: 'α_m' },
+    caption: 'Absorbing surfaces weaken only the sound that is thrown back, not the direct sound.',
   },
   'mechanical/Q-9304': {
     figure: 'machine-base', title: 'Loads on the base',

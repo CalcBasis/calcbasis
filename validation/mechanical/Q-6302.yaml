@@ -1,0 +1,242 @@
+calculation: mechanical/Q-6302
+cases:
+- id: Q-6302-V1
+  title: Backward curved fan of 5.5 kW
+  kind: hand_calculation
+  source: 4.56·ln 5.5 − 10.5 + 64.
+  inputs:
+    fan_type: other_centrifugal
+    input_power: 5.5 kW
+    measured_efficiency: 0.63
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 64.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_efficiency:
+        value: 0.612736513
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.017263487
+        unit: '1'
+        rel_tol: 1.0e-06
+      reached_grade:
+        value: 65.7263487
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6302-V2
+  title: Low noise axial fan of 30 kW that is reversible
+  kind: hand_calculation
+  source: Factors 0.9 and 0.85 on grade 64.
+  inputs:
+    fan_type: axial
+    input_power: 30 kW
+    category: D
+    low_noise: 'yes'
+    reversible: 'yes'
+    measured_efficiency: 0.4
+  expect:
+    warnings:
+    - too_low
+    results:
+      grade:
+        value: 48.96
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_efficiency:
+        value: 0.501013171
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6302-V3
+  title: Mixed flow fan
+  kind: hand_calculation
+  source: Angle 54.6° is rounded to 55°.
+  inputs:
+    fan_type: mixed_flow
+    input_power: 2 kW
+    flow_angle: 54.6 deg
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 59.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_efficiency:
+        value: 0.524607511
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6302-V4
+  title: Mixed flow fan, total efficiency
+  kind: hand_calculation
+  source: Grade 67 without the angle, dual use.
+  inputs:
+    fan_type: mixed_flow
+    input_power: 2 kW
+    category: B
+    dual_use: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 60.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_efficiency:
+        value: 0.529607511
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6302-V5
+  title: Jet fans
+  kind: hand_calculation
+  source: Both power ranges.
+  inputs:
+    fan_type: jet
+    input_power: 15 kW
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_efficiency:
+        value: 0.463349268
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6302-V6
+  title: Small jet fan
+  kind: hand_calculation
+  source: 1.1 kW.
+  inputs:
+    fan_type: jet
+    input_power: 1.1 kW
+  expect:
+    no_warnings: true
+    results:
+      least_efficiency:
+        value: 0.294476705
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6302-V7
+  title: Radial fan of low specific speed
+  kind: hand_calculation
+  source: 2.95·0.08 + 0.2.
+  inputs:
+    fan_type: other_centrifugal
+    input_power: 5.5 kW
+    category: D
+    specific_speed: 0.08
+    measured_efficiency: 0.45
+  expect:
+    no_warnings: true
+    results:
+      least_efficiency:
+        value: 0.436
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.014
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6302-V8
+  title: Cross flow fan
+  kind: hand_calculation
+  source: 21 % total.
+  inputs:
+    fan_type: cross_flow
+    input_power: 0.3 kW
+    category: B
+  expect:
+    no_warnings: true
+    results:
+      least_efficiency:
+        value: 0.21
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6302-V9
+  title: Forward curved fan of 4 kW
+  kind: hand_calculation
+  source: Grade 52.
+  inputs:
+    fan_type: forward_curved
+    input_power: 4 kW
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 52.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_efficiency:
+        value: 0.478215023
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6302-B1
+  title: Forward curved fan of exactly 5 kW
+  kind: boundary
+  source: Counts as another centrifugal fan, grade 64.
+  inputs:
+    fan_type: forward_curved
+    input_power: 5 kW
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 64.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_efficiency:
+        value: 0.608390369
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6302-B2
+  title: Exactly 10 kW
+  kind: boundary
+  source: The upper line begins.
+  inputs:
+    fan_type: other_centrifugal
+    input_power: 10 kW
+  expect:
+    no_warnings: true
+    results:
+      least_efficiency:
+        value: 0.639328436
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6302-R1
+  title: Small jet fan outside the rule
+  kind: reject
+  source: 500 W.
+  inputs:
+    fan_type: jet
+    input_power: 0.5 kW
+  expect_error: out_of_scope
+- id: Q-6302-R2
+  title: Low noise centrifugal fan
+  kind: reject
+  source: Only axial fans count.
+  inputs:
+    fan_type: other_centrifugal
+    input_power: 20 kW
+    low_noise: 'yes'
+  expect_error: invalid_value
+- id: Q-6302-R3
+  title: Mixed flow fan without angle
+  kind: reject
+  source: Static efficiency needs it.
+  inputs:
+    fan_type: mixed_flow
+    input_power: 2 kW
+  expect_error: missing_input
+- id: Q-6302-R4
+  title: Fan above the scope
+  kind: reject
+  source: 600 kW.
+  inputs:
+    fan_type: other_centrifugal
+    input_power: 600 kW
+  expect_error: out_of_scope

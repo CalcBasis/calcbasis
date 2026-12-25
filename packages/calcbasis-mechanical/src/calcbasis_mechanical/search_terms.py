@@ -3056,6 +3056,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/Q-4009": ("AODD pump cost per year", "气动 隔膜泵 用气"),
     "mechanical/Q-4101": ("lobe pump flow at another viscosity", "凸轮转子泵", "转子泵 粘度"),
     "mechanical/Q-4105": ("peristaltic pump flow", "tube pump rpm to flow", "蠕动泵 转速 流量"),
+    "mechanical/Q-4201": ("eductor sizing", "water jet pump efficiency", "喷射泵 流量比 扬程比"),
     "mechanical/Q-4206": (
         "priming time suction pipe",
         "真空泵 引水 时间",
@@ -3073,6 +3074,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "深井抽水光伏板",
         "每天抽水要多大光伏板",
     ),
+    "mechanical/Q-4208": ("borehole hand pump effort", "手动 抽水 力"),
+    "mechanical/Q-4303": ("HPRT pump train saving", "富液 透平 回收 功率"),
     "mechanical/Q-5001": (
         "lift station wet well",
         "sump pump cycling",
@@ -3131,6 +3134,13 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "罐间倒液",
     ),
     "mechanical/Q-6001": ("fan air power", "FTP FSP", "风机轴功率计算", "风机全压和静压", "风机全压静压换算"),
+    "mechanical/Q-6003": (
+        "风机转速提高 功率增加多少",
+        "风机 提速 功率 立方",
+        "fan speed for more air flow",
+        "fan pulley change air flow power",
+        "风机 换皮带轮 风量",
+    ),
     "mechanical/Q-6004": (
         "induced draft fan cold start power",
         "hot gas fan",
@@ -3174,7 +3184,20 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Q-6110": ("minimum conveying velocity duct dust", "dust collector duct size", "除尘 管道 积灰 风速"),
     "mechanical/Q-6111": ("stack draft", "chimney natural draft", "烟囱 自然抽力"),
+    "mechanical/Q-6112": (
+        "风机软连接 风压推力 多大",
+        "软连接 推力",
+        "fan flexible connection thrust restraint",
+        "风管 弯头 推力",
+    ),
+    "mechanical/Q-6205": ("axial fan blade force", "轴流风机 叶片 受力"),
     "mechanical/Q-6206": ("jet fans road tunnel", "公路隧道 射流风机"),
+    "mechanical/Q-6302": (
+        "出口欧盟 风机效率 最低 多少",
+        "欧盟 风机 能效要求",
+        "ErP fan regulation efficiency grade N",
+        "ecodesign fan 327/2011 successor",
+    ),
     "mechanical/Q-7001": (
         "adiabatic compression",
         "gas compressor discharge temp",
@@ -3258,6 +3281,11 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Q-8009": ("clearance pocket size", "余隙腔 多大"),
     "mechanical/Q-8010": ("suction valve losses piston compressor", "活塞压缩机 气阀 损失"),
+    "mechanical/Q-8012": (
+        "quarter wave resonance compressor pipe",
+        "pulsation bottle choke tube frequency",
+        "共振管长 计算",
+    ),
     "mechanical/Q-8101": ("rotary lobe blower", "PD blower", "罗茨风机排气温度"),
     "mechanical/Q-8103": ("Vi screw compressor", "internal volume ratio", "volume index screw", "欠压缩损失"),
     "mechanical/Q-8104": (
@@ -3316,6 +3344,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "汽动 水泵 蒸汽 用量",
         "steam rate of a mechanical drive turbine",
     ),
+    "mechanical/Q-9006": ("reverse Brayton refrigeration COP", "膨胀机 制冷量"),
     "mechanical/Q-9101": (
         "motor load from slip or current",
         "percent load of electric motor from amps",
@@ -3328,6 +3357,26 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "电机 六十赫兹 过载",
         "变频 开到 60 赫兹",
     ),
+    "mechanical/Q-9201": (
+        "how loud is a pump",
+        "pump loudness decibels",
+        "pump noise dBA estimate",
+        "泵 噪声 多少分贝",
+    ),
+    "mechanical/Q-9202": (
+        "离心风机 往风管里传 多大 噪声",
+        "风管 噪声 声功率",
+        "fan noise estimate from flow and pressure",
+        "blade passing frequency increment fan",
+        "风机 噪声 估算",
+    ),
+    "mechanical/Q-9203": (
+        "how loud is an electric motor",
+        "electric motor loudness decibels",
+        "motor sound pressure level TEFC",
+        "电动机 噪声 多少分贝",
+    ),
+    "mechanical/Q-9205": ("reverberant sound level in a room from sound power", "机房 声压级 混响"),
     "mechanical/Q-9303": ("overhaul worn pump pay", "大修 划算"),
     "mechanical/Q-9304": (
         "pump base anchor uplift from torque",

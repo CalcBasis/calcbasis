@@ -1,0 +1,249 @@
+calculation: mechanical/Q-4201
+cases:
+- id: Q-4201-V1
+  title: Sample problem of program I
+  kind: published
+  source: 'NASA TN D-6453: drive 80 psia and 1 lb/s, suction 25 psia and 3 lb/s, area ratio 0.08. Printed: throat
+    0.668 in, nozzle 0.189 in, efficiency 30.2 %, outlet 30 psia, least suction pressure 5.3 psia.'
+  inputs:
+    drive_pressure: 80 psi
+    suction_pressure: 25 psi
+    area_ratio: 0.08
+    flow_ratio: 3
+    suction_flow: 6.19951232908 m**3/h
+    density: 49.33 lb/ft**3
+    vapour_pressure: 0.96 psi
+    cavitation_number: 1.1
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.302
+        unit: '1'
+        rel_tol: 0.003
+      discharge_pressure:
+        value: 206.842719
+        unit: kPa
+        rel_tol: 0.003
+      needed_suction_pressure:
+        value: 36.5422137
+        unit: kPa
+        rel_tol: 0.01
+      nozzle_diameter:
+        value: 4.8006
+        unit: mm
+        rel_tol: 0.003
+      throat_diameter:
+        value: 16.9672
+        unit: mm
+        rel_tol: 0.002
+- id: Q-4201-V2
+  title: Water, area ratio 0.25
+  kind: hand_calculation
+  source: Momentum balance of the throat worked with velocities.
+  inputs:
+    drive_pressure: 600 kPa
+    suction_pressure: 100 kPa
+    area_ratio: 0.25
+    flow_ratio: 1
+    density: 998 kg/m**3
+    vapour_pressure: 2.3 kPa
+    suction_flow: 10 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      head_ratio:
+        value: 0.368509213
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.368509213
+        unit: '1'
+        rel_tol: 1.0e-06
+      discharge_pressure:
+        value: 234.638923
+        unit: kPa
+        rel_tol: 1.0e-06
+      nozzle_velocity:
+        value: 33.2234674
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_suction_pressure:
+        value: 84.919339
+        unit: kPa
+        rel_tol: 1.0e-06
+      limiting_flow_ratio:
+        value: 1.07585391
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_flow_ratio:
+        value: 1.1076389
+        unit: '1'
+        rel_tol: 1.0e-05
+      best_efficiency:
+        value: 0.372249177
+        unit: '1'
+        rel_tol: 1.0e-06
+      drive_flow:
+        value: 10.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      nozzle_diameter:
+        value: 10.3176628
+        unit: mm
+        rel_tol: 1.0e-06
+      throat_diameter:
+        value: 20.6353256
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-4201-V3
+  title: Other losses
+  kind: hand_calculation
+  source: Rougher pump with much head.
+  inputs:
+    drive_pressure: 600 kPa
+    suction_pressure: 100 kPa
+    area_ratio: 0.4
+    flow_ratio: 0.4
+    density: 998 kg/m**3
+    vapour_pressure: 2.3 kPa
+    nozzle_loss: 0.05
+    entry_loss: 0.2
+    throat_loss: 0.15
+    diffuser_loss: 0.2
+  expect:
+    no_warnings: true
+    results:
+      head_ratio:
+        value: 0.640515169
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.256206068
+        unit: '1'
+        rel_tol: 1.0e-06
+      discharge_pressure:
+        value: 295.217692
+        unit: kPa
+        rel_tol: 1.0e-06
+      nozzle_velocity:
+        value: 32.2289453
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_suction_pressure:
+        value: 52.0581202
+        unit: kPa
+        rel_tol: 1.0e-06
+      limiting_flow_ratio:
+        value: 0.539765108
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_flow_ratio:
+        value: 0.46985615
+        unit: '1'
+        rel_tol: 1.0e-05
+      best_efficiency:
+        value: 0.261503935
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4201-V4
+  title: Pump that cavitates
+  kind: hand_calculation
+  source: Suction lift with a large flow ratio.
+  inputs:
+    drive_pressure: 600 kPa
+    suction_pressure: 20 kPa
+    area_ratio: 0.25
+    flow_ratio: 1.5
+    density: 998 kg/m**3
+    vapour_pressure: 2.3 kPa
+  expect:
+    warnings:
+    - cavitation
+    results:
+      head_ratio:
+        value: 0.210420842
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.315631263
+        unit: '1'
+        rel_tol: 1.0e-06
+      discharge_pressure:
+        value: 120.827815
+        unit: kPa
+        rel_tol: 1.0e-06
+      nozzle_velocity:
+        value: 39.2364989
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_suction_pressure:
+        value: 261.571523
+        unit: kPa
+        rel_tol: 1.0e-06
+      limiting_flow_ratio:
+        value: 0.452180779
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_flow_ratio:
+        value: 1.1076389
+        unit: '1'
+        rel_tol: 1.0e-05
+      best_efficiency:
+        value: 0.372249177
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4201-B1
+  title: Exactly at the cavitation limit
+  kind: boundary
+  source: The needed suction pressure equals the given one.
+  inputs:
+    drive_pressure: 600 kPa
+    suction_pressure: 20 kPa
+    area_ratio: 0.25
+    flow_ratio: 0.452180778812357
+    density: 998 kg/m**3
+    vapour_pressure: 2.3 kPa
+  expect:
+    no_warnings: true
+    results:
+      needed_suction_pressure:
+        value: 20.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-4201-R1
+  title: Drive pressure too low
+  kind: reject
+  source: Below the suction pressure.
+  inputs:
+    drive_pressure: 90 kPa
+    suction_pressure: 100 kPa
+    area_ratio: 0.25
+    flow_ratio: 1
+    density: 998 kg/m**3
+    vapour_pressure: 2.3 kPa
+  expect_error: invalid_value
+- id: Q-4201-R2
+  title: Boiling suction liquid
+  kind: reject
+  source: Vapour pressure 100 kPa.
+  inputs:
+    drive_pressure: 600 kPa
+    suction_pressure: 100 kPa
+    area_ratio: 0.25
+    flow_ratio: 1
+    density: 998 kg/m**3
+    vapour_pressure: 100 kPa
+  expect_error: out_of_scope
+- id: Q-4201-R3
+  title: Too much flow
+  kind: reject
+  source: No head is left at a flow ratio of 2.4.
+  inputs:
+    drive_pressure: 600 kPa
+    suction_pressure: 100 kPa
+    area_ratio: 0.25
+    flow_ratio: 2.4
+    density: 998 kg/m**3
+    vapour_pressure: 2.3 kPa
+  expect_error: out_of_scope

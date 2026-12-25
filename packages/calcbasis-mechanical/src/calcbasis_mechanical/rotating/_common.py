@@ -367,3 +367,61 @@ UNBALANCE = _own(
     "Loads of a rotating machine on its base",
     "Weight, torque reaction of drive and machine, and the centrifugal force of a permissible unbalance e·ω = G.",
 )
+
+
+JET_PUMP = Source(
+    title="NASA TN D-6453: FORTRAN programs for the design of liquid-to-liquid jet pumps",
+    publisher="National Aeronautics and Space Administration",
+    year=1971,
+    section="Equations (1) to (10), program I",
+    license_status="public_domain",
+    url="https://ntrs.nasa.gov/citations/19710021919",
+    note="Head ratio, nozzle area and least suction pressure, read on the printed pages 3 to 5; the sample problem of "
+    "program I is a verification case.",
+)
+FAN_RULE = Source(
+    title="Commission Regulation (EU) 2024/1834: ecodesign requirements for fans",
+    publisher="European Union",
+    year=2024,
+    section="Annex II point 1 and Table 1, Annex III point 8",
+    license_status="open_license",
+    url="https://eur-lex.europa.eu/eli/reg/2024/1834/oj",
+    note="Least efficiency and grades that apply from 24 July 2026, read in the Official Journal text.",
+)
+NOISE_MANUAL = Source(
+    title="UFC 3-450-01: noise and vibration control",
+    publisher="U.S. Department of Defense",
+    year=2022,
+    section="Appendix B, sections B-11 to B-13 and B-16",
+    license_status="public_domain",
+    url="https://www.wbdg.org/FFC/DOD/UFC/ufc_3_450_01_2022.pdf",
+    note="Levels and octave band corrections, read on the printed pages. Its conversion of 7.46 kW per hp is a misprint "
+    "for 0.746 and is not used.",
+)
+ROOM_SOUND = _own(
+    "Sound in a room",
+    "Direct sound that spreads over a part of a sphere plus an even diffuse field, whose power is absorbed by the "
+    "surfaces after the first reflection.",
+)
+JET_FORCE = _own(
+    "Momentum balance", "Pressure times area plus the change of the momentum flow is the force on the part."
+)
+ACOUSTIC_PIPE = _own(
+    "Standing waves in a pipe",
+    "Wave equation of a gas column with open or closed ends, and two volumes joined by a tube as spring and mass.",
+)
+AIR_CYCLE = _own(
+    "Air refrigeration cycle",
+    "Compression, cooling and expansion of an ideal gas with isentropic efficiencies.",
+)
+LEVER = _own("Lever and work", "Moments about the pivot, and the work per stroke times the strokes per time.")
+
+HORSEPOWER = 0.745699872  # kW
+
+
+def octave_levels(overall: float, corrections) -> dict:
+    """Octave band levels as outputs level_31 to level_8000 from an overall level and what to subtract."""
+    return {f"level_{band}": overall - c for band, c in zip(OCTAVES, corrections, strict=True)}
+
+
+OCTAVES = (31, 63, 125, 250, 500, 1000, 2000, 4000, 8000)
