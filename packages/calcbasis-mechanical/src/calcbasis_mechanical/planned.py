@@ -6843,6 +6843,162 @@ _PLANNED = (
         keywords=("rebound hammer", "Schmidt hammer strength", "in-situ concrete strength", "carbonation depth correction", "JGJ/T 23", "回弹法", "回弹值 强度换算", "混凝土强度推定值", "泵送混凝土 测强曲线", "碳化深度 修正",),
         related=("mechanical/R-9802", "mechanical/R-9803",),
     ),
+    PlannedCalculation(
+        id="mechanical/K-3210",
+        name="Crane girder with posts and no diagonals (Vierendeel girder)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments and forces in chords and posts of a crane bridge girder without diagonals, with a trolley load that runs along the upper chord and an even load, and its deflection."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("vierendeel girder crane bridge", "open frame girder without diagonals", "crane girder posts moment chord", "vierendeel truss moving load", "空腹桁架 主梁 起重机", "空腹梁 内力 计算", "无斜杆 桁架 桥架", "空腹桁架 移动载荷 挠度",),
+        related=("mechanical/K-5104", "mechanical/K-5103", "mechanical/K-2501",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-3309",
+        name="Trolley frame as a grid of side beams and cross beams",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, wheel loads and sinking of the frame of a crane trolley with two side beams on four wheels and any number of cross beams, with loads from the drum, the sheaves and the drives."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("crane trolley frame grid beam", "trolley frame cross beam moment", "hoist trolley side beam strength", "trolley wheel loads frame stiffness", "小车架 强度 计算", "小车架 纵梁 横梁 弯矩", "起重小车 车架 平面梁格", "小车架 刚度 变形",),
+        related=("mechanical/K-3308", "mechanical/K-3306", "mechanical/K-3307", "mechanical/K-3312", "mechanical/K-6312",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-3311",
+        name="Bridge crane with two girders and rigid end carriages as a grid",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, torque, deflections and wheel loads of a crane bridge with two girders that are joined rigidly to the end carriages, with different trolley loads on the two girders."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("double girder bridge crane grid", "rigid end carriage girder clamp moment", "load share two crane girders", "bridge crane end carriage torsion stiffness", "双梁桥架 载荷分配", "主梁 端梁 刚性连接 弯矩", "桥架 整体刚度 端梁 扭转", "桥式起重机 空间 梁格",),
+        related=("mechanical/K-3302", "mechanical/K-3006", "mechanical/K-2501", "mechanical/K-3305",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-3403",
+        name="Gantry crane leg in its own plane: L, C, U and A legs",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, forces and corner loads of a gantry crane leg in the plane across the girder, for legs in the shape of L, C, U or A, from the girder load beside the middle and a force along the rails."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("gantry crane leg plane moment", "L leg gantry crane single girder", "C leg gantry moment knee", "A frame gantry leg forces braking", "U frame gantry leg sill beam", "支腿平面 内力 门式起重机", "L形支腿 弯矩", "C形支腿 计算", "A形支腿 U形支腿 门吊",),
+        related=("mechanical/K-3402", "mechanical/K-3408", "mechanical/K-3409", "mechanical/K-3411", "mechanical/K-2407",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-4005",
+        name="Lattice boom with side load: second-order moment and shift",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Sideways shift of the head of a lattice boom and the moment at its foot, with the axial force on the bent boom, the own weight, side wind, a lean from the start and the ropes that pull the head back."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("lattice boom side load deflection second order", "boom side deflection limit 2 percent", "crane boom sideways moment p-delta", "boom amplification axial force side load", "桁架臂 侧向载荷 二阶弯矩", "起重臂 旁弯 挠度 放大", "臂架 侧载 臂头 位移", "臂架 回转平面 二阶 效应",),
+        related=("mechanical/K-4004", "mechanical/K-4001", "mechanical/K-4002", "mechanical/K-4012",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-4010",
+        name="Jib on a crane boom: stays, strut and forces on the boom head",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Forces in the front stay, back stay, strut and jib of a crane boom with a fixed or luffing jib at its head, and what they do to the boom, from the load, the jib weight and the angles."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("fixed jib crane boom stay force", "luffing jib strut back stay", "fly jib forces boom head", "jib mast pendant force crawler crane", "副臂 拉索 撑杆 内力", "固定副臂 塔式副臂 受力", "主臂 臂头 副臂 压力", "履带吊 副臂 前拉板 后拉板",),
+        related=("mechanical/K-4001", "mechanical/K-4012", "mechanical/K-4004", "mechanical/K-4205", "mechanical/K-5107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-4110",
+        name="Telescopic boom deflection with play and axial force",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Shift of the head of a telescopic boom from bending of its sections, play at the overlaps and the axial force on the bent boom, in the luffing plane or to the side, with the largest moment."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("telescopic boom deflection play overlap", "telescopic boom second order moment", "boom section clearance head deflection", "truck crane boom deflection calculation", "伸缩臂 挠度 计算", "伸缩臂 搭接间隙 附加挠度", "吊臂 二阶 弯矩 轴向力", "多节臂 臂头 位移",),
+        related=("mechanical/K-4106", "mechanical/K-4101", "mechanical/K-4102", "mechanical/K-4104", "mechanical/K-4109",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-5002",
+        name="Free standing tower crane: moments with the bent shape",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments along the mast of a free standing tower crane with the vertical load on the bent mast, own weight, wind, a lean and a base that can turn, with top shift, buckling factor and leg forces."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("tower crane mast second order moment", "free standing tower crane p-delta", "tower crane base moment deflection", "mast bending moment over height tower crane", "塔身 弯矩 二阶 效应", "塔机 独立高度 塔身 弯矩包络", "塔身 顶部 位移 附加弯矩", "塔吊 独立状态 塔身 主肢 内力",),
+        related=("mechanical/K-5201", "mechanical/K-5202", "mechanical/K-5009", "mechanical/K-4005",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-5202",
+        name="Tower crane mast on elastic wall ties",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tie forces, moments and shift of a tower crane mast when wall ties and the wall give way a little, with ties at any height and of any stiffness, compared with stiff ties."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("tower crane mast elastic ties reaction", "wall tie stiffness tower crane", "tower crane tie force spring support", "mast on elastic supports tie-in", "塔机 附着 弹性支承 反力", "附着点 刚度 塔身 弯矩", "附着杆 变形 附着力", "塔吊 附墙 弹性 支座 计算",),
+        related=("mechanical/K-5201", "mechanical/K-5203", "mechanical/K-5204", "mechanical/K-5002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-5206",
+        name="Tower crane: free height above the top tie and number of ties",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest height of a tower crane mast that stands free and above its top wall tie, from the moment that the mast can carry and a safety against buckling, and the number of ties for a wanted height."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("tower crane maximum free height above tie", "tower crane number of ties height", "free standing height mast moment limit", "tie spacing tower crane mast", "塔机 附着间距 计算", "塔吊 最大自由高度", "塔机 独立高度 反算", "附着 道数 起升高度",),
+        related=("mechanical/K-5201", "mechanical/K-5202", "mechanical/K-5002", "mechanical/K-5205", "mechanical/K-5009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6002",
+        name="Outrigger loads of a mobile crane with a chassis that twists",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Loads of the four outriggers of a mobile crane when the chassis twists and the feet give way by different amounts, for one slew angle or the worst one, compared with a stiff chassis."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("outrigger load flexible chassis", "mobile crane outrigger reaction torsion stiffness frame", "four outriggers uneven ground stiffness", "truck crane support load chassis twist", "支腿 反力 车架 柔度", "汽车吊 支腿 压力 车架 扭转", "四支点 支腿反力 弹性", "支腿 载荷 车架 刚度 分配",),
+        related=("mechanical/K-6001", "mechanical/K-6003", "mechanical/K-6004", "mechanical/K-7002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6302",
+        name="Pretension of a guy rope and its pull after the mast head moves",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pull in a guy rope when the head of the mast moves toward or away from its anchor, with stretch and sag of the rope, and sag and swing frequency for checking the pretension on site."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("guy rope pretension sag", "guyed mast rope pull displacement", "Ernst modulus guy rope", "缆风绳 初拉力", "缆风绳 垂度 张力", "桅杆 缆风 刚度",),
+        related=("mechanical/K-6301", "mechanical/K-6306", "mechanical/K-6304", "mechanical/K-7106",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6308",
+        name="Track rope of a cable crane: pull after load and temperature change",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pull and sag of the fixed track rope of a cable crane or cableway when a load comes on it, the temperature changes or an anchor moves, from the pull that was measured without load."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("track rope tension temperature change load", "cable crane rope state equation", "cableway rope sag anchored both ends", "suspended rope tension from stringing to loaded", "缆索起重机 承载索 张力 温度", "承载索 状态方程", "缆索吊 主索 垂度 张力", "主索 安装张力 荷载 温度 变化",),
+        related=("mechanical/K-6306", "mechanical/K-6307", "mechanical/K-6302",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

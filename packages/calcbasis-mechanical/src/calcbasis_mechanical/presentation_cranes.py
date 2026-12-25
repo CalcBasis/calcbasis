@@ -97,6 +97,129 @@ CRANE_GROUPS = {
 }
 
 CRANES = {
+    "mechanical/K-3210": {
+        "group": "crane-girders",
+        "slug": "k-3210-vierendeel-crane-girder",
+        "guidance": (
+            "Use this for a girder without diagonals, for example with a walkway or drives inside. If it "
+            "bends too much, first compare the deflection with the one for panels that do not rack: shorter "
+            "panels or stiffer posts then help more than larger chords. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-3309": {
+        "group": "crane-girders",
+        "slug": "k-3309-trolley-frame-grid",
+        "guidance": (
+            "Use this for a trolley frame with several cross beams. Put the drum bearings, the sheaves and "
+            "the gearbox in as loads on their cross beams. Leave the torsion constant of the side beams out "
+            "for open sections, and give it for box sections. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-3311": {
+        "group": "crane-girders",
+        "slug": "k-3311-double-girder-bridge-grid",
+        "guidance": (
+            "Use this when the two girders of a bridge carry different trolley loads or when the joint at "
+            "the end carriage must be designed. Girders with the same load do not help each other. Take the "
+            "moment at the girder end into the check of the bolted or welded joint. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-3403": {
+        "group": "crane-girders",
+        "slug": "k-3403-gantry-leg-plane",
+        "guidance": (
+            "Use this to compare leg shapes of a gantry crane or to size one leg and its sill beam. L and C "
+            "legs give room for the load to pass, but their foot carries the full moment. A and U legs share "
+            "it. Run braking in both directions, because the load beside the middle adds to one of them. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/K-4005": {
+        "group": "crane-booms",
+        "slug": "k-4005-boom-second-order",
+        "guidance": (
+            "Use this for a long crawler or truck crane boom with side load. Start with a lean of 1 to 2 mm "
+            "for each metre and the rope share from K-4004. If the moment grows by more than about a half, a "
+            "stiffer boom helps more than a stronger steel. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-4010": {
+        "group": "crane-booms",
+        "slug": "k-4010-boom-jib-forces",
+        "guidance": (
+            "Use this for a fixed or luffing jib on a lattice boom. Take the push and the cross force at the "
+            "boom head into the check of the boom. A longer strut lowers the pull of the stays and the push "
+            "in the jib. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-4110": {
+        "group": "crane-booms",
+        "slug": "k-4110-telescopic-boom-deflection",
+        "guidance": (
+            "Use this for the shift of the head of a telescopic boom under load, once in the luffing plane "
+            "and once to the side. If the part from play is large, longer overlaps help more than thicker "
+            "plates. Take the largest moment into the check of the section. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-5002": {
+        "group": "crane-towers",
+        "slug": "k-5002-tower-second-order",
+        "guidance": (
+            "Use this for a tower crane that stands free, before the first wall tie. Run the case at work "
+            "and the storm case. Give the stiffness of the base if the crane stands on soil or on a cross "
+            "base, because a base that turns adds a lot to the shift of the top. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-5202": {
+        "group": "crane-towers",
+        "slug": "k-5202-mast-elastic-ties",
+        "guidance": (
+            "Use this for a tower crane that is tied to a building. Compare the top tie with the value for "
+            "stiff ties: soft ties move load down to the next tie. Take the stiffness from the tie bars and "
+            "the wall together, and repeat the run for every climbing stage. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-5206": {
+        "group": "crane-towers",
+        "slug": "k-5206-tower-crane-tie-spacing",
+        "guidance": (
+            "Use this at the start of a high-rise project to see how many wall ties a tower crane needs. Run "
+            "the case at work and the storm case and take the smaller height. Then check the chosen ties "
+            "with K-5202, because real ties and walls give way. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-6002": {
+        "group": "crane-stability",
+        "slug": "k-6002-outriggers-flexible-chassis",
+        "guidance": (
+            "Use this for the largest outrigger load of a truck crane whose chassis twists. Leave the "
+            "slewing angle out to search all angles. If you do not know the torsional stiffness, run a low "
+            "and a high value and size the pads for the larger load. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-6302": {
+        "group": "crane-booms",
+        "slug": "k-6302-guy-pretension",
+        "guidance": (
+            "Use this to choose the pretension of the guys of a derrick or lifting mast. A guy with too "
+            "little pretension hangs through and holds the mast only after a large movement. If the modulus "
+            "with sag is far below the modulus of the rope, raise the pretension. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-6308": {
+        "group": "crane-booms",
+        "slug": "k-6308-track-rope-tension-state",
+        "guidance": (
+            "Use this for the track rope of a cable crane that is fixed at both ends. Run the coldest day "
+            "for the largest pull and the warmest day for the largest sag. If the safety is too low, more "
+            "sag lowers the pull more cheaply than a thicker rope. It is part of the hosted service."
+        ),
+    },
     "mechanical/K-1001": {
         "group": "crane-loads",
         "slug": "k-1001-crane-classification",
