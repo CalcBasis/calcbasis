@@ -7008,7 +7008,7 @@ _PLANNED = (
             "Number of lifts and years until a welded detail of a crane girder fails in fatigue, from the lifts of a working day, the stress history while the trolley moves, rainflow counting and the damage sum."
         ),
         methods=("EN 1993-1-9:2005 fatigue lines; linear damage sum with rainflow counting",),
-        keywords=("crane girder fatigue life moving trolley", "rainflow miner damage crane girder", "remaining fatigue life overhead crane girder", "load spectrum trolley stress history", "起重机主梁 疲劳寿命", "主梁 设计寿命 雨流计数 累积损伤", "移动小车 应力谱 Miner", "桥式起重机 疲劳 载荷谱",),
+        keywords=("行车主梁 还能用多少年", "主梁 剩余 使用年限 每年 吊几次", "crane girder fatigue life moving trolley", "rainflow miner damage crane girder", "remaining fatigue life overhead crane girder", "load spectrum trolley stress history", "起重机主梁 疲劳寿命", "主梁 设计寿命 雨流计数 累积损伤", "移动小车 应力谱 Miner", "桥式起重机 疲劳 载荷谱",),
         related=("mechanical/K-2201", "mechanical/K-2208", "mechanical/K-3012", "mechanical/K-8206", "mechanical/G-8301",),
     ),
     PlannedCalculation(
@@ -7020,7 +7020,7 @@ _PLANNED = (
             "Buckling safety of every web panel and of the top flange of a crane box girder, panel by panel along the span, with the worst place of the trolley for each panel, by IS 807."
         ),
         methods=("IS 807:2006",),
-        keywords=("crane box girder web panel buckling along span", "moving trolley web plate stability check", "IS 807 clause 16 web panels stiffeners", "longitudinal stiffener box girder buckling", "主梁 腹板 区格 稳定 逐格", "箱形梁 腹板 局部稳定 移动小车", "横向加劲肋 纵向加劲肋 区格校核", "起重机 主梁 腹板 屈曲",),
+        keywords=("行车主梁 腹板 加劲肋 间距 沿全跨 哪一格 最危险", "crane box girder web panel buckling along span", "moving trolley web plate stability check", "IS 807 clause 16 web panels stiffeners", "longitudinal stiffener box girder buckling", "主梁 腹板 区格 稳定 逐格", "箱形梁 腹板 局部稳定 移动小车", "横向加劲肋 纵向加劲肋 区格校核", "起重机 主梁 腹板 屈曲",),
         related=("mechanical/K-2301", "mechanical/K-3012", "mechanical/K-2309", "mechanical/K-3102", "mechanical/K-3015",),
     ),
     PlannedCalculation(
@@ -7044,7 +7044,7 @@ _PLANNED = (
             "Depth, width and plate thicknesses of the lightest box girder of a bridge crane that meets strength, plate buckling, deflection and the proportions of IS 807 at the same time."
         ),
         methods=("IS 807:2006",),
-        keywords=("lightest crane box girder design", "minimum weight bridge crane girder optimization", "optimum box girder depth plate thickness", "crane girder sizing strength deflection buckling", "箱形主梁 最小自重 优化", "起重机主梁 截面 选型 自动", "主梁 梁高 板厚 优化设计", "桥式起重机 主梁 轻量化",),
+        keywords=("行车主梁 截面 取多大", "最轻 主梁 截面 吨 米跨", "lightest crane box girder design", "minimum weight bridge crane girder optimization", "optimum box girder depth plate thickness", "crane girder sizing strength deflection buckling", "箱形主梁 最小自重 优化", "起重机主梁 截面 选型 自动", "主梁 梁高 板厚 优化设计", "桥式起重机 主梁 轻量化",),
         related=("mechanical/K-3012", "mechanical/K-2314", "mechanical/K-2501", "mechanical/K-2309", "mechanical/K-2214",),
     ),
     PlannedCalculation(
@@ -7116,7 +7116,7 @@ _PLANNED = (
             "Checks the results of an old calculation at a higher rated load, gives the largest load that every check allows, and the lifts that are left before fatigue ends the life."
         ),
         methods=("Statics of rigid bodies and elastic beams (own derivation)",),
-        keywords=("crane uprating structural check", "increase rated capacity of a crane", "crane modernization higher load", "crane derating largest allowable load", "remaining life after uprating", "起重机 增容 改造 结构复核", "提高额定起重量 校核", "起重机 降载使用 允许起重量", "改造后 剩余寿命",),
+        keywords=("旧行车 改成 更大吨位", "行车 加大 吨位 结构 重新核对", "crane uprating structural check", "increase rated capacity of a crane", "crane modernization higher load", "crane derating largest allowable load", "remaining life after uprating", "起重机 增容 改造 结构复核", "提高额定起重量 校核", "起重机 降载使用 允许起重量", "改造后 剩余寿命",),
         related=("mechanical/K-8206", "mechanical/K-8201", "mechanical/K-8209", "mechanical/K-8210", "mechanical/K-2214",),
     ),
     PlannedCalculation(
@@ -7128,7 +7128,7 @@ _PLANNED = (
             "Strength, wheel pressure, plate buckling, deflection, proportions and fatigue of a welded box girder of a bridge crane in one report, with the governing check."
         ),
         methods=("IS 807:2006",),
-        keywords=("bridge crane girder calculation report", "complete check of a crane box girder", "IS 807 crane girder verification", "overhead crane girder strength stability deflection fatigue", "crane structure check summary", "桥式起重机 主梁 校核报告", "起重机 金属结构 成套计算", "箱形主梁 强度 稳定 刚度 疲劳", "主梁 计算书",),
+        keywords=("行车主梁 强度 稳定 挠度 疲劳 一次 校核 完", "bridge crane girder calculation report", "complete check of a crane box girder", "IS 807 crane girder verification", "overhead crane girder strength stability deflection fatigue", "crane structure check summary", "桥式起重机 主梁 校核报告", "起重机 金属结构 成套计算", "箱形主梁 强度 稳定 刚度 疲劳", "主梁 计算书",),
         related=("mechanical/K-3012", "mechanical/K-2314", "mechanical/K-3015", "mechanical/K-2214", "mechanical/K-2501",),
     ),
 )  # fmt: skip
