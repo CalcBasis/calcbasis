@@ -48,6 +48,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'tilted-gap' | 'wall-in-wind' | 'pool-fire' | 'sun-path' | 'frost-layer' | 'borehole-tubes' | 'soil-grains' | 'glazing-panes' | 'powder-vacuum'
   | 'sphere-in-flow' | 'recovery-skin' | 'annulus-gap' | 'bed-gas-solid' | 'bed-grains' | 'gas-blend' | 'louvre-rays' | 'wall-damping' | 'index-scale'
   | 'two-arcs' | 'radiating-fin' | 'gas-heated-wall' | 'uneven-slab' | 'melting-curve' | 'free-bodies' | 'mirror-surfaces' | 'band-emissivity' | 'plate-collector' | 'shallow-trench' | 'patch-heater'
   | 'buried-body' | 'two-cylinders' | 'rectangle-field' | 'flux-steps' | 'stratified-tank' | 'annulus-heated' | 'round-jet' | 'jet-array' | 'heat-network' | 'ground-loop-pipes' | 'hall-heat-load' | 'quench-cooling' | 'induction-bar' | 'soft-vacuum'
@@ -7639,6 +7640,56 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'index-scale', title: 'The scale of the index',
     labels: { tpi: 'TPI', tpic: 'TPI_c', tpim: 'TPI_m', C: 'C', tc: 't_c' },
     caption: 'Each 12.5 points stand for 1 K more at the inside surface.',
+  },
+  'mechanical/H-3204': {
+    figure: 'tilted-gap', title: 'Gas between two tilted plates',
+    labels: { phi: 'φ', s: 's', t1: 't_1', t2: 't_2', q: 'q', hr: 'h_r' },
+    caption: 'With the warm plate above, the gas comes to rest and the layer insulates better.',
+  },
+  'mechanical/H-3207': {
+    figure: 'wall-in-wind', title: 'Wind along a warm wall',
+    labels: { v: 'v', tf: 't_f', ts: 't_s', hf: 'h_f', hn: 'h_n', L: 'L', H: 'H' },
+    caption: 'On a high warm wall natural convection stays strong even in some wind.',
+  },
+  'mechanical/H-4206': {
+    figure: 'pool-fire', title: 'Fire in a dike',
+    labels: { D: 'D_e', S: 'S', Hf: 'H_f', E: 'E', q: 'q', x: 'x', F: 'F' },
+    caption: 'A wall hides the bright lower part of the flame.',
+  },
+  'mechanical/H-4301': {
+    figure: 'sun-path', title: 'The sun over the horizon',
+    labels: { el: 'α_s', az: 'a_s', H: 'H', L: 'L', noon: 'τ_n', rise: 'τ_r', set: 'τ_u' },
+    caption: 'At solar noon the sun stands highest and the shadow is shortest.',
+  },
+  'mechanical/H-5204': {
+    figure: 'frost-layer', title: 'Frost on a cold plate',
+    labels: { v: 'v', tf: 't_f', RH: 'RH', ts: 't_s', tw: 't_w', x: 'x', L: 'L', kf: 'k_f', h: 'h', q: 'q' },
+    caption: 'The surface warms up as the frost grows, which slows the growth.',
+  },
+  'mechanical/H-6201': {
+    figure: 'borehole-tubes', title: 'Pipes in a borehole',
+    labels: { Db: 'D_b', do: 'd_o', cs: 'c_s', kb: 'k_b', ks: 'k_s', H: 'H', V: 'V', Rb: 'R_b' },
+    caption: 'Legs close to the wall of the borehole and far from each other work best.',
+  },
+  'mechanical/H-6205': {
+    figure: 'soil-grains', title: 'Water between the grains',
+    labels: { kd: 'k_d', kf: 'k_f', k: 'k', Sr: 'S_r', rd: 'ρ_d', n: 'n' },
+    caption: 'Quartz grains conduct several times better than other minerals.',
+  },
+  'mechanical/H-7206': {
+    figure: 'glazing-panes', title: 'Heat through a double pane',
+    labels: { te: 't_e', ti: 't_i', tso: 't_so', ts: 't_s', he: 'h_e', hi: 'h_i', v: 'v', q: 'q', d: 'd_i', s: 's_i', Nu: 'Nu', eps: 'ε_o' },
+    caption: 'The inner face decides whether the room feels cold and whether the pane fogs.',
+  },
+  'mechanical/H-7405': {
+    figure: 'wall-damping', title: 'A daily wave through the wall',
+    labels: { L: 'd_i', R: 'k_i', dTo: 'A_e', dTi: 'q_1', fo: 'R_se', fi: 'R_si', T: 'φ_12', U: 'Y_12' },
+    caption: 'The peak arrives inside hours later and much smaller.',
+  },
+  'mechanical/H-9004': {
+    figure: 'powder-vacuum', title: 'Powder in a double wall',
+    labels: { tc: 't_c', tw: 't_w', d: 'd', q: 'q', kv: 'k_v', ka: 'k_a', p: 'p', pg: 'p_g', km: 'k_m' },
+    caption: 'Below the good vacuum more pumping brings hardly anything.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

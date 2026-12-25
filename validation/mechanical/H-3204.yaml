@@ -1,0 +1,271 @@
+calculation: mechanical/H-3204
+cases:
+- id: H-3204-V1
+  title: Collector cover tilted by 45°
+  kind: hand_calculation
+  source: Ra = 17 150; equation of Hollands and others by hand.
+  inputs:
+    tilt: 45 deg
+    gap: 20 mm
+    warm_temperature: 60 degC
+    cold_temperature: 30 degC
+    gas: other
+    conductivity: 0.027 W/(m*K)
+    kinematic_viscosity: 17.5 mm**2/s
+    prandtl: 0.71
+    warm_emissivity: 0.95
+    cold_emissivity: 0.9
+  expect:
+    no_warnings: true
+    results:
+      rayleigh:
+        value: 17150.7154
+        unit: '1'
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 2.34290401
+        unit: '1'
+        rel_tol: 1.0e-06
+      convection_coefficient:
+        value: 3.16292041
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      convection_flux:
+        value: 94.8876122
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      radiation_coefficient:
+        value: 6.29035077
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      total_coefficient:
+        value: 9.45327118
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      total_flux:
+        value: 283.598135
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.105783488
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-3204-V2
+  title: Upright layer
+  kind: hand_calculation
+  source: Equation of ElSherbiny and others by hand.
+  inputs:
+    tilt: 90 deg
+    gap: 20 mm
+    warm_temperature: 60 degC
+    cold_temperature: 30 degC
+    gas: other
+    conductivity: 0.027 W/(m*K)
+    kinematic_viscosity: 17.5 mm**2/s
+    prandtl: 0.71
+    height: 1 m
+  expect:
+    no_warnings: true
+    results:
+      nusselt:
+        value: 1.52756416
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.484916287
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-3204-V3
+  title: Tilted by 75°
+  kind: hand_calculation
+  source: Half way between the values for 60° and 90°.
+  inputs:
+    tilt: 75 deg
+    gap: 20 mm
+    warm_temperature: 60 degC
+    cold_temperature: 30 degC
+    gas: other
+    conductivity: 0.027 W/(m*K)
+    kinematic_viscosity: 17.5 mm**2/s
+    prandtl: 0.71
+  expect:
+    no_warnings: true
+    results:
+      nusselt:
+        value: 1.80302487
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3204-V4
+  title: Warm plate above, tilted by 30°
+  kind: hand_calculation
+  source: Nu = 1 + (Nu_v − 1)·sin 150°.
+  inputs:
+    tilt: 30 deg
+    gap: 20 mm
+    warm_temperature: 60 degC
+    cold_temperature: 30 degC
+    gas: other
+    conductivity: 0.027 W/(m*K)
+    kinematic_viscosity: 17.5 mm**2/s
+    prandtl: 0.71
+    warm_side: upper
+  expect:
+    no_warnings: true
+    results:
+      nusselt:
+        value: 1.26378208
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3204-B1
+  title: Warm plate above, level
+  kind: boundary
+  source: 'Still gas: h = k/s.'
+  inputs:
+    tilt: 0 deg
+    gap: 20 mm
+    warm_temperature: 60 degC
+    cold_temperature: 30 degC
+    gas: other
+    conductivity: 0.027 W/(m*K)
+    kinematic_viscosity: 17.5 mm**2/s
+    prandtl: 0.71
+    warm_side: upper
+  expect:
+    results:
+      nusselt:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      convection_coefficient:
+        value: 1.35
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-3204-B2
+  title: Thin level layer
+  kind: boundary
+  source: Below Ra = 1708 the gas stays still.
+  inputs:
+    tilt: 0 deg
+    gap: 8 mm
+    warm_temperature: 60 degC
+    cold_temperature: 30 degC
+    gas: other
+    conductivity: 0.027 W/(m*K)
+    kinematic_viscosity: 17.5 mm**2/s
+    prandtl: 0.71
+  expect:
+    results:
+      nusselt:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rayleigh:
+        value: 1097.64579
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3204-V5
+  title: Air, properties worked out
+  kind: cross_check
+  source: Properties of air from CoolProp.
+  inputs:
+    tilt: 45 deg
+    gap: 25 mm
+    warm_temperature: 70 degC
+    cold_temperature: 30 degC
+  expect:
+    no_warnings: true
+    results:
+      rayleigh:
+        value: 41358.4407
+        unit: '1'
+        rel_tol: 0.03
+      convection_coefficient:
+        value: 3.35881407
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+- id: H-3204-V6
+  title: Argon, upright
+  kind: cross_check
+  source: Properties of argon from CoolProp.
+  inputs:
+    tilt: 90 deg
+    gap: 16 mm
+    warm_temperature: 20 degC
+    cold_temperature: 0 degC
+    gas: argon
+  expect:
+    no_warnings: true
+    results:
+      rayleigh:
+        value: 11904.4584
+        unit: '1'
+        rel_tol: 0.03
+      convection_coefficient:
+        value: 1.40565431
+        unit: W/(m**2*K)
+        rel_tol: 0.02
+- id: H-3204-P1
+  title: Wide and short layer
+  kind: hand_calculation
+  source: Warnings for the Rayleigh number and the height.
+  inputs:
+    tilt: 45 deg
+    gap: 100 mm
+    warm_temperature: 60 degC
+    cold_temperature: 30 degC
+    gas: other
+    conductivity: 0.027 W/(m*K)
+    kinematic_viscosity: 17.5 mm**2/s
+    prandtl: 0.71
+    height: 1 m
+  expect:
+    warnings:
+    - rayleigh_range
+    - short_layer
+    results:
+      nusselt:
+        value: 7.81946621
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3204-R1
+  title: Temperatures exchanged
+  kind: reject
+  source: The warm plate has to be the warmer one.
+  inputs:
+    tilt: 45 deg
+    gap: 20 mm
+    warm_temperature: 20 degC
+    cold_temperature: 30 degC
+    gas: other
+    conductivity: 0.027 W/(m*K)
+    kinematic_viscosity: 17.5 mm**2/s
+    prandtl: 0.71
+  expect_error: out_of_scope
+- id: H-3204-R2
+  title: One emissivity
+  kind: reject
+  source: The radiation needs both.
+  inputs:
+    tilt: 45 deg
+    gap: 20 mm
+    warm_temperature: 60 degC
+    cold_temperature: 30 degC
+    gas: other
+    conductivity: 0.027 W/(m*K)
+    kinematic_viscosity: 17.5 mm**2/s
+    prandtl: 0.71
+    warm_emissivity: 0.9
+  expect_error: missing_input
+- id: H-3204-R3
+  title: Properties left out
+  kind: reject
+  source: Another gas needs them.
+  inputs:
+    tilt: 45 deg
+    gap: 20 mm
+    warm_temperature: 60 degC
+    cold_temperature: 30 degC
+    gas: other
+    conductivity: 0.027 W/(m*K)
+    kinematic_viscosity: 17.5 mm**2/s
+  expect_error: missing_input

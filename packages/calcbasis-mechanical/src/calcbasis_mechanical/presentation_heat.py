@@ -157,6 +157,15 @@ HEAT_GROUPS = {
             "windows and the limits for each climatic zone."
         ),
     },
+    "building-thermal": {
+        "name": "Windows and walls: general methods",
+        "name_zh": "门窗与墙体热工（通用方法）",
+        "description": (
+            "Heat through glazing and layered walls by general physical methods, without the rules of a "
+            "national code: multiple panes with gas and coatings, and walls under the daily swing of the "
+            "temperature."
+        ),
+    },
 }
 
 HEAT_SYMBOLS = {
@@ -232,6 +241,7 @@ HEAT_SYMBOLS = {
     "ε_2i": r"\varepsilon_{2i}",
     "ε_1m": r"\varepsilon_{1m}",
     "ε_2m": r"\varepsilon_{2m}",
+    "Δt_i": r"\Delta t_i",
 }
 
 HEAT = {
@@ -3398,6 +3408,204 @@ HEAT = {
             r"q_p = 0.46 \, TPI_c, \quad Q_p = q_p A",
             r"q_w = S q_s + U_w \Delta t",
             r"S \le 0.5 \ (0.3 \ \text{with air conditioning}), \quad U_w \le 6.51 \ \text{W/(m}^2 \, \text{K)}",
+        ],
+    },
+    "mechanical/H-3204": {
+        "group": "convection",
+        "slug": "h-3204-tilted-gas-layer",
+        "featured_case": "H-3204-V1",
+        "guidance": (
+            "Use this for the air space of a solar collector, a roof window or a cavity in a wall or "
+            "roof. Give both emissivities, since radiation is often more than half. A whole window is in "
+            "mechanical/H-7206."
+        ),
+        "formulas_latex": [
+            r"Ra = \frac{g \beta (t_1 - t_2) s^3 Pr}{\nu^2}, \quad \beta = \frac{1}{T_m}",
+            r"\varphi_1 = \varphi \quad \text{(warm plate below)}, \quad \varphi_1 = 180^\circ - \varphi \quad \text{(warm plate above)}",
+            r"\begin{gathered} Nu = 1 + 1.44 \left[ 1 - \frac{1708}{Ra \cos \varphi_1} \right] \left[ 1 - \frac{1708 (\sin 1.8 \varphi_1)^{1.6}}{Ra \cos \varphi_1} \right] \\ {} + \left[ \left( \frac{Ra \cos \varphi_1}{5830} \right)^{1/3} - 1 \right] \quad (\varphi_1 \le 60^\circ) \end{gathered}",
+            r"Nu_v = [1 + (0.0303 \, Ra^{0.402})^{11}]^{1/11} \quad (\varphi_1 = 90^\circ)",
+            r"Nu = Nu_{60} + \frac{\varphi_1 - 60^\circ}{30^\circ} (Nu_v - Nu_{60}) \quad (60^\circ < \varphi_1 < 90^\circ)",
+            r"Nu = 1 + (Nu_v - 1) \sin \varphi_1 \quad (\varphi_1 > 90^\circ)",
+            r"h_c = \frac{Nu \, k}{s}, \quad q_c = h_c (t_1 - t_2)",
+            r"h_r = \frac{\sigma (T_1^4 - T_2^4)}{(1 / \varepsilon_1 + 1 / \varepsilon_2 - 1)(T_1 - T_2)}",
+            r"h_t = h_c + h_r, \quad q = h_t (t_1 - t_2), \quad R = \frac{1}{h_t}",
+        ],
+    },
+    "mechanical/H-3207": {
+        "group": "convection",
+        "slug": "h-3207-mixed-convection-wall",
+        "featured_case": "H-3207-V1",
+        "guidance": (
+            "Use this for tank walls, receivers and house walls on a day with little wind. The two "
+            "coefficients must not be added: the larger one counts almost alone. Radiation comes on top."
+        ),
+        "formulas_latex": [
+            r"h = (h_f^a + h_n^a)^{1/a}",
+            r"Q = h L H (t_s - t_f)",
+            r"\begin{gathered} Re_L = \frac{\rho v L}{\mu} \\ Gr_H = g \beta |t_s - t_f| H^3 \left( \frac{\rho}{\mu} \right)^2, \quad \beta = \frac{1}{T_m} \end{gathered}",
+            r"h_n = \left\{ 0.825 + \frac{0.387 \, Ra^{1/6}}{[1 + (0.492 / Pr)^{9/16}]^{8/27}} \right\}^2 \frac{k}{H}, \quad Ra = Gr_H Pr",
+            r"\begin{gathered} Ri = \frac{Gr_H}{Re_L^2} \\ m = 1 \ (Ri < 0.7), \quad m = 2 \ (0.7 \le Ri \le 10), \quad m = 3 \ (Ri > 10) \end{gathered}",
+        ],
+    },
+    "mechanical/H-4206": {
+        "group": "thermal-radiation",
+        "slug": "h-4206-pool-fire-radiation",
+        "featured_case": "H-4206-V1",
+        "guidance": (
+            "Use this to place tanks with flammable liquids away from people and buildings. Read the "
+            "burning rate per area of the liquid from a table. The method is a screening guide of the "
+            "U.S. housing department: an open flame without soot."
+        ),
+        "formulas_latex": [
+            r"D_e = \sqrt{\frac{4 W B}{\pi}} \quad \text{(rectangle)}",
+            r"\chi = 0.35 \, e^{-0.05 D_e} \quad \text{(liquid)}, \quad \chi = 0.20 \quad \text{(gas)}",
+            r"E = 100 \ \text{kW/m}^2 \quad \text{(no wall)}, \quad E = 50 \ \text{kW/m}^2 \quad \text{(wall)}",
+            r"H_f = \frac{\chi D_e q_f}{4 E} - x, \quad D_e \le 20 \ \text{m}",
+            r"F = \sqrt{F_v^2 + F_h^2}",
+            r"q = F E \quad \text{(liquid)}, \quad q = \frac{\chi Q}{4 \pi S^2} \quad \text{(gas)}",
+        ],
+    },
+    "mechanical/H-4301": {
+        "group": "thermal-radiation",
+        "slug": "h-4301-sun-position",
+        "featured_case": "H-4301-V1",
+        "guidance": (
+            "Use this for shading, solar gains and the length of shadows. Enter the clock time and its "
+            "zone, with one hour more in summer time. The angles are good to about half a degree."
+        ),
+        "formulas_latex": [
+            r"\gamma = \frac{2 \pi}{n} \left( N - 1 + \frac{\tau - 12}{24} \right), \quad n = 365 \ \text{or} \ 366",
+            r"\begin{gathered} E_t = 229.18 \, (0.000075 + 0.001868 \cos \gamma - 0.032077 \sin \gamma \\ {} - 0.014615 \cos 2 \gamma - 0.040849 \sin 2 \gamma) \end{gathered}",
+            r"\begin{gathered} \delta = 0.006918 - 0.399912 \cos \gamma + 0.070257 \sin \gamma - 0.006758 \cos 2 \gamma \\ {} + 0.000907 \sin 2 \gamma - 0.002697 \cos 3 \gamma + 0.00148 \sin 3 \gamma \end{gathered}",
+            r"\tau_s = \tau + \frac{E_t}{60} + \frac{\lambda}{15} - z, \quad \omega = 15 \tau_s - 180",
+            r"\sin \alpha_s = \sin \varphi \sin \delta + \cos \varphi \cos \delta \cos \omega",
+            r"\tan a_s = \frac{-\cos \delta \sin \omega}{\cos \varphi \sin \delta - \sin \varphi \cos \delta \cos \omega}",
+            r"\cos \omega_0 = \frac{\cos 90.833^\circ}{\cos \varphi \cos \delta} - \tan \varphi \tan \delta",
+            r"\begin{gathered} \tau_n = 12 - \frac{E_t}{60} - \frac{\lambda}{15} + z, \quad \tau_d = \frac{2 \omega_0}{15} \\ \tau_r = \tau_n - \frac{\omega_0}{15}, \quad \tau_u = \tau_n + \frac{\omega_0}{15} \end{gathered}",
+            r"L = \frac{H}{\tan \alpha_s}",
+        ],
+    },
+    "mechanical/H-5204": {
+        "group": "equipment-insulation",
+        "slug": "h-5204-frost-growth",
+        "featured_case": "H-5204-V1",
+        "guidance": (
+            "Use this for cold plates, bare cold lines of large size and wide spaced fins. Frost costs "
+            "little heat at first, then blocks the air. Whether water condenses or freezes at all is in "
+            "mechanical/H-5202."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} \rho_f = 917 \cdot 0.5 \, \theta e^{-[0.376 + 1.5 (1 - \theta)](1 - \sqrt{\xi})} \\ \theta = \frac{t_s - t_w}{0 \, ^\circ\text{C} - t_w}, \quad \xi = \frac{Re}{10^5} \end{gathered}",
+            r"\begin{gathered} \frac{k_f}{k_e} = 1 - \sqrt{1 - \psi} + \frac{2 \sqrt{1 - \psi}}{1 - \zeta B} \, G_k \\ G_k = \frac{(1 - \zeta) B}{(1 - \zeta B)^2} \ln \frac{1}{\zeta B} - \frac{B + 1}{2} - \frac{B - 1}{1 - \zeta B} \end{gathered}",
+            r"\begin{gathered} \psi = 1 - \frac{\rho_f}{917}, \quad B = 2.5 \left( \frac{1 - \psi}{\psi} \right)^{10/9} \\ \zeta = \frac{k_e}{k_i}, \quad k_i = \frac{630}{T}, \quad k_e = 2 k_a + k_d \end{gathered}",
+            r"k_d = \frac{1.608 \, r^2 D_v p_s}{R_v^2 T^3}, \quad D_v = 2.11 \cdot 10^{-5} \left( \frac{T}{273.15} \right)^{1.94}",
+            r"h = 0.664 \, Re^{1/2} Pr^{1/3} \frac{k}{L}, \quad h_m = \frac{h}{c}",
+            r"\omega = \frac{0.622 \, p}{P - p}",
+            r"\frac{dM}{d\tau} = h_m (\omega_f - \omega_s), \quad x = \frac{M}{\rho_f}",
+            r"t_s - t_w = \frac{x}{k_f} \left\{ h (t_f - t_s) + \frac{r}{2} \left[ \frac{dM}{d\tau} + \rho_f \frac{dx}{d\tau} \right] \right\}",
+            r"q = h (t_f - t_s) + r \frac{dM}{d\tau}, \quad R_f = \frac{x}{k_f}",
+        ],
+    },
+    "mechanical/H-6201": {
+        "group": "heating-supply",
+        "slug": "h-6201-borehole-resistance",
+        "featured_case": "H-6201-V1",
+        "guidance": (
+            "Use this for ground source heat pumps before the length of the boreholes is worked out. A "
+            "good grout and a wide spacing of the legs help most. In deep holes with little flow the two "
+            "legs heat each other."
+        ),
+        "formulas_latex": [
+            r"R_p = \frac{1}{\pi d_i h_p} + \frac{\ln (d_o / d_i)}{2 \pi k_p}, \quad d_i = d_o - 2 e",
+            r"\sigma_b = \frac{k_b - k_s}{k_b + k_s}, \quad r_b = \frac{D_b}{2}, \quad r_o = \frac{d_o}{2}, \quad s = \frac{c_s}{2}",
+            r"R_b = \frac{1}{4 \pi k_b} \left[ \ln \frac{r_b}{r_o} + \ln \frac{r_b}{2 s} + \sigma_b \ln \frac{r_b^4}{r_b^4 - s^4} \right] + \frac{R_p}{2} \quad \text{(single)}",
+            r"R_a = \frac{1}{\pi k_b} \left[ \ln \frac{2 s}{r_o} + \sigma_b \ln \frac{r_b^2 + s^2}{r_b^2 - s^2} \right] + 2 R_p \quad \text{(single)}",
+            r"R_e = R_b \, \eta \coth \eta, \quad \eta = \frac{H}{c \rho V \sqrt{R_a R_b}} \quad \text{(single)}",
+            r"R_{11} = \frac{1}{2 \pi k_b} \left[ \ln \frac{r_b}{r_o} - \sigma_b \ln \frac{r_b^2 - s^2}{r_b^2} \right] + R_p \quad \text{(double)}",
+            r"R_{12} = \frac{1}{2 \pi k_b} \left[ \ln \frac{r_b}{\sqrt{2} \, s} - \frac{\sigma_b}{2} \ln \frac{r_b^4 + s^4}{r_b^4} \right] \quad \text{(double)}",
+            r"R_{13} = \frac{1}{2 \pi k_b} \left[ \ln \frac{r_b}{2 s} - \sigma_b \ln \frac{r_b^2 + s^2}{r_b^2} \right] \quad \text{(double)}",
+            r"R_b = \frac{R_{11} + R_{13} + 2 R_{12}}{4} \quad \text{(double)}",
+            r"\eta = \frac{H}{2 c \rho V R_b} \sqrt{\frac{2 (R_{12} + R_{13})}{R_{11} - R_{13}} + 1} \quad \text{(double)}",
+            r"R_m = \frac{R_b + R_e}{2}",
+            r"\Delta t_f = q_l R_e, \quad \Delta t_i = \frac{q_l H}{c \rho V}",
+        ],
+    },
+    "mechanical/H-6205": {
+        "group": "heating-supply",
+        "slug": "h-6205-soil-conductivity",
+        "featured_case": "H-6205-V1",
+        "guidance": (
+            "Use this for buried pipes, cables, frost depth and ground loops when no test of the soil is "
+            "at hand. The water content counts most. With a known conductivity go on to mechanical/H-6201 "
+            "or mechanical/H-1201."
+        ),
+        "formulas_latex": [
+            r"n = 1 - \frac{\rho_d}{\rho_s}, \quad S_r = \frac{w \rho_d}{1000 \, n}",
+            r"k_d = \frac{0.135 \rho_d + 64.7}{\rho_s - 0.947 \rho_d}",
+            r"k_s = 8.8^{x_q} k_o^{1 - x_q}, \quad k_o = 2.0 \ (x_q > 0.2), \quad k_o = 3.0 \ (x_q \le 0.2)",
+            r"k_f = k_s^{1 - n} k_w^n, \quad k_w = 0.57 \quad \text{(thawed)}, \quad k_w = 2.29 \ \text{W/(m K)} \quad \text{(frozen)}",
+            r"\begin{gathered} K_e = S_r^{0.5 (1 - 0.24 v_s)} \left[ \left( \frac{1}{1 + e^{-18.1 S_r}} \right)^3 - \left( \frac{1 - S_r}{2} \right)^3 \right] \\ v_s = x_s (1 - n) \quad \text{(Balland and Arp, thawed)} \end{gathered}",
+            r"K_e = 0.7 \lg S_r + 1 \quad \text{(coarse)}, \quad K_e = \lg S_r + 1 \quad \text{(fine, Johansen, thawed)}",
+            r"K_e = S_r \quad \text{(frozen)}",
+            r"k = k_d + K_e (k_f - k_d)",
+            r"a = \frac{k}{\rho_d c_s + w \rho_d c_w}",
+        ],
+    },
+    "mechanical/H-7206": {
+        "group": "building-thermal",
+        "slug": "h-7206-glazing-transmittance",
+        "featured_case": "H-7206-V1",
+        "guidance": (
+            "Use this to compare panes, gases, gaps and coatings. A coating with low emissivity helps "
+            "more than a third pane. It holds for the middle of the pane; the whole window with its frame "
+            "is in mechanical/H-7201."
+        ),
+        "formulas_latex": [
+            r"K = \frac{q}{t_i - t_e}, \quad \frac{1}{K} = \frac{1}{h_e} + R_g + \frac{1}{h_i}",
+            r"R_g = \sum \frac{d_i}{k_i} + \sum \frac{1}{h_g}",
+            r"h_g = \frac{Nu \, k_g}{s_i} + \frac{\sigma (T_a^4 - T_b^4)}{(1 / \varepsilon_i + 1 / \varepsilon_o - 1)(T_a - T_b)}",
+            r"Nu = [1 + (0.0303 \, Ra^{0.402})^{11}]^{1/11}, \quad Ra = \frac{g \rho^2 |T_a - T_b| s_i^3 Pr}{T_m \mu^2}",
+            r"h_i = 1.77 |t_i - t_s|^{1/4} + \sigma \varepsilon_i \frac{T_i^4 - T_s^4}{T_i - T_s}",
+            r"h_e = 8.07 v^{0.605} \ (12.27 \ \text{for} \ v < 2 \ \text{m/s}) + \sigma \varepsilon_o \frac{T_{so}^4 - T_e^4}{T_{so} - T_e}",
+            r"RH = \frac{p_s(t_s)}{p_s(t_i)}",
+        ],
+    },
+    "mechanical/H-7405": {
+        "group": "building-thermal",
+        "slug": "h-7405-periodic-wall",
+        "featured_case": "H-7405-V1",
+        "guidance": (
+            "Use this for summer comfort and for the storage of heat in walls. Many summer rules ask for "
+            "a low periodic transmittance and a delay of eight hours or more. Mass has to lie on the room "
+            "side to help the room."
+        ),
+        "formulas_latex": [
+            r"g_i = \sqrt{j \omega r_i C_i}, \quad \omega = \frac{2 \pi}{T}, \quad r_i = \frac{d_i}{k_i}, \quad C_i = d_i \rho_i c_i",
+            r"Z_i = \begin{pmatrix} \cosh g_i & r_i \sinh (g_i) / g_i \\ g_i \sinh (g_i) / r_i & \cosh g_i \end{pmatrix}",
+            r"Z = Z_{si} Z_1 Z_2 \cdots Z_n Z_{se}",
+            r"Y_{12} = \frac{1}{|Z_B|}, \quad Y_{11} = \left| \frac{Z_D}{Z_B} \right|, \quad Y_{22} = \left| \frac{Z_A}{Z_B} \right|",
+            r"\varphi_{12} = \frac{T}{2 \pi} \arg Z_B, \quad \varphi_{11} = \frac{T}{2 \pi} \arg \frac{Z_D}{Z_B}",
+            r"C_1 = \frac{T}{2 \pi} \left| \frac{Z_D - 1}{Z_B} \right|, \quad C_2 = \frac{T}{2 \pi} \left| \frac{Z_A - 1}{Z_B} \right|",
+            r"U = \frac{1}{R_{si} + \sum r_i + R_{se}}, \quad f = \frac{Y_{12}}{U}",
+            r"q_1 = Y_{12} A_e",
+        ],
+    },
+    "mechanical/H-9004": {
+        "group": "cryogenic-insulation",
+        "slug": "h-9004-evacuated-powder",
+        "featured_case": "H-9004-V1",
+        "guidance": (
+            "Use this to see what a vacuum brings in a wall filled with perlite, and how good it has to "
+            "be. A lost vacuum multiplies the heat leak many times. Layers of foil are in "
+            "mechanical/H-9001."
+        ),
+        "formulas_latex": [
+            r"k = 0.00252 \, T + 7.98 \cdot 10^{-8} T^3 + 1.243 \, T^{0.587} \frac{p}{p + 0.895 \, T} \quad \text{(perlite)}",
+            r"k = 1.82 + 6.55 \frac{p}{p + 22.43} + 7.55 \frac{p}{p + 46277.3} \quad \text{(aerogel, near 185 K)}",
+            r"k = 0.014 \, T + 8.5 \cdot 10^{-8} T^3 + 0.10 \, T^{0.98} \frac{p}{p + 2541.7} \quad \text{(polyurethane foam)}",
+            r"k = A T + B T^3 + k_g \sqrt{\frac{T}{185}} \, \frac{p}{p + p_t T / 185} \quad \text{(other)}",
+            r"k_m = \frac{1}{T_w - T_c} \int_{T_c}^{T_w} k \, dT, \quad k_v = k_m (p = 0), \quad k_r = k_m - k_v",
+            r"N = \frac{k_a}{k_m}, \quad q = \frac{k_m (T_w - T_c)}{d}",
         ],
     },
     "mechanical/H-7001": {
