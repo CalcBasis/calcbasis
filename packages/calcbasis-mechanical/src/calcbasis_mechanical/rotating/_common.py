@@ -225,3 +225,42 @@ SQUARE_TORQUE = _own(
     "Load with square torque on a converter",
     "Similarity laws for the load; constant flux up to the rated frequency and constant voltage above it for the motor.",
 )
+
+
+CURVE_SHAPE = _own(
+    "Shape of a head curve",
+    "Straight lines between the points of the curve; where the head rises with the flow, one head belongs to two flows.",
+)
+ERROR_PROPAGATION = _own(
+    "Propagation of independent errors",
+    "First order series of the measured result; independent relative errors add as the root of the sum of squares.",
+)
+VORTEX = _own(
+    "Free vortex behind an impeller",
+    "Without friction the moment of the swirl stays constant, so the swirl velocity falls with one over the radius.",
+)
+GAP_FLOW = _own(
+    "Flow through a narrow ring gap",
+    "The pressure difference pays for the entry, the wall friction over the length and the lost velocity at the exit.",
+)
+BULK = _own(
+    "Compression of a liquid with a constant bulk modulus",
+    "The density grows with the exponential of the pressure rise over the bulk modulus.",
+)
+SONIC = _own(
+    "Sonic flow through a passage",
+    "Energy and continuity equation of an ideal gas at Mach number one; in a turning passage the relative velocity and "
+    "the constant rothalpy take the place of the absolute values.",
+)
+VALVE_WORK = _own(
+    "Pressure loss of a compressor valve over the stroke",
+    "The loss grows with the square of the gas velocity, which follows the piston; it is averaged over the volume.",
+)
+LOAD_SHARING = _own(
+    "Machines that share a demand in a fixed order",
+    "Each machine fills up before the next starts; the last one runs at part load with a straight power line.",
+)
+DALTON = _own(
+    "Gas and vapour in a condenser",
+    "Dalton's law: the vapour that leaves with the gas has the vapour pressure at the outlet temperature.",
+)

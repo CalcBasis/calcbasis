@@ -1,0 +1,159 @@
+calculation: mechanical/Q-8010
+cases:
+- id: Q-8010-V1
+  title: Suction valves, open for the whole stroke
+  kind: cross_check
+  source: Loss integrated over the volume (scipy quad).
+  inputs:
+    piston_area: 700 cm**2
+    stroke: 250 mm
+    speed: 600 rpm
+    equivalent_area: 60 cm**2
+    pressure: 500 kPa
+    temperature: 30 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.9647 g/mol
+  expect:
+    no_warnings: true
+    results:
+      mean_piston_speed:
+        value: 5.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      mean_gas_velocity:
+        value: 58.3333333
+        unit: m/s
+        rel_tol: 1.0e-06
+      valve_mach:
+        value: 0.167124998
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_gas_velocity:
+        value: 91.6297857
+        unit: m/s
+        rel_tol: 1.0e-06
+      mean_pressure_loss:
+        value: 16.0804933
+        unit: kPa
+        rel_tol: 1.0e-06
+      relative_loss:
+        value: 0.0321609867
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 2.81408634
+        unit: kW
+        rel_tol: 1.0e-06
+      density:
+        value: 5.74575735
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: Q-8010-V2
+  title: Discharge valves for a third of the stroke
+  kind: cross_check
+  source: The valve opens after 65 % of the stroke.
+  inputs:
+    piston_area: 700 cm**2
+    stroke: 250 mm
+    speed: 600 rpm
+    equivalent_area: 45 cm**2
+    pressure: 1500 kPa
+    temperature: 130 degC
+    heat_capacity_ratio: 1.38
+    molar_mass: 28.9647 g/mol
+    compressibility: 1.01
+    open_share: 0.35
+  expect:
+    no_warnings: true
+    results:
+      mean_pressure_loss:
+        value: 51.4000465
+        unit: kPa
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 3.14825285
+        unit: kW
+        rel_tol: 1.0e-06
+      largest_gas_velocity:
+        value: 116.545659
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-8010-V3
+  title: Valves far too small
+  kind: cross_check
+  source: 25 cm² for 700 cm² of piston.
+  inputs:
+    piston_area: 700 cm**2
+    stroke: 250 mm
+    speed: 600 rpm
+    equivalent_area: 25 cm**2
+    pressure: 500 kPa
+    temperature: 30 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.9647 g/mol
+  expect:
+    warnings:
+    - fast_gas
+    - large_loss
+    results:
+      mean_pressure_loss:
+        value: 92.6236417
+        unit: kPa
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 16.2091373
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-8010-B1
+  title: Mean factor of the whole stroke
+  kind: boundary
+  source: π²/6 times the dynamic pressure of the mean velocity.
+  inputs:
+    piston_area: 700 cm**2
+    stroke: 250 mm
+    speed: 600 rpm
+    equivalent_area: 700 cm**2
+    pressure: 500 kPa
+    temperature: 30 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.9647 g/mol
+  expect:
+    no_warnings: true
+    results:
+      mean_pressure_loss:
+        value: 0.1181424
+        unit: kPa
+        rel_tol: 1.0e-06
+      mean_gas_velocity:
+        value: 5.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-8010-R1
+  title: Speed of sound
+  kind: reject
+  source: 10 cm² for 700 cm² of piston.
+  inputs:
+    piston_area: 700 cm**2
+    stroke: 250 mm
+    speed: 600 rpm
+    equivalent_area: 10 cm**2
+    pressure: 500 kPa
+    temperature: 30 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.9647 g/mol
+  expect_error: out_of_scope
+- id: Q-8010-R2
+  title: Never open
+  kind: reject
+  source: The share must be above zero.
+  inputs:
+    piston_area: 700 cm**2
+    stroke: 250 mm
+    speed: 600 rpm
+    equivalent_area: 60 cm**2
+    pressure: 500 kPa
+    temperature: 30 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.9647 g/mol
+    open_share: 0
+  expect_error: out_of_scope

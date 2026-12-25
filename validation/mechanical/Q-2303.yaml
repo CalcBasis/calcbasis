@@ -1,0 +1,162 @@
+calculation: mechanical/Q-2303
+cases:
+- id: Q-2303-V1
+  title: Test with nine readings
+  kind: cross_check
+  source: Sensitivities by numerical derivatives of the measured result.
+  inputs:
+    flow: 200 m**3/h
+    head: 40 m
+    shaft_power: 28 kW
+    density: 998 kg/m**3
+    flow_uncertainty: 0.015
+    head_uncertainty: 0.01
+    power_uncertainty: 0.01
+    density_uncertainty: 0.001
+    speed_uncertainty: 0.002
+    scatter: 0.012
+    readings: 9
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.776748944
+        unit: '1'
+        rel_tol: 1.0e-06
+      instrument_part:
+        value: 0.0206397674
+        unit: '1'
+        rel_tol: 1.0e-06
+      scatter_part:
+        value: 0.008
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency_uncertainty:
+        value: 0.0221359436
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_efficiency:
+        value: 0.759554874
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_efficiency:
+        value: 0.793943015
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 0.459183673
+        unit: '1'
+        rel_tol: 1.0e-06
+      rated_flow_uncertainty:
+        value: 0.015132746
+        unit: '1'
+        rel_tol: 1.0e-06
+      rated_head_uncertainty:
+        value: 0.0107703296
+        unit: '1'
+        rel_tol: 1.0e-06
+      rated_power_uncertainty:
+        value: 0.0116619038
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2303-V2
+  title: Three, four and twelve percent
+  kind: hand_calculation
+  source: √(3² + 4² + 12²) = 13 %.
+  inputs:
+    flow: 200 m**3/h
+    head: 40 m
+    shaft_power: 28 kW
+    density: 998 kg/m**3
+    flow_uncertainty: 0.03
+    head_uncertainty: 0.04
+    power_uncertainty: 0.12
+  expect:
+    no_warnings: true
+    results:
+      efficiency_uncertainty:
+        value: 0.13
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 0.852071006
+        unit: '1'
+        rel_tol: 1.0e-06
+      scatter_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-2303-V3
+  title: Poor instruments
+  kind: hand_calculation
+  source: √(20² + 15²) = 25 %.
+  inputs:
+    flow: 200 m**3/h
+    head: 40 m
+    shaft_power: 24 kW
+    density: 998 kg/m**3
+    flow_uncertainty: 0.2
+    head_uncertainty: 0
+    power_uncertainty: 0.15
+  expect:
+    warnings:
+    - rough
+    - above_one
+    results:
+      efficiency_uncertainty:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.906207102
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2303-B1
+  title: One instrument
+  kind: boundary
+  source: The others are taken as exact.
+  inputs:
+    flow: 200 m**3/h
+    head: 40 m
+    shaft_power: 28 kW
+    density: 998 kg/m**3
+    flow_uncertainty: 0.02
+    head_uncertainty: 0
+    power_uncertainty: 0
+  expect:
+    no_warnings: true
+    results:
+      efficiency_uncertainty:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2303-R1
+  title: More than the shaft gives
+  kind: reject
+  source: 15 kW at the shaft against 21.7 kW in the water.
+  inputs:
+    flow: 200 m**3/h
+    head: 40 m
+    shaft_power: 15 kW
+    density: 998 kg/m**3
+    flow_uncertainty: 0.015
+    head_uncertainty: 0.01
+    power_uncertainty: 0.01
+  expect_error: out_of_scope
+- id: Q-2303-R2
+  title: Nothing uncertain
+  kind: reject
+  source: All values zero.
+  inputs:
+    flow: 200 m**3/h
+    head: 40 m
+    shaft_power: 28 kW
+    density: 998 kg/m**3
+    flow_uncertainty: 0
+    head_uncertainty: 0
+    power_uncertainty: 0
+  expect_error: invalid_value
