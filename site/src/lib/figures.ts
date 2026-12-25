@@ -9491,7 +9491,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/Q-6008': {
     figure: 'fan-part-load', title: 'Power at part load with three kinds of control',
-    labels: { y: 'y', x: 'x', yd: 'y_d', yv: 'y_v', ys: 'y_s' },
+    labels: { x: 'x', yd: 'y_d', yv: 'y_v', ys: 'y_s' },
     caption: 'Drawn from the three polynomials.',
   },
   'mechanical/Q-6106': {

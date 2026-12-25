@@ -74,6 +74,9 @@ def _formula(v, ctx):
         "deviation_mean": slope * camber,
         "stagger_mean": math.degrees(one) - v["incidence"] - 0.5 * camber,
         "reaction_mean": 1.0 - (2.0 * before + rise) / (2.0 * u_mean),
+        "blade_speed_mean": u_mean,
+        "swirl_angle_before": math.degrees(math.atan2(before, axial)),
+        "swirl_angle_behind": math.degrees(math.atan2(before + rise, axial)),
     }
     for place, part in rows.items():
         out[f"rotor_diffusion_{place}"] = part["rotor"]
@@ -239,6 +242,16 @@ register(
             Output("deviation_mean", "Deviation of the flow behind it.", "deg", "δ"),
             Output("stagger_mean", "Angle of its chord from the axis.", "deg", "γ"),
             Output("reaction_mean", "Degree of reaction at the mean radius.", "1", "R"),
+            Output("blade_speed_mean", "Speed of the blades at the mean radius.", "m/s", "u"),
+            Output(
+                "swirl_angle_before", "Angle of the flow before the rotor from the axis, mean radius.", "deg", "α_1"
+            ),
+            Output(
+                "swirl_angle_behind",
+                "Angle of the flow behind the rotor, which the stator has to turn back.",
+                "deg",
+                "α_2",
+            ),
         ),
         formulas=(
             "φ = c_a/u_t, ψ = g·H/u_t²",
