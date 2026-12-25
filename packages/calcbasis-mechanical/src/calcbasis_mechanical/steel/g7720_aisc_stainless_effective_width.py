@@ -1,4 +1,4 @@
-"""mechanical/G-7720 — slender part of a stainless steel compression member, AISC 370-21 section E7.1."""
+"""mechanical/G-7720 — slender part of a stainless steel compression member, AISC 370-25 section E7.1."""
 
 from __future__ import annotations
 
@@ -57,9 +57,9 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Effective width of a slender part in a stainless column (AISC 370)",
-        version="1.0.0",
-        summary="Effective width of slender flanges, webs and tube walls of a stainless steel compression member, and the effective area, ANSI/AISC 370-21 section E7.1.",
+        name="Effective width of a slender part in a stainless column (AISC 370-25)",
+        version="1.1.0",
+        summary="Effective width of slender flanges, webs and tube walls of a stainless steel compression member, and the effective area, ANSI/AISC 370-25 section E7.1.",
         keywords=(
             "AISC 370",
             "stainless steel member",
@@ -163,12 +163,12 @@ register(
         ),
         sources=(
             Source(
-                title="ANSI/AISC 370-21, Specification for Structural Stainless Steel Buildings, June 11, 2021",
+                title="ANSI/AISC 370-25, Specification for Structural Stainless Steel Buildings, December 8, 2025",
                 publisher="American Institute of Steel Construction",
-                url="https://www.aisc.org/globalassets/aisc/publications/standards/a370-21w.pdf",
+                url="https://www.aisc.org/standards",
                 license_status="method_cited",
                 section="Section E7.1, equations E7-1 to E7-6",
-                note="Effective width of slender parts. Method cited; text not reproduced. Read on 2026-12-23.",
+                note="Effective width of slender parts. Method cited; text not reproduced. Read on 2026-12-25.",
             ),
         ),
         related=("mechanical/G-7405",),
