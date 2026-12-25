@@ -73,6 +73,16 @@ HEAT_GROUPS = {
             "convection on inclined plates and closed cabinets; and the properties of air they need."
         ),
     },
+    "equipment-insulation": {
+        "name": "Insulation of equipment",
+        "name_zh": "设备保温保冷",
+        "description": (
+            "Heat loss of insulated vessels with heads, supports and pins, thickness of flat walls and of "
+            "equipment that runs hot and cold, quantities, saving, payback and added layers, cooling out "
+            "of service, moisture and vapour barriers in cold insulation, and the temperature that a hand "
+            "can touch."
+        ),
+    },
 }
 
 HEAT_SYMBOLS = {
@@ -1446,6 +1456,314 @@ HEAT = {
             r"G_2 = G_d \frac{1 + \cos \beta}{2}",
             r"G_3 = \rho_g G_0 \frac{1 - \cos \beta}{2}",
             r"G = G_1 + G_2 + G_3",
+        ],
+    },
+    "mechanical/H-3209": {
+        "group": "convection",
+        "slug": "h-3209-surface-condensation-rate",
+        "featured_case": "H-3209-V1",
+        "guidance": (
+            "Use this for the water and the extra heat on cooling coils, cold pipes and tanks. First "
+            "check with the dew point whether anything condenses. The coefficient of convection comes "
+            "from a calculation of this group."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} g = \frac{h_c}{c_p Le^{2/3}} (m_a - m_s) \ge 0 \\ c_p = 1006\ \mathrm{J/(kg\,K)}, \quad Le = 0.847 \end{gathered}",
+            r"m = \frac{18.02 x}{18.02 x + 28.96 (1 - x)}, \quad x_a = \frac{\varphi p_{sat}(t_a)}{p}, \quad x_s = \frac{p_{sat}(t_s)}{p}",
+            r"\begin{gathered} q_l = g r, \quad r = 2.466 - 0.107 \frac{t_s - 15}{45}\ \mathrm{MJ/kg} \\ r = 2.837\ \mathrm{MJ/kg} \quad (t_s < 0) \end{gathered}",
+            r"q_s = h_c (t_a - t_s), \quad q = q_l + q_s, \quad x_s = \frac{q_s}{q}, \quad h_t = \frac{q}{t_a - t_s}",
+            r"g = 0 \quad \text{when} \ p_{sat}(t_s) \ge \varphi p_{sat}(t_a)",
+        ],
+    },
+    "mechanical/H-5101": {
+        "group": "equipment-insulation",
+        "slug": "h-5101-insulated-vessel-loss",
+        "featured_case": "H-5101-V1",
+        "guidance": (
+            "Use this for the heat balance of a vessel and to see whether supports and bare parts matter "
+            "more than thickness. The conductance of supports comes from mechanical/H-5205, that of pins "
+            "from H-5103, the coefficient outside from H-4008."
+        ),
+        "formulas_latex": [
+            r"Q_1 = \frac{\pi L (t_w - t_a)}{\frac{\ln(D_o / D)}{2 k} + \frac{1}{h D_o}}, \quad D_o = D + 2 s",
+            r"Q_2 = \frac{2 (t_w - t_a)}{\frac{s}{k \sqrt{A_i A_e}} + \frac{1}{h A_e}}",
+            r"A = \pi a^2 \left( 1 + \frac{1 - e^2}{e} \operatorname{artanh} e \right), \quad e^2 = 1 - \frac{c^2}{a^2} \quad \text{(ellipsoidal)}",
+            r"Q_b = h_b A_b (t_w - t_a), \quad Q_s = G_s (t_w - t_a)",
+            r"\begin{gathered} Q = Q_1 + Q_2 + Q_b + Q_s, \quad x_b = \frac{Q_b + Q_s}{Q} \\ x_Q = \frac{Q}{Q_1 + Q_2}, \quad t_s = t_a + \frac{Q_1}{h \pi D_o L} \end{gathered}",
+        ],
+    },
+    "mechanical/H-5102": {
+        "group": "equipment-insulation",
+        "slug": "h-5102-flat-insulation-thickness",
+        "featured_case": "H-5102-V1",
+        "guidance": (
+            "Use this for ducts, boiler walls, filters and large tanks. Give the limit of the heat flux, "
+            "of the surface temperature, or both. Pipes are in mechanical/P-803 to P-805, the most "
+            "economic thickness in P-806."
+        ),
+        "formulas_latex": [
+            r"s_q = k \left( \frac{|t_w - t_a|}{q_m} - \frac{1}{h_i} - \frac{1}{h} \right)",
+            r"s_t = k \left( \frac{t_w - t_a}{h (t_m - t_a)} - \frac{1}{h_i} - \frac{1}{h} \right)",
+            r"s = \max(s_q, s_t, 0)",
+            r"q = \frac{t_w - t_a}{1/h_i + s_u/k + 1/h}, \quad s_u = s_c \ \text{or} \ s",
+            r"t_s = t_a + \frac{q}{h}, \quad t_i = t_w - \frac{q}{h_i}, \quad q_0 = \frac{t_w - t_a}{1/h_i + 1/h}, \quad Q = q A",
+            r"\frac{1}{h_i} = 0 \quad \text{(wall temperature given)}",
+        ],
+    },
+    "mechanical/H-5103": {
+        "group": "equipment-insulation",
+        "slug": "h-5103-insulation-support-rings",
+        "featured_case": "H-5103-V1",
+        "guidance": (
+            "Use this for the rings, rails and pins that hold insulation and cladding. Pins alone, with "
+            "one estimate, are in mechanical/H-1007. The truth lies between the bounds: near the upper "
+            "one below sheet metal, near the lower one below a coat of plaster."
+        ),
+        "formulas_latex": [
+            r"\varphi_p = \frac{n \pi d^2}{4}, \quad \varphi_b = l b, \quad \varphi = \varphi_p + \varphi_b",
+            r"q_0 = \frac{t_w - t_a}{s/k + 1/h}",
+            r"q_1 = (t_w - t_a) \left( \frac{1 - \varphi}{s/k + 1/h} + \frac{\varphi_p}{s/k_p + 1/h} + \frac{\varphi_b}{s/k_b + 1/h} \right)",
+            r"k_e = (1 - \varphi) k + \varphi_p k_p + \varphi_b k_b, \quad q_2 = \frac{t_w - t_a}{s/k_e + 1/h}",
+            r"x_1 = \frac{q_1}{q_0} - 1, \quad x_2 = \frac{q_2}{q_0} - 1",
+            r"t_p = t_w - (t_w - t_a) \frac{s/k_p}{s/k_p + 1/h}, \quad t_b \ \text{likewise with} \ k_b",
+        ],
+    },
+    "mechanical/H-5105": {
+        "group": "equipment-insulation",
+        "slug": "h-5105-is14164-insulation-loss",
+        "featured_case": "H-5105-V1",
+        "guidance": (
+            "Use this where the Indian code of practice applies, or to compare its surface coefficients "
+            "with others. Take the conductivity of each layer at the mean of its two faces: run once, "
+            "read the temperatures, correct and run again."
+        ),
+        "formulas_latex": [
+            r"Q = \frac{t_o - t_a}{\sum d_i / k_i + 1/F} \quad \text{(flat)}",
+            r"\begin{gathered} Q = \frac{t_o - t_a}{\sum \frac{d_n}{2 k_i} \ln \frac{D_i}{D_{i-1}} + \frac{1}{F}} \quad \text{(cylinder)} \\ D_0 = d_e, \quad D_i = D_{i-1} + 2 d_i, \quad d_n = \max D_i, \quad Q_L = \pi d_n Q \end{gathered}",
+            r"F = h_r + h_c, \quad Q = F (t_s - t_a)",
+            r"h_r = 4.876 \cdot 10^{-8} \varepsilon \frac{(t_s + 273)^4 - (t_a + 273)^4}{t_s - t_a}",
+            r"\begin{gathered} h_c = 2.71 \cdot 1.15 \left( \frac{1}{39.37 d_m} \right)^{0.2} \left( \frac{0.55}{T_{av}} \right)^{0.181} \\ \cdot |t_s - t_a|^{0.266} \, 1.8^{1.266} \sqrt{\frac{196.85 V}{68.9} + 1} \end{gathered}",
+            r"T_{av} = \frac{t_s + t_a}{2} + 273.15, \quad d_m = \min(d_n, 0.6\ \mathrm{m})",
+            r"1\ \mathrm{kcal/(m^2\,h\,K)} = 1.163\ \mathrm{W/(m^2\,K)}",
+        ],
+    },
+    "mechanical/H-5107": {
+        "group": "equipment-insulation",
+        "slug": "h-5107-insulation-cladding-quantities",
+        "featured_case": "H-5107-V1",
+        "guidance": (
+            "Use this for quotations, orders and the weight that the vessel has to carry. Add nozzles, "
+            "manholes and supports one by one. Rules of a contract may count heads and fittings with "
+            "factors of their own."
+        ),
+        "formulas_latex": [
+            r"a = \frac{D}{2} + s, \quad V_1 = \pi \left( a^2 - \frac{D^2}{4} \right) L, \quad A_1 = 2 \pi a L",
+            r"\begin{gathered} V_2 = \frac{4 \pi}{3} \left[ a^2 \left( \frac{D}{4} + s \right) - \frac{D^3}{16} \right] \quad \text{(ellipsoidal)} \\ A_2 = 2 \pi a^2 \left( 1 + \frac{1 - e^2}{e} \operatorname{artanh} e \right), \quad e^2 = 1 - \left( \frac{D/4 + s}{a} \right)^2 \end{gathered}",
+            r"V_2 = \frac{4 \pi}{3} \left( a^3 - \frac{D^3}{8} \right), \quad A_2 = 4 \pi a^2 \quad \text{(hemispherical)}",
+            r"V_2 = 2 \pi a^2 s, \quad A_2 = 2 \pi a^2 + 4 \pi a s \quad \text{(flat)}",
+            r"V = V_1 + V_2, \quad A = A_1 + A_2, \quad V_w = V (1 + w), \quad A_w = A (1 + w)",
+            r"m = \rho V, \quad m_c = \rho_c s_c A, \quad m_t = m + m_c",
+        ],
+    },
+    "mechanical/H-5109": {
+        "group": "equipment-insulation",
+        "slug": "h-5109-bare-surface-payback",
+        "featured_case": "H-5109-V1",
+        "guidance": (
+            "Use this to rank bare valves, flanges and stripped pipes of a survey. The coefficient of a "
+            "hot bare surface contains much radiation: take it from mechanical/H-4008. The best thickness "
+            "is in P-806 and H-5111."
+        ),
+        "formulas_latex": [
+            r"Q_b = h_b A |t_w - t_a|",
+            r"\begin{gathered} Q_i = \frac{A |t_w - t_a|}{R + 1/(h x_o)}, \quad R = \frac{s}{k}, \ x_o = 1 \quad \text{(flat)} \\ R = \frac{D}{2 k} \ln x_o, \ x_o = 1 + \frac{2 s}{D} \quad \text{(cylinder)} \end{gathered}",
+            r"x = 1 - \frac{Q_i}{Q_b}, \quad E = \frac{(Q_b - Q_i) \tau}{\eta}",
+            r"S = E c_E, \quad K_b = \frac{Q_b \tau c_E}{\eta}, \quad T = \frac{C}{S}, \quad m_{CO_2} = f E",
+        ],
+    },
+    "mechanical/H-5111": {
+        "group": "equipment-insulation",
+        "slug": "h-5111-added-insulation-thickness",
+        "featured_case": "H-5111-V1",
+        "guidance": (
+            "Use this when a plant thinks about a second layer. Look at the saving first: new cladding "
+            "and scaffolding often eat it up unless the cladding has to be renewed anyway. New insulation "
+            "from the bare pipe is in mechanical/P-806."
+        ),
+        "formulas_latex": [
+            r"q(x) = \frac{|t_w - t_a|}{R_0 + R(x) + 1/(h x_o)}",
+            r"\begin{gathered} R_0 = \frac{s_0}{k_0}, \quad R = \frac{x}{k}, \quad x_o = 1 \quad \text{(flat)} \\ R_0 = \frac{D}{2 k_0} \ln \frac{D_1}{D}, \quad R = \frac{D}{2 k} \ln \frac{D_o}{D_1}, \quad x_o = \frac{D_o}{D} \quad \text{(cylinder)} \\ D_1 = D + 2 s_0, \quad D_o = D_1 + 2 x \end{gathered}",
+            r"C(x) = c_V V(x) + c_A x_o + c_F, \quad V = x \ \text{or} \ \frac{D_o^2 - D_1^2}{4 D}",
+            r"K(x) = \frac{q(x) \tau c_E}{\eta} + b C(x) \to \min",
+            r"x = \sqrt{\frac{|t_w - t_a| \tau c_E k}{\eta b c_V}} - k \left( R_0 + \frac{1}{h} \right) \quad \text{(flat)}",
+            r"K_0 = \frac{q_0 \tau c_E}{\eta}, \quad S = K_0 - K, \quad T = \frac{C \eta}{(q_0 - q) \tau c_E}",
+        ],
+    },
+    "mechanical/H-5113": {
+        "group": "equipment-insulation",
+        "slug": "h-5113-vessel-standing-cooldown",
+        "featured_case": "H-5113-V1",
+        "guidance": (
+            "Use this for tanks and vessels left without heat overnight, over a weekend or during a "
+            "repair. The heat of the vessel is small beside that of a liquid but not beside that of a "
+            "gas. A pipe is in mechanical/P-809."
+        ),
+        "formulas_latex": [
+            r"G = \frac{A}{s/k + 1/h} + G_b, \quad C = m c + m_v c_v, \quad T = \frac{C}{G}",
+            r"t = t_a + (t_0 - t_a) e^{-\tau / T}, \quad \Delta t = t - t_0",
+            r"Q_0 = G (t_0 - t_a), \quad E = C (t_0 - t)",
+            r"\tau_m = T \ln \frac{t_0 - t_a}{t_m - t_a}, \quad P = G (t_m - t_a)",
+        ],
+    },
+    "mechanical/H-5201": {
+        "group": "equipment-insulation",
+        "slug": "h-5201-cold-insulation-moisture",
+        "featured_case": "H-5201-V1",
+        "guidance": (
+            "Use this to see how fast cold insulation gets wet and whether a barrier is worth its price. "
+            "The thickness that keeps the surface dry comes first, from mechanical/P-804 or H-5203. The "
+            "barrier needed for a given life is in H-5202."
+        ),
+        "formulas_latex": [
+            r"t(z) = t_s + z (t_c - t_s), \quad t_s = t_a + (t_c - t_a) \frac{1/(h x_o)}{1/(h x_o) + R}",
+            r"\begin{gathered} R = \frac{s}{k}, \quad R_v = \frac{s}{\delta}, \quad x_o = 1 \quad \text{(flat)} \\ R = \frac{D}{2 k} \ln x_o, \quad R_v = \frac{D}{2 \delta} \ln x_o, \quad x_o = 1 + \frac{2 s}{D} \quad \text{(cylinder)} \end{gathered}",
+            r"p_a = \min \left[ \varphi p_{sat}(t_a), \, p_{sat}(t_s) \right]",
+            r"g = \max_{z} \frac{p_a - p_{sat}(t(z))}{R_b / x_o + z R_v}",
+            r"m_w = g \tau, \quad x_w = \frac{m_w}{1000\ \mathrm{kg/m^3} \cdot V}",
+            r"x_c = z s \ \text{(flat)}, \quad x_c = \frac{D_o}{2} \left( 1 - x_o^{-z} \right) \ \text{(cylinder)}",
+        ],
+    },
+    "mechanical/H-5202": {
+        "group": "equipment-insulation",
+        "slug": "h-5202-vapor-barrier-resistance",
+        "featured_case": "H-5202-V1",
+        "guidance": (
+            "Use this to write the permeance of the barrier into a specification. Closed cell insulation "
+            "needs less than fibrous insulation, which hardly resists vapour at all. What gets in with a "
+            "given barrier is in mechanical/H-5201."
+        ),
+        "formulas_latex": [
+            r"g_m = \frac{x_m \cdot 1000\ \mathrm{kg/m^3} \cdot V}{\tau}",
+            r"g = \max_{z} \frac{p_a - p_{sat}(t(z))}{R_b / x_o + z R_v}",
+            r"g(R_b) = g_m, \quad W_b = \frac{1}{R_b}, \quad R_b = 0 \ \text{where} \ g(0) \le g_m",
+            r"x_0 = \frac{g(0) \tau}{1000\ \mathrm{kg/m^3} \cdot V}, \quad x_R = \frac{R_b}{x_o R_v}",
+        ],
+    },
+    "mechanical/H-5203": {
+        "group": "equipment-insulation",
+        "slug": "h-5203-hot-cold-service-insulation",
+        "featured_case": "H-5203-V1",
+        "guidance": (
+            "Use this for equipment that is hot in one step and cold in another. When the cold side "
+            "governs, a small margin above the dew point costs much thickness in damp climates. Single "
+            "service is in mechanical/P-803 and P-804."
+        ),
+        "formulas_latex": [
+            r"X_h = \frac{k_h}{h} \left( \frac{t_h - t_1}{t_m - t_1} - 1 \right)",
+            r"X_c = \frac{k_c}{h} \left( \frac{t_2 - t_c}{t_2 - t_d - \Delta t_d} - 1 \right)",
+            r"s = X \ \text{(flat)}, \quad \left( \frac{D}{2} + s \right) \ln \left( 1 + \frac{2 s}{D} \right) = X \ \text{(cylinder)}",
+            r"s = \max(s_h, s_c)",
+            r"\begin{gathered} t_{s1} = t_1 + \frac{t_h - t_1}{1 + h X(s) / k_h} \\ t_{s2} = t_2 - \frac{t_2 - t_c}{1 + h X(s) / k_c} \end{gathered}",
+            r"q_1 = h (t_{s1} - t_1), \quad q_2 = h (t_2 - t_{s2})",
+        ],
+    },
+    "mechanical/H-5205": {
+        "group": "equipment-insulation",
+        "slug": "h-5205-cold-support-leak",
+        "featured_case": "H-5205-V1",
+        "guidance": (
+            "Use this for legs and saddles with a block of wood or dense foam, and take the conductance "
+            "found into mechanical/H-5101. Make the block longer, not only the insulation thicker, when "
+            "the outer end gets wet."
+        ),
+        "formulas_latex": [
+            r"R_i = \frac{l_i}{k_i A_i}, \quad R = \sum R_i + \frac{1}{G_e}",
+            r"Q_1 = \frac{t_a - t_w}{R}, \quad Q = n Q_1, \quad G = \frac{n}{R}",
+            r"t_i = t_w + Q_1 \sum_{j \le i} R_j, \quad t_e = t_n",
+        ],
+    },
+    "mechanical/H-5301": {
+        "group": "equipment-insulation",
+        "slug": "h-5301-skin-contact-temperature",
+        "featured_case": "H-5301-V1",
+        "guidance": (
+            "Use this to compare materials of handles, covers and rails and to see why wood of 80 °C can "
+            "be touched and steel cannot. Quick limits without a model are in mechanical/H-5302. Where a "
+            "safety standard applies, its limits govern."
+        ),
+        "formulas_latex": [
+            r"F(\tau) = \frac{b}{b + b_h} \left[ \operatorname{erfc} \xi - e^{\kappa X + \kappa^2 a_h \tau} \operatorname{erfc} \left( \xi + \kappa \sqrt{a_h \tau} \right) \right], \quad \xi = \frac{X}{2 \sqrt{a_h \tau}}",
+            r"b = \sqrt{k \rho c}, \quad b_h = \frac{k_h}{\sqrt{a_h}}, \quad \kappa = \frac{H (b + b_h)}{b k_h}",
+            r"\begin{gathered} t_x = t_h + F (t_o - t_h), \quad t_m = t_h + \frac{t_p - t_h}{F} \\ F(\tau_p) = \frac{t_p - t_h}{t_o - t_h} \end{gathered}",
+            r"t_e = t_h + \frac{b}{b + b_h} (t_o - t_h)",
+            r"k_h = 0.54\ \mathrm{W/(m\,K)}, \quad a_h = 1.3 \cdot 10^{-7}\ \mathrm{m^2/s}, \quad X = 0.25\ \mathrm{mm}",
+        ],
+    },
+    "mechanical/H-5302": {
+        "group": "equipment-insulation",
+        "slug": "h-5302-touch-temperature-limits",
+        "featured_case": "H-5302-V1",
+        "guidance": (
+            "Use this for the first choice of material and temperature of handles, knobs and covers, hot "
+            "or cold. The factor of the material counts: metals conduct the heat into the hand, plastics "
+            "do not. Other contact conditions are in mechanical/H-5301."
+        ),
+        "formulas_latex": [
+            r"Y = \frac{1}{\sqrt{k \rho c}} \quad [\mathrm{cm^2\,K\,\sqrt{s}/cal}]",
+            r"t_{max} = a Y + b \ \text{(hot)}, \quad t_{min} = a Y + b \ \text{(cold)}",
+            r"a, b: \ \text{tables 1 and 2 of the source, by time}",
+            r"t_{max}(10\ \mathrm{s}) \le t_{max}(5\ \mathrm{s})",
+            r"\Delta t_1 = t_{max} - t_o, \quad \Delta t_2 = t_o - t_{min}",
+        ],
+    },
+    "mechanical/H-6106": {
+        "group": "freezing-heat-storage",
+        "slug": "h-6106-tank-freeze-protection",
+        "featured_case": "H-6106-V1",
+        "guidance": (
+            "Use this for fire water, process and drinking water tanks in winter. Compare the time "
+            "without heat with the time a repair may take. Lines and gauges at the tank need tracing of "
+            "their own, see mechanical/P-809."
+        ),
+        "formulas_latex": [
+            r"G = \frac{A}{s/k + 1/h} + G_b, \quad Q = G (t_h - t_a)",
+            r"P = S \max \left[ Q - m_i c (t_i - t_h), 0 \right], \quad c = 4220\ \mathrm{J/(kg\,K)}",
+            r"\begin{gathered} t_e = \frac{G t_a + m_i c t_i}{G + m_i c} \\ \tau_0 = \frac{m c}{G + m_i c} \ln \frac{t_h - t_e}{-t_e} \quad (t_e < 0) \end{gathered}",
+            r"\tau_i = \frac{x_i m \cdot 333.3\ \mathrm{kJ/kg}}{-G t_a - m_i c t_i}",
+            r"m_n = \frac{Q}{c (t_i - t_h)} \quad (t_i > t_h)",
+        ],
+    },
+    "mechanical/H-6107": {
+        "group": "freezing-heat-storage",
+        "slug": "h-6107-open-water-surface",
+        "featured_case": "H-6107-V1",
+        "guidance": (
+            "Use this for basins, pools, quench baths and warm ponds. Evaporation is most of the loss of "
+            "warm water, so a cover saves more than insulation of the walls. The coefficient of "
+            "convection comes from mechanical/H-3201 or another of the group."
+        ),
+        "formulas_latex": [
+            r"g = \frac{h_c}{c_p Le^{2/3}} (m_s - m_a), \quad c_p = 1006\ \mathrm{J/(kg\,K)}, \quad Le = 0.847",
+            r"q_e = g r, \quad r = 2.466 - 0.107 \frac{t_s - 15}{45}\ \mathrm{MJ/kg}",
+            r"q_c = h_c (t_s - t_a), \quad q_r = \varepsilon \sigma (T_s^4 - T_k^4)",
+            r"q = q_e + q_c + q_r - q_g, \quad x_e = \frac{q_e}{q_e + q_c + q_r}",
+            r"Q = q A, \quad G = g A, \quad v = \frac{g}{1000\ \mathrm{kg/m^3}}",
+        ],
+    },
+    "mechanical/H-6204": {
+        "group": "transient-heating",
+        "slug": "h-6204-thermal-response-test",
+        "featured_case": "H-6204-V1",
+        "guidance": (
+            "Use this to evaluate the test before a field of borehole heat exchangers is sized, or a "
+            "heated needle in soil or food. Leave out the first hours and look at the scatter. Move the "
+            "start time: the conductivity should hardly change."
+        ),
+        "formulas_latex": [
+            r"t_j = m \ln \tau_j + n_0 \quad (\tau_j \ge \tau_1) \quad \text{least squares}",
+            r"k = \frac{Q}{4 \pi H m}, \quad a = \frac{k}{C}, \quad \tau_1 = \frac{5 r^2}{a}",
+            r"R_b = \frac{H}{Q} (n_0 - t_0) - \frac{1}{4 \pi k} \left( \ln \frac{4 a}{r^2} - 0.5772 \right)",
+            r"\begin{gathered} s_t = \sqrt{\frac{\sum (t_j - m \ln \tau_j - n_0)^2}{n - 2}} \\ s_m = \frac{s_t}{\sqrt{\sum (\ln \tau_j - \overline{\ln \tau})^2}}, \quad s_k = \frac{k s_m}{m} \end{gathered}",
         ],
     },
     "mechanical/H-7001": {

@@ -1,0 +1,13 @@
+---
+/** Permitted temperature of hot and cold objects over the factor of the material. Slots: tmax, tmin, Y. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Metals leave little room around the temperature of the hand, plastics and wood much more.">
+  <Defs />
+
+  <path d="M60 20 V226 H430" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M66 110 L410 34 L410 200 L66 142 Z" fill="#e8f0e4" /><path d="M66 110 L410 34" stroke="#b93a0a" stroke-width="2.5" fill="none" /><path d="M66 142 L410 200" stroke="#2f6f8f" stroke-width="2.5" fill="none" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="90" y1="226" x2="90" y2="232"  /><line x1="170" y1="226" x2="170" y2="232"  /><line x1="300" y1="226" x2="300" y2="232"  /></g>
+  <g class="sym"><Sym s={l.tmax} x={300} y={46} anchor="end" /><Sym s={l.tmin} x={300} y={200} anchor="end" /><Sym s={l.Y} x={430} y={246} anchor="end" /></g><g class="note"><text x="96" y="246" text-anchor="middle">metals</text><text x="250" y="246" text-anchor="middle">plastics, wood</text><text x="290" y="124" text-anchor="middle">can be touched</text><text x="130" y="60" text-anchor="middle">too hot</text><text x="130" y="196" text-anchor="middle">too cold</text></g>
+</svg>

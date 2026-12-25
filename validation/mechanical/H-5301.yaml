@@ -1,0 +1,83 @@
+calculation: mechanical/H-5301
+cases:
+- id: H-5301-V1
+  title: Aluminium of 60 °C for one second
+  kind: cross_check
+  source: Finite volume solution of skin and object with the contact conductance.
+  inputs:
+    object_temperature: 60 degC
+    conductivity: 237 W/(m*K)
+    density: 2700 kg/m**3
+    specific_heat: 900 J/(kg*K)
+    contact_time: 1 s
+  expect:
+    no_warnings: true
+    results:
+      tissue_temperature:
+        value: 39.1774175
+        unit: degC
+        rel_tol: 0.001
+      response:
+        value: 0.242815182
+        unit: '1'
+        rel_tol: 0.003
+      allowed_temperature:
+        value: 79.8611241
+        unit: degC
+        rel_tol: 0.003
+      final_tissue:
+        value: 58.3845785
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5301-V2
+  title: Nylon of 75 °C for ten seconds
+  kind: cross_check
+  source: Finite volume solution; time to pain by bisection on it.
+  inputs:
+    object_temperature: 75 degC
+    conductivity: 0.25 W/(m*K)
+    density: 1140 kg/m**3
+    specific_heat: 1700 J/(kg*K)
+    contact_time: 10 s
+  expect:
+    no_warnings: true
+    results:
+      tissue_temperature:
+        value: 43.2240097
+        unit: degC
+        rel_tol: 0.001
+      time_to_pain:
+        value: 19.690245
+        unit: s
+        rel_tol: 0.005
+      final_tissue:
+        value: 45.9849243
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5301-B1
+  title: Object that never hurts
+  kind: boundary
+  source: 'Aluminium of 44 °C: even after a long time the tissue stays below 44 °C.'
+  inputs:
+    object_temperature: 44 degC
+    conductivity: 237 W/(m*K)
+    density: 2700 kg/m**3
+    specific_heat: 900 J/(kg*K)
+    contact_time: 600 s
+  expect:
+    results:
+      final_tissue:
+        value: 43.3244601
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5301-R1
+  title: Cold object
+  kind: reject
+  source: Only hot objects are covered.
+  inputs:
+    object_temperature: 10 degC
+    conductivity: 237 W/(m*K)
+    density: 2700 kg/m**3
+    specific_heat: 900 J/(kg*K)
+    contact_time: 1 s
+  expect_error: out_of_scope

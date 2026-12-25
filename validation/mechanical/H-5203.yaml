@@ -1,0 +1,141 @@
+calculation: mechanical/H-5203
+cases:
+- id: H-5203-V1
+  title: Dryer that is regenerated at 300 °C
+  kind: hand_calculation
+  source: X_h = 0.055/8·(270/25 − 1) = 67.4 mm; the cold case needs X_c = 0.035/8·(60/(30 − t_d − 1) − 1).
+  inputs:
+    body: flat
+    coefficient: 8 W/(m**2*K)
+    hot_temperature: 300 degC
+    hot_ambient: 30 degC
+    surface_limit: 55 degC
+    hot_conductivity: 0.055 W/(m*K)
+    cold_temperature: -30 degC
+    cold_ambient: 30 degC
+    relative_humidity: 0.8
+    cold_conductivity: 0.035 W/(m*K)
+    dew_margin: 1 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      thickness_hot:
+        value: 67.375
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_cold:
+        value: 88.3350986
+        unit: mm
+        rel_tol: 0.0001
+      thickness:
+        value: 88.3350986
+        unit: mm
+        rel_tol: 0.0001
+      dew_point:
+        value: 26.1685932
+        unit: degC
+        rel_tol: 1.0e-05
+      surface_hot:
+        value: 49.4963562
+        unit: degC
+        rel_tol: 0.0001
+      surface_cold:
+        value: 27.1685932
+        unit: degC
+        rel_tol: 0.0001
+      heat_flux_hot:
+        value: 155.97085
+        unit: W/m**2
+        rel_tol: 0.0001
+- id: H-5203-V2
+  title: Pipe where the cold side governs
+  kind: cross_check
+  source: (D/2 + s)·ln(1 + 2·s/D) = X solved by bisection for D = 88.9 mm.
+  inputs:
+    body: cylinder
+    coefficient: 8 W/(m**2*K)
+    hot_temperature: 90 degC
+    hot_ambient: 30 degC
+    surface_limit: 55 degC
+    hot_conductivity: 0.055 W/(m*K)
+    cold_temperature: -30 degC
+    cold_ambient: 30 degC
+    relative_humidity: 0.9
+    cold_conductivity: 0.035 W/(m*K)
+    dew_margin: 1 delta_degC
+    diameter: 88.9 mm
+  expect:
+    no_warnings: true
+    results:
+      thickness_hot:
+        value: 8.80533685
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_cold:
+        value: 161.04983
+        unit: mm
+        rel_tol: 0.0001
+      surface_cold:
+        value: 29.1771462
+        unit: degC
+        rel_tol: 0.0001
+- id: H-5203-B1
+  title: Cold side that stays dry without insulation
+  kind: boundary
+  source: In dry air the cold side needs nothing.
+  inputs:
+    body: flat
+    coefficient: 8 W/(m**2*K)
+    hot_temperature: 300 degC
+    hot_ambient: 30 degC
+    surface_limit: 55 degC
+    hot_conductivity: 0.055 W/(m*K)
+    cold_temperature: 10 degC
+    cold_ambient: 30 degC
+    relative_humidity: 0.2
+    cold_conductivity: 0.035 W/(m*K)
+    dew_margin: 0 delta_degC
+  expect:
+    results:
+      thickness_cold:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      thickness:
+        value: 67.375
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5203-R1
+  title: Saturated air
+  kind: reject
+  source: No thickness keeps the surface dry.
+  inputs:
+    body: flat
+    coefficient: 8 W/(m**2*K)
+    hot_temperature: 300 degC
+    hot_ambient: 30 degC
+    surface_limit: 55 degC
+    hot_conductivity: 0.055 W/(m*K)
+    cold_temperature: -30 degC
+    cold_ambient: 30 degC
+    relative_humidity: 1
+    cold_conductivity: 0.035 W/(m*K)
+    dew_margin: 1 delta_degC
+  expect_error: out_of_scope
+- id: H-5203-R2
+  title: Surface limit above the hot temperature
+  kind: reject
+  source: The limit has to lie between air and equipment.
+  inputs:
+    body: flat
+    coefficient: 8 W/(m**2*K)
+    hot_temperature: 300 degC
+    hot_ambient: 30 degC
+    surface_limit: 350 degC
+    hot_conductivity: 0.055 W/(m*K)
+    cold_temperature: -30 degC
+    cold_ambient: 30 degC
+    relative_humidity: 0.8
+    cold_conductivity: 0.035 W/(m*K)
+    dew_margin: 1 delta_degC
+  expect_error: out_of_scope
