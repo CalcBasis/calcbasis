@@ -657,21 +657,21 @@ the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 148 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 157 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 13 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 26 |
-| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 16 |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 14 |
-| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 17 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 22 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 29 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 17 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 15 |
+| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 18 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 23 |
 | [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 18 |
 | [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 8 |
-| [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 14 |
+| [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 16 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
@@ -698,7 +698,8 @@ resonance of compressor pipes, air cycle refrigeration, the noise of pumps, fans
 in series, thrust of multistage and vertical pumps, sealless pumps, pipeline filling, compressors in parallel and at
 reduced flow, compressor impellers and vaneless diffusers, indicator diagrams, compressor flywheels, hydraulic rams,
 real gas polytropic work, anti-surge recycle, surge at a trip, axial compressor stages, sliding vane compressors, fan
-blade stress, and separation of critical speeds.
+blade stress, separation of critical speeds, radial thrust, slurry pumps, bearing housings, pulsation dampeners, pumps as
+turbines, storm water storage, the first choice of a centrifugal compressor, air ejectors, and motors at part load.
 
 </details>
 

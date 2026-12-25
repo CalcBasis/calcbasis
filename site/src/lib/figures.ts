@@ -36,6 +36,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'jet-pump' | 'plant-room' | 'duct-bend-thrust' | 'choke-filter' | 'hand-pump'
   | 'stage-thrust' | 'vertical-pump' | 'sealless-pump' | 'pipe-filling' | 'vaneless-diffuser' | 'valve-events'
   | 'hydraulic-ram' | 'recycle-loop' | 'axial-stage' | 'vane-compressor' | 'fan-blade'
+  | 'impeller-side-load' | 'storm-storage' | 'air-ejector'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8706,6 +8707,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { F1: 'F_1', Fd: 'F_d', Ds: 'D_s', Db: 'D_b', dh: 'd_h' },
     caption: 'All stages push to the suction side unless some are turned round. The drum feels the pressure of the whole pump on one side and the suction pressure on the other.',
   },
+  'mechanical/Q-3105': {
+    figure: 'impeller-side-load', title: 'Overhung impeller and shaft',
+    labels: { Fr: 'F_r', FA: 'F_A', FB: 'F_B', a: 'a', l: 'l', da: 'd_a', dl: 'd_l', D: 'D', B: 'B' },
+    caption: 'The bent axis is drawn far too large. The two bearings push in opposite directions.',
+  },
   'mechanical/Q-3106': {
     figure: 'vertical-pump', title: 'Axial forces on a vertical pump',
     labels: { Fa: 'F_a', W: 'W', Fh: 'F_h', Fm: 'F_m', z: 'z' },
@@ -8760,6 +8766,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'wet-well-levels', title: 'Switching levels',
     labels: { z0: 'z_0', zs2: 'z_s2', z1: 'z_1', z2: 'z_2', za: 'z_a', zf: 'z_f', A: 'A' },
     caption: 'Each pump has its own volume between start and stop. The second one starts above the first and stops before it.',
+  },
+  'mechanical/Q-5005': {
+    figure: 'storm-storage', title: 'Inflow, pumped flow and storage',
+    labels: { Qi: 'Q_p', Qo: 'Q_o', Vp: 'V_p', tp: 't_p' },
+    caption: 'Example with two pumps that start one after the other. The storage peaks where the inflow falls to the pumped flow.',
   },
   'mechanical/Q-5107': {
     figure: 'pipe-filling', title: 'Water front in a rising pipeline',
@@ -8895,6 +8906,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'outgassing-decay', title: 'Outgassing over the time',
     labels: { qs: 'q_s', t: 't' },
     caption: 'Metal gives off less and less gas. Seals fall more slowly and decide the end pressure.',
+  },
+  'mechanical/Q-8404': {
+    figure: 'air-ejector', title: 'Nozzle, mixing tube and diffuser',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', d1: 'd_1', d3: 'd_3', p1: 'p_1', c3: 'c_3', pb: 'p_b' },
+    caption: 'Pressures count from the space the gas is drawn from.',
   },
   'mechanical/Q-9106': {
     figure: 'converter-motor', title: 'Torque of motor and fan',
