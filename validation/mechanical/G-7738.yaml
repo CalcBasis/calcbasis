@@ -1,0 +1,686 @@
+calculation: mechanical/G-7738
+cases:
+- id: G-7738-V1
+  title: Austenitic round tube with torsion, shear and bending
+  kind: hand_calculation
+  source: L/D = 17.8 is below 4.21·√λ = 21.0; C_v = 0.976 in torsion and 0.997 in shear.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    shape: round
+    width: 168.3 mm
+    wall_thickness: 6.75 mm
+    length: 3000.0 mm
+    torque: 15.0 kN*m
+    shear: 60.0 kN
+    bending_ratio: 0.3
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 29.8867
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 19.8847
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 33.2075
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 189.047
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_shear:
+        value: 125.78
+        unit: kN
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.971215
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_ratio:
+        value: 0.501895
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.317382
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_coefficient:
+        value: 0.975647
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.996991
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 24.9333
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 276.718
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7738-V2
+  title: Thin duplex round tube
+  kind: hand_calculation
+  source: D/t = 127, middle range for both coefficients.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: round
+    width: 508.0 mm
+    wall_thickness: 4.0 mm
+    length: 4000.0 mm
+    shear_length: 2000.0 mm
+    torque: 120.0 kN*m
+    shear: 150.0 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 232.65
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 154.79
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 258.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 573.105
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_shear:
+        value: 381.308
+        unit: kN
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.604551
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_ratio:
+        value: 0.515797
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.261732
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_coefficient:
+        value: 0.599868
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.744762
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 127.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 1596.03
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7738-V3
+  title: Long thin round tube
+  kind: hand_calculation
+  source: 'L/D = 67 above 4.21·√λ = 59.5: equations for long tubes.'
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: round
+    width: 600.0 mm
+    wall_thickness: 3.0 mm
+    length: 40000.0 mm
+    shear_length: 40000.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 64.1311
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 42.6687
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 71.2568
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 139.649
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_shear:
+        value: 92.9135
+        unit: kN
+        rel_tol: 1.0e-05
+      torsion_coefficient:
+        value: 0.157135
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.204275
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 1679.54
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7738-V4
+  title: Very thin short round tube
+  kind: hand_calculation
+  source: D/t = 360, elastic range of the short tube.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: round
+    width: 900.0 mm
+    wall_thickness: 2.5 mm
+    length: 1800.0 mm
+    shear_length: 1800.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 310.921
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 206.867
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 345.468
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 428.12
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_shear:
+        value: 284.844
+        unit: kN
+        rel_tol: 1.0e-05
+      torsion_coefficient:
+        value: 0.404497
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.499879
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 360.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 3163.22
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7738-V5
+  title: Very thin long round tube
+  kind: hand_calculation
+  source: D/t = 360, elastic range of the long tube.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: round
+    width: 900.0 mm
+    wall_thickness: 2.5 mm
+    length: 80000.0 mm
+    shear_length: 80000.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 50.0148
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 33.2767
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 55.572
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 72.4449
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_shear:
+        value: 48.2002
+        unit: kN
+        rel_tol: 1.0e-05
+      torsion_coefficient:
+        value: 0.0650674
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.0845877
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 360.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 3163.22
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7738-V6
+  title: Austenitic rectangular tube with all forces, ASD
+  kind: hand_calculation
+  source: λ = 37; h = 185 mm.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    shape: rectangular
+    width: 100.0 mm
+    wall_thickness: 5.0 mm
+    height: 200.0 mm
+    torque: 12.0 kN*m
+    shear: 80.0 kN
+    axial_ratio: 0.25
+    bending_ratio: 0.3
+    design_method: ASD
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 21.8764
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 14.5552
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 24.3071
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 219.181
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_shear:
+        value: 145.829
+        unit: kN
+        rel_tol: 1.0e-05
+      interaction:
+        value: 2.43523
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_ratio:
+        value: 0.824449
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.548588
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_coefficient:
+        value: 1.06956
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 1.07025
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 37.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 184.767
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7738-V7
+  title: Thin duplex rectangular tube
+  kind: hand_calculation
+  source: λ = 72.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: rectangular
+    width: 200.0 mm
+    wall_thickness: 4.0 mm
+    height: 300.0 mm
+    torque: 40.0 kN*m
+    shear: 100.0 kN
+    bending_ratio: 0.2
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 55.9509
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 37.2262
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 62.1677
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 277.678
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_shear:
+        value: 184.749
+        unit: kN
+        rel_tol: 1.0e-05
+      interaction:
+        value: 1.35571
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_ratio:
+        value: 0.714912
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.360129
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_coefficient:
+        value: 0.496358
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.495967
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 72.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 463.881
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7738-V8
+  title: Very slender duplex rectangular tube
+  kind: hand_calculation
+  source: λ = 247, elastic range in torsion and in shear.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: rectangular
+    width: 200.0 mm
+    wall_thickness: 2.0 mm
+    height: 500.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 5.27803
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 3.51167
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 5.86448
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 26.4097
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_shear:
+        value: 17.5713
+        unit: kN
+        rel_tol: 1.0e-05
+      torsion_coefficient:
+        value: 0.0550738
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.055001
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 247.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 394.385
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7738-V9
+  title: Slender duplex rectangular tube
+  kind: hand_calculation
+  source: λ = 172, range of equations G8-13 and G2-11.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: rectangular
+    width: 200.0 mm
+    wall_thickness: 4.0 mm
+    height: 700.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 30.1124
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 20.0349
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 33.4582
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 151.702
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_shear:
+        value: 100.933
+        unit: kN
+        rel_tol: 1.0e-05
+      torsion_coefficient:
+        value: 0.113575
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.113425
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 172.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 1091.08
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7738-V10
+  title: Little torsion
+  kind: hand_calculation
+  source: 'Torsion below 20 %: 0.3 + 8/9·0.5.'
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: rectangular
+    width: 200.0 mm
+    wall_thickness: 5.0 mm
+    height: 200.0 mm
+    torque: 8.0 kN*m
+    axial_ratio: 0.3
+    bending_ratio: 0.5
+  expect:
+    warnings:
+    - torsion_neglected
+    results:
+      design_strength:
+        value: 84.5115
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 56.2285
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 93.9017
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 412.673
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_shear:
+        value: 274.566
+        unit: kN
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.744444
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_ratio:
+        value: 0.0946617
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      torsion_coefficient:
+        value: 0.915782
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.917969
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 37.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 379.767
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7738-B1
+  title: Compact round tube
+  kind: boundary
+  source: 'Thick wall: C_v = 1 exactly.'
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    shape: round
+    width: 100.0 mm
+    wall_thickness: 10.0 mm
+    length: 500.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 14.0849
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 9.37116
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 15.6498
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsion_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 127.235
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7738-R1
+  title: Round tube without a length
+  kind: reject
+  source: The length sets the coefficient.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    shape: round
+    width: 168.3 mm
+    wall_thickness: 6.75 mm
+    torque: 15.0 kN*m
+    shear: 60.0 kN
+    bending_ratio: 0.3
+  expect_error: missing_input
+- id: G-7738-R2
+  title: Rectangular tube without a height
+  kind: reject
+  source: Data missing.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    shape: rectangular
+    width: 100.0 mm
+    wall_thickness: 5.0 mm
+    torque: 12.0 kN*m
+    shear: 80.0 kN
+    axial_ratio: 0.25
+    bending_ratio: 0.3
+    design_method: ASD
+  expect_error: missing_input
+- id: G-7738-R3
+  title: Wall too thick
+  kind: reject
+  source: Wall above the radius.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    shape: round
+    width: 168.3 mm
+    wall_thickness: 90 mm
+    length: 3000.0 mm
+    torque: 15.0 kN*m
+    shear: 60.0 kN
+    bending_ratio: 0.3
+  expect_error: invalid_value
+- id: G-7738-R4
+  title: No flat part between the corners
+  kind: reject
+  source: Corner radius too large.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    shape: rectangular
+    width: 100.0 mm
+    wall_thickness: 5.0 mm
+    height: 200.0 mm
+    torque: 12.0 kN*m
+    shear: 80.0 kN
+    axial_ratio: 0.25
+    bending_ratio: 0.3
+    design_method: ASD
+    outer_radius: 50 mm
+  expect_error: invalid_value

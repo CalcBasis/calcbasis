@@ -1,0 +1,406 @@
+calculation: mechanical/G-7740
+cases:
+- id: G-7740-V1
+  title: Six bolts with limited hole deformation
+  kind: hand_calculation
+  source: 'Tearout: 40/44 and 35/44 of 1.25·d·t·F_u.'
+  inputs:
+    tensile_strength: 515.0 MPa
+    bolts_in_line: 3
+    rows: 2
+    bolt_diameter: 20.0 mm
+    hole_diameter: 22.0 mm
+    thickness: 10.0 mm
+    end_distance: 40.0 mm
+    edge_distance: 35.0 mm
+    pitch: 70.0 mm
+    gauge: 80.0 mm
+    force: 500.0 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 482.812
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 321.875
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.0356
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 643.75
+        unit: kN
+        rel_tol: 1.0e-05
+      end_bolt_strength:
+        value: 117.045
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_bolt_strength:
+        value: 102.415
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 128.75
+        unit: kN
+        rel_tol: 1.0e-05
+      end_tearout:
+        value: 117.045
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_tearout:
+        value: 102.415
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7740-V2
+  title: The same bolts, larger holes accepted, with the bolt strength
+  kind: hand_calculation
+  source: 'Tearout: 40/66 and 35/66 of 2.5·d·t·F_u; the bolt governs.'
+  inputs:
+    tensile_strength: 515.0 MPa
+    bolts_in_line: 3
+    rows: 2
+    bolt_diameter: 20.0 mm
+    hole_diameter: 22.0 mm
+    thickness: 10.0 mm
+    end_distance: 40.0 mm
+    edge_distance: 35.0 mm
+    pitch: 70.0 mm
+    gauge: 80.0 mm
+    deformation: not_limited
+    bolt_strength: 74.2 kN
+    force: 400.0 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 643.75
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 429.167
+        unit: kN
+        rel_tol: 1.0e-05
+      group_strength:
+        value: 445.2
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.898473
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 858.333
+        unit: kN
+        rel_tol: 1.0e-05
+      end_bolt_strength:
+        value: 156.061
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_bolt_strength:
+        value: 136.553
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 257.5
+        unit: kN
+        rel_tol: 1.0e-05
+      end_tearout:
+        value: 156.061
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_tearout:
+        value: 136.553
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7740-V3
+  title: One bolt near the side edge
+  kind: hand_calculation
+  source: 'l_2/d_h = 1.33: bearing 2.0·d·t·F_u.'
+  inputs:
+    tensile_strength: 620.0 MPa
+    bolts_in_line: 1
+    rows: 1
+    bolt_diameter: 16.0 mm
+    hole_diameter: 18.0 mm
+    thickness: 6.0 mm
+    end_distance: 60.0 mm
+    edge_distance: 24.0 mm
+    deformation: not_limited
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 89.28
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 59.52
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 119.04
+        unit: kN
+        rel_tol: 1.0e-05
+      end_bolt_strength:
+        value: 119.04
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 119.04
+        unit: kN
+        rel_tol: 1.0e-05
+      end_tearout:
+        value: 165.333
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7740-V4
+  title: Long slots across the force
+  kind: hand_calculation
+  source: 1.04 in place of 1.25.
+  inputs:
+    tensile_strength: 515.0 MPa
+    bolts_in_line: 2
+    rows: 1
+    bolt_diameter: 20.0 mm
+    hole_diameter: 22.0 mm
+    thickness: 8.0 mm
+    end_distance: 50.0 mm
+    edge_distance: 40.0 mm
+    pitch: 60.0 mm
+    hole_type: long_slot_across
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 108.094
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 72.0625
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 144.125
+        unit: kN
+        rel_tol: 1.0e-05
+      end_bolt_strength:
+        value: 85.696
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_bolt_strength:
+        value: 58.4291
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 85.696
+        unit: kN
+        rel_tol: 1.0e-05
+      end_tearout:
+        value: 97.3818
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_tearout:
+        value: 58.4291
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7740-V5
+  title: Bolt through a tube
+  kind: hand_calculation
+  source: Bearing 1.8·205·20·6 = 44.3 kN governs.
+  inputs:
+    tensile_strength: 515.0 MPa
+    bolts_in_line: 1
+    rows: 1
+    bolt_diameter: 20.0 mm
+    hole_diameter: 22.0 mm
+    thickness: 6.0 mm
+    end_distance: 50.0 mm
+    edge_distance: 50.0 mm
+    through_bolt: 'yes'
+    yield_strength: 205.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 33.21
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 22.14
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 44.28
+        unit: kN
+        rel_tol: 1.0e-05
+      end_bolt_strength:
+        value: 44.28
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 44.28
+        unit: kN
+        rel_tol: 1.0e-05
+      end_tearout:
+        value: 87.7841
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7740-V6
+  title: Bolts too close
+  kind: hand_calculation
+  source: Pitch 50 mm is below 2.67·20 = 53 mm.
+  inputs:
+    tensile_strength: 515.0 MPa
+    bolts_in_line: 2
+    rows: 1
+    bolt_diameter: 20.0 mm
+    hole_diameter: 22.0 mm
+    thickness: 10.0 mm
+    end_distance: 40.0 mm
+    edge_distance: 35.0 mm
+    pitch: 50.0 mm
+  expect:
+    warnings:
+    - bolts_too_close
+    results:
+      design_strength:
+        value: 142.649
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 95.0994
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 190.199
+        unit: kN
+        rel_tol: 1.0e-05
+      end_bolt_strength:
+        value: 117.045
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_bolt_strength:
+        value: 73.1534
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 128.75
+        unit: kN
+        rel_tol: 1.0e-05
+      end_tearout:
+        value: 117.045
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_tearout:
+        value: 73.1534
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7740-B1
+  title: End distance of two hole diameters
+  kind: boundary
+  source: Bearing and tearout are equal.
+  inputs:
+    tensile_strength: 515.0 MPa
+    bolts_in_line: 1
+    rows: 1
+    bolt_diameter: 20.0 mm
+    hole_diameter: 22.0 mm
+    thickness: 10.0 mm
+    end_distance: 44.0 mm
+    edge_distance: 44.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 96.5625
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 64.375
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 128.75
+        unit: kN
+        rel_tol: 1.0e-05
+      end_bolt_strength:
+        value: 128.75
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 128.75
+        unit: kN
+        rel_tol: 1.0e-05
+      end_tearout:
+        value: 128.75
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7740-R1
+  title: Two bolts without a pitch
+  kind: reject
+  source: Data missing.
+  inputs:
+    tensile_strength: 515.0 MPa
+    bolts_in_line: 3
+    rows: 2
+    bolt_diameter: 20.0 mm
+    hole_diameter: 22.0 mm
+    thickness: 10.0 mm
+    end_distance: 40.0 mm
+    edge_distance: 35.0 mm
+    gauge: 80.0 mm
+    force: 500.0 kN
+  expect_error: missing_input
+- id: G-7740-R2
+  title: Two lines without a gauge
+  kind: reject
+  source: Data missing.
+  inputs:
+    tensile_strength: 515.0 MPa
+    bolts_in_line: 3
+    rows: 2
+    bolt_diameter: 20.0 mm
+    hole_diameter: 22.0 mm
+    thickness: 10.0 mm
+    end_distance: 40.0 mm
+    edge_distance: 35.0 mm
+    pitch: 70.0 mm
+    force: 500.0 kN
+  expect_error: missing_input
+- id: G-7740-R3
+  title: Hole smaller than the bolt
+  kind: reject
+  source: Diameters exchanged.
+  inputs:
+    tensile_strength: 515.0 MPa
+    bolts_in_line: 3
+    rows: 2
+    bolt_diameter: 20.0 mm
+    hole_diameter: 18 mm
+    thickness: 10.0 mm
+    end_distance: 40.0 mm
+    edge_distance: 35.0 mm
+    pitch: 70.0 mm
+    gauge: 80.0 mm
+    force: 500.0 kN
+  expect_error: invalid_value
+- id: G-7740-R4
+  title: Through bolt without a yield strength
+  kind: reject
+  source: Data missing.
+  inputs:
+    tensile_strength: 515.0 MPa
+    bolts_in_line: 1
+    rows: 1
+    bolt_diameter: 20.0 mm
+    hole_diameter: 22.0 mm
+    thickness: 6.0 mm
+    end_distance: 50.0 mm
+    edge_distance: 50.0 mm
+    through_bolt: 'yes'
+  expect_error: missing_input

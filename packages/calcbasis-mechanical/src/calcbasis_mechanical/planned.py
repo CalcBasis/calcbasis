@@ -4853,14 +4853,14 @@ _PLANNED = (
     ),
     PlannedCalculation(
         id='mechanical/G-7731',
-        name='Fabrication and erection tolerances of structural steel (AISC 303-22)',
+        name='Fabrication and erection tolerances of structural and stainless steel (AISC 303-22, 313-25)',
         tier="cloud",
         availability="hosted",
         summary=(
-            'Permitted deviations of steel members from the AISC Code of Standard Practice: length, camber, base plate holes, column plumbness and position, exterior columns, elevator shafts and beam elevation. A measured deviation can be compared.'
+            'Permitted deviations of carbon and stainless steel members from the AISC Codes of Standard Practice: length, camber, base plate holes, column plumbness and position, exterior columns, elevator shafts and beam elevation. A measured deviation can be compared.'
         ),
-        methods=('ANSI/AISC 303-22, sections 6.4 and 7.13',),
-        keywords=('AISC 303 tolerances', 'steel erection tolerance', 'column plumbness 1/500', 'column out of plumb tolerance', 'beam camber tolerance', 'fabrication length tolerance', 'Code of Standard Practice tolerance', 'exterior column envelope', '钢结构安装允许偏差 美标', '钢柱垂直度 允许偏差 AISC', '钢梁 起拱 偏差', '构件长度 偏差 AISC 303',),
+        methods=('ANSI/AISC 303-22, sections 11.2 and 11.3.1', 'AISC 313-25, sections 11.2 and 11.3.1',),
+        keywords=('AISC 303 tolerances', 'AISC 313 stainless steel tolerances', 'stainless steel erection tolerance', '不锈钢结构 安装允许偏差 美标', 'steel erection tolerance', 'column plumbness 1/500', 'column out of plumb tolerance', 'beam camber tolerance', 'fabrication length tolerance', 'Code of Standard Practice tolerance', 'exterior column envelope', '钢结构安装允许偏差 美标', '钢柱垂直度 允许偏差 AISC', '钢梁 起拱 偏差', '构件长度 偏差 AISC 303',),
         related=('mechanical/G-9609', 'mechanical/G-9606',),
     ),
     PlannedCalculation(

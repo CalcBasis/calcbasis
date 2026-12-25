@@ -1,0 +1,243 @@
+calculation: mechanical/G-7734
+cases:
+- id: G-7734-V1
+  title: Compact austenitic tube
+  kind: hand_calculation
+  source: D/t = 24.9 against 75.3.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    diameter: 168.3 mm
+    wall_thickness: 6.75 mm
+    moment: 30.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 32.5212
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 21.6375
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 0.922475
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 36.1347
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 36.1347
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 36.1347
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 24.9333
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 75.3171
+        unit: '1'
+        rel_tol: 1.0e-05
+      slender_limit:
+        value: 291.854
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 133.042
+        unit: cm^3
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 176.267
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7734-V2
+  title: Thin austenitic tube
+  kind: hand_calculation
+  source: D/t = 101.6 between 75.3 and 291.9.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    diameter: 508.0 mm
+    wall_thickness: 5.0 mm
+    moment: 250.0 kN*m
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 216.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 144.368
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 1.15216
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 241.094
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 259.343
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 241.094
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 101.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 75.3171
+        unit: '1'
+        rel_tol: 1.0e-05
+      slender_limit:
+        value: 291.854
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 983.882
+        unit: cm^3
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 1265.09
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7734-V3
+  title: Duplex tube
+  kind: hand_calculation
+  source: D/t = 67.7 between 35.6 and 137.8.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    diameter: 406.4 mm
+    wall_thickness: 6.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 343.231
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 228.364
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 381.368
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 432.897
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 381.368
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 67.7333
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 35.5556
+        unit: '1'
+        rel_tol: 1.0e-05
+      slender_limit:
+        value: 137.778
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 744.504
+        unit: cm^3
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 961.993
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7734-B1
+  title: Tube at the compact limit
+  kind: boundary
+  source: 0.08·193000/193 = 80 = D/t.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 193.0 MPa
+    diameter: 400.0 mm
+    wall_thickness: 5.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 135.515
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 90.163
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 150.572
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 150.572
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 150.572
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slender_limit:
+        value: 310.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 605.147
+        unit: cm^3
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 780.167
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7734-R1
+  title: Slender tube
+  kind: reject
+  source: D/t above 0.31·E/F_y.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    diameter: 508.0 mm
+    wall_thickness: 1.5 mm
+    moment: 250.0 kN*m
+  expect_error: out_of_scope
+- id: G-7734-R2
+  title: Solid
+  kind: reject
+  source: Wall above the radius.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    diameter: 168.3 mm
+    wall_thickness: 85 mm
+    moment: 30.0 kN*m
+  expect_error: invalid_value

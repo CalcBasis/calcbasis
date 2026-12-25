@@ -1,0 +1,561 @@
+calculation: mechanical/G-7739
+cases:
+- id: G-7739-V1
+  title: Bolt with shear and tension
+  kind: hand_calculation
+  source: F_nv = 0.45·700, F_nt = 0.75·700, equation J3-3a.
+  inputs:
+    bolt_diameter: 20.0 mm
+    tensile_strength: 700.0 MPa
+    shear_planes: 1
+    shear: 50.0 kN
+    tension: 80.0 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      shear_strength:
+        value: 74.2201
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_strength:
+        value: 123.7
+        unit: kN
+        rel_tol: 1.0e-05
+      reduced_tension_strength:
+        value: 77.4769
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.673672
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_use:
+        value: 1.03257
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 98.9602
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_tension:
+        value: 164.934
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 315.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tension_stress:
+        value: 525.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      body_area:
+        value: 314.159
+        unit: mm^2
+        rel_tol: 1.0e-05
+      filler_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7739-V2
+  title: High-strength bolt in double shear through a filler
+  kind: hand_calculation
+  source: 0.50·860; k_f = 1 − 0.0154·6 = 0.908.
+  inputs:
+    bolt_diameter: 16.0 mm
+    tensile_strength: 860.0 MPa
+    shear_planes: 2
+    filler_thickness: 12.0 mm
+    threads: excluded
+    shear: 90.0 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 117.702
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_strength:
+        value: 97.2637
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.764643
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 156.936
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_tension:
+        value: 129.685
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 430.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tension_stress:
+        value: 645.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      body_area:
+        value: 201.062
+        unit: mm^2
+        rel_tol: 1.0e-05
+      filler_factor:
+        value: 0.9076
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7739-V3
+  title: Precipitation hardening bolt, ASD
+  kind: hand_calculation
+  source: 0.40·930, Ω = 2.25.
+  inputs:
+    bolt_diameter: 24.0 mm
+    tensile_strength: 930.0 MPa
+    shear_planes: 1
+    design_method: ASD
+    bolt_steel: precipitation_hardening
+    shear: 60.0 kN
+    tension: 60.0 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 74.795
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_strength:
+        value: 140.241
+        unit: kN
+        rel_tol: 1.0e-05
+      reduced_tension_strength:
+        value: 69.8129
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.802192
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_use:
+        value: 0.85944
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 168.289
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_tension:
+        value: 315.542
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 372.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tension_stress:
+        value: 697.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      body_area:
+        value: 452.389
+        unit: mm^2
+        rel_tol: 1.0e-05
+      filler_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7739-V4
+  title: Slip-critical bolt with tension
+  kind: hand_calculation
+  source: T_b = 0.7·600·245 = 102.9 kN, μ = 0.50, two planes.
+  inputs:
+    bolt_diameter: 20.0 mm
+    tensile_strength: 800.0 MPa
+    shear_planes: 2
+    shear: 90.0 kN
+    tension: 20.0 kN
+    slip_class: SSD
+    hole_type: standard
+    bolt_yield_strength: 600.0 MPa
+    stress_area: 245.0 mm^2
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      shear_strength:
+        value: 169.646
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_strength:
+        value: 141.372
+        unit: kN
+        rel_tol: 1.0e-05
+      reduced_tension_strength:
+        value: 108.783
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_resistance:
+        value: 82.9
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.530516
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_use:
+        value: 0.183852
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_use:
+        value: 1.08565
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 226.195
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_tension:
+        value: 188.496
+        unit: kN
+        rel_tol: 1.0e-05
+      pretension:
+        value: 102.9
+        unit: kN
+        rel_tol: 1.0e-05
+      clamping_factor:
+        value: 0.805637
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tension_stress:
+        value: 600.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      body_area:
+        value: 314.159
+        unit: mm^2
+        rel_tol: 1.0e-05
+      filler_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7739-V5
+  title: Slip-critical bolt in a long slot and a long joint, ASD
+  kind: hand_calculation
+  source: 83.3 % of the shear stress, Ω = 2.14, h_f = 0.85.
+  inputs:
+    bolt_diameter: 20.0 mm
+    tensile_strength: 800.0 MPa
+    shear_planes: 1
+    pattern_length: 1000.0 mm
+    design_method: ASD
+    threads: excluded
+    shear: 25.0 kN
+    tension: 15.0 kN
+    slip_class: SSC
+    hole_type: long_slot
+    bolt_yield_strength: 640.0 MPa
+    stress_area: 245.0 mm^2
+    fillers: two_or_more
+  expect:
+    warnings:
+    - long_joint
+    - strength_exceeded
+    results:
+      shear_strength:
+        value: 58.6196
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_strength:
+        value: 94.2478
+        unit: kN
+        rel_tol: 1.0e-05
+      reduced_tension_strength:
+        value: 82.3275
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_resistance:
+        value: 13.8637
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.426478
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_use:
+        value: 0.182199
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_use:
+        value: 1.80327
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 117.239
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_tension:
+        value: 188.496
+        unit: kN
+        rel_tol: 1.0e-05
+      pretension:
+        value: 109.76
+        unit: kN
+        rel_tol: 1.0e-05
+      clamping_factor:
+        value: 0.795007
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 373.184
+        unit: MPa
+        rel_tol: 1.0e-05
+      tension_stress:
+        value: 600.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      body_area:
+        value: 314.159
+        unit: mm^2
+        rel_tol: 1.0e-05
+      filler_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7739-V6
+  title: Shear that uses up the bolt
+  kind: hand_calculation
+  source: The shear is above 1.3 times the strength.
+  inputs:
+    bolt_diameter: 20.0 mm
+    tensile_strength: 700.0 MPa
+    shear_planes: 1
+    shear: 100 kN
+    tension: 80.0 kN
+  expect:
+    warnings:
+    - no_tension_left
+    - strength_exceeded
+    results:
+      shear_strength:
+        value: 74.2201
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_strength:
+        value: 123.7
+        unit: kN
+        rel_tol: 1.0e-05
+      reduced_tension_strength:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shear_use:
+        value: 1.34734
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 98.9602
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_tension:
+        value: 164.934
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 315.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tension_stress:
+        value: 525.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      body_area:
+        value: 314.159
+        unit: mm^2
+        rel_tol: 1.0e-05
+      filler_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7739-V7
+  title: Tension that opens the joint
+  kind: hand_calculation
+  source: 'T_r is above T_b: no clamping force.'
+  inputs:
+    bolt_diameter: 20.0 mm
+    tensile_strength: 800.0 MPa
+    shear_planes: 1
+    slip_class: SSB
+    bolt_yield_strength: 560 MPa
+    stress_area: 245 mm^2
+    shear: 10 kN
+    tension: 100 kN
+  expect:
+    warnings:
+    - no_clamping_left
+    results:
+      shear_strength:
+        value: 84.823
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_strength:
+        value: 141.372
+        unit: kN
+        rel_tol: 1.0e-05
+      reduced_tension_strength:
+        value: 141.372
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shear_use:
+        value: 0.117893
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_use:
+        value: 0.707355
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 113.097
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_tension:
+        value: 188.496
+        unit: kN
+        rel_tol: 1.0e-05
+      pretension:
+        value: 96.04
+        unit: kN
+        rel_tol: 1.0e-05
+      clamping_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tension_stress:
+        value: 600.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      body_area:
+        value: 314.159
+        unit: mm^2
+        rel_tol: 1.0e-05
+      filler_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7739-B1
+  title: Bolt exactly at 825 MPa
+  kind: boundary
+  source: The factor is still 0.45.
+  inputs:
+    bolt_diameter: 20.0 mm
+    tensile_strength: 825.0 MPa
+    shear_planes: 1
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 87.4737
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_strength:
+        value: 145.79
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 116.632
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_tension:
+        value: 194.386
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 371.25
+        unit: MPa
+        rel_tol: 1.0e-05
+      tension_stress:
+        value: 618.75
+        unit: MPa
+        rel_tol: 1.0e-05
+      body_area:
+        value: 314.159
+        unit: mm^2
+        rel_tol: 1.0e-05
+      filler_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7739-R1
+  title: Soft bolt in a slip-critical joint
+  kind: reject
+  source: F_yb below 550 MPa.
+  inputs:
+    bolt_diameter: 20.0 mm
+    tensile_strength: 800.0 MPa
+    shear_planes: 2
+    shear: 90.0 kN
+    tension: 20.0 kN
+    slip_class: SSD
+    hole_type: standard
+    bolt_yield_strength: 450 MPa
+    stress_area: 245.0 mm^2
+  expect_error: out_of_scope
+- id: G-7739-R2
+  title: Slip without the stress area
+  kind: reject
+  source: Data missing.
+  inputs:
+    bolt_diameter: 20.0 mm
+    tensile_strength: 800.0 MPa
+    shear_planes: 2
+    shear: 90.0 kN
+    tension: 20.0 kN
+    slip_class: SSD
+    hole_type: standard
+    bolt_yield_strength: 600.0 MPa
+  expect_error: missing_input
+- id: G-7739-R3
+  title: Slip-critical precipitation hardening bolt
+  kind: reject
+  source: Not permitted.
+  inputs:
+    bolt_diameter: 20.0 mm
+    tensile_strength: 800.0 MPa
+    shear_planes: 2
+    shear: 90.0 kN
+    tension: 20.0 kN
+    slip_class: SSD
+    hole_type: standard
+    bolt_yield_strength: 600.0 MPa
+    stress_area: 245.0 mm^2
+    bolt_steel: precipitation_hardening
+  expect_error: out_of_scope
+- id: G-7739-R4
+  title: Stress area above the body area
+  kind: reject
+  source: Area of several bolts entered.
+  inputs:
+    bolt_diameter: 20.0 mm
+    tensile_strength: 800.0 MPa
+    shear_planes: 2
+    shear: 90.0 kN
+    tension: 20.0 kN
+    slip_class: SSD
+    hole_type: standard
+    bolt_yield_strength: 600.0 MPa
+    stress_area: 490 mm^2
+  expect_error: invalid_value

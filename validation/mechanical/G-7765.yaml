@@ -1,0 +1,295 @@
+calculation: mechanical/G-7765
+cases:
+- id: G-7765-V1
+  title: Beam 610 x 610 mm, span 2.4 m
+  kind: hand_calculation
+  source: Checked with moments about the neutral axis.
+  inputs:
+    ry: 1.1
+    depth: 610.0 mm
+    width: 610.0 mm
+    flange_thickness: 14.0 mm
+    web_thickness: 10.0 mm
+    clear_span: 2.4 m
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    required_moment: 1800.0 kN*m
+    required_shear: 1500.0 kN
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 2417.81
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_use:
+        value: 0.744475
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 2476.47
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.605702
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.980278
+        unit: '1'
+        rel_tol: 1.0e-05
+      connection_moment:
+        value: 3576.69
+        unit: kN*m
+        rel_tol: 1.0e-05
+      connection_shear:
+        value: 2980.57
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 2980.57
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_use:
+        value: 0.77458
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.953086
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_ratio:
+        value: 3.93443
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_shear:
+        value: 3040.54
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0771836
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 118.6
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7765-V2
+  title: 'Short beam with heavy flanges: shear governs'
+  kind: hand_calculation
+  source: L_cb/d = 2.5.
+  inputs:
+    ry: 1.1
+    depth: 600.0 mm
+    width: 400.0 mm
+    flange_thickness: 25.0 mm
+    web_thickness: 6.0 mm
+    clear_span: 1.5 m
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+  expect:
+    warnings:
+    - not_flexure_critical
+    - plate_too_slender
+    - span_ratio
+    results:
+      design_moment:
+        value: 2240.27
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 1420.95
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 2.52245
+        unit: '1'
+        rel_tol: 1.0e-05
+      connection_moment:
+        value: 3301.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      connection_shear:
+        value: 4402.33
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 2751.46
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_use:
+        value: 0.285256
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_use:
+        value: 1.50114
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_shear:
+        value: 1745.26
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.110833
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 106.045
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7765-V3
+  title: Plates too slender and moment too large
+  kind: hand_calculation
+  source: b_c/t_f = 68.4.
+  inputs:
+    ry: 1.1
+    depth: 900.0 mm
+    width: 700.0 mm
+    flange_thickness: 10.0 mm
+    web_thickness: 8.0 mm
+    clear_span: 3.0 m
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    required_moment: 4000.0 kN*m
+  expect:
+    warnings:
+    - plate_too_slender
+    - strength_exceeded
+    results:
+      design_moment:
+        value: 3548.42
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_use:
+        value: 1.12726
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 3162.89
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.900495
+        unit: '1'
+        rel_tol: 1.0e-05
+      connection_moment:
+        value: 5254.18
+        unit: kN*m
+        rel_tol: 1.0e-05
+      connection_shear:
+        value: 3502.79
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 4378.49
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_use:
+        value: 1.25718
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_use:
+        value: 1.80137
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_ratio:
+        value: 3.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_shear:
+        value: 3889.85
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0445714
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 141.638
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7765-B1
+  title: Span exactly 3 times the depth
+  kind: boundary
+  source: No span warning.
+  inputs:
+    ry: 1.1
+    depth: 610.0 mm
+    width: 610.0 mm
+    flange_thickness: 14.0 mm
+    web_thickness: 14.0 mm
+    clear_span: 1.83 m
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+  expect:
+    warnings:
+    - not_flexure_critical
+    results:
+      design_moment:
+        value: 2689.13
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 3339.7
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 1.06449
+        unit: '1'
+        rel_tol: 1.0e-05
+      connection_moment:
+        value: 3988.99
+        unit: kN*m
+        rel_tol: 1.0e-05
+      connection_shear:
+        value: 4359.55
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 3324.16
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_use:
+        value: 0.764078
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.680776
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_shear:
+        value: 4095.42
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0896963
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 143.759
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7765-R1
+  title: Flanges fill the depth
+  kind: reject
+  source: Wrong unit.
+  inputs:
+    ry: 1.1
+    depth: 610.0 mm
+    width: 610.0 mm
+    flange_thickness: 305 mm
+    web_thickness: 10.0 mm
+    clear_span: 2.4 m
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    required_moment: 1800.0 kN*m
+    required_shear: 1500.0 kN
+  expect_error: invalid_value

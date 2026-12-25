@@ -1,0 +1,242 @@
+calculation: mechanical/G-7745
+cases:
+- id: G-7745-V1
+  title: Web too thin
+  kind: hand_calculation
+  source: 0.60·205·300·12 = 443 kN; 15.1 mm are needed.
+  inputs:
+    yield_strength: 205.0 MPa
+    column_area: 150.0 cm^2
+    column_depth: 300.0 mm
+    web_thickness: 12.0 mm
+    axial_force: 800.0 kN
+    shear: 500.0 kN
+  expect:
+    warnings:
+    - doubler_needed
+    results:
+      available_strength:
+        value: 398.52
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.25464
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_thickness:
+        value: 15.0557
+        unit: mm
+        rel_tol: 1.0e-05
+      doubler_thickness:
+        value: 3.05571
+        unit: mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 442.8
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.260163
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: G-7745-V2
+  title: Column with a high axial force
+  kind: hand_calculation
+  source: 'u_a = 0.585: factor 0.815.'
+  inputs:
+    yield_strength: 205.0 MPa
+    column_area: 150.0 cm^2
+    column_depth: 300.0 mm
+    web_thickness: 12.0 mm
+    axial_force: 1800.0 kN
+    shear: 300.0 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 324.648
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.924078
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_thickness:
+        value: 11.0889
+        unit: mm
+        rel_tol: 1.0e-05
+      doubler_thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      nominal_strength:
+        value: 360.72
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.585366
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_factor:
+        value: 0.814634
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: G-7745-V3
+  title: Duplex column with the flanges counted, ASD
+  kind: hand_calculation
+  source: x = 3·300·20²/500 = 720 mm².
+  inputs:
+    yield_strength: 450.0 MPa
+    column_area: 150.0 cm^2
+    column_depth: 300.0 mm
+    web_thickness: 12.0 mm
+    axial_force: 2000.0 kN
+    design_method: ASD
+    panel_deformation: in_analysis
+    beam_depth: 500.0 mm
+    flange_width: 300.0 mm
+    flange_thickness: 20.0 mm
+    shear: 700.0 kN
+  expect:
+    warnings:
+    - doubler_needed
+    results:
+      available_strength:
+        value: 698.443
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.00223
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_thickness:
+        value: 12.0321
+        unit: mm
+        rel_tol: 1.0e-05
+      doubler_thickness:
+        value: 0.0320988
+        unit: mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1166.4
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.474074
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_part:
+        value: 194.4
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7745-V4
+  title: Flanges counted with a very high axial force
+  kind: hand_calculation
+  source: 'u_a = 0.846: factor 0.885.'
+  inputs:
+    yield_strength: 205.0 MPa
+    column_area: 150.0 cm^2
+    column_depth: 300.0 mm
+    web_thickness: 12.0 mm
+    axial_force: 2600.0 kN
+    panel_deformation: in_analysis
+    beam_depth: 500.0 mm
+    flange_width: 300.0 mm
+    flange_thickness: 20.0 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 423.403
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 470.448
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.845528
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_factor:
+        value: 0.885366
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_part:
+        value: 78.408
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7745-B1
+  title: Axial force at 40 % of the yield force
+  kind: boundary
+  source: No reduction yet.
+  inputs:
+    yield_strength: 205.0 MPa
+    column_area: 150.0 cm^2
+    column_depth: 300.0 mm
+    web_thickness: 12.0 mm
+    axial_force: 1230.0 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 398.52
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 442.8
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: G-7745-R1
+  title: Column yields
+  kind: reject
+  source: Axial force above F_y·A_g.
+  inputs:
+    yield_strength: 205.0 MPa
+    column_area: 150.0 cm^2
+    column_depth: 300.0 mm
+    web_thickness: 12.0 mm
+    axial_force: 3500 kN
+    shear: 500.0 kN
+  expect_error: out_of_scope
+- id: G-7745-R2
+  title: Flange sizes missing
+  kind: reject
+  source: Data missing.
+  inputs:
+    yield_strength: 205.0 MPa
+    column_area: 150.0 cm^2
+    column_depth: 300.0 mm
+    web_thickness: 12.0 mm
+    axial_force: 800.0 kN
+    shear: 500.0 kN
+    panel_deformation: in_analysis
+  expect_error: missing_input
