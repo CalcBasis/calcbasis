@@ -1,0 +1,181 @@
+calculation: mechanical/H-3207
+cases:
+- id: H-3207-V1
+  title: Light wind along a warm wall
+  kind: hand_calculation
+  source: 'Re = 60 000 is laminar: h_f = 0.664·Re^(1/2)·Pr^(1/3)·k/L. Natural convection wins.'
+  inputs:
+    velocity: 0.4 m/s
+    length: 3 m
+    height: 3 m
+    surface_temperature: 100 degC
+    fluid_temperature: 20 degC
+    density: 1.03 kg/m**3
+    dynamic_viscosity: 0.0206 mPa*s
+    specific_heat: 1008 J/(kg*K)
+    conductivity: 0.0295 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 60000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      grashof:
+        value: 158955155000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      natural_coefficient:
+        value: 5.35244241
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      forced_coefficient:
+        value: 1.42269906
+        unit: W/(m**2*K)
+        rel_tol: 0.005
+      coefficient:
+        value: 5.37642292
+        unit: W/(m**2*K)
+        rel_tol: 0.002
+      heat_flow:
+        value: 3871.0245
+        unit: W
+        rel_tol: 0.002
+      buoyancy_ratio:
+        value: 44.1542098
+        unit: '1'
+        rel_tol: 1.0e-06
+      regime:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3207-V2
+  title: Both of the same size
+  kind: hand_calculation
+  source: Low wall, Re = 75 000. Coefficients by hand, joined with 3.2; between 0.1 and 10 both matter.
+  inputs:
+    velocity: 1 m/s
+    length: 1.5 m
+    height: 0.5 m
+    surface_temperature: 100 degC
+    fluid_temperature: 20 degC
+    density: 1.03 kg/m**3
+    dynamic_viscosity: 0.0206 mPa*s
+    specific_heat: 1008 J/(kg*K)
+    conductivity: 0.0295 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      natural_coefficient:
+        value: 5.91519216
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      forced_coefficient:
+        value: 3.18125181
+        unit: W/(m**2*K)
+        rel_tol: 0.015
+      coefficient:
+        value: 6.15804342
+        unit: W/(m**2*K)
+        rel_tol: 0.015
+      buoyancy_ratio:
+        value: 0.130827288
+        unit: '1'
+        rel_tol: 1.0e-06
+      regime:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3207-B1
+  title: No temperature difference
+  kind: boundary
+  source: Only the wind counts and no heat flows.
+  inputs:
+    velocity: 0.4 m/s
+    length: 3 m
+    height: 3 m
+    surface_temperature: 20 degC
+    fluid_temperature: 20 degC
+    density: 1.03 kg/m**3
+    dynamic_viscosity: 0.0206 mPa*s
+    specific_heat: 1008 J/(kg*K)
+    conductivity: 0.0295 W/(m*K)
+  expect:
+    results:
+      natural_coefficient:
+        value: 0.0
+        unit: W/(m**2*K)
+        abs_tol: 1.0e-09
+      coefficient:
+        value: 1.42269906
+        unit: W/(m**2*K)
+        rel_tol: 0.005
+      heat_flow:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      regime:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3207-B2
+  title: Hardly any wind
+  kind: boundary
+  source: Natural convection alone.
+  inputs:
+    velocity: 0.02 m/s
+    length: 3 m
+    height: 3 m
+    surface_temperature: 100 degC
+    fluid_temperature: 20 degC
+    density: 1.03 kg/m**3
+    dynamic_viscosity: 0.0206 mPa*s
+    specific_heat: 1008 J/(kg*K)
+    conductivity: 0.0295 W/(m*K)
+  expect:
+    results:
+      coefficient:
+        value: 5.35244241
+        unit: W/(m**2*K)
+        rel_tol: 0.005
+      regime:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3207-P1
+  title: High wall
+  kind: hand_calculation
+  source: Warning above a Rayleigh number of 1e12.
+  inputs:
+    velocity: 0.4 m/s
+    length: 3 m
+    height: 12 m
+    surface_temperature: 100 degC
+    fluid_temperature: 20 degC
+    density: 1.03 kg/m**3
+    dynamic_viscosity: 0.0206 mPa*s
+    specific_heat: 1008 J/(kg*K)
+    conductivity: 0.0295 W/(m*K)
+  expect:
+    warnings:
+    - rayleigh_range
+    results:
+      natural_coefficient:
+        value: 5.16484624
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-3207-R1
+  title: Water
+  kind: reject
+  source: The expansion is that of a gas.
+  inputs:
+    velocity: 0.4 m/s
+    length: 3 m
+    height: 3 m
+    surface_temperature: 100 degC
+    fluid_temperature: 20 degC
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4182 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+  expect_error: out_of_scope

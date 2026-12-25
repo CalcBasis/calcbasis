@@ -1,0 +1,158 @@
+calculation: mechanical/H-7405
+cases:
+- id: H-7405-V1
+  title: Concrete with insulation outside
+  kind: cross_check
+  source: Balance of 800 thin slices solved with complex amplitudes.
+  inputs:
+    layers:
+    - &id002
+      thickness: 200 mm
+      conductivity: 1.8 W/(m*K)
+      density: 2400 kg/m**3
+      specific_heat: 1000 J/(kg*K)
+    - &id001
+      thickness: 100 mm
+      conductivity: 0.04 W/(m*K)
+      density: 30 kg/m**3
+      specific_heat: 1400 J/(kg*K)
+    outdoor_amplitude: 10 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      periodic_transmittance:
+        value: 0.0607069635
+        unit: W/(m**2*K)
+        rel_tol: 0.0001
+      time_lag:
+        value: 8.00236461
+        unit: h
+        rel_tol: 0.001
+      transmittance:
+        value: 0.359568518
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      decrement:
+        value: 0.168832811
+        unit: '1'
+        rel_tol: 0.0001
+      inner_admittance:
+        value: 5.94175505
+        unit: W/(m**2*K)
+        rel_tol: 0.0001
+      inner_lead:
+        value: 0.853018589
+        unit: h
+        rel_tol: 0.001
+      outer_admittance:
+        value: 0.409158191
+        unit: W/(m**2*K)
+        rel_tol: 0.0001
+      inner_capacity:
+        value: 82.2747877
+        unit: kJ/(m**2*K)
+        rel_tol: 0.0001
+      outer_capacity:
+        value: 6.24439294
+        unit: kJ/(m**2*K)
+        rel_tol: 0.0001
+      inner_flux:
+        value: 0.607069635
+        unit: W/m**2
+        rel_tol: 0.0001
+- id: H-7405-V2
+  title: Insulation inside
+  kind: cross_check
+  source: 'The same wall turned round: the same heat gets through, but the room no longer feels the concrete.'
+  inputs:
+    layers:
+    - *id001
+    - *id002
+  expect:
+    no_warnings: true
+    results:
+      periodic_transmittance:
+        value: 0.118916914
+        unit: W/(m**2*K)
+        rel_tol: 0.0001
+      inner_admittance:
+        value: 0.394786874
+        unit: W/(m**2*K)
+        rel_tol: 0.0001
+      inner_capacity:
+        value: 6.42900553
+        unit: kJ/(m**2*K)
+        rel_tol: 0.0001
+      outer_capacity:
+        value: 166.879933
+        unit: kJ/(m**2*K)
+        rel_tol: 0.0001
+- id: H-7405-B1
+  title: Layer without mass
+  kind: boundary
+  source: 'Steady values: no delay and no stored heat.'
+  inputs:
+    layers:
+    - resistance: 2 m**2*K/W
+  expect:
+    results:
+      periodic_transmittance:
+        value: 0.460829493
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      decrement:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_lag:
+        value: 0.0
+        unit: h
+        abs_tol: 1.0e-09
+      inner_admittance:
+        value: 0.460829493
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      inner_capacity:
+        value: 0.0
+        unit: kJ/(m**2*K)
+        abs_tol: 1.0e-09
+- id: H-7405-B2
+  title: Very thick concrete
+  kind: boundary
+  source: 'Endless wall: Y = 1/(R_si + 1/[b·(j·ω)^(1/2)]), b = (k·ρ·c)^(1/2).'
+  inputs:
+    layers:
+    - thickness: 2000 mm
+      conductivity: 1.8 W/(m*K)
+      density: 2400 kg/m**3
+      specific_heat: 1000 J/(kg*K)
+  expect:
+    results:
+      inner_admittance:
+        value: 5.73015584
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      inner_lead:
+        value: 0.880978024
+        unit: h
+        rel_tol: 1.0e-06
+- id: H-7405-R1
+  title: Layer half given
+  kind: reject
+  source: Density and specific heat are missing.
+  inputs:
+    layers:
+    - thickness: 100 mm
+      conductivity: 0.5 W/(m*K)
+  expect_error: missing_input
+- id: H-7405-R2
+  title: Endless wall
+  kind: reject
+  source: Nothing of the swing gets through.
+  inputs:
+    layers:
+    - thickness: 30 m
+      conductivity: 1.8 W/(m*K)
+      density: 2400 kg/m**3
+      specific_heat: 1000 J/(kg*K)
+  expect_error: out_of_scope

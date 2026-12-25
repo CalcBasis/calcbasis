@@ -1,0 +1,250 @@
+calculation: mechanical/H-4206
+cases:
+- id: H-4206-V1
+  title: Gasoline tank in a round dike
+  kind: published
+  source: 'Problem 1 of the report: flame height 13.8 m, 55 m for people read from the chart. The view factor comes from
+    numerical integration over the flame.'
+  inputs:
+    fire: round
+    diameter: 12 m
+    heat_per_area: 2400 kW/m**2
+    distance: 30 m
+  expect:
+    warnings:
+    - people_limit
+    results:
+      flame_height:
+        value: 13.8
+        unit: m
+        rel_tol: 0.003
+      people_distance:
+        value: 55.0
+        unit: m
+        rel_tol: 0.04
+      view_factor:
+        value: 0.0428221548
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 4.28221548
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+      radiated_share:
+        value: 0.192084073
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-4206-V2
+  title: Dike of 30 m by 15 m
+  kind: published
+  source: 'Problem 2 of the report: equivalent diameter 24 m, 85 m for people.'
+  inputs:
+    fire: rectangle
+    width: 30 m
+    depth: 15 m
+    heat_per_area: 2400 kW/m**2
+    distance: 85 m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 24.0
+        unit: m
+        rel_tol: 0.005
+      people_distance:
+        value: 85.0
+        unit: m
+        rel_tol: 0.02
+      flame_height:
+        value: 15.4
+        unit: m
+        rel_tol: 0.005
+- id: H-4206-V3
+  title: Long dike beside a road
+  kind: published
+  source: 'Problem 4 of the report: flame height 15.4 m, view factor 0.079, heat flux 7.9 kW/m², at least 150 m for people
+    from the coarse table.'
+  inputs:
+    fire: rectangle
+    width: 60 m
+    depth: 210 m
+    heat_per_area: 2400 kW/m**2
+    distance: 55 m
+  expect:
+    warnings:
+    - people_limit
+    results:
+      flame_height:
+        value: 15.4
+        unit: m
+        rel_tol: 0.005
+      view_factor:
+        value: 0.079
+        unit: '1'
+        rel_tol: 0.005
+      heat_flux:
+        value: 7.9
+        unit: kW/m**2
+        rel_tol: 0.005
+      people_distance:
+        value: 150.0
+        unit: m
+        rel_tol: 0.06
+- id: H-4206-V4
+  title: The same with a wall of 7.3 m
+  kind: published
+  source: 'Problem 4 of the report: flame height seen 23.5 m, view factor 0.118 from the coarse table, heat flux 5.9 kW/m²,
+    120 m for people.'
+  inputs:
+    fire: rectangle
+    width: 60 m
+    depth: 210 m
+    heat_per_area: 2400 kW/m**2
+    distance: 55 m
+    barrier_height: 7.3 m
+  expect:
+    warnings:
+    - people_limit
+    - wall_effect
+    results:
+      emissive_power:
+        value: 50.0
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+      flame_height:
+        value: 23.5
+        unit: m
+        rel_tol: 0.006
+      view_factor:
+        value: 0.118
+        unit: '1'
+        rel_tol: 0.03
+      heat_flux:
+        value: 5.9
+        unit: kW/m**2
+        rel_tol: 0.03
+      people_distance:
+        value: 120.0
+        unit: m
+        rel_tol: 0.04
+- id: H-4206-V5
+  title: Release of liquefied petroleum gas
+  kind: published
+  source: 'Problem 3 of the report: 41.4·10⁶ kW, 9.7 kW/m² at 260 m, 690 m for people.'
+  inputs:
+    fire: gas
+    gas_heat_release: 41400 MW
+    distance: 260 m
+  expect:
+    warnings:
+    - people_limit
+    results:
+      heat_flux:
+        value: 9.7
+        unit: kW/m**2
+        rel_tol: 0.006
+      people_distance:
+        value: 690.0
+        unit: m
+        rel_tol: 0.006
+      radiated_share:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      structure_distance:
+        value: 144.628859
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-4206-V6
+  title: Target beside the middle of a long dike
+  kind: cross_check
+  source: Equation 12 of the report with each view factor integrated numerically, target 20 m from the middle.
+  inputs:
+    fire: rectangle
+    width: 60 m
+    depth: 210 m
+    heat_per_area: 2400 kW/m**2
+    distance: 55 m
+    offset: 20 m
+  expect:
+    warnings:
+    - people_limit
+    results:
+      view_factor:
+        value: 0.0686632473
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 6.86632473
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+- id: H-4206-V7
+  title: Target beyond the end of a long dike
+  kind: cross_check
+  source: The same, 80 m from the middle.
+  inputs:
+    fire: rectangle
+    width: 60 m
+    depth: 210 m
+    heat_per_area: 2400 kW/m**2
+    distance: 55 m
+    offset: 80 m
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.0120122612
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4206-B1
+  title: Target close to the pool
+  kind: boundary
+  source: Numerical integration at 0.3 m; above the limit for buildings.
+  inputs:
+    fire: round
+    diameter: 12 m
+    heat_per_area: 2400 kW/m**2
+    distance: 0.3 m
+  expect:
+    warnings:
+    - people_limit
+    - structure_limit
+    results:
+      view_factor:
+        value: 0.622378055
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: H-4206-R1
+  title: Wall in front of a gas fire
+  kind: reject
+  source: The report does not count on it.
+  inputs:
+    fire: gas
+    gas_heat_release: 100 MW
+    distance: 100 m
+    barrier_height: 5 m
+  expect_error: out_of_scope
+- id: H-4206-R2
+  title: Pool without a size
+  kind: reject
+  source: The diameter is missing.
+  inputs:
+    fire: round
+    heat_per_area: 2400 kW/m**2
+    distance: 30 m
+  expect_error: missing_input
+- id: H-4206-R3
+  title: Wall higher than the flame
+  kind: reject
+  source: No bright part is left.
+  inputs:
+    fire: round
+    diameter: 12 m
+    heat_per_area: 2400 kW/m**2
+    distance: 30 m
+    barrier_height: 30 m
+  expect_error: out_of_scope

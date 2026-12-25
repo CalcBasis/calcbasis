@@ -1,0 +1,167 @@
+calculation: mechanical/H-6205
+cases:
+- id: H-6205-V1
+  title: Loam at 15 % water
+  kind: hand_calculation
+  source: n = 0.4074, S_r = 0.589; both methods by hand.
+  inputs:
+    dry_density: 1600 kg/m**3
+    water_content: 0.15
+    quartz: 0.5
+    sand: 0.6
+    texture: fine
+    solid_specific_heat: 850 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      porosity:
+        value: 0.407407407
+        unit: '1'
+        rel_tol: 1.0e-06
+      saturation:
+        value: 0.589090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      solid_conductivity:
+        value: 4.19523539
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      saturated_conductivity:
+        value: 1.86029748
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      dry_conductivity:
+        value: 0.236917623
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      wetness_factor:
+        value: 0.778185406
+        unit: '1'
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 1.50020814
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      other_conductivity:
+        value: 1.48721609
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      diffusivity:
+        value: 0.634369667
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: H-6205-V2
+  title: Sand, method of Johansen
+  kind: hand_calculation
+  source: K_e = 0.7·lg S_r + 1.
+  inputs:
+    dry_density: 1600 kg/m**3
+    water_content: 0.15
+    quartz: 0.5
+    sand: 0.6
+    texture: coarse
+    method: johansen
+  expect:
+    no_warnings: true
+    results:
+      wetness_factor:
+        value: 0.839127624
+        unit: '1'
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 1.59914051
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      other_conductivity:
+        value: 1.50020814
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-6205-V3
+  title: Frozen
+  kind: hand_calculation
+  source: K_e = S_r and the conductivity of ice in the pores.
+  inputs:
+    dry_density: 1600 kg/m**3
+    water_content: 0.15
+    quartz: 0.5
+    sand: 0.6
+    texture: fine
+    state: frozen
+  expect:
+    no_warnings: true
+    results:
+      saturated_conductivity:
+        value: 3.27823763
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 2.02853159
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-6205-B1
+  title: Dry soil
+  kind: boundary
+  source: 'Only the dry value is left: K_e = 0.'
+  inputs:
+    dry_density: 1600 kg/m**3
+    water_content: 0
+    quartz: 0.5
+    sand: 0.6
+    texture: fine
+  expect:
+    results:
+      wetness_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      conductivity:
+        value: 0.236917623
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-6205-B2
+  title: Saturated clay
+  kind: boundary
+  source: K_e = 1 within 10⁻⁷; other minerals have 3.0 W/(m·K) below 20 % quartz.
+  inputs:
+    dry_density: 1600 kg/m**3
+    water_content: 0.25462962962962965
+    quartz: 0.1
+    sand: 0.1
+    texture: fine
+  expect:
+    results:
+      saturation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      solid_conductivity:
+        value: 3.34085323
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 1.62545751
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-6205-R1
+  title: More water than pores
+  kind: reject
+  source: S_r = 1.57.
+  inputs:
+    dry_density: 1600 kg/m**3
+    water_content: 0.4
+    quartz: 0.5
+    sand: 0.6
+    texture: fine
+  expect_error: out_of_scope
+- id: H-6205-R2
+  title: Johansen in nearly dry soil
+  kind: reject
+  source: S_r = 0.04.
+  inputs:
+    dry_density: 1600 kg/m**3
+    water_content: 0.01
+    quartz: 0.5
+    sand: 0.6
+    texture: fine
+    method: johansen
+  expect_error: out_of_scope

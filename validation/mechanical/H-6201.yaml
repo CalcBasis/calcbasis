@@ -1,0 +1,287 @@
+calculation: mechanical/H-6201
+cases:
+- id: H-6201-V1
+  title: Single U-tube, spacing 94 mm, grout 1.6 W/(m·K)
+  kind: published
+  source: Table 1 of the source; its fluid is water at 20 °C and its film coefficient that of Churchill.
+  inputs:
+    tubes: single
+    spacing: 94 mm
+    grout_conductivity: 1.6 W/(m*K)
+    pipe_diameter: 40 mm
+    wall: 3.7 mm
+    density: 998.2 kg/m**3
+    dynamic_viscosity: 1.0016 mPa*s
+    specific_heat: 4184 J/(kg*K)
+    conductivity: 0.598 W/(m*K)
+    borehole_diameter: 152 mm
+    pipe_conductivity: 0.4 W/(m*K)
+    ground_conductivity: 1.8 W/(m*K)
+    depth: 100 m
+    flow: 14 L/min
+  expect:
+    no_warnings: true
+    results:
+      mean_resistance:
+        value: 0.103
+        unit: m*K/W
+        rel_tol: 0.01
+- id: H-6201-V2
+  title: Single U-tube, spacing 54 mm, grout 1.0 W/(m·K)
+  kind: published
+  source: Table 1 of the source; its fluid is water at 20 °C and its film coefficient that of Churchill.
+  inputs:
+    tubes: single
+    spacing: 54 mm
+    grout_conductivity: 1.0 W/(m*K)
+    pipe_diameter: 40 mm
+    wall: 3.7 mm
+    density: 998.2 kg/m**3
+    dynamic_viscosity: 1.0016 mPa*s
+    specific_heat: 4184 J/(kg*K)
+    conductivity: 0.598 W/(m*K)
+    borehole_diameter: 152 mm
+    pipe_conductivity: 0.4 W/(m*K)
+    ground_conductivity: 1.8 W/(m*K)
+    depth: 100 m
+    flow: 14 L/min
+  expect:
+    no_warnings: true
+    results:
+      mean_resistance:
+        value: 0.1808
+        unit: m*K/W
+        rel_tol: 0.01
+- id: H-6201-V3
+  title: Double U-tube, spacing 102 mm, grout 1.6 W/(m·K)
+  kind: published
+  source: Table 1 of the source; its fluid is water at 20 °C and its film coefficient that of Churchill.
+  inputs:
+    tubes: double
+    spacing: 102 mm
+    grout_conductivity: 1.6 W/(m*K)
+    pipe_diameter: 32 mm
+    wall: 3 mm
+    density: 998.2 kg/m**3
+    dynamic_viscosity: 1.0016 mPa*s
+    specific_heat: 4184 J/(kg*K)
+    conductivity: 0.598 W/(m*K)
+    borehole_diameter: 152 mm
+    pipe_conductivity: 0.4 W/(m*K)
+    ground_conductivity: 1.8 W/(m*K)
+    depth: 100 m
+    flow: 14 L/min
+  expect:
+    no_warnings: true
+    results:
+      mean_resistance:
+        value: 0.0632
+        unit: m*K/W
+        rel_tol: 0.01
+- id: H-6201-V4
+  title: Double U-tube, spacing 85 mm, grout 1.0 W/(m·K)
+  kind: published
+  source: Table 1 of the source; its fluid is water at 20 °C and its film coefficient that of Churchill.
+  inputs:
+    tubes: double
+    spacing: 85 mm
+    grout_conductivity: 1.0 W/(m*K)
+    pipe_diameter: 32 mm
+    wall: 3 mm
+    density: 998.2 kg/m**3
+    dynamic_viscosity: 1.0016 mPa*s
+    specific_heat: 4184 J/(kg*K)
+    conductivity: 0.598 W/(m*K)
+    borehole_diameter: 152 mm
+    pipe_conductivity: 0.4 W/(m*K)
+    ground_conductivity: 1.8 W/(m*K)
+    depth: 100 m
+    flow: 14 L/min
+  expect:
+    no_warnings: true
+    results:
+      mean_resistance:
+        value: 0.1044
+        unit: m*K/W
+        rel_tol: 0.01
+- id: H-6201-V5
+  title: Brine, heat taken from the ground
+  kind: cross_check
+  source: Temperature of line sources with their images in the wall of the borehole, and the equations of both legs integrated
+    along the depth.
+  inputs:
+    tubes: single
+    borehole_diameter: 150 mm
+    pipe_diameter: 32 mm
+    wall: 3 mm
+    spacing: 60 mm
+    pipe_conductivity: 0.42 W/(m*K)
+    grout_conductivity: 1.5 W/(m*K)
+    ground_conductivity: 2.2 W/(m*K)
+    depth: 120 m
+    flow: 20 L/min
+    density: 1030 kg/m**3
+    dynamic_viscosity: 3 mPa*s
+    specific_heat: 3900 J/(kg*K)
+    conductivity: 0.48 W/(m*K)
+    inner_coefficient: 1200 W/(m**2*K)
+    heat_rate: -40 W/m
+  expect:
+    no_warnings: true
+    results:
+      pipe_resistance:
+        value: 0.0888851716
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      borehole_resistance:
+        value: 0.137979889
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      short_circuit_resistance:
+        value: 0.445297198
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      effective_resistance:
+        value: 0.143940294
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      fluid_difference:
+        value: -5.75761176
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      through_difference:
+        value: -3.58476475
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: H-6201-V6
+  title: The same with two U-tubes
+  kind: cross_check
+  source: Four line sources with their images.
+  inputs:
+    tubes: double
+    borehole_diameter: 150 mm
+    pipe_diameter: 32 mm
+    wall: 3 mm
+    spacing: 60 mm
+    pipe_conductivity: 0.42 W/(m*K)
+    grout_conductivity: 1.5 W/(m*K)
+    ground_conductivity: 2.2 W/(m*K)
+    depth: 120 m
+    flow: 20 L/min
+    density: 1030 kg/m**3
+    dynamic_viscosity: 3 mPa*s
+    specific_heat: 3900 J/(kg*K)
+    conductivity: 0.48 W/(m*K)
+    inner_coefficient: 1200 W/(m**2*K)
+    heat_rate: -40 W/m
+  expect:
+    no_warnings: true
+    results:
+      borehole_resistance:
+        value: 0.0993412317
+        unit: m*K/W
+        rel_tol: 1.0e-06
+- id: H-6201-B1
+  title: Grout like the ground, large flow
+  kind: boundary
+  source: 'The images vanish and both legs have the same temperature: R_e = R_b = ln[r_b²/(2·s·r_o)]/(4·π·k) + R_p/2.'
+  inputs:
+    tubes: single
+    borehole_diameter: 150 mm
+    pipe_diameter: 32 mm
+    wall: 3 mm
+    spacing: 60 mm
+    pipe_conductivity: 0.42 W/(m*K)
+    grout_conductivity: 2.2 W/(m*K)
+    ground_conductivity: 2.2 W/(m*K)
+    depth: 120 m
+    flow: 400 L/min
+    density: 1030 kg/m**3
+    dynamic_viscosity: 3 mPa*s
+    specific_heat: 3900 J/(kg*K)
+    conductivity: 0.48 W/(m*K)
+    inner_coefficient: 1200 W/(m**2*K)
+    heat_rate: -40 W/m
+  expect:
+    results:
+      borehole_resistance:
+        value: 0.108395489
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      effective_resistance:
+        value: 0.108395489
+        unit: m*K/W
+        rel_tol: 0.002
+- id: H-6201-P1
+  title: Slow flow
+  kind: hand_calculation
+  source: 'Laminar: Nu = 4.364. The legs exchange much heat.'
+  inputs:
+    tubes: single
+    borehole_diameter: 150 mm
+    pipe_diameter: 32 mm
+    wall: 3 mm
+    spacing: 60 mm
+    pipe_conductivity: 0.42 W/(m*K)
+    grout_conductivity: 1.5 W/(m*K)
+    ground_conductivity: 2.2 W/(m*K)
+    depth: 250 m
+    flow: 3 L/min
+    density: 1030 kg/m**3
+    dynamic_viscosity: 3 mPa*s
+    specific_heat: 3900 J/(kg*K)
+    conductivity: 0.48 W/(m*K)
+    heat_rate: -40 W/m
+  expect:
+    warnings:
+    - laminar
+    - short_circuit
+    results:
+      film_coefficient:
+        value: 80.5661538
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-6201-R1
+  title: Pipes too far apart
+  kind: reject
+  source: They do not fit into the borehole.
+  inputs:
+    tubes: single
+    borehole_diameter: 150 mm
+    pipe_diameter: 32 mm
+    wall: 3 mm
+    spacing: 130 mm
+    pipe_conductivity: 0.42 W/(m*K)
+    grout_conductivity: 1.5 W/(m*K)
+    ground_conductivity: 2.2 W/(m*K)
+    depth: 120 m
+    flow: 20 L/min
+    density: 1030 kg/m**3
+    dynamic_viscosity: 3 mPa*s
+    specific_heat: 3900 J/(kg*K)
+    conductivity: 0.48 W/(m*K)
+    inner_coefficient: 1200 W/(m**2*K)
+    heat_rate: -40 W/m
+  expect_error: out_of_scope
+- id: H-6201-R2
+  title: Pipes overlap
+  kind: reject
+  source: Two U-tubes need more room.
+  inputs:
+    tubes: double
+    borehole_diameter: 150 mm
+    pipe_diameter: 32 mm
+    wall: 3 mm
+    spacing: 40 mm
+    pipe_conductivity: 0.42 W/(m*K)
+    grout_conductivity: 1.5 W/(m*K)
+    ground_conductivity: 2.2 W/(m*K)
+    depth: 120 m
+    flow: 20 L/min
+    density: 1030 kg/m**3
+    dynamic_viscosity: 3 mPa*s
+    specific_heat: 3900 J/(kg*K)
+    conductivity: 0.48 W/(m*K)
+    inner_coefficient: 1200 W/(m**2*K)
+    heat_rate: -40 W/m
+  expect_error: out_of_scope

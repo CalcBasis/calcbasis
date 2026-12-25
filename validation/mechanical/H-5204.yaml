@@ -1,0 +1,166 @@
+calculation: mechanical/H-5204
+cases:
+- id: H-5204-V1
+  title: Test of Cheng and Wu, air at 296.5 K
+  kind: published
+  source: The paper prints 1.77 mm and 236 kg/m³ for its own model. The density comes out 13 % higher here, because the
+    paper does not give all its properties.
+  inputs:
+    length: 56 mm
+    velocity: 2.3 m/s
+    air_temperature: 23.35 degC
+    humidity: 0.76
+    plate_temperature: -11.25 degC
+    time: 30 min
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 1.77
+        unit: mm
+        rel_tol: 0.05
+      density:
+        value: 236.0
+        unit: kg/m**3
+        rel_tol: 0.14
+- id: H-5204-V2
+  title: The same, air at 301.6 K
+  kind: published
+  source: 'The paper prints 1.98 mm and 300 kg/m³: warmer and wetter air gives denser frost.'
+  inputs:
+    length: 56 mm
+    velocity: 2.3 m/s
+    air_temperature: 28.45 degC
+    humidity: 0.76
+    plate_temperature: -11.25 degC
+    time: 30 min
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 1.98
+        unit: mm
+        rel_tol: 0.05
+      density:
+        value: 300.0
+        unit: kg/m**3
+        rel_tol: 0.13
+- id: H-5204-V3
+  title: Plate at −15 °C over three hours
+  kind: cross_check
+  source: The same balances as differential equations, solved with an implicit solver, properties of air and water from
+    CoolProp and the Goff-Gratch curve for ice. A test of Lee and others at these conditions gave 3.9 mm, 25 % more.
+  inputs:
+    length: 300 mm
+    velocity: 2.5 m/s
+    air_temperature: 15.05 degC
+    humidity: 0.6
+    plate_temperature: -14.95 degC
+    time: 180 min
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 3.13507066
+        unit: mm
+        rel_tol: 0.01
+      density:
+        value: 178.907007
+        unit: kg/m**3
+        rel_tol: 0.01
+      mass:
+        value: 0.560886109
+        unit: kg/m**2
+        rel_tol: 0.01
+      surface_temperature:
+        value: -7.01613176
+        unit: degC
+        rel_tol: 0.01
+      frost_conductivity:
+        value: 0.144900357
+        unit: W/(m*K)
+        rel_tol: 0.01
+      resistance:
+        value: 0.0216360451
+        unit: m**2*K/W
+        rel_tol: 0.01
+      coefficient:
+        value: 11.4198876
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      reynolds:
+        value: 51157.5909
+        unit: '1'
+        rel_tol: 0.01
+      time_reached:
+        value: 180.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: H-5204-B1
+  title: One minute after the start
+  kind: boundary
+  source: 'Hardly any insulation yet: the surface is close to the plate. From the implicit solver of V3.'
+  inputs:
+    length: 300 mm
+    velocity: 2.5 m/s
+    air_temperature: 15.05 degC
+    humidity: 0.6
+    plate_temperature: -14.95 degC
+    time: 1 min
+  expect:
+    results:
+      thickness:
+        value: 0.16189822
+        unit: mm
+        rel_tol: 0.03
+      density:
+        value: 22.1650267
+        unit: kg/m**3
+        rel_tol: 0.03
+      mass:
+        value: 0.00358847836
+        unit: kg/m**2
+        rel_tol: 0.01
+- id: H-5204-P1
+  title: Warm and wet air
+  kind: hand_calculation
+  source: The surface melts before the end; the results stop there.
+  inputs:
+    length: 56 mm
+    velocity: 2.3 m/s
+    air_temperature: 35 degC
+    humidity: 0.76
+    plate_temperature: -11.25 degC
+    time: 60 min
+  expect:
+    warnings:
+    - surface_melts
+    results:
+      coefficient:
+        value: 25.1
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+- id: H-5204-R1
+  title: Dry air
+  kind: reject
+  source: The dew point lies below the plate temperature.
+  inputs:
+    length: 56 mm
+    velocity: 2.3 m/s
+    air_temperature: 23.35 degC
+    humidity: 0.05
+    plate_temperature: -11.25 degC
+    time: 30 min
+  expect_error: out_of_scope
+- id: H-5204-R2
+  title: Turbulent flow
+  kind: reject
+  source: Re above 100 000.
+  inputs:
+    length: 1 m
+    velocity: 5 m/s
+    air_temperature: 23.35 degC
+    humidity: 0.76
+    plate_temperature: -11.25 degC
+    time: 30 min
+  expect_error: out_of_scope
