@@ -975,7 +975,7 @@
   },
   "counts": {
     "available": 4045,
-    "hosted": 572,
+    "hosted": 594,
     "planned": 0
   },
   "engine_changes": [
@@ -1015374,6 +1015374,56 @@
       "featured_case": "R-1413-V1"
     },
     {
+      "id": "mechanical/R-1414",
+      "name": "Forces in a plane concrete frame (GB/T 50010)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Moments, shear and axial forces and drifts of a regular plane concrete frame with up to 8 bays and 20 storeys by the displacement method, with factors for cracked sections, flanges, rigid joints and shear deformation, and with the live load in the worst bays.",
+      "methods": [
+        "Displacement method; GB/T 50010-2010; JGJ 3-2010"
+      ],
+      "related": [
+        "mechanical/R-1411",
+        "mechanical/R-1413",
+        "mechanical/R-4102",
+        "mechanical/R-1403",
+        "mechanical/G-4314"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "平面混凝土框架内力（位移法）",
+      "keywords": [
+        "frame analysis",
+        "plane frame",
+        "stiffness method",
+        "matrix displacement method",
+        "rigid end zone",
+        "cracked stiffness",
+        "live load pattern",
+        "storey drift",
+        "GB/T 50010",
+        "JGJ 3",
+        "平面框架内力",
+        "矩阵位移法",
+        "刚域",
+        "刚度折减",
+        "活荷载不利布置",
+        "层间位移"
+      ],
+      "group": "concrete-analysis",
+      "slug": "r-1414-plane-frame-forces",
+      "guidance": "Use this for the moments, shear, axial forces and drifts of a regular concrete frame of several bays and storeys, with cracked stiffness, rigid zones and live load patterns. For one storey by hand use mechanical/R-1411, for a small frame of any shape mechanical/G-4314, and for the beam design mechanical/R-2908. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/R-1416",
       "name": "Forces in a frame when its floor shortens or grows",
       "version": "1.0.0",
@@ -1028026,6 +1028076,48 @@
         }
       ],
       "featured_case": "R-2403-V1"
+    },
+    {
+      "id": "mechanical/R-2404",
+      "name": "Least height of a beam and its bars for strength, cracks and deflection (GB/T 50010)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the lowest rectangular or T-beam that meets bending strength, crack width and deflection together, and the bars with the least steel for it, to GB/T 50010.",
+      "methods": [
+        "GB/T 50010-2010, 6.2, 7.1 and 7.2"
+      ],
+      "related": [
+        "mechanical/R-2001",
+        "mechanical/R-2401",
+        "mechanical/R-2403",
+        "mechanical/R-2908"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "按承载力、裂缝和挠度选梁高（国标 GB/T 50010）",
+      "keywords": [
+        "beam depth selection",
+        "least beam height",
+        "beam size for deflection",
+        "bars for crack control",
+        "梁高 反算",
+        "满足挠度 裂缝 梁高",
+        "梁截面 自动选择",
+        "梁配筋 选择",
+        "GB 50010"
+      ],
+      "group": "concrete-bending",
+      "slug": "r-2404-beam-height-choice",
+      "guidance": "Use this to choose the height of a beam when the deflection or the cracks may govern. Enter the moments of the analysis. For a beam with a known size use mechanical/R-2001, mechanical/R-2401 and mechanical/R-2403. For a whole continuous beam use mechanical/R-2908. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/R-2406",
@@ -1045910,6 +1046002,183 @@
       "featured_case": "R-2907-V1"
     },
     {
+      "id": "mechanical/R-2908",
+      "name": "Complete design of a continuous beam (GB/T 50010)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Moments and shears of a continuous beam of up to seven spans with live load in the worst places and redistribution, and from them the bars, stirrups, cracks and deflections, to GB/T 50010.",
+      "methods": [
+        "GB/T 50010-2010, chapters 5 to 8"
+      ],
+      "related": [
+        "mechanical/R-1403",
+        "mechanical/R-2001",
+        "mechanical/R-2102",
+        "mechanical/R-2401",
+        "mechanical/R-2403"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "连续梁成套设计（国标 GB/T 50010）",
+      "keywords": [
+        "continuous beam design",
+        "multi-span beam",
+        "live load patterns envelope",
+        "moment redistribution design",
+        "beam reinforcement schedule",
+        "连续梁 成套设计",
+        "多跨连续梁 配筋",
+        "活荷载最不利布置",
+        "弯矩调幅 配筋",
+        "连续梁 裂缝 挠度",
+        "GB 50010"
+      ],
+      "group": "concrete-bending",
+      "slug": "r-2908-continuous-beam-design-gb50010",
+      "guidance": "Use this to design a whole continuous beam in one step: moments with live load on every set of spans, bars, stirrups, cracks and deflection. For one section only use mechanical/R-2001 and mechanical/R-2401. For the same work to Eurocode 2 use mechanical/R-2909, and to IS 456 mechanical/R-2910. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/R-2909",
+      "name": "Complete design of a continuous beam (EN 1992-1-1)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Moments and shears of a continuous beam of up to seven spans with live load in the worst places and redistribution, and from them the bars, links, cracks and deflections, to EN 1992-1-1.",
+      "methods": [
+        "EN 1992-1-1:2004, chapters 5 to 9"
+      ],
+      "related": [
+        "mechanical/R-1404",
+        "mechanical/R-2501",
+        "mechanical/R-2502",
+        "mechanical/R-2509",
+        "mechanical/R-2513"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "连续梁成套设计（欧标 EN 1992-1-1）",
+      "keywords": [
+        "continuous beam design",
+        "multi-span beam Eurocode",
+        "live load patterns envelope",
+        "moment redistribution design",
+        "EN 1992",
+        "Eurocode 2",
+        "欧标 连续梁 成套设计",
+        "欧洲规范 多跨连续梁 配筋",
+        "活荷载最不利布置",
+        "弯矩重分布"
+      ],
+      "group": "concrete-bending",
+      "slug": "r-2909-continuous-beam-design-en1992",
+      "guidance": "Use this to design a whole continuous beam to Eurocode 2 in one step: moments with live load on every set of spans, bars, links, cracks and deflection. For one section only use mechanical/R-2501. For the same work to GB/T 50010 use mechanical/R-2908, and to IS 456 mechanical/R-2910. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/R-2910",
+      "name": "Complete design of a continuous beam (IS 456)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Moments and shears of a continuous beam of up to seven spans with live load in the worst places and redistribution, and from them the bars, links, cracks and deflections, to IS 456.",
+      "methods": [
+        "IS 456:2000"
+      ],
+      "related": [
+        "mechanical/R-2701",
+        "mechanical/R-2702",
+        "mechanical/R-2704",
+        "mechanical/R-2705"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "连续梁成套设计（印标 IS 456）",
+      "keywords": [
+        "continuous beam design",
+        "multi-span beam IS 456",
+        "live load patterns envelope",
+        "moment redistribution design",
+        "IS 456",
+        "印度标准 连续梁 成套设计",
+        "印标 多跨连续梁 配筋",
+        "活荷载最不利布置",
+        "弯矩重分布"
+      ],
+      "group": "concrete-bending",
+      "slug": "r-2910-continuous-beam-design-is456",
+      "guidance": "Use this to design a whole continuous beam to IS 456 in one step: moments with live load on every set of spans, bars, stirrups, cracks and deflection. For one section only use mechanical/R-2701. For the same work to GB/T 50010 use mechanical/R-2908, and to Eurocode 2 mechanical/R-2909. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/R-2911",
+      "name": "One beam section to four codes: GB/T 50010, EN 1992, ACI 318-95 and IS 456",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Bending steel and stirrups of the same beam section under the same dead and live load to GB/T 50010, Eurocode 2, ACI 318-95 and IS 456, each with its own load and strength factors.",
+      "methods": [
+        "GB/T 50010, EN 1992-1-1, ACI 318-95 and IS 456"
+      ],
+      "related": [
+        "mechanical/R-2001",
+        "mechanical/R-2102",
+        "mechanical/R-2501",
+        "mechanical/R-2502",
+        "mechanical/R-2601",
+        "mechanical/R-2602",
+        "mechanical/R-2701",
+        "mechanical/R-2702"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "同一梁截面四种规范配筋对比（国标、欧标、美标 318-95、印标）",
+      "keywords": [
+        "compare concrete codes",
+        "beam GB against Eurocode",
+        "reinforcement by code",
+        "code comparison beam",
+        "多规范对比",
+        "梁 配筋 中欧美对比",
+        "国标 欧标 美标 印度 对比",
+        "规范比较 梁截面",
+        "同一弯矩 配筋差别"
+      ],
+      "group": "concrete-bending",
+      "slug": "r-2911-beam-by-code",
+      "guidance": "Use this to see how much steel four codes ask for in the same beam. It is for understanding, not for design: for a design use one code, with mechanical/R-2001 (GB/T 50010), mechanical/R-2501 (EN 1992) or mechanical/R-2701 (IS 456). It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/R-3001",
       "name": "One-way or two-way slab and its least thickness (GB/T 50010)",
       "version": "1.0.0",
@@ -1047992,6 +1048261,48 @@
       "featured_case": "R-3007-V1"
     },
     {
+      "id": "mechanical/R-3009",
+      "name": "Thickness and bars of a one-way slab, chosen automatically (GB/T 50010)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the thinnest one-way slab of one to five equal spans that meets bending, shear, crack width and deflection, and the bar size and spacing with the least steel, to GB/T 50010.",
+      "methods": [
+        "GB/T 50010-2010"
+      ],
+      "related": [
+        "mechanical/R-3001",
+        "mechanical/R-3002",
+        "mechanical/R-2908",
+        "mechanical/R-3110"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "单向板板厚与配筋自动选择（国标 GB/T 50010）",
+      "keywords": [
+        "one-way slab design",
+        "slab thickness selection",
+        "slab bar spacing choice",
+        "least steel slab",
+        "单向板 自动配筋",
+        "板厚 选择",
+        "楼板 配筋方案",
+        "连续板 设计",
+        "GB 50010"
+      ],
+      "group": "concrete-slabs",
+      "slug": "r-3009-one-way-slab-choice",
+      "guidance": "Use this to find the thickness and the bars of a one-way slab with one to five equal spans. For a slab whose thickness and bars are known use mechanical/R-3002 for the strength and mechanical/R-2401 for the cracks. If the long side is less than three times the short side use mechanical/R-3110. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/R-3101",
       "name": "Two-way slab by elastic theory: moments and deflection",
       "version": "1.0.0",
@@ -1050053,6 +1050364,92 @@
         }
       ],
       "featured_case": "R-3109-V1"
+    },
+    {
+      "id": "mechanical/R-3110",
+      "name": "Complete design of a two-way slab (GB/T 50010)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Elastic moments with live load on alternate panels, spacing of the bottom and top bars, crack widths, deflection and shear of a rectangular two-way slab with simple or fixed edges, to GB/T 50010.",
+      "methods": [
+        "GB/T 50010-2010; elastic plate theory"
+      ],
+      "related": [
+        "mechanical/R-3101",
+        "mechanical/R-3109",
+        "mechanical/R-3002",
+        "mechanical/R-3009"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "双向板成套设计（国标 GB/T 50010）",
+      "keywords": [
+        "two-way slab design",
+        "slab reinforcement",
+        "rectangular slab fixed edges",
+        "panel slab bars",
+        "双向板 成套设计",
+        "双向板 配筋",
+        "楼板 弹性内力 配筋",
+        "双向板 裂缝 挠度",
+        "GB 50010"
+      ],
+      "group": "concrete-slabs",
+      "slug": "r-3110-two-way-slab-design",
+      "guidance": "Use this to design a rectangular slab that carries its load both ways: moments, spacing of all bars, cracks and deflection. For the moments alone use mechanical/R-3101. For a slab at least three times as long as wide use mechanical/R-3009. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/R-3111",
+      "name": "Slab with openings or an odd shape by finite elements",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Moments, deflection and support forces of a slab with openings, cut-out corners, columns and walls under even and patch loads, by finite elements for thin plates, with design moments for bars both ways.",
+      "methods": [
+        "Finite elements for thin plates; design moments after Wood and Armer"
+      ],
+      "related": [
+        "mechanical/R-3101",
+        "mechanical/R-3110",
+        "mechanical/R-2001",
+        "mechanical/R-3301"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "开洞板与异形板有限元分析",
+      "keywords": [
+        "slab with opening",
+        "finite element slab",
+        "L-shaped slab",
+        "irregular slab",
+        "slab on columns and walls",
+        "plate with hole moments",
+        "开洞板",
+        "楼板开大洞 内力",
+        "异形板 有限元",
+        "L形板 弯矩",
+        "不规则楼板"
+      ],
+      "group": "concrete-slabs",
+      "slug": "r-3111-slab-with-openings",
+      "guidance": "Use this for a slab with large openings, cut-out corners, inner walls or columns, where tables do not help. For a full rectangle on its four edges use mechanical/R-3101, for a whole slab design mechanical/R-3110, and then mechanical/R-2001 for the bars. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/R-3201",
@@ -1058120,6 +1058517,50 @@
         }
       ],
       "featured_case": "R-3311-V1"
+    },
+    {
+      "id": "mechanical/R-3312",
+      "name": "Punching design of a slab at a column, with stirrups, studs or a drop panel (GB/T 50010)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks a flat slab at an inner, edge or corner column for punching with the moment, and sizes stirrups, headed studs and a drop panel to choose from, to GB/T 50010 and JGJ 92.",
+      "methods": [
+        "GB/T 50010-2010, 6.5 and Annex F; JGJ 92-2016"
+      ],
+      "related": [
+        "mechanical/R-3301",
+        "mechanical/R-3302",
+        "mechanical/R-3303",
+        "mechanical/R-3310"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "板柱节点冲切成套设计（国标 GB/T 50010、JGJ 92）",
+      "keywords": [
+        "punching shear design",
+        "flat slab column joint",
+        "drop panel size",
+        "headed studs punching",
+        "punching stirrups",
+        "冲切 成套设计",
+        "板柱节点 设计",
+        "托板 尺寸",
+        "抗冲切 箍筋 栓钉",
+        "无梁楼盖 冲切",
+        "GB 50010"
+      ],
+      "group": "concrete-slabs",
+      "slug": "r-3312-punching-design",
+      "guidance": "Use this to find out what a flat slab needs at a column: nothing, stirrups, headed studs or a drop panel, with their sizes. For a check of a known detail use mechanical/R-3301, mechanical/R-3302 or mechanical/R-3310, and mechanical/R-3303 for the moment alone. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/R-3401",
@@ -1075503,6 +1075944,50 @@
       "featured_case": "R-4309-V1"
     },
     {
+      "id": "mechanical/R-4310",
+      "name": "Complete seismic design of a frame column (GB/T 50010)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Raised moments and shears, number of bars for biaxial bending, axial force ratio, ties at the ends and between them for a rectangular frame column under up to 20 load combinations with an earthquake, to GB/T 50010.",
+      "methods": [
+        "GB/T 50010-2010, 6.2 and 11.4"
+      ],
+      "related": [
+        "mechanical/R-4301",
+        "mechanical/R-4303",
+        "mechanical/R-4306",
+        "mechanical/R-4111"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "抗震框架柱成套设计（国标 GB/T 50010）",
+      "keywords": [
+        "seismic column design",
+        "frame column reinforcement",
+        "biaxial column bars",
+        "strong column weak beam",
+        "column ties design",
+        "抗震柱 成套设计",
+        "框架柱 配筋设计",
+        "双向压弯 柱配筋",
+        "柱箍筋加密区 设计",
+        "强柱弱梁 强剪弱弯",
+        "GB 50010"
+      ],
+      "group": "concrete-seismic",
+      "slug": "r-4310-seismic-column-design-gb50010",
+      "guidance": "Use this to choose the bars and ties of a rectangular frame column for earthquakes from the forces of all load combinations. For a single check use mechanical/R-4301 for the design moments, mechanical/R-4303 for the shear force and mechanical/R-4306 for the ties. For columns without earthquakes use mechanical/R-4101. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/R-4401",
       "name": "L-, T- and cross-shaped column under biaxial bending (JGJ 149)",
       "tier": "cloud",
@@ -1080819,6 +1081304,48 @@
         }
       ],
       "featured_case": "R-4509-V1"
+    },
+    {
+      "id": "mechanical/R-4510",
+      "name": "Complete design of a rectangular column (EN 1992-1-1)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Slenderness, imperfections, second-order moments, number of bars for bending about both axes and ties of a rectangular column under up to 20 load combinations, to EN 1992-1-1.",
+      "methods": [
+        "EN 1992-1-1:2004, 5.2, 5.8, 6.1 and 9.5"
+      ],
+      "related": [
+        "mechanical/R-4501",
+        "mechanical/R-4504",
+        "mechanical/R-4505",
+        "mechanical/R-4506"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "矩形柱成套设计（欧标 EN 1992-1-1）",
+      "keywords": [
+        "column design Eurocode 2",
+        "slender column reinforcement",
+        "biaxial column bars EC2",
+        "nominal curvature method",
+        "欧标柱 成套设计",
+        "欧标 柱配筋",
+        "欧标 细长柱 二阶弯矩",
+        "双向压弯 欧标",
+        "EN 1992-1-1"
+      ],
+      "group": "concrete-columns",
+      "slug": "r-4510-column-design-en1992",
+      "guidance": "Use this to choose the bars and ties of a rectangular column to Eurocode 2 from the forces of all load combinations. For the effective length use mechanical/R-4501. For a section with known bars use mechanical/R-4506 for one axis and mechanical/R-4505 for both. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/R-4601",
@@ -1091796,6 +1092323,51 @@
         }
       ],
       "featured_case": "R-5108-V1"
+    },
+    {
+      "id": "mechanical/R-5109",
+      "name": "Complete design of a shear wall (JGJ 3)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Raised forces, axial force ratio, kind and length of the ends, bars at the ends, level and upright spread bars, sliding and buckling of a straight concrete wall under up to 20 load combinations, to JGJ 3-2010.",
+      "methods": [
+        "JGJ 3-2010, chapter 7"
+      ],
+      "related": [
+        "mechanical/R-5001",
+        "mechanical/R-5003",
+        "mechanical/R-5004",
+        "mechanical/R-5103",
+        "mechanical/R-5010"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "剪力墙成套设计（JGJ 3）",
+      "keywords": [
+        "shear wall design",
+        "structural wall reinforcement",
+        "boundary element design",
+        "wall end bars",
+        "剪力墙 成套设计",
+        "剪力墙 配筋设计",
+        "约束边缘构件 设计",
+        "构造边缘构件",
+        "剪力墙 分布钢筋",
+        "墙肢 内力调整",
+        "JGJ 3"
+      ],
+      "group": "concrete-walls",
+      "slug": "r-5109-shear-wall-design-jgj3",
+      "guidance": "Use this to choose the bars at the ends and in the web of a straight shear wall for earthquakes from the forces of all load combinations. For the bending strength alone use mechanical/R-5001, and for the axial force ratio mechanical/R-5102. For walls that meet in an L, a U or a core use mechanical/R-5010. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/R-5201",
@@ -1112464,6 +1113036,48 @@
       "featured_case": "R-6303-V1"
     },
     {
+      "id": "mechanical/R-6304",
+      "name": "Deep beam with web openings by strut and tie (EN 1992-1-1)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Struts above and below an opening in each half of a simply supported deep beam, the ties at the bottom and above the opening, and the largest load whose struts fit around it, with the limits of EN 1992-1-1, 6.5.",
+      "methods": [
+        "EN 1992-1-1:2004, 6.5"
+      ],
+      "related": [
+        "mechanical/R-6301",
+        "mechanical/R-6302",
+        "mechanical/R-6303",
+        "mechanical/R-2706"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "开洞深梁拉压杆模型（欧标 EN 1992-1-1）",
+      "keywords": [
+        "deep beam with opening",
+        "web opening strut and tie",
+        "transfer beam with hole",
+        "load path around opening",
+        "wall beam door opening",
+        "开洞深梁",
+        "带洞口深梁 拉压杆模型",
+        "深梁开洞 压杆绕洞口",
+        "转换梁 洞口"
+      ],
+      "group": "concrete-joints",
+      "slug": "r-6304-deep-beam-opening",
+      "guidance": "Use this for a deep beam or a wall that carries a column, with an opening in the way of the strut to the support. Without an opening, or if the strut keeps clear of it, use mechanical/R-6303. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/R-6401",
       "name": "Anchorage length with all factors (EN 1992-1-1)",
       "version": "1.0.0",
@@ -1130924,6 +1131538,50 @@
         }
       ],
       "featured_case": "R-7208-V1"
+    },
+    {
+      "id": "mechanical/R-7209",
+      "name": "Design of a prestressed continuous beam with bonded tendons (GB/T 50010)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Number of strands, bars, losses, secondary moments, cracks, shear, deflection and the stresses while stressing of a post-tensioned beam with one to seven spans, to GB/T 50010 and JGJ 369.",
+      "methods": [
+        "GB/T 50010-2010, chapter 10; JGJ 369-2016"
+      ],
+      "related": [
+        "mechanical/R-7208",
+        "mechanical/R-7111",
+        "mechanical/R-7101",
+        "mechanical/R-7204",
+        "mechanical/R-2908"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "有粘结预应力连续梁成套设计（国标 GB/T 50010）",
+      "keywords": [
+        "post-tensioned continuous beam design",
+        "prestressed beam number of strands",
+        "secondary moment prestress design",
+        "bonded tendon beam",
+        "预应力连续梁 设计",
+        "后张法 有粘结 连续梁",
+        "预应力梁 钢绞线 根数",
+        "次弯矩 预应力 成套",
+        "预应力框架梁",
+        "GB 50010 prestress"
+      ],
+      "group": "concrete-prestress",
+      "slug": "r-7209-continuous-beam-design",
+      "guidance": "Use this for a first full design of a post-tensioned continuous beam with bonded strands: it finds the strands and bars and checks losses, cracks, shear, deflection and the time of stressing. For a quick number of strands use mechanical/R-7208, and for a beam without prestress mechanical/R-2908. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/R-7301",
@@ -1150208,6 +1150866,55 @@
       "featured_case": "R-8407-V1"
     },
     {
+      "id": "mechanical/R-8408",
+      "name": "Slender column in a fire, curvature method (EN 1992-1-2)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "First order moment that a rectangular concrete column with fire on four sides can still take next to its load, with second order effects from the curvature of the hot section, to EN 1992-1-2, Annex B.3. The temperatures come from the flow of heat in two directions.",
+      "methods": [
+        "EN 1992-1-2:2004, Annex B.3"
+      ],
+      "related": [
+        "mechanical/R-8411",
+        "mechanical/R-8401",
+        "mechanical/R-8407",
+        "mechanical/R-8404",
+        "mechanical/R-8413"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "火灾下细长柱曲率法（欧标 EN 1992-1-2 附录 B.3）",
+      "keywords": [
+        "fire",
+        "slender column",
+        "buckling",
+        "second order",
+        "moment-curvature",
+        "nominal curvature",
+        "concrete column",
+        "EN 1992-1-2",
+        "Annex B.3",
+        "Annex C",
+        "抗火",
+        "火灾下细长柱",
+        "二阶弯矩",
+        "弯矩曲率",
+        "柱抗火"
+      ],
+      "group": "concrete-fire",
+      "slug": "r-8408-slender-column-fire",
+      "guidance": "Use this for a slender rectangular column with fire on four sides, when second order effects matter or the tables do not fit. For a quick check with tables use mechanical/R-8401, and for the temperatures alone mechanical/R-8411. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/R-8409",
       "name": "Beam or slab in a fire, simple method (EN 1992-1-2)",
       "version": "1.0.0",
@@ -1151220,6 +1151927,55 @@
         }
       ],
       "featured_case": "R-8410-V1"
+    },
+    {
+      "id": "mechanical/R-8411",
+      "name": "Temperatures inside a concrete section in a fire (EN 1992-1-2)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Temperature field of a rectangular concrete slab, wall, beam or column in the standard fire from the flow of heat in two directions, with the concrete properties of EN 1992-1-2: temperatures of bars and points, depth of the 500 °C isotherm, and zone temperatures.",
+      "methods": [
+        "EN 1992-1-2:2004, 3.3; finite volumes in two directions"
+      ],
+      "related": [
+        "mechanical/R-8405",
+        "mechanical/R-8406",
+        "mechanical/R-8407",
+        "mechanical/R-8409",
+        "mechanical/R-8410"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "火灾下混凝土截面温度场（欧标 EN 1992-1-2）",
+      "keywords": [
+        "fire",
+        "temperature field",
+        "temperature profile",
+        "500 °C isotherm",
+        "heat conduction",
+        "concrete",
+        "EN 1992-1-2",
+        "Annex A",
+        "ISO 834",
+        "抗火",
+        "截面温度场",
+        "二维导热",
+        "标准火",
+        "等温线",
+        "钢筋温度"
+      ],
+      "group": "concrete-fire",
+      "slug": "r-8411-section-temperatures",
+      "guidance": "Use this to get temperatures of bars, isotherm depths or zone temperatures of a rectangular concrete section, when the charts of EN 1992-1-2 do not have the size. Then use mechanical/R-8406 (isotherm method), mechanical/R-8407 (zone method) or mechanical/R-8408 (slender column). It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/R-8412",
@@ -1159606,6 +1160362,51 @@
       "featured_case": "R-8610-V1"
     },
     {
+      "id": "mechanical/R-8611",
+      "name": "Ways to strengthen one concrete beam or column side by side (GB 50367)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "How much of each method one weak beam or column needs: new concrete and bars, glued steel plate or angles, carbon fibre and external tendons, with the added weight and size.",
+      "methods": [
+        "GB 50367-2013"
+      ],
+      "related": [
+        "mechanical/R-8501",
+        "mechanical/R-8503",
+        "mechanical/R-8505",
+        "mechanical/R-8601",
+        "mechanical/R-8602",
+        "mechanical/R-8606",
+        "mechanical/R-8608"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "混凝土梁柱加固方案比较（国标 GB 50367）",
+      "keywords": [
+        "compare strengthening methods",
+        "concrete beam retrofit options",
+        "column strengthening options",
+        "steel plate or carbon fibre",
+        "加固方案比选",
+        "梁加固方案比较",
+        "柱加固方案比较",
+        "增大截面 粘钢 碳纤维 对比",
+        "外包型钢 围束 对比"
+      ],
+      "group": "concrete-strengthening",
+      "slug": "r-8611-strengthening-options",
+      "guidance": "Use this at the start of a repair job to see which ways of strengthening one beam or column are enough and how much each needs. Then check the chosen way in full, for example with mechanical/R-8501, mechanical/R-8503, mechanical/R-8601 or mechanical/R-8606. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/R-8702",
       "name": "Seismic capacity index of a storey of an existing concrete frame (GB 50023)",
       "version": "1.0.0",
@@ -1167001,6 +1167802,89 @@
         }
       ],
       "featured_case": "R-9107-V1"
+    },
+    {
+      "id": "mechanical/R-9108",
+      "name": "Complete design of an open rectangular concrete tank (GB 50069, GB/T 50010)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Bars of the walls and the base slab of an open rectangular tank when it is full, and when it is empty with soil and ground water outside, with crack widths, shear, floating and soil pressure, to GB 50069 and GB/T 50010.",
+      "methods": [
+        "GB 50069-2002; GB/T 50010-2010"
+      ],
+      "related": [
+        "mechanical/R-9102",
+        "mechanical/R-9103",
+        "mechanical/R-9110",
+        "mechanical/R-9109"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "敞口矩形水池成套设计（国标 GB 50069）",
+      "keywords": [
+        "rectangular water tank design",
+        "concrete tank wall reinforcement",
+        "pool wall and base slab",
+        "tank floating check",
+        "矩形水池 成套设计",
+        "水池 池壁 配筋",
+        "水池 抗浮",
+        "水池 裂缝",
+        "GB 50069"
+      ],
+      "group": "concrete-tanks",
+      "slug": "r-9108-rectangular-tank-design",
+      "guidance": "Use this to design an open rectangular tank in or above the ground: bars of the walls and the base, cracks, floating and soil pressure. For the moments of one wall use mechanical/R-9102, and for temperature mechanical/R-9103. For a round tank use mechanical/R-9109. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/R-9109",
+      "name": "Complete design of an open round concrete tank (GB 50069, GB/T 50010)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Ring bars, upright bars and slab bars of an open round tank when it is full, and when it is empty with soil and ground water outside, with crack checks, shear, floating and soil pressure, to GB 50069 and GB/T 50010.",
+      "methods": [
+        "GB 50069-2002; GB/T 50010-2010"
+      ],
+      "related": [
+        "mechanical/R-9101",
+        "mechanical/R-9103",
+        "mechanical/R-9104",
+        "mechanical/R-9108"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "敞口圆形水池成套设计（国标 GB 50069）",
+      "keywords": [
+        "round water tank design",
+        "circular concrete tank reinforcement",
+        "ring bars of a tank wall",
+        "cylindrical reservoir design",
+        "圆形水池 成套设计",
+        "圆形水池 环向配筋",
+        "水池 抗裂 抗浮",
+        "GB 50069"
+      ],
+      "group": "concrete-tanks",
+      "slug": "r-9109-round-tank-design",
+      "guidance": "Use this to design an open round tank without prestress: ring bars, upright bars and the base, cracks, floating and soil pressure. For the forces of the wall alone use mechanical/R-9101, and for ring prestress mechanical/R-9104. For a rectangular tank use mechanical/R-9108. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/R-9110",
@@ -1175864,6 +1176748,53 @@
       "featured_case": "R-9508-V1"
     },
     {
+      "id": "mechanical/R-9509",
+      "name": "Check list of a tall concrete building: storeys and whole structure (JGJ 3)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks a tall concrete building from its table of storeys: drift, torsion, soft and weak storeys, mass, least earthquake shear, stability, height and slenderness, to JGJ 3 and GB 55002.",
+      "methods": [
+        "JGJ 3-2010, chapters 3 to 5; GB 55002-2021"
+      ],
+      "related": [
+        "mechanical/R-9501",
+        "mechanical/R-9502",
+        "mechanical/R-9503",
+        "mechanical/R-9504",
+        "mechanical/R-9505",
+        "mechanical/R-9506"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "高层混凝土结构整体指标检查表（JGJ 3）",
+      "keywords": [
+        "tall building check list",
+        "storey table check",
+        "global indices of a building",
+        "shear weight ratio",
+        "soft storey check",
+        "高层 整体指标",
+        "整体指标 检查表",
+        "剪重比",
+        "层间位移角 刚度比 受剪承载力比",
+        "刚重比 周期比 位移比",
+        "超限 判断",
+        "JGJ 3"
+      ],
+      "group": "concrete-tall",
+      "slug": "r-9509-building-check-list",
+      "guidance": "Use this when the analysis of a tall concrete building is done and you have its table of storeys: it checks all storeys and the whole structure at once. For one storey or one check use mechanical/R-9501 to mechanical/R-9506. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/R-9510",
       "name": "Shortening of columns and walls in a tall building",
       "version": "1.0.0",
@@ -1177422,6 +1178353,56 @@
         }
       ],
       "featured_case": "R-9603-V1"
+    },
+    {
+      "id": "mechanical/R-9604",
+      "name": "Pushover analysis of a concrete frame (EN 1998-1)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Nonlinear static (pushover) analysis of a plane concrete frame with plastic hinges at the bar ends: capacity curve, target displacement for the elastic spectrum of EN 1998-1 (Annex B), and the drifts, hinges and plastic turns at that displacement.",
+      "methods": [
+        "EN 1998-1:2004, 4.3.3.4.2 and Annex B"
+      ],
+      "related": [
+        "mechanical/L-7114",
+        "mechanical/R-9603",
+        "mechanical/R-9605",
+        "mechanical/R-9601",
+        "mechanical/R-1414"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "混凝土框架推覆分析（欧标 EN 1998-1）",
+      "keywords": [
+        "pushover",
+        "nonlinear static analysis",
+        "plastic hinge",
+        "capacity curve",
+        "capacity spectrum",
+        "target displacement",
+        "N2 method",
+        "concrete frame",
+        "performance based design",
+        "EN 1998-1",
+        "推覆分析",
+        "静力弹塑性分析",
+        "能力谱法",
+        "塑性铰",
+        "目标位移",
+        "性能化设计"
+      ],
+      "group": "concrete-seismic",
+      "slug": "r-9604-frame-pushover",
+      "guidance": "Use this to push a regular concrete frame sideways until hinges form, and to find its target displacement for an EN 1998-1 spectrum. If you have a capacity curve from another program, use mechanical/L-7114. Compare the plastic turns with the limits of mechanical/R-9603. It is part of the hosted service.",
+      "updated": "2026-12-25T04:19:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/R-9605",
