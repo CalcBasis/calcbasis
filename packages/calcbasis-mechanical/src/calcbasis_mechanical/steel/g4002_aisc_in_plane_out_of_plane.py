@@ -8,16 +8,16 @@ CALC_ID = "mechanical/G-4002"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_H13 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H1.3 (doubly symmetric "
-    "rolled compact members under single-axis flexure and compression)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter H, section H1.3 (doubly "
+    "symmetric rolled compact members under single-axis flexure and compression)",
     publisher="AISC",
     license_status="method_cited",
-    note="In-plane instability: equations H1-1 with P_c the in-plane compressive strength and M_cx the flexural "
-    "strength for yielding. Out-of-plane buckling: P_r/P_cy·(1.5 − 0.5·P_r/P_cy) + (M_rx/(C_b·M_cx))² ≤ 1.0, "
-    "with P_cy the out-of-plane compressive strength and M_cx the lateral-torsional strength found with "
-    "C_b = 1.0. Method cited; text not reproduced. Equation H1-3. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="In-plane instability: equations H1-1 with P_c the in-plane compressive strength and M_cx the "
+    "flexural strength for yielding. Out-of-plane buckling: P_r/P_cy·(1.5 − 0.5·P_r/P_cy) + "
+    "(M_rx/(C_b·M_cx))² ≤ 1.0, with P_cy the out-of-plane compressive strength and M_cx the "
+    "lateral-torsional strength found with C_b = 1.0. Method cited; text not reproduced. Equation H1-3. "
+    "Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on "
+    "2026-12-25.",
 )
 
 
@@ -56,7 +56,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="In-plane and out-of-plane checks for flexure about one axis with compression (AISC 360 H1.3)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "For doubly symmetric rolled compact members bent mainly about the major axis and compressed, AISC "
             "360 section H1.3 allows two separate checks instead of the single interaction of H1.1. In plane: "

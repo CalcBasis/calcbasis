@@ -68,7 +68,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Horizontal girder of a miter lock gate: thrust, bending and beam-column check, EM 1110-2-2105",
-        version="1.0.0",
+        version="1.1.0",
         summary="Girder of a closed miter gate leaf that presses against the other leaf and the lock wall like a three-hinged arch: axial force, bending moment, end shear and the check of the section.",
         keywords=(
             "miter gate girder design",
@@ -238,10 +238,11 @@ register(
                 note="Approved for public release. The forces are derived from statics and compared with the worked example.",
             ),
             Source(
-                title="ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+                title="ANSI/AISC 360-22, Specification for Structural Steel Buildings",
                 publisher="American Institute of Steel Construction",
                 license_status="method_cited",
                 section="Sections E3 and H1.1, equations E3-2, E3-3 and H1-1",
+                note="Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
             ),
         ),
         related=(

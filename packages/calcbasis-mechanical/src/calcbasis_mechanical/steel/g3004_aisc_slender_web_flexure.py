@@ -19,18 +19,18 @@ from .g3003_aisc_noncompact_web_flexure import (
 CALC_ID = "mechanical/G-3004"
 
 AISC_F5 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F5, and table B4.1b",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter F, section F5, and table B4.1b",
     publisher="AISC",
     license_status="method_cited",
     section="F5, equations F5-1 to F5-10; table B4.1b cases 10, 11 and 15 with notes [a] and [b]",
-    note="M_n is the lowest of R_pg·F_y·S_xc, R_pg·F_cr·S_xc for lateral-torsional buckling (F_cr = C_b·[F_y − "
-    "0.3F_y·(L_b − L_p)/(L_r − L_p)] ≤ F_y for L_p < L_b ≤ L_r, C_b·π²E/(L_b/r_t)² ≤ F_y above, L_p = "
+    note="M_n is the lowest of R_pg·F_y·S_xc, R_pg·F_cr·S_xc for lateral-torsional buckling (F_cr = C_b·[F_y "
+    "− 0.3F_y·(L_b − L_p)/(L_r − L_p)] ≤ F_y for L_p < L_b ≤ L_r, C_b·π²E/(L_b/r_t)² ≤ F_y above, L_p = "
     "1.1·r_t·√(E/F_y), L_r = π·r_t·√(E/(0.7F_y))), R_pg·F_cr·S_xc for compression flange local buckling "
-    "(F5-8, F5-9) and F_y·S_xt when S_xt < S_xc. R_pg = 1 − a_w/(1200 + 300a_w)·(h_c/t_w − 5.7·√(E/F_y)) ≤ 1.0, "
-    "a_w from F4-12 not exceeding 10. For slender-web members F_L = 0.7F_y in the built-up flange limit "
-    "0.95·√(k_c·E/F_L). φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 "
-    "edition was not read.",
+    "(F5-8, F5-9) and F_y·S_xt when S_xt < S_xc. R_pg = 1 − a_w/(1200 + 300a_w)·(h_c/t_w − "
+    "5.7·√(E/F_y)) ≤ 1.0, a_w from F4-12 not exceeding 10. For slender-web members F_L = 0.7F_y in the "
+    "built-up flange limit 0.95·√(k_c·E/F_L). φ_b = 0.90, Ω_b = 1.67. Method cited; text not "
+    "reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January "
+    "2025) on 2026-12-25.",
 )
 
 
@@ -98,7 +98,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Flexure of I-shaped members with slender webs, plate girders (AISC 360 F5)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Major-axis flexural strength of doubly and singly symmetric I-shaped members with slender webs, "
             "such as plate girders, by AISC 360 section F5: the lowest of compression flange yielding, "

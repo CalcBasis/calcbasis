@@ -15,15 +15,15 @@ PHI, OMEGA = 0.90, 1.67
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J10_9 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, sections J10.9 and G2.1",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, sections J10.9 and G2.1",
     publisher="AISC",
     license_status="method_cited",
     section="J10.9 (doubler plates); G2.1(b)(1) (C_v1 = 1 for h/t ≤ 1.10√(k_v·E/F_y)); G2.1(b)(2) (k_v = 5.34 "
     "without transverse stiffeners)",
     note="J10.9: doubler plates required for shear strength are designed to chapter G; their thickness and "
-    "extent provide the additional material needed, and they are welded to develop the proportion of the total "
-    "force they carry. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 "
-    "(printing of July 7, 2016) on 2026-12-20.",
+    "extent provide the additional material needed, and they are welded to develop the proportion of "
+    "the total force they carry. Method cited; text not reproduced. Checked against the text of "
+    "ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 OWN = Source(
     title="Doubler thickness and edge shear flow from the J10.6 strength deficit",
@@ -110,7 +110,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Column web doubler plate for panel-zone shear (AISC 360 J10.6, J10.9)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Thickness of the doubler plate(s) needed when the column web panel zone of a moment connection is "
             "too weak in shear by AISC 360 section J10.6, and the check of a chosen doubler: added strength, "

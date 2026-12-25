@@ -8,16 +8,17 @@ CALC_ID = "mechanical/G-6505"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings, Commentary",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, Commentary",
     publisher="AISC",
     license_status="method_cited",
-    section="Commentary B3.4 (C-B3-6), figures C-B3.2 and C-B3.3",
-    note="Secant stiffness at service loads K_s = M_s/θ_s. K_sL/EI ≥ 20: fully restrained; K_sL/EI ≤ 2: simple; "
-    "between: partially restrained. Connections transmitting less than 20% of the beam's fully plastic moment at "
-    "0.02 rad may be taken as having no flexural strength; without a peak the strength is the moment at 0.02 rad. In "
-    "the absence of an accurate analysis a rotation capacity θ_u of 0.03 rad is considered adequate. L and EI are "
-    "those of the beam. Method cited; text not reproduced. Checked against the AISC 360-16 commentary text "
-    "(2016-07-07 printing) on 2026-12-19.",
+    section="Commentary B3.4 (C-B3-7), figures C-B3.2 and C-B3.3",
+    note="Secant stiffness at service loads K_s = M_s/θ_s. K_sL/EI ≥ 20: fully restrained; K_sL/EI ≤ 2: "
+    "simple; between: partially restrained. Connections transmitting less than 20% of the beam's fully "
+    "plastic moment at 0.02 rad may be taken as having no flexural strength; without a peak the "
+    "strength is the moment at 0.02 rad. In the absence of an accurate analysis a rotation capacity θ_u "
+    "of 0.03 rad is considered adequate. L and EI are those of the beam. Method cited; text not "
+    "reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January "
+    "2025) on 2026-12-25.",
 )
 
 
@@ -52,11 +53,11 @@ register(
     Calculation(
         id=CALC_ID,
         name="Moment connection classification FR, PR or simple from the secant stiffness (AISC 360 Commentary B3.4)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
-            "Classifies a beam-to-column connection as fully restrained, partially restrained or simple from its "
-            "secant stiffness at service loads, K_s = M_s/θ_s, against K_sL/EI = 20 and 2 (AISC 360-16 Commentary "
-            "B3.4), with the 20% of M_p strength floor and the 0.03 rad rotation capacity."
+            "Classifies a beam-to-column connection as fully restrained, partially restrained or simple from "
+            "its secant stiffness at service loads, K_s = M_s/θ_s, against K_sL/EI = 20 and 2 (AISC 360-22 "
+            "Commentary B3.4), with the 20% of M_p strength floor and the 0.03 rad rotation capacity."
         ),
         keywords=(
             "AISC 360 B3.4",

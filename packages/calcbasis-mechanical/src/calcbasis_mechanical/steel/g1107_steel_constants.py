@@ -40,12 +40,13 @@ CONSTANTS = {
 }
 
 AISC = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings",
     publisher="AISC",
     license_status="method_cited",
-    note="Modulus of elasticity and shear modulus of steel as used throughout the Specification. "
-    "E = 29,000 ksi and G = 11,200 ksi checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on "
-    "2026-12-18; the density and the coefficient of thermal expansion are AISC Manual values that were not read.",
+    note="Modulus of elasticity and shear modulus of steel as used throughout the Specification. E = 29,000 "
+    "ksi and G = 11,200 ksi checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in "
+    "January 2025) on 2026-12-25; the density and the coefficient of thermal expansion are AISC Manual "
+    "values that were not read.",
 )
 EN = Source(
     title="EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings",
@@ -82,7 +83,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Physical constants of structural steel by design code",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Modulus of elasticity, shear modulus, Poisson's ratio, density and coefficient of thermal expansion "
             "of structural carbon steel as AISC 360, EN 1993-1-1 and GB 50017 take them in design. The three "

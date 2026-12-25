@@ -13,17 +13,18 @@ CALC_ID = "mechanical/G-6006"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J10_8 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, sections J10.8, J4.1 and J4.4",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, sections J10.8, J4.1 and J4.4",
     publisher="AISC",
     license_status="method_cited",
     section="J10.8 (a) to (c); J4.1(a), equation J4-1; J4.4, equation J4-6",
-    note="Stiffeners for tensile forces by J4.1: R_n = F_y·A_g, φ = 0.90, Ω = 1.67. Stiffeners for compressive "
-    "forces by J4.4: P_n = F_y·A_g when L_c/r ≤ 25 (φ = 0.90, Ω = 1.67), otherwise chapter E. Size limits: width "
-    "of each stiffener plus half the column web thickness not less than one-third of the width of the flange "
-    "or plate delivering the force; thickness not less than half that flange or plate thickness, nor less "
-    "than the width divided by 16; stiffeners extend at least half the member depth except where J10.3, "
-    "J10.5 or J10.7 require full depth. Method cited; text not reproduced. Checked against the text of "
-    "ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.",
+    note="Stiffeners for tensile forces by J4.1: R_n = F_y·A_g, φ = 0.90, Ω = 1.67. Stiffeners for "
+    "compressive forces by J4.4: P_n = F_y·A_g when L_c/r ≤ 25 (φ = 0.90, Ω = 1.67), otherwise chapter "
+    "E. Size limits: width of each stiffener plus half the column web thickness not less than one-third "
+    "of the width of the flange or plate delivering the force; thickness not less than half that flange "
+    "or plate thickness, nor less than the width divided by 16; stiffeners extend at least half the "
+    "member depth except where J10.3 asks for three-quarters of the web depth and J10.5 or J10.7 for "
+    "the full depth. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 "
+    "(August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 DERIVED = Source(
     title="Section properties of the stiffener pair: area 2·b_s·t_s, moment of inertia about the web plane "
@@ -97,7 +98,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Column transverse stiffeners at concentrated forces (AISC 360 J10.8)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Checks a pair of transverse stiffeners (continuity plates) on a column web opposite a beam flange "
             "force, by AISC 360 section J10.8: the strength of the pair by J4.1 for tension or J4.4 for "
@@ -201,7 +202,7 @@ register(
             "φ = 0.90, Ω = 1.67",
             "b_s + t_w/2 ≥ b_p/3",
             "t_s ≥ t_p/2 and t_s ≥ b_s/16",
-            "length ≥ d/2 (full depth where J10.3, J10.5 or J10.7 require it)",
+            "length ≥ d/2 (3d/4 of the web where J10.3 governs, full depth where J10.5 or J10.7 require it)",
         ),
         assumptions=(
             "Two stiffeners, one each side of the web, share the force equally.",
@@ -212,7 +213,8 @@ register(
             "Welds of the stiffeners to the flange and web are not designed here.",
             "Full-depth bearing stiffeners of beams and girders (J10.8 with a web strip) are in G-5301.",
             "Diagonal stiffeners and doubler plates (J10.9) are not covered.",
-            "AISC 360-22 was not read; check the edition your project uses.",
+            "The length rule of J10.3 (at least three-quarters of the web depth) is not checked; choose the "
+            "length yourself where web crippling governs.",
         ),
         sources=(AISC_J10_8, DERIVED),
         related=("mechanical/G-6009", "mechanical/G-5301", "mechanical/G-6001"),

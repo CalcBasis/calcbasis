@@ -9,15 +9,16 @@ LIMIT = 300.0
 KINDS = ("member", "rod_or_hanger")
 
 AISC_D1 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, section D1, with Commentary section D1",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, section D1, with Commentary section D1",
     publisher="AISC",
     license_status="method_cited",
     section="D1 and its User Note",
-    note="There is no maximum slenderness limit for tension members; the User Note suggests L/r preferably "
-    "not over 300, not applying to rods or hangers in tension. The Commentary says the limit is advisory, for "
-    "handling and to avoid slapping or vibration, and that for single angles r about the z axis gives the "
-    "largest L/r. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing "
-    "of July 7, 2016) on 2026-12-19; the 2022 edition was not read.",
+    note="There is no maximum slenderness limit for tension members; the User Note suggests that L/r of the "
+    "member as fabricated preferably does not exceed 300, not applying to rods or hangers in tension. "
+    "The Commentary says the limit is advisory, for handling and to avoid slapping or vibration, and "
+    "that for single angles r about the z axis gives the largest L/r. Method cited; text not "
+    "reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January "
+    "2025) on 2026-12-25.",
 )
 
 
@@ -47,7 +48,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Suggested slenderness limit of tension members (AISC 360 D1)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Slenderness L/r of a tension member compared with the limit of 300 that the User Note to AISC 360 "
             "section D1 suggests, with the smallest radius of gyration and the longest length that meet it. The "

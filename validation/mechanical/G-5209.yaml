@@ -231,8 +231,7 @@ cases:
 - id: G-5209-V5
   title: Short bearing l_b = 20 mm < k = 25 mm
   kind: hand_calculation
-  source: 'J10.2 takes l_b = k for an end reaction: yielding 345·8·(62.5 + 25) = 241.5 kN; crippling uses l_b =
-    20 mm.'
+  source: 'Yielding with the entered l_b: 345·8·(62.5 + 20) = 227.7 kN; crippling with l_b/d = 0.05 is lower: 0.75·281.67 = 211.25 kN.'
   inputs:
     web_thickness: 8 mm
     flange_thickness: 12 mm
@@ -242,15 +241,14 @@ cases:
     web_yield_strength: 345 MPa
     design_basis: LRFD
   expect:
-    warnings:
-    - bearing_length_raised
+    no_warnings: true
     results:
       available_strength:
         value: 211.252
         unit: kN
         rel_tol: 1.0e-05
       yielding_nominal:
-        value: 241.5
+        value: 227.7
         unit: kN
         rel_tol: 1.0e-05
       crippling_nominal:
@@ -266,7 +264,7 @@ cases:
         unit: '1'
         rel_tol: 1.0e-05
       yielding_strength:
-        value: 241.5
+        value: 227.7
         unit: kN
         rel_tol: 1.0e-09
       crippling_strength:

@@ -1389,9 +1389,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Available axial strength of the branches of welded hollow-section truss connections by AISC 360-16 Section K3, LRFD or ASD: round T, Y, cross, gapped K and overlapped K (chord plastification, punching), and rectangular gapped K (plastification, punching, chord side wall shear, uneven load) and overlapped K, with the chord stress factor and every limit of tables K3.1A and K3.2A.'
+            'Available axial strength of the branches of welded hollow-section truss connections by AISC 360-22 Section K3, LRFD or ASD: round T, Y, cross, gapped K and overlapped K (chord plastification, punching), and rectangular gapped K (plastification, punching, chord side wall shear, uneven load) and overlapped K, with the chord stress factor and every limit of tables K3.1A and K3.2A.'
         ),
-        methods=('AISC 360-16 Section K3, tables K3.1 to K3.2A',),
+        methods=('AISC 360-22 Section K3, tables K3.1 to K3.2A',),
         keywords=('HSS truss connection', 'AISC 360 K3', 'HSS K-connection gap overlap', 'chord plastification', 'round HSS T Y cross connection', '美标 HSS 桁架节点', '空心型钢 K 形节点 美标', '钢管桁架 相贯节点 AISC'),
         related=('mechanical/G-6401', 'mechanical/G-6404', 'mechanical/G-6405'),
     ),
@@ -1401,9 +1401,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Available flexural strength of welded hollow-section moment connections by AISC 360-16 Section K4, LRFD or ASD: round T, Y and cross-connections in and out of plane (chord plastification, punching) with the axial strength of table K3.1 and the interaction of axial force and both moments; rectangular T-connections out of plane by chord distortional failure. Limits of tables K4.1A and K4.2A enforced.'
+            'Available flexural strength of welded hollow-section moment connections by AISC 360-22 Section K4, LRFD or ASD: round T, Y and cross-connections in and out of plane (chord plastification, punching) with the axial strength of table K3.1 and the interaction of axial force and both moments; rectangular T and cross-connections by chord sidewall yielding and chord distortional failure. Limits of tables K4.1A and K4.2A enforced.'
         ),
-        methods=('AISC 360-16 Section K4, tables K4.1 to K4.2A',),
+        methods=('AISC 360-22 Section K4, tables K4.1 to K4.2A',),
         keywords=('HSS moment connection', 'AISC 360 K4', 'Vierendeel girder HSS joint', 'in-plane out-of-plane bending branch', 'chord distortional failure', '美标 HSS 抗弯节点', '空心型钢 支管受弯 美标', '空腹桁架 钢管节点 AISC'),
         related=('mechanical/G-6402', 'mechanical/G-6401', 'mechanical/G-6407'),
     ),
@@ -1413,9 +1413,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Combined compression and bending of compact concrete-filled rectangular, square and round steel tubes by AISC 360-16, LRFD or ASD: points A, B, C and D of the plastic stress distribution, slenderness reduction, the simplified interaction curve of Commentary I5 (method 2, uniaxial or biaxial) and, for comparison, the interaction equations of Section H1.1.'
+            'Combined compression and bending of compact concrete-filled rectangular, square and round steel tubes by AISC 360-22, LRFD or ASD: points A, B, C and D of the plastic stress distribution, slenderness reduction, the simplified interaction curve of Commentary I5 (method 2, uniaxial or biaxial) and, for comparison, the interaction equations of Section H1.1.'
         ),
-        methods=('AISC 360-16 Section I5, Commentary I5 method 2, plastic stress distribution method I1.2a',),
+        methods=('AISC 360-22 Section I5, Commentary I5 method 2, plastic stress distribution method I1.2a',),
         keywords=('concrete filled HSS beam-column', 'composite column N-M interaction', 'AISC 360 I5', 'plastic stress distribution method', 'CFT column bending', '钢管混凝土柱 压弯 美标', '组合柱 N-M 曲线', '矩形钢管混凝土 压弯相关'),
         related=('mechanical/G-7601', 'mechanical/G-7606', 'mechanical/G-7604', 'mechanical/G-4001'),
     ),
@@ -1425,9 +1425,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Complete check of a doubly symmetric rolled or built-up I shape in compression and bending about one or both axes by AISC 360-16, LRFD or ASD: section class, column strength with slender plates (E3, E4, E7), major-axis bending by the section of chapter F that applies (F2 to F5), minor-axis bending (F6), and the interaction ratio by H1.1 and, where it is permitted, H1.3.'
+            'Complete check of a doubly symmetric rolled or built-up I shape in compression and bending about one or both axes by AISC 360-22, LRFD or ASD: section class, column strength with slender plates (E3, E4, E7), major-axis bending by the section of chapter F that applies (F2 to F5), minor-axis bending (F6), and the interaction ratio by H1.1 and, where it is permitted, H1.3.'
         ),
-        methods=('AISC 360-16 chapters E (E3, E4, E7), F (F2 to F6) and H (H1.1, H1.3)',),
+        methods=('AISC 360-22 chapters E (E3, E4, E7), F (F2 to F6) and H (H1.1, H1.3)',),
         keywords=('AISC beam-column design', 'combined compression and bending W shape', 'AISC 360 H1-1a H1-1b', 'AISC 360 H1.3', 'steel column with moment check', 'wide flange beam-column', '美标 梁柱 成套校核', '压弯构件 美标', 'H型钢 压弯 AISC'),
         related=('mechanical/G-4001', 'mechanical/G-4002', 'mechanical/G-2101', 'mechanical/G-3001'),
     ),
@@ -1461,9 +1461,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Complete check of a doubly symmetric welded plate girder by AISC 360-16, LRFD or ASD: web proportion limits (F13.2), bending with slender web and flange effects (F2 to F5), shear with or without tension field action (G2), intermediate stiffeners (G2.3), web-to-flange fillet welds (J2.4) and bearing stiffeners at the support (J10.8).'
+            'Complete check of a doubly symmetric welded plate girder by AISC 360-22, LRFD or ASD: web proportion limits (F13.2), bending with slender web and flange effects (F2 to F5), shear with or without tension field action (G2), intermediate stiffeners (G2.4), web-to-flange fillet welds (J2.4) and bearing stiffeners at the support (J10.8).'
         ),
-        methods=('ANSI/AISC 360-16 sections F2 to F5, F13.2, G2, J2.4, J4 and J10.8',),
+        methods=('ANSI/AISC 360-22 sections F2 to F5, F13.2, G2, J2.4, J4 and J10.8',),
         keywords=('plate girder design AISC', 'welded plate girder check', 'slender web girder', 'tension field action girder', 'transverse stiffener plate girder', 'web to flange weld', '美标 板梁 成套设计', '焊接工字形板梁', '腹板加劲肋 翼缘焊缝'),
         related=('mechanical/G-3004', 'mechanical/G-3402', 'mechanical/G-5304', 'mechanical/G-5301'),
     ),
@@ -1473,9 +1473,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Complete check of a simply supported composite beam with a solid slab or formed steel deck by AISC 360-16, LRFD or ASD: effective slab width, headed stud strength, full or partial composite action, plastic moment, shear of the steel section, the bare steel beam during construction, and deflection with the lower bound moment of inertia.'
+            'Complete check of a simply supported composite beam with a solid slab or formed steel deck by AISC 360-22, LRFD or ASD: effective slab width, headed stud strength, full or partial composite action, plastic moment, shear of the steel section, the bare steel beam during construction, and deflection with the lower bound moment of inertia.'
         ),
-        methods=('ANSI/AISC 360-16 sections I3.1, I3.2, I4.2 and I8.2 with commentary I3.2',),
+        methods=('ANSI/AISC 360-22 sections I3.1, I3.2, I4.3 and I8.2 with commentary I3.2',),
         keywords=('composite beam design AISC', 'partial composite action', 'headed stud composite floor beam', 'steel deck composite beam', 'lower bound moment of inertia deflection', 'effective slab width', '美标 组合梁 成套设计', '钢-混凝土组合梁 栓钉', '部分抗剪连接 组合梁'),
         related=('mechanical/G-7505', 'mechanical/G-7508', 'mechanical/G-7510', 'mechanical/G-3401'),
     ),
@@ -1877,13 +1877,13 @@ _PLANNED = (
     ),
     PlannedCalculation(
         id='mechanical/G-9206',
-        name='Steel platform: first sizes of beams, girders, columns and bracing (AISC 360-16)',
+        name='Steel platform: first sizes of beams, girders, columns and bracing (AISC 360-22)',
         tier="cloud",
         availability="hosted",
         summary=(
-            'Picks the lightest sections from your own list for the beams, girders and columns of a regular steel platform or mezzanine, by strength and deflection to AISC 360-16, and gives the brace force with the area the brace needs and the steel mass per area.'
+            'Picks the lightest sections from your own list for the beams, girders and columns of a regular steel platform or mezzanine, by strength and deflection to AISC 360-22, and gives the brace force with the area the brace needs and the steel mass per area.'
         ),
-        methods=('AISC 360-16 D2, E3, F2, G2.1; ASCE 7-02 2.3 and 2.4',),
+        methods=('AISC 360-22 D2, E3, F2, G2.1; ASCE 7-02 2.3 and 2.4',),
         keywords=('steel platform design', 'mezzanine framing preliminary sizing', 'platform beam girder column selection', 'lightest section platform beams', 'equipment platform bracing force', '钢平台 初选截面', '平台梁柱 柱间支撑', '操作平台 钢结构估算', '钢平台 用钢量', '夹层平台 次梁 主梁'),
         related=('mechanical/G-3001', 'mechanical/G-2101', 'mechanical/G-9201', 'mechanical/G-8002'),
     ),
@@ -2039,31 +2039,31 @@ _PLANNED = (
         summary=(
             'Least yield and tensile strength of 59 ASTM and API structural steels by table 3.1 of AWS D1.1:2000, with the steel group, the matching weld metal and the tension strength of a member.'
         ),
-        methods=('AWS D1.1:2000 table 3.1; AISC 360-16 D2',),
+        methods=('AWS D1.1:2000 table 3.1; AISC 360-22 D2',),
         keywords=('ASTM A36 yield strength', 'ASTM A992 Fy Fu', 'A572 grade 50 yield strength', 'A500 grade B strength', 'structural steel Fy Fu table', 'matching filler metal group', '美标 钢材强度', 'A36 A992 屈服强度', 'A572 抗拉强度'),
         related=('mechanical/G-1102', 'mechanical/G-1104', 'mechanical/G-1106', 'mechanical/G-1111'),
     ),
     PlannedCalculation(
         id='mechanical/G-6102',
-        name='Bolted flange plate moment connection to a column (AISC 360-16)',
+        name='Bolted flange plate moment connection to a column (AISC 360-22)',
         tier="cloud",
         availability="hosted",
         summary=(
-            'Complete check of a moment connection with flange plates bolted to the beam and welded to the column by AISC 360-16, LRFD or ASD: bolts, plates, block shear, beam holes, weld, column stiffeners and panel zone.'
+            'Complete check of a moment connection with flange plates bolted to the beam and welded to the column by AISC 360-22, LRFD or ASD: bolts, plates, block shear, beam holes, weld, column stiffeners and panel zone.'
         ),
-        methods=('AISC 360-16 J2, J3, J4, J10 and F13.1',),
+        methods=('AISC 360-22 J2, J3, J4, J10 and F13.1',),
         keywords=('flange plate moment connection', 'bolted flange plate connection AISC', 'BFP moment connection', 'beam to column flange plate', 'block shear flange plate', 'moment connection bolts beam flange', '美标 翼缘板 抗弯连接', '栓接 翼缘盖板 梁柱刚接', '翼缘板 块状撕裂'),
         related=('mechanical/G-6103', 'mechanical/G-6101', 'mechanical/G-3012', 'mechanical/G-6001', 'mechanical/G-6006'),
     ),
     PlannedCalculation(
         id='mechanical/G-6103',
-        name='Welded flange moment connection to a column (AISC 360-16)',
+        name='Welded flange moment connection to a column (AISC 360-22)',
         tier="cloud",
         availability="hosted",
         summary=(
-            'Complete check of a moment connection with beam flanges welded to the column flange by AISC 360-16, LRFD or ASD: flange force, flange and web welds, column flange and web, stiffeners and panel zone.'
+            'Complete check of a moment connection with beam flanges welded to the column flange by AISC 360-22, LRFD or ASD: flange force, flange and web welds, column flange and web, stiffeners and panel zone.'
         ),
-        methods=('AISC 360-16 J2, J4 and J10',),
+        methods=('AISC 360-22 J2, J4 and J10',),
         keywords=('directly welded flange moment connection', 'welded beam to column moment connection AISC', 'continuity plates', 'column stiffener moment connection', 'panel zone doubler plate', 'CJP flange weld', '美标 梁柱刚接', '翼缘 焊接 抗弯连接', '节点域 加劲肋'),
         related=('mechanical/G-6102', 'mechanical/G-6101', 'mechanical/G-6001', 'mechanical/G-6006', 'mechanical/G-6009'),
     ),
@@ -2087,7 +2087,7 @@ _PLANNED = (
         summary=(
             'Dimensions and section properties of 287 W shapes from W4X13 to W44X408 and nine HP shapes, calculated from the metric nominal dimensions with the fillets.'
         ),
-        methods=('section properties from the outline of the shape; AISC 360-16 G2.1',),
+        methods=('section properties from the outline of the shape; AISC 360-22 G2.1',),
         keywords=('W shape properties', 'wide flange beam dimensions', 'W12X26 section properties', 'AISC W shapes table', 'HP bearing pile dimensions', '美标 H 型钢', 'W 型钢 截面特性', 'W12x26 惯性矩', '宽翼缘 型钢表'),
         related=('mechanical/G-1201', 'mechanical/G-1308', 'mechanical/G-1312', 'mechanical/G-3001'),
     ),
@@ -2181,9 +2181,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Finds the lightest W or HP shape whose available compressive strength by AISC 360-16 is at least the required axial force at the given effective lengths. It also gives the strength of one named shape.'
+            'Finds the lightest W or HP shape whose available compressive strength by AISC 360-22 is at least the required axial force at the given effective lengths. It also gives the strength of one named shape.'
         ),
-        methods=('AISC 360-16 E3, E4, E7',),
+        methods=('AISC 360-22 E3, E4, E7',),
         keywords=('lightest W shape column selection', 'select steel column by axial load', 'available strength in axial compression W shape', 'column load table AISC', 'KL effective length column', '美标 选柱 最轻 W 型钢', '按轴力选钢柱', '受压承载力表 W 型钢', '计算长度 选型'),
         related=('mechanical/G-2101', 'mechanical/G-2105', 'mechanical/G-3015', 'mechanical/G-4005', 'mechanical/G-1301'),
     ),
@@ -2193,9 +2193,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Finds the lightest W or HP shape whose available flexural strength by AISC 360-16, with its unbraced length, is at least the required moment. Shear, inertia and depth can be limited too. It also checks one named shape.'
+            'Finds the lightest W or HP shape whose available flexural strength by AISC 360-22, with its unbraced length, is at least the required moment. Shear, inertia and depth can be limited too. It also checks one named shape.'
         ),
-        methods=('AISC 360-16 F2 to F5, G2.1',),
+        methods=('AISC 360-22 F2 to F5, G2.1',),
         keywords=('lightest W shape beam selection', 'select W beam by required moment', 'beam design AISC unbraced length', 'Zx table beam selection', 'available flexural strength W shape', '美标 选梁 最轻 W 型钢', '按弯矩选钢梁', '按 Zx 选梁', '无支撑长度 受弯承载力'),
         related=('mechanical/G-3001', 'mechanical/G-3013', 'mechanical/G-1318', 'mechanical/G-2107'),
     ),
@@ -2291,7 +2291,7 @@ _PLANNED = (
         summary=(
             'Dimensions and section properties of 287 structural tees split from American W shapes, with the centroid, both moduli of the strong axis and the constants for flexural-torsional buckling.'
         ),
-        methods=('section properties from the outline of the shape; AISC 360-16 E4',),
+        methods=('section properties from the outline of the shape; AISC 360-22 E4',),
         keywords=('WT shape section properties', 'structural tee table', 'WT9X17.5', 'tee cut from W shape', 'split tee centroid', 'WT flexural constant H', '美标 T 型钢 WT', '剖分 T 型钢 截面特性', 'T 型钢 形心'),
         related=('mechanical/G-1301', 'mechanical/G-1201', 'mechanical/G-2103'),
     ),
@@ -4869,9 +4869,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Complete check of a gusset welded to beam and column: edge forces by the uniform force method, the plate at the end of the brace in tension and compression, block shear, both edges, both fillet welds, and yielding and crippling of the beam and column webs, AISC 360-16 chapter J.'
+            'Complete check of a gusset welded to beam and column: edge forces by the uniform force method, the plate at the end of the brace in tension and compression, block shear, both edges, both fillet welds, and yielding and crippling of the beam and column webs, AISC 360-22 chapter J.'
         ),
-        methods=('AISC 360-16, chapter J, with the uniform force method',),
+        methods=('AISC 360-22, chapter J, with the uniform force method',),
         keywords=('vertical bracing connection', 'gusset plate design', 'uniform force method complete check', 'corner gusset', 'Whitmore section', 'block shear gusset', 'gusset weld', 'web crippling at gusset', 'AISC Design Guide 29', '支撑节点板 成套设计', '垂直支撑 节点设计', '节点板 焊缝 验算', '支撑连接 美标'),
         related=('mechanical/G-6201', 'mechanical/G-6202', 'mechanical/G-6203'),
     ),

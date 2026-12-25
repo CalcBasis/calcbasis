@@ -10,21 +10,22 @@ CALC_ID = "mechanical/G-7606"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_I6 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter I, section I6",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter I, section I6",
     publisher="AISC",
     license_status="method_cited",
     section="I6.1; I6.2a, equation I6-1; I6.2b, equations I6-2a and I6-2b; I6.3a to I6.3c, equations I6-3 to "
     "I6-5; I6.4",
     note="Force to be transferred: external force on the steel section V'r = P_r·(1 − F_y·A_s/P_no); on the "
-    "concrete V'r = P_r·F_y·A_s/P_no (encased, compact or noncompact filled) or P_r·F_cr·A_s/P_no (slender "
-    "filled), P_no by I2-4 (encased), I2-9a or I2-9c (filled; I2-9a in I6-2). Mechanisms, not superimposed, "
-    "the largest may be used: direct bearing R_n = 1.7·f'c·A_1, φ_B = 0.65, Ω_B = 2.31; shear connection "
-    "R_c = ΣQ_cv (available strengths of the anchors by I8.3); direct bond, filled members only, R_n = "
-    "p_b·L_in·F_in with F_in = 2100·t/H² ≤ 0.7 MPa (rectangular) or 5300·t/D² ≤ 1.4 MPa (round), φ = 0.50, "
-    "Ω = 3.00. Load introduction length not more than twice the minimum transverse dimension (rectangular) "
-    "or the diameter (round) above and below the load transfer region. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition "
-    "was not read.",
+    "concrete V'r = P_r·F_y·A_s/P_no (encased, compact or noncompact filled) or P_r·F_cr·A_s/P_no "
+    "(slender filled), P_no by I2-7 (encased), I2-9a or I2-9c (filled, compact or noncompact) or I2-9e "
+    "(filled, slender). The 2022 edition writes F_n for F_cr. Mechanisms, not superimposed, the largest "
+    "may be used: direct bearing R_n = 1.7·f'c·A_1, φ_B = 0.65, Ω_B = 2.31; shear connection R_c = "
+    "ΣQ_cv (available strengths of the anchors by I8.3); direct bond, filled members only, R_n = "
+    "p_b·L_in·F_in with F_in = 2100·t/H² ≤ 0.7 MPa (rectangular) or 5300·t/D² ≤ 1.4 MPa (round), φ = "
+    "0.50, Ω = 3.00. Load introduction length not more than twice the minimum transverse dimension "
+    "(rectangular) or the diameter (round) above and below the load transfer region. Method cited; text "
+    "not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in "
+    "January 2025) on 2026-12-25.",
 )
 
 
@@ -144,7 +145,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Load transfer in composite columns (AISC 360 I6)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Longitudinal shear V'r that must pass between the steel and the concrete where an external force "
             "enters an encased or filled composite column, by AISC 360 section I6, and the available strength "
@@ -192,14 +193,16 @@ register(
             _p("yield_strength", "Specified minimum yield stress of the steel section.", "MPa", "F_y"),
             _p(
                 "squash_load",
-                "P_no without length effects: I2-4 for encased members; for filled members I2-9a (P_p) or I2-9c "
-                "when loading the steel, I2-9a when loading the concrete. G-7601 and G-7602 report it.",
+                "P_no without length effects: I2-7 for encased members; for filled members I2-9a (compact), "
+                "I2-9c (noncompact) or I2-9e (slender walls, force on the concrete). G-7601 and G-7602 "
+                "report it.",
                 "kN",
                 "P_no",
             ),
             _p(
                 "wall_critical_stress",
-                "F_cr of the slender wall (I2-10 or I2-11), for slender filled members loaded through the concrete.",
+                "F_cr (F_n in the 2022 edition) of the slender wall (I2-10 or I2-11), for slender filled "
+                "members loaded through the concrete.",
                 "MPa",
                 "F_cr",
                 required=False,
@@ -291,7 +294,8 @@ register(
         limitations=(
             "The anchor strengths ΣQ_cv by I8.3 are inputs; they are not computed here.",
             "Bearing of external forces on the concrete (J8) and anchor spacing (I8.3e) are not checked.",
-            "AISC 360-22 was not read; check the edition your project uses.",
+            "Direct bond may not be used where a bond failure would let the concrete slip without control "
+            "(I6.3). The calculation cannot see this.",
         ),
         sources=(AISC_I6,),
         related=("mechanical/G-7601", "mechanical/G-7602", "mechanical/G-7505"),

@@ -10,16 +10,16 @@ CALC_ID = "mechanical/G-2102"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_E4 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E4 (torsional and "
-    "flexural-torsional buckling of single angles and members without slender elements)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter E, section E4 (torsional "
+    "and flexural-torsional buckling of single angles and members without slender elements)",
     publisher="AISC",
     license_status="method_cited",
-    note="Doubly symmetric members twisting about the shear centre: F_e = [π²·E·C_w/L_cz² + G·J]/(I_x + I_y). "
-    "Singly symmetric members with y the axis of symmetry: F_e = (F_ey + F_ez)/(2·H)·[1 − √(1 − 4·F_ey·F_ez·H/"
-    "(F_ey + F_ez)²)] with F_ez = [π²·E·C_w/L_cz² + G·J]/(A_g·r̄_o²). The critical stress follows section E3 with "
-    "this F_e. φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Doubly symmetric members twisting about the shear centre: F_e = [π²·E·C_w/L_cz² + G·J]/(I_x + "
+    "I_y). Singly symmetric members with y the axis of symmetry: F_e = (F_ey + F_ez)/(2·H)·[1 − √(1 − "
+    "4·F_ey·F_ez·H/(F_ey + F_ez)²)] with F_ez = [π²·E·C_w/L_cz² + G·J]/(A_g·r̄_o²). The critical stress "
+    "follows section E3 with this F_e. φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. The "
+    "2022 edition writes the nominal stress as F_n; F_cr is kept here. Checked against the text of "
+    "ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -78,7 +78,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Torsional and flexural-torsional buckling of columns (AISC 360 E4)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Compressive strength of a member without slender elements for torsional buckling (doubly symmetric "
             "sections such as cruciform and built-up columns, or I shapes whose torsional unbraced length exceeds "
@@ -230,8 +230,8 @@ register(
         assumptions=("Member without slender elements, loaded through its centroid.",),
         limitations=(
             "Flexural buckling (section E3, G-2101) must be checked as well; the smaller strength governs.",
-            "Unsymmetric sections, members with lateral bracing offset from the shear centre and slender-element "
-            "sections (E7) are not covered.",
+            "Unsymmetric sections, members with lateral bracing offset from the shear centre (equations "
+            "E4-10 to E4-12) and slender-element sections (E7) are not covered.",
         ),
         sources=(AISC_E4,),
         related=("mechanical/G-2101", "mechanical/G-2103", "mechanical/G-1401"),

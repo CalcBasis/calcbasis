@@ -8,18 +8,20 @@ CALC_ID = "mechanical/G-9610"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_A5 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, Appendix 5",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, Appendix 5",
     publisher="AISC",
     license_status="method_cited",
-    section="Appendix 5.2.6, 5.4.1 and 5.4.2",
-    note="The tested strength of a floor or roof is the maximum applied test load plus the in-situ dead load. The "
-    "live load rating is found by setting the tested strength equal to 1.2D + 1.6L, with L_r, S or R in place of L "
-    "for roofs; more severe combinations are used where building codes require. While the maximum test load is "
-    "held for one hour, the deformation shall not increase by more than 10 % above that at the start of the "
-    "holding period; the sequence may be repeated. Permanent set is recorded 24 hours after unloading, with no "
-    "limit specified. Unidentified bolts may be assumed ASTM A307 and rivets ASTM A502 Grade 1 (5.2.6). Applies "
-    "to static vertical gravity loads only. Method cited; text not reproduced. Checked against the text of "
-    "ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-20.",
+    section="Appendix 5.2.6, 5.4.1 to 5.4.3",
+    note="The tested strength of a floor or roof is the maximum applied test load plus the in-situ dead "
+    "load. The live load rating is found by setting the tested strength equal to 1.2D + 1.6L, with L_r, "
+    "S or R in place of L for roofs; more severe combinations are used where building codes require. "
+    "While the maximum test load is held for one hour, the deformation shall not increase by more than "
+    "10 % above that at the start of the holding period; the sequence may be repeated. Permanent set is "
+    "recorded 24 hours after unloading. Before the test the engineer analyses the structure and writes "
+    "a test plan. Unidentified bolts may be assumed ASTM A307 and rivets are taken as ASTM A502 Grade 1 "
+    "unless shown otherwise (5.2.6). Applies to static vertical gravity loads only. Method cited; text "
+    "not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in "
+    "January 2025) on 2026-12-25.",
 )
 
 
@@ -64,7 +66,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Live load rating of an existing floor or roof by load test (AISC 360 Appendix 5)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Tested strength (maximum test load plus in-situ dead load), the live load rating from 1.2D + 1.6L, "
             "and the 10 % limit on deformation growth during the one-hour hold, per AISC 360 Appendix 5.4."

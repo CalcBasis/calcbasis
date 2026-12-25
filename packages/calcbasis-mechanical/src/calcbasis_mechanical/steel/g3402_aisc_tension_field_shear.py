@@ -12,16 +12,15 @@ CALC_ID = "mechanical/G-3402"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_G22 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G2.2 (shear strength "
-    "of interior web panels with a/h ≤ 3 considering tension field action)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter G, section G2.2 (shear "
+    "strength of interior web panels with a/h ≤ 3 considering tension field action)",
     publisher="AISC",
     license_status="method_cited",
-    note="For h/t_w ≤ 1.10·√(k_v·E/F_y): V_n = 0.6·F_y·A_w. Otherwise V_n = 0.6·F_y·A_w·[C_v2 + (1 − C_v2)/"
-    "(1.15·√(1 + (a/h)²))] when 2·A_w/(A_fc + A_ft) ≤ 2.5, h/b_fc ≤ 6.0 and h/b_ft ≤ 6.0, and V_n = 0.6·F_y·A_w·"
-    "[C_v2 + (1 − C_v2)/(1.15·(a/h + √(1 + (a/h)²)))] if not. k_v = 5 + 5/(a/h)². φ_v = 0.90, Ω_v = 1.67. Method "
-    "cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="For h/t_w ≤ 1.10·√(k_v·E/F_y): V_n = 0.6·F_y·A_w. Otherwise V_n = 0.6·F_y·A_w·[C_v2 + (1 − "
+    "C_v2)/(1.15·√(1 + (a/h)²))] when 2·A_w/(A_fc + A_ft) ≤ 2.5, h/b_fc ≤ 6.0 and h/b_ft ≤ 6.0, and V_n "
+    "= 0.6·F_y·A_w·[C_v2 + (1 − C_v2)/(1.15·(a/h + √(1 + (a/h)²)))] if not. k_v = 5 + 5/(a/h)². φ_v = "
+    "0.90, Ω_v = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 "
+    "(August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -64,7 +63,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Web shear strength with tension field action (AISC 360 G2.2)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Shear strength of an interior web panel of a stiffened I-shaped girder by AISC 360 section G2.2, "
             "counting the post-buckling strength from tension field action. It applies to panels with transverse "
@@ -166,7 +165,9 @@ register(
             "Interior panel with transverse stiffeners on both sides that meet the requirements of section G2.4.",
         ),
         limitations=(
-            "End panels, which have no neighbour to anchor the tension field, must use section G2.1 (G-3401).",
+            "End panels are not covered. Section G2.1 (G-3401) applies to them, or section G2.3, which gives "
+            "part of the tension field strength when the flanges have equal areas and the end stiffener is "
+            "strong enough.",
             "Panels with a/h above 3 are refused.",
         ),
         sources=(AISC_G22,),

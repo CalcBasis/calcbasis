@@ -12,16 +12,16 @@ PHI_B, OMEGA_B = 0.90, 1.67
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J8 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, section J8 (column bases and bearing on "
-    "concrete) and section F11 (rectangular bars)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, section J8 (column bases and "
+    "bearing on concrete) and section F11 (rectangular bars)",
     publisher="AISC",
     license_status="method_cited",
     section="J8, equations J8-1 and J8-2; F11.1, equation F11-1; F1 for φ_b, Ω_b",
-    note="Concrete crushing, in the absence of code regulations: P_p = 0.85·f'c·A_1 on the full area, "
-    "P_p = 0.85·f'c·A_1·√(A_2/A_1) ≤ 1.7·f'c·A_1 on less than the full area; φ_c = 0.65, Ω_c = 2.31. A "
-    "rectangular bar bent about its minor axis reaches M_n = M_p = F_y·Z ≤ 1.6·F_y·S; φ_b = 0.90, Ω_b = 1.67. "
-    "Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, "
-    "2016) on 2026-12-20; the 2022 edition was not read.",
+    note="Concrete crushing, in the absence of code regulations: P_p = 0.85·f'c·A_1 on the full area, P_p = "
+    "0.85·f'c·A_1·√(A_2/A_1) ≤ 1.7·f'c·A_1 on less than the full area; φ_c = 0.65, Ω_c = 2.31. A "
+    "rectangular bar bent about its minor axis reaches M_n = M_p = F_y·Z ≤ 1.6·F_y·S; φ_b = 0.90, Ω_b = "
+    "1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, "
+    "2022, as revised in January 2025) on 2026-12-25.",
 )
 OWN = Source(
     title="Bearing plate thickness from a cantilever strip under uniform bearing pressure",
@@ -96,7 +96,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bearing plate under a beam end on concrete (AISC 360 J8)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Sizes a steel bearing plate under the end of a beam resting on a concrete wall or pier: the "
             "concrete bearing strength by AISC 360 section J8 (0.85·f'c·A_1, raised by √(A_2/A_1) up to twice "

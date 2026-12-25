@@ -8,15 +8,14 @@ CALC_ID = "mechanical/G-4301"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_APP8 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 8 (Approximate analysis), "
-    "section 8.2.1 (Multiplier B1 for P-δ effects)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, appendix 8 (Approximate "
+    "analysis), section 8.1.2 (Multiplier B1 for P-δ effects)",
     publisher="AISC",
     license_status="method_cited",
-    note="B1 = C_m/(1 − α·P_r/P_e1) ≥ 1, with α = 1.0 (LRFD) or 1.6 (ASD). Without transverse loading between "
-    "supports C_m = 0.6 − 0.4·(M_1/M_2), M_1/M_2 positive in reverse curvature; with transverse loading C_m may "
-    "be taken as 1.0. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="B1 = C_m/(1 − α·P_r/P_e1) ≥ 1, with α = 1.0 (LRFD) or 1.6 (ASD). Without transverse loading "
+    "between supports C_m = 0.6 − 0.4·(M_1/M_2), M_1/M_2 positive in reverse curvature; with transverse "
+    "loading C_m may be taken as 1.0. Method cited; text not reproduced. Checked against the text of "
+    "ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -58,7 +57,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Multiplier B1 for P-δ effects (AISC 360 appendix 8)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Amplifier for the moments of a compression member with no relative movement of its ends, by the "
             "approximate second-order analysis of AISC 360 appendix 8. It accounts for the axial force acting "

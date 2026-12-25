@@ -6,7 +6,7 @@ from calcbasis import Calculation, Output, Param, Source, register
 
 CALC_ID = "mechanical/G-1111"
 
-# limit state: (φ, Ω, section where AISC 360-16 states the pair)
+# limit state: (φ, Ω, section where AISC 360-22 states the pair)
 FACTORS = {
     "tension_yielding": (0.90, 1.67, "D2(a)"),
     "tension_rupture": (0.75, 2.00, "D2(b)"),
@@ -22,11 +22,11 @@ FACTORS = {
     "stud_anchor_shear": (0.65, 2.31, "I8.3a"),
     "stud_anchor_tension": (0.75, 2.00, "I8.3b"),
     "fillet_weld": (0.75, 2.00, "J2.4"),
-    "bolt_tension_or_shear": (0.75, 2.00, "J3.6"),
-    "slip_standard_hole": (1.00, 1.50, "J3.8(a)"),
-    "slip_oversized_or_parallel_slot": (0.85, 1.76, "J3.8(b)"),
-    "slip_long_slot": (0.70, 2.14, "J3.8(c)"),
-    "bolt_hole_bearing_tearout": (0.75, 2.00, "J3.10"),
+    "bolt_tension_or_shear": (0.75, 2.00, "J3.7"),
+    "slip_standard_hole": (1.00, 1.50, "J3.9(a)"),
+    "slip_oversized_or_parallel_slot": (0.85, 1.76, "J3.9(b)"),
+    "slip_long_slot": (0.70, 2.14, "J3.9(c)"),
+    "bolt_hole_bearing_tearout": (0.75, 2.00, "J3.11"),
     "element_tension_yielding": (0.90, 1.67, "J4.1(a)"),
     "element_tension_rupture": (0.75, 2.00, "J4.1(b)"),
     "element_shear_yielding": (1.00, 1.50, "J4.2(a)"),
@@ -44,15 +44,15 @@ FACTORS = {
 }
 
 AISC = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapters D to J",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapters D to J",
     publisher="AISC",
     license_status="method_cited",
     section="Sections named in the description of each limit state",
     note="Resistance factors φ (LRFD) and safety factors Ω (ASD) as stated beside each limit state in the "
     "Specification; G2.1(a) applies to webs of rolled I shapes with h/t_w ≤ 2.24·√(E/F_y); J4.4(a) to "
-    "connecting elements in compression with L_c/r ≤ 25; J8 in the absence of code regulations. Method cited; "
-    "text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on "
-    "2026-12-20; the 2022 edition was not read.",
+    "connecting elements in compression with L_c/r ≤ 25; J8 in the absence of code regulations. Method "
+    "cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as "
+    "revised in January 2025) on 2026-12-25.",
 )
 
 _CHOICE_HELP = "; ".join(f"{k} ({v[2]})" for k, v in FACTORS.items())
@@ -71,7 +71,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Resistance and safety factors φ and Ω by limit state (AISC 360)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Looks up the LRFD resistance factor φ and the ASD safety factor Ω that AISC 360 assigns to a limit "
             "state, from tension, compression, flexure, shear and torsion of members to composite anchors, "

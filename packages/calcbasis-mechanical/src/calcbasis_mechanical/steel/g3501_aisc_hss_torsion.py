@@ -10,16 +10,15 @@ CALC_ID = "mechanical/G-3501"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_H31 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H3.1 (round and "
-    "rectangular HSS subjected to torsion)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter H, section H3.1 (round "
+    "and rectangular HSS subjected to torsion)",
     publisher="AISC",
     license_status="method_cited",
-    note="T_n = F_cr·C. Round: F_cr = larger of 1.23·E/(√(L/D)·(D/t)^(5/4)) and 0.60·E/(D/t)^(3/2), not above "
-    "0.6·F_y; C = π·(D − t)²·t/2. Rectangular: F_cr = 0.6·F_y for h/t ≤ 2.45·√(E/F_y); "
-    "0.6·F_y·2.45·√(E/F_y)/(h/t) up to 3.07·√(E/F_y); 0.458·π²·E/(h/t)² up to 260; C = 2·(B − t)·(H − t)·t − "
-    "4.5·(4 − π)·t³. φ_T = 0.90, Ω_T = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="T_n = F_cr·C. Round: F_cr = larger of 1.23·E/(√(L/D)·(D/t)^(5/4)) and 0.60·E/(D/t)^(3/2), not "
+    "above 0.6·F_y; C = π·(D − t)²·t/2. Rectangular: F_cr = 0.6·F_y for h/t ≤ 2.45·√(E/F_y); "
+    "0.6·F_y·2.45·√(E/F_y)/(h/t) up to 3.07·√(E/F_y); 0.458·π²·E/(h/t)² up to 260; C = 2·(B − t)·(H − "
+    "t)·t − 4.5·(4 − π)·t³. φ_T = 0.90, Ω_T = 1.67. Method cited; text not reproduced. Checked against "
+    "the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -104,7 +103,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Torsional strength of round and rectangular HSS (AISC 360 H3.1)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Torsional strength of a round or rectangular hollow structural section by AISC 360 section H3.1: "
             "the critical shear stress times the torsional constant C. For most HSS the wall yields in shear "

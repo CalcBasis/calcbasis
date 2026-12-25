@@ -15,10 +15,6 @@ cases:
   expect:
     no_warnings: true
     results:
-      effective_bearing_length:
-        value: 100.0
-        unit: mm
-        rel_tol: 1.0e-05
       yield_length:
         value: 250
         unit: mm
@@ -50,10 +46,6 @@ cases:
         value: 603.75
         unit: kN
         rel_tol: 1.0e-05
-      effective_bearing_length:
-        value: 100.0
-        unit: mm
-        rel_tol: 1.0e-05
       yield_length:
         value: 175
         unit: mm
@@ -63,43 +55,37 @@ cases:
         unit: kN
         rel_tol: 1.0e-09
 - id: G-5202-V3
-  title: End reaction on a 20 mm bearing, ASD, 200 kN
+  title: "End reaction on a 20 mm bearing, shorter than k, ASD, 200 kN"
   kind: hand_calculation
-  source: 'l_b raised to k = 30 mm: 75 + 30 = 105 mm. R_n = 362.25 kN; R_n/1.50 = 241.5 kN; 200/241.5 = 0.828.'
+  source: "2.5·30 + 20 = 95 mm. R_n = 345·10·95 = 327.75 kN; R_n/1.50 = 218.5 kN; 200/218.5 = 0.915. The 2022 edition sets no least l_b."
   inputs:
     web_thickness: 10 mm
     web_yield_strength: 345 MPa
     k_distance: 30 mm
-    bearing_length: 20 mm
     end_distance: 10 mm
     depth: 400 mm
+    bearing_length: 20 mm
     design_basis: ASD
-    end_reaction: 'yes'
     required_strength: 200 kN
   expect:
-    warnings:
-    - bearing_length_raised
+    no_warnings: true
     results:
       yield_length:
-        value: 105.0
+        value: 95.0
         unit: mm
-        rel_tol: 1.0e-05
-      effective_bearing_length:
-        value: 30
-        unit: mm
-        rel_tol: 1.0e-12
+        rel_tol: 1.0e-9
       nominal_strength:
-        value: 362.25
+        value: 327.75
         unit: kN
-        rel_tol: 1.0e-09
+        rel_tol: 1.0e-9
       available_strength:
-        value: 241.5
+        value: 218.5
         unit: kN
-        rel_tol: 1.0e-09
+        rel_tol: 1.0e-9
       utilization:
-        value: 0.8281573498964804
+        value: 0.9153318077803204
         unit: '1'
-        rel_tol: 1.0e-09
+        rel_tol: 1.0e-9
 - id: G-5202-V4
   title: The same 20 mm bearing for a force that is not an end reaction
   kind: hand_calculation
@@ -123,10 +109,6 @@ cases:
         rel_tol: 1.0e-05
       yield_length:
         value: 95.0
-        unit: mm
-        rel_tol: 1.0e-05
-      effective_bearing_length:
-        value: 20.0
         unit: mm
         rel_tol: 1.0e-05
       nominal_strength:
@@ -160,10 +142,6 @@ cases:
         value: 603.75
         unit: kN
         rel_tol: 1.0e-05
-      effective_bearing_length:
-        value: 100.0
-        unit: mm
-        rel_tol: 1.0e-05
       yield_length:
         value: 175
         unit: mm
@@ -192,16 +170,3 @@ cases:
     depth: 400 mm
     design_basis: LRFD
   expect_error: out_of_scope
-- id: G-5202-R3
-  title: Unknown end_reaction value
-  kind: reject
-  inputs:
-    web_thickness: 10 mm
-    web_yield_strength: 345 MPa
-    k_distance: 30 mm
-    bearing_length: 100 mm
-    end_distance: 1000 mm
-    depth: 400 mm
-    design_basis: LRFD
-    end_reaction: maybe
-  expect_error: invalid_value

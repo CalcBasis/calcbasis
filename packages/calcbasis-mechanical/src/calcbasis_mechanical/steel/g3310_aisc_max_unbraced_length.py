@@ -90,7 +90,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Longest unbraced length for a required moment (AISC 360 F2, inverted)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "For a doubly symmetric compact I-shaped beam bent about its major axis, finds the longest distance "
             "between lateral braces for which the AISC 360 section F2 flexural strength still carries a required "

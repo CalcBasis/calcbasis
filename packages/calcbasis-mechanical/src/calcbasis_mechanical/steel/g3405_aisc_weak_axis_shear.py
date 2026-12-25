@@ -10,15 +10,14 @@ CALC_ID = "mechanical/G-3405"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_G6 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G6 (weak-axis shear in "
-    "doubly symmetric and singly symmetric shapes)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter G, section G6 (doubly "
+    "symmetric and singly symmetric members subjected to minor-axis shear)",
     publisher="AISC",
     license_status="method_cited",
     note="For each shear-resisting element V_n = 0.6·F_y·b_f·t_f·C_v2, with C_v2 from section G2.2 using "
-    "h/t_w = b_f/(2·t_f) for I-shapes and tees and k_v = 1.2. φ_v = 0.90, Ω_v = 1.67. Method cited; text not "
-    "reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    "h/t_w = b_f/(2·t_f) for I-shapes and tees and k_v = 1.2. φ_v = 0.90, Ω_v = 1.67. Method cited; "
+    "text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in "
+    "January 2025) on 2026-12-25.",
 )
 
 
@@ -51,7 +50,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Weak-axis shear strength of I-shapes and tees (AISC 360 G6)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Shear strength of an I-shaped member or a tee loaded across its weak axis, by AISC 360 section G6. "
             "The flanges carry the shear, so the shear area is the flange width times its thickness, counted for "

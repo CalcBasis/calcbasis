@@ -8,16 +8,15 @@ CALC_ID = "mechanical/G-4303"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_C2 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter C, sections C2.2b (notional "
-    "loads) and C2.3 (adjustments to stiffness)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter C, sections C2.2b "
+    "(notional loads) and C2.3 (adjustments to stiffness)",
     publisher="AISC",
     license_status="method_cited",
-    note="All stiffnesses that contribute to stability are multiplied by 0.80, and flexural stiffnesses also by "
-    "τ_b: τ_b = 1.0 when α·P_r/P_ns ≤ 0.5, otherwise 4·(α·P_r/P_ns)·(1 − α·P_r/P_ns). Notional load "
-    "N_i = 0.002·α·Y_i at each level. τ_b may be taken as 1.0 if an extra notional load of 0.001·α·Y_i is "
-    "applied. α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="All stiffnesses that contribute to stability are multiplied by 0.80, and flexural stiffnesses also "
+    "by τ_b: τ_b = 1.0 when α·P_r/P_ns ≤ 0.5, otherwise 4·(α·P_r/P_ns)·(1 − α·P_r/P_ns). Notional load "
+    "N_i = 0.002·α·Y_i at each level. τ_b may be taken as 1.0 if an extra notional load of 0.001·α·Y_i "
+    "is applied. α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. Checked against the "
+    "text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -55,7 +54,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Direct analysis method: stiffness reduction and notional loads (AISC 360 C2)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "The two adjustments that the direct analysis method of AISC 360 makes to the structural model: "
             "stiffness reduced to 0.80·τ_b·EI in bending and 0.80·EA axially, and a notional lateral load of "
