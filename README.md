@@ -693,7 +693,7 @@ the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 187 open, 9 hosted, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 187 open, 13 hosted, more being added</summary>
 
 <br>
 
@@ -701,12 +701,12 @@ the wall.
 | --- | ---: | ---: |
 | [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 15 | – |
 | [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 41 | 2 |
-| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 18 | – |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 16 | – |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 18 | 1 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 16 | 1 |
 | [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 22 | 3 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 25 | – |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 25 | 1 |
 | [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 19 | 3 |
-| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 10 | – |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 10 | 1 |
 | [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 21 | 1 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
@@ -744,7 +744,8 @@ the pump efficiency grades of China, the fan energy index, and the centrifugal s
 
 Hosted: efficiency grades of fans, blowers, air compressors and motors to the Chinese standards GB 19761, GB 28381,
 GB 19153 and GB 18613, pump efficiency to GB/T 13007, the best number of parallel pumps, balancing of duct branches,
-and multistage piston compressors at their design point and away from it.
+multistage piston compressors at their design point and away from it, losses of centrifugal compressors, steam ejector
+sets with condensers, deep well jet pumps, and several pump stations on one pipe network.
 
 </details>
 

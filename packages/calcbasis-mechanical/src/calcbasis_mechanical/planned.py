@@ -7731,6 +7731,54 @@ _PLANNED = (
         keywords=("GB 18613-2020", "motor efficiency grade", "minimum allowable motor efficiency", "three phase induction motor", "single phase motor", "brushless DC fan motor", "China energy label motor", "电动机能效等级", "电机能效", "三相异步电动机效率", "高效电机", "能效限定值", "单相电动机", "一级能效电机",),
         related=("mechanical/Q-9101", "mechanical/Q-9102", "mechanical/Q-9104",),
     ),
+    PlannedCalculation(
+        id="mechanical/Q-4203",
+        name="Deep well jet pump with a pump at the surface: flow that it delivers",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Common working point of a jet pump in a well and the centrifugal pump at the surface that drives it, with the drive and return pipes, the water delivered, the power, and the suction limits of the jet and of the pump."
+        ),
+        methods=("NASA TN D-6453 and network equations (own derivation)",),
+        keywords=("deep well jet pump", "convertible jet pump", "two pipe jet pump", "well ejector pump", "recirculating jet pump", "water well pump", "深井喷射泵", "双管喷射泵", "深井射流泵", "喷射泵与离心泵联合工作", "井用喷射泵", "联合工作点",),
+        related=("mechanical/Q-4201", "mechanical/Q-4204", "mechanical/Q-3104", "mechanical/P-337",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-5209",
+        name="Several pump stations on one pipe network: which pumps to run",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Flows, heads and power of up to four pump stations that feed one pipe network together, for every combination of running pumps, with the combination that keeps the least pressure everywhere for the least power."
+        ),
+        methods=("Global gradient method (own derivation)",),
+        keywords=("pump station scheduling", "several pump stations", "multi source network", "pump combination", "parallel pump stations", "water supply network pumps", "least power pumping", "多泵站联合运行", "多水源管网", "泵站优化调度", "水泵组合", "开机方案", "管网平差", "供水管网",),
+        related=("mechanical/P-323", "mechanical/Q-5205", "mechanical/Q-5202", "mechanical/Q-3104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-7302",
+        name="Losses and efficiency of a centrifugal compressor stage",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Incidence, blade loading, skin friction, disk friction and recirculation losses of a centrifugal compressor impeller by the NASA model, with the impeller efficiency and pressure ratio, and the efficiency of the stage from the pressure recovery of the diffuser."
+        ),
+        methods=("NASA TN D-7487",),
+        keywords=("centrifugal compressor loss model", "impeller losses", "blade loading loss", "skin friction loss", "recirculation loss", "disk friction loss", "diffusion factor", "predicted compressor efficiency", "off design compressor", "离心压缩机损失模型", "叶轮损失", "叶片载荷损失", "轮盘摩擦损失", "回流损失", "离心压缩机效率预估", "扩散因子",),
+        related=("mechanical/Q-7301", "mechanical/Q-7303", "mechanical/Q-3003", "mechanical/Q-3006", "mechanical/Q-7101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-8402",
+        name="Multistage steam ejector with intercondensers",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Motive steam, cooling water and pressures of a steam ejector set with one to six stages that draws moist air from a vacuum, with condensers between the stages wherever they can condense steam."
+        ),
+        methods=("Ejector balances (own derivation)",),
+        keywords=("multistage steam ejector", "steam jet vacuum system", "intercondenser", "barometric condenser", "motive steam consumption", "vacuum steam ejector", "aftercondenser", "多级蒸汽喷射泵", "蒸汽喷射真空系统", "中间冷凝器", "蒸汽耗量", "喷射泵级数", "冷却水量",),
+        related=("mechanical/Q-8401", "mechanical/D-2304", "mechanical/Q-9205", "mechanical/Q-8301",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
