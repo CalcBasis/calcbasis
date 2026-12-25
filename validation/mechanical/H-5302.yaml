@@ -1,0 +1,104 @@
+calculation: mechanical/H-5302
+cases:
+- id: H-5302-V1
+  title: Aluminium for any time
+  kind: published
+  source: The source states that pain began at a temperature of 45 °C of aluminium plates; the line for unlimited time gives
+    45.6 °C.
+  inputs:
+    contact_time: unlimited
+    conductivity: 237 W/(m*K)
+    density: 2700 kg/m**3
+    specific_heat: 900 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      hot_limit:
+        value: 45.0
+        unit: degC
+        rel_tol: 0.02
+      cold_limit:
+        value: 10.0
+        unit: degC
+        rel_tol: 0.07
+- id: H-5302-V2
+  title: Aluminium handle for ten seconds
+  kind: hand_calculation
+  source: Y from k in cal/(cm·s·K), density in g/cm³ and heat in cal/(g·K); 0.475·Y + 50.07 and −0.712·Y + 4.78.
+  inputs:
+    contact_time: 10 s
+    object_temperature: 48 degC
+    conductivity: 237 W/(m*K)
+    density: 2700 kg/m**3
+    specific_heat: 900 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      inertia_factor:
+        value: 1.74346955
+        unit: cm**2*delta_degC*s**0.5/cal
+        rel_tol: 0.001
+      hot_limit:
+        value: 50.898148
+        unit: degC
+        rel_tol: 1.0e-06
+      cold_limit:
+        value: 3.53864968
+        unit: degC
+        rel_tol: 0.001
+      hot_reserve:
+        value: 2.89814803
+        unit: delta_degC
+        rel_tol: 0.001
+      cold_reserve:
+        value: 44.4613503
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: H-5302-V3
+  title: Nylon handle for one second
+  kind: hand_calculation
+  source: 0.920·Y + 69.97 and −0.880·Y − 12.29.
+  inputs:
+    contact_time: 1 s
+    conductivity: 0.25 W/(m*K)
+    density: 1140 kg/m**3
+    specific_heat: 1700 J/(kg*K)
+  expect:
+    warnings:
+    - extrapolated_cold
+    results:
+      hot_limit:
+        value: 125.270953
+        unit: degC
+        rel_tol: 0.001
+      cold_limit:
+        value: -65.1865634
+        unit: degC
+        rel_tol: 0.001
+- id: H-5302-B1
+  title: Ten seconds on a poor conductor
+  kind: boundary
+  source: Above Y = 50 the line for 10 s would pass that for 5 s, which then governs.
+  inputs:
+    contact_time: 10 s
+    conductivity: 0.2 W/(m*K)
+    density: 900 kg/m**3
+    specific_heat: 1300 J/(kg*K)
+  expect:
+    warnings:
+    - extrapolated_cold
+    results:
+      hot_limit:
+        value: 88.5569026
+        unit: degC
+        rel_tol: 0.001
+- id: H-5302-R1
+  title: Foam
+  kind: reject
+  source: Foam lies outside the materials of the lines.
+  inputs:
+    contact_time: 10 s
+    conductivity: 0.03 W/(m*K)
+    density: 30 kg/m**3
+    specific_heat: 1400 J/(kg*K)
+  expect_error: out_of_scope

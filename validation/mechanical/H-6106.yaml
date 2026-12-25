@@ -1,0 +1,128 @@
+calculation: mechanical/H-6106
+cases:
+- id: H-6106-V1
+  title: Fire water tank at −25 °C
+  kind: hand_calculation
+  source: G = 80/(0.05/0.035 + 1/20) + 5 = 59.1 W/K, Q = G·30.
+  inputs:
+    water_mass: 50000 kg
+    area: 80 m**2
+    insulation_thickness: 50 mm
+    conductivity: 0.035 W/(m*K)
+    coefficient: 20 W/(m**2*K)
+    bridge_conductance: 5 W/K
+    ambient_temperature: -25 degC
+    holding_temperature: 5 degC
+    reserve: 1.2
+    inflow_temperature: 10 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_loss:
+        value: 1.77318841
+        unit: kW
+        rel_tol: 1.0e-06
+      heater_power:
+        value: 2.12782609
+        unit: kW
+        rel_tol: 1.0e-06
+      time_to_zero:
+        value: 180.794139
+        unit: h
+        rel_tol: 1.0e-06
+      time_to_ice:
+        value: 313.277483
+        unit: h
+        rel_tol: 1.0e-06
+      time_total:
+        value: 494.071621
+        unit: h
+        rel_tol: 1.0e-06
+      needed_inflow:
+        value: 302.534515
+        unit: kg/h
+        rel_tol: 1.0e-06
+      conductance:
+        value: 59.1062802
+        unit: W/K
+        rel_tol: 1.0e-06
+- id: H-6106-V2
+  title: The same tank with a small flow
+  kind: cross_check
+  source: Balance of the mixed tank integrated step by step until 0 °C.
+  inputs:
+    water_mass: 50000 kg
+    area: 80 m**2
+    insulation_thickness: 50 mm
+    conductivity: 0.035 W/(m*K)
+    coefficient: 20 W/(m**2*K)
+    bridge_conductance: 5 W/K
+    ambient_temperature: -25 degC
+    holding_temperature: 5 degC
+    inflow: 100 kg/h
+    inflow_temperature: 8 degC
+  expect:
+    no_warnings: true
+    results:
+      heater_power:
+        value: 1.42152174
+        unit: kW
+        rel_tol: 1.0e-06
+      time_to_zero:
+        value: 321.80634
+        unit: h
+        rel_tol: 1.0e-05
+      time_to_ice:
+        value: 857.444857
+        unit: h
+        rel_tol: 1.0e-06
+- id: H-6106-B1
+  title: Air just above freezing
+  kind: boundary
+  source: The water cannot freeze; only the heater is given.
+  inputs:
+    water_mass: 50000 kg
+    area: 80 m**2
+    insulation_thickness: 50 mm
+    conductivity: 0.035 W/(m*K)
+    coefficient: 20 W/(m**2*K)
+    bridge_conductance: 5 W/K
+    ambient_temperature: 0 degC
+    holding_temperature: 5 degC
+  expect:
+    warnings:
+    - no_freezing
+    results:
+      heat_loss:
+        value: 0.295531401
+        unit: kW
+        rel_tol: 1.0e-06
+- id: H-6106-R1
+  title: Air warmer than the water
+  kind: reject
+  source: No heater is needed.
+  inputs:
+    water_mass: 50000 kg
+    area: 80 m**2
+    insulation_thickness: 50 mm
+    conductivity: 0.035 W/(m*K)
+    coefficient: 20 W/(m**2*K)
+    bridge_conductance: 5 W/K
+    ambient_temperature: 10 degC
+    holding_temperature: 5 degC
+  expect_error: out_of_scope
+- id: H-6106-R2
+  title: Flow without its temperature
+  kind: reject
+  source: Both belong together.
+  inputs:
+    water_mass: 50000 kg
+    area: 80 m**2
+    insulation_thickness: 50 mm
+    conductivity: 0.035 W/(m*K)
+    coefficient: 20 W/(m**2*K)
+    bridge_conductance: 5 W/K
+    ambient_temperature: -25 degC
+    holding_temperature: 5 degC
+    inflow: 100 kg/h
+  expect_error: missing_input

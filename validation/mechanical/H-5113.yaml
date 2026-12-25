@@ -1,0 +1,144 @@
+calculation: mechanical/H-5113
+cases:
+- id: H-5113-V1
+  title: Hot water tank over a weekend
+  kind: cross_check
+  source: Balance dt/dτ = −G·(t − t_a)/C integrated step by step.
+  inputs:
+    contents_mass: 10000 kg
+    contents_heat: 4180 J/(kg*K)
+    metal_mass: 2000 kg
+    area: 30 m**2
+    insulation_thickness: 80 mm
+    conductivity: 0.04 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    bridge_conductance: 3 W/K
+    start_temperature: 80 degC
+    ambient_temperature: 5 degC
+    duration: 60 h
+    limit_temperature: 60 degC
+  expect:
+    no_warnings: true
+    results:
+      final_temperature:
+        value: 73.7233094
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_change:
+        value: -6.27669058
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      heat_lost:
+        value: 74.4833949
+        unit: kW*h
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 686.501377
+        unit: h
+        rel_tol: 1.0e-06
+      conductance:
+        value: 17.2857143
+        unit: W/K
+        rel_tol: 1.0e-06
+      start_loss:
+        value: 1.29642857
+        unit: kW
+        rel_tol: 1.0e-06
+      time_to_limit:
+        value: 212.921785
+        unit: h
+        rel_tol: 1.0e-06
+      holding_power:
+        value: 0.950714286
+        unit: kW
+        rel_tol: 1.0e-06
+- id: H-5113-V2
+  title: Cold store that warms up
+  kind: hand_calculation
+  source: t = 30 − 50·exp(−τ/T).
+  inputs:
+    contents_mass: 10000 kg
+    contents_heat: 4180 J/(kg*K)
+    metal_mass: 2000 kg
+    area: 30 m**2
+    insulation_thickness: 80 mm
+    conductivity: 0.04 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    bridge_conductance: 3 W/K
+    start_temperature: -20 degC
+    ambient_temperature: 30 degC
+    duration: 24 h
+  expect:
+    no_warnings: true
+    results:
+      final_temperature:
+        value: -18.2822083
+        unit: degC
+        rel_tol: 1.0e-06
+      start_loss:
+        value: -0.864285714
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_lost:
+        value: -20.384462
+        unit: kW*h
+        rel_tol: 1.0e-06
+- id: H-5113-B1
+  title: Limit equal to the start
+  kind: boundary
+  source: The time is 0.
+  inputs:
+    contents_mass: 10000 kg
+    contents_heat: 4180 J/(kg*K)
+    metal_mass: 2000 kg
+    area: 30 m**2
+    insulation_thickness: 80 mm
+    conductivity: 0.04 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    bridge_conductance: 3 W/K
+    start_temperature: 80 degC
+    ambient_temperature: 5 degC
+    limit_temperature: 80 degC
+  expect:
+    results:
+      time_to_limit:
+        value: 0.0
+        unit: h
+        abs_tol: 1.0e-09
+      holding_power:
+        value: 1.29642857
+        unit: kW
+        rel_tol: 1.0e-06
+- id: H-5113-R1
+  title: Limit colder than the air
+  kind: reject
+  source: The tank never gets there.
+  inputs:
+    contents_mass: 10000 kg
+    contents_heat: 4180 J/(kg*K)
+    metal_mass: 2000 kg
+    area: 30 m**2
+    insulation_thickness: 80 mm
+    conductivity: 0.04 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    bridge_conductance: 3 W/K
+    start_temperature: 80 degC
+    ambient_temperature: 5 degC
+    limit_temperature: 0 degC
+  expect_error: out_of_scope
+- id: H-5113-R2
+  title: Nothing to find
+  kind: reject
+  source: Time or limit is needed.
+  inputs:
+    contents_mass: 10000 kg
+    contents_heat: 4180 J/(kg*K)
+    metal_mass: 2000 kg
+    area: 30 m**2
+    insulation_thickness: 80 mm
+    conductivity: 0.04 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    bridge_conductance: 3 W/K
+    start_temperature: 80 degC
+    ambient_temperature: 5 degC
+  expect_error: missing_input

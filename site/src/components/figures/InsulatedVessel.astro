@@ -1,0 +1,15 @@
+---
+/** A lying vessel with rounded heads under insulation, on two supports, with a bare nozzle. Slots: D, L, s, tw, ts, ta, Q1, Q2, Qb, Qs, fill (draws the contents), t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="Heat leaves through shell and heads, and past the insulation at supports and bare parts.">
+  <Defs />
+
+  <path d="M130 170 h30 v78 h-30 z M300 170 h30 v78 h-30 z" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><path d="M130.0 52 H330.0 A46 78 0 0 1 330.0 208 H130.0 A46 78 0 0 1 130.0 52 Z" fill="#f6ecc9" stroke="#14232b" stroke-width="2" /><path d="M216 78 V30 M244 78 V30" stroke="#14232b" stroke-width="2" /><rect x="216" y="30" width="28" height="50" fill="#d7dee2" /><path d="M208 30 H252" stroke="#14232b" stroke-width="6" /><path d="M216 80 V32 M244 80 V32" stroke="#14232b" stroke-width="2" /><path d="M130.0 74 H330.0 A30 56 0 0 1 330.0 186 H130.0 A30 56 0 0 1 130.0 74 Z" fill="#fff" />{l.fill && <path d="M100 130 H360 A30 56 0 0 1 330 186 H130 A30 56 0 0 1 100 130 Z" fill="#f3d9cf" />}<path d="M130.0 74 H330.0 A30 56 0 0 1 330.0 186 H130.0 A30 56 0 0 1 130.0 74 Z" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none">{l.Q1 && <line x1="300" y1="50" x2="300" y2="20" marker-end="url(#af)" />}{l.Q2 && <line x1="378" y1="130" x2="412" y2="130" marker-end="url(#af)" />}{l.Qs && <line x1="145" y1="250" x2="145" y2="274" marker-end="url(#af)" />}{l.Qb && <line x1="212" y1="48" x2="184" y2="48" marker-end="url(#af)" />}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.D && <line x1="160" y1="76" x2="160" y2="184" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.L && <line x1="130" y1="146" x2="330" y2="146" marker-start="url(#ah)" marker-end="url(#ah)" />}<line x1="282" y1="53" x2="282" y2="73" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.D} x={168} y={110} /><Sym s={l.L} x={250} y={162} anchor="middle" /><Sym s={l.s} x={276} y={68} anchor="end" /><Sym s={l.Q1} x={308} y={30} /><Sym s={l.Q2} x={414} y={122} anchor="middle" /><Sym s={l.Qs} x={154} y={276} /><Sym s={l.Qb} x={178} y={44} anchor="end" /><Sym s={l.ts} x={100} y={48} anchor="end" /><Sym s={l.tw} x={300} y={106} anchor="middle" /><Sym s={l.ta} x={60} y={70} anchor="middle" /><Sym s={l.t} x={250} y={162} anchor="middle" /></g>
+</svg>

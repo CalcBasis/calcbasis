@@ -1,0 +1,14 @@
+---
+/** An insulated water tank in cold air with a heater and a small flow. Slots: th, ta, s, P, Q, mi, xi. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The heater replaces the loss. Without it the water cools to 0 °C and then ice grows.">
+  <Defs />
+
+  <path d="M120 40 H340 V240 H120 Z" fill="#f6ecc9" stroke="#14232b" stroke-width="2" /><path d="M140 60 H320 V240 H140 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><rect x="141" y="90" width="178" height="149" fill="#cfe3ee" /><rect x="141" y="90" width="178" height="12" fill="#fff" stroke="#2f6f8f" stroke-width="1.5" /><line x1="60" y1="240" x2="400" y2="240" stroke="#14232b" stroke-width="2" />
+  <path d="M340 206 H230 q-10 0 -10 -7 t10 -7 H310 M310 192" stroke="#b93a0a" stroke-width="3" fill="none" /><rect x="340" y="190" width="24" height="24" fill="#eaa58c" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="346" y1="110" x2="384" y2="110" marker-end="url(#af)" /><line x1="114" y1="150" x2="76" y2="150" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="2.5" fill="none"><line x1="80" y1="222" x2="134" y2="222" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="122" y1="30" x2="138" y2="30"  /><line x1="120" y1="24" x2="120" y2="38"  /><line x1="140" y1="24" x2="140" y2="58"  /></g>
+  <g class="sym"><Sym s={l.th} x={230} y={140} anchor="middle" /><Sym s={l.ta} x={400} y={60} anchor="middle" /><Sym s={l.s} x={130} y={18} anchor="middle" /><Sym s={l.P} x={372} y={207} /><Sym s={l.Q} x={392} y={115} /><Sym s={l.mi} x={100} y={214} anchor="middle" /><Sym s={l.xi} x={230} y={82} anchor="middle" /></g>
+</svg>

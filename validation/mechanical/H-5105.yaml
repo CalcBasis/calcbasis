@@ -1,0 +1,123 @@
+calculation: mechanical/H-5105
+cases:
+- id: H-5105-V1
+  title: Flat wall with two layers in still air
+  kind: cross_check
+  source: Equations of Annex B written out again and solved by bisection for the surface temperature.
+  inputs:
+    layers: &id001
+    - thickness: 50 mm
+      conductivity: 0.06 W/(m*K)
+    - thickness: 50 mm
+      conductivity: 0.045 W/(m*K)
+    hot_temperature: 400 degC
+    ambient_temperature: 30 degC
+    emissivity: 0.3
+  expect:
+    warnings:
+    - hot_surface
+    results:
+      surface_temperature:
+        value: 61.9872902
+        unit: degC
+        rel_tol: 1.0e-06
+      convection_coefficient:
+        value: 3.22007992
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      radiation_coefficient:
+        value: 2.21442569
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      total_coefficient:
+        value: 5.43450561
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 173.835108
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-5105-V2
+  title: Pipe of 168.3 mm in wind of 3 m/s
+  kind: cross_check
+  source: Equations of Annex B with d_m = 0.3683 m, solved by bisection.
+  inputs:
+    layers: *id001
+    diameter: 168.3 mm
+    hot_temperature: 400 degC
+    ambient_temperature: 30 degC
+    emissivity: 0.3
+    air_velocity: 3 m/s
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 42.3773025
+        unit: degC
+        rel_tol: 1.0e-06
+      convection_coefficient:
+        value: 8.58035609
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 131.107162
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      heat_per_length:
+        value: 151.697355
+        unit: W/m
+        rel_tol: 1.0e-06
+      outer_diameter:
+        value: 368.3
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5105-V3
+  title: Cold wall
+  kind: cross_check
+  source: The same balance with the heat flowing inwards.
+  inputs:
+    layers:
+    - thickness: 100 mm
+      conductivity: 0.035 W/(m*K)
+    hot_temperature: -20 degC
+    ambient_temperature: 30 degC
+    emissivity: 0.9
+    air_velocity: 1 m/s
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 28.0569441
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: -16.8199304
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-5105-B1
+  title: Upper end of the standard
+  kind: boundary
+  source: 750 °C is still covered.
+  inputs:
+    layers:
+    - thickness: 300 mm
+      conductivity: 0.1 W/(m*K)
+    hot_temperature: 750 degC
+    ambient_temperature: 30 degC
+    emissivity: 0.9
+  expect:
+    results:
+      surface_temperature:
+        value: 54.6103922
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5105-R1
+  title: Above the range of the standard
+  kind: reject
+  source: The code covers −80 to 750 °C.
+  inputs:
+    layers: *id001
+    hot_temperature: 800 degC
+    ambient_temperature: 30 degC
+    emissivity: 0.3
+  expect_error: out_of_scope
