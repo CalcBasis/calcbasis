@@ -9,10 +9,10 @@ ROTATING_GROUPS = {
         "name": "Selection, power and test data of pumps and fans",
         "name_zh": "泵与风机选型、功率和实测",
         "description": (
-            "Dimensionless coefficients and specific speeds of pumps and fans in five systems, the power "
-            "chain from the fluid to the mains, speed control against throttling and bypass, life cycle "
-            "cost and payback, the efficiency of a pump set from site readings, and test points converted "
-            "to rated speed."
+            "Dimensionless coefficients and specific speeds of pumps and fans in five systems, tip speed "
+            "and Mach number, the power chain from the fluid to the mains, speed control against "
+            "throttling and bypass, life cycle cost and payback, the efficiency of a pump set from site "
+            "readings, test points converted to rated speed, and the stability of a head curve."
         ),
     },
     "centrifugal-pumps": {
@@ -21,17 +21,18 @@ ROTATING_GROUPS = {
         "description": (
             "Speed control and impeller trimming against a system curve, unequal pumps in parallel, "
             "bypass lines for the least flow, the share of a control valve, liquids of other density or "
-            "with dissolved gas, height above the water, head from gauge readings, theoretical head from "
-            "the velocity triangles, motor overload over the curve, and the blade pass frequency."
+            "with dissolved gas, height above the water, head from gauge readings and the uncertainty of "
+            "a test, theoretical head from the velocity triangles, volute sections, leakage of wear "
+            "rings, motor overload over the curve, and the blade pass frequency."
         ),
     },
     "displacement-pumps": {
         "name": "Positive displacement and metering pumps",
         "name_zh": "容积泵与计量泵",
         "description": (
-            "Flow and pulsation of plunger and piston pumps, their flow over the crank angle and the "
-            "acceleration head in the suction line, slip of gear, lobe and screw pumps, and the setting "
-            "of chemical metering pumps."
+            "Flow and pulsation of plunger and piston pumps, their volumetric efficiency at high "
+            "pressure, rod load and crank torque, the acceleration head in the suction line, slip of "
+            "gear, lobe and screw pumps, and the setting of chemical metering pumps."
         ),
     },
     "pump-stations": {
@@ -39,8 +40,8 @@ ROTATING_GROUPS = {
         "name_zh": "泵站",
         "description": (
             "Wet wells with their volume and switching levels, starting time and run-down of pumps, "
-            "pressure tanks, closed loops with their expansion vessel, irrigation and solar pumps, "
-            "booster stations on long pipelines, and pumping from tank to tank."
+            "pressure tanks, closed loops with their expansion vessel, boiler feed pumps, irrigation and "
+            "solar pumps, booster stations on long pipelines, and pumping from tank to tank."
         ),
     },
     "fans-ducts": {
@@ -58,33 +59,35 @@ ROTATING_GROUPS = {
         "description": (
             "Work and discharge temperature of a compression, efficiencies, flow at actual, normal and "
             "standard conditions, stages with intercooling, heat and condensate of coolers, settle-out "
-            "pressure, surge margin and recycle flow, and aeration blowers with their site conditions."
+            "pressure, surge margin and recycle flow, choke flow, and aeration blowers with their site "
+            "conditions."
         ),
     },
     "displacement-compressors": {
         "name": "Reciprocating and rotary compressors, blowers",
         "name_zh": "往复与回转压缩机、鼓风机",
         "description": (
-            "Capacity, cylinder size, clearance pockets, indicated and shaft power and rod load of "
-            "reciprocating compressors, volume ratio and oil injection of screw compressors, lobe "
-            "blowers, and the ventilation of compressor rooms."
+            "Capacity, cylinder size, clearance pockets, valve losses, indicated and shaft power, rod "
+            "load and its reversal in reciprocating compressors, volume ratio and oil injection of screw "
+            "compressors, lobe blowers, several air compressors in sequence, and the ventilation of "
+            "compressor rooms."
         ),
     },
     "vacuum-systems": {
         "name": "Vacuum systems",
         "name_zh": "真空系统",
         "description": (
-            "Pumping speed that a vacuum line leaves at the vessel, the time to pump a vessel down, and "
-            "its leak rate from the rise of the pressure."
+            "Pumping speed that a vacuum line leaves at the vessel, the time to pump a vessel down, its "
+            "leak rate from the rise of the pressure, and condensers before vacuum pumps."
         ),
     },
     "expanders-drives-noise": {
         "name": "Expanders, drives, upkeep and noise",
         "name_zh": "膨胀机、驱动、维护与噪声",
         "description": (
-            "Power and outlet temperature of gas expanders, motors on frequency converters, fluid "
-            "couplings for speed control, the best time to overhaul a worn machine, and the noise of "
-            "several machines at a distance."
+            "Power and outlet temperature of gas expanders, power from the pressure drop at gas stations, "
+            "motors on frequency converters, fluid couplings for speed control, the best time to overhaul "
+            "a worn machine, and the noise of several machines at a distance."
         ),
     },
 }
@@ -153,6 +156,22 @@ ROTATING = {
             r"N_S = n_q \frac{\sqrt{15850.32}}{3.28084^{0.75}} = 51.645\, n_q",
             r"N_J = \sqrt{60}\, n_q",
             r"K = \frac{2 \pi}{60} \cdot \frac{n_q}{g^{0.75}}",
+        ],
+    },
+    "mechanical/Q-1006": {
+        "group": "machine-selection",
+        "slug": "q-1006-tip-speed-mach-number",
+        "featured_case": "Q-1006-V1",
+        "guidance": (
+            "Give the gas or its speed of sound; for a pump leave both out and use the tip speed alone. "
+            "Heavy cold gases such as refrigerants reach high Mach numbers at modest tip speed. For the "
+            "speed of sound of a gas see also mechanical/P-404."
+        ),
+        "formulas_latex": [
+            r"u_2 = \pi D_2 N, \quad M_u = \frac{u_2}{a_1}",
+            r"a_1 = \sqrt{\frac{k Z R T_1}{M}}",
+            r"M_w = \frac{\sqrt{(\pi D_1 N)^2 + c_1^2}}{a_1}",
+            r"N_{max} = \frac{\min(u_z, M_z a_1)}{\pi D_2}",
         ],
     },
     "mechanical/Q-1101": {
@@ -262,6 +281,22 @@ ROTATING = {
             r"Q_j = Q_t \frac{N}{N_t}, \quad H_j = H_t \left( \frac{N}{N_t} \right)^2",
             r"P_j = P_t \left( \frac{N}{N_t} \right)^3 \frac{\rho}{\rho_t}",
             r"\eta = \frac{\rho g Q H}{P}, \quad \Delta p = \rho g H",
+        ],
+    },
+    "mechanical/Q-1204": {
+        "group": "machine-selection",
+        "slug": "q-1204-pump-curve-stability",
+        "featured_case": "Q-1204-V1",
+        "guidance": (
+            "Read the points from the maker's curve, closest where it is flat. Standards and buyers ask "
+            "for a least rise to shutoff for pumps in parallel; enter the value of your specification as "
+            "required_rise. For a fan give the pressure as head of air."
+        ),
+        "formulas_latex": [
+            r"r = \frac{H_0}{H_r} - 1",
+            r"\Delta H = H_{max} - H_0",
+            r"Q_{st}: \text{ end of the last part where } H \text{ does not fall}",
+            r"e = -\frac{dH}{dQ} \cdot \frac{Q_r}{H_r}",
         ],
     },
     "mechanical/Q-2003": {
@@ -423,6 +458,22 @@ ROTATING = {
             r"H = H_p + H_z + H_u + h_l",
         ],
     },
+    "mechanical/Q-2303": {
+        "group": "centrifugal-pumps",
+        "slug": "q-2303-pump-test-uncertainty",
+        "featured_case": "Q-2303-V1",
+        "guidance": (
+            "Take the uncertainty of each instrument at its reading, not at full scale: a gauge of 1 % of "
+            "full scale read at half scale has 2 %. The largest share shows which instrument to improve "
+            "first."
+        ),
+        "formulas_latex": [
+            r"\eta = \frac{\rho g Q H}{P}",
+            r"u_s = \sqrt{u_Q^2 + u_H^2 + u_P^2 + u_\rho^2}, \quad u_r = \frac{k s}{\sqrt{n}}",
+            r"u_\eta = \sqrt{u_s^2 + u_r^2}",
+            r"u_{QN} = \sqrt{u_Q^2 + u_N^2}, \quad u_{HN} = \sqrt{u_H^2 + 4 u_N^2}, \quad u_{PN} = \sqrt{u_P^2 + 9 u_N^2}",
+        ],
+    },
     "mechanical/Q-3002": {
         "group": "centrifugal-pumps",
         "slug": "q-3002-impeller-velocity-triangle",
@@ -439,6 +490,38 @@ ROTATING = {
             r"c_2 = \sqrt{c_{m2}^2 + c_{u2}^2}, \quad w_2 = \sqrt{c_{m2}^2 + (u_2 - c_{u2})^2}",
             r"\tan \alpha_2 = \frac{c_{m2}}{c_{u2}}, \quad \tan \beta_f = \frac{c_{m2}}{u_2 - c_{u2}}",
             r"H = \eta_h H_t",
+        ],
+    },
+    "mechanical/Q-3005": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3005-volute-casing-sections",
+        "featured_case": "Q-3005-V1",
+        "guidance": (
+            "The swirl moment follows from the head: g times the head over the hydraulic efficiency and "
+            "the angular speed, for flow that enters without swirl; mechanical/Q-3002 gives the swirl "
+            "velocity behind the impeller. Take constant width for fans and small pumps."
+        ),
+        "formulas_latex": [
+            r"Q_\varphi = Q \frac{\varphi}{360^\circ}",
+            r"\text{circle, constant } K: \ X = \frac{Q_\varphi}{2 \pi K}, \quad \rho = X + \sqrt{2 r_3 X}, \quad A = \pi \rho^2",
+            r"\text{width } b, \text{ constant } K: \ R = r_3 \exp\left( \frac{Q_\varphi}{K b} \right), \quad A = b (R - r_3)",
+            r"\text{constant velocity: } A = \frac{Q_\varphi}{c_3}",
+        ],
+    },
+    "mechanical/Q-3009": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3009-wear-ring-leakage",
+        "featured_case": "Q-3009-V1",
+        "guidance": (
+            "Give the gap on the radius: half of the clearance on the diameter that drawings show. Take "
+            "the pressure at the ring from the maker or as a share of the pump pressure. For what the "
+            "wear costs over the years go on with mechanical/Q-9303."
+        ),
+        "formulas_latex": [
+            r"v = \sqrt{\frac{2 \Delta p}{\rho \left( \zeta + f \frac{L}{2 s} \right)}}",
+            r"Re = \frac{2 s v \rho}{\mu}, \quad \text{laminar: } f = \frac{96}{Re}, \quad \text{turbulent: } f \text{ from Colebrook with } \frac{\varepsilon}{2 s}",
+            r"Q_L = z \pi D s v",
+            r"\eta_v = \frac{Q}{Q + Q_L}, \quad P_L = p_t Q_L",
         ],
     },
     "mechanical/Q-3206": {
@@ -474,6 +557,22 @@ ROTATING = {
             r"\delta_Q = \frac{q_{max} - q_{min}}{q_m}, \quad r_Q = \frac{q_{max}}{q_m}",
         ],
     },
+    "mechanical/Q-4002": {
+        "group": "displacement-pumps",
+        "slug": "q-4002-plunger-pump-volumetric-efficiency",
+        "featured_case": "Q-4002-V1",
+        "guidance": (
+            "Two values are in use: at suction pressure the mass flow follows directly, at discharge "
+            "pressure the volume in the line. Water at room temperature has a bulk modulus of about 2200 "
+            "MPa. The swept volume comes from mechanical/Q-4001."
+        ),
+        "formulas_latex": [
+            r"r = \exp\left( \frac{p_2 - p_1}{K} \right)",
+            r"\eta_c = 1 - c (r - 1), \quad \eta_v = \eta_c (1 - s_v)(1 - s_l), \quad \eta_{v2} = \frac{\eta_v}{r}",
+            r"Q_1 = \eta_v V_s, \quad Q_2 = \eta_{v2} V_s",
+            r"x_d = (1 + c)\left( 1 - \frac{1}{r} \right), \quad x_s = c (r - 1), \quad \cos \varphi = 1 - 2 x",
+        ],
+    },
     "mechanical/Q-4003": {
         "group": "displacement-pumps",
         "slug": "q-4003-reciprocating-pump-flow-pulsation",
@@ -488,6 +587,22 @@ ROTATING = {
             r"q(\varphi) = \sum_j \max \left( 0, \left. \frac{dx}{d\varphi} \right|_{\varphi + 2 \pi j / n} \right)",
             r"q_m = \frac{n}{\pi}, \quad \delta = \frac{q_{max} - q_{min}}{q_m}",
             r"\Delta V = \max_\varphi \int (q - q_m)\, d\varphi - \min_\varphi \int (q - q_m)\, d\varphi",
+        ],
+    },
+    "mechanical/Q-4004": {
+        "group": "displacement-pumps",
+        "slug": "q-4004-plunger-pump-crank-torque",
+        "featured_case": "Q-4004-V1",
+        "guidance": (
+            "The torque ratio shows why one or two plungers need a flywheel or a strong gear while three "
+            "and more run evenly. For a double acting piston or a compressor use mechanical/Q-8006. The "
+            "allowed load is on the name plate of the power end."
+        ),
+        "formulas_latex": [
+            r"F = p_2 \frac{\pi d^2}{4}",
+            r"F_c = \frac{F}{\sqrt{1 - \lambda^2}}, \quad F_s = \frac{F \lambda}{\sqrt{1 - \lambda^2}}",
+            r"T(\varphi) = \frac{\pi d^2}{4} \cdot \frac{s}{2} \sum_j p_j\, x'(\varphi_j), \quad x' = \sin \varphi + \frac{\lambda \sin \varphi \cos \varphi}{\sqrt{1 - \lambda^2 \sin^2 \varphi}}",
+            r"T_m = \frac{(p_2 - p_1) \frac{\pi d^2}{4} s n}{2 \pi}, \quad P = \frac{2 \pi N T_m}{\eta_m}",
         ],
     },
     "mechanical/Q-4005": {
@@ -681,6 +796,22 @@ ROTATING = {
             r"P = \frac{\rho g Q H}{\eta_p}, \quad \rho = 1000\ \mathrm{kg/m^3}",
             r"E = \frac{P t_d t_h}{\eta_d}, \quad e = \frac{E}{V}",
             r"V_f = \frac{E}{q_f}, \quad q_h = \frac{V_f}{t_d t_h}",
+        ],
+    },
+    "mechanical/Q-5207": {
+        "group": "pump-stations",
+        "slug": "q-5207-boiler-feed-pump",
+        "featured_case": "Q-5207-V1",
+        "guidance": (
+            "Boiler codes ask that the pump can feed against the set pressure of the safety valve with "
+            "its overpressure; enter that pressure. Water of 105 °C has about 955 kg/m³. Check the "
+            "suction head with mechanical/P-337 and the bypass with mechanical/Q-2009."
+        ),
+        "formulas_latex": [
+            r"G = (1 + s_Q) \left[ D (1 + b) + D_s \right] + D_r",
+            r"Q = \frac{G}{z \rho}",
+            r"\Delta p = p_b - p_0 + \rho g H_z + \Delta p_d + \Delta p_s, \quad H = \frac{\Delta p}{\rho g}",
+            r"P = \frac{\Delta p\, Q}{\eta}",
         ],
     },
     "mechanical/Q-5208": {
@@ -973,6 +1104,22 @@ ROTATING = {
             r"H_{max} = H_s \left( \frac{Q}{Q_s} \right)^2, \quad t_d = 1 - \frac{Q_c}{Q}",
         ],
     },
+    "mechanical/Q-7208": {
+        "group": "gas-compression",
+        "slug": "q-7208-compressor-choke-flow",
+        "featured_case": "Q-7208-V1",
+        "guidance": (
+            "For a vaned diffuser or a guide vane leave out diameter and speed; for the impeller give "
+            "both, because a turning passage passes more at higher speed. The other end of the curve, the "
+            "surge flow, is in mechanical/Q-7201."
+        ),
+        "formulas_latex": [
+            r"a_0 = \sqrt{\frac{k Z R T_1}{M}}, \quad \rho_0 = \frac{p_1 M}{Z R T_1}",
+            r"\tau = \frac{2 + (k - 1) \frac{u^2}{a_0^2}}{k + 1}, \quad u = \pi D_t N \ (0 \text{ for a stator})",
+            r"m_{ch} = C_d A \rho_0 a_0\, \tau^{\frac{k + 1}{2 (k - 1)}}",
+            r"w = a_0 \sqrt{\tau}, \quad p_t = p_1 \tau^{\frac{k}{k - 1}}",
+        ],
+    },
     "mechanical/Q-7209": {
         "group": "gas-compression",
         "slug": "q-7209-compressor-settle-out-pressure",
@@ -1054,6 +1201,21 @@ ROTATING = {
             r"F_m = \max (|F_{gc}|, |F_{gt}|, |F_1|, |F_2|), \quad y_F = \frac{F_m}{F_z}",
         ],
     },
+    "mechanical/Q-8007": {
+        "group": "displacement-compressors",
+        "slug": "q-8007-rod-load-reversal",
+        "featured_case": "Q-8007-V1",
+        "guidance": (
+            "Count the mass up to the crosshead pin only, without the connecting rod. Check each load "
+            "step: an unloaded crank end often has no reversal. The loads at the dead centres alone are "
+            "in mechanical/Q-8006."
+        ),
+        "formulas_latex": [
+            r"x(\varphi) = r (1 - \cos \varphi) + l - \sqrt{l^2 - r^2 \sin^2 \varphi}, \quad r = \frac{s}{2}",
+            r"p = \min\left\{ p_2,\ p_1 \left[ \frac{(1 + c) V_s}{V} \right]^{n_p} \right\} \text{ when } V \text{ falls}, \quad p = \max\left\{ p_1,\ p_2 \left[ \frac{c V_s}{V} \right]^{n_p} \right\} \text{ when } V \text{ grows}",
+            r"F(\varphi) = p_h A_h - p_c A_c - p_0 A_r - m\, a(\varphi)",
+        ],
+    },
     "mechanical/Q-8009": {
         "group": "displacement-compressors",
         "slug": "q-8009-compressor-clearance-pocket",
@@ -1068,6 +1230,23 @@ ROTATING = {
             r"\eta_{v0} = 1 - l - c_0 w, \quad \eta_v = 1 - l - (c_0 + c_a) w",
             r"x = \frac{\eta_v}{\eta_{v0}}, \quad c_a = \frac{(1 - x)\, \eta_{v0}}{w}",
             r"V_a = c_a V_h, \quad c_z = \frac{\eta_{v0}}{w}",
+        ],
+    },
+    "mechanical/Q-8010": {
+        "group": "displacement-compressors",
+        "slug": "q-8010-compressor-valve-loss",
+        "featured_case": "Q-8010-V1",
+        "guidance": (
+            "The maker of the valve gives the equivalent area, or the flow area with a flow coefficient: "
+            "multiply the two. For the discharge valve take the discharge state and the share of the "
+            "stroke after the gas has reached its pressure; for the suction valve that share is the "
+            "volumetric efficiency."
+        ),
+        "formulas_latex": [
+            r"c_m = 2 s N, \quad w_m = c_m \frac{A_p}{A_e}, \quad M_v = \frac{w_m}{a}",
+            r"w(\varphi) = \frac{\pi}{2} w_m \sin \varphi, \quad \cos \varphi_0 = 1 - 2 (1 - y)",
+            r"\Delta p = \frac{\rho}{2} \cdot \frac{\int w^2\, dV}{\int dV} = \frac{\rho}{2} \left( \frac{\pi w_m}{2} \right)^2 \frac{\frac{2}{3} + C - \frac{C^3}{3}}{1 + C}, \quad C = \cos \varphi_0",
+            r"P_v = \Delta p\, y\, A_p\, s\, N",
         ],
     },
     "mechanical/Q-8101": {
@@ -1117,6 +1296,22 @@ ROTATING = {
             r"m_o = \rho_o Q_o",
             r"q_o = m_o c_o (t_2 - t_o), \quad y_o = \frac{q_o}{P}",
             r"p_v(t_{dp}) = \varphi\, p_v(t_1) \frac{p_2}{p_1}",
+        ],
+    },
+    "mechanical/Q-8204": {
+        "group": "displacement-compressors",
+        "slug": "q-8204-air-compressor-sequencing",
+        "featured_case": "Q-8204-V1",
+        "guidance": (
+            "For a machine with load and unload control the idle power is that of the unloaded machine, "
+            "for one with variable speed the value where its power line meets zero flow. Change the order "
+            "of the rows to compare sequences. Zero demand counts as all machines off."
+        ),
+        "formulas_latex": [
+            r"Q_i = \min\left( Q_{N,i},\ Q - \sum_{j < i} Q_j \right)",
+            r"P_i = P_{0,i} + (P_{N,i} - P_{0,i}) \frac{Q_i}{Q_{N,i}} \ \text{for } Q_i > 0, \ \text{else } 0",
+            r"E = \sum_k t_k \sum_i P_i, \quad V = \sum_k t_k Q_k, \quad e = \frac{E}{V}",
+            r"\Delta E = E - \sum_k t_k \sum_i P_{N,i} \frac{Q_i}{Q_{N,i}}",
         ],
     },
     "mechanical/Q-8207": {
@@ -1182,6 +1377,22 @@ ROTATING = {
             r"p_b = \frac{q_L}{S}, \quad t_a = \frac{V (p_2 - p_1)}{q_{max}}",
         ],
     },
+    "mechanical/Q-8310": {
+        "group": "vacuum-systems",
+        "slug": "q-8310-condenser-before-vacuum-pump",
+        "featured_case": "Q-8310-V1",
+        "guidance": (
+            "Take the vapour pressure of water from mechanical/P-123. The gas leaves a few degrees warmer "
+            "than the coolant. For evaporators and dryers there are special versions, mechanical/D-2309 "
+            "and mechanical/D-4507."
+        ),
+        "formulas_latex": [
+            r"n_g = \frac{m_g}{M_g}, \quad n_v = \frac{m_v}{M_v}, \quad p_{v1} = p_1 \frac{n_v}{n_g + n_v}",
+            r"m_{v2} = M_v n_g \frac{p_v}{p_1 - \Delta p - p_v}, \quad m_c = m_v - m_{v2}",
+            r"V = \frac{(n_g + n_v) R T}{p}",
+            r"Q_c = m_c r + (m_v c_v + m_g c_g)(t_1 - t_2)",
+        ],
+    },
     "mechanical/Q-9001": {
         "group": "expanders-drives-noise",
         "slug": "q-9001-gas-expander-power",
@@ -1195,6 +1406,22 @@ ROTATING = {
             r"w = \eta_s w_s, \quad P = \frac{m\, w\, \eta_m}{3600}",
             r"T_2 = T_1 \left\{ 1 - \eta_s \left[ 1 - \left( \frac{p_2}{p_1} \right)^{(k-1)/k} \right] \right\}",
             r"T_n = T_x \frac{T_1}{T_2}, \quad q_v = \frac{m}{3600} \cdot \frac{Z R}{M} \cdot \frac{k}{k - 1} (T_n - T_1)",
+        ],
+    },
+    "mechanical/Q-9004": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9004-pressure-letdown-power",
+        "featured_case": "Q-9004-V1",
+        "guidance": (
+            "The extra heat turns into power almost one for one, far better than in a heat engine, "
+            "because the expander gives back what the heater puts in. Take the fall of temperature in the "
+            "regulator from mechanical/P-421. For the plain expander use mechanical/Q-9001."
+        ),
+        "formulas_latex": [
+            r"\theta = \left( \frac{p_2}{p_1} \right)^{\frac{Z R}{M c_p}}, \quad \Delta T = T_h \eta_s (1 - \theta)",
+            r"T_h = \max\left\{ T_1,\ \frac{T_2}{1 - \eta_s (1 - \theta)} \right\}",
+            r"P = \eta_g m c_p \Delta T, \quad Q_h = m c_p (T_h - T_1), \quad Q_f = \frac{Q_h}{\eta_h}",
+            r"Q_r = m c_p \max\left[ 0,\ t_2 + \mu_{JT} (p_1 - p_2) - t_1 \right], \quad \eta_x = \frac{P}{Q_h - Q_r}",
         ],
     },
     "mechanical/Q-9106": {

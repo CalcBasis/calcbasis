@@ -1,0 +1,347 @@
+calculation: mechanical/K-6317
+cases:
+- id: K-6317-V1
+  title: Tower of 40 m with two guys on each side
+  kind: cross_check
+  source: Guy pulls from their change of length, and balance of moments by a root search, in the script of this
+    page.
+  inputs:
+    height:
+      value: 40.0
+      unit: m
+    top_load:
+      value: 2400.0
+      unit: kN
+    tower_weight:
+      value: 260.0
+      unit: kN
+    guy_height:
+      value: 38.0
+      unit: m
+    guy_angle:
+      value: 45.0
+      unit: deg
+    guys_per_side: 2
+    guy_area:
+      value: 420.0
+      unit: mm**2
+    pretension:
+      value: 60.0
+      unit: kN
+    wind_load:
+      value: 0.9
+      unit: kN/m
+    load_push:
+      value: 0.01
+      unit: '1'
+    guy_capacity:
+      value: 190.0
+      unit: kN
+    inertia:
+      value: 1900000.0
+      unit: cm**4
+    chord_area:
+      value: 74.0
+      unit: cm**2
+    chord_distance:
+      value: 1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      guy_force:
+        value: 79.5669006
+        unit: kN
+        rel_tol: 1.0e-06
+      lee_guy_force:
+        value: 40.4330994
+        unit: kN
+        rel_tol: 1.0e-06
+      top_movement:
+        value: 33.882079
+        unit: mm
+        rel_tol: 1.0e-06
+      level_force:
+        value: 53.0877193
+        unit: kN
+        rel_tol: 1.0e-06
+      guy_down_force:
+        value: 339.411255
+        unit: kN
+        rel_tol: 1.0e-06
+      base_force:
+        value: 2999.41125
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_uplift:
+        value: 112.52459
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_pull:
+        value: 112.52459
+        unit: kN
+        rel_tol: 1.0e-06
+      guy_stiffness:
+        value: 1.71938596
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      guy_utilization:
+        value: 41.8773161
+        unit: percent
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 27271.2753
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_safety:
+        value: 9.50413618
+        unit: '1'
+        rel_tol: 1.0e-06
+      tower_moment:
+        value: 425.271159
+        unit: kN*m
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 867.983691
+        unit: kN
+        rel_tol: 1.0e-06
+      chord_stress:
+        value: 117.295093
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-6317-V2
+  title: Storm wind, the lee guy goes slack
+  kind: cross_check
+  source: Guy pulls from their change of length, and balance of moments by a root search, in the script of this
+    page.
+  inputs:
+    height:
+      value: 30.0
+      unit: m
+    top_load:
+      value: 900.0
+      unit: kN
+    tower_weight:
+      value: 150.0
+      unit: kN
+    guy_height:
+      value: 28.0
+      unit: m
+    guy_angle:
+      value: 50.0
+      unit: deg
+    guys_per_side: 1
+    guy_area:
+      value: 350.0
+      unit: mm**2
+    pretension:
+      value: 25.0
+      unit: kN
+    wind_load:
+      value: 2.0
+      unit: kN/m
+    load_push:
+      value: 0.02
+      unit: '1'
+    guy_capacity:
+      value: 85.0
+      unit: kN
+  expect:
+    warnings:
+    - lee_guy_slack
+    - guy_overloaded
+    results:
+      guy_force:
+        value: 91.0917619
+        unit: kN
+        rel_tol: 1.0e-06
+      lee_guy_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      top_movement:
+        value: 104.589092
+        unit: mm
+        rel_tol: 1.0e-06
+      level_force:
+        value: 54.9107143
+        unit: kN
+        rel_tol: 1.0e-06
+      guy_down_force:
+        value: 108.08256
+        unit: kN
+        rel_tol: 1.0e-06
+      base_force:
+        value: 1158.08256
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_uplift:
+        value: 69.780338
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_pull:
+        value: 58.5526559
+        unit: kN
+        rel_tol: 1.0e-06
+      guy_stiffness:
+        value: 0.435202777
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      guy_utilization:
+        value: 107.166779
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-6317-V3
+  title: Guys in one plane, tighter tolerance
+  kind: cross_check
+  source: Guy pulls from their change of length, and balance of moments by a root search, in the script of this
+    page.
+  inputs:
+    height:
+      value: 24.0
+      unit: m
+    top_load:
+      value: 1500.0
+      unit: kN
+    tower_weight:
+      value: 120.0
+      unit: kN
+    guy_height:
+      value: 24.0
+      unit: m
+    guy_angle:
+      value: 40.0
+      unit: deg
+    guys_per_side: 2
+    guy_area:
+      value: 300.0
+      unit: mm**2
+    pretension:
+      value: 40.0
+      unit: kN
+    guy_planes: 1
+    lean_ratio:
+      value: 500.0
+      unit: '1'
+    guy_modulus:
+      value: 140.0
+      unit: GPa
+    load_push:
+      value: 0.015
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      guy_force:
+        value: 48.5721568
+        unit: kN
+        rel_tol: 1.0e-06
+      lee_guy_force:
+        value: 31.4278432
+        unit: kN
+        rel_tol: 1.0e-06
+      top_movement:
+        value: 9.94788128
+        unit: mm
+        rel_tol: 1.0e-06
+      level_force:
+        value: 25.62
+        unit: kN
+        rel_tol: 1.0e-06
+      guy_down_force:
+        value: 102.846018
+        unit: kN
+        rel_tol: 1.0e-06
+      base_force:
+        value: 1722.84602
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_uplift:
+        value: 62.4431611
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_pull:
+        value: 74.4168616
+        unit: kN
+        rel_tol: 1.0e-06
+      guy_stiffness:
+        value: 2.64042277
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: K-6317-B1
+  title: Guys as high as the jacks, nearly plumb
+  kind: boundary
+  source: Hardly any level force, so all guys keep their pretension and press on the tower with 4·T_0·sin α.
+  inputs:
+    height:
+      value: 20.0
+      unit: m
+    top_load:
+      value: 1000.0
+      unit: kN
+    tower_weight:
+      value: 100.0
+      unit: kN
+    guy_height:
+      value: 20.0
+      unit: m
+    guy_angle:
+      value: 45.0
+      unit: deg
+    guys_per_side: 1
+    guy_area:
+      value: 400.0
+      unit: mm**2
+    pretension:
+      value: 50.0
+      unit: kN
+    lean_ratio:
+      value: 1000000000.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      guy_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lee_guy_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      guy_down_force:
+        value: 141.421356
+        unit: kN
+        rel_tol: 1.0e-06
+      base_force:
+        value: 1241.42136
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6317-R1
+  title: Guys too soft
+  kind: reject
+  source: The load pushes the tower over faster than the guys hold it.
+  inputs:
+    height:
+      value: 40.0
+      unit: m
+    top_load:
+      value: 9000.0
+      unit: kN
+    tower_weight:
+      value: 200.0
+      unit: kN
+    guy_height:
+      value: 40.0
+      unit: m
+    guy_angle:
+      value: 70.0
+      unit: deg
+    guys_per_side: 1
+    guy_area:
+      value: 50.0
+      unit: mm**2
+    pretension:
+      value: 20.0
+      unit: kN
+  expect_error: out_of_scope

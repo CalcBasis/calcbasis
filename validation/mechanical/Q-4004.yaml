@@ -1,0 +1,145 @@
+calculation: mechanical/Q-4004
+cases:
+- id: Q-4004-V1
+  title: Triplex pump at 300 bar
+  kind: cross_check
+  source: Torque from the work of the pressures by numerical derivatives on 36 000 angles (numpy).
+  inputs:
+    cylinders: 3
+    plunger_diameter: 60 mm
+    stroke: 120 mm
+    speed: 300 rpm
+    rod_ratio: 0.2
+    discharge_pressure: 30 MPa
+    suction_pressure: 0.3 MPa
+    mechanical_efficiency: 0.9
+    allowed_rod_load: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      plunger_load:
+        value: 84.8230016
+        unit: kN
+        rel_tol: 1.0e-06
+      connecting_rod_load:
+        value: 86.5721135
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 17.3144227
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_torque:
+        value: 4811.39999
+        unit: N*m
+        rel_tol: 1.0e-05
+      largest_torque:
+        value: 5138.41555
+        unit: N*m
+        rel_tol: 0.0001
+      least_torque:
+        value: 3920.41519
+        unit: N*m
+        rel_tol: 0.0001
+      torque_ratio:
+        value: 1.06796682
+        unit: '1'
+        rel_tol: 0.0001
+      shaft_power:
+        value: 167.949543
+        unit: kW
+        rel_tol: 1.0e-06
+      use:
+        value: 0.848230016
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4004-V2
+  title: One plunger
+  kind: hand_calculation
+  source: The largest torque is π times the mean, and nothing is needed on the way back.
+  inputs:
+    cylinders: 1
+    plunger_diameter: 60 mm
+    stroke: 120 mm
+    speed: 300 rpm
+    rod_ratio: 0
+    discharge_pressure: 30 MPa
+    suction_pressure: 0 MPa
+    mechanical_efficiency: 0.9
+    allowed_rod_load: 50 kN
+  expect:
+    warnings:
+    - overload
+    results:
+      torque_ratio:
+        value: 3.14159265
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_torque:
+        value: 5089.3801
+        unit: N*m
+        rel_tol: 1.0e-06
+      least_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-06
+      side_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      use:
+        value: 1.69646003
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4004-B1
+  title: Suction pressure helps
+  kind: boundary
+  source: 'One plunger with 10 and 30 MPa: on the way back the liquid drives with a third of the torque.'
+  inputs:
+    cylinders: 1
+    plunger_diameter: 60 mm
+    stroke: 120 mm
+    speed: 300 rpm
+    rod_ratio: 0
+    discharge_pressure: 30 MPa
+    suction_pressure: 10 MPa
+    mechanical_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      least_torque:
+        value: -1696.46003
+        unit: N*m
+        rel_tol: 1.0e-06
+      mean_torque:
+        value: 1080.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Q-4004-R1
+  title: Pressures swapped
+  kind: reject
+  source: Suction above discharge.
+  inputs:
+    cylinders: 3
+    plunger_diameter: 60 mm
+    stroke: 120 mm
+    speed: 300 rpm
+    rod_ratio: 0.2
+    discharge_pressure: 30 MPa
+    suction_pressure: 40 MPa
+    mechanical_efficiency: 0.9
+  expect_error: invalid_value
+- id: Q-4004-R2
+  title: Connecting rod too short
+  kind: reject
+  source: A rod ratio of 0.8.
+  inputs:
+    cylinders: 3
+    plunger_diameter: 60 mm
+    stroke: 120 mm
+    speed: 300 rpm
+    rod_ratio: 0.8
+    discharge_pressure: 30 MPa
+    suction_pressure: 0.3 MPa
+    mechanical_efficiency: 0.9
+  expect_error: out_of_scope

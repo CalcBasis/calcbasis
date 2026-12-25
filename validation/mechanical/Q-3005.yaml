@@ -1,0 +1,181 @@
+calculation: mechanical/Q-3005
+cases:
+- id: Q-3005-V1
+  title: Round sections
+  kind: cross_check
+  source: Radius of the circle by root search on the numerical integral of K/r over it (scipy).
+  inputs:
+    flow: 360 m**3/h
+    base_radius: 150 mm
+    method: constant_swirl_moment
+    swirl_moment: 2 m**2/s
+  expect:
+    no_warnings: true
+    results:
+      throat_size:
+        value: 113.635997
+        unit: mm
+        rel_tol: 1.0e-06
+      throat_area:
+        value: 101.419562
+        unit: cm**2
+        rel_tol: 1.0e-06
+      throat_velocity_mean:
+        value: 9.86003071
+        unit: m/s
+        rel_tol: 1.0e-06
+      section_size:
+        value: 77.056577
+        unit: mm
+        rel_tol: 1.0e-06
+      section_area:
+        value: 46.6347129
+        unit: cm**2
+        rel_tol: 1.0e-06
+      section_velocity:
+        value: 10.7216271
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_radius:
+        value: 263.635997
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-3005-V2
+  title: Constant width at a quarter turn
+  kind: cross_check
+  source: Outer radius by root search on the integral.
+  inputs:
+    flow: 360 m**3/h
+    base_radius: 150 mm
+    method: constant_swirl_moment
+    swirl_moment: 2 m**2/s
+    section: constant_width
+    width: 50 mm
+    angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      largest_radius:
+        value: 407.742274
+        unit: mm
+        rel_tol: 1.0e-06
+      throat_size:
+        value: 257.742274
+        unit: mm
+        rel_tol: 1.0e-06
+      section_size:
+        value: 42.6038125
+        unit: mm
+        rel_tol: 1.0e-06
+      section_area:
+        value: 21.3019063
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: Q-3005-V3
+  title: Constant velocity
+  kind: hand_calculation
+  source: '0.1 m³/s at 8 m/s: 125 cm²; half of it halfway.'
+  inputs:
+    flow: 360 m**3/h
+    base_radius: 150 mm
+    method: constant_velocity
+    throat_velocity: 8 m/s
+  expect:
+    no_warnings: true
+    results:
+      throat_area:
+        value: 125.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      section_area:
+        value: 62.5
+        unit: cm**2
+        rel_tol: 1.0e-06
+      throat_size:
+        value: 126.156626
+        unit: mm
+        rel_tol: 1.0e-06
+      section_velocity:
+        value: 8.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-3005-B1
+  title: Section at the end
+  kind: boundary
+  source: At 360° the section is the throat.
+  inputs:
+    flow: 360 m**3/h
+    base_radius: 150 mm
+    method: constant_velocity
+    throat_velocity: 10 m/s
+    section: constant_width
+    width: 50 mm
+    angle: 360 deg
+  expect:
+    no_warnings: true
+    results:
+      throat_area:
+        value: 100.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      section_area:
+        value: 100.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      throat_size:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      section_size:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-3005-B2
+  title: Little swirl
+  kind: boundary
+  source: A throat wider than the base circle.
+  inputs:
+    flow: 360 m**3/h
+    base_radius: 150 mm
+    method: constant_swirl_moment
+    swirl_moment: 0.3 m**2/s
+  expect:
+    warnings:
+    - large_throat
+    results:
+      throat_size:
+        value: 358.416548
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-3005-R1
+  title: Moment missing
+  kind: reject
+  source: The method needs the swirl moment.
+  inputs:
+    flow: 360 m**3/h
+    base_radius: 150 mm
+    method: constant_swirl_moment
+  expect_error: missing_input
+- id: Q-3005-R2
+  title: Width for a circle
+  kind: reject
+  source: A circle has no width.
+  inputs:
+    flow: 360 m**3/h
+    base_radius: 150 mm
+    method: constant_swirl_moment
+    swirl_moment: 2 m**2/s
+    width: 50 mm
+  expect_error: invalid_value
+- id: Q-3005-R3
+  title: Endless volute
+  kind: reject
+  source: Width of 1 mm.
+  inputs:
+    flow: 360 m**3/h
+    base_radius: 150 mm
+    method: constant_swirl_moment
+    swirl_moment: 2 m**2/s
+    section: constant_width
+    width: 1 mm
+  expect_error: out_of_scope

@@ -1,0 +1,134 @@
+calculation: mechanical/Q-5207
+cases:
+- id: Q-5207-V1
+  title: Boiler of 13 bar
+  kind: hand_calculation
+  source: '20 t/h with 5 % blowdown and 10 % reserve: 23.1 t/h.'
+  inputs:
+    steam_flow: 20 t/hour
+    blowdown: 0.05
+    flow_reserve: 0.1
+    boiler_pressure: 1430 kPa
+    tank_pressure: 20 kPa
+    height: 4 m
+    discharge_loss: 150 kPa
+    suction_loss: 10 kPa
+    density: 955 kg/m**3
+    efficiency: 0.65
+  expect:
+    no_warnings: true
+    results:
+      feedwater_mass_flow:
+        value: 23.1
+        unit: t/hour
+        rel_tol: 1.0e-06
+      pump_flow:
+        value: 24.1884817
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pressure_rise:
+        value: 1607.4614
+        unit: kPa
+        rel_tol: 1.0e-06
+      head:
+        value: 171.63921
+        unit: m
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 16.616261
+        unit: kW
+        rel_tol: 1.0e-06
+      static_share:
+        value: 0.900464173
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5207-V2
+  title: Two pumps for a power boiler
+  kind: hand_calculation
+  source: 200 t/h of steam, 10 t/h of spray water and 20 t/h back to the tank.
+  inputs:
+    steam_flow: 200 t/hour
+    spray_flow: 10 t/hour
+    recirculation_flow: 20 t/hour
+    pumps: 2
+    boiler_pressure: 11000 kPa
+    tank_pressure: 600 kPa
+    height: 30 m
+    discharge_loss: 1500 kPa
+    density: 900 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      feedwater_mass_flow:
+        value: 230.0
+        unit: t/hour
+        rel_tol: 1.0e-06
+      pump_flow:
+        value: 127.777778
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      head:
+        value: 1378.29144
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-5207-B1
+  title: No losses
+  kind: boundary
+  source: All of the head is static.
+  inputs:
+    steam_flow: 1 t/hour
+    boiler_pressure: 1000 kPa
+    height: 0 m
+    discharge_loss: 0 kPa
+    density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      static_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_rise:
+        value: 1000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      pump_flow:
+        value: 1.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      head:
+        value: 101.971621
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-5207-R1
+  title: Tank above the boiler pressure
+  kind: reject
+  source: 2000 kPa in the tank.
+  inputs:
+    steam_flow: 20 t/hour
+    blowdown: 0.05
+    flow_reserve: 0.1
+    boiler_pressure: 1430 kPa
+    tank_pressure: 2000 kPa
+    height: 4 m
+    discharge_loss: 150 kPa
+    suction_loss: 10 kPa
+    density: 955 kg/m**3
+    efficiency: 0.65
+  expect_error: out_of_scope
+- id: Q-5207-R2
+  title: Blowdown in percent
+  kind: reject
+  source: 5 instead of 0.05.
+  inputs:
+    steam_flow: 20 t/hour
+    blowdown: 5
+    flow_reserve: 0.1
+    boiler_pressure: 1430 kPa
+    tank_pressure: 20 kPa
+    height: 4 m
+    discharge_loss: 150 kPa
+    suction_loss: 10 kPa
+    density: 955 kg/m**3
+    efficiency: 0.65
+  expect_error: out_of_scope

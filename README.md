@@ -220,18 +220,18 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 178 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 191 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 28 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 29 |
 | [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 22 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 35 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 37 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 23 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 33 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 41 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 40 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 25 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 34 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -277,6 +277,10 @@ Side forces of each wheel in skewing, gusts over the height (EN 13000), strength
 semi-gantry frames, overall buckling of lattice masts, rail skates, and strain gauge tests of booms (SAE J1063).
 Factors for drives, load tests and buffers (ISO 8686-1), the joint of girder and end carriage, mast chords between nodes,
 tie rods of tower cranes and their anchors at the building.
+Loads that fall into a slack rope, girder camber from cutting to full load, level luffing with a guide pulley,
+track frames of crawler cranes, trolleys on the four girders of ladle cranes and guyed lifting towers.
+Torsion from a walkway beside the girder, gantry cranes on tyres, boom sag, tower cranes on rails, beams below climbing
+cranes, festoon cables, and air pressure and water in closed box girders.
 
 </details>
 
@@ -653,21 +657,21 @@ the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 71 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 85 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 9 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 12 |
-| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 5 |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 10 |
+| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 11 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 15 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 7 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 11 |
 | [Fans and ducts](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 9 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 9 |
-| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 9 |
-| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 3 |
-| [Expanders, drives, upkeep and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 5 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 10 |
+| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 12 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 4 |
+| [Expanders, drives, upkeep and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 6 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
@@ -681,7 +685,9 @@ Life cycle cost, payback and the best time for an overhaul, unequal pumps in par
 closed loops with their expansion vessel, solar pumps, jet fans in tunnels, surge margin, clearance pockets, vacuum
 pump-down time and leak rate, fluid couplings, acceleration head in the suction line of plunger pumps, slip of rotary
 pumps, bypass orifices, dissolved gas, irrigation pumps, duct runs and static regain, blowers at site conditions,
-indicated power and motors on frequency converters.
+indicated power, motors on frequency converters, tip speed and Mach number, stability of a head curve, test
+uncertainty, volutes, wear rings, high pressure plunger pumps, boiler feed pumps, choke flow, rod load reversal, valve
+losses, compressor sequencing, condensers before vacuum pumps and power from gas letdown.
 
 </details>
 
@@ -817,7 +823,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 3,941 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 3,968 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

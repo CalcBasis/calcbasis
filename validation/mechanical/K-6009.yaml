@@ -1,0 +1,345 @@
+calculation: mechanical/K-6009
+cases:
+- id: K-6009-V1
+  title: Load over a corner, full contact
+  kind: cross_check
+  source: Ground pressure in 40,000 strips from balance, in the script of this page.
+  inputs:
+    vertical_load:
+      value: 1500.0
+      unit: kN
+    gauge:
+      value: 5.2
+      unit: m
+    track_length:
+      value: 6.4
+      unit: m
+    beam_distance:
+      value: 2.8
+      unit: m
+    ring_diameter:
+      value: 2.4
+      unit: m
+    long_moment:
+      value: 900.0
+      unit: kN*m
+    side_moment:
+      value: 1100.0
+      unit: kN*m
+    shoe_width:
+      value: 0.9
+      unit: m
+    frame_modulus:
+      value: 9500.0
+      unit: cm**3
+    beam_modulus:
+      value: 12000.0
+      unit: cm**3
+    permissible_stress:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      track_load:
+        value: 961.538462
+        unit: kN
+        rel_tol: 1.0e-06
+      other_track_load:
+        value: 538.461538
+        unit: kN
+        rel_tol: 1.0e-06
+      line_pressure:
+        value: 216.158353
+        unit: kN/m
+        rel_tol: 2.0e-05
+      contact_length:
+        value: 6.4
+        unit: m
+        rel_tol: 2.0e-05
+      front_beam_load:
+        value: 641.483516
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_beam_load:
+        value: 320.054945
+        unit: kN
+        rel_tol: 1.0e-06
+      front_moment:
+        value: 330.153949
+        unit: kN*m
+        rel_tol: 2.0e-05
+      rear_moment:
+        value: 156.624897
+        unit: kN*m
+        rel_tol: 2.0e-05
+      middle_moment:
+        value: 85.8190776
+        unit: kN*m
+        rel_tol: 0.0001
+      frame_moment:
+        value: 330.153949
+        unit: kN*m
+        rel_tol: 0.0001
+      beam_moment:
+        value: 898.076923
+        unit: kN*m
+        rel_tol: 1.0e-06
+      ground_pressure:
+        value: 240.175948
+        unit: kPa
+        rel_tol: 2.0e-05
+      frame_stress:
+        value: 34.7530473
+        unit: MPa
+        rel_tol: 0.0001
+      beam_stress:
+        value: 74.8397436
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-6009-V2
+  title: Load to the front, rear of the track free
+  kind: cross_check
+  source: Ground pressure in 40,000 strips from balance, in the script of this page.
+  inputs:
+    vertical_load:
+      value: 1800.0
+      unit: kN
+    gauge:
+      value: 5.6
+      unit: m
+    track_length:
+      value: 7.0
+      unit: m
+    beam_distance:
+      value: 3.0
+      unit: m
+    ring_diameter:
+      value: 2.6
+      unit: m
+    long_moment:
+      value: 3600.0
+      unit: kN*m
+    shoe_width:
+      value: 1.1
+      unit: m
+    frame_modulus:
+      value: 5200.0
+      unit: cm**3
+    beam_modulus:
+      value: 9000.0
+      unit: cm**3
+    permissible_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    warnings:
+    - part_contact
+    - overloaded
+    - beam_pulls
+    results:
+      track_load:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-06
+      other_track_load:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-06
+      line_pressure:
+        value: 400.0
+        unit: kN/m
+        rel_tol: 2.0e-05
+      contact_length:
+        value: 4.5
+        unit: m
+        rel_tol: 2.0e-05
+      front_beam_load:
+        value: 1050.0
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_beam_load:
+        value: -150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      front_moment:
+        value: 681.481481
+        unit: kN*m
+        rel_tol: 2.0e-05
+      rear_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      middle_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      frame_moment:
+        value: 681.481481
+        unit: kN*m
+        rel_tol: 0.0001
+      beam_moment:
+        value: 1575.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      ground_pressure:
+        value: 363.636364
+        unit: kPa
+        rel_tol: 2.0e-05
+      frame_stress:
+        value: 131.054131
+        unit: MPa
+        rel_tol: 0.0001
+      beam_stress:
+        value: 175.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-6009-V3
+  title: Load to the side
+  kind: cross_check
+  source: Ground pressure in 40,000 strips from balance, in the script of this page.
+  inputs:
+    vertical_load:
+      value: 620.0
+      unit: kN
+    gauge:
+      value: 4.0
+      unit: m
+    track_length:
+      value: 5.0
+      unit: m
+    beam_distance:
+      value: 2.2
+      unit: m
+    ring_diameter:
+      value: 1.8
+      unit: m
+    side_moment:
+      value: 700.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      track_load:
+        value: 485.0
+        unit: kN
+        rel_tol: 1.0e-06
+      other_track_load:
+        value: 135.0
+        unit: kN
+        rel_tol: 1.0e-06
+      line_pressure:
+        value: 97.0
+        unit: kN/m
+        rel_tol: 2.0e-05
+      contact_length:
+        value: 5.0
+        unit: m
+        rel_tol: 2.0e-05
+      front_beam_load:
+        value: 242.5
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_beam_load:
+        value: 242.5
+        unit: kN
+        rel_tol: 1.0e-06
+      front_moment:
+        value: 95.06
+        unit: kN*m
+        rel_tol: 2.0e-05
+      rear_moment:
+        value: 95.06
+        unit: kN*m
+        rel_tol: 2.0e-05
+      middle_moment:
+        value: 36.375
+        unit: kN*m
+        rel_tol: 0.0001
+      frame_moment:
+        value: 95.06
+        unit: kN*m
+        rel_tol: 0.0001
+      beam_moment:
+        value: 266.75
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-6009-B1
+  title: Upright load
+  kind: boundary
+  source: 'Even pressure: both cross beams carry the same, and M_1 = p·((l − a)/2)²/2.'
+  inputs:
+    vertical_load:
+      value: 1000.0
+      unit: kN
+    gauge:
+      value: 5.0
+      unit: m
+    track_length:
+      value: 6.0
+      unit: m
+    beam_distance:
+      value: 3.0
+      unit: m
+    ring_diameter:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      track_load:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      line_pressure:
+        value: 83.3333333
+        unit: kN/m
+        rel_tol: 1.0e-06
+      front_beam_load:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_beam_load:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      front_moment:
+        value: 93.75
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rear_moment:
+        value: 93.75
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      beam_moment:
+        value: 375.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-6009-R1
+  title: Crane that tips
+  kind: reject
+  source: The load of a track would lie beyond its end.
+  inputs:
+    vertical_load:
+      value: 1000.0
+      unit: kN
+    gauge:
+      value: 5.0
+      unit: m
+    track_length:
+      value: 6.0
+      unit: m
+    beam_distance:
+      value: 3.0
+      unit: m
+    ring_diameter:
+      value: 2.0
+      unit: m
+    long_moment:
+      value: 3200.0
+      unit: kN*m
+  expect_error: out_of_scope

@@ -1,0 +1,154 @@
+calculation: mechanical/Q-8204
+cases:
+- id: Q-8204-V1
+  title: Base machine and trim machine
+  kind: hand_calculation
+  source: '25 m³/min: 120 kW + (8 + 57·0.5) kW; 12 m³/min: 30 + 90·0.6 kW.'
+  inputs:
+    machines: &id001
+    - capacity: 20 m**3/min
+      full_power: 120 kW
+      idle_power: 30 kW
+    - capacity: 10 m**3/min
+      full_power: 65 kW
+      idle_power: 8 kW
+    demand: &id002
+    - flow: 25 m**3/min
+      hours: 4000 hour
+    - flow: 12 m**3/min
+      hours: 3000 hour
+    - flow: 0 m**3/min
+      hours: 1000 hour
+    price: 0.12
+  expect:
+    no_warnings: true
+    results:
+      energy:
+        value: 878.0
+        unit: MW*hour
+        rel_tol: 1.0e-06
+      air_volume:
+        value: 8160.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      specific_energy:
+        value: 0.107598039
+        unit: kW*hour/m**3
+        rel_tol: 1.0e-06
+      best_specific_energy:
+        value: 0.10122549
+        unit: kW*hour/m**3
+        rel_tol: 1.0e-06
+      part_load_waste:
+        value: 52.0
+        unit: MW*hour
+        rel_tol: 1.0e-06
+      largest_power:
+        value: 156.5
+        unit: kW
+        rel_tol: 1.0e-06
+      machines_at_largest_demand:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      trim_load_at_largest_demand:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      cost:
+        value: 105360.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8204-V2
+  title: One large machine at a fifth
+  kind: hand_calculation
+  source: '20 % load with 40 % idle power: 40 + 60·0.2 = 52 kW in place of 20 kW.'
+  inputs:
+    machines:
+    - capacity: 20 m**3/min
+      full_power: 100 kW
+      idle_power: 40 kW
+    demand:
+    - flow: 4 m**3/min
+      hours: 8000 hour
+  expect:
+    warnings:
+    - part_load
+    results:
+      energy:
+        value: 416.0
+        unit: MW*hour
+        rel_tol: 1.0e-06
+      part_load_waste:
+        value: 256.0
+        unit: MW*hour
+        rel_tol: 1.0e-06
+      specific_energy:
+        value: 0.216666667
+        unit: kW*hour/m**3
+        rel_tol: 1.0e-06
+- id: Q-8204-B1
+  title: Full load of all
+  kind: boundary
+  source: Nothing is wasted.
+  inputs:
+    machines: *id001
+    demand:
+    - flow: 30 m**3/min
+      hours: 1000 hour
+  expect:
+    no_warnings: true
+    results:
+      part_load_waste:
+        value: 0.0
+        unit: MW*hour
+        abs_tol: 1.0e-06
+      largest_power:
+        value: 185.0
+        unit: kW
+        rel_tol: 1.0e-06
+      trim_load_at_largest_demand:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8204-R1
+  title: Too much demand
+  kind: reject
+  source: 40 against 30 m³/min.
+  inputs:
+    machines: *id001
+    demand:
+    - flow: 40 m**3/min
+      hours: 100 hour
+  expect_error: out_of_scope
+- id: Q-8204-R2
+  title: Year too long
+  kind: reject
+  source: 9000 hours.
+  inputs:
+    machines: *id001
+    demand:
+    - flow: 10 m**3/min
+      hours: 9000 hour
+  expect_error: invalid_value
+- id: Q-8204-R3
+  title: Columns swapped
+  kind: reject
+  source: More power idle than loaded.
+  inputs:
+    machines:
+    - capacity: 20 m**3/min
+      full_power: 30 kW
+      idle_power: 120 kW
+    demand: *id002
+  expect_error: invalid_value
+- id: Q-8204-R4
+  title: No demand
+  kind: reject
+  source: Zero all year.
+  inputs:
+    machines: *id001
+    demand:
+    - flow: 0 m**3/min
+      hours: 100 hour
+  expect_error: out_of_scope
