@@ -1,0 +1,137 @@
+calculation: mechanical/H-8101
+cases:
+- id: H-8101-V1
+  title: Slot of a furnace door
+  kind: cross_check
+  source: 'Ray tracing with diffuse sides, 6 million rays: 0.3461 of them pass.'
+  inputs:
+    furnace_temperature: 1200 degC
+    ambient_temperature: 20 degC
+    shape: rectangle
+    width: 500 mm
+    height: 50 mm
+    wall_thickness: 230 mm
+    open_share: 0.5
+    screen_share: 0.2
+    hours: 6000 hour
+  expect:
+    no_warnings: true
+    results:
+      opening_factor:
+        value: 0.34605
+        unit: '1'
+        rel_tol: 0.003
+      area:
+        value: 0.025
+        unit: m**2
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 0.00865125
+        unit: m**2
+        rel_tol: 0.003
+      black_flux:
+        value: 266.63556
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+      loss_while_open:
+        value: 2.30673089
+        unit: kW
+        rel_tol: 0.003
+      heat_loss:
+        value: 0.922692355
+        unit: kW
+        rel_tol: 0.003
+      yearly_loss:
+        value: 19.9301549
+        unit: GJ
+        rel_tol: 0.003
+- id: H-8101-V2
+  title: Square opening as deep as wide
+  kind: cross_check
+  source: 'Ray tracing with diffuse sides, 4 million rays: 0.5363 of them pass.'
+  inputs:
+    furnace_temperature: 1200 degC
+    ambient_temperature: 20 degC
+    shape: rectangle
+    width: 100 mm
+    wall_thickness: 100 mm
+    height: 100 mm
+    count: 3
+  expect:
+    no_warnings: true
+    results:
+      opening_factor:
+        value: 0.53634
+        unit: '1'
+        rel_tol: 0.003
+      loss_while_open:
+        value: 4.29021948
+        unit: kW
+        rel_tol: 0.003
+- id: H-8101-V3
+  title: Round peephole as deep as its diameter
+  kind: cross_check
+  source: 'Ray tracing with diffuse sides, 400,000 rays: 0.5147 of them pass.'
+  inputs:
+    furnace_temperature: 1200 degC
+    ambient_temperature: 20 degC
+    shape: circle
+    width: 100 mm
+    wall_thickness: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      opening_factor:
+        value: 0.5146525
+        unit: '1'
+        rel_tol: 0.006
+      direct_factor:
+        value: 0.171572875
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 1.07775994
+        unit: kW
+        rel_tol: 0.006
+- id: H-8101-B1
+  title: Opening in a thin sheet
+  kind: boundary
+  source: 'Everything passes: Q = A·q_b.'
+  inputs:
+    furnace_temperature: 1200 degC
+    ambient_temperature: 20 degC
+    shape: circle
+    width: 100 mm
+    wall_thickness: 0 mm
+  expect:
+    results:
+      opening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 2.09415079
+        unit: kW
+        rel_tol: 1.0e-06
+- id: H-8101-R1
+  title: Rectangle without a height
+  kind: reject
+  source: Both sides are needed.
+  inputs:
+    furnace_temperature: 1200 degC
+    ambient_temperature: 20 degC
+    shape: rectangle
+    width: 100 mm
+    wall_thickness: 100 mm
+  expect_error: missing_input
+- id: H-8101-R2
+  title: Furnace colder than the room
+  kind: reject
+  source: No loss.
+  inputs:
+    furnace_temperature: 10 degC
+    ambient_temperature: 20 degC
+    shape: circle
+    width: 100 mm
+    wall_thickness: 100 mm
+  expect_error: out_of_scope

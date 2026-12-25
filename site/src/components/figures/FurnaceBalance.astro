@@ -1,0 +1,15 @@
+---
+/** A fired furnace with fuel and air coming in and useful heat, losses and flue gas going out, with an optional air heater. Slots: P, ma, Qu, Qw, Qo, Qc, Qg, tg, tc, rec (draws the air heater), t2, t0, Qr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="What the flue gas carries away never reaches the load. Preheated air brings part of it back.">
+  <Defs />
+
+  <path d="M120 120 H340 V250 H120 Z" fill="#f6e3c8" stroke="#14232b" stroke-width="2" /><rect x="120" y="120" width="220" height="12" fill="#e2b79a" stroke="#14232b" stroke-width="2" /><rect x="120" y="238" width="220" height="12" fill="#e2b79a" stroke="#14232b" stroke-width="2" /><path d="M290 120 V24 M326 120 V24" stroke="#14232b" stroke-width="2" /><rect x="291.5" y="22" width="33" height="112" fill="#f6e3c8" /><rect x="180" y="214" width="110" height="24" fill="#c9785a" stroke="#14232b" stroke-width="2" /><path d="M152 196 q-9 -14 0 -30 q9 16 0 30 z" fill="#e8743b" /><path d="M172 206 q-9 -14 0 -30 q9 16 0 30 z" fill="#e8743b" />
+  {l.rec && <><path d="M160 56 H346 V88 H160 Z" fill="none" stroke="#2f6f8f" stroke-width="2" /><path d="M60 72 H282 M282 72 q8 -10 13 0 t13 0 t13 0 h12" stroke="#2f6f8f" stroke-width="2.5" fill="none" /><path d="M160 80 H90 V170 H112" stroke="#2f6f8f" stroke-width="2.5" fill="none" marker-end="url(#ah)" /></>}
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="50" y1="200" x2="112" y2="200" marker-end="url(#af)" /><line x1="348" y1="170" x2="390" y2="170" marker-end="url(#af)" /><line x1="308" y1="110" x2="308" y2="30" marker-end="url(#af)" /><line x1="236" y1="212" x2="236" y2="180" marker-end="url(#af)" /><line x1="300" y1="256" x2="300" y2="280" marker-end="url(#af)" /></g>{!l.rec && <path d="M50 150 H112" stroke="#2f6f8f" stroke-width="2.5" fill="none" marker-end="url(#ah)" />}
+  <g class="sym"><Sym s={l.P} x={44} y={206} anchor="end" /><Sym s={l.ma} x={44} y={155} anchor="end" /><Sym s={l.Qu} x={236} y={172} anchor="middle" /><Sym s={l.Qw} x={398} y={175} /><Sym s={l.Qo} x={398} y={206} /><Sym s={l.Qc} x={308} y={284} /><Sym s={l.Qg} x={334} y={36} /><Sym s={l.tg} x={346} y={112} /><Sym s={l.tc} x={84} y={130} anchor="end" /><Sym s={l.t2} x={280} y={36} anchor="end" /><Sym s={l.t0} x={54} y={76} anchor="end" /><Sym s={l.Qr} x={354} y={76} /></g>
+</svg>
