@@ -875,27 +875,27 @@
     "centrifugal-pumps": {
       "name": "Centrifugal pumps",
       "name_zh": "离心泵",
-      "description": "Speed control and impeller trimming against a system curve, unequal pumps in parallel, bypass lines for the least flow, the share of a control valve, liquids of other density or with dissolved gas, height above the water, Thoma number, the largest speed for a suction head, head from gauge readings and the uncertainty of a test, the least efficiency of the European Union, theoretical head from the velocity triangles, volute sections, leakage of wear rings, axial thrust and balance drums, seal flush, motor overload over the curve, and the blade pass frequency."
+      "description": "Speed control and impeller trimming against a system curve, unequal pumps in parallel, bypass lines for the least flow, the share of a control valve, liquids of other density or with dissolved gas, height above the water, Thoma number, the largest speed for a suction head, head from gauge readings and the uncertainty of a test, the least efficiency of the European Union, theoretical head from the velocity triangles, volute sections, leakage of wear rings, slurry pumps, axial and radial thrust, balance drums, the temperature of bearing housings, seal flush, motor overload over the curve, and the blade pass frequency."
     },
     "displacement-pumps": {
       "name": "Positive displacement and metering pumps",
       "name_zh": "容积泵与计量泵",
-      "description": "Flow and pulsation of plunger and piston pumps, their volumetric efficiency at high pressure, valves, rod load and crank torque, the acceleration head in the suction line, slip of gear, lobe and screw pumps, peristaltic and air operated diaphragm pumps, the time to prime a suction line, the setting of chemical metering pumps, liquid jet pumps, hand pumps, and turbines that recover power from a liquid."
+      "description": "Flow and pulsation of plunger and piston pumps, their volumetric efficiency at high pressure, valves, rod load and crank torque, the acceleration head in the suction line, slip of gear, lobe and screw pumps, peristaltic and air operated diaphragm pumps, the time to prime a suction line, pulsation dampeners, the setting of chemical metering pumps, liquid jet pumps, hand pumps, and turbines that recover power from a liquid."
     },
     "pump-stations": {
       "name": "Pump stations",
       "name_zh": "泵站",
-      "description": "Wet wells with their volume and switching levels, starting time and run-down of pumps, pressure tanks, pressure zones of tall buildings, closed loops with their expansion vessel, primary and secondary pumping, boiler feed pumps, irrigation and solar pumps, booster stations on long pipelines, and pumping from tank to tank."
+      "description": "Wet wells with their volume and switching levels, storage during a storm, starting time and run-down of pumps, pressure tanks, pressure zones of tall buildings, closed loops with their expansion vessel, primary and secondary pumping, boiler feed pumps, irrigation and solar pumps, booster stations on long pipelines, and pumping from tank to tank."
     },
     "fans-ducts": {
       "name": "Fans and ducts",
       "name_zh": "风机与风道",
-      "description": "Total and static pressure of fans, their efficiencies, the least efficiency of the European Union and the operating point, fan laws for speed, size and density, the thrust of axial fans and on bends and flexible connectors, the correction for altitude, temperature and compressibility, the heat that a fan gives the air, pressure loss of a duct run, duct sizes by equal friction and static regain, exhaust hoods, ducts that carry dust, stacks with their draft, and jet fans in tunnels."
+      "description": "Total and static pressure of fans, their efficiencies, the least efficiency of the European Union and the operating point, fan laws for speed, size and density, the thrust of axial fans and on bends and flexible connectors, the correction for altitude, temperature and compressibility, the heat that a fan gives the air, pressure loss of a duct run, duct sizes by equal friction and static regain, exhaust hoods, ducts that carry dust, stacks with their draft, air ejectors, and jet fans in tunnels."
     },
     "gas-compression": {
       "name": "Gas compression",
       "name_zh": "气体压缩",
-      "description": "Work and discharge temperature of a compression, properties of gas mixtures, efficiencies, flow at actual, normal and standard conditions, stages with intercooling, heat and condensate of coolers, settle-out pressure, compressor curves with another gas or speed, surge margin and recycle flow, choke flow, refrigeration compressors, and aeration blowers with their site conditions."
+      "description": "Work and discharge temperature of a compression, properties of gas mixtures, efficiencies, the first choice of a centrifugal compressor, flow at actual, normal and standard conditions, stages with intercooling, heat and condensate of coolers, settle-out pressure, compressor curves with another gas or speed, surge margin and recycle flow, choke flow, refrigeration compressors, and aeration blowers with their site conditions."
     },
     "displacement-compressors": {
       "name": "Reciprocating and rotary compressors, blowers",
@@ -910,7 +910,7 @@
     "expanders-drives-noise": {
       "name": "Expanders, drives, upkeep and noise",
       "name_zh": "膨胀机、驱动、维护与噪声",
-      "description": "Power and outlet temperature of gas expanders, power from the pressure drop at gas stations, steam turbines as drives, the load of motors from measurements, motors on frequency converters, fluid couplings for speed control, the best time to overhaul a worn machine, loads on the base of a machine set, cooling with expanded air, the noise of pumps, fans, motors and air compressors, and the sound level of several machines outdoors or in a plant room."
+      "description": "Power and outlet temperature of gas expanders, power from the pressure drop at gas stations, steam turbines as drives, pumps that run as turbines, the load of motors from measurements and their efficiency at part load, motors on frequency converters, fluid couplings for speed control, the best time to overhaul a worn machine, loads on the base of a machine set, cooling with expanded air, the noise of pumps, fans, motors and air compressors, and the sound level of several machines outdoors or in a plant room."
     },
     "humid-air": {
       "name": "Humid air",
@@ -974,7 +974,7 @@
     }
   },
   "counts": {
-    "available": 4031,
+    "available": 4040,
     "hosted": 568,
     "planned": 0
   },
@@ -963440,6 +963440,331 @@
       "featured_case": "Q-2110-V1"
     },
     {
+      "id": "mechanical/Q-2205",
+      "name": "Duty of a slurry pump: water head, power and motor",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Density of a slurry from its solids, the head on water for which a slurry pump must be picked, its shaft power, the motor, the solids moved per hour and the energy per tonne.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow",
+          "description": "Flow of slurry.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "slurry_head",
+          "description": "Head that the pump must give, in metres of slurry.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_m",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{m}"
+        },
+        {
+          "name": "solids_density",
+          "description": "Density of the solids.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_s",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_s"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the carrier liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "water",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "volume_concentration",
+          "description": "Volume of solids over the volume of slurry. Give this or mass_concentration.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.6,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{v}"
+        },
+        {
+          "name": "mass_concentration",
+          "description": "Mass of solids over the mass of slurry. Give this or volume_concentration.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{w}"
+        },
+        {
+          "name": "head_ratio",
+          "description": "Head in metres of slurry over the head on water at the same flow and speed, from the maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_H",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{H}"
+        },
+        {
+          "name": "efficiency_ratio",
+          "description": "Efficiency on slurry over the efficiency on water, from the maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{η}"
+        },
+        {
+          "name": "water_efficiency",
+          "description": "Efficiency of the pump on water at this flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_w"
+        },
+        {
+          "name": "motor_margin",
+          "description": "Motor rating over shaft power.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no margin",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "water_head",
+          "description": "Head on water that the pump must have at this flow.",
+          "unit": "m",
+          "symbol": "H_w",
+          "symbol_latex": "H_{w}"
+        },
+        {
+          "name": "slurry_density",
+          "description": "Density of the slurry.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_m",
+          "symbol_latex": "\\rho_m"
+        },
+        {
+          "name": "volume_share",
+          "description": "Volume of solids over the volume of slurry.",
+          "unit": "1",
+          "symbol": "C_v",
+          "symbol_latex": "C_{v}"
+        },
+        {
+          "name": "mass_share",
+          "description": "Mass of solids over the mass of slurry.",
+          "unit": "1",
+          "symbol": "C_w",
+          "symbol_latex": "C_{w}"
+        },
+        {
+          "name": "pressure_rise",
+          "description": "Pressure rise of the pump.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "shaft_power",
+          "description": "Shaft power on slurry.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "water_power",
+          "description": "Shaft power of the same pump on water at this flow.",
+          "unit": "kW",
+          "symbol": "P_w",
+          "symbol_latex": "P_{w}"
+        },
+        {
+          "name": "motor_power",
+          "description": "Least motor rating.",
+          "unit": "kW",
+          "symbol": "P_M",
+          "symbol_latex": "P_M"
+        },
+        {
+          "name": "solids_flow",
+          "description": "Solids moved.",
+          "unit": "t/hour",
+          "symbol": "m_s",
+          "symbol_latex": "m_s"
+        },
+        {
+          "name": "energy_per_tonne",
+          "description": "Shaft energy per tonne of solids.",
+          "unit": "kWh/t",
+          "symbol": "e",
+          "symbol_latex": "e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ρ_m = ρ_l + C_v·(ρ_s − ρ_l), C_w = C_v·ρ_s/ρ_m",
+          "latex": "\\rho_m = \\rho_l + C_v (\\rho_s - \\rho_l), \\quad C_w = \\frac{C_v \\rho_s}{\\rho_m}"
+        },
+        {
+          "text": "H_w = H_m/R_H",
+          "latex": "H_w = \\frac{H_m}{R_H}"
+        },
+        {
+          "text": "P = ρ_m·g·Q·H_m/(R_η·η_w), P_M = k·P",
+          "latex": "P = \\frac{\\rho_m g Q H_m}{R_\\eta \\eta_w}, \\quad P_M = k P"
+        },
+        {
+          "text": "m_s = C_v·ρ_s·Q",
+          "latex": "m_s = C_v \\rho_s Q"
+        }
+      ],
+      "assumptions": [
+        "Both ratios hold at the flow entered.",
+        "The solids move with the liquid, so the concentration in the pump is that of the flow."
+      ],
+      "limitations": [
+        "The ratios depend on grain size, density, concentration and impeller diameter: take them from the maker or a test.",
+        "Froth, pastes with a yield stress and very long fibres are not covered.",
+        "Wear, suction conditions and the settling speed in the pipe need their own checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mixture of solids and liquid in a pump",
+          "license_status": "own_derivation",
+          "note": "Mass balance of the mixture; the pump gives less head of mixture than of water, and the power follows from both ratios."
+        }
+      ],
+      "related": [
+        "mechanical/Q-2206",
+        "mechanical/P-327",
+        "mechanical/Q-2010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Q-2205.yaml"
+      },
+      "name_zh": "浆体泵的清水扬程、功率与电机选择",
+      "keywords": [
+        "slurry pump",
+        "head ratio",
+        "efficiency ratio",
+        "slurry density",
+        "solids concentration",
+        "mining",
+        "dredging",
+        "浆体泵",
+        "渣浆泵",
+        "扬程比",
+        "效率比",
+        "浆体密度",
+        "矿浆",
+        "slurry pump selection",
+        "slurry density from solids concentration",
+        "浆体泵 选型"
+      ],
+      "group": "centrifugal-pumps",
+      "slug": "q-2205-slurry-pump-duty",
+      "guidance": "Pump curves are drawn for water, so look up the pump at the head on water, not at the head of slurry. Check the motor also for the densest slurry that can occur and for the flow at the end of the curve.",
+      "updated": "2026-12-25T03:21:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-2205-V1"
+    },
+    {
       "id": "mechanical/Q-2206",
       "name": "Slurry pumps in series: casing pressures",
       "version": "1.0.0",
@@ -966594,6 +966919,352 @@
       "featured_case": "Q-3104-V1"
     },
     {
+      "id": "mechanical/Q-3105",
+      "name": "Radial thrust of a pump impeller and shaft deflection",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Radial thrust on the impeller of a centrifugal pump from the head and a coefficient, with the loads of both bearings, the bending stress and the deflection of an overhung shaft compared with the clearance of the wear ring.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "head",
+          "description": "Head of the stage at the flow looked at.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "impeller_diameter",
+          "description": "Outer diameter of the impeller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "outlet_width",
+          "description": "Outlet width of the impeller with its shrouds.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "radial_coefficient",
+          "description": "Coefficient of the radial thrust at this flow. For a pump with a vaned diffuser 0.09 is an upper estimate; for a volute take it from the maker or a chart.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "cold water",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "impeller_mass",
+          "description": "Mass of the impeller, added to the thrust.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "weight neglected",
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "overhang",
+          "description": "Distance from the middle of the impeller to the near bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "bearing_span",
+          "description": "Distance between the two bearings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "overhang_diameter",
+          "description": "Shaft diameter between the impeller and the near bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{a}"
+        },
+        {
+          "name": "span_diameter",
+          "description": "Shaft diameter between the bearings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{l}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "default": {
+            "value": 206.0,
+            "reason": "steel",
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "ring_clearance",
+          "description": "Diametral clearance of the wear ring.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "radial_thrust",
+          "description": "Radial thrust.",
+          "unit": "N",
+          "symbol": "F_r",
+          "symbol_latex": "F_r"
+        },
+        {
+          "name": "total_load",
+          "description": "Radial thrust and weight, taken in one direction.",
+          "unit": "N",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "near_bearing",
+          "description": "Load of the bearing next to the impeller.",
+          "unit": "N",
+          "symbol": "F_A",
+          "symbol_latex": "F_{A}"
+        },
+        {
+          "name": "far_bearing",
+          "description": "Load of the other bearing, in the opposite direction.",
+          "unit": "N",
+          "symbol": "F_B",
+          "symbol_latex": "F_{B}"
+        },
+        {
+          "name": "bending_moment",
+          "description": "Bending moment at the near bearing.",
+          "unit": "N*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress of the overhung shaft there.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection at the impeller.",
+          "unit": "mm",
+          "symbol": "y",
+          "symbol_latex": "y"
+        },
+        {
+          "name": "clearance_use",
+          "description": "Deflection over the radial clearance.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_r = K·ρ·g·H·D·B",
+          "latex": "F_r = K \\rho g H D B"
+        },
+        {
+          "text": "F_A = F·(1 + a/l), F_B = F·a/l",
+          "latex": "F_A = F \\left(1 + \\frac{a}{l}\\right), \\quad F_B = F \\frac{a}{l}"
+        },
+        {
+          "text": "M = F·a, σ = 32·M/(π·d_a³)",
+          "latex": "M = F a, \\quad \\sigma = \\frac{32 M}{\\pi d_a^3}"
+        },
+        {
+          "text": "y = F·a²/(3·E)·(a/I_a + l/I_l), I = π·d⁴/64",
+          "latex": "y = \\frac{F a^2}{3 E} \\left(\\frac{a}{I_a} + \\frac{l}{I_l}\\right), \\quad I = \\frac{\\pi d^4}{64}"
+        }
+      ],
+      "assumptions": [
+        "Thrust and weight act in the same direction, which is the worst case.",
+        "The bearings are rigid and do not hold the shaft against tilting.",
+        "The shaft has one diameter on each side of the near bearing."
+      ],
+      "limitations": [
+        "The coefficient changes with the flow: check the smallest and the largest flow, not only the best point.",
+        "Thrust that turns with the shaft and thrust in surge or recirculation are not covered.",
+        "Clearance of the bearings and the support by the liquid in the wear ring are left out."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Radial thrust",
+          "license_status": "citation_only",
+          "publisher": "KSB, Centrifugal Pump Lexicon",
+          "section": "Radial force on the impeller",
+          "url": "https://ksb.com/en-global/centrifugal-pump-lexicon/article/radial-thrust-1115816",
+          "note": "Force from the head, the outer diameter and the outlet width with a coefficient. For pumps with a vaned diffuser 0.09 is the upper estimate; for volutes the page only has a chart, so the user enters the value."
+        },
+        {
+          "title": "Shaft with an overhung impeller",
+          "license_status": "own_derivation",
+          "note": "Beam on two bearings with a load beyond one of them, by the energy method."
+        }
+      ],
+      "related": [
+        "mechanical/Q-3101",
+        "mechanical/Q-3009",
+        "mechanical/M-2101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Q-3105.yaml"
+      },
+      "name_zh": "泵叶轮径向力、轴承载荷与口环处挠度",
+      "keywords": [
+        "radial thrust",
+        "radial force",
+        "volute",
+        "shaft deflection",
+        "overhung impeller",
+        "wear ring contact",
+        "bearing load",
+        "径向力",
+        "轴挠度",
+        "悬臂叶轮",
+        "口环碰磨",
+        "轴承载荷",
+        "impeller side load",
+        "泵 径向力 计算"
+      ],
+      "group": "centrifugal-pumps",
+      "slug": "q-3105-pump-radial-thrust-shaft",
+      "guidance": "A volute gives its smallest radial thrust near the best flow and much more at low flow and at overload, so run the calculation for the least flow that is allowed. Pass the bearing loads on to a bearing life calculation, and keep the deflection well below the radial clearance.",
+      "updated": "2026-12-25T03:21:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-3105-V1"
+    },
+    {
       "id": "mechanical/Q-3106",
       "name": "Thrust of a vertical pump, running and at the start",
       "version": "1.0.0",
@@ -968019,6 +968690,243 @@
       "featured_case": "Q-3304-V1"
     },
     {
+      "id": "mechanical/Q-3306",
+      "name": "Temperature of a pump bearing housing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature that a bearing housing or its oil reaches from the friction heat and the heat from a hot shaft, and the cooling and water flow that keep it below a limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "friction_power",
+          "description": "Friction heat of the bearings, oil rings and shaft seals in the housing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_f",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W"
+          },
+          "symbol_latex": "P_f"
+        },
+        {
+          "name": "conducted_heat",
+          "description": "Heat that a hot shaft and casing bring in.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_c",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "cold liquid",
+            "unit": "W"
+          },
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "surface",
+          "description": "Outer surface of the housing that gives heat to the air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "heat_transfer",
+          "description": "Heat transfer coefficient from the housing to the air, convection and radiation together.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Air temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "allowed_temperature",
+          "description": "Highest temperature of the housing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_z",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{z}"
+        },
+        {
+          "name": "water_rise",
+          "description": "Temperature rise of the cooling water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "natural_temperature",
+          "description": "Temperature without cooling water.",
+          "unit": "degC",
+          "symbol": "t_o",
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "heat",
+          "description": "Heat that must leave the housing.",
+          "unit": "W",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "air_heat",
+          "description": "Heat that the air takes at the allowed temperature.",
+          "unit": "W",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "cooling_power",
+          "description": "Heat that cooling water must take.",
+          "unit": "W",
+          "symbol": "P_w",
+          "symbol_latex": "P_{w}"
+        },
+        {
+          "name": "water_flow",
+          "description": "Cooling water.",
+          "unit": "L/min",
+          "symbol": "q_w",
+          "symbol_latex": "q_{w}"
+        },
+        {
+          "name": "needed_surface",
+          "description": "Surface that needs no cooling water.",
+          "unit": "m**2",
+          "symbol": "A_o",
+          "symbol_latex": "A_o"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_o = t_a + (P_f + P_c)/(α·A)",
+          "latex": "t_o = t_a + \\frac{P_f + P_c}{\\alpha A}"
+        },
+        {
+          "text": "P_a = α·A·(t_z − t_a), P_w = P_f + P_c − P_a",
+          "latex": "P_a = \\alpha A (t_z - t_a), \\quad P_w = P_f + P_c - P_a"
+        },
+        {
+          "text": "q_w = P_w/(ρ·c·Δt), A_o = (P_f + P_c)/[α·(t_z − t_a)]",
+          "latex": "q_w = \\frac{P_w}{\\rho c \\Delta t}, \\quad A_o = \\frac{P_f + P_c}{\\alpha (t_z - t_a)}"
+        }
+      ],
+      "assumptions": [
+        "The housing and the oil have one temperature.",
+        "The heat transfer coefficient does not change with the temperature.",
+        "Cooling water has 997 kg/m³ and 4180 J/(kg·K)."
+      ],
+      "limitations": [
+        "Bearing friction falls when the oil gets warmer: repeat it with the oil viscosity at the temperature found.",
+        "The balls or rollers and the bearing rings run hotter than the housing.",
+        "Sun, a hot neighbour or a guard that stops the air raise the temperature."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of a bearing housing",
+          "license_status": "own_derivation",
+          "note": "Heat made or conducted in equals heat to the air plus heat to the cooling water."
+        }
+      ],
+      "related": [
+        "mechanical/M-3201",
+        "mechanical/Q-3302",
+        "mechanical/Q-3304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Q-3306.yaml"
+      },
+      "name_zh": "泵轴承箱的温度与冷却水量",
+      "keywords": [
+        "bearing housing temperature",
+        "oil temperature",
+        "bearing friction heat",
+        "cooling water",
+        "hot oil pump",
+        "轴承箱温度",
+        "油温",
+        "轴承发热",
+        "冷却水",
+        "轴承箱冷却",
+        "bearing housing oil temperature",
+        "轴承箱 温升 计算"
+      ],
+      "group": "centrifugal-pumps",
+      "slug": "q-3306-bearing-housing-temperature",
+      "guidance": "Take the friction heat from a bearing calculation. Still air gives a small heat transfer coefficient, a fan on the shaft a much larger one. If the housing runs too hot, look first at too much oil or grease, then at fins or a fan, and at cooling water last.",
+      "updated": "2026-12-25T03:21:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-3306-V1"
+    },
+    {
       "id": "mechanical/Q-4001",
       "name": "Flow of a piston or plunger pump",
       "version": "1.0.0",
@@ -969394,6 +970302,275 @@
         }
       ],
       "featured_case": "Q-4005-V1"
+    },
+    {
+      "id": "mechanical/Q-4006",
+      "name": "Pulsation dampener by the constant of the pump",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gas volume of a pulsation dampener for a reciprocating pump with one, two or three cylinders from the stroke volume, the precharge and the pulsation that may remain, with a correction for changing temperature and pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore",
+          "description": "Plunger or piston diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "stroke",
+          "description": "Stroke.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "pump_type",
+          "description": "Number of cylinders.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simplex",
+            "duplex",
+            "triplex"
+          ]
+        },
+        {
+          "name": "residual_pulsation",
+          "description": "Pulsation from peak to peak that may remain, over the mean pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.001,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "precharge_ratio",
+          "description": "Precharge pressure over the least operating pressure, both absolute.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "as in the example of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "largest_pressure",
+          "description": "Largest operating pressure, absolute.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_max",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{max}"
+        },
+        {
+          "name": "least_pressure",
+          "description": "Least operating pressure, absolute.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_min",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{min}"
+        },
+        {
+          "name": "highest_temperature",
+          "description": "Highest temperature of the gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_max",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{max}"
+        },
+        {
+          "name": "lowest_temperature",
+          "description": "Lowest temperature of the gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_min",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{min}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gas_volume",
+          "description": "Gas volume of the dampener.",
+          "unit": "L",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "base_volume",
+          "description": "Gas volume without the correction.",
+          "unit": "L",
+          "symbol": "V_o",
+          "symbol_latex": "V_{o}"
+        },
+        {
+          "name": "stroke_volume",
+          "description": "Volume of one stroke.",
+          "unit": "mL",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "pump_constant",
+          "description": "Constant of the pump.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "correction",
+          "description": "Factor for temperature and pressure.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "precharge_pressure",
+          "description": "Precharge pressure at the lowest temperature, absolute.",
+          "unit": "kPa",
+          "symbol": "p_o",
+          "symbol_latex": "p_{o}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_s = π/4·d²·s",
+          "latex": "V_s = \\frac{\\pi}{4} d^2 s"
+        },
+        {
+          "text": "V_o = V_s/(r·δ·C), C = 1.5, 2 or 7",
+          "latex": "V_o = \\frac{V_s}{r \\delta C}, \\quad C = 1.5,\\ 2,\\ 7"
+        },
+        {
+          "text": "k = T_max/T_min·p_max/p_min, V = k·V_o",
+          "latex": "k = \\frac{T_{max}}{T_{min}} \\frac{p_{max}}{p_{min}}, \\quad V = k V_o"
+        }
+      ],
+      "assumptions": [
+        "The cylinders are evenly spaced over the turn.",
+        "The constants of the source hold: 1.5 for one, 2 for two and 7 for three cylinders."
+      ],
+      "limitations": [
+        "The source does not say if its constant for two cylinders means single or double acting ones: ask the maker for such a pump.",
+        "A liquid that compresses under a high pressure needs a larger dampener.",
+        "The dampener only works downstream of its place: put it close to the pump.",
+        "Resonance of the pipe and pulsation on the suction side need their own checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Sizing pulsation dampeners for reciprocating pumps",
+          "license_status": "citation_only",
+          "publisher": "Pumps & Systems",
+          "section": "Dampener volume from the pump constant",
+          "url": "https://www.pumpsandsystems.com/sizing-pulsation-dampeners-reciprocating-pumps",
+          "note": "Constants of 1.5, 2 and 7 for one, two and three cylinders, correction for temperature and pressure. Its example with three cylinders is a verification case."
+        }
+      ],
+      "related": [
+        "mechanical/F-6108",
+        "mechanical/Q-4003",
+        "mechanical/Q-4005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Q-4006.yaml"
+      },
+      "name_zh": "往复泵脉动阻尼器容积（泵型常数法）",
+      "keywords": [
+        "pulsation dampener",
+        "pulsation damper",
+        "pump constant",
+        "triplex",
+        "metering pump",
+        "precharge",
+        "脉动阻尼器",
+        "缓冲罐",
+        "预充压力",
+        "泵型常数",
+        "三缸泵",
+        "pulsation dampener volume",
+        "脉动阻尼器 计算"
+      ],
+      "group": "displacement-pumps",
+      "slug": "q-4006-pulsation-dampener-pump-constant",
+      "guidance": "Take the least operating pressure for the precharge: below it the bladder rests on the bottom and the dampener does nothing. Compare the result with the accumulator method, which works with the gas law instead of a constant.",
+      "updated": "2026-12-25T03:21:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-4006-V1"
     },
     {
       "id": "mechanical/Q-4007",
@@ -972838,6 +974015,306 @@
       "featured_case": "Q-4208-V1"
     },
     {
+      "id": "mechanical/Q-4301",
+      "name": "Pump as turbine: which pump fits a site",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Best point that a centrifugal pump must have in pump mode so that it runs as a turbine at the flow and head of a site, with the spread of the fits, the shaft power and the energy per year.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "site_flow",
+          "description": "Flow of the site.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_T",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{T}"
+        },
+        {
+          "name": "site_head",
+          "description": "Head that the turbine may use.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_T",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{T}"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the machine, the same in both modes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "efficiency",
+          "description": "Efficiency of the machine as a turbine.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_T"
+        },
+        {
+          "name": "electrical_efficiency",
+          "description": "Efficiency of the generator.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "shaft power only",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_g"
+        },
+        {
+          "name": "density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "cold water",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "hours",
+          "description": "Running hours per year.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "hour"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pump_flow",
+          "description": "Best flow in pump mode.",
+          "unit": "m**3/h",
+          "symbol": "Q_P",
+          "symbol_latex": "Q_{P}"
+        },
+        {
+          "name": "pump_head",
+          "description": "Head at that flow in pump mode.",
+          "unit": "m",
+          "symbol": "H_P",
+          "symbol_latex": "H_{P}"
+        },
+        {
+          "name": "pump_flow_low",
+          "description": "Least pump flow within the spread of the fit.",
+          "unit": "m**3/h",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_1"
+        },
+        {
+          "name": "pump_flow_high",
+          "description": "Largest pump flow within the spread.",
+          "unit": "m**3/h",
+          "symbol": "Q_2",
+          "symbol_latex": "Q_2"
+        },
+        {
+          "name": "pump_head_low",
+          "description": "Least pump head within the spread.",
+          "unit": "m",
+          "symbol": "H_1",
+          "symbol_latex": "H_{1}"
+        },
+        {
+          "name": "pump_head_high",
+          "description": "Largest pump head within the spread.",
+          "unit": "m",
+          "symbol": "H_2",
+          "symbol_latex": "H_{2}"
+        },
+        {
+          "name": "flow_factor",
+          "description": "Best flow as a turbine over that as a pump.",
+          "unit": "1",
+          "symbol": "C_Q",
+          "symbol_latex": "C_{Q}"
+        },
+        {
+          "name": "head_factor",
+          "description": "The same for the head.",
+          "unit": "1",
+          "symbol": "C_H",
+          "symbol_latex": "C_H"
+        },
+        {
+          "name": "pump_specific_speed",
+          "description": "Specific speed in pump mode, in rpm, m³/s and m.",
+          "unit": "1",
+          "symbol": "n_P",
+          "symbol_latex": "n_{P}"
+        },
+        {
+          "name": "turbine_specific_speed",
+          "description": "Specific speed of the site.",
+          "unit": "1",
+          "symbol": "n_T",
+          "symbol_latex": "n_{T}"
+        },
+        {
+          "name": "power",
+          "description": "Power after the generator.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "annual_energy",
+          "description": "Energy per year.",
+          "unit": "MWh",
+          "symbol": "W",
+          "symbol_latex": "W"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C_H = −0.000025·n_P³ + 0.003615·n_P² − 0.177396·n_P + 4.369965",
+          "latex": "C_H = -0.000025 n_P^3 + 0.003615 n_P^2 - 0.177396 n_P + 4.369965"
+        },
+        {
+          "text": "C_Q = 0.000221·n_P² − 0.022823·n_P + 1.963005",
+          "latex": "C_Q = 0.000221 n_P^2 - 0.022823 n_P + 1.963005"
+        },
+        {
+          "text": "n_T = n·√Q_T/H_T^(3/4) = n_P·√C_Q/C_H^(3/4)",
+          "latex": "n_T = \\frac{n \\sqrt{Q_T}}{H_T^{3/4}} = n_P \\frac{\\sqrt{C_Q}}{C_H^{3/4}}"
+        },
+        {
+          "text": "Q_P = Q_T/C_Q, H_P = H_T/C_H",
+          "latex": "Q_P = \\frac{Q_T}{C_Q}, \\quad H_P = \\frac{H_T}{C_H}"
+        },
+        {
+          "text": "P = ρ·g·Q_T·H_T·η_T·η_g",
+          "latex": "P = \\rho g Q_T H_T \\eta_T \\eta_g"
+        }
+      ],
+      "assumptions": [
+        "The site flow and head are the best point of the machine as a turbine.",
+        "The machine turns at the same speed in both modes.",
+        "The pump has one stage and one suction side."
+      ],
+      "limitations": [
+        "The fits rest on 27 pumps with specific speeds from 10 to 70.",
+        "Flow control, the runaway speed after a lost load and water hammer are not covered.",
+        "The shaft, the bearings and screwed impellers must be fit for the reversed torque and the higher pressure."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Using a statistical-numerical procedure for the selection of pumps running as turbines to be applied in water pipelines: study cases",
+          "license_status": "citation_only",
+          "publisher": "Journal of Sustainable Development of Energy, Water and Environment Systems",
+          "year": 2018,
+          "section": "Equations (1) to (5), tables 2 and 4",
+          "url": "https://hrcak.srce.hr/file/295885",
+          "note": "S. Barbarelli, M. Amelio and G. Florio, volume 6, issue 2, pages 323 to 340. Fits to tested pumps with specific speeds of 10 to 70; head within about 20 % and flow within about 15 %. Its two site examples are verification cases within 3 %."
+        }
+      ],
+      "related": [
+        "mechanical/Q-4303",
+        "mechanical/Q-9004",
+        "mechanical/Q-2010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Q-4301.yaml"
+      },
+      "name_zh": "泵作水轮机：按现场流量和水头选泵",
+      "keywords": [
+        "pump as turbine",
+        "PAT",
+        "reverse running pump",
+        "micro hydropower",
+        "energy recovery",
+        "pressure reducing",
+        "泵作水轮机",
+        "反转泵",
+        "微型水电",
+        "余压回收",
+        "透平",
+        "reverse running pump turbine",
+        "泵作水轮机 计算"
+      ],
+      "group": "expanders-drives-noise",
+      "slug": "q-4301-pump-as-turbine-selection",
+      "guidance": "Look for a pump whose best point in pump mode lies near the flow and head found, and inside the spread. A pump as a turbine has no guide vanes, so its efficiency falls fast away from its best point: put a bypass beside it when the flow of the site changes.",
+      "updated": "2026-12-25T03:21:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-4301-V1"
+    },
+    {
       "id": "mechanical/Q-4303",
       "name": "Hydraulic power recovery turbine on a pump train",
       "version": "1.0.0",
@@ -973688,6 +975165,282 @@
         }
       ],
       "featured_case": "Q-5003-V1"
+    },
+    {
+      "id": "mechanical/Q-5005",
+      "name": "Storage of a pump station during a storm",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water stored in front of a pump station while the inflow rises and falls, with pumps that start and stop at set volumes: the largest volume and its time, the overflow, the pumped volume and the number of starts.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inflow",
+          "description": "Points of the inflow in the order of rising time; the flow between them changes evenly.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "time",
+              "description": "Time from the start.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "min",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "min"
+              }
+            },
+            {
+              "name": "flow",
+              "description": "Inflow at that time.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m**3/h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m**3/h"
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 60
+        },
+        {
+          "name": "pumps",
+          "description": "One row for each pump.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "flow",
+              "description": "Flow of the pump.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m**3/h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**3/h"
+              }
+            },
+            {
+              "name": "start_volume",
+              "description": "Stored volume at which it starts.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m**3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**3"
+              }
+            },
+            {
+              "name": "stop_volume",
+              "description": "Stored volume at which it stops.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m**3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m**3"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 10
+        },
+        {
+          "name": "capacity",
+          "description": "Volume that can be stored before water spills.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_max",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_{max}"
+        },
+        {
+          "name": "initial_volume",
+          "description": "Volume at the start.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_0",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "empty storage",
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_{0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "peak_volume",
+          "description": "Largest stored volume.",
+          "unit": "m**3",
+          "symbol": "V_p",
+          "symbol_latex": "V_p"
+        },
+        {
+          "name": "peak_time",
+          "description": "Time at which it is reached first.",
+          "unit": "min",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "peak_inflow",
+          "description": "Largest inflow.",
+          "unit": "m**3/h",
+          "symbol": "Q_p",
+          "symbol_latex": "Q_{p}"
+        },
+        {
+          "name": "peak_pumped",
+          "description": "Largest pumped flow.",
+          "unit": "m**3/h",
+          "symbol": "Q_o",
+          "symbol_latex": "Q_{o}"
+        },
+        {
+          "name": "inflow_volume",
+          "description": "Water that came in.",
+          "unit": "m**3",
+          "symbol": "V_in",
+          "symbol_latex": "V_{\\mathrm{in}}"
+        },
+        {
+          "name": "pumped_volume",
+          "description": "Water that was pumped.",
+          "unit": "m**3",
+          "symbol": "V_out",
+          "symbol_latex": "V_{\\mathrm{out}}"
+        },
+        {
+          "name": "spilled_volume",
+          "description": "Water that spilled.",
+          "unit": "m**3",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "final_volume",
+          "description": "Volume at the last point.",
+          "unit": "m**3",
+          "symbol": "V_e",
+          "symbol_latex": "V_{e}"
+        },
+        {
+          "name": "starts",
+          "description": "Starts of all pumps together.",
+          "unit": "1",
+          "symbol": "z",
+          "symbol_latex": "z"
+        },
+        {
+          "name": "free_volume",
+          "description": "Capacity that stays free at the peak.",
+          "unit": "m**3",
+          "symbol": "V_f",
+          "symbol_latex": "V_f"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "dV/dt = Q_in(t) − ΣQ_i",
+          "latex": "\\frac{dV}{dt} = Q_{in}(t) - \\sum Q_i"
+        },
+        {
+          "text": "pump i starts at V = V_1i and stops at V = V_2i",
+          "latex": "\\text{on at } V = V_{1,i}, \\quad \\text{off at } V = V_{2,i}"
+        },
+        {
+          "text": "V_e = V_0 + V_in − V_out − V_s",
+          "latex": "V_e = V_0 + V_{in} - V_{out} - V_s"
+        }
+      ],
+      "assumptions": [
+        "Each pump gives a constant flow while it runs and reaches it at once.",
+        "The volume stored in the pipes in front of the station counts as part of the storage."
+      ],
+      "limitations": [
+        "The inflow must be known: it is not worked out from rain here.",
+        "The head, and so the flow of the pumps, does not change with the level.",
+        "A pump that is out of service is left out by leaving out its row."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Storage between a varying inflow and pumps",
+          "license_status": "own_derivation",
+          "note": "The volume changes by inflow less pumped flow; pumps start and stop at fixed volumes."
+        }
+      ],
+      "related": [
+        "mechanical/Q-5001",
+        "mechanical/Q-5003",
+        "mechanical/S-7001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Q-5005.yaml"
+      },
+      "name_zh": "泵站调蓄演算：来水过程线、储水量与溢流",
+      "keywords": [
+        "storage routing",
+        "inflow hydrograph",
+        "storm water pump station",
+        "detention",
+        "wet well storage",
+        "overflow",
+        "调蓄",
+        "雨水泵站",
+        "来水过程线",
+        "溢流",
+        "调蓄池",
+        "storm water pump station storage routing",
+        "泵站 调蓄 演算"
+      ],
+      "group": "pump-stations",
+      "slug": "q-5005-pump-station-storage-routing",
+      "guidance": "Enter the start and stop levels as volumes, from the table of level against volume of the station. Run the case once more without the largest pump: the station should still hold the storm then. Keep adding points of the inflow until the pumps have emptied the storage.",
+      "updated": "2026-12-25T03:21:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-5005-V1"
     },
     {
       "id": "mechanical/Q-5101",
@@ -983964,6 +985717,319 @@
         }
       ],
       "featured_case": "Q-7010-V1"
+    },
+    {
+      "id": "mechanical/Q-7101",
+      "name": "First choice of a centrifugal compressor: stages, speed and diameter",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Number of stages, impeller diameter, speed and machine Mach number of a centrifugal compressor from the suction flow, the polytropic work and the coefficients of head and flow, with the flow coefficient of the last stage.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "suction_flow",
+          "description": "Flow at suction conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_1",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_1"
+        },
+        {
+          "name": "polytropic_work",
+          "description": "Polytropic work of the whole machine per kilogram.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_p",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "w_{p}"
+        },
+        {
+          "name": "head_coefficient",
+          "description": "Polytropic work of a stage over the square of the tip speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "flow_coefficient",
+          "description": "Flow of the first stage over π/4·D²·u.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_1"
+        },
+        {
+          "name": "largest_tip_speed",
+          "description": "Largest tip speed that the impeller material and the gas allow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "u_max",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 700.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u_{max}"
+        },
+        {
+          "name": "suction_temperature",
+          "description": "Suction temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of the specific heats cp/cv of the gas at the mean temperature (1.4 for air).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "polytropic_efficiency",
+          "description": "Polytropic efficiency.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_p"
+        },
+        {
+          "name": "compressibility",
+          "description": "Compressibility factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stages",
+          "description": "Number of stages.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "speed",
+          "description": "Speed.",
+          "unit": "rpm",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "impeller_diameter",
+          "description": "Outer diameter of the impellers.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "tip_speed",
+          "description": "Tip speed.",
+          "unit": "m/s",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "mach_number",
+          "description": "Tip speed over the speed of sound at the suction.",
+          "unit": "1",
+          "symbol": "Ma_u",
+          "symbol_latex": "\\mathrm{Ma}_{u}"
+        },
+        {
+          "name": "last_flow_coefficient",
+          "description": "Flow coefficient of the last stage with the same diameter.",
+          "unit": "1",
+          "symbol": "φ_i",
+          "symbol_latex": "\\varphi_i"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Pressure ratio that the work gives.",
+          "unit": "1",
+          "symbol": "Π",
+          "symbol_latex": "Π"
+        },
+        {
+          "name": "discharge_temperature",
+          "description": "Discharge temperature without cooling.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "i = ⌈w_p/(ψ·u_max²)⌉, u = √[w_p/(i·ψ)]",
+          "latex": "i = \\left\\lceil \\frac{w_p}{\\psi u_{max}^2} \\right\\rceil, \\quad u = \\sqrt{\\frac{w_p}{i \\psi}}"
+        },
+        {
+          "text": "D = √[4·Q_1/(π·φ_1·u)], n = u/(π·D)",
+          "latex": "D = \\sqrt{\\frac{4 Q_1}{\\pi \\varphi_1 u}}, \\quad n = \\frac{u}{\\pi D}"
+        },
+        {
+          "text": "Ma_u = u/√(k·Z·R·T_1)",
+          "latex": "Ma_u = \\frac{u}{\\sqrt{k Z R T_1}}"
+        },
+        {
+          "text": "m = (k − 1)/(k·η_p), θ = 1 + m·w/(Z·R·T_1), Π = θ^(1/m)",
+          "latex": "m = \\frac{k - 1}{k \\eta_p}, \\quad \\theta = 1 + \\frac{m w}{Z R T_1}, \\quad \\Pi = \\theta^{1/m}"
+        },
+        {
+          "text": "φ_i = φ_1·θ^(1 − 1/m), w = w_p·(i − 1)/i",
+          "latex": "\\varphi_i = \\varphi_1 \\theta^{1 - 1/m}, \\quad w = w_p \\frac{i - 1}{i}"
+        }
+      ],
+      "assumptions": [
+        "All stages have the same diameter, head coefficient and efficiency.",
+        "The gas is not cooled between the stages.",
+        "k and Z do not change along the machine."
+      ],
+      "limitations": [
+        "Head and flow coefficients of real stages come from the maker; the choice of the first one fixes the shape of the impeller.",
+        "Strength of the impellers, critical speeds and the number of stages that fit on one shaft are not checked.",
+        "The result is a first size, not a design."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Similarity of flow machines",
+          "license_status": "own_derivation",
+          "note": "Derived by dimensional analysis: with equal shape and equal flow angles, flow scales with speed and the cube of the diameter, head with the square of the tip speed, and power with the density as well."
+        },
+        {
+          "title": "Compression of an ideal gas",
+          "license_status": "own_derivation",
+          "note": "Derived from the first and second law with a constant ratio of specific heats; a constant compressibility factor multiplies the work."
+        }
+      ],
+      "related": [
+        "mechanical/Q-7001",
+        "mechanical/Q-7301",
+        "mechanical/Q-7009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Q-7101.yaml"
+      },
+      "name_zh": "离心压缩机初选：级数、转速与叶轮直径",
+      "keywords": [
+        "centrifugal compressor sizing",
+        "number of stages",
+        "flow coefficient",
+        "head coefficient",
+        "machine Mach number",
+        "tip speed",
+        "离心压缩机选型",
+        "级数",
+        "流量系数",
+        "能头系数",
+        "机器马赫数",
+        "叶轮直径",
+        "centrifugal compressor preliminary sizing",
+        "离心压缩机 选型 计算"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7101-centrifugal-compressor-preselection",
+      "guidance": "Start with the coefficients of a similar machine. When the last flow coefficient gets very small, its impeller is narrow and loses efficiency: raise the speed with a smaller diameter, or put the last stages on a second shaft. The tip speed is limited by strength for light gas and by the Mach number for heavy gas.",
+      "updated": "2026-12-25T03:21:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-7101-V1"
     },
     {
       "id": "mechanical/Q-7103",
@@ -996607,6 +998673,323 @@
       "featured_case": "Q-8310-V1"
     },
     {
+      "id": "mechanical/Q-8404",
+      "name": "Air ejector that draws air with a jet",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air or gas that a jet of blower air draws through a mixing tube at a given back pressure, with the velocities, the suction at the inlet, the pressure that the nozzle needs and the efficiency.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "primary_flow",
+          "description": "Flow of the driving air at the nozzle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_1",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_1"
+        },
+        {
+          "name": "nozzle_diameter",
+          "description": "Diameter of the nozzle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "tube_diameter",
+          "description": "Diameter of the mixing tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{3}"
+        },
+        {
+          "name": "back_pressure",
+          "description": "Static pressure behind the diffuser above that of the space the gas is drawn from.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_b",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "free outlet",
+            "unit": "Pa"
+          },
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "primary_density",
+          "description": "Density of the driving air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_1",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at 20 °C",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_1"
+        },
+        {
+          "name": "secondary_density",
+          "description": "Density of the gas that is drawn in.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_2",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at 20 °C",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_2"
+        },
+        {
+          "name": "inlet_loss",
+          "description": "Loss coefficient of the suction side on its velocity in the tube.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ζ_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "neglected",
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta_2"
+        },
+        {
+          "name": "tube_loss",
+          "description": "Friction loss of the mixing tube on the velocity of the mixture, λ·L/D.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ζ_3",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "neglected",
+            "unit": "1"
+          },
+          "symbol_latex": "ζ_{3}"
+        },
+        {
+          "name": "recovery",
+          "description": "Pressure recovery of the diffuser over the dynamic pressure at its inlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no diffuser",
+            "unit": "1"
+          },
+          "symbol_latex": "C_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "entrained_flow",
+          "description": "Gas that is drawn in.",
+          "unit": "m**3/h",
+          "symbol": "Q_2",
+          "symbol_latex": "Q_2"
+        },
+        {
+          "name": "flow_ratio",
+          "description": "Drawn flow over driving flow.",
+          "unit": "1",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "jet_velocity",
+          "description": "Velocity of the jet.",
+          "unit": "m/s",
+          "symbol": "c_1",
+          "symbol_latex": "c_1"
+        },
+        {
+          "name": "secondary_velocity",
+          "description": "Velocity of the gas beside the jet.",
+          "unit": "m/s",
+          "symbol": "c_2",
+          "symbol_latex": "c_{2}"
+        },
+        {
+          "name": "mixed_velocity",
+          "description": "Velocity after mixing.",
+          "unit": "m/s",
+          "symbol": "c_3",
+          "symbol_latex": "c_{3}"
+        },
+        {
+          "name": "mixed_density",
+          "description": "Density of the mixture.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_3",
+          "symbol_latex": "\\rho_{3}"
+        },
+        {
+          "name": "suction_pressure",
+          "description": "Static pressure at the start of the tube, relative to the space.",
+          "unit": "Pa",
+          "symbol": "p_1",
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "nozzle_pressure",
+          "description": "Total pressure that the driving air needs before a nozzle without loss, relative to the space.",
+          "unit": "Pa",
+          "symbol": "p_o",
+          "symbol_latex": "p_{o}"
+        },
+        {
+          "name": "efficiency",
+          "description": "Power given to the drawn gas against the back pressure over the power of the jet.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "p_1 = −(1 + ζ_2)·ρ_2·c_2²/2",
+          "latex": "p_1 = -(1 + \\zeta_2) \\frac{\\rho_2 c_2^2}{2}"
+        },
+        {
+          "text": "(p_3 − p_1)·A_3 = ρ_1·Q_1·c_1 + ρ_2·Q_2·c_2 − ρ_3·Q_3·c_3 − ζ_3·ρ_3·c_3²/2·A_3",
+          "latex": "(p_3 - p_1) A_3 = \\rho_1 Q_1 c_1 + \\rho_2 Q_2 c_2 - \\rho_3 Q_3 c_3 - \\zeta_3 \\frac{\\rho_3 c_3^2}{2} A_3"
+        },
+        {
+          "text": "p_b = p_3 + C_p·ρ_3·c_3²/2",
+          "latex": "p_b = p_3 + C_p \\frac{\\rho_3 c_3^2}{2}"
+        },
+        {
+          "text": "p_o = p_1 + ρ_1·c_1²/2, η = Q_2·p_b/[Q_1·(p_o − p_b)]",
+          "latex": "p_o = p_1 + \\frac{\\rho_1 c_1^2}{2}, \\quad \\eta = \\frac{Q_2 p_b}{Q_1 (p_o - p_b)}"
+        }
+      ],
+      "assumptions": [
+        "The gases do not change their density by the small pressure differences, and their volumes add up.",
+        "The mixing is complete at the end of the tube.",
+        "The walls of the tube are parallel."
+      ],
+      "limitations": [
+        "A tube that is too short leaves the jet unmixed and draws less gas.",
+        "Jets of steam or compressed air near or above the speed of sound need a gas dynamic method.",
+        "Dust and swirl are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Momentum balance of a jet that mixes in a tube",
+          "license_status": "own_derivation",
+          "note": "Continuity, momentum and energy of a jet and the air around it in a tube of constant area."
+        }
+      ],
+      "related": [
+        "mechanical/Q-4201",
+        "mechanical/F-9505",
+        "mechanical/Q-6206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Q-8404.yaml"
+      },
+      "name_zh": "空气引射器（文丘里抽风）的引射量",
+      "keywords": [
+        "air ejector",
+        "venturi exhaust",
+        "induced draft",
+        "jet pump for air",
+        "entrainment",
+        "eductor",
+        "引射器",
+        "文丘里抽风",
+        "引射量",
+        "喷射通风",
+        "诱导风",
+        "venturi air mover entrainment",
+        "引射器 计算"
+      ],
+      "group": "fans-ducts",
+      "slug": "q-8404-air-ejector-venturi-exhaust",
+      "guidance": "Without back pressure a wide tube draws much gas; with back pressure a narrow one works better, so try several tube diameters. Give the tube a length of several diameters and add a slim diffuser, which raises the drawn flow most.",
+      "updated": "2026-12-25T03:21:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-8404-V1"
+    },
+    {
       "id": "mechanical/Q-9001",
       "name": "Power and outlet temperature of a gas expander",
       "version": "1.0.0",
@@ -998176,6 +1000559,257 @@
         }
       ],
       "featured_case": "Q-9101-V1"
+    },
+    {
+      "id": "mechanical/Q-9102",
+      "name": "Efficiency of a motor at part load",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Efficiency, losses and input power of an electric motor at any load from two efficiencies of its data sheet, with the load of the best efficiency and the losses per year.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rated_power",
+          "description": "Rated output.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_N",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_{N}"
+        },
+        {
+          "name": "rated_efficiency",
+          "description": "Efficiency at full load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.9999,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_N"
+        },
+        {
+          "name": "part_efficiency",
+          "description": "Efficiency at the part load of the data sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.9999,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_T"
+        },
+        {
+          "name": "part_load",
+          "description": "That part load over the rated output.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 0.9,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "usual second point of a data sheet",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{T}"
+        },
+        {
+          "name": "shaft_power",
+          "description": "Power that the driven machine takes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "hours",
+          "description": "Running hours per year.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "hour"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "efficiency",
+          "description": "Efficiency at this power.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "load",
+          "description": "Load of the motor.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "input_power",
+          "description": "Electrical input.",
+          "unit": "kW",
+          "symbol": "P_1",
+          "symbol_latex": "P_1"
+        },
+        {
+          "name": "losses",
+          "description": "Losses.",
+          "unit": "kW",
+          "symbol": "P_v",
+          "symbol_latex": "P_{v}"
+        },
+        {
+          "name": "constant_losses",
+          "description": "Losses that do not change with the load.",
+          "unit": "kW",
+          "symbol": "P_0",
+          "symbol_latex": "P_{0}"
+        },
+        {
+          "name": "load_losses",
+          "description": "Losses that grow with the square of the load, at full load.",
+          "unit": "kW",
+          "symbol": "P_L",
+          "symbol_latex": "P_L"
+        },
+        {
+          "name": "best_load",
+          "description": "Load with the highest efficiency.",
+          "unit": "1",
+          "symbol": "x_b",
+          "symbol_latex": "x_{b}"
+        },
+        {
+          "name": "best_efficiency",
+          "description": "Efficiency there.",
+          "unit": "1",
+          "symbol": "η_b",
+          "symbol_latex": "\\eta_b"
+        },
+        {
+          "name": "annual_losses",
+          "description": "Energy lost per year.",
+          "unit": "MWh",
+          "symbol": "W_v",
+          "symbol_latex": "W_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_v = P_0 + P_L·x², x = P/P_N",
+          "latex": "P_v = P_0 + P_L x^2, \\quad x = \\frac{P}{P_N}"
+        },
+        {
+          "text": "P_0 + P_L = P_N·(1/η_N − 1), P_0 + P_L·x_T² = x_T·P_N·(1/η_T − 1)",
+          "latex": "P_0 + P_L = P_N \\left(\\frac{1}{\\eta_N} - 1\\right), \\quad P_0 + P_L x_T^2 = x_T P_N \\left(\\frac{1}{\\eta_T} - 1\\right)"
+        },
+        {
+          "text": "η = P/(P + P_v)",
+          "latex": "\\eta = \\frac{P}{P + P_v}"
+        },
+        {
+          "text": "x_b = √(P_0/P_L)",
+          "latex": "x_b = \\sqrt{\\frac{P_0}{P_L}}"
+        }
+      ],
+      "assumptions": [
+        "Voltage and frequency are those of the data sheet.",
+        "The losses of the load grow with the square of the output, so changes of slip and power factor are left out."
+      ],
+      "limitations": [
+        "The model is close between a quarter and full load; near no load use the no-load test of the maker.",
+        "A frequency converter adds losses of its own and in the motor.",
+        "Efficiencies on a data sheet carry the tolerance of their standard."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Two-part loss model of a motor",
+          "license_status": "own_derivation",
+          "note": "Losses are a constant part plus a part that grows with the square of the load."
+        }
+      ],
+      "related": [
+        "mechanical/Q-9101",
+        "mechanical/Q-9106",
+        "mechanical/Q-1101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/Q-9102.yaml"
+      },
+      "name_zh": "电机部分负荷效率与损耗",
+      "keywords": [
+        "motor efficiency",
+        "part load",
+        "motor losses",
+        "best efficiency load",
+        "induction motor",
+        "IE3",
+        "电机效率",
+        "部分负荷",
+        "电机损耗",
+        "负载率",
+        "最高效率点",
+        "electric motor part load losses",
+        "电机 负载率 效率"
+      ],
+      "group": "expanders-drives-noise",
+      "slug": "q-9102-motor-part-load-efficiency",
+      "guidance": "Take both efficiencies from the same data sheet. Use the result for the energy cost of a motor that runs at part load for long, and compare it with a smaller motor by a second run.",
+      "updated": "2026-12-25T03:21:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-9102-V1"
     },
     {
       "id": "mechanical/Q-9106",

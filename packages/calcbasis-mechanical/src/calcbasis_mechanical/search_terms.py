@@ -3007,6 +3007,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "托马系数 怎么算",
     ),
     "mechanical/Q-2110": ("gas coming out of solution at pump suction", "溶解了气体 泵", "含溶解气"),
+    "mechanical/Q-2205": ("slurry pump selection", "slurry density from solids concentration", "浆体泵 选型"),
     "mechanical/Q-2206": ("slurry pump train pressure", "浆体泵 串联 压力"),
     "mechanical/Q-2302": (
         "total dynamic head measurement",
@@ -3037,6 +3038,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "residual thrust on the bearing of a multistage pump",
     ),
     "mechanical/Q-3104": ("multistage pump thrust balance opposed impellers", "多级泵 总轴向力"),
+    "mechanical/Q-3105": ("impeller side load", "泵 径向力 计算"),
     "mechanical/Q-3106": ("line shaft pump down thrust", "立式长轴泵 推力"),
     "mechanical/Q-3203": ("rotor resonance margin variable speed", "转子 临界转速 裕度 变频"),
     "mechanical/Q-3206": ("vane passing frequency", "fan tone frequency", "叶频"),
@@ -3048,6 +3050,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "flush water for a pump seal",
     ),
     "mechanical/Q-3304": ("canned motor pump cooling flow", "屏蔽泵 冷却 循环液"),
+    "mechanical/Q-3306": ("bearing housing oil temperature", "轴承箱 温升 计算"),
     "mechanical/Q-4001": (
         "piston pump capacity",
         "power pump flow",
@@ -3069,6 +3072,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Q-4004": ("power end load of a triplex pump", "柱塞泵 曲轴 扭矩"),
     "mechanical/Q-4005": ("acceleration head in the suction line", "suction line of a plunger pump", "加速度头 吸入管"),
+    "mechanical/Q-4006": ("pulsation dampener volume", "脉动阻尼器 计算"),
     "mechanical/Q-4007": ("pump valve lift gap velocity", "往复泵 阀隙 流速"),
     "mechanical/Q-4008": ("chemical injection rate", "hypochlorite feed", "次氯酸钠投加"),
     "mechanical/Q-4009": ("AODD pump cost per year", "气动 隔膜泵 用气"),
@@ -3105,6 +3109,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "每天抽水要多大光伏板",
     ),
     "mechanical/Q-4208": ("borehole hand pump effort", "手动 抽水 力"),
+    "mechanical/Q-4301": ("pump as turbine", "reverse running pump turbine", "泵作水轮机 计算"),
     "mechanical/Q-4303": ("HPRT pump train saving", "富液 透平 回收 功率"),
     "mechanical/Q-5001": (
         "lift station wet well",
@@ -3116,6 +3121,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "每小时启动次数",
     ),
     "mechanical/Q-5003": ("float switch levels", "lag pump on level", "浮球开关高度", "启停水位"),
+    "mechanical/Q-5005": ("storm water pump station storage routing", "泵站 调蓄 演算"),
     "mechanical/Q-5101": ("pump coast down", "pump rundown power failure", "水泵惰走时间"),
     "mechanical/Q-5106": (
         "run up time fan",
@@ -3284,6 +3290,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "空压机析出多少水",
         "aftercooler condensed water",
     ),
+    "mechanical/Q-7101": ("centrifugal compressor preliminary sizing", "离心压缩机 选型 计算"),
     "mechanical/Q-7103": (
         "compressor curve other inlet conditions",
         "lighter gas compressor discharge pressure drops",
@@ -3403,6 +3410,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "真空泵 油 乳化 水蒸气",
     ),
     "mechanical/Q-8310": ("cold trap condenser vacuum pump size", "真空泵 冷凝器 抽气量"),
+    "mechanical/Q-8404": ("venturi air mover entrainment", "引射器 计算"),
     "mechanical/Q-9004": ("generate power from gas pressure drop", "门站 压差 发电", "天然气 压差 发多少电"),
     "mechanical/Q-9005": (
         "steam consumption of a turbine driven pump",
@@ -3416,6 +3424,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "percent load of electric motor from amps",
         "电机 实测电流 轴功率",
     ),
+    "mechanical/Q-9102": ("electric motor part load losses", "电机 负载率 效率"),
     "mechanical/Q-9106": (
         "run motor above rated frequency fan",
         "50 Hz motor at 60 Hz",

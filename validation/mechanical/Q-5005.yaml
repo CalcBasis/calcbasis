@@ -1,0 +1,267 @@
+calculation: mechanical/Q-5005
+cases:
+- id: Q-5005-V1
+  title: Triangular storm and two pumps
+  kind: cross_check
+  source: Two million small time steps.
+  inputs:
+    inflow:
+    - time: 0 min
+      flow: 0 m**3/h
+    - time: 60 min
+      flow: 1200 m**3/h
+    - time: 180 min
+      flow: 0 m**3/h
+    - time: 240 min
+      flow: 0 m**3/h
+    pumps:
+    - flow: 500 m**3/h
+      start_volume: 20 m**3
+      stop_volume: 5 m**3
+    - flow: 500 m**3/h
+      start_volume: 60 m**3
+      stop_volume: 30 m**3
+  expect:
+    no_warnings: true
+    results:
+      peak_volume:
+        value: 99.9503333
+        unit: m**3
+        rel_tol: 0.0002
+      peak_time:
+        value: 79.99998
+        unit: min
+        rel_tol: 0.002
+      peak_inflow:
+        value: 1200.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      peak_pumped:
+        value: 1000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      inflow_volume:
+        value: 1800.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      pumped_volume:
+        value: 1786.534
+        unit: m**3
+        rel_tol: 0.0005
+      spilled_volume:
+        value: 0.0
+        unit: m**3
+        abs_tol: 0.001
+      final_volume:
+        value: 13.466
+        unit: m**3
+        rel_tol: 0.02
+      starts:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5005-V2
+  title: Storage that spills
+  kind: cross_check
+  source: Capacity of 100 m³; small time steps.
+  inputs:
+    inflow:
+    - time: 0 min
+      flow: 0 m**3/h
+    - time: 60 min
+      flow: 1200 m**3/h
+    - time: 180 min
+      flow: 0 m**3/h
+    - time: 240 min
+      flow: 0 m**3/h
+    pumps:
+    - flow: 500 m**3/h
+      start_volume: 20 m**3
+      stop_volume: 5 m**3
+    capacity: 100 m**3
+  expect:
+    warnings:
+    - overflow
+    results:
+      peak_volume:
+        value: 100.0
+        unit: m**3
+        rel_tol: 0.0002
+      peak_time:
+        value: 48.17394
+        unit: min
+        rel_tol: 0.002
+      peak_inflow:
+        value: 1200.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      peak_pumped:
+        value: 500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      inflow_volume:
+        value: 1800.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      pumped_volume:
+        value: 1267.927
+        unit: m**3
+        rel_tol: 0.0005
+      spilled_volume:
+        value: 522.994333
+        unit: m**3
+        rel_tol: 0.001
+      final_volume:
+        value: 9.07866667
+        unit: m**3
+        rel_tol: 0.02
+      starts:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_volume:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-06
+- id: Q-5005-V3
+  title: Constant inflow with steady cycles
+  kind: hand_calculation
+  source: '100 m³/h in, 300 m³/h out, 20 m³ between the levels: one cycle takes 0.2 h + 0.1 h, ten cycles 180 min.'
+  inputs:
+    inflow:
+    - time: 0 min
+      flow: 100 m**3/h
+    - time: 180.00000000000003 min
+      flow: 100 m**3/h
+    pumps:
+    - flow: 300 m**3/h
+      start_volume: 30 m**3
+      stop_volume: 10 m**3
+    initial_volume: 10 m**3
+  expect:
+    no_warnings: true
+    results:
+      peak_volume:
+        value: 30.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      peak_time:
+        value: 12.0
+        unit: min
+        rel_tol: 1.0e-06
+      starts:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pumped_volume:
+        value: 300.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      final_volume:
+        value: 10.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      spilled_volume:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-06
+- id: Q-5005-V4
+  title: Pumps too small
+  kind: hand_calculation
+  source: '1000 m³/h for one hour against 400 m³/h: the pump starts after 0.6 min.'
+  inputs:
+    inflow:
+    - time: 0 min
+      flow: 1000 m**3/h
+    - time: 60 min
+      flow: 1000 m**3/h
+    pumps:
+    - flow: 400 m**3/h
+      start_volume: 10 m**3
+      stop_volume: 2 m**3
+  expect:
+    warnings:
+    - still_filling
+    results:
+      peak_volume:
+        value: 604.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      peak_time:
+        value: 60.0
+        unit: min
+        rel_tol: 1.0e-06
+      pumped_volume:
+        value: 396.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      starts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5005-B1
+  title: Storage below the first start level
+  kind: boundary
+  source: 5 m³ come in, the pump starts at 5.1 m³.
+  inputs:
+    inflow:
+    - time: 0 min
+      flow: 10 m**3/h
+    - time: 30 min
+      flow: 10 m**3/h
+    pumps:
+    - flow: 100 m**3/h
+      start_volume: 5.1 m**3
+      stop_volume: 1 m**3
+    capacity: 8 m**3
+  expect:
+    no_warnings: true
+    results:
+      peak_volume:
+        value: 5.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      starts:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      pumped_volume:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-06
+      free_volume:
+        value: 3.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: Q-5005-R1
+  title: Times out of order
+  kind: reject
+  source: 30 min before 20 min.
+  inputs:
+    inflow:
+    - time: 0 min
+      flow: 0 m**3/h
+    - time: 30 min
+      flow: 100 m**3/h
+    - time: 20 min
+      flow: 0 m**3/h
+    pumps:
+    - flow: 100 m**3/h
+      start_volume: 5 m**3
+      stop_volume: 1 m**3
+  expect_error: invalid_value
+- id: Q-5005-R2
+  title: Stop above start
+  kind: reject
+  source: 5 and 10 m³.
+  inputs:
+    inflow:
+    - time: 0 min
+      flow: 0 m**3/h
+    - time: 30 min
+      flow: 100 m**3/h
+    pumps:
+    - flow: 100 m**3/h
+      start_volume: 5 m**3
+      stop_volume: 10 m**3
+  expect_error: invalid_value

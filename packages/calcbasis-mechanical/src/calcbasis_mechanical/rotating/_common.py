@@ -526,3 +526,54 @@ BLADE_LOAD = _own(
     "Fan blade under centrifugal load",
     "The blade is a flat strip between two plates; its own mass times the centrifugal acceleration bends it.",
 )
+RADIAL_THRUST = Source(
+    title="Radial thrust",
+    publisher="KSB, Centrifugal Pump Lexicon",
+    section="Radial force on the impeller",
+    license_status="citation_only",
+    url="https://ksb.com/en-global/centrifugal-pump-lexicon/article/radial-thrust-1115816",
+    note="Force from the head, the outer diameter and the outlet width with a coefficient. For pumps with a vaned "
+    "diffuser 0.09 is the upper estimate; for volutes the page only has a chart, so the user enters the value.",
+)
+OVERHANG_BEAM = _own(
+    "Shaft with an overhung impeller", "Beam on two bearings with a load beyond one of them, by the energy method."
+)
+SLURRY = _own(
+    "Mixture of solids and liquid in a pump",
+    "Mass balance of the mixture; the pump gives less head of mixture than of water, and the power follows from both ratios.",
+)
+HOUSING_HEAT = _own(
+    "Heat balance of a bearing housing",
+    "Heat made or conducted in equals heat to the air plus heat to the cooling water.",
+)
+DAMPENER = Source(
+    title="Sizing pulsation dampeners for reciprocating pumps",
+    publisher="Pumps & Systems",
+    section="Dampener volume from the pump constant",
+    license_status="citation_only",
+    url="https://www.pumpsandsystems.com/sizing-pulsation-dampeners-reciprocating-pumps",
+    note="Constants of 1.5, 2 and 7 for one, two and three cylinders, correction for temperature and pressure. Its "
+    "example with three cylinders is a verification case.",
+)
+PUMP_AS_TURBINE = Source(
+    title="Using a statistical-numerical procedure for the selection of pumps running as turbines to be applied in water pipelines: study cases",
+    publisher="Journal of Sustainable Development of Energy, Water and Environment Systems",
+    year=2018,
+    section="Equations (1) to (5), tables 2 and 4",
+    license_status="citation_only",
+    url="https://hrcak.srce.hr/file/295885",
+    note="S. Barbarelli, M. Amelio and G. Florio, volume 6, issue 2, pages 323 to 340. Fits to tested pumps with specific speeds of 10 to 70; head within "
+    "about 20 % and flow within about 15 %. Its two site examples are verification cases within 3 %.",
+)
+STORAGE = _own(
+    "Storage between a varying inflow and pumps",
+    "The volume changes by inflow less pumped flow; pumps start and stop at fixed volumes.",
+)
+JET_MIXING = _own(
+    "Momentum balance of a jet that mixes in a tube",
+    "Continuity, momentum and energy of a jet and the air around it in a tube of constant area.",
+)
+MOTOR_LOSSES = _own(
+    "Two-part loss model of a motor",
+    "Losses are a constant part plus a part that grows with the square of the load.",
+)

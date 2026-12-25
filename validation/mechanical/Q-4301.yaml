@@ -1,0 +1,155 @@
+calculation: mechanical/Q-4301
+cases:
+- id: Q-4301-V1
+  title: Site Casali of the source
+  kind: published
+  source: The paper picks a pump of 91.29 m³/h and 63.21 m; it reads the factors as 1.57 and 1.95.
+  inputs:
+    site_flow: 143.5 m**3/h
+    site_head: 123.4 m
+    speed: 2950 rpm
+    efficiency: 0.65
+  expect:
+    warnings: &id001
+    - scatter
+    results:
+      pump_flow:
+        value: 91.29
+        unit: m**3/h
+        rel_tol: 0.01
+      pump_head:
+        value: 63.21
+        unit: m
+        rel_tol: 0.03
+      flow_factor:
+        value: 1.57
+        unit: '1'
+        rel_tol: 0.01
+      head_factor:
+        value: 1.95
+        unit: '1'
+        rel_tol: 0.03
+      turbine_specific_speed:
+        value: 15.91
+        unit: '1'
+        rel_tol: 0.002
+- id: Q-4301-V2
+  title: Site Sersale of the source
+  kind: published
+  source: 164.5 m³/h at 126.2 m; the paper gives 105.50 m³/h and 66.43 m.
+  inputs:
+    site_flow: 164.5 m**3/h
+    site_head: 126.2 m
+    speed: 2950 rpm
+    efficiency: 0.65
+  expect:
+    warnings: *id001
+    results:
+      pump_flow:
+        value: 105.5
+        unit: m**3/h
+        rel_tol: 0.01
+      pump_head:
+        value: 66.43
+        unit: m
+        rel_tol: 0.03
+      turbine_specific_speed:
+        value: 16.75
+        unit: '1'
+        rel_tol: 0.002
+- id: Q-4301-V3
+  title: Small site with a generator
+  kind: cross_check
+  source: Fixed point iteration instead of root search; 6000 h per year.
+  inputs:
+    site_flow: 120 m**3/h
+    site_head: 18 m
+    speed: 1500 rpm
+    efficiency: 0.75
+    electrical_efficiency: 0.9
+    hours: 6000 hour
+  expect:
+    warnings: *id001
+    results:
+      pump_flow:
+        value: 83.902052
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pump_head:
+        value: 11.9405104
+        unit: m
+        rel_tol: 1.0e-06
+      pump_flow_low:
+        value: 72.9583061
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pump_flow_high:
+        value: 98.7082965
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pump_head_low:
+        value: 9.9504253
+        unit: m
+        rel_tol: 1.0e-06
+      pump_head_high:
+        value: 14.925638
+        unit: m
+        rel_tol: 1.0e-06
+      flow_factor:
+        value: 1.43023916
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_factor:
+        value: 1.50747325
+        unit: '1'
+        rel_tol: 1.0e-06
+      pump_specific_speed:
+        value: 35.649967
+        unit: '1'
+        rel_tol: 1.0e-06
+      turbine_specific_speed:
+        value: 31.3383591
+        unit: '1'
+        rel_tol: 1.0e-06
+      power:
+        value: 3.97169325
+        unit: kW
+        rel_tol: 1.0e-06
+      annual_energy:
+        value: 23.8301595
+        unit: MWh
+        rel_tol: 1.0e-06
+- id: Q-4301-B1
+  title: Lower end of the fits
+  kind: boundary
+  source: Pump of specific speed 10.
+  inputs:
+    site_flow: 1.770119979932 m**3/h
+    site_head: 10 m
+    speed: 1500 rpm
+    efficiency: 0.5
+  expect:
+    warnings: *id001
+    results:
+      pump_specific_speed:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_factor:
+        value: 2.932505
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_factor:
+        value: 1.756875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4301-R1
+  title: High head and little flow
+  kind: reject
+  source: 5 m³/h at 100 m.
+  inputs:
+    site_flow: 5 m**3/h
+    site_head: 100 m
+    speed: 2950 rpm
+    efficiency: 0.65
+  expect_error: out_of_scope

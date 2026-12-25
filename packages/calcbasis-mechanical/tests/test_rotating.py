@@ -558,3 +558,42 @@ def test_polytropic_work_lies_between_the_isentropic_and_the_real_work():
         isentropic_enthalpy=f"{3.5 * 300 * 0.8 * 3 ** (-1 / 1.4)} kJ/kg",
     )
     assert r["isentropic_efficiency"] < r["polytropic_efficiency"] < 1.0
+
+
+def test_storage_keeps_the_water_balance():
+    inflow = [
+        {"time": f"{t} min", "flow": f"{q} m**3/h"} for t, q in ((0, 100), (20, 900), (50, 1500), (90, 300), (300, 0))
+    ]
+    pumps = [
+        {"flow": "350 m**3/h", "start_volume": "15 m**3", "stop_volume": "3 m**3"},
+        {"flow": "350 m**3/h", "start_volume": "40 m**3", "stop_volume": "10 m**3"},
+        {"flow": "350 m**3/h", "start_volume": "60 m**3", "stop_volume": "20 m**3"},
+    ]
+    r = _run("Q-5005", inflow=inflow, pumps=pumps, capacity="120 m**3", initial_volume="8 m**3")
+    assert r["spilled_volume"] > 0.0
+    left = 8.0 + r["inflow_volume"] - r["pumped_volume"] - r["spilled_volume"]
+    assert r["final_volume"] == pytest.approx(left, abs=1e-6)
+
+
+def test_ejector_draws_less_against_a_higher_back_pressure():
+    base = {"primary_flow": "300 m**3/h", "nozzle_diameter": "50 mm", "tube_diameter": "120 mm", "recovery": 0.7}
+    flows = [_run("Q-8404", back_pressure=f"{p} Pa", **base)["entrained_flow"] for p in (0, 50, 100, 200)]
+    assert flows == sorted(flows, reverse=True)
+
+
+def test_compressor_stages_keep_the_work_and_the_tip_speed_limit():
+    for limit in (180, 240, 330):
+        r = _run(
+            "Q-7101",
+            suction_flow="8000 m**3/h",
+            polytropic_work="95 kJ/kg",
+            head_coefficient=0.48,
+            flow_coefficient=0.07,
+            largest_tip_speed=f"{limit} m/s",
+            suction_temperature="30 degC",
+            molar_mass="19 g/mol",
+            heat_capacity_ratio=1.27,
+            polytropic_efficiency=0.79,
+        )
+        assert r["tip_speed"] <= limit * (1.0 + 1e-12)
+        assert r["stages"] * 0.48 * r["tip_speed"] ** 2 == pytest.approx(95000.0, rel=1e-9)

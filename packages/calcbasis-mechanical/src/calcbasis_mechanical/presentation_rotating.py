@@ -25,8 +25,8 @@ ROTATING_GROUPS = {
             "with dissolved gas, height above the water, Thoma number, the largest speed for a suction "
             "head, head from gauge readings and the uncertainty of a test, the least efficiency of the "
             "European Union, theoretical head from the velocity triangles, volute sections, leakage of "
-            "wear rings, axial thrust and balance drums, seal flush, motor overload over the curve, and "
-            "the blade pass frequency."
+            "wear rings, slurry pumps, axial and radial thrust, balance drums, the temperature of bearing "
+            "housings, seal flush, motor overload over the curve, and the blade pass frequency."
         ),
     },
     "displacement-pumps": {
@@ -36,18 +36,18 @@ ROTATING_GROUPS = {
             "Flow and pulsation of plunger and piston pumps, their volumetric efficiency at high "
             "pressure, valves, rod load and crank torque, the acceleration head in the suction line, slip "
             "of gear, lobe and screw pumps, peristaltic and air operated diaphragm pumps, the time to "
-            "prime a suction line, the setting of chemical metering pumps, liquid jet pumps, hand pumps, "
-            "and turbines that recover power from a liquid."
+            "prime a suction line, pulsation dampeners, the setting of chemical metering pumps, liquid "
+            "jet pumps, hand pumps, and turbines that recover power from a liquid."
         ),
     },
     "pump-stations": {
         "name": "Pump stations",
         "name_zh": "泵站",
         "description": (
-            "Wet wells with their volume and switching levels, starting time and run-down of pumps, "
-            "pressure tanks, pressure zones of tall buildings, closed loops with their expansion vessel, "
-            "primary and secondary pumping, boiler feed pumps, irrigation and solar pumps, booster "
-            "stations on long pipelines, and pumping from tank to tank."
+            "Wet wells with their volume and switching levels, storage during a storm, starting time and "
+            "run-down of pumps, pressure tanks, pressure zones of tall buildings, closed loops with their "
+            "expansion vessel, primary and secondary pumping, boiler feed pumps, irrigation and solar "
+            "pumps, booster stations on long pipelines, and pumping from tank to tank."
         ),
     },
     "fans-ducts": {
@@ -59,7 +59,7 @@ ROTATING_GROUPS = {
             "fans and on bends and flexible connectors, the correction for altitude, temperature and "
             "compressibility, the heat that a fan gives the air, pressure loss of a duct run, duct sizes "
             "by equal friction and static regain, exhaust hoods, ducts that carry dust, stacks with their "
-            "draft, and jet fans in tunnels."
+            "draft, air ejectors, and jet fans in tunnels."
         ),
     },
     "gas-compression": {
@@ -67,10 +67,10 @@ ROTATING_GROUPS = {
         "name_zh": "气体压缩",
         "description": (
             "Work and discharge temperature of a compression, properties of gas mixtures, efficiencies, "
-            "flow at actual, normal and standard conditions, stages with intercooling, heat and "
-            "condensate of coolers, settle-out pressure, compressor curves with another gas or speed, "
-            "surge margin and recycle flow, choke flow, refrigeration compressors, and aeration blowers "
-            "with their site conditions."
+            "the first choice of a centrifugal compressor, flow at actual, normal and standard "
+            "conditions, stages with intercooling, heat and condensate of coolers, settle-out pressure, "
+            "compressor curves with another gas or speed, surge margin and recycle flow, choke flow, "
+            "refrigeration compressors, and aeration blowers with their site conditions."
         ),
     },
     "displacement-compressors": {
@@ -99,11 +99,11 @@ ROTATING_GROUPS = {
         "name_zh": "膨胀机、驱动、维护与噪声",
         "description": (
             "Power and outlet temperature of gas expanders, power from the pressure drop at gas stations, "
-            "steam turbines as drives, the load of motors from measurements, motors on frequency "
-            "converters, fluid couplings for speed control, the best time to overhaul a worn machine, "
-            "loads on the base of a machine set, cooling with expanded air, the noise of pumps, fans, "
-            "motors and air compressors, and the sound level of several machines outdoors or in a plant "
-            "room."
+            "steam turbines as drives, pumps that run as turbines, the load of motors from measurements "
+            "and their efficiency at part load, motors on frequency converters, fluid couplings for speed "
+            "control, the best time to overhaul a worn machine, loads on the base of a machine set, "
+            "cooling with expanded air, the noise of pumps, fans, motors and air compressors, and the "
+            "sound level of several machines outdoors or in a plant room."
         ),
     },
 }
@@ -528,6 +528,22 @@ ROTATING = {
             r"NPSH_g = \frac{p_1 - p_g}{\rho g}",
         ],
     },
+    "mechanical/Q-2205": {
+        "group": "centrifugal-pumps",
+        "slug": "q-2205-slurry-pump-duty",
+        "featured_case": "Q-2205-V1",
+        "guidance": (
+            "Pump curves are drawn for water, so look up the pump at the head on water, not at the head "
+            "of slurry. Check the motor also for the densest slurry that can occur and for the flow at "
+            "the end of the curve."
+        ),
+        "formulas_latex": [
+            r"\rho_m = \rho_l + C_v (\rho_s - \rho_l), \quad C_w = \frac{C_v \rho_s}{\rho_m}",
+            r"H_w = \frac{H_m}{R_H}",
+            r"P = \frac{\rho_m g Q H_m}{R_\eta \eta_w}, \quad P_M = k P",
+            r"m_s = C_v \rho_s Q",
+        ],
+    },
     "mechanical/Q-2206": {
         "group": "centrifugal-pumps",
         "slug": "q-2206-slurry-pumps-in-series",
@@ -692,6 +708,23 @@ ROTATING = {
             r"F_a = F_i + F_x - F_d",
         ],
     },
+    "mechanical/Q-3105": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3105-pump-radial-thrust-shaft",
+        "featured_case": "Q-3105-V1",
+        "guidance": (
+            "A volute gives its smallest radial thrust near the best flow and much more at low flow and "
+            "at overload, so run the calculation for the least flow that is allowed. Pass the bearing "
+            "loads on to a bearing life calculation, and keep the deflection well below the radial "
+            "clearance."
+        ),
+        "formulas_latex": [
+            r"F_r = K \rho g H D B",
+            r"F_A = F \left(1 + \frac{a}{l}\right), \quad F_B = F \frac{a}{l}",
+            r"M = F a, \quad \sigma = \frac{32 M}{\pi d_a^3}",
+            r"y = \frac{F a^2}{3 E} \left(\frac{a}{I_a} + \frac{l}{I_l}\right), \quad I = \frac{\pi d^4}{64}",
+        ],
+    },
     "mechanical/Q-3106": {
         "group": "centrifugal-pumps",
         "slug": "q-3106-vertical-pump-thrust",
@@ -768,6 +801,21 @@ ROTATING = {
             r"P_h = P_e + P_f, \quad \Delta t = \frac{P_h}{\rho Q_c c}",
             r"Q_{min} = \frac{P_h}{\rho c (t_s - \Delta t_r - t_1)}",
             r"t_b = \frac{\rho V c (t_s - t_1)}{P_h}",
+        ],
+    },
+    "mechanical/Q-3306": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3306-bearing-housing-temperature",
+        "featured_case": "Q-3306-V1",
+        "guidance": (
+            "Take the friction heat from a bearing calculation. Still air gives a small heat transfer "
+            "coefficient, a fan on the shaft a much larger one. If the housing runs too hot, look first "
+            "at too much oil or grease, then at fins or a fan, and at cooling water last."
+        ),
+        "formulas_latex": [
+            r"t_o = t_a + \frac{P_f + P_c}{\alpha A}",
+            r"P_a = \alpha A (t_z - t_a), \quad P_w = P_f + P_c - P_a",
+            r"q_w = \frac{P_w}{\rho c \Delta t}, \quad A_o = \frac{P_f + P_c}{\alpha (t_z - t_a)}",
         ],
     },
     "mechanical/Q-4001": {
@@ -849,6 +897,21 @@ ROTATING = {
             r"h(\varphi) = \frac{L}{g A} \frac{dq}{dt} + h_f \left( \frac{q}{Q} \right)^2, \quad h_w = \max_\varphi h(\varphi)",
             r"NPSH_m = \frac{p_s - p_v}{\rho g} + H_z - h_f",
             r"NPSH_a = \frac{p_s - p_v}{\rho g} + H_z - h_w",
+        ],
+    },
+    "mechanical/Q-4006": {
+        "group": "displacement-pumps",
+        "slug": "q-4006-pulsation-dampener-pump-constant",
+        "featured_case": "Q-4006-V1",
+        "guidance": (
+            "Take the least operating pressure for the precharge: below it the bladder rests on the "
+            "bottom and the dampener does nothing. Compare the result with the accumulator method, which "
+            "works with the gas law instead of a constant."
+        ),
+        "formulas_latex": [
+            r"V_s = \frac{\pi}{4} d^2 s",
+            r"V_o = \frac{V_s}{r \delta C}, \quad C = 1.5,\ 2,\ 7",
+            r"k = \frac{T_{max}}{T_{min}} \frac{p_{max}}{p_{min}}, \quad V = k V_o",
         ],
     },
     "mechanical/Q-4007": {
@@ -1030,6 +1093,23 @@ ROTATING = {
             r"P = F_h i s n, \quad P_h = \rho g Q H",
         ],
     },
+    "mechanical/Q-4301": {
+        "group": "expanders-drives-noise",
+        "slug": "q-4301-pump-as-turbine-selection",
+        "featured_case": "Q-4301-V1",
+        "guidance": (
+            "Look for a pump whose best point in pump mode lies near the flow and head found, and inside "
+            "the spread. A pump as a turbine has no guide vanes, so its efficiency falls fast away from "
+            "its best point: put a bypass beside it when the flow of the site changes."
+        ),
+        "formulas_latex": [
+            r"C_H = -0.000025 n_P^3 + 0.003615 n_P^2 - 0.177396 n_P + 4.369965",
+            r"C_Q = 0.000221 n_P^2 - 0.022823 n_P + 1.963005",
+            r"n_T = \frac{n \sqrt{Q_T}}{H_T^{3/4}} = n_P \frac{\sqrt{C_Q}}{C_H^{3/4}}",
+            r"Q_P = \frac{Q_T}{C_Q}, \quad H_P = \frac{H_T}{C_H}",
+            r"P = \rho g Q_T H_T \eta_T \eta_g",
+        ],
+    },
     "mechanical/Q-4303": {
         "group": "displacement-pumps",
         "slug": "q-4303-hydraulic-power-recovery-turbine",
@@ -1076,6 +1156,21 @@ ROTATING = {
             r"z_1 = z_0 + \max \left( \frac{V_1}{A};\ h_s \right)",
             r"z_{sk} = z_0 + (k - 1) h_s, \quad z_k = \max \left( z_{sk} + \frac{V_k}{A};\ z_{k-1} + h_s \right)",
             r"z_a = z_{last} + h_s, \quad t_f = \frac{60 A (z_f - z_a)}{Q_i}",
+        ],
+    },
+    "mechanical/Q-5005": {
+        "group": "pump-stations",
+        "slug": "q-5005-pump-station-storage-routing",
+        "featured_case": "Q-5005-V1",
+        "guidance": (
+            "Enter the start and stop levels as volumes, from the table of level against volume of the "
+            "station. Run the case once more without the largest pump: the station should still hold the "
+            "storm then. Keep adding points of the inflow until the pumps have emptied the storage."
+        ),
+        "formulas_latex": [
+            r"\frac{dV}{dt} = Q_{in}(t) - \sum Q_i",
+            r"\text{on at } V = V_{1,i}, \quad \text{off at } V = V_{2,i}",
+            r"V_e = V_0 + V_{in} - V_{out} - V_s",
         ],
     },
     "mechanical/Q-5101": {
@@ -1645,6 +1740,24 @@ ROTATING = {
             r"q = \frac{m_g}{3600} \left[ c_p (t_2 - t_3) + Y_1 (2501 + 1.86\, t_2) - Y_3 (2501 + 1.86\, t_3) - (Y_1 - Y_3)\, 4.186\, t_3 \right]",
             r"q_s = \frac{m_g (c_p + 1.86\, Y_1) (t_2 - t_3)}{3600}",
             r"m_k = \frac{3600\, q}{4.186\, \Delta t_w}",
+        ],
+    },
+    "mechanical/Q-7101": {
+        "group": "gas-compression",
+        "slug": "q-7101-centrifugal-compressor-preselection",
+        "featured_case": "Q-7101-V1",
+        "guidance": (
+            "Start with the coefficients of a similar machine. When the last flow coefficient gets very "
+            "small, its impeller is narrow and loses efficiency: raise the speed with a smaller diameter, "
+            "or put the last stages on a second shaft. The tip speed is limited by strength for light gas "
+            "and by the Mach number for heavy gas."
+        ),
+        "formulas_latex": [
+            r"i = \left\lceil \frac{w_p}{\psi u_{max}^2} \right\rceil, \quad u = \sqrt{\frac{w_p}{i \psi}}",
+            r"D = \sqrt{\frac{4 Q_1}{\pi \varphi_1 u}}, \quad n = \frac{u}{\pi D}",
+            r"Ma_u = \frac{u}{\sqrt{k Z R T_1}}",
+            r"m = \frac{k - 1}{k \eta_p}, \quad \theta = 1 + \frac{m w}{Z R T_1}, \quad \Pi = \theta^{1/m}",
+            r"\varphi_i = \varphi_1 \theta^{1 - 1/m}, \quad w = w_p \frac{i - 1}{i}",
         ],
     },
     "mechanical/Q-7103": {
@@ -2309,6 +2422,22 @@ ROTATING = {
             r"Q_c = m_c r + (m_v c_v + m_g c_g)(t_1 - t_2)",
         ],
     },
+    "mechanical/Q-8404": {
+        "group": "fans-ducts",
+        "slug": "q-8404-air-ejector-venturi-exhaust",
+        "featured_case": "Q-8404-V1",
+        "guidance": (
+            "Without back pressure a wide tube draws much gas; with back pressure a narrow one works "
+            "better, so try several tube diameters. Give the tube a length of several diameters and add a "
+            "slim diffuser, which raises the drawn flow most."
+        ),
+        "formulas_latex": [
+            r"p_1 = -(1 + \zeta_2) \frac{\rho_2 c_2^2}{2}",
+            r"(p_3 - p_1) A_3 = \rho_1 Q_1 c_1 + \rho_2 Q_2 c_2 - \rho_3 Q_3 c_3 - \zeta_3 \frac{\rho_3 c_3^2}{2} A_3",
+            r"p_b = p_3 + C_p \frac{\rho_3 c_3^2}{2}",
+            r"p_o = p_1 + \frac{\rho_1 c_1^2}{2}, \quad \eta = \frac{Q_2 p_b}{Q_1 (p_o - p_b)}",
+        ],
+    },
     "mechanical/Q-9001": {
         "group": "expanders-drives-noise",
         "slug": "q-9001-gas-expander-power",
@@ -2388,6 +2517,21 @@ ROTATING = {
             r"y_I = \frac{I}{I_N} \cdot \frac{U}{U_N}",
             r"y_s = \frac{N_s - N}{N_s - N_N} \left( \frac{U_N}{U} \right)^2",
             r"P = y P_N",
+        ],
+    },
+    "mechanical/Q-9102": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9102-motor-part-load-efficiency",
+        "featured_case": "Q-9102-V1",
+        "guidance": (
+            "Take both efficiencies from the same data sheet. Use the result for the energy cost of a "
+            "motor that runs at part load for long, and compare it with a smaller motor by a second run."
+        ),
+        "formulas_latex": [
+            r"P_v = P_0 + P_L x^2, \quad x = \frac{P}{P_N}",
+            r"P_0 + P_L = P_N \left(\frac{1}{\eta_N} - 1\right), \quad P_0 + P_L x_T^2 = x_T P_N \left(\frac{1}{\eta_T} - 1\right)",
+            r"\eta = \frac{P}{P + P_v}",
+            r"x_b = \sqrt{\frac{P_0}{P_L}}",
         ],
     },
     "mechanical/Q-9106": {
