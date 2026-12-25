@@ -1,0 +1,224 @@
+calculation: mechanical/Q-5006
+cases:
+- id: Q-5006-V1
+  title: Large pump at a scale of 1 to 10
+  kind: hand_calculation
+  source: Equal Froude numbers solved for the velocity of the model; the largest scale by a root search on the Reynolds
+    and Weber numbers.
+  inputs:
+    flow: 18000 m**3/h
+    throat_diameter: 1400 mm
+    scale: 10
+    submergence: 3 m
+    meter_speed: 8 rpm
+    velocities:
+    - velocity: 1.02 m/s
+    - velocity: 1.05 m/s
+    - velocity: 0.99 m/s
+    - velocity: 1.04 m/s
+  expect:
+    no_warnings: true
+    results:
+      model_flow:
+        value: 56.9209979
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      raised_flow:
+        value: 85.3814968
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      model_diameter:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      model_velocity:
+        value: 1.02712678
+        unit: m/s
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 3.16227766
+        unit: '1'
+        rel_tol: 1.0e-06
+      froude:
+        value: 0.876596427
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 143252.408
+        unit: '1'
+        rel_tol: 1.0e-06
+      weber:
+        value: 2026.84439
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_scale:
+        value: 28.3565757
+        unit: '1'
+        rel_tol: 1.0e-06
+      model_submergence:
+        value: 0.3
+        unit: m
+        rel_tol: 1.0e-06
+      swirl_angle:
+        value: 3.26771365
+        unit: deg
+        rel_tol: 1.0e-06
+      velocity_spread:
+        value: 0.0585365854
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5006-V2
+  title: Swirl allowed for a short time only
+  kind: hand_calculation
+  source: Equal Froude numbers solved for the velocity of the model; the largest scale by a root search on the Reynolds
+    and Weber numbers.
+  inputs:
+    flow: 9000 m**3/h
+    throat_diameter: 1000 mm
+    scale: 8
+    meter_speed: 18 rpm
+    meter_diameter: 125 mm
+  expect:
+    warnings:
+    - swirl_short_time
+    results:
+      model_flow:
+        value: 49.7184456
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      raised_flow:
+        value: 74.5776683
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      model_diameter:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+      model_velocity:
+        value: 1.1253954
+        unit: m/s
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 2.82842712
+        unit: '1'
+        rel_tol: 1.0e-06
+      froude:
+        value: 1.01645882
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 140140.929
+        unit: '1'
+        rel_tol: 1.0e-06
+      weber:
+        value: 2172.52383
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_scale:
+        value: 22.3555733
+        unit: '1'
+        rel_tol: 1.0e-06
+      swirl_angle:
+        value: 5.97612556
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Q-5006-V3
+  title: Too small a model in cold water with uneven flow
+  kind: hand_calculation
+  source: Equal Froude numbers solved for the velocity of the model; the largest scale by a root search on the Reynolds
+    and Weber numbers.
+  inputs:
+    flow: 3600 m**3/h
+    throat_diameter: 800 mm
+    scale: 20
+    density: 999.7 kg/m**3
+    viscosity: 1.306 mPa*s
+    surface_tension: 74.2 mN/m
+    velocities:
+    - velocity: 0.4 m/s
+    - velocity: 0.5 m/s
+    - velocity: 0.45 m/s
+  expect:
+    warnings:
+    - low_reynolds
+    - low_weber
+    - uneven_flow
+    results:
+      model_flow:
+        value: 2.01246118
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      raised_flow:
+        value: 3.01869177
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      model_diameter:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      model_velocity:
+        value: 0.44485159
+        unit: m/s
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 4.47213595
+        unit: '1'
+        rel_tol: 1.0e-06
+      froude:
+        value: 0.710272194
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 13620.7698
+        unit: '1'
+        rel_tol: 1.0e-06
+      weber:
+        value: 106.648824
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_scale:
+        value: 11.814543
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_spread:
+        value: 0.222222222
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5006-B1
+  title: Exactly the largest scale
+  kind: boundary
+  source: Scale from the condition that one of the numbers is at its least value.
+  inputs:
+    flow: 10000 m**3/h
+    throat_diameter: 1000 mm
+    scale: 23.982298531
+  expect:
+    no_warnings: true
+    results:
+      largest_scale:
+        value: 23.9822985
+        unit: '1'
+        rel_tol: 1.0e-06
+      model_diameter:
+        value: 41.6974211
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-5006-R1
+  title: Meter diameter without its speed
+  kind: reject
+  source: meter_speed is left out.
+  inputs:
+    flow: 9000 m**3/h
+    throat_diameter: 1000 mm
+    scale: 8
+    meter_diameter: 125 mm
+  expect_error: missing_input
+- id: Q-5006-R2
+  title: Model larger than the intake
+  kind: reject
+  source: A scale below one is not accepted.
+  inputs:
+    flow: 9000 m**3/h
+    throat_diameter: 1000 mm
+    scale: 0.5
+  expect_error: out_of_scope

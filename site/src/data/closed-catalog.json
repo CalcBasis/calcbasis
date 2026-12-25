@@ -354160,6 +354160,1983 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/Q-7306",
+      "name": "First layout of a multistage axial compressor",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Number of stages, annulus, blade heights and stage pressure ratios of a multistage axial compressor from flow, pressure ratio and speed, with the diffusion factors of all rotors and stators kept below a limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Mass flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Total pressure at the inlet, absolute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "inlet_temperature",
+          "description": "Total temperature at the inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Total pressure at the outlet over that at the inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Π",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Π"
+        },
+        {
+          "name": "speed",
+          "description": "Speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "polytropic_efficiency",
+          "description": "Polytropic efficiency of the stages, total to total.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_p"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of the specific heats cp/cv of the gas at the mean temperature (1.4 for air).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "axial_velocity",
+          "description": "Axial velocity at the inlet of the first rotor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "c_{a}"
+        },
+        {
+          "name": "outlet_axial_velocity",
+          "description": "Axial velocity behind the last stage. Without it the axial velocity stays the same; between it changes in equal steps.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_e",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "c_{e}"
+        },
+        {
+          "name": "hub_ratio",
+          "description": "Hub over tip at the first rotor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "layout",
+          "description": "Diameter that stays the same through the machine.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "constant_tip",
+            "constant_mean",
+            "constant_hub"
+          ],
+          "default": {
+            "value": "constant_tip",
+            "reason": "straight casing"
+          }
+        },
+        {
+          "name": "swirl_angle",
+          "description": "Angle of the flow before each rotor from the axis at the mean radius, positive with the rotation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no guide vanes",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "rotor_solidity",
+          "description": "Chord over spacing of the rotor blades at the mean radius.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\sigma_{r}"
+        },
+        {
+          "name": "stator_solidity",
+          "description": "Chord over spacing of the stator blades.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\sigma_{s}"
+        },
+        {
+          "name": "limit",
+          "description": "Largest diffusion factor allowed at the mean radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 0.8,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "limit used in the example of the source for the number of stages",
+            "unit": "1"
+          },
+          "symbol_latex": "D_{z}"
+        },
+        {
+          "name": "blockage",
+          "description": "Share of the annulus that the boundary layers take.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the whole annulus is open",
+            "unit": "1"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "stages",
+          "description": "Number of stages. Without it the smallest number within the limit is found.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stage_number",
+          "description": "Number of stages.",
+          "unit": "1",
+          "symbol": "Z_s",
+          "symbol_latex": "Z_{s}"
+        },
+        {
+          "name": "tip_diameter",
+          "description": "Tip diameter of the first rotor.",
+          "unit": "mm",
+          "symbol": "D_t1",
+          "symbol_latex": "D_{\\mathrm{t1}}"
+        },
+        {
+          "name": "hub_diameter",
+          "description": "Hub diameter of the first rotor.",
+          "unit": "mm",
+          "symbol": "D_h1",
+          "symbol_latex": "D_{\\mathrm{h1}}"
+        },
+        {
+          "name": "outlet_tip_diameter",
+          "description": "Tip diameter behind the last stage.",
+          "unit": "mm",
+          "symbol": "D_t2",
+          "symbol_latex": "D_{\\mathrm{t2}}"
+        },
+        {
+          "name": "outlet_hub_diameter",
+          "description": "Hub diameter behind the last stage.",
+          "unit": "mm",
+          "symbol": "D_h2",
+          "symbol_latex": "D_{\\mathrm{h2}}"
+        },
+        {
+          "name": "first_blade_height",
+          "description": "Height of the first rotor blades.",
+          "unit": "mm",
+          "symbol": "h_1",
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "last_blade_height",
+          "description": "Height of the last rotor blades.",
+          "unit": "mm",
+          "symbol": "h_z",
+          "symbol_latex": "h_{z}"
+        },
+        {
+          "name": "outlet_hub_ratio",
+          "description": "Hub over tip behind the last stage.",
+          "unit": "1",
+          "symbol": "ν_2",
+          "symbol_latex": "\\nu_{2}"
+        },
+        {
+          "name": "tip_speed",
+          "description": "Speed of the tips of the first rotor.",
+          "unit": "m/s",
+          "symbol": "u_t",
+          "symbol_latex": "u_{t}"
+        },
+        {
+          "name": "tip_mach",
+          "description": "Relative Mach number there, for a free vortex.",
+          "unit": "1",
+          "symbol": "Ma_t",
+          "symbol_latex": "\\mathrm{Ma}_{t}"
+        },
+        {
+          "name": "largest_rotor_diffusion",
+          "description": "Largest diffusion factor of the rotors.",
+          "unit": "1",
+          "symbol": "D_r",
+          "symbol_latex": "D_{r}"
+        },
+        {
+          "name": "largest_stator_diffusion",
+          "description": "Largest diffusion factor of the stators.",
+          "unit": "1",
+          "symbol": "D_s",
+          "symbol_latex": "D_{s}"
+        },
+        {
+          "name": "first_stage_ratio",
+          "description": "Pressure ratio of the first stage.",
+          "unit": "1",
+          "symbol": "Π_1",
+          "symbol_latex": "Π_{1}"
+        },
+        {
+          "name": "last_stage_ratio",
+          "description": "Pressure ratio of the last stage.",
+          "unit": "1",
+          "symbol": "Π_z",
+          "symbol_latex": "Π_{z}"
+        },
+        {
+          "name": "first_loading",
+          "description": "Work over the square of the blade speed, first stage.",
+          "unit": "1",
+          "symbol": "ψ_1",
+          "symbol_latex": "ψ_{1}"
+        },
+        {
+          "name": "first_flow_coefficient",
+          "description": "Axial velocity over blade speed, first stage.",
+          "unit": "1",
+          "symbol": "φ_1",
+          "symbol_latex": "\\varphi_1"
+        },
+        {
+          "name": "first_reaction",
+          "description": "Degree of reaction of the first stage.",
+          "unit": "1",
+          "symbol": "r_1",
+          "symbol_latex": "r_{1}"
+        },
+        {
+          "name": "last_reaction",
+          "description": "Degree of reaction of the last stage.",
+          "unit": "1",
+          "symbol": "r_z",
+          "symbol_latex": "r_{z}"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Total temperature at the outlet.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "efficiency",
+          "description": "Isentropic efficiency of the whole compressor.",
+          "unit": "1",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "power",
+          "description": "Power given to the gas.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stage_work",
+          "description": "Work of each stage.",
+          "unit": "kJ/kg",
+          "symbol": "w_s",
+          "symbol_latex": "w_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_2 = T_1·Π^((k − 1)/(k·η_p)), w = c_p·(T_2 − T_1), w_s = w/Z",
+          "latex": "T_2 = T_1 \\Pi^{(k - 1)/(k \\eta_p)}, \\quad w = c_p (T_2 - T_1), \\quad w_s = \\frac{w}{Z}"
+        },
+        {
+          "text": "A = m/(ρ·c_a·(1 − b)) = π/4·(D_t² − D_h²)",
+          "latex": "A = \\frac{m}{\\rho c_a (1 - b)} = \\frac{\\pi}{4} \\left( D_t^2 - D_h^2 \\right)"
+        },
+        {
+          "text": "c_u2 = c_u1 + w_s/u, c_u1 = c_a·tan α",
+          "latex": "c_{u2} = c_{u1} + \\frac{w_s}{u}, \\quad c_{u1} = c_a \\tan \\alpha"
+        },
+        {
+          "text": "D_r = 1 − w_2/w_1 + (c_u2 − c_u1)/(2·σ_r·w_1) ≤ D_z",
+          "latex": "D_r = 1 - \\frac{w_2}{w_1} + \\frac{c_{u2} - c_{u1}}{2 \\sigma_r w_1} \\le D_z"
+        },
+        {
+          "text": "D_s = 1 − c_3/c_2 + (c_u2 − c_u3)/(2·σ_s·c_2) ≤ D_z",
+          "latex": "D_s = 1 - \\frac{c_3}{c_2} + \\frac{c_{u2} - c_{u3}}{2 \\sigma_s c_2} \\le D_z"
+        },
+        {
+          "text": "η_s = (Π^((k − 1)/k) − 1)/(Π^((k − 1)/(k·η_p)) − 1)",
+          "latex": "\\eta_s = \\frac{\\Pi^{(k - 1)/k} - 1}{\\Pi^{(k - 1)/(k \\eta_p)} - 1}"
+        }
+      ],
+      "assumptions": [
+        "Equal work in all stages and the same polytropic efficiency.",
+        "Rotor inlet and outlet of a stage have the same mean radius and axial velocity; the axial velocity changes in the stators.",
+        "The mean radius halves the area of the annulus."
+      ],
+      "limitations": [
+        "A first layout along the mean radius. Hub and tip sections, blade angles and losses need the design of each stage.",
+        "The efficiency is an input and does not follow the loading.",
+        "Behaviour at part speed, surge and rotating stall are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NASA SP-36: Aerodynamic design of axial-flow compressors",
+          "license_status": "public_domain",
+          "publisher": "National Aeronautics and Space Administration",
+          "year": 1965,
+          "section": "Equations (28), (29), (54) and (266), chapters II and VII",
+          "url": "https://ntrs.nasa.gov/citations/19650013744",
+          "note": "Diffusion factor and the way in which speed, axial velocity and blade loading set the number of stages. The layout along the mean radius is worked out here from the balances of mass, energy and momentum."
+        }
+      ],
+      "related": [
+        "mechanical/Q-7304",
+        "mechanical/Q-7307",
+        "mechanical/Q-7009",
+        "mechanical/Q-7308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "axial compressor design",
+        "number of stages",
+        "multistage compressor",
+        "annulus",
+        "hub to tip ratio",
+        "diffusion factor",
+        "stage loading",
+        "blade height",
+        "mean line design",
+        "轴流压气机设计",
+        "多级轴流压缩机",
+        "级数",
+        "流道",
+        "轮毂比",
+        "扩散因子",
+        "叶片高度"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7306-axial-compressor-layout",
+      "guidance": "Start here with flow, pressure ratio and speed, and change the axial velocity and the hub ratio until tip Mach number, last blade height and number of stages suit. Then check single stages with Q-7304. Give outlet_axial_velocity to slow the flow towards the diffuser. It is part of the hosted service.",
+      "updated": "2026-12-25T15:59:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "12b3a69793ab12d5",
+      "featured_case": "Q-7306-5",
+      "featured_cases": [
+        {
+          "id": "Q-7306-5",
+          "title": "Inlet size, power and efficiency",
+          "kind": "hand_calculation",
+          "source": "Worked by hand from the formulas: continuity at the inlet and the polytropic temperature rise.",
+          "inputs": {
+            "mass_flow": "50 kg/s",
+            "inlet_pressure": "101.325 kPa",
+            "inlet_temperature": "15 degC",
+            "pressure_ratio": 8,
+            "speed": "9000 rpm",
+            "polytropic_efficiency": 0.89,
+            "heat_capacity_ratio": 1.4,
+            "molar_mass": "28.9647 g/mol",
+            "axial_velocity": "150 m/s",
+            "hub_ratio": 0.6,
+            "rotor_solidity": 1.3,
+            "stator_solidity": 1.3,
+            "stages": 12
+          },
+          "expect": {
+            "warnings": [
+              "transonic"
+            ],
+            "results": {
+              "tip_diameter": {
+                "value": 773.133702,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "power": {
+                "value": 13743.6793,
+                "unit": "kW",
+                "rel_tol": 1e-06
+              },
+              "efficiency": {
+                "value": 0.854631989,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "first_stage_ratio": {
+                "value": 1.26769672,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/Q-7308",
+      "name": "Working point of a compressor driven by its turbine",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Common working point of a compressor and the turbine on the same shaft from one speed line of each map, by the balance of flow, power and speed, with the pressure behind the turbine or the surplus power and the distance to surge.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "compressor_line",
+          "description": "Speed line of the compressor at its corrected speed, from surge to the largest flow.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "corrected_flow",
+              "description": "Flow at reference conditions.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "m_c",
+              "unit": "kg/s",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kg/s"
+              },
+              "symbol_latex": "m_c"
+            },
+            {
+              "name": "pressure_ratio",
+              "description": "Total pressure behind over that before.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Π_c",
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 60.0,
+                "unit": "1"
+              },
+              "symbol_latex": "Π_{c}"
+            },
+            {
+              "name": "efficiency",
+              "description": "Isentropic efficiency, total to total.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "η_c",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "\\eta_c"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 30
+        },
+        {
+          "name": "turbine_line",
+          "description": "Speed line of the turbine at its corrected speed, with rising expansion ratio.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "expansion_ratio",
+              "description": "Total pressure before over the pressure behind.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Π_t",
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 60.0,
+                "unit": "1"
+              },
+              "symbol_latex": "Π_{t}"
+            },
+            {
+              "name": "corrected_flow",
+              "description": "Flow at reference conditions.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "m_t",
+              "unit": "kg/s",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kg/s"
+              },
+              "symbol_latex": "m_{t}"
+            },
+            {
+              "name": "efficiency",
+              "description": "Isentropic efficiency for this ratio.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "η_t",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "\\eta_t"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 30
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "inlet_temperature",
+          "description": "Total temperature before the compressor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Total pressure before the compressor, absolute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "turbine_inlet_temperature",
+          "description": "Total temperature before the turbine.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_4",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_4"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Pressure behind the turbine, absolute. Without it the turbine drives only compressor and load, and this pressure is a result.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_6",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{6}"
+        },
+        {
+          "name": "load",
+          "description": "Power for accessories, bearings and other loads on the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_L",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the turbine drives the compressor only",
+            "unit": "kW"
+          },
+          "symbol_latex": "P_{L}"
+        },
+        {
+          "name": "fuel_air_ratio",
+          "description": "Fuel over air in the combustor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "mass of the fuel neglected",
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "bleed",
+          "description": "Share of the air taken off behind the compressor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.9,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no bleed",
+            "unit": "1"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "combustor_loss",
+          "description": "Pressure lost between compressor and turbine over the pressure behind the compressor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.9,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no loss",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{b}"
+        },
+        {
+          "name": "compressor_heat_capacity",
+          "description": "Specific heat at constant pressure in the compressor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_pc",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_{\\mathrm{pc}}"
+        },
+        {
+          "name": "compressor_heat_ratio",
+          "description": "Ratio of the specific heats in the compressor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "turbine_heat_capacity",
+          "description": "Specific heat at constant pressure in the turbine.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_pt",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_{\\mathrm{pt}}"
+        },
+        {
+          "name": "turbine_heat_ratio",
+          "description": "Ratio of the specific heats in the turbine.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "symbol_latex": "k_t"
+        },
+        {
+          "name": "reference_temperature",
+          "description": "Reference temperature of both maps.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 15.0,
+            "reason": "standard atmosphere at sea level",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{r}"
+        },
+        {
+          "name": "reference_pressure",
+          "description": "Reference pressure of both maps.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_r",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "standard atmosphere at sea level",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass_flow",
+          "description": "Air flow of the compressor.",
+          "unit": "kg/s",
+          "symbol": "m_1",
+          "symbol_latex": "m_{1}"
+        },
+        {
+          "name": "corrected_flow",
+          "description": "The same at reference conditions.",
+          "unit": "kg/s",
+          "symbol": "m_c1",
+          "symbol_latex": "m_{\\mathrm{c1}}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Pressure ratio of the compressor.",
+          "unit": "1",
+          "symbol": "Π_1",
+          "symbol_latex": "Π_{1}"
+        },
+        {
+          "name": "compressor_efficiency",
+          "description": "Its efficiency.",
+          "unit": "1",
+          "symbol": "η_1",
+          "symbol_latex": "\\eta_1"
+        },
+        {
+          "name": "compressor_power",
+          "description": "Its power.",
+          "unit": "kW",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "delivery_temperature",
+          "description": "Total temperature behind it.",
+          "unit": "degC",
+          "symbol": "t_3",
+          "symbol_latex": "t_3"
+        },
+        {
+          "name": "turbine_flow",
+          "description": "Gas flow of the turbine.",
+          "unit": "kg/s",
+          "symbol": "m_4",
+          "symbol_latex": "m_{4}"
+        },
+        {
+          "name": "turbine_corrected_flow",
+          "description": "The same at reference conditions.",
+          "unit": "kg/s",
+          "symbol": "m_c4",
+          "symbol_latex": "m_{\\mathrm{c4}}"
+        },
+        {
+          "name": "expansion_ratio",
+          "description": "Expansion ratio of the turbine.",
+          "unit": "1",
+          "symbol": "Π_4",
+          "symbol_latex": "Π_{4}"
+        },
+        {
+          "name": "turbine_power",
+          "description": "Its power.",
+          "unit": "kW",
+          "symbol": "P_t",
+          "symbol_latex": "P_{t}"
+        },
+        {
+          "name": "net_power",
+          "description": "Power of the turbine less that of the compressor.",
+          "unit": "kW",
+          "symbol": "P_n",
+          "symbol_latex": "P_{n}"
+        },
+        {
+          "name": "turbine_outlet_temperature",
+          "description": "Total temperature behind it.",
+          "unit": "degC",
+          "symbol": "t_6",
+          "symbol_latex": "t_6"
+        },
+        {
+          "name": "turbine_outlet_pressure",
+          "description": "Pressure behind it.",
+          "unit": "kPa",
+          "symbol": "p_x",
+          "symbol_latex": "p_x"
+        },
+        {
+          "name": "surge_margin",
+          "description": "Pressure ratio over flow at the first point of the line over that at the working point, less one.",
+          "unit": "1",
+          "symbol": "SM",
+          "symbol_latex": "\\mathrm{SM}"
+        },
+        {
+          "name": "temperature_ratio",
+          "description": "Turbine over compressor inlet temperature.",
+          "unit": "1",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "compressor_corrected_speed",
+          "description": "Speed for which compressor_line must hold.",
+          "unit": "rpm",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "turbine_corrected_speed",
+          "description": "Speed for which turbine_line must hold.",
+          "unit": "rpm",
+          "symbol": "N_t",
+          "symbol_latex": "N_t"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "turbine_inlet_pressure",
+          "description": "Total pressure before the turbine.",
+          "unit": "kPa",
+          "symbol": "p_4",
+          "symbol_latex": "p_{4}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m_c = m·√(T/T_r)/(p/p_r), N_c = N/√(T/T_r)",
+          "latex": "m_c = \\frac{m \\sqrt{T/T_r}}{p/p_r}, \\quad N_c = \\frac{N}{\\sqrt{T/T_r}}"
+        },
+        {
+          "text": "m_4 = (1 − B)·(1 + f)·m_1, p_4 = p_1·Π_1·(1 − x_b)",
+          "latex": "m_4 = (1 - B)(1 + f) m_1, \\quad p_4 = p_1 \\Pi_1 (1 - x_b)"
+        },
+        {
+          "text": "m_4·√(T_4/T_r)/(p_4/p_r) = m_t(Π_4)",
+          "latex": "\\frac{m_4 \\sqrt{T_4/T_r}}{p_4/p_r} = m_t(\\Pi_4)"
+        },
+        {
+          "text": "m_1·c_pc·T_1·(Π_1^((k_c − 1)/k_c) − 1)/η_1 + P_L = m_4·c_pt·T_4·η_t·(1 − Π_4^(−(k_t − 1)/k_t))",
+          "latex": "m_1 c_{pc} T_1 \\frac{\\Pi_1^{(k_c - 1)/k_c} - 1}{\\eta_1} + P_L = m_4 c_{pt} T_4 \\eta_t \\left( 1 - \\Pi_4^{-(k_t - 1)/k_t} \\right)"
+        },
+        {
+          "text": "SM = (Π_s/m_s)/(Π_1/m_c1) − 1",
+          "latex": "SM = \\frac{\\Pi_s / m_s}{\\Pi_1 / m_{c1}} - 1"
+        }
+      ],
+      "assumptions": [
+        "Steady state: compressor and turbine turn at the same speed.",
+        "Values lie on straight lines between the given points.",
+        "Constant specific heat in each machine."
+      ],
+      "limitations": [
+        "One speed line of each map. If the corrected speeds do not belong to the lines, read other lines and repeat.",
+        "The fuel that gives the turbine inlet temperature is not calculated.",
+        "Heat that flows from the turbine to the compressor, as in small turbochargers, is left out."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NASA SP-36: Aerodynamic design of axial-flow compressors",
+          "license_status": "public_domain",
+          "publisher": "National Aeronautics and Space Administration",
+          "year": 1965,
+          "section": "Chapter XVII, equations (422) to (430)",
+          "url": "https://ntrs.nasa.gov/citations/19650013744",
+          "note": "Read on the printed pages 470 to 476. The source lays the two maps on top of each other; here the same three balances are solved by numbers."
+        }
+      ],
+      "related": [
+        "mechanical/Q-7304",
+        "mechanical/Q-7002",
+        "mechanical/Q-7202",
+        "mechanical/Q-9003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "compressor turbine matching",
+        "gas generator",
+        "turbocharger matching",
+        "gas turbine off design",
+        "component map",
+        "corrected flow",
+        "surge margin",
+        "swallowing capacity",
+        "压气机透平匹配",
+        "燃气发生器",
+        "涡轮增压器匹配",
+        "特性曲线匹配",
+        "折合流量",
+        "喘振裕度"
+      ],
+      "group": "gas-compression",
+      "slug": "q-7308-compressor-turbine-matching",
+      "guidance": "Take the two speed lines from the maps of the makers and compare the corrected speeds in the result with those of the lines. Repeat it for other turbine inlet temperatures to draw the running line and see how the distance to surge changes. It is part of the hosted service.",
+      "updated": "2026-12-25T15:59:54+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "3b8eea3029dcab14",
+      "featured_case": "Q-7308-4",
+      "featured_cases": [
+        {
+          "id": "Q-7308-4",
+          "title": "Flat lines and a choked turbine",
+          "kind": "hand_calculation",
+          "source": "With a constant pressure ratio, constant efficiencies and a choked turbine the flow follows from the turbine alone and the expansion ratio from the power balance.",
+          "inputs": {
+            "compressor_line": [
+              {
+                "corrected_flow": "4.0 kg/s",
+                "pressure_ratio": 4.0,
+                "efficiency": 0.8
+              },
+              {
+                "corrected_flow": "5.0 kg/s",
+                "pressure_ratio": 4.0,
+                "efficiency": 0.8
+              }
+            ],
+            "turbine_line": [
+              {
+                "expansion_ratio": 1.5,
+                "corrected_flow": "2.0 kg/s",
+                "efficiency": 0.85
+              },
+              {
+                "expansion_ratio": 4.0,
+                "corrected_flow": "2.0 kg/s",
+                "efficiency": 0.85
+              }
+            ],
+            "speed": "30000 rpm",
+            "inlet_temperature": "25 degC",
+            "inlet_pressure": "100 kPa",
+            "turbine_inlet_temperature": "900 degC",
+            "compressor_heat_capacity": "1.005 kJ/(kg*K)",
+            "compressor_heat_ratio": 1.4,
+            "turbine_heat_capacity": "1.15 kJ/(kg*K)",
+            "turbine_heat_ratio": 1.333
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "corrected_flow": {
+                "value": 4.03302228,
+                "unit": "kg/s",
+                "rel_tol": 1e-06
+              },
+              "expansion_ratio": {
+                "value": 1.99753052,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "turbine_outlet_temperature": {
+                "value": 741.713377,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/Q-9003",
+      "name": "Losses and efficiency of a radial inflow turbine",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Size, velocities and efficiency of a radial inflow turbine for a given power, flow and speed by the NASA design program, with the losses of nozzle vanes, rotor, disk friction, tip clearance and leaving velocity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "power",
+          "description": "Shaft power.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "speed",
+          "description": "Speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "inlet_temperature",
+          "description": "Total temperature before the nozzles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{0}"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Total pressure before the nozzles, absolute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_0",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{0}"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of the specific heats cp/cv of the gas at the mean temperature (1.4 for air).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "viscosity",
+          "description": "Dynamic viscosity of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "vane_inlet_angle",
+          "description": "Angle of the flow before the nozzle vanes from the radius.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_0",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_0"
+        },
+        {
+          "name": "vane_outlet_angle",
+          "description": "Angle of the flow behind the nozzle vanes from the radius.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_1",
+          "unit": "deg",
+          "range": {
+            "hard_min": 45.0,
+            "hard_min_exclusive": false,
+            "hard_max": 85.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_1"
+        },
+        {
+          "name": "vane_inlet_ratio",
+          "description": "Radius at the inlet of the vanes over that of the rotor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "r_{0}"
+        },
+        {
+          "name": "vane_outlet_ratio",
+          "description": "Radius at the outlet of the vanes over that of the rotor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "r_{1}"
+        },
+        {
+          "name": "vane_solidity",
+          "description": "Chord of the vanes over their spacing at the outlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.35,
+            "reason": "preset value of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "\\sigma_{v}"
+        },
+        {
+          "name": "tip_ratio",
+          "description": "Radius of the blade tips at the rotor exit over that of the rotor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "unit": "1"
+          },
+          "symbol_latex": "r_{t}"
+        },
+        {
+          "name": "hub_ratio",
+          "description": "Hub over tip at the rotor exit.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 0.9,
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "clearance",
+          "description": "Gap at the blade tips over the tip diameter at the rotor exit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.1,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no clearance, preset value of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "s_{c}"
+        },
+        {
+          "name": "momentum_ratio",
+          "description": "Angular momentum of the gas at the rotor inlet over its change in the rotor. Above 1 the gas leaves with swirl.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.7,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no swirl behind the rotor",
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "blades",
+          "description": "Number of rotor blades. Without it the rule of the source is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_efficiency",
+          "description": "Efficiency at the shaft, total to total.",
+          "unit": "1",
+          "symbol": "η_tt",
+          "symbol_latex": "η_{\\mathrm{tt}}"
+        },
+        {
+          "name": "static_efficiency",
+          "description": "Efficiency at the shaft, total to static.",
+          "unit": "1",
+          "symbol": "η_ts",
+          "symbol_latex": "η_{\\mathrm{ts}}"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Static pressure behind the rotor, absolute.",
+          "unit": "kPa",
+          "symbol": "p_2",
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "total_pressure_ratio",
+          "description": "Total pressure before over total pressure behind.",
+          "unit": "1",
+          "symbol": "Π_t",
+          "symbol_latex": "Π_{t}"
+        },
+        {
+          "name": "static_pressure_ratio",
+          "description": "Total pressure before over static pressure behind.",
+          "unit": "1",
+          "symbol": "Π_s",
+          "symbol_latex": "Π_{s}"
+        },
+        {
+          "name": "nozzle_loss",
+          "description": "Loss of the nozzles over the ideal work, total to static.",
+          "unit": "1",
+          "symbol": "L_n",
+          "symbol_latex": "L_{n}"
+        },
+        {
+          "name": "rotor_loss",
+          "description": "Loss of the rotor.",
+          "unit": "1",
+          "symbol": "L_r",
+          "symbol_latex": "L_{r}"
+        },
+        {
+          "name": "disk_loss",
+          "description": "Friction of the back of the disk.",
+          "unit": "1",
+          "symbol": "L_d",
+          "symbol_latex": "L_d"
+        },
+        {
+          "name": "clearance_loss",
+          "description": "Loss by the clearance.",
+          "unit": "1",
+          "symbol": "L_c",
+          "symbol_latex": "L_{c}"
+        },
+        {
+          "name": "exit_loss",
+          "description": "Kinetic energy behind the rotor.",
+          "unit": "1",
+          "symbol": "L_e",
+          "symbol_latex": "L_e"
+        },
+        {
+          "name": "rotor_diameter",
+          "description": "Diameter of the rotor at its inlet.",
+          "unit": "mm",
+          "symbol": "D_1a",
+          "symbol_latex": "D_{\\mathrm{1a}}"
+        },
+        {
+          "name": "exit_tip_diameter",
+          "description": "Tip diameter at the rotor exit.",
+          "unit": "mm",
+          "symbol": "D_2t",
+          "symbol_latex": "D_{\\mathrm{2t}}"
+        },
+        {
+          "name": "exit_hub_diameter",
+          "description": "Hub diameter at the rotor exit.",
+          "unit": "mm",
+          "symbol": "D_2h",
+          "symbol_latex": "D_{\\mathrm{2h}}"
+        },
+        {
+          "name": "vane_height",
+          "description": "Height of the vanes and of the rotor inlet.",
+          "unit": "mm",
+          "symbol": "h_s",
+          "symbol_latex": "h_s"
+        },
+        {
+          "name": "vane_number",
+          "description": "Number of vanes.",
+          "unit": "1",
+          "symbol": "Z_v",
+          "symbol_latex": "Z_{v}"
+        },
+        {
+          "name": "blade_number",
+          "description": "Number of rotor blades.",
+          "unit": "1",
+          "symbol": "Z_r",
+          "symbol_latex": "Z_{r}"
+        },
+        {
+          "name": "tip_speed",
+          "description": "Speed of the rotor at its inlet.",
+          "unit": "m/s",
+          "symbol": "u_1",
+          "symbol_latex": "u_{1}"
+        },
+        {
+          "name": "nozzle_velocity",
+          "description": "Velocity behind the vanes.",
+          "unit": "m/s",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "nozzle_mach",
+          "description": "Mach number there.",
+          "unit": "1",
+          "symbol": "Ma_1",
+          "symbol_latex": "\\mathrm{Ma}_{1}"
+        },
+        {
+          "name": "relative_inlet_angle",
+          "description": "Angle of the relative flow at the rotor inlet from the radius, negative against the rotation.",
+          "unit": "deg",
+          "symbol": "β_1",
+          "symbol_latex": "\\beta_1"
+        },
+        {
+          "name": "exit_velocity",
+          "description": "Axial velocity in the middle of the rotor exit.",
+          "unit": "m/s",
+          "symbol": "c_x",
+          "symbol_latex": "c_{x}"
+        },
+        {
+          "name": "exit_temperature",
+          "description": "Total temperature behind the rotor.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "specific_speed",
+          "description": "Specific speed ω·√V/Δh^0.75 without dimension.",
+          "unit": "1",
+          "symbol": "ω_s",
+          "symbol_latex": "ω_{s}"
+        },
+        {
+          "name": "nozzle_coefficient",
+          "description": "Kinetic energy loss coefficient of the nozzles.",
+          "unit": "1",
+          "symbol": "e_s",
+          "symbol_latex": "e_s"
+        },
+        {
+          "name": "rotor_coefficient",
+          "description": "The same of the rotor.",
+          "unit": "1",
+          "symbol": "e_r",
+          "symbol_latex": "e_{r}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gas_work",
+          "description": "Work that the gas gives to the rotor, with disk friction and clearance.",
+          "unit": "kJ/kg",
+          "symbol": "Δh",
+          "symbol_latex": "\\Delta h"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δh = (P/m + L_d)/(1 − 2·s_c/(1 − ν)), u_1² = λ·Δh/(1 − 2/Z)",
+          "latex": "\\Delta h = \\frac{P/m + L_d}{1 - \\frac{2 s_c}{1 - \\nu}}, \\quad u_1^2 = \\frac{\\lambda \\Delta h}{1 - 2/Z}"
+        },
+        {
+          "text": "Z = π/30·(110 − α_1)·tan α_1",
+          "latex": "Z = \\frac{\\pi}{30} (110 - \\alpha_1) \\tan \\alpha_1"
+        },
+        {
+          "text": "V_1 = u_1·(1 − 2/Z)/(r_1·sin α_1)",
+          "latex": "V_1 = \\frac{u_1 (1 - 2/Z)}{r_1 \\sin \\alpha_1}"
+        },
+        {
+          "text": "e = E·x·A_r/(cos Φ − t/s − H·x), x = θ_r·Re^(−0.2)·l/s, θ_r = 0.03734 for the nozzles and 0.11595 for the rotor",
+          "latex": "e = \\frac{E x A_r}{\\cos \\Phi - t/s - H x}, \\quad x = \\theta_r \\mathrm{Re}^{-0.2} \\frac{l}{s}, \\quad \\theta_r = 0.03734 \\text{ (nozzles)}, \\; 0.11595 \\text{ (rotor)}"
+        },
+        {
+          "text": "L_d = 0.02125·ρ·u_1³·r²/(m·(ρ·u_1·r/μ)^0.2)",
+          "latex": "L_d = \\frac{0.02125 \\rho u_1^3 r^2}{m (\\rho u_1 r / \\mu)^{0.2}}"
+        },
+        {
+          "text": "p = p_0·[1 − V²/((1 − e)·2·c_p·T)]^(k/(k − 1))",
+          "latex": "p = p_0 \\left[ 1 - \\frac{V^2}{(1 - e) \\, 2 c_p T} \\right]^{k/(k - 1)}"
+        },
+        {
+          "text": "dp/dr = ρ·V_u²/r behind the rotor",
+          "latex": "\\frac{dp}{dr} = \\frac{\\rho V_u^2}{r} \\text{ behind the rotor}"
+        },
+        {
+          "text": "η_tt = P/(m·Δh_id)",
+          "latex": "\\eta_{tt} = \\frac{P}{m \\Delta h_{id}}"
+        }
+      ],
+      "assumptions": [
+        "Ideal gas with constant specific heat.",
+        "The flow behind the rotor is a free vortex, in five rings of equal height.",
+        "Trailing edges are 5 % of the vane height and 4 % of the blade height at the exit, as in the source.",
+        "Hub and shroud of the rotor are arcs of an ellipse and a circle, all blades are full blades."
+      ],
+      "limitations": [
+        "A design calculation: it finds the turbine for one duty and does not follow a built turbine to other loads.",
+        "The loss level was set to one tested turbine of 153 mm. The source calls it state of the art for a careful design.",
+        "Losses by incidence at the rotor inlet, leakage at the shaft and heat are not included.",
+        "Subsonic flow in both rows."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NASA TN D-8164: Computer program for design analysis of radial-inflow turbines",
+          "license_status": "public_domain",
+          "publisher": "National Aeronautics and Space Administration",
+          "year": 1976,
+          "section": "Equations (7) to (111), appendices B and C",
+          "url": "https://ntrs.nasa.gov/citations/19760010058",
+          "note": "Read on the printed pages. The sample output of table II is a verification case: velocities, pressures, both loss coefficients and all five losses agree with the printed ones."
+        }
+      ],
+      "related": [
+        "mechanical/Q-9001",
+        "mechanical/Q-9002",
+        "mechanical/Q-7302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "published": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "radial inflow turbine losses",
+        "turboexpander efficiency",
+        "radial turbine design",
+        "tip clearance loss",
+        "disk friction",
+        "windage",
+        "exit kinetic energy",
+        "nozzle loss",
+        "向心透平损失",
+        "透平膨胀机效率",
+        "径流式涡轮",
+        "轮盘摩擦",
+        "间隙损失",
+        "余速损失"
+      ],
+      "group": "expanders-drives-noise",
+      "slug": "q-9003-radial-turbine-losses",
+      "guidance": "Find diameter and speed with Q-9002 first, then use this to see which loss is largest and what vane angle, exit diameter and clearance bring. If the rotor exit cannot pass the flow, change tip_ratio in small steps. It is part of the hosted service.",
+      "updated": "2026-12-25T15:59:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "147dae5d262d1dd8",
+      "featured_case": "Q-9003-1",
+      "featured_cases": [
+        {
+          "id": "Q-9003-1",
+          "title": "Argon turbine of the NASA report",
+          "kind": "published",
+          "source": "NASA TN D-8164, tables I and II, sample case in SI units: argon turbine of 22.371 kW with 5 sectors, printed output of the program. The printed total pressure ratio takes the middle ring, this calculation the mean over the flow.",
+          "inputs": {
+            "power": "22.371 kW",
+            "mass_flow": "0.2771 kg/s",
+            "speed": "38499.99454 rpm",
+            "inlet_temperature": "810.18 degC",
+            "inlet_pressure": "91.011 kPa",
+            "heat_capacity_ratio": 1.667,
+            "molar_mass": "39.9520574 g/mol",
+            "viscosity": "0.05804 mPa*s",
+            "vane_inlet_angle": "55.6 deg",
+            "vane_outlet_angle": "72 deg",
+            "vane_inlet_ratio": 1.2581,
+            "vane_outlet_ratio": 1.0216,
+            "tip_ratio": 0.7133,
+            "hub_ratio": 0.3493,
+            "clearance": 0.0023
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "total_efficiency": {
+                "value": 0.88,
+                "unit": "1",
+                "rel_tol": 0.001
+              },
+              "static_efficiency": {
+                "value": 0.8232,
+                "unit": "1",
+                "rel_tol": 0.001
+              },
+              "nozzle_loss": {
+                "value": 0.0252,
+                "unit": "1",
+                "rel_tol": 0.003
+              },
+              "rotor_loss": {
+                "value": 0.0779,
+                "unit": "1",
+                "rel_tol": 0.002
+              },
+              "disk_loss": {
+                "value": 0.0048,
+                "unit": "1",
+                "rel_tol": 0.012
+              },
+              "clearance_loss": {
+                "value": 0.0059,
+                "unit": "1",
+                "rel_tol": 0.01
+              },
+              "exit_loss": {
+                "value": 0.0658,
+                "unit": "1",
+                "rel_tol": 0.002
+              },
+              "total_pressure_ratio": {
+                "value": 1.5553,
+                "unit": "1",
+                "rel_tol": 0.003
+              },
+              "static_pressure_ratio": {
+                "value": 1.6125,
+                "unit": "1",
+                "rel_tol": 0.001
+              },
+              "outlet_pressure": {
+                "value": 56.44,
+                "unit": "kPa",
+                "rel_tol": 0.001
+              },
+              "rotor_diameter": {
+                "value": 155.39,
+                "unit": "mm",
+                "rel_tol": 0.001
+              },
+              "exit_tip_diameter": {
+                "value": 110.84,
+                "unit": "mm",
+                "rel_tol": 0.001
+              },
+              "exit_hub_diameter": {
+                "value": 38.72,
+                "unit": "mm",
+                "rel_tol": 0.001
+              },
+              "vane_height": {
+                "value": 18.527,
+                "unit": "mm",
+                "rel_tol": 0.001
+              },
+              "vane_number": {
+                "value": 16.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "blade_number": {
+                "value": 12.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "tip_speed": {
+                "value": 313.24,
+                "unit": "m/s",
+                "rel_tol": 0.001
+              },
+              "nozzle_velocity": {
+                "value": 268.67,
+                "unit": "m/s",
+                "rel_tol": 0.001
+              },
+              "relative_inlet_angle": {
+                "value": -31.5,
+                "unit": "deg",
+                "rel_tol": 0.001
+              },
+              "exit_velocity": {
+                "value": 117.6,
+                "unit": "m/s",
+                "rel_tol": 0.001
+              },
+              "exit_temperature": {
+                "value": 652.97,
+                "unit": "degC",
+                "rel_tol": 0.001
+              },
+              "specific_speed": {
+                "value": 0.739,
+                "unit": "1",
+                "rel_tol": 0.001
+              },
+              "nozzle_coefficient": {
+                "value": 0.064,
+                "unit": "1",
+                "rel_tol": 0.001
+              },
+              "rotor_coefficient": {
+                "value": 0.282,
+                "unit": "1",
+                "rel_tol": 0.001
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }
