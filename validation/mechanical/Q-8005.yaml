@@ -1,0 +1,258 @@
+calculation: mechanical/Q-8005
+cases:
+- id: Q-8005-V1
+  title: Air cylinder with valve losses
+  kind: hand_calculation
+  source: Pressure over the crank angle integrated by quadrature (scipy).
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    clearance: 0.1
+    suction_pressure: 100 kPa
+    discharge_pressure: 350 kPa
+    compression_exponent: 1.38
+    rod_length: 500 mm
+    suction_loss: 4 kPa
+    discharge_loss: 12 kPa
+    expansion_exponent: 1.3
+    speed: 600 rpm
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 0.822403915
+        unit: '1'
+        rel_tol: 1.0e-06
+      work:
+        value: 1.80697561
+        unit: kJ
+        rel_tol: 1.0e-06
+      ideal_work:
+        value: 1.78808189
+        unit: kJ
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 0.010566476
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 127.817378
+        unit: kPa
+        rel_tol: 1.0e-06
+      cylinder_low:
+        value: 96.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      cylinder_high:
+        value: 362.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      discharge_opens:
+        value: 116.130756
+        unit: deg
+        rel_tol: 1.0e-06
+      suction_opens:
+        value: 45.8486178
+        unit: deg
+        rel_tol: 1.0e-06
+      swept_volume:
+        value: 14.1371669
+        unit: L
+        rel_tol: 1.0e-06
+      compressed_volume:
+        value: 0.420421067
+        unit: '1'
+        rel_tol: 1.0e-06
+      expanded_volume:
+        value: 0.277596085
+        unit: '1'
+        rel_tol: 1.0e-06
+      power:
+        value: 18.0697561
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-8005-V2
+  title: Long rod, no losses
+  kind: hand_calculation
+  source: The piston moves as a sine.
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    clearance: 0.1
+    suction_pressure: 100 kPa
+    discharge_pressure: 350 kPa
+    compression_exponent: 1.38
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 0.852113882
+        unit: '1'
+        rel_tol: 1.0e-06
+      work:
+        value: 1.80213822
+        unit: kJ
+        rel_tol: 1.0e-06
+      ideal_work:
+        value: 1.80213822
+        unit: kJ
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      mean_pressure:
+        value: 127.475203
+        unit: kPa
+        rel_tol: 1.0e-06
+      cylinder_low:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      cylinder_high:
+        value: 350.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      discharge_opens:
+        value: 108.209696
+        unit: deg
+        rel_tol: 1.0e-06
+      suction_opens:
+        value: 45.23281
+        unit: deg
+        rel_tol: 1.0e-06
+      swept_volume:
+        value: 14.1371669
+        unit: L
+        rel_tol: 1.0e-06
+      compressed_volume:
+        value: 0.443752159
+        unit: '1'
+        rel_tol: 1.0e-06
+      expanded_volume:
+        value: 0.247886118
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8005-V3
+  title: Large clearance at a high ratio
+  kind: hand_calculation
+  source: Less than 40 % of the stroke is left.
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    clearance: 0.25
+    suction_pressure: 100 kPa
+    discharge_pressure: 600 kPa
+    compression_exponent: 1.38
+  expect:
+    warnings:
+    - small_capacity
+    results:
+      volumetric_efficiency:
+        value: 0.334163967
+        unit: '1'
+        rel_tol: 1.0e-06
+      work:
+        value: 1.0942953
+        unit: kJ
+        rel_tol: 1.0e-06
+      ideal_work:
+        value: 1.0942953
+        unit: kJ
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      mean_pressure:
+        value: 77.4055583
+        unit: kPa
+        rel_tol: 1.0e-06
+      cylinder_low:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      cylinder_high:
+        value: 600.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      discharge_opens:
+        value: 144.841622
+        unit: deg
+        rel_tol: 1.0e-06
+      suction_opens:
+        value: 109.370294
+        unit: deg
+        rel_tol: 1.0e-06
+      swept_volume:
+        value: 14.1371669
+        unit: L
+        rel_tol: 1.0e-06
+      compressed_volume:
+        value: 0.341218285
+        unit: '1'
+        rel_tol: 1.0e-06
+      expanded_volume:
+        value: 0.915836033
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8005-B1
+  title: Isothermal lines
+  kind: boundary
+  source: 'Exponent one: W = p₁·λ_V·ln(p₂/p₁).'
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    clearance: 0.1
+    suction_pressure: 100 kPa
+    discharge_pressure: 350 kPa
+    compression_exponent: 1
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 93.9572226
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-8005-R1
+  title: Nothing drawn in
+  kind: reject
+  source: The clearance gas fills the stroke.
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    clearance: 0.5
+    suction_pressure: 100 kPa
+    discharge_pressure: 1500 kPa
+    compression_exponent: 1.38
+  expect_error: out_of_scope
+- id: Q-8005-R2
+  title: Valve loss above the suction pressure
+  kind: reject
+  source: 120 kPa.
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    clearance: 0.1
+    suction_pressure: 100 kPa
+    discharge_pressure: 350 kPa
+    compression_exponent: 1.38
+    suction_loss: 120 kPa
+  expect_error: invalid_value
+- id: Q-8005-R3
+  title: Rod shorter than the stroke
+  kind: reject
+  source: 150 mm.
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    clearance: 0.1
+    suction_pressure: 100 kPa
+    discharge_pressure: 350 kPa
+    compression_exponent: 1.38
+    rod_length: 150 mm
+  expect_error: out_of_scope

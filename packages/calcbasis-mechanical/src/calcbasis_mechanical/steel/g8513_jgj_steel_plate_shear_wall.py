@@ -689,7 +689,7 @@ register(
         limitations=(
             "Openings (B.2.6, B.5.7) are not covered.",
             "Stiffened panels are checked without post-buckling strength (B.3.1).",
-            "The AISC 341 special plate shear wall (tension strip model) is not covered.",
+            "The AISC 341 special plate shear wall is not covered here; see mechanical/G-7730.",
             "The boundary beams and columns themselves are not checked.",
         ),
         sources=(JGJ_99,),

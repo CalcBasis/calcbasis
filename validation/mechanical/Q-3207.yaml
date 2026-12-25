@@ -1,0 +1,202 @@
+calculation: mechanical/Q-3207
+cases:
+- id: Q-3207-V1
+  title: Volute of cast iron
+  kind: hand_calculation
+  source: Shape factor from the pressure on the inner half of the ring, wall from a root search.
+  inputs:
+    pressure: 1.6 MPa
+    shape: volute
+    inner_diameter: 150 mm
+    centre_radius: 220 mm
+    allowed_stress: 70 MPa
+    quality_factor: 0.8
+    allowance: 3 mm
+    test_factor: 1.5
+    wall: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      needed_wall:
+        value: 5.74642588
+        unit: mm
+        rel_tol: 1.0e-06
+      net_wall:
+        value: 2.74642588
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.25862069
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_pressure:
+        value: 2.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 22.5832512
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_use:
+        value: 0.403272343
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_stress:
+        value: 24.1655172
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Q-3207-V2
+  title: Barrel at 20 MPa
+  kind: hand_calculation
+  source: Shape factor from the pressure on the inner half of the ring, wall from a root search.
+  inputs:
+    pressure: 20 MPa
+    shape: cylinder
+    inner_diameter: 400 mm
+    allowed_stress: 138 MPa
+    allowance: 3 mm
+    wall: 45 mm
+    test_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      needed_wall:
+        value: 34.25
+        unit: mm
+        rel_tol: 1.0e-06
+      net_wall:
+        value: 31.25
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_pressure:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 105.238095
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_use:
+        value: 0.762594893
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_stress:
+        value: 148.333333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Q-3207-V3
+  title: Wall too thin
+  kind: hand_calculation
+  source: Shape factor from the pressure on the inner half of the ring, wall from a root search.
+  inputs:
+    pressure: 1.6 MPa
+    shape: volute
+    inner_diameter: 150 mm
+    centre_radius: 220 mm
+    allowed_stress: 70 MPa
+    quality_factor: 0.8
+    allowance: 3 mm
+    test_factor: 1.5
+    wall: 5 mm
+  expect:
+    warnings:
+    - wall_too_thin
+    results:
+      needed_wall:
+        value: 5.74642588
+        unit: mm
+        rel_tol: 1.0e-06
+      net_wall:
+        value: 2.74642588
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.25862069
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_pressure:
+        value: 2.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 76.5241379
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_use:
+        value: 1.36650246
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_stress:
+        value: 46.8206897
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Q-3207-B1
+  title: Torus of very large radius
+  kind: boundary
+  source: It comes close to a cylinder.
+  inputs:
+    pressure: 1.6 MPa
+    shape: volute
+    inner_diameter: 150 mm
+    centre_radius: 1e7 mm
+    allowed_stress: 70 MPa
+    quality_factor: 0.8
+    allowance: 3 mm
+    test_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_wall:
+        value: 2.17391304
+        unit: mm
+        rel_tol: 1.0e-05
+- id: Q-3207-R1
+  title: Centre radius missing
+  kind: reject
+  source: Volute without it.
+  inputs:
+    pressure: 1.6 MPa
+    shape: volute
+    inner_diameter: 150 mm
+    allowed_stress: 70 MPa
+    quality_factor: 0.8
+    allowance: 3 mm
+    test_factor: 1.5
+  expect_error: missing_input
+- id: Q-3207-R2
+  title: Allowance uses up the wall
+  kind: reject
+  source: 3 mm of 3 mm.
+  inputs:
+    pressure: 1.6 MPa
+    shape: volute
+    inner_diameter: 150 mm
+    centre_radius: 220 mm
+    allowed_stress: 70 MPa
+    quality_factor: 0.8
+    allowance: 3 mm
+    test_factor: 1.5
+    wall: 3 mm
+  expect_error: invalid_value
+- id: Q-3207-R3
+  title: Pressure too high
+  kind: reject
+  source: 40 MPa.
+  inputs:
+    pressure: 40 MPa
+    shape: volute
+    inner_diameter: 150 mm
+    centre_radius: 220 mm
+    allowed_stress: 70 MPa
+    quality_factor: 0.8
+    allowance: 3 mm
+    test_factor: 1.5
+  expect_error: out_of_scope

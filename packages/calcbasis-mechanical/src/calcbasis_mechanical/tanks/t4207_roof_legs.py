@@ -64,7 +64,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="API 650 floating roof support legs",
-        version="1.0.0",
+        version="1.1.0",
         summary="Load on the pipe legs of a floating roof that rests on the tank bottom, with the live loads of API 650, Appendix C or H, and the buckling strength of the leg by AISC 360.",
         keywords=(
             "floating roof legs",

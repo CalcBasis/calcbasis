@@ -1,0 +1,17 @@
+---
+/** Section through a volute casing taken as a torus. Slots: d (section), Rc (radius to its centre), t (wall), p (pressure). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 248" role="img" aria-label="The round section of the volute lies at a radius from the shaft; its wall carries the inner pressure.">
+  <Defs />
+  <path d="M30 220 H410" stroke="#60727b" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <circle cx="220" cy="90" r="70" fill="#dfe7ea" stroke="#14232b" stroke-width="2" /><circle cx="220" cy="90" r="56" fill="#cfe3ee" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="220" y1="72" x2="220" y2="40" marker-end="url(#ah)" /><line x1="238" y1="90" x2="270" y2="90" marker-end="url(#ah)" /><line x1="202" y1="90" x2="170" y2="90" marker-end="url(#ah)" /><line x1="220" y1="108" x2="220" y2="140" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M220 34 H340 M220 146 H340" /><line x1="334" y1="35" x2="334" y2="145" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M80 90 H146" /><line x1="96" y1="91" x2="96" y2="219" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M130 40 L164 58" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M146 90 H160" /></g></g>
+  <g fill="#14232b"><circle cx="220" cy="90" r="2.5" /></g>
+  <g class="sym"><Sym s={l.d} x={344} y={96} /><Sym s={l.Rc} x={86} y={160} anchor="end" /><Sym s={l.t} x={120} y={40} anchor="end" /><Sym s={l.p} x={232} y={80} /></g>
+  <g class="note"><text x="404" y="238" text-anchor="end">shaft</text></g>
+</svg>

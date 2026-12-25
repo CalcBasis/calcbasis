@@ -344,6 +344,45 @@ cases:
         value: 274.43632432432435
         unit: kN
         rel_tol: 1.0e-09
+- id: G-6401-V6
+  title: "The V1 plate 150 mm from an open end of the HSS"
+  kind: hand_calculation
+  source: "l_end = 150 mm < 273·(1.25 − 0.733/2) = 241.25 mm, so K1.4 halves the strength: 0.5·0.90·250.32 = 112.64 kN."
+  inputs:
+    shape: round
+    wall_thickness: 8 mm
+    yield_strength: 317 MPa
+    plate_orientation: transverse
+    design_basis: LRFD
+    diameter: 273 mm
+    plate_width: 200 mm
+    chord_area: 6660 mm**2
+    chord_axial_force: 500 kN
+    end_distance: 150 mm
+  expect:
+    warnings:
+    - short_end_distance
+    results:
+      nominal_strength:
+        value: 250.32009895852815
+        unit: kN
+        rel_tol: 1.0e-9
+      available_strength:
+        value: 112.64404453133767
+        unit: kN
+        rel_tol: 1.0e-9
+      nominal_moment:
+        value: 25.032009895852813
+        unit: kN*m
+        rel_tol: 1.0e-9
+      available_moment:
+        value: 11.264404453133766
+        unit: kN*m
+        rel_tol: 1.0e-9
+      minimum_end_distance:
+        value: 241.25
+        unit: mm
+        rel_tol: 1.0e-9
 - id: G-6401-R1
   title: D/t = 51 for a T-connection (D = 408, t = 8)
   kind: reject
@@ -408,4 +447,18 @@ cases:
     bearing_length: 250 mm
     chord_face: tension
     angle: 20 deg
+  expect_error: out_of_scope
+- id: G-6401-R6
+  title: "HSS loaded beyond its own strength, U = 1.18"
+  kind: reject
+  inputs:
+    shape: round
+    wall_thickness: 8 mm
+    yield_strength: 317 MPa
+    plate_orientation: transverse
+    design_basis: LRFD
+    diameter: 273 mm
+    plate_width: 200 mm
+    chord_area: 6660 mm**2
+    chord_axial_force: 2500 kN
   expect_error: out_of_scope

@@ -44,7 +44,7 @@ cases:
 - id: G-6315-V2
   title: LRFD, three bolts (odd n)
   kind: hand_calculation
-  source: d = 225 mm; Z_net = ¼·10·51·(9·75 − 24) = 83,002.5 mm³; Z_gross = 126,562.5 mm³.
+  source: d = 225 mm; Z_net = ¼·10·51·(9·75 + 24) = 89,122.5 mm³; Z_gross = 126,562.5 mm³.
   inputs:
     design_method: LRFD
     thickness: 10 mm
@@ -58,7 +58,7 @@ cases:
     no_warnings: true
     results:
       available_strength:
-        value: 28.0133
+        value: 30.07884375
         unit: kN*m
         rel_tol: 1.0e-05
       yield_strength_moment:
@@ -66,7 +66,7 @@ cases:
         unit: kN*m
         rel_tol: 1.0e-05
       rupture_strength_moment:
-        value: 28.0133
+        value: 30.07884375
         unit: kN*m
         rel_tol: 1.0e-05
       elastic_strength_moment:
@@ -78,7 +78,7 @@ cases:
         unit: mm**3
         rel_tol: 1.0e-05
       net_plastic_modulus:
-        value: 83002.5
+        value: 89122.5
         unit: mm**3
         rel_tol: 1.0e-09
 - id: G-6315-V3
@@ -168,10 +168,9 @@ cases:
         unit: mm**3
         rel_tol: 1.0e-05
 - id: G-6315-B1
-  title: 'Boundary: one bolt, Z_net equals the exact t(s − d_h′)²/4'
+  title: 'Boundary: one bolt at mid-depth, Z_net = t(s² − d_h′²)/4'
   kind: boundary
-  source: 'n = 1, d = s = 75 mm: Z_net = ¼·10·51·(75 − 24) = 6,502.5 mm³, the exact plastic modulus of the 51 mm
-    net depth.'
+  source: 'n = 1, d = s = 75 mm: Z_net = ¼·10·51·(75 + 24) = 12,622.5 mm³, that is 10·(75² − 24²)/4.'
   inputs:
     design_method: LRFD
     thickness: 10 mm
@@ -185,7 +184,7 @@ cases:
     no_warnings: true
     results:
       available_strength:
-        value: 2.19459
+        value: 4.26009375
         unit: kN*m
         rel_tol: 1.0e-05
       yield_strength_moment:
@@ -193,7 +192,7 @@ cases:
         unit: kN*m
         rel_tol: 1.0e-05
       rupture_strength_moment:
-        value: 2.19459
+        value: 4.26009375
         unit: kN*m
         rel_tol: 1.0e-05
       elastic_strength_moment:
@@ -205,7 +204,7 @@ cases:
         unit: mm**3
         rel_tol: 1.0e-05
       net_plastic_modulus:
-        value: 6502.5
+        value: 12622.5
         unit: mm**3
         rel_tol: 1.0e-09
 - id: G-6315-R1

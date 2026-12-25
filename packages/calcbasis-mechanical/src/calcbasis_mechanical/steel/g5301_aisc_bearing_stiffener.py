@@ -13,18 +13,17 @@ CALC_ID = "mechanical/G-5301"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J10_8 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, sections J10.8, J4.4 and J7",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, sections J10.8, J4.4 and J7",
     publisher="AISC",
     license_status="method_cited",
     section="J10.8; J4.4, equation J4-6; J7, equation J7-1",
-    note="Full-depth bearing stiffeners are designed as columns with an effective length of 0.75h and a cross "
-    "section of the two stiffeners and a web strip 25·t_w wide at interior stiffeners or 12·t_w at member "
-    "ends. J4.4: for L_c/r ≤ 25, P_n = F_y·A_g with φ = 0.90, Ω = 1.67; above 25 chapter E applies (here "
-    "section E3 flexural buckling, as in G-2101). (b) the stiffener thickness is not less than the width "
-    "divided by 16. J7: fitted ends bear with R_n = 1.8·F_y·A_pb, φ = 0.75, Ω = 2.00. "
-    "Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 "
-    "edition was not read.",
+    note="Full-depth bearing stiffeners are designed as columns with an effective length of 0.75h and a "
+    "cross section of the two stiffeners and a web strip 25·t_w wide at interior stiffeners or 12·t_w "
+    "at member ends. J4.4: for L_c/r ≤ 25, P_n = F_y·A_g with φ = 0.90, Ω = 1.67; above 25 chapter E "
+    "applies (here section E3 flexural buckling, as in G-2101). (b) the stiffener thickness is not less "
+    "than the width divided by 16. J7: fitted ends bear with R_n = 1.8·F_y·A_pb, φ = 0.75, Ω = 2.00. "
+    "Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, "
+    "as revised in January 2025) on 2026-12-25.",
 )
 SECTION = Source(
     title="Area and moment of inertia of the cruciform stiffener section",
@@ -87,7 +86,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bearing stiffener pair at a support or concentrated load (AISC 360 J10.8, J7)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Strength of a pair of full-depth bearing stiffeners by AISC 360: as a column of the two "
             "stiffeners plus a web strip (25·t_w interior, 12·t_w at the member end) with effective length "

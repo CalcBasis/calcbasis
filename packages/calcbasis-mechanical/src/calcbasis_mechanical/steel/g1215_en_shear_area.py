@@ -1,4 +1,4 @@
-"""mechanical/G-1215 — shear area A_v, EN 1993-1-1 clause 6.2.6(3), with the AISC 360-16 web area for comparison."""
+"""mechanical/G-1215 — shear area A_v, EN 1993-1-1 clause 6.2.6(3), with the AISC 360-22 web area for comparison."""
 
 from __future__ import annotations
 
@@ -46,14 +46,15 @@ EN_1993 = Source(
     "clause numbers differ in the 2022 edition.",
 )
 AISC = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings",
     publisher="AISC",
     license_status="method_cited",
     section="G2.1, G3, G4, G5",
-    note="Web area A_w = d·t_w for I-shapes and channels (G2.1) and other singly or doubly symmetric shapes (G4); "
-    "tee stems use b·t with b the stem depth (G3); rectangular HSS A_w = 2ht with h the clear depth less the "
-    "corner radii, or the outside dimension minus 3t when the radius is unknown (G4); round HSS use A_g/2 with F_cr "
-    "(G5-1). Checked against the text of the 2016 specification (July 7, 2016 printing) on 2026-12-19.",
+    note="Web area A_w = d·t_w for I-shapes and channels (G2.1) and other singly or doubly symmetric shapes "
+    "(G4); tee stems use b·t with b the stem depth (G3); rectangular HSS A_w = 2ht with h the clear "
+    "depth less the corner radii, or the outside dimension minus 3t when the radius is unknown (G4); "
+    "round HSS use A_g/2 with F_cr (G5-1). Checked against the text of ANSI/AISC 360-22 (August 1, "
+    "2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -148,11 +149,11 @@ register(
     Calculation(
         id=CALC_ID,
         name="Shear area A_v of steel sections (EN 1993-1-1 6.2.6(3)), with the AISC web area",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
-            "Shear area A_v of rolled and welded I, H, channel and T-sections and of hollow sections by "
-            "EN 1993-1-1 clause 6.2.6(3), for the plastic shear resistance V_pl,Rd = A_v(f_y/√3)/γ_M0. It also "
-            "gives the web area that AISC 360-16 chapter G uses for the same shape, for comparison."
+            "Shear area A_v of rolled and welded I, H, channel and T-sections and of hollow sections by EN "
+            "1993-1-1 clause 6.2.6(3), for the plastic shear resistance V_pl,Rd = A_v(f_y/√3)/γ_M0. It also "
+            "gives the web area that AISC 360-22 chapter G uses for the same shape, for comparison."
         ),
         keywords=(
             "EN 1993-1-1 6.2.6(3)",
@@ -245,7 +246,7 @@ register(
             Output("shear_resistance", "V_pl,Rd = A_v(f_y/√3)/γ_M0, when f_y is given.", "kN", "V_pl,Rd"),
             Output(
                 "aisc_web_area",
-                "Area AISC 360-16 chapter G uses for the same shape (A_w, or A_g/2 for round HSS).",
+                "Area AISC 360-22 chapter G uses for the same shape (A_w, or A_g/2 for round HSS).",
                 "mm**2",
                 "A_w",
             ),

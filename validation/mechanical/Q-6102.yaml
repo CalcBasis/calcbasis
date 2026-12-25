@@ -1,0 +1,229 @@
+calculation: mechanical/Q-6102
+cases:
+- id: Q-6102-P1
+  title: Duct of 300 mm by 500 mm
+  kind: published
+  source: 'Example of the source: 420 mm.'
+  inputs:
+    shape: rectangular
+    height: 300 mm
+    width: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 420.0
+        unit: mm
+        rel_tol: 0.002
+- id: Q-6102-V1
+  title: Rectangular duct with flow
+  kind: hand_calculation
+  source: Metres instead of millimetres.
+  inputs:
+    shape: rectangular
+    height: 300 mm
+    width: 500 mm
+    flow: 3600 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 419.979307
+        unit: mm
+        rel_tol: 1.0e-06
+      duct_width:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 0.15
+        unit: m**2
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 1.6
+        unit: m
+        rel_tol: 1.0e-06
+      hydraulic_diameter:
+        value: 375.0
+        unit: mm
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      sheet_ratio:
+        value: 1.21266884
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity:
+        value: 6.66666667
+        unit: m/s
+        rel_tol: 1.0e-06
+      round_velocity:
+        value: 7.21862255
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-6102-V2
+  title: Flat oval duct
+  kind: hand_calculation
+  source: Axes of 800 mm and 250 mm.
+  inputs:
+    shape: flat_oval
+    height: 250 mm
+    width: 800 mm
+    flow: 5000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 463.214721
+        unit: mm
+        rel_tol: 1.0e-06
+      duct_width:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 0.186587385
+        unit: m**2
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 1.88539816
+        unit: m
+        rel_tol: 1.0e-06
+      hydraulic_diameter:
+        value: 395.857785
+        unit: mm
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 3.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      sheet_ratio:
+        value: 1.29559975
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity:
+        value: 7.44363767
+        unit: m/s
+        rel_tol: 1.0e-06
+      round_velocity:
+        value: 8.24162628
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-6102-V3
+  title: Flat duct in place of a round one
+  kind: hand_calculation
+  source: 400 mm round, height of 200 mm.
+  inputs:
+    shape: rectangular
+    height: 200 mm
+    equivalent_diameter: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      duct_width:
+        value: 739.940433
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 0.147988087
+        unit: m**2
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 1.87988087
+        unit: m
+        rel_tol: 1.0e-06
+      hydraulic_diameter:
+        value: 314.888224
+        unit: mm
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 3.69970217
+        unit: '1'
+        rel_tol: 1.0e-06
+      sheet_ratio:
+        value: 1.49596166
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6102-V4
+  title: Very flat oval duct
+  kind: hand_calculation
+  source: 400 mm round, height of 150 mm.
+  inputs:
+    shape: flat_oval
+    height: 150 mm
+    equivalent_diameter: 400 mm
+  expect:
+    warnings:
+    - flat_duct
+    results:
+      diameter:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      duct_width:
+        value: 1116.15518
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 0.162594735
+        unit: m**2
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 2.40354925
+        unit: m
+        rel_tol: 1.0e-06
+      hydraulic_diameter:
+        value: 270.59106
+        unit: mm
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 7.44103452
+        unit: '1'
+        rel_tol: 1.0e-06
+      sheet_ratio:
+        value: 1.91268372
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6102-B1
+  title: Oval duct that is round
+  kind: boundary
+  source: 'Equal axes: 1.55·(π/4)^0.625/π^0.25 is 1.0009.'
+  inputs:
+    shape: flat_oval
+    height: 300 mm
+    width: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 300.328579
+        unit: mm
+        rel_tol: 1.0e-06
+      hydraulic_diameter:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-6102-R1
+  title: Axes swapped
+  kind: reject
+  source: Large axis below the small one.
+  inputs:
+    shape: flat_oval
+    height: 800 mm
+    width: 250 mm
+  expect_error: invalid_value
+- id: Q-6102-R2
+  title: Oval higher than the round duct
+  kind: reject
+  source: Height of 500 mm for 400 mm round.
+  inputs:
+    shape: flat_oval
+    height: 500 mm
+    equivalent_diameter: 400 mm
+  expect_error: out_of_scope

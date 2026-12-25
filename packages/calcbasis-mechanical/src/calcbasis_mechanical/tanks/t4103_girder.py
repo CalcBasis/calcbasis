@@ -52,7 +52,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="API 650 girder of a supported cone roof",
-        version="1.0.0",
+        version="1.1.0",
         summary="Bending moment and strength of the girders between the columns of a supported cone roof, loaded by the ends of the rafters, and the load they put on each column.",
         keywords=(
             "tank roof girder design",

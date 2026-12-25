@@ -12,16 +12,16 @@ CALC_ID = "mechanical/G-6314"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J7 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J7 (bearing strength)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J7 (bearing strength)",
     publisher="AISC",
     license_status="method_cited",
     section="J7, equations J7-1, J7-2M and J7-3M",
-    note="φ = 0.75, Ω = 2.00. Finished surfaces, pins in reamed, drilled or bored holes, and ends of fitted "
-    "bearing stiffeners: R_n = 1.8·F_y·A_pb. Expansion rollers and rockers (SI form, F_y in MPa, l_b and d in "
-    "mm, R_n in N): d ≤ 630 mm, R_n = 1.2·(F_y − 90)·l_b·d/20; d > 630 mm, R_n = 30.2·(F_y − 90)·l_b·√d/20. "
-    "Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 "
-    "edition was not read.",
+    note="φ = 0.75, Ω = 2.00. Finished surfaces, pins in reamed, drilled or bored holes, bolts or rods that "
+    "pass completely through an unstiffened box or HSS member, and ends of fitted bearing stiffeners: "
+    "R_n = 1.8·F_y·A_pb. Expansion rollers and rockers (SI form, F_y in MPa, l_b and d in mm, R_n in "
+    "N): d ≤ 630 mm, R_n = 1.2·(F_y − 90)·l_b·d/20; d > 630 mm, R_n = 30.2·(F_y − 90)·l_b·√d/20. Method "
+    "cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as "
+    "revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -61,7 +61,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bearing strength of finished surfaces, pins, rollers and rockers (AISC 360 J7)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Bearing (local compressive yielding) strength of steel surfaces in contact by AISC 360 section J7: "
             "R_n = 1.8·F_y·A_pb for finished surfaces, pins in reamed, drilled or bored holes and fitted "
@@ -141,7 +141,7 @@ register(
             "R_c = 0.75·R_n (LRFD) or R_n/2.00 (ASD)",
         ),
         assumptions=("The roller equations are the SI forms: F_y in MPa, l_b and d in mm, R_n in N.",),
-        limitations=("Bearing at bolt holes is in section J3.10 and on concrete in J8; neither is covered here.",),
+        limitations=("Bearing at bolt holes is in section J3.11 and on concrete in J8; neither is covered here.",),
         sources=(AISC_J7,),
         related=("mechanical/G-5301",),
         formula=_formula,

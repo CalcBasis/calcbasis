@@ -10,15 +10,15 @@ CALC_ID = "mechanical/G-3404"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_G4 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, sections G4 (rectangular HSS, "
-    "box sections) and G5 (round HSS)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter G, sections G4 "
+    "(rectangular HSS, box sections) and G5 (round HSS)",
     publisher="AISC",
     license_status="method_cited",
-    note="Rectangular: V_n = 0.6·F_y·A_w·C_v2 with A_w = 2·h·t, k_v = 5 and h = H − 3·t when the corner radius "
-    "is unknown. Round: V_n = F_cr·A_g/2 with F_cr the larger of 1.60·E/(√(L_v/D)·(D/t)^1.25) and "
-    "0.78·E/(D/t)^1.5, not above 0.6·F_y. φ_v = 0.90, Ω_v = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Rectangular: V_n = 0.6·F_y·A_w·C_v2 with A_w = 2·h·t, k_v = 5 and h = H − 3·t when the corner "
+    "radius is unknown. Round: V_n = F_cr·A_g/2 with F_cr the larger of 1.60·E/(√(L_v/D)·(D/t)^1.25) "
+    "and 0.78·E/(D/t)^1.5, not above 0.6·F_y. φ_v = 0.90, Ω_v = 1.67. Method cited; text not "
+    "reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January "
+    "2025) on 2026-12-25.",
 )
 
 
@@ -97,7 +97,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Shear strength of rectangular and round HSS (AISC 360 G4, G5)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Shear strength of hollow structural sections by AISC 360. Rectangular HSS and box sections "
             "(section G4): V_n = 0.6·F_y·A_w·C_v2 with A_w = 2·h·t, h = H − 3·t and k_v = 5. Round HSS (section "

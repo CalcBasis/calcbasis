@@ -8,15 +8,14 @@ CALC_ID = "mechanical/G-4003"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_H2 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H2 (unsymmetric and "
-    "other members under flexure and axial force)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter H, section H2 "
+    "(unsymmetric and other members under flexure and axial force)",
     publisher="AISC",
     license_status="method_cited",
     note="|f_ra/F_ca + f_rbw/F_cbw + f_rbz/F_cbz| ≤ 1.0, evaluated at a point of the cross-section with the "
-    "principal bending axes w (major) and z (minor), and with the signs of the stresses at that point. Method "
-    "cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    "principal bending axes w (major) and z (minor), and with the signs of the stresses at that point. "
+    "Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, "
+    "as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -46,7 +45,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Stress interaction for unsymmetric members under flexure and axial force (AISC 360 H2)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Interaction check by stresses for members that sections H1 do not cover, such as unequal-leg "
             "angles and other unsymmetric shapes, by AISC 360 section H2: |f_ra/F_ca + f_rbw/F_cbw + "

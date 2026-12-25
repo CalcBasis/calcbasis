@@ -8,13 +8,14 @@ CALC_ID = "mechanical/G-8405"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings",
     publisher="AISC",
     license_status="method_cited",
-    section="Appendix 4.2.3b and table A-4.2.1",
-    note="k_E = E(T)/E = G(T)/G, k_p = F_p(T)/F_y, k_y = F_y(T)/F_y tabulated from 68°F (20°C) to 2200°F (1200°C); "
-    "ambient properties are used for k_y up to 750°F (400°C); interpolation between the tabulated values is "
-    "permitted. Values used as printed in the 2016-07-07 printing, read on 2026-12-19.",
+    section="Appendix 4.2.3b(a) and table A-4.2.1",
+    note="k_E = E(T)/E = G(T)/G, k_p = F_p(T)/F_y, k_y = F_y(T)/F_y tabulated from 68°F (20°C) to 2200°F "
+    "(1200°C); ambient properties are used for k_y up to 750°F (400°C); interpolation between the "
+    "tabulated values is permitted. For steels with F_y up to 450 MPa. Checked against the text of "
+    "ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 EN = Source(
     title="EN 1993-1-2:2005, Eurocode 3: Design of steel structures, Part 1-2: Structural fire design",
@@ -72,7 +73,7 @@ def _interp(table, x):
 
 def factors(standard, temperature_c):
     """(k_E, k_p, k_y) at a steel temperature in °C, by linear interpolation in the table of the standard."""
-    if standard == "aisc_360_16":
+    if standard == "aisc_360_22":
         return _interp(AISC_TABLE, temperature_c * 9.0 / 5.0 + 32.0)
     return _interp(EN_TABLE, temperature_c)
 
@@ -84,6 +85,12 @@ def _formula(v, ctx):
             "out_of_scope",
             f"{CALC_ID}: {t:g} °C is above 1200 °C, the end of the table. No result is returned.",
             hint="Both tables end at 1200 °C (2200 °F), where all factors are zero.",
+        )
+    if v["standard"] == "aisc_360_22" and v["yield_strength"] is not None and v["yield_strength"] > 450.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: Appendix 4.2.3b covers steel with F_y up to 450 MPa. No result is returned.",
+            hint="For stronger steel use properties from tests.",
         )
     ke, kp, ky = factors(v["standard"], t)
     out = {"modulus_factor": ke, "proportional_factor": kp, "yield_factor": ky}
@@ -101,11 +108,11 @@ register(
     Calculation(
         id=CALC_ID,
         name="Steel properties at elevated temperature: k_y, k_p, k_E (AISC 360 table A-4.2.1, EN 1993-1-2 table 3.1)",
-        version="1.0.0",
+        version="2.0.0",
         summary=(
-            "Reduction factors for the yield strength k_y, proportional limit k_p and elastic modulus k_E of carbon "
-            "steel at a given temperature, interpolated linearly in AISC 360-16 table A-4.2.1 or EN 1993-1-2 table "
-            "3.1, with the reduced F_y(T), F_p(T) and E(T) when the ambient values are given."
+            "Reduction factors for the yield strength k_y, proportional limit k_p and elastic modulus k_E of "
+            "carbon steel at a given temperature, interpolated linearly in AISC 360-22 table A-4.2.1 or EN "
+            "1993-1-2 table 3.1, with the reduced F_y(T), F_p(T) and E(T) when the ambient values are given."
         ),
         keywords=(
             "steel at elevated temperature",
@@ -122,9 +129,9 @@ register(
         inputs=(
             Param(
                 "standard",
-                "aisc_360_16 (table A-4.2.1) or en_1993_1_2 (table 3.1).",
+                "aisc_360_22 (table A-4.2.1) or en_1993_1_2 (table 3.1).",
                 kind="choice",
-                choices=("aisc_360_16", "en_1993_1_2"),
+                choices=("aisc_360_22", "en_1993_1_2"),
             ),
             Param(
                 "temperature",

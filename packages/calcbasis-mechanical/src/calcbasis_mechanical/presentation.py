@@ -2587,28 +2587,28 @@ PIPING = {
         "group": "steel-joints",
         "slug": "g-6402-aisc-hss-truss-connections",
         "guidance": (
-            "Use this to check the joints of a hollow-section truss to AISC 360-16. Pick round T, Y, cross or K, or rectangular K, give the walls, angles and the gap or overlap, and the chord forces at the joint; it gives the strength of each branch and which failure governs. Joints outside the AISC limit tables are refused. Rectangular T, Y and cross joints are not included. It is part of the hosted service."
+            "Use this to check the joints of a hollow-section truss to AISC 360-22. Pick round T, Y, cross or K, or rectangular K, give the walls, angles and the gap or overlap, and the chord forces at the joint; it gives the strength of each branch and which failure governs. Joints outside the AISC limit tables are refused. Rectangular T, Y and cross joints are not included. It is part of the hosted service."
         ),
     },
     "mechanical/G-6403": {
         "group": "steel-joints",
         "slug": "g-6403-aisc-hss-moment-connections",
         "guidance": (
-            "Use this for hollow-section joints that carry bending, such as Vierendeel girders and frames, to AISC 360-16. For round T, Y and cross joints it gives the axial and both flexural strengths and the combined check. For a rectangular T it gives the out-of-plane strength from chord distortion and combines it with the Chapter J strengths you enter. It is part of the hosted service."
+            "Use this for hollow-section joints that carry bending, such as Vierendeel girders and frames, to AISC 360-22. For round T, Y and cross joints it gives the axial and both flexural strengths and the combined check. For rectangular T and cross joints it gives the strengths from chord sidewall yielding and distortion and combines them with the Chapter J strengths you enter. It is part of the hosted service."
         ),
     },
     "mechanical/G-7603": {
         "group": "steel-composite",
         "slug": "g-7603-aisc-filled-beam-column",
         "guidance": (
-            "Use this to check a concrete-filled steel tube column that carries bending as well as compression, to AISC 360-16. Give the outside size, wall, strengths, effective lengths and loads; it finds the plastic moment, reduces the curve for slenderness and gives the interaction ratio, next to the more conservative Section H1.1 result. Compact sections only. It is part of the hosted service."
+            "Use this to check a concrete-filled steel tube column that carries bending as well as compression, to AISC 360-22. Give the outside size, wall, strengths, effective lengths and loads; it finds the plastic moment, reduces the curve for slenderness and gives the interaction ratio, next to the more conservative Section H1.1 result. Compact sections only. It is part of the hosted service."
         ),
     },
     "mechanical/G-4005": {
         "group": "steel-combined",
         "slug": "g-4005-aisc-beam-column-check",
         "guidance": (
-            "Use this for a complete check of a rolled or welded I-shaped steel member that carries compression and bending, to AISC 360-16. Give the section dimensions, steel, effective lengths and loads; it classifies the section, finds the column and beam strengths and gives the interaction ratio by H1.1 and, where permitted, H1.3. It is part of the hosted service."
+            "Use this for a complete check of a rolled or welded I-shaped steel member that carries compression and bending, to AISC 360-22. Give the section dimensions, steel, effective lengths and loads; it classifies the section, finds the column and beam strengths and gives the interaction ratio by H1.1 and, where permitted, H1.3. It is part of the hosted service."
         ),
     },
     "mechanical/G-4209": {
@@ -2629,14 +2629,14 @@ PIPING = {
         "group": "steel-plates",
         "slug": "g-5402-aisc-plate-girder-check",
         "guidance": (
-            "Use this for a complete check of a welded steel plate girder to AISC 360-16. Give the web and flange plates, steel, unbraced length, moment and shear; it checks bending with a slender web, shear with or without tension field action, and, when their sizes are given, the intermediate stiffeners, the web-to-flange welds and the bearing stiffeners. It is part of the hosted service."
+            "Use this for a complete check of a welded steel plate girder to AISC 360-22. Give the web and flange plates, steel, unbraced length, moment and shear; it checks bending with a slender web, shear with or without tension field action, and, when their sizes are given, the intermediate stiffeners, the web-to-flange welds and the bearing stiffeners. It is part of the hosted service."
         ),
     },
     "mechanical/G-7517": {
         "group": "steel-composite",
         "slug": "g-7517-aisc-composite-beam-check",
         "guidance": (
-            "Use this for a complete check of a simply supported steel beam that acts with a concrete slab through headed studs, to AISC 360-16. Give the beam, slab or deck, studs, moment and shear; it finds the effective width, the degree of composite action, the bending and shear strength and, when asked, the bare beam during construction and the deflection. It is part of the hosted service."
+            "Use this for a complete check of a simply supported steel beam that acts with a concrete slab through headed studs, to AISC 360-22. Give the beam, slab or deck, studs, moment and shear; it finds the effective width, the degree of composite action, the bending and shear strength and, when asked, the bare beam during construction and the deflection. It is part of the hosted service."
         ),
     },
     "mechanical/G-2407": {
@@ -3021,7 +3021,21 @@ PIPING = {
         "group": "steel-joints",
         "slug": "g-6108-prequalified-seismic-joint",
         "guidance": (
-            "Use this for the beam-to-column joints of a steel moment frame in a seismic area. Start with a cut of 0.6 b_f, 0.75 d and 0.20 b_f. If the moment at the column face is too high, cut deeper. The result gives the forces for the web joint, the panel zone and the column. Check the strong column rule with mechanical/G-8303. It is part of the hosted service."
+            "Use this for the beam-to-column joints of a steel moment frame in a seismic area in the United States. Start in the middle of the permitted ranges of the cut, or with bolts for 1.25 M_pr. The result gives the forces for the web joint, the panel zone and the column. Check the strong column rule with mechanical/G-7723. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7730": {
+        "group": "steel-systems",
+        "slug": "g-7730-aisc-plate-shear-wall",
+        "guidance": (
+            "Use this for the first size of the web of a special plate shear wall. Take the web for the storey shear, then give the loads of the yielding web to the beams and columns in a frame model. A web much thicker than needed makes the columns heavy; holes in the web can help. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7731": {
+        "group": "steel-systems",
+        "slug": "g-7731-aisc-steel-tolerances",
+        "guidance": (
+            "Use this to judge a survey of erected steel or a delivered member, or to choose slotted holes and gaps for a façade. Choose the item first; the text says which length to enter. It is part of the hosted service."
         ),
     },
     "mechanical/G-6110": {

@@ -1,0 +1,279 @@
+calculation: mechanical/K-3416
+cases:
+- id: K-3416-V1
+  title: Steel gantry for 1 t on a sloping floor
+  kind: cross_check
+  source: Force vectors on a rigid body with root search for tipping, beam by the unit load theorem, in the script
+    of this page.
+  inputs:
+    load_mass:
+      value: 1.05
+      unit: t
+    gantry_mass:
+      value: 0.28
+      unit: t
+    span:
+      value: 3.5
+      unit: m
+    wheel_base:
+      value: 1.6
+      unit: m
+    hook_height:
+      value: 2.9
+      unit: m
+    beam_mass:
+      value: 22.4
+      unit: kg/m
+    beam_inertia:
+      value: 1940.0
+      unit: cm**4
+    beam_modulus:
+      value: 194.0
+      unit: cm**3
+    slope:
+      value: 1.0
+      unit: percent
+    deceleration:
+      value: 0.8
+      unit: m/s**2
+    trolley_distance:
+      value: 0.6
+      unit: m
+    lift_effect:
+      value: 0.1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      push_force:
+        value: 521.687696
+        unit: N
+        rel_tol: 1.0e-06
+      largest_wheel_load:
+        value: 6.4821831
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_deceleration:
+        value: 2.92533856
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      tipping_slope:
+        value: 30.831643
+        unit: percent
+        rel_tol: 1.0e-06
+      side_pull:
+        value: 2.52915288
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 3.36658439
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 10.2472138
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_stress:
+        value: 52.8206894
+        unit: MPa
+        rel_tol: 1.0e-06
+      beam_deflection:
+        value: 2.36298105
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-3416-V2
+  title: Aluminium gantry that stops hard
+  kind: cross_check
+  source: Force vectors on a rigid body with root search for tipping, beam by the unit load theorem, in the script
+    of this page.
+  inputs:
+    load_mass:
+      value: 0.5
+      unit: t
+    gantry_mass:
+      value: 0.09
+      unit: t
+    span:
+      value: 3.0
+      unit: m
+    wheel_base:
+      value: 1.1
+      unit: m
+    hook_height:
+      value: 2.6
+      unit: m
+    beam_mass:
+      value: 9.0
+      unit: kg/m
+    beam_inertia:
+      value: 900.0
+      unit: cm**4
+    beam_modulus:
+      value: 95.0
+      unit: cm**3
+    mass_height:
+      value: 1.7
+      unit: m
+    deceleration:
+      value: 1.8
+      unit: m/s**2
+    rolling_resistance:
+      value: 0.05
+      unit: '1'
+    elastic_modulus:
+      value: 70.0
+      unit: GPa
+  expect:
+    warnings:
+    - low_safety
+    results:
+      push_force:
+        value: 289.296175
+        unit: N
+        rel_tol: 1.0e-06
+      largest_wheel_load:
+        value: 4.92476667
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_deceleration:
+        value: 2.19012934
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      tipping_slope:
+        value: 22.3331039
+        unit: percent
+        rel_tol: 1.0e-06
+      side_pull:
+        value: 0.218022279
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 1.21673852
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 3.77678608
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_stress:
+        value: 39.755643
+        unit: MPa
+        rel_tol: 1.0e-06
+      beam_deflection:
+        value: 4.5257252
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-3416-B1
+  title: Level floor and steady travel
+  kind: boundary
+  source: Without slope and deceleration only the rolling resistance acts. With the trolley in the middle all castors
+    carry the same.
+  inputs:
+    load_mass:
+      value: 1.0
+      unit: t
+    gantry_mass:
+      value: 0.2
+      unit: t
+    span:
+      value: 3.0
+      unit: m
+    wheel_base:
+      value: 1.5
+      unit: m
+    hook_height:
+      value: 2.5
+      unit: m
+    beam_mass:
+      value: 20.0
+      unit: kg/m
+    beam_inertia:
+      value: 2000.0
+      unit: cm**4
+    beam_modulus:
+      value: 200.0
+      unit: cm**3
+    trolley_distance:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      push_force:
+        value: 353.0394
+        unit: N
+        rel_tol: 1.0e-06
+      largest_wheel_load:
+        value: 2.941995
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 7.57563713
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-3416-R1
+  title: Stop that tips the gantry
+  kind: reject
+  source: The tipping moment is above the holding moment.
+  inputs:
+    load_mass:
+      value: 1.0
+      unit: t
+    gantry_mass:
+      value: 0.2
+      unit: t
+    span:
+      value: 3.0
+      unit: m
+    wheel_base:
+      value: 1.0
+      unit: m
+    hook_height:
+      value: 3.0
+      unit: m
+    beam_mass:
+      value: 20.0
+      unit: kg/m
+    beam_inertia:
+      value: 2000.0
+      unit: cm**4
+    beam_modulus:
+      value: 200.0
+      unit: cm**3
+    deceleration:
+      value: 3.0
+      unit: m/s**2
+  expect_error: out_of_scope
+- id: K-3416-R2
+  title: Trolley beyond the span
+  kind: reject
+  source: The trolley must stay between the legs.
+  inputs:
+    load_mass:
+      value: 1.0
+      unit: t
+    gantry_mass:
+      value: 0.2
+      unit: t
+    span:
+      value: 3.0
+      unit: m
+    wheel_base:
+      value: 1.5
+      unit: m
+    hook_height:
+      value: 2.5
+      unit: m
+    beam_mass:
+      value: 20.0
+      unit: kg/m
+    beam_inertia:
+      value: 2000.0
+      unit: cm**4
+    beam_modulus:
+      value: 200.0
+      unit: cm**3
+    trolley_distance:
+      value: 4.0
+      unit: m
+  expect_error: invalid_value

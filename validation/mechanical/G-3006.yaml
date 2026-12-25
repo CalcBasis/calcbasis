@@ -44,8 +44,8 @@ cases:
 - id: G-3006-V2
   title: Noncompact flange, b/t = 31
   kind: hand_calculation
-  source: 3.57 x 31/24.08 - 4.0 = 0.5955. M_n = 1000 - (1000 - 850) x 0.5955 = 910.7 kip-in = 75.9 kip-ft; φ_b M_n
-    = 68.3 kip-ft.
+  source: 'Limits 1.12 x 24.083 = 26.973 and 1.40 x 24.083 = 33.716: (31 - 26.973)/(33.716 - 26.973) = 0.5972. M_n = 1000
+    - (1000 - 850) x 0.5972 = 910.4 kip-in = 75.9 kip-ft; φ_b M_n = 68.3 kip-ft.'
   inputs:
     flange_slenderness: 31.0
     web_slenderness: 31.0
@@ -64,7 +64,7 @@ cases:
     - noncompact_flange
     results:
       nominal_strength:
-        value: 102.895
+        value: 102.864317
         unit: kN*m
         rel_tol: 1.0e-05
       plastic_moment:
@@ -72,7 +72,7 @@ cases:
         unit: kN*m
         rel_tol: 1.0e-05
       flange_buckling_moment:
-        value: 102.895
+        value: 102.864317
         unit: kN*m
         rel_tol: 1.0e-05
       web_buckling_moment:
@@ -86,8 +86,8 @@ cases:
 - id: G-3006-V3
   title: Noncompact web, h/t = 80, ASD
   kind: hand_calculation
-  source: 0.305 x 80/24.08 - 0.738 = 0.2752. M_n = 1000 - 150 x 0.2752 = 958.7 kip-in = 79.9 kip-ft; M_n/1.67 =
-    47.8 kip-ft.
+  source: 'Limits 2.42 x 24.083 = 58.281 and 5.70 x 24.083 = 137.274: (80 - 58.281)/(137.274 - 58.281) = 0.2749. M_n = 1000
+    - 150 x 0.2749 = 958.8 kip-in = 79.9 kip-ft; M_n/1.67 = 47.8 kip-ft.'
   inputs:
     flange_slenderness: 14.0
     web_slenderness: 80.0
@@ -106,7 +106,7 @@ cases:
     - noncompact_web
     results:
       nominal_strength:
-        value: 108.322
+        value: 108.325139
         unit: kN*m
         rel_tol: 1.0e-05
       plastic_moment:
@@ -118,7 +118,7 @@ cases:
         unit: kN*m
         rel_tol: 1.0e-05
       web_buckling_moment:
-        value: 108.322
+        value: 108.325139
         unit: kN*m
         rel_tol: 1.0e-05
       available_strength:
@@ -126,10 +126,10 @@ cases:
         unit: kip*ft
         rel_tol: 0.003
 - id: G-3006-B1
-  title: 'Flange at the slender limit: the strength falls to about F_y·S'
+  title: 'Flange at the slender limit: the strength falls to F_y·S'
   kind: boundary
-  source: At b/t = 1.40·√(E/F_y) = 33.71 the bracket is 3.57 x 1.40 - 4.0 = 0.998, so M_n is within 0.1 % of F_y·S
-    = 850 kip-in.
+  source: At b/t = 1.40·√(E/F_y) = 33.716 the ratio (λ - λ_pf)/(λ_rf - λ_pf) is 1, so M_n = F_y·S = 850 kip-in. At 33.7 it is
+    0.9976 and M_n = 850.4 kip-in.
   inputs:
     flange_slenderness: 33.7
     web_slenderness: 31.0
@@ -148,11 +148,11 @@ cases:
     - noncompact_flange
     results:
       available_strength:
-        value: 86.5011
+        value: 86.4706364
         unit: kN*m
         rel_tol: 1.0e-05
       nominal_strength:
-        value: 96.1124
+        value: 96.0784849
         unit: kN*m
         rel_tol: 1.0e-05
       plastic_moment:
@@ -160,17 +160,48 @@ cases:
         unit: kN*m
         rel_tol: 1.0e-05
       flange_buckling_moment:
-        value: 96.1124
+        value: 96.0784849
         unit: kN*m
         rel_tol: 1.0e-05
       web_buckling_moment:
         value: 112.985
         unit: kN*m
         rel_tol: 1.0e-05
+- id: G-3006-V4
+  title: The same flange in a welded box
+  kind: hand_calculation
+  source: 'λ_rf = 1.49 x 24.083 = 35.884: (31 - 26.973)/(35.884 - 26.973) = 0.4519. M_n = 1000 - 150 x 0.4519 = 932.2 kip-in
+    = 105.325 kN·m; φ_b M_n = 94.793 kN·m.'
+  inputs:
+    section_type: box
+    flange_slenderness: 31.0
+    web_slenderness: 31.0
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus:
+      value: 20.0
+      unit: in**3
+    section_modulus:
+      value: 17.0
+      unit: in**3
+  expect:
+    warnings:
+    - noncompact_flange
+    results:
+      nominal_strength:
+        value: 932.2
+        unit: kip*in
+        rel_tol: 0.0002
+      available_strength:
+        value: 839.0
+        unit: kip*in
+        rel_tol: 0.0002
 - id: G-3006-R1
   title: Slender flange
   kind: reject
-  source: b/t = 40 is above 33.7.
+  source: b/t = 40 is above 1.40 x 24.083 = 33.7.
   inputs:
     flange_slenderness: 40.0
     web_slenderness: 31.0

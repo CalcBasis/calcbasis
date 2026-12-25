@@ -2,27 +2,28 @@
 
 from __future__ import annotations
 
-from calcbasis import Calculation, Output, Param, Source, register
+from calcbasis import CalcError, Calculation, Output, Param, Source, register
 
 CALC_ID = "mechanical/G-4304"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_A7 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 7 (alternative methods of design "
-    "for stability), sections 7.2 and 7.3",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, appendix 7 (alternative methods "
+    "of design for stability), sections 7.2 and 7.3",
     publisher="AISC",
     license_status="method_cited",
-    note="Both alternative methods require the ratio of maximum second-order drift to maximum first-order drift "
-    "(B_2) to be 1.5 or less in every story. The first-order analysis method also requires α·P_r ≤ 0.5·P_ns in "
-    "all members whose flexural stiffness contributes to lateral stability, and applies an additional lateral "
-    "load N_i = 2.1·α·(Δ/L)·Y_i ≥ 0.0042·Y_i at each level. α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text "
-    "not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Both alternative methods require the ratio of maximum second-order drift to maximum first-order "
+    "drift (B_2) to be 1.5 or less in every story. The first-order analysis method also requires α·P_r "
+    "≤ 0.08·P_e, P_e = π²·E·I/L², in nominally horizontal members of moment frames subjected to bending "
+    "(A-7-1), and α·P_r ≤ 0.5·P_ns in all members whose flexural stiffness contributes to lateral "
+    "stability, and applies an additional lateral load N_i = 2.1·α·(Δ/L)·Y_i ≥ 0.0042·Y_i at each "
+    "level. α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. Checked against the text of "
+    "ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 DRIFT_LIMIT = 1.5
 AXIAL_LIMIT = 0.5
+BEAM_LIMIT = 0.08
 
 
 def _formula(v, ctx):
@@ -37,16 +38,38 @@ def _formula(v, ctx):
             f"Δ_2nd/Δ_1st = {ratio:.2f} is above 1.5: neither alternative method is permitted; use the direct "
             "analysis method (G-4303).",
         )
+    beam_ok = None
+    if (v["beam_axial"] is None) != (v["beam_euler_load"] is None):
+        raise CalcError(
+            "missing_input",
+            f"{CALC_ID}: beam_axial and beam_euler_load go together; one was given without the other.",
+            hint="Give both to check the beams of the moment frames, or neither.",
+        )
+    if v["beam_axial"] is not None:
+        out["beam_axial_ratio"] = alpha * v["beam_axial"] / v["beam_euler_load"]
+        beam_ok = out["beam_axial_ratio"] <= BEAM_LIMIT + 1e-9
     pr, pns = v["required_axial"], v["yield_axial"]
     if pr is not None and pns is not None:
         out["axial_ratio"] = alpha * pr / pns
         axial_ok = out["axial_ratio"] <= AXIAL_LIMIT + 1e-9
-        out["first_order_method_permitted"] = 1.0 if (drift_ok and axial_ok) else 0.0
+        out["first_order_method_permitted"] = 1.0 if (drift_ok and axial_ok and beam_ok is not False) else 0.0
         if drift_ok and not axial_ok:
             ctx.warn(
                 "first_order_method_not_permitted",
                 f"α·P_r/P_ns = {out['axial_ratio']:.2f} is above 0.5: the first-order analysis method is not permitted.",
             )
+        if drift_ok and axial_ok and beam_ok is None:
+            ctx.warn(
+                "beam_axial_not_checked",
+                "The first-order method also needs α·P_r ≤ 0.08·P_e in the beams of moment frames (A-7-1). Give "
+                "beam_axial and beam_euler_load to check it.",
+            )
+    if drift_ok and beam_ok is False:
+        ctx.warn(
+            "beam_axial_too_large",
+            f"α·P_r/P_e = {out['beam_axial_ratio']:.3f} in a beam is above 0.08: the first-order analysis method is "
+            "not permitted.",
+        )
     if v["first_order_drift"] is not None:
         out["notional_coefficient"] = max(2.1 * alpha * v["first_order_drift"], 0.0042)
         if v["gravity_load"] is not None:
@@ -58,13 +81,13 @@ register(
     Calculation(
         id=CALC_ID,
         name="Limits for the effective length and first-order analysis methods (AISC 360 appendix 7)",
-        version="1.0.0",
+        version="2.0.0",
         summary=(
-            "Tells whether the two alternatives to the direct analysis method may be used, by AISC 360 appendix "
-            "7. The effective length method needs the ratio of second-order to first-order drift to be 1.5 or "
-            "less in every story. The first-order analysis method needs the same and α·P_r ≤ 0.5·P_ns in the "
-            "members that provide lateral stability, and adds a lateral load N_i = 2.1·α·(Δ/L)·Y_i, at least "
-            "0.0042·Y_i, at each level."
+            "Tells whether the two alternatives to the direct analysis method may be used, by AISC 360 "
+            "appendix 7. The effective length method needs the ratio of second-order to first-order drift to "
+            "be 1.5 or less in every story. The first-order analysis method needs the same, α·P_r ≤ 0.5·P_ns "
+            "in the members that provide lateral stability and α·P_r ≤ 0.08·P_e in the beams of moment "
+            "frames, and adds a lateral load N_i = 2.1·α·(Δ/L)·Y_i, at least 0.0042·Y_i, at each level."
         ),
         keywords=(
             "AISC 360",
@@ -117,6 +140,24 @@ register(
                 **_POS,
             ),
             Param(
+                "beam_axial",
+                "Required axial compressive strength of a nominally horizontal moment-frame member subjected to "
+                "bending, the one with the largest P_r/P_e. Optional; needed for the first-order method.",
+                unit="kN",
+                symbol="P_r,b",
+                required=False,
+                hard_min=0.0,
+            ),
+            Param(
+                "beam_euler_load",
+                "π²·E·I/L² of that member, with I in the plane of bending and L its laterally unbraced length. "
+                "Optional; goes with beam_axial.",
+                unit="kN",
+                symbol="P_e",
+                required=False,
+                **_POS,
+            ),
+            Param(
                 "first_order_drift",
                 "Largest first-order interstory drift ratio Δ/L over all stories, to get the additional lateral "
                 "load of the first-order method. Optional.",
@@ -143,11 +184,13 @@ register(
             ),
             Output(
                 "first_order_method_permitted",
-                "1 when the drift ratio and the axial limit allow the first-order analysis method, 0 when not "
-                "(when the axial forces are given).",
+                "1 when the drift ratio and the axial limits allow the first-order analysis method, 0 when "
+                "not (when the column axial forces are given). The beam limit counts when beam_axial and "
+                "beam_euler_load are given.",
                 "1",
             ),
             Output("axial_ratio", "α·P_r/P_ns; the limit is 0.5.", "1"),
+            Output("beam_axial_ratio", "α·P_r/P_e of the moment-frame beam; the limit is 0.08.", "1"),
             Output("notional_coefficient", "N_i/Y_i for the first-order method.", "1", "N_i/Y_i"),
             Output("additional_lateral_load", "N_i at the level, when Y_i is given.", "kN", "N_i"),
             Output("drift_margin", "1.5 divided by the drift ratio; 1.0 or more passes.", "1", intermediate=True),
@@ -156,7 +199,8 @@ register(
         ),
         formulas=(
             "Δ_2nd/Δ_1st ≤ 1.5 in all stories (both methods)",
-            "α·P_r ≤ 0.5·P_ns (first-order analysis method)",
+            "α·P_r ≤ 0.5·P_ns in members that provide lateral stability (first-order analysis method)",
+            "α·P_r ≤ 0.08·P_e, P_e = π²·E·I/L², in beams of moment frames (first-order analysis method)",
             "N_i = 2.1·α·(Δ/L)·Y_i ≥ 0.0042·Y_i",
         ),
         assumptions=(

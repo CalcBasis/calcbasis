@@ -8,15 +8,14 @@ CALC_ID = "mechanical/G-4401"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_APP6 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 6 (Member stability bracing), "
-    "section 6.2 (Column bracing)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, appendix 6 (Member stability "
+    "bracing), section 6.2 (Column bracing)",
     publisher="AISC",
     license_status="method_cited",
-    note="Panel bracing: V_br = 0.005·P_r and β_br = (1/φ)·(2·P_r/L_br) (LRFD) or Ω·(2·P_r/L_br) (ASD). Point "
-    "bracing: P_br = 0.01·P_r and β_br = (1/φ)·(8·P_r/L_br) or Ω·(8·P_r/L_br). φ = 0.75, Ω = 2.00. Method "
-    "cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Panel bracing: V_br = 0.005·P_r and β_br = (1/φ)·(2·P_r/L_br) (LRFD) or Ω·(2·P_r/L_br) (ASD). "
+    "Point bracing: P_br = 0.01·P_r and β_br = (1/φ)·(8·P_r/L_br) or Ω·(8·P_r/L_br). φ = 0.75, Ω = "
+    "2.00. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, "
+    "2022, as revised in January 2025) on 2026-12-25.",
 )
 
 KINDS = {"panel": (0.005, 2.0), "point": (0.01, 8.0)}
@@ -54,7 +53,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Column bracing: required strength and stiffness (AISC 360 appendix 6.2)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Strength and stiffness that a brace needs in order to hold a column at a brace point, by AISC 360 "
             "appendix 6.2. Panel bracing (a diagonal or shear panel between adjacent brace points) needs 0.5 % "

@@ -1,0 +1,19 @@
+---
+/** Magnetic drive pump: impeller, inner magnet, containment shell and outer magnet. Slots: Qc (cooling flow), t1 (inlet temperature), t2 (outlet temperature), Pe (eddy current heat), Q (pump flow). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 238" role="img" aria-label="A small part of the liquid runs from the impeller through the gap at the containment shell and back along the shaft.">
+  <Defs />
+  <path d="M20 112 H86 V52 H128 V20 M20 148 H86 V208 H170 V170 M154 20 V52 H170 V90" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M100 118 L128 64 H144 V196 H128 L100 142 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="144" y="122" width="164" height="16" fill="#dfe7ea" stroke="#14232b" stroke-width="2" />
+  <path d="M170 90 H366 V170 H170" fill="none" stroke="#b93a0a" stroke-width="3" />
+  <rect x="230" y="100" width="70" height="20" fill="#8fbdd2" stroke="#14232b" stroke-width="2" /><rect x="230" y="140" width="70" height="20" fill="#8fbdd2" stroke="#14232b" stroke-width="2" />
+  <path d="M230 66 H392 V194 H230 V174 H376 V86 H230 Z" fill="#dfe7ea" stroke="#14232b" stroke-width="2" /><rect x="392" y="120" width="54" height="20" fill="#dfe7ea" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="26" y1="130" x2="80" y2="130" marker-end="url(#ah)" /><line x1="141" y1="48" x2="141" y2="24" marker-end="url(#ah)" /><path d="M150 95 H352 V130" /><line x1="352" y1="130" x2="314" y2="130" marker-end="url(#ah)" /><line x1="180" y1="95" x2="222" y2="95" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="300" y1="84" x2="300" y2="58" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Q} x={164} y={34} /><Sym s={l.Qc} x={196} y={84} anchor="middle" /><Sym s={l.t1} x={158} y={112} /><Sym s={l.t2} x={326} y={152} /><Sym s={l.Pe} x={308} y={54} /></g>
+  <g class="note"><text x="210" y="226" text-anchor="middle">containment shell</text><text x="420" y="112" text-anchor="middle">drive</text></g>
+</svg>

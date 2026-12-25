@@ -1,0 +1,197 @@
+calculation: mechanical/Q-2109
+cases:
+- id: Q-2109-V1
+  title: Boiler feed water at 150 °C
+  kind: cross_check
+  source: Properties of IAPWS-IF97, head after equation (14) of NASA SP-8052 in SI, slope from the saturation line.
+  inputs:
+    temperature: 150 degC
+    liquid_density: 917.006584409723 kg/m**3
+    vapour_density: 2.547755032683427 kg/m**3
+    latent_heat: 2113.6675824745193 kJ/kg
+    heat_capacity: 4.3102702615536534 kJ/(kg*K)
+    volume_ratio: 1
+    cold_npsh: 5 m
+  expect:
+    no_warnings: true
+    results:
+      thermal_length:
+        value: 1.93344835
+        unit: m
+        rel_tol: 1.0e-06
+      suppression_head:
+        value: 1.93344835
+        unit: m
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: 1.36244004
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      vapour_pressure_drop:
+        value: 17.3870421
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapour_pressure_slope:
+        value: 12.760912
+        unit: kPa/K
+        rel_tol: 0.002
+      needed_npsh:
+        value: 3.06655165
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-2109-V2
+  title: Cold water has next to none
+  kind: cross_check
+  source: Properties of IAPWS-IF97, head after equation (14) of NASA SP-8052 in SI, slope from the saturation line.
+  inputs:
+    temperature: 20 degC
+    liquid_density: 998.1608092787948 kg/m**3
+    vapour_density: 0.01731257494565796 kg/m**3
+    latent_heat: 2453.549559886039 kJ/kg
+    heat_capacity: 4.185102490826846 kJ/(kg*K)
+    volume_ratio: 1
+    cold_npsh: 5 m
+  expect:
+    no_warnings: true
+    results:
+      thermal_length:
+        value: 0.000150522989
+        unit: m
+        rel_tol: 1.0e-06
+      suppression_head:
+        value: 0.000150522989
+        unit: m
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: 0.010168336
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      vapour_pressure_drop:
+        value: 0.0014734114
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapour_pressure_slope:
+        value: 0.144898669
+        unit: kPa/K
+        rel_tol: 0.002
+      needed_npsh:
+        value: 4.99984948
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-2109-V3
+  title: Large reduction
+  kind: cross_check
+  source: Properties of IAPWS-IF97, head after equation (14) of NASA SP-8052 in SI, slope from the saturation line.
+  inputs:
+    temperature: 180 degC
+    liquid_density: 887.0053173044032 kg/m**3
+    vapour_density: 5.158318992691102 kg/m**3
+    latent_heat: 2014.0314124989934 kJ/kg
+    heat_capacity: 4.4055522027922684 kJ/(kg*K)
+    volume_ratio: 1.5
+    cold_npsh: 4 m
+  expect:
+    warnings:
+    - large_reduction
+    results:
+      thermal_length:
+        value: 7.04800811
+        unit: m
+        rel_tol: 1.0e-06
+      suppression_head:
+        value: 10.5720122
+        unit: m
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: 3.9878528
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      vapour_pressure_drop:
+        value: 91.9611838
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapour_pressure_slope:
+        value: 23.0598467
+        unit: kPa/K
+        rel_tol: 0.002
+      needed_npsh:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+- id: Q-2109-V4
+  title: Hot water at 100 °C
+  kind: cross_check
+  source: Properties of IAPWS-IF97, head after equation (14) of NASA SP-8052 in SI, slope from the saturation line.
+  inputs:
+    temperature: 100 degC
+    liquid_density: 958.3542772858902 kg/m**3
+    vapour_density: 0.5981359925257029 kg/m**3
+    latent_heat: 2256.47287422313 kJ/kg
+    heat_capacity: 4.2166451189235845 kJ/(kg*K)
+    volume_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      thermal_length:
+        value: 0.128619822
+        unit: m
+        rel_tol: 1.0e-06
+      suppression_head:
+        value: 0.257239644
+        unit: m
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: 0.667985311
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      vapour_pressure_drop:
+        value: 2.41760119
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapour_pressure_slope:
+        value: 3.61919181
+        unit: kPa/K
+        rel_tol: 0.002
+- id: Q-2109-R1
+  title: Near the critical point
+  kind: reject
+  source: Vapour of 400 kg/m³.
+  inputs:
+    temperature: 150 degC
+    liquid_density: 600 kg/m**3
+    vapour_density: 400 kg/m**3
+    latent_heat: 2113.6675824745193 kJ/kg
+    heat_capacity: 4.3102702615536534 kJ/(kg*K)
+    volume_ratio: 1
+  expect_error: out_of_scope
+- id: Q-2109-R2
+  title: Volume ratio too large
+  kind: reject
+  source: The liquid would cool by more than a tenth of its temperature.
+  inputs:
+    temperature: 200 degC
+    liquid_density: 864.66752748506 kg/m**3
+    vapour_density: 7.8602558814045 kg/m**3
+    latent_heat: 1939.6684959288605 kJ/kg
+    heat_capacity: 4.494010557071223 kJ/(kg*K)
+    volume_ratio: 40
+  expect_error: out_of_scope
+- id: Q-2109-B1
+  title: Half of the NPSH
+  kind: boundary
+  source: A reduction of just half of the NPSH gives no warning.
+  inputs:
+    temperature: 150 degC
+    liquid_density: 917.006584409723 kg/m**3
+    vapour_density: 2.547755032683427 kg/m**3
+    latent_heat: 2113.6675824745193 kJ/kg
+    heat_capacity: 4.3102702615536534 kJ/(kg*K)
+    volume_ratio: 1
+    cold_npsh: 3.86689863613 m
+  expect:
+    no_warnings: true
+    results:
+      needed_npsh:
+        value: 1.93344835
+        unit: m
+        rel_tol: 1.0e-05

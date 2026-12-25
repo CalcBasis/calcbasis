@@ -29,7 +29,7 @@ OWN = Source(
     note="r = (4c² + b²)/(8c) is the radius of an arc of chord b and sagitta c, so c is read as the cut depth at "
     "each flange edge and the narrowest flange width is b_f − 2c. The plastic modulus of the reduced section is "
     "W_p − 2c·t_f·(h_b − t_f) (both flanges cut on both edges, web unchanged), and the plastic hinge is placed at "
-    "the middle of the cut, a + b/2 from the column face. AISC 358 chapter 5 was not read.",
+    "the middle of the cut, a + b/2 from the column face.",
 )
 
 
@@ -173,7 +173,7 @@ register(
         assumptions=("Both flanges are cut by the same circular arcs on both edges.",),
         limitations=(
             "The strong column weak beam checks (17.2.5-3, 17.2.5-4) are separate.",
-            "AISC 358 chapter 5 and JGJ 99 were not read; only GB 50017 17.3.8 is followed.",
+            "Only GB 50017 17.3.8 is followed; JGJ 99 was not read. For AISC 358 use mechanical/G-7725.",
         ),
         sources=(GB_50017, OWN),
         related=("mechanical/G-6001", "mechanical/G-6007"),

@@ -1,4 +1,4 @@
-"""mechanical/G-5304 — intermediate transverse stiffeners of I-shaped members, AISC 360 section G2.3."""
+"""mechanical/G-5304 — intermediate transverse stiffeners of I-shaped members, AISC 360 section G2.4."""
 
 from __future__ import annotations
 
@@ -10,18 +10,17 @@ CALC_ID = "mechanical/G-5304"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_G2_3 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G2.3 "
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter G, section G2.4 "
     "(transverse stiffeners)",
     publisher="AISC",
     license_status="method_cited",
-    section="G2.3, equations G2-12 to G2-15",
-    note="Stiffeners are not required where h/t_w ≤ 2.46·√(E/F_y). (b/t)_st ≤ 0.56·√(E/F_yst). "
-    "I_st ≥ I_st2 + (I_st1 − I_st2)·ρ_w, with I_st1 = h⁴·ρ_st^1.3/40·(F_yw/E)^1.5 and "
-    "I_st2 = [2.5/(a/h)² − 2]·b_p·t_w³ ≥ 0.5·b_p·t_w³; ρ_st = larger of F_yw/F_yst and 1.0; "
-    "ρ_w = largest (V_r − V_c2)/(V_c1 − V_c2) ≥ 0 in the panels on each side; b_p = smaller of a and h. "
-    "I_st may conservatively be taken as I_st1. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 "
-    "edition was not read.",
+    section="G2.4, equations G2-16 to G2-19",
+    note="Stiffeners are not required where h/t_w ≤ 2.54·√(E/F_y). (b/t)_st ≤ 0.56·√(E/F_yst). I_st ≥ I_st2 "
+    "+ (I_st1 − I_st2)·ρ_w, with I_st1 = h⁴·ρ_st^1.3/40·(F_yw/E)^1.5 and I_st2 = [2.5/(a/h)² − "
+    "2]·b_p·t_w³ ≥ 0.5·b_p·t_w³; ρ_st = larger of F_yw/F_yst and 1.0; ρ_w = largest (V_r − V_c2)/(V_c1 "
+    "− V_c2) ≥ 0 in the panels on each side; b_p = smaller of a and h. I_st may conservatively be taken "
+    "as I_st1. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August "
+    "1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -40,7 +39,7 @@ def _formula(v, ctx):
     ist1, ist2, rho_st = inertia_limits(h, tw, a, fyw, fyst, e)
     out = {
         "web_slenderness": h / tw,
-        "unstiffened_limit": 2.46 * math.sqrt(e / fyw),
+        "unstiffened_limit": 2.54 * math.sqrt(e / fyw),
         "ist1": ist1,
         "ist2": ist2,
         "strength_ratio": rho_st,
@@ -48,7 +47,7 @@ def _formula(v, ctx):
     }
     out["stiffeners_not_required"] = 1.0 if h / tw <= out["unstiffened_limit"] else 0.0
     if out["stiffeners_not_required"]:
-        ctx.warn("not_required", "h/t_w ≤ 2.46·√(E/F_y): the web needs no transverse stiffeners for shear.")
+        ctx.warn("not_required", "h/t_w ≤ 2.54·√(E/F_y): the web needs no transverse stiffeners for shear.")
     shears = [v[n] is not None for n in ("required_shear", "postbuckling_shear", "buckling_shear")]
     if any(shears):
         if not all(shears):
@@ -86,21 +85,21 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Intermediate transverse stiffeners, AISC 360 G2.3",
-        version="1.0.0",
+        name="Intermediate transverse stiffeners, AISC 360 G2.4",
+        version="2.0.0",
         summary=(
-            "Requirements for intermediate transverse stiffeners on the web of an I-shaped member by AISC 360 "
-            "section G2.3: whether stiffeners are needed at all, the width-to-thickness limit of the stiffener, "
-            "and its minimum moment of inertia, interpolated between that for web shear buckling (I_st2) and "
-            "that for full post-buckling strength (I_st1)."
+            "Requirements for intermediate transverse stiffeners on the web of an I-shaped member by AISC "
+            "360 section G2.4: whether stiffeners are needed at all, the width-to-thickness limit of the "
+            "stiffener, and its minimum moment of inertia, interpolated between that for web shear buckling "
+            "(I_st2) and that for full post-buckling strength (I_st1)."
         ),
         keywords=(
-            "AISC 360 G2.3",
+            "AISC 360 G2.4",
             "intermediate transverse stiffener",
             "stiffener moment of inertia Ist1 Ist2",
             "plate girder web stiffener sizing",
             "tension field stiffener",
-            "2.46 sqrt E/Fy",
+            "2.54 sqrt E/Fy",
             "美标",
             "中间横向加劲肋",
             "加劲肋惯性矩",
@@ -183,7 +182,7 @@ register(
         ),
         outputs=(
             Output("required_inertia", "Minimum moment of inertia of the stiffener.", "mm**4", "I_st,req"),
-            Output("stiffeners_not_required", "1 when h/t_w ≤ 2.46·√(E/F_y).", "1"),
+            Output("stiffeners_not_required", "1 when h/t_w ≤ 2.54·√(E/F_y).", "1"),
             Output("inertia_utilization", "I_st,req/I_st, when I_st is given.", "1"),
             Output("width_thickness_utilization", "(b/t)_st over its limit, when given.", "1"),
             Output("ist1", "Inertia for full post-buckling strength.", "mm**4", "I_st1", intermediate=True),
@@ -191,11 +190,11 @@ register(
             Output("shear_ratio", "ρ_w.", "1", "ρ_w", intermediate=True),
             Output("strength_ratio", "ρ_st.", "1", "ρ_st", intermediate=True),
             Output("web_slenderness", "h/t_w.", "1", "h/t_w", intermediate=True),
-            Output("unstiffened_limit", "2.46·√(E/F_yw).", "1", intermediate=True),
+            Output("unstiffened_limit", "2.54·√(E/F_yw).", "1", intermediate=True),
             Output("width_thickness_limit", "0.56·√(E/F_yst).", "1", intermediate=True),
         ),
         formulas=(
-            "No stiffeners needed when h/t_w ≤ 2.46·√(E/F_y)",
+            "No stiffeners needed when h/t_w ≤ 2.54·√(E/F_y)",
             "(b/t)_st ≤ 0.56·√(E/F_yst)",
             "I_st,req = I_st2 + (I_st1 − I_st2)·ρ_w",
             "I_st1 = h⁴·ρ_st^1.3/40·(F_yw/E)^1.5",

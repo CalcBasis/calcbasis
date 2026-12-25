@@ -8,14 +8,13 @@ CALC_ID = "mechanical/G-4302"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_APP8 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 8 (Approximate analysis), "
-    "section 8.2.2 (Multiplier B2 for P-Δ effects)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, appendix 8 (Approximate "
+    "analysis), section 8.1.3 (Multiplier B2 for P-Δ effects)",
     publisher="AISC",
     license_status="method_cited",
-    note="B2 = 1/(1 − α·P_story/P_e,story) ≥ 1, with P_e,story = R_M·H·L/Δ_H and R_M = 1 − 0.15·(P_mf/P_story). "
-    "α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="B2 = 1/(1 − α·P_story/P_e,story) ≥ 1, with P_e,story = R_M·H·L/Δ_H and R_M = 1 − "
+    "0.15·(P_mf/P_story). α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. Checked "
+    "against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -56,7 +55,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Multiplier B2 for P-Δ effects (AISC 360 appendix 8)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Amplifier for the sway moments and forces of a story by the approximate second-order analysis of "
             "AISC 360 appendix 8. The elastic buckling strength of the story comes from its first-order drift "

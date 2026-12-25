@@ -1,0 +1,367 @@
+calculation: mechanical/G-7725
+cases:
+- id: G-7725-V1
+  title: Beam of a special moment frame
+  kind: hand_calculation
+  source: Steps 1 to 8 of section 5.7 by hand.
+  inputs:
+    frame: SMF
+    beam_depth: 762.0 mm
+    flange_width: 267.0 mm
+    flange_thickness: 25.0 mm
+    plastic_modulus: 7000.0 cm^3
+    cut_start: 160.0 mm
+    cut_length: 580.0 mm
+    cut_depth: 55.0 mm
+    clear_span: 8.5 m
+    gravity_load: 20.0 kN/m
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    ry: 1.1
+  expect:
+    no_warnings: true
+    results:
+      face_moment_ratio:
+        value: 0.928389
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 2174.55
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 648.251
+        unit: kN
+        rel_tol: 1.0e-05
+      face_moment:
+        value: 2466.27
+        unit: kN*m
+        rel_tol: 1.0e-05
+      face_shear:
+        value: 657.251
+        unit: kN
+        rel_tol: 1.0e-05
+      reduced_modulus:
+        value: 4973.25
+        unit: cm^3
+        rel_tol: 1.0e-05
+      cut_radius:
+        value: 792.045
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_factor:
+        value: 1.0824
+        unit: '1'
+        rel_tol: 1.0e-05
+      protected_length:
+        value: 740.0
+        unit: mm
+        rel_tol: 1.0e-05
+      brace_limit:
+        value: 1121.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_ratio:
+        value: 4.09832
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 6.887
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 2656.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      peak_factor:
+        value: 1.15217
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7725-V2
+  title: Short intermediate frame beam with a small cut
+  kind: hand_calculation
+  source: The moment at the column face is above the expected plastic moment.
+  inputs:
+    frame: IMF
+    beam_depth: 536.0 mm
+    flange_width: 210.0 mm
+    flange_thickness: 17.4 mm
+    plastic_modulus: 2800.0 cm^3
+    cut_start: 110.0 mm
+    cut_length: 400.0 mm
+    cut_depth: 21.0 mm
+    clear_span: 3.0 m
+    gravity_load: 60.0 kN/m
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    ry: 1.1
+  expect:
+    warnings:
+    - face_moment_too_high
+    results:
+      face_moment_ratio:
+        value: 1.27657
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 1058.59
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 310.0
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 960.968
+        unit: kN
+        rel_tol: 1.0e-05
+      face_moment:
+        value: 1356.49
+        unit: kN*m
+        rel_tol: 1.0e-05
+      face_shear:
+        value: 979.568
+        unit: kN
+        rel_tol: 1.0e-05
+      reduced_modulus:
+        value: 2421.01
+        unit: cm^3
+        rel_tol: 1.0e-05
+      cut_radius:
+        value: 962.881
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_factor:
+        value: 1.04
+        unit: '1'
+        rel_tol: 1.0e-05
+      protected_length:
+        value: 510.0
+        unit: mm
+        rel_tol: 1.0e-05
+      brace_limit:
+        value: 778.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_ratio:
+        value: 5.3607
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 8.72354
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 1062.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      peak_factor:
+        value: 1.15217
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7725-V3
+  title: Cut that starts too far from the column
+  kind: hand_calculation
+  source: a = 200 mm is above 0.75·229 mm. C_pr is limited to 1.2.
+  inputs:
+    frame: SMF
+    beam_depth: 610.0 mm
+    flange_width: 229.0 mm
+    flange_thickness: 17.3 mm
+    plastic_modulus: 3670.0 cm^3
+    cut_start: 200.0 mm
+    cut_length: 480.0 mm
+    cut_depth: 45.0 mm
+    clear_span: 7.5 m
+    gravity_load: 0.0 kN/m
+    yield_strength: 248.0 MPa
+    tensile_strength: 400.0 MPa
+    ry: 1.5
+  expect:
+    warnings:
+    - cut_outside_limits
+    - face_moment_too_high
+    results:
+      face_moment_ratio:
+        value: 1.01766
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 1226.33
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 440.0
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 370.494
+        unit: kN
+        rel_tol: 1.0e-05
+      face_moment:
+        value: 1389.35
+        unit: kN*m
+        rel_tol: 1.0e-05
+      face_shear:
+        value: 370.494
+        unit: kN
+        rel_tol: 1.0e-05
+      reduced_modulus:
+        value: 2747.17
+        unit: cm^3
+        rel_tol: 1.0e-05
+      cut_radius:
+        value: 662.5
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_factor:
+        value: 1.0786
+        unit: '1'
+        rel_tol: 1.0e-05
+      protected_length:
+        value: 680.0
+        unit: mm
+        rel_tol: 1.0e-05
+      brace_limit:
+        value: 985.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_ratio:
+        value: 5.15093
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 6.95608
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 1365.24
+        unit: kN*m
+        rel_tol: 1.0e-05
+      peak_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7725-B1
+  title: Cut at all its limits
+  kind: boundary
+  source: a = 0.5·b_f, b = 0.65·d, c = 0.25·b_f; the drift factor is 1.1.
+  inputs:
+    frame: SMF
+    beam_depth: 700.0 mm
+    flange_width: 300.0 mm
+    flange_thickness: 20.0 mm
+    plastic_modulus: 5000.0 cm^3
+    cut_start: 150.0 mm
+    cut_length: 455.0 mm
+    cut_depth: 75.0 mm
+    clear_span: 9.0 m
+    gravity_load: 0.0 kN/m
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    ry: 1.1
+  expect:
+    no_warnings: true
+    results:
+      face_moment_ratio:
+        value: 0.744546
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 1294.26
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 377.5
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 313.95
+        unit: kN
+        rel_tol: 1.0e-05
+      face_moment:
+        value: 1412.78
+        unit: kN*m
+        rel_tol: 1.0e-05
+      face_shear:
+        value: 313.95
+        unit: kN
+        rel_tol: 1.0e-05
+      reduced_modulus:
+        value: 2960.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      cut_radius:
+        value: 382.542
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      protected_length:
+        value: 605.0
+        unit: mm
+        rel_tol: 1.0e-05
+      brace_limit:
+        value: 955.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_ratio:
+        value: 5.31752
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 6.887
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 1897.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      peak_factor:
+        value: 1.15217
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7725-R1
+  title: Cut too deep
+  kind: reject
+  source: c above 0.25·b_f.
+  inputs:
+    frame: SMF
+    beam_depth: 700.0 mm
+    flange_width: 300.0 mm
+    flange_thickness: 20.0 mm
+    plastic_modulus: 5000.0 cm^3
+    cut_start: 150.0 mm
+    cut_length: 455.0 mm
+    cut_depth: 80 mm
+    clear_span: 9.0 m
+    gravity_load: 0.0 kN/m
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    ry: 1.1
+  expect_error: out_of_scope
+- id: G-7725-R2
+  title: No span left
+  kind: reject
+  source: Span shorter than the two hinge distances.
+  inputs:
+    frame: SMF
+    beam_depth: 762.0 mm
+    flange_width: 267.0 mm
+    flange_thickness: 25.0 mm
+    plastic_modulus: 7000.0 cm^3
+    cut_start: 160.0 mm
+    cut_length: 580.0 mm
+    cut_depth: 55.0 mm
+    clear_span: 0.8 m
+    gravity_load: 20.0 kN/m
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    ry: 1.1
+  expect_error: invalid_value

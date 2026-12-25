@@ -8,16 +8,15 @@ CALC_ID = "mechanical/G-5201"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J10_1 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.1 "
-    "(flange local bending)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J10.1 (flange "
+    "local bending)",
     publisher="AISC",
     license_status="method_cited",
     section="J10.1, equation J10-1",
     note="R_n = 6.25·F_yf·t_f² for a tensile concentrated force on the flange; φ = 0.90, Ω = 1.67. The check "
-    "need not be made when the loading length across the flange is less than 0.15·b_f. R_n is halved when "
-    "the force is closer to the member end than 10·t_f. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 "
-    "edition was not read.",
+    "need not be made when the loading length across the flange is less than 0.15·b_f. R_n is halved "
+    "when the force is closer to the member end than 10·t_f. Method cited; text not reproduced. Checked "
+    "against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 BASIS = Param(
@@ -94,7 +93,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Flange local bending under a tensile concentrated force (AISC 360 J10.1)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Strength of an unstiffened flange of a wide-flange or similar built-up section against a tensile "
             "concentrated force applied across it, by AISC 360 section J10.1: R_n = 6.25·F_yf·t_f², halved "

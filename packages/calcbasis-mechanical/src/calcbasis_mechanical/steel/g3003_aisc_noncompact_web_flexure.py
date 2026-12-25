@@ -10,21 +10,20 @@ CALC_ID = "mechanical/G-3003"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_F4 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F4, and table B4.1b",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter F, section F4, and table B4.1b",
     publisher="AISC",
     license_status="method_cited",
     section="F4, equations F4-1 to F4-17; table B4.1b cases 10, 11, 15 and 16 with notes [a] and [b]",
-    note="M_n is the lowest of compression flange yielding R_pc·M_yc, lateral-torsional buckling (F4-2, F4-3 with "
-    "F_cr from F4-5, L_p = 1.1·r_t·√(E/F_y), L_r from F4-8, J = 0 when I_yc/I_y ≤ 0.23), compression flange "
-    "local buckling (F4-13, F4-14) and tension flange yielding R_pt·M_yt when S_xt < S_xc. F_L = 0.7F_y when "
-    "S_xt/S_xc ≥ 0.7, otherwise F_y·S_xt/S_xc ≥ 0.5F_y. R_pc and R_pt from F4-9 and F4-16, or 1.0 when "
-    "I_yc/I_y ≤ 0.23; M_p = F_y·Z_x ≤ 1.6F_y·S_x. r_t from F4-11 with a_w = h_c·t_w/(b_fc·t_fc). Web limits: "
-    "3.76 and 5.70·√(E/F_y) for doubly symmetric sections; for singly symmetric sections λ_p = (h_c/h_p)·"
-    "√(E/F_y)/(0.54M_p/M_y − 0.09)² ≤ λ_r. Flange limits 0.38·√(E/F_y) and 1.0·√(E/F_y) (rolled) or "
-    "0.95·√(k_c·E/F_L) (built-up), k_c = 4/√(h/t_w) within 0.35 to 0.76. φ_b = 0.90, Ω_b = 1.67. "
-    "Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 "
-    "edition was not read.",
+    note="M_n is the lowest of compression flange yielding R_pc·M_yc, lateral-torsional buckling (F4-2, F4-3 "
+    "with F_cr from F4-5, L_p = 1.1·r_t·√(E/F_y), L_r from F4-8, J = 0 when I_yc/I_y ≤ 0.23), "
+    "compression flange local buckling (F4-13, F4-14) and tension flange yielding R_pt·M_yt when S_xt < "
+    "S_xc. F_L = 0.7F_y when S_xt/S_xc ≥ 0.7, otherwise F_y·S_xt/S_xc ≥ 0.5F_y. R_pc and R_pt from F4-9 "
+    "and F4-16, or 1.0 when I_yc/I_y ≤ 0.23; M_p = F_y·Z_x ≤ 1.6F_y·S_x. r_t from F4-11 with a_w = "
+    "h_c·t_w/(b_fc·t_fc). Web limits: 3.76 and 5.70·√(E/F_y) for doubly symmetric sections; for singly "
+    "symmetric sections λ_p = (h_c/h_p)·√(E/F_y)/(0.54M_p/M_y − 0.09)² ≤ λ_r. Flange limits "
+    "0.38·√(E/F_y) and 1.0·√(E/F_y) (rolled) or 0.95·√(k_c·E/F_L) (built-up), k_c = 4/√(h/t_w) within "
+    "0.35 to 0.76. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text "
+    "of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 SHAPED = Param(
@@ -275,7 +274,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Flexure of I-shaped members with compact or noncompact webs (AISC 360 F4)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Major-axis flexural strength of doubly symmetric I-shaped members with noncompact webs and singly "
             "symmetric I-shaped members with compact or noncompact webs, by AISC 360 section F4: the lowest of "

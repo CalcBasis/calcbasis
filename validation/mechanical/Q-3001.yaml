@@ -1,0 +1,190 @@
+calculation: mechanical/Q-3001
+cases:
+- id: Q-3001-V1
+  title: Overhung impeller
+  kind: hand_calculation
+  source: Best diameter from the zero of the numerical slope of the velocity head.
+  inputs:
+    flow: 100 m**3/h
+    speed: 2950 rpm
+  expect:
+    no_warnings: true
+    results:
+      best_diameter:
+        value: 68.670044
+        unit: mm
+        rel_tol: 1.0e-05
+      used_diameter:
+        value: 68.670044
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_velocity:
+        value: 7.5002021
+        unit: m/s
+        rel_tol: 2.0e-05
+      blade_speed:
+        value: 10.6068875
+        unit: m/s
+        rel_tol: 1.0e-05
+      relative_velocity:
+        value: 12.9907311
+        unit: m/s
+        rel_tol: 1.0e-05
+      flow_angle:
+        value: 35.2643897
+        unit: deg
+        rel_tol: 4.0e-05
+      blade_angle:
+        value: 35.2643897
+        unit: deg
+        rel_tol: 4.0e-05
+      flow_coefficient:
+        value: 0.707106781
+        unit: '1'
+        rel_tol: 4.0e-05
+- id: Q-3001-V2
+  title: Between bearings with least NPSH
+  kind: hand_calculation
+  source: Best diameter from the zero of the numerical slope of the velocity head.
+  inputs:
+    flow: 100 m**3/h
+    speed: 2950 rpm
+    hub_diameter: 50 mm
+    velocity_coefficient: 1.1
+    blade_coefficient: 0.2
+    incidence: 3 deg
+  expect:
+    no_warnings: true
+    results:
+      best_diameter:
+        value: 106.30366
+        unit: mm
+        rel_tol: 1.0e-05
+      used_diameter:
+        value: 106.30366
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_velocity:
+        value: 4.01885047
+        unit: m/s
+        rel_tol: 2.0e-05
+      blade_speed:
+        value: 16.4198375
+        unit: m/s
+        rel_tol: 1.0e-05
+      relative_velocity:
+        value: 16.904503
+        unit: m/s
+        rel_tol: 1.0e-05
+      flow_angle:
+        value: 13.7531006
+        unit: deg
+        rel_tol: 4.0e-05
+      blade_angle:
+        value: 16.7531006
+        unit: deg
+        rel_tol: 4.0e-05
+      flow_coefficient:
+        value: 0.244755801
+        unit: '1'
+        rel_tol: 4.0e-05
+      npsh:
+        value: 3.81979164
+        unit: m
+        rel_tol: 1.0e-05
+- id: Q-3001-V3
+  title: Given eye
+  kind: hand_calculation
+  source: Best diameter from the zero of the numerical slope of the velocity head.
+  inputs:
+    flow: 100 m**3/h
+    speed: 2950 rpm
+    eye_diameter: 110 mm
+    velocity_coefficient: 1.1
+    blade_coefficient: 0.2
+  expect:
+    no_warnings: true
+    results:
+      best_diameter:
+        value: 93.8108099
+        unit: mm
+        rel_tol: 1.0e-05
+      used_diameter:
+        value: 110.0
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_velocity:
+        value: 2.9229558
+        unit: m/s
+        rel_tol: 2.0e-05
+      blade_speed:
+        value: 16.9907803
+        unit: m/s
+        rel_tol: 1.0e-05
+      relative_velocity:
+        value: 17.2403679
+        unit: m/s
+        rel_tol: 1.0e-05
+      flow_angle:
+        value: 9.76115511
+        unit: deg
+        rel_tol: 4.0e-05
+      blade_angle:
+        value: 9.76115511
+        unit: deg
+        rel_tol: 4.0e-05
+      flow_coefficient:
+        value: 0.172031876
+        unit: '1'
+        rel_tol: 4.0e-05
+      npsh:
+        value: 3.51007197
+        unit: m
+        rel_tol: 1.0e-05
+- id: Q-3001-B1
+  title: Same flow angle for every size
+  kind: boundary
+  source: Without a hub the least relative velocity has a flow coefficient of 1/√2 and an angle of 35.26°, whatever
+    flow and speed.
+  inputs:
+    flow: 5000 m**3/h
+    speed: 495 rpm
+  expect:
+    no_warnings: true
+    results:
+      flow_coefficient:
+        value: 0.707106781
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_angle:
+        value: 35.2643897
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Q-3001-R1
+  title: Eye smaller than the hub
+  kind: reject
+  source: 60 mm with a hub of 70 mm.
+  inputs:
+    flow: 100 m**3/h
+    speed: 2950 rpm
+    eye_diameter: 60 mm
+    hub_diameter: 70 mm
+  expect_error: invalid_value
+- id: Q-3001-R2
+  title: One coefficient missing
+  kind: reject
+  source: Only the blade coefficient.
+  inputs:
+    flow: 100 m**3/h
+    speed: 2950 rpm
+    blade_coefficient: 0.2
+  expect_error: missing_input
+- id: Q-3001-R3
+  title: Eye far too small
+  kind: reject
+  source: 20 mm at 1000 m³/h.
+  inputs:
+    flow: 1000 m**3/h
+    speed: 2950 rpm
+    eye_diameter: 20 mm
+  expect_error: out_of_scope
