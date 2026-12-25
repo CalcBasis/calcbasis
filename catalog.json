@@ -971,10 +971,15 @@
       "name": "Convection",
       "name_zh": "对流换热",
       "description": "Forced convection along plates, across cylinders and wires and inside tubes and rectangular channels, laminar with its entry length, turbulent in smooth and rough tubes and for liquid metals; temperature of a fluid along a duct and of air in insulated ducts; natural convection on inclined plates and closed cabinets; and the properties of air they need."
+    },
+    "equipment-insulation": {
+      "name": "Insulation of equipment",
+      "name_zh": "设备保温保冷",
+      "description": "Heat loss of insulated vessels with heads, supports and pins, thickness of flat walls and of equipment that runs hot and cold, quantities, saving, payback and added layers, cooling out of service, moisture and vapour barriers in cold insulation, and the temperature that a hand can touch."
     }
   },
   "counts": {
-    "available": 4108,
+    "available": 4126,
     "hosted": 620,
     "planned": 0
   },
@@ -269985,7 +269990,9 @@
         "pool water loss",
         "open water surface evaporation",
         "游泳池蒸发",
-        "水池每天蒸发多少"
+        "水池每天蒸发多少",
+        "indoor pool evaporates per hour",
+        "water evaporates from an indoor pool"
       ],
       "group": "evaporators",
       "slug": "d-2007-water-surface-evaporation",
@@ -623026,7 +623033,9 @@
         "吊杆导热",
         "legs of a tank",
         "heat leaks through legs",
-        "支腿漏热量"
+        "支腿漏热量",
+        "heat leaks through the legs of a cold tank",
+        "低温储罐支腿漏热多少"
       ],
       "group": "heat-conduction",
       "slug": "h-1006-tapered-strut-heat-flow",
@@ -623320,7 +623329,9 @@
         "锚栓热桥",
         "点热桥",
         "钢钉",
-        "保温层钢钉"
+        "保温层钢钉",
+        "steel pins through the insulation",
+        "heat do steel pins add"
       ],
       "group": "heat-conduction",
       "slug": "h-1007-fasteners-through-insulation",
@@ -630753,7 +630764,9 @@
         "蓄热系数接触",
         "手摸烫伤",
         "金属把手",
-        "把手烫手"
+        "把手烫手",
+        "steel handle burns the skin",
+        "how hot may a steel handle be"
       ],
       "group": "transient-heating",
       "slug": "h-2102-contact-temperature",
@@ -632579,7 +632592,9 @@
         "lake ice thickness snow cover",
         "ice growth degree-days",
         "水库冰厚",
-        "冰盖厚度"
+        "冰盖厚度",
+        "水库冬天结冰",
+        "水库冬天结冰能有多厚"
       ],
       "group": "freezing-heat-storage",
       "slug": "h-2203-ice-thickness",
@@ -638528,6 +638543,271 @@
       "featured_case": "H-3208-V1"
     },
     {
+      "id": "mechanical/H-3209",
+      "name": "Condensation from moist air on a cold surface: water and heat",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water or frost that settles on a surface below the dew point and the heat it brings on top of convection: cooling coils, cold pipes and tanks, windows, cold rooms, heat exchangers in humid air.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "surface_temperature",
+          "description": "Temperature of the wet surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "relative_humidity",
+          "description": "Relative humidity of the air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "convection_coefficient",
+          "description": "Surface coefficient of convection alone, without radiation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "air at sea level",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "area",
+          "description": "Area of the surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "condensation_flux",
+          "description": "Water that condenses.",
+          "unit": "kg/(m**2*h)",
+          "symbol": "g",
+          "symbol_latex": "g"
+        },
+        {
+          "name": "latent_flux",
+          "description": "Heat of condensation.",
+          "unit": "W/m**2",
+          "symbol": "q_l",
+          "symbol_latex": "q_{l}"
+        },
+        {
+          "name": "sensible_flux",
+          "description": "Heat of convection.",
+          "unit": "W/m**2",
+          "symbol": "q_s",
+          "symbol_latex": "q_s"
+        },
+        {
+          "name": "total_flux",
+          "description": "Both together.",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "sensible_share",
+          "description": "Share of the sensible heat.",
+          "unit": "1",
+          "symbol": "x_s",
+          "symbol_latex": "x_{s}"
+        },
+        {
+          "name": "apparent_coefficient",
+          "description": "Total heat flux over the difference between air and surface.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_t",
+          "symbol_latex": "h_t"
+        },
+        {
+          "name": "dew_point",
+          "description": "Dew point of the air.",
+          "unit": "degC",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "heat_flow",
+          "description": "Heat flow of the whole area.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "water_flow",
+          "description": "Condensate of the whole area.",
+          "unit": "kg/h",
+          "symbol": "G",
+          "symbol_latex": "G"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "g = h_c/(1006 J/(kg·K)·0.847^(2/3))·(m_a − m_s), m_a and m_s: mass fraction of vapour in the air and at the surface",
+          "latex": "\\begin{gathered} g = \\frac{h_c}{c_p Le^{2/3}} (m_a - m_s) \\ge 0 \\\\ c_p = 1006\\ \\mathrm{J/(kg\\,K)}, \\quad Le = 0.847 \\end{gathered}"
+        },
+        {
+          "text": "m = 18.02·x/(18.02·x + 28.96·(1 − x)), x_a = φ·p_sat(t_a)/p, x_s = p_sat(t_s)/p",
+          "latex": "m = \\frac{18.02 x}{18.02 x + 28.96 (1 - x)}, \\quad x_a = \\frac{\\varphi p_{sat}(t_a)}{p}, \\quad x_s = \\frac{p_{sat}(t_s)}{p}"
+        },
+        {
+          "text": "q_l = g·r, r = 2.466 − 0.107·(t_s − 15)/45 MJ/kg, 2.837 MJ/kg below 0 °C",
+          "latex": "\\begin{gathered} q_l = g r, \\quad r = 2.466 - 0.107 \\frac{t_s - 15}{45}\\ \\mathrm{MJ/kg} \\\\ r = 2.837\\ \\mathrm{MJ/kg} \\quad (t_s < 0) \\end{gathered}"
+        },
+        {
+          "text": "q_s = h_c·(t_a − t_s), q = q_l + q_s, x_s = q_s/q, h_t = q/(t_a − t_s)",
+          "latex": "q_s = h_c (t_a - t_s), \\quad q = q_l + q_s, \\quad x_s = \\frac{q_s}{q}, \\quad h_t = \\frac{q}{t_a - t_s}"
+        },
+        {
+          "text": "g = 0 when the surface is above the dew point",
+          "latex": "g = 0 \\quad \\text{when} \\ p_{sat}(t_s) \\ge \\varphi p_{sat}(t_a)"
+        }
+      ],
+      "assumptions": [
+        "Heat and mass pass through the same boundary layer, so one coefficient gives the other.",
+        "Little vapour in the air: the flow of vapour does not change the boundary layer."
+      ],
+      "limitations": [
+        "Heat by radiation comes on top: see mechanical/H-4008.",
+        "A film of water or frost makes the surface seen by the air warmer than the metal."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Section 11.7, equations 11.47, 11.48 and 11.73, examples 11.12 and 11.13, problem 11.33",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for the coefficient of mass transfer from that of heat, for the Lewis number 0.847 of air and water vapour, the mass fraction at a wet surface, the specific heat 1006 J/(kg·K) of air, the heat of evaporation at 15 °C (2.466 MJ/kg) and 60 °C (2.359 MJ/kg), between which a straight line is drawn, and that of ice (2.837 MJ/kg)."
+        }
+      ],
+      "related": [
+        "mechanical/H-6107",
+        "mechanical/P-804",
+        "mechanical/H-5201",
+        "mechanical/D-4001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-3209.yaml"
+      },
+      "name_zh": "冷表面的凝水量与湿热交换",
+      "keywords": [
+        "condensation rate cold surface",
+        "latent and sensible heat coil",
+        "dehumidification surface",
+        "sweating pipe heat gain",
+        "condensate per hour",
+        "冷表面结露量",
+        "冷凝水量",
+        "潜热显热换热",
+        "表冷器析湿",
+        "凝露换热",
+        "sensible latent heat coil",
+        "frost formation rate",
+        "表面凝露量",
+        "结霜量",
+        "湿工况换热",
+        "冷水管表面每小时凝结多少水",
+        "冷水管表面凝水",
+        "冷水管表面每小时会凝结多少水"
+      ],
+      "group": "convection",
+      "slug": "h-3209-surface-condensation-rate",
+      "guidance": "Use this for the water and the extra heat on cooling coils, cold pipes and tanks. First check with the dew point whether anything condenses. The coefficient of convection comes from a calculation of this group.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-3209-V1"
+    },
+    {
       "id": "mechanical/H-3401",
       "name": "Viscosity, thermal conductivity and Prandtl number of water and steam",
       "version": "1.0.0",
@@ -638760,7 +639040,8 @@
         "viscosity of water at temperature",
         "what is the viscosity of water",
         "60度水的粘度",
-        "viscosity of water at 60 degrees"
+        "viscosity of water at 60 degrees",
+        "thermal conductivity and viscosity of water"
       ],
       "group": "convection",
       "slug": "h-3401-water-steam-transport",
@@ -638961,7 +639242,9 @@
         "properties of dry air",
         "kinematic viscosity air altitude",
         "干空气物性表",
-        "thermal conductivity and viscosity of air"
+        "thermal conductivity and viscosity of air",
+        "viscosity of air at 80 degrees",
+        "conductivity and viscosity of air at temperature"
       ],
       "group": "convection",
       "slug": "h-3402-air-properties",
@@ -640587,7 +640870,9 @@
         "辐射对流复合",
         "外表面换热",
         "设备外壳表面换热系数",
-        "考虑辐射后表面换热系数"
+        "考虑辐射后表面换热系数",
+        "surface coefficient for a warm casing with radiation",
+        "warm casing"
       ],
       "group": "thermal-radiation",
       "slug": "h-4008-combined-surface-coefficient",
@@ -644023,6 +644308,5365 @@
       "featured_case": "H-4304-V1"
     },
     {
+      "id": "mechanical/H-5101",
+      "name": "Heat loss of an insulated vessel: shell, heads, supports and bare parts",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat lost or gained by an insulated vessel or tank with two heads, with the share of supports, nozzles and other bare parts, and the surface temperature of the insulation: heated and refrigerated vessels, reactors, hot water stores.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Outer diameter of the bare shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "length",
+          "description": "Length of the cylindrical shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "head",
+          "description": "Shape of both heads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flat",
+            "ellipsoidal",
+            "hemispherical"
+          ]
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the insulation at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of convection and radiation outside the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "wall_temperature",
+          "description": "Temperature of the vessel wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "bare_area",
+          "description": "Area of flanges, nozzles, manholes and other parts without insulation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_b",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "everything insulated",
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "bare_coefficient",
+          "description": "Surface coefficient of the bare parts, larger than that of the insulation when they are hot.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_b",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h_b"
+        },
+        {
+          "name": "support_conductance",
+          "description": "Heat flow through all supports per kelvin between vessel and surroundings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_s",
+          "unit": "W/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/K"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "supports left out",
+            "unit": "W/K"
+          },
+          "symbol_latex": "G_{s}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_loss",
+          "description": "Heat flow from the vessel; negative when it takes up heat.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "shell_loss",
+          "description": "Through the insulated shell.",
+          "unit": "kW",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_1"
+        },
+        {
+          "name": "heads_loss",
+          "description": "Through both insulated heads.",
+          "unit": "kW",
+          "symbol": "Q_2",
+          "symbol_latex": "Q_2"
+        },
+        {
+          "name": "bare_loss",
+          "description": "From the bare parts.",
+          "unit": "kW",
+          "symbol": "Q_b",
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "support_loss",
+          "description": "Through the supports.",
+          "unit": "kW",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_s"
+        },
+        {
+          "name": "bridge_share",
+          "description": "Share of bare parts and supports.",
+          "unit": "1",
+          "symbol": "x_b",
+          "symbol_latex": "x_{b}"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Surface temperature of the insulation on the shell.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "insulated_area",
+          "description": "Outer area of the insulation.",
+          "unit": "m**2",
+          "symbol": "A_o",
+          "symbol_latex": "A_o"
+        },
+        {
+          "name": "uninsulated_ratio",
+          "description": "Loss over that of the insulated parts alone.",
+          "unit": "1",
+          "symbol": "x_Q",
+          "symbol_latex": "x_Q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_1 = π·L·(t_w − t_a)/(ln(D_o/D)/(2·k) + 1/(h·D_o)), D_o = D + 2·s",
+          "latex": "Q_1 = \\frac{\\pi L (t_w - t_a)}{\\frac{\\ln(D_o / D)}{2 k} + \\frac{1}{h D_o}}, \\quad D_o = D + 2 s"
+        },
+        {
+          "text": "Q_2 = 2·(t_w − t_a)/(s/(k·√(A_i·A_e)) + 1/(h·A_e)), A_i and A_e: area of one head without and with insulation",
+          "latex": "Q_2 = \\frac{2 (t_w - t_a)}{\\frac{s}{k \\sqrt{A_i A_e}} + \\frac{1}{h A_e}}"
+        },
+        {
+          "text": "A = π·a²·(1 + (1 − e²)/e·artanh e), e² = 1 − c²/a²; ellipsoidal head: a = D/2, c = D/4, with insulation a + s, c + s; hemisphere A = 2·π·a²; flat A = π·a², not enlarged by the insulation",
+          "latex": "A = \\pi a^2 \\left( 1 + \\frac{1 - e^2}{e} \\operatorname{artanh} e \\right), \\quad e^2 = 1 - \\frac{c^2}{a^2} \\quad \\text{(ellipsoidal)}"
+        },
+        {
+          "text": "Q_b = h_b·A_b·(t_w − t_a), Q_s = G_s·(t_w − t_a)",
+          "latex": "Q_b = h_b A_b (t_w - t_a), \\quad Q_s = G_s (t_w - t_a)"
+        },
+        {
+          "text": "Q = Q_1 + Q_2 + Q_b + Q_s, x_b = (Q_b + Q_s)/Q, x_Q = Q/(Q_1 + Q_2), t_s = t_a + Q_1/(h·π·D_o·L)",
+          "latex": "\\begin{gathered} Q = Q_1 + Q_2 + Q_b + Q_s, \\quad x_b = \\frac{Q_b + Q_s}{Q} \\\\ x_Q = \\frac{Q}{Q_1 + Q_2}, \\quad t_s = t_a + \\frac{Q_1}{h \\pi D_o L} \\end{gathered}"
+        }
+      ],
+      "assumptions": [
+        "The whole wall has one temperature, and the insulation is equally thick everywhere.",
+        "Heat through a head follows the geometric mean of its two areas, which is exact for a hemisphere."
+      ],
+      "limitations": [
+        "A vessel standing on the ground loses heat through its bottom in another way: see mechanical/V-9607.",
+        "The coefficient of the bare parts is an input: at high temperature radiation makes it several times that of the insulation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat flow through an insulated flat or cylindrical wall",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from Fourier's law with the resistance of the insulation and of its surface in series; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/H-5103",
+        "mechanical/H-5113",
+        "mechanical/V-9607",
+        "mechanical/H-4008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-5101.yaml"
+      },
+      "name_zh": "保温容器的散热损失(筒体、封头、支座)",
+      "keywords": [
+        "heat loss insulated vessel",
+        "vessel insulation heat loss heads",
+        "heat loss reactor insulated",
+        "support heat leak vessel",
+        "insulated tank heat gain",
+        "容器保温散热量",
+        "设备保温热损失",
+        "封头散热",
+        "反应釜散热",
+        "支座热桥散热",
+        "insulated tank heat loss",
+        "reactor jacket standing loss",
+        "设备散热损失",
+        "储罐保温散热",
+        "封头保温散热"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5101-insulated-vessel-loss",
+      "guidance": "Use this for the heat balance of a vessel and to see whether supports and bare parts matter more than thickness. The conductance of supports comes from mechanical/H-5205, that of pins from H-5103, the coefficient outside from H-4008.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5101-V1"
+    },
+    {
+      "id": "mechanical/H-5102",
+      "name": "Insulation thickness of flat walls, ducts and large vessels",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thickness that keeps the heat flux or the surface temperature of a flat insulated wall within its limit, which of the two governs, and what a chosen thickness gives: flue gas ducts, filters, boilers, large tanks, cold rooms.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wall_temperature",
+          "description": "Temperature of the wall, or of the medium when inner_coefficient is given.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the insulation at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of convection and radiation outside the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "inner_coefficient",
+          "description": "Surface coefficient from the medium to the wall; left out, wall_temperature is that of the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_i",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h_i"
+        },
+        {
+          "name": "heat_flux_limit",
+          "description": "Largest permitted heat flux.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_m",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "q_{m}"
+        },
+        {
+          "name": "surface_temperature_limit",
+          "description": "Permitted temperature of the outer surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "chosen_thickness",
+          "description": "Thickness to be used; left out, the results hold for the thickness needed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_c"
+        },
+        {
+          "name": "area",
+          "description": "Area of the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "thickness",
+          "description": "Thickness needed.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "thickness_flux",
+          "description": "Thickness for the heat flux.",
+          "unit": "mm",
+          "symbol": "s_q",
+          "symbol_latex": "s_{q}"
+        },
+        {
+          "name": "thickness_surface",
+          "description": "Thickness for the surface temperature.",
+          "unit": "mm",
+          "symbol": "s_t",
+          "symbol_latex": "s_{t}"
+        },
+        {
+          "name": "heat_flux",
+          "description": "Heat flux with the thickness used; negative when heat flows in.",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Surface temperature with the thickness used.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "interface_temperature",
+          "description": "Temperature of the wall under the insulation.",
+          "unit": "degC",
+          "symbol": "t_i",
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "bare_flux",
+          "description": "Heat flux without insulation with the same coefficients.",
+          "unit": "W/m**2",
+          "symbol": "q_0",
+          "symbol_latex": "q_0"
+        },
+        {
+          "name": "heat_flow",
+          "description": "Heat flow of the whole area.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "s_q = k·(|t_w − t_a|/q_m − 1/h_i − 1/h)",
+          "latex": "s_q = k \\left( \\frac{|t_w - t_a|}{q_m} - \\frac{1}{h_i} - \\frac{1}{h} \\right)"
+        },
+        {
+          "text": "s_t = k·((t_w − t_a)/(h·(t_m − t_a)) − 1/h_i − 1/h)",
+          "latex": "s_t = k \\left( \\frac{t_w - t_a}{h (t_m - t_a)} - \\frac{1}{h_i} - \\frac{1}{h} \\right)"
+        },
+        {
+          "text": "s = max(s_q, s_t, 0)",
+          "latex": "s = \\max(s_q, s_t, 0)"
+        },
+        {
+          "text": "q = (t_w − t_a)/(1/h_i + s_u/k + 1/h), s_u = s_c or s",
+          "latex": "q = \\frac{t_w - t_a}{1/h_i + s_u/k + 1/h}, \\quad s_u = s_c \\ \\text{or} \\ s"
+        },
+        {
+          "text": "t_s = t_a + q/h, t_i = t_w − q/h_i, q_0 = (t_w − t_a)/(1/h_i + 1/h), Q = q·A",
+          "latex": "t_s = t_a + \\frac{q}{h}, \\quad t_i = t_w - \\frac{q}{h_i}, \\quad q_0 = \\frac{t_w - t_a}{1/h_i + 1/h}, \\quad Q = q A"
+        },
+        {
+          "text": "without h_i: 1/h_i = 0",
+          "latex": "\\frac{1}{h_i} = 0 \\quad \\text{(wall temperature given)}"
+        }
+      ],
+      "assumptions": [
+        "Steady heat flow straight through a flat wall.",
+        "The surface coefficient does not change with the thickness."
+      ],
+      "limitations": [
+        "For diameters below about ten times the thickness use the pipe calculations mechanical/P-803 to P-805.",
+        "Stiffeners, flanges and pins add heat: see mechanical/H-5103.",
+        "A surface that is cooler gives off heat with a smaller coefficient; near the limit check h with mechanical/H-4008."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat flow through an insulated flat or cylindrical wall",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from Fourier's law with the resistance of the insulation and of its surface in series; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/H-1001",
+        "mechanical/H-5103",
+        "mechanical/H-5111",
+        "mechanical/P-805"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-5102.yaml"
+      },
+      "name_zh": "平壁与大直径设备的保温厚度",
+      "keywords": [
+        "insulation thickness flat surface",
+        "duct insulation thickness",
+        "flue gas duct insulation",
+        "insulation thickness large vessel",
+        "wall insulation surface temperature limit",
+        "平壁保温厚度",
+        "烟风道保温厚度",
+        "设备平壁保温",
+        "大直径设备保温厚度",
+        "外表面温度 保温厚度",
+        "large tank insulation thickness",
+        "boiler wall insulation",
+        "烟道保温厚度",
+        "平面保温厚度计算",
+        "大型设备保温厚度"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5102-flat-insulation-thickness",
+      "guidance": "Use this for ducts, boiler walls, filters and large tanks. Give the limit of the heat flux, of the surface temperature, or both. Pipes are in mechanical/P-803 to P-805, the most economic thickness in P-806.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5102-V1"
+    },
+    {
+      "id": "mechanical/H-5103",
+      "name": "Support rings, rails and pins through insulation: added heat loss",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How much the pins, rings, rails and spacers that carry the insulation and its cladding add to the heat loss, between two bounds, with the temperature where they reach the surface.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the insulation at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of convection and radiation outside the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "wall_temperature",
+          "description": "Temperature of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "pin_density",
+          "description": "Pins per area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m**2"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "pin_diameter",
+          "description": "Diameter of a pin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "pin_conductivity",
+          "description": "Thermal conductivity of the pins.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_p",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_p"
+        },
+        {
+          "name": "strip_length",
+          "description": "Length of rings, rails or spacers per area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "strip_thickness",
+          "description": "Thickness of the ring or rail across its length; for spacers their mean metal thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "strip_conductivity",
+          "description": "Thermal conductivity of the rings or rails.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_b",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "added_low",
+          "description": "Added heat loss, lower bound.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "added_high",
+          "description": "Added heat loss, upper bound.",
+          "unit": "1",
+          "symbol": "x_2",
+          "symbol_latex": "x_2"
+        },
+        {
+          "name": "heat_flux_clean",
+          "description": "Heat flux without the bridges.",
+          "unit": "W/m**2",
+          "symbol": "q_0",
+          "symbol_latex": "q_0"
+        },
+        {
+          "name": "heat_flux_low",
+          "description": "Heat flux, lower bound.",
+          "unit": "W/m**2",
+          "symbol": "q_1",
+          "symbol_latex": "q_{1}"
+        },
+        {
+          "name": "heat_flux_high",
+          "description": "Heat flux, upper bound.",
+          "unit": "W/m**2",
+          "symbol": "q_2",
+          "symbol_latex": "q_{2}"
+        },
+        {
+          "name": "effective_conductivity",
+          "description": "Conductivity of insulation and bridges together, upper bound.",
+          "unit": "W/(m*K)",
+          "symbol": "k_e",
+          "symbol_latex": "k_{e}"
+        },
+        {
+          "name": "metal_share",
+          "description": "Share of the area taken by the bridges.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "pin_surface_temperature",
+          "description": "Highest temperature where a pin reaches the surface.",
+          "unit": "degC",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "strip_surface_temperature",
+          "description": "Highest temperature where a ring reaches the surface.",
+          "unit": "degC",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "φ_p = n·π·d²/4, φ_b = l·b, φ = φ_p + φ_b",
+          "latex": "\\varphi_p = \\frac{n \\pi d^2}{4}, \\quad \\varphi_b = l b, \\quad \\varphi = \\varphi_p + \\varphi_b"
+        },
+        {
+          "text": "q_0 = (t_w − t_a)/(s/k + 1/h)",
+          "latex": "q_0 = \\frac{t_w - t_a}{s/k + 1/h}"
+        },
+        {
+          "text": "q_1 = (t_w − t_a)·((1 − φ)/(s/k + 1/h) + φ_p/(s/k_p + 1/h) + φ_b/(s/k_b + 1/h))",
+          "latex": "q_1 = (t_w - t_a) \\left( \\frac{1 - \\varphi}{s/k + 1/h} + \\frac{\\varphi_p}{s/k_p + 1/h} + \\frac{\\varphi_b}{s/k_b + 1/h} \\right)"
+        },
+        {
+          "text": "k_e = (1 − φ)·k + φ_p·k_p + φ_b·k_b, q_2 = (t_w − t_a)/(s/k_e + 1/h)",
+          "latex": "k_e = (1 - \\varphi) k + \\varphi_p k_p + \\varphi_b k_b, \\quad q_2 = \\frac{t_w - t_a}{s/k_e + 1/h}"
+        },
+        {
+          "text": "x_1 = q_1/q_0 − 1, x_2 = q_2/q_0 − 1",
+          "latex": "x_1 = \\frac{q_1}{q_0} - 1, \\quad x_2 = \\frac{q_2}{q_0} - 1"
+        },
+        {
+          "text": "t_p = t_w − (t_w − t_a)·(s/k_p)/(s/k_p + 1/h), t_b likewise with k_b",
+          "latex": "t_p = t_w - (t_w - t_a) \\frac{s/k_p}{s/k_p + 1/h}, \\quad t_b \\ \\text{likewise with} \\ k_b"
+        }
+      ],
+      "assumptions": [
+        "Bridges go through the whole insulation from the wall to its surface.",
+        "Lower bound: no heat moves sideways. Upper bound: insulation surface and cladding have one temperature, as under a sheet of metal."
+      ],
+      "limitations": [
+        "Pins that end inside the insulation or under a cap of insulation add less than the lower bound of a full pin.",
+        "Supports of a vessel or pipe are not covered: use the conductance in mechanical/H-5101."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Bounds of the heat flow through insulation with metal parts",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from Fourier's law with separate parallel paths and with a surface of one temperature; the true value lies between the two."
+        }
+      ],
+      "related": [
+        "mechanical/H-1007",
+        "mechanical/H-5101",
+        "mechanical/H-5102",
+        "mechanical/H-1005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-5103.yaml"
+      },
+      "name_zh": "保温支承圈与保温钉的附加散热(上下限)",
+      "keywords": [
+        "support ring thermal bridge insulation",
+        "support ring heat loss",
+        "cladding support heat loss",
+        "insulation spacer rail bridge",
+        "rings and pins through insulation",
+        "保温支承圈热桥",
+        "支承圈散热",
+        "支撑圈附加热损失",
+        "保温龙骨热桥",
+        "保温层金属支撑",
+        "insulation rail spacer heat loss",
+        "upper and lower bound thermal bridge insulation",
+        "支承圈附加散热",
+        "龙骨热桥",
+        "保温支撑件散热"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5103-insulation-support-rings",
+      "guidance": "Use this for the rings, rails and pins that hold insulation and cladding. Pins alone, with one estimate, are in mechanical/H-1007. The truth lies between the bounds: near the upper one below sheet metal, near the lower one below a coat of plaster.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5103-V1"
+    },
+    {
+      "id": "mechanical/H-5105",
+      "name": "Heat loss and surface temperature of insulation (IS 14164)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat flux, surface temperature and surface coefficients of flat or cylindrical insulation of up to six layers in still air or wind, by the method of Annex B of the Indian code of practice.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "layers",
+          "description": "Layers of insulation from the hot side.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "thickness",
+              "description": "Thickness of the layer.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "d_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "d_i"
+            },
+            {
+              "name": "conductivity",
+              "description": "Thermal conductivity of the layer.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "k_i",
+              "unit": "W/(m*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W/(m*K)"
+              },
+              "symbol_latex": "k_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 6
+        },
+        {
+          "name": "diameter",
+          "description": "Outer diameter of the bare pipe or vessel; left out for a flat wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{e}"
+        },
+        {
+          "name": "hot_temperature",
+          "description": "Temperature of the hot face of pipe, vessel or wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the outer surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "air_velocity",
+          "description": "Speed of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 20.0,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "still air",
+            "unit": "m/s"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_flux",
+          "description": "Heat flux at the outer surface.",
+          "unit": "W/m**2",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Temperature of the outer surface.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "convection_coefficient",
+          "description": "Coefficient of convection.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_c",
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "radiation_coefficient",
+          "description": "Coefficient of radiation.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_r",
+          "symbol_latex": "h_r"
+        },
+        {
+          "name": "total_coefficient",
+          "description": "Total surface coefficient.",
+          "unit": "W/(m**2*K)",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "heat_per_length",
+          "description": "Heat flow per length of a cylinder.",
+          "unit": "W/m",
+          "symbol": "Q_L",
+          "symbol_latex": "Q_{L}"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Diameter over the insulation.",
+          "unit": "mm",
+          "symbol": "d_n",
+          "symbol_latex": "d_{n}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "flat: Q = (t_o − t_a)/(Σ d_i/k_i + 1/F)",
+          "latex": "Q = \\frac{t_o - t_a}{\\sum d_i / k_i + 1/F} \\quad \\text{(flat)}"
+        },
+        {
+          "text": "cylinder: Q = (t_o − t_a)/(Σ d_n/(2·k_i)·ln(D_i/D_(i−1)) + 1/F), D_0 = d_e, D_i = D_(i−1) + 2·d_i, d_n = last D_i, Q_L = π·d_n·Q",
+          "latex": "\\begin{gathered} Q = \\frac{t_o - t_a}{\\sum \\frac{d_n}{2 k_i} \\ln \\frac{D_i}{D_{i-1}} + \\frac{1}{F}} \\quad \\text{(cylinder)} \\\\ D_0 = d_e, \\quad D_i = D_{i-1} + 2 d_i, \\quad d_n = \\max D_i, \\quad Q_L = \\pi d_n Q \\end{gathered}"
+        },
+        {
+          "text": "F = h_r + h_c, Q = F·(t_s − t_a)",
+          "latex": "F = h_r + h_c, \\quad Q = F (t_s - t_a)"
+        },
+        {
+          "text": "h_r = 4.876·10⁻⁸·ε·((t_s + 273)⁴ − (t_a + 273)⁴)/(t_s − t_a) kcal/(m²·h·K)",
+          "latex": "h_r = 4.876 \\cdot 10^{-8} \\varepsilon \\frac{(t_s + 273)^4 - (t_a + 273)^4}{t_s - t_a}"
+        },
+        {
+          "text": "h_c = 2.71·1.15·(1/(39.37·d_m))^0.2·(0.55/T_av)^0.181·|t_s − t_a|^0.266·1.8^1.266·√(196.85·V/68.9 + 1) kcal/(m²·h·K)",
+          "latex": "\\begin{gathered} h_c = 2.71 \\cdot 1.15 \\left( \\frac{1}{39.37 d_m} \\right)^{0.2} \\left( \\frac{0.55}{T_{av}} \\right)^{0.181} \\\\ \\cdot |t_s - t_a|^{0.266} \\, 1.8^{1.266} \\sqrt{\\frac{196.85 V}{68.9} + 1} \\end{gathered}"
+        },
+        {
+          "text": "T_av = (t_s + t_a)/2 + 273.15, d_m = d_n, at most 0.6 m and 0.6 m for flat walls",
+          "latex": "T_{av} = \\frac{t_s + t_a}{2} + 273.15, \\quad d_m = \\min(d_n, 0.6\\ \\mathrm{m})"
+        },
+        {
+          "text": "1 kcal/(m²·h·K) = 1.163 W/(m²·K)",
+          "latex": "1\\ \\mathrm{kcal/(m^2\\,h\\,K)} = 1.163\\ \\mathrm{W/(m^2\\,K)}"
+        }
+      ],
+      "assumptions": [
+        "Each layer keeps the conductivity given for its mean temperature.",
+        "The hot face of the insulation has the temperature of the medium or wall."
+      ],
+      "limitations": [
+        "The standard was read with its amendment 1; the second amendment that the Bureau of Indian Standards lists could not be read.",
+        "The conductivity changes with temperature: take it at the mean of the two faces of each layer and repeat.",
+        "Fittings, valves and flanges are not included: see mechanical/P-814."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 14164:2008 Industrial application and finishing of thermal insulation materials at temperatures above -80 °C and up to 750 °C, code of practice (first revision), with amendment 1 of 2011",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2008,
+          "section": "Annex B",
+          "url": "https://law.resource.org/pub/in/bis/S02/is.14164.2008.pdf",
+          "note": "Read for the equations of flat and cylindrical walls and of the two surface coefficients, and for the limit of 55 °C for the surface in clause B-4.5."
+        }
+      ],
+      "related": [
+        "mechanical/P-802",
+        "mechanical/H-5102",
+        "mechanical/H-4008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-5105.yaml"
+      },
+      "name_zh": "保温热损失与表面温度(印度标准 IS 14164)",
+      "keywords": [
+        "IS 14164 insulation",
+        "Indian standard thermal insulation heat loss",
+        "insulation surface temperature IS 14164",
+        "heat loss calculation Annex B IS 14164",
+        "cladding temperature wind",
+        "印度标准保温计算",
+        "IS 14164 热损失",
+        "保温外表面温度 印度标准",
+        "印度标准 绝热",
+        "多层保温 印度标准",
+        "Indian code of practice insulation",
+        "IS 14164 surface coefficient wind",
+        "印度保温标准",
+        "印度标准表面温度",
+        "印度规范绝热"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5105-is14164-insulation-loss",
+      "guidance": "Use this where the Indian code of practice applies, or to compare its surface coefficients with others. Take the conductivity of each layer at the mean of its two faces: run once, read the temperatures, correct and run again.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5105-V1"
+    },
+    {
+      "id": "mechanical/H-5107",
+      "name": "Quantity of insulation and cladding for vessels and pipes",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Volume and mass of the insulation, area and mass of the cladding and the quantity to order with waste, for a pipe, a shell alone or a vessel with two heads.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Outer diameter of the bare shell or pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "length",
+          "description": "Length of the cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "head",
+          "description": "Shape of both heads; none for a pipe.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "none",
+            "flat",
+            "ellipsoidal",
+            "hemispherical"
+          ]
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "insulation_density",
+          "description": "Density of the insulation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "cladding_thickness",
+          "description": "Thickness of the cladding.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_c"
+        },
+        {
+          "name": "cladding_density",
+          "description": "Density of the cladding.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_c",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_c"
+        },
+        {
+          "name": "waste",
+          "description": "Allowance for cuts, laps and waste on the net quantity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "net quantities",
+            "unit": "1"
+          },
+          "symbol_latex": "w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "insulation_volume",
+          "description": "Net volume of the insulation.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "cladding_area",
+          "description": "Net area of the cladding.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "order_volume",
+          "description": "Volume with waste.",
+          "unit": "m**3",
+          "symbol": "V_w",
+          "symbol_latex": "V_w"
+        },
+        {
+          "name": "order_area",
+          "description": "Area with waste.",
+          "unit": "m**2",
+          "symbol": "A_w",
+          "symbol_latex": "A_w"
+        },
+        {
+          "name": "insulation_mass",
+          "description": "Net mass of the insulation.",
+          "unit": "kg",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "cladding_mass",
+          "description": "Net mass of the cladding.",
+          "unit": "kg",
+          "symbol": "m_c",
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "added_mass",
+          "description": "Mass of both on the vessel.",
+          "unit": "kg",
+          "symbol": "m_t",
+          "symbol_latex": "m_t"
+        },
+        {
+          "name": "surface_covered",
+          "description": "Bare surface that is insulated.",
+          "unit": "m**2",
+          "symbol": "A_i",
+          "symbol_latex": "A_i"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a = D/2 + s; shell: V_1 = π·(a² − D²/4)·L, A_1 = 2·π·a·L",
+          "latex": "a = \\frac{D}{2} + s, \\quad V_1 = \\pi \\left( a^2 - \\frac{D^2}{4} \\right) L, \\quad A_1 = 2 \\pi a L"
+        },
+        {
+          "text": "ellipsoidal heads: V_2 = 4/3·π·(a²·(D/4 + s) − D³/16), A_2 = 2·π·a²·(1 + (1 − e²)/e·artanh e), e² = 1 − ((D/4 + s)/a)²",
+          "latex": "\\begin{gathered} V_2 = \\frac{4 \\pi}{3} \\left[ a^2 \\left( \\frac{D}{4} + s \\right) - \\frac{D^3}{16} \\right] \\quad \\text{(ellipsoidal)} \\\\ A_2 = 2 \\pi a^2 \\left( 1 + \\frac{1 - e^2}{e} \\operatorname{artanh} e \\right), \\quad e^2 = 1 - \\left( \\frac{D/4 + s}{a} \\right)^2 \\end{gathered}"
+        },
+        {
+          "text": "hemispherical heads: V_2 = 4/3·π·(a³ − D³/8), A_2 = 4·π·a²",
+          "latex": "V_2 = \\frac{4 \\pi}{3} \\left( a^3 - \\frac{D^3}{8} \\right), \\quad A_2 = 4 \\pi a^2 \\quad \\text{(hemispherical)}"
+        },
+        {
+          "text": "flat heads: V_2 = 2·π·a²·s, A_2 = 2·π·a² + 4·π·a·s",
+          "latex": "V_2 = 2 \\pi a^2 s, \\quad A_2 = 2 \\pi a^2 + 4 \\pi a s \\quad \\text{(flat)}"
+        },
+        {
+          "text": "V = V_1 + V_2, A = A_1 + A_2, V_w = V·(1 + w), A_w = A·(1 + w)",
+          "latex": "V = V_1 + V_2, \\quad A = A_1 + A_2, \\quad V_w = V (1 + w), \\quad A_w = A (1 + w)"
+        },
+        {
+          "text": "m = ρ·V, m_c = ρ_c·s_c·A, m_t = m + m_c",
+          "latex": "m = \\rho V, \\quad m_c = \\rho_c s_c A, \\quad m_t = m + m_c"
+        }
+      ],
+      "assumptions": [
+        "Insulation of one thickness on shell and heads; on flat heads it reaches to the outer edge of that on the shell.",
+        "Ellipsoidal heads are half as deep as their radius (2:1) without a straight flange."
+      ],
+      "limitations": [
+        "Nozzles, supports, flanges and pipe bends are not deducted or added.",
+        "Contracts and standards count quantities by rules of their own, often with factors for heads and fittings."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Volume and surface of a covered cylinder with heads",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Exact geometry of cylinder, spheroid, sphere and disc."
+        }
+      ],
+      "related": [
+        "mechanical/H-5101",
+        "mechanical/V-1018",
+        "mechanical/P-806"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-5107.yaml"
+      },
+      "name_zh": "保温层与保护层的工程量",
+      "keywords": [
+        "insulation quantity take-off",
+        "insulation volume vessel heads",
+        "cladding area vessel",
+        "jacketing area pipe",
+        "insulation area with heads",
+        "保温材料用量",
+        "保温工程量",
+        "保护层面积",
+        "保温层体积",
+        "保温棉方量",
+        "insulation material take-off",
+        "jacketing quantity",
+        "保温棉用量",
+        "保护层铝皮面积",
+        "保温工程量计算",
+        "square metres of cladding on an insulated vessel",
+        "保温设备要用多少平方米铝皮",
+        "多少平方米铝皮"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5107-insulation-cladding-quantities",
+      "guidance": "Use this for quotations, orders and the weight that the vessel has to carry. Add nozzles, manholes and supports one by one. Rules of a contract may count heads and fittings with factors of their own.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5107-V1"
+    },
+    {
+      "id": "mechanical/H-5109",
+      "name": "Bare or damaged insulation: loss, saving and payback",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat and money lost by a bare surface, what is left of the loss once it is insulated, and how long the insulation takes to pay for itself: valves, flanges, manholes, stripped or wet pipe runs, furnace doors.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "body",
+          "description": "flat: walls, ducts and vessels much wider than the insulation is thick; cylinder: pipes and slender vessels.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flat",
+            "cylinder"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter under the insulation, for a cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "area",
+          "description": "Bare area to be insulated.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Temperature of the bare surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "bare_coefficient",
+          "description": "Surface coefficient of the bare surface now, radiation included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_b",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h_b"
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the insulation at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of convection and radiation outside the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "operating_hours",
+          "description": "Hours per year at temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 8784.0,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "energy_price",
+          "description": "Price of the energy bought, per kilowatt-hour, in any currency.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_E",
+          "unit": "1/(kW*h)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/(kW*h)"
+          },
+          "symbol_latex": "c_{E}"
+        },
+        {
+          "name": "supply_efficiency",
+          "description": "Heat delivered over energy bought: boiler and distribution; for cold the coefficient of performance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "investment",
+          "description": "Cost of the insulation in the same currency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "emission_factor",
+          "description": "Carbon dioxide per energy bought.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "kg/(kW*h)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/(kW*h)"
+          },
+          "symbol_latex": "f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bare_loss",
+          "description": "Heat flow of the bare surface.",
+          "unit": "kW",
+          "symbol": "Q_b",
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "insulated_loss",
+          "description": "Heat flow once insulated.",
+          "unit": "kW",
+          "symbol": "Q_i",
+          "symbol_latex": "Q_i"
+        },
+        {
+          "name": "reduction",
+          "description": "Share of the loss avoided.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "energy_saved",
+          "description": "Energy bought that is saved per year.",
+          "unit": "kW*h",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "money_saved",
+          "description": "Money saved per year.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "bare_cost",
+          "description": "Yearly cost of the bare surface.",
+          "unit": "1",
+          "symbol": "K_b",
+          "symbol_latex": "K_{b}"
+        },
+        {
+          "name": "payback",
+          "description": "Time until the investment is recovered.",
+          "unit": "year",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "emission_saved",
+          "description": "Carbon dioxide saved per year.",
+          "unit": "kg",
+          "symbol": "m_CO2",
+          "symbol_latex": "m_{\\mathrm{CO2}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_b = h_b·A·|t_w − t_a|",
+          "latex": "Q_b = h_b A |t_w - t_a|"
+        },
+        {
+          "text": "Q_i = A·|t_w − t_a|/(R + 1/(h·x_o)); flat: R = s/k, x_o = 1; cylinder: R = D/(2·k)·ln(x_o), x_o = 1 + 2·s/D",
+          "latex": "\\begin{gathered} Q_i = \\frac{A |t_w - t_a|}{R + 1/(h x_o)}, \\quad R = \\frac{s}{k}, \\ x_o = 1 \\quad \\text{(flat)} \\\\ R = \\frac{D}{2 k} \\ln x_o, \\ x_o = 1 + \\frac{2 s}{D} \\quad \\text{(cylinder)} \\end{gathered}"
+        },
+        {
+          "text": "x = 1 − Q_i/Q_b, E = (Q_b − Q_i)·τ/η",
+          "latex": "x = 1 - \\frac{Q_i}{Q_b}, \\quad E = \\frac{(Q_b - Q_i) \\tau}{\\eta}"
+        },
+        {
+          "text": "S = E·c_E, K_b = Q_b·τ·c_E/η, T = C/S, m_CO2 = f·E",
+          "latex": "S = E c_E, \\quad K_b = \\frac{Q_b \\tau c_E}{\\eta}, \\quad T = \\frac{C}{S}, \\quad m_{CO_2} = f E"
+        }
+      ],
+      "assumptions": [
+        "The surface keeps its temperature when it is insulated.",
+        "Prices stay as they are; no interest is counted."
+      ],
+      "limitations": [
+        "A valve or flange box covers more area than the metal below it; take the area of the metal.",
+        "Interest, maintenance and taxes are left out: see mechanical/H-5111 for a yearly charge."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat flow through an insulated flat or cylindrical wall",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from Fourier's law with the resistance of the insulation and of its surface in series; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/H-5111",
+        "mechanical/H-4008",
+        "mechanical/P-806",
+        "mechanical/P-801"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-5109.yaml"
+      },
+      "name_zh": "裸露表面补做保温的节能与回收期",
+      "keywords": [
+        "insulation payback period",
+        "bare surface heat loss cost",
+        "missing insulation cost",
+        "insulation repair saving",
+        "uninsulated valve energy cost",
+        "裸露保温损失",
+        "保温节能回收期",
+        "保温破损热损失",
+        "未保温阀门散热",
+        "保温改造投资回收",
+        "insulation survey saving",
+        "damaged insulation energy cost",
+        "保温缺失损失",
+        "补做保温节能量",
+        "保温投资回收期"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5109-bare-surface-payback",
+      "guidance": "Use this to rank bare valves, flanges and stripped pipes of a survey. The coefficient of a hot bare surface contains much radiation: take it from mechanical/H-4008. The best thickness is in P-806 and H-5111.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5109-V1"
+    },
+    {
+      "id": "mechanical/H-5111",
+      "name": "Best added thickness over existing insulation",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thickness of a second layer over insulation that is already there that gives the lowest yearly cost, the saving against leaving it as it is, and whether the work pays at all once scaffolding and new cladding are counted.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "body",
+          "description": "flat: walls, ducts and vessels much wider than the insulation is thick; cylinder: pipes and slender vessels.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flat",
+            "cylinder"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter under the insulation, for a cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "existing_thickness",
+          "description": "Thickness of the insulation in place.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{0}"
+        },
+        {
+          "name": "existing_conductivity",
+          "description": "Its thermal conductivity today, aged or damp.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_0",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_{0}"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the added insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of convection and radiation outside the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "wall_temperature",
+          "description": "Temperature under the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "operating_hours",
+          "description": "Hours per year at temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 8784.0,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "energy_price",
+          "description": "Price of the energy bought, per kilowatt-hour, in any currency.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_E",
+          "unit": "1/(kW*h)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/(kW*h)"
+          },
+          "symbol_latex": "c_{E}"
+        },
+        {
+          "name": "supply_efficiency",
+          "description": "Heat delivered over energy bought.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "insulation_price",
+          "description": "Price of the added insulation in place, per volume.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_V",
+          "unit": "1/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m**3"
+          },
+          "symbol_latex": "c_V"
+        },
+        {
+          "name": "cladding_price",
+          "description": "Price of the new cladding per outer area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_A",
+          "unit": "1/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/m**2"
+          },
+          "symbol_latex": "c_{A}"
+        },
+        {
+          "name": "fixed_price",
+          "description": "Scaffolding, removal of the old cladding and other cost per bare area that does not depend on the thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_F",
+          "unit": "1/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/m**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "1/m**2"
+          },
+          "symbol_latex": "c_{F}"
+        },
+        {
+          "name": "annual_charge_rate",
+          "description": "Share of the investment charged to each year: interest, depreciation and upkeep.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "added_thickness",
+          "description": "Added thickness of lowest yearly cost.",
+          "unit": "mm",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "annual_cost",
+          "description": "Yearly cost per bare area with it.",
+          "unit": "1/m**2",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "present_cost",
+          "description": "Yearly cost per bare area as it is.",
+          "unit": "1/m**2",
+          "symbol": "K_0",
+          "symbol_latex": "K_{0}"
+        },
+        {
+          "name": "annual_saving",
+          "description": "Saving per year and bare area; negative when the work does not pay.",
+          "unit": "1/m**2",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "investment",
+          "description": "Investment per bare area.",
+          "unit": "1/m**2",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "payback",
+          "description": "Investment over the energy cost saved per year.",
+          "unit": "year",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "heat_flux_before",
+          "description": "Heat flux now, per bare area.",
+          "unit": "W/m**2",
+          "symbol": "q_0",
+          "symbol_latex": "q_0"
+        },
+        {
+          "name": "heat_flux_after",
+          "description": "Heat flux with the added layer, per bare area.",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q(x) = |t_w − t_a|/(R_0 + R(x) + 1/(h·x_o))",
+          "latex": "q(x) = \\frac{|t_w - t_a|}{R_0 + R(x) + 1/(h x_o)}"
+        },
+        {
+          "text": "flat: R_0 = s_0/k_0, R = x/k, x_o = 1; cylinder: D_1 = D + 2·s_0, D_o = D_1 + 2·x, R_0 = D/(2·k_0)·ln(D_1/D), R = D/(2·k)·ln(D_o/D_1), x_o = D_o/D",
+          "latex": "\\begin{gathered} R_0 = \\frac{s_0}{k_0}, \\quad R = \\frac{x}{k}, \\quad x_o = 1 \\quad \\text{(flat)} \\\\ R_0 = \\frac{D}{2 k_0} \\ln \\frac{D_1}{D}, \\quad R = \\frac{D}{2 k} \\ln \\frac{D_o}{D_1}, \\quad x_o = \\frac{D_o}{D} \\quad \\text{(cylinder)} \\\\ D_1 = D + 2 s_0, \\quad D_o = D_1 + 2 x \\end{gathered}"
+        },
+        {
+          "text": "C(x) = c_V·V(x) + c_A·x_o + c_F; flat: V = x; cylinder: V = (D_o² − D_1²)/(4·D)",
+          "latex": "C(x) = c_V V(x) + c_A x_o + c_F, \\quad V = x \\ \\text{or} \\ \\frac{D_o^2 - D_1^2}{4 D}"
+        },
+        {
+          "text": "K(x) = q(x)·τ·c_E/η + b·C(x), smallest at x",
+          "latex": "K(x) = \\frac{q(x) \\tau c_E}{\\eta} + b C(x) \\to \\min"
+        },
+        {
+          "text": "flat: x = √(|t_w − t_a|·τ·c_E·k/(η·b·c_V)) − k·(R_0 + 1/h)",
+          "latex": "x = \\sqrt{\\frac{|t_w - t_a| \\tau c_E k}{\\eta b c_V}} - k \\left( R_0 + \\frac{1}{h} \\right) \\quad \\text{(flat)}"
+        },
+        {
+          "text": "K_0 = q_0·τ·c_E/η, S = K_0 − K, T = C/((q_0 − q)·τ·c_E/η)",
+          "latex": "K_0 = \\frac{q_0 \\tau c_E}{\\eta}, \\quad S = K_0 - K, \\quad T = \\frac{C \\eta}{(q_0 - q) \\tau c_E}"
+        }
+      ],
+      "assumptions": [
+        "Prices and temperatures stay as they are over the life of the insulation.",
+        "The old insulation stays in place and keeps its conductivity."
+      ],
+      "limitations": [
+        "Wet insulation has to be removed: a new layer over it locks the water in.",
+        "The minimum is flat: take the next commercial thickness."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Lowest sum of the cost of heat and the yearly charge of the insulation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived by minimising the yearly cost; the flat wall has a closed solution, the cylinder is solved numerically."
+        }
+      ],
+      "related": [
+        "mechanical/P-806",
+        "mechanical/H-5109",
+        "mechanical/H-5102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-5111.yaml"
+      },
+      "name_zh": "在旧保温外加层的最佳厚度",
+      "keywords": [
+        "optimum additional insulation thickness",
+        "insulation upgrade economics",
+        "retrofit insulation thickness",
+        "add insulation over existing",
+        "economic thickness retrofit",
+        "保温改造附加厚度",
+        "加厚保温最佳厚度",
+        "保温改造经济厚度",
+        "旧保温外加层",
+        "节能改造保温",
+        "insulation retrofit economics",
+        "upgrade existing insulation",
+        "保温加厚经济性",
+        "附加保温层",
+        "保温改造最佳厚度",
+        "在旧保温外面再加一层",
+        "旧保温外面再加一层划不划算",
+        "second layer of insulation over the old one"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5111-added-insulation-thickness",
+      "guidance": "Use this when a plant thinks about a second layer. Look at the saving first: new cladding and scaffolding often eat it up unless the cladding has to be renewed anyway. New insulation from the bare pipe is in mechanical/P-806.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5111-V1"
+    },
+    {
+      "id": "mechanical/H-5113",
+      "name": "Cooling of an insulated vessel or tank standing still",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature of the contents after a shutdown, a night or a weekend, the time until they reach a limit, and the heater that would hold them: tanks, reactors, hot water stores, road tankers, cold stores that warm up.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "contents_mass",
+          "description": "Mass of the contents.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "contents_heat",
+          "description": "Specific heat of the contents.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "metal_mass",
+          "description": "Mass of the vessel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_v",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "vessel left out, which is on the safe side",
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{v}"
+        },
+        {
+          "name": "metal_heat",
+          "description": "Specific heat of the vessel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_v",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 460.0,
+            "reason": "steel",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{v}"
+        },
+        {
+          "name": "area",
+          "description": "Outer area of the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the insulation at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of convection and radiation outside the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "bridge_conductance",
+          "description": "Heat flow through supports and bare parts per kelvin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_b",
+          "unit": "W/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/K"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "W/K"
+          },
+          "symbol_latex": "G_{b}"
+        },
+        {
+          "name": "start_temperature",
+          "description": "Temperature of the contents at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "duration",
+          "description": "Time after the start.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "limit_temperature",
+          "description": "Temperature at which the time is wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{m}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "time_constant",
+          "description": "Time constant.",
+          "unit": "h",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "start_loss",
+          "description": "Heat flow at the start; negative when it warms up.",
+          "unit": "kW",
+          "symbol": "Q_0",
+          "symbol_latex": "Q_{0}"
+        },
+        {
+          "name": "final_temperature",
+          "description": "Temperature after the time.",
+          "unit": "degC",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "temperature_change",
+          "description": "Change over the time.",
+          "unit": "delta_degC",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "heat_lost",
+          "description": "Heat given off over the time.",
+          "unit": "kW*h",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "time_to_limit",
+          "description": "Time until the limit is reached.",
+          "unit": "h",
+          "symbol": "τ_m",
+          "symbol_latex": "\\tau_{m}"
+        },
+        {
+          "name": "holding_power",
+          "description": "Heater that holds the limit temperature.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "conductance",
+          "description": "Heat flow per kelvin.",
+          "unit": "W/K",
+          "symbol": "G",
+          "symbol_latex": "G"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G = A/(s/k + 1/h) + G_b, C = m·c + m_v·c_v, T = C/G",
+          "latex": "G = \\frac{A}{s/k + 1/h} + G_b, \\quad C = m c + m_v c_v, \\quad T = \\frac{C}{G}"
+        },
+        {
+          "text": "t = t_a + (t_0 − t_a)·exp(−τ/T), Δt = t − t_0",
+          "latex": "t = t_a + (t_0 - t_a) e^{-\\tau / T}, \\quad \\Delta t = t - t_0"
+        },
+        {
+          "text": "Q_0 = G·(t_0 − t_a), E = C·(t_0 − t)",
+          "latex": "Q_0 = G (t_0 - t_a), \\quad E = C (t_0 - t)"
+        },
+        {
+          "text": "τ_m = T·ln((t_0 − t_a)/(t_m − t_a)), P = G·(t_m − t_a)",
+          "latex": "\\tau_m = T \\ln \\frac{t_0 - t_a}{t_m - t_a}, \\quad P = G (t_m - t_a)"
+        }
+      ],
+      "assumptions": [
+        "Contents and wall have one temperature at every moment; the insulation stores no heat.",
+        "The insulation is thin beside the vessel, so the vessel area counts for it."
+      ],
+      "limitations": [
+        "Without mixing the wall and the bottom get colder than the mean, and thick contents near the wall insulate the rest.",
+        "Nothing may freeze, set or boil on the way: for freezing see mechanical/H-6106.",
+        "For a pipe use mechanical/P-809."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Cooling of a mixed store through an insulated wall",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of energy of contents and wall with one temperature."
+        }
+      ],
+      "related": [
+        "mechanical/P-809",
+        "mechanical/H-5101",
+        "mechanical/H-6106",
+        "mechanical/H-2001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-5113.yaml"
+      },
+      "name_zh": "停运设备与储罐的降温时间",
+      "keywords": [
+        "tank cool down time",
+        "vessel cooling overnight",
+        "temperature drop overnight insulated tank",
+        "hold time hot tank",
+        "standby heat loss tank",
+        "停工降温时间",
+        "过夜温降",
+        "储罐降温",
+        "设备停运后冷却",
+        "保温容器温降",
+        "cooling time of insulated vessel",
+        "tank holding time without heating",
+        "设备停工降温",
+        "热水罐一夜温降",
+        "储罐自然降温"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5113-vessel-standing-cooldown",
+      "guidance": "Use this for tanks and vessels left without heat overnight, over a weekend or during a repair. The heat of the vessel is small beside that of a liquid but not beside that of a gas. A pipe is in mechanical/P-809.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5113-V1"
+    },
+    {
+      "id": "mechanical/H-5201",
+      "name": "Water that enters cold insulation and where it condenses",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vapour that a cold pipe, vessel or cold room draws through its insulation, the depth from which the insulation gets wet, and the water or ice it holds after a time, with or without a vapour barrier.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "body",
+          "description": "flat: walls, ducts and vessels much wider than the insulation is thick; cylinder: pipes and slender vessels.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flat",
+            "cylinder"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter under the insulation, for a cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the insulation at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of convection and radiation outside the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "cold_temperature",
+          "description": "Temperature of the cold pipe or wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "relative_humidity",
+          "description": "Relative humidity of the air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "permeability",
+          "description": "Permeability of the insulation for water vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ",
+          "unit": "g/(m*h*Pa)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/(m*h*Pa)"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "barrier_resistance",
+          "description": "Resistance of the vapour barrier on the outside, per its area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_b",
+          "unit": "m**2*h*Pa/g",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**2*h*Pa/g"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no vapour barrier",
+            "unit": "m**2*h*Pa/g"
+          },
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "duration",
+          "description": "Time at these conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ",
+          "unit": "day",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "day"
+          },
+          "default": {
+            "value": 365.0,
+            "reason": "one year",
+            "unit": "day"
+          },
+          "symbol_latex": "\\tau"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vapor_flux",
+          "description": "Vapour flux per bare area.",
+          "unit": "g/(m**2*h)",
+          "symbol": "g",
+          "symbol_latex": "g"
+        },
+        {
+          "name": "water_gain",
+          "description": "Water taken up per bare area over the time.",
+          "unit": "kg/m**2",
+          "symbol": "m_w",
+          "symbol_latex": "m_w"
+        },
+        {
+          "name": "water_share",
+          "description": "Volume of the water over that of the insulation.",
+          "unit": "1",
+          "symbol": "x_w",
+          "symbol_latex": "x_{w}"
+        },
+        {
+          "name": "wet_from",
+          "description": "Depth from the outer surface at which condensation begins.",
+          "unit": "mm",
+          "symbol": "x_c",
+          "symbol_latex": "x_{c}"
+        },
+        {
+          "name": "wet_temperature",
+          "description": "Temperature at that depth.",
+          "unit": "degC",
+          "symbol": "t_x",
+          "symbol_latex": "t_{x}"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Temperature of the outer surface.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "dew_point",
+          "description": "Dew point of the air.",
+          "unit": "degC",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "water_per_length",
+          "description": "Water taken up per length of a cylinder over the time.",
+          "unit": "kg/m",
+          "symbol": "m_L",
+          "symbol_latex": "m_{L}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t(z) = t_s + z·(t_c − t_s), t_s = t_a + (t_c − t_a)·(1/(h·x_o))/(1/(h·x_o) + R), z: share of the resistance R from the outside",
+          "latex": "t(z) = t_s + z (t_c - t_s), \\quad t_s = t_a + (t_c - t_a) \\frac{1/(h x_o)}{1/(h x_o) + R}"
+        },
+        {
+          "text": "flat: R = s/k, R_v = s/δ, x_o = 1; cylinder: R = D/(2·k)·ln(x_o), R_v = D/(2·δ)·ln(x_o), x_o = 1 + 2·s/D",
+          "latex": "\\begin{gathered} R = \\frac{s}{k}, \\quad R_v = \\frac{s}{\\delta}, \\quad x_o = 1 \\quad \\text{(flat)} \\\\ R = \\frac{D}{2 k} \\ln x_o, \\quad R_v = \\frac{D}{2 \\delta} \\ln x_o, \\quad x_o = 1 + \\frac{2 s}{D} \\quad \\text{(cylinder)} \\end{gathered}"
+        },
+        {
+          "text": "p_a = φ·p_sat(t_a), at most p_sat(t_s)",
+          "latex": "p_a = \\min \\left[ \\varphi p_{sat}(t_a), \\, p_{sat}(t_s) \\right]"
+        },
+        {
+          "text": "g = max over z of (p_a − p_sat(t(z)))/(R_b/x_o + z·R_v); condensation begins at the z of the maximum",
+          "latex": "g = \\max_{z} \\frac{p_a - p_{sat}(t(z))}{R_b / x_o + z R_v}"
+        },
+        {
+          "text": "m_w = g·τ, x_w = m_w/(1000 kg/m³·V), V: volume of the insulation per bare area",
+          "latex": "m_w = g \\tau, \\quad x_w = \\frac{m_w}{1000\\ \\mathrm{kg/m^3} \\cdot V}"
+        },
+        {
+          "text": "x_c = z·s (flat), x_c = D_o/2·(1 − x_o^(−z)) (cylinder)",
+          "latex": "x_c = z s \\ \\text{(flat)}, \\quad x_c = \\frac{D_o}{2} \\left( 1 - x_o^{-z} \\right) \\ \\text{(cylinder)}"
+        }
+      ],
+      "assumptions": [
+        "Steady state; the water stays where it condenses and does not change the insulation.",
+        "Vapour moves by diffusion alone; the barrier has no holes.",
+        "Saturation over ice below 0 °C."
+      ],
+      "limitations": [
+        "Joints, holes and supports let in more water than the whole sound surface: judge the barrier by its installed state.",
+        "Wet insulation conducts more heat, so the wet zone grows faster than computed.",
+        "Open pores and gaps carry moist air by flow, which is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Vapour that enters cold insulation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from steady diffusion: the vapour pressure is a straight line over the resistance that touches the saturation curve where condensation begins and follows it from there to the cold face."
+        },
+        {
+          "title": "Heat flow through an insulated flat or cylindrical wall",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from Fourier's law with the resistance of the insulation and of its surface in series; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/H-5202",
+        "mechanical/P-804",
+        "mechanical/H-7302",
+        "mechanical/H-3209"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-5201.yaml"
+      },
+      "name_zh": "保冷层的水汽渗入量与结露位置",
+      "keywords": [
+        "cold insulation moisture ingress",
+        "vapour barrier cold pipe",
+        "condensation inside insulation cold",
+        "water vapor diffusion insulation",
+        "ice in cold insulation",
+        "保冷层水汽渗透",
+        "保冷层内部结露",
+        "保冷材料吸水",
+        "冷管道保温受潮",
+        "保冷层冷凝位置",
+        "ice build-up in cold insulation",
+        "interstitial condensation cold pipe",
+        "保冷层结露",
+        "保冷材料受潮",
+        "保冷层含水量",
+        "how fast cold insulation fills with water",
+        "cold insulation fills with water"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5201-cold-insulation-moisture",
+      "guidance": "Use this to see how fast cold insulation gets wet and whether a barrier is worth its price. The thickness that keeps the surface dry comes first, from mechanical/P-804 or H-5203. The barrier needed for a given life is in H-5202.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5201-V1"
+    },
+    {
+      "id": "mechanical/H-5202",
+      "name": "Vapour barrier for cold insulation: resistance needed",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Resistance a vapour barrier on cold insulation needs so that the insulation takes up no more than a permitted share of water within its life.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "body",
+          "description": "flat: walls, ducts and vessels much wider than the insulation is thick; cylinder: pipes and slender vessels.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flat",
+            "cylinder"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter under the insulation, for a cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the insulation at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of convection and radiation outside the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "cold_temperature",
+          "description": "Temperature of the cold pipe or wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "relative_humidity",
+          "description": "Relative humidity of the air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "permeability",
+          "description": "Permeability of the insulation for water vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ",
+          "unit": "g/(m*h*Pa)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/(m*h*Pa)"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "water_limit",
+          "description": "Volume of water over volume of insulation permitted at the end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_m"
+        },
+        {
+          "name": "life",
+          "description": "Time over which it may build up.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "year",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "year"
+          },
+          "symbol_latex": "\\tau"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "barrier_resistance",
+          "description": "Resistance needed.",
+          "unit": "m**2*h*Pa/g",
+          "symbol": "R_b",
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "barrier_permeance",
+          "description": "Largest permeance of the barrier.",
+          "unit": "g/(m**2*h*Pa)",
+          "symbol": "W_b",
+          "symbol_latex": "W_b"
+        },
+        {
+          "name": "flux_limit",
+          "description": "Vapour flux permitted per bare area.",
+          "unit": "g/(m**2*h)",
+          "symbol": "g_m",
+          "symbol_latex": "g_{m}"
+        },
+        {
+          "name": "flux_without",
+          "description": "Vapour flux without a barrier.",
+          "unit": "g/(m**2*h)",
+          "symbol": "g_0",
+          "symbol_latex": "g_{0}"
+        },
+        {
+          "name": "water_without",
+          "description": "Share of water at the end without a barrier; it can pass 1 only on paper.",
+          "unit": "1",
+          "symbol": "x_0",
+          "symbol_latex": "x_0"
+        },
+        {
+          "name": "resistance_ratio",
+          "description": "Resistance of the barrier over that of the insulation.",
+          "unit": "1",
+          "symbol": "x_R",
+          "symbol_latex": "x_{R}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "g_m = x_m·1000 kg/m³·V/τ, V: volume of the insulation per bare area",
+          "latex": "g_m = \\frac{x_m \\cdot 1000\\ \\mathrm{kg/m^3} \\cdot V}{\\tau}"
+        },
+        {
+          "text": "g(R_b) = max over z of (p_a − p_sat(t(z)))/(R_b/x_o + z·R_v) as in mechanical/H-5201",
+          "latex": "g = \\max_{z} \\frac{p_a - p_{sat}(t(z))}{R_b / x_o + z R_v}"
+        },
+        {
+          "text": "g(R_b) = g_m, W_b = 1/R_b; R_b = 0 where g(0) ≤ g_m",
+          "latex": "g(R_b) = g_m, \\quad W_b = \\frac{1}{R_b}, \\quad R_b = 0 \\ \\text{where} \\ g(0) \\le g_m"
+        },
+        {
+          "text": "x_0 = g(0)·τ/(1000 kg/m³·V), x_R = R_b/(x_o·R_v)",
+          "latex": "x_0 = \\frac{g(0) \\tau}{1000\\ \\mathrm{kg/m^3} \\cdot V}, \\quad x_R = \\frac{R_b}{x_o R_v}"
+        }
+      ],
+      "assumptions": [
+        "The conditions hold the whole time, and the water stays in the insulation.",
+        "Vapour moves by diffusion alone."
+      ],
+      "limitations": [
+        "The value holds for the finished barrier with its joints: laboratory values of the foil are far better.",
+        "Plants that warm up now and then dry out partly; that is left out, which is on the safe side."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Vapour that enters cold insulation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from steady diffusion: the vapour pressure is a straight line over the resistance that touches the saturation curve where condensation begins and follows it from there to the cold face."
+        },
+        {
+          "title": "Heat flow through an insulated flat or cylindrical wall",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from Fourier's law with the resistance of the insulation and of its surface in series; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/H-5201",
+        "mechanical/H-7303",
+        "mechanical/P-804"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-5202.yaml"
+      },
+      "name_zh": "保冷防潮层需要的蒸汽渗透阻",
+      "keywords": [
+        "vapour barrier resistance required",
+        "vapor retarder permeance cold insulation",
+        "perm rating cold pipe",
+        "moisture barrier cold storage",
+        "insulation water content life",
+        "防潮层蒸汽渗透阻",
+        "保冷防潮层选择",
+        "隔汽层所需阻力",
+        "冷库隔汽层",
+        "防潮层透湿率",
+        "vapour retarder selection cold pipe",
+        "water vapour resistance barrier",
+        "防潮层渗透阻计算",
+        "隔汽层选型",
+        "防潮层要求"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5202-vapor-barrier-resistance",
+      "guidance": "Use this to write the permeance of the barrier into a specification. Closed cell insulation needs less than fibrous insulation, which hardly resists vapour at all. What gets in with a given barrier is in mechanical/H-5201.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5202-V1"
+    },
+    {
+      "id": "mechanical/H-5203",
+      "name": "Insulation thickness for equipment that runs hot and cold",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thickness that keeps the surface below its limit in hot service and above the dew point in cold service, for molecular sieve beds, regenerated dryers, dual temperature water and batch reactors, and which of the two governs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "body",
+          "description": "flat: walls, ducts and vessels much wider than the insulation is thick; cylinder: pipes and slender vessels.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flat",
+            "cylinder"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter under the insulation, for a cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of convection and radiation outside the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "hot_temperature",
+          "description": "Temperature in hot service.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_h",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "hot_ambient",
+          "description": "Air temperature for hot service.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "surface_limit",
+          "description": "Highest permitted surface temperature in hot service.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "hot_conductivity",
+          "description": "Conductivity of the insulation in hot service.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_h",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_{h}"
+        },
+        {
+          "name": "cold_temperature",
+          "description": "Temperature in cold service.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "cold_ambient",
+          "description": "Air temperature for cold service.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "relative_humidity",
+          "description": "Relative humidity of the air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "cold_conductivity",
+          "description": "Conductivity of the insulation in cold service.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_c",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "dew_margin",
+          "description": "Distance the surface keeps above the dew point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_d",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "delta_degC"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "surface at the dew point",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "thickness",
+          "description": "Thickness needed.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "thickness_hot",
+          "description": "Thickness for hot service.",
+          "unit": "mm",
+          "symbol": "s_h",
+          "symbol_latex": "s_{h}"
+        },
+        {
+          "name": "thickness_cold",
+          "description": "Thickness for cold service.",
+          "unit": "mm",
+          "symbol": "s_c",
+          "symbol_latex": "s_c"
+        },
+        {
+          "name": "dew_point",
+          "description": "Dew point of the air in cold service.",
+          "unit": "degC",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "surface_hot",
+          "description": "Surface temperature in hot service with s.",
+          "unit": "degC",
+          "symbol": "t_s1",
+          "symbol_latex": "t_{s1}"
+        },
+        {
+          "name": "surface_cold",
+          "description": "Surface temperature in cold service with s.",
+          "unit": "degC",
+          "symbol": "t_s2",
+          "symbol_latex": "t_{s2}"
+        },
+        {
+          "name": "heat_flux_hot",
+          "description": "Heat flux at the surface in hot service.",
+          "unit": "W/m**2",
+          "symbol": "q_1",
+          "symbol_latex": "q_{1}"
+        },
+        {
+          "name": "heat_flux_cold",
+          "description": "Heat flux at the surface in cold service, inwards.",
+          "unit": "W/m**2",
+          "symbol": "q_2",
+          "symbol_latex": "q_{2}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "X_h = k_h/h·((t_h − t_1)/(t_m − t_1) − 1)",
+          "latex": "X_h = \\frac{k_h}{h} \\left( \\frac{t_h - t_1}{t_m - t_1} - 1 \\right)"
+        },
+        {
+          "text": "X_c = k_c/h·((t_2 − t_c)/(t_2 − t_d − Δt_d) − 1)",
+          "latex": "X_c = \\frac{k_c}{h} \\left( \\frac{t_2 - t_c}{t_2 - t_d - \\Delta t_d} - 1 \\right)"
+        },
+        {
+          "text": "flat: s = X; cylinder: (D/2 + s)·ln(1 + 2·s/D) = X",
+          "latex": "s = X \\ \\text{(flat)}, \\quad \\left( \\frac{D}{2} + s \\right) \\ln \\left( 1 + \\frac{2 s}{D} \\right) = X \\ \\text{(cylinder)}"
+        },
+        {
+          "text": "s = max(s_h, s_c)",
+          "latex": "s = \\max(s_h, s_c)"
+        },
+        {
+          "text": "t_s1 = t_1 + (t_h − t_1)/(1 + h·X(s)/k_h), t_s2 = t_2 − (t_2 − t_c)/(1 + h·X(s)/k_c)",
+          "latex": "\\begin{gathered} t_{s1} = t_1 + \\frac{t_h - t_1}{1 + h X(s) / k_h} \\\\ t_{s2} = t_2 - \\frac{t_2 - t_c}{1 + h X(s) / k_c} \\end{gathered}"
+        },
+        {
+          "text": "q_1 = h·(t_s1 − t_1), q_2 = h·(t_2 − t_s2)",
+          "latex": "q_1 = h (t_{s1} - t_1), \\quad q_2 = h (t_2 - t_{s2})"
+        }
+      ],
+      "assumptions": [
+        "Each service lasts long enough to become steady.",
+        "The same surface coefficient holds for both services."
+      ],
+      "limitations": [
+        "The insulation has to stand both temperatures and the change between them, and it needs a vapour barrier that stands the hot surface: see mechanical/H-5202.",
+        "Heat stored in the insulation at each change is not counted."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat flow through an insulated flat or cylindrical wall",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from Fourier's law with the resistance of the insulation and of its surface in series; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/P-803",
+        "mechanical/P-804",
+        "mechanical/H-5202",
+        "mechanical/H-5102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-5203.yaml"
+      },
+      "name_zh": "冷热两用设备的保温保冷厚度",
+      "keywords": [
+        "dual temperature insulation thickness",
+        "hot and cold service insulation",
+        "cyclic service insulation",
+        "regenerated dryer insulation",
+        "dual service pipe insulation",
+        "双温保温厚度",
+        "冷热交替设备保温",
+        "冷热两用管道保温",
+        "分子筛再生保温",
+        "双温工况",
+        "alternating hot cold equipment insulation",
+        "dual service insulation",
+        "冷热两用设备保温",
+        "双温设备绝热厚度",
+        "干燥塔再生保温"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5203-hot-cold-service-insulation",
+      "guidance": "Use this for equipment that is hot in one step and cold in another. When the cold side governs, a small margin above the dew point costs much thickness in damp climates. Single service is in mechanical/P-803 and P-804.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5203-V1"
+    },
+    {
+      "id": "mechanical/H-5205",
+      "name": "Heat leak and condensation at supports of cold equipment",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat that flows through the legs, saddles and insulated blocks of cold or hot equipment, the temperature at each joint, and whether the outer end stays above the dew point: hardwood and dense polyurethane blocks, steel legs, cryogenic saddles.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sections",
+          "description": "Parts of one support from the equipment outwards.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Length along the heat flow.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "l_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "l_{i}"
+            },
+            {
+              "name": "section_area",
+              "description": "Cross-section.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_i",
+              "unit": "cm**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "cm**2"
+              },
+              "symbol_latex": "A_i"
+            },
+            {
+              "name": "section_conductivity",
+              "description": "Thermal conductivity.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "k_i",
+              "unit": "W/(m*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W/(m*K)"
+              },
+              "symbol_latex": "k_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 6
+        },
+        {
+          "name": "equipment_temperature",
+          "description": "Temperature of the equipment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "end_conductance",
+          "description": "Heat flow per kelvin from the outer end to air and foundation; left out, the end has the temperature of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_e",
+          "unit": "W/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/K"
+          },
+          "symbol_latex": "G_e"
+        },
+        {
+          "name": "relative_humidity",
+          "description": "Relative humidity of the air, for the check of condensation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "count",
+          "description": "Number of supports.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "one support",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_flow",
+          "description": "Heat flow into the equipment through one support; negative when it is hot.",
+          "unit": "W",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_1"
+        },
+        {
+          "name": "total_heat_flow",
+          "description": "Heat flow through all supports.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "conductance",
+          "description": "Heat flow per kelvin of all supports, for mechanical/H-5101.",
+          "unit": "W/K",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "end_temperature",
+          "description": "Temperature of the outer end.",
+          "unit": "degC",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "dew_point",
+          "description": "Dew point of the air.",
+          "unit": "degC",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "main_section",
+          "description": "Part with the largest resistance.",
+          "unit": "1",
+          "symbol": "i_m",
+          "symbol_latex": "i_{m}"
+        },
+        {
+          "name": "main_share",
+          "description": "Its share of the resistance.",
+          "unit": "1",
+          "symbol": "x_m",
+          "symbol_latex": "x_m"
+        },
+        {
+          "name": "temperature_1",
+          "description": "Temperature at the outer end of part 1.",
+          "unit": "degC",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "temperature_2",
+          "description": "Temperature at the outer end of part 2.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "temperature_3",
+          "description": "Temperature at the outer end of part 3.",
+          "unit": "degC",
+          "symbol": "t_3",
+          "symbol_latex": "t_{3}"
+        },
+        {
+          "name": "temperature_4",
+          "description": "Temperature at the outer end of part 4.",
+          "unit": "degC",
+          "symbol": "t_4",
+          "symbol_latex": "t_{4}"
+        },
+        {
+          "name": "temperature_5",
+          "description": "Temperature at the outer end of part 5.",
+          "unit": "degC",
+          "symbol": "t_5",
+          "symbol_latex": "t_{5}"
+        },
+        {
+          "name": "temperature_6",
+          "description": "Temperature at the outer end of part 6.",
+          "unit": "degC",
+          "symbol": "t_6",
+          "symbol_latex": "t_{6}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_i = l_i/(k_i·A_i), R = Σ R_i + 1/G_e",
+          "latex": "R_i = \\frac{l_i}{k_i A_i}, \\quad R = \\sum R_i + \\frac{1}{G_e}"
+        },
+        {
+          "text": "Q_1 = (t_a − t_w)/R, Q = n·Q_1, G = n/R",
+          "latex": "Q_1 = \\frac{t_a - t_w}{R}, \\quad Q = n Q_1, \\quad G = \\frac{n}{R}"
+        },
+        {
+          "text": "t_i = t_w + Q_1·Σ R_j (j ≤ i), t_e = t_n",
+          "latex": "t_i = t_w + Q_1 \\sum_{j \\le i} R_j, \\quad t_e = t_n"
+        }
+      ],
+      "assumptions": [
+        "Heat flows straight through each part; the sides are insulated.",
+        "Joints have no resistance of their own."
+      ],
+      "limitations": [
+        "A bare leg takes up heat along its length like a fin: see mechanical/H-1303.",
+        "Bolts through a block run beside it: add their conductance or give the block a mean conductivity.",
+        "Strength and creep of the block are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Steady conduction from Fourier's law",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from Fourier's law and the balance of energy; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/H-5101",
+        "mechanical/H-1006",
+        "mechanical/H-1303",
+        "mechanical/P-814"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-5205.yaml"
+      },
+      "name_zh": "低温设备支座的漏热与结露",
+      "keywords": [
+        "cold support heat leak",
+        "pipe shoe insulation block heat gain",
+        "vessel leg condensation",
+        "cryogenic saddle heat leak",
+        "wood block cold support",
+        "保冷支座漏热",
+        "硬木垫块传热",
+        "冷设备支腿结露",
+        "高密度聚氨酯管托",
+        "低温支座",
+        "cold pipe support block heat gain",
+        "cryogenic tank support heat leak",
+        "支座漏热量",
+        "木托传热",
+        "冷设备支座热桥"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5205-cold-support-leak",
+      "guidance": "Use this for legs and saddles with a block of wood or dense foam, and take the conductance found into mechanical/H-5101. Make the block longer, not only the insulation thicker, when the outer end gets wet.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5205-V1"
+    },
+    {
+      "id": "mechanical/H-5301",
+      "name": "Skin temperature on touching a hot surface and time to pain",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature below the skin of a fingertip on a hot thick object, the time until pain begins, and the object temperature that can be touched for a given time, with the contact resistance of the finger.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "object_temperature",
+          "description": "Temperature of the object before it is touched.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the touched material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "density",
+          "description": "Density of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "contact_time",
+          "description": "Time of contact.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 600.0,
+            "unit": "s"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "skin_temperature",
+          "description": "Temperature of the skin before.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_h",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 32.5,
+            "reason": "fingertip at rest, from the source",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "contact_conductance",
+          "description": "Conductance of the contact between skin and object.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "fitted to tests on people in the source",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "pain_temperature",
+          "description": "Temperature between epidermis and dermis at which pain begins.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 44.0,
+            "reason": "from the source",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tissue_temperature",
+          "description": "Temperature 0.25 mm below the skin surface at the end of the contact.",
+          "unit": "degC",
+          "symbol": "t_x",
+          "symbol_latex": "t_{x}"
+        },
+        {
+          "name": "allowed_temperature",
+          "description": "Object temperature that just does not hurt within the time.",
+          "unit": "degC",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "time_to_pain",
+          "description": "Time until pain begins, when it does within 600 s.",
+          "unit": "s",
+          "symbol": "τ_p",
+          "symbol_latex": "\\tau_p"
+        },
+        {
+          "name": "final_tissue",
+          "description": "Temperature below the skin after a very long contact with a thick object.",
+          "unit": "degC",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "response",
+          "description": "Share of the difference between object and skin that reaches the tissue in the time.",
+          "unit": "1",
+          "symbol": "F",
+          "symbol_latex": "F"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F(τ) = b/(b + b_h)·(erfc(ξ) − exp(κ·X + κ²·a_h·τ)·erfc(ξ + κ·√(a_h·τ))), ξ = X/(2·√(a_h·τ))",
+          "latex": "F(\\tau) = \\frac{b}{b + b_h} \\left[ \\operatorname{erfc} \\xi - e^{\\kappa X + \\kappa^2 a_h \\tau} \\operatorname{erfc} \\left( \\xi + \\kappa \\sqrt{a_h \\tau} \\right) \\right], \\quad \\xi = \\frac{X}{2 \\sqrt{a_h \\tau}}"
+        },
+        {
+          "text": "b = √(k·ρ·c), b_h = k_h/√a_h, κ = H·(b + b_h)/(b·k_h)",
+          "latex": "b = \\sqrt{k \\rho c}, \\quad b_h = \\frac{k_h}{\\sqrt{a_h}}, \\quad \\kappa = \\frac{H (b + b_h)}{b k_h}"
+        },
+        {
+          "text": "t_x = t_h + F·(t_o − t_h), t_m = t_h + (t_p − t_h)/F, F(τ_p) = (t_p − t_h)/(t_o − t_h)",
+          "latex": "\\begin{gathered} t_x = t_h + F (t_o - t_h), \\quad t_m = t_h + \\frac{t_p - t_h}{F} \\\\ F(\\tau_p) = \\frac{t_p - t_h}{t_o - t_h} \\end{gathered}"
+        },
+        {
+          "text": "t_e = t_h + b/(b + b_h)·(t_o − t_h)",
+          "latex": "t_e = t_h + \\frac{b}{b + b_h} (t_o - t_h)"
+        },
+        {
+          "text": "k_h = 0.54 W/(m·K), a_h = 1.3·10⁻⁷ m²/s, X = 0.25 mm",
+          "latex": "k_h = 0.54\\ \\mathrm{W/(m\\,K)}, \\quad a_h = 1.3 \\cdot 10^{-7}\\ \\mathrm{m^2/s}, \\quad X = 0.25\\ \\mathrm{mm}"
+        }
+      ],
+      "assumptions": [
+        "Skin and object are thick bodies of even temperature that touch at the time 0; blood flow is left out.",
+        "The numbers of the skin are those that matched tests of pain on touching with the finger."
+      ],
+      "limitations": [
+        "Pain comes before a burn, but people, skin thickness and grip differ: this is an estimate, not a medical limit.",
+        "Thin sheet, foil and cladding over insulation cool under the finger, so they can be hotter; coatings change the result.",
+        "Where a safety standard or law sets a limit, that limit governs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A New Approach to Defining Human Touch Temperature Standards",
+          "license_status": "method_cited",
+          "publisher": "E. Ungar and K. Stroud, NASA Johnson Space Center",
+          "year": 2010,
+          "section": "Equations 2 and 3",
+          "url": "https://ntrs.nasa.gov/api/citations/20100020960/downloads/20100020960.pdf",
+          "note": "Read for the model of Hatton and Halfdanarson: conductivity and diffusivity of the skin, its temperature, the contact conductance, the depth of 0.25 mm and pain at 44 °C."
+        },
+        {
+          "title": "Two thick bodies that touch through a contact resistance",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Solved from the equation of conduction with the Laplace transform and checked against a finite volume solution, because the printed equation in the source is hard to read."
+        }
+      ],
+      "related": [
+        "mechanical/H-5302",
+        "mechanical/P-803",
+        "mechanical/H-2102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-5301.yaml"
+      },
+      "name_zh": "触摸热表面的皮肤温度与致痛时间",
+      "keywords": [
+        "touch temperature",
+        "skin contact temperature hot surface",
+        "time to pain contact burn",
+        "burn hazard touch",
+        "safe touch time",
+        "皮肤接触温度",
+        "触摸热表面",
+        "烫伤接触时间",
+        "接触热表面疼痛时间",
+        "可触摸温度",
+        "contact burn time metal",
+        "hot surface pain threshold",
+        "烫手时间",
+        "热表面致痛时间",
+        "皮肤烫伤温度",
+        "how long can I touch a metal surface",
+        "touch a 60 degree metal surface before it hurts",
+        "60度的金属表面能摸多久",
+        "能摸多久不疼"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5301-skin-contact-temperature",
+      "guidance": "Use this to compare materials of handles, covers and rails and to see why wood of 80 °C can be touched and steel cannot. Quick limits without a model are in mechanical/H-5302. Where a safety standard applies, its limits govern.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5301-V1"
+    },
+    {
+      "id": "mechanical/H-5302",
+      "name": "Touch temperature limits of hot and cold objects by material",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Highest and lowest temperature at which an object of a given material can be touched for 1 second up to any time without pain, by the limits NASA derived from tests on people.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "contact_time",
+          "description": "Longest time of contact.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1 s",
+            "2 s",
+            "3 s",
+            "4 s",
+            "5 s",
+            "10 s",
+            "30 s",
+            "60 s",
+            "unlimited"
+          ]
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the touched material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "density",
+          "description": "Density of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "object_temperature",
+          "description": "Temperature of the object, to be checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{o}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hot_limit",
+          "description": "Highest temperature of the object.",
+          "unit": "degC",
+          "symbol": "t_max",
+          "symbol_latex": "t_{max}"
+        },
+        {
+          "name": "cold_limit",
+          "description": "Lowest temperature of the object.",
+          "unit": "degC",
+          "symbol": "t_min",
+          "symbol_latex": "t_{min}"
+        },
+        {
+          "name": "inertia_factor",
+          "description": "Inverse root of the thermal inertia.",
+          "unit": "cm**2*delta_degC*s**0.5/cal",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "hot_reserve",
+          "description": "Hot limit less the temperature of the object.",
+          "unit": "delta_degC",
+          "symbol": "Δt_1",
+          "symbol_latex": "\\Delta t_1"
+        },
+        {
+          "name": "cold_reserve",
+          "description": "Temperature of the object less the cold limit.",
+          "unit": "delta_degC",
+          "symbol": "Δt_2",
+          "symbol_latex": "\\Delta t_2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Y = 1/√(k·ρ·c) in cm²·K·√s/cal",
+          "latex": "Y = \\frac{1}{\\sqrt{k \\rho c}} \\quad [\\mathrm{cm^2\\,K\\,\\sqrt{s}/cal}]"
+        },
+        {
+          "text": "t_max = a·Y + b (hot), t_min = a·Y + b (cold)",
+          "latex": "t_{max} = a Y + b \\ \\text{(hot)}, \\quad t_{min} = a Y + b \\ \\text{(cold)}"
+        },
+        {
+          "text": "a, b for the time from tables 1 and 2 of the source",
+          "latex": "a, b: \\ \\text{tables 1 and 2 of the source, by time}"
+        },
+        {
+          "text": "hot, 10 s: not above the line for 5 s",
+          "latex": "t_{max}(10\\ \\mathrm{s}) \\le t_{max}(5\\ \\mathrm{s})"
+        },
+        {
+          "text": "Δt_1 = t_max − t_o, Δt_2 = t_o − t_min",
+          "latex": "\\Delta t_1 = t_{max} - t_o, \\quad \\Delta t_2 = t_o - t_{min}"
+        }
+      ],
+      "assumptions": [
+        "The object is thick, bare and of one material; it is touched on purpose with hand or finger.",
+        "Hot: pain begins at 44 °C below the skin. Cold: the skin falls to 10 °C."
+      ],
+      "limitations": [
+        "Most people feel no pain at these limits, but some do; they are not limits against burns and frostbite in accidents.",
+        "Lines for cold objects rest on aluminium, stainless steel and nylon; materials that insulate better are extrapolated.",
+        "Where a safety standard or law sets a limit, that limit governs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A New Approach to Defining Human Touch Temperature Standards",
+          "license_status": "method_cited",
+          "publisher": "E. Ungar and K. Stroud, NASA Johnson Space Center",
+          "year": 2010,
+          "section": "Equation 4, tables 1 and 2",
+          "url": "https://ntrs.nasa.gov/api/citations/20100020960/downloads/20100020960.pdf",
+          "note": "Read for the constants of the straight lines for hot and cold objects, their basis and the bound on the line for 10 s."
+        }
+      ],
+      "related": [
+        "mechanical/H-5301",
+        "mechanical/P-803"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-5302.yaml"
+      },
+      "name_zh": "不同材料的允许触摸温度(NASA 方法)",
+      "keywords": [
+        "touch temperature limit",
+        "maximum surface temperature handle",
+        "cold touch temperature limit",
+        "NASA touch temperature",
+        "allowable surface temperature material",
+        "允许触摸温度",
+        "手柄表面温度限值",
+        "防烫伤表面温度",
+        "冷表面接触温度",
+        "不同材料触摸温度",
+        "touchable surface temperature",
+        "handle temperature limit metal",
+        "可触摸表面温度",
+        "把手温度限值",
+        "防烫伤温度",
+        "highest temperature a plastic handle may have",
+        "plastic handle temperature"
+      ],
+      "group": "equipment-insulation",
+      "slug": "h-5302-touch-temperature-limits",
+      "guidance": "Use this for the first choice of material and temperature of handles, knobs and covers, hot or cold. The factor of the material counts: metals conduct the heat into the hand, plastics do not. Other contact conditions are in mechanical/H-5301.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-5302-V1"
+    },
+    {
+      "id": "mechanical/H-6106",
+      "name": "Freeze protection of a water tank: heater and time without heat",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heater that keeps an insulated water tank above freezing on the design day, the time it can stand without heat until it reaches 0 °C and until a share of it is ice, and the inflow that would do instead of a heater.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "water_mass",
+          "description": "Mass of the water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "area",
+          "description": "Outer area that loses heat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the insulation at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of convection and radiation outside the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "bridge_conductance",
+          "description": "Heat flow through supports, nozzles and bare parts per kelvin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_b",
+          "unit": "W/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/K"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "W/K"
+          },
+          "symbol_latex": "G_{b}"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "holding_temperature",
+          "description": "Temperature to be held.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_h",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "inflow",
+          "description": "Water that flows through all the time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_i",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "standing water",
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m_i"
+        },
+        {
+          "name": "inflow_temperature",
+          "description": "Its temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "reserve",
+          "description": "Factor on the heater.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no reserve",
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "ice_share",
+          "description": "Share of the water that may freeze.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "heaters and pipes stay free",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{i}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_loss",
+          "description": "Heat loss at the temperature held.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "heater_power",
+          "description": "Heater with its reserve.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "time_to_zero",
+          "description": "Time without heater from the temperature held to 0 °C.",
+          "unit": "h",
+          "symbol": "τ_0",
+          "symbol_latex": "\\tau_{0}"
+        },
+        {
+          "name": "time_to_ice",
+          "description": "Further time until the share is frozen.",
+          "unit": "h",
+          "symbol": "τ_i",
+          "symbol_latex": "\\tau_{i}"
+        },
+        {
+          "name": "time_total",
+          "description": "Both times together.",
+          "unit": "h",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "needed_inflow",
+          "description": "Inflow that holds the temperature without a heater.",
+          "unit": "kg/h",
+          "symbol": "m_n",
+          "symbol_latex": "m_{n}"
+        },
+        {
+          "name": "conductance",
+          "description": "Heat flow per kelvin.",
+          "unit": "W/K",
+          "symbol": "G",
+          "symbol_latex": "G"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G = A/(s/k + 1/h) + G_b, Q = G·(t_h − t_a)",
+          "latex": "G = \\frac{A}{s/k + 1/h} + G_b, \\quad Q = G (t_h - t_a)"
+        },
+        {
+          "text": "P = S·max(Q − m_i·c·(t_i − t_h), 0), c = 4220 J/(kg·K)",
+          "latex": "P = S \\max \\left[ Q - m_i c (t_i - t_h), 0 \\right], \\quad c = 4220\\ \\mathrm{J/(kg\\,K)}"
+        },
+        {
+          "text": "without heater: t_e = (G·t_a + m_i·c·t_i)/(G + m_i·c), τ_0 = m·c/(G + m_i·c)·ln((t_h − t_e)/(0 − t_e)) for t_e < 0",
+          "latex": "\\begin{gathered} t_e = \\frac{G t_a + m_i c t_i}{G + m_i c} \\\\ \\tau_0 = \\frac{m c}{G + m_i c} \\ln \\frac{t_h - t_e}{-t_e} \\quad (t_e < 0) \\end{gathered}"
+        },
+        {
+          "text": "τ_i = x_i·m·333.3 kJ/kg/(−G·t_a − m_i·c·t_i)",
+          "latex": "\\tau_i = \\frac{x_i m \\cdot 333.3\\ \\mathrm{kJ/kg}}{-G t_a - m_i c t_i}"
+        },
+        {
+          "text": "m_n = Q/(c·(t_i − t_h)) for t_i > t_h",
+          "latex": "m_n = \\frac{Q}{c (t_i - t_h)} \\quad (t_i > t_h)"
+        }
+      ],
+      "assumptions": [
+        "The water is mixed, and the wall has its temperature; the heat stored in wall and insulation is left out.",
+        "Ice does not add to the insulation, which is on the safe side."
+      ],
+      "limitations": [
+        "Water below about 4 °C rises, so ice forms at the top first and on bare metal before the mean reaches 0 °C.",
+        "Thin lines, level gauges and valves freeze long before the tank: see mechanical/P-809.",
+        "An open surface loses more: add mechanical/H-6107."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of a mixed tank with inflow",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of energy before and during freezing."
+        },
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Tables A.2 and A.3 and problem 8.39",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for ice at 0 °C (917 kg/m³, 2100 J/(kg·K), 2.215 W/(m·K)), for the specific heat of water at 0 °C (4220 J/(kg·K)) and for the latent heat of fusion of ice (333.3 kJ/kg)."
+        }
+      ],
+      "related": [
+        "mechanical/H-5113",
+        "mechanical/V-9606",
+        "mechanical/H-6107",
+        "mechanical/P-809"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-6106.yaml"
+      },
+      "name_zh": "水箱防冻加热功率与冻结时间",
+      "keywords": [
+        "tank freeze protection heater",
+        "water tank freezing time",
+        "fire water tank heating",
+        "tank heater sizing winter",
+        "prevent water tank freezing",
+        "水箱防冻加热",
+        "消防水箱防冻",
+        "水池防冻加热功率",
+        "水箱冻结时间",
+        "水箱电加热功率",
+        "fire tank heating load winter",
+        "tank time to freeze",
+        "水箱多久会结冰",
+        "消防水池防冻加热",
+        "水箱伴热"
+      ],
+      "group": "freezing-heat-storage",
+      "slug": "h-6106-tank-freeze-protection",
+      "guidance": "Use this for fire water, process and drinking water tanks in winter. Compare the time without heat with the time a repair may take. Lines and gauges at the tank need tracing of their own, see mechanical/P-809.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-6106-V1"
+    },
+    {
+      "id": "mechanical/H-6107",
+      "name": "Heat loss and evaporation of an open water surface",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat an open basin, pool, pond or bath loses to the air by evaporation, convection and radiation to the sky, with the water that has to be made up and the heater needed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "water_temperature",
+          "description": "Temperature of the water surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "relative_humidity",
+          "description": "Relative humidity of the air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "convection_coefficient",
+          "description": "Surface coefficient of convection alone, without radiation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "air at sea level",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "sky_temperature",
+          "description": "Temperature of the sky or of the walls and ceiling that the water sees.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_k",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{k}"
+        },
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.96,
+            "reason": "water at least 0.1 mm deep, from the source",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "absorbed_sun",
+          "description": "Sunlight taken up by the water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_g",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1400.0,
+            "unit": "W/m**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "night or indoors",
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "q_{g}"
+        },
+        {
+          "name": "area",
+          "description": "Area of the water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "evaporation_flux",
+          "description": "Water that evaporates; negative when vapour condenses.",
+          "unit": "kg/(m**2*h)",
+          "symbol": "g",
+          "symbol_latex": "g"
+        },
+        {
+          "name": "evaporation_heat",
+          "description": "Heat of evaporation.",
+          "unit": "W/m**2",
+          "symbol": "q_e",
+          "symbol_latex": "q_{e}"
+        },
+        {
+          "name": "convection_heat",
+          "description": "Heat by convection.",
+          "unit": "W/m**2",
+          "symbol": "q_c",
+          "symbol_latex": "q_c"
+        },
+        {
+          "name": "radiation_heat",
+          "description": "Heat by radiation.",
+          "unit": "W/m**2",
+          "symbol": "q_r",
+          "symbol_latex": "q_{r}"
+        },
+        {
+          "name": "net_loss",
+          "description": "Heat loss less the sunlight.",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "evaporation_share",
+          "description": "Share of evaporation in the three losses.",
+          "unit": "1",
+          "symbol": "x_e",
+          "symbol_latex": "x_e"
+        },
+        {
+          "name": "heater_power",
+          "description": "Heat needed for the whole area.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "makeup_water",
+          "description": "Water to be made up.",
+          "unit": "kg/day",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "level_drop",
+          "description": "Fall of the level.",
+          "unit": "mm/day",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "g = h_c/(1006 J/(kg·K)·0.847^(2/3))·(m_s − m_a), mass fractions as in mechanical/H-3209",
+          "latex": "g = \\frac{h_c}{c_p Le^{2/3}} (m_s - m_a), \\quad c_p = 1006\\ \\mathrm{J/(kg\\,K)}, \\quad Le = 0.847"
+        },
+        {
+          "text": "q_e = g·r, r = 2.466 − 0.107·(t_s − 15)/45 MJ/kg",
+          "latex": "q_e = g r, \\quad r = 2.466 - 0.107 \\frac{t_s - 15}{45}\\ \\mathrm{MJ/kg}"
+        },
+        {
+          "text": "q_c = h_c·(t_s − t_a), q_r = ε·σ·(T_s⁴ − T_k⁴)",
+          "latex": "q_c = h_c (t_s - t_a), \\quad q_r = \\varepsilon \\sigma (T_s^4 - T_k^4)"
+        },
+        {
+          "text": "q = q_e + q_c + q_r − q_g, x_e = q_e/(q_e + q_c + q_r)",
+          "latex": "q = q_e + q_c + q_r - q_g, \\quad x_e = \\frac{q_e}{q_e + q_c + q_r}"
+        },
+        {
+          "text": "Q = q·A, G = g·A, v = g/(1000 kg/m³)",
+          "latex": "Q = q A, \\quad G = g A, \\quad v = \\frac{g}{1000\\ \\mathrm{kg/m^3}}"
+        }
+      ],
+      "assumptions": [
+        "The surface has the temperature of the water; heat and mass pass through the same boundary layer.",
+        "Little vapour in the air: up to 30 % of the pressure at the surface."
+      ],
+      "limitations": [
+        "Splashing, bubbles and swimmers raise the evaporation; a film, floating balls or a cover cut it.",
+        "The coefficient of convection governs the result: outdoors take it from the wind speed over the water, indoors from natural convection of the lighter moist air.",
+        "Heat through the bottom and walls comes on top."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Section 11.7, equations 11.47, 11.48 and 11.73, examples 11.12 and 11.13, problem 11.33",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for the coefficient of mass transfer from that of heat, for the Lewis number 0.847 of air and water vapour, the mass fraction at a wet surface, the specific heat 1006 J/(kg·K) of air, the heat of evaporation at 15 °C (2.466 MJ/kg) and 60 °C (2.359 MJ/kg), between which a straight line is drawn, and that of ice (2.837 MJ/kg)."
+        },
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Table 10.1",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for the emissivity 0.96 of water at least 0.1 mm thick."
+        }
+      ],
+      "related": [
+        "mechanical/H-3209",
+        "mechanical/H-4304",
+        "mechanical/H-6106",
+        "mechanical/V-9606"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-6107.yaml"
+      },
+      "name_zh": "敞口水面的蒸发与散热",
+      "keywords": [
+        "pool heat loss evaporation",
+        "open tank heat loss",
+        "evaporation rate water surface",
+        "basin heat loss sky radiation",
+        "warm water bath evaporation",
+        "敞口水面散热",
+        "水面蒸发量",
+        "泳池散热",
+        "水池蒸发热损失",
+        "敞口水槽散热",
+        "pool evaporation loss",
+        "open tank evaporation kg per hour",
+        "水面蒸发量计算",
+        "泳池热损失",
+        "敞口水箱蒸发",
+        "露天泳池一晚上散多少热",
+        "露天泳池散热"
+      ],
+      "group": "freezing-heat-storage",
+      "slug": "h-6107-open-water-surface",
+      "guidance": "Use this for basins, pools, quench baths and warm ponds. Evaporation is most of the loss of warm water, so a cover saves more than insulation of the walls. The coefficient of convection comes from mechanical/H-3201 or another of the group.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-6107-V1"
+    },
+    {
+      "id": "mechanical/H-6204",
+      "name": "Ground conductivity from a thermal response test (line source)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Conductivity of the ground and resistance of the borehole from the mean fluid temperature measured while a borehole heat exchanger, or a heated needle, gets a constant power.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "readings",
+          "description": "Readings after the power was switched on.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "time",
+              "description": "Time since the start.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "τ_j",
+              "unit": "h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "h"
+              },
+              "symbol_latex": "\\tau_j"
+            },
+            {
+              "name": "reading",
+              "description": "Mean temperature of the fluid or probe.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_j",
+              "unit": "degC",
+              "range": {
+                "hard_min": -273.15,
+                "hard_min_exclusive": false,
+                "hard_max": 3000.0,
+                "unit": "degC"
+              },
+              "symbol_latex": "t_{j}"
+            }
+          ],
+          "min_rows": 3,
+          "max_rows": 200
+        },
+        {
+          "name": "power",
+          "description": "Heating power.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "depth",
+          "description": "Length of the borehole or probe that gives off heat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "radius",
+          "description": "Radius of the borehole or probe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "ground_temperature",
+          "description": "Undisturbed temperature of the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "heat_capacity",
+          "description": "Heat capacity of the ground per volume.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "MJ/(m**3*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MJ/(m**3*K)"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "start_time",
+          "description": "First time to be used; left out, 5·r²/a.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_1",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau_1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the ground.",
+          "unit": "W/(m*K)",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "borehole_resistance",
+          "description": "Resistance from fluid to borehole wall.",
+          "unit": "m*K/W",
+          "symbol": "R_b",
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "slope",
+          "description": "Slope of the temperature over ln τ.",
+          "unit": "delta_degC",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "used_from",
+          "description": "First time used.",
+          "unit": "h",
+          "symbol": "τ_u",
+          "symbol_latex": "\\tau_u"
+        },
+        {
+          "name": "used_readings",
+          "description": "Number of readings used.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "scatter",
+          "description": "Standard deviation of the readings from the line.",
+          "unit": "delta_degC",
+          "symbol": "s_t",
+          "symbol_latex": "s_{t}"
+        },
+        {
+          "name": "conductivity_error",
+          "description": "Standard error of the conductivity from the scatter.",
+          "unit": "W/(m*K)",
+          "symbol": "s_k",
+          "symbol_latex": "s_{k}"
+        },
+        {
+          "name": "diffusivity",
+          "description": "Thermal diffusivity of the ground.",
+          "unit": "m**2/s",
+          "symbol": "a",
+          "symbol_latex": "a"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_j = m·ln τ_j + n_0: least squares over the readings with τ_j ≥ τ_1",
+          "latex": "t_j = m \\ln \\tau_j + n_0 \\quad (\\tau_j \\ge \\tau_1) \\quad \\text{least squares}"
+        },
+        {
+          "text": "k = Q/(4·π·H·m), a = k/C, τ_1 = 5·r²/a, repeated until the readings used no longer change",
+          "latex": "k = \\frac{Q}{4 \\pi H m}, \\quad a = \\frac{k}{C}, \\quad \\tau_1 = \\frac{5 r^2}{a}"
+        },
+        {
+          "text": "R_b = H/Q·(n_0 − t_0) − (ln(4·a/r²) − 0.5772)/(4·π·k), n_0 for τ in s",
+          "latex": "R_b = \\frac{H}{Q} (n_0 - t_0) - \\frac{1}{4 \\pi k} \\left( \\ln \\frac{4 a}{r^2} - 0.5772 \\right)"
+        },
+        {
+          "text": "s_t = √(Σ(t_j − m·ln τ_j − n_0)²/(n − 2)), s_k = k·s_m/m, s_m = s_t/√(Σ(ln τ_j − mean)²)",
+          "latex": "\\begin{gathered} s_t = \\sqrt{\\frac{\\sum (t_j - m \\ln \\tau_j - n_0)^2}{n - 2}} \\\\ s_m = \\frac{s_t}{\\sqrt{\\sum (\\ln \\tau_j - \\overline{\\ln \\tau})^2}}, \\quad s_k = \\frac{k s_m}{m} \\end{gathered}"
+        }
+      ],
+      "assumptions": [
+        "The borehole is a long line that gives off heat evenly into uniform ground without flowing water.",
+        "The power is constant; after 5·r²/a the logarithm differs by less than 2.5 % from the exact integral."
+      ],
+      "limitations": [
+        "Scatter of the readings is not the whole error: changes of power, weather and ground water matter more.",
+        "The heat capacity is an estimate and enters the borehole resistance only through a logarithm.",
+        "Rules for tests ask for their own least duration."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Line source in an endless medium",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the exponential integral of the line source with its logarithm for long times."
+        }
+      ],
+      "related": [
+        "mechanical/H-2101",
+        "mechanical/H-1010",
+        "mechanical/H-2104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-6204.yaml"
+      },
+      "name_zh": "岩土热响应试验求导热系数",
+      "keywords": [
+        "thermal response test",
+        "TRT ground conductivity",
+        "line source method",
+        "needle probe thermal conductivity",
+        "borehole thermal resistance test",
+        "热响应试验",
+        "岩土导热系数测试",
+        "线热源法",
+        "地埋管换热测试",
+        "钻孔热阻",
+        "borehole thermal resistance from test",
+        "line source evaluation",
+        "岩土热响应",
+        "地埋管热响应试验",
+        "线热源斜率法"
+      ],
+      "group": "transient-heating",
+      "slug": "h-6204-thermal-response-test",
+      "guidance": "Use this to evaluate the test before a field of borehole heat exchangers is sized, or a heated needle in soil or food. Leave out the first hours and look at the scatter. Move the start time: the conductivity should hardly change.",
+      "updated": "2026-12-25T04:49:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-6204-V1"
+    },
+    {
       "id": "mechanical/H-7001",
       "name": "Wall or roof: thermal resistance and heat transfer coefficient K (GB 50176)",
       "version": "1.0.0",
@@ -646731,7 +652375,8 @@
         "墙内冷凝",
         "蒸汽渗透",
         "vapour inside a wall",
-        "墙内部冷凝"
+        "墙内部冷凝",
+        "vapour condense inside my insulated wall"
       ],
       "group": "building-thermal-gb",
       "slug": "h-7302-vapor-pressure-profile-gb",
@@ -647124,7 +652769,9 @@
         "保温材料受潮",
         "vapour barrier needed",
         "moisture gain of insulation",
-        "保温层受潮"
+        "保温层受潮",
+        "保温层内侧要不要加隔汽层",
+        "内侧隔汽层"
       ],
       "group": "building-thermal-gb",
       "slug": "h-7303-interstitial-condensation-gb",
@@ -1321489,7 +1327136,9 @@
         "罐壁散热",
         "罐顶散热",
         "罐底散热",
-        "储罐保温"
+        "储罐保温",
+        "保温储罐一天散多少热",
+        "储罐一天散多少热"
       ],
       "group": "exchanger-thermal",
       "slug": "v-9607-tank-heat-loss",
