@@ -68,7 +68,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Valve closure time to limit surge pressure",
-        version="1.1.0",
+        version="1.1.1",
         summary=(
             "Minimum effective valve closure time that keeps the water hammer pressure rise within an allowable "
             "value, by inverting the Michaud formula and, with the static head, the Allievi result for uniform closure. "

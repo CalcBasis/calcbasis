@@ -167,3 +167,24 @@ cases:
       value: 30.0
       unit: cm**2
   expect_error: out_of_scope
+- id: K-5104-R2
+  title: 'Reject: wheels over more than 1000 panels'
+  kind: reject
+  source: An input like this used to keep the calculation running for tens of seconds or more.
+  inputs:
+    panel_length:
+      value: 0.0005
+      unit: m
+    wheel_load:
+      value: 10.0
+      unit: kN
+    chord_modulus:
+      value: 50.0
+      unit: cm**3
+    chord_area:
+      value: 30.0
+      unit: cm**2
+    wheel_spacing:
+      value: 0.6
+      unit: m
+  expect_error: invalid_value

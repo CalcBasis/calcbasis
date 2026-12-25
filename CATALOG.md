@@ -1752,7 +1752,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-7104`](#mechanicalg-7104) | Lateral buckling of cold-formed beams (IS 801) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-7105`](#mechanicalg-7105) | Cold-formed steel column by the Direct Strength Method (AISI) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-7106`](#mechanicalg-7106) | Cold-formed steel beam by the Direct Strength Method (AISI) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/G-7107`](#mechanicalg-7107) | Elastic local and distortional buckling of a cold-formed channel (finite strip) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/G-7107`](#mechanicalg-7107) | Elastic local and distortional buckling of a cold-formed channel (finite strip) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/G-7108`](#mechanicalg-7108) | Finite strip method: local, distortional and global elastic buckling (signature curve) | `cloud` | hosted | — | — |
 | [`mechanical/G-7109`](#mechanicalg-7109) | Web crippling of cold-formed beams (IS 801) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/G-7110`](#mechanicalg-7110) | Web shear and bending of cold-formed beams (IS 801) | `open` | available | 1.0.0 | 8 |
@@ -2002,7 +2002,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-7708`](#mechanicalg-7708) | Anchor of a cold-formed steel strap-braced panel: angles, plate, welds and bolts, TI 809-07 | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-7709`](#mechanicalg-7709) | Steel stud wall behind a masonry veneer: stud strength, L/600 deflection and anchor force, TI 809-07 | `open` | available | 1.0.0 | 5 |
 | [`mechanical/G-7710`](#mechanicalg-7710) | Deflection track (slip track) of a steel stud wall: flange thickness for the wind reaction, TI 809-07 | `open` | available | 1.0.0 | 5 |
-| [`mechanical/G-7711`](#mechanicalg-7711) | Light steel joist floor: walking comfort from the deflection under a point load, TI 809-07 | `open` | available | 1.0.0 | 5 |
+| [`mechanical/G-7711`](#mechanicalg-7711) | Light steel joist floor: walking comfort from the deflection under a point load, TI 809-07 | `open` | available | 1.0.1 | 6 |
 | [`mechanical/G-7712`](#mechanicalg-7712) | Diagonal brace for the stability of a steel stud wall: force and smallest area, TI 809-07 | `open` | available | 1.0.0 | 5 |
 | [`mechanical/G-7713`](#mechanicalg-7713) | Elevator guide rail under an earthquake: bending, deflection and bracket, UFC 3-310-04 | `open` | available | 1.0.0 | 5 |
 | [`mechanical/G-7714`](#mechanicalg-7714) | Standard class of a steel transmission pole: needed tip load and check of the class, USDA RUS | `open` | available | 1.0.0 | 7 |
@@ -2495,7 +2495,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/K-5101`](#mechanicalk-5101) | Tower crane jib on one tie: forces and moments | `open` | available | 1.0.0 | 7 |
 | [`mechanical/K-5102`](#mechanicalk-5102) | Tower crane jib on two ties: forces and moments | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-5103`](#mechanicalk-5103) | Triangular crane jib: chord and diagonal forces | `open` | available | 1.0.0 | 6 |
-| [`mechanical/K-5104`](#mechanicalk-5104) | Jib chord under trolley wheels: local bending | `open` | available | 1.0.0 | 5 |
+| [`mechanical/K-5104`](#mechanicalk-5104) | Jib chord under trolley wheels: local bending | `open` | available | 1.0.1 | 6 |
 | [`mechanical/K-5106`](#mechanicalk-5106) | Jib of a flat-top tower crane: chords and deflection | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-5107`](#mechanicalk-5107) | Luffing jib of a tower crane | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-5108`](#mechanicalk-5108) | Tower crane counterweight and mast moment | `open` | available | 1.0.0 | 7 |
@@ -3118,7 +3118,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/M-3110`](#mechanicalm-3110) | Life of an oscillating rolling bearing | `open` | available | 1.0.0 | 8 |
 | [`mechanical/M-3111`](#mechanicalm-3111) | Bearing steel hardness at high temperature | `open` | available | 1.0.0 | 11 |
 | [`mechanical/M-3112`](#mechanicalm-3112) | Reference rating life of a rolling bearing with clearance and misalignment | `cloud` | hosted | — | — |
-| [`mechanical/M-3113`](#mechanicalm-3113) | Load distribution in a rolling bearing | `open` | available | 1.0.0 | 8 |
+| [`mechanical/M-3113`](#mechanicalm-3113) | Load distribution in a rolling bearing | `open` | available | 1.0.1 | 9 |
 | [`mechanical/M-3115`](#mechanicalm-3115) | Stiffness matrix of a rolling bearing with five degrees of freedom | `cloud` | hosted | — | — |
 | [`mechanical/M-3116`](#mechanicalm-3116) | Minimum load of a rolling bearing against skidding | `open` | available | 1.0.0 | 9 |
 | [`mechanical/M-3117`](#mechanicalm-3117) | Ball bearing contact stress and deflection | `open` | available | 1.0.0 | 7 |
@@ -3333,7 +3333,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/M-5503`](#mechanicalm-5503) | Ring spring (friction spring) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/M-5504`](#mechanicalm-5504) | Wire form spring | `open` | available | 1.0.0 | 7 |
 | [`mechanical/M-5505`](#mechanicalm-5505) | Flat strip spring with bends (IS 10878) | `open` | available | 1.0.0 | 11 |
-| [`mechanical/M-5601`](#mechanicalm-5601) | Rubber block spring: compression and shear stiffness | `open` | available | 1.0.0 | 9 |
+| [`mechanical/M-5601`](#mechanicalm-5601) | Rubber block spring: compression and shear stiffness | `open` | available | 1.0.1 | 10 |
 | [`mechanical/M-5602`](#mechanicalm-5602) | Rubber bush stiffness | `open` | available | 1.0.0 | 6 |
 | [`mechanical/M-5603`](#mechanicalm-5603) | Shore A hardness and modulus of rubber | `open` | available | 1.0.0 | 8 |
 | [`mechanical/M-5604`](#mechanicalm-5604) | Vibration isolation: transmissibility and choice of mounts | `open` | available | 1.0.0 | 7 |
@@ -3628,8 +3628,8 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/P-431`](#mechanicalp-431) | Slug flow force on a bend | `open` | available | 1.0.0 | 4 |
 | [`mechanical/P-501`](#mechanicalp-501) | Pressure wave speed in a liquid-filled pipe | `open` | available | 1.0.0 | 5 |
 | [`mechanical/P-502`](#mechanicalp-502) | Joukowsky surge pressure and pipe period | `open` | available | 1.1.0 | 5 |
-| [`mechanical/P-503`](#mechanicalp-503) | Surge pressure for slow valve closure (Michaud, Allievi) | `open` | available | 1.1.0 | 5 |
-| [`mechanical/P-504`](#mechanicalp-504) | Valve closure time to limit surge pressure | `open` | available | 1.1.0 | 4 |
+| [`mechanical/P-503`](#mechanicalp-503) | Surge pressure for slow valve closure (Michaud, Allievi) | `open` | available | 1.1.1 | 6 |
+| [`mechanical/P-504`](#mechanicalp-504) | Valve closure time to limit surge pressure | `open` | available | 1.1.1 | 5 |
 | [`mechanical/P-505`](#mechanicalp-505) | Unbalanced force on a pipe leg from a surge wave | `open` | available | 1.0.0 | 4 |
 | [`mechanical/P-506`](#mechanicalp-506) | Liquid column acceleration time and inertia head | `open` | available | 1.0.0 | 5 |
 | [`mechanical/P-507`](#mechanicalp-507) | Dynamic load factor for valve opening and closing loads | `open` | available | 1.0.0 | 4 |
@@ -115262,7 +115262,7 @@ Related: `mechanical/G-7105`, `mechanical/G-7104`, `mechanical/G-7109`
 
 **Elastic local and distortional buckling of a cold-formed channel (finite strip)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Elastic local and distortional buckling load or moment of a lipped or plain cold-formed channel, from a finite strip analysis of the whole section. These are the inputs of the Direct Strength Method.
 
@@ -115323,12 +115323,13 @@ When to use: Use this for the elastic buckling loads that mechanical/G-7105 and 
 - Semi-analytical finite strip method for thin-walled sections, own derivation. Status: own_derivation. Stiffness matrices integrated numerically from thin plate theory with one half sine wave along the member; the buckling load is found by counting negative pivots.
 - AISI CF06-1, Direct Strength Method (DSM) Design Guide, June 2006 (B. W. Schafer) (American Iron and Steel Institute). Status: method_cited. Printed finite strip results for a lipped channel and a track, used as verification cases. Read as extracted text on 2026-12-22. Method cited; text not reproduced. <https://core.ac.uk/download/229129358.pdf>
 
-**Verification**: 7 cases (1 boundary, 1 cross_check, 4 published, 1 reject), in [`validation/mechanical/G-7107.yaml`](validation/mechanical/G-7107.yaml).
+**Verification**: 8 cases (1 boundary, 1 cross_check, 4 published, 2 reject), in [`validation/mechanical/G-7107.yaml`](validation/mechanical/G-7107.yaml).
 
 Related: `mechanical/G-7105`, `mechanical/G-7106`, `mechanical/G-7113`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A depth or flange of more than 2000 times the thickness is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-22 · 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 
 ## mechanical/G-7108
@@ -133945,7 +133946,7 @@ Related: `mechanical/G-7709`, `mechanical/G-7125`, `mechanical/G-7127`
 
 **Light steel joist floor: walking comfort from the deflection under a point load, TI 809-07**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Quick vibration check of a residential floor on cold-formed steel joists: deflection of the floor under 1.13 kN at mid-span, shared by the joists that act together, against the critical value for the span.
 
@@ -133999,12 +134000,13 @@ When to use: Use it in the first layout of a floor in a house. A thicker board o
 
 - UFC 3-310-07A (19 June 2006) with TI 809-07, Cold-Formed Load Bearing Steel Systems and Masonry Veneer/Steel Stud Walls (30 November 1998) (US Department of Defense, US Army Corps of Engineers). Status: public_domain. Approved for public release; distribution unlimited. The document is marked as cancelled. Read on 2026-12-23. <https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_310_07a_2006.pdf>
 
-**Verification**: 5 cases (2 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-7711.yaml`](validation/mechanical/G-7711.yaml).
+**Verification**: 6 cases (2 boundary, 2 hand_calculation, 2 reject), in [`validation/mechanical/G-7711.yaml`](validation/mechanical/G-7711.yaml).
 
 Related: `mechanical/G-7160`, `mechanical/G-8106`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A joist spacing so small that more than 10000 joists would share the load is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7712
@@ -167058,7 +167060,7 @@ Related: `mechanical/K-5101`, `mechanical/K-5003`, `mechanical/K-2401`
 
 **Jib chord under trolley wheels: local bending**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Bending of the lower chord of a lattice jib between its joints under one or two trolley wheels, and the stress together with the chord force.
 
@@ -167110,12 +167112,13 @@ When to use: Use this after the page for the chords of the jib. The trolley runs
 
 - Continuous beam with many equal spans. Status: own_derivation. Three moment equation, where the moments of unloaded spans fall by √3 − 2 from joint to joint. Derived for this page and compared with a frame model.
 
-**Verification**: 5 cases (1 boundary, 3 cross_check, 1 reject), in [`validation/mechanical/K-5104.yaml`](validation/mechanical/K-5104.yaml).
+**Verification**: 6 cases (1 boundary, 3 cross_check, 2 reject), in [`validation/mechanical/K-5104.yaml`](validation/mechanical/K-5104.yaml).
 
 Related: `mechanical/K-5103`, `mechanical/K-5101`, `mechanical/K-3308`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · Wheels spread over more than 1000 panels are refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-23 · 1.0.0 · added · First release. ([#553](https://github.com/CalcBasis/calcbasis/pull/553))
 
 ## mechanical/K-5106
@@ -200301,7 +200304,7 @@ Related: `mechanical/M-3115`, `mechanical/M-3101`, `mechanical/M-3113`, `mechani
 
 **Load distribution in a rolling bearing**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Load of the most loaded ball or roller, number of loaded elements, load zone and radial shift of a bearing under radial load with clearance or preload.
 
@@ -200354,12 +200357,13 @@ When to use: Use this to find the load of the most loaded ball or roller for a c
 
 - Hamrock, B. J.; Anderson, W. J.: Rolling-Element Bearings (NASA RP-1105) (NASA, 1983). Status: public_domain. δ_ψ = δ·cos ψ − P_d/2, F_r = K·Σ δ_ψ^m·cos ψ with m = 3/2 for balls and m = 1 for rollers; Stribeck's number 4.37 for ball bearings and 4 for roller bearings without clearance. Here the sum over the elements is solved, not the approximation of the integral. <https://ntrs.nasa.gov/api/citations/19830018943/downloads/19830018943.pdf>
 
-**Verification**: 8 cases (1 boundary, 3 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/M-3113.yaml`](validation/mechanical/M-3113.yaml).
+**Verification**: 9 cases (1 boundary, 3 hand_calculation, 2 published, 3 reject), in [`validation/mechanical/M-3113.yaml`](validation/mechanical/M-3113.yaml).
 
 Related: `mechanical/M-1401`, `mechanical/M-1402`, `mechanical/M-3101`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · More than 1000 rolling elements in one row are refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-22 · 1.0.0 · added · First release. ([#488](https://github.com/CalcBasis/calcbasis/pull/488))
 
 ## mechanical/M-3115
@@ -212126,7 +212130,7 @@ Related: `mechanical/M-5501`, `mechanical/M-5504`, `mechanical/M-1213`, `mechani
 
 **Rubber block spring: compression and shear stiffness**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Stiffness of a rubber pad that is bonded between metal plates, pressed or sheared, with the shape factor, several layers and the compressibility of the rubber, and the deflection and strain under load.
 
@@ -212189,12 +212193,13 @@ When to use: Use this for machine mounts, bridge bearings and bonded buffers. Be
 
 - Thin rubber layer between two stiff plates. Status: own_derivation. Rubber hardly changes its volume, so when a bonded layer is pressed it has to flow out sideways with a parabolic profile. The pressure this needs obeys ∇²p = (12·G/t²)·(p/K − ε) with p = 0 at the free edges. Its mean value over ε adds to 3·G. For a round pad and a very large K this gives E_c = 3·G·(1 + 2·S²), S = d/(4·t). A round pad is solved with Bessel functions, a rectangle with a Fourier series.
 
-**Verification**: 9 cases (1 boundary, 5 hand_calculation, 3 reject), in [`validation/mechanical/M-5601.yaml`](validation/mechanical/M-5601.yaml).
+**Verification**: 10 cases (2 boundary, 5 hand_calculation, 3 reject), in [`validation/mechanical/M-5601.yaml`](validation/mechanical/M-5601.yaml).
 
 Related: `mechanical/M-5602`, `mechanical/M-5604`, `mechanical/M-5605`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · For very thin round layers the ratio of the Bessel functions comes from its asymptotic series. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-22 · 1.0.0 · added · First release. ([#499](https://github.com/CalcBasis/calcbasis/pull/499))
 
 ## mechanical/M-5602
@@ -230528,7 +230533,7 @@ Related: `mechanical/P-501`, `mechanical/P-302`
 
 **Surge pressure for slow valve closure (Michaud, Allievi)**
 
-Tier `open` · version 1.1.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.1 · verified by test cases, open to community checking
 
 Water hammer pressure rise when a valve closes more slowly than the pipe period 2L/a: the Michaud formula 2·L·v/(g·t), the rigid-column value, and with the static head the Allievi result for uniform gate closure. Compares them with the Joukowsky pressure for instant closure.
 
@@ -230582,12 +230587,13 @@ When to use: Use this when a valve closes more slowly than the pipe period, wher
 
 - Slow-closure water hammer estimates: rigid-column inertia, the Michaud formula, and Allievi's interlocked equations for uniform gate closure. Status: public_domain. Classical results (Michaud 1878; Allievi 1902-1913) found in hydraulic transient texts. Allievi's interlocked equations for a valve whose opening closes linearly and whose flow varies with the square root of head were re-derived here from the characteristic equations and are followed step by step, which is exact for a frictionless pipe. The original papers were not read.
 
-**Verification**: 5 cases (1 boundary, 2 cross_check, 1 hand_calculation, 1 reject), in [`validation/mechanical/P-503.yaml`](validation/mechanical/P-503.yaml).
+**Verification**: 6 cases (1 boundary, 2 cross_check, 1 hand_calculation, 2 reject), in [`validation/mechanical/P-503.yaml`](validation/mechanical/P-503.yaml).
 
 Related: `mechanical/P-501`, `mechanical/P-502`, `mechanical/P-504`, `mechanical/P-505`
 
 **History**
 
+- 2026-12-25 · 1.1.1 · change · A closure that takes more than 5000 pipe periods is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-16 · 1.1.0 · correction · The Allievi result now follows Allievi's interlocked equations step by step through the closure and the period after it, instead of taking the larger of the first-phase and the limiting-phase formula. ([#160](https://github.com/CalcBasis/calcbasis/issues/160))
 - 2026-12-15 · 1.0.0 · added · First release. ([#64](https://github.com/CalcBasis/calcbasis/pull/64))
 
@@ -230595,7 +230601,7 @@ Related: `mechanical/P-501`, `mechanical/P-502`, `mechanical/P-504`, `mechanical
 
 **Valve closure time to limit surge pressure**
 
-Tier `open` · version 1.1.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.1 · verified by test cases, open to community checking
 
 Minimum effective valve closure time that keeps the water hammer pressure rise within an allowable value, by inverting the Michaud formula and, with the static head, the Allievi result for uniform closure. Also gives the pipe period and the Joukowsky pressure for instant closure.
 
@@ -230645,12 +230651,13 @@ When to use: Use this to find how slowly a valve must close to keep the surge wi
 - Slow-closure water hammer estimates: rigid-column inertia, the Michaud formula, and Allievi's interlocked equations for uniform gate closure. Status: public_domain. Classical results (Michaud 1878; Allievi 1902-1913) found in hydraulic transient texts. Allievi's interlocked equations for a valve whose opening closes linearly and whose flow varies with the square root of head were re-derived here from the characteristic equations and are followed step by step, which is exact for a frictionless pipe. The original papers were not read.
 - Joukowsky equation for the pressure change caused by an instantaneous change of velocity. Status: public_domain. Δp = ρ·a·Δv (Joukowsky, 1898). It applies in full when the velocity changes within one pipe period 2·L/a. For slower changes the proportional estimate Δp·(2·L/a)/t_c is a rough textbook approximation.
 
-**Verification**: 4 cases (1 boundary, 1 cross_check, 1 hand_calculation, 1 reject), in [`validation/mechanical/P-504.yaml`](validation/mechanical/P-504.yaml).
+**Verification**: 5 cases (1 boundary, 1 cross_check, 1 hand_calculation, 2 reject), in [`validation/mechanical/P-504.yaml`](validation/mechanical/P-504.yaml).
 
 Related: `mechanical/P-501`, `mechanical/P-502`, `mechanical/P-503`
 
 **History**
 
+- 2026-12-25 · 1.1.1 · change · An allowable surge so small that the closure would take more than 5000 pipe periods is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-16 · 1.1.0 · correction · closure_time_allievi is found with the corrected Allievi head rise of mechanical/P-503. ([#160](https://github.com/CalcBasis/calcbasis/issues/160))
 - 2026-12-15 · 1.0.0 · added · First release. ([#64](https://github.com/CalcBasis/calcbasis/pull/64))
 

@@ -2957,6 +2957,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-5104": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Wheels spread over more than 1000 panels are refused.",
+            "reason": "Such an input kept the calculation running for tens of seconds or more, and on the hosted service until it was cut off.",
+            "effect_on_results": "Only for such inputs: they now return invalid_value. No result changes.",
+            "pr": 9999,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/K-5106": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
@@ -12187,6 +12197,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7711": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A joist spacing so small that more than 10000 joists would share the load is refused.",
+            "reason": "Such an input kept the calculation running for tens of seconds or more, and on the hosted service until it was cut off.",
+            "effect_on_results": "Only for such inputs: they now return invalid_value. No result changes.",
+            "pr": 9999,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/G-7712": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
@@ -12807,6 +12827,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7107": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A depth or flange of more than 2000 times the thickness is refused.",
+            "reason": "Such an input kept the calculation running for tens of seconds or more, and on the hosted service until it was cut off.",
+            "effect_on_results": "Only for such sections: they now return out_of_scope. No result changes.",
+            "pr": 9999,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/G-8508": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
@@ -14604,6 +14634,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-3113": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 488},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "More than 1000 rolling elements in one row are refused.",
+            "reason": "Such an input kept the calculation running for tens of seconds or more, and on the hosted service until it was cut off.",
+            "effect_on_results": "Only for such inputs: they now return invalid_value. No result changes.",
+            "pr": 9999,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-3116": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 539},
@@ -15125,6 +15165,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-5601": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "For very thin round layers the ratio of the Bessel functions comes from its asymptotic series.",
+            "reason": "With a layer far thinner than the block is wide the continued fraction needed millions of terms and kept the calculation running for a long time.",
+            "effect_on_results": "None in ordinary cases. The series is used only for R/t·√(12G/K) above 10000, where it agrees with the continued fraction to 1e-12.",
+            "pr": 9999,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-5602": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
@@ -15891,6 +15941,16 @@ CATALOG_CHANGES = {
             "issue": 160,
             "reported_by": "AI agent via report_issue",
         },
+        {
+            "version": "1.1.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A closure that takes more than 5000 pipe periods is refused.",
+            "reason": "Such an input kept the calculation running for tens of seconds or more, and on the hosted service until it was cut off.",
+            "effect_on_results": "Only for such closures: they now return out_of_scope. No result changes.",
+            "pr": 9999,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/P-504": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 64},
@@ -15904,6 +15964,16 @@ CATALOG_CHANGES = {
             "erratum": "E-0011",
             "issue": 160,
             "reported_by": "AI agent via report_issue",
+        },
+        {
+            "version": "1.1.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "An allowable surge so small that the closure would take more than 5000 pipe periods is refused.",
+            "reason": "Such an input kept the calculation running for tens of seconds or more, and on the hosted service until it was cut off.",
+            "effect_on_results": "Only for such inputs: they now return out_of_scope. No result changes.",
+            "pr": 9999,
+            "reported_by": "Found in our own review",
         },
     ],
     "mechanical/P-505": [

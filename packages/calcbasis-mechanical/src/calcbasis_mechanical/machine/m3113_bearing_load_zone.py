@@ -26,6 +26,12 @@ POWER = {"ball": 1.5, "roller": 1.0}
 def _formula(v, ctx):
     power = POWER[v["bearing_type"]]
     count = whole(CALC_ID, v["element_count"], "the number of rolling elements", 3)
+    if count > 1000:
+        raise CalcError(
+            "invalid_value",
+            f"{CALC_ID}: more than 1000 rolling elements in one row.",
+            hint="Check element_count.",
+        )
     force, clearance = v["radial_load"] * 1e3, v["clearance"] / 1e3
     stiffness = v["contact_stiffness"]
     start = 0.0 if v["position"] == "element_below_load" else 0.5
@@ -75,7 +81,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Load distribution in a rolling bearing",
-        version="1.0.0",
+        version="1.0.1",
         summary="Load of the most loaded ball or roller, number of loaded elements, load zone and radial shift of a bearing under radial "
         "load with clearance or preload.",
         keywords=(

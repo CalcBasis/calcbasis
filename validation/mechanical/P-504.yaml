@@ -62,3 +62,15 @@ cases:
       velocity: 2 m/s
       allowable_surge_pressure: 0 kPa
     expect_error: out_of_scope
+  - id: P-504-R2
+    title: 'Reject: allowable surge so small that the closure would take more than 5000 pipe periods'
+    kind: reject
+    source: An input like this used to keep the calculation running for tens of seconds or more.
+    inputs:
+      density: 1000 kg/m**3
+      wave_speed: 1000 m/s
+      length: 1000 m
+      velocity: 2 m/s
+      allowable_surge_pressure: 0.1 kPa
+      static_head: 100 m
+    expect_error: out_of_scope

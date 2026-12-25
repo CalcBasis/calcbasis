@@ -90,3 +90,15 @@ cases:
       results:
         allievi_surge_head: {value: 241.895, unit: m, rel_tol: 1.0e-5}
       warnings: [effective_closure_time]
+  - id: P-503-R2
+    title: 'Reject: closure over more than 5000 pipe periods'
+    kind: reject
+    source: 2L/a = 2 s, so 20000 s is 10000 periods. An input like this used to keep the calculation running for tens of seconds or more.
+    inputs:
+      density: 1000 kg/m**3
+      wave_speed: 1000 m/s
+      length: 1000 m
+      velocity: 2 m/s
+      closure_time: 20000 s
+      static_head: 100 m
+    expect_error: out_of_scope

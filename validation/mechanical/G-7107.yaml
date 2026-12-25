@@ -322,3 +322,16 @@ cases:
     yield_strength: 350 MPa
     lip_length: 4 mm
   expect_error: invalid_value
+- id: G-7107-R1
+  title: 'Reject: depth more than 2000 times the thickness'
+  kind: reject
+  source: 200/0.059 = 3390. An input like this used to keep the calculation running for tens of seconds or more.
+  inputs:
+    loading: bending
+    depth: 200 in
+    flange_width: 2.5 in
+    thickness: 0.059 in
+    inside_radius: 0.1875 in
+    yield_strength: 55 ksi
+    lip_length: 0.773 in
+  expect_error: out_of_scope
