@@ -1,0 +1,277 @@
+calculation: mechanical/Q-3006
+cases:
+- id: Q-3006-V1
+  title: Stage of a multistage pump
+  kind: hand_calculation
+  source: One channel taken as a cone between two circles of equal area; length by a root search.
+  inputs:
+    flow: 100 m**3/h
+    impeller_diameter: 250 mm
+    impeller_width: 12 mm
+    swirl_velocity: 20 m/s
+    vane_diameter: 262 mm
+    vane_width: 14 mm
+    vanes: 7
+    throat_velocity_ratio: 0.8
+    area_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      leaving_velocity:
+        value: 20.2160001
+        unit: m/s
+        rel_tol: 1.0e-06
+      leaving_angle:
+        value: 8.38309522
+        unit: deg
+        rel_tol: 1.0e-06
+      vane_angle:
+        value: 7.19910153
+        unit: deg
+        rel_tol: 1.0e-06
+      vane_velocity:
+        value: 19.2356102
+        unit: m/s
+        rel_tol: 1.0e-06
+      throat_velocity:
+        value: 16.1728
+        unit: m/s
+        rel_tol: 1.0e-06
+      throat_area:
+        value: 1717.56144
+        unit: mm**2
+        rel_tol: 1.0e-06
+      throat_width:
+        value: 17.5261372
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 52.349528
+        unit: mm
+        rel_tol: 1.0e-06
+      exit_velocity:
+        value: 8.08640002
+        unit: m/s
+        rel_tol: 1.0e-06
+      ideal_head:
+        value: 17.5032653
+        unit: m
+        rel_tol: 1.0e-06
+      ideal_recovery:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3006-V2
+  title: Channel that is present
+  kind: hand_calculation
+  source: One channel taken as a cone between two circles of equal area; length by a root search.
+  inputs:
+    flow: 100 m**3/h
+    impeller_diameter: 250 mm
+    impeller_width: 12 mm
+    swirl_velocity: 20 m/s
+    vane_diameter: 262 mm
+    vane_width: 14 mm
+    vanes: 7
+    throat_velocity_ratio: 0.8
+    area_ratio: 2
+    channel_length: 70 mm
+    cone_angle: 9 deg
+  expect:
+    no_warnings: true
+    results:
+      leaving_velocity:
+        value: 20.2160001
+        unit: m/s
+        rel_tol: 1.0e-06
+      leaving_angle:
+        value: 8.38309522
+        unit: deg
+        rel_tol: 1.0e-06
+      vane_angle:
+        value: 7.19910153
+        unit: deg
+        rel_tol: 1.0e-06
+      vane_velocity:
+        value: 19.2356102
+        unit: m/s
+        rel_tol: 1.0e-06
+      throat_velocity:
+        value: 16.1728
+        unit: m/s
+        rel_tol: 1.0e-06
+      throat_area:
+        value: 1717.56144
+        unit: mm**2
+        rel_tol: 1.0e-06
+      throat_width:
+        value: 17.5261372
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 46.5127854
+        unit: mm
+        rel_tol: 1.0e-06
+      exit_velocity:
+        value: 8.08640002
+        unit: m/s
+        rel_tol: 1.0e-06
+      ideal_head:
+        value: 17.5032653
+        unit: m
+        rel_tol: 1.0e-06
+      ideal_recovery:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      present_cone_angle:
+        value: 5.98708826
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Q-3006-V3
+  title: Channel too short
+  kind: hand_calculation
+  source: One channel taken as a cone between two circles of equal area; length by a root search.
+  inputs:
+    flow: 100 m**3/h
+    impeller_diameter: 250 mm
+    impeller_width: 12 mm
+    swirl_velocity: 20 m/s
+    vane_diameter: 262 mm
+    vane_width: 14 mm
+    vanes: 7
+    throat_velocity_ratio: 0.8
+    area_ratio: 2
+    channel_length: 30 mm
+  expect:
+    warnings:
+    - wide_cone
+    results:
+      leaving_velocity:
+        value: 20.2160001
+        unit: m/s
+        rel_tol: 1.0e-06
+      leaving_angle:
+        value: 8.38309522
+        unit: deg
+        rel_tol: 1.0e-06
+      vane_angle:
+        value: 7.19910153
+        unit: deg
+        rel_tol: 1.0e-06
+      vane_velocity:
+        value: 19.2356102
+        unit: m/s
+        rel_tol: 1.0e-06
+      throat_velocity:
+        value: 16.1728
+        unit: m/s
+        rel_tol: 1.0e-06
+      throat_area:
+        value: 1717.56144
+        unit: mm**2
+        rel_tol: 1.0e-06
+      throat_width:
+        value: 17.5261372
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 52.349528
+        unit: mm
+        rel_tol: 1.0e-06
+      exit_velocity:
+        value: 8.08640002
+        unit: m/s
+        rel_tol: 1.0e-06
+      ideal_head:
+        value: 17.5032653
+        unit: m
+        rel_tol: 1.0e-06
+      ideal_recovery:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      present_cone_angle:
+        value: 13.913815
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Q-3006-B1
+  title: Channel of constant area
+  kind: boundary
+  source: No length is needed and the exit velocity equals the throat velocity.
+  inputs:
+    flow: 100 m**3/h
+    impeller_diameter: 250 mm
+    impeller_width: 12 mm
+    swirl_velocity: 20 m/s
+    vane_diameter: 262 mm
+    vane_width: 14 mm
+    vanes: 7
+    throat_velocity_ratio: 0.8
+    area_ratio: 1
+  expect:
+    no_warnings: true
+    results:
+      needed_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      exit_velocity:
+        value: 16.1728
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-3006-B2
+  title: Vanes right at the impeller
+  kind: boundary
+  source: With the same width the flow angle does not change.
+  inputs:
+    flow: 100 m**3/h
+    impeller_diameter: 250 mm
+    impeller_width: 12 mm
+    swirl_velocity: 20 m/s
+    vane_diameter: 250 mm
+    vane_width: 12 mm
+    vanes: 7
+    throat_velocity_ratio: 0.8
+    area_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      vane_angle:
+        value: 8.38309522
+        unit: deg
+        rel_tol: 1.0e-06
+      leaving_angle:
+        value: 8.38309522
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Q-3006-R1
+  title: Vanes inside the impeller
+  kind: reject
+  source: 240 mm.
+  inputs:
+    flow: 100 m**3/h
+    impeller_diameter: 250 mm
+    impeller_width: 12 mm
+    swirl_velocity: 20 m/s
+    vane_diameter: 240 mm
+    vane_width: 14 mm
+    vanes: 7
+    throat_velocity_ratio: 0.8
+    area_ratio: 2
+  expect_error: invalid_value
+- id: Q-3006-R2
+  title: Throats do not fit
+  kind: reject
+  source: Channels of 2 mm.
+  inputs:
+    flow: 100 m**3/h
+    impeller_diameter: 250 mm
+    impeller_width: 12 mm
+    swirl_velocity: 20 m/s
+    vane_diameter: 262 mm
+    vane_width: 2 mm
+    vanes: 20
+    throat_velocity_ratio: 0.8
+    area_ratio: 2
+  expect_error: out_of_scope

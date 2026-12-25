@@ -323,16 +323,21 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/K-8212` 1.0.0 · added · First release.
 - `mechanical/M-3306` 1.0.1 · change · Inputs whose heat balance has no solution with a real oil are refused with a message. Reason: When the working point needed a viscosity outside 0.5 to 100000 mm²/s (for example at an extreme speed), or when a viscosity of 0.3 mm²/s or less was given, the call ended in an internal error. Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/P-342` 1.0.1 · change · A system curve that a single pump cannot overcome no longer fails. Reason: When the static head equals the shut-off head of one pump its flow is zero, and the flow gain divided by zero (internal error). Effect on results: No result changes. Such inputs returned an internal error and now return the results without flow_gain. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/Q-1002` 1.0.0 · added · First release.
 - `mechanical/Q-1008` 1.0.0 · added · First release.
 - `mechanical/Q-1103` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-2001` 1.0.0 · added · First release.
+- `mechanical/Q-2104` 1.0.0 · added · First release.
 - `mechanical/Q-2107` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-2108` 1.0.0 · added · First release.
 - `mechanical/Q-2109` 1.0.0 · added · First release.
 - `mechanical/Q-2205` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-2206` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
+- `mechanical/Q-2304` 1.0.0 · added · First release.
 - `mechanical/Q-3001` 1.0.0 · added · First release.
 - `mechanical/Q-3003` 1.0.0 · added · First release.
+- `mechanical/Q-3004` 1.0.0 · added · First release.
+- `mechanical/Q-3006` 1.0.0 · added · First release.
 - `mechanical/Q-3008` 1.0.0 · added · First release.
 - `mechanical/Q-3103` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-3104` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
@@ -340,6 +345,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-3106` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-3203` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-3207` 1.0.0 · added · First release.
+- `mechanical/Q-3208` 1.0.0 · added · First release.
 - `mechanical/Q-3302` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-3304` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-3306` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
@@ -368,6 +374,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-6203` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-6205` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-6302` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
+- `mechanical/Q-6303` 1.0.0 · added · First release.
 - `mechanical/Q-7004` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-7009` 1.0.1 · change · A heat_capacity_ratio practically equal to 1 is refused. Reason: With a ratio within 1e-6 of 1 the stage pressure ratios overflowed and the call ended in an internal error. Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/Q-7101` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
@@ -381,6 +388,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-7301` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-7303` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-7304` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
+- `mechanical/Q-7307` 1.0.0 · added · First release.
 - `mechanical/Q-8005` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-8008` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-8012` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
@@ -388,6 +396,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-8105` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-8106` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-8304` 1.0.0 · added · First release.
+- `mechanical/Q-8401` 1.0.0 · added · First release.
 - `mechanical/Q-8404` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-9002` 1.0.0 · added · First release.
 - `mechanical/Q-9005` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
@@ -399,6 +408,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-9202` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-9203` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-9205` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
+- `mechanical/Q-9206` 1.0.0 · added · First release.
+- `mechanical/Q-9207` 1.0.0 · added · First release.
 - `mechanical/Q-9304` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/R-1414` 1.0.0 · added · First release.
 - `mechanical/R-2101` 1.0.1 · change · A shear force of zero no longer fails. Reason: With shear = 0 the search for the least width divided by zero (internal error). Effect on results: No result changes. shear = 0 returned an internal error and now returns a utilization and a least width of zero. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))

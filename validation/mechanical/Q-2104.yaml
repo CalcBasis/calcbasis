@@ -1,0 +1,200 @@
+calculation: mechanical/Q-2104
+cases:
+- id: Q-2104-V1
+  title: Pump on a faster motor
+  kind: hand_calculation
+  source: Speeds found by a root search, US number from the flow in gpm and the head in ft.
+  inputs:
+    flow: 100 m**3/h
+    speed: 1480 rpm
+    npsh: 2.5 m
+    new_speed: 1780 rpm
+    npsh_available: 5 m
+  expect:
+    no_warnings: true
+    results:
+      suction_specific_speed:
+        value: 124.066765
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_specific_speed:
+        value: 124.066765
+        unit: '1'
+        rel_tol: 1.0e-06
+      us_specific_speed:
+        value: 6407.4576
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_flow:
+        value: 120.27027
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      new_npsh:
+        value: 3.61623448
+        unit: m
+        rel_tol: 1.0e-06
+      largest_speed:
+        value: 2093.03607
+        unit: rpm
+        rel_tol: 1.0e-06
+      largest_speed_same_flow:
+        value: 2489.05339
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-2104-V2
+  title: Double suction impeller with a hub
+  kind: hand_calculation
+  source: Speeds found by a root search, US number from the flow in gpm and the head in ft.
+  inputs:
+    flow: 900 m**3/h
+    speed: 1480 rpm
+    npsh: 5 m
+    new_speed: 1180 rpm
+    suction: double
+    hub_ratio: 0.35
+  expect:
+    no_warnings: true
+    results:
+      suction_specific_speed:
+        value: 156.490947
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_specific_speed:
+        value: 167.057376
+        unit: '1'
+        rel_tol: 1.0e-06
+      us_specific_speed:
+        value: 8082.01219
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_flow:
+        value: 717.567568
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      new_npsh:
+        value: 3.1784149
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-2104-V3
+  title: Exponent from a test
+  kind: hand_calculation
+  source: Speeds found by a root search, US number from the flow in gpm and the head in ft.
+  inputs:
+    flow: 100 m**3/h
+    speed: 1480 rpm
+    npsh: 2.5 m
+    new_speed: 1180 rpm
+    npsh_available: 3 m
+    exponent: 1.6
+  expect:
+    no_warnings: true
+    results:
+      suction_specific_speed:
+        value: 124.066765
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_specific_speed:
+        value: 124.066765
+        unit: '1'
+        rel_tol: 1.0e-06
+      us_specific_speed:
+        value: 6407.4576
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_flow:
+        value: 79.7297297
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      new_npsh:
+        value: 1.7399328
+        unit: m
+        rel_tol: 1.0e-06
+      largest_speed:
+        value: 1658.63183
+        unit: rpm
+        rel_tol: 1.0e-06
+      largest_speed_same_flow:
+        value: 1696.8664
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-2104-V4
+  title: Too fast for the system
+  kind: hand_calculation
+  source: Speeds found by a root search, US number from the flow in gpm and the head in ft.
+  inputs:
+    flow: 100 m**3/h
+    speed: 1480 rpm
+    npsh: 2.5 m
+    new_speed: 2950 rpm
+    npsh_available: 5 m
+  expect:
+    warnings:
+    - cavitation
+    results:
+      suction_specific_speed:
+        value: 124.066765
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_specific_speed:
+        value: 124.066765
+        unit: '1'
+        rel_tol: 1.0e-06
+      us_specific_speed:
+        value: 6407.4576
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_flow:
+        value: 199.324324
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      new_npsh:
+        value: 9.93254657
+        unit: m
+        rel_tol: 1.0e-06
+      largest_speed:
+        value: 2093.03607
+        unit: rpm
+        rel_tol: 1.0e-06
+      largest_speed_same_flow:
+        value: 2489.05339
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-2104-B1
+  title: Same speed
+  kind: boundary
+  source: Nothing changes, and the suction specific speed at the new point equals the old one.
+  inputs:
+    flow: 100 m**3/h
+    speed: 1480 rpm
+    npsh: 2.5 m
+    new_speed: 1480 rpm
+    npsh_available: 2.5 m
+  expect:
+    no_warnings: true
+    results:
+      new_flow:
+        value: 100.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      new_npsh:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      largest_speed:
+        value: 1480.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      largest_speed_same_flow:
+        value: 1480.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-2104-R1
+  title: Speeds far apart
+  kind: reject
+  source: 1480 to 100 rpm.
+  inputs:
+    flow: 100 m**3/h
+    speed: 1480 rpm
+    npsh: 2.5 m
+    new_speed: 100 rpm
+  expect_error: out_of_scope

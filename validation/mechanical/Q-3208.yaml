@@ -1,0 +1,251 @@
+calculation: mechanical/Q-3208
+cases:
+- id: Q-3208-V1
+  title: Compressor impeller with blades and trip speed
+  kind: hand_calculation
+  source: Equilibrium and compatibility of the disc integrated over the radius; the hoop stress at the bore is found
+    from the stress at the edge.
+  inputs:
+    outer_diameter: 500 mm
+    bore: 120 mm
+    speed: 9000 rpm
+    overspeed_factor: 1.15
+    blade_mass: 6 kg
+    blade_diameter: 380 mm
+    disc_thickness: 25 mm
+    allowable_stress: 600 MPa
+  expect:
+    no_warnings: true
+    results:
+      tip_speed:
+        value: 235.619449
+        unit: m/s
+        rel_tol: 1.0e-06
+      highest_tip_speed:
+        value: 270.962366
+        unit: m/s
+        rel_tol: 1.0e-06
+      own_stress:
+        value: 481.299812
+        unit: MPa
+        rel_tol: 1.0e-06
+      blade_pull:
+        value: 34.1022396
+        unit: MPa
+        rel_tol: 1.0e-06
+      blade_stress:
+        value: 72.373174
+        unit: MPa
+        rel_tol: 1.0e-06
+      bore_stress:
+        value: 553.672986
+        unit: MPa
+        rel_tol: 1.0e-06
+      bore_growth:
+        value: 322.527953
+        unit: um
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.92278831
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_speed:
+        value: 10774.306
+        unit: rpm
+        rel_tol: 1.0e-06
+      allowable_tip_speed:
+        value: 282.070673
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-3208-V2
+  title: Pump impeller of bronze
+  kind: hand_calculation
+  source: Equilibrium and compatibility of the disc integrated over the radius; the hoop stress at the bore is found
+    from the stress at the edge.
+  inputs:
+    outer_diameter: 260 mm
+    bore: 38 mm
+    speed: 2950 rpm
+    density: 8800 kg/m**3
+    poisson_ratio: 0.34
+    modulus: 110000 MPa
+    allowable_stress: 60 MPa
+  expect:
+    no_warnings: true
+    results:
+      tip_speed:
+        value: 40.1600261
+        unit: m/s
+        rel_tol: 1.0e-06
+      highest_tip_speed:
+        value: 40.1600261
+        unit: m/s
+        rel_tol: 1.0e-06
+      own_stress:
+        value: 11.9010815
+        unit: MPa
+        rel_tol: 1.0e-06
+      blade_pull:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      blade_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      bore_stress:
+        value: 11.9010815
+        unit: MPa
+        rel_tol: 1.0e-06
+      bore_growth:
+        value: 4.11128271
+        unit: um
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.198351359
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_speed:
+        value: 6623.75753
+        unit: rpm
+        rel_tol: 1.0e-06
+      allowable_tip_speed:
+        value: 90.1729746
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-3208-V3
+  title: Disc without a hole
+  kind: hand_calculation
+  source: Equilibrium and compatibility of the disc integrated over the radius; the hoop stress at the bore is found
+    from the stress at the edge.
+  inputs:
+    outer_diameter: 400 mm
+    bore: 0 mm
+    speed: 12000 rpm
+    blade_mass: 3 kg
+    blade_diameter: 320 mm
+    disc_thickness: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      tip_speed:
+        value: 251.327412
+        unit: m/s
+        rel_tol: 1.0e-06
+      highest_tip_speed:
+        value: 251.327412
+        unit: m/s
+        rel_tol: 1.0e-06
+      own_stress:
+        value: 204.537682
+        unit: MPa
+        rel_tol: 1.0e-06
+      blade_pull:
+        value: 30.1592895
+        unit: MPa
+        rel_tol: 1.0e-06
+      blade_stress:
+        value: 30.1592895
+        unit: MPa
+        rel_tol: 1.0e-06
+      bore_stress:
+        value: 234.696971
+        unit: MPa
+        rel_tol: 1.0e-06
+      bore_growth:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-06
+- id: Q-3208-V4
+  title: Too fast for the material
+  kind: hand_calculation
+  source: Equilibrium and compatibility of the disc integrated over the radius; the hoop stress at the bore is found
+    from the stress at the edge.
+  inputs:
+    outer_diameter: 500 mm
+    bore: 120 mm
+    speed: 9000 rpm
+    allowable_stress: 150 MPa
+  expect:
+    warnings:
+    - stress_too_high
+    results:
+      tip_speed:
+        value: 235.619449
+        unit: m/s
+        rel_tol: 1.0e-06
+      highest_tip_speed:
+        value: 235.619449
+        unit: m/s
+        rel_tol: 1.0e-06
+      own_stress:
+        value: 363.931805
+        unit: MPa
+        rel_tol: 1.0e-06
+      blade_pull:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      blade_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      bore_stress:
+        value: 363.931805
+        unit: MPa
+        rel_tol: 1.0e-06
+      bore_growth:
+        value: 211.99911
+        unit: um
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.42621203
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_speed:
+        value: 5778.00793
+        unit: rpm
+        rel_tol: 1.0e-06
+      allowable_tip_speed:
+        value: 151.267894
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-3208-B1
+  title: Tiny bore against no bore
+  kind: boundary
+  source: 'A pin hole doubles the stress in the centre: 2·(3 + ν)/8·ρ·u².'
+  inputs:
+    outer_diameter: 500 mm
+    bore: 0.001 mm
+    speed: 6000 rpm
+  expect:
+    no_warnings: true
+    results:
+      own_stress:
+        value: 159.795064
+        unit: MPa
+        rel_tol: 1.0e-06
+      blade_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+- id: Q-3208-R1
+  title: Blades without their place
+  kind: reject
+  source: blade_diameter left out.
+  inputs:
+    outer_diameter: 500 mm
+    bore: 120 mm
+    speed: 9000 rpm
+    blade_mass: 3 kg
+    disc_thickness: 20 mm
+  expect_error: missing_input
+- id: Q-3208-R2
+  title: Bore as large as the disc
+  kind: reject
+  source: 480 mm in 500 mm.
+  inputs:
+    outer_diameter: 500 mm
+    bore: 480 mm
+    speed: 9000 rpm
+  expect_error: invalid_value
