@@ -374,3 +374,31 @@ cases:
     column_depth: 4 in
     extreme_fibre: 5 in
   expect_error: invalid_value
+- id: G-7706-R1
+  title: More ineffective width than gross area
+  kind: reject
+  source: Before 1.0.1 a negative axial strength was returned.
+  inputs:
+    panel_width: 132 in
+    panel_height: 101.5 in
+    strap_grade: grade_33
+    strap_width: 4 in
+    strap_thickness: 0.0478 in
+    strap_faces: '2'
+    gravity_load: 2.66 kip
+    column_yield: 33 ksi
+    column_ultimate: 45 ksi
+    column_thickness: 0.0747 in
+    stud_count: 20
+    stud_depth: 6 in
+    stud_flange: 2 in
+    hole_diameter: 1.5 in
+    column_area: 1.49 in^2
+    inertia_in_plane: 4.16 in^4
+    inertia_out_of_plane: 7.74 in^4
+    column_depth: 4 in
+    extreme_fibre: 2 in
+    weld_side_area: 0.75 in^2
+    weld_side_centroid: 1.6 in
+    weld_length: 2 in
+  expect_error: out_of_scope

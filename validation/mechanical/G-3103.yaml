@@ -160,3 +160,27 @@ cases:
       value: 355
       unit: MPa
   expect_error: out_of_scope
+- id: G-3103-R2
+  title: Plastic modulus smaller than that of the web
+  kind: reject
+  source: Before 1.0.1 a negative bending resistance was returned.
+  inputs:
+    design_shear:
+      value: 700
+      unit: kN
+    shear_resistance:
+      value: 875.0
+      unit: kN
+    plastic_modulus:
+      value: 13070.0
+      unit: mm**3
+    web_depth:
+      value: 373
+      unit: mm
+    web_thickness:
+      value: 8.6
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: out_of_scope

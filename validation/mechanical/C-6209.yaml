@@ -275,3 +275,28 @@ cases:
       value: 0.5
       unit: day
   expect_error: out_of_scope
+- id: C-6209-R3
+  title: Soil core heavier than the unplugged resistance
+  kind: reject
+  source: Before 1.0.1 a negative nominal resistance was returned.
+  inputs:
+    outer_diameter:
+      value: 61.0
+      unit: m
+    wall_thickness:
+      value: 12.7
+      unit: mm
+    length:
+      value: 20.0
+      unit: m
+    soil: sand
+    unit_side:
+      value: 50.0
+      unit: kPa
+    unit_tip:
+      value: 4500.0
+      unit: kPa
+    plug_unit_weight:
+      value: 9.0
+      unit: kN/m**3
+  expect_error: out_of_scope

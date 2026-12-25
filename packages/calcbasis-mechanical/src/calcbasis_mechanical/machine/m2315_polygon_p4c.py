@@ -48,6 +48,12 @@ def _formula(v, ctx):
     corner = points[-1][1]
     points += [(outer / 2.0, corner + (math.pi / 4.0 - corner) * i / 100.0) for i in range(1, 101)]
     area, polar, stiffness, steep = torsion(4, points, 8)
+    if area <= 0.0 or polar <= 0.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: these diameters and this eccentricity do not give a closed profile. No result is returned.",
+            hint="Check inner_diameter, outer_diameter and eccentricity against DIN 32712.",
+        )
     steepest = outline(min(end, math.pi / 8.0))[1]
     out = {
         "pressure": 1e3 * v["torque"] * steepest / (4.0 * grip * v["length"]),
@@ -63,7 +69,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Four-sided polygon shaft (P4C)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Pressure between shaft and hub and shaft stresses of the four-sided profile with corners on a circle.",
         keywords=(
             "P4C profile",

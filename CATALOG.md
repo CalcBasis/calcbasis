@@ -196,7 +196,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-5103`](#mechanicala-5103) | Aluminium plating with many stiffeners in shear (EN 1999-1-1) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/A-5104`](#mechanicala-5104) | Buckling load of ribbed and hollow aluminium panels (EN 1999-1-1) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/A-5105`](#mechanicala-5105) | Stiffness of hollow extruded aluminium deck panels | `open` | available | 1.0.0 | 5 |
-| [`mechanical/A-5201`](#mechanicala-5201) | Aluminium plate girders in bending (EN 1999-1-1) | `open` | available | 1.0.0 | 6 |
+| [`mechanical/A-5201`](#mechanicala-5201) | Aluminium plate girders in bending (EN 1999-1-1) | `open` | available | 1.0.1 | 7 |
 | [`mechanical/A-5202`](#mechanicala-5202) | Aluminium plate girder with a stiffener along the web (EN 1999-1-1) | `cloud` | hosted | — | — |
 | [`mechanical/A-5203`](#mechanicala-5203) | Shear in aluminium plate girders (EN 1999-1-1) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/A-5204`](#mechanicala-5204) | Point loads on aluminium webs with a lengthwise stiffener (EN 1999-1-1) | `open` | available | 1.0.0 | 4 |
@@ -698,7 +698,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/C-6206`](#mechanicalc-6206) | Driven pile on rock: tip resistance (FHWA GEC 12) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/C-6207`](#mechanicalc-6207) | Pile group in compression: efficiency and block failure (FHWA GEC 12) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/C-6208`](#mechanicalc-6208) | Uplift of driven piles and pile groups (FHWA GEC 12) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/C-6209`](#mechanicalc-6209) | Open pipe pile: plugged or not, and gain with time (FHWA GEC 12) | `open` | available | 1.0.0 | 6 |
+| [`mechanical/C-6209`](#mechanicalc-6209) | Open pipe pile: plugged or not, and gain with time (FHWA GEC 12) | `open` | available | 1.0.1 | 7 |
 | [`mechanical/C-6210`](#mechanicalc-6210) | Allowable driving and design stresses of a driven pile (FHWA) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/C-6211`](#mechanicalc-6211) | Pile capacity from driving, Gates and Engineering News formulas (FHWA) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/C-6212`](#mechanicalc-6212) | Pile driving by the wave equation: blow count, stresses and energy (FHWA) | `cloud` | hosted | — | — |
@@ -889,7 +889,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/C-9307`](#mechanicalc-9307) | Spacing of stone and sand columns to densify the ground (JGJ 79) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/C-9308`](#mechanicalc-9308) | Lime-soil and soil compaction columns: spacing, number and water (JGJ 79) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/C-9309`](#mechanicalc-9309) | Ground with two kinds of columns: bearing capacity (JGJ 79) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/C-9311`](#mechanicalc-9311) | Preloading of soft ground: strength, settlement and time (JGJ 79) | `open` | available | 1.0.0 | 5 |
+| [`mechanical/C-9311`](#mechanicalc-9311) | Preloading of soft ground: strength, settlement and time (JGJ 79) | `open` | available | 1.0.1 | 6 |
 | [`mechanical/C-9312`](#mechanicalc-9312) | Dynamic compaction: depth, energy and grid (JGJ 79) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/C-9313`](#mechanicalc-9313) | Silicate and lye grouting of soil: amount of solution (JGJ 79) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/C-9314`](#mechanicalc-9314) | Safe load and settlement of stone columns (IS 15284) | `open` | available | 1.0.0 | 5 |
@@ -1388,7 +1388,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-1110`](#mechanicalg-1110) | Eurocode partial factors γM (EN 1993, EN 1994) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-1111`](#mechanicalg-1111) | Resistance and safety factors φ and Ω by limit state (AISC 360) | `open` | available | 1.1.0 | 9 |
 | [`mechanical/G-1201`](#mechanicalg-1201) | Welded I and H section properties | `open` | available | 1.0.0 | 4 |
-| [`mechanical/G-1202`](#mechanicalg-1202) | Box and rectangular hollow section properties | `open` | available | 1.0.0 | 5 |
+| [`mechanical/G-1202`](#mechanicalg-1202) | Box and rectangular hollow section properties | `open` | available | 1.0.1 | 6 |
 | [`mechanical/G-1203`](#mechanicalg-1203) | Circular hollow section properties | `open` | available | 1.0.0 | 4 |
 | [`mechanical/G-1204`](#mechanicalg-1204) | Section properties of channels and angles | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-1205`](#mechanicalg-1205) | Section properties of tees and double angles | `open` | available | 1.0.0 | 7 |
@@ -1503,7 +1503,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-3015`](#mechanicalg-3015) | Lightest W-shape beam for a moment and unbraced length (AISC 360) | `cloud` | hosted | — | — |
 | [`mechanical/G-3101`](#mechanicalg-3101) | Cross-section bending resistance M_c,Rd (EN 1993-1-1) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-3102`](#mechanicalg-3102) | Fastener holes in the tension flange (EN 1993-1-1 6.2.5(4)) | `open` | available | 1.0.0 | 5 |
-| [`mechanical/G-3103`](#mechanicalg-3103) | Bending resistance reduced for shear M_y,V,Rd (EN 1993-1-1) | `open` | available | 1.0.0 | 4 |
+| [`mechanical/G-3103`](#mechanicalg-3103) | Bending resistance reduced for shear M_y,V,Rd (EN 1993-1-1) | `open` | available | 1.0.1 | 5 |
 | [`mechanical/G-3104`](#mechanicalg-3104) | Lateral-torsional buckling resistance, general case (EN 1993-1-1 6.3.2.2) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/G-3105`](#mechanicalg-3105) | Lateral-torsional buckling, rolled and equivalent welded sections (EN 1993-1-1 6.3.2.3) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/G-3106`](#mechanicalg-3106) | Equivalent compression flange method for restrained beams (EN 1993-1-1 6.3.2.4) | `open` | available | 1.0.0 | 8 |
@@ -1997,7 +1997,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-7703`](#mechanicalg-7703) | Steel frame over a lost column: plastic hinges and dynamic increase factor | `open` | available | 1.0.0 | 5 |
 | [`mechanical/G-7704`](#mechanicalg-7704) | Outer steel column: shear strength for its full bending resistance against collapse | `open` | available | 1.0.0 | 5 |
 | [`mechanical/G-7705`](#mechanicalg-7705) | Cold-formed steel shear panel with diagonal straps: strength and drift, TI 809-07 | `open` | available | 1.0.0 | 6 |
-| [`mechanical/G-7706`](#mechanicalg-7706) | Column of a cold-formed steel strap-braced panel: axial force, bending and stitch welds, TI 809-07 | `open` | available | 1.0.0 | 6 |
+| [`mechanical/G-7706`](#mechanicalg-7706) | Column of a cold-formed steel strap-braced panel: axial force, bending and stitch welds, TI 809-07 | `open` | available | 1.0.1 | 7 |
 | [`mechanical/G-7707`](#mechanicalg-7707) | Connection of a diagonal strap to a cold-formed steel wall column: screws or fillet welds, TI 809-07 | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-7708`](#mechanicalg-7708) | Anchor of a cold-formed steel strap-braced panel: angles, plate, welds and bolts, TI 809-07 | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-7709`](#mechanicalg-7709) | Steel stud wall behind a masonry veneer: stud strength, L/600 deflection and anchor force, TI 809-07 | `open` | available | 1.0.0 | 5 |
@@ -3060,7 +3060,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/M-2312`](#mechanicalm-2312) | Torsion of a splined shaft and its equivalent diameter | `open` | available | 1.0.0 | 18 |
 | [`mechanical/M-2313`](#mechanicalm-2313) | Crowned spline or gear coupling under angular misalignment | `cloud` | hosted | — | — |
 | [`mechanical/M-2314`](#mechanicalm-2314) | Three-sided polygon shaft (P3G) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/M-2315`](#mechanicalm-2315) | Four-sided polygon shaft (P4C) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/M-2315`](#mechanicalm-2315) | Four-sided polygon shaft (P4C) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/M-2316`](#mechanicalm-2316) | Square, hexagon, two-flat and D-shaped shaft ends: torque and pressure | `open` | available | 1.0.0 | 8 |
 | [`mechanical/M-2317`](#mechanicalm-2317) | Hirth face coupling: clamping force and flank pressure | `open` | available | 1.0.0 | 7 |
 | [`mechanical/M-2318`](#mechanicalm-2318) | Straight-sided spline with 4 or 6 teeth for machine tools: dimensions, tolerances and undercuts (IS 2610) | `cloud` | hosted | — | — |
@@ -16006,7 +16006,7 @@ Related: `mechanical/A-5104`, `mechanical/A-9602`, `mechanical/A-5005`
 
 **Aluminium plate girders in bending (EN 1999-1-1)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Bending resistance of a welded aluminium I-girder with a slender web and unequal flanges, by Eurocode 9: yielding at the most stressed section, and local buckling with softening from the welds within a bay.
 
@@ -16071,12 +16071,13 @@ When to use: Use this for deep girders welded from plates. The slender web folds
 
 - EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules (CEN). Status: method_cited. Plate girders under in-plane bending. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23.
 
-**Verification**: 6 cases (1 boundary, 3 cross_check, 2 reject), in [`validation/mechanical/A-5201.yaml`](validation/mechanical/A-5201.yaml).
+**Verification**: 7 cases (1 boundary, 3 cross_check, 3 reject), in [`validation/mechanical/A-5201.yaml`](validation/mechanical/A-5201.yaml).
 
 Related: `mechanical/A-5203`, `mechanical/A-5205`, `mechanical/A-5206`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · Holes that leave no net section in the tension flange are refused. ([#612](https://github.com/CalcBasis/calcbasis/pull/612))
 - 2026-12-23 · 1.0.0 · added · First release. ([#544](https://github.com/CalcBasis/calcbasis/pull/544))
 
 ## mechanical/A-5202
@@ -48035,7 +48036,7 @@ Related: `mechanical/C-6207`, `mechanical/C-6202`, `mechanical/C-6503`, `mechani
 
 **Open pipe pile: plugged or not, and gain with time (FHWA GEC 12)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Nominal resistance of an open steel pipe pile as the smaller one of the plugged and the unplugged case, and the change of a measured resistance with the time after driving, to FHWA GEC 12, 7.10.7 and 7.2.4.
 
@@ -48097,12 +48098,13 @@ When to use: Use this for a steel pipe pile that is open at its foot. Soil can f
 
 - FHWA-NHI-16-009, Geotechnical Engineering Circular No. 12, Design and Construction of Driven Pile Foundations, Volume I (Federal Highway Administration, 2016). Status: method_cited. Plug in an open pipe pile, change of the resistance with time. Read from a public full-text copy. <https://www.fhwa.dot.gov/engineering/geotech/>
 
-**Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/C-6209.yaml`](validation/mechanical/C-6209.yaml).
+**Verification**: 7 cases (1 boundary, 3 hand_calculation, 3 reject), in [`validation/mechanical/C-6209.yaml`](validation/mechanical/C-6209.yaml).
 
 Related: `mechanical/C-6201`, `mechanical/C-6202`, `mechanical/C-6211`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · An unplugged resistance of zero or less is refused. ([#612](https://github.com/CalcBasis/calcbasis/pull/612))
 - 2026-12-23 · 1.0.0 · added · First release. ([#557](https://github.com/CalcBasis/calcbasis/pull/557))
 
 ## mechanical/C-6210
@@ -61828,7 +61830,7 @@ Related: `mechanical/C-9302`, `mechanical/C-9303`, `mechanical/C-9304`, `mechani
 
 **Preloading of soft ground: strength, settlement and time (JGJ 79)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Gain of undrained strength below a preload, final settlement of the preloaded layers, and the time until the load may be removed, to JGJ 79-2012, 5.2.7, 5.2.11, 5.2.12 and 5.2.16.
 
@@ -61846,7 +61848,7 @@ When to use: Use this when you press soft clay with a bank of soil or a vacuum b
 | `wanted_consolidation` | percent | no | ≥ 0, ≤ 99.9; default 90 | Consolidation at which the load may be removed. |
 | `first_strength` | kPa | no | > 0 | Undrained strength of the natural soil at the point. |
 | `stress_increase` | kPa | no | > 0 | Added vertical stress at the point from the preload. |
-| `friction_angle` | deg | no | > 0 | Friction angle from consolidated undrained triaxial tests. |
+| `friction_angle` | deg | no | > 0, ≤ 89 | Friction angle from consolidated undrained triaxial tests. |
 | `layers` | — | no | 1 to 60 rows of: `thickness` (m), `void_ratio` (1), `void_ratio_after` (1) | Layers that settle, down to where the added stress is one tenth of the weight of the soil. |
 | `experience_factor` | — | no | > 0 | Factor on the settlement: 1.1 to 1.4 with surcharge, 1.0 to 1.3 with vacuum. Leave out for the upper value. |
 
@@ -61889,12 +61891,13 @@ When to use: Use this when you press soft clay with a bank of soil or a vacuum b
 
 - JGJ 79-2012, Technical code for ground treatment of buildings (Ministry of Housing and Urban-Rural Development of the PRC, 2012). Status: method_cited. Consolidation, gain of strength, settlement and removal of the load. Read from a public full-text copy. <https://www.yuanlin8.com/guifan/jiegou/9f8fd0e2.html>
 
-**Verification**: 5 cases (1 boundary, 2 cross_check, 1 hand_calculation, 1 reject), in [`validation/mechanical/C-9311.yaml`](validation/mechanical/C-9311.yaml).
+**Verification**: 6 cases (1 boundary, 2 cross_check, 1 hand_calculation, 2 reject), in [`validation/mechanical/C-9311.yaml`](validation/mechanical/C-9311.yaml).
 
 Related: `mechanical/C-3203`, `mechanical/C-3204`, `mechanical/C-3001`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · friction_angle is limited to 89°. ([#612](https://github.com/CalcBasis/calcbasis/pull/612))
 - 2026-12-23 · 1.0.0 · added · First release. ([#557](https://github.com/CalcBasis/calcbasis/pull/557))
 
 ## mechanical/C-9312
@@ -93037,7 +93040,7 @@ Related: `mechanical/G-1202`, `mechanical/G-2101`, `mechanical/G-2202`, `mechani
 
 **Box and rectangular hollow section properties**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Geometric properties of a rectangular box: area and mass, second moments of area, elastic and plastic section moduli and radii of gyration about both axes, and the torsion constant. It covers a welded box with different flange and web plates (sharp corners) and a square or rectangular hollow section with a uniform wall and rounded corners. With the corner radii of the product standard it reproduces the tabulated properties of structural hollow sections.
 
@@ -93099,12 +93102,13 @@ When to use: Use this for a rectangular box. For a box welded from four plates g
 - Section properties of closed thin-walled sections (strength of materials; Bredt's formula). Status: public_domain. A rectangle with rounded corners is a rectangle less four corner pieces, each a square of side r less a quarter circle. Area, second moments and plastic moduli follow exactly by subtraction of the inner outline from the outer one. Torsion constant = Bredt term 4·A_m²/∮(ds/t) plus the wall term Σ s·t³/3.
 - EN 10210-2, Hot finished structural hollow sections — Tolerances, dimensions and sectional properties (CEN). Status: method_cited. For a uniform wall the torsion constant used here is the same expression as the formula the standard gives for its tables (I_t = t³·p/3 + 2·K·A_h with K = 2·A_h·t/p). The standard's nominal corner radii are 1.5·t outside and 1.0·t inside. The text of the standard was not read. Checked on 2026-12-22 against a table of 248 hot-finished sizes: area, second moments, plastic moduli and torsion constant agree within 0.5 %.
 
-**Verification**: 5 cases (1 boundary, 1 hand_calculation, 2 published, 1 reject), in [`validation/mechanical/G-1202.yaml`](validation/mechanical/G-1202.yaml).
+**Verification**: 6 cases (1 boundary, 1 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/G-1202.yaml`](validation/mechanical/G-1202.yaml).
 
 Related: `mechanical/G-1201`, `mechanical/P-105`, `mechanical/G-2101`, `mechanical/G-2202`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · Corner radii that do not fit the wall thickness are refused. ([#612](https://github.com/CalcBasis/calcbasis/pull/612))
 - 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-1203
@@ -99691,7 +99695,7 @@ Related: `mechanical/G-3101`, `mechanical/G-2002`
 
 **Bending resistance reduced for shear M_y,V,Rd (EN 1993-1-1)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Design bending resistance of an I section with equal flanges, bent about its major axis, in the presence of shear by EN 1993-1-1 clause 6.2.8. Up to half the plastic shear resistance the shear has no effect. Above it the factor ρ = (2·V_Ed/V_pl,Rd − 1)² reduces the contribution of the web: M_y,V,Rd = (W_pl,y − ρ·A_w²/(4·t_w))·f_y/γ_M0, with A_w = h_w·t_w.
 
@@ -99739,12 +99743,13 @@ When to use: Use this when a Eurocode 3 beam section carries a large shear toget
 
 - EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. When V_Ed exceeds half of V_pl,Rd the yield strength of the shear area is reduced by (1 − ρ), ρ = (2·V_Ed/V_pl,Rd − 1)²; for I sections with equal flanges bent about the major axis M_y,V,Rd = (W_pl,y − ρ·A_w²/(4·t_w))·f_y/γ_M0, not more than M_y,c,Rd, with A_w = h_w·t_w. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
-**Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-3103.yaml`](validation/mechanical/G-3103.yaml).
+**Verification**: 5 cases (1 boundary, 2 hand_calculation, 2 reject), in [`validation/mechanical/G-3103.yaml`](validation/mechanical/G-3103.yaml).
 
 Related: `mechanical/G-3406`, `mechanical/G-3101`, `mechanical/G-3104`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A plastic_modulus smaller than that of the web alone is refused. ([#612](https://github.com/CalcBasis/calcbasis/pull/612))
 - 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
@@ -133485,7 +133490,7 @@ Related: `mechanical/G-7706`, `mechanical/G-7707`, `mechanical/G-7708`, `mechani
 
 **Column of a cold-formed steel strap-braced panel: axial force, bending and stitch welds, TI 809-07**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Check of the stud pack or tube at the edge of a shear panel with diagonal straps, for the greatest strap force: axial strength with holes, combined bending from the sway, shear strength and the spacing of the welds between the studs.
 
@@ -133568,12 +133573,13 @@ When to use: Take the section values of the stud pack from the maker or from a s
 
 - UFC 3-310-07A (19 June 2006) with TI 809-07, Cold-Formed Load Bearing Steel Systems and Masonry Veneer/Steel Stud Walls (30 November 1998) (US Department of Defense, US Army Corps of Engineers). Status: public_domain. Approved for public release; distribution unlimited. The document is marked as cancelled. Read on 2026-12-23. <https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_310_07a_2006.pdf>
 
-**Verification**: 6 cases (1 boundary, 3 published, 2 reject), in [`validation/mechanical/G-7706.yaml`](validation/mechanical/G-7706.yaml).
+**Verification**: 7 cases (1 boundary, 3 published, 3 reject), in [`validation/mechanical/G-7706.yaml`](validation/mechanical/G-7706.yaml).
 
 Related: `mechanical/G-7705`, `mechanical/G-7707`, `mechanical/G-7708`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A column whose effective area is zero or less is refused. ([#612](https://github.com/CalcBasis/calcbasis/pull/612))
 - 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7707
@@ -197276,7 +197282,7 @@ Related: `mechanical/M-2315`, `mechanical/M-2316`, `mechanical/M-2307`
 
 **Four-sided polygon shaft (P4C)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Pressure between shaft and hub and shaft stresses of the four-sided profile with corners on a circle.
 
@@ -197337,12 +197343,13 @@ When to use: Use this for hubs that have to slide on the shaft, also under torqu
 - Polygon shaft from its support function. Status: own_derivation. A small turn of the shaft in the hub moves its surface against the hub by the turn times h'(φ). With a contact pressure in proportion to this approach, on the sides that move into the hub, the balance of the moments gives the largest pressure.
 - Saint-Venant torsion of a section with n equal sides, solved with a harmonic series. Status: own_derivation. The stress function is a sum of terms r^(n·k)·cos(n·k·θ) less r²/2 and vanishes on the outline (least squares at 180 points of one half side). Stress and stiffness follow from its slope and its volume.
 
-**Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/M-2315.yaml`](validation/mechanical/M-2315.yaml).
+**Verification**: 8 cases (1 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/M-2315.yaml`](validation/mechanical/M-2315.yaml).
 
 Related: `mechanical/M-2314`, `mechanical/M-2316`, `mechanical/M-2307`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · Diameters and eccentricity that do not give a closed profile are refused. ([#612](https://github.com/CalcBasis/calcbasis/pull/612))
 - 2026-12-22 · 1.0.0 · added · First release. ([#499](https://github.com/CalcBasis/calcbasis/pull/499))
 
 ## mechanical/M-2316

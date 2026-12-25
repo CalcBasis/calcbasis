@@ -49,6 +49,11 @@ def properties(h: float, b: float, tf: float, tw: float, ro: float, ri: float) -
     _, iy_o, zy_o = _rounded(h, b, ro)
     _, iy_i, zy_i = _rounded(hi, bi, ri)
     area, ix, iy = a_o - a_i, ix_o - ix_i, iy_o - iy_i
+    if area <= 0.0 or ix <= 0.0 or iy <= 0.0:
+        raise _reject(
+            "the corner radii do not fit the wall thickness.",
+            "Give outer and inner corner radii that belong to the thickness, or leave them out.",
+        )
     rc = (ro + ri) / 2.0
     corner = (4.0 - math.pi) * rc
     flat_b, flat_h = b - tw, h - tf  # mid-line lengths of a flange and of a web
@@ -124,7 +129,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Box and rectangular hollow section properties",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Geometric properties of a rectangular box: area and mass, second moments of area, elastic and "
             "plastic section moduli and radii of gyration about both axes, and the torsion constant. It covers "
