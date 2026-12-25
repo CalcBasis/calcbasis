@@ -481,6 +481,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-6303` 1.0.0 · added · First release.
 - `mechanical/Q-6306` 1.0.0 · added · First release.
 - `mechanical/Q-7004` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
+- `mechanical/Q-7005` 1.0.0 · added · First release.
+- `mechanical/Q-7006` 1.0.0 · added · First release.
 - `mechanical/Q-7009` 1.0.1 · change · A heat_capacity_ratio practically equal to 1 is refused. Reason: With a ratio within 1e-6 of 1 the stage pressure ratios overflowed and the call ended in an internal error. Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/Q-7101` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-7106` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
@@ -490,6 +492,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-7202` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-7203` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-7205` 1.0.0 · added · First release.
+- `mechanical/Q-7207` 1.0.0 · added · First release.
 - `mechanical/Q-7301` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-7302` 1.0.0 · added · First release.
 - `mechanical/Q-7303` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
