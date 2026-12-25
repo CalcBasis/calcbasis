@@ -235,6 +235,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/K-8207` 1.0.0 · added · First release.
 - `mechanical/K-8208` 1.0.0 · added · First release. ([#594](https://github.com/CalcBasis/calcbasis/pull/594))
 - `mechanical/K-8211` 1.0.0 · added · First release.
+- `mechanical/Q-1002` 1.0.0 · added · First release.
 - `mechanical/Q-1008` 1.0.0 · added · First release.
 - `mechanical/Q-1103` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-2001` 1.0.0 · added · First release.
@@ -244,6 +245,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-2109` 1.0.0 · added · First release.
 - `mechanical/Q-2205` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-2206` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
+- `mechanical/Q-2304` 1.0.0 · added · First release.
 - `mechanical/Q-3001` 1.0.0 · added · First release.
 - `mechanical/Q-3003` 1.0.0 · added · First release.
 - `mechanical/Q-3004` 1.0.0 · added · First release.
@@ -255,6 +257,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-3106` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-3203` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-3207` 1.0.0 · added · First release.
+- `mechanical/Q-3208` 1.0.0 · added · First release.
 - `mechanical/Q-3302` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-3304` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-3306` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
@@ -283,6 +286,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-6203` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-6205` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-6302` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
+- `mechanical/Q-6303` 1.0.0 · added · First release.
 - `mechanical/Q-7004` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-7101` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-7106` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))

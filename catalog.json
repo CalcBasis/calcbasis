@@ -870,12 +870,12 @@
     "machine-selection": {
       "name": "Selection, power and test data of pumps and fans",
       "name_zh": "泵与风机选型、功率和实测",
-      "description": "Dimensionless coefficients and specific speeds of pumps and fans in five systems, the number of stages, tip speed and Mach number, the power chain from the fluid to the mains, energy over a load profile, speed control against throttling and bypass, life cycle cost and payback, the efficiency of a pump set from site readings or from the rise of the temperature, test points converted to rated speed, and the stability of a head curve."
+      "description": "Dimensionless coefficients and specific speeds of pumps and fans in five systems, the speed and diameter numbers of the Cordier diagram, the number of stages, tip speed and Mach number, the power chain from the fluid to the mains, energy over a load profile, speed control against throttling and bypass, life cycle cost and payback, the efficiency of a pump set from site readings or from the rise of the temperature, test points converted to rated speed, and the stability of a head curve."
     },
     "centrifugal-pumps": {
       "name": "Centrifugal pumps",
       "name_zh": "离心泵",
-      "description": "Speed control and impeller trimming against a system curve, unequal pumps in parallel, bypass lines for the least flow, the share of a control valve, liquids of other density or with dissolved gas, height above the water, Thoma number, the largest speed for a suction head, NPSH at another speed, margins of the rated point, inducers, less NPSH with hot liquids, the impeller eye, main dimensions of the impeller, vaned diffusers, the wall of the casing, head from gauge readings and the uncertainty of a test, the least efficiency of the European Union, theoretical head from the velocity triangles, slip factors, disc friction, volute sections, leakage of wear rings, slurry pumps, axial and radial thrust, balance drums, the temperature of bearing housings, seal flush, motor overload over the curve, and the blade pass frequency."
+      "description": "Speed control and impeller trimming against a system curve, unequal pumps in parallel, bypass lines for the least flow, the share of a control valve, liquids of other density or with dissolved gas, height above the water, Thoma number, the largest speed for a suction head, NPSH at another speed, margins of the rated point, inducers, less NPSH with hot liquids, the impeller eye, main dimensions of the impeller, vaned diffusers, the wall of the casing, head from gauge readings and the uncertainty of a test, the least efficiency of the European Union, the efficiency grades of China, the centrifugal stress of impellers, theoretical head from the velocity triangles, slip factors, disc friction, volute sections, leakage of wear rings, slurry pumps, axial and radial thrust, balance drums, the temperature of bearing housings, seal flush, motor overload over the curve, and the blade pass frequency."
     },
     "displacement-pumps": {
       "name": "Positive displacement and metering pumps",
@@ -890,7 +890,7 @@
     "fans-ducts": {
       "name": "Fans and ducts",
       "name_zh": "风机与风道",
-      "description": "Total and static pressure of fans, their efficiencies, the least efficiency of the European Union and the operating point, fan laws for speed, size and density, blade angles of axial fans, the thrust of axial fans and on bends and flexible connectors, the correction for altitude, temperature and compressibility, the heat that a fan gives the air, pressure loss of a duct run, duct sizes by equal friction and static regain, equivalent diameters, leakage classes, exhaust hoods, ducts that carry dust, stacks with their draft, air ejectors, and jet fans in tunnels."
+      "description": "Total and static pressure of fans, their efficiencies, the least efficiency of the European Union, the fan energy index and the operating point, fan laws for speed, size and density, blade angles of axial fans, the thrust of axial fans and on bends and flexible connectors, the correction for altitude, temperature and compressibility, the heat that a fan gives the air, pressure loss of a duct run, duct sizes by equal friction and static regain, equivalent diameters, leakage classes, exhaust hoods, ducts that carry dust, stacks with their draft, air ejectors, and jet fans in tunnels."
     },
     "gas-compression": {
       "name": "Gas compression",
@@ -974,7 +974,7 @@
     }
   },
   "counts": {
-    "available": 4115,
+    "available": 4119,
     "hosted": 620,
     "planned": 0
   },
@@ -976614,6 +976614,337 @@
       "featured_case": "Q-1001-V1"
     },
     {
+      "id": "mechanical/Q-1002",
+      "name": "Specific speed and specific diameter of a pump, fan or compressor stage",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Dimensionless specific speed and specific diameter of a flow machine as used in the Cordier diagram, in the form σ and δ and in the form with the angular speed, for a machine that exists, or the speed and impeller diameter that belong to a chosen point of the diagram.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow",
+          "description": "Volume flow at the inlet, for the whole machine.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "head",
+          "description": "Head of the machine.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "pressure_rise",
+          "description": "Pressure rise, for a machine whose density hardly changes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "density",
+          "description": "Density, with the pressure rise.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_work",
+          "description": "Work per mass, for example the isentropic or polytropic head of a compressor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "stages",
+          "description": "Number of equal stages.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one stage",
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "suction",
+          "description": "Single or double inlet.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "single",
+            "double"
+          ],
+          "default": {
+            "value": "single",
+            "reason": "one inlet"
+          }
+        },
+        {
+          "name": "speed",
+          "description": "Speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "impeller_diameter",
+          "description": "Outer diameter of the impeller.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{2}"
+        },
+        {
+          "name": "wanted_speed_number",
+          "description": "Speed number σ of the point that is wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\sigma_w"
+        },
+        {
+          "name": "wanted_diameter_number",
+          "description": "Diameter number δ of that point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stage_work",
+          "description": "Work of one stage.",
+          "unit": "J/kg",
+          "symbol": "Y_s",
+          "symbol_latex": "Y_{s}"
+        },
+        {
+          "name": "speed_number",
+          "description": "Speed number σ.",
+          "unit": "1",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "angular_specific_speed",
+          "description": "Specific speed with the angular speed, the type number.",
+          "unit": "1",
+          "symbol": "ω_s",
+          "symbol_latex": "ω_{s}"
+        },
+        {
+          "name": "diameter_number",
+          "description": "Diameter number δ.",
+          "unit": "1",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "angular_specific_diameter",
+          "description": "Specific diameter D·Y^0.25/√q.",
+          "unit": "1",
+          "symbol": "D_s",
+          "symbol_latex": "D_s"
+        },
+        {
+          "name": "flow_coefficient",
+          "description": "Flow coefficient of the point, 1/(σ·δ³).",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "head_coefficient",
+          "description": "Head coefficient of the point, 1/(σ²·δ²).",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "tip_speed",
+          "description": "Tip speed.",
+          "unit": "m/s",
+          "symbol": "u_2",
+          "symbol_latex": "u_{2}"
+        },
+        {
+          "name": "needed_speed",
+          "description": "Speed for the wanted speed number.",
+          "unit": "rpm",
+          "symbol": "n_w",
+          "symbol_latex": "n_w"
+        },
+        {
+          "name": "needed_diameter",
+          "description": "Impeller diameter for the wanted diameter number.",
+          "unit": "mm",
+          "symbol": "D_w",
+          "symbol_latex": "D_{w}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "σ = (2·π²)^0.25·(n/60)·√q/Y_s^0.75, ω_s = ω·√q/Y_s^0.75",
+          "latex": "\\sigma = \\sqrt[4]{2 \\pi^2}\\, \\frac{n \\sqrt{q}}{60\\, Y_s^{0.75}}, \\quad \\omega_s = \\frac{\\omega \\sqrt{q}}{Y_s^{0.75}}"
+        },
+        {
+          "text": "δ = (π²/8)^0.25·D_2·Y_s^0.25/√q, D_s = D_2·Y_s^0.25/√q",
+          "latex": "\\delta = \\sqrt[4]{\\frac{\\pi^2}{8}}\\, \\frac{D_2 Y_s^{0.25}}{\\sqrt{q}}, \\quad D_s = \\frac{D_2 Y_s^{0.25}}{\\sqrt{q}}"
+        },
+        {
+          "text": "φ = q/[(π/4)·D_2²·u_2] = 1/(σ·δ³), ψ = 2·Y_s/u_2² = 1/(σ²·δ²)",
+          "latex": "\\varphi = \\frac{4 q}{\\pi D_2^2 u_2} = \\frac{1}{\\sigma \\delta^3}, \\quad \\psi = \\frac{2 Y_s}{u_2^2} = \\frac{1}{\\sigma^2 \\delta^2}"
+        },
+        {
+          "text": "Y_s = g·H/N, Δp/(ρ·N) or Y/N; q is the flow of one inlet",
+          "latex": "Y_s = \\frac{g H}{N}, \\; \\frac{\\Delta p}{\\rho N} \\text{ or } \\frac{Y}{N}"
+        }
+      ],
+      "assumptions": [
+        "The numbers describe the best efficiency point.",
+        "All stages do the same work."
+      ],
+      "limitations": [
+        "The Cordier diagram itself, the line of good machines, is not built in: read the wanted numbers from a diagram that uses the same definitions.",
+        "For a gas the flow is that at the inlet, so in a machine with several stages the numbers hold for the first stage only.",
+        "Efficiency also depends on size, clearance and roughness."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Y. Lattner, M. Geller, N. Kluck: Efficiency Approximation of Centrifugal Compressors in the Cordier-Diagram, 15th European Conference on Turbomachinery (ETC15), paper ETC2023-222",
+          "license_status": "method_cited",
+          "year": 2023,
+          "url": "https://opus4.bsz-bw.de/fhdo/files/3366/ETC2023_222_FullPaper_Preprint.pdf",
+          "note": "Defines the speed number and the diameter number of the Cordier diagram. The constants used here follow from σ = √φ/ψ^0.75 and δ = ψ^0.25/√φ."
+        }
+      ],
+      "related": [
+        "mechanical/Q-1001",
+        "mechanical/Q-1005",
+        "mechanical/Q-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Q-1002.yaml"
+      },
+      "name_zh": "比转速与比直径",
+      "keywords": [
+        "specific speed",
+        "specific diameter",
+        "Cordier diagram",
+        "machine selection",
+        "flow coefficient",
+        "head coefficient",
+        "比转速",
+        "比直径",
+        "科迪尔图",
+        "机型选择",
+        "相似理论",
+        "Cordier diagram sigma delta",
+        "specific diameter Ds turbomachine",
+        "Cordier 图 选型",
+        "比直径 选叶轮直径"
+      ],
+      "group": "machine-selection",
+      "slug": "q-1002-specific-speed-and-diameter",
+      "guidance": "Diagrams use different definitions, so check which one yours has before you compare. Give speed and diameter to place an existing machine. To size a new one, choose a speed that a motor offers, read the diameter number at the speed number found here, and enter it as wanted_diameter_number.",
+      "updated": "2026-12-25T07:24:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-1002-V1"
+    },
+    {
       "id": "mechanical/Q-1005",
       "name": "Conversion of specific speed between unit systems",
       "version": "1.0.0",
@@ -985407,6 +985738,276 @@
       "featured_case": "Q-2303-V1"
     },
     {
+      "id": "mechanical/Q-2304",
+      "name": "Energy efficiency grades of centrifugal pumps in China (GB 19762-2025)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Efficiency that a clear water or petrochemical centrifugal pump must reach at its best point for grades 1, 2 and 3 of GB 19762-2025, where grade 3 is the least allowed on the Chinese market, with the specific speed and the grade of a tested pump.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pump_type",
+          "description": "Kind of pump. The first five are clear water pumps.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "end_suction",
+            "inline",
+            "multistage",
+            "light_multistage_vertical",
+            "light_multistage_horizontal",
+            "petrochemical_single_stage",
+            "petrochemical_multistage"
+          ]
+        },
+        {
+          "name": "suction",
+          "description": "Single or double suction. Double suction is for end_suction and petrochemical_single_stage only.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "single",
+            "double"
+          ],
+          "default": {
+            "value": "single",
+            "reason": "one eye takes the whole flow"
+          }
+        },
+        {
+          "name": "flow",
+          "description": "Flow at the best efficiency point with the largest impeller, for the whole pump.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20000.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "head",
+          "description": "Head of the whole pump at that point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "speed",
+          "description": "Speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "stages",
+          "description": "Number of stages.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "single stage pump",
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "measured_efficiency",
+          "description": "Efficiency found in the test at that point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "specific_speed",
+          "description": "Specific speed 3.65·n·√q/h^0.75 with rpm, m³/s for one eye and m for one stage.",
+          "unit": "1",
+          "symbol": "n_s",
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "baseline",
+          "description": "Base value of a petrochemical pump.",
+          "unit": "1",
+          "symbol": "η_b",
+          "symbol_latex": "\\eta_b"
+        },
+        {
+          "name": "correction",
+          "description": "Its correction for the specific speed.",
+          "unit": "1",
+          "symbol": "Δη",
+          "symbol_latex": "\\Delta \\eta"
+        },
+        {
+          "name": "grade_1",
+          "description": "Least efficiency for grade 1.",
+          "unit": "1",
+          "symbol": "η_1",
+          "symbol_latex": "\\eta_1"
+        },
+        {
+          "name": "grade_2",
+          "description": "Least efficiency for grade 2.",
+          "unit": "1",
+          "symbol": "η_2",
+          "symbol_latex": "\\eta_2"
+        },
+        {
+          "name": "grade_3",
+          "description": "Least efficiency for grade 3, the lowest value allowed.",
+          "unit": "1",
+          "symbol": "η_3",
+          "symbol_latex": "\\eta_3"
+        },
+        {
+          "name": "grade",
+          "description": "Grade of the tested pump; 0 when it misses grade 3.",
+          "unit": "1",
+          "symbol": "N_g",
+          "symbol_latex": "N_{g}"
+        },
+        {
+          "name": "margin",
+          "description": "Tested efficiency less the lowest value allowed.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "n_s = 3.65·n·√q/(H/N)^0.75, q = Q in m³/s, half of it for double suction",
+          "latex": "n_s = \\frac{3.65\\, n \\sqrt{q}}{(H / N)^{0.75}}"
+        },
+        {
+          "text": "100·η_i = −8.44·a² − 0.48·b² + 0.09·a·b + 84.63·a + 8.5·b − C_i for one stage, a = ln n_s, b = ln Q",
+          "latex": "100 \\eta_i = -8.44 a^2 - 0.48 b^2 + 0.09 a b + 84.63 a + 8.5 b - C_i \\text{ (one stage)}, \\quad a = \\ln n_s, \\; b = \\ln Q"
+        },
+        {
+          "text": "100·η_i = −6.93·a² − 0.19·b² − 0.4·a·b + 72.67·a + 8.73·b − C_i for several stages",
+          "latex": "100 \\eta_i = -6.93 a^2 - 0.19 b^2 - 0.4 a b + 72.67 a + 8.73 b - C_i \\text{ (several stages)}"
+        },
+        {
+          "text": "η_i = η_b − Δη + c_i for petrochemical pumps, η_b a polynomial in ln Q, Δη one in n_s",
+          "latex": "\\eta_i = \\eta_b(\\ln Q) - \\Delta \\eta(n_s) + c_i \\text{ (petrochemical)}"
+        }
+      ],
+      "assumptions": [
+        "The point is the best efficiency point with the largest impeller at the basic design speed.",
+        "The efficiency comes from a test of grade 2 after GB/T 3216."
+      ],
+      "limitations": [
+        "Pumps without a shaft seal and pumps of non-metallic material are not covered, nor are petrochemical pumps with open impellers or for dirty liquids.",
+        "The efficiency is that of the pump alone, without motor and drive.",
+        "In force since 1 March 2026; it replaces GB 19762-2007 and GB 32284-2015."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 19762-2025 离心泵能效限定值及能效等级 (Minimum allowable values of energy efficiency and energy efficiency grades for centrifugal pumps)",
+          "license_status": "method_cited",
+          "publisher": "Standardization Administration of China",
+          "year": 2025,
+          "section": "Clauses 4 to 6, equations (1) to (7), tables 1 to 3, annexes A and B",
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=71D054118B5AD7FDAF8F83BCEDA0DA81",
+          "note": "Read on 2026-12-25 in the official online reading copy. The equations are checked with the three worked examples of the annexes. Example A.2 prints 2960 rpm in one line, but its result belongs to the 2950 rpm of its data."
+        }
+      ],
+      "related": [
+        "mechanical/Q-1005",
+        "mechanical/Q-2306",
+        "mechanical/Q-1102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "published": 3,
+          "reject": 4
+        },
+        "file": "validation/mechanical/Q-2304.yaml"
+      },
+      "name_zh": "国标离心泵能效等级与限定值",
+      "keywords": [
+        "GB 19762-2025",
+        "pump efficiency grade",
+        "minimum allowable efficiency",
+        "China energy label",
+        "clear water pump",
+        "petrochemical pump",
+        "离心泵能效等级",
+        "能效限定值",
+        "清水离心泵",
+        "石油化工离心泵",
+        "节能水泵",
+        "比转数",
+        "minimum allowable pump efficiency China",
+        "水泵 能效限定值 国标",
+        "GB 19762 水泵 一级能效",
+        "清水泵 能效 1级 2级 3级",
+        "离心泵 能效 1级 2级 3级 多少",
+        "GB 32284 石油化工离心泵 能效"
+      ],
+      "group": "centrifugal-pumps",
+      "slug": "q-2304-china-pump-efficiency-grades",
+      "guidance": "Take flow, head and efficiency at the best point of the curve with the full impeller, not at the duty point. For a double suction pump give the whole flow and choose double: only the specific speed uses half of it, as in annex B of the standard. Grade 1 is the best.",
+      "updated": "2026-12-25T07:24:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-2304-V1"
+    },
+    {
       "id": "mechanical/Q-2306",
       "name": "Least efficiency of water pumps, MEI (EU 547/2012)",
       "version": "1.0.0",
@@ -990490,6 +991091,360 @@
         }
       ],
       "featured_case": "Q-3207-V1"
+    },
+    {
+      "id": "mechanical/Q-3208",
+      "name": "Centrifugal stress of an impeller and allowable tip speed",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Hoop stress at the bore of an impeller disc from its own rotation and from the pull of the blades, growth of the bore, and the speed and tip speed at which the stress reaches the allowable one, at running speed and at overspeed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outer_diameter",
+          "description": "Outer diameter of the impeller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{2}"
+        },
+        {
+          "name": "bore",
+          "description": "Bore for the shaft; 0 for a disc without a hole.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "speed",
+          "description": "Running speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "overspeed_factor",
+          "description": "Highest speed over the running speed, for example the trip speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "running speed",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{o}"
+        },
+        {
+          "name": "density",
+          "description": "Density of the material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 500.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20000.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "steel",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "blade_mass",
+          "description": "Mass of all blades that hang on the disc.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_b",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "blades left out",
+            "unit": "kg"
+          },
+          "symbol_latex": "m_b"
+        },
+        {
+          "name": "blade_diameter",
+          "description": "Diameter on which the centre of mass of the blades runs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_b"
+        },
+        {
+          "name": "disc_thickness",
+          "description": "Thickness of the disc that carries the blades.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_zul",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{zul}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tip_speed",
+          "description": "Tip speed at the running speed.",
+          "unit": "m/s",
+          "symbol": "u_2",
+          "symbol_latex": "u_{2}"
+        },
+        {
+          "name": "highest_tip_speed",
+          "description": "Tip speed at the highest speed.",
+          "unit": "m/s",
+          "symbol": "u_o",
+          "symbol_latex": "u_{o}"
+        },
+        {
+          "name": "own_stress",
+          "description": "Hoop stress at the bore from the disc itself, at the highest speed.",
+          "unit": "MPa",
+          "symbol": "σ_d",
+          "symbol_latex": "\\sigma_d"
+        },
+        {
+          "name": "blade_pull",
+          "description": "Pull of the blades spread over the outer edge.",
+          "unit": "MPa",
+          "symbol": "p_b",
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "blade_stress",
+          "description": "Hoop stress at the bore from this pull.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "bore_stress",
+          "description": "Hoop stress at the bore, both together.",
+          "unit": "MPa",
+          "symbol": "σ_t",
+          "symbol_latex": "\\sigma_t"
+        },
+        {
+          "name": "bore_growth",
+          "description": "Growth of the bore diameter at the highest speed.",
+          "unit": "um",
+          "symbol": "Δ_d",
+          "symbol_latex": "\\Delta_d"
+        },
+        {
+          "name": "utilization",
+          "description": "Stress over the allowable stress.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "allowable_speed",
+          "description": "Highest speed at which the stress stays allowable.",
+          "unit": "rpm",
+          "symbol": "n_zul",
+          "symbol_latex": "n_{\\mathrm{zul}}"
+        },
+        {
+          "name": "allowable_tip_speed",
+          "description": "Tip speed at that speed.",
+          "unit": "m/s",
+          "symbol": "u_zul",
+          "symbol_latex": "u_{\\mathrm{zul}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "σ_d = ρ·ω²/16·[(3 + ν)·D_2² + (1 − ν)·d²] with a bore, half of it without",
+          "latex": "\\sigma_d = \\frac{\\rho \\omega^2}{16} \\left[(3 + \\nu) D_2^2 + (1 - \\nu) d^2\\right], \\quad \\omega = k_o \\frac{\\pi n}{30}"
+        },
+        {
+          "text": "p_b = m_b·ω²·D_b/(2·π·D_2·t)",
+          "latex": "p_b = \\frac{m_b \\omega^2 D_b}{2 \\pi D_2 t}"
+        },
+        {
+          "text": "σ_b = 2·p_b·D_2²/(D_2² − d²) with a bore, p_b without",
+          "latex": "\\sigma_b = \\frac{2 p_b D_2^2}{D_2^2 - d^2}"
+        },
+        {
+          "text": "σ_t = σ_d + σ_b, Δ_d = d·σ_t/E, n_zul = k_o·n·√(σ_zul/σ_t), u = π·D_2·n/60",
+          "latex": "\\sigma_t = \\sigma_d + \\sigma_b, \\quad \\Delta_d = \\frac{d\\, \\sigma_t}{E}, \\quad n_{zul} = k_o n \\sqrt{\\frac{\\sigma_{zul}}{\\sigma_t}}"
+        }
+      ],
+      "assumptions": [
+        "The disc is flat, thin and of constant thickness, and the material stays elastic.",
+        "The blades do not carry themselves: their whole centrifugal force pulls evenly at the outer edge of the disc."
+      ],
+      "limitations": [
+        "Bending of the blades and of the disc, notches at keyways and blade roots, the fit on the shaft, heat and the pressure of the fluid are not included.",
+        "A hub thicker than the disc lowers the stress at the bore; a real impeller needs a finite element model or a spin test.",
+        "Fatigue from starts and from pressure pulses needs its own check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Rotating disc with a pull at its outer edge",
+          "license_status": "own_derivation",
+          "note": "Theory of elasticity for a flat disc of constant thickness: the stress from its own mass and, by superposition, Lamé's solution for a tension at the outer edge."
+        }
+      ],
+      "related": [
+        "mechanical/M-7311",
+        "mechanical/Q-6203",
+        "mechanical/Q-1006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/Q-3208.yaml"
+      },
+      "name_zh": "叶轮离心应力与许用圆周速度",
+      "keywords": [
+        "impeller stress",
+        "centrifugal stress",
+        "tip speed limit",
+        "allowable tip speed",
+        "overspeed",
+        "rotating disc",
+        "bore stress",
+        "叶轮应力",
+        "离心应力",
+        "许用圆周速度",
+        "超速",
+        "叶轮强度",
+        "轮盘",
+        "how fast can an impeller turn before it bursts",
+        "叶轮 最高 能转多快 强度",
+        "maximum tip speed of impeller material strength",
+        "叶轮 许用 圆周速度",
+        "impeller overspeed stress",
+        "叶轮 圆周速度 上限 强度"
+      ],
+      "group": "centrifugal-pumps",
+      "slug": "q-3208-impeller-centrifugal-stress",
+      "guidance": "Use it to see whether a tip speed is reasonable before the design goes further. Split the blade mass between the two shrouds of a closed impeller and check each. Compare the growth of the bore with the interference of the shrink fit: when the bore grows more than the fit, the impeller comes loose.",
+      "updated": "2026-12-25T07:24:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-3208-V1"
     },
     {
       "id": "mechanical/Q-3302",
@@ -1007562,6 +1008517,297 @@
         }
       ],
       "featured_case": "Q-6302-V1"
+    },
+    {
+      "id": "mechanical/Q-6303",
+      "name": "Fan energy index (FEI)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fan energy index at one duty point: the electric power of the reference fan of ANSI/AMCA 208 for the same flow and pressure over the electric power of the fan, with the shaft power, belt and motor efficiency of the reference fan and the largest power for a wanted index.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow",
+          "description": "Air flow at the duty point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "pressure",
+          "description": "Fan pressure at that point and at the density of the air there, total or static as chosen.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_f",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "p_f"
+        },
+        {
+          "name": "pressure_basis",
+          "description": "Total pressure for a fan with a duct at the outlet, static pressure for a fan that blows freely.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "total",
+            "static"
+          ],
+          "default": {
+            "value": "total",
+            "reason": "fan with a duct at the outlet"
+          }
+        },
+        {
+          "name": "density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.199,
+            "reason": "standard air",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "input_power",
+          "description": "Electric power of the fan with motor and controller.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_e",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_e"
+        },
+        {
+          "name": "shaft_power",
+          "description": "Shaft power of the fan, when the electric power is not known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_s",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_s"
+        },
+        {
+          "name": "drive_efficiency",
+          "description": "Efficiency of belt, motor and controller together, with the shaft power.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_d"
+        },
+        {
+          "name": "wanted_index",
+          "description": "Index that the fan has to reach.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "FEI_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "as good as the reference fan",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{FEI}_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reference_shaft_power",
+          "description": "Shaft power of the reference fan.",
+          "unit": "kW",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "reference_belt_efficiency",
+          "description": "Efficiency of its belt drive.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "reference_motor_efficiency",
+          "description": "Efficiency of its motor.",
+          "unit": "1",
+          "symbol": "η_m",
+          "symbol_latex": "\\eta_m"
+        },
+        {
+          "name": "reference_power",
+          "description": "Electric power of the reference fan, FEP_ref.",
+          "unit": "kW",
+          "symbol": "P_0",
+          "symbol_latex": "P_{0}"
+        },
+        {
+          "name": "largest_power",
+          "description": "Largest electric power for the wanted index.",
+          "unit": "kW",
+          "symbol": "P_x",
+          "symbol_latex": "P_{x}"
+        },
+        {
+          "name": "electric_power",
+          "description": "Electric power of the fan, FEP.",
+          "unit": "kW",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "index",
+          "description": "Fan energy index.",
+          "unit": "1",
+          "symbol": "FEI",
+          "symbol_latex": "\\mathrm{FEI}"
+        },
+        {
+          "name": "saving",
+          "description": "Power saved against the reference fan.",
+          "unit": "1",
+          "symbol": "s_p",
+          "symbol_latex": "s_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_r = (Q + 0.118)·(p_f + 100·ρ/1.199)/(1000·η_0), Q in m³/s, η_0 = 0.66 total, 0.60 static",
+          "latex": "P_r = \\frac{(Q + 0.118)(p_f + 100 \\rho / 1.199)}{1000\\, \\eta_0}, \\quad \\eta_0 = 0.66 \\text{ (total)}, \\; 0.60 \\text{ (static)}"
+        },
+        {
+          "text": "η_t = 0.96·[P_r/(P_r + 1.64)]^0.05",
+          "latex": "\\eta_t = 0.96 \\left(\\frac{P_r}{P_r + 1.64}\\right)^{0.05}"
+        },
+        {
+          "text": "η_m = −0.003812·x⁴ + 0.025834·x³ − 0.072577·x² + 0.125559·x + 0.850274, x = log10(P_r/η_t); 0.962 from 185 kW on",
+          "latex": "\\eta_m = -0.003812 x^4 + 0.025834 x^3 - 0.072577 x^2 + 0.125559 x + 0.850274, \\quad x = \\log_{10} \\frac{P_r}{\\eta_t}"
+        },
+        {
+          "text": "P_0 = P_r/(η_t·η_m), FEI = P_0/P_a, P_a = P_e or P_s/η_d, P_x = P_0/FEI_w",
+          "latex": "P_0 = \\frac{P_r}{\\eta_t \\eta_m}, \\quad FEI = \\frac{P_0}{P_a}, \\quad P_x = \\frac{P_0}{FEI_w}"
+        }
+      ],
+      "assumptions": [
+        "The reference fan has a V-belt drive, a four pole 60 Hz motor of efficiency class IE3 and no speed control.",
+        "Flow, pressure and power belong to the same duty point and the same density."
+      ],
+      "limitations": [
+        "The index holds for one duty point; the same fan has another index at another point.",
+        "The test procedure of the United States (10 CFR 431, subpart J) refers to ANSI/AMCA 214-21 and has rules of its own for test, scope and rounding; this is no certified rating.",
+        "Circulating fans, jet fans and laboratory exhaust fans use total pressure even without a duct."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Calculating In Situ Fan Energy Index (FEI), Report #E25-346",
+          "license_status": "method_cited",
+          "publisher": "Northwest Energy Efficiency Alliance (Cascade Energy)",
+          "year": 2025,
+          "url": "https://neea.org/wp-content/uploads/2025/07/Calculating-In-Situ-Fan-Energy-Index.pdf",
+          "note": "Restates the equations of ANSI/AMCA 208-18 for the reference fan in SI units. The same constants stand in the source code of the MEASUR tools of Oak Ridge National Laboratory (class FanEnergyIndex), which takes the motor efficiency at the shaft power instead of the motor output. The AMCA standard itself was not read."
+        },
+        {
+          "title": "10 CFR Part 431, Subpart J, Appendix A: test method for fans and blowers",
+          "license_status": "public_domain",
+          "publisher": "U.S. Department of Energy",
+          "year": 2023,
+          "url": "https://www.law.cornell.edu/cfr/text/10/appendix-A_to_subpart_J_of_part_431",
+          "note": "Takes the index from ANSI/AMCA 214-21, sections 4 and 5, and rounds it to two decimals."
+        }
+      ],
+      "related": [
+        "mechanical/Q-6302",
+        "mechanical/Q-6001",
+        "mechanical/Q-9101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/Q-6303.yaml"
+      },
+      "name_zh": "风机能效指数 FEI",
+      "keywords": [
+        "FEI",
+        "fan energy index",
+        "FEP",
+        "fan electrical power",
+        "reference fan",
+        "AMCA 208",
+        "AMCA 214",
+        "10 CFR 431",
+        "风机能效指数",
+        "参考风机",
+        "风机电功率",
+        "美国风机能效",
+        "AMCA 208 FEI reference fan power",
+        "FEP reference fan electrical power",
+        "美国 风机 能效 指数 FEI"
+      ],
+      "group": "fans-ducts",
+      "slug": "q-6303-fan-energy-index",
+      "guidance": "Give the pressure as it is at the real density, not converted to standard air. The electric power includes motor, belt and controller. An index of 1.10 means about 9 % less power than the reference fan. Building codes and rebates ask for a least index: put it in wanted_index to see the largest power.",
+      "updated": "2026-12-25T07:24:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "Q-6303-V1"
     },
     {
       "id": "mechanical/Q-7001",
