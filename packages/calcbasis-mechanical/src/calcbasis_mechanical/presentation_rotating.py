@@ -27,11 +27,11 @@ ROTATING_GROUPS = {
             "head, NPSH at another speed, margins of the rated point, inducers, less NPSH with hot "
             "liquids, the impeller eye, main dimensions of the impeller, vaned diffusers, the wall of the "
             "casing, head from gauge readings and the uncertainty of a test, the least efficiency of the "
-            "European Union, the efficiency grades of China, the centrifugal stress of impellers, "
-            "theoretical head from the velocity triangles, slip factors, disc friction, volute sections, "
-            "leakage of wear rings, slurry pumps, axial and radial thrust, balance drums, the temperature "
-            "of bearing housings, seal flush, motor overload over the curve, and the blade pass "
-            "frequency."
+            "European Union, the efficiency grades of China, the stage of an axial flow pump, the "
+            "centrifugal stress of impellers, theoretical head from the velocity triangles, slip factors, "
+            "disc friction, volute sections, leakage of wear rings, slurry pumps, axial and radial "
+            "thrust, balance drums, the temperature of bearing housings, seal flush, motor overload over "
+            "the curve, and the blade pass frequency."
         ),
     },
     "displacement-pumps": {
@@ -49,11 +49,11 @@ ROTATING_GROUPS = {
         "name": "Pump stations",
         "name_zh": "泵站",
         "description": (
-            "Wet wells with their volume and switching levels, storage during a storm, trash racks, "
-            "starting time and run-down of pumps, pressure tanks, pressure zones of tall buildings, "
-            "closed loops with their expansion vessel, primary and secondary pumping, boiler feed pumps, "
-            "irrigation and solar pumps, booster stations on long pipelines, and pumping from tank to "
-            "tank."
+            "Wet wells with their volume and switching levels, storage during a storm, trash racks, model "
+            "tests of the intake, starting time and run-down of pumps, pressure tanks, pressure zones of "
+            "tall buildings, closed loops with their expansion vessel, primary and secondary pumping, "
+            "boiler feed pumps, irrigation and solar pumps, booster stations on long pipelines, and "
+            "pumping from tank to tank."
         ),
     },
     "fans-ducts": {
@@ -61,12 +61,13 @@ ROTATING_GROUPS = {
         "name_zh": "风机与风道",
         "description": (
             "Total and static pressure of fans, their efficiencies, the least efficiency of the European "
-            "Union, the fan energy index and the operating point, fan laws for speed, size and density, "
-            "blade angles of axial fans, the thrust of axial fans and on bends and flexible connectors, "
-            "the correction for altitude, temperature and compressibility, the heat that a fan gives the "
-            "air, pressure loss of a duct run, duct sizes by equal friction and static regain, equivalent "
-            "diameters, leakage classes, exhaust hoods, ducts that carry dust, stacks with their draft, "
-            "air ejectors, and jet fans in tunnels."
+            "Union, the fan energy index and the operating point, power at part load with vanes, dampers "
+            "or speed control, fan laws for speed, size and density, blade angles of axial fans, the "
+            "thrust of axial fans and on bends and flexible connectors, the correction for altitude, "
+            "temperature and compressibility, the heat that a fan gives the air, pressure loss of a duct "
+            "run, duct sizes by equal friction and static regain, equivalent diameters, leakage classes, "
+            "exhaust hoods, ducts that carry dust, stacks with their draft, air ejectors, and jet fans in "
+            "tunnels."
         ),
     },
     "gas-compression": {
@@ -187,6 +188,24 @@ ROTATING_SYMBOLS = {
 }
 
 ROTATING = {
+    "mechanical/Q-3007": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3007-axial-pump-stage",
+        "featured_case": "Q-3007-V1",
+        "guidance": (
+            "Aim at a largest diffusion factor of 0.45 to 0.55 for the best efficiency, or up to 0.60 for "
+            "few stages. If the hub is overloaded, raise the speed, the hub diameter or the chord. Give a "
+            "reaction of 0.5 to share the load equally between rotor and stator."
+        ),
+        "formulas_latex": [
+            r"\varphi = \frac{c_a}{u_t}, \quad \psi = \frac{g H}{u_t^2}",
+            r"c_{u2} - c_{u1} = \frac{g H}{\eta_h u}, \quad c_u r = \text{constant}",
+            r"DF = 1 - \frac{w_2}{w_1} + \frac{\Delta w_u}{2 \sigma w_1}, \quad \sigma = \frac{z c}{\pi D}",
+            r"RF = \frac{w_2}{w_1}",
+            r"DF_e = \frac{\cos \beta_2}{\cos \beta_1} \left[ 1.12 + \frac{0.61}{\sigma} \cos^2 \beta_1 (\tan \beta_1 - \tan \beta_2) \right]",
+            r"\delta = \left[ 0.23 (2 a_c)^2 + 0.1 \frac{\beta_2}{50} \right] \frac{\theta}{\sqrt{\sigma}}, \quad \theta = \beta_1 - \beta_2 - i + \delta",
+        ],
+    },
     "mechanical/Q-4203": {
         "group": "displacement-pumps",
         "slug": "q-4203-deep-well-jet-pump",
@@ -196,6 +215,23 @@ ROTATING = {
             "throat. It is part of the hosted service."
         ),
     },
+    "mechanical/Q-5006": {
+        "group": "pump-stations",
+        "slug": "q-5006-pump-intake-model-test",
+        "featured_case": "Q-5006-V1",
+        "guidance": (
+            "Start with the largest scale and round it down to a handy number. Then add the readings of "
+            "the swirl meter and of the velocity probe. Repeat the check for the lowest water level and "
+            "for every group of running pumps."
+        ),
+        "formulas_latex": [
+            r"Q_m = \frac{Q}{\lambda^{2.5}}, \quad v_m = \frac{v}{\sqrt{\lambda}}, \quad t_r = \sqrt{\lambda}",
+            r"Fr = \frac{v}{\sqrt{g D}}",
+            r"Re = \frac{\rho v_m D_m}{\mu} > 30\,000",
+            r"We = \frac{\rho v_m^2 D_m}{\sigma} > 120",
+            r"\tan \theta = \frac{\pi d_m n_m}{u_m}",
+        ],
+    },
     "mechanical/Q-5209": {
         "group": "pump-stations",
         "slug": "q-5209-pump-stations-in-network",
@@ -204,6 +240,22 @@ ROTATING = {
             "running to look at one combination, for example with a station out of service. Set "
             "least_storage when the tanks must fill. It is part of the hosted service."
         ),
+    },
+    "mechanical/Q-6008": {
+        "group": "fans-ducts",
+        "slug": "q-6008-fan-part-load-power",
+        "featured_case": "Q-6008-V1",
+        "guidance": (
+            "Put the hours of a year at each flow into the profile to compare the controls. Take the "
+            "curve of variable pitch blades from the maker and enter it as own_curve. For the payback of "
+            "a frequency converter pass the saved energy on to Q-1108."
+        ),
+        "formulas_latex": [
+            r"y_v = 0.35071223 + 0.30850535 x - 0.54137364 x^2 + 0.87198823 x^3",
+            r"y_d = 0.37073425 + 0.97250253 x - 0.34240761 x^2",
+            r"y_s = 0.0015302446 + 0.0052080574 x + 1.1086242 x^2 - 0.11635563 x^3",
+            r"P = y P_0, \quad E = P_0 \sum y(x_i) t_i",
+        ],
     },
     "mechanical/Q-7302": {
         "group": "gas-compression",
