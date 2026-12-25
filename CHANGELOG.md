@@ -211,6 +211,28 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-9203` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-9205` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-9304` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
+- `mechanical/R-1414` 1.0.0 · added · First release.
+- `mechanical/R-2404` 1.0.0 · added · First release.
+- `mechanical/R-2908` 1.0.0 · added · First release.
+- `mechanical/R-2909` 1.0.0 · added · First release.
+- `mechanical/R-2910` 1.0.0 · added · First release.
+- `mechanical/R-2911` 1.0.0 · added · First release.
+- `mechanical/R-3009` 1.0.0 · added · First release.
+- `mechanical/R-3110` 1.0.0 · added · First release.
+- `mechanical/R-3111` 1.0.0 · added · First release.
+- `mechanical/R-3312` 1.0.0 · added · First release.
+- `mechanical/R-4310` 1.0.0 · added · First release.
+- `mechanical/R-4510` 1.0.0 · added · First release.
+- `mechanical/R-5109` 1.0.0 · added · First release.
+- `mechanical/R-6304` 1.0.0 · added · First release.
+- `mechanical/R-7209` 1.0.0 · added · First release.
+- `mechanical/R-8408` 1.0.0 · added · First release.
+- `mechanical/R-8411` 1.0.0 · added · First release.
+- `mechanical/R-8611` 1.0.0 · added · First release.
+- `mechanical/R-9108` 1.0.0 · added · First release.
+- `mechanical/R-9109` 1.0.0 · added · First release.
+- `mechanical/R-9509` 1.0.0 · added · First release.
+- `mechanical/R-9604` 1.0.0 · added · First release.
 - `mechanical/T-4102` 1.1.0 · change · Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - `mechanical/T-4103` 1.1.0 · change · Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - `mechanical/T-4104` 1.1.0 · change · Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The column curve is the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
