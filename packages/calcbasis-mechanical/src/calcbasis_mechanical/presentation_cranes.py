@@ -97,6 +97,93 @@ CRANE_GROUPS = {
 }
 
 CRANES = {
+    "mechanical/K-4111": {
+        "group": "crane-booms",
+        "slug": "k-4111-telescopic-boom-supports",
+        "guidance": (
+            "Use this for a truck crane boom that an inner cylinder and ropes extend. First run it without "
+            "cylinders and ropes, then add them to see how much they change the buckling factors. The hoist "
+            "rope helps to the side, because its pull points back to the foot. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-8212": {
+        "group": "crane-booms",
+        "slug": "k-8212-luffing-boom-report",
+        "guidance": (
+            "Use this as the last step of a boom design or for a quick review of a boom that exists. It runs "
+            "all checks with one set of inputs and names those that fail. Run it for the longest radius, for "
+            "the steepest boom and with wind. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-3010": {
+        "group": "crane-girders",
+        "slug": "k-3010-box-girder-distortion",
+        "guidance": (
+            "Use this when the crane rail stands over one web of a box girder, or to choose the distance and "
+            "thickness of the diaphragms. Without diaphragms a thin box loses its shape easily. A few thin "
+            "full plates near the wheels are enough to hold it. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-4014": {
+        "group": "crane-booms",
+        "slug": "k-4014-superlift-boom-mast",
+        "guidance": (
+            "Use this to plan a heavy lift with a superlift mast, or to see how much counterweight a longer "
+            "radius needs. A larger mast radius lowers the needed weight, but it raises the pull of the back "
+            "stay. Run the case without load as well, because the hanging weight must then rest on the "
+            "ground. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-6006": {
+        "group": "crane-stability",
+        "slug": "k-6006-turntable-frame-strength",
+        "guidance": (
+            "Use this for the turntable of a truck, crawler or harbour crane with two main beams. Enter the "
+            "forces of one load case, first with the load and then without it. The section behind the ring "
+            "often governs without load, because only the counterweight acts there. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-6101": {
+        "group": "crane-stability",
+        "slug": "k-6101-crossed-portal-frame",
+        "guidance": (
+            "Use this for the first sizing of a harbour crane portal with four legs below a slewing ring. "
+            "Compare the result with and without ties, because ties lower the moment of the legs and the "
+            "spread of the feet. Check the tilt of the ring against the limit of its maker. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/K-6107": {
+        "group": "crane-stability",
+        "slug": "k-6107-quay-portal-sway",
+        "guidance": (
+            "Use this for the frame of a quay crane along the rail, for wind along the quay, for braking of "
+            "the travel drive or to compare the sway stiffness of two designs. A higher portal beam lets "
+            "taller trucks pass but makes the crane softer. The upper legs often govern. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/K-6113": {
+        "group": "crane-girders",
+        "slug": "k-6113-unloader-bridge-girder",
+        "guidance": (
+            "Use this for a ship unloader, a stockyard bridge or a gantry crane with long overhangs. Look at "
+            "the smallest leg loads too, because the trolley at one tip can lift the other leg. The stress "
+            "range over the legs is the start of a fatigue check. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-8007": {
+        "group": "crane-stability",
+        "slug": "k-8007-slewing-ring-raceway",
+        "guidance": (
+            "Use this to compare slewing rings or to check a ring when the crane gets a new boom. Take the "
+            "allowable pressure from the maker, with a margin for supports that bend. Play raises the load "
+            "of the worst ball, so run the check with the play of a worn ring too. It is part of the hosted "
+            "service."
+        ),
+    },
     "mechanical/K-2214": {
         "group": "crane-members",
         "slug": "k-2214-girder-fatigue-life",
