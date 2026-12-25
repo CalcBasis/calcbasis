@@ -1,0 +1,117 @@
+calculation: mechanical/H-4202
+cases:
+- id: H-4202-P1
+  title: Combustor with 0.2 atm carbon dioxide
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 10.11, from Hottel''s charts: 0.085 for the gas and 0.12 for the wall at
+    300 °C. The model agrees within 5 %.'
+  inputs:
+    vapour_pressure: 0 kPa
+    dioxide_pressure: 20.265 kPa
+    beam_length: 0.4 m
+    gas_temperature: 1200 degC
+    wall_temperature: 300 degC
+  expect:
+    warnings:
+    - cold_wall
+    results:
+      emissivity:
+        value: 0.085
+        unit: '1'
+        rel_tol: 0.05
+      absorptivity:
+        value: 0.12
+        unit: '1'
+        rel_tol: 0.05
+      path:
+        value: 0.08
+        unit: atm*m
+        rel_tol: 1.0e-06
+- id: H-4202-V1
+  title: Equal shares of vapour and carbon dioxide
+  kind: hand_calculation
+  source: Sum of the three grey gases with the coefficients for a ratio of 1/2, 0.3 atm·m and 1500 K.
+  inputs:
+    vapour_pressure: 10.1325 kPa
+    dioxide_pressure: 10.1325 kPa
+    beam_length: 1.5 m
+    gas_temperature: 1226.85 degC
+    wall_temperature: 626.85 degC
+  expect:
+    no_warnings: true
+    results:
+      emissivity:
+        value: 0.240999385
+        unit: '1'
+        rel_tol: 1.0e-06
+      absorptivity:
+        value: 0.332998554
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapour_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      emissive_flux:
+        value: 69181.9354
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-4202-V2
+  title: One part vapour to three parts carbon dioxide
+  kind: hand_calculation
+  source: Coefficients half way between those for 0 and 1/2.
+  inputs:
+    vapour_pressure: 5.06625 kPa
+    dioxide_pressure: 15.19875 kPa
+    beam_length: 2 m
+    gas_temperature: 726.85 degC
+  expect:
+    no_warnings: true
+    results:
+      emissivity:
+        value: 0.245658824
+        unit: '1'
+        rel_tol: 1.0e-06
+      path:
+        value: 0.4
+        unit: atm*m
+        rel_tol: 1.0e-06
+- id: H-4202-B1
+  title: Water vapour alone, lower edge of the path
+  kind: boundary
+  source: 0.001 atm·m at 1500 K.
+  inputs:
+    vapour_pressure: 10.1325 kPa
+    dioxide_pressure: 0 kPa
+    beam_length: 0.01 m
+    gas_temperature: 1226.85 degC
+  expect:
+    results:
+      emissivity:
+        value: 0.00229774018
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapour_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4202-R1
+  title: Cold gas
+  kind: reject
+  source: 200 °C lies below the range of the model.
+  inputs:
+    vapour_pressure: 10 kPa
+    dioxide_pressure: 10 kPa
+    beam_length: 1 m
+    gas_temperature: 200 degC
+  expect_error: out_of_scope
+- id: H-4202-R2
+  title: Dry air
+  kind: reject
+  source: Nitrogen and oxygen do not radiate.
+  inputs:
+    vapour_pressure: 0 kPa
+    dioxide_pressure: 0 kPa
+    beam_length: 1 m
+    gas_temperature: 900 degC
+  expect_error: out_of_scope

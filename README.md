@@ -625,34 +625,36 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 68 open, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 86 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 12 |
+| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 14 |
 | [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 6 |
-| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 13 |
-| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 5 |
-| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 10 |
-| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 12 |
+| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 14 |
+| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 11 |
+| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 18 |
+| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 13 |
 | [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 10 |
 
 Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes
-with temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the highest
-temperature of plates, rods, tubes and spheres with a heat source; resistance from readings of a heat flux sensor. Fins:
-temperature and heat flow, effectiveness and useful length, finned surfaces, rods between two temperatures, tapered fins,
-the best size. Heating and cooling over time: bodies with a heater,
-radiation or changing surroundings, plates, cylinders, spheres and short bodies, time to a wanted temperature, heat
-exchanged, thick bodies, contact, temperature waves and ground temperature. Freezing and melting of flat and round
-layers, freezing time of food, heat stores. Radiation: black body bands, view factors, enclosures of grey surfaces,
-reradiating walls, shields, combined coefficient, sunlit surfaces and the clear sky. Convection: plates, cylinders and
-hot wires, laminar and turbulent tubes, rough tubes, rectangular channels, liquid metals, air ducts, inclined plates,
-closed cabinets, properties of air. Buildings to GB 50176-2016:
-resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal inertia, sol-air temperature, least
-resistance of walls, roofs, floors and basement walls, surface condensation, vapour pressure and condensation inside
-the wall.
+with temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the
+highest temperature of plates, rods, tubes and spheres with a heat source; layered and anisotropic materials,
+temperature rise of conductors and busbars; resistance from readings of a heat flux sensor. Fins: temperature and heat
+flow, effectiveness and useful length, finned surfaces, rods between two temperatures, tapered fins, the best size.
+Heating and cooling over time: bodies with a heater, radiation or changing surroundings, plates, cylinders, spheres
+and short bodies, time to a wanted temperature, heat exchanged, thick bodies, contact, temperature waves and ground
+temperature, moving heat sources. Freezing and melting of flat and round layers, freezing time of food, ice on water,
+frost depth in uniform ground and under pavements, freezing index, heat stores and phase change materials. Radiation:
+black body bands, view factors, enclosures of grey surfaces, reradiating walls, shields, combined coefficient, sunlit
+surfaces, sun on tilted surfaces and the clear sky, concentric cylinders, small surfaces, tube rows, cavities, water
+vapour and carbon dioxide in furnaces. Convection: plates, cylinders and hot wires, laminar and turbulent tubes, rough
+tubes, rectangular channels, liquid metals, air ducts, inclined plates, closed cabinets, properties of air, water and
+steam. Buildings to GB 50176-2016: resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal
+inertia, sol-air temperature, least resistance of walls, roofs, floors and basement walls, surface condensation,
+vapour pressure and condensation inside the wall.
 
 </details>
 
@@ -837,7 +839,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 3,968 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,028 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

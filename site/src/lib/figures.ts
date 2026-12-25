@@ -44,6 +44,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'layered-stack' | 'heated-conductor' | 'moving-source' | 'ice-cover' | 'ground-frost' | 'freezing-index' | 'phase-change-store' | 'phase-change-plate' | 'water-properties' | 'annulus-factors' | 'small-surface' | 'tube-row-radiation' | 'cavity-hole' | 'gas-space' | 'tilted-sun'
   | 'heat-flow-meter' | 'tapered-fin' | 'plate-flow' | 'cross-flow-cylinder' | 'tube-entry' | 'duct-section' | 'rough-tube-wall' | 'duct-run' | 'insulated-air-duct' | 'inclined-plate' | 'cabinet-cooling' | 'air-properties'
   | 'lumped-body' | 'sensor-lag' | 'plate-cooling' | 'round-cooling' | 'short-bodies' | 'thick-body' | 'contact-pair' | 'ground-wave' | 'freezing-layer' | 'round-freezing' | 'freezing-food' | 'heat-store' | 'radiation-spectrum' | 'radiation-shields' | 'radiant-enclosure' | 'reradiating-walls' | 'surface-exchange' | 'view-factor-rectangles' | 'view-factor-discs' | 'crossed-strings' | 'night-sky'
   | 'double-barrel'
@@ -6992,6 +6993,96 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'air-properties', title: 'Air over the temperature',
     labels: { k: 'k', nu: 'ν', rho: 'ρ', t: 't' },
     caption: 'Take the values at the mean of surface and air temperature.',
+  },
+  'mechanical/H-1008': {
+    figure: 'layered-stack', title: 'Across, along and at an angle',
+    labels: { kn: 'k_n', kp: 'k_p', th: 'θ', di: 'd_i' },
+    caption: 'A thin layer of glue across the way of the heat counts more than thick metal beside it.',
+  },
+  'mechanical/H-1104': {
+    figure: 'heated-conductor', title: 'Insulated wire and flat bar',
+    labels: { D: 'D', s: 's', tx: 't_x', k: 'k', ta: 't_a', h: 'h', b: 'b', a: 'a', q: 'q_L' },
+    caption: 'The conductor gets hotter until it gives off as much heat as the current produces.',
+  },
+  'mechanical/H-2105': {
+    figure: 'moving-source', title: 'Heat trails behind the source',
+    labels: { Q: 'Q', v: 'v', r: 'r', tp: 't_p', xp: 'x_p', ti: 't_i' },
+    caption: 'The faster the source, the longer and narrower the hot zone.',
+  },
+  'mechanical/H-2203': {
+    figure: 'ice-cover', title: 'Ice under snow',
+    labels: { ds: 'd_s', x: 'x', ks: 'k_s', k: 'k', h: 'h' },
+    caption: 'Snow conducts far worse than ice, so a thin cover counts more than much ice.',
+  },
+  'mechanical/H-2204': {
+    figure: 'ground-frost', title: 'The front in uniform ground',
+    labels: { X: 'X', k: 'k', Is: 'I_s', dt0: 'Δ t_0' },
+    caption: 'The water in the soil gives off its heat of freezing at the front. This heat has to leave through the frozen part.',
+  },
+  'mechanical/H-2205': {
+    figure: 'ground-frost', title: 'Pavement, insulation and soil',
+    labels: { lay: 'X', X: 'X', xn: 'x_n', Is: 'I_s', dt0: 'Δ t_0', ld: 'd_i' },
+    caption: 'Each layer uses up part of the frost of the winter. What is left decides how far the front goes in the next one.',
+  },
+  'mechanical/H-2206': {
+    figure: 'freezing-index', title: 'Cold and warm season',
+    labels: { If: 'I_f', It: 'I_t', tm: 't_m', A: 'A', tf: 'τ_f' },
+    caption: 'Both indices are areas under the wave of the temperature. Their difference is the yearly mean times 365 days.',
+  },
+  'mechanical/H-2301': {
+    figure: 'phase-change-store', title: 'Heat taken up at one temperature',
+    labels: { t1: 't_1', tm: 't_m', t2: 't_2', Qs: 'Q_s', Qr: 'Q_r', Ql: 'Q_l' },
+    caption: 'The closer the two temperatures lie to the melting point, the larger the share of latent heat.',
+  },
+  'mechanical/H-2303': {
+    figure: 'phase-change-plate', title: 'Melt between the fins',
+    labels: { q: 'q', tp: 't_p', tm: 't_m', s: 's', k: 'k', kf: 'k_f' },
+    caption: 'The plate stays near the melting temperature as long as there is solid left.',
+  },
+  'mechanical/H-3401': {
+    figure: 'water-properties', title: 'Water over the temperature',
+    labels: { mu: 'μ', k: 'k', rho: 'ρ', t: 't' },
+    caption: 'From 0 to 100 °C the viscosity falls to a sixth. Pressure matters little for the liquid.',
+  },
+  'mechanical/H-4103': {
+    figure: 'annulus-factors', title: 'Cylinder in a shell',
+    labels: { F12: 'F_12', F13: 'F_13', F22: 'F_22', L: 'L', D1: 'D_1', D2: 'D_2' },
+    caption: 'The shorter the gap beside its width, the more radiation leaves through the ends.',
+  },
+  'mechanical/H-4105': {
+    figure: 'small-surface', title: 'What a small surface sees',
+    labels: { a: 'a', b: 'b', D: 'D', c: 'c', th: 'θ', F: 'F_d2', E: 'E' },
+    caption: 'The factor is the share of the view that the target fills, weighted with the angle to the normal.',
+  },
+  'mechanical/H-4106': {
+    figure: 'tube-row-radiation', title: 'Tubes before a wall',
+    labels: { back: 'F_e', t1: 't_1', q1: 'q_1', D: 'D', s: 's', t2: 't_2', F1: 'F_1', Fe: 'F_e' },
+    caption: 'What passes between the tubes is sent back by the insulated wall and gets a second chance.',
+  },
+  'mechanical/H-4109': {
+    figure: 'cavity-hole', title: 'Hole and hollow sphere',
+    labels: { L: 'L', D: 'D', e: 'ε', ee: 'ε_e', d: 'd', t: 't' },
+    caption: 'The smaller the opening beside the wall, the blacker it looks.',
+  },
+  'mechanical/H-4201': {
+    figure: 'gas-space', title: 'Gas in a chamber',
+    labels: { L: 'L', V: 'V', A: 'A' },
+    caption: 'Four times the volume over the surface, less a tenth, stands for all the different ways to the wall.',
+  },
+  'mechanical/H-4202': {
+    figure: 'gas-space', title: 'Two gases that radiate',
+    labels: { L: 'L', tg: 't_g', tw: 't_w', eg: 'ε_g', pw: 'p_w', pc: 'p_c' },
+    caption: 'More gas along the way makes the body of gas blacker, but never quite black.',
+  },
+  'mechanical/H-4203': {
+    figure: 'gas-space', title: 'From the gas into the wall',
+    labels: { L: 'L', tg: 't_g', tw: 't_w', eg: 'ε_g', ew: 'ε_w', q: 'q', hc: 'h_c' },
+    caption: 'The wall takes up part of the radiation and reflects the rest into the gas.',
+  },
+  'mechanical/H-4302': {
+    figure: 'tilted-sun', title: 'Three kinds of light',
+    labels: { Gn: 'G_n', Gd: 'G_d', G3: 'G_3', be: 'β', th: 'θ', G: 'G' },
+    caption: 'A wall sees half the sky and the ground in front of it.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

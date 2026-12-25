@@ -1,0 +1,15 @@
+---
+/** Sun, sky and ground shine on a tilted surface. Slots: be (tilt), th (incidence), Gn, Gd, G3, G. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A tilted surface gets direct light, light of the part of the sky it sees and light from the ground.">
+  <Defs />
+
+  <rect x="20" y="230" width="420" height="20" fill="#d9c9a8" /><line x1="20" y1="230" x2="440" y2="230" stroke="#14232b" stroke-width="2" /><path d="M200 230 L300 110 L310 118 L212 230 Z" fill="#6b7c85" stroke="#14232b" stroke-width="2" /><circle cx="60" cy="107" r="18" fill="#f2c14e" stroke="#b98a1a" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M82 114 L242 164" marker-end="url(#af)" /></g><path d="M250 170 L166 100" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" fill="none" /><path d="M208.4 135.300 A54 54 0 0 0 198.400 153.900" stroke="#3a4a52" stroke-width="1" fill="none" /><g stroke="#b93a0a" stroke-width="1" fill="none"><path d="M250 34 q6 8 0 16 t0 16 t0 16 t0 16" marker-end="url(#af)" /><path d="M120 226 L196 200" marker-end="url(#af)" /></g>
+  <path d="M244 230 A44 44 0 0 0 228 196" stroke="#3a4a52" stroke-width="1" fill="none" />
+  <g class="sym"><Sym s={l.Gn} x={124} y={116} /><Sym s={l.Gd} x={262} y={56} /><Sym s={l.G3} x={132} y={206} anchor="middle" /><Sym s={l.be} x={250} y={214} /><Sym s={l.th} x={190} y={140} anchor="end" /><Sym s={l.G} x={318} y={150} /></g>
+</svg>

@@ -1,0 +1,15 @@
+---
+/** A blind hole and a hollow sphere whose openings look darker than their walls. Slots: D, L, e (wall), ee (opening), d, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="A ray that enters is reflected many times and loses a part to the wall each time.">
+  <Defs />
+
+  <path d="M40 40 H230 V210 H40 Z" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><path d="M40 100 H190 V150 H40 Z" fill="#f3d9cf" stroke="#14232b" stroke-width="2" /><line x1="40" y1="102" x2="40" y2="148" stroke="#fff" stroke-width="4" /><path d="M14 112 L70 150 L126 100 L144 118" stroke="#b93a0a" stroke-width="1" fill="none" />
+  <circle cx="350" cy="125" r="80" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><circle cx="350" cy="125" r="66" fill="#f3d9cf" stroke="#14232b" stroke-width="2" /><path d="M268 108 h20 v34 h-20 z" fill="#f3d9cf" /><g stroke="#14232b" stroke-width="2"><line x1="272" y1="108" x2="286" y2="108"  /><line x1="272" y1="142" x2="286" y2="142"  /></g><path d="M244 120 L398 170 L388 72 L330 188" stroke="#b93a0a" stroke-width="1" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="42" y1="166" x2="188" y2="166" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="160" y1="102" x2="160" y2="148" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="250" y1="109" x2="250" y2="141" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="250" y1="108" x2="270" y2="108"  /><line x1="250" y1="142" x2="270" y2="142"  /></g>
+  <g class="sym"><Sym s={l.L} x={115} y={182} anchor="middle" /><Sym s={l.D} x={168} y={130} /><Sym s={l.e} x={130} y={92} anchor="middle" /><Sym s={l.ee} x={24} y={96} anchor="middle" /><Sym s={l.d} x={244} y={148} anchor="end" /><Sym s={l.t} x={350} y={130} anchor="middle" /></g>
+</svg>

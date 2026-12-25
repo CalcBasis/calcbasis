@@ -1,0 +1,15 @@
+---
+/** A row of tubes between a hot plane and an insulated wall. Slots: t1, D, s, t2, q1, F1, back (draws the wall). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="Tubes catch part of the radiation directly and part on its way back from the wall.">
+  <Defs />
+
+  <rect x="40" y="24" width="380" height="16" fill="#eaa58c" stroke="#14232b" stroke-width="2" />{l.back && <rect x="40" y="196" width="380" height="24" fill="#f6ecc9" stroke="#14232b" stroke-width="2" />}<circle cx="80" cy="130" r="24" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><circle cx="180" cy="130" r="24" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><circle cx="280" cy="130" r="24" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><circle cx="380" cy="130" r="24" fill="#cfe3ee" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="80" y1="46" x2="80" y2="100" marker-end="url(#af)" /><line x1="280" y1="46" x2="280" y2="100" marker-end="url(#af)" /></g>{l.back && <path d="M222 46 L236 192 L262 152" stroke="#b93a0a" stroke-width="1" fill="none" marker-end="url(#ahw)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="156" y1="130" x2="204" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="80" y1="158" x2="80" y2="186"  /><line x1="180" y1="158" x2="180" y2="186"  /><line x1="82" y1="180" x2="178" y2="180" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.t1} x={430} y={38} /><Sym s={l.q1} x={90} y={74} /><Sym s={l.D} x={180} y={122} anchor="middle" /><Sym s={l.s} x={130} y={174} anchor="middle" /><Sym s={l.t2} x={380} y={134} anchor="middle" /><Sym s={l.F1} x={290} y={74} /><Sym s={l.Fe} x={228} y={176} anchor="end" /></g>
+</svg>
