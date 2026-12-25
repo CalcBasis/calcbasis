@@ -1,0 +1,161 @@
+calculation: mechanical/H-4105
+cases:
+- id: H-4105-V1
+  title: Person 1.5 m in front of an oven opening
+  kind: cross_check
+  source: The factor integrated numerically over the target; irradiation of a black opening at 900 °C.
+  inputs:
+    target: parallel_rectangle
+    distance: 1500 mm
+    width: 1200 mm
+    height: 1400 mm
+    width_start: -600 mm
+    height_start: -400 mm
+    target_temperature: 900 degC
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.181193492
+        unit: '1'
+        rel_tol: 1.0e-06
+      irradiation:
+        value: 19461.1505
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-4105-V2
+  title: Floor beside a hot wall
+  kind: cross_check
+  source: The factor integrated numerically over the target.
+  inputs:
+    target: perpendicular_rectangle
+    distance: 1 m
+    width: 3 m
+    height: 2 m
+    width_start: -1 m
+    height_start: 0.5 m
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.196140981
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4105-V3
+  title: Disc off the axis, facing it
+  kind: cross_check
+  source: The factor integrated numerically over the target.
+  inputs:
+    target: parallel_disc
+    distance: 100 mm
+    diameter: 100 mm
+    offset: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.178403957
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4105-V4
+  title: Disc at a right angle
+  kind: cross_check
+  source: The factor integrated numerically over the target.
+  inputs:
+    target: perpendicular_disc
+    distance: 100 mm
+    diameter: 100 mm
+    offset: 80 mm
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.0648464481
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4105-V5
+  title: Flame taken as a cylinder
+  kind: cross_check
+  source: The factor integrated numerically over the target; grey surface with emissivity 0.8 at 800 °C.
+  inputs:
+    target: cylinder
+    distance: 3 m
+    diameter: 2 m
+    length: 4 m
+    length_start: -1 m
+    target_temperature: 800 degC
+    target_emissivity: 0.8
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.237515719
+        unit: '1'
+        rel_tol: 1.0e-06
+      irradiation:
+        value: 14290.1175
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-4105-V6
+  title: Sphere cut by the horizon
+  kind: cross_check
+  source: The factor integrated over the cone of the sphere, without the part below the surface.
+  inputs:
+    target: sphere
+    distance: 100 mm
+    diameter: 150 mm
+    tilt: 70 deg
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.227118825
+        unit: '1'
+        rel_tol: 2.0e-05
+- id: H-4105-B1
+  title: Straight below a sphere
+  kind: boundary
+  source: F = (r/c)².
+  inputs:
+    target: sphere
+    distance: 200 mm
+    diameter: 200 mm
+  expect:
+    results:
+      view_factor:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4105-B2
+  title: Sphere behind the surface
+  kind: boundary
+  source: Nothing arrives.
+  inputs:
+    target: sphere
+    distance: 200 mm
+    diameter: 200 mm
+    tilt: 170 deg
+  expect:
+    results:
+      view_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-4105-R1
+  title: Surface inside the cylinder
+  kind: reject
+  source: The distance runs to the axis.
+  inputs:
+    target: cylinder
+    distance: 1 m
+    diameter: 2 m
+    length: 4 m
+  expect_error: out_of_scope
+- id: H-4105-R2
+  title: Disc without diameter
+  kind: reject
+  source: It is needed.
+  inputs:
+    target: parallel_disc
+    distance: 1 m
+  expect_error: missing_input

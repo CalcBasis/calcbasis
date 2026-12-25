@@ -1,0 +1,180 @@
+calculation: mechanical/A-9409
+cases:
+- id: A-9409-P1
+  title: Span at 13 ft 6 in
+  kind: published
+  source: 'Glass Magazine: 162/175 = 0.925 in and 162/240 + 1/4 = 0.925 in.'
+  inputs:
+    span:
+      value: 162.0
+      unit: inch
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 0.925
+        unit: inch
+        rel_tol: 0.001
+- id: A-9409-P2
+  title: Span just above 13 ft 6 in
+  kind: published
+  source: 'Glass Magazine: 162/175 = 0.925 in and 162/240 + 1/4 = 0.925 in.'
+  inputs:
+    span:
+      value: 162.001
+      unit: inch
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 0.925
+        unit: inch
+        rel_tol: 0.001
+- id: A-9409-V1
+  title: Mullion over one storey
+  kind: hand_calculation
+  source: 3500/175 = 20 mm; w = 1.8 kN/m needs 5·1.8·3500⁴/(384·69 600·20) = 2.527·10⁶ mm⁴.
+  inputs:
+    span:
+      value: 3500.0
+      unit: mm
+    line_load:
+      value: 1.8
+      unit: kN/m
+    inertia:
+      value: 3000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 20.0
+        unit: mm
+        rel_tol: 2.0e-06
+      limit_ratio:
+        value: 175.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      needed_inertia:
+        value: 2526645.0
+        unit: mm**4
+        rel_tol: 2.0e-06
+      computed_deflection:
+        value: 16.8443
+        unit: mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.842215001
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-9409-V2
+  title: Tall mullion
+  kind: hand_calculation
+  source: 6000/240 + 6.35 = 31.35 mm.
+  inputs:
+    span:
+      value: 6000.0
+      unit: mm
+    modulus:
+      value: 70000.0
+      unit: MPa
+    line_load:
+      value: 2.0
+      unit: kN/m
+    inertia:
+      value: 12000000.0
+      unit: mm**4
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      deflection_limit:
+        value: 31.35
+        unit: mm
+        rel_tol: 2.0e-06
+      limit_ratio:
+        value: 191.38756
+        unit: '1'
+        rel_tol: 2.0e-06
+      needed_inertia:
+        value: 15379357.5
+        unit: mm**4
+        rel_tol: 2.0e-06
+      computed_deflection:
+        value: 40.1785714
+        unit: mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.28161312
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-9409-V3
+  title: Known deflection, too large
+  kind: hand_calculation
+  source: 25 mm against 20 mm.
+  inputs:
+    span:
+      value: 3500.0
+      unit: mm
+    deflection:
+      value: 25.0
+      unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      deflection_limit:
+        value: 20.0
+        unit: mm
+        rel_tol: 2.0e-06
+      limit_ratio:
+        value: 175.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      computed_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-9409-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: 20 mm.
+  inputs:
+    span:
+      value: 3500.0
+      unit: mm
+    deflection:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 20.0
+        unit: mm
+        rel_tol: 2.0e-06
+      limit_ratio:
+        value: 175.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      computed_deflection:
+        value: 20.0
+        unit: mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-9409-R1
+  title: No span
+  kind: reject
+  source: It must be above 0.
+  inputs:
+    span:
+      value: 0.0
+      unit: mm
+  expect_error: out_of_scope

@@ -1,0 +1,201 @@
+calculation: mechanical/A-7109
+cases:
+- id: A-7109-V1
+  title: Hole of 10 mm in a strip of 50 mm
+  kind: hand_calculation
+  source: '2a/w = 0.2: K_w = √(0.8/1.2) = 0.8165, K_t = 2.633; q = 1/(1 + √(1/5)) = 0.691; K_N = 2.128.'
+  inputs:
+    notch_radius:
+      value: 5.0
+      unit: mm
+    neuber_constant:
+      value: 1.0
+      unit: mm
+    notch_depth:
+      value: 5.0
+      unit: mm
+    width:
+      value: 50.0
+      unit: mm
+    fatigue_strength:
+      value: 100.0
+      unit: MPa
+    net_stress:
+      value: 40.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      theoretical_factor:
+        value: 2.63299316
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_factor:
+        value: 2.12837052
+        unit: '1'
+        rel_tol: 2.0e-06
+      sensitivity:
+        value: 0.690983006
+        unit: '1'
+        rel_tol: 2.0e-06
+      notched_strength:
+        value: 46.9843004
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.851348209
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7109-V2
+  title: V-notches at both edges
+  kind: hand_calculation
+  source: '60°: π/(π − π/6) = 1.2.'
+  inputs:
+    notch_radius:
+      value: 1.0
+      unit: mm
+    neuber_constant:
+      value: 1.0
+      unit: mm
+    notch_depth:
+      value: 5.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    notch: edge
+    flank_angle:
+      value: 60.0
+      unit: degree
+    fatigue_strength:
+      value: 100.0
+      unit: MPa
+    net_stress:
+      value: 50.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      theoretical_factor:
+        value: 4.72677996
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_factor:
+        value: 2.69399089
+        unit: '1'
+        rel_tol: 2.0e-06
+      sensitivity:
+        value: 0.454545455
+        unit: '1'
+        rel_tol: 2.0e-06
+      notched_strength:
+        value: 37.1196504
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.34699545
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7109-V3
+  title: Known factor of a fillet
+  kind: hand_calculation
+  source: K_T = 1.8, ρ = 2 mm.
+  inputs:
+    notch_radius:
+      value: 2.0
+      unit: mm
+    neuber_constant:
+      value: 0.8
+      unit: mm
+    stress_concentration:
+      value: 1.8
+      unit: '1'
+    fatigue_strength:
+      value: 120.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      theoretical_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_factor:
+        value: 1.49005929
+        unit: '1'
+        rel_tol: 2.0e-06
+      sensitivity:
+        value: 0.612574113
+        unit: '1'
+        rel_tol: 2.0e-06
+      notched_strength:
+        value: 80.5337081
+        unit: MPa
+        rel_tol: 2.0e-06
+- id: A-7109-B1
+  title: Notch of 120°
+  kind: boundary
+  source: 'Largest angle: factor 1.5.'
+  inputs:
+    notch_radius:
+      value: 2.0
+      unit: mm
+    neuber_constant:
+      value: 1.0
+      unit: mm
+    notch_depth:
+      value: 4.0
+      unit: mm
+    width:
+      value: 50.0
+      unit: mm
+    notch: edge
+    flank_angle:
+      value: 120.0
+      unit: degree
+  expect:
+    no_warnings: true
+    results:
+      theoretical_factor:
+        value: 3.37587878
+        unit: '1'
+        rel_tol: 2.0e-06
+      fatigue_factor:
+        value: 2.15296972
+        unit: '1'
+        rel_tol: 2.0e-06
+      sensitivity:
+        value: 0.485281374
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7109-R1
+  title: Hole as wide as the strip
+  kind: reject
+  source: 2a = w.
+  inputs:
+    notch_radius:
+      value: 25.0
+      unit: mm
+    notch_depth:
+      value: 25.0
+      unit: mm
+    width:
+      value: 50.0
+      unit: mm
+    neuber_constant:
+      value: 1.0
+      unit: mm
+  expect_error: invalid_value
+- id: A-7109-R2
+  title: No size and no factor
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    notch_radius:
+      value: 5.0
+      unit: mm
+    neuber_constant:
+      value: 1.0
+      unit: mm
+  expect_error: missing_input

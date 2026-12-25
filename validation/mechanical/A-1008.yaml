@@ -1,0 +1,338 @@
+calculation: mechanical/A-1008
+cases:
+- id: A-1008-P1
+  title: Chord of a truss
+  kind: published
+  source: 'Table 33, row 1: 100; table 6 does not name it: 1.0. λ = 3000/40 = 75.'
+  inputs:
+    member: truss_chord
+    effective_length:
+      value: 3000.0
+      unit: mm
+    radius_of_gyration:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 75.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 100.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_radius:
+        value: 30.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-1008-P2
+  title: Web member, slender
+  kind: published
+  source: 'Table 33: 120; table 6, row 3: 0.75 above λ = 50.'
+  inputs:
+    member: truss_web
+    effective_length:
+      value: 2400.0
+      unit: mm
+    radius_of_gyration:
+      value: 24.0
+      unit: mm
+    working_case: flat_truss_web
+  expect:
+    no_warnings: true
+    results:
+      working_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 120.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_radius:
+        value: 20.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-1008-P3
+  title: Tension member
+  kind: published
+  source: 'Table 34: 300.'
+  inputs:
+    member: tension
+    effective_length:
+      value: 6000.0
+      unit: mm
+    radius_of_gyration:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 240.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 300.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_radius:
+        value: 20.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-1008-V1
+  title: Web member, stocky
+  kind: hand_calculation
+  source: 'λ = 40: 0.90; 40/120 = 0.3333.'
+  inputs:
+    member: truss_web
+    effective_length:
+      value: 1200.0
+      unit: mm
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    working_case: flat_truss_web
+  expect:
+    no_warnings: true
+    results:
+      working_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 40.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 120.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_radius:
+        value: 10.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-1008-V2
+  title: Bracing of an unsymmetrical section
+  kind: hand_calculation
+  source: '0.7·150 = 105; λ = 120: too slender.'
+  inputs:
+    member: bracing
+    effective_length:
+      value: 2400.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    working_case: single_angle_one_bolt
+    section_symmetry: unsymmetrical
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      working_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 105.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.14285714
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_radius:
+        value: 22.8571429
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-1008-V3
+  title: Corner mullion
+  kind: hand_calculation
+  source: λ = 3500/60 = 58.33, limit 70.
+  inputs:
+    member: cladding_one_sided
+    effective_length:
+      value: 3500.0
+      unit: mm
+    radius_of_gyration:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 58.3333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 70.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_radius:
+        value: 50.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-1008-V4
+  title: Column of a building
+  kind: hand_calculation
+  source: λ = 4000/50 = 80; factor 0.90.
+  inputs:
+    member: main_column
+    effective_length:
+      value: 4000.0
+      unit: mm
+    radius_of_gyration:
+      value: 50.0
+      unit: mm
+    working_case: column_permanent_load
+  expect:
+    no_warnings: true
+    results:
+      working_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 100.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_radius:
+        value: 40.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-1008-B1
+  title: Web member at λ = 50
+  kind: boundary
+  source: The change is at 50. The higher factor still holds.
+  inputs:
+    member: truss_web
+    effective_length:
+      value: 1500.0
+      unit: mm
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    working_case: flat_truss_web
+  expect:
+    no_warnings: true
+    results:
+      working_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 120.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.416666667
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_radius:
+        value: 12.5
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-1008-B2
+  title: Exactly at the limit
+  kind: boundary
+  source: λ = 100.
+  inputs:
+    member: main_column
+    effective_length:
+      value: 5000.0
+      unit: mm
+    radius_of_gyration:
+      value: 50.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 100.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_radius:
+        value: 50.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-1008-R1
+  title: Tension with a factor for compression
+  kind: reject
+  source: Row 3 is for compression.
+  inputs:
+    member: tension
+    effective_length:
+      value: 3000.0
+      unit: mm
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    working_case: flat_truss_web
+  expect_error: invalid_value

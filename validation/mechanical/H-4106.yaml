@@ -1,0 +1,92 @@
+calculation: mechanical/H-4106
+cases:
+- id: H-4106-V1
+  title: Tubes at twice their diameter before a refractory wall
+  kind: cross_check
+  source: Share of rays that hit a tube, by integration over their angle; the rest from the network of resistances.
+  inputs:
+    diameter: 100 mm
+    pitch: 200 mm
+    back: reradiating
+    source_temperature: 1100 degC
+    tube_temperature: 450 degC
+    source_emissivity: 0.9
+    tube_emissivity: 0.85
+  expect:
+    no_warnings: true
+    results:
+      direct_factor:
+        value: 0.657573372
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_factor:
+        value: 0.882744004
+        unit: '1'
+        rel_tol: 1.0e-06
+      exchange_factor:
+        value: 0.737307056
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 137205.397
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      tube_flux:
+        value: 87347.6689
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 1.57079633
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4106-V2
+  title: Three rows of a screen
+  kind: cross_check
+  source: Each row catches the same share of what is left.
+  inputs:
+    diameter: 60 mm
+    pitch: 150 mm
+    rows: 3
+    back: open
+  expect:
+    no_warnings: true
+    results:
+      direct_factor:
+        value: 0.547196653
+        unit: '1'
+        rel_tol: 1.0e-06
+      rows_factor:
+        value: 0.907161336
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_factor:
+        value: 0.907161336
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4106-B1
+  title: Tubes that touch
+  kind: boundary
+  source: No ray passes.
+  inputs:
+    diameter: 100 mm
+    pitch: 100 mm
+    back: open
+  expect:
+    results:
+      direct_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      exchange_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4106-R1
+  title: Tubes that overlap
+  kind: reject
+  source: The pitch is smaller than the diameter.
+  inputs:
+    diameter: 100 mm
+    pitch: 90 mm
+    back: open
+  expect_error: out_of_scope

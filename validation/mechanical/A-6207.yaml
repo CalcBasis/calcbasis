@@ -1,0 +1,217 @@
+calculation: mechanical/A-6207
+cases:
+- id: A-6207-V1
+  title: No. 10 screw, 25 mm deep
+  kind: hand_calculation
+  source: 0.29·4.83·25·200 = 7.0035 kN; /3 = 2.3345 kN.
+  inputs:
+    diameter:
+      value: 4.83
+      unit: mm
+    engaged_length:
+      value: 25.0
+      unit: mm
+    ultimate_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      mean_strength:
+        value: 7.0035
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_one:
+        value: 2.3345
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_load:
+        value: 2.3345
+        unit: kN
+        rel_tol: 2.0e-06
+      engagement_ratio:
+        value: 5.17598344
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6207-V2
+  title: Four screws at the end of a transom
+  kind: hand_calculation
+  source: 0.29·5.49·25·200/3·4 = 10.61 kN; 8/10.61 = 0.754.
+  inputs:
+    diameter:
+      value: 5.49
+      unit: mm
+    engaged_length:
+      value: 25.0
+      unit: mm
+    ultimate_strength:
+      value: 200.0
+      unit: MPa
+    count:
+      value: 4.0
+      unit: '1'
+    tension:
+      value: 8.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      mean_strength:
+        value: 7.9605
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_one:
+        value: 2.6535
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_load:
+        value: 10.614
+        unit: kN
+        rel_tol: 2.0e-06
+      engagement_ratio:
+        value: 4.55373406
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.7537215
+        unit: '1'
+        rel_tol: 2.0e-06
+      needed_length:
+        value: 18.8430375
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6207-V3
+  title: Short engagement, overloaded
+  kind: hand_calculation
+  source: L/D = 1.42.
+  inputs:
+    diameter:
+      value: 6.35
+      unit: mm
+    engaged_length:
+      value: 9.0
+      unit: mm
+    ultimate_strength:
+      value: 262.0
+      unit: MPa
+    safety_factor:
+      value: 2.5
+      unit: '1'
+    tension:
+      value: 2.0
+      unit: kN
+  expect:
+    warnings:
+    - short_engagement
+    - limit_exceeded
+    results:
+      mean_strength:
+        value: 4.342257
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_one:
+        value: 1.7369028
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_load:
+        value: 1.7369028
+        unit: kN
+        rel_tol: 2.0e-06
+      engagement_ratio:
+        value: 1.41732284
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.15147491
+        unit: '1'
+        rel_tol: 2.0e-06
+      needed_length:
+        value: 10.3632742
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6207-V4
+  title: Larger and longer than tested
+  kind: hand_calculation
+  source: 8 mm, 60 mm deep.
+  inputs:
+    diameter:
+      value: 8.0
+      unit: mm
+    engaged_length:
+      value: 60.0
+      unit: mm
+    ultimate_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    warnings:
+    - length_not_tested
+    - size_not_tested
+    results:
+      mean_strength:
+        value: 27.84
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_one:
+        value: 9.28
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_load:
+        value: 9.28
+        unit: kN
+        rel_tol: 2.0e-06
+      engagement_ratio:
+        value: 7.5
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6207-B1
+  title: Two diameters deep
+  kind: boundary
+  source: The scatter warning starts below.
+  inputs:
+    diameter:
+      value: 6.35
+      unit: mm
+    engaged_length:
+      value: 12.7
+      unit: mm
+    ultimate_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      mean_strength:
+        value: 4.67741
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_one:
+        value: 1.55913667
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_load:
+        value: 1.55913667
+        unit: kN
+        rel_tol: 2.0e-06
+      engagement_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6207-R1
+  title: Safety factor below 1
+  kind: reject
+  source: Not allowed.
+  inputs:
+    diameter:
+      value: 5.0
+      unit: mm
+    engaged_length:
+      value: 25.0
+      unit: mm
+    ultimate_strength:
+      value: 200.0
+      unit: MPa
+    safety_factor:
+      value: 0.8
+      unit: '1'
+  expect_error: out_of_scope

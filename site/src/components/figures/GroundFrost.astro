@@ -1,0 +1,15 @@
+---
+/** Ground that freezes from the surface, uniform or in layers. Slots: X, k, xn, Is, dt0, d1, k1, lay (draws the layers). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The front sinks as long as the surface stays cold. Water in the soil slows it, insulation stops it.">
+  <Defs />
+
+  <rect x="60" y="50" width="340" height="206" fill="#d9c9a8" /><rect x="60" y="50" width="340" height="120" fill="#cfe3ee" />{l.lay && <><rect x="60" y="50" width="340" height="16" fill="#6b7c85" /><rect x="60" y="66" width="340" height="30" fill="#f6ecc9" stroke="#14232b" stroke-width="2" /></>}
+  <line x1="60" y1="50" x2="400" y2="50" stroke="#14232b" stroke-width="2" /><line x1="60" y1="170" x2="400" y2="170" stroke="#2f6f8f" stroke-width="2.5" /><path d="M150 50 L230 170 Q250 200 256 256" stroke="#b93a0a" stroke-width="2.5" fill="none" /><path d="M230 170 V256" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" fill="none" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="330" y1="164" x2="330" y2="110" marker-end="url(#af)" /><line x1="330" y1="44" x2="330" y2="16" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="30" y1="52" x2="30" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="24" y1="50" x2="56" y2="50"  /><line x1="24" y1="170" x2="56" y2="170"  />{l.lay && <><line x1="426" y1="98" x2="426" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="404" y1="97" x2="434" y2="97"  /><line x1="404" y1="170" x2="434" y2="170"  /></>}</g>
+  <g class="sym"><Sym s={l.X} x={20} y={116} anchor="end" /><Sym s={l.k} x={110} y={l.lay ? 130 : 110} anchor="middle" /><Sym s={l.xn} x={418} y={138} anchor="end" /><Sym s={l.Is} x={150} y={38} anchor="middle" /><Sym s={l.dt0} x={264} y={226} /><Sym s={l.ld} x={110} y={87} anchor="middle" /></g><g class="note"><text x="222" y="190" text-anchor="end">0 °C</text><text x="290" y="150" text-anchor="middle">frozen</text><text x="120" y="226" text-anchor="middle">not frozen</text></g>
+</svg>

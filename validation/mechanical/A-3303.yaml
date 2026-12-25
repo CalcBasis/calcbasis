@@ -1,0 +1,475 @@
+calculation: mechanical/A-3303
+cases:
+- id: A-3303-V1
+  title: I-beam held at close spacing
+  kind: hand_calculation
+  source: M/W = 20·10⁶/2·10⁵ = 100 MPa; b/t = 10 counts as 15; λ_ub = 0.45·(0.35 + 0.048 + 0.46·0.5) = 0.2826; λ_b = 500/100·√(120/70
+    000) = 0.2070.
+  inputs:
+    moment:
+      value: 20.0
+      unit: kN*m
+    net_modulus:
+      value: 200000.0
+      unit: mm**3
+    gross_modulus:
+      value: 210000.0
+      unit: mm**3
+    design_strength:
+      value: 120.0
+      unit: MPa
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    flange_distance:
+      value: 200.0
+      unit: mm
+    effective_length:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      bending_utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      resistance:
+        value: 24.0
+        unit: kN*m
+        rel_tol: 2.0e-06
+      lateral_slenderness:
+        value: 0.207019668
+        unit: '1'
+        rel_tol: 2.0e-06
+      lateral_limit:
+        value: 0.2826
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3303-V2
+  title: With shear and holes in the web
+  kind: hand_calculation
+  source: τ = 60 000·1.2·10⁵/(2.2·10⁷·6) = 54.55 MPa; ·80/(80 − 14) = 66.1 MPa.
+  inputs:
+    moment:
+      value: 20.0
+      unit: kN*m
+    net_modulus:
+      value: 200000.0
+      unit: mm**3
+    gross_modulus:
+      value: 210000.0
+      unit: mm**3
+    design_strength:
+      value: 120.0
+      unit: MPa
+    working_factor:
+      value: 0.9
+      unit: '1'
+    shear:
+      value: 60.0
+      unit: kN
+    static_moment:
+      value: 120000.0
+      unit: mm**3
+    inertia:
+      value: 22000000.0
+      unit: mm**4
+    web_thickness:
+      value: 6.0
+      unit: mm
+    shear_strength:
+      value: 75.0
+      unit: MPa
+    hole_pitch:
+      value: 80.0
+      unit: mm
+    hole_diameter:
+      value: 14.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    flange_distance:
+      value: 200.0
+      unit: mm
+    effective_length:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      bending_utilization:
+        value: 0.925925926
+        unit: '1'
+        rel_tol: 2.0e-06
+      resistance:
+        value: 21.6
+        unit: kN*m
+        rel_tol: 2.0e-06
+      shear_stress:
+        value: 66.1157025
+        unit: MPa
+        rel_tol: 2.0e-06
+      shear_utilization:
+        value: 0.979491889
+        unit: '1'
+        rel_tol: 2.0e-06
+      lateral_slenderness:
+        value: 0.207019668
+        unit: '1'
+        rel_tol: 2.0e-06
+      lateral_limit:
+        value: 0.2826
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.979491889
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3303-V3
+  title: Long span with φ_b
+  kind: hand_calculation
+  source: M/(φ_b·W·R) = 15·10⁶/(0.6·2.1·10⁵·120) = 0.992.
+  inputs:
+    moment:
+      value: 15.0
+      unit: kN*m
+    net_modulus:
+      value: 200000.0
+      unit: mm**3
+    gross_modulus:
+      value: 210000.0
+      unit: mm**3
+    design_strength:
+      value: 120.0
+      unit: MPa
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 5.0
+      unit: mm
+    flange_distance:
+      value: 200.0
+      unit: mm
+    effective_length:
+      value: 3000.0
+      unit: mm
+    load_level: bottom_flange
+    lateral_factor:
+      value: 0.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 75.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      bending_utilization:
+        value: 0.625
+        unit: '1'
+        rel_tol: 2.0e-06
+      resistance:
+        value: 24.0
+        unit: kN*m
+        rel_tol: 2.0e-06
+      lateral_slenderness:
+        value: 1.24211801
+        unit: '1'
+        rel_tol: 2.0e-06
+      lateral_limit:
+        value: 0.4023
+        unit: '1'
+        rel_tol: 2.0e-06
+      stability_utilization:
+        value: 0.992063492
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.992063492
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3303-V4
+  title: Long span without φ_b
+  kind: hand_calculation
+  source: The lateral check stays open.
+  inputs:
+    moment:
+      value: 15.0
+      unit: kN*m
+    net_modulus:
+      value: 200000.0
+      unit: mm**3
+    gross_modulus:
+      value: 210000.0
+      unit: mm**3
+    design_strength:
+      value: 120.0
+      unit: MPa
+    flange_width:
+      value: 120.0
+      unit: mm
+    flange_thickness:
+      value: 6.0
+      unit: mm
+    flange_distance:
+      value: 240.0
+      unit: mm
+    effective_length:
+      value: 3000.0
+      unit: mm
+    load_level: pure_bending
+    flange_joint: riveted_or_bolted
+  expect:
+    warnings:
+    - lateral_buckling_open
+    results:
+      stress:
+        value: 75.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      bending_utilization:
+        value: 0.625
+        unit: '1'
+        rel_tol: 2.0e-06
+      resistance:
+        value: 24.0
+        unit: kN*m
+        rel_tol: 2.0e-06
+      lateral_slenderness:
+        value: 1.03509834
+        unit: '1'
+        rel_tol: 2.0e-06
+      lateral_limit:
+        value: 0.36666
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.625
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3303-V5
+  title: Section only, overloaded
+  kind: hand_calculation
+  source: 30·10⁶/2·10⁵ = 150 MPa.
+  inputs:
+    moment:
+      value: 30.0
+      unit: kN*m
+    net_modulus:
+      value: 200000.0
+      unit: mm**3
+    gross_modulus:
+      value: 210000.0
+      unit: mm**3
+    design_strength:
+      value: 120.0
+      unit: MPa
+  expect:
+    warnings:
+    - lateral_buckling_open
+    - limit_exceeded
+    results:
+      stress:
+        value: 150.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      bending_utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 2.0e-06
+      resistance:
+        value: 24.0
+        unit: kN*m
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3303-B1
+  title: b/t = 35 and h/b = 6
+  kind: boundary
+  source: Both at their limits.
+  inputs:
+    moment:
+      value: 10.0
+      unit: kN*m
+    net_modulus:
+      value: 200000.0
+      unit: mm**3
+    gross_modulus:
+      value: 210000.0
+      unit: mm**3
+    design_strength:
+      value: 120.0
+      unit: MPa
+    flange_width:
+      value: 70.0
+      unit: mm
+    flange_thickness:
+      value: 2.0
+      unit: mm
+    flange_distance:
+      value: 420.0
+      unit: mm
+    effective_length:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 50.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      bending_utilization:
+        value: 0.416666667
+        unit: '1'
+        rel_tol: 2.0e-06
+      resistance:
+        value: 24.0
+        unit: kN*m
+        rel_tol: 2.0e-06
+      lateral_slenderness:
+        value: 0.17744543
+        unit: '1'
+        rel_tol: 2.0e-06
+      lateral_limit:
+        value: 0.2124
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.416666667
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3303-B2
+  title: Lateral slenderness exactly at the limit
+  kind: boundary
+  source: 'No factor needed: l_ef = 0.2826·100/√(R/E).'
+  inputs:
+    moment:
+      value: 10.0
+      unit: kN*m
+    net_modulus:
+      value: 200000.0
+      unit: mm**3
+    gross_modulus:
+      value: 210000.0
+      unit: mm**3
+    design_strength:
+      value: 112.0
+      unit: MPa
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    flange_distance:
+      value: 200.0
+      unit: mm
+    effective_length:
+      value: 706.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 50.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      bending_utilization:
+        value: 0.446428571
+        unit: '1'
+        rel_tol: 2.0e-06
+      resistance:
+        value: 22.4
+        unit: kN*m
+        rel_tol: 2.0e-06
+      lateral_slenderness:
+        value: 0.2826
+        unit: '1'
+        rel_tol: 2.0e-06
+      lateral_limit:
+        value: 0.2826
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.446428571
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3303-R1
+  title: Flange too thin for the rule
+  kind: reject
+  source: b/t = 50.
+  inputs:
+    moment: &id001
+      value: 10.0
+      unit: kN*m
+    net_modulus: &id004
+      value: 200000.0
+      unit: mm**3
+    gross_modulus: &id002
+      value: 210000.0
+      unit: mm**3
+    design_strength: &id003
+      value: 120.0
+      unit: MPa
+    flange_width:
+      value: 150.0
+      unit: mm
+    flange_thickness:
+      value: 3.0
+      unit: mm
+    flange_distance:
+      value: 300.0
+      unit: mm
+    effective_length:
+      value: 500.0
+      unit: mm
+  expect_error: out_of_scope
+- id: A-3303-R2
+  title: Net modulus above the gross one
+  kind: reject
+  source: Values swapped.
+  inputs:
+    moment: *id001
+    net_modulus:
+      value: 300000.0
+      unit: mm**3
+    gross_modulus: *id002
+    design_strength: *id003
+  expect_error: invalid_value
+- id: A-3303-R3
+  title: Shear without the web
+  kind: reject
+  source: S, I, t_w and R_s are needed.
+  inputs:
+    moment: *id001
+    net_modulus: *id004
+    gross_modulus: *id002
+    design_strength: *id003
+    shear:
+      value: 30.0
+      unit: kN
+  expect_error: missing_input
