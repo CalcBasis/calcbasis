@@ -1,0 +1,140 @@
+calculation: mechanical/Q-9105
+cases:
+- id: Q-9105-V1
+  title: Fan drive started against a damper
+  kind: hand_calculation
+  source: Slip loss integrated over the start; the pause from the peak that repeated starts settle at.
+  inputs:
+    inertia: 1.5 kg*m**2
+    speed: 1480 rpm
+    motor_torque: 600 N*m
+    load_torque: 100 N*m
+    rotor_heat_capacity: 6 kJ/K
+    allowed_rise: 80 delta_degC
+    cooling_time: 20 min
+  expect:
+    no_warnings: true
+    results:
+      start_time:
+        value: 0.464955713
+        unit: s
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 18.0153179
+        unit: kJ
+        rel_tol: 1.0e-06
+      rotor_heat:
+        value: 21.6183815
+        unit: kJ
+        rel_tol: 1.0e-06
+      stator_heat:
+        value: 21.6183815
+        unit: kJ
+        rel_tol: 1.0e-06
+      rotor_rise:
+        value: 3.60306358
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      starts_in_a_row:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_between_starts:
+        value: 0.92168077
+        unit: min
+        rel_tol: 1.0e-06
+      starts_per_hour:
+        value: 65.0984613
+        unit: 1/hour
+        rel_tol: 1.0e-06
+- id: Q-9105-V2
+  title: Heavy flywheel
+  kind: hand_calculation
+  source: Slip loss integrated over the start; the pause from the peak that repeated starts settle at.
+  inputs:
+    inertia: 40 kg*m**2
+    speed: 1480 rpm
+    motor_torque: 600 N*m
+    load_torque: 50 N*m
+    stator_ratio: 0.8
+    rotor_heat_capacity: 6 kJ/K
+    allowed_rise: 80 delta_degC
+    cooling_time: 20 min
+  expect:
+    warnings:
+    - too_hot
+    results:
+      start_time:
+        value: 11.2716536
+        unit: s
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 480.408477
+        unit: kJ
+        rel_tol: 1.0e-06
+      rotor_heat:
+        value: 524.081975
+        unit: kJ
+        rel_tol: 1.0e-06
+      stator_heat:
+        value: 419.26558
+        unit: kJ
+        rel_tol: 1.0e-06
+      rotor_rise:
+        value: 87.3469959
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      starts_in_a_row:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-9105-B1
+  title: Unloaded start
+  kind: boundary
+  source: The rotor takes as much heat as the drive gains in kinetic energy.
+  inputs:
+    inertia: 1.5 kg*m**2
+    speed: 1480 rpm
+    motor_torque: 600 N*m
+  expect:
+    no_warnings: true
+    results:
+      rotor_heat:
+        value: 18.0153179
+        unit: kJ
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 18.0153179
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: Q-9105-R1
+  title: Motor too weak
+  kind: reject
+  source: Load torque of 600 N·m.
+  inputs:
+    inertia: 1.5 kg*m**2
+    speed: 1480 rpm
+    motor_torque: 600 N*m
+    load_torque: 600 N*m
+  expect_error: out_of_scope
+- id: Q-9105-R2
+  title: Heat capacity missing
+  kind: reject
+  source: A limit was given.
+  inputs:
+    inertia: 1.5 kg*m**2
+    speed: 1480 rpm
+    motor_torque: 600 N*m
+    allowed_rise: 80 delta_degC
+  expect_error: missing_input
+- id: Q-9105-R3
+  title: Limit missing
+  kind: reject
+  source: Only the cooling time.
+  inputs:
+    inertia: 1.5 kg*m**2
+    speed: 1480 rpm
+    motor_torque: 600 N*m
+    rotor_heat_capacity: 6 kJ/K
+    cooling_time: 20 min
+  expect_error: missing_input

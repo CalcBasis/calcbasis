@@ -668,21 +668,21 @@ vapour pressure and condensation inside the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 127 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 176 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 13 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 21 |
-| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 14 |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 13 |
-| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 16 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 13 |
-| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 15 |
-| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 8 |
-| [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 14 |
+| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 14 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 36 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 18 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 16 |
+| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 21 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 24 |
+| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 19 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 9 |
+| [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 19 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
@@ -705,7 +705,15 @@ ballast, motor load, thermodynamic pump tests, Thoma number, balance drums, seal
 diaphragm pumps, peristaltic pumps, priming time, primary and secondary loops, pressure zones of tall buildings,
 refrigeration compressors, liquid ring pumps, steam turbine drives, loads on foundations, liquid jet pumps, hand pumps,
 hydraulic power recovery, fan laws, the fan efficiency of the European Union, axial fan thrust, duct thrust, acoustic
-resonance of compressor pipes, air cycle refrigeration, and the noise of pumps, fans, motors and plant rooms.
+resonance of compressor pipes, air cycle refrigeration, the noise of pumps, fans, motors and plant rooms, slurry pumps
+in series, thrust of multistage and vertical pumps, sealless pumps, pipeline filling, compressors in parallel and at
+reduced flow, compressor impellers and vaneless diffusers, indicator diagrams, compressor flywheels, hydraulic rams,
+real gas polytropic work, anti-surge recycle, surge at a trip, axial compressor stages, sliding vane compressors, fan
+blade stress, separation of critical speeds, radial thrust, slurry pumps, bearing housings, pulsation dampeners, pumps as
+turbines, storm water storage, the first choice of a centrifugal compressor, air ejectors, motors at part load,
+the number of stages, slip factors, disc friction, trash racks, equivalent duct diameters, duct leakage classes, surge
+stability, Roots pumps with a backing pump, radial inflow turbines, margins of a pump, inducers, the impeller eye,
+casing walls, air lift pumps, blade angles of axial fans, voltage unbalance and the heat of motor starts.
 
 </details>
 

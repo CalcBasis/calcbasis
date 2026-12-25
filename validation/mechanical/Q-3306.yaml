@@ -1,0 +1,123 @@
+calculation: mechanical/Q-3306
+cases:
+- id: Q-3306-V1
+  title: Cold pump without a limit
+  kind: hand_calculation
+  source: 250 W over 4.2 W/K.
+  inputs:
+    friction_power: 250 W
+    surface: 0.35 m**2
+    heat_transfer: 12 W/(m**2*K)
+    ambient_temperature: 30 degC
+  expect:
+    no_warnings: true
+    results:
+      natural_temperature:
+        value: 89.5238095
+        unit: degC
+        rel_tol: 1.0e-06
+      heat:
+        value: 250.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: Q-3306-V2
+  title: Hot oil pump with cooling water
+  kind: hand_calculation
+  source: 400 W come in along the shaft, limit 70 °C, water warms by 10 K.
+  inputs:
+    friction_power: 250 W
+    surface: 0.35 m**2
+    heat_transfer: 12 W/(m**2*K)
+    ambient_temperature: 30 degC
+    conducted_heat: 400 W
+    allowed_temperature: 70 degC
+    water_rise: 10 delta_degC
+  expect:
+    warnings:
+    - cooling_needed
+    results:
+      natural_temperature:
+        value: 184.761905
+        unit: degC
+        rel_tol: 1.0e-06
+      heat:
+        value: 650.0
+        unit: W
+        rel_tol: 1.0e-06
+      air_heat:
+        value: 168.0
+        unit: W
+        rel_tol: 1.0e-06
+      cooling_power:
+        value: 482.0
+        unit: W
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 0.693947872
+        unit: L/min
+        rel_tol: 1.0e-06
+      needed_surface:
+        value: 1.35416667
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: Q-3306-V3
+  title: Fan on the shaft
+  kind: hand_calculation
+  source: 40 W/(m²·K) keep it cool.
+  inputs:
+    friction_power: 250 W
+    surface: 0.35 m**2
+    heat_transfer: 40 W/(m**2*K)
+    ambient_temperature: 30 degC
+    allowed_temperature: 70 degC
+  expect:
+    no_warnings: true
+    results:
+      natural_temperature:
+        value: 47.8571429
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_power:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-06
+      needed_surface:
+        value: 0.15625
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: Q-3306-B1
+  title: Surface that just suffices
+  kind: boundary
+  source: Limit equal to the natural temperature.
+  inputs:
+    friction_power: 168 W
+    surface: 0.35 m**2
+    heat_transfer: 12 W/(m**2*K)
+    ambient_temperature: 30 degC
+    allowed_temperature: 70 degC
+  expect:
+    no_warnings: true
+    results:
+      natural_temperature:
+        value: 70.0
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_power:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-06
+      needed_surface:
+        value: 0.35
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: Q-3306-R1
+  title: Limit below the air
+  kind: reject
+  source: 25 °C in air of 30 °C.
+  inputs:
+    friction_power: 250 W
+    surface: 0.35 m**2
+    heat_transfer: 12 W/(m**2*K)
+    ambient_temperature: 30 degC
+    allowed_temperature: 25 degC
+  expect_error: out_of_scope

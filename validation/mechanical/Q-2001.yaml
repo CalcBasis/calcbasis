@@ -1,0 +1,205 @@
+calculation: mechanical/Q-2001
+cases:
+- id: Q-2001-V1
+  title: Transfer pump with margins
+  kind: hand_calculation
+  source: Crossing of the two curves found by a root search.
+  inputs:
+    duty_flow: 100 m**3/h
+    static_head: 20 m
+    friction_head: 15 m
+    flow_margin: 1.1
+    head_margin: 1.05
+    pump_head: 42 m
+    shutoff_head: 50 m
+    best_flow: 115 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      rated_flow:
+        value: 110.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      rated_head:
+        value: 40.0575
+        unit: m
+        rel_tol: 1.0e-06
+      duty_head:
+        value: 35.0
+        unit: m
+        rel_tol: 1.0e-06
+      running_flow:
+        value: 117.819579
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      running_head:
+        value: 40.8221797
+        unit: m
+        rel_tol: 1.0e-06
+      throttled_head:
+        value: 8.38842975
+        unit: m
+        rel_tol: 1.0e-06
+      throttled_share:
+        value: 0.193333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      running_over_best:
+        value: 1.02451808
+        unit: '1'
+        rel_tol: 1.0e-06
+      duty_over_best:
+        value: 0.869565217
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2001-V2
+  title: Oversized pump
+  kind: hand_calculation
+  source: 60 m where 42 m would do.
+  inputs:
+    duty_flow: 100 m**3/h
+    static_head: 20 m
+    friction_head: 15 m
+    flow_margin: 1.1
+    head_margin: 1.05
+    pump_head: 60 m
+    shutoff_head: 72 m
+  expect:
+    warnings:
+    - oversized
+    results:
+      rated_flow:
+        value: 110.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      rated_head:
+        value: 40.0575
+        unit: m
+        rel_tol: 1.0e-06
+      duty_head:
+        value: 35.0
+        unit: m
+        rel_tol: 1.0e-06
+      running_flow:
+        value: 144.461027
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      running_head:
+        value: 51.3034826
+        unit: m
+        rel_tol: 1.0e-06
+      throttled_head:
+        value: 27.0826446
+        unit: m
+        rel_tol: 1.0e-06
+      throttled_share:
+        value: 0.436235357
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2001-V3
+  title: Pump too small
+  kind: hand_calculation
+  source: Shut-off head of 34 m.
+  inputs:
+    duty_flow: 100 m**3/h
+    static_head: 20 m
+    friction_head: 15 m
+    flow_margin: 1.1
+    head_margin: 1.05
+    pump_head: 28 m
+    shutoff_head: 34 m
+  expect:
+    warnings:
+    - too_small
+    results:
+      rated_flow:
+        value: 110.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      rated_head:
+        value: 40.0575
+        unit: m
+        rel_tol: 1.0e-06
+      duty_head:
+        value: 35.0
+        unit: m
+        rel_tol: 1.0e-06
+      running_flow:
+        value: 83.7525686
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      running_head:
+        value: 30.5217391
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-2001-B1
+  title: No margins, pump that fits
+  kind: boundary
+  source: Runs at the duty point with nothing to throttle.
+  inputs:
+    duty_flow: 100 m**3/h
+    static_head: 20 m
+    friction_head: 15 m
+    pump_head: 35 m
+    shutoff_head: 45 m
+  expect:
+    no_warnings: true
+    results:
+      rated_flow:
+        value: 100.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      rated_head:
+        value: 35.0
+        unit: m
+        rel_tol: 1.0e-06
+      running_flow:
+        value: 100.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      running_head:
+        value: 35.0
+        unit: m
+        rel_tol: 1.0e-06
+      throttled_head:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+- id: Q-2001-R1
+  title: Static head not reached
+  kind: reject
+  source: Shut-off head of 19 m.
+  inputs:
+    duty_flow: 100 m**3/h
+    static_head: 20 m
+    friction_head: 15 m
+    flow_margin: 1.1
+    head_margin: 1.05
+    pump_head: 15 m
+    shutoff_head: 19 m
+  expect_error: out_of_scope
+- id: Q-2001-R2
+  title: Rising curve
+  kind: reject
+  source: Shut-off head below the head at the rated flow.
+  inputs:
+    duty_flow: 100 m**3/h
+    static_head: 20 m
+    friction_head: 15 m
+    flow_margin: 1.1
+    head_margin: 1.05
+    pump_head: 42 m
+    shutoff_head: 40 m
+  expect_error: invalid_value
+- id: Q-2001-R3
+  title: Half a pump curve
+  kind: reject
+  source: Only one point.
+  inputs:
+    duty_flow: 100 m**3/h
+    static_head: 20 m
+    friction_head: 15 m
+    flow_margin: 1.1
+    head_margin: 1.05
+    pump_head: 42 m
+  expect_error: missing_input

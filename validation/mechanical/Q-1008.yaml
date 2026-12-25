@@ -1,0 +1,168 @@
+calculation: mechanical/Q-1008
+cases:
+- id: Q-1008-V1
+  title: Boiler feed pump of 600 m
+  kind: hand_calculation
+  source: Stages counted up until both limits hold.
+  inputs:
+    flow: 90 m**3/h
+    head: 600 m
+    speed: 2950 rpm
+    least_specific_speed: 20
+    head_coefficient: 0.5
+    largest_tip_speed: 45 m/s
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_specific_speed:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_tip_speed:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stage_head:
+        value: 60.0
+        unit: m
+        rel_tol: 1.0e-06
+      stage_specific_speed:
+        value: 21.6360802
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 34.3044895
+        unit: m/s
+        rel_tol: 1.0e-06
+      impeller_diameter:
+        value: 222.090674
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-1008-V2
+  title: Diameter decides
+  kind: hand_calculation
+  source: Impellers of at most 200 mm.
+  inputs:
+    flow: 250 m**3/h
+    head: 600 m
+    speed: 2950 rpm
+    least_specific_speed: 20
+    head_coefficient: 0.5
+    largest_tip_speed: 45 m/s
+    largest_diameter: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_specific_speed:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_tip_speed:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stage_head:
+        value: 46.1538462
+        unit: m
+        rel_tol: 1.0e-06
+      stage_specific_speed:
+        value: 43.9020547
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 30.0870276
+        unit: m/s
+        rel_tol: 1.0e-06
+      impeller_diameter:
+        value: 194.786407
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-1008-V3
+  title: Long shaft
+  kind: hand_calculation
+  source: Small flow at 1450 rpm.
+  inputs:
+    flow: 60 m**3/h
+    head: 600 m
+    speed: 1450 rpm
+    least_specific_speed: 12
+    head_coefficient: 0.5
+    largest_tip_speed: 45 m/s
+  expect:
+    warnings:
+    - many_stages
+    results:
+      stages:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_specific_speed:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_tip_speed:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stage_head:
+        value: 37.5
+        unit: m
+        rel_tol: 1.0e-06
+      stage_specific_speed:
+        value: 12.3529
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 27.1200802
+        unit: m/s
+        rel_tol: 1.0e-06
+      impeller_diameter:
+        value: 357.210606
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-1008-B1
+  title: One stage is enough
+  kind: boundary
+  source: 30 m at 90 m³/h.
+  inputs:
+    flow: 90 m**3/h
+    head: 30 m
+    speed: 2950 rpm
+    least_specific_speed: 20
+    head_coefficient: 0.5
+    largest_tip_speed: 45 m/s
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stage_head:
+        value: 30.0
+        unit: m
+        rel_tol: 1.0e-06
+      stages_tip_speed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1008-R1
+  title: Flow far too small
+  kind: reject
+  source: 0.01 m³/h.
+  inputs:
+    flow: 0.01 m**3/h
+    head: 600 m
+    speed: 2950 rpm
+    least_specific_speed: 20
+    head_coefficient: 0.5
+    largest_tip_speed: 45 m/s
+  expect_error: out_of_scope

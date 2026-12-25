@@ -339243,7 +339243,7 @@
       "group": "crane-girders",
       "slug": "k-3010-box-girder-distortion",
       "guidance": "Use this when the crane rail stands over one web of a box girder, or to choose the distance and thickness of the diaphragms. Without diaphragms a thin box loses its shape easily. A few thin full plates near the wheels are enough to hold it. It is part of the hosted service.",
-      "updated": "2026-12-25T05:07:00+00:00",
+      "updated": "2026-12-25T05:15:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -339756,7 +339756,7 @@
       "group": "crane-booms",
       "slug": "k-4014-superlift-boom-mast",
       "guidance": "Use this to plan a heavy lift with a superlift mast, or to see how much counterweight a longer radius needs. A larger mast radius lowers the needed weight, but it raises the pull of the back stay. Run the case without load as well, because the hanging weight must then rest on the ground. It is part of the hosted service.",
-      "updated": "2026-12-25T05:07:00+00:00",
+      "updated": "2026-12-25T05:15:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -339810,6 +339810,481 @@
               "back_stay": {
                 "value": 100.0,
                 "unit": "kN",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/K-4111",
+      "name": "Telescopic boom buckling with extension cylinder and ropes",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Buckling factors of a telescopic boom to the side and in the luffing plane when extension cylinders, extension ropes and the hoist rope take part of the push or add to it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sections",
+          "description": "Boom sections from the foot to the head, with the length that shows.",
+          "kind": "table",
+          "required": true,
+          "symbol": "sections",
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Length that shows.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "l_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "l_{i}"
+            },
+            {
+              "name": "inertia_side",
+              "description": "Second moment of area for bending to the side.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "I_yi",
+              "unit": "cm**4",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "cm**4"
+              },
+              "symbol_latex": "I_{\\mathrm{yi}}"
+            },
+            {
+              "name": "inertia_luffing",
+              "description": "Second moment of area for bending in the luffing plane.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "I_xi",
+              "unit": "cm**4",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "cm**4"
+              },
+              "symbol_latex": "I_{\\mathrm{xi}}"
+            },
+            {
+              "name": "line_mass",
+              "description": "Mass of the boom for each metre there.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "q_i",
+              "unit": "kg/m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kg/m"
+              },
+              "symbol_latex": "q_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 8,
+          "symbol_latex": "\\mathrm{sections}"
+        },
+        {
+          "name": "boom_angle",
+          "description": "Angle of the boom above the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "head_push",
+          "description": "Push of the load along the boom at its head, without the rope forces.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_0",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_0"
+        },
+        {
+          "name": "links",
+          "description": "Cylinders and ropes along the boom, such as an extension cylinder, extension ropes or the hoist rope.",
+          "kind": "table",
+          "required": false,
+          "symbol": "links",
+          "row_fields": [
+            {
+              "name": "start",
+              "description": "Lower end, from the boom foot.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x_1",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "symbol_latex": "x_1"
+            },
+            {
+              "name": "end",
+              "description": "Upper end, from the boom foot.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x_2",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "x_{2}"
+            },
+            {
+              "name": "push",
+              "description": "Push that it takes off the boom. A rope that pulls is negative.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "C",
+              "unit": "kN",
+              "symbol_latex": "C"
+            }
+          ],
+          "min_rows": 0,
+          "max_rows": 8,
+          "symbol_latex": "\\mathrm{links}"
+        },
+        {
+          "name": "cylinder_place",
+          "description": "Distance of the luffing cylinder from the boom foot.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x_{c}"
+        },
+        {
+          "name": "cylinder_relief",
+          "description": "Push that the luffing cylinder takes off the boom below it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "cylinder square to the boom",
+            "unit": "kN"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "wanted_factor",
+          "description": "Wanted buckling factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "first value, the code for the crane sets it",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 400.0,
+            "unit": "GPa"
+          },
+          "default": {
+            "value": 210.0,
+            "reason": "steel",
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "side_factor",
+          "description": "Buckling factor to the side.",
+          "unit": "1",
+          "symbol": "ν_y",
+          "symbol_latex": "\\nu_{y}"
+        },
+        {
+          "name": "luffing_factor",
+          "description": "Buckling factor in the luffing plane.",
+          "unit": "1",
+          "symbol": "ν_x",
+          "symbol_latex": "\\nu_{x}"
+        },
+        {
+          "name": "utilization",
+          "description": "Wanted factor over the smaller of both.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "side_gain",
+          "description": "Effect of cylinders and ropes to the side.",
+          "unit": "1",
+          "symbol": "k_y",
+          "symbol_latex": "k_y"
+        },
+        {
+          "name": "luffing_gain",
+          "description": "Effect of cylinders and ropes in the luffing plane.",
+          "unit": "1",
+          "symbol": "k_x",
+          "symbol_latex": "k_{x}"
+        },
+        {
+          "name": "side_growth",
+          "description": "Growth of the side moment from the push.",
+          "unit": "1",
+          "symbol": "φ_y",
+          "symbol_latex": "\\varphi_y"
+        },
+        {
+          "name": "luffing_growth",
+          "description": "Growth of the moment in the luffing plane.",
+          "unit": "1",
+          "symbol": "φ_x",
+          "symbol_latex": "\\varphi_x"
+        },
+        {
+          "name": "side_length",
+          "description": "Buckling length to the side for the foot section and the push at the foot.",
+          "unit": "m",
+          "symbol": "l_k",
+          "symbol_latex": "l_k"
+        },
+        {
+          "name": "boom_length",
+          "description": "Length of the boom.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "largest_push",
+          "description": "Largest push in the boom sections.",
+          "unit": "kN",
+          "symbol": "N_max",
+          "symbol_latex": "N_{max}"
+        },
+        {
+          "name": "least_push",
+          "description": "Smallest push in the boom sections. Negative: pull.",
+          "unit": "kN",
+          "symbol": "N_min",
+          "symbol_latex": "N_{\\min}"
+        },
+        {
+          "name": "foot_push",
+          "description": "Push of the boom sections at the foot.",
+          "unit": "kN",
+          "symbol": "N_f",
+          "symbol_latex": "N_f"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "side_plain",
+          "description": "Factor to the side if the boom itself carries the outer push.",
+          "unit": "1",
+          "symbol": "ν_y0",
+          "symbol_latex": "\\nu_{\\mathrm{y0}}"
+        },
+        {
+          "name": "luffing_plain",
+          "description": "The same in the luffing plane.",
+          "unit": "1",
+          "symbol": "ν_x0",
+          "symbol_latex": "\\nu_{\\mathrm{x0}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N_a(x) = N_0 + g·sin θ·Σ q·l above x, less Z below x_c",
+          "latex": "N_a(x) = N_0 + g \\sin\\theta \\sum_{above \\; x} q_i l_i - Z \\; (x < x_c)"
+        },
+        {
+          "text": "N(x) = N_a(x) − Σ C_j for x_1j < x < x_2j",
+          "latex": "N(x) = N_a(x) - \\sum C_j \\; (x_{1j} < x < x_{2j})"
+        },
+        {
+          "text": "½·∫ E·I·y''² dx = ν·[½·∫ N·y'² dx + ½·Σ C_j·(y_2j − y_1j)²/(x_2j − x_1j)]",
+          "latex": "\\frac{1}{2} \\int E I y''^2 \\, dx = \\nu \\left[ \\frac{1}{2} \\int N y'^2 \\, dx + \\frac{1}{2} \\sum \\frac{C_j (y_{2j} - y_{1j})^2}{x_{2j} - x_{1j}} \\right]"
+        },
+        {
+          "text": "side: y = y' = 0 at the foot; luffing: y = 0 at the foot and at x_c",
+          "latex": "y(0) = y'(0) = 0 \\text{ to the side}, \\quad y(0) = y(x_c) = 0 \\text{ in the luffing plane}"
+        },
+        {
+          "text": "φ = 1/(1 − 1/ν), k = ν/ν_0, ν_0: all C_j = 0",
+          "latex": "\\varphi = \\frac{1}{1 - \\frac{1}{\\nu}}, \\quad k = \\frac{\\nu}{\\nu_0}"
+        },
+        {
+          "text": "l_k = π·√(E·I_y1/(ν_y·N_a(0)))",
+          "latex": "l_k = \\pi \\sqrt{\\frac{E I_{y1}}{\\nu_y N_a(0)}}"
+        }
+      ],
+      "assumptions": [
+        "Cylinders and ropes stay straight between their ends, and the ends follow the boom.",
+        "The load at the head keeps its direction. All forces grow together.",
+        "The sections join without play. The overlap counts with the section that shows."
+      ],
+      "limitations": [
+        "Only two ends of a cylinder count. If guides hold it to the boom between them, the cylinder bends with the boom and helps less. The cylinder itself can buckle too.",
+        "Play in the wear pads bends the boom from the start, see mechanical/K-4110.",
+        "The wanted factor is not a value of a standard.",
+        "The luffing cylinder gives no hold to the side. Its own push is taken in a fixed direction."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of rigid bodies",
+          "license_status": "own_derivation",
+          "note": "Balance of forces and moments, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-4106",
+        "mechanical/K-4110",
+        "mechanical/K-4101",
+        "mechanical/K-4109",
+        "mechanical/K-4004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "telescopic boom extension cylinder buckling",
+        "extension rope effect on boom stability",
+        "telescopic boom buckling factor luffing plane",
+        "hoist rope force stabilizes boom",
+        "stepped column with inner cylinder",
+        "伸缩臂 伸缩油缸 稳定",
+        "伸缩绳 对 伸缩臂 稳定 影响",
+        "伸缩臂 变幅平面 屈曲",
+        "起升绳 稳定作用 吊臂"
+      ],
+      "group": "crane-booms",
+      "slug": "k-4111-telescopic-boom-supports",
+      "guidance": "Use this for a truck crane boom that an inner cylinder and ropes extend. First run it without cylinders and ropes, then add them to see how much they change the buckling factors. The hoist rope helps to the side, because its pull points back to the foot. It is part of the hosted service.",
+      "updated": "2026-12-25T05:44:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "cfc8a6f94a6b8542",
+      "featured_case": "K-4111-6",
+      "featured_cases": [
+        {
+          "id": "K-4111-6",
+          "title": "Cylinder takes the whole push",
+          "kind": "hand_calculation",
+          "source": "Boom without push, head force at the head of a straight strut: ν_y = 3·E·I/(L²·C), by hand",
+          "inputs": {
+            "boom_angle": "0 deg",
+            "head_push": "100 kN",
+            "cylinder_place": "2 m",
+            "sections": [
+              {
+                "length": "10.0 m",
+                "inertia_side": "10000.0 cm^4",
+                "inertia_luffing": "10000.0 cm^4",
+                "line_mass": "0.0 kg/m"
+              }
+            ],
+            "links": [
+              {
+                "start": "0.0 m",
+                "end": "10.0 m",
+                "push": "100.0 kN"
+              }
+            ]
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "side_factor": {
+                "value": 6.3,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "side_plain": {
+                "value": 5.18154231,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "largest_push": {
+                "value": 0.0,
+                "unit": "kN",
+                "abs_tol": 1e-06
+              },
+              "foot_push": {
+                "value": 0.0,
+                "unit": "kN",
+                "abs_tol": 1e-06
+              },
+              "boom_length": {
+                "value": 10.0,
+                "unit": "m",
                 "rel_tol": 1e-05
               }
             }
@@ -340277,7 +340752,7 @@
       "group": "crane-stability",
       "slug": "k-6006-turntable-frame-strength",
       "guidance": "Use this for the turntable of a truck, crawler or harbour crane with two main beams. Enter the forces of one load case, first with the load and then without it. The section behind the ring often governs without load, because only the counterweight acts there. It is part of the hosted service.",
-      "updated": "2026-12-25T05:07:00+00:00",
+      "updated": "2026-12-25T05:15:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -340802,7 +341277,7 @@
       "group": "crane-stability",
       "slug": "k-6101-crossed-portal-frame",
       "guidance": "Use this for the first sizing of a harbour crane portal with four legs below a slewing ring. Compare the result with and without ties, because ties lower the moment of the legs and the spread of the feet. Check the tilt of the ring against the limit of its maker. It is part of the hosted service.",
-      "updated": "2026-12-25T05:09:15+00:00",
+      "updated": "2026-12-25T05:15:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -341468,7 +341943,7 @@
       "group": "crane-stability",
       "slug": "k-6107-quay-portal-sway",
       "guidance": "Use this for the frame of a quay crane along the rail, for wind along the quay, for braking of the travel drive or to compare the sway stiffness of two designs. A higher portal beam lets taller trucks pass but makes the crane softer. The upper legs often govern. It is part of the hosted service.",
-      "updated": "2026-12-25T05:09:15+00:00",
+      "updated": "2026-12-25T05:15:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -341945,7 +342420,7 @@
       "group": "crane-girders",
       "slug": "k-6113-unloader-bridge-girder",
       "guidance": "Use this for a ship unloader, a stockyard bridge or a gantry crane with long overhangs. Look at the smallest leg loads too, because the trolley at one tip can lift the other leg. The stress range over the legs is the start of a fatigue check. It is part of the hosted service.",
-      "updated": "2026-12-25T05:07:00+00:00",
+      "updated": "2026-12-25T05:15:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -342398,7 +342873,7 @@
       "group": "crane-stability",
       "slug": "k-8007-slewing-ring-raceway",
       "guidance": "Use this to compare slewing rings or to check a ring when the crane gets a new boom. Take the allowable pressure from the maker, with a margin for supports that bend. Play raises the load of the worst ball, so run the check with the play of a worn ring too. It is part of the hosted service.",
-      "updated": "2026-12-25T05:07:00+00:00",
+      "updated": "2026-12-25T05:15:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -342440,481 +342915,6 @@
                 "value": 100.0,
                 "unit": "1",
                 "rel_tol": 1e-06
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mechanical/K-4111",
-      "name": "Telescopic boom buckling with extension cylinder and ropes",
-      "version": "1.0.0",
-      "tier": "cloud",
-      "availability": "hosted",
-      "summary": "Buckling factors of a telescopic boom to the side and in the luffing plane when extension cylinders, extension ropes and the hoist rope take part of the push or add to it.",
-      "review_status": "community_verification",
-      "inputs": [
-        {
-          "name": "sections",
-          "description": "Boom sections from the foot to the head, with the length that shows.",
-          "kind": "table",
-          "required": true,
-          "symbol": "sections",
-          "row_fields": [
-            {
-              "name": "length",
-              "description": "Length that shows.",
-              "kind": "quantity",
-              "required": true,
-              "symbol": "l_i",
-              "unit": "m",
-              "range": {
-                "hard_min": 0.0,
-                "hard_min_exclusive": true,
-                "unit": "m"
-              },
-              "symbol_latex": "l_{i}"
-            },
-            {
-              "name": "inertia_side",
-              "description": "Second moment of area for bending to the side.",
-              "kind": "quantity",
-              "required": true,
-              "symbol": "I_yi",
-              "unit": "cm**4",
-              "range": {
-                "hard_min": 0.0,
-                "hard_min_exclusive": true,
-                "unit": "cm**4"
-              },
-              "symbol_latex": "I_{\\mathrm{yi}}"
-            },
-            {
-              "name": "inertia_luffing",
-              "description": "Second moment of area for bending in the luffing plane.",
-              "kind": "quantity",
-              "required": true,
-              "symbol": "I_xi",
-              "unit": "cm**4",
-              "range": {
-                "hard_min": 0.0,
-                "hard_min_exclusive": true,
-                "unit": "cm**4"
-              },
-              "symbol_latex": "I_{\\mathrm{xi}}"
-            },
-            {
-              "name": "line_mass",
-              "description": "Mass of the boom for each metre there.",
-              "kind": "quantity",
-              "required": true,
-              "symbol": "q_i",
-              "unit": "kg/m",
-              "range": {
-                "hard_min": 0.0,
-                "hard_min_exclusive": false,
-                "unit": "kg/m"
-              },
-              "symbol_latex": "q_{i}"
-            }
-          ],
-          "min_rows": 1,
-          "max_rows": 8,
-          "symbol_latex": "\\mathrm{sections}"
-        },
-        {
-          "name": "boom_angle",
-          "description": "Angle of the boom above the ground.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "θ",
-          "unit": "deg",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": false,
-            "hard_max": 90.0,
-            "unit": "deg"
-          },
-          "symbol_latex": "\\theta"
-        },
-        {
-          "name": "head_push",
-          "description": "Push of the load along the boom at its head, without the rope forces.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "N_0",
-          "unit": "kN",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": false,
-            "unit": "kN"
-          },
-          "symbol_latex": "N_0"
-        },
-        {
-          "name": "links",
-          "description": "Cylinders and ropes along the boom, such as an extension cylinder, extension ropes or the hoist rope.",
-          "kind": "table",
-          "required": false,
-          "symbol": "links",
-          "row_fields": [
-            {
-              "name": "start",
-              "description": "Lower end, from the boom foot.",
-              "kind": "quantity",
-              "required": true,
-              "symbol": "x_1",
-              "unit": "m",
-              "range": {
-                "hard_min": 0.0,
-                "hard_min_exclusive": false,
-                "unit": "m"
-              },
-              "symbol_latex": "x_1"
-            },
-            {
-              "name": "end",
-              "description": "Upper end, from the boom foot.",
-              "kind": "quantity",
-              "required": true,
-              "symbol": "x_2",
-              "unit": "m",
-              "range": {
-                "hard_min": 0.0,
-                "hard_min_exclusive": true,
-                "unit": "m"
-              },
-              "symbol_latex": "x_{2}"
-            },
-            {
-              "name": "push",
-              "description": "Push that it takes off the boom. A rope that pulls is negative.",
-              "kind": "quantity",
-              "required": true,
-              "symbol": "C",
-              "unit": "kN",
-              "symbol_latex": "C"
-            }
-          ],
-          "min_rows": 0,
-          "max_rows": 8,
-          "symbol_latex": "\\mathrm{links}"
-        },
-        {
-          "name": "cylinder_place",
-          "description": "Distance of the luffing cylinder from the boom foot.",
-          "kind": "quantity",
-          "required": true,
-          "symbol": "x_c",
-          "unit": "m",
-          "range": {
-            "hard_min": 0.0,
-            "hard_min_exclusive": true,
-            "unit": "m"
-          },
-          "symbol_latex": "x_{c}"
-        },
-        {
-          "name": "cylinder_relief",
-          "description": "Push that the luffing cylinder takes off the boom below it.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "Z",
-          "unit": "kN",
-          "default": {
-            "value": 0.0,
-            "reason": "cylinder square to the boom",
-            "unit": "kN"
-          },
-          "symbol_latex": "Z"
-        },
-        {
-          "name": "wanted_factor",
-          "description": "Wanted buckling factor.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "ν",
-          "unit": "1",
-          "range": {
-            "hard_min": 1.0,
-            "hard_min_exclusive": false,
-            "hard_max": 10.0,
-            "unit": "1"
-          },
-          "default": {
-            "value": 2.0,
-            "reason": "first value, the code for the crane sets it",
-            "unit": "1"
-          },
-          "symbol_latex": "\\nu"
-        },
-        {
-          "name": "elastic_modulus",
-          "description": "Elastic modulus.",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "E",
-          "unit": "GPa",
-          "range": {
-            "hard_min": 1.0,
-            "hard_min_exclusive": false,
-            "hard_max": 400.0,
-            "unit": "GPa"
-          },
-          "default": {
-            "value": 210.0,
-            "reason": "steel",
-            "unit": "GPa"
-          },
-          "symbol_latex": "E"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "side_factor",
-          "description": "Buckling factor to the side.",
-          "unit": "1",
-          "symbol": "ν_y",
-          "symbol_latex": "\\nu_{y}"
-        },
-        {
-          "name": "luffing_factor",
-          "description": "Buckling factor in the luffing plane.",
-          "unit": "1",
-          "symbol": "ν_x",
-          "symbol_latex": "\\nu_{x}"
-        },
-        {
-          "name": "utilization",
-          "description": "Wanted factor over the smaller of both.",
-          "unit": "percent",
-          "symbol": "η",
-          "symbol_latex": "\\eta"
-        },
-        {
-          "name": "side_gain",
-          "description": "Effect of cylinders and ropes to the side.",
-          "unit": "1",
-          "symbol": "k_y",
-          "symbol_latex": "k_y"
-        },
-        {
-          "name": "luffing_gain",
-          "description": "Effect of cylinders and ropes in the luffing plane.",
-          "unit": "1",
-          "symbol": "k_x",
-          "symbol_latex": "k_{x}"
-        },
-        {
-          "name": "side_growth",
-          "description": "Growth of the side moment from the push.",
-          "unit": "1",
-          "symbol": "φ_y",
-          "symbol_latex": "\\varphi_y"
-        },
-        {
-          "name": "luffing_growth",
-          "description": "Growth of the moment in the luffing plane.",
-          "unit": "1",
-          "symbol": "φ_x",
-          "symbol_latex": "\\varphi_x"
-        },
-        {
-          "name": "side_length",
-          "description": "Buckling length to the side for the foot section and the push at the foot.",
-          "unit": "m",
-          "symbol": "l_k",
-          "symbol_latex": "l_k"
-        },
-        {
-          "name": "boom_length",
-          "description": "Length of the boom.",
-          "unit": "m",
-          "symbol": "L",
-          "symbol_latex": "L"
-        },
-        {
-          "name": "largest_push",
-          "description": "Largest push in the boom sections.",
-          "unit": "kN",
-          "symbol": "N_max",
-          "symbol_latex": "N_{max}"
-        },
-        {
-          "name": "least_push",
-          "description": "Smallest push in the boom sections. Negative: pull.",
-          "unit": "kN",
-          "symbol": "N_min",
-          "symbol_latex": "N_{\\min}"
-        },
-        {
-          "name": "foot_push",
-          "description": "Push of the boom sections at the foot.",
-          "unit": "kN",
-          "symbol": "N_f",
-          "symbol_latex": "N_f"
-        }
-      ],
-      "intermediates": [
-        {
-          "name": "side_plain",
-          "description": "Factor to the side if the boom itself carries the outer push.",
-          "unit": "1",
-          "symbol": "ν_y0",
-          "symbol_latex": "\\nu_{\\mathrm{y0}}"
-        },
-        {
-          "name": "luffing_plain",
-          "description": "The same in the luffing plane.",
-          "unit": "1",
-          "symbol": "ν_x0",
-          "symbol_latex": "\\nu_{\\mathrm{x0}}"
-        }
-      ],
-      "formulas": [
-        {
-          "text": "N_a(x) = N_0 + g·sin θ·Σ q·l above x, less Z below x_c",
-          "latex": "N_a(x) = N_0 + g \\sin\\theta \\sum_{above \\; x} q_i l_i - Z \\; (x < x_c)"
-        },
-        {
-          "text": "N(x) = N_a(x) − Σ C_j for x_1j < x < x_2j",
-          "latex": "N(x) = N_a(x) - \\sum C_j \\; (x_{1j} < x < x_{2j})"
-        },
-        {
-          "text": "½·∫ E·I·y''² dx = ν·[½·∫ N·y'² dx + ½·Σ C_j·(y_2j − y_1j)²/(x_2j − x_1j)]",
-          "latex": "\\frac{1}{2} \\int E I y''^2 \\, dx = \\nu \\left[ \\frac{1}{2} \\int N y'^2 \\, dx + \\frac{1}{2} \\sum \\frac{C_j (y_{2j} - y_{1j})^2}{x_{2j} - x_{1j}} \\right]"
-        },
-        {
-          "text": "side: y = y' = 0 at the foot; luffing: y = 0 at the foot and at x_c",
-          "latex": "y(0) = y'(0) = 0 \\text{ to the side}, \\quad y(0) = y(x_c) = 0 \\text{ in the luffing plane}"
-        },
-        {
-          "text": "φ = 1/(1 − 1/ν), k = ν/ν_0, ν_0: all C_j = 0",
-          "latex": "\\varphi = \\frac{1}{1 - \\frac{1}{\\nu}}, \\quad k = \\frac{\\nu}{\\nu_0}"
-        },
-        {
-          "text": "l_k = π·√(E·I_y1/(ν_y·N_a(0)))",
-          "latex": "l_k = \\pi \\sqrt{\\frac{E I_{y1}}{\\nu_y N_a(0)}}"
-        }
-      ],
-      "assumptions": [
-        "Cylinders and ropes stay straight between their ends, and the ends follow the boom.",
-        "The load at the head keeps its direction. All forces grow together.",
-        "The sections join without play. The overlap counts with the section that shows."
-      ],
-      "limitations": [
-        "Only two ends of a cylinder count. If guides hold it to the boom between them, the cylinder bends with the boom and helps less. The cylinder itself can buckle too.",
-        "Play in the wear pads bends the boom from the start, see mechanical/K-4110.",
-        "The wanted factor is not a value of a standard.",
-        "The luffing cylinder gives no hold to the side. Its own push is taken in a fixed direction."
-      ],
-      "applicability_checks": [],
-      "sources": [
-        {
-          "title": "Statics of rigid bodies",
-          "license_status": "own_derivation",
-          "note": "Balance of forces and moments, derived for this page."
-        }
-      ],
-      "related": [
-        "mechanical/K-4106",
-        "mechanical/K-4110",
-        "mechanical/K-4101",
-        "mechanical/K-4109",
-        "mechanical/K-4004"
-      ],
-      "available_versions": [
-        "1.0.0"
-      ],
-      "verification": {
-        "cases": 9,
-        "by_kind": {
-          "boundary": 1,
-          "cross_check": 4,
-          "hand_calculation": 2,
-          "reject": 2
-        }
-      },
-      "keywords": [
-        "telescopic boom extension cylinder buckling",
-        "extension rope effect on boom stability",
-        "telescopic boom buckling factor luffing plane",
-        "hoist rope force stabilizes boom",
-        "stepped column with inner cylinder",
-        "伸缩臂 伸缩油缸 稳定",
-        "伸缩绳 对 伸缩臂 稳定 影响",
-        "伸缩臂 变幅平面 屈曲",
-        "起升绳 稳定作用 吊臂"
-      ],
-      "group": "crane-booms",
-      "slug": "k-4111-telescopic-boom-supports",
-      "guidance": "Use this for a truck crane boom that an inner cylinder and ropes extend. First run it without cylinders and ropes, then add them to see how much they change the buckling factors. The hoist rope helps to the side, because its pull points back to the foot. It is part of the hosted service.",
-      "updated": "2026-12-25T05:44:51+00:00",
-      "changes": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-25",
-          "kind": "added",
-          "summary": "First release.",
-          "references": []
-        }
-      ],
-      "definition_fingerprint": "cfc8a6f94a6b8542",
-      "featured_case": "K-4111-6",
-      "featured_cases": [
-        {
-          "id": "K-4111-6",
-          "title": "Cylinder takes the whole push",
-          "kind": "hand_calculation",
-          "source": "Boom without push, head force at the head of a straight strut: ν_y = 3·E·I/(L²·C), by hand",
-          "inputs": {
-            "boom_angle": "0 deg",
-            "head_push": "100 kN",
-            "cylinder_place": "2 m",
-            "sections": [
-              {
-                "length": "10.0 m",
-                "inertia_side": "10000.0 cm^4",
-                "inertia_luffing": "10000.0 cm^4",
-                "line_mass": "0.0 kg/m"
-              }
-            ],
-            "links": [
-              {
-                "start": "0.0 m",
-                "end": "10.0 m",
-                "push": "100.0 kN"
-              }
-            ]
-          },
-          "expect": {
-            "no_warnings": true,
-            "results": {
-              "side_factor": {
-                "value": 6.3,
-                "unit": "1",
-                "rel_tol": 1e-05
-              },
-              "side_plain": {
-                "value": 5.18154231,
-                "unit": "1",
-                "rel_tol": 1e-05
-              },
-              "largest_push": {
-                "value": 0.0,
-                "unit": "kN",
-                "abs_tol": 1e-06
-              },
-              "foot_push": {
-                "value": 0.0,
-                "unit": "kN",
-                "abs_tol": 1e-06
-              },
-              "boom_length": {
-                "value": 10.0,
-                "unit": "m",
-                "rel_tol": 1e-05
               }
             }
           }

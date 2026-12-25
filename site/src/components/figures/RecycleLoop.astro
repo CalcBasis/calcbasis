@@ -1,0 +1,15 @@
+---
+/** Compressor with a recycle line, valve and cooler. Slots: mn (net flow), mr (recycled flow), t1 (gas from the plant), tr (recycled gas), tm (mixed gas), Qc (flow at the control line). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 266" role="img" aria-label="Gas from the discharge goes through a valve and a cooler back to the suction, so that the machine always moves enough.">
+  <Defs />
+  <path d="M20 190 H190 M262 190 H440" fill="none" stroke="#14232b" stroke-width="2" /><path d="M190 146 L262 166 V214 L190 234 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" />
+  <path d="M330 190 V60 H270 M246 60 H176 M124 60 H90 V190" fill="none" stroke="#14232b" stroke-width="2" /><path d="M246 48 V72 L270 48 V72 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><circle cx="150" cy="60" r="26" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M130 76 L142 52 L156 68 L170 44" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="30" y1="178" x2="74" y2="178" marker-end="url(#ah)" /><line x1="110" y1="178" x2="176" y2="178" marker-end="url(#ah)" /><line x1="366" y1="178" x2="424" y2="178" marker-end="url(#ah)" /><line x1="318" y1="140" x2="318" y2="92" marker-end="url(#ah)" /><line x1="78" y1="92" x2="78" y2="140" marker-end="url(#ah)" /></g><circle cx="90" cy="190" r="4" fill="#14232b" /><circle cx="330" cy="190" r="4" fill="#14232b" />
+  <g class="sym"><Sym s={l.mn} x={396} y={166} anchor="middle" /><Sym s={l.t1} x={48} y={166} anchor="middle" /><Sym s={l.mr} x={310} y={120} anchor="end" /><Sym s={l.tr} x={70} y={120} anchor="end" /><Sym s={l.tm} x={130} y={166} anchor="middle" /><Sym s={l.Qc} x={142} y={210} anchor="middle" /></g>
+  <g class="note"><text x="226" y="254" text-anchor="middle">compressor</text><text x="258" y="38" text-anchor="middle">recycle valve</text><text x="150" y="26" text-anchor="middle">cooler</text></g>
+</svg>

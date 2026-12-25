@@ -1,0 +1,193 @@
+calculation: mechanical/Q-2205
+cases:
+- id: Q-2205-V1
+  title: Sand slurry of 20 % by volume
+  kind: hand_calculation
+  source: Mass flows of sand and water per second.
+  inputs:
+    flow: 500 m**3/h
+    slurry_head: 30 m
+    solids_density: 2650 kg/m**3
+    head_ratio: 0.85
+    efficiency_ratio: 0.8
+    water_efficiency: 0.75
+    volume_concentration: 0.2
+    motor_margin: 1.2
+  expect:
+    no_warnings: true
+    results:
+      water_head:
+        value: 35.2941176
+        unit: m
+        rel_tol: 1.0e-06
+      slurry_density:
+        value: 1330.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      volume_share:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_share:
+        value: 0.398496241
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_rise:
+        value: 391.285335
+        unit: kPa
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 90.575309
+        unit: kW
+        rel_tol: 1.0e-06
+      water_power:
+        value: 64.0957516
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 108.690371
+        unit: kW
+        rel_tol: 1.0e-06
+      solids_flow:
+        value: 265.0
+        unit: t/hour
+        rel_tol: 1.0e-06
+      energy_per_tonne:
+        value: 0.341793619
+        unit: kWh/t
+        rel_tol: 1.0e-06
+- id: Q-2205-V2
+  title: Iron ore in sea water, by mass
+  kind: hand_calculation
+  source: Half of the mass is ore.
+  inputs:
+    flow: 500 m**3/h
+    slurry_head: 30 m
+    solids_density: 4200 kg/m**3
+    head_ratio: 0.85
+    efficiency_ratio: 0.9
+    water_efficiency: 0.75
+    liquid_density: 1025 kg/m**3
+    mass_concentration: 0.5
+  expect:
+    warnings:
+    - ratios
+    results:
+      water_head:
+        value: 35.2941176
+        unit: m
+        rel_tol: 1.0e-06
+      slurry_density:
+        value: 1647.84689
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      volume_share:
+        value: 0.196172249
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_rise:
+        value: 484.795731
+        unit: kPa
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 99.752208
+        unit: kW
+        rel_tol: 1.0e-06
+      water_power:
+        value: 65.6981454
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 99.752208
+        unit: kW
+        rel_tol: 1.0e-06
+      solids_flow:
+        value: 411.961722
+        unit: t/hour
+        rel_tol: 1.0e-06
+      energy_per_tonne:
+        value: 0.242139506
+        unit: kWh/t
+        rel_tol: 1.0e-06
+- id: Q-2205-B1
+  title: No solids
+  kind: boundary
+  source: 'Ratios of 1: power on slurry equals power on water.'
+  inputs:
+    flow: 500 m**3/h
+    slurry_head: 30 m
+    solids_density: 2650 kg/m**3
+    head_ratio: 1
+    efficiency_ratio: 1
+    water_efficiency: 0.75
+    volume_concentration: 0
+  expect:
+    no_warnings: true
+    results:
+      water_head:
+        value: 30.0
+        unit: m
+        rel_tol: 1.0e-06
+      slurry_density:
+        value: 1000.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      volume_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      mass_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      pressure_rise:
+        value: 294.1995
+        unit: kPa
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 54.4813889
+        unit: kW
+        rel_tol: 1.0e-06
+      water_power:
+        value: 54.4813889
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 54.4813889
+        unit: kW
+        rel_tol: 1.0e-06
+      solids_flow:
+        value: 0.0
+        unit: t/hour
+        abs_tol: 1.0e-06
+- id: Q-2205-R1
+  title: Two concentrations
+  kind: reject
+  source: Both given.
+  inputs:
+    flow: 500 m**3/h
+    slurry_head: 30 m
+    solids_density: 2650 kg/m**3
+    head_ratio: 0.85
+    efficiency_ratio: 0.8
+    water_efficiency: 0.75
+    volume_concentration: 0.2
+    mass_concentration: 0.4
+  expect_error: invalid_value
+- id: Q-2205-R2
+  title: Solids lighter than water
+  kind: reject
+  source: 900 kg/m³.
+  inputs:
+    flow: 500 m**3/h
+    slurry_head: 30 m
+    solids_density: 900 kg/m**3
+    head_ratio: 0.85
+    efficiency_ratio: 0.8
+    water_efficiency: 0.75
+    volume_concentration: 0.2
+  expect_error: out_of_scope
