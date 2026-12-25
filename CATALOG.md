@@ -238462,6 +238462,9 @@ When to use: Aim at a largest diffusion factor of 0.45 to 0.55 for the best effi
 | `deviation_mean` | deg | Deviation of the flow behind it. |
 | `stagger_mean` | deg | Angle of its chord from the axis. |
 | `reaction_mean` | — | Degree of reaction at the mean radius. |
+| `blade_speed_mean` | m/s | Speed of the blades at the mean radius. |
+| `swirl_angle_before` | deg | Angle of the flow before the rotor from the axis, mean radius. |
+| `swirl_angle_behind` | deg | Angle of the flow behind the rotor, which the stator has to turn back. |
 
 **Formulas**
 
