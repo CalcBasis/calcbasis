@@ -1,0 +1,173 @@
+calculation: mechanical/Q-9101
+cases:
+- id: Q-9101-V1
+  title: Example of the fact sheet
+  kind: hand_calculation
+  source: '40 hp, 469.7 V, 37 A, 0.763: 22.9 kW as printed; efficiency 93 % assumed.'
+  inputs:
+    rated_power: 29.82799488 kW
+    rated_efficiency: 0.93
+    voltage: 469.7 V
+    current: 37 A
+    power_factor: 0.763
+  expect:
+    no_warnings: true
+    results:
+      input_power_used:
+        value: 22.9671681
+        unit: kW
+        rel_tol: 1.0e-06
+      load_by_power:
+        value: 0.716087905
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_load:
+        value: 0.716087905
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 21.3594664
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-9101-V2
+  title: Slip example of the fact sheet
+  kind: hand_calculation
+  source: '25 hp, 1770 rpm between 1750 and 1800: 60 %, 15 hp.'
+  inputs:
+    rated_power: 18.6424968 kW
+    synchronous_speed: 1800 rpm
+    rated_speed: 1750 rpm
+    speed: 1770 rpm
+  expect:
+    warnings:
+    - slip_uncertain
+    results:
+      load_by_slip:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 11.1854981
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-9101-V3
+  title: All three methods
+  kind: hand_calculation
+  source: 55 kW motor at 390 V instead of 400 V.
+  inputs:
+    rated_power: 55 kW
+    rated_efficiency: 0.94
+    input_power: 46 kW
+    voltage: 390 V
+    rated_voltage: 400 V
+    current: 80 A
+    rated_current: 98 A
+    synchronous_speed: 1500 rpm
+    rated_speed: 1480 rpm
+    speed: 1484 rpm
+  expect:
+    warnings:
+    - slip_uncertain
+    results:
+      load_by_power:
+        value: 0.786181818
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_by_current:
+        value: 0.795918367
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_by_slip:
+        value: 0.841551611
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_load:
+        value: 0.786181818
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9101-V4
+  title: Small load by power and current
+  kind: hand_calculation
+  source: Both below one half.
+  inputs:
+    rated_power: 55 kW
+    rated_efficiency: 0.94
+    input_power: 20 kW
+    current: 45 A
+    rated_current: 98 A
+  expect:
+    warnings:
+    - efficiency_falls
+    - current_unreliable
+    results:
+      load_by_power:
+        value: 0.341818182
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_by_current:
+        value: 0.459183673
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 18.8
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-9101-V5
+  title: Overloaded
+  kind: hand_calculation
+  source: 105 A at a motor for 98 A.
+  inputs:
+    rated_power: 55 kW
+    current: 105 A
+    rated_current: 98 A
+  expect:
+    warnings:
+    - overload
+    results:
+      best_load:
+        value: 1.07142857
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9101-B1
+  title: Only a small current
+  kind: boundary
+  source: The load is not given, because the current says little.
+  inputs:
+    rated_power: 55 kW
+    current: 40 A
+    rated_current: 98 A
+  expect:
+    warnings:
+    - current_unreliable
+    results:
+      load_by_current:
+        value: 0.408163265
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9101-R1
+  title: No method complete
+  kind: reject
+  source: Current without the rated one.
+  inputs:
+    rated_power: 55 kW
+    current: 40 A
+  expect_error: missing_input
+- id: Q-9101-R2
+  title: Faster than synchronous
+  kind: reject
+  source: 1510 against 1500 rpm.
+  inputs:
+    rated_power: 55 kW
+    synchronous_speed: 1500 rpm
+    rated_speed: 1480 rpm
+    speed: 1510 rpm
+  expect_error: invalid_value
+- id: Q-9101-R3
+  title: Load beyond belief
+  kind: reject
+  source: 200 kW into a 55 kW motor.
+  inputs:
+    rated_power: 55 kW
+    rated_efficiency: 0.94
+    input_power: 200 kW
+  expect_error: out_of_scope

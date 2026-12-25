@@ -1,0 +1,163 @@
+calculation: mechanical/Q-3103
+cases:
+- id: Q-3103-V1
+  title: Drum of 250 mm at 80 bar
+  kind: cross_check
+  source: Gap velocity by root search with Colebrook friction.
+  inputs:
+    thrust: 320 kN
+    pressure_difference: 8000 kPa
+    hub_diameter: 120 mm
+    clearance: 0.3 mm
+    length: 200 mm
+    density: 998 kg/m**3
+    viscosity: 1 mPa*s
+    drum_diameter: 250 mm
+    bearing_capacity: 30 kN
+  expect:
+    no_warnings: true
+    results:
+      drum_diameter_used:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      drum_force:
+        value: 302.221213
+        unit: kN
+        rel_tol: 1.0e-06
+      residual_thrust:
+        value: 17.7787867
+        unit: kN
+        rel_tol: 1.0e-06
+      gap_velocity:
+        value: 40.5943236
+        unit: m/s
+        rel_tol: 0.0002
+      leakage:
+        value: 34.4333237
+        unit: m**3/h
+        rel_tol: 0.0002
+      leakage_power:
+        value: 76.5184972
+        unit: kW
+        rel_tol: 0.0002
+      least_drum_diameter:
+        value: 246.07912
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_drum_diameter:
+        value: 264.772034
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-3103-V2
+  title: Nine tenths balanced, rough gap
+  kind: cross_check
+  source: The diameter follows from the ring area.
+  inputs:
+    thrust: 320 kN
+    pressure_difference: 8000 kPa
+    hub_diameter: 120 mm
+    clearance: 0.3 mm
+    length: 200 mm
+    density: 998 kg/m**3
+    viscosity: 1 mPa*s
+    balanced_share: 0.9
+    roughness: 0.01 mm
+  expect:
+    no_warnings: true
+    results:
+      drum_diameter_used:
+        value: 245.431505
+        unit: mm
+        rel_tol: 1.0e-06
+      drum_force:
+        value: 288.0
+        unit: kN
+        rel_tol: 1.0e-06
+      residual_thrust:
+        value: 32.0
+        unit: kN
+        rel_tol: 1.0e-06
+      gap_velocity:
+        value: 30.3538744
+        unit: m/s
+        rel_tol: 0.0002
+- id: Q-3103-V3
+  title: Drum too large
+  kind: hand_calculation
+  source: The thrust turns round and exceeds the bearing.
+  inputs:
+    thrust: 320 kN
+    pressure_difference: 8000 kPa
+    hub_diameter: 120 mm
+    clearance: 0.3 mm
+    length: 200 mm
+    density: 998 kg/m**3
+    viscosity: 1 mPa*s
+    balanced_share: 1.2
+    bearing_capacity: 50 kN
+  expect:
+    warnings:
+    - reversed
+    - bearing_overloaded
+    results:
+      residual_thrust:
+        value: -64.0
+        unit: kN
+        rel_tol: 1.0e-06
+      least_drum_diameter:
+        value: 239.524184
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-3103-B1
+  title: Full balance, no hub
+  kind: boundary
+  source: 'The bearing could carry all of the thrust: no least diameter.'
+  inputs:
+    thrust: 320 kN
+    pressure_difference: 8000 kPa
+    hub_diameter: 0 mm
+    clearance: 0.3 mm
+    length: 200 mm
+    density: 998 kg/m**3
+    viscosity: 1 mPa*s
+    balanced_share: 1
+    bearing_capacity: 400 kN
+  expect:
+    no_warnings: true
+    results:
+      drum_diameter_used:
+        value: 225.675833
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_thrust:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: Q-3103-R1
+  title: Drum inside the hub
+  kind: reject
+  source: 100 mm on a hub of 120 mm.
+  inputs:
+    thrust: 320 kN
+    pressure_difference: 8000 kPa
+    hub_diameter: 120 mm
+    clearance: 0.3 mm
+    length: 200 mm
+    density: 998 kg/m**3
+    viscosity: 1 mPa*s
+    drum_diameter: 100 mm
+  expect_error: invalid_value
+- id: Q-3103-R2
+  title: Neither share nor diameter
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    thrust: 320 kN
+    pressure_difference: 8000 kPa
+    hub_diameter: 120 mm
+    clearance: 0.3 mm
+    length: 200 mm
+    density: 998 kg/m**3
+    viscosity: 1 mPa*s
+  expect_error: missing_input

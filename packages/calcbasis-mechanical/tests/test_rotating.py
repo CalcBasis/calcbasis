@@ -281,3 +281,170 @@ def test_rod_load_agrees_with_the_dead_centre_calculation():
     turn = _run("Q-8007", head_clearance=0.15, crank_clearance=0.18, exponent=1.3, **cylinder, **gas)
     assert turn["gas_compression"] == pytest.approx(centre["gas_compression"], rel=1e-9)
     assert turn["gas_tension"] == pytest.approx(centre["gas_tension"], rel=1e-9)
+
+
+def test_least_pump_efficiency_agrees_with_the_example_of_the_regulation_shape():
+    # the surface of the regulation has its top near a specific speed of 40 to 50, whatever the flow
+    def least(ns):
+        head = (2900.0 * math.sqrt(100.0 / 3600.0) / ns) ** (4.0 / 3.0)
+        return _run("Q-2306", pump_type="ESOB", nominal_speed="2900", flow="100 m**3/h", head=f"{head} m")[
+            "least_efficiency"
+        ]
+
+    values = [least(ns) for ns in (12.0, 25.0, 45.0, 75.0)]
+    assert max(values) == values[2]
+
+
+def test_vacuum_pipe_joins_the_line_calculation():
+    pipe = _run("Q-8302", diameter="50 mm", length="1 m", pressure="0.001 Pa", outlet_pressure="0.0001 Pa")
+    # 12.1 d³/L with d and L in cm is the usual value for air at 20 °C
+    assert pipe["molecular_conductance"] == pytest.approx(12.1 * 5.0**3 / 100.0, rel=2e-3)
+    assert pipe["entry_conductance"] == pytest.approx(11.6 * math.pi / 4.0 * 25.0, rel=3e-3)
+    assert pipe["conductance_litres"] < pipe["molecular_conductance"]
+
+
+def test_laminar_vacuum_pipe_is_that_of_the_text_book():
+    pipe = _run("Q-8302", diameter="25 mm", length="2 m", pressure="300 Pa", outlet_pressure="250 Pa")
+    # 135 d⁴/L·p with cm and mbar for air at 20 °C
+    assert pipe["laminar_conductance"] == pytest.approx(135.0 * 2.5**4 / 200.0 * 2.75, rel=5e-3)
+
+
+def test_compressor_curve_uses_the_same_compression_as_the_basic_module():
+    curve = [{"flow": f"{q} m**3/h", "work": "55 kJ/kg", "efficiency": 0.8} for q in (8000, 12000)]
+    gas = {"inlet_temperature": "30 degC", "molar_mass": "20 g/mol", "heat_capacity_ratio": 1.27}
+    r = _run(
+        "Q-7103",
+        points=curve,
+        reference_speed="10000 rpm",
+        speed="10000 rpm",
+        flow="10000 m**3/h",
+        inlet_pressure="1000 kPa",
+        **gas,
+    )
+    e = 0.27 / 1.27 / 0.8
+    work = 8.314462618 * 303.15 / 20.0 / e * (r["pressure_ratio"] ** e - 1.0)
+    assert work == pytest.approx(55.0, rel=1e-9)
+
+
+def test_load_profile_of_one_state_is_the_power_chain():
+    row = {"flow": "100 m**3/h", "head": "40 m", "efficiency": 0.78, "hours": "8000 hour"}
+    r = _run("Q-1104", states=[row], density="998 kg/m**3", motor_efficiency=0.93)
+    assert r["energy"] == pytest.approx(8000.0 * r["largest_power"], rel=1e-12)
+    assert r["mean_pump_efficiency"] == pytest.approx(0.78, rel=1e-12)
+
+
+def test_thermodynamic_method_agrees_with_the_heating_of_the_pump():
+    # the losses of a pump of 80 % on 300 m: g·H·(1/η − 1)/c_p, plus the small heating by compression
+    r = _run(
+        "Q-1103",
+        inlet_pressure="200 kPa",
+        outlet_pressure=f"{200.0 + 998.2 * 9.80665 * 0.3} kPa",
+        inlet_temperature="20 degC",
+        temperature_rise="0.2 K",
+    )
+    assert r["head"] == pytest.approx(300.0, rel=2e-3)
+    losses = 9.80665 * r["head"] * (1.0 / r["efficiency"] - 1.0) / 4184.0
+    assert losses + r["rise_without_loss"] == pytest.approx(0.2, rel=2e-3)
+
+
+def test_balance_drum_leaks_like_a_wear_ring():
+    gap = {"clearance": "0.3 mm", "length": "200 mm", "density": "998 kg/m**3", "viscosity": "1 mPa*s"}
+    gap["pressure_difference"] = "8000 kPa"
+    drum = _run("Q-3103", thrust="320 kN", hub_diameter="120 mm", drum_diameter="250 mm", **gap)
+    ring = _run("Q-3009", ring_diameter="250 mm", **gap)
+    assert drum["leakage"] == pytest.approx(ring["leakage"], rel=1e-12)
+
+
+def test_priming_time_grows_with_the_lift_and_falls_with_the_air_flow():
+    base = {"pipe_diameter": "100 mm", "rising_length": "10.4 m", "air_flow": "20 m**3/h"}
+    times = [_run("Q-4206", lift=f"{h} m", **base)["priming_time"] for h in (2.0, 6.0, 10.0, 10.3)]
+    assert times == sorted(times)
+    fast = _run("Q-4206", lift="10 m", **(base | {"air_flow": "40 m**3/h"}))["priming_time"]
+    assert fast == pytest.approx(times[2] / 2.0, rel=1e-12)
+
+
+def test_mixing_in_the_common_pipe_keeps_the_heat():
+    for flow in (250.0, 400.0, 600.0):
+        r = _run(
+            "Q-5202",
+            primary_flow="200 m**3/h",
+            machines=2,
+            secondary_flow=f"{flow} m**3/h",
+            machine_outlet_temperature="6 degC",
+            load_return_temperature="12 degC",
+        )
+        at_load = 1000.0 * 4.19 * flow / 3600.0 * (12.0 - r["supply_temperature"])
+        assert at_load == pytest.approx(r["duty"], rel=1e-9)
+
+
+def test_steam_turbine_gives_the_energy_that_leaves_the_steam():
+    r = _run(
+        "Q-9005",
+        shaft_power="1000 kW",
+        inlet_pressure="4000 kPa",
+        inlet_temperature="400 degC",
+        exhaust_pressure="500 kPa",
+        isentropic_efficiency=0.6,
+    )
+    # IF97: 3214.4 kJ/kg at 40 bar and 400 °C
+    assert r["exhaust_enthalpy"] + r["enthalpy_drop"] == pytest.approx(3214.4, abs=0.1)
+    assert r["steam_flow"] / 3600.0 * r["enthalpy_drop"] == pytest.approx(1000.0, rel=1e-12)
+
+
+def test_jet_pump_loses_efficiency_on_both_sides_of_the_best_flow_ratio():
+    base = {"drive_pressure": "600 kPa", "suction_pressure": "100 kPa", "area_ratio": 0.25}
+    base |= {"density": "998 kg/m**3", "vapour_pressure": "2.3 kPa"}
+    best = _run("Q-4201", flow_ratio=1.0, **base)
+    top = _run("Q-4201", flow_ratio=best["best_flow_ratio"], **base)["efficiency"]
+    assert top == pytest.approx(best["best_efficiency"], rel=1e-9)
+    for factor in (0.9, 1.1):
+        assert _run("Q-4201", flow_ratio=factor * best["best_flow_ratio"], **base)["efficiency"] < top
+
+
+def test_european_fan_lines_meet_near_ten_kilowatts():
+    # the two lines of the regulation differ by less than a tenth of a percentage point at 10 kW
+    low = _run("Q-6302", fan_type="axial", input_power="9.999999 kW")["least_efficiency"]
+    high = _run("Q-6302", fan_type="axial", input_power="10 kW")["least_efficiency"]
+    assert low == pytest.approx(high, abs=1e-3)
+
+
+def test_bend_components_make_up_the_bend_force():
+    for angle in (30, 90, 135, 180):
+        r = _run("Q-6112", pressure="3000 Pa", diameter="800 mm", flow="30000 m**3/h", bend_angle=f"{angle} deg")
+        assert math.hypot(r["bend_force_along"], r["bend_force_across"]) == pytest.approx(r["bend_force"], rel=1e-12)
+
+
+def test_axial_fan_thrust_times_velocity_is_the_useful_power_without_hub():
+    # a thin hub and no losses: thrust · axial velocity = flow · pressure rise = power of the rotor
+    r = _run(
+        "Q-6205",
+        tip_diameter="1000 mm",
+        hub_diameter="1 mm",
+        flow="40000 m**3/h",
+        total_rise="300 Pa",
+        hydraulic_efficiency=0.999999,
+        speed="1450 rpm",
+        blades=8,
+    )
+    assert r["thrust"] * r["axial_velocity"] / 1000.0 == pytest.approx(r["power"], rel=1e-5)
+
+
+def test_room_sound_is_never_below_the_open_air_level():
+    walls = [{"area": "300 m**2", "absorption": 0.1}]
+    for distance in (1, 5, 20):
+        r = _run("Q-9205", power_level="95 dB", distance=f"{distance} m", surfaces=walls)
+        assert r["level"] > max(r["direct_level"], r["reverberant_level"])
+
+
+def test_fan_laws_go_back_to_the_start():
+    there = _run("Q-6003", flow="10000 m**3/h", pressure="800 Pa", power="3 kW", speed="1000 rpm", new_speed="1130 rpm")
+    back = _run(
+        "Q-6003",
+        flow=f"{there['new_flow']} m**3/h",
+        pressure=f"{there['new_pressure']} Pa",
+        power=f"{there['new_power']} kW",
+        speed="1130 rpm",
+        new_speed="1000 rpm",
+    )
+    assert back["new_power"] == pytest.approx(3.0, rel=1e-12)
+    assert back["sound_change"] == pytest.approx(-there["sound_change"], rel=1e-12)

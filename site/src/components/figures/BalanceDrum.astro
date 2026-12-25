@@ -1,0 +1,19 @@
+---
+/** Half section of a balance drum behind the last impeller. Slots: Fa (thrust), Fb (force of the drum), Dh (hub), Db (drum), L (length of the gap), s (gap), dp (pressure difference), QL (leakage). The heights are half the diameters. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 282" role="img" aria-label="High pressure in front of the drum pushes it away from the suction side; a little liquid leaks through the gap around it.">
+  <Defs />
+  <path d="M140 60 H200 V128 H330 V60 H420 V92 H362 V116 H330 V128 H200 V60" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <path d="M60 200 H200 V136 H330 V200 H430" fill="none" stroke="#14232b" stroke-width="2" /><path d="M60 201 H200 V137 H330 V201 H430 V250 H60 Z" fill="#dfe7ea" />
+  <path d="M96 200 V70 H112 V200" fill="#cfe3ee" stroke="#2f6f8f" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M30 250 H446" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="150" y1="150" x2="194" y2="150" marker-end="url(#ah)" /><line x1="150" y1="176" x2="194" y2="176" marker-end="url(#ah)" /><line x1="214" y1="132" x2="316" y2="132" marker-end="url(#ah)" /><line x1="346" y1="150" x2="346" y2="104" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="3" fill="none"><line x1="130" y1="230" x2="52" y2="230" marker-end="url(#ah)" /><line x1="226" y1="230" x2="304" y2="230" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="201" y1="46" x2="329" y2="46" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="200" y1="40" x2="200" y2="60" /><line x1="330" y1="40" x2="330" y2="60" /><line x1="320" y1="137" x2="320" y2="249" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="410" y1="201" x2="410" y2="249" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.L} x={265} y={38} anchor="middle" /><Sym s={l.Fa} x={50} y={222} /><Sym s={l.Fb} x={306} y={222} anchor="end" /><Sym s={l.Db} x={313} y={186} anchor="end" /><Sym s={l.Dh} x={402} y={232} anchor="end" /><Sym s={l.dp} x={146} y={142} anchor="end" /><Sym s={l.QL} x={354} y={146} /><Sym s={l.s} x={264} y={118} anchor="middle" /></g>
+  <g class="note"><text x="100" y="58" text-anchor="middle">last impeller</text><text x="392" y="82" text-anchor="middle">to suction</text><text x="20" y="272">heights are half the diameters</text></g>
+</svg>

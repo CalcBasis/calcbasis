@@ -164,6 +164,153 @@ CONCRETE_GROUPS = {
 }
 
 CONCRETES = {
+    "mechanical/R-1201": {
+        "group": "concrete-mix",
+        "slug": "r-1201-durability-carbonation-frost-gb50476",
+        "guidance": (
+            "Use this to choose the concrete and the cover of a member for a service life of 30, 50 or 100 "
+            "years, away from salt or in frost. For sea water and de-icing salt use mechanical/R-1202. For "
+            "the basic rules of GB/T 50010 use mechanical/C-1416. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-1202": {
+        "group": "concrete-mix",
+        "slug": "r-1202-durability-chloride-gb50476",
+        "guidance": (
+            "Use this to choose the concrete and the cover of piers, quays, bridge decks and other members "
+            "in sea water, salt mist or de-icing salt. For the time until chloride reaches the bars use "
+            "mechanical/R-1205. If the wet concrete also freezes, check mechanical/R-1201 as well. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/R-3105": {
+        "group": "concrete-slabs",
+        "slug": "r-3105-two-way-slab-is456",
+        "guidance": (
+            "Use this for a rectangular slab on beams or walls at all four edges, designed to IS 456. It "
+            "gives the moments, the bars and the steel in the corners. For other codes or an elastic plate "
+            "use mechanical/R-3101. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-4111": {
+        "group": "concrete-columns",
+        "slug": "r-4111-any-section-biaxial-gb50010",
+        "guidance": (
+            "Use this for the strength of a concrete section with any outline, with or without a hole, under "
+            "a force and moments about two axes. For a rectangle with bending about one axis "
+            "mechanical/R-4109 is enough. For L-, T- and cross-shaped columns use mechanical/R-4401, and for "
+            "groups of walls mechanical/R-5010. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-4401": {
+        "group": "concrete-columns",
+        "slug": "r-4401-shaped-column-biaxial-jgj149",
+        "guidance": (
+            "Use this to check an L-, T- or cross-shaped column under a force and moments about two axes. It "
+            "adds the eccentricity and the bending of the column itself, so enter the moments of the frame "
+            "analysis. For the axial force ratio use mechanical/R-4404. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-4802": {
+        "group": "concrete-seismic",
+        "slug": "r-4802-factory-bent-seismic-gb50011",
+        "guidance": (
+            "Use this after you have analysed the bent of a one-storey factory as a flat frame. It gives the "
+            "period to use and the factors for the action in space, the step between bays and the crane. The "
+            "forces in the bent come from mechanical/R-4801, and those along the building from "
+            "mechanical/R-4805. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-4805": {
+        "group": "concrete-seismic",
+        "slug": "r-4805-factory-lengthwise-seismic-gb50011",
+        "guidance": (
+            "Use this for the earthquake along a one-storey factory with concrete columns and braces. It "
+            "shares the force between the rows of columns with their corrected stiffness. For the direction "
+            "across the building use mechanical/R-4802. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-5010": {
+        "group": "concrete-walls",
+        "slug": "r-5010-wall-group-biaxial-gb50010",
+        "guidance": (
+            "Use this for walls that meet and act together, such as an L, a U or a core, under a force and "
+            "moments about two axes. For one straight wall to the simpler rules of the code use "
+            "mechanical/R-5001. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-8402": {
+        "group": "concrete-fire",
+        "slug": "r-8402-fire-table-beam-en1992",
+        "guidance": (
+            "Use this for a quick check of a concrete beam in fire to Eurocode 2 with the tables, from 30 to "
+            "240 minutes. If the beam does not pass, calculate its strength in fire with mechanical/R-8406. "
+            "For slabs, walls and ties use mechanical/R-8403. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-8403": {
+        "group": "concrete-fire",
+        "slug": "r-8403-fire-table-slab-wall",
+        "guidance": (
+            "Use this for a quick check of slabs, flat slabs, ribbed slabs, walls, partitions and ties in "
+            "fire to Eurocode 2 with the tables. For beams use mechanical/R-8402, and for columns "
+            "mechanical/R-8401. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-8412": {
+        "group": "concrete-fire",
+        "slug": "r-8412-fire-table-is456",
+        "guidance": (
+            "Use this for the least size and cover of concrete members in a building in India, for a fire "
+            "resistance of half an hour to four hours. For Eurocode 2 use mechanical/R-8402 and "
+            "mechanical/R-8403. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-9009": {
+        "group": "concrete-shells",
+        "slug": "r-9009-silo-opening-gb50077",
+        "guidance": (
+            "Use this for a square or oblong opening in the wall of a round concrete silo. It gives the "
+            "stress in the middle of the edges and near the corners, and the least extra bars. The hoop "
+            "tension comes from mechanical/R-9001. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-9506": {
+        "group": "concrete-tall",
+        "slug": "r-9506-height-limits-jgj3",
+        "guidance": (
+            "Use this at the start of a tall building in China. It tells whether the height is in class A or "
+            "class B or above both, and checks height over width. Other checks of the whole building are in "
+            "mechanical/R-9501 to mechanical/R-9505. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-9602": {
+        "group": "concrete-analysis",
+        "slug": "r-9602-moment-curvature-ductility",
+        "guidance": (
+            "Use this for the yield point, the largest moment and the ductility of a section, for example to "
+            "set up a plastic hinge. For the curve of the concrete alone use mechanical/R-1002, and for the "
+            "design strength of a section mechanical/R-4109. It is part of the hosted service."
+        ),
+    },
+    "mechanical/R-9708": {
+        "group": "concrete-material",
+        "slug": "r-9708-cryogenic-concrete-gb51081",
+        "guidance": (
+            "Use this for the strength, stiffness and thermal properties of concrete in tanks for liquid "
+            "natural gas and other very cold structures. For normal temperature use mechanical/R-1002. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/R-9801": {
+        "group": "concrete-mix",
+        "slug": "r-9801-rebound-strength-jgj23",
+        "guidance": (
+            "Use this to estimate the strength of the concrete in a finished building from readings of a "
+            "rebound hammer. If you have cores, mechanical/R-9802 gives a better value for a batch. It is "
+            "part of the hosted service."
+        ),
+    },
     "mechanical/R-1001": {
         "group": "concrete-material",
         "slug": "r-1001-concrete-stress-curve",

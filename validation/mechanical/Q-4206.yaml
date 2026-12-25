@@ -1,0 +1,129 @@
+calculation: mechanical/Q-4206
+cases:
+- id: Q-4206-V1
+  title: Four metres, 100 mm pipe
+  kind: cross_check
+  source: The balance of the air integrated in time.
+  inputs:
+    lift: 4 m
+    pipe_diameter: 100 mm
+    rising_length: 6 m
+    air_flow: 20 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      priming_time:
+        value: 10.3855578
+        unit: s
+        rel_tol: 1.0e-06
+      end_pressure:
+        value: 62.1768532
+        unit: kPa
+        rel_tol: 1.0e-06
+      air_volume:
+        value: 47.1238898
+        unit: L
+        rel_tol: 1.0e-06
+      highest_lift:
+        value: 10.3529805
+        unit: m
+        rel_tol: 1.0e-06
+      lift_share:
+        value: 0.386362169
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4206-V2
+  title: With level pipe and a lowest pressure of 30 kPa
+  kind: cross_check
+  source: The same integration.
+  inputs:
+    lift: 4 m
+    pipe_diameter: 100 mm
+    rising_length: 6 m
+    air_flow: 20 m**3/h
+    dry_volume: 50 L
+    lowest_pressure: 30 kPa
+  expect:
+    no_warnings: true
+    results:
+      priming_time:
+        value: 23.7531529
+        unit: s
+        rel_tol: 1.0e-06
+      end_pressure:
+        value: 62.1768532
+        unit: kPa
+        rel_tol: 1.0e-06
+      air_volume:
+        value: 97.1238898
+        unit: L
+        rel_tol: 1.0e-06
+      highest_lift:
+        value: 7.28770129
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-4206-V3
+  title: Close to the limit
+  kind: cross_check
+  source: 6.5 m with 30 kPa.
+  inputs:
+    lift: 6.5 m
+    pipe_diameter: 100 mm
+    rising_length: 7 m
+    air_flow: 20 m**3/h
+    lowest_pressure: 30 kPa
+  expect:
+    warnings:
+    - little_reserve
+    results:
+      priming_time:
+        value: 27.5066809
+        unit: s
+        rel_tol: 1.0e-06
+      lift_share:
+        value: 0.891913614
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4206-B1
+  title: Upright pipe
+  kind: boundary
+  source: Length equal to the lift, 100 kPa and 1000 kg/m³.
+  inputs:
+    lift: 4 m
+    pipe_diameter: 100 mm
+    rising_length: 4 m
+    air_flow: 20 m**3/h
+    atmospheric_pressure: 100 kPa
+    density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      priming_time:
+        value: 6.9465822
+        unit: s
+        rel_tol: 1.0e-06
+      end_pressure:
+        value: 60.7734
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-4206-R1
+  title: Too high
+  kind: reject
+  source: 8 m with a lowest pressure of 30 kPa.
+  inputs:
+    lift: 8 m
+    pipe_diameter: 100 mm
+    rising_length: 9 m
+    air_flow: 20 m**3/h
+    lowest_pressure: 30 kPa
+  expect_error: out_of_scope
+- id: Q-4206-R2
+  title: Pipe shorter than the lift
+  kind: reject
+  source: 3 m for 4 m.
+  inputs:
+    lift: 4 m
+    pipe_diameter: 100 mm
+    rising_length: 3 m
+    air_flow: 20 m**3/h
+  expect_error: invalid_value

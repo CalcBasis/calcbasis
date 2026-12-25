@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,525** in total: 3,973 open source, 552 closed source in the hosted service |
-| **Verification cases** | **27,870**: 1,996 from published literature, 10,992 hand calculations, 1,793 cross-checks, 5,921 boundary and 7,168 reject cases |
+| **Calculations** | **4,578** in total: 4,010 open source, 568 closed source in the hosted service |
+| **Verification cases** | **28,136**: 1,986 from published literature, 11,085 hand calculations, 1,850 cross-checks, 5,956 boundary and 7,259 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -220,18 +220,18 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 178 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 191 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 28 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 29 |
 | [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 22 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 35 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 37 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 23 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 33 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 41 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 40 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 25 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 34 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -277,6 +277,10 @@ Side forces of each wheel in skewing, gusts over the height (EN 13000), strength
 semi-gantry frames, overall buckling of lattice masts, rail skates, and strain gauge tests of booms (SAE J1063).
 Factors for drives, load tests and buffers (ISO 8686-1), the joint of girder and end carriage, mast chords between nodes,
 tie rods of tower cranes and their anchors at the building.
+Loads that fall into a slack rope, girder camber from cutting to full load, level luffing with a guide pulley,
+track frames of crawler cranes, trolleys on the four girders of ladle cranes and guyed lifting towers.
+Torsion from a walkway beside the girder, gantry cranes on tyres, boom sag, tower cranes on rails, beams below climbing
+cranes, festoon cables, and air pressure and water in closed box girders.
 
 </details>
 
@@ -655,21 +659,21 @@ vapour pressure and condensation inside the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 85 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 127 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 11 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 15 |
-| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 7 |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 11 |
-| [Fans and ducts](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 9 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 10 |
-| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 12 |
-| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 4 |
-| [Expanders, drives, upkeep and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 6 |
+| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 13 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 21 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 14 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 13 |
+| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 16 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 13 |
+| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 15 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 8 |
+| [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 14 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
@@ -685,7 +689,14 @@ pump-down time and leak rate, fluid couplings, acceleration head in the suction 
 pumps, bypass orifices, dissolved gas, irrigation pumps, duct runs and static regain, blowers at site conditions,
 indicated power, motors on frequency converters, tip speed and Mach number, stability of a head curve, test
 uncertainty, volutes, wear rings, high pressure plunger pumps, boiler feed pumps, choke flow, rod load reversal, valve
-losses, compressor sequencing, condensers before vacuum pumps and power from gas letdown.
+losses, compressor sequencing, condensers before vacuum pumps, power from gas letdown, energy over a load profile, the least pump
+efficiency of the European Union and compressor efficiency of the United States, axial thrust, exhaust hoods, dust ducts,
+stacks, gas mixtures, compressor curves with another gas, a lower air pressure, vacuum conductance, outgassing, gas
+ballast, motor load, thermodynamic pump tests, Thoma number, balance drums, seal flush, pump valves, air operated
+diaphragm pumps, peristaltic pumps, priming time, primary and secondary loops, pressure zones of tall buildings,
+refrigeration compressors, liquid ring pumps, steam turbine drives, loads on foundations, liquid jet pumps, hand pumps,
+hydraulic power recovery, fan laws, the fan efficiency of the European Union, axial fan thrust, duct thrust, acoustic
+resonance of compressor pipes, air cycle refrigeration, and the noise of pumps, fans, motors and plant rooms.
 
 </details>
 
@@ -821,7 +832,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 3,973 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 3,968 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

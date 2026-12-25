@@ -6,7 +6,7 @@ import math
 
 from calcbasis import CalcError, Calculation, Output, Param, register
 
-from ._common import IDEAL_GAS, KELVIN, KINEMATICS, R_GAS
+from ._common import IDEAL_GAS, KELVIN, R_GAS, ROTATION
 
 CALC_ID = "mechanical/Q-1006"
 
@@ -192,7 +192,7 @@ register(
             "The speed of sound of a liquid or of a gas near its critical point must be given.",
         ),
         sources=(
-            KINEMATICS,
+            ROTATION,
             IDEAL_GAS,
         ),
         related=(

@@ -1,0 +1,171 @@
+calculation: mechanical/Q-6109
+cases:
+- id: Q-6109-V1
+  title: Canopy of the EPA manual
+  kind: hand_calculation
+  source: 'Tank of 8 ft, 6 ft above it, 200 ft/min: 1.4·8π·6·200 = 42 223 ft³/min (printed 42 200).'
+  inputs:
+    hood_type: canopy
+    design_velocity: 1.016 m/s
+    distance: 1.8288 m
+    source_perimeter: 7.66045952651 m
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 71737.3418
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      loss_factor_used:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      entry_coefficient:
+        value: 0.894427191
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6109-V2
+  title: Flanged opening with its duct
+  kind: hand_calculation
+  source: 0.3 m away at 1 m/s.
+  inputs:
+    hood_type: flanged_round_opening
+    design_velocity: 1 m/s
+    distance: 0.3 m
+    duct_diameter: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 2035.75204
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      duct_velocity:
+        value: 18.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_pressure:
+        value: 194.4
+        unit: Pa
+        rel_tol: 1.0e-06
+      hood_static_pressure:
+        value: 291.6
+        unit: Pa
+        rel_tol: 1.0e-06
+      entry_loss:
+        value: 97.2
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-6109-V3
+  title: Free slot
+  kind: hand_calculation
+  source: 'Half a cylinder more than with sides and back: factor four.'
+  inputs:
+    hood_type: free_slot
+    design_velocity: 0.5 m/s
+    distance: 0.25 m
+    slot_length: 2 m
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 5654.86678
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      loss_factor_used:
+        value: 1.78
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6109-V4
+  title: Slot with sides and back
+  kind: hand_calculation
+  source: A quarter of the free slot.
+  inputs:
+    hood_type: slot_with_sides_and_back
+    design_velocity: 0.5 m/s
+    distance: 0.25 m
+    slot_length: 2 m
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 1413.71669
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-6109-V5
+  title: Booth with own loss factor
+  kind: hand_calculation
+  source: 3 m² at 0.6 m/s.
+  inputs:
+    hood_type: booth
+    design_velocity: 0.6 m/s
+    face_area: 3 m**2
+    loss_factor: 0.5625
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 6480.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      entry_coefficient:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6109-V6
+  title: Weak hood close to the source
+  kind: hand_calculation
+  source: 0.2 m/s at 0.1 m from a duct of 0.15 m.
+  inputs:
+    hood_type: round_opening
+    design_velocity: 0.2 m/s
+    distance: 0.1 m
+    duct_diameter: 150 mm
+  expect:
+    warnings:
+    - drafts
+    - close_source
+    results:
+      flow:
+        value: 90.4778684
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-6109-R1
+  title: Booth without an area
+  kind: reject
+  source: The face area is missing.
+  inputs:
+    hood_type: booth
+    design_velocity: 0.6 m/s
+  expect_error: missing_input
+- id: Q-6109-R2
+  title: Slot length on a canopy
+  kind: reject
+  source: It has no slot.
+  inputs:
+    hood_type: canopy
+    design_velocity: 1 m/s
+    distance: 1 m
+    source_perimeter: 4 m
+    slot_length: 1 m
+  expect_error: invalid_value
+- id: Q-6109-B1
+  title: Velocity just above the drafts
+  kind: boundary
+  source: 0.25 m/s.
+  inputs:
+    hood_type: round_opening
+    design_velocity: 0.25 m/s
+    distance: 0.5 m
+    loss_factor: 0
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 2827.43339
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      entry_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06

@@ -1,0 +1,19 @@
+---
+/** Section of a closed impeller with the pressure on its shrouds. Slots: D2, Dw (front ring), Db (inner limit of the pressure at the back), Fa (thrust), dp (pressure at the edge). The heights are half the diameters. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 284" role="img" aria-label="The pressure behind the impeller reaches further in than the pressure in front of it, so the impeller is pushed towards the suction side.">
+  <Defs />
+  <path d="M196 62 L126.0 62 L128.5 68 L130.9 74 L133.2 80 L135.4 86 L137.6 92 L139.6 98 L141.6 104 L143.5 110 L145.4 116 L147.1 122 L148.8 128 L150.4 134 L151.9 140 L153.4 146 L154.7 152 L154.7 152 L196 152 Z" fill="#cfe3ee" stroke="#2f6f8f" /><path d="M300 62 L370.0 62 L367.5 68 L365.1 74 L362.8 80 L360.6 86 L358.4 92 L356.4 98 L354.4 104 L352.5 110 L350.6 116 L348.9 122 L347.2 128 L345.6 134 L344.1 140 L342.6 146 L341.3 152 L340.0 158 L338.8 164 L337.7 170 L336.6 176 L335.7 182 L334.8 188 L334.0 194 L333.3 200 L332.6 206 L332.4 208 L300 208 Z" fill="#cfe3ee" stroke="#2f6f8f" />
+  <path d="M196 62 H208 V144 Q206 156 170 156 V148 H196 Z M300 62 H288 V132 Q284 202 236 208 V226 H300 Z" fill="#dfe7ea" stroke="#14232b" stroke-width="2" />
+  <path d="M236 226 H440 M236 226 V252" stroke="#14232b" stroke-width="2" fill="none" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M30 252 H446" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="120" y1="192" x2="190" y2="192" marker-end="url(#ah)" /><line x1="248" y1="100" x2="248" y2="46" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="3" fill="none"><line x1="230" y1="240" x2="150" y2="240" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="424" y1="63" x2="424" y2="251" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="300" y1="62" x2="432" y2="62" /><line x1="36" y1="153" x2="36" y2="251" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="30" y1="152" x2="124" y2="152" /><line x1="392" y1="209" x2="392" y2="251" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="300" y1="208" x2="400" y2="208" /></g>
+  <g class="sym"><Sym s={l.D2} x={416} y={130} anchor="end" /><Sym s={l.Dw} x={44} y={206} /><Sym s={l.Db} x={384} y={242} anchor="end" /><Sym s={l.Fa} x={142} y={244} anchor="end" /><Sym s={l.dp} x={360} y={54} anchor="middle" /></g>
+  <g class="note"><text x="120" y="184" text-anchor="middle">suction</text><text x="20" y="274">heights are half the diameters</text></g>
+</svg>

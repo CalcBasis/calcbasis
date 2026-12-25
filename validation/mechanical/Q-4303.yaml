@@ -1,0 +1,137 @@
+calculation: mechanical/Q-4303
+cases:
+- id: Q-4303-V1
+  title: Rich solvent of a scrubber
+  kind: hand_calculation
+  source: 350 kW in the liquid, 262.5 kW at the shaft.
+  inputs:
+    turbine_flow: 200 m**3/h
+    inlet_pressure: 7000 kPa
+    outlet_pressure: 700 kPa
+    turbine_efficiency: 0.75
+    pump_power: 600 kW
+    motor_efficiency: 0.95
+    hours: 8000 hour
+    energy_price: 0.1 1/(kW*hour)
+    extra_cost: 150000
+  expect:
+    no_warnings: true
+    results:
+      liquid_power:
+        value: 350.0
+        unit: kW
+        rel_tol: 1.0e-06
+      recovered_power:
+        value: 262.5
+        unit: kW
+        rel_tol: 1.0e-06
+      recovered_share:
+        value: 0.4375
+        unit: '1'
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 337.5
+        unit: kW
+        rel_tol: 1.0e-06
+      idle_flow:
+        value: 80.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      yearly_energy:
+        value: 2210526.32
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      yearly_saving:
+        value: 221052.632
+        unit: '1'
+        rel_tol: 1.0e-06
+      payback:
+        value: 0.678571429
+        unit: year
+        rel_tol: 1.0e-06
+- id: Q-4303-V2
+  title: Turbine stronger than the pump
+  kind: hand_calculation
+  source: 200 kW pump.
+  inputs:
+    turbine_flow: 200 m**3/h
+    inlet_pressure: 7000 kPa
+    outlet_pressure: 700 kPa
+    turbine_efficiency: 0.75
+    pump_power: 200 kW
+    clutch_efficiency: 0.98
+  expect:
+    warnings:
+    - motor_drives_back
+    results:
+      recovered_power:
+        value: 257.25
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: -57.25
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-4303-B1
+  title: Turbine covers the pump exactly
+  kind: boundary
+  source: Motor idles.
+  inputs:
+    turbine_flow: 200 m**3/h
+    inlet_pressure: 7000 kPa
+    outlet_pressure: 700 kPa
+    turbine_efficiency: 0.75
+    pump_power: 262.5 kW
+    idle_flow_share: 0
+  expect:
+    no_warnings: true
+    results:
+      motor_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-06
+      recovered_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      idle_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-06
+- id: Q-4303-R1
+  title: Pressure rises
+  kind: reject
+  source: Outlet above inlet.
+  inputs:
+    turbine_flow: 200 m**3/h
+    inlet_pressure: 7000 kPa
+    outlet_pressure: 8000 kPa
+    turbine_efficiency: 0.75
+    pump_power: 600 kW
+  expect_error: invalid_value
+- id: Q-4303-R2
+  title: Price without hours
+  kind: reject
+  source: The saving needs them.
+  inputs:
+    turbine_flow: 200 m**3/h
+    inlet_pressure: 7000 kPa
+    outlet_pressure: 700 kPa
+    turbine_efficiency: 0.75
+    pump_power: 600 kW
+    energy_price: 0.1 1/(kW*hour)
+  expect_error: missing_input
+- id: Q-4303-R3
+  title: No saving
+  kind: reject
+  source: Energy for nothing.
+  inputs:
+    turbine_flow: 200 m**3/h
+    inlet_pressure: 7000 kPa
+    outlet_pressure: 700 kPa
+    turbine_efficiency: 0.75
+    pump_power: 600 kW
+    hours: 8000 hour
+    energy_price: 0 1/(kW*hour)
+    extra_cost: 1000
+  expect_error: invalid_value

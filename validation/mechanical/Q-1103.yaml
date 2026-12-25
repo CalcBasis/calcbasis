@@ -1,0 +1,172 @@
+calculation: mechanical/Q-1103
+cases:
+- id: Q-1103-V1
+  title: 200 m head at 15 °C
+  kind: cross_check
+  source: Enthalpies and volumes from the iapws package.
+  inputs:
+    inlet_pressure: 200 kPa
+    outlet_pressure: 2200 kPa
+    inlet_temperature: 15 degC
+    temperature_rise: 0.12 K
+    temperature_uncertainty: 0.001 K
+    shaft_power: 500 kW
+    mechanical_efficiency: 0.99
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.828691248
+        unit: '1'
+        rel_tol: 2.0e-05
+      hydraulic_energy:
+        value: 2.00079425
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      mechanical_energy:
+        value: 2.41440254
+        unit: kJ/kg
+        rel_tol: 2.0e-05
+      head:
+        value: 204.024234
+        unit: m
+        rel_tol: 1.0e-06
+      rise_without_loss:
+        value: 0.0210927228
+        unit: K
+        rel_tol: 0.001
+      efficiency_uncertainty:
+        value: 0.00143534619
+        unit: '1'
+        rel_tol: 0.0001
+      flow:
+        value: 738.700803
+        unit: m**3/h
+        rel_tol: 2.0e-05
+- id: Q-1103-V2
+  title: Hot feed water at high pressure
+  kind: cross_check
+  source: Heights, velocities and heat loss counted.
+  inputs:
+    inlet_pressure: 500 kPa
+    outlet_pressure: 15500 kPa
+    inlet_temperature: 150 degC
+    temperature_rise: 3.1 K
+    height_difference: 2 m
+    inlet_velocity: 3 m/s
+    outlet_velocity: 6 m/s
+    heat_loss: 0.05 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.719757802
+        unit: '1'
+        rel_tol: 2.0e-05
+      hydraulic_energy:
+        value: 16.342043
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      mechanical_energy:
+        value: 22.7049196
+        unit: kJ/kg
+        rel_tol: 2.0e-05
+- id: Q-1103-V3
+  title: 'Low head: the thermometers rule'
+  kind: cross_check
+  source: 30 m head with 5 mK uncertainty.
+  inputs:
+    inlet_pressure: 200 kPa
+    outlet_pressure: 500 kPa
+    inlet_temperature: 15 degC
+    temperature_rise: 0.02 K
+    temperature_uncertainty: 0.005 K
+  expect:
+    warnings:
+    - uncertain
+    results:
+      efficiency:
+        value: 0.809486489
+        unit: '1'
+        rel_tol: 5.0e-05
+      efficiency_uncertainty:
+        value: 0.0456987764
+        unit: '1'
+        rel_tol: 0.0002
+- id: Q-1103-V4
+  title: Efficiency a little above one
+  kind: cross_check
+  source: The rise is read too small.
+  inputs:
+    inlet_pressure: 200 kPa
+    outlet_pressure: 2200 kPa
+    inlet_temperature: 15 degC
+    temperature_rise: 0.01636 K
+  expect:
+    warnings:
+    - above_one
+    results:
+      efficiency:
+        value: 1.00999121
+        unit: '1'
+        rel_tol: 3.0e-05
+- id: Q-1103-B1
+  title: Water close to freezing
+  kind: boundary
+  source: Below 4 °C the ideal rise is negative.
+  inputs:
+    inlet_pressure: 200 kPa
+    outlet_pressure: 2200 kPa
+    inlet_temperature: 0.5 degC
+    temperature_rise: 0.12 K
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.788968863
+        unit: '1'
+        rel_tol: 3.0e-05
+      rise_without_loss:
+        value: -0.00709269874
+        unit: K
+        rel_tol: 0.02
+- id: Q-1103-R1
+  title: No pressure rise
+  kind: reject
+  source: Outlet below inlet.
+  inputs:
+    inlet_pressure: 200 kPa
+    outlet_pressure: 150 kPa
+    inlet_temperature: 15 degC
+    temperature_rise: 0.12 K
+  expect_error: invalid_value
+- id: Q-1103-R2
+  title: Rise far too small
+  kind: reject
+  source: The efficiency would be about 5.
+  inputs:
+    inlet_pressure: 200 kPa
+    outlet_pressure: 2200 kPa
+    inlet_temperature: 15 degC
+    temperature_rise: -0.02 K
+  expect_error: out_of_scope
+- id: Q-1103-R3
+  title: Boiling water
+  kind: reject
+  source: 120 °C at 100 kPa.
+  inputs:
+    inlet_pressure: 100 kPa
+    outlet_pressure: 2200 kPa
+    inlet_temperature: 120 degC
+    temperature_rise: 0.12 K
+  expect_error: out_of_scope
+- id: Q-1103-R4
+  title: Ice
+  kind: reject
+  source: 0.02 °C cooled by 0.1 K.
+  inputs:
+    inlet_pressure: 200 kPa
+    outlet_pressure: 2200 kPa
+    inlet_temperature: 0.02 degC
+    temperature_rise: -0.1 K
+  expect_error: out_of_scope

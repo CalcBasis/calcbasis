@@ -1,0 +1,173 @@
+calculation: mechanical/Q-5202
+cases:
+- id: Q-5202-V1
+  title: Two chillers, 350 m³/h to the load
+  kind: hand_calculation
+  source: 50 m³/h through the common pipe; 350·6 = 400·5.25.
+  inputs:
+    primary_flow: 200 m**3/h
+    machines: 2
+    machine_outlet_temperature: 6 degC
+    load_return_temperature: 12 degC
+    secondary_flow: 350 m**3/h
+    machine_duty: 1400 kW
+  expect:
+    no_warnings: true
+    results:
+      bypass_flow:
+        value: 50.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply_temperature:
+        value: 6.0
+        unit: degC
+        rel_tol: 1.0e-06
+      machine_inlet_temperature:
+        value: 11.25
+        unit: degC
+        rel_tol: 1.0e-06
+      duty:
+        value: 2444.16667
+        unit: kW
+        rel_tol: 1.0e-06
+      duty_per_machine:
+        value: 1222.08333
+        unit: kW
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 0.872916667
+        unit: '1'
+        rel_tol: 1.0e-06
+      machines_for_flow:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      machines_for_duty:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5202-V2
+  title: Secondary pumps too fast
+  kind: hand_calculation
+  source: '500 m³/h: 100 m³/h of return water mixes in, 7.2 °C.'
+  inputs:
+    primary_flow: 200 m**3/h
+    machines: 2
+    machine_outlet_temperature: 6 degC
+    load_return_temperature: 12 degC
+    secondary_flow: 500 m**3/h
+  expect:
+    warnings:
+    - reverse_flow
+    results:
+      bypass_flow:
+        value: -100.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply_temperature:
+        value: 7.2
+        unit: degC
+        rel_tol: 1.0e-06
+      machine_inlet_temperature:
+        value: 12.0
+        unit: degC
+        rel_tol: 1.0e-06
+      duty:
+        value: 2793.33333
+        unit: kW
+        rel_tol: 1.0e-06
+      machines_for_flow:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5202-V3
+  title: Too small a temperature difference
+  kind: hand_calculation
+  source: '2 K at the load: flow for two machines, heat for one.'
+  inputs:
+    primary_flow: 200 m**3/h
+    machines: 2
+    machine_outlet_temperature: 6 degC
+    load_return_temperature: 8 degC
+    secondary_flow: 380 m**3/h
+    machine_duty: 1400 kW
+  expect:
+    warnings:
+    - low_temperature_difference
+    results:
+      duty:
+        value: 884.555556
+        unit: kW
+        rel_tol: 1.0e-06
+      machines_for_flow:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      machines_for_duty:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5202-V4
+  title: Boilers
+  kind: hand_calculation
+  source: 80 °C out, 60 °C back, overloaded.
+  inputs:
+    primary_flow: 50 m**3/h
+    machines: 1
+    machine_outlet_temperature: 80 degC
+    load_return_temperature: 60 degC
+    secondary_flow: 40 m**3/h
+    density: 975 kg/m**3
+    machine_duty: 800 kW
+  expect:
+    warnings:
+    - overloaded
+    results:
+      machine_inlet_temperature:
+        value: 64.0
+        unit: degC
+        rel_tol: 1.0e-06
+      duty:
+        value: 907.833333
+        unit: kW
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.13479167
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5202-B1
+  title: Flows just equal
+  kind: boundary
+  source: No flow in the common pipe.
+  inputs:
+    primary_flow: 200 m**3/h
+    machines: 2
+    machine_outlet_temperature: 6 degC
+    load_return_temperature: 12 degC
+    secondary_flow: 400 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      bypass_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-06
+      machine_inlet_temperature:
+        value: 12.0
+        unit: degC
+        rel_tol: 1.0e-06
+      machines_for_flow:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5202-R1
+  title: No temperature difference
+  kind: reject
+  source: 6 °C on both sides.
+  inputs:
+    primary_flow: 200 m**3/h
+    machines: 2
+    machine_outlet_temperature: 6 degC
+    load_return_temperature: 6 degC
+    secondary_flow: 350 m**3/h
+  expect_error: invalid_value

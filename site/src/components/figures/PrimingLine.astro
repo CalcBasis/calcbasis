@@ -1,0 +1,17 @@
+---
+/** Pump above the water with the suction pipe half filled. Slots: Hs (lift), D (pipe diameter), V0 (further air space), S (air flow), pa (pressure on the water). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 274" role="img" aria-label="The pump draws the air out of the suction pipe, and the pressure on the open water pushes the water up.">
+  <Defs />
+  <path d="M40 220 V262 H250 V220" fill="none" stroke="#14232b" stroke-width="2" /><path d="M41 226 H249 V261 H41 Z" fill="#cfe3ee" /><path d="M40 226 H250" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M136 150 H154 V246 H136 Z" fill="#cfe3ee" /><path d="M136 246 V62 H290 M154 246 V80 H290" fill="none" stroke="#14232b" stroke-width="2" />
+  <circle cx="318" cy="71" r="30" fill="#dfe7ea" stroke="#14232b" stroke-width="2" /><path d="M304 88 L346 71 L304 54 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M330 43 V22 H346 V54" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="145" y1="215" x2="145" y2="164" marker-end="url(#ah)" /><line x1="70" y1="196" x2="70" y2="222" marker-end="url(#ah)" /><line x1="220" y1="196" x2="220" y2="222" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="145" y1="138" x2="145" y2="100" marker-end="url(#ah)" /><line x1="170" y1="71" x2="220" y2="71" marker-end="url(#ah)" /><line x1="352" y1="30" x2="400" y2="30" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="280" y1="82" x2="280" y2="225" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="252" y1="226" x2="288" y2="226" /><line x1="112" y1="120" x2="135" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="178" y1="120" x2="155" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Hs} x={288} y={160} /><Sym s={l.D} x={182} y={125} /><Sym s={l.V0} x={232} y={56} anchor="middle" /><Sym s={l.S} x={404} y={35} /><Sym s={l.pa} x={70} y={188} anchor="middle" /></g>
+  <g class="note"><text x="166" y="104">air</text><text x="166" y="190">water</text></g>
+</svg>
