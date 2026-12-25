@@ -651,6 +651,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { l: 'L', q: 'w' },
     caption: 'The wind bends the mullion. The glass and its seals can only follow a small movement.',
   },
+  'mechanical/A-3502': {
+    figure: 'alu-web-load', title: 'Web under a point load',
+    labels: { F: 'F', ss: 'N', hw: 'h', tw: 't' },
+    caption: 'The load presses on a short length of the web. A thin web folds there.',
+  },
   'mechanical/A-6203': {
     figure: 'alu-hollow-rivet', title: 'Rivet with a hollow end',
     labels: { d: 'd', c: 'c', F: 'P' },

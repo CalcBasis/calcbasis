@@ -7468,6 +7468,54 @@ _PLANNED = (
         related=("mechanical/L-7114", "mechanical/R-9603", "mechanical/R-9605", "mechanical/R-9601", "mechanical/R-1414",),
     ),
     PlannedCalculation(
+        id="mechanical/A-6505",
+        name="Welded T, Y, X and K joints of aluminium hollow sections",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Force that a square or round aluminium tube can bring into the face of a square chord tube, from the rules for steel tubes and the softening beside the weld, as compared with tests of aluminium trusses."
+        ),
+        methods=("EN 1993-1-8 clause 7.5 with a reduction for the heat-affected zone",),
+        keywords=("aluminium hollow section K joint chord face failure", "aluminum square tube truss joint T Y X resistance", "aluminium lattice girder welded brace HAZ", "铝方管 T 形 K 形 焊接节点 承载力", "铝合金 方管桁架 相贯节点", "铝管 节点 弦杆表面 塑性破坏",),
+        related=("mechanical/A-6406", "mechanical/A-6407", "mechanical/A-1203",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9408",
+        name="Solid aluminium facade panel with ribs: stress and deflection (JGJ 133)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending stress and deflection of a solid aluminium sheet panel under wind and earthquake load, with the effect of large deflections, and the check of its ribs, by JGJ 133-2001."
+        ),
+        methods=("JGJ 133-2001 and DGJ 08-56-2012",),
+        keywords=("aluminum sheet cladding panel thickness wind", "solid aluminium cassette panel stiffener rib check", "JGJ 133 metal panel stress large deflection", "铝单板 强度 挠度 计算", "铝单板 加劲肋 中肋", "JGJ 133 金属板 折减系数 弯矩系数",),
+        related=("mechanical/A-9411", "mechanical/A-5005", "mechanical/A-9401",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9411",
+        name="Aluminium composite and honeycomb facade panels: stress and deflection (JGJ 133)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending stress and deflection of aluminium composite panels (4 and 6 mm) and aluminium honeycomb panels (10 to 20 mm) under wind and earthquake load, by JGJ 133-2001."
+        ),
+        methods=("JGJ 133-2001 and DGJ 08-56-2012",),
+        keywords=("ACM aluminum composite panel wind load check", "aluminium honeycomb facade panel stress deflection", "JGJ 133 composite panel strength 70 MPa", "铝塑复合板 强度 挠度", "蜂窝铝板 幕墙 面板 计算", "JGJ 133 铝塑板 蜂窝板 弹性模量",),
+        related=("mechanical/A-9408", "mechanical/A-9401", "mechanical/A-9409",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9505",
+        name="Aluminium modular scaffold: standards and ledger nodes (Layher Allround Aluminium)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Checks the standard of an aluminium modular scaffold against the maker's working loads, and the wedge node of ledgers and braces against the resistances of the German approval."
+        ),
+        methods=("Resistances of the Layher Allround aluminium brochure, 12.2019",),
+        keywords=("aluminium modular scaffold standard load", "Layher Allround aluminium ledger connection moment", "Z-8.22-64.1 rosette wedge node resistance", "铝合金 盘扣 脚手架 立杆 承载力", "铝脚手架 立杆 横杆 节点", "雷亚 铝合金 脚手架",),
+        related=("mechanical/A-9508", "mechanical/A-9506", "mechanical/A-2101",),
+    ),
+    PlannedCalculation(
         id="mechanical/K-3010",
         name="Crane box girder: distortion between diaphragms",
         tier="cloud",
