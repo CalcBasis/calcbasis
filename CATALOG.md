@@ -138985,7 +138985,8 @@ When to use: Take the expected strengths of the brace first. In old V-braced fra
 - `Q_1 = (T_CE − 0.3·P_CE)·sin θ, H_1 = (T_CE + 0.3·P_CE)·cos θ`
 - `Q_2 = (T_CE − P_CE)·sin θ, H_2 = (T_CE + P_CE)·cos θ`
 - `M_beam = w·L²/8 ± Q·L/4 (+ inverted V, − V)`
-- `m = 2.5 − 1.5·s, s = max((λ − λ_p)/(λ_r − λ_p), (L_b − L_p)/(L_r − L_p)), 0 ≤ s ≤ 1; m = 1 for immediate occupancy`
+- `m = 2.5 − 1.5·s, m = 1 for immediate occupancy`
+- `s = max((λ − λ_p)/(λ_r − λ_p), (L_b − L_p)/(L_r − L_p)), 0 ≤ s ≤ 1`
 - `U = M_beam/(m·κ·M_C)`
 - `V_link = min(V_CE, 2·M_CE/e), V_cap = 1.25·V_link, M_cap = V_cap·e/2`
 - `ρ_e = e·V_CE/M_CE`
@@ -139058,7 +139059,8 @@ When to use: Find out first whether the column is cast or wrought iron. Drill sm
 
 - `λ = L_c/r, F_e = π²·E/λ²`
 - `cast iron, E = 138000 MPa: F_cr = 117 MPa for λ ≤ 108, F_e above`
-- `wrought iron, E = 170000 MPa: F_cr = 0.658^(F_yL/F_e)·F_yL for F_yL/F_e ≤ 2.25, else 0.877·F_e`
+- `wrought iron, E = 170000 MPa, F_yL/F_e ≤ 2.25: F_cr = 0.658^(F_yL/F_e)·F_yL`
+- `wrought iron, F_yL/F_e > 2.25: F_cr = 0.877·F_e`
 - `P_CL = F_cr·A_g, U = P_UF/(κ·P_CL)`
 - `σ_min = P_UF/A_g − M_UF/S, σ_max = P_UF/A_g + M_UF/S`
 - `cast iron: σ_min ≥ 0, M_0 = P_UF·S/A_g`
@@ -139416,7 +139418,8 @@ When to use: Take the forces from the elastic model with the stiffness of mechan
 
 **Formulas**
 
-- `S'_x = S_rx/2 ± M_rx/(j_x·t_sc), S'_y = S_ry/2 ± M_ry/(j_y·t_sc), S'_xy = S_rxy/2 ± M_rxy/(0.67·t_sc)`
+- `S'_x = S_rx/2 ± M_rx/(j_x·t_sc), S'_y = S_ry/2 ± M_ry/(j_y·t_sc)`
+- `S'_xy = S_rxy/2 ± M_rxy/(0.67·t_sc)`
 - `j = 0.9, or 0.67 for a membrane force ≤ −0.6·P_no`
 - `S_max, S_min = (S'_x + S'_y)/2 ± √(((S'_x − S'_y)/2)² + S'_xy²)`
 - `T_ci = 1.00·T_ni/2, P_ci = 0.80·P_no/2, V_ci = 0.95·V_ni/2 (ASD: T_ni/3.00, P_no/3.76, V_ni/3.16)`
