@@ -226,11 +226,15 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-1104` 1.0.0 · added · First release.
 - `mechanical/H-1201` 1.0.0 · added · First release.
 - `mechanical/H-1202` 1.0.0 · added · First release.
+- `mechanical/H-1204` 1.0.0 · added · First release.
 - `mechanical/H-1205` 1.0.0 · added · First release.
+- `mechanical/H-1307` 1.0.0 · added · First release.
 - `mechanical/H-1401` 1.0.0 · added · First release.
 - `mechanical/H-1402` 1.0.0 · added · First release.
 - `mechanical/H-1405` 1.0.0 · added · First release.
 - `mechanical/H-1406` 1.0.0 · added · First release.
+- `mechanical/H-2010` 1.0.0 · added · First release.
+- `mechanical/H-2011` 1.0.0 · added · First release.
 - `mechanical/H-2105` 1.0.0 · added · First release.
 - `mechanical/H-2106` 1.0.0 · added · First release.
 - `mechanical/H-2203` 1.0.0 · added · First release.
@@ -238,13 +242,17 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-2205` 1.0.0 · added · First release.
 - `mechanical/H-2206` 1.0.0 · added · First release.
 - `mechanical/H-2301` 1.0.0 · added · First release.
+- `mechanical/H-2302` 1.0.0 · added · First release.
 - `mechanical/H-2303` 1.0.0 · added · First release.
 - `mechanical/H-2306` 1.0.0 · added · First release.
 - `mechanical/H-3102` 1.0.0 · added · First release.
+- `mechanical/H-3202` 1.0.0 · added · First release.
 - `mechanical/H-3209` 1.0.0 · added · First release.
 - `mechanical/H-3301` 1.0.0 · added · First release.
 - `mechanical/H-3302` 1.0.0 · added · First release.
 - `mechanical/H-3401` 1.0.0 · added · First release.
+- `mechanical/H-4006` 1.0.0 · added · First release.
+- `mechanical/H-4007` 1.0.0 · added · First release.
 - `mechanical/H-4103` 1.0.0 · added · First release.
 - `mechanical/H-4105` 1.0.0 · added · First release.
 - `mechanical/H-4106` 1.0.0 · added · First release.
@@ -253,6 +261,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-4202` 1.0.0 · added · First release.
 - `mechanical/H-4203` 1.0.0 · added · First release.
 - `mechanical/H-4302` 1.0.0 · added · First release.
+- `mechanical/H-4305` 1.0.0 · added · First release.
 - `mechanical/H-5101` 1.0.0 · added · First release.
 - `mechanical/H-5102` 1.0.0 · added · First release.
 - `mechanical/H-5103` 1.0.0 · added · First release.
@@ -267,6 +276,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-5205` 1.0.0 · added · First release.
 - `mechanical/H-5301` 1.0.0 · added · First release.
 - `mechanical/H-5302` 1.0.0 · added · First release.
+- `mechanical/H-6009` 1.0.0 · added · First release.
 - `mechanical/H-6010` 1.0.0 · added · First release.
 - `mechanical/H-6106` 1.0.0 · added · First release.
 - `mechanical/H-6107` 1.0.0 · added · First release.
@@ -310,6 +320,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-9106` 1.0.0 · added · First release.
 - `mechanical/H-9107` 1.0.0 · added · First release.
 - `mechanical/H-9108` 1.0.0 · added · First release.
+- `mechanical/H-9109` 1.0.0 · added · First release.
 - `mechanical/H-9201` 1.0.0 · added · First release.
 - `mechanical/H-9202` 1.0.0 · added · First release.
 - `mechanical/H-9203` 1.0.0 · added · First release.

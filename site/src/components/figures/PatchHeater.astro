@@ -1,0 +1,14 @@
+---
+/** A thin heater with an etched trace on a plate, its supply, and the time that it is on. Slots: A, Pn, V, I, R, w, d, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The heater is on for a share of the time that holds the plate at temperature.">
+  <Defs />
+
+  <rect x="30" y="34" width="220" height="190" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="54" y="54" width="172" height="142" fill="#f3d9a8" stroke="#14232b" stroke-width="2" /><path d="M70 70 H210 v18 H70 v18 H210 v18 H70 v18 H210 v18 H70 v18 H210" stroke="#a5551c" stroke-width="5" fill="none" /><g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M70 70 V20 H280" /><path d="M210 178 V244 H280" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="90" y1="214" x2="80" y2="250" marker-end="url(#af)" /><line x1="150" y1="214" x2="140" y2="250" marker-end="url(#af)" /></g>
+  <circle cx="280" cy="20" r="5" fill="#2f6f8f" /><circle cx="280" cy="244" r="5" fill="#2f6f8f" /><path d="M310 80 V196 H444" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M310 196 V116 H342 V196 H376 V116 H408 V196 H440" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="376" y1="200" x2="376" y2="232"  /><line x1="342" y1="200" x2="342" y2="232"  /><line x1="310" y1="200" x2="310" y2="232"  /><line x1="311" y1="224" x2="341" y2="224" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.A} x={140} y={211} anchor="middle" /><Sym s={l.Pn} x={120} y={266} anchor="middle" /><Sym s={l.V} x={290} y={24} /><Sym s={l.I} x={120} y={14} anchor="middle" /><Sym s={l.R} x={236} y={120} /><Sym s={l.w} x={166} y={244} /><Sym s={l.d} x={326} y={244} anchor="middle" /><Sym s={l.P} x={326} y={108} anchor="middle" /></g><g class="note"><text x="444" y="214" text-anchor="end">time</text><text x="320" y="24">supply</text></g>
+</svg>

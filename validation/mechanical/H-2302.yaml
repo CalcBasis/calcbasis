@@ -1,0 +1,160 @@
+calculation: mechanical/H-2302
+cases:
+- id: H-2302-V1
+  title: n-Octadecane for 1 MJ
+  kind: published
+  source: 'NASA CR-61363, table 5-10: 28.0 °C, 243 kJ/kg, 814 and 774 kg/m³, 188 MJ/m³ with the liquid.'
+  inputs:
+    material: n_octadecane
+    heat: 1000 kJ
+  expect:
+    no_warnings: true
+    results:
+      melting_temperature:
+        value: 28.0
+        unit: degC
+        rel_tol: 1.0e-06
+      latent_heat:
+        value: 243.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      density_solid:
+        value: 814.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      specific_heat_solid:
+        value: 2160.0
+        unit: J/(kg*K)
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 0.15
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      latent_heat_volume:
+        value: 188.0
+        unit: MJ/m**3
+        rel_tol: 0.002
+      mass_needed:
+        value: 4.11522634
+        unit: kg
+        rel_tol: 1.0e-06
+      volume_needed:
+        value: 5.31682989
+        unit: L
+        rel_tol: 1.0e-06
+      volume_change:
+        value: 0.0516795866
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-2302-V2
+  title: n-Eicosane
+  kind: published
+  source: 'NASA CR-61363, table 5-11: 36.7 °C, 247 kJ/kg, 192 MJ/m³, 2210 and 2010 J/(kg·K).'
+  inputs:
+    material: n_eicosane
+  expect:
+    no_warnings: true
+    results:
+      melting_temperature:
+        value: 36.7
+        unit: degC
+        rel_tol: 1.0e-06
+      latent_heat:
+        value: 247.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      latent_heat_volume:
+        value: 192.0
+        unit: MJ/m**3
+        rel_tol: 0.002
+      specific_heat_solid:
+        value: 2210.0
+        unit: J/(kg*K)
+        rel_tol: 1.0e-06
+      specific_heat_liquid:
+        value: 2010.0
+        unit: J/(kg*K)
+        rel_tol: 1.0e-06
+- id: H-2302-V3
+  title: Gallium
+  kind: published
+  source: 'NASA CR-61363, table 5-26: 29.78 °C, 80.3 kJ/kg, denser as a liquid.'
+  inputs:
+    material: gallium
+  expect:
+    no_warnings: true
+    results:
+      melting_temperature:
+        value: 29.78
+        unit: degC
+        rel_tol: 1.0e-06
+      latent_heat:
+        value: 80.3
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      density_liquid:
+        value: 6093.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 33.7
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      volume_change:
+        value: -0.0311833251
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-2302-V4
+  title: Lithium nitrate trihydrate
+  kind: published
+  source: 'NASA CR-61363, table 5-23: 29.88 °C, 296 kJ/kg, 8 % growth, up to 30 K of supercooling.'
+  inputs:
+    material: lithium_nitrate_trihydrate
+  expect:
+    warnings:
+    - supercooling
+    results:
+      melting_temperature:
+        value: 29.88
+        unit: degC
+        rel_tol: 1.0e-06
+      latent_heat:
+        value: 296.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      volume_change:
+        value: 0.08
+        unit: '1'
+        rel_tol: 0.05
+- id: H-2302-B1
+  title: Ice takes more room than water
+  kind: boundary
+  source: 'NASA CR-61363, table 5-27: 916.8 and 999.8 kg/m³.'
+  inputs:
+    material: water
+    heat: 333.4 kJ
+  expect:
+    results:
+      mass_needed:
+        value: 1.0
+        unit: kg
+        rel_tol: 1.0e-06
+      volume_needed:
+        value: 1.09075044
+        unit: L
+        rel_tol: 1.0e-06
+      volume_change:
+        value: -0.0830166033
+        unit: '1'
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 2.2
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-2302-R1
+  title: Material not in the table
+  kind: reject
+  source: The list is fixed.
+  inputs:
+    material: beeswax
+  expect_error: invalid_value
