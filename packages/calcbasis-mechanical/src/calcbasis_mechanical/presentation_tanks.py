@@ -98,8 +98,9 @@ TANK_GROUPS = {
         "name": "Heat and evaporation of tanks",
         "name_zh": "储罐传热与蒸发",
         "description": (
-            "Heat that leaks into tanks for cold liquids, the part of the liquid that boils off each day, and "
-            "the insulation for a target rate."
+            "Evaporation losses of fixed and floating roof tanks to AP-42, true vapour pressure, the warming "
+            "of tanks by the sun, the heat that leaks into tanks for cold liquids, the part of the liquid "
+            "that boils off each day, and the insulation for a target rate."
         ),
     },
     "tank-yards": {
@@ -164,7 +165,7 @@ TANKS = {
         "slug": "t-1102-minimum-metal-temperature",
         "guidance": (
             "Use this when you choose the plate steel for a cold site. Find the material group of the steel "
-            "in API 650 Table 4-4, give the thickness and the design metal temperature, or the lowest one- "
+            "in API 650 Table 4-4, give the thickness and the design metal temperature, or the lowest one-"
             "day mean temperature of the place. If the margin is negative, take a tougher group or have the "
             "plates impact tested. It is part of the hosted service."
         ),
@@ -1731,6 +1732,85 @@ TANKS = {
             r"\eta = \max \frac{e}{e_{max}}",
         ],
     },
+    "mechanical/T-8101": {
+        "group": "tank-heat",
+        "slug": "t-8101-fixed-roof-losses",
+        "featured_case": "T-8101-V1",
+        "guidance": (
+            "Use this for the yearly emission report of a tank with a fixed roof, or to see what a lighter "
+            "paint, a higher vent setting or a floating roof would save. The air space warms up by day and "
+            "pushes vapour out; each filling pushes out as much gas as liquid comes in. For gasoline and "
+            "crude oil, give the Reid vapour pressure and the molar mass of the vapour."
+        ),
+        "formulas_latex": [
+            r"L_T = L_S + L_W, \quad L_S = 365 \, V_V W_V K_E K_S, \quad L_W = Q K_N K_P W_V K_B",
+            r"\begin{gathered} V_V = \frac{\pi}{4} D^2 H_{VO}, \quad H_{VO} = H_S - H_L + H_{RO} \\ H_{RO} = \frac{S_R D}{6} \text{ (cone)}, \quad H_{RO} = H_R \left[ \frac{1}{2} + \frac{1}{6} \left( \frac{2 H_R}{D} \right)^2 \right], \; H_R = R_R - \sqrt{R_R^2 - \frac{D^2}{4}} \text{ (dome)} \end{gathered}",
+            r"\text{horizontal: } D \to \sqrt{\frac{4 L D}{\pi}}, \quad H_{VO} = \frac{\pi}{8} D",
+            r"W_V = \frac{M_V P_{VA}}{R T_V}, \quad K_S = \frac{1}{1 + 0.053 \, P_{VA} H_{VO}} \quad (P \text{ in psi}, \; H \text{ in ft})",
+            r"K_E = \frac{\Delta T_V}{T_{LA}} + \frac{P_{VX} - P_{VN} - P_{BP} - P_{BV}}{P_A - P_{VA}}, \quad 0 \le K_E \le 1",
+            r"N = \frac{Q}{\frac{\pi}{4} D^2 (H_{LX} - H_{LN})}, \quad K_N = \begin{cases} 1 & N \le 36 \\ \dfrac{180 + N}{6 N} & N > 36 \end{cases}",
+            r"K_B = \frac{(P_I + P_A) / K_N - P_{VA}}{P_{BP} + P_A - P_{VA}} \text{ if } P_{BP} > 0.03 \text{ psi and } K_N \frac{P_{BP} + P_A}{P_I + P_A} > 1, \text{ else } 1",
+        ],
+    },
+    "mechanical/T-8102": {
+        "group": "tank-heat",
+        "slug": "t-8102-floating-roof-losses",
+        "featured_case": "T-8102-P2",
+        "guidance": (
+            "Use this for the yearly emission report of a tank with a floating roof, and to see which part "
+            "loses most. Take the factors of the rim seal from Table 7.1-8 and those of the deck fittings "
+            "from Table 7.1-12 of AP-42, which is free to read. In tanks with an internal roof the fittings "
+            "often lose far more than the seal. Slotted guide poles and ladder wells are the first places to "
+            "improve."
+        ),
+        "formulas_latex": [
+            r"L_T = L_S + L_W, \quad L_S = L_R + L_F + L_D",
+            r"P^* = \frac{P_{VA} / P_A}{\left( 1 + \sqrt{1 - P_{VA} / P_A} \right)^2}",
+            r"L_R = \left( K_{Ra} + K_{Rb} v^n \right) D P^* M_V K_C, \quad v = 0 \text{ for an internal roof}",
+            r"L_F = F_F P^* M_V K_C, \quad F_F = \sum N_F \left[ K_{Fa} + K_{Fb} (0.7 v)^m \right]",
+            r"L_D = K_D S_D D^2 P^* M_V K_C, \quad K_D = \begin{cases} 0.14 & \text{bolted} \\ 0 & \text{welded} \end{cases}",
+            r"L_W = \frac{0.943 \, Q C_S W_L}{D} \left( 1 + \frac{N_C F_C}{D} \right)",
+        ],
+    },
+    "mechanical/T-8103": {
+        "group": "tank-heat",
+        "slug": "t-8103-true-vapour-pressure",
+        "featured_case": "T-8103-V1",
+        "guidance": (
+            "Use this before any calculation of evaporation, and to check if a stock may go into an open "
+            "tank. The Reid vapour pressure is a laboratory value at 37.8 °C with a fixed air space, so the "
+            "true pressure in the tank differs. Give a pressure limit to get the temperature at which the "
+            "stock reaches it. For chemicals, take Antoine constants for log10, mm Hg and °C."
+        ),
+        "formulas_latex": [
+            r"P = \exp \left( A - \frac{B}{T} \right) \quad (P \text{ in psi}, \; T \text{ and } B \text{ in °R})",
+            r"\begin{gathered} \text{refined stock: } A = 15.64 - 1.854 \sqrt{S} - \left( 0.8741 - 0.3280 \sqrt{S} \right) \ln RVP \\ B = 8742 - 1042 \sqrt{S} - \left( 1049 - 179.4 \sqrt{S} \right) \ln RVP \end{gathered}",
+            r"\text{crude oil: } A = 12.82 - 0.9672 \ln RVP, \quad B = 7261 - 1216 \ln RVP",
+            r"\text{chemicals: } P = \sum x_i \, 10^{A_i - B_i / (T + C_i)}, \quad x_i = \frac{w_i / M_i}{\sum w_j / M_j}",
+            r"M_V = \frac{\sum x_i P_i M_i}{P}",
+        ],
+    },
+    "mechanical/T-8104": {
+        "group": "tank-heat",
+        "slug": "t-8104-tank-temperatures",
+        "featured_case": "T-8104-P1",
+        "guidance": (
+            "Use this to see how much sun and paint warm a tank, and for the temperatures that the loss "
+            "calculations need. Dark or dirty paint takes up more sun, which warms the liquid surface and "
+            "widens the daily swing of the vapour. Weather data for a year or for one month both work. Give "
+            "the bulk temperature if the liquid arrives warm or the tank is heated."
+        ),
+        "formulas_latex": [
+            r"T_{AA} = \frac{T_{AX} + T_{AN}}{2}, \quad r = \frac{H_S}{D}, \quad T_B = T_{AA} + 0.003 \, \alpha_S I \text{ if not given}",
+            r"T_{LA} = \left( \frac{1}{2} - \frac{0.8}{k} \right) T_{AA} + \left( \frac{1}{2} + \frac{0.8}{k} \right) T_B + \frac{0.021 \, \alpha_R I + 0.013 \, r \alpha_S I}{k}, \quad k = 4.4 r + 3.8",
+            r"T_V = \frac{(2.2 r + 1.1) T_{AA} + 0.8 \, T_B + 0.021 \, \alpha_R I + 0.013 \, r \alpha_S I}{2.2 r + 1.9}",
+            r"\begin{gathered} \Delta T_V = \left( 1 - \frac{0.8}{2.2 r + 1.9} \right) (T_{AX} - T_{AN}) + \frac{0.042 \, \alpha_R I + 0.026 \, r \alpha_S I}{2.2 r + 1.9} \\ T_{LX}, T_{LN} = T_{LA} \pm 0.25 \, \Delta T_V \end{gathered}",
+            r"\begin{gathered} \text{insulated shell: } T_{LA} = 0.3 \, T_{AA} + 0.7 \, T_B + 0.005 \, \alpha_R I \\ T_V = 0.6 \, T_{AA} + 0.4 \, T_B + 0.01 \, \alpha_R I, \quad \Delta T_V = 0.6 (T_{AX} - T_{AN}) + 0.02 \, \alpha_R I \end{gathered}",
+            r"\text{internal roof: } T_{LA} = \frac{(2.86 r + 1.43) T_{AA} + (3.52 r + 3.79) T_B + 0.027 \, \alpha_R I + 0.017 \, r \alpha_S I}{6.38 r + 5.22}",
+            r"\begin{gathered} \text{pontoon roof: } T_{LA} = 0.7 \, T_{AA} + 0.3 \, T_B + 0.008 \, \alpha_R I \\ T_B = T_{AA} + \frac{0.71 \, \alpha_R I + 0.485 \, r \alpha_S I}{170 r + 57} \end{gathered}",
+            r"\begin{gathered} \text{double deck: } T_{LA} = 0.3 \, T_{AA} + 0.7 \, T_B + 0.009 \, \alpha_R I \\ T_B = T_{AA} + \frac{0.39 \, \alpha_R I + 0.485 \, r \alpha_S I}{170 r + 45} \end{gathered}",
+        ],
+    },
     "mechanical/T-8201": {
         "group": "tank-yards",
         "slug": "t-8201-dike-volume",
@@ -1935,7 +2015,10 @@ TANK_SYMBOLS = {
     "G·H·D²/t²": r"G H D^2 / t_s^2",
     "H/D": r"H / D",
     "H_13": r"H_{13}",
+    "H_LN": r"H_{LN}",
+    "H_LX": r"H_{LX}",
     "H_TS": r"H_{TS}",
+    "H_VO": r"H_{VO}",
     "H_hh": r"H_{hh}",
     "H_in": r"H_{in}",
     "H_max": r"H_{max}",
@@ -1943,23 +2026,35 @@ TANK_SYMBOLS = {
     "H_out": r"H_{out}",
     "H_safe": r"H_{safe}",
     "H_tr": r"H_{tr}",
+    "K_Fa": r"K_{Fa}",
+    "K_Fb": r"K_{Fb}",
+    "K_Ra": r"K_{Ra}",
+    "K_Rb": r"K_{Rb}",
     "L_max": r"L_{max}",
     "L_min": r"L_{min}",
     "MRT_min": r"MRT_{min}",
     "M_DL": r"M_{DL}",
     "M_DLR": r"M_{DLR}",
     "M_Pi": r"M_{Pi}",
+    "M_Vu": r"M_{Vu}",
     "M_a,d": r"M_{a,d}",
     "M_rw": r"M_{rw}",
     "NPS_min": r"NPS_{min}",
     "N_min": r"N_{min}",
     "O_max": r"O_{max}",
+    "P*": r"P^*",
+    "P/P_A": r"P / P_A",
+    "P_100": r"P_{100}",
     "P_AB": r"P_{AB}",
+    "P_BP": r"P_{BP}",
+    "P_BV": r"P_{BV}",
+    "P_VA": r"P_{VA}",
     "P_WR": r"P_{WR}",
     "P_all": r"P_{all}",
     "P_fe": r"P_{fe}",
     "P_h,e": r"P_{h,e}",
     "P_h,f": r"P_{h,f}",
+    "P_lim": r"P_{lim}",
     "P_max": r"P_{max}",
     "Q_end": r"Q_{end}",
     "Q_in": r"Q_{in}",
@@ -1980,6 +2075,14 @@ TANK_SYMBOLS = {
     "S_ts": r"S_{ts}",
     "S_tu": r"S_{tu}",
     "S_ty": r"S_{ty}",
+    "T_AA": r"T_{AA}",
+    "T_AN": r"T_{AN}",
+    "T_AX": r"T_{AX}",
+    "T_Bu": r"T_{Bu}",
+    "T_LA": r"T_{LA}",
+    "T_LN": r"T_{LN}",
+    "T_LX": r"T_{LX}",
+    "T_lim": r"T_{lim}",
     "T_req": r"T_{req}",
     "V_max": r"V_{max}",
     "V_req": r"V_{req}",
@@ -2039,6 +2142,8 @@ TANK_SYMBOLS = {
     "ΔA": r"\Delta A",
     "ΔH": r"\Delta H",
     "ΔT": r"\Delta T",
+    "ΔT_V": r"\Delta T_V",
+    "ΔT_s": r"\Delta T_s",
     "ΔV": r"\Delta V",
     "ΔW": r"\Delta W",
     "Δ_1": r"\Delta_1",
@@ -2055,6 +2160,8 @@ TANK_SYMBOLS = {
     "Δt": r"\Delta t",
     "Δx": r"\Delta x",
     "α": r"\alpha",
+    "α_R": r"\alpha_R",
+    "α_S": r"\alpha_S",
     "β": r"\beta",
     "β_l": r"\beta_l",
     "δ_s": r"\delta_s",

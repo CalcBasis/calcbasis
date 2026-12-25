@@ -1,0 +1,17 @@
+---
+/** A wet well with its pump. Slots: Qi (inflow), Qp (pump flow), V (volume between the levels), dh (distance of the levels), A (plan area). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A pit with a pump at its bottom: between the start and the stop level lies the active volume.">
+  <Defs />
+  <path d="M151 180 H299 V240 H151 Z" fill="#cfe3ee" /><path d="M151 110 H299 V180 H151 Z" fill="#eef4f7" />
+  <path d="M150 40 V241 H300 V40" fill="none" stroke="#14232b" stroke-width="2.5" /><path d="M151 110 H299 M151 180 H299" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" />
+  <rect x="205" y="208" width="34" height="30" fill="#ffffff" stroke="#14232b" stroke-width="2" /><path d="M222 208 V60 H360" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="70" y1="76" x2="148" y2="76" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="362" y1="60" x2="412" y2="60" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="304" y1="110" x2="350" y2="110" /><line x1="304" y1="180" x2="350" y2="180" /><line x1="342" y1="112" x2="342" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Qi} x={100} y={66} anchor="middle" /><Sym s={l.Qp} x={388} y={48} anchor="middle" /><Sym s={l.V} x={186} y={150} anchor="middle" /><Sym s={l.dh} x={352} y={150} /><Sym s={l.A} x={186} y={229} anchor="middle" /></g>
+  <g class="note"><text x="144" y="114" text-anchor="end">start</text><text x="144" y="184" text-anchor="end">stop</text><text x="248" y="228">pump</text></g>
+</svg>

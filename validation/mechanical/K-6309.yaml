@@ -1,0 +1,319 @@
+calculation: mechanical/K-6309
+cases:
+- id: K-6309-V1
+  title: Girder before the nose lands
+  kind: cross_check
+  source: Girder as beam elements for forces and drop, and moments summed over 200 000 slices, in the script of
+    this page.
+  inputs:
+    girder_length:
+      value: 75.0
+      unit: m
+    line_mass:
+      value: 0.8
+      unit: t/m
+    rear_support:
+      value: 5.0
+      unit: m
+    front_support:
+      value: 40.0
+      unit: m
+    safety:
+      value: 1.5
+      unit: '1'
+    parts:
+    - mass:
+        value: 12.0
+        unit: t
+      place:
+        value: 2.0
+        unit: m
+    - mass:
+        value: 9.0
+        unit: t
+      place:
+        value: 38.0
+        unit: m
+    - mass:
+        value: 6.0
+        unit: t
+      place:
+        value: 74.0
+        unit: m
+    - mass:
+        value: 8.0
+        unit: t
+      place:
+        value: 20.0
+        unit: m
+    girder_inertia:
+      value: 3000000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      weight:
+        value: 931.63175
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_moment:
+        value: 6805.8151
+        unit: kN*m
+        rel_tol: 1.0e-06
+      holding_moment:
+        value: 12493.6721
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 1.83573487
+        unit: '1'
+        rel_tol: 1.0e-06
+      rear_force:
+        value: 162.5102
+        unit: kN
+        rel_tol: 1.0e-06
+      front_force:
+        value: 769.12155
+        unit: kN
+        rel_tol: 1.0e-06
+      front_moment:
+        value: 6805.8151
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rear_ballast:
+        value: 0.0
+        unit: t
+        abs_tol: 1.0e-09
+      nose_drop:
+        value: 711.157735
+        unit: mm
+        rel_tol: 1.0e-05
+- id: K-6309-V2
+  title: Too little weight at the rear
+  kind: cross_check
+  source: Girder as beam elements for forces and drop, and moments summed over 200 000 slices, in the script of
+    this page.
+  inputs:
+    girder_length:
+      value: 60.0
+      unit: m
+    line_mass:
+      value: 1.0
+      unit: t/m
+    rear_support:
+      value: 0.0
+      unit: m
+    front_support:
+      value: 27.0
+      unit: m
+    safety:
+      value: 1.5
+      unit: '1'
+    parts:
+    - mass:
+        value: 5.0
+        unit: t
+      place:
+        value: 58.0
+        unit: m
+    girder_inertia:
+      value: 3000000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+  expect:
+    warnings:
+    - too_little_safety
+    results:
+      weight:
+        value: 637.43225
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_moment:
+        value: 6859.75167
+        unit: kN*m
+        rel_tol: 1.0e-06
+      holding_moment:
+        value: 3574.52392
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 0.52108649
+        unit: '1'
+        rel_tol: 1.0e-06
+      rear_force:
+        value: -121.675102
+        unit: kN
+        rel_tol: 1.0e-06
+      front_force:
+        value: 759.107352
+        unit: kN
+        rel_tol: 1.0e-06
+      front_moment:
+        value: 6859.75167
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rear_ballast:
+        value: 25.3611111
+        unit: t
+        rel_tol: 1.0e-06
+      nose_drop:
+        value: 608.368016
+        unit: mm
+        rel_tol: 1.0e-05
+- id: K-6309-V3
+  title: Part behind the rear support
+  kind: cross_check
+  source: Girder as beam elements for forces and drop, and moments summed over 200 000 slices, in the script of
+    this page.
+  inputs:
+    girder_length:
+      value: 90.0
+      unit: m
+    line_mass:
+      value: 0.7
+      unit: t/m
+    rear_support:
+      value: 12.0
+      unit: m
+    front_support:
+      value: 55.0
+      unit: m
+    safety:
+      value: 1.5
+      unit: '1'
+    parts:
+    - mass:
+        value: 10.0
+        unit: t
+      place:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 7.0
+        unit: t
+      place:
+        value: 12.0
+        unit: m
+    - mass:
+        value: 15.0
+        unit: t
+      place:
+        value: 30.0
+        unit: m
+    - mass:
+        value: 4.0
+        unit: t
+      place:
+        value: 89.0
+        unit: m
+    girder_inertia:
+      value: 3000000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      weight:
+        value: 970.85835
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_moment:
+        value: 5538.30559
+        unit: kN*m
+        rel_tol: 1.0e-06
+      holding_moment:
+        value: 22405.7436
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 4.0455954
+        unit: '1'
+        rel_tol: 1.0e-06
+      rear_force:
+        value: 392.266
+        unit: kN
+        rel_tol: 1.0e-06
+      front_force:
+        value: 578.59235
+        unit: kN
+        rel_tol: 1.0e-06
+      front_moment:
+        value: 5538.30559
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rear_ballast:
+        value: 0.0
+        unit: t
+        abs_tol: 1.0e-09
+      nose_drop:
+        value: 595.15784
+        unit: mm
+        rel_tol: 1.0e-05
+- id: K-6309-B1
+  title: Even girder with its front support in the middle
+  kind: boundary
+  source: Both parts balance, so the rear support carries nothing and the safety is 1.
+  inputs:
+    girder_length:
+      value: 60.0
+      unit: m
+    line_mass:
+      value: 1.0
+      unit: t/m
+    rear_support:
+      value: 0.0
+      unit: m
+    front_support:
+      value: 30.0
+      unit: m
+    safety:
+      value: 1.5
+      unit: '1'
+  expect:
+    warnings:
+    - too_little_safety
+    results:
+      rear_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      tipping_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      front_moment:
+        value: 4412.9925
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rear_ballast:
+        value: 7.5
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-6309-R1
+  title: Supports in the wrong order
+  kind: reject
+  source: The front support must be ahead of the rear one.
+  inputs:
+    girder_length:
+      value: 60.0
+      unit: m
+    line_mass:
+      value: 1.0
+      unit: t/m
+    rear_support:
+      value: 30.0
+      unit: m
+    front_support:
+      value: 20.0
+      unit: m
+    safety:
+      value: 1.5
+      unit: '1'
+  expect_error: invalid_value

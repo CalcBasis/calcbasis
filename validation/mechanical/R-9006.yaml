@@ -1,0 +1,369 @@
+calculation: mechanical/R-9006
+cases:
+- id: R-9006-V1
+  title: Warm clinker with a layer at rest
+  kind: hand_calculation
+  source: Chain of heat flow equations and the curvature of a plate that cannot turn. GB 50077-2017, 4.3
+  inputs:
+    thickness:
+      value: 300.0
+      unit: mm
+    goods_temperature:
+      value: 60.0
+      unit: degC
+    air_temperature:
+      value: 0.0
+      unit: degC
+    concrete_modulus:
+      value: 30.0
+      unit: GPa
+    tensile_strength:
+      value: 2.01
+      unit: MPa
+    goods_layer:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      difference:
+        value: 6.67741935
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      used_difference:
+        value: 6.67741935
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      moment:
+        value: 12.2071573
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.813810484
+        unit: MPa
+        rel_tol: 1.0e-06
+      sun_part:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      season_force:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      season_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      utilization:
+        value: 40.4880838
+        unit: percent
+        rel_tol: 1.0e-06
+      resistance:
+        value: 1.54922539
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: R-9006-V2
+  title: Hot cement on the wall, cold winter
+  kind: hand_calculation
+  source: Chain of heat flow equations and the curvature of a plate that cannot turn. GB 50077-2017, 4.3
+  inputs:
+    thickness:
+      value: 250.0
+      unit: mm
+    goods_temperature:
+      value: 80.0
+      unit: degC
+    air_temperature:
+      value: -20.0
+      unit: degC
+    concrete_modulus:
+      value: 30.0
+      unit: GPa
+    tensile_strength:
+      value: 2.01
+      unit: MPa
+  expect:
+    warnings:
+    - cracks
+    results:
+      difference:
+        value: 76.7690254
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      used_difference:
+        value: 76.7690254
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      moment:
+        value: 97.4606767
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 9.35622497
+        unit: MPa
+        rel_tol: 1.0e-06
+      sun_part:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      season_force:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      season_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      utilization:
+        value: 465.483829
+        unit: percent
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.187156422
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: R-9006-V3
+  title: Cold grain and the sun
+  kind: hand_calculation
+  source: Chain of heat flow equations and the curvature of a plate that cannot turn. GB 50077-2017, 4.3
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    goods_temperature:
+      value: 5.0
+      unit: degC
+    air_temperature:
+      value: 30.0
+      unit: degC
+    concrete_modulus:
+      value: 31.5
+      unit: GPa
+    tensile_strength:
+      value: 2.2
+      unit: MPa
+    sun_difference:
+      value: 16.0
+      unit: delta_degC
+    sun_angle:
+      value: 30.0
+      unit: deg
+    season_difference:
+      value: -25.0
+      unit: delta_degC
+  expect:
+    warnings:
+    - cracks
+    results:
+      difference:
+        value: -18.1388013
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      used_difference:
+        value: -25.0670045
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      moment:
+        value: 21.3852882
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 3.20779323
+        unit: MPa
+        rel_tol: 1.0e-06
+      sun_part:
+        value: 6.92820323
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      season_force:
+        value: -787.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      season_stress:
+        value: -3.9375
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 145.808783
+        unit: percent
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.15842079
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: R-9006-V4
+  title: Inner transfer and a cracked wall
+  kind: hand_calculation
+  source: Chain of heat flow equations and the curvature of a plate that cannot turn. GB 50077-2017, 4.3
+  inputs:
+    thickness:
+      value: 280.0
+      unit: mm
+    goods_temperature:
+      value: 120.0
+      unit: degC
+    air_temperature:
+      value: -15.0
+      unit: degC
+    concrete_modulus:
+      value: 32.5
+      unit: GPa
+    tensile_strength:
+      value: 2.39
+      unit: MPa
+    goods_layer:
+      value: 0.15
+      unit: m
+    goods_conductivity:
+      value: 0.25
+      unit: W/(m*K)
+    inner_transfer:
+      value: 8.0
+      unit: W/(m**2*K)
+    season_difference:
+      value: 20.0
+      unit: delta_degC
+    gradient_factor:
+      value: 0.4
+      unit: '1'
+    season_factor:
+      value: 0.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      difference:
+        value: 23.3744236
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      used_difference:
+        value: 23.3744236
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      moment:
+        value: 24.8158464
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 1.89917192
+        unit: MPa
+        rel_tol: 1.0e-06
+      sun_part:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      season_force:
+        value: 364.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      season_stress:
+        value: 1.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 79.4632603
+        unit: percent
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.929397801
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: R-9006-B1
+  title: No difference
+  kind: boundary
+  source: Chain of heat flow equations and the curvature of a plate that cannot turn. GB 50077-2017, 4.3
+  inputs:
+    thickness:
+      value: 250.0
+      unit: mm
+    goods_temperature:
+      value: 20.0
+      unit: degC
+    air_temperature:
+      value: 20.0
+      unit: degC
+    concrete_modulus:
+      value: 30.0
+      unit: GPa
+    tensile_strength:
+      value: 2.01
+      unit: MPa
+    season_difference:
+      value: -30.0
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      difference:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      used_difference:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      sun_part:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      season_force:
+        value: -1125.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      season_stress:
+        value: -4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      resistance:
+        value: 0.187156422
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: R-9006-R1
+  title: No thickness
+  kind: reject
+  source: It must be positive.
+  inputs:
+    thickness:
+      value: 0.0
+      unit: mm
+    goods_temperature: &id001
+      value: 100.0
+      unit: degC
+    air_temperature: &id002
+      value: -10.0
+      unit: degC
+    concrete_modulus: &id003
+      value: 30.0
+      unit: GPa
+    tensile_strength: &id004
+      value: 2.01
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-9006-R2
+  title: Point on the shadow side
+  kind: reject
+  source: The sun angle ends at 90 degrees.
+  inputs:
+    thickness:
+      value: 300.0
+      unit: mm
+    goods_temperature: *id001
+    air_temperature: *id002
+    concrete_modulus: *id003
+    tensile_strength: *id004
+    sun_angle:
+      value: 120.0
+      unit: deg
+  expect_error: out_of_scope

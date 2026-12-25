@@ -1,0 +1,453 @@
+calculation: mechanical/R-8604
+cases:
+- id: R-8604-V1
+  title: U strips with anchors, floor beam
+  kind: hand_calculation
+  source: By hand from GB 50367-2013, 9.3.2 and 9.3.3, table read by hand.
+  inputs:
+    shear:
+      value: 280.0
+      unit: kN
+    old_strength:
+      value: 190.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    strip_width:
+      value: 60.0
+      unit: mm
+    strip_thickness:
+      value: 3.0
+      unit: mm
+    strip_spacing:
+      value: 250.0
+      unit: mm
+    strip_height:
+      value: 450.0
+      unit: mm
+    wrap: u_anchored
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 88.0020517
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 318.1744
+        unit: kN
+        rel_tol: 1.0e-06
+      strip_part:
+        value: 128.1744
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 416.5
+        unit: kN
+        rel_tol: 1.0e-06
+      strip_factor:
+        value: 0.92
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_area:
+        value: 360.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_spacing:
+        value: 356.04
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8604-V2
+  title: Closed strips, point loads with λ = 2
+  kind: hand_calculation
+  source: By hand from GB 50367-2013, 9.3.2 and 9.3.3, table read by hand.
+  inputs:
+    shear:
+      value: 400.0
+      unit: kN
+    old_strength:
+      value: 240.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    old_concrete_strength:
+      value: 14.3
+      unit: MPa
+    strip_width:
+      value: 50.0
+      unit: mm
+    strip_thickness:
+      value: 4.0
+      unit: mm
+    strip_spacing:
+      value: 200.0
+      unit: mm
+    strip_height:
+      value: 640.0
+      unit: mm
+    wrap: closed
+    load: point
+    shear_ratio:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 87.6250117
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 456.490667
+        unit: kN
+        rel_tol: 1.0e-06
+      strip_part:
+        value: 216.490667
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 686.4
+        unit: kN
+        rel_tol: 1.0e-06
+      strip_factor:
+        value: 0.786666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_area:
+        value: 400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_spacing:
+        value: 270.613333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8604-V3
+  title: Plain U, λ above 3
+  kind: hand_calculation
+  source: By hand from GB 50367-2013, 9.3.2 and 9.3.3, table read by hand.
+  inputs:
+    shear:
+      value: 200.0
+      unit: kN
+    old_strength:
+      value: 170.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 510.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    strip_width:
+      value: 50.0
+      unit: mm
+    strip_thickness:
+      value: 3.0
+      unit: mm
+    strip_spacing:
+      value: 300.0
+      unit: mm
+    strip_height:
+      value: 400.0
+      unit: mm
+    wrap: u_plain
+    load: point
+    shear_ratio:
+      value: 3.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 82.2706705
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 243.1
+        unit: kN
+        rel_tol: 1.0e-06
+      strip_part:
+        value: 73.1
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 306.0
+        unit: kN
+        rel_tol: 1.0e-06
+      strip_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_area:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_spacing:
+        value: 731.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8604-B1
+  title: 'Thin web: factor of the section between 0.25 and 0.20'
+  kind: boundary
+  source: By hand from GB 50367-2013, 9.3.2 and 9.3.3, table read by hand.
+  inputs:
+    shear:
+      value: 500.0
+      unit: kN
+    old_strength:
+      value: 300.0
+      unit: kN
+    width:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 1100.0
+      unit: mm
+    old_concrete_strength:
+      value: 14.3
+      unit: MPa
+    strip_width:
+      value: 80.0
+      unit: mm
+    strip_thickness:
+      value: 4.0
+      unit: mm
+    strip_spacing:
+      value: 250.0
+      unit: mm
+    strip_height:
+      value: 950.0
+      unit: mm
+    wrap: u_anchored
+    web_height:
+      value: 1000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 70.6364343
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 707.85
+        unit: kN
+        rel_tol: 1.0e-06
+      strip_part:
+        value: 481.0496
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 707.85
+        unit: kN
+        rel_tol: 1.0e-06
+      strip_factor:
+        value: 0.92
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_area:
+        value: 640.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_spacing:
+        value: 601.312
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8604-B2
+  title: Shear force above the limit of the section
+  kind: boundary
+  source: By hand from GB 50367-2013, 9.3.2 and 9.3.3, table read by hand.
+  inputs:
+    shear:
+      value: 480.0
+      unit: kN
+    old_strength:
+      value: 240.0
+      unit: kN
+    width:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    strip_width:
+      value: 60.0
+      unit: mm
+    strip_thickness:
+      value: 4.0
+      unit: mm
+    strip_spacing:
+      value: 150.0
+      unit: mm
+    strip_height:
+      value: 560.0
+      unit: mm
+    wrap: closed
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      utilization:
+        value: 144.057623
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 333.2
+        unit: kN
+        rel_tol: 1.0e-06
+      strip_part:
+        value: 385.28
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 333.2
+        unit: kN
+        rel_tol: 1.0e-06
+      strip_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_area:
+        value: 480.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_spacing:
+        value: 240.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8604-B3
+  title: Old beam is strong enough, and λ below 1.5
+  kind: boundary
+  source: By hand from GB 50367-2013, 9.3.2 and 9.3.3, table read by hand.
+  inputs:
+    shear:
+      value: 180.0
+      unit: kN
+    old_strength:
+      value: 190.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    strip_width:
+      value: 60.0
+      unit: mm
+    strip_thickness:
+      value: 3.0
+      unit: mm
+    strip_spacing:
+      value: 250.0
+      unit: mm
+    strip_height:
+      value: 450.0
+      unit: mm
+    wrap: u_plain
+    load: point
+    shear_ratio:
+      value: 1.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 66.4683448
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 270.8056
+        unit: kN
+        rel_tol: 1.0e-06
+      strip_part:
+        value: 80.8056
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 416.5
+        unit: kN
+        rel_tol: 1.0e-06
+      strip_factor:
+        value: 0.58
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_area:
+        value: 360.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-8604-R1
+  title: Strips overlap
+  kind: reject
+  source: The spacing is below the width.
+  inputs:
+    shear: &id001
+      value: 280.0
+      unit: kN
+    old_strength: &id002
+      value: 190.0
+      unit: kN
+    width: &id003
+      value: 250.0
+      unit: mm
+    effective_depth: &id004
+      value: 560.0
+      unit: mm
+    old_concrete_strength: &id005
+      value: 11.9
+      unit: MPa
+    strip_width: &id006
+      value: 60.0
+      unit: mm
+    strip_thickness: &id007
+      value: 3.0
+      unit: mm
+    strip_spacing:
+      value: 50.0
+      unit: mm
+    strip_height: &id008
+      value: 450.0
+      unit: mm
+    wrap: u_anchored
+  expect_error: invalid_value
+- id: R-8604-R2
+  title: Shear span given for an even load
+  kind: reject
+  source: λ goes with point loads.
+  inputs:
+    shear: *id001
+    old_strength: *id002
+    width: *id003
+    effective_depth: *id004
+    old_concrete_strength: *id005
+    strip_width: *id006
+    strip_thickness: *id007
+    strip_spacing:
+      value: 250.0
+      unit: mm
+    strip_height: *id008
+    wrap: u_anchored
+    shear_ratio:
+      value: 2.0
+      unit: '1'
+  expect_error: invalid_value

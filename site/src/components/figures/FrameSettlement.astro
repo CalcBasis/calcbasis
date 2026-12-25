@@ -1,0 +1,15 @@
+---
+/** Two columns that settle by different amounts. Slots: s1, s2, l, d, H. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 296" role="img" aria-label="Two columns on footings. The right one has sunk more than the left one, and the beam between them is tilted.">
+  <Defs />
+  <rect x="10" y="170" width="420" height="120" fill="#efe6d5" /><path d="M10 170 H430" stroke="#7d6b45" stroke-width="2" />
+  <path d="M92 40 H108 V178 H92 Z M332 40 H348 V178 H332 Z M92 40 H348 V56 H92 Z" fill="none" stroke="#8fa0a8" stroke-width="1.5" stroke-dasharray="5 4" /><path d="M66 178 H134 V198 H66 Z M306 178 H374 V198 H306 Z" fill="none" stroke="#8fa0a8" stroke-width="1.5" stroke-dasharray="5 4" />
+  <path d="M92 58 H108 V192 H92 Z M332 86 H348 V222 H332 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M92 58 L348 86 V102 L92 74 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="66" y="192" width="68" height="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="306" y="222" width="68" height="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M62 198 H38 M62 212 H38" /><path d="M46 178 V196" marker-end="url(#ah)" /><path d="M46 232 V214" marker-end="url(#ah)" /><path d="M378 198 H402 M378 242 H402" /><line x1="394" y1="200" x2="394" y2="240" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M100 216 V276 M340 246 V276" /><line x1="102" y1="270" x2="338" y2="270" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.s1} x={20} y={204} /><Sym s={l.s2} x={408} y={212} /><Sym s={l.l} x={220} y={264} /></g>
+</svg>

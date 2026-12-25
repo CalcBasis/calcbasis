@@ -1,0 +1,14 @@
+---
+/** Block on layers of soil with the depth that counts, section. Slots: A, hi, hd, C1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 372" role="img" aria-label="A machine foundation on several layers of soil. The arrow shows how deep the soil counts.">
+  <Defs />
+  <rect x="10" y="120" width="420" height="240" fill="#efe6d5" /><path d="M10 180 H430 V250 H10 Z" fill="#e2cf9f" /><path d="M10 250 H430 V360 H10 Z" fill="#d8c08a" /><path d="M10 180 H430 M10 250 H430" fill="none" stroke="#9a8a5c" stroke-width="1.5" /><path d="M10 120 H430" stroke="#7d6b45" stroke-width="2" />
+  <rect x="130" y="70" width="180" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="160" y="58" width="120" height="12" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="176" y="18" width="60" height="40" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="256" cy="38" r="18" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" />{l.A && <path d="M130 130 H310" fill="none" stroke="#b93a0a" stroke-width="2.5" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M126 130 H62 M52 330 H430" stroke-dasharray="7 5" /><line x1="70" y1="132" x2="70" y2="328" marker-start="url(#ah)" marker-end="url(#ah)" />{l.hi && <g><path d="M314 130 H372" /><line x1="364" y1="132" x2="364" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.hd} x={76} y={300} /><Sym s={l.hi} x={370} y={196} /></g><g class="sym load"><Sym s={l.C1} x={196} y={220} /><Sym s={l.A} x={212} y={150} /></g>
+</svg>

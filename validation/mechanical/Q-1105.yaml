@@ -1,0 +1,148 @@
+calculation: mechanical/Q-1105
+cases:
+- id: Q-1105-V1
+  title: 70 % of the flow with 25 m of static head
+  kind: cross_check
+  source: Speed and bypass flow found by root search (scipy brentq) on the curves; efficiency as 1 − (1 − x)².
+  inputs:
+    static_head: 25 m
+    shutoff_head: 50 m
+    full_flow: 200 m**3/h
+    full_head: 40 m
+    full_efficiency: 0.8
+    density: 1000 kg/m**3
+    flow: 140 m**3/h
+    hours: 5000 hour
+    converter_efficiency: 0.97
+  expect:
+    no_warnings: true
+    results:
+      speed_ratio:
+        value: 0.863133825
+        unit: '1'
+        rel_tol: 1.0e-06
+      trim_power:
+        value: 15.9929324
+        unit: kW
+        rel_tol: 1.0e-06
+      speed_power:
+        value: 16.4875592
+        unit: kW
+        rel_tol: 1.0e-06
+      throttle_power:
+        value: 23.6260638
+        unit: kW
+        rel_tol: 1.0e-06
+      bypass_pump_flow:
+        value: 265.706605
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      bypass_power:
+        value: 32.8101194
+        unit: kW
+        rel_tol: 1.0e-06
+      saving:
+        value: 7.13850465
+        unit: kW
+        rel_tol: 1.0e-06
+      annual_saving:
+        value: 35692.5232
+        unit: kW*hour
+        rel_tol: 1.0e-06
+- id: Q-1105-V2
+  title: Half the flow without static head
+  kind: hand_calculation
+  source: 'Friction only: half the speed takes one eighth of the full power, 27.24 kW.'
+  inputs:
+    static_head: 0 m
+    shutoff_head: 50 m
+    full_flow: 200 m**3/h
+    full_head: 40 m
+    full_efficiency: 0.8
+    density: 1000 kg/m**3
+    flow: 100 m**3/h
+  expect:
+    warnings:
+    - bypass_run_out
+    results:
+      speed_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_power:
+        value: 3.40508681
+        unit: kW
+        rel_tol: 1.0e-06
+      throttle_power:
+        value: 21.5655498
+        unit: kW
+        rel_tol: 1.0e-06
+      bypass_pump_flow:
+        value: 400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-1105-B1
+  title: Full flow
+  kind: boundary
+  source: All ways take the same power.
+  inputs:
+    static_head: 10 m
+    shutoff_head: 50 m
+    full_flow: 200 m**3/h
+    full_head: 40 m
+    full_efficiency: 0.8
+    density: 1000 kg/m**3
+    flow: 200 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      speed_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_power:
+        value: 27.2406944
+        unit: kW
+        rel_tol: 1.0e-06
+      throttle_power:
+        value: 27.2406944
+        unit: kW
+        rel_tol: 1.0e-06
+      bypass_power:
+        value: 27.2406944
+        unit: kW
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-06
+      bypass_pump_flow:
+        value: 200.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-1105-R1
+  title: More than the full flow
+  kind: reject
+  source: Control cannot raise the flow.
+  inputs:
+    static_head: 10 m
+    shutoff_head: 50 m
+    full_flow: 200 m**3/h
+    full_head: 40 m
+    full_efficiency: 0.8
+    density: 1000 kg/m**3
+    flow: 220 m**3/h
+  expect_error: out_of_scope
+- id: Q-1105-R2
+  title: Rising pump curve
+  kind: reject
+  source: The head at zero flow must be the largest.
+  inputs:
+    static_head: 10 m
+    shutoff_head: 38 m
+    full_flow: 200 m**3/h
+    full_head: 40 m
+    full_efficiency: 0.8
+    density: 1000 kg/m**3
+    flow: 100 m**3/h
+  expect_error: invalid_value

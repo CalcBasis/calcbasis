@@ -1,0 +1,223 @@
+calculation: mechanical/H-3104
+cases:
+- id: H-3104-P1
+  title: 'Channel with sides 2 : 1'
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 7.4: Nu = 3.391. Friction from a series solution over the width and finite
+    differences over the height.'
+  inputs:
+    shape: rectangle
+    height: 10 mm
+    velocity: 0.1 m/s
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+    heating: temperature
+    width: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      hydraulic_diameter:
+        value: 13.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 1330.66667
+        unit: '1'
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 3.391
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 152.595
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.046738097
+        unit: '1'
+        rel_tol: 0.0002
+      pressure_gradient:
+        value: 17.4917328
+        unit: Pa/m
+        rel_tol: 0.0002
+      entry_length:
+        value: 4.20254104
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-3104-P2
+  title: Square channel with an even flux
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 7.4: Nu = 3.608.'
+  inputs:
+    shape: rectangle
+    height: 10 mm
+    velocity: 0.1 m/s
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+    heating: flux
+    width: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      nusselt:
+        value: 3.608
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.0570229747
+        unit: '1'
+        rel_tol: 0.0002
+      entry_length:
+        value: 2.98967533
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-3104-P3
+  title: Gap heated from one side
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 7.4: 5.385 for one insulated plate; f·Re = 96.'
+  inputs:
+    shape: plates
+    height: 5 mm
+    velocity: 0.1 m/s
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+    heating: one_side_flux
+  expect:
+    no_warnings: true
+    results:
+      hydraulic_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 5.385
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.0961923848
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3104-V1
+  title: Channel between the table values
+  kind: cross_check
+  source: 'Side ratio 0.35: 3.8807 and 4.7061 from a finite-volume solution of the flow and energy equations on two grids,
+    extrapolated.'
+  inputs:
+    shape: rectangle
+    height: 7 mm
+    velocity: 0.1 m/s
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+    heating: temperature
+    width: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      nusselt:
+        value: 3.8807
+        unit: '1'
+        rel_tol: 0.002
+- id: H-3104-V2
+  title: The same with an even flux
+  kind: cross_check
+  source: See the case before.
+  inputs:
+    shape: rectangle
+    height: 7 mm
+    velocity: 0.1 m/s
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+    heating: flux
+    width: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      nusselt:
+        value: 4.7061
+        unit: '1'
+        rel_tol: 0.002
+- id: H-3104-V3
+  title: Nearly square channel
+  kind: cross_check
+  source: 'Side ratio 0.8: 3.0220 from the same finite-volume solution.'
+  inputs:
+    shape: rectangle
+    height: 8 mm
+    velocity: 0.1 m/s
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+    heating: temperature
+    width: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      nusselt:
+        value: 3.022
+        unit: '1'
+        rel_tol: 0.002
+- id: H-3104-B1
+  title: Very wide channel
+  kind: boundary
+  source: 'It comes close to two plates: 7.541 and f·Re = 96.'
+  inputs:
+    shape: rectangle
+    height: 1 mm
+    velocity: 0.1 m/s
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+    heating: temperature
+    width: 10000 mm
+  expect:
+    results:
+      nusselt:
+        value: 7.541
+        unit: '1'
+        rel_tol: 0.002
+      friction_factor:
+        value: 0.48101002
+        unit: '1'
+        rel_tol: 0.002
+- id: H-3104-R1
+  title: Sides swapped
+  kind: reject
+  source: The longer side is the width.
+  inputs:
+    shape: rectangle
+    height: 10 mm
+    velocity: 0.1 m/s
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+    heating: flux
+    width: 5 mm
+  expect_error: out_of_scope
+- id: H-3104-R2
+  title: Turbulent
+  kind: reject
+  source: Re = 13 300.
+  inputs:
+    shape: rectangle
+    height: 10 mm
+    velocity: 1 m/s
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+    heating: flux
+    width: 20 mm
+  expect_error: out_of_scope

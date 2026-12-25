@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **2,809** in total: 2,411 open source, 398 closed source in the hosted service |
-| **Verification cases** | **16,036**: 1,229 from published literature, 6,962 hand calculations, 656 cross-checks, 3,096 boundary and 4,093 reject cases |
-| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
+| **Calculations** | **4,578** in total: 4,010 open source, 568 closed source in the hosted service |
+| **Verification cases** | **28,136**: 1,986 from published literature, 11,085 hand calculations, 1,850 cross-checks, 5,956 boundary and 7,259 reject cases |
+| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
-| **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
+| **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Twelve areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Sixteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -176,7 +176,7 @@ vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
 </details>
 
 <details>
-<summary><b>🏭 Storage tanks</b> · 93 open, more being added</summary>
+<summary><b>🏭 Storage tanks</b> · 97 open, more being added</summary>
 
 <br>
 
@@ -192,7 +192,7 @@ vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
 | [Tanks under vacuum and flood](https://calcbasis.com/calculations/mechanical/tank-vacuum/) | 4 |
 | [Tanks in earthquakes](https://calcbasis.com/calculations/mechanical/tank-seismic/) | 12 |
 | [Inspection and repair of tanks](https://calcbasis.com/calculations/mechanical/tank-inspection/) | 10 |
-| [Heat and evaporation of tanks](https://calcbasis.com/calculations/mechanical/tank-heat/) | 1 |
+| [Heat and evaporation of tanks](https://calcbasis.com/calculations/mechanical/tank-heat/) | 5 |
 | [Dikes and tank spacing](https://calcbasis.com/calculations/mechanical/tank-yards/) | 2 |
 | [Small and buried tanks](https://calcbasis.com/calculations/mechanical/tank-shop-built/) | 3 |
 | [Silos and bins](https://calcbasis.com/calculations/mechanical/silos/) | 2 |
@@ -214,25 +214,73 @@ layout, roof loads and their combinations, wind girders as walkways, ringwall fo
 tolerances and uplift, and silo wall pressure by Janssen (IS 9178). Bottom plate layout, rolling
 ladders, anchor straps, storage spheres, dike volume and tank spacing (29 CFR 1910.106), small tanks to UL 142, and buried
 tanks against floating. Cheapest diameter and height, cycle life of hot tank bottoms (API 650, Appendix M),
-automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 1991-4).
+automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 1991-4). Evaporation losses of fixed and
+floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2026).
 
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 14 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 191 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 6 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 3 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 5 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 29 |
+| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 22 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 41 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 40 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 25 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 34 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
 proportions, deflection and camber of box girders (IS 807), outrigger loads and pads, stability of fixed cranes (ISO 4304)
 and mobile cranes (ISO 4305), and rail clamps against the wind.
+Inertia and slewing forces, allowable stresses, welds, fatigue, plate buckling, single, built-up and tapered struts, box
+girder stresses, wheel load below the rail, rail diaphragms, wheel base and end carriages (IS 807).
+Equalizer beams, gantry frames and overhangs, lattice and telescopic booms, luffing cylinders, A-frames, wall jibs, cable
+cranes, tower crane masts, ties and tie rods, crawler ground pressure and lifts with two cranes, from statics.
+Trolley wheel loads, boom reach and clearance, sway of a tower crane mast, jibs on one tie, chords of triangular jibs,
+counterweights, ties with four rods and guyed derricks, from statics.
+Natural frequency of crane girders, corner loads of gantry cranes, sections of telescopic booms, pillar jib cranes, jibs on
+two ties, chords under trolley wheels, climbing, gin poles and shear legs, ballast and slewing ring loads, from statics.
+Friction grip bolts (IS 807 annex A), largest girder moments, box girders with an offset rail, sideways buckling of booms on
+ropes, stresses and stepped column buckling of telescopic booms, tower crane foot loads and load curves, crawler mats and
+corner loads of portal slewing cranes, from statics.
+Equivalent stress range from the load history, section properties of box girders and lattice booms, booms in the luffing
+plane, anchor bolts of jib crane columns, tipping about every edge and rated load from tipping load, from statics, and
+walkways with hand rails (IS 807).
+Swing of the hook load, two cranes that collide, corner loads on uneven rails, folding booms, stiff-leg derricks, storm
+tie-downs, tower cranes that turn with the wind, and girders strengthened with plates, from statics and dynamics.
+Lifting a load off the ground, temperature forces in frames, combined stress, trolleys beside the girder, level-luffing
+jibs, jib cranes on walls and below ceilings, legs of quay cranes and towers of cable cranes, from statics and dynamics.
+Deflection of gantries with their legs, raising a boom, forces in double-lever jibs, tower cranes on cross bases and
+inside buildings, bridge launching girders, stacker crane masts and rails on the ground, from statics.
+Slewing inertia, decay of girder vibration, turning a jib by hand, luffing tower crane jibs, outrigger beams, driving with
+a load, slewing columns and roller turntables, from statics and dynamics.
+Side movement of gantries, articulated jibs, flat-top jibs, tower heads, two ship derricks on one hook, floating cranes,
+storm anchor pins and hook blocks, from statics.
+Lower cross beams of gantries, stays of quay cranes, spring rail clamps, wheel slip, wheel loads per metre of quay, drum
+supports, container spreaders and strain gauge readings, from statics and elasticity.
+Bridge frames that run skew, diaphragms of box girders, hangers of underslung runways, foot sections of lattice booms,
+boom counterweights, jib rollers, bridge girder erecting machines and support loads from load cases, from statics.
+Load cases and stability checks of IS 807, inertia of a luffing boom, stepped girder ends, clearance between load and boom,
+test loads (ISO 4310), used life of a hoist (ISO 12482-1) and corroded box girders.
+Earthquake forces (IS 807), wind on a whole crane from any direction (ISO 4302), bolted web splices, leg flanges, gantry braking,
+cast-in legs of tower cranes and beams with magnets.
+Loads, wind, permissible stresses and stability by the Japanese crane standard, hoisting factors, heel and trim and pedestals
+of ship cranes (Bureau Veritas NR526), and the tipping angle of mobile cranes (EN 13000).
+Hoisting, release and rail step factors (ISO 8686-1), collision of a rigid mast, turning a ship block with two trolleys,
+jib stresses of harbor cranes, tower cranes during erection (EN 14439), and mobile cranes on a slope with their tipping curve.
+Side forces of each wheel in skewing, gusts over the height (EN 13000), strength and buckling of ship cranes (BV NR526),
+semi-gantry frames, overall buckling of lattice masts, rail skates, and strain gauge tests of booms (SAE J1063).
+Factors for drives, load tests and buffers (ISO 8686-1), the joint of girder and end carriage, mast chords between nodes,
+tie rods of tower cranes and their anchors at the building.
+Loads that fall into a slack rope, girder camber from cutting to full load, level luffing with a guide pulley,
+track frames of crawler cranes, trolleys on the four girders of ladle cranes and guyed lifting towers.
+Torsion from a walkway beside the girder, gantry cranes on tyres, boom sag, tower cranes on rails, beams below climbing
+cranes, festoon cables, and air pressure and water in closed box girders.
 
 </details>
 
@@ -264,22 +312,126 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 25 open, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 279 open, 40 hosted, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 5 |
-| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 5 |
-| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 5 |
-| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 5 |
-| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 5 |
+| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 33 |
+| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 22 |
+| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 34 |
+| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 38 |
+| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 19 |
+| [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 19 |
+| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 38 |
+| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 19 |
+| [Aluminium: fire](https://calcbasis.com/calculations/mechanical/aluminium-fire/) | 11 |
+| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 18 |
+| [Aluminium: shells and tanks](https://calcbasis.com/calculations/mechanical/aluminium-shells/) | 8 |
+| [Aluminium: curtain walls and railings](https://calcbasis.com/calculations/mechanical/aluminium-facades/) | 8 |
+| [Aluminium: formwork and temporary structures](https://calcbasis.com/calculations/mechanical/aluminium-formwork/) | 6 |
+| [Aluminium: bridges, decks and walkways](https://calcbasis.com/calculations/mechanical/aluminium-decks/) | 6 |
 
 Design strengths, deflection and slenderness limits, strength and width of the heat-affected zone, width-to-thickness
 limits, effective thickness of slender and of welded plates, tension members, columns with one or two axes of symmetry,
 bending and shear strength, elastic critical moment and lateral buckling, bolts and rivets, punching under bolt heads, butt
-and fillet welds and the metal beside them, to GB 50429-2007.
+and fillet welds and the metal beside them, plates with ribs, section properties after welding, buckling lengths in trusses,
+frames and domes, second-order effects, beam-columns, high-strength bolts, hole spacing, anodic coatings, and roof panels
+with their clips, to GB 50429-2007. To Eurocode 9 (EN 1999-1-1:2007): section classes, heat-affected zones, tension, buckling,
+bending, shear, torsion, beam-columns, plate girders, flat and ribbed panels, sheeting, shells, curtain walls, bolts, pins and welds; fatigue (EN 1999-1-3), fire (EN 1999-1-2), and screws and rivets in
+sheeting (EN 1999-1-4). To the Indian code IS 8147:1976: permissible stresses for ties, struts, beams, thin plates, bolts, rivets and
+welds, fatigue, and acceptance tests. To JGJ 102 and JGJ 386: curtain wall profiles, joints and brackets, and aluminium formwork
+with its walers, ties and overall stability. Execution classes and corrosion protection at
+contacts with other metals. To the US specification of 1967, for existing structures: allowable stresses for
+members, beams, webs, rivets and welds. Standing seam roofs follow the US rules of 1971. Both are marked as old editions. Also flat sheet at large deflection, multi-cell
+extrusions, profiles with thermal breaks, aluminium fixed to steel, lattice domes and stage trusses.
+
+</details>
+
+<details>
+<summary><b>🧱 Concrete foundations</b> · 440 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Soil properties and field tests](https://calcbasis.com/calculations/mechanical/foundation-soil/) | 17 |
+| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 32 |
+| [Stress in the ground](https://calcbasis.com/calculations/mechanical/foundation-stress/) | 10 |
+| [Sliding, uplift and floating](https://calcbasis.com/calculations/mechanical/foundation-stability/) | 14 |
+| [Earthquakes and liquefaction](https://calcbasis.com/calculations/mechanical/foundation-seismic/) | 12 |
+| [Settlement and consolidation](https://calcbasis.com/calculations/mechanical/foundation-settlement/) | 36 |
+| [Concrete and reinforcement](https://calcbasis.com/calculations/mechanical/foundation-concrete/) | 20 |
+| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 64 |
+| [Rafts and elastic ground](https://calcbasis.com/calculations/mechanical/foundation-rafts/) | 22 |
+| [Basement walls, uplift slabs and tanks](https://calcbasis.com/calculations/mechanical/foundation-basements/) | 9 |
+| [Pile foundations](https://calcbasis.com/calculations/mechanical/foundation-piles/) | 64 |
+| [Laterally loaded piles](https://calcbasis.com/calculations/mechanical/foundation-lateral-piles/) | 10 |
+| [Strength of piles](https://calcbasis.com/calculations/mechanical/foundation-pile-bodies/) | 15 |
+| [Pile caps and anchors](https://calcbasis.com/calculations/mechanical/foundation-pile-caps/) | 25 |
+| [Machine foundations](https://calcbasis.com/calculations/mechanical/foundation-machines/) | 46 |
+| [Treated ground](https://calcbasis.com/calculations/mechanical/foundation-ground-treatment/) | 16 |
+| [Mass concrete and site work](https://calcbasis.com/calculations/mechanical/foundation-mass-concrete/) | 10 |
+| [Anchors and grout in concrete](https://calcbasis.com/calculations/mechanical/foundation-anchor-bolts/) | 8 |
+| [Foundations of equipment and tower cranes](https://calcbasis.com/calculations/mechanical/foundation-equipment/) | 4 |
+| [Retaining walls](https://calcbasis.com/calculations/mechanical/foundation-retaining-walls/) | 6 |
+
+Soil properties and the correction of blow counts, soil pressure below rectangular, strip, round, ring-shaped and eight-sided footings with one edge lifting off, bearing capacity corrected for width and depth,
+from the shear strength and on rock, after Terzaghi, Meyerhof and Brinch Hansen and to IS 6403, weak layers below the footing, stress in the ground, settlement by layers,
+with neighbours, on sand and on clay, consolidation over time, tilt and its limits for towers, safety against sliding,
+overturning, uplift and floating, the check in an earthquake and a first check for liquefaction, the least depth and the frost depth, the strength of concrete and bars with bending, shear, local pressure, anchorage and laps to GB/T 50010, Eurocode 2, ACI 318-95, IS 456 and the Hong Kong code, the height of footings without reinforcement, and
+punching, shear, bending moments, bars and detailing of reinforced footings below walls and columns, round and ring-shaped slabs below chimneys, the modulus of subgrade reaction, beams on elastic ground, the stiffness and layout of rafts, punching, shear, moments and bars of rafts, basement walls with their pressure, steel and cracks, slabs against ground water, empty tanks that may float, and piles with their loads, number, spacing, axial capacity, group effect, downdrag, uplift, settlement, lateral load, the strength, steel and lifting of the pile itself, pile caps, anchors that hold a foundation down, foundations of machines that shake, treated ground, mass concrete, anchors in concrete, bases of equipment and tower cranes, and retaining walls, to GB 50007-2011 and
+GB 55003-2021.
+
+</details>
+
+<details>
+<summary><b>🏢 Concrete structures</b> · 450 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Strength, creep and shrinkage of concrete](https://calcbasis.com/calculations/mechanical/concrete-material/) | 12 |
+| [Prestressed concrete](https://calcbasis.com/calculations/mechanical/concrete-prestress/) | 49 |
+| [Tall concrete buildings](https://calcbasis.com/calculations/mechanical/concrete-tall/) | 16 |
+| [Precast and topped concrete](https://calcbasis.com/calculations/mechanical/concrete-precast/) | 21 |
+| [Concrete mix, durability and strength tests](https://calcbasis.com/calculations/mechanical/concrete-mix/) | 11 |
+| [Strengthening of concrete members](https://calcbasis.com/calculations/mechanical/concrete-strengthening/) | 21 |
+| [Concrete tank walls](https://calcbasis.com/calculations/mechanical/concrete-tanks/) | 7 |
+| [Concrete shells and silos](https://calcbasis.com/calculations/mechanical/concrete-shells/) | 16 |
+| [Formwork and shoring](https://calcbasis.com/calculations/mechanical/concrete-formwork/) | 5 |
+| [Concrete in a fire](https://calcbasis.com/calculations/mechanical/concrete-fire/) | 8 |
+| [Analysis of concrete beams and frames](https://calcbasis.com/calculations/mechanical/concrete-analysis/) | 20 |
+| [Concrete beams in bending](https://calcbasis.com/calculations/mechanical/concrete-bending/) | 21 |
+| [Concrete beams in shear](https://calcbasis.com/calculations/mechanical/concrete-shear/) | 19 |
+| [Concrete beams in torsion](https://calcbasis.com/calculations/mechanical/concrete-torsion/) | 10 |
+| [Cracks and deflection of concrete beams](https://calcbasis.com/calculations/mechanical/concrete-cracks/) | 13 |
+| [Concrete frames in earthquakes](https://calcbasis.com/calculations/mechanical/concrete-seismic/) | 26 |
+| [Concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-slabs/) | 37 |
+| [Punching of concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-punching/) | 14 |
+| [Concrete columns](https://calcbasis.com/calculations/mechanical/concrete-columns/) | 41 |
+| [Concrete walls and coupling beams](https://calcbasis.com/calculations/mechanical/concrete-walls/) | 50 |
+| [Concrete joints, corbels and bars](https://calcbasis.com/calculations/mechanical/concrete-joints/) | 33 |
+
+Reinforced concrete beams, slabs, columns and walls to GB/T 50010-2010 (2024 edition): the flange width of T-beams, bending of rectangular, T- and
+I-sections, the limit depth of the compressed zone, number and gaps of the bars, side bars, shear and stirrups, hanger
+steel, torsion alone and together with bending and shear, crack width, stiffness and long-term deflection. Moment
+redistribution, deep beams, floor frequency, frame beams in earthquakes, slabs with their bars and yield lines, and
+punching with openings, shear steel and moments. Columns with ties or spirals, second-order moments, force with
+moment, tension members, shear, and the rules for frame columns in earthquakes.
+Shear walls to JGJ 3-2010 with force, moment, shear, sliding and buckling, their ends and spread bars, coupling beams,
+and the way frames and walls share a load.
+Joints of frames in earthquakes with their ties and bars, corbels, seismic anchorage and laps, bar areas, and other bars
+in place of planned ones.
+Beams, columns, walls, joints, corbels, strut-and-tie models, creep, shrinkage, anchorage and interfaces also to the Eurocodes, and beams, slabs,
+columns, walls and joints to the Indian standards.
+Prestressed concrete to GB/T 50010: losses, elongation, tendon profiles, transfer length, secondary moments, stresses,
+strength in bending and shear, anchors, cracks, deflection and a first estimate of the tendons.
+Two-way slabs by elastic theory, grids of beams, stairs, balconies, and punching to Eurocode 2 with and without shear steel.
+Checks of whole tall buildings to JGJ 3, topped beams and slabs, and precast members on the hook.
+Mix design and cube tests, strengthening with concrete, steel plates and carbon fibre, tank walls, thin shells and silos, formwork and shoring, and members in a fire.
 
 </details>
 
@@ -301,35 +453,35 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 363 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 411 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Fits, tolerances and dimension chains](https://calcbasis.com/calculations/mechanical/fits-tolerances/) | 10 |
-| [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 11 |
-| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 30 |
+| [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 12 |
+| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 36 |
 | [Critical speeds and shaft vibration](https://calcbasis.com/calculations/mechanical/shaft-vibration/) | 10 |
-| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 24 |
-| [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 14 |
-| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 29 |
-| [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 3 |
-| [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 14 |
-| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 28 |
+| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 30 |
+| [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 16 |
+| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 35 |
+| [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 4 |
+| [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 15 |
+| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 40 |
 | [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 5 |
-| [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 14 |
-| [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 9 |
-| [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 18 |
-| [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 7 |
-| [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 40 |
+| [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 15 |
+| [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 10 |
+| [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 19 |
+| [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 11 |
+| [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 41 |
 | [Vibration isolation and buffers](https://calcbasis.com/calculations/mechanical/isolation-buffers/) | 6 |
 | [Shaft couplings and universal joints](https://calcbasis.com/calculations/mechanical/couplings/) | 13 |
 | [Wire ropes, drums and tackles](https://calcbasis.com/calculations/mechanical/ropes-hoists/) | 8 |
-| [Adhesive joints](https://calcbasis.com/calculations/mechanical/bonded-joints/) | 3 |
-| [Snap-fits and joints in plastic parts](https://calcbasis.com/calculations/mechanical/plastic-joints/) | 6 |
-| [Seals and packings](https://calcbasis.com/calculations/mechanical/seals/) | 6 |
-| [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 21 |
+| [Adhesive joints](https://calcbasis.com/calculations/mechanical/bonded-joints/) | 4 |
+| [Snap-fits and joints in plastic parts](https://calcbasis.com/calculations/mechanical/plastic-joints/) | 7 |
+| [Seals and packings](https://calcbasis.com/calculations/mechanical/seals/) | 8 |
+| [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 22 |
 | [Flywheels and drive selection](https://calcbasis.com/calculations/mechanical/drive-selection/) | 13 |
 | [Cams](https://calcbasis.com/calculations/mechanical/cams/) | 11 |
 | [Linkages, indexing and clamping](https://calcbasis.com/calculations/mechanical/linkages/) | 10 |
@@ -436,37 +588,113 @@ basins, thickeners, centrifuges, bag filters and cake filtration with its test.
 </details>
 
 <details>
-<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 119 open, more being added</summary>
+<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 134 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Humid air](https://calcbasis.com/calculations/mechanical/humid-air/) | 7 |
-| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 32 |
+| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 35 |
 | [Crystallization](https://calcbasis.com/calculations/mechanical/crystallization/) | 21 |
-| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 35 |
+| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 47 |
 | [Extraction and leaching](https://calcbasis.com/calculations/mechanical/extraction-leaching/) | 24 |
 
 Humid air: state from two properties, heating, cooling with condensation, mixing, evaporative cooling and
 humidification, and the vapour pressure of water. Evaporators: properties of seawater and of salt brine,
 boiling point rise by solute and static head, heat of dilution, single effect, batch time and end point, the
-coefficient from plant data, temperatures and estimate for several effects, one effect more, vapour bleeding,
-flash also in many stages and of condensate, mechanical and thermal vapour recompression, brine blowdown,
-forced circulation, wetting of falling film tubes, submerged combustion, barometric condenser with its leg and
-vent, entrainment, evaporation ponds and open water surfaces. Crystallization: solubility curve also of small
-crystals, transition of hydrates and polymorphs, yield also for hydrates, under vacuum, with an antisolvent
-and from a melt, purity after recrystallization and washing, supersaturation, nucleation, growth, crystal
-size, its spread and rates from a sieve analysis, scale-up, circulation, heat balance, cooling time, scraped
-surface units. Drying: moisture basis, wood in balance with air and its shrinkage, constant and falling rate,
+coefficient from plant data, temperatures and estimate for several effects, one effect more, best number of
+effects, vapour bleeding, flash also in many stages and of condensate, mechanical and thermal vapour
+recompression, brine blowdown, forced circulation, calandria and vapour space, wetting of falling film tubes,
+submerged combustion, barometric condenser with its leg and vent, entrainment, evaporation ponds and open
+water surfaces. Crystallization: solubility curve also of small crystals, transition of hydrates and
+polymorphs, yield also for hydrates, under vacuum, with an antisolvent and from a melt, purity after
+recrystallization and washing, supersaturation, nucleation, growth, crystal size, its spread and rates from a
+sieve analysis, scale-up, circulation, heat balance, cooling time, scraped surface units. Drying: moisture
+basis, grain and wood in balance with air, shrinkage of wood, heat of bound water, constant and falling rate,
 curve from weighings, air film coefficient, thin layer models and their fit, diffusion and diffusivity,
-scale-up of a test, air, heat and leak air of dryers, efficiency, return air, reheating, heat recovery, heat
-pumps, desiccant wheels, direct firing, superheated steam, air through a bed, tray, belt, tunnel, bin,
-fluidized bed, flash, steam tube, vacuum paddle, microwave and solar dryers, dilution air and recovery of
-solvents. Extraction: mixture point and lever rule, crosscurrent, countercurrent and fractional extraction
-also with a curved equilibrium line, loading of an extractant, pH also for metals, mixers, settlers and their
-efficiency, column diameter and height, best solvent flow, solvent loss, leaching, countercurrent washing,
-leaching time, diffusion out of particles, percolation, supercritical extraction and solubility.
+scale-up of a test, air, heat, fans and leak air of dryers, efficiency, return air, reheating, heat recovery,
+heat pumps, desiccant wheels, direct firing, superheated steam, air through a bed, rotary dryers with
+diameter, length, residence time, filling, flights and drive, drum, tray, belt, tunnel, bin, fluidized bed,
+flash, steam tube, vacuum paddle, microwave and solar dryers, dilution air and recovery of solvents.
+Extraction: mixture point and lever rule, crosscurrent, countercurrent and fractional extraction also with a
+curved equilibrium line, loading of an extractant, pH also for metals, mixers, settlers and their efficiency,
+column diameter and height, best solvent flow, solvent loss, leaching, countercurrent washing, leaching time,
+diffusion out of particles, percolation, supercritical extraction and solubility.
+
+</details>
+
+<details>
+<summary><b>🔥 Heat transfer and insulation</b> · 68 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 12 |
+| [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 6 |
+| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 13 |
+| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 5 |
+| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 10 |
+| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 12 |
+| [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 10 |
+
+Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes
+with temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the highest
+temperature of plates, rods, tubes and spheres with a heat source; resistance from readings of a heat flux sensor. Fins:
+temperature and heat flow, effectiveness and useful length, finned surfaces, rods between two temperatures, tapered fins,
+the best size. Heating and cooling over time: bodies with a heater,
+radiation or changing surroundings, plates, cylinders, spheres and short bodies, time to a wanted temperature, heat
+exchanged, thick bodies, contact, temperature waves and ground temperature. Freezing and melting of flat and round
+layers, freezing time of food, heat stores. Radiation: black body bands, view factors, enclosures of grey surfaces,
+reradiating walls, shields, combined coefficient, sunlit surfaces and the clear sky. Convection: plates, cylinders and
+hot wires, laminar and turbulent tubes, rough tubes, rectangular channels, liquid metals, air ducts, inclined plates,
+closed cabinets, properties of air. Buildings to GB 50176-2016:
+resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal inertia, sol-air temperature, least
+resistance of walls, roofs, floors and basement walls, surface condensation, vapour pressure and condensation inside
+the wall.
+
+</details>
+
+<details>
+<summary><b>🌀 Pumps, fans and compressors</b> · 127 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 13 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 21 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 14 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 13 |
+| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 16 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 13 |
+| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 15 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 8 |
+| [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 14 |
+
+Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
+pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
+gauges, velocity triangles, blade pass frequency. Plunger pumps and metering pumps, wet wells and the run-down after a
+power failure. Fans: total and static pressure, altitude and hot gas, temperature rise. Compressors: work and
+discharge temperature, polytropic and isentropic efficiency, normal and standard flow, stages with intercooling,
+aeration blowers, reciprocating cylinders with their rod load, lobe blowers, water condensed in
+intercoolers, screw compressors. Vacuum: effective pumping speed. Also hydraulic grade lines and booster stations,
+transfer between tanks, pump starting, fans on a duct system, expanders on gas let-down and noise of several machines.
+Life cycle cost, payback and the best time for an overhaul, unequal pumps in parallel, the share of a control valve,
+closed loops with their expansion vessel, solar pumps, jet fans in tunnels, surge margin, clearance pockets, vacuum
+pump-down time and leak rate, fluid couplings, acceleration head in the suction line of plunger pumps, slip of rotary
+pumps, bypass orifices, dissolved gas, irrigation pumps, duct runs and static regain, blowers at site conditions,
+indicated power, motors on frequency converters, tip speed and Mach number, stability of a head curve, test
+uncertainty, volutes, wear rings, high pressure plunger pumps, boiler feed pumps, choke flow, rod load reversal, valve
+losses, compressor sequencing, condensers before vacuum pumps, power from gas letdown, energy over a load profile, the least pump
+efficiency of the European Union and compressor efficiency of the United States, axial thrust, exhaust hoods, dust ducts,
+stacks, gas mixtures, compressor curves with another gas, a lower air pressure, vacuum conductance, outgassing, gas
+ballast, motor load, thermodynamic pump tests, Thoma number, balance drums, seal flush, pump valves, air operated
+diaphragm pumps, peristaltic pumps, priming time, primary and secondary loops, pressure zones of tall buildings,
+refrigeration compressors, liquid ring pumps, steam turbine drives, loads on foundations, liquid jet pumps, hand pumps,
+hydraulic power recovery, fan laws, the fan efficiency of the European Union, axial fan thrust, duct thrust, acoustic
+resonance of compressor pipes, air cycle refrigeration, and the noise of pumps, fans, motors and plant rooms.
 
 </details>
 
@@ -582,6 +810,7 @@ git clone https://github.com/CalcBasis/calcbasis.git
 cd calcbasis
 uv sync
 uv run pytest                                                                  # unit tests + all verification cases
+uv run pytest -n auto --dist worksteal                                         # the same tests on all processors, as in CI
 uv run python -m calcbasis.validation validation --pack calcbasis_mechanical   # verification report
 ```
 
@@ -601,7 +830,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,411 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 3,968 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

@@ -1,0 +1,146 @@
+calculation: mechanical/Q-6003
+cases:
+- id: Q-6003-V1
+  title: Ten percent faster
+  kind: hand_calculation
+  source: 1.1, 1.21 and 1.331 times.
+  inputs:
+    flow: 10000 m**3/h
+    pressure: 800 Pa
+    power: 3 kW
+    speed: 1000 rpm
+    new_speed: 1100 rpm
+    motor_power: 4 kW
+  expect:
+    no_warnings: true
+    results:
+      new_flow:
+        value: 11000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      new_pressure:
+        value: 968.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      new_power:
+        value: 3.993
+        unit: kW
+        rel_tol: 1.0e-06
+      sound_change:
+        value: 2.06963426
+        unit: dB
+        rel_tol: 1.0e-06
+      motor_load:
+        value: 0.99825
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_speed_result:
+        value: 1100.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-6003-V2
+  title: Speed for a wanted flow, motor too small
+  kind: hand_calculation
+  source: 25 % more air.
+  inputs:
+    flow: 10000 m**3/h
+    pressure: 800 Pa
+    power: 3 kW
+    speed: 1000 rpm
+    wanted_flow: 12500 m**3/h
+    motor_power: 4 kW
+  expect:
+    warnings:
+    - tip_speed
+    - motor_overload
+    results:
+      new_speed_result:
+        value: 1250.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      new_pressure:
+        value: 1250.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      new_power:
+        value: 5.859375
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-6003-V3
+  title: Speed for a wanted pressure in hot thin gas
+  kind: hand_calculation
+  source: Density 0.8, wheel 1.2 times as large.
+  inputs:
+    flow: 10000 m**3/h
+    pressure: 800 Pa
+    power: 3 kW
+    speed: 1000 rpm
+    wanted_pressure: 600 Pa
+    new_density: 0.8 kg/m**3
+    diameter_ratio: 1.2
+  expect:
+    no_warnings: true
+    results:
+      new_speed_result:
+        value: 883.883476
+        unit: rpm
+        rel_tol: 1.0e-06
+      new_flow:
+        value: 15273.5065
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      new_pressure:
+        value: 600.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      new_power:
+        value: 3.43653896
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-6003-B1
+  title: Nothing changes
+  kind: boundary
+  source: Same speed.
+  inputs:
+    flow: 10000 m**3/h
+    pressure: 800 Pa
+    power: 3 kW
+    speed: 1000 rpm
+    new_speed: 1000 rpm
+  expect:
+    no_warnings: true
+    results:
+      new_flow:
+        value: 10000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      new_power:
+        value: 3.0
+        unit: kW
+        rel_tol: 1.0e-06
+      sound_change:
+        value: 0.0
+        unit: dB
+        abs_tol: 1.0e-06
+- id: Q-6003-R1
+  title: Two wishes
+  kind: reject
+  source: Speed and flow together.
+  inputs:
+    flow: 10000 m**3/h
+    pressure: 800 Pa
+    power: 3 kW
+    speed: 1000 rpm
+    new_speed: 1100 rpm
+    wanted_flow: 12500 m**3/h
+  expect_error: invalid_value
+- id: Q-6003-R2
+  title: No wish
+  kind: reject
+  source: Neither speed nor flow nor pressure.
+  inputs:
+    flow: 10000 m**3/h
+    pressure: 800 Pa
+    power: 3 kW
+    speed: 1000 rpm
+  expect_error: missing_input

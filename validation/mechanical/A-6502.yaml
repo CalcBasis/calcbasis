@@ -1,0 +1,206 @@
+calculation: mechanical/A-6502
+cases:
+- id: A-6502-V1
+  title: Preloaded bolts tightened after welding
+  kind: hand_calculation
+  source: 120 + 4·25 = 220 kN.
+  inputs:
+    force:
+      value: 176.0
+      unit: kN
+    weld_resistance:
+      value: 120.0
+      unit: kN
+    bolts: preloaded_after
+    bolt_count:
+      value: 4
+      unit: '1'
+    bolt_resistance:
+      value: 25.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 220.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_part:
+        value: 0.545454545
+        unit: '1'
+        rel_tol: 1.0e-06
+      bolt_group_resistance:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6502-V2
+  title: Bolts in clearance holes
+  kind: hand_calculation
+  source: 'Only the welds count: 150/120 = 1.25.'
+  inputs:
+    force:
+      value: 150.0
+      unit: kN
+    weld_resistance:
+      value: 120.0
+      unit: kN
+    bolts: clearance
+    bolt_count:
+      value: 4
+      unit: '1'
+    bolt_resistance:
+      value: 25.0
+      unit: kN
+  expect:
+    warnings:
+    - bolts_not_counted
+    - limit_exceeded
+    results:
+      resistance:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-6502-V3
+  title: Bolts tightened before welding
+  kind: hand_calculation
+  source: The code asks for tightening after welding.
+  inputs:
+    force:
+      value: 90.0
+      unit: kN
+    weld_resistance:
+      value: 120.0
+      unit: kN
+    bolts: preloaded_before
+    bolt_count:
+      value: 4
+      unit: '1'
+    bolt_resistance:
+      value: 25.0
+      unit: kN
+  expect:
+    warnings:
+    - bolts_not_counted
+    results:
+      resistance:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6502-V4
+  title: Share known from tests
+  kind: hand_calculation
+  source: 120 + 0.4·100 = 160 kN.
+  inputs:
+    force:
+      value: 80.0
+      unit: kN
+    weld_resistance:
+      value: 120.0
+      unit: kN
+    bolts: tested
+    bolt_count:
+      value: 4
+      unit: '1'
+    bolt_resistance:
+      value: 25.0
+      unit: kN
+    tested_share:
+      value: 0.4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 160.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_utilization:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6502-B1
+  title: No force
+  kind: boundary
+  source: U = 0.
+  inputs:
+    force:
+      value: 0.0
+      unit: kN
+    weld_resistance:
+      value: 120.0
+      unit: kN
+    bolts: preloaded_after
+    bolt_count:
+      value: 4
+      unit: '1'
+    bolt_resistance:
+      value: 25.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-6502-R1
+  title: Tested joint without a share
+  kind: reject
+  source: The share is missing.
+  inputs:
+    force:
+      value: 80.0
+      unit: kN
+    weld_resistance:
+      value: 120.0
+      unit: kN
+    bolts: tested
+    bolt_count:
+      value: 4
+      unit: '1'
+    bolt_resistance:
+      value: 25.0
+      unit: kN
+  expect_error: missing_input
+- id: A-6502-R2
+  title: Share for bolts that need none
+  kind: reject
+  source: Only tested joints use it.
+  inputs:
+    force:
+      value: 80.0
+      unit: kN
+    weld_resistance:
+      value: 120.0
+      unit: kN
+    bolts: clearance
+    bolt_count:
+      value: 4
+      unit: '1'
+    bolt_resistance:
+      value: 25.0
+      unit: kN
+    tested_share:
+      value: 0.4
+      unit: '1'
+  expect_error: invalid_value

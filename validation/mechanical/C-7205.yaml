@@ -1,0 +1,325 @@
+calculation: mechanical/C-7205
+cases:
+- id: C-7205-V1
+  title: Two layers of soil
+  kind: cross_check
+  source: Block in 200 000 slices; bond of both layers by hand.
+  inputs:
+    ground: soil
+    anchor_diameter:
+      value: 200.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      bond:
+        value: 60.0
+        unit: kPa
+      factor:
+        value: 0.9
+        unit: '1'
+    - thickness:
+        value: 5.0
+        unit: m
+      bond:
+        value: 80.0
+        unit: kPa
+      factor:
+        value: 0.8
+        unit: '1'
+    spacing_x:
+      value: 2.0
+      unit: m
+    spacing_y:
+      value: 2.0
+      unit: m
+    idle_length:
+      value: 0.5
+      unit: m
+    friction_angle:
+      value: 35.0
+      unit: deg
+    buoyant_weight:
+      value: 11.0
+      unit: kN/m**3
+    load:
+      value: 140.0
+      unit: kN
+    water_pressure:
+      value: 90.0
+      unit: kPa
+    dead_load:
+      value: 40.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      single_strength:
+        value: 302.849532
+        unit: kN
+        rel_tol: 1.0e-06
+      block_strength:
+        value: 327.612765
+        unit: kN
+        rel_tol: 0.0001
+      cone_height:
+        value: 1.42814801
+        unit: m
+        rel_tol: 1.0e-06
+      strength:
+        value: 302.849532
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 92.4551537
+        unit: percent
+        rel_tol: 1.0e-06
+      flotation_safety:
+        value: 1.3544799
+        unit: '1'
+        rel_tol: 0.0001
+- id: C-7205-V2
+  title: Close anchors in rock, the block decides
+  kind: cross_check
+  source: Block in slices plus 50 kPa on the circle of 0.9 m.
+  inputs:
+    ground: rock
+    anchor_diameter:
+      value: 150.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      bond:
+        value: 600.0
+        unit: kPa
+      factor:
+        value: 1.0
+        unit: '1'
+    spacing_x:
+      value: 1.6
+      unit: m
+    spacing_y:
+      value: 2.0
+      unit: m
+    friction_angle:
+      value: 45.0
+      unit: deg
+    buoyant_weight:
+      value: 14.0
+      unit: kN/m**3
+    ground_tension:
+      value: 50.0
+      unit: kPa
+    load:
+      value: 200.0
+      unit: kN
+  expect:
+    warnings:
+    - block_decides
+    - overloaded
+    results:
+      single_strength:
+        value: 1130.97336
+        unit: kN
+        rel_tol: 1.0e-06
+      block_weight:
+        value: 194.367698
+        unit: kN
+        rel_tol: 0.0001
+      tension_part:
+        value: 127.234502
+        unit: kN
+        rel_tol: 1.0e-06
+      strength:
+        value: 321.602201
+        unit: kN
+        rel_tol: 0.0001
+      cone_radius:
+        value: 0.9
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-7205-V3
+  title: Light basement
+  kind: hand_calculation
+  source: (20·4 + W)/(100·4) < 1.
+  inputs:
+    ground: soil
+    anchor_diameter:
+      value: 200.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      bond:
+        value: 60.0
+        unit: kPa
+      factor:
+        value: 0.8
+        unit: '1'
+    spacing_x:
+      value: 2.0
+      unit: m
+    spacing_y:
+      value: 2.0
+      unit: m
+    buoyant_weight:
+      value: 10.0
+      unit: kN/m**3
+    water_pressure:
+      value: 100.0
+      unit: kPa
+    dead_load:
+      value: 20.0
+      unit: kPa
+  expect:
+    warnings:
+    - floats
+    results:
+      flotation_safety:
+        value: 0.672139921
+        unit: '1'
+        rel_tol: 0.0001
+- id: C-7205-B1
+  title: Cones that just meet
+  kind: boundary
+  source: 'The cone is as high as the bond length: only a cone hangs on each anchor.'
+  inputs:
+    ground: soil
+    anchor_diameter:
+      value: 200.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 1.73205080757
+        unit: m
+      bond:
+        value: 60.0
+        unit: kPa
+      factor:
+        value: 0.8
+        unit: '1'
+    spacing_x:
+      value: 2.0
+      unit: m
+    spacing_y:
+      value: 2.0
+      unit: m
+    buoyant_weight:
+      value: 10.0
+      unit: kN/m**3
+  expect:
+    warnings:
+    - block_decides
+    results:
+      block_strength:
+        value: 18.1379936
+        unit: kN
+        rel_tol: 1.0e-06
+      cone_height:
+        value: 1.73205081
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-7205-B2
+  title: Small friction angle
+  kind: boundary
+  source: 20 degrees count as 30.
+  inputs:
+    ground: soil
+    anchor_diameter:
+      value: 200.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      bond:
+        value: 60.0
+        unit: kPa
+      factor:
+        value: 0.8
+        unit: '1'
+    spacing_x:
+      value: 2.0
+      unit: m
+    spacing_y:
+      value: 2.0
+      unit: m
+    friction_angle:
+      value: 20.0
+      unit: deg
+    buoyant_weight:
+      value: 10.0
+      unit: kN/m**3
+  expect:
+    warnings:
+    - angle_limits
+    results:
+      cone_height:
+        value: 1.73205081
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-7205-R1
+  title: Anchors far apart
+  kind: reject
+  source: The cones would be 5.2 m high on 4 m.
+  inputs:
+    ground: soil
+    anchor_diameter:
+      value: 200.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      bond:
+        value: 60.0
+        unit: kPa
+      factor:
+        value: 0.8
+        unit: '1'
+    spacing_x:
+      value: 6.0
+      unit: m
+    spacing_y:
+      value: 6.0
+      unit: m
+    buoyant_weight:
+      value: 10.0
+      unit: kN/m**3
+  expect_error: out_of_scope
+- id: C-7205-R2
+  title: Weight without water
+  kind: reject
+  source: dead_load needs water_pressure.
+  inputs:
+    ground: soil
+    anchor_diameter:
+      value: 200.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      bond:
+        value: 60.0
+        unit: kPa
+      factor:
+        value: 0.8
+        unit: '1'
+    spacing_x:
+      value: 2.0
+      unit: m
+    spacing_y:
+      value: 2.0
+      unit: m
+    buoyant_weight:
+      value: 10.0
+      unit: kN/m**3
+    dead_load:
+      value: 20.0
+      unit: kPa
+  expect_error: missing_input

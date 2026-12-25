@@ -1,0 +1,14 @@
+---
+/** Range of the exciting frequencies and the ranges around it without natural frequencies. Slots: f1, f2, fb, fa, fw. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A line of frequencies. The exciting frequencies lie in the dark band. Natural frequencies should stay outside the light band.">
+  <Defs />
+  <rect x="130" y="70" width="200" height="90" fill="#f4c9b8" /><rect x="190" y="70" width="60" height="90" fill="#d98a68" /><path d="M30 160 H412" fill="none" stroke="#14232b" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.fw && <line x1="296" y1="24" x2="296" y2="152" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}<path d="M70 150 V170 M380 150 V170" fill="none" stroke="#2c6e49" stroke-width="4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M130 164 V206 M330 164 V206 M190 164 V206 M250 164 V206" /></g>
+  <g class="sym"><Sym s={l.fb} x={120} y={226} /><Sym s={l.f1} x={182} y={226} /><Sym s={l.f2} x={242} y={226} /><Sym s={l.fa} x={322} y={226} /></g><g class="sym load"><Sym s={l.fw} x={304} y={40} /></g>
+</svg>

@@ -1,0 +1,530 @@
+calculation: mechanical/R-8504
+cases:
+- id: R-8504-V1
+  title: Beam, old concrete below the new still counts
+  kind: hand_calculation
+  source: Moments about the line of the force or the top face, zero found with scipy. GB 50367-2013, 6.2.
+  inputs:
+    member: beam
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    replaced_depth:
+      value: 80.0
+      unit: mm
+    old_concrete_strength:
+      value: 7.2
+      unit: MPa
+    bars:
+      value: 1140.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    moment:
+      value: 130.0
+      unit: kN*m
+  expect:
+    warnings:
+    - old_concrete_used
+    results:
+      utilization:
+        value: 92.5076694
+        unit: percent
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 140.528889
+        unit: kN*m
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 111.111111
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8504-V2
+  title: Beam, the new concrete carries it all
+  kind: hand_calculation
+  source: Moments about the line of the force or the top face, zero found with scipy. GB 50367-2013, 6.2.
+  inputs:
+    member: beam
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    replaced_depth:
+      value: 120.0
+      unit: mm
+    old_concrete_strength:
+      value: 7.2
+      unit: MPa
+    bars:
+      value: 1140.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    new_concrete_strength:
+      value: 16.7
+      unit: MPa
+    moment:
+      value: 130.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 90.7109634
+        unit: percent
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 143.312335
+        unit: kN*m
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 81.9161677
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8504-V3
+  title: Central column, no props
+  kind: hand_calculation
+  source: Moments about the line of the force or the top face, zero found with scipy. GB 50367-2013, 6.2.
+  inputs:
+    member: column
+    width:
+      value: 400.0
+      unit: mm
+    depth:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 360.0
+      unit: mm
+    replaced_depth:
+      value: 100.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    bars:
+      value: 1017.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    top_bars:
+      value: 1017.0
+      unit: mm**2
+    force:
+      value: 1800.0
+      unit: kN
+    buckling_length:
+      value: 4.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      central_strength:
+        value: 1897.929
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 1897.929
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 94.8402179
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8504-V4
+  title: Eccentric column
+  kind: hand_calculation
+  source: Moments about the line of the force or the top face, zero found with scipy. GB 50367-2013, 6.2.
+  inputs:
+    member: column
+    width:
+      value: 400.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    replaced_depth:
+      value: 150.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    bars:
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    top_bars:
+      value: 1256.0
+      unit: mm**2
+    moment:
+      value: 210.0
+      unit: kN*m
+    force:
+      value: 900.0
+      unit: kN
+    buckling_length:
+      value: 4.0
+      unit: m
+  expect:
+    warnings:
+    - old_concrete_used
+    results:
+      central_strength:
+        value: 2455.488
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.98
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentric_strength:
+        value: 1280.55278
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 253.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 288.146903
+        unit: MPa
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 256.162836
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 1280.55278
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 70.2821479
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8504-V5
+  title: Eccentric column, small eccentricity
+  kind: hand_calculation
+  source: Moments about the line of the force or the top face, zero found with scipy. GB 50367-2013, 6.2.
+  inputs:
+    member: column
+    width:
+      value: 400.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    replaced_depth:
+      value: 150.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    bars:
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    new_concrete_strength:
+      value: 19.1
+      unit: MPa
+    top_bars:
+      value: 1256.0
+      unit: mm**2
+    moment:
+      value: 60.0
+      unit: kN*m
+    force:
+      value: 1700.0
+      unit: kN
+    buckling_length:
+      value: 4.0
+      unit: m
+    propped: 'yes'
+  expect:
+    warnings:
+    - old_concrete_used
+    results:
+      central_strength:
+        value: 2860.8552
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.98
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentric_strength:
+        value: 2953.65735
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 55.2941176
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: -147.868968
+        unit: MPa
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 474.253628
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 2860.8552
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 59.4227908
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8504-V6
+  title: Beam with top bars and a flat block
+  kind: hand_calculation
+  source: Moments about the line of the force or the top face, zero found with scipy. GB 50367-2013, 6.2.
+  inputs:
+    member: beam
+    width:
+      value: 300.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    replaced_depth:
+      value: 100.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    bars:
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    top_bars:
+      value: 628.0
+      unit: mm**2
+    moment:
+      value: 150.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 76.55561
+        unit: percent
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 195.936
+        unit: kN*m
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 43.9160839
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8504-B1
+  title: Cut just as deep as the block
+  kind: boundary
+  source: Moments about the line of the force or the top face, zero found with scipy. GB 50367-2013, 6.2.
+  inputs:
+    member: beam
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    replaced_depth:
+      value: 95.6643356643
+      unit: mm
+    old_concrete_strength:
+      value: 7.2
+      unit: MPa
+    bars:
+      value: 1140.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    moment:
+      value: 130.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 92.2238296
+        unit: percent
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 140.961399
+        unit: kN*m
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 95.6643357
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8504-B2
+  title: Too many bars
+  kind: boundary
+  source: Moments about the line of the force or the top face, zero found with scipy. GB 50367-2013, 6.2.
+  inputs:
+    member: beam
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    replaced_depth:
+      value: 80.0
+      unit: mm
+    old_concrete_strength:
+      value: 7.2
+      unit: MPa
+    bars:
+      value: 3000.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    moment:
+      value: 300.0
+      unit: kN*m
+  expect:
+    warnings:
+    - much_steel
+    - old_concrete_used
+    - too_weak
+    results:
+      utilization:
+        value: 141.833309
+        unit: percent
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 211.5159
+        unit: kN*m
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 253.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8504-R1
+  title: Beam without a moment
+  kind: reject
+  source: It is needed.
+  inputs:
+    member: beam
+    width: &id001
+      value: 250.0
+      unit: mm
+    depth: &id002
+      value: 500.0
+      unit: mm
+    effective_depth: &id003
+      value: 460.0
+      unit: mm
+    replaced_depth: &id004
+      value: 80.0
+      unit: mm
+    old_concrete_strength:
+      value: 7.2
+      unit: MPa
+    bars: &id005
+      value: 1140.0
+      unit: mm**2
+    old_steel_strength: &id006
+      value: 300.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-8504-R2
+  title: New concrete weaker than the old
+  kind: reject
+  source: It must be stronger.
+  inputs:
+    member: beam
+    width: *id001
+    depth: *id002
+    effective_depth: *id003
+    replaced_depth: *id004
+    old_concrete_strength:
+      value: 16.7
+      unit: MPa
+    bars: *id005
+    old_steel_strength: *id006
+    moment:
+      value: 130.0
+      unit: kN*m
+  expect_error: invalid_value
+- id: R-8504-R3
+  title: Column too slender
+  kind: reject
+  source: The table ends at 50.
+  inputs:
+    member: column
+    width:
+      value: 300.0
+      unit: mm
+    depth:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 260.0
+      unit: mm
+    replaced_depth:
+      value: 60.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    bars:
+      value: 600.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    top_bars:
+      value: 600.0
+      unit: mm**2
+    force:
+      value: 500.0
+      unit: kN
+    buckling_length:
+      value: 16.0
+      unit: m
+  expect_error: out_of_scope

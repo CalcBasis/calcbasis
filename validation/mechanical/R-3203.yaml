@@ -1,0 +1,504 @@
+calculation: mechanical/R-3203
+cases:
+- id: R-3203-V1
+  title: Inner column
+  kind: hand_calculation
+  source: 'Strips of 3 m: 0.7·300/3 = 70 kN·m/m, 0.3·300/3 = 30 kN·m/m; half of the top steel in 1.5 m: 100 kN·m/m.'
+  inputs:
+    place: interior
+    span:
+      value: 7.2
+      unit: m
+    panel_width:
+      value: 6.0
+      unit: m
+    negative_moment:
+      value: 300.0
+      unit: kN*m
+    positive_moment:
+      value: 180.0
+      unit: kN*m
+    effective_depth:
+      value: 210.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      column_strip_negative:
+        value: 70.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_negative:
+        value: 30.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_strip_positive:
+        value: 36.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_positive:
+        value: 24.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_zone_moment:
+        value: 100.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-3203-V2
+  title: Wide panel, own shares
+  kind: hand_calculation
+  source: EN 1992-1-1, Annex I.1.2, 9.4.1 and 9.4.2.
+  inputs:
+    place: interior
+    span:
+      value: 6.0
+      unit: m
+    panel_width:
+      value: 8.0
+      unit: m
+    negative_moment:
+      value: 340.0
+      unit: kN*m
+    positive_moment:
+      value: 210.0
+      unit: kN*m
+    effective_depth:
+      value: 230.0
+      unit: mm
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    negative_share:
+      value: 75.0
+      unit: percent
+    positive_share:
+      value: 55.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      column_strip:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      middle_strip:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      column_strip_negative:
+        value: 85.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_strip_positive:
+        value: 38.5
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_negative:
+        value: 17.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_positive:
+        value: 18.9
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_zone:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      column_zone_moment:
+        value: 85.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-3203-V3
+  title: Drop panel
+  kind: hand_calculation
+  source: EN 1992-1-1, Annex I.1.2, 9.4.1 and 9.4.2.
+  inputs:
+    place: interior
+    span:
+      value: 7.5
+      unit: m
+    panel_width:
+      value: 7.5
+      unit: m
+    negative_moment:
+      value: 420.0
+      unit: kN*m
+    positive_moment:
+      value: 230.0
+      unit: kN*m
+    effective_depth:
+      value: 240.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    drop_width:
+      value: 2.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      column_strip:
+        value: 2.8
+        unit: m
+        rel_tol: 1.0e-06
+      middle_strip:
+        value: 4.7
+        unit: m
+        rel_tol: 1.0e-06
+      column_strip_negative:
+        value: 105.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_strip_positive:
+        value: 49.2857143
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_negative:
+        value: 26.8085106
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_positive:
+        value: 19.5744681
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_zone:
+        value: 1.875
+        unit: m
+        rel_tol: 1.0e-06
+      column_zone_moment:
+        value: 112.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-3203-V4
+  title: Edge column
+  kind: hand_calculation
+  source: EN 1992-1-1, Annex I.1.2, 9.4.1 and 9.4.2.
+  inputs:
+    place: edge
+    span:
+      value: 7.2
+      unit: m
+    panel_width:
+      value: 6.0
+      unit: m
+    negative_moment:
+      value: 110.0
+      unit: kN*m
+    positive_moment:
+      value: 240.0
+      unit: kN*m
+    effective_depth:
+      value: 210.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    column_width:
+      value: 400.0
+      unit: mm
+    inner_face:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      column_strip:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      middle_strip:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      column_strip_negative:
+        value: 25.6666667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_strip_positive:
+        value: 48.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_negative:
+        value: 11.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_positive:
+        value: 32.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      transfer_width:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_moment:
+        value: 179.928
+        unit: kN*m
+        rel_tol: 1.0e-06
+      transfer_utilization:
+        value: 61.1355653
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3203-V5
+  title: Corner column
+  kind: hand_calculation
+  source: EN 1992-1-1, Annex I.1.2, 9.4.1 and 9.4.2.
+  inputs:
+    place: corner
+    span:
+      value: 6.0
+      unit: m
+    panel_width:
+      value: 3.0
+      unit: m
+    negative_moment:
+      value: 45.0
+      unit: kN*m
+    positive_moment:
+      value: 90.0
+      unit: kN*m
+    effective_depth:
+      value: 210.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    inner_face:
+      value: 350.0
+      unit: mm
+    side_face:
+      value: 350.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      column_strip:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      middle_strip:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      column_strip_negative:
+        value: 21.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_strip_positive:
+        value: 36.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_negative:
+        value: 9.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_positive:
+        value: 24.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      transfer_width:
+        value: 525.0
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_moment:
+        value: 118.07775
+        unit: kN*m
+        rel_tol: 1.0e-06
+      transfer_utilization:
+        value: 38.1104823
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3203-B1
+  title: Small drop
+  kind: boundary
+  source: EN 1992-1-1, Annex I.1.2, 9.4.1 and 9.4.2. A drop of a third of the span does not count.
+  inputs:
+    place: interior
+    span:
+      value: 6.0
+      unit: m
+    panel_width:
+      value: 6.0
+      unit: m
+    negative_moment:
+      value: 250.0
+      unit: kN*m
+    positive_moment:
+      value: 150.0
+      unit: kN*m
+    effective_depth:
+      value: 200.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    drop_width:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - small_drop
+    results:
+      column_strip:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      middle_strip:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      column_strip_negative:
+        value: 58.3333333
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_strip_positive:
+        value: 30.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_negative:
+        value: 25.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_positive:
+        value: 20.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_zone:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      column_zone_moment:
+        value: 83.3333333
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-3203-B2
+  title: Edge moment too large
+  kind: boundary
+  source: EN 1992-1-1, Annex I.1.2, 9.4.1 and 9.4.2.
+  inputs:
+    place: edge
+    span:
+      value: 7.2
+      unit: m
+    panel_width:
+      value: 6.0
+      unit: m
+    negative_moment:
+      value: 260.0
+      unit: kN*m
+    positive_moment:
+      value: 200.0
+      unit: kN*m
+    effective_depth:
+      value: 190.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    column_width:
+      value: 350.0
+      unit: mm
+    inner_face:
+      value: 350.0
+      unit: mm
+  expect:
+    warnings:
+    - transfer_too_high
+    results:
+      column_strip:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      middle_strip:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      column_strip_negative:
+        value: 60.6666667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_strip_positive:
+        value: 40.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_negative:
+        value: 26.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_strip_positive:
+        value: 26.6666667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      transfer_width:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_moment:
+        value: 128.877
+        unit: kN*m
+        rel_tol: 1.0e-06
+      transfer_utilization:
+        value: 201.742747
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3203-R1
+  title: Edge column without its size
+  kind: reject
+  source: b_e needs it.
+  inputs:
+    place: edge
+    span: &id001
+      value: 7.2
+      unit: m
+    panel_width: &id002
+      value: 6.0
+      unit: m
+    negative_moment: &id003
+      value: 300.0
+      unit: kN*m
+    positive_moment: &id004
+      value: 180.0
+      unit: kN*m
+    effective_depth: &id005
+      value: 210.0
+      unit: mm
+    concrete_strength: &id006
+      value: 30.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-3203-R2
+  title: Share outside the table
+  kind: reject
+  source: 60 to 80 % are allowed.
+  inputs:
+    place: interior
+    span: *id001
+    panel_width: *id002
+    negative_moment: *id003
+    positive_moment: *id004
+    effective_depth: *id005
+    concrete_strength: *id006
+    negative_share:
+      value: 90.0
+      unit: percent
+  expect_error: out_of_scope
+- id: R-3203-R3
+  title: Drop as wide as the panel
+  kind: reject
+  source: It is then a thicker slab.
+  inputs:
+    place: interior
+    span: *id001
+    panel_width: *id002
+    negative_moment: *id003
+    positive_moment: *id004
+    effective_depth: *id005
+    concrete_strength: *id006
+    drop_width:
+      value: 6.0
+      unit: m
+  expect_error: invalid_value

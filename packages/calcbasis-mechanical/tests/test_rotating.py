@@ -1,0 +1,450 @@
+import math
+
+import calcbasis_mechanical  # noqa: F401
+import pytest
+from calcbasis import api
+
+
+def _run(calc, **inputs):
+    result = api.run_calculation(f"mechanical/{calc}", inputs)
+    assert result["status"] == "ok", result
+    return {k: v["value"] for k, v in {**result["results"], **result["intermediates"]}.items()}
+
+
+@pytest.mark.parametrize("system", ("nq", "china_ns", "us_ns", "japan_ns", "type_number"))
+def test_specific_speed_survives_a_round_trip(system):
+    there = _run("Q-1005", specific_speed=40.0, system="nq")
+    back = _run("Q-1005", specific_speed=there[system], system=system)
+    assert back["nq"] == pytest.approx(40.0, rel=1e-9)
+
+
+def test_speed_and_flow_are_inverse_on_a_system_curve():
+    pump = {
+        "static_head": "20 m",
+        "shutoff_head": "50 m",
+        "full_flow": "200 m**3/h",
+        "full_head": "40 m",
+        "full_speed": "1450 rpm",
+    }
+    for flow in (5.0, 30.0, 120.0, 200.0, 230.0):
+        speed = _run("Q-2003", flow=f"{flow} m**3/h", **pump)["speed_needed"]
+        assert _run("Q-2003", speed=f"{speed:.15g} rpm", **pump)["flow_delivered"] == pytest.approx(flow, abs=1e-3)
+
+
+@pytest.mark.parametrize("ratio", (1.05, 2.0, 6.0))
+def test_two_efficiencies_agree_between_calculations(ratio):
+    work = _run(
+        "Q-7001",
+        suction_pressure="100 kPa",
+        discharge_pressure=f"{100 * ratio} kPa",
+        suction_temperature="20 degC",
+        molar_mass="28.96 g/mol",
+        heat_capacity_ratio=1.4,
+        polytropic_efficiency=0.78,
+    )
+    both = _run(
+        "Q-7002",
+        pressure_ratio=ratio,
+        heat_capacity_ratio=1.4,
+        suction_temperature="20 degC",
+        discharge_temperature=f"{work['discharge_temperature']:.15g} degC",
+    )
+    assert both["polytropic_result"] == pytest.approx(0.78, rel=1e-6)
+    assert both["isentropic_result"] == pytest.approx(work["isentropic_result"], rel=1e-6)
+    assert work["isothermal_work"] < work["isentropic_work"] < work["polytropic_work"] < work["work"]
+
+
+def test_stages_add_up_to_the_pressure_ratio():
+    given = {
+        "suction_pressure": "100 kPa",
+        "discharge_pressure": "4000 kPa",
+        "suction_temperature": "15 degC",
+        "intercooled_temperature": "40 degC",
+        "molar_mass": "28.96 g/mol",
+        "heat_capacity_ratio": 1.4,
+        "polytropic_efficiency": 0.8,
+        "cooler_loss": 0.03,
+    }
+    for n in (2, 3, 5):
+        r = _run("Q-7009", stages=n, **given)
+        total = r["first_stage_ratio"] * r["later_stage_ratio"] ** (n - 1) * 0.97 ** (n - 1)
+        assert total == pytest.approx(40.0, rel=1e-9)
+    # The stages found for a temperature limit are the fewest that hold it.
+    found = _run("Q-7009", temperature_limit="160 degC", **given)
+    assert found["discharge_temperature"] <= 160.0
+    fewer = _run("Q-7009", stages=found["stage_count"] - 1, **given)
+    assert fewer["discharge_temperature"] > 160.0
+
+
+@pytest.mark.parametrize("basis", ("normal", "standard_15c", "standard_20c", "standard_60f"))
+def test_gas_flow_round_trip(basis):
+    state = {"suction_pressure": "95 kPa", "suction_temperature": "30 degC", "relative_humidity": 0.7}
+    out = {"normal": "normal_flow", "standard_15c": "standard_flow_15c"}
+    out |= {"standard_20c": "standard_flow_20c", "standard_60f": "standard_flow_60f"}
+    there = _run("Q-7008", flow="500 m**3/h", basis="actual", **state)
+    back = _run("Q-7008", flow=f"{there[out[basis]]:.15g} m**3/h", basis=basis, **state)
+    assert back["actual_flow"] == pytest.approx(500.0, rel=1e-9)
+
+
+def test_inflow_of_half_the_pump_flow_gives_the_most_starts():
+    def starts(inflow):
+        return _run("Q-5001", pump_flow="100 m**3/h", active_volume="3 m**3", inflow=f"{inflow} m**3/h")[
+            "starts_at_inflow"
+        ]
+
+    assert max(range(10, 100, 10), key=starts) == 50
+
+
+def test_ripple_of_plunger_pumps_matches_the_summed_flow():
+    for cylinders in (1, 2, 3, 4, 5, 6, 7):
+        flows = [
+            sum(max(0.0, math.sin(2.0 * math.pi * (i / 5040 + j / cylinders))) for j in range(cylinders))
+            for i in range(5040)
+        ]
+        mean = sum(flows) / len(flows)
+        r = _run("Q-4001", bore="50 mm", stroke="80 mm", cylinders=cylinders, speed="300 rpm")
+        assert r["peak_ratio"] == pytest.approx(max(flows) / mean, rel=1e-5)
+        assert r["flow_ripple"] == pytest.approx((max(flows) - min(flows)) / mean, rel=1e-5)
+
+
+@pytest.mark.parametrize("static", (0.0, 10.0, 25.0))
+@pytest.mark.parametrize("share", (0.4, 0.6, 0.8, 0.95))
+def test_speed_control_never_takes_more_than_throttling(static, share):
+    r = _run(
+        "Q-1105",
+        static_head=f"{static} m",
+        shutoff_head="50 m",
+        full_flow="200 m**3/h",
+        full_head="40 m",
+        full_efficiency=0.8,
+        flow=f"{200 * share} m**3/h",
+        density="1000 kg/m**3",
+    )
+    assert r["speed_power"] < r["throttle_power"]
+    assert r["bypass_pump_flow"] > 200.0
+
+
+def test_cylinder_size_and_capacity_are_inverse():
+    gas = {"suction_pressure": "120 kPa", "discharge_pressure": "420 kPa", "suction_temperature": "35 degC"}
+    machine = {"stroke": "200 mm", "speed": "600 rpm", "rod_diameter": "50 mm", "acting": "double", "cylinders": 2}
+    loss = {"clearance": 0.12, "expansion_exponent": 1.3, "other_losses": 0.04}
+    bore = _run("Q-8003", normal_flow="900 m**3/h", **gas, **machine, **loss)["bore"]
+    back = _run("Q-8002", bore=f"{bore:.15g} mm", heat_capacity_ratio=1.4, **gas, **machine, **loss)
+    assert back["normal_flow"] == pytest.approx(900.0, rel=1e-9)
+
+
+def test_volume_ratio_of_one_is_a_lobe_blower():
+    r = _run("Q-8103", suction_pressure="100 kPa", discharge_pressure="160 kPa", volume_ratio=1, exponent=1.4)
+    assert r["work_factor"] == pytest.approx(0.6, rel=1e-12)
+    best = _run(
+        "Q-8103",
+        suction_pressure="100 kPa",
+        discharge_pressure="160 kPa",
+        volume_ratio=r["matching_ratio"],
+        exponent=1.4,
+    )
+    assert best["adiabatic_share"] == pytest.approx(1.0, rel=1e-9)
+
+
+def test_expander_gives_back_the_work_of_the_compressor():
+    gas = {"molar_mass": "28.9647 g/mol", "heat_capacity_ratio": 1.4, "isentropic_efficiency": 1.0}
+    up = _run("Q-7001", suction_pressure="100 kPa", discharge_pressure="500 kPa", suction_temperature="20 degC", **gas)
+    down = _run(
+        "Q-9001",
+        mass_flow="1000 kg/hour",
+        inlet_pressure="500 kPa",
+        outlet_pressure="100 kPa",
+        inlet_temperature=f"{up['discharge_temperature']:.15g} degC",
+        **gas,
+    )
+    assert down["work"] == pytest.approx(up["work"], rel=1e-9)
+    assert down["outlet_temperature"] == pytest.approx(20.0, abs=1e-6)
+
+
+def test_duct_of_a_square_section_is_wider_than_none():
+    flow = {"flow": "3000 m**3/h", "friction_rate": "0.8 Pa/m", "roughness": "0.15 mm"}
+    round_duct = _run("Q-6105", **flow)
+    width = _run("Q-6105", height=f"{round_duct['diameter']:.12g} mm", **flow)["width"]
+    # A square of the same hydraulic diameter has more area, so less width is enough.
+    assert width < round_duct["diameter"]
+
+
+def test_equal_pumps_in_parallel_share_the_flow():
+    pump = {"shutoff_head": "40 m", "flow": "100 m**3/h", "head": "32 m"}
+    r = _run(
+        "Q-2006", pumps=[pump] * 3, static_head="10 m", system_flow="200 m**3/h", system_loss="8 m", least_share=0.1
+    )
+    assert r["first_pump_flow"] == pytest.approx(r["flow"] / 3.0, rel=1e-9)
+    assert r["flow_without_weakest"] < r["flow"]
+
+
+def test_added_clearance_and_wanted_share_are_inverse():
+    gas = {"suction_pressure": "200 kPa", "discharge_pressure": "700 kPa", "clearance": 0.12, "expansion_exponent": 1.3}
+    added = _run("Q-8009", capacity_share=0.6, **gas)["pocket_clearance"]
+    assert _run("Q-8009", added_clearance=added, **gas)["share"] == pytest.approx(0.6, rel=1e-12)
+
+
+def test_solar_pump_volume_and_array_are_inverse():
+    site = {"head": "30 m", "sun_energy": "5 kW*hour/m**2", "pump_set_efficiency": 0.45, "array_factor": 0.8}
+    power = _run("Q-4207", daily_volume="35 m**3", **site)["required_array_power"]
+    assert _run("Q-4207", array_power=f"{power:.15g} kW", **site)["water_per_day"] == pytest.approx(35.0, rel=1e-12)
+
+
+def test_rise_test_gives_the_leak_of_the_pump_down():
+    leak = _run("Q-8307", volume="2 m**3", start_pressure="100 Pa", end_pressure="700 Pa", duration="20 min")[
+        "leak_rate"
+    ]
+    down = _run(
+        "Q-8301",
+        volume="2 m**3",
+        pump_speed="90 m**3/h",
+        start_pressure="100000 Pa",
+        end_pressure="1000 Pa",
+        leak_rate=f"{leak:.15g} Pa*m**3/s",
+    )
+    assert down["final_pressure"] == pytest.approx(leak / (90.0 / 3600.0), rel=1e-12)
+    assert down["time"] > down["time_tight"]
+
+
+@pytest.mark.parametrize("plungers", (3, 5, 7, 9))
+def test_odd_numbers_of_plungers_pulsate_less(plungers):
+    odd = _run("Q-4003", cylinders=plungers)["pulsation"]
+    assert odd < _run("Q-4003", cylinders=plungers + 1)["pulsation"]
+
+
+def test_internal_rate_leaves_no_present_value():
+    saving = {"investment": 9000, "energy_saved": "20000 kW*hour", "energy_price": 0.15, "years": 8}
+    rate = _run("Q-1108", interest=0.05, **saving)["internal_rate"]
+    assert _run("Q-1108", interest=rate, **saving)["net_present_value"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_static_regain_covers_the_loss_of_the_section():
+    air = {"flow": "5000 m**3/h", "roughness": "0.15 mm"}
+    r = _run("Q-6106", upstream_velocity="10 m/s", length="12 m", regain_factor=0.8, loss_factor=0.2, **air)
+    row = {"flow": "5000 m**3/h", "diameter": f"{r['diameter']:.12g} mm", "length": "12 m", "loss_factor": 0.2}
+    loss = _run("Q-6104", round_sections=[row | {"equipment_loss": "0 Pa"}], roughness="0.15 mm")["total_loss"]
+    assert loss == pytest.approx(r["static_regain"], rel=1e-6)
+
+
+def test_motor_is_fully_loaded_at_the_speed_given():
+    load = {"load_power": "18 kW", "load_speed": "980 rpm", "motor_speed": "1480 rpm", "motor_frequency": "50 Hz"}
+    for rating in ("37 kW", "75 kW"):
+        limit = _run("Q-9106", largest_speed="980 rpm", motor_rating=rating, **load)["speed_at_full_load"]
+        at = _run("Q-9106", largest_speed=f"{limit:.15g} rpm", motor_rating=rating, **load)
+        assert at["motor_load"] == pytest.approx(1.0, rel=1e-9)
+
+
+def test_more_plungers_need_less_acceleration_head():
+    line = {"pipe_length": "8 m", "pipe_diameter": "100 mm", "surface_pressure": "101.325 kPa", "suction_height": "3 m"}
+    rest = {"flow": "15 m**3/h", "speed": "150 rpm", "friction_loss": "0 m", "vapour_pressure": "2 kPa"}
+    one, three = (
+        _run("Q-4005", cylinders=n, density="1000 kg/m**3", **line, **rest)["acceleration_head"] for n in (1, 3)
+    )
+    assert three == pytest.approx(one / 6.0, rel=1e-9)
+
+
+def test_volute_rules_agree_far_from_the_axis():
+    # with a large base circle the swirl velocity hardly changes over the section, so both rules give one size
+    vortex = _run(
+        "Q-3005", flow="36 m**3/h", base_radius="100 m", method="constant_swirl_moment", swirl_moment="500 m**2/s"
+    )
+    steady = _run("Q-3005", flow="36 m**3/h", base_radius="100 m", method="constant_velocity", throat_velocity="5 m/s")
+    assert vortex["throat_area"] == pytest.approx(steady["throat_area"], rel=1e-3)
+
+
+def test_wear_ring_friction_is_that_of_the_friction_factor_module():
+    water = {"density": "998 kg/m**3", "viscosity": "1 mPa*s"}
+    ring = {"ring_diameter": "200 mm", "clearance": "0.3 mm", "length": "25 mm", "roughness": "0.003 mm"}
+    r = _run("Q-3009", pressure_difference="500 kPa", **water, **ring)
+    loss = 0.5 * 998.0 * r["gap_velocity"] ** 2 * (1.5 + r["friction_factor"] * 25.0 / 0.6)
+    assert loss == pytest.approx(500e3, rel=1e-9)
+
+
+def test_crank_torque_gives_the_power_of_the_flow():
+    pump = {"cylinders": 5, "stroke": "100 mm", "speed": "250 rpm"}
+    r = _run(
+        "Q-4004",
+        plunger_diameter="50 mm",
+        discharge_pressure="20 MPa",
+        mechanical_efficiency=1.0,
+        rod_ratio=0.25,
+        **pump,
+    )
+    flow = 5 * math.pi / 4 * 0.05**2 * 0.1 * 250 / 60
+    assert r["shaft_power"] == pytest.approx(20e6 * flow / 1000.0, rel=1e-12)
+
+
+def test_rod_load_agrees_with_the_dead_centre_calculation():
+    cylinder = {"bore": "300 mm", "rod_diameter": "70 mm", "stroke": "250 mm", "connecting_rod_length": "625 mm"}
+    gas = {"suction_pressure": "500 kPa", "discharge_pressure": "1500 kPa", "moving_mass": "0 kg", "speed": "600 rpm"}
+    centre = _run("Q-8006", **cylinder, **gas)
+    turn = _run("Q-8007", head_clearance=0.15, crank_clearance=0.18, exponent=1.3, **cylinder, **gas)
+    assert turn["gas_compression"] == pytest.approx(centre["gas_compression"], rel=1e-9)
+    assert turn["gas_tension"] == pytest.approx(centre["gas_tension"], rel=1e-9)
+
+
+def test_least_pump_efficiency_agrees_with_the_example_of_the_regulation_shape():
+    # the surface of the regulation has its top near a specific speed of 40 to 50, whatever the flow
+    def least(ns):
+        head = (2900.0 * math.sqrt(100.0 / 3600.0) / ns) ** (4.0 / 3.0)
+        return _run("Q-2306", pump_type="ESOB", nominal_speed="2900", flow="100 m**3/h", head=f"{head} m")[
+            "least_efficiency"
+        ]
+
+    values = [least(ns) for ns in (12.0, 25.0, 45.0, 75.0)]
+    assert max(values) == values[2]
+
+
+def test_vacuum_pipe_joins_the_line_calculation():
+    pipe = _run("Q-8302", diameter="50 mm", length="1 m", pressure="0.001 Pa", outlet_pressure="0.0001 Pa")
+    # 12.1 d³/L with d and L in cm is the usual value for air at 20 °C
+    assert pipe["molecular_conductance"] == pytest.approx(12.1 * 5.0**3 / 100.0, rel=2e-3)
+    assert pipe["entry_conductance"] == pytest.approx(11.6 * math.pi / 4.0 * 25.0, rel=3e-3)
+    assert pipe["conductance_litres"] < pipe["molecular_conductance"]
+
+
+def test_laminar_vacuum_pipe_is_that_of_the_text_book():
+    pipe = _run("Q-8302", diameter="25 mm", length="2 m", pressure="300 Pa", outlet_pressure="250 Pa")
+    # 135 d⁴/L·p with cm and mbar for air at 20 °C
+    assert pipe["laminar_conductance"] == pytest.approx(135.0 * 2.5**4 / 200.0 * 2.75, rel=5e-3)
+
+
+def test_compressor_curve_uses_the_same_compression_as_the_basic_module():
+    curve = [{"flow": f"{q} m**3/h", "work": "55 kJ/kg", "efficiency": 0.8} for q in (8000, 12000)]
+    gas = {"inlet_temperature": "30 degC", "molar_mass": "20 g/mol", "heat_capacity_ratio": 1.27}
+    r = _run(
+        "Q-7103",
+        points=curve,
+        reference_speed="10000 rpm",
+        speed="10000 rpm",
+        flow="10000 m**3/h",
+        inlet_pressure="1000 kPa",
+        **gas,
+    )
+    e = 0.27 / 1.27 / 0.8
+    work = 8.314462618 * 303.15 / 20.0 / e * (r["pressure_ratio"] ** e - 1.0)
+    assert work == pytest.approx(55.0, rel=1e-9)
+
+
+def test_load_profile_of_one_state_is_the_power_chain():
+    row = {"flow": "100 m**3/h", "head": "40 m", "efficiency": 0.78, "hours": "8000 hour"}
+    r = _run("Q-1104", states=[row], density="998 kg/m**3", motor_efficiency=0.93)
+    assert r["energy"] == pytest.approx(8000.0 * r["largest_power"], rel=1e-12)
+    assert r["mean_pump_efficiency"] == pytest.approx(0.78, rel=1e-12)
+
+
+def test_thermodynamic_method_agrees_with_the_heating_of_the_pump():
+    # the losses of a pump of 80 % on 300 m: g·H·(1/η − 1)/c_p, plus the small heating by compression
+    r = _run(
+        "Q-1103",
+        inlet_pressure="200 kPa",
+        outlet_pressure=f"{200.0 + 998.2 * 9.80665 * 0.3} kPa",
+        inlet_temperature="20 degC",
+        temperature_rise="0.2 K",
+    )
+    assert r["head"] == pytest.approx(300.0, rel=2e-3)
+    losses = 9.80665 * r["head"] * (1.0 / r["efficiency"] - 1.0) / 4184.0
+    assert losses + r["rise_without_loss"] == pytest.approx(0.2, rel=2e-3)
+
+
+def test_balance_drum_leaks_like_a_wear_ring():
+    gap = {"clearance": "0.3 mm", "length": "200 mm", "density": "998 kg/m**3", "viscosity": "1 mPa*s"}
+    gap["pressure_difference"] = "8000 kPa"
+    drum = _run("Q-3103", thrust="320 kN", hub_diameter="120 mm", drum_diameter="250 mm", **gap)
+    ring = _run("Q-3009", ring_diameter="250 mm", **gap)
+    assert drum["leakage"] == pytest.approx(ring["leakage"], rel=1e-12)
+
+
+def test_priming_time_grows_with_the_lift_and_falls_with_the_air_flow():
+    base = {"pipe_diameter": "100 mm", "rising_length": "10.4 m", "air_flow": "20 m**3/h"}
+    times = [_run("Q-4206", lift=f"{h} m", **base)["priming_time"] for h in (2.0, 6.0, 10.0, 10.3)]
+    assert times == sorted(times)
+    fast = _run("Q-4206", lift="10 m", **(base | {"air_flow": "40 m**3/h"}))["priming_time"]
+    assert fast == pytest.approx(times[2] / 2.0, rel=1e-12)
+
+
+def test_mixing_in_the_common_pipe_keeps_the_heat():
+    for flow in (250.0, 400.0, 600.0):
+        r = _run(
+            "Q-5202",
+            primary_flow="200 m**3/h",
+            machines=2,
+            secondary_flow=f"{flow} m**3/h",
+            machine_outlet_temperature="6 degC",
+            load_return_temperature="12 degC",
+        )
+        at_load = 1000.0 * 4.19 * flow / 3600.0 * (12.0 - r["supply_temperature"])
+        assert at_load == pytest.approx(r["duty"], rel=1e-9)
+
+
+def test_steam_turbine_gives_the_energy_that_leaves_the_steam():
+    r = _run(
+        "Q-9005",
+        shaft_power="1000 kW",
+        inlet_pressure="4000 kPa",
+        inlet_temperature="400 degC",
+        exhaust_pressure="500 kPa",
+        isentropic_efficiency=0.6,
+    )
+    # IF97: 3214.4 kJ/kg at 40 bar and 400 °C
+    assert r["exhaust_enthalpy"] + r["enthalpy_drop"] == pytest.approx(3214.4, abs=0.1)
+    assert r["steam_flow"] / 3600.0 * r["enthalpy_drop"] == pytest.approx(1000.0, rel=1e-12)
+
+
+def test_jet_pump_loses_efficiency_on_both_sides_of_the_best_flow_ratio():
+    base = {"drive_pressure": "600 kPa", "suction_pressure": "100 kPa", "area_ratio": 0.25}
+    base |= {"density": "998 kg/m**3", "vapour_pressure": "2.3 kPa"}
+    best = _run("Q-4201", flow_ratio=1.0, **base)
+    top = _run("Q-4201", flow_ratio=best["best_flow_ratio"], **base)["efficiency"]
+    assert top == pytest.approx(best["best_efficiency"], rel=1e-9)
+    for factor in (0.9, 1.1):
+        assert _run("Q-4201", flow_ratio=factor * best["best_flow_ratio"], **base)["efficiency"] < top
+
+
+def test_european_fan_lines_meet_near_ten_kilowatts():
+    # the two lines of the regulation differ by less than a tenth of a percentage point at 10 kW
+    low = _run("Q-6302", fan_type="axial", input_power="9.999999 kW")["least_efficiency"]
+    high = _run("Q-6302", fan_type="axial", input_power="10 kW")["least_efficiency"]
+    assert low == pytest.approx(high, abs=1e-3)
+
+
+def test_bend_components_make_up_the_bend_force():
+    for angle in (30, 90, 135, 180):
+        r = _run("Q-6112", pressure="3000 Pa", diameter="800 mm", flow="30000 m**3/h", bend_angle=f"{angle} deg")
+        assert math.hypot(r["bend_force_along"], r["bend_force_across"]) == pytest.approx(r["bend_force"], rel=1e-12)
+
+
+def test_axial_fan_thrust_times_velocity_is_the_useful_power_without_hub():
+    # a thin hub and no losses: thrust · axial velocity = flow · pressure rise = power of the rotor
+    r = _run(
+        "Q-6205",
+        tip_diameter="1000 mm",
+        hub_diameter="1 mm",
+        flow="40000 m**3/h",
+        total_rise="300 Pa",
+        hydraulic_efficiency=0.999999,
+        speed="1450 rpm",
+        blades=8,
+    )
+    assert r["thrust"] * r["axial_velocity"] / 1000.0 == pytest.approx(r["power"], rel=1e-5)
+
+
+def test_room_sound_is_never_below_the_open_air_level():
+    walls = [{"area": "300 m**2", "absorption": 0.1}]
+    for distance in (1, 5, 20):
+        r = _run("Q-9205", power_level="95 dB", distance=f"{distance} m", surfaces=walls)
+        assert r["level"] > max(r["direct_level"], r["reverberant_level"])
+
+
+def test_fan_laws_go_back_to_the_start():
+    there = _run("Q-6003", flow="10000 m**3/h", pressure="800 Pa", power="3 kW", speed="1000 rpm", new_speed="1130 rpm")
+    back = _run(
+        "Q-6003",
+        flow=f"{there['new_flow']} m**3/h",
+        pressure=f"{there['new_pressure']} Pa",
+        power=f"{there['new_power']} kW",
+        speed="1130 rpm",
+        new_speed="1000 rpm",
+    )
+    assert back["new_power"] == pytest.approx(3.0, rel=1e-12)
+    assert back["sound_change"] == pytest.approx(-there["sound_change"], rel=1e-12)

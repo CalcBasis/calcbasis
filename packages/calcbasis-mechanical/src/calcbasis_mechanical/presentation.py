@@ -13,11 +13,15 @@ LaTeX here must render in KaTeX (CI runs scripts/check_katex.mjs over catalog.js
 from __future__ import annotations
 
 from .presentation_aluminium import ALUMINIUM, ALUMINIUM_GROUPS, ALUMINIUM_SYMBOLS
+from .presentation_concrete import CONCRETE_GROUPS, CONCRETE_SYMBOLS, CONCRETES
 from .presentation_cranes import CRANE_GROUPS, CRANE_SYMBOLS, CRANES
 from .presentation_fluidpower import FLUID_POWER, FLUID_POWER_GROUPS, FLUID_POWER_SYMBOLS
+from .presentation_foundations import FOUNDATION_GROUPS, FOUNDATION_SYMBOLS, FOUNDATIONS
+from .presentation_heat import HEAT, HEAT_GROUPS, HEAT_SYMBOLS
 from .presentation_loads import LOAD_GROUPS, LOAD_SYMBOLS, LOADS
 from .presentation_machine import MACHINE, MACHINE_GROUPS, MACHINE_SYMBOLS
 from .presentation_process import PROCESS, PROCESS_GROUPS, PROCESS_SYMBOLS
+from .presentation_rotating import ROTATING, ROTATING_GROUPS, ROTATING_SYMBOLS
 from .presentation_steel import STEEL, STEEL_GROUPS, STEEL_SYMBOLS
 from .presentation_tanks import TANK_GROUPS, TANK_SYMBOLS, TANKS
 from .presentation_unitops import UNITOPS, UNITOPS_GROUPS, UNITOPS_SYMBOLS
@@ -2737,7 +2741,7 @@ PIPING = {
         "group": "steel-cold-formed",
         "slug": "g-7204-gb-cold-formed-sections",
         "guidance": (
-            "Use this when a purlin, girt or light frame is designed to GB 50018 and you need the numbers of a standard section. Pick the section by its sizes: F for square tubes, C for lipped channels, Z and XZ for Z sections with straight and sloped lips. It returns the area, mass, inertias, moduli, radii of gyration, shear centre, torsion and warping constants. Pass them on to the effective width and beam checks. It is part of the hosted service."
+            "Use this when a purlin, girt or light frame is designed to GB/T 50018 and you need the numbers of a standard section. Pick the section by its sizes: F for square tubes, C for lipped channels, Z and XZ for Z sections with straight and sloped lips. It returns the area, mass, inertias, moduli, radii of gyration, shear centre, torsion and warping constants. Pass them on to the effective width and beam checks. It is part of the hosted service."
         ),
     },
     "mechanical/G-9206": {
@@ -6133,14 +6137,16 @@ PIPING = {
             "ISO 4126 use P-906, for API 520 use P-901 to P-905."
         ),
         "formulas_latex": [
-            r"A = \frac{13.16\,W}{C\,K\,p_f}\sqrt{\frac{Z\,T_f}{M}}",
-            r"C = 520\sqrt{k\left(\frac{2}{k+1}\right)^{\frac{k+1}{k-1}}}",
-            r"A = \frac{1.79\times10^{-2}\,W}{K\,p_f\sqrt{\frac{k}{k-1}\left[\left(\frac{p_o}{p_f}\right)^{2/k} - \left(\frac{p_o}{p_f}\right)^{(k+1)/k}\right]}}\sqrt{\frac{Z\,T_f}{M}}",
+            r"A = \frac{W_s}{1000\,C_g\,K\,K_b\,K_c\,p_f}\sqrt{\frac{Z\,(273 + T_f)}{M}}",
+            r"C_g = 0.03948\sqrt{k\left(\frac{2}{k+1}\right)^{\frac{k+1}{k-1}}}",
+            r"A = \frac{1.79\times10^{-2}\,W_s}{C_s\,K\,K_c}\sqrt{\frac{Z\,(273 + T_f)}{M\,(p_f - p_o)\,p_f}}",
+            r"C_s = \sqrt{\frac{k}{k-1}\,r^{2/k}\,\frac{1 - r^{(k-1)/k}}{1 - r}},\quad r = \frac{p_o}{p_f}",
             r"r_c = \left(\frac{2}{k+1}\right)^{\frac{k}{k-1}}",
-            r"A = \frac{W}{5.25\,K\,p_f\,K_p}",
-            r"K_p = \frac{27.6\,p_f - 1000}{33.2\,p_f - 1061}",
-            r"A = \frac{0.196\,W}{\zeta\,K\sqrt{\rho\,(p_f - p_o)}}",
-            r"Re = \frac{0.3134\,W}{\mu\sqrt{A}}",
+            r"A = \frac{0.19\,W_s}{p_f\,K\,K_b\,K_c\,K_N\,K_{SH}}",
+            r"K_N = \frac{27.64\,p_f - 1000}{33.24\,p_f - 1061}\quad (p_f > 10.34\ \text{MPa})",
+            r"A = \frac{0.196\,W_s}{K\,K_w\,K_c\,K_V\sqrt{\rho\,(p_f - p_o)}}",
+            r"W = 5.102\,A'\,K\,K_w\,K_c\,K_V\sqrt{\rho\,(p_f - p_o)}",
+            r"Re = \frac{0.313\,W}{\mu\sqrt{A'}}",
         ],
     },
     "mechanical/P-908": {
@@ -6301,6 +6307,10 @@ SYMBOLS.update({k: v for k, v in MACHINE_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(PROCESS)
 GROUPS.update(PROCESS_GROUPS)
 SYMBOLS.update({k: v for k, v in PROCESS_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(FOUNDATIONS)
+GROUPS.update(FOUNDATION_GROUPS)
+CALCULATIONS.update(CONCRETES)
+GROUPS.update(CONCRETE_GROUPS)
 CALCULATIONS.update(TANKS)
 GROUPS.update(TANK_GROUPS)
 CALCULATIONS.update(ALUMINIUM)
@@ -6314,10 +6324,18 @@ GROUPS.update(VESSEL_GROUPS)
 CALCULATIONS.update(VESSELS)
 SYMBOLS.update({k: v for k, v in CRANE_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in TANK_SYMBOLS.items() if k not in SYMBOLS})
+SYMBOLS.update({k: v for k, v in FOUNDATION_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in ALUMINIUM_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(ROTATING)
+GROUPS.update(ROTATING_GROUPS)
+SYMBOLS.update({k: v for k, v in ROTATING_SYMBOLS.items() if k not in SYMBOLS})
+SYMBOLS.update({k: v for k, v in CONCRETE_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(UNITOPS)
 GROUPS.update(UNITOPS_GROUPS)
 SYMBOLS.update({k: v for k, v in UNITOPS_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(HEAT)
+GROUPS.update(HEAT_GROUPS)
+SYMBOLS.update({k: v for k, v in HEAT_SYMBOLS.items() if k not in SYMBOLS})
 
 for _entry in CALCULATIONS.values():
     _entry["symbols_latex"] = SYMBOLS

@@ -1,0 +1,288 @@
+calculation: mechanical/R-4004
+cases:
+- id: R-4004-V1
+  title: Column of a frame of grade two
+  kind: hand_calculation
+  source: 'GB/T 50010, Table 11.4.16: 0.75.'
+  inputs:
+    force:
+      value: 5400.0
+      unit: kN
+    seismic_grade: two
+    concrete: C40
+  expect:
+    no_warnings: true
+    results:
+      force_used:
+        value: 5400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      area_needed:
+        value: 376963.351
+        unit: mm**2
+        rel_tol: 1.0e-06
+      ratio_used:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_side:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      square_side:
+        value: 650.0
+        unit: mm
+        rel_tol: 1.0e-06
+      round_diameter:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4004-V2
+  title: From twelve floors
+  kind: hand_calculation
+  source: GB/T 50010, 12·48·14 = 8064 kN, limit 0.85 with walls.
+  inputs:
+    floors:
+      value: 12.0
+      unit: '1'
+    floor_area:
+      value: 48.0
+      unit: m**2
+    floor_load:
+      value: 14.0
+      unit: kPa
+    seismic_grade: two
+    system: wall
+    concrete: C40
+    width:
+      value: 700.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      force_used:
+        value: 8064.0
+        unit: kN
+        rel_tol: 1.0e-06
+      area_needed:
+        value: 496704.65
+        unit: mm**2
+        rel_tol: 1.0e-06
+      ratio_used:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_side:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      square_side:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      round_diameter:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      other_side:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4004-V3
+  title: Own limit and a step of 25 mm
+  kind: hand_calculation
+  source: GB/T 50010, μ = 0.9.
+  inputs:
+    force:
+      value: 2500.0
+      unit: kN
+    ratio_limit:
+      value: 0.9
+      unit: '1'
+    concrete: C30
+    step:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      force_used:
+        value: 2500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      area_needed:
+        value: 194250.194
+        unit: mm**2
+        rel_tol: 1.0e-06
+      ratio_used:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_side:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      square_side:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      round_diameter:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4004-B1
+  title: Small force, least side counts
+  kind: boundary
+  source: 'GB/T 50010, 11.4.11: 400 mm, round 450 mm.'
+  inputs:
+    force:
+      value: 600.0
+      unit: kN
+    seismic_grade: three
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      force_used:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      area_needed:
+        value: 49362.4023
+        unit: mm**2
+        rel_tol: 1.0e-06
+      ratio_used:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_side:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      square_side:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      round_diameter:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4004-B2
+  title: C80 lowers the limit
+  kind: boundary
+  source: GB/T 50010, 0.65 − 0.10 = 0.55.
+  inputs:
+    force:
+      value: 9000.0
+      unit: kN
+    seismic_grade: one
+    concrete: C80
+  expect:
+    no_warnings: true
+    results:
+      force_used:
+        value: 9000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      area_needed:
+        value: 455811.598
+        unit: mm**2
+        rel_tol: 1.0e-06
+      ratio_used:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_side:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      square_side:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      round_diameter:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4004-B3
+  title: Thin and flat column
+  kind: boundary
+  source: GB/T 50010, The side of 300 mm is below 400 mm and the other is more than three times as long.
+  inputs:
+    force:
+      value: 5400.0
+      unit: kN
+    seismic_grade: two
+    concrete: C40
+    width:
+      value: 300.0
+      unit: mm
+  expect:
+    warnings:
+    - too_flat
+    - too_thin
+    results:
+      force_used:
+        value: 5400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      area_needed:
+        value: 376963.351
+        unit: mm**2
+        rel_tol: 1.0e-06
+      ratio_used:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_side:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      square_side:
+        value: 650.0
+        unit: mm
+        rel_tol: 1.0e-06
+      round_diameter:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      other_side:
+        value: 1300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4004-R1
+  title: No limit given
+  kind: reject
+  source: seismic_grade or ratio_limit is needed.
+  inputs:
+    force:
+      value: 1000.0
+      unit: kN
+    concrete: C30
+  expect_error: missing_input
+- id: R-4004-R2
+  title: Force and floors
+  kind: reject
+  source: Only one way at a time.
+  inputs:
+    force:
+      value: 1000.0
+      unit: kN
+    floors:
+      value: 3.0
+      unit: '1'
+    concrete: C30
+    seismic_grade: two
+  expect_error: invalid_value
+- id: R-4004-R3
+  title: Transfer column of grade three
+  kind: reject
+  source: The table has no value.
+  inputs:
+    force:
+      value: 1000.0
+      unit: kN
+    concrete: C30
+    seismic_grade: three
+    system: transfer
+  expect_error: out_of_scope

@@ -1,0 +1,372 @@
+calculation: mechanical/R-9501
+cases:
+- id: R-9501-V1
+  title: Frame with walls of 90 m
+  kind: hand_calculation
+  source: 3.5/3600 = 1/1028.6, below 1/800. 3.5/3.1 = 1.129.
+  inputs:
+    system: frame_wall
+    building_height:
+      value: 90.0
+      unit: m
+    storey_height:
+      value: 3600.0
+      unit: mm
+    drift:
+      value: 3.5
+      unit: mm
+    average_drift:
+      value: 3.1
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      drift_denominator:
+        value: 1028.571
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 77.7778
+        unit: percent
+        rel_tol: 1.0e-05
+      displacement_ratio:
+        value: 1.129032
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_limit:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9501-V2
+  title: Tower of 200 m with walls
+  kind: hand_calculation
+  source: 'Half way between 1/1000 and 1/500: 0.0015 = 1/666.7.'
+  inputs:
+    system: wall
+    building_height:
+      value: 200.0
+      unit: m
+    storey_height:
+      value: 4000.0
+      unit: mm
+    drift:
+      value: 5.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      drift_ratio:
+        value: 0.00125
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_limit:
+        value: 0.0015
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_denominator:
+        value: 666.666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_drift:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      drift_denominator:
+        value: 800.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9501-V3
+  title: Building of 300 m
+  kind: hand_calculation
+  source: JGJ 3-2010, 3.7.3 and 3.4.5, worked by hand
+  inputs:
+    system: frame_wall
+    building_height:
+      value: 300.0
+      unit: m
+    storey_height:
+      value: 4200.0
+      unit: mm
+    drift:
+      value: 8.0
+      unit: mm
+    average_drift:
+      value: 7.0
+      unit: mm
+    height_class: b
+  expect:
+    no_warnings: true
+    results:
+      drift_ratio:
+        value: 0.0019047619
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_limit:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_denominator:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 95.2380952
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_drift:
+        value: 8.4
+        unit: mm
+        rel_tol: 1.0e-06
+      drift_denominator:
+        value: 525.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      displacement_ratio:
+        value: 1.14285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9501-V4
+  title: Small drift allows more twist
+  kind: cross_check
+  source: JGJ 3-2010, 3.7.3 and 3.4.5, worked by hand
+  inputs:
+    system: frame
+    building_height:
+      value: 45.0
+      unit: m
+    storey_height:
+      value: 3600.0
+      unit: mm
+    drift:
+      value: 2.5
+      unit: mm
+    average_drift:
+      value: 1.65
+      unit: mm
+  expect:
+    warnings:
+    - twist
+    results:
+      drift_ratio:
+        value: 0.000694444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_limit:
+        value: 0.00181818182
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_denominator:
+        value: 550.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 38.1944444
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_drift:
+        value: 6.54545455
+        unit: mm
+        rel_tol: 1.0e-06
+      drift_denominator:
+        value: 1440.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      displacement_ratio:
+        value: 1.51515152
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9501-B1
+  title: Drift exactly at the limit
+  kind: boundary
+  source: JGJ 3-2010, 3.7.3 and 3.4.5, worked by hand
+  inputs:
+    system: frame
+    building_height:
+      value: 150.0
+      unit: m
+    storey_height:
+      value: 3300.0
+      unit: mm
+    drift:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      drift_ratio:
+        value: 0.00181818182
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_limit:
+        value: 0.00181818182
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_denominator:
+        value: 550.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_drift:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      drift_denominator:
+        value: 550.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9501-B2
+  title: Frame that is too soft
+  kind: boundary
+  source: JGJ 3-2010, 3.7.3 and 3.4.5, worked by hand
+  inputs:
+    system: frame
+    building_height:
+      value: 50.0
+      unit: m
+    storey_height:
+      value: 3600.0
+      unit: mm
+    drift:
+      value: 7.5
+      unit: mm
+    average_drift:
+      value: 7.0
+      unit: mm
+  expect:
+    warnings:
+    - drift
+    results:
+      drift_ratio:
+        value: 0.00208333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_limit:
+        value: 0.00181818182
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_denominator:
+        value: 550.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 114.583333
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_drift:
+        value: 6.54545455
+        unit: mm
+        rel_tol: 1.0e-06
+      drift_denominator:
+        value: 480.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      displacement_ratio:
+        value: 1.07142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9501-B3
+  title: Too much twist in class b
+  kind: boundary
+  source: JGJ 3-2010, 3.7.3 and 3.4.5, worked by hand
+  inputs:
+    system: frame_wall
+    building_height:
+      value: 140.0
+      unit: m
+    storey_height:
+      value: 3600.0
+      unit: mm
+    drift:
+      value: 3.6
+      unit: mm
+    average_drift:
+      value: 2.5
+      unit: mm
+    height_class: b
+  expect:
+    warnings:
+    - twist_too_large
+    results:
+      drift_ratio:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_limit:
+        value: 0.00125
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_denominator:
+        value: 800.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_drift:
+        value: 4.5
+        unit: mm
+        rel_tol: 1.0e-06
+      drift_denominator:
+        value: 1000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      displacement_ratio:
+        value: 1.44
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9501-R1
+  title: Average above the largest drift
+  kind: reject
+  source: The average cannot be larger.
+  inputs:
+    system: wall
+    building_height:
+      value: 90.0
+      unit: m
+    storey_height:
+      value: 3000.0
+      unit: mm
+    drift:
+      value: 2.0
+      unit: mm
+    average_drift:
+      value: 2.5
+      unit: mm
+  expect_error: invalid_value
+- id: R-9501-R2
+  title: No storey height
+  kind: reject
+  source: It is needed.
+  inputs:
+    system: wall
+    building_height:
+      value: 90.0
+      unit: m
+    drift:
+      value: 2.0
+      unit: mm
+  expect_error: missing_input

@@ -1,0 +1,20 @@
+---
+/** Mullion over two spans. Slots: q (load), l (span), a (bottom overhang), Ms, Mf (moments). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 246" role="img" aria-label="A long profile, drawn lying down, on three brackets under an even load. Below it the moment: a peak over the middle bracket and a smaller one in each span.">
+  <Defs />
+  <rect x="20" y="70" width="420" height="10" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M50 80 L42 96 H58 Z M200 80 L192 96 H208 Z M430 80 L422 96 H438 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M20 40 H440" stroke="#b93a0a" stroke-width="1.5" />
+  <line x1="20" y1="40" x2="20" y2="66" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="80" y1="40" x2="80" y2="66" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="140" y1="40" x2="140" y2="66" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="200" y1="40" x2="200" y2="66" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="260" y1="40" x2="260" y2="66" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="320" y1="40" x2="320" y2="66" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="380" y1="40" x2="380" y2="66" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="440" y1="40" x2="440" y2="66" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <path d="M20 176 Q38 176 50 172 Q135 206 200 142 Q300 238 430 176" fill="none" stroke="#b93a0a" stroke-width="2" /><path d="M20 176 H440" stroke="#14232b" stroke-width="1" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M50 100 V120 M200 100 V120 M430 100 V120" /><line x1="202" y1="112" x2="428" y2="112" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="52" y1="112" x2="198" y2="112" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.l} x={315} y={106} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.q} x={230} y={30} anchor="middle" /><Sym s={l.Ms} x={212} y={146} /><Sym s={l.Mf} x={318} y={222} anchor="middle" /></g>
+</svg>

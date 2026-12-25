@@ -1,0 +1,114 @@
+calculation: mechanical/Q-4001
+cases:
+- id: Q-4001-V1
+  title: Triplex plunger pump
+  kind: hand_calculation
+  source: 'Ripple of three rectified sines: peak π/3, from (√3/2)·π/3 to π/3.'
+  inputs:
+    bore: 50 mm
+    stroke: 80 mm
+    cylinders: 3
+    speed: 300 rpm
+    volumetric_efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 0.471238898
+        unit: L
+        rel_tol: 1.0e-06
+      theoretical_flow:
+        value: 8.48230016
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 8.05818516
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      piston_speed:
+        value: 0.8
+        unit: m/s
+        rel_tol: 1.0e-06
+      peak_ratio:
+        value: 1.04719755
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_ripple:
+        value: 0.140297869
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4001-V2
+  title: Double acting duplex pump
+  kind: hand_calculation
+  source: Both sides of the piston; the crank side loses the area of the rod.
+  inputs:
+    bore: 100 mm
+    stroke: 150 mm
+    cylinders: 2
+    speed: 60 rpm
+    acting: double
+    rod_diameter: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 4.50033148
+        unit: L
+        rel_tol: 1.0e-06
+      flow:
+        value: 16.2011933
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-4001-B1
+  title: One cylinder
+  kind: boundary
+  source: 'Half a sine: the peak is π times the mean and the flow stops every turn.'
+  inputs:
+    bore: 50 mm
+    stroke: 80 mm
+    cylinders: 1
+    speed: 300 rpm
+  expect:
+    no_warnings: true
+    results:
+      peak_ratio:
+        value: 3.14159265
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_ripple:
+        value: 3.14159265
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4001-B2
+  title: One double acting cylinder without rod
+  kind: boundary
+  source: 'Rectified sine: peak π/2.'
+  inputs:
+    bore: 50 mm
+    stroke: 80 mm
+    cylinders: 1
+    speed: 300 rpm
+    acting: double
+  expect:
+    no_warnings: true
+    results:
+      peak_ratio:
+        value: 1.57079633
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_ripple:
+        value: 1.57079633
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4001-R1
+  title: Rod as thick as the piston
+  kind: reject
+  source: No crank side is left.
+  inputs:
+    bore: 50 mm
+    stroke: 80 mm
+    cylinders: 1
+    speed: 300 rpm
+    acting: double
+    rod_diameter: 50 mm
+  expect_error: invalid_value

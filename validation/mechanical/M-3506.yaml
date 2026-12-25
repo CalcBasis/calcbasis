@@ -1,0 +1,440 @@
+calculation: mechanical/M-3506
+cases:
+- id: M-3506-P1
+  title: Helix angle of an SRC 25 x 5 screw
+  kind: published
+  source: 'SKF roller screws 4351 EN, product table: 25 mm, lead 5 mm, C_a = 63.25 kN, helix angle 3.64°.'
+  inputs:
+    dynamic_load_rating:
+      value: 63.25
+      unit: kN
+    load:
+      value: 20
+      unit: kN
+    lead:
+      value: 5
+      unit: mm
+    nominal_diameter:
+      value: 25
+      unit: mm
+    speed:
+      value: 500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      helix_angle:
+        value: 3.64
+        unit: deg
+        rel_tol: 0.001
+      friction_coefficient:
+        value: 0.01
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3506-P2
+  title: Helix angle of an SRC 15 x 8 screw
+  kind: published
+  source: 'SKF roller screws 4351 EN, product table: 15 mm, lead 8 mm, helix angle 9.71°. With the nominal diameter
+    it is 0.8 % less.'
+  inputs:
+    dynamic_load_rating:
+      value: 63.25
+      unit: kN
+    load:
+      value: 20
+      unit: kN
+    lead:
+      value: 8
+      unit: mm
+    nominal_diameter:
+      value: 15
+      unit: mm
+    speed:
+      value: 400
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      helix_angle:
+        value: 9.71
+        unit: deg
+        rel_tol: 0.01
+- id: M-3506-P3
+  title: Helix angle of a PRK 48 x 10 screw
+  kind: published
+  source: 'SKF roller screws 4351 EN, example on page 18: helix angle 3.79°.'
+  inputs:
+    dynamic_load_rating:
+      value: 63.25
+      unit: kN
+    load:
+      value: 20
+      unit: kN
+    lead:
+      value: 10
+      unit: mm
+    nominal_diameter:
+      value: 48
+      unit: mm
+    speed:
+      value: 500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      helix_angle:
+        value: 3.79
+        unit: deg
+        rel_tol: 0.002
+- id: M-3506-H1
+  title: Preloaded screw with changing load at 95 % reliability
+  kind: hand_calculation
+  source: F_m = (5 + 2·20)/3 = 15 kN. L = 0.62·(63.25/15)³. All formulas in N and mm.
+  inputs:
+    dynamic_load_rating:
+      value: 63.25
+      unit: kN
+    load:
+      value: 20
+      unit: kN
+    lead:
+      value: 5
+      unit: mm
+    nominal_diameter:
+      value: 25
+      unit: mm
+    speed:
+      value: 500
+      unit: rpm
+    smallest_load:
+      value: 5
+      unit: kN
+    reliability: '95'
+    preload:
+      value: 8
+      unit: kN
+    static_load_rating:
+      value: 108.23
+      unit: kN
+    core_diameter:
+      value: 24
+      unit: mm
+    bearing_span:
+      value: 800
+      unit: mm
+    compressed_length:
+      value: 600
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      mean_load:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      life:
+        value: 46.4835729
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 74.9735046
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_hours:
+        value: 1549.45243
+        unit: h
+        rel_tol: 1.0e-06
+      life_distance:
+        value: 232.417864
+        unit: km
+        rel_tol: 1.0e-06
+      theoretical_efficiency:
+        value: 0.864244752
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.777820277
+        unit: '1'
+        rel_tol: 1.0e-06
+      drive_torque:
+        value: 20.4616603
+        unit: N*m
+        rel_tol: 1.0e-06
+      preload_torque:
+        value: 3.63693283
+        unit: N*m
+        rel_tol: 1.0e-06
+      torque:
+        value: 24.0985932
+        unit: N*m
+        rel_tol: 1.0e-06
+      power:
+        value: 1.26179939
+        unit: kW
+        rel_tol: 1.0e-06
+      holding_torque:
+        value: 13.4154943
+        unit: N*m
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 5.4115
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_speed:
+        value: 6982.5
+        unit: rpm
+        rel_tol: 1.0e-06
+      permissible_speed:
+        value: 5586.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 62.6688
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_stiffness:
+        value: 158.4
+        unit: N/um
+        rel_tol: 1.0e-06
+      speed_limit:
+        value: 6400.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      travel_speed:
+        value: 41.6666667
+        unit: mm/s
+        rel_tol: 1.0e-06
+- id: M-3506-H2
+  title: Steep thread of a recirculating screw between fixed ends
+  kind: hand_calculation
+  source: α = atan(20/(20·π)) = 17.66°, so μ = 0.007·α − 0.04. 30 000/20 = 1500 rpm.
+  inputs:
+    dynamic_load_rating:
+      value: 30
+      unit: kN
+    load:
+      value: 8
+      unit: kN
+    lead:
+      value: 20
+      unit: mm
+    nominal_diameter:
+      value: 20
+      unit: mm
+    speed:
+      value: 900
+      unit: rpm
+    screw_type: recirculating
+    reliability: '99'
+    bearing_span:
+      value: 1000
+      unit: mm
+    speed_ends: fixed_fixed
+    compressed_length:
+      value: 1000
+      unit: mm
+    buckling_ends: fixed_fixed
+  expect:
+    no_warnings: true
+    results:
+      helix_angle:
+        value: 17.6567872
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_coefficient:
+        value: 0.0835975101
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.712798272
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque:
+        value: 35.7251019
+        unit: N*m
+        rel_tol: 1.0e-06
+      power:
+        value: 3.36701153
+        unit: kW
+        rel_tol: 1.0e-06
+      holding_torque:
+        value: 18.7769901
+        unit: N*m
+        rel_tol: 1.0e-06
+      life:
+        value: 11.0742188
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_limit:
+        value: 1500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      permissible_speed:
+        value: 4390.4
+        unit: rpm
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 21.76
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3506-B1
+  title: Fine lead that holds the load by itself
+  kind: boundary
+  source: π·d_0·μ/P_h = π·100·0.01/1 = 3.14 is above 1, so 2 − 1/η is negative and no holding torque is needed.
+  inputs:
+    dynamic_load_rating:
+      value: 63.25
+      unit: kN
+    load:
+      value: 20
+      unit: kN
+    lead:
+      value: 1
+      unit: mm
+    nominal_diameter:
+      value: 100
+      unit: mm
+    speed:
+      value: 500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      holding_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-09
+      indirect_efficiency:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      theoretical_efficiency:
+        value: 0.241453007
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3506-B2
+  title: Screw over all of its limits
+  kind: boundary
+  source: Load over 80 % of C_a, over C_0a, over 2.83 times the preload and over the buckling load; speed over n·d_0
+    and over the critical speed.
+  inputs:
+    dynamic_load_rating:
+      value: 63.25
+      unit: kN
+    load:
+      value: 60
+      unit: kN
+    lead:
+      value: 5
+      unit: mm
+    nominal_diameter:
+      value: 25
+      unit: mm
+    speed:
+      value: 9000
+      unit: rpm
+    static_load_rating:
+      value: 50
+      unit: kN
+    preload:
+      value: 5
+      unit: kN
+    bearing_span:
+      value: 1000
+      unit: mm
+    compressed_length:
+      value: 3000
+      unit: mm
+  expect:
+    warnings:
+    - mean_load_high
+    - preload_lost
+    - nut_speed
+    - static_overload
+    - critical_speed
+    - buckling
+    results:
+      life:
+        value: 1.17146101
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 2.95138889
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3506-B3
+  title: Limit of the recirculating nut above 25 mm
+  kind: boundary
+  source: 20 000/30 = 667 rpm.
+  inputs:
+    dynamic_load_rating:
+      value: 63.25
+      unit: kN
+    load:
+      value: 20
+      unit: kN
+    lead:
+      value: 5
+      unit: mm
+    nominal_diameter:
+      value: 30
+      unit: mm
+    speed:
+      value: 600
+      unit: rpm
+    screw_type: recirculating
+  expect:
+    no_warnings: true
+    results:
+      speed_limit:
+        value: 666.666667
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-3506-R1
+  title: Core larger than the nominal diameter
+  kind: reject
+  source: The two diameters are exchanged.
+  inputs:
+    dynamic_load_rating:
+      value: 63.25
+      unit: kN
+    load:
+      value: 20
+      unit: kN
+    lead:
+      value: 5
+      unit: mm
+    nominal_diameter:
+      value: 25
+      unit: mm
+    speed:
+      value: 500
+      unit: rpm
+    core_diameter:
+      value: 26
+      unit: mm
+  expect_error: invalid_value
+- id: M-3506-R2
+  title: Smallest load above the largest
+  kind: reject
+  source: The two loads are exchanged.
+  inputs:
+    dynamic_load_rating:
+      value: 63.25
+      unit: kN
+    load:
+      value: 20
+      unit: kN
+    lead:
+      value: 5
+      unit: mm
+    nominal_diameter:
+      value: 25
+      unit: mm
+    speed:
+      value: 500
+      unit: rpm
+    smallest_load:
+      value: 30
+      unit: kN
+  expect_error: invalid_value

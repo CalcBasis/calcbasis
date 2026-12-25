@@ -1,0 +1,156 @@
+calculation: mechanical/Q-1202
+cases:
+- id: Q-1202-V1
+  title: Four points with falling motor speed
+  kind: cross_check
+  source: Each point scaled by hand; numpy.interp between the points.
+  inputs:
+    points: &id002
+    - &id006
+      flow: 0 m**3/h
+      head: 31.8 m
+      shaft_power: 9.0 kW
+      speed: 1488 rpm
+    - &id005
+      flow: 98 m**3/h
+      head: 30.4 m
+      shaft_power: 13.2 kW
+      speed: 1485 rpm
+    - &id004
+      flow: 196 m**3/h
+      head: 26.9 m
+      shaft_power: 17.6 kW
+      speed: 1481 rpm
+    - &id003
+      flow: 245 m**3/h
+      head: 23.6 m
+      shaft_power: 19.1 kW
+      speed: 1479 rpm
+    test_density: 1000 kg/m**3
+    rated_speed: 1450 rpm
+    rated_density: 1100 kg/m**3
+    flow: 150 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      head:
+        value: 27.1784587
+        unit: m
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 16.1435537
+        unit: kW
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.756707083
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_rise:
+        value: 293.182595
+        unit: kPa
+        rel_tol: 1.0e-06
+      best_efficiency:
+        value: 0.824637148
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_flow:
+        value: 240.196078
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      lowest_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-06
+      highest_flow:
+        value: 240.196078
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-1202-V2
+  title: Fan at twice the speed
+  kind: hand_calculation
+  source: Flow doubles, head times four, power times eight at the same density.
+  inputs:
+    points: &id001
+    - flow: 1000 m**3/h
+      head: 80 m
+      shaft_power: 0.4 kW
+      speed: 1000 rpm
+    - flow: 2000 m**3/h
+      head: 60 m
+      shaft_power: 0.6 kW
+      speed: 1000 rpm
+    test_density: 1.2 kg/m**3
+    rated_speed: 2000 rpm
+    rated_density: 1.2 kg/m**3
+    flow: 3000 m**3/h
+  expect:
+    warnings:
+    - large_speed_change
+    results:
+      head:
+        value: 280.0
+        unit: m
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 4.0
+        unit: kW
+        rel_tol: 1.0e-06
+      highest_flow:
+        value: 4000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pressure_rise:
+        value: 3.2950344
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-1202-B1
+  title: Last point at rated speed
+  kind: boundary
+  source: Nothing to convert.
+  inputs:
+    points: *id001
+    test_density: 1.2 kg/m**3
+    rated_speed: 1000 rpm
+    rated_density: 1.2 kg/m**3
+    flow: 2000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      head:
+        value: 60.0
+        unit: m
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 0.6
+        unit: kW
+        rel_tol: 1.0e-06
+      highest_flow:
+        value: 2000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-1202-R1
+  title: Beyond the last point
+  kind: reject
+  source: 260 m³/h was not measured.
+  inputs:
+    points: *id002
+    test_density: 1000 kg/m**3
+    rated_speed: 1450 rpm
+    rated_density: 1100 kg/m**3
+    flow: 260 m**3/h
+  expect_error: out_of_scope
+- id: Q-1202-R2
+  title: Points in the wrong order
+  kind: reject
+  source: The flow must rise.
+  inputs:
+    points:
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    test_density: 1000 kg/m**3
+    rated_speed: 1450 rpm
+    rated_density: 1100 kg/m**3
+    flow: 150 m**3/h
+  expect_error: invalid_value

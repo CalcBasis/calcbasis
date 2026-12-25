@@ -1,0 +1,297 @@
+calculation: mechanical/K-2107
+cases:
+- id: K-2107-V1
+  title: Web of a box girder
+  kind: cross_check
+  source: Web moment from the stress in 200 000 strips, forces of all single bolts, in the script of this page.
+  inputs:
+    moment:
+      value: 1400.0
+      unit: kN*m
+    shear:
+      value: 260.0
+      unit: kN
+    girder_inertia:
+      value: 910000.0
+      unit: cm**4
+    web_inertia:
+      value: 115200.0
+      unit: cm**4
+    rows: 12
+    columns: 2
+    row_pitch:
+      value: 90.0
+      unit: mm
+    flange_distance:
+      value: 614.0
+      unit: mm
+    bolt_capacity:
+      value: 95.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      web_moment:
+        value: 177.230769
+        unit: kN*m
+        rel_tol: 1.0e-08
+      bolt_count:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_distance:
+        value: 495.0
+        unit: mm
+        rel_tol: 1.0e-06
+      squares:
+        value: 2316600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 10.8333333
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_force:
+        value: 37.8698225
+        unit: kN
+        rel_tol: 1.0e-08
+      bolt_force:
+        value: 39.3888889
+        unit: kN
+        rel_tol: 1.0e-08
+      allowed_force:
+        value: 76.5879479
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 51.4296178
+        unit: percent
+        rel_tol: 1.0e-08
+- id: K-2107-V2
+  title: Too few bolts
+  kind: cross_check
+  source: Web moment from the stress in 200 000 strips, forces of all single bolts, in the script of this page.
+  inputs:
+    moment:
+      value: 900.0
+      unit: kN*m
+    shear:
+      value: 410.0
+      unit: kN
+    girder_inertia:
+      value: 260000.0
+      unit: cm**4
+    web_inertia:
+      value: 42666.6666667
+      unit: cm**4
+    rows: 7
+    columns: 2
+    row_pitch:
+      value: 100.0
+      unit: mm
+    flange_distance:
+      value: 416.0
+      unit: mm
+    bolt_capacity:
+      value: 80.0
+      unit: kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      web_moment:
+        value: 147.692308
+        unit: kN*m
+        rel_tol: 1.0e-08
+      bolt_count:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_distance:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      squares:
+        value: 560000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 29.2857143
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_force:
+        value: 79.1208791
+        unit: kN
+        rel_tol: 1.0e-08
+      bolt_force:
+        value: 84.3668571
+        unit: kN
+        rel_tol: 1.0e-08
+      allowed_force:
+        value: 57.6923077
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 146.235886
+        unit: percent
+        rel_tol: 1.0e-08
+- id: K-2107-V3
+  title: Neutral axis off the middle, no reduction
+  kind: cross_check
+  source: Web moment from the stress in 200 000 strips, forces of all single bolts, in the script of this page.
+  inputs:
+    moment:
+      value: 1100.0
+      unit: kN*m
+    shear:
+      value: 300.0
+      unit: kN
+    girder_inertia:
+      value: 740000.0
+      unit: cm**4
+    web_inertia:
+      value: 116736.0
+      unit: cm**4
+    rows: 11
+    columns: 3
+    row_pitch:
+      value: 100.0
+      unit: mm
+    flange_distance:
+      value: 654.0
+      unit: mm
+    group_offset:
+      value: 40.0
+      unit: mm
+    bolt_capacity:
+      value: 90.0
+      unit: kN
+    reduce: 'no'
+  expect:
+    no_warnings: true
+    results:
+      web_moment:
+        value: 173.526486
+        unit: kN*m
+        rel_tol: 1.0e-08
+      bolt_count:
+        value: 33.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_distance:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-06
+      squares:
+        value: 3352800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 9.09090909
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_force:
+        value: 27.9480741
+        unit: kN
+        rel_tol: 1.0e-08
+      bolt_force:
+        value: 29.3894449
+        unit: kN
+        rel_tol: 1.0e-08
+      allowed_force:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 32.6549388
+        unit: percent
+        rel_tol: 1.0e-08
+- id: K-2107-B1
+  title: Shear only in one row
+  kind: boundary
+  source: Each of the four bolts carries a quarter of the shear force.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    girder_inertia:
+      value: 200000.0
+      unit: cm**4
+    web_inertia:
+      value: 30000.0
+      unit: cm**4
+    rows: 1
+    columns: 4
+    row_pitch:
+      value: 80.0
+      unit: mm
+    flange_distance:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bolt_force:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-06
+      web_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      squares:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: K-2107-R1
+  title: Bolts outside the girder
+  kind: reject
+  source: Twelve rows at 120 mm need more depth.
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    shear:
+      value: 100.0
+      unit: kN
+    girder_inertia:
+      value: 200000.0
+      unit: cm**4
+    web_inertia:
+      value: 30000.0
+      unit: cm**4
+    rows: 12
+    columns: 2
+    row_pitch:
+      value: 120.0
+      unit: mm
+    flange_distance:
+      value: 400.0
+      unit: mm
+  expect_error: invalid_value
+- id: K-2107-R2
+  title: One row and a moment
+  kind: reject
+  source: One row on the neutral axis has no lever arm.
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    shear:
+      value: 100.0
+      unit: kN
+    girder_inertia:
+      value: 200000.0
+      unit: cm**4
+    web_inertia:
+      value: 30000.0
+      unit: cm**4
+    rows: 1
+    columns: 2
+    row_pitch:
+      value: 120.0
+      unit: mm
+    flange_distance:
+      value: 400.0
+      unit: mm
+  expect_error: invalid_value

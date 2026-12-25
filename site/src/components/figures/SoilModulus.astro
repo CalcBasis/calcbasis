@@ -1,0 +1,15 @@
+---
+/** Soil pressed with free sides and in a ring. Slots: E, Es, K0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Left: a block that bulges to the sides under a load. Right: the same block in a stiff ring.">
+  <Defs />
+  <rect x="60" y="80" width="110" height="140" fill="none" stroke="#14232b" stroke-width="1.2" stroke-dasharray="5 4" /><path d="M56 100 Q40 160 56 220 H174 Q190 160 174 100 Z" fill="#e2d0a6" stroke="#14232b" stroke-width="2" /><path d="M76 52 H154" stroke="#b93a0a" stroke-width="1.5" /><line x1="76" y1="52" x2="76" y2="96" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="115" y1="52" x2="115" y2="96" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="154" y1="52" x2="154" y2="96" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <rect x="268" y="96" width="110" height="124" fill="#e2d0a6" stroke="#14232b" stroke-width="2" /><path d="M254 76 H268 V220 H254 Z M378 76 H392 V220 H378 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" /><path d="M284 50 H362" stroke="#b93a0a" stroke-width="1.5" /><line x1="284" y1="50" x2="284" y2="92" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="323" y1="50" x2="323" y2="92" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="362" y1="50" x2="362" y2="92" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M40 220 H190 M240 220 H406" stroke="#7d6b45" stroke-width="2" />
+  {l.K0 && <g><line x1="272" y1="150" x2="300" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="374" y1="150" x2="346" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="272" y1="184" x2="300" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="374" y1="184" x2="346" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g class="sym"><Sym s={l.E} x={108} y={164} /><Sym s={l.Es} x={314} y={134} /></g><g class="sym load"><Sym s={l.K0} x={312} y={190} /></g>
+</svg>

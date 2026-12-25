@@ -1,0 +1,951 @@
+calculation: mechanical/R-4701
+cases:
+- id: R-4701-V1
+  title: Short column with ties
+  kind: hand_calculation
+  source: IS 456:2000, 25.1 to 25.4, 39.3, 39.4 and Table 28.
+  inputs:
+    ends: fixed_fixed
+    height:
+      value: 500.0
+      unit: mm
+    length:
+      value: 3.2
+      unit: m
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 450.0
+      unit: mm
+    steel_area:
+      value: 3000.0
+      unit: mm**2
+    axial_force:
+      value: 2500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 2.08
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 4.16
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_slenderness:
+        value: 4.62222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_eccentricity:
+        value: 23.0666667
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_least_eccentricity:
+        value: 21.4
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.33333333
+        unit: percent
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 3498.15
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 71.4663465
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4701-V2
+  title: Column of a braced frame
+  kind: hand_calculation
+  source: IS 456:2000, Annex E. The effective length comes from a beam element model of the column with springs at its ends.
+  inputs:
+    ends: frame
+    height:
+      value: 500.0
+      unit: mm
+    length:
+      value: 3.5
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    width:
+      value: 450.0
+      unit: mm
+    steel_area:
+      value: 4000.0
+      unit: mm**2
+    axial_force:
+      value: 2000.0
+      unit: kN
+    top_column_stiffness:
+      value: 3000000.0
+      unit: mm**3
+    top_beam_stiffness:
+      value: 1500000.0
+      unit: mm**3
+    foot_column_stiffness:
+      value: 2800000.0
+      unit: mm**3
+    foot_beam_stiffness:
+      value: 4000000.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      top_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      foot_factor:
+        value: 0.583333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 0.788356814
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 2.75924885
+        unit: m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 5.5184977
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_slenderness:
+        value: 6.13166411
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_eccentricity:
+        value: 23.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_least_eccentricity:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.77777778
+        unit: percent
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 3550.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 56.3380282
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4701-V3
+  title: Column of a frame that can sway
+  kind: hand_calculation
+  source: IS 456:2000, Annex E. The effective length comes from a beam element model of the column with springs at its ends.
+  inputs:
+    ends: frame
+    height:
+      value: 450.0
+      unit: mm
+    length:
+      value: 3.5
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 450.0
+      unit: mm
+    top_column_stiffness:
+      value: 3000000.0
+      unit: mm**3
+    top_beam_stiffness:
+      value: 2000000.0
+      unit: mm**3
+    foot_column_stiffness:
+      value: 3000000.0
+      unit: mm**3
+    foot_beam_stiffness:
+      value: 1000000.0
+      unit: mm**3
+    sway: 'yes'
+    storey_load:
+      value: 12000.0
+      unit: kN
+    storey_drift:
+      value: 9.0
+      unit: mm
+    storey_shear:
+      value: 400.0
+      unit: kN
+    storey_height:
+      value: 3.5
+      unit: m
+  expect:
+    warnings:
+    - storey_can_sway
+    results:
+      top_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      foot_factor:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.63097361
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 5.70840765
+        unit: m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 12.6853503
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_slenderness:
+        value: 12.6853503
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_eccentricity:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_least_eccentricity:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stability_index:
+        value: 0.0771428571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4701-V4
+  title: Round column with a helix
+  kind: hand_calculation
+  source: IS 456:2000, 25.1 to 25.4, 39.3, 39.4 and Table 28.
+  inputs:
+    ends: fixed_hinged
+    height:
+      value: 500.0
+      unit: mm
+    length:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shape: circular
+    steel_area:
+      value: 3000.0
+      unit: mm**2
+    helix_diameter:
+      value: 8.0
+      unit: mm
+    helix_pitch:
+      value: 40.0
+      unit: mm
+    core_diameter:
+      value: 440.0
+      unit: mm
+    helix_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 4.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_slenderness:
+        value: 4.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_eccentricity:
+        value: 22.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_least_eccentricity:
+        value: 22.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.52788745
+        unit: percent
+        rel_tol: 1.0e-06
+      helix_ratio:
+        value: 1.12162647
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_helix_ratio:
+        value: 0.839008264
+        unit: percent
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 2499.99364
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-4701-V5
+  title: Different length across
+  kind: hand_calculation
+  source: IS 456:2000, 25.1 to 25.4, 39.3, 39.4 and Table 28.
+  inputs:
+    ends: hinged_hinged
+    height:
+      value: 600.0
+      unit: mm
+    length:
+      value: 3.2
+      unit: m
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 400.0
+      unit: mm
+    cross_factor:
+      value: 0.8
+      unit: '1'
+    storey_load:
+      value: 8000.0
+      unit: kN
+    storey_drift:
+      value: 3.0
+      unit: mm
+    storey_shear:
+      value: 500.0
+      unit: kN
+    storey_height:
+      value: 3.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 3.2
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 5.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_slenderness:
+        value: 6.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_eccentricity:
+        value: 26.4
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_least_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stability_index:
+        value: 0.0141176471
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4701-P1
+  title: Example of the handbook without sway
+  kind: published
+  source: 'SP 24:1983, Appendix D: β_1 = 0.67, β_2 = 0.5, effective length 0.73 of the length from the chart.'
+  inputs:
+    ends: frame
+    height:
+      value: 400.0
+      unit: mm
+    length:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 400.0
+      unit: mm
+    top_column_stiffness:
+      value: 2000000.0
+      unit: mm**3
+    top_beam_stiffness:
+      value: 2000000.0
+      unit: mm**3
+    foot_column_stiffness:
+      value: 2000000.0
+      unit: mm**3
+    foot_beam_stiffness:
+      value: 4000000.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      top_factor:
+        value: 0.67
+        unit: '1'
+        rel_tol: 0.006
+      foot_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 0.73
+        unit: '1'
+        rel_tol: 0.005
+- id: R-4701-P2
+  title: The same example with sway
+  kind: published
+  source: 'SP 24:1983, Appendix D: β_1 = 0.4, β_2 = 0.25, 1.25 from the chart.'
+  inputs:
+    ends: frame
+    height:
+      value: 400.0
+      unit: mm
+    length:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 400.0
+      unit: mm
+    top_column_stiffness:
+      value: 2000000.0
+      unit: mm**3
+    top_beam_stiffness:
+      value: 2000000.0
+      unit: mm**3
+    foot_column_stiffness:
+      value: 2000000.0
+      unit: mm**3
+    foot_beam_stiffness:
+      value: 4000000.0
+      unit: mm**3
+    sway: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      top_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      foot_factor:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 0.01
+- id: R-4701-P3
+  title: Helix of Example 7 of SP 16
+  kind: published
+  source: 'SP 16:1980, Example 7: D = 500 mm, core 436 mm, ratio 0.0091 for Fe 250; a bar of 8 mm just does at 49.7 mm.'
+  inputs:
+    ends: fixed_fixed
+    height:
+      value: 500.0
+      unit: mm
+    length:
+      value: 2.5
+      unit: m
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    shape: circular
+    steel_area:
+      value: 3416.0
+      unit: mm**2
+    helix_diameter:
+      value: 8.0
+      unit: mm
+    helix_pitch:
+      value: 49.7
+      unit: mm
+    core_diameter:
+      value: 436.0
+      unit: mm
+    helix_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      needed_helix_ratio:
+        value: 0.91
+        unit: percent
+        rel_tol: 0.004
+      helix_ratio:
+        value: 0.91
+        unit: percent
+        rel_tol: 0.004
+- id: R-4701-B1
+  title: Slenderness of exactly 12
+  kind: boundary
+  source: IS 456:2000, 25.1 to 25.4, 39.3, 39.4 and Table 28. 12 counts as slender.
+  inputs:
+    ends: hinged_hinged
+    height:
+      value: 400.0
+      unit: mm
+    length:
+      value: 4.8
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 400.0
+      unit: mm
+  expect:
+    warnings:
+    - slender_column
+    results:
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 4.8
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_eccentricity:
+        value: 22.9333333
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_least_eccentricity:
+        value: 22.9333333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4701-B2
+  title: Pinned at both ends in a frame
+  kind: boundary
+  source: IS 456:2000, Annex E. The effective length comes from a beam element model of the column with springs at its ends. k = 1.
+  inputs:
+    ends: frame
+    height:
+      value: 500.0
+      unit: mm
+    length:
+      value: 3.5
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 500.0
+      unit: mm
+    top_column_stiffness:
+      value: 1000000.0
+      unit: mm**3
+    top_beam_stiffness:
+      value: 0.0
+      unit: mm**3
+    foot_column_stiffness:
+      value: 1000000.0
+      unit: mm**3
+    foot_beam_stiffness:
+      value: 0.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      top_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      foot_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 0.999999995
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 3.49999998
+        unit: m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 6.99999996
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_slenderness:
+        value: 6.99999996
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_eccentricity:
+        value: 23.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_least_eccentricity:
+        value: 23.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4701-B3
+  title: Stiff beams with sway
+  kind: boundary
+  source: The code asks for at least 1.2.
+  inputs:
+    ends: frame
+    height:
+      value: 500.0
+      unit: mm
+    length:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 500.0
+      unit: mm
+    top_column_stiffness:
+      value: 1000000.0
+      unit: mm**3
+    top_beam_stiffness:
+      value: 30000000.0
+      unit: mm**3
+    foot_column_stiffness:
+      value: 1000000.0
+      unit: mm**3
+    foot_beam_stiffness:
+      value: 30000000.0
+      unit: mm**3
+    sway: 'yes'
+  expect:
+    warnings:
+    - least_length_governs
+    results:
+      top_factor:
+        value: 0.0217391304
+        unit: '1'
+        rel_tol: 1.0e-06
+      foot_factor:
+        value: 0.0217391304
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 7.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_slenderness:
+        value: 7.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_eccentricity:
+        value: 22.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_least_eccentricity:
+        value: 22.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4701-B4
+  title: Small column
+  kind: boundary
+  source: IS 456:2000, 25.1 to 25.4, 39.3, 39.4 and Table 28. 20 mm is above 0.05·300 mm.
+  inputs:
+    ends: fixed_fixed
+    height:
+      value: 300.0
+      unit: mm
+    length:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 300.0
+      unit: mm
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - no_axial_formula
+    results:
+      length_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 1.95
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 6.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_slenderness:
+        value: 6.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_least_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.11111111
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4701-B5
+  title: Weak helix
+  kind: boundary
+  source: IS 456:2000, 25.1 to 25.4, 39.3, 39.4 and Table 28.
+  inputs:
+    ends: fixed_hinged
+    height:
+      value: 500.0
+      unit: mm
+    length:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shape: circular
+    steel_area:
+      value: 3000.0
+      unit: mm**2
+    helix_diameter:
+      value: 6.0
+      unit: mm
+    helix_pitch:
+      value: 75.0
+      unit: mm
+    core_diameter:
+      value: 440.0
+      unit: mm
+    helix_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    warnings:
+    - helix_too_weak
+    results:
+      length_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 4.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_slenderness:
+        value: 4.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_eccentricity:
+        value: 22.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_least_eccentricity:
+        value: 22.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.52788745
+        unit: percent
+        rel_tol: 1.0e-06
+      helix_ratio:
+        value: 0.338045755
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_helix_ratio:
+        value: 0.758139998
+        unit: percent
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 3154.34449
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-4701-B6
+  title: Long free column
+  kind: boundary
+  source: IS 456:2000, 25.1 to 25.4, 39.3, 39.4 and Table 28.
+  inputs:
+    ends: cantilever
+    height:
+      value: 400.0
+      unit: mm
+    length:
+      value: 24.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 300.0
+      unit: mm
+  expect:
+    warnings:
+    - slender_column
+    - column_too_long
+    - cantilever_too_long
+    results:
+      length_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 48.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_slenderness:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_eccentricity:
+        value: 61.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_least_eccentricity:
+        value: 58.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4701-R1
+  title: Frame without stiffness
+  kind: reject
+  source: All four sums are needed.
+  inputs:
+    ends: frame
+    height: &id001
+      value: 500.0
+      unit: mm
+    length: &id002
+      value: 3.2
+      unit: m
+    concrete_strength: &id003
+      value: 30.0
+      unit: MPa
+    yield_strength: &id004
+      value: 415.0
+      unit: MPa
+    width: &id005
+      value: 450.0
+      unit: mm
+    steel_area: &id006
+      value: 3000.0
+      unit: mm**2
+  expect_error: missing_input
+- id: R-4701-R2
+  title: Half a helix
+  kind: reject
+  source: Three sizes are needed.
+  inputs:
+    ends: fixed_fixed
+    height: *id001
+    length: *id002
+    concrete_strength: *id003
+    yield_strength: *id004
+    width: *id005
+    steel_area: *id006
+    helix_diameter:
+      value: 8.0
+      unit: mm
+  expect_error: missing_input
+- id: R-4701-R3
+  title: Rectangle without a width
+  kind: reject
+  source: Both sides are needed.
+  inputs:
+    ends: fixed_fixed
+    height: *id001
+    length: *id002
+    concrete_strength: *id003
+    yield_strength: *id004
+    steel_area: *id006
+  expect_error: missing_input

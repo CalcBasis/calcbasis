@@ -1,0 +1,179 @@
+calculation: mechanical/A-6302
+cases:
+- id: A-6302-V1
+  title: Close-fitting bolt in a tie
+  kind: hand_calculation
+  source: 0.13 mm; 16·6 = 96; 8·6 = 48.
+  inputs:
+    fastener: close_bolt
+    diameter:
+      value: 16.0
+      unit: mm
+    outer_thickness:
+      value: 6.0
+      unit: mm
+    member: tension
+  expect:
+    no_warnings: true
+    results:
+      largest_hole:
+        value: 16.13
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_edge_spacing:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_edge_distance:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      full_edge_distance:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6302-V2
+  title: Staggered steel rivets in compression
+  kind: hand_calculation
+  source: 8·10 = 80, times 1.5 = 120.
+  inputs:
+    fastener: steel_rivet
+    diameter:
+      value: 10.0
+      unit: mm
+    outer_thickness:
+      value: 10.0
+      unit: mm
+    member: compression
+    staggered: 'yes'
+    edge: sheared
+  expect:
+    no_warnings: true
+    results:
+      clearance:
+        value: 0.8
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_edge_spacing:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_edge_distance:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6302-V3
+  title: Thick plates
+  kind: hand_calculation
+  source: Limits of 200 and 100 mm.
+  inputs:
+    fastener: steel_rivet
+    diameter:
+      value: 20.0
+      unit: mm
+    outer_thickness:
+      value: 15.0
+      unit: mm
+    member: tension
+  expect:
+    no_warnings: true
+    results:
+      clearance:
+        value: 1.6
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_edge_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6302-V4
+  title: Layout that breaks the limits
+  kind: hand_calculation
+  source: Hole 17 above 16.8, spacing 38 below 40, edge 20 below 24.
+  inputs:
+    fastener: bolt
+    diameter:
+      value: 16.0
+      unit: mm
+    outer_thickness:
+      value: 6.0
+      unit: mm
+    member: tension
+    hole_diameter:
+      value: 17.0
+      unit: mm
+    spacing:
+      value: 38.0
+      unit: mm
+    edge_distance:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - hole_diameter
+    - spacing
+    - edge_distance
+    results:
+      largest_hole:
+        value: 16.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6302-B1
+  title: Diameter of 12 mm
+  kind: boundary
+  source: The larger clearance starts at 12 mm.
+  inputs:
+    fastener: aluminium_rivet
+    diameter:
+      value: 12.0
+      unit: mm
+    outer_thickness:
+      value: 6.0
+      unit: mm
+    member: tension
+    hole_diameter:
+      value: 12.8
+      unit: mm
+    spacing:
+      value: 30.0
+      unit: mm
+    edge_distance:
+      value: 18.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      clearance:
+        value: 0.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6302-R1
+  title: Unknown fastener
+  kind: reject
+  source: screw is not covered.
+  inputs:
+    fastener: screw
+    diameter:
+      value: 5.0
+      unit: mm
+    outer_thickness:
+      value: 2.0
+      unit: mm
+    member: tension
+  expect_error: invalid_value

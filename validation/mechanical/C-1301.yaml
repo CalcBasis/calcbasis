@@ -1,0 +1,188 @@
+calculation: mechanical/C-1301
+cases:
+- id: C-1301-V1
+  title: Sand over clay with the water table in the sand
+  kind: hand_calculation
+  source: 17·2 + 19.5·3 + 18·4 = 164.5; water 7 m.
+  inputs:
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      unit_weight:
+        value: 17.0
+        unit: kN/m**3
+      saturated_unit_weight:
+        value: 19.5
+        unit: kN/m**3
+    - thickness:
+        value: 4.0
+        unit: m
+      unit_weight:
+        value: 16.0
+        unit: kN/m**3
+      saturated_unit_weight:
+        value: 18.0
+        unit: kN/m**3
+    water_depth:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      total_stress:
+        value: 164.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      water_pressure:
+        value: 68.64655
+        unit: kPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 95.85345
+        unit: kPa
+        rel_tol: 1.0e-06
+      used_depth:
+        value: 9.0
+        unit: m
+        rel_tol: 1.0e-06
+      mean_unit_weight:
+        value: 10.6503833
+        unit: kN/m**3
+        rel_tol: 1.0e-06
+- id: C-1301-V2
+  title: Overburden of the clay in Example 8-3 of the FHWA manual
+  kind: published
+  source: 'FHWA NHI-06-089, Example 8-3: 14 ft of gravel at 130 pcf and 5 ft of clay at 65 pcf less buoyancy give
+    2,145 psf.'
+  inputs:
+    layers:
+    - thickness:
+        value: 4.2672
+        unit: m
+      unit_weight:
+        value: 20.4213703
+        unit: kN/m**3
+      saturated_unit_weight:
+        value: 21.0
+        unit: kN/m**3
+    - thickness:
+        value: 3.048
+        unit: m
+      unit_weight:
+        value: 16.0
+        unit: kN/m**3
+      saturated_unit_weight:
+        value: 20.01733515
+        unit: kN/m**3
+    water_depth:
+      value: 4.2672
+      unit: m
+    depth:
+      value: 5.7912
+      unit: m
+  expect:
+    results:
+      effective_stress:
+        value: 102.703156
+        unit: kPa
+        rel_tol: 0.0001
+- id: C-1301-V3
+  title: Dry ground with a surcharge
+  kind: hand_calculation
+  source: 10 + 18·3 = 64.
+  inputs:
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      saturated_unit_weight:
+        value: 20.0
+        unit: kN/m**3
+    depth:
+      value: 3.0
+      unit: m
+    surcharge:
+      value: 10.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      effective_stress:
+        value: 64.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      water_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      mean_unit_weight:
+        value: 18.0
+        unit: kN/m**3
+        rel_tol: 1.0e-06
+- id: C-1301-B1
+  title: Water at the ground surface
+  kind: boundary
+  source: (20 − 9.80665)·4.
+  inputs:
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      saturated_unit_weight:
+        value: 20.0
+        unit: kN/m**3
+    water_depth:
+      value: 0.0
+      unit: m
+  expect:
+    results:
+      effective_stress:
+        value: 40.7734
+        unit: kPa
+        rel_tol: 1.0e-06
+      total_stress:
+        value: 80.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1301-R1
+  title: Point below the last layer
+  kind: reject
+  source: 6 m in 4 m of layers.
+  inputs:
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      saturated_unit_weight:
+        value: 20.0
+        unit: kN/m**3
+    depth:
+      value: 6.0
+      unit: m
+  expect_error: invalid_value
+- id: C-1301-R2
+  title: Buoyant weight entered as the full weight
+  kind: reject
+  source: 9 kN/m³ is lighter than water.
+  inputs:
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      saturated_unit_weight:
+        value: 9.0
+        unit: kN/m**3
+  expect_error: invalid_value

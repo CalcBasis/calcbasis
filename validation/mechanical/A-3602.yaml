@@ -1,0 +1,144 @@
+calculation: mechanical/A-3602
+cases:
+- id: A-3602-V1
+  title: I-section
+  kind: hand_calculation
+  source: √(1 − 40/(1.25·131.2)).
+  inputs:
+    section: i_section
+    shear:
+      value: 50.0
+      unit: kN
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    torsion_shear:
+      value: 40.0
+      unit: MPa
+    warping_shear:
+      value: 0.0
+      unit: MPa
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      torsion_factor:
+        value: 0.869555775
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 86.9555775
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-3602-V2
+  title: Channel
+  kind: hand_calculation
+  source: Less 10/131.2 for warping.
+  inputs:
+    section: channel
+    shear:
+      value: 50.0
+      unit: kN
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    torsion_shear:
+      value: 40.0
+      unit: MPa
+    warping_shear:
+      value: 10.0
+      unit: MPa
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      torsion_factor:
+        value: 0.79334554
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3602-V3
+  title: Box section
+  kind: hand_calculation
+  source: 1 − 40/131.2.
+  inputs:
+    section: hollow
+    shear:
+      value: 50.0
+      unit: kN
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    torsion_shear:
+      value: 40.0
+      unit: MPa
+    warping_shear:
+      value: 0.0
+      unit: MPa
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      torsion_factor:
+        value: 0.695159058
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3602-B1
+  title: No torsion
+  kind: boundary
+  source: The full shear resistance.
+  inputs:
+    section: hollow
+    shear:
+      value: 100.0
+      unit: kN
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    torsion_shear:
+      value: 0.0
+      unit: MPa
+    warping_shear:
+      value: 0.0
+      unit: MPa
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3602-R1
+  title: Torsion above the strength
+  kind: reject
+  source: 140 MPa in a box.
+  inputs:
+    section: hollow
+    shear:
+      value: 50.0
+      unit: kN
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    torsion_shear:
+      value: 140.0
+      unit: MPa
+    warping_shear:
+      value: 0.0
+      unit: MPa
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: out_of_scope

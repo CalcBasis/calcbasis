@@ -1,0 +1,270 @@
+calculation: mechanical/C-4405
+cases:
+- id: C-4405-V1
+  title: Four columns in a symmetric row
+  kind: cross_check
+  source: Statics on a dense grid.
+  inputs:
+    beam_length:
+      value: 20.0
+      unit: m
+    columns:
+    - position:
+        value: 1.0
+        unit: m
+      load:
+        value: 1000.0
+        unit: kN
+    - position:
+        value: 7.0
+        unit: m
+      load:
+        value: 1600.0
+        unit: kN
+    - position:
+        value: 13.0
+        unit: m
+      load:
+        value: 1600.0
+        unit: kN
+    - position:
+        value: 19.0
+        unit: m
+      load:
+        value: 1000.0
+        unit: kN
+  expect:
+    no_warnings: true
+    results:
+      column_moment:
+        value: 369.999999
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_place:
+        value: 7.0
+        unit: m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 923.076923
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 820.0
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 260.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 260.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      span_place:
+        value: 3.84616
+        unit: m
+        rel_tol: 0.0001
+      resultant:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4405-V2
+  title: Uneven spans, loads and column moments
+  kind: cross_check
+  source: Statics on a dense grid.
+  inputs:
+    beam_length:
+      value: 18.8
+      unit: m
+    columns:
+    - position:
+        value: 1.2
+        unit: m
+      load:
+        value: 900.0
+        unit: kN
+      moment:
+        value: 40.0
+        unit: kN*m
+    - position:
+        value: 6.6
+        unit: m
+      load:
+        value: 1500.0
+        unit: kN
+      moment:
+        value: -30.0
+        unit: kN*m
+    - position:
+        value: 12.6
+        unit: m
+      load:
+        value: 1700.0
+        unit: kN
+      moment:
+        value: 25.0
+        unit: kN*m
+    - position:
+        value: 17.4
+        unit: m
+      load:
+        value: 1100.0
+        unit: kN
+      moment:
+        value: 60.0
+        unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      column_moment:
+        value: 677.438356
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_place:
+        value: 12.6
+        unit: m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 728.209374
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 890.766677
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 229.826845
+        unit: kN/m
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 323.364645
+        unit: kN/m
+        rel_tol: 1.0e-06
+      span_place:
+        value: 9.471585
+        unit: m
+        rel_tol: 0.0001
+      resultant:
+        value: 9.92980769
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4405-B1
+  title: Two columns at the ends
+  kind: boundary
+  source: q·l²/8 with q = 1000/6.
+  inputs:
+    beam_length:
+      value: 6.0
+      unit: m
+    columns:
+    - position:
+        value: 0.0
+        unit: m
+      load:
+        value: 500.0
+        unit: kN
+    - position:
+        value: 6.0
+        unit: m
+      load:
+        value: 500.0
+        unit: kN
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 750.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      shear:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      resultant:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4405-B2
+  title: Resultant at the edge of the core
+  kind: boundary
+  source: 'x_r = 2L/3: the reaction at the left end is zero.'
+  inputs:
+    beam_length:
+      value: 12.0
+      unit: m
+    columns:
+    - position:
+        value: 2.0
+        unit: m
+      load:
+        value: 300.0
+        unit: kN
+    - position:
+        value: 10.0
+        unit: m
+      load:
+        value: 900.0
+        unit: kN
+  expect:
+    no_warnings: true
+    results:
+      left_reaction:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      right_reaction:
+        value: 200.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      resultant:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4405-R1
+  title: Resultant outside the core
+  kind: reject
+  source: One end lifts off.
+  inputs:
+    beam_length:
+      value: 12.0
+      unit: m
+    columns:
+    - position:
+        value: 2.0
+        unit: m
+      load:
+        value: 200.0
+        unit: kN
+    - position:
+        value: 10.0
+        unit: m
+      load:
+        value: 900.0
+        unit: kN
+  expect_error: out_of_scope
+- id: C-4405-R2
+  title: Column beyond the end
+  kind: reject
+  source: 13 m on a beam of 12 m.
+  inputs:
+    beam_length:
+      value: 12.0
+      unit: m
+    columns:
+    - position:
+        value: 2.0
+        unit: m
+      load:
+        value: 200.0
+        unit: kN
+    - position:
+        value: 13.0
+        unit: m
+      load:
+        value: 200.0
+        unit: kN
+  expect_error: invalid_value

@@ -1,0 +1,331 @@
+calculation: mechanical/R-8302
+cases:
+- id: R-8302-V1
+  title: Beam lifted at two points
+  kind: hand_calculation
+  source: a = 0.2071·6 = 1.2426 m; M = 0.021447·10·36 = 7.7208 kN·m.
+  inputs:
+    method: two_points
+    length:
+      value: 6.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      best_overhang:
+        value: 1.242641
+        unit: m
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 7.72078
+        unit: kN*m
+        rel_tol: 1.0e-05
+      point_moment:
+        value: 7.72078
+        unit: kN*m
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 7.72078
+        unit: kN*m
+        rel_tol: 1.0e-05
+      point_force:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-8302-V2
+  title: Column tilted up
+  kind: hand_calculation
+  source: Moment found by integrating the shear force in 200 000 steps; best place by a search
+  inputs:
+    method: tilted
+    length:
+      value: 7.2
+      unit: m
+    load:
+      value: 8.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      point_moment:
+        value: 17.7834264
+        unit: kN*m
+        rel_tol: 0.002
+      span_moment:
+        value: 17.7931928
+        unit: kN*m
+        rel_tol: 0.0005
+      largest_moment:
+        value: 17.7931928
+        unit: kN*m
+        rel_tol: 0.0005
+      point_force:
+        value: 40.7268615
+        unit: kN
+        rel_tol: 0.0002
+      best_overhang:
+        value: 2.10852002
+        unit: m
+        rel_tol: 0.0005
+      best_moment:
+        value: 17.7931928
+        unit: kN*m
+        rel_tol: 0.0005
+      used_overhang:
+        value: 2.10852002
+        unit: m
+        rel_tol: 0.0005
+      ground_force:
+        value: 16.8731385
+        unit: kN
+        rel_tol: 0.0002
+- id: R-8302-V3
+  title: Panel with slings at 60°
+  kind: hand_calculation
+  source: Moment found by integrating the shear force in 200 000 steps; best place by a search
+  inputs:
+    method: two_points
+    length:
+      value: 4.2
+      unit: m
+    load:
+      value: 14.0
+      unit: kN/m
+    overhang:
+      value: 0.9
+      unit: m
+    sling_angle:
+      value: 60.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      point_moment:
+        value: 5.6699622
+        unit: kN*m
+        rel_tol: 0.002
+      span_moment:
+        value: 4.4097795
+        unit: kN*m
+        rel_tol: 0.0005
+      largest_moment:
+        value: 5.6699622
+        unit: kN*m
+        rel_tol: 0.0005
+      point_force:
+        value: 29.4
+        unit: kN
+        rel_tol: 0.0002
+      best_overhang:
+        value: 0.870029994
+        unit: m
+        rel_tol: 0.0005
+      best_moment:
+        value: 5.29840962
+        unit: kN*m
+        rel_tol: 0.0005
+      used_overhang:
+        value: 0.9
+        unit: m
+        rel_tol: 0.0005
+      excess:
+        value: 7.01253029
+        unit: percent
+        rel_tol: 0.01
+      thrust:
+        value: 16.9740979
+        unit: kN
+        rel_tol: 0.0002
+- id: R-8302-V4
+  title: Column lifted 2.5 m from its top
+  kind: hand_calculation
+  source: Moment found by integrating the shear force in 200 000 steps; best place by a search
+  inputs:
+    method: tilted
+    length:
+      value: 7.2
+      unit: m
+    load:
+      value: 8.0
+      unit: kN/m
+    overhang:
+      value: 2.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      point_moment:
+        value: 24.99968
+        unit: kN*m
+        rel_tol: 0.002
+      span_moment:
+        value: 11.3582458
+        unit: kN*m
+        rel_tol: 0.0005
+      largest_moment:
+        value: 24.99968
+        unit: kN*m
+        rel_tol: 0.0005
+      point_force:
+        value: 44.1191489
+        unit: kN
+        rel_tol: 0.0002
+      best_overhang:
+        value: 2.10852002
+        unit: m
+        rel_tol: 0.0005
+      best_moment:
+        value: 17.7931928
+        unit: kN*m
+        rel_tol: 0.0005
+      used_overhang:
+        value: 2.5
+        unit: m
+        rel_tol: 0.0005
+      excess:
+        value: 40.5013719
+        unit: percent
+        rel_tol: 0.01
+      ground_force:
+        value: 13.4808511
+        unit: kN
+        rel_tol: 0.0002
+- id: R-8302-B1
+  title: Lifted close to the ends
+  kind: boundary
+  source: Moment found by integrating the shear force in 200 000 steps; best place by a search
+  inputs:
+    method: two_points
+    length:
+      value: 6.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kN/m
+    overhang:
+      value: 0.3
+      unit: m
+  expect:
+    warnings:
+    - poor_position
+    results:
+      point_moment:
+        value: 0.449910005
+        unit: kN*m
+        rel_tol: 0.002
+      span_moment:
+        value: 36.00045
+        unit: kN*m
+        rel_tol: 0.0005
+      largest_moment:
+        value: 36.00045
+        unit: kN*m
+        rel_tol: 0.0005
+      point_force:
+        value: 30.0
+        unit: kN
+        rel_tol: 0.0002
+      best_overhang:
+        value: 1.24289999
+        unit: m
+        rel_tol: 0.0005
+      best_moment:
+        value: 7.72362918
+        unit: kN*m
+        rel_tol: 0.0005
+      used_overhang:
+        value: 0.3
+        unit: m
+        rel_tol: 0.0005
+      excess:
+        value: 366.107954
+        unit: percent
+        rel_tol: 0.01
+      thrust:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: R-8302-B2
+  title: Tilted by its top end
+  kind: boundary
+  source: Moment found by integrating the shear force in 200 000 steps; best place by a search
+  inputs:
+    method: tilted
+    length:
+      value: 6.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kN/m
+    overhang:
+      value: 0.05
+      unit: m
+  expect:
+    warnings:
+    - poor_position
+    results:
+      point_moment:
+        value: 0.012490002
+        unit: kN*m
+        rel_tol: 0.002
+      span_moment:
+        value: 44.2470265
+        unit: kN*m
+        rel_tol: 0.0005
+      largest_moment:
+        value: 44.2470265
+        unit: kN*m
+        rel_tol: 0.0005
+      point_force:
+        value: 30.2521008
+        unit: kN
+        rel_tol: 0.0002
+      best_overhang:
+        value: 1.75710001
+        unit: m
+        rel_tol: 0.0005
+      best_moment:
+        value: 15.4454799
+        unit: kN*m
+        rel_tol: 0.0005
+      used_overhang:
+        value: 0.05
+        unit: m
+        rel_tol: 0.0005
+      excess:
+        value: 186.472333
+        unit: percent
+        rel_tol: 0.01
+      ground_force:
+        value: 29.7478992
+        unit: kN
+        rel_tol: 0.0002
+- id: R-8302-R1
+  title: Lifting points past the middle
+  kind: reject
+  source: They must lie on their own halves.
+  inputs:
+    method: two_points
+    length:
+      value: 6.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kN/m
+    overhang:
+      value: 3.2
+      unit: m
+  expect_error: out_of_scope
+- id: R-8302-R2
+  title: No length
+  kind: reject
+  source: It is needed.
+  inputs:
+    method: two_points
+    load:
+      value: 10.0
+      unit: kN/m
+  expect_error: missing_input

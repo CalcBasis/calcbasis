@@ -1,0 +1,243 @@
+calculation: mechanical/C-4105
+cases:
+- id: C-4105-V1
+  title: C40 column on a C25 footing
+  kind: hand_calculation
+  source: β_l = 3; 3·0.85·11.9·0.25·10³ = 7586 kN.
+  inputs:
+    load:
+      value: 4000.0
+      unit: kN
+    column_length:
+      value: 500.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    length:
+      value: 3.0
+      unit: m
+    width:
+      value: 3.0
+      unit: m
+    column_concrete: C40
+    footing_concrete: C25
+  expect:
+    no_warnings: true
+    results:
+      gain:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 7586.25
+        unit: kN
+        rel_tol: 1.0e-06
+      mesh_limit:
+        value: 12048.75
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 52.7269731
+        unit: percent
+        rel_tol: 1.0e-06
+      loaded_area:
+        value: 250000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      base_area:
+        value: 2250000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pressure:
+        value: 16.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_strength:
+        value: 6.2745098
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-4105-V2
+  title: Narrow footing, load with a moment
+  kind: hand_calculation
+  source: The spread stops at the edge of the footing; ω = 0.75.
+  inputs:
+    load:
+      value: 3000.0
+      unit: kN
+    column_length:
+      value: 600.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    length:
+      value: 1.2
+      unit: m
+    width:
+      value: 1.6
+      unit: m
+    column_concrete: C50
+    footing_concrete: C30
+    load_spread: uneven
+  expect:
+    no_warnings: true
+    results:
+      gain:
+        value: 2.44948974
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_area:
+        value: 1440000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 5359.23861
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4105-V3
+  title: Load that needs a mesh
+  kind: hand_calculation
+  source: Between the two limits.
+  inputs:
+    load:
+      value: 8000.0
+      unit: kN
+    column_length:
+      value: 500.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    length:
+      value: 3.0
+      unit: m
+    width:
+      value: 3.0
+      unit: m
+    column_concrete: C60
+    footing_concrete: C25
+  expect:
+    warnings:
+    - mesh_needed
+    results:
+      utilization:
+        value: 105.453946
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4105-B1
+  title: Column as large as the footing
+  kind: boundary
+  source: 'No gain: β_l = 1.'
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    column_length:
+      value: 800.0
+      unit: mm
+    column_width:
+      value: 800.0
+      unit: mm
+    length:
+      value: 0.8
+      unit: m
+    width:
+      value: 0.8
+      unit: m
+    column_concrete: C40
+    footing_concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 7779.2
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4105-B2
+  title: Strong footing concrete, C80
+  kind: boundary
+  source: β_c = 0.8; the check is not asked for.
+  inputs:
+    load:
+      value: 9000.0
+      unit: kN
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    length:
+      value: 2.0
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    column_concrete: C70
+    footing_concrete: C80
+  expect:
+    warnings:
+    - check_not_required
+    results:
+      mesh_limit:
+        value: 18610.56
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4105-B3
+  title: Far too much load
+  kind: boundary
+  source: Above the limit with a mesh.
+  inputs:
+    load:
+      value: 13000.0
+      unit: kN
+    column_length:
+      value: 500.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    length:
+      value: 3.0
+      unit: m
+    width:
+      value: 3.0
+      unit: m
+    column_concrete: C60
+    footing_concrete: C25
+  expect:
+    warnings:
+    - too_much_load
+    results:
+      mesh_limit:
+        value: 12048.75
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4105-R1
+  title: Footing smaller than the column
+  kind: reject
+  source: Units mixed up.
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    column_length:
+      value: 800.0
+      unit: mm
+    column_width:
+      value: 800.0
+      unit: mm
+    length:
+      value: 0.6
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    column_concrete: C40
+    footing_concrete: C30
+  expect_error: invalid_value

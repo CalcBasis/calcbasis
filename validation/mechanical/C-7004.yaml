@@ -1,0 +1,294 @@
+calculation: mechanical/C-7004
+cases:
+- id: C-7004-V1
+  title: Corner pile of a square cap
+  kind: hand_calculation
+  source: 'λ = 0.6, β = 0.7: 2·0.7·(0.6 + 0.21)·1.43·700.'
+  inputs:
+    effective_depth:
+      value: 700.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    pile_load:
+      value: 600.0
+      unit: kN
+    edge_x:
+      value: 0.6
+      unit: m
+    edge_y:
+      value: 0.6
+      unit: m
+    gap_x:
+      value: 0.42
+      unit: m
+    gap_y:
+      value: 0.42
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1135.134
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_x:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_y:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 52.8571957
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-7004-V2
+  title: Different gaps in a thick cap
+  kind: hand_calculation
+  source: λ = 0.3 and 0.9; β_hp = 0.95 at 1400 mm.
+  inputs:
+    pile_load:
+      value: 2500.0
+      unit: kN
+    edge_x:
+      value: 0.7
+      unit: m
+    edge_y:
+      value: 0.8
+      unit: m
+    gap_x:
+      value: 0.36
+      unit: m
+    gap_y:
+      value: 1.08
+      unit: m
+    effective_depth:
+      value: 1200.0
+      unit: mm
+    height:
+      value: 1400.0
+      unit: mm
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 2821.47264
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7004-V3
+  title: Corner of a triangular cap
+  kind: hand_calculation
+  source: '60 degrees: tan 30°.'
+  inputs:
+    effective_depth:
+      value: 700.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    pile_load:
+      value: 500.0
+      unit: kN
+    pile_place: triangle_corner
+    edge_x:
+      value: 1.2
+      unit: m
+    gap_x:
+      value: 0.35
+      unit: m
+    corner_angle:
+      value: 60.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1271.44076
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_x:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7004-V4
+  title: Pile below a slab, overloaded
+  kind: hand_calculation
+  source: 2.8·(0.4 + 0.7)·1001 kN.
+  inputs:
+    effective_depth:
+      value: 700.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    pile_load:
+      value: 3500.0
+      unit: kN
+    pile_place: inner_pile
+    pile_width:
+      value: 0.4
+      unit: m
+  expect:
+    warnings:
+    - punching_exceeded
+    results:
+      capacity:
+        value: 3083.08
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7004-B1
+  title: Column close to the pile
+  kind: boundary
+  source: λ counts as 0.25, the real gap stays in the length.
+  inputs:
+    effective_depth:
+      value: 700.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    pile_load:
+      value: 600.0
+      unit: kN
+    edge_x:
+      value: 0.6
+      unit: m
+    edge_y:
+      value: 0.6
+      unit: m
+    gap_x:
+      value: 0.1
+      unit: m
+    gap_y:
+      value: 0.1
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ratio_x:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1619.39556
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7004-B2
+  title: The same to GB 50007
+  kind: boundary
+  source: λ counts as 0.2 at least; here 1/7.
+  inputs:
+    effective_depth:
+      value: 700.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    pile_load:
+      value: 600.0
+      unit: kN
+    edge_x:
+      value: 0.6
+      unit: m
+    edge_y:
+      value: 0.6
+      unit: m
+    gap_x:
+      value: 0.1
+      unit: m
+    gap_y:
+      value: 0.1
+      unit: m
+    code: gb50007
+  expect:
+    no_warnings: true
+    results:
+      ratio_x:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1821.82
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7004-R1
+  title: No distance along y
+  kind: reject
+  source: A rectangular corner needs four sizes.
+  inputs:
+    effective_depth:
+      value: 700.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    pile_load:
+      value: 600.0
+      unit: kN
+    edge_x:
+      value: 0.6
+      unit: m
+    gap_x:
+      value: 0.4
+      unit: m
+    gap_y:
+      value: 0.4
+      unit: m
+  expect_error: missing_input
+- id: C-7004-R2
+  title: Angle for a rectangular cap
+  kind: reject
+  source: corner_angle belongs to the triangle.
+  inputs:
+    effective_depth:
+      value: 700.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    pile_load:
+      value: 600.0
+      unit: kN
+    edge_x:
+      value: 0.6
+      unit: m
+    edge_y:
+      value: 0.6
+      unit: m
+    gap_x:
+      value: 0.4
+      unit: m
+    gap_y:
+      value: 0.4
+      unit: m
+    corner_angle:
+      value: 60.0
+      unit: deg
+  expect_error: invalid_value

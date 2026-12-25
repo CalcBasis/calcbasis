@@ -1,0 +1,17 @@
+---
+/** Side view of a truss whose top chord is held sideways at every second joint. Slots: l (panel), l1 (between side supports), N1, N2 (chord forces). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="Side view of a truss with four panels. The top chord is held sideways at the first, third and fifth joint. The forces in the two panels between two side supports differ.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="3" fill="none"><path d="M50 90 H410 M50 190 H410" /><path stroke-width="2" d="M50 90 V190 M140 90 V190 M230 90 V190 M320 90 V190 M410 90 V190 M50 190 L140 90 M140 90 L230 190 M230 190 L320 90 M320 90 L410 190" /></g>
+  <g fill="#ffffff" stroke="#14232b" stroke-width="1.5"><circle cx="140" cy="90" r="4" /><circle cx="320" cy="90" r="4" /></g>
+  <g fill="#b93a0a" stroke="#14232b" stroke-width="1.5"><rect x="43" y="83" width="14" height="14" /><rect x="223" y="83" width="14" height="14" /><rect x="403" y="83" width="14" height="14" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M50 78 V20 M230 78 V20 M140 82 V48" /><line x1="52" y1="28" x2="228" y2="28" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="52" y1="56" x2="138" y2="56" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.l1} x={140} y={20} anchor="middle" /><Sym s={l.l} x={95} y={49} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.N1} x={78} y={112} anchor="middle" /><Sym s={l.N2} x={198} y={112} anchor="middle" /></g>
+  <g class="note"><text x="320" y="70" text-anchor="middle">squares: held sideways</text></g>
+</svg>

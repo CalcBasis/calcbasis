@@ -1,0 +1,428 @@
+"""Shared sources, inputs and relations of the pump, fan, compressor and vacuum calculations (IDs Q-1xxx to Q-9xxx).
+
+Units inside the formulas follow the declared inputs; pressures of gases are absolute unless a name says gauge.
+"""
+
+from __future__ import annotations
+
+import math
+
+from calcbasis import CalcError, Param, Source
+
+from ..unitops._common import ATMOSPHERE, PSYCHROLIB, WATER_HEAT, G, bisect, one_of, positive, scope_error, share  # noqa: F401
+
+R_GAS = 8.314462618  # kJ/(kmol·K), CODATA 2018 (exact)
+KELVIN = 273.15
+M_AIR = 28.9647  # g/mol, dry air
+M_WATER = 18.01528  # g/mol
+
+
+def _own(title: str, note: str) -> Source:
+    return Source(title=title, license_status="own_derivation", note=note)
+
+
+BALANCE = _own(
+    "Balances of mass, energy and momentum",
+    "Derived from the conservation laws and the definitions of the quantities; no empirical constant is used.",
+)
+SIMILARITY = _own(
+    "Similarity of flow machines",
+    "Derived by dimensional analysis: with equal shape and equal flow angles, flow scales with speed and the cube of "
+    "the diameter, head with the square of the tip speed, and power with the density as well.",
+)
+CURVE = _own(
+    "Pump and system curves as parabolas",
+    "Head that falls and friction that rises with the square of the flow, moved by the similarity laws.",
+)
+LEAST_SQUARES = _own(
+    "Least squares fit of a parabola", "Normal equations of the polynomial fit, solved in scaled variables."
+)
+IDEAL_GAS = _own(
+    "Compression of an ideal gas",
+    "Derived from the first and second law with a constant ratio of specific heats; a constant compressibility "
+    "factor multiplies the work.",
+)
+KINEMATICS = _own(
+    "Kinematics of the crank drive",
+    "Piston travel, swept volume and inertia force of a crank with a connecting rod, the latter to the second order.",
+)
+ROTATION = _own("Rotation", "Speed at a radius and events per turn follow from the turns per second.")
+EULER = _own(
+    "Euler equation of turbomachinery",
+    "Derived from the moment of momentum of the flow through the impeller and the velocity triangle at its outlet.",
+)
+SWING = _own(
+    "Equation of rotation with a load that follows the square of the speed",
+    "Solved in closed form: after the drive fails the speed falls as 1/(1 + t/t_c).",
+)
+CYCLES = _own(
+    "Water balance of a wet well",
+    "The time between two starts is the filling time plus the emptying time; it is shortest when the inflow is half "
+    "the flow of the pump.",
+)
+VACUUM = _own(
+    "Conductances of a vacuum line",
+    "Definition of conductance as gas flow over pressure difference; in series the reciprocals add, side by side the "
+    "values.",
+)
+
+
+def standard_pressure(altitude: float) -> float:
+    """Pressure of the standard atmosphere in kPa; altitude in m."""
+    return ATMOSPHERE * (1.0 - 2.25577e-5 * altitude) ** 5.2559
+
+
+def altitude_input(description: str) -> Param:
+    return Param("altitude", description, unit="m", symbol="Z", required=False, hard_min=-500.0, hard_max=11000.0)
+
+
+def site_pressure(calc_id: str, v, ctx) -> float:
+    """Atmospheric pressure in kPa from atmospheric_pressure, the altitude or the standard value."""
+    if v["atmospheric_pressure"] is not None and v["altitude"] is not None:
+        raise CalcError(
+            "invalid_value",
+            f"{calc_id}: give atmospheric_pressure or altitude, not both.",
+            hint="The altitude only serves to estimate the pressure.",
+        )
+    if v["altitude"] is not None:
+        return standard_pressure(v["altitude"])
+    if v["atmospheric_pressure"] is None:
+        ctx.default_used("atmospheric_pressure", ATMOSPHERE, "kPa", "standard atmosphere at sea level")
+        return ATMOSPHERE
+    return v["atmospheric_pressure"]
+
+
+ATMOSPHERIC_PRESSURE = positive(
+    "atmospheric_pressure",
+    "Atmospheric pressure at the site. Without it and without the altitude 101.325 kPa is used.",
+    "kPa",
+    "p_a",
+    required=False,
+)
+
+
+def circle(diameter_mm: float) -> float:
+    """Area in m² of a circle; diameter in mm."""
+    return math.pi / 4.0 * (diameter_mm / 1000.0) ** 2
+
+
+def isentropic_exponent(k: float) -> float:
+    return (k - 1.0) / k
+
+
+HEAT_RATIO = Param(
+    "heat_capacity_ratio",
+    "Ratio of the specific heats cp/cv of the gas at the mean temperature (1.4 for air).",
+    symbol="k",
+    hard_min=1.0,
+    hard_min_exclusive=True,
+    hard_max=1.7,
+)
+
+
+def ordered(calc_id: str, low: float, high: float) -> None:
+    if high <= low:
+        raise CalcError(
+            "invalid_value",
+            f"{calc_id}: the discharge pressure must be above the suction pressure.",
+            hint="Give both as absolute pressures.",
+        )
+
+
+WATER = Source(
+    title="Density and vapour pressure of water, as implemented in mechanical/P-122",
+    license_status="method_cited",
+    note="Kell's equation for the density and IAPWS-IF97 for the vapour pressure; see the sources there.",
+)
+
+
+LINE = _own(
+    "Hydraulic grade line",
+    "Derived from the energy balance of a pipeline with an even loss per length between points of the ground profile.",
+)
+START = _own(
+    "Equation of rotation during a start",
+    "Solved in closed form for a constant torque of the motor and a load that follows the square of the speed.",
+)
+AIR_CUSHION = _own(
+    "Gas cushion of a pressure tank",
+    "Derived from the law of Boyle: the gas keeps its temperature between the two switching pressures.",
+)
+STEAM_IN_GAS = _own(
+    "Water vapour in a compressed gas",
+    "Derived from Dalton's law: the gas holds water up to the vapour pressure at its temperature; the rest condenses.",
+)
+MIXING = _own(
+    "Pressure after volumes are connected",
+    "Derived from the balance of mass and energy of ideal gases with equal specific heats in vessels without heat loss.",
+)
+SCREW = _own(
+    "Compression with a fixed built-in volume ratio",
+    "Derived from a compression without heat loss to the built-in volume, followed by the equalization with the line at constant volume.",
+)
+SOUND = _own(
+    "Addition and spreading of sound",
+    "Derived from the sum of the intensities of independent sources and the spreading of a point source over a sphere or a part of it.",
+)
+DUCT = _own(
+    "Friction in ducts",
+    "Darcy-Weisbach equation with the hydraulic diameter, solved for the size; the friction factor is that of mechanical/P-303.",
+)
+
+
+PRESENT_VALUE = _own(
+    "Present value of yearly payments",
+    "Sum of a geometric series: each payment is divided by the interest that has run until it falls due.",
+)
+VALVE = _own(
+    "Flow coefficient of a valve",
+    "Definition of Kv as the flow of water in m³/h at 1 bar of pressure drop, and of an equal percentage characteristic.",
+)
+VACUUM_TIME = _own(
+    "Balance of gas in a vessel that is pumped down",
+    "Linear differential equation for the pressure with a constant pumping speed and a constant leak, solved in closed form.",
+)
+MOLECULAR = _own(
+    "Leak rates of different gases",
+    "In free molecular flow the leak rate follows the mean speed of the molecules, the inverse root of the molar mass.",
+)
+SLIP = _own(
+    "Power balance of a slip drive",
+    "Equal torque on both sides, so the share of the power lost is the slip; the largest loss follows from its derivative.",
+)
+WEAR = _own(
+    "Least cost of overhaul and wear",
+    "The cost per hour is the overhaul spread over its interval plus the mean loss by a linear wear; its least value follows from the derivative.",
+)
+
+
+def annuity(interest: float, growth: float, years: float) -> float:
+    """Sum of [(1 + growth)/(1 + interest)]^j for j = 1 to years."""
+    x = (1.0 + growth) / (1.0 + interest)
+    return sum(x**j for j in range(1, round(years) + 1))
+
+
+FLUID_COLUMN = _own(
+    "Acceleration of a rigid liquid column",
+    "Newton's law for the liquid in the suction line, with the flow that the plungers ask for at each crank angle.",
+)
+SLIP_FLOW = _own(
+    "Slip through the gaps of a rotary pump",
+    "In narrow gaps a laminar flow grows with pressure over viscosity and a turbulent one with the root of the pressure.",
+)
+REGAIN = _own(
+    "Static regain",
+    "Energy balance of the air behind a branch: part of the velocity pressure that is given up returns as static pressure.",
+)
+INDICATED = _own(
+    "Indicated power",
+    "Work of the mean effective pressure over the stroke, added over the working ends of the cylinders.",
+)
+DISSOLVED = _own(
+    "Gas that leaves a liquid at lower pressure",
+    "Henry's law and Dalton's law for a liquid that is saturated with gas at the pressure of its source.",
+)
+SQUARE_TORQUE = _own(
+    "Load with square torque on a converter",
+    "Similarity laws for the load; constant flux up to the rated frequency and constant voltage above it for the motor.",
+)
+
+
+CURVE_SHAPE = _own(
+    "Shape of a head curve",
+    "Straight lines between the points of the curve; where the head rises with the flow, one head belongs to two flows.",
+)
+ERROR_PROPAGATION = _own(
+    "Propagation of independent errors",
+    "First order series of the measured result; independent relative errors add as the root of the sum of squares.",
+)
+VORTEX = _own(
+    "Free vortex behind an impeller",
+    "Without friction the moment of the swirl stays constant, so the swirl velocity falls with one over the radius.",
+)
+GAP_FLOW = _own(
+    "Flow through a narrow ring gap",
+    "The pressure difference pays for the entry, the wall friction over the length and the lost velocity at the exit.",
+)
+BULK = _own(
+    "Compression of a liquid with a constant bulk modulus",
+    "The density grows with the exponential of the pressure rise over the bulk modulus.",
+)
+SONIC = _own(
+    "Sonic flow through a passage",
+    "Energy and continuity equation of an ideal gas at Mach number one; in a turning passage the relative velocity and "
+    "the constant rothalpy take the place of the absolute values.",
+)
+VALVE_WORK = _own(
+    "Pressure loss of a compressor valve over the stroke",
+    "The loss grows with the square of the gas velocity, which follows the piston; it is averaged over the volume.",
+)
+LOAD_SHARING = _own(
+    "Machines that share a demand in a fixed order",
+    "Each machine fills up before the next starts; the last one runs at part load with a straight power line.",
+)
+DALTON = _own(
+    "Gas and vapour in a condenser",
+    "Dalton's law: the vapour that leaves with the gas has the vapour pressure at the outlet temperature.",
+)
+
+
+MEI = Source(
+    title="Commission Regulation (EU) No 547/2012: ecodesign requirements for water pumps",
+    publisher="European Union",
+    year=2012,
+    section="Article 2, Annexes I to III",
+    license_status="open_license",
+    url="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32012R0547",
+    note="Formula for the least efficiency at the best point, the factors 0.947 and 0.985 and the table of C values, "
+    "read in the Official Journal text.",
+)
+DOE_COMPRESSORS = Source(
+    title="10 CFR 431.345: energy conservation standards for compressors",
+    publisher="U.S. Department of Energy",
+    year=2025,
+    section="Table 1",
+    license_status="public_domain",
+    url="https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-431/subpart-T/section-431.345",
+    note="Reference curves, loss factors d and scope for compressors made from 10 January 2025.",
+)
+EPA_DUCTS = Source(
+    title="EPA air pollution control cost manual, section 2, chapter 1: hoods, ductwork and stacks",
+    publisher="U.S. Environmental Protection Agency",
+    year=2002,
+    section="Tables 1.1, 1.3 and 1.4, Eq. 1.22 to 1.34",
+    license_status="public_domain",
+    url="https://www.epa.gov/sites/default/files/2020-07/documents/cs2ch1.pdf",
+    note="Flow equations and loss factors of hoods, least transport velocities, exit velocity and height of stacks. The "
+    "draft is derived here from the hydrostatics of an ideal gas: the factor 0.034 printed in Eq. 1.35 belongs to "
+    "metres and kelvins, not to the feet and degrees Rankine of that equation.",
+)
+MOTOR_LOAD = Source(
+    title="Determining electric motor load and efficiency (fact sheet)",
+    publisher="U.S. Department of Energy, Motor Challenge",
+    license_status="public_domain",
+    section="Eq. 1 to 6",
+    url="https://www.energy.gov/sites/prod/files/2014/04/f15/10097517.pdf",
+    note="Load from input power, from line current and from slip with the correction for the voltage.",
+)
+LEYBOLD = Source(
+    title="Fundamentals of vacuum technology",
+    publisher="Leybold",
+    license_status="method_cited",
+    section="Eq. 1.26 and 2.2 to 2.4",
+    url="https://www3.nd.edu/~wzech/Resources_LEYBOLD_FUNDAMENTALS.pdf",
+    note="Knudsen's term between molecular and laminar flow, and the condition for vapour in a pump with gas ballast.",
+)
+KINETIC = _own(
+    "Kinetic theory of gases",
+    "Mean speed of the molecules √(8·R·T/(π·M)); long pipe in free molecular flow π·d³·v/(12·L), opening A·v/4, and "
+    "laminar flow after Poiseuille π·d⁴·p/(128·μ·L).",
+)
+OUTGASSING = _own(
+    "Balance of gas released by the walls",
+    "The pressure is the gas load over the pumping speed; the released gas falls with a power of the time.",
+)
+SHROUDS = _own(
+    "Pressure on the shrouds of an impeller",
+    "Integral of the pressure in the side gaps, where the liquid turns with a constant share of the speed.",
+)
+GAS_MIXTURE = _own(
+    "Mixture of ideal gases",
+    "Molar mass and heat capacity add with the mole fractions; pseudocritical values are mole averages (Kay's rule).",
+)
+LOAD_PROFILE = _own(
+    "Energy over a load profile",
+    "Sum of power times hours over the operating states; the power follows from flow, head and the efficiencies.",
+)
+
+
+STEAM_TABLES = Source(
+    title="Water and steam (IAPWS-IF97), as implemented in mechanical/P-123",
+    license_status="method_cited",
+    url="http://www.iapws.org/relguide/IF97-Rev.html",
+    note="Enthalpy, entropy and volume from regions 1 and 2 and the saturation line; see the sources there.",
+)
+CONTINUITY = _own(
+    "Continuity and swept volume",
+    "The flow is the volume swept per turn or stroke times the speed; in a gap it is velocity times free area.",
+)
+DRUM = _own(
+    "Balance of the axial thrust by a drum",
+    "Pressure difference times the ring area of the drum against the thrust; the leak follows the gap flow of "
+    "mechanical/Q-3009.",
+)
+HYDROSTATICS = _own("Hydrostatics", "The pressure in a riser falls by density times gravity per metre of height.")
+CAVITATION = _own(
+    "Thoma number",
+    "Ratio of the net positive suction head to the head; equal values give similar cavitation at equal shape.",
+)
+ORIFICE = _own(
+    "Flow through a small orifice",
+    "Velocity from the energy balance, times area and flow coefficient.",
+)
+VAPOUR_CYCLE = _own(
+    "Vapour compression cycle",
+    "Energy balances of evaporator, compressor and condenser with the enthalpies at their inlets and outlets.",
+)
+UNBALANCE = _own(
+    "Loads of a rotating machine on its base",
+    "Weight, torque reaction of drive and machine, and the centrifugal force of a permissible unbalance e·ω = G.",
+)
+
+
+JET_PUMP = Source(
+    title="NASA TN D-6453: FORTRAN programs for the design of liquid-to-liquid jet pumps",
+    publisher="National Aeronautics and Space Administration",
+    year=1971,
+    section="Equations (1) to (10), program I",
+    license_status="public_domain",
+    url="https://ntrs.nasa.gov/citations/19710021919",
+    note="Head ratio, nozzle area and least suction pressure, read on the printed pages 3 to 5; the sample problem of "
+    "program I is a verification case.",
+)
+FAN_RULE = Source(
+    title="Commission Regulation (EU) 2024/1834: ecodesign requirements for fans",
+    publisher="European Union",
+    year=2024,
+    section="Annex II point 1 and Table 1, Annex III point 8",
+    license_status="open_license",
+    url="https://eur-lex.europa.eu/eli/reg/2024/1834/oj",
+    note="Least efficiency and grades that apply from 24 July 2026, read in the Official Journal text.",
+)
+NOISE_MANUAL = Source(
+    title="UFC 3-450-01: noise and vibration control",
+    publisher="U.S. Department of Defense",
+    year=2022,
+    section="Appendix B, sections B-11 to B-13 and B-16",
+    license_status="public_domain",
+    url="https://www.wbdg.org/FFC/DOD/UFC/ufc_3_450_01_2022.pdf",
+    note="Levels and octave band corrections, read on the printed pages. Its conversion of 7.46 kW per hp is a misprint "
+    "for 0.746 and is not used.",
+)
+ROOM_SOUND = _own(
+    "Sound in a room",
+    "Direct sound that spreads over a part of a sphere plus an even diffuse field, whose power is absorbed by the "
+    "surfaces after the first reflection.",
+)
+JET_FORCE = _own(
+    "Momentum balance", "Pressure times area plus the change of the momentum flow is the force on the part."
+)
+ACOUSTIC_PIPE = _own(
+    "Standing waves in a pipe",
+    "Wave equation of a gas column with open or closed ends, and two volumes joined by a tube as spring and mass.",
+)
+AIR_CYCLE = _own(
+    "Air refrigeration cycle",
+    "Compression, cooling and expansion of an ideal gas with isentropic efficiencies.",
+)
+LEVER = _own("Lever and work", "Moments about the pivot, and the work per stroke times the strokes per time.")
+
+HORSEPOWER = 0.745699872  # kW
+
+
+def octave_levels(overall: float, corrections) -> dict:
+    """Octave band levels as outputs level_31 to level_8000 from an overall level and what to subtract."""
+    return {f"level_{band}": overall - c for band, c in zip(OCTAVES, corrections, strict=True)}
+
+
+OCTAVES = (31, 63, 125, 250, 500, 1000, 2000, 4000, 8000)

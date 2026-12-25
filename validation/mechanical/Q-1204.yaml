@@ -1,0 +1,203 @@
+calculation: mechanical/Q-1204
+cases:
+- id: Q-1204-V1
+  title: Curve that falls all the way
+  kind: hand_calculation
+  source: 'Rated point halfway between 40 and 60 m³/h: 45 m; slope −10/20.'
+  inputs:
+    points:
+    - flow: 0 m**3/h
+      head: 60 m
+    - flow: 20 m**3/h
+      head: 57 m
+    - flow: 40 m**3/h
+      head: 50 m
+    - flow: 60 m**3/h
+      head: 40 m
+    - flow: 80 m**3/h
+      head: 26 m
+    rated_flow: 50 m**3/h
+    required_rise: 0.1
+  expect:
+    no_warnings: true
+    results:
+      shutoff_head:
+        value: 60.0
+        unit: m
+        rel_tol: 1.0e-06
+      rated_head:
+        value: 45.0
+        unit: m
+        rel_tol: 1.0e-06
+      rise_to_shutoff:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_head:
+        value: 60.0
+        unit: m
+        rel_tol: 1.0e-06
+      flow_at_largest_head:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-06
+      hump_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      least_stable_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-06
+      slope_at_rated:
+        value: 0.555555556
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1204-V2
+  title: Curve with a hump
+  kind: hand_calculation
+  source: The head rises from 50 m to 53 m at 30 m³/h.
+  inputs:
+    points:
+    - flow: 0 m**3/h
+      head: 50 m
+    - flow: 15 m**3/h
+      head: 52 m
+    - flow: 30 m**3/h
+      head: 53 m
+    - flow: 45 m**3/h
+      head: 49 m
+    - flow: 60 m**3/h
+      head: 40 m
+    rated_flow: 45 m**3/h
+    required_rise: 0.1
+  expect:
+    warnings:
+    - unstable_curve
+    - rise_too_small
+    results:
+      largest_head:
+        value: 53.0
+        unit: m
+        rel_tol: 1.0e-06
+      flow_at_largest_head:
+        value: 30.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hump_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_stable_flow:
+        value: 30.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      rise_to_shutoff:
+        value: 0.0204081633
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope_at_rated:
+        value: 0.244897959
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1204-V3
+  title: Fan with a saddle
+  kind: hand_calculation
+  source: The dip at 20 lies below the shutoff head; the head rises again up to 40.
+  inputs:
+    points:
+    - flow: 0 m**3/h
+      head: 100 m
+    - flow: 20 m**3/h
+      head: 80 m
+    - flow: 40 m**3/h
+      head: 90 m
+    - flow: 60 m**3/h
+      head: 60 m
+    rated_flow: 30 m**3/h
+  expect:
+    warnings:
+    - unstable_curve
+    - rated_point_unstable
+    results:
+      largest_head:
+        value: 100.0
+        unit: m
+        rel_tol: 1.0e-06
+      hump_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      least_stable_flow:
+        value: 40.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      rated_head:
+        value: 85.0
+        unit: m
+        rel_tol: 1.0e-06
+      slope_at_rated:
+        value: -0.176470588
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1204-B1
+  title: Flat start
+  kind: boundary
+  source: Two equal heads count as not falling.
+  inputs:
+    points:
+    - flow: 0 m**3/h
+      head: 50 m
+    - flow: 10 m**3/h
+      head: 50 m
+    - flow: 20 m**3/h
+      head: 40 m
+    rated_flow: 20 m**3/h
+  expect:
+    warnings:
+    - unstable_curve
+    results:
+      least_stable_flow:
+        value: 10.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_at_largest_head:
+        value: 10.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hump_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      rise_to_shutoff:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1204-R1
+  title: No shutoff point
+  kind: reject
+  source: The curve starts at 10 m³/h.
+  inputs:
+    points:
+    - flow: 10 m**3/h
+      head: 50 m
+    - flow: 20 m**3/h
+      head: 45 m
+    - flow: 30 m**3/h
+      head: 40 m
+    rated_flow: 20 m**3/h
+  expect_error: invalid_value
+- id: Q-1204-R2
+  title: Rated flow beyond the curve
+  kind: reject
+  source: 70 against 60 m³/h.
+  inputs:
+    points:
+    - flow: 0 m**3/h
+      head: 50 m
+    - flow: 30 m**3/h
+      head: 45 m
+    - flow: 60 m**3/h
+      head: 40 m
+    rated_flow: 70 m**3/h
+  expect_error: out_of_scope

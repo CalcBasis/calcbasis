@@ -1,0 +1,234 @@
+calculation: mechanical/K-4202
+cases:
+- id: K-4202-V1
+  title: Upright back stay, level pull
+  kind: hand_calculation
+  source: 'Strut 3-4-5: moments about the feet give D = 200·5/3 and Z = 200·4/3.'
+  inputs:
+    luffing_pull:
+      value: 200.0
+      unit: kN
+    rope_angle:
+      value: 0.0
+      unit: deg
+    height:
+      value: 4.0
+      unit: m
+    top_position:
+      value: -3.0
+      unit: m
+    front_foot:
+      value: 0.0
+      unit: m
+    rear_foot:
+      value: -3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      front_force:
+        value: 333.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_force:
+        value: 266.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      front_length:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      rear_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      front_foot_down:
+        value: 266.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_foot_up:
+        value: 266.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      head_horizontal:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      head_vertical:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-4202-V2
+  title: Rope to a winch below the head
+  kind: hand_calculation
+  source: 'Ten parts with 0.9: 22.2 kN straight down. The stay gets H·4/3, the strut takes H and all of V.'
+  inputs:
+    luffing_pull:
+      value: 200.0
+      unit: kN
+    rope_angle:
+      value: 20.0
+      unit: deg
+    height:
+      value: 4.0
+      unit: m
+    top_position:
+      value: -3.0
+      unit: m
+    front_foot:
+      value: 0.0
+      unit: m
+    rear_foot:
+      value: -3.0
+      unit: m
+    rope_parts:
+      value: 10
+      unit: '1'
+    reeving_efficiency:
+      value: 0.9
+      unit: '1'
+    winch_position:
+      value: -3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      winch_rope_pull:
+        value: 22.2222222
+        unit: kN
+        rel_tol: 1.0e-06
+      head_horizontal:
+        value: 187.938524
+        unit: kN
+        rel_tol: 1.0e-06
+      head_vertical:
+        value: 90.6262509
+        unit: kN
+        rel_tol: 1.0e-06
+      front_force:
+        value: 313.230874
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_force:
+        value: 159.958448
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4202-V3
+  title: Leaning back stay, ropes that rise to the boom
+  kind: cross_check
+  source: Two equations of the head joint solved as a matrix.
+  inputs:
+    luffing_pull:
+      value: 150.0
+      unit: kN
+    rope_angle:
+      value: -10.0
+      unit: deg
+    height:
+      value: 6.0
+      unit: m
+    top_position:
+      value: -5.0
+      unit: m
+    front_foot:
+      value: 0.0
+      unit: m
+    rear_foot:
+      value: -7.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      front_force:
+        value: 155.132483
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_force:
+        value: 153.078801
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4202-B1
+  title: Pull in line with the strut
+  kind: boundary
+  source: 'The ropes pull along the strut: the back stay has no force.'
+  inputs:
+    luffing_pull:
+      value: 200.0
+      unit: kN
+    rope_angle:
+      value: 53.1301023542
+      unit: deg
+    height:
+      value: 4.0
+      unit: m
+    top_position:
+      value: -3.0
+      unit: m
+    front_foot:
+      value: 0.0
+      unit: m
+    rear_foot:
+      value: -3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      rear_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      front_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4202-R1
+  title: Feet in the wrong order
+  kind: reject
+  source: The back stay stands in front of the strut.
+  inputs:
+    luffing_pull:
+      value: 200.0
+      unit: kN
+    rope_angle:
+      value: 0.0
+      unit: deg
+    height:
+      value: 4.0
+      unit: m
+    top_position:
+      value: -3.0
+      unit: m
+    front_foot:
+      value: -3.0
+      unit: m
+    rear_foot:
+      value: 0.0
+      unit: m
+  expect_error: invalid_value
+- id: K-4202-R2
+  title: Parts without a winch position
+  kind: reject
+  source: The direction of the rope is missing.
+  inputs:
+    luffing_pull:
+      value: 200.0
+      unit: kN
+    rope_angle:
+      value: 0.0
+      unit: deg
+    height:
+      value: 4.0
+      unit: m
+    top_position:
+      value: -3.0
+      unit: m
+    front_foot:
+      value: 0.0
+      unit: m
+    rear_foot:
+      value: -3.0
+      unit: m
+    rope_parts:
+      value: 8
+      unit: '1'
+  expect_error: missing_input

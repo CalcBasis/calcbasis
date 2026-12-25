@@ -1,0 +1,391 @@
+calculation: mechanical/C-8306
+cases:
+- id: C-8306-V1
+  title: 'Jolter: 60 blows a minute'
+  kind: hand_calculation
+  source: Steady state of a mass on a spring whose speed jumps by I/m at each blow, from two equations.
+  inputs:
+    method: repeated_blows
+    stiffness:
+      value: 400000.0
+      unit: kN/m
+    mass:
+      value: 100.0
+      unit: t
+    blow_rate:
+      value: 60.0
+      unit: rpm
+    impulse:
+      value: 3.0
+      unit: kN*s
+    total_weight:
+      value: 1000.0
+      unit: kN
+    base_area:
+      value: 20.0
+      unit: m**2
+    allowed_pressure:
+      value: 150.0
+      unit: kPa
+  expect:
+    warnings:
+    - multiple_of_rate
+    results:
+      displacement:
+        value: 1.15480074
+        unit: mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 10.0658424
+        unit: Hz
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 10.0658424
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_force:
+        value: 923.840588
+        unit: kN
+        rel_tol: 1.0e-06
+      ground_pressure:
+        value: 96.1920294
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.1600245
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8306-V2
+  title: Falling weight, blows near the natural frequency
+  kind: hand_calculation
+  source: I = 20/9.80665·2 = 4.079 kN·s; the same steady state.
+  inputs:
+    method: repeated_blows
+    stiffness:
+      value: 200000.0
+      unit: kN/m
+    mass:
+      value: 80.0
+      unit: t
+    blow_rate:
+      value: 400.0
+      unit: rpm
+    falling_weight:
+      value: 20.0
+      unit: kN
+    impact_speed:
+      value: 2.0
+      unit: m/s
+    allowed_displacement:
+      value: 0.5
+      unit: mm
+  expect:
+    warnings:
+    - near_resonance
+    - vibration_too_large
+    results:
+      displacement:
+        value: 0.892044457
+        unit: mm
+        rel_tol: 1.0e-06
+      dynamic_force:
+        value: 356.817783
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8306-V3
+  title: Stamping press, half-sine blow
+  kind: hand_calculation
+  source: The largest response from Duhamel's integral on a grid of 400000 steps.
+  inputs:
+    method: single_blow
+    stiffness:
+      value: 360000.0
+      unit: kN/m
+    mass:
+      value: 90.0
+      unit: t
+    peak_force:
+      value: 500.0
+      unit: kN
+    pulse: half_sine
+    pulse_time:
+      value: 79.4767061264
+      unit: ms
+  expect:
+    no_warnings: true
+    results:
+      dynamic_factor:
+        value: 1.76832709
+        unit: '1'
+        rel_tol: 0.0001
+      pulse_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_force:
+        value: 1768.32709
+        unit: kN
+        rel_tol: 0.0001
+      displacement:
+        value: 2.45600985
+        unit: mm
+        rel_tol: 0.0001
+- id: C-8306-V4
+  title: Triangular blow, longer than the period
+  kind: hand_calculation
+  source: The largest response from Duhamel's integral on a grid of 400000 steps.
+  inputs:
+    method: single_blow
+    stiffness:
+      value: 360000.0
+      unit: kN/m
+    mass:
+      value: 90.0
+      unit: t
+    peak_force:
+      value: 500.0
+      unit: kN
+    pulse: triangular
+    pulse_time:
+      value: 119.21505919
+      unit: ms
+  expect:
+    no_warnings: true
+    results:
+      dynamic_factor:
+        value: 1.61831569
+        unit: '1'
+        rel_tol: 0.0001
+      pulse_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_force:
+        value: 1618.31569
+        unit: kN
+        rel_tol: 0.0001
+      displacement:
+        value: 2.24766069
+        unit: mm
+        rel_tol: 0.0001
+- id: C-8306-V5
+  title: Long half-sine blow
+  kind: hand_calculation
+  source: The largest response from Duhamel's integral on a grid of 400000 steps.
+  inputs:
+    method: single_blow
+    stiffness:
+      value: 360000.0
+      unit: kN/m
+    mass:
+      value: 90.0
+      unit: t
+    peak_force:
+      value: 500.0
+      unit: kN
+    pulse: half_sine
+    pulse_time:
+      value: 188.75717705
+      unit: ms
+  expect:
+    no_warnings: true
+    results:
+      dynamic_factor:
+        value: 1.31089934
+        unit: '1'
+        rel_tol: 0.0001
+      pulse_ratio:
+        value: 1.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_force:
+        value: 1310.89934
+        unit: kN
+        rel_tol: 0.0001
+      displacement:
+        value: 1.82069352
+        unit: mm
+        rel_tol: 0.0001
+- id: C-8306-V6
+  title: Short triangular blow
+  kind: hand_calculation
+  source: The largest response from Duhamel's integral on a grid of 400000 steps.
+  inputs:
+    method: single_blow
+    stiffness:
+      value: 360000.0
+      unit: kN/m
+    mass:
+      value: 90.0
+      unit: t
+    peak_force:
+      value: 500.0
+      unit: kN
+    pulse: triangular
+    pulse_time:
+      value: 24.8364706645
+      unit: ms
+  expect:
+    no_warnings: true
+    results:
+      dynamic_factor:
+        value: 0.733039852
+        unit: '1'
+        rel_tol: 0.0001
+      pulse_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_force:
+        value: 733.039852
+        unit: kN
+        rel_tol: 0.0001
+      displacement:
+        value: 1.01811091
+        unit: mm
+        rel_tol: 0.0001
+- id: C-8306-V7
+  title: Short rectangular blow
+  kind: hand_calculation
+  source: The largest response from Duhamel's integral on a grid of 400000 steps.
+  inputs:
+    method: single_blow
+    stiffness:
+      value: 360000.0
+      unit: kN/m
+    mass:
+      value: 90.0
+      unit: t
+    peak_force:
+      value: 500.0
+      unit: kN
+    pulse: rectangular
+    pulse_time:
+      value: 19.8691765316
+      unit: ms
+  expect:
+    no_warnings: true
+    results:
+      dynamic_factor:
+        value: 1.17557686
+        unit: '1'
+        rel_tol: 0.0001
+      pulse_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_force:
+        value: 1175.57686
+        unit: kN
+        rel_tol: 0.0001
+      displacement:
+        value: 1.63274564
+        unit: mm
+        rel_tol: 0.0001
+- id: C-8306-V8
+  title: Press on steel columns on rock
+  kind: hand_calculation
+  source: δ = 800·3/(2.06·10⁸·0.05) = 0.233 mm; V = 2π·1.5·0.2 = 1.885 m/s; η = V/√(g·δ).
+  inputs:
+    method: press_on_columns
+    peak_force:
+      value: 100.0
+      unit: kN
+    machine_weight:
+      value: 800.0
+      unit: kN
+    column_height:
+      value: 3.0
+      unit: m
+    column_area:
+      value: 0.05
+      unit: m**2
+    column_modulus:
+      value: 206000.0
+      unit: MPa
+    stroke:
+      value: 0.2
+      unit: m
+    blow_rate:
+      value: 90.0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      dynamic_factor:
+        value: 39.4324514
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_force:
+        value: 7886.49028
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8306-B1
+  title: Half-sine blow of half a period
+  kind: boundary
+  source: The limit is π/2.
+  inputs:
+    method: single_blow
+    stiffness:
+      value: 360000.0
+      unit: kN/m
+    mass:
+      value: 90.0
+      unit: t
+    peak_force:
+      value: 500.0
+      unit: kN
+    pulse: half_sine
+    pulse_time:
+      value: 49.672941329
+      unit: ms
+    fatigue_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      dynamic_factor:
+        value: 1.57079633
+        unit: '1'
+        rel_tol: 1.0e-05
+      dynamic_force:
+        value: 785.398163
+        unit: kN
+        rel_tol: 1.0e-05
+- id: C-8306-R1
+  title: Blows at the natural frequency
+  kind: reject
+  source: The vibration grows without end.
+  inputs:
+    method: repeated_blows
+    stiffness:
+      value: 3947.84176044
+      unit: kN/m
+    mass:
+      value: 100.0
+      unit: t
+    blow_rate:
+      value: 60.0
+      unit: rpm
+    impulse:
+      value: 1.0
+      unit: kN*s
+  expect_error: out_of_scope
+- id: C-8306-R2
+  title: One blow without a shape
+  kind: reject
+  source: The shape is missing.
+  inputs:
+    method: single_blow
+    stiffness:
+      value: 360000.0
+      unit: kN/m
+    mass:
+      value: 90.0
+      unit: t
+    peak_force:
+      value: 500.0
+      unit: kN
+    pulse_time:
+      value: 10.0
+      unit: ms
+  expect_error: missing_input

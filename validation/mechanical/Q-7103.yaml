@@ -1,0 +1,174 @@
+calculation: mechanical/Q-7103
+cases:
+- id: Q-7103-V1
+  title: Same speed
+  kind: cross_check
+  source: Work of the polytropic path integrated over the pressure.
+  inputs:
+    points: &id001
+    - flow: 8000 m**3/h
+      work: 60 kJ/kg
+      efficiency: 0.76
+    - flow: 10000 m**3/h
+      work: 55 kJ/kg
+      efficiency: 0.8
+    - flow: 12000 m**3/h
+      work: 44 kJ/kg
+      efficiency: 0.76
+    reference_speed: 10000 rpm
+    speed: 10000 rpm
+    flow: 10000 m**3/h
+    inlet_pressure: 1000 kPa
+    inlet_temperature: 30 degC
+    molar_mass: 20 g/mol
+    heat_capacity_ratio: 1.27
+    impeller_diameter: 500 mm
+    reference_sound_speed: 400 m/s
+  expect:
+    no_warnings: true
+    results:
+      pressure_ratio:
+        value: 1.51120914
+        unit: '1'
+        rel_tol: 1.0e-06
+      discharge_pressure:
+        value: 1511.20914
+        unit: kPa
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 65.1583558
+        unit: degC
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 79348.4117
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      gas_power:
+        value: 1515.33425
+        unit: kW
+        rel_tol: 1.0e-06
+      mach:
+        value: 0.654388841
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_mach:
+        value: 0.654498469
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7103-V2
+  title: Lighter gas at 110 % speed
+  kind: cross_check
+  source: '9900 m³/h correspond to 9000 at the old speed: head halfway between 60 and 55, times 1.21.'
+  inputs:
+    points: *id001
+    reference_speed: 10000 rpm
+    speed: 11000 rpm
+    flow: 9900 m**3/h
+    inlet_pressure: 900 kPa
+    inlet_temperature: 30 degC
+    molar_mass: 16 g/mol
+    heat_capacity_ratio: 1.31
+    compressibility: 0.95
+    impeller_diameter: 500 mm
+    reference_sound_speed: 350 m/s
+  expect:
+    warnings:
+    - mach_differs
+    results:
+      equivalent_flow:
+        value: 9000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      polytropic_head:
+        value: 69.575
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      polytropic_efficiency:
+        value: 0.78
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 1.54481214
+        unit: '1'
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 72.7573915
+        unit: degC
+        rel_tol: 1.0e-06
+      gas_power:
+        value: 1475.15765
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-7103-B1
+  title: Last point of the curve
+  kind: boundary
+  source: 12000 m³/h.
+  inputs:
+    points: *id001
+    reference_speed: 10000 rpm
+    speed: 10000 rpm
+    flow: 12000 m**3/h
+    inlet_pressure: 1000 kPa
+    inlet_temperature: 30 degC
+    molar_mass: 20 g/mol
+    heat_capacity_ratio: 1.27
+  expect:
+    no_warnings: true
+    results:
+      polytropic_head:
+        value: 44.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      polytropic_efficiency:
+        value: 0.76
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7103-R1
+  title: Below the curve
+  kind: reject
+  source: 7000 m³/h would surge.
+  inputs:
+    points: *id001
+    reference_speed: 10000 rpm
+    speed: 10000 rpm
+    flow: 7000 m**3/h
+    inlet_pressure: 1000 kPa
+    inlet_temperature: 30 degC
+    molar_mass: 20 g/mol
+    heat_capacity_ratio: 1.27
+  expect_error: out_of_scope
+- id: Q-7103-R2
+  title: Points not sorted
+  kind: reject
+  source: The flow falls.
+  inputs:
+    points:
+    - flow: 10000 m**3/h
+      work: 55 kJ/kg
+      efficiency: 0.8
+    - flow: 8000 m**3/h
+      work: 60 kJ/kg
+      efficiency: 0.76
+    reference_speed: 10000 rpm
+    speed: 10000 rpm
+    flow: 10000 m**3/h
+    inlet_pressure: 1000 kPa
+    inlet_temperature: 30 degC
+    molar_mass: 20 g/mol
+    heat_capacity_ratio: 1.27
+  expect_error: invalid_value
+- id: Q-7103-R3
+  title: Sound speed without a diameter
+  kind: reject
+  source: No tip speed.
+  inputs:
+    points: *id001
+    reference_speed: 10000 rpm
+    speed: 10000 rpm
+    flow: 10000 m**3/h
+    inlet_pressure: 1000 kPa
+    inlet_temperature: 30 degC
+    molar_mass: 20 g/mol
+    heat_capacity_ratio: 1.27
+    reference_sound_speed: 400 m/s
+  expect_error: missing_input

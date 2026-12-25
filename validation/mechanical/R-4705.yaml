@@ -1,0 +1,801 @@
+calculation: mechanical/R-4705
+cases:
+- id: R-4705-V1
+  title: Braced column that is slender both ways
+  kind: hand_calculation
+  source: IS 456:2000, 39.7.1, with P_u·l_e²/(2000·D) for the added moment.
+  inputs:
+    sway: 'no'
+    axial_force:
+      value: 1200.0
+      unit: kN
+    height:
+      value: 450.0
+      unit: mm
+    width:
+      value: 350.0
+      unit: mm
+    length:
+      value: 7.0
+      unit: m
+    effective_length_x:
+      value: 6.2
+      unit: m
+    effective_length_y:
+      value: 5.6
+      unit: m
+    large_moment_x:
+      value: 80.0
+      unit: kN*m
+    small_moment_x:
+      value: 30.0
+      unit: kN*m
+    large_moment_y:
+      value: 45.0
+      unit: kN*m
+    small_moment_y:
+      value: -20.0
+      unit: kN*m
+    steel_area:
+      value: 4000.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    balanced_force_x:
+      value: 700.0
+      unit: kN
+    balanced_force_y:
+      value: 600.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 3317.25
+        unit: kN
+        rel_tol: 1.0e-06
+      slenderness_x:
+        value: 13.7777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_x:
+        value: 0.808959786
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_moment_x:
+        value: 41.4618856
+        unit: kN*m
+        rel_tol: 1.0e-06
+      initial_moment_x:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_x:
+        value: 34.8
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_x:
+        value: 101.461886
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_y:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_y:
+        value: 0.779188518
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_moment_y:
+        value: 41.8891747
+        unit: kN*m
+        rel_tol: 1.0e-06
+      initial_moment_y:
+        value: 19.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_y:
+        value: 30.8
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_y:
+        value: 72.6891747
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4705-V2
+  title: Column that can sway
+  kind: hand_calculation
+  source: IS 456:2000, 39.7.1, with P_u·l_e²/(2000·D) for the added moment.
+  inputs:
+    sway: 'yes'
+    axial_force:
+      value: 900.0
+      unit: kN
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    length:
+      value: 5.0
+      unit: m
+    effective_length_x:
+      value: 8.0
+      unit: m
+    effective_length_y:
+      value: 7.5
+      unit: m
+    large_moment_x:
+      value: 150.0
+      unit: kN*m
+    small_moment_x:
+      value: 60.0
+      unit: kN*m
+    large_moment_y:
+      value: 60.0
+      unit: kN*m
+    small_moment_y:
+      value: 0.0
+      unit: kN*m
+    steel_area:
+      value: 5000.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    balanced_force_x:
+      value: 1000.0
+      unit: kN
+    balanced_force_y:
+      value: 1000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 5182.5
+        unit: kN
+        rel_tol: 1.0e-06
+      slenderness_x:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_moment_x:
+        value: 57.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      initial_moment_x:
+        value: 150.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_x:
+        value: 24.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_x:
+        value: 207.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_y:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_moment_y:
+        value: 50.625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      initial_moment_y:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_y:
+        value: 24.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_y:
+        value: 110.625
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4705-V3
+  title: Load across the column
+  kind: hand_calculation
+  source: IS 456:2000, 39.7.1, with P_u·l_e²/(2000·D) for the added moment.
+  inputs:
+    sway: 'no'
+    axial_force:
+      value: 1000.0
+      unit: kN
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    length:
+      value: 6.0
+      unit: m
+    effective_length_x:
+      value: 5.0
+      unit: m
+    effective_length_y:
+      value: 5.0
+      unit: m
+    large_moment_x:
+      value: 60.0
+      unit: kN*m
+    small_moment_x:
+      value: 0.0
+      unit: kN*m
+    large_moment_y:
+      value: 20.0
+      unit: kN*m
+    small_moment_y:
+      value: 20.0
+      unit: kN*m
+    steel_area:
+      value: 3200.0
+      unit: mm**2
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    cross_loads: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 2760.0
+        unit: kN
+        rel_tol: 1.0e-06
+      slenderness_x:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_moment_x:
+        value: 31.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      initial_moment_x:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_x:
+        value: 25.3333333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_x:
+        value: 91.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_y:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_moment_y:
+        value: 31.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      initial_moment_y:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_y:
+        value: 25.3333333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_y:
+        value: 56.5833333
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4705-P1
+  title: Example 9 of SP 16
+  kind: published
+  source: 'SP 16:1980, Example 9: added moments 42.4 and 37.3 kN·m, k = 0.625 and 0.592, least moments 41.0 and 36.0, design moments 83.4 and 73.3 kN·m.'
+  inputs:
+    sway: 'no'
+    axial_force:
+      value: 1500.0
+      unit: kN
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    length:
+      value: 7.0
+      unit: m
+    effective_length_x:
+      value: 6.0
+      unit: m
+    effective_length_y:
+      value: 5.0
+      unit: m
+    large_moment_x:
+      value: 40.0
+      unit: kN*m
+    small_moment_x:
+      value: -22.5
+      unit: kN*m
+    large_moment_y:
+      value: 30.0
+      unit: kN*m
+    small_moment_y:
+      value: -20.0
+      unit: kN*m
+    steel_area:
+      value: 3600.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    balanced_force_x:
+      value: 779.0
+      unit: kN
+    balanced_force_y:
+      value: 672.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      added_moment_x:
+        value: 42.4
+        unit: kN*m
+        rel_tol: 0.01
+      added_moment_y:
+        value: 37.3
+        unit: kN*m
+        rel_tol: 0.012
+      reduction_x:
+        value: 0.625
+        unit: '1'
+        rel_tol: 0.005
+      reduction_y:
+        value: 0.592
+        unit: '1'
+        rel_tol: 0.005
+      least_moment_x:
+        value: 41.0
+        unit: kN*m
+        rel_tol: 0.001
+      least_moment_y:
+        value: 36.0
+        unit: kN*m
+        rel_tol: 0.001
+      design_moment_x:
+        value: 83.4
+        unit: kN*m
+        rel_tol: 0.005
+      design_moment_y:
+        value: 73.3
+        unit: kN*m
+        rel_tol: 0.006
+- id: R-4705-B1
+  title: Slenderness of 12 in one direction
+  kind: boundary
+  source: IS 456:2000, 39.7.1, with P_u·l_e²/(2000·D) for the added moment. 12 counts as slender.
+  inputs:
+    sway: 'no'
+    axial_force:
+      value: 1000.0
+      unit: kN
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    length:
+      value: 5.0
+      unit: m
+    effective_length_x:
+      value: 6.0
+      unit: m
+    effective_length_y:
+      value: 4.0
+      unit: m
+    large_moment_x:
+      value: 90.0
+      unit: kN*m
+    small_moment_x:
+      value: 20.0
+      unit: kN*m
+    large_moment_y:
+      value: 30.0
+      unit: kN*m
+    small_moment_y:
+      value: 10.0
+      unit: kN*m
+    steel_area:
+      value: 4000.0
+      unit: mm**2
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 3450.0
+        unit: kN
+        rel_tol: 1.0e-06
+      slenderness_x:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_moment_x:
+        value: 36.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      initial_moment_x:
+        value: 62.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_x:
+        value: 26.6666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_x:
+        value: 98.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_y:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_moment_y:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      initial_moment_y:
+        value: 22.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_y:
+        value: 23.3333333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_y:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4705-B2
+  title: Short both ways
+  kind: boundary
+  source: IS 456:2000, 39.7.1, with P_u·l_e²/(2000·D) for the added moment.
+  inputs:
+    sway: 'no'
+    axial_force:
+      value: 1000.0
+      unit: kN
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    length:
+      value: 3.5
+      unit: m
+    effective_length_x:
+      value: 3.0
+      unit: m
+    effective_length_y:
+      value: 3.0
+      unit: m
+    large_moment_x:
+      value: 90.0
+      unit: kN*m
+    small_moment_x:
+      value: 20.0
+      unit: kN*m
+    large_moment_y:
+      value: 30.0
+      unit: kN*m
+    small_moment_y:
+      value: 10.0
+      unit: kN*m
+    steel_area:
+      value: 4000.0
+      unit: mm**2
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    warnings:
+    - short_column
+    results:
+      axial_strength:
+        value: 4012.5
+        unit: kN
+        rel_tol: 1.0e-06
+      slenderness_x:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_moment_x:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      initial_moment_x:
+        value: 62.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_x:
+        value: 23.6666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_x:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_y:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_moment_y:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      initial_moment_y:
+        value: 22.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_y:
+        value: 23.6666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_y:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4705-B3
+  title: Balanced force above the axial force
+  kind: boundary
+  source: IS 456:2000, 39.7.1, with P_u·l_e²/(2000·D) for the added moment. The reduction stays at 1.
+  inputs:
+    sway: 'no'
+    axial_force:
+      value: 400.0
+      unit: kN
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    length:
+      value: 6.0
+      unit: m
+    effective_length_x:
+      value: 6.0
+      unit: m
+    effective_length_y:
+      value: 6.0
+      unit: m
+    large_moment_x:
+      value: 60.0
+      unit: kN*m
+    small_moment_x:
+      value: 0.0
+      unit: kN*m
+    large_moment_y:
+      value: 20.0
+      unit: kN*m
+    small_moment_y:
+      value: 0.0
+      unit: kN*m
+    steel_area:
+      value: 3200.0
+      unit: mm**2
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    balanced_force_x:
+      value: 800.0
+      unit: kN
+    balanced_force_y:
+      value: 800.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 2760.0
+        unit: kN
+        rel_tol: 1.0e-06
+      slenderness_x:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_moment_x:
+        value: 18.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      initial_moment_x:
+        value: 36.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_x:
+        value: 10.1333333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_x:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_y:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_moment_y:
+        value: 18.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      initial_moment_y:
+        value: 12.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_y:
+        value: 10.1333333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_y:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4705-R1
+  title: Column too slender
+  kind: reject
+  source: Above 60.
+  inputs:
+    sway: 'no'
+    axial_force: &id001
+      value: 1200.0
+      unit: kN
+    height: &id002
+      value: 450.0
+      unit: mm
+    width: &id003
+      value: 350.0
+      unit: mm
+    length: &id004
+      value: 7.0
+      unit: m
+    effective_length_x: &id005
+      value: 6.2
+      unit: m
+    effective_length_y:
+      value: 22.0
+      unit: m
+    large_moment_x: &id006
+      value: 80.0
+      unit: kN*m
+    small_moment_x: &id013
+      value: 30.0
+      unit: kN*m
+    large_moment_y: &id007
+      value: 45.0
+      unit: kN*m
+    small_moment_y: &id008
+      value: -20.0
+      unit: kN*m
+    steel_area: &id009
+      value: 4000.0
+      unit: mm**2
+    concrete_strength: &id010
+      value: 30.0
+      unit: MPa
+    yield_strength: &id011
+      value: 415.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-4705-R2
+  title: Smaller moment above the larger one
+  kind: reject
+  source: The larger one goes first.
+  inputs:
+    sway: 'no'
+    axial_force: *id001
+    height: *id002
+    width: *id003
+    length: *id004
+    effective_length_x: *id005
+    effective_length_y: &id012
+      value: 5.6
+      unit: m
+    large_moment_x: *id006
+    small_moment_x:
+      value: -90.0
+      unit: kN*m
+    large_moment_y: *id007
+    small_moment_y: *id008
+    steel_area: *id009
+    concrete_strength: *id010
+    yield_strength: *id011
+  expect_error: invalid_value
+- id: R-4705-R3
+  title: Balanced force above the strength
+  kind: reject
+  source: P_b must be below P_uz.
+  inputs:
+    sway: 'no'
+    axial_force: *id001
+    height: *id002
+    width: *id003
+    length: *id004
+    effective_length_x: *id005
+    effective_length_y: *id012
+    large_moment_x: *id006
+    small_moment_x: *id013
+    large_moment_y: *id007
+    small_moment_y: *id008
+    steel_area: *id009
+    concrete_strength: *id010
+    yield_strength: *id011
+    balanced_force_x:
+      value: 5000.0
+      unit: kN
+  expect_error: invalid_value

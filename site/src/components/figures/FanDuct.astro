@@ -1,0 +1,17 @@
+---
+/** A fan between two ducts. Slots: ps1, ps2 (static pressures), A1, A2 (duct areas), Q (flow), pd2 (velocity pressure), P (shaft power). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Air passes a duct, a fan and a second duct; gauges show the static pressure in both ducts.">
+  <Defs />
+  <path d="M30 100 H180 V180 H30 M280 112 H430 M280 168 H430" fill="none" stroke="#14232b" stroke-width="2" /><circle cx="230" cy="140" r="56" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="2" fill="none"><path d="M230 140 Q246 116 230 96 M230 140 Q262 148 274 128 M230 140 Q230 168 252 180 M230 140 Q206 158 212 182 M230 140 Q202 134 186 152 M230 140 Q212 118 194 118" /></g><circle cx="230" cy="140" r="7" fill="#14232b" />
+  <path d="M100 100 V62 M350 112 V62" stroke="#3a4a52" stroke-width="1.5" /><circle cx="100" cy="50" r="13" fill="#ffffff" stroke="#14232b" stroke-width="2" /><circle cx="350" cy="50" r="13" fill="#ffffff" stroke="#14232b" stroke-width="2" /><path d="M100 50 L92 43 M350 50 L358 43" stroke="#b93a0a" stroke-width="1.5" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="40" y1="140" x2="150" y2="140" marker-end="url(#ah)" /><line x1="300" y1="140" x2="410" y2="140" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="238" x2="230" y2="200" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="102" x2="60" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="420" y1="114" x2="420" y2="166" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.ps1} x={120} y={54} /><Sym s={l.ps2} x={370} y={54} /><Sym s={l.A1} x={50} y={166} anchor="end" /><Sym s={l.A2} x={414} y={184} anchor="end" /><Sym s={l.Q} x={110} y={130} anchor="middle" /><Sym s={l.pd2} x={345} y={130} anchor="middle" /><Sym s={l.P} x={240} y={230} /></g>
+  <g class="note"></g>
+</svg>

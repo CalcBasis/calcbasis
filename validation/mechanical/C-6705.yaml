@@ -1,0 +1,224 @@
+calculation: mechanical/C-6705
+cases:
+- id: C-6705-V1
+  title: End-bearing bored pile
+  kind: hand_calculation
+  source: 3000·20/(30·10⁶·0.5) m = 4 mm.
+  inputs:
+    load:
+      value: 3000.0
+      unit: kN
+    pile_length:
+      value: 20.0
+      unit: m
+    area:
+      value: 0.5
+      unit: m**2
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shortening:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      full_shortening:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stiffness:
+        value: 750000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-6705-V2
+  title: Friction pile of 50 diameters
+  kind: cross_check
+  source: Even friction uses the load up along the pile; the strain is summed along its length.
+  inputs:
+    load:
+      value: 2000.0
+      unit: kN
+    pile_length:
+      value: 30.0
+      unit: m
+    area:
+      value: 0.36
+      unit: m**2
+    elastic_modulus:
+      value: 32000.0
+      unit: MPa
+    pile_kind: friction
+    pile_size:
+      value: 0.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shortening_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortening:
+        value: 2.60416667
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6705-V3
+  title: Friction pile of 40 diameters
+  kind: hand_calculation
+  source: Midway between 2/3 and 1/2.
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    pile_length:
+      value: 16.0
+      unit: m
+    area:
+      value: 0.16
+      unit: m**2
+    elastic_modulus:
+      value: 36000.0
+      unit: MPa
+    pile_kind: friction
+    pile_size:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shortening_factor:
+        value: 0.583333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortening:
+        value: 1.62037037
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6705-V4
+  title: Steel pile to GEC 12
+  kind: hand_calculation
+  source: 'US units: 200 kip·720 in/(26.1 in²·29 000 ksi).'
+  inputs:
+    load:
+      value: 889.644323052
+      unit: kN
+    pile_length:
+      value: 18.288
+      unit: m
+    area:
+      value: 0.016838676
+      unit: m**2
+    elastic_modulus:
+      value: 199947.961502
+      unit: MPa
+    method: gec12
+  expect:
+    no_warnings: true
+    results:
+      shortening:
+        value: 4.83234245
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6705-B1
+  title: Friction pile of 30 diameters
+  kind: boundary
+  source: The full 2/3, as with friction that grows evenly with depth.
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    pile_length:
+      value: 12.0
+      unit: m
+    area:
+      value: 0.16
+      unit: m**2
+    elastic_modulus:
+      value: 36000.0
+      unit: MPa
+    pile_kind: friction
+    pile_size:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shortening_factor:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6705-B2
+  title: Very long friction pile
+  kind: boundary
+  source: Above 50 diameters the factor stays at 1/2.
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    pile_length:
+      value: 40.0
+      unit: m
+    area:
+      value: 0.16
+      unit: m**2
+    elastic_modulus:
+      value: 36000.0
+      unit: MPa
+    pile_kind: friction
+    pile_size:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shortening_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6705-R1
+  title: Friction pile without its diameter
+  kind: reject
+  source: pile_size is missing.
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    pile_length:
+      value: 40.0
+      unit: m
+    area:
+      value: 0.16
+      unit: m**2
+    elastic_modulus:
+      value: 36000.0
+      unit: MPa
+    pile_kind: friction
+  expect_error: missing_input
+- id: C-6705-R2
+  title: No load
+  kind: reject
+  source: The load must be above zero.
+  inputs:
+    load:
+      value: 0.0
+      unit: kN
+    pile_length:
+      value: 40.0
+      unit: m
+    area:
+      value: 0.16
+      unit: m**2
+    elastic_modulus:
+      value: 36000.0
+      unit: MPa
+  expect_error: out_of_scope

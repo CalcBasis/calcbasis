@@ -1,0 +1,541 @@
+calculation: mechanical/A-7014
+cases:
+- id: A-7014-V1
+  title: Ground toe of a transverse attachment, 45 MPa
+  kind: hand_calculation
+  source: Δσ_5 = 36·20^(1/3.4) = 86.888 MPa, Δσ_C,i = 46.8 MPa, m_i = ln 20/ln(86.888/46.8) = 4.8417. 45 MPa lies below 46.8,
+    so N_i is the old life at 45/1.3 = 34.615 MPa.
+  inputs:
+    category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    treatment: grinding
+    improvement_factor:
+      value: 1.3
+      unit: '1'
+    gamma_mf:
+      value: 1.0
+      unit: '1'
+    stress_range:
+      value: 45.0
+      unit: MPa
+    thickness:
+      value: 12.0
+      unit: mm
+    undercut:
+      value: 0.0
+      unit: mm
+  expect:
+    warnings:
+    - verify_by_tests
+    results:
+      improved_category:
+        value: 46.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      improved_slope:
+        value: 4.84171691
+        unit: '1'
+        rel_tol: 1.0e-06
+      improved_limit:
+        value: 35.7441253
+        unit: MPa
+        rel_tol: 1.0e-06
+      improved_cut_off:
+        value: 20.5245287
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_start:
+        value: 86.8877161
+        unit: MPa
+        rel_tol: 1.0e-06
+      life:
+        value: 2285300.68
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_before:
+        value: 936560.746
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_gain:
+        value: 2.44009872
+        unit: '1'
+        rel_tol: 1.0e-06
+      grinding_depth:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_depth:
+        value: 0.6
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-7014-V2
+  title: Strength at 500 000 cycles after peening
+  kind: hand_calculation
+  source: The point lies log(5)/log(20) = 0.53724 of the way from 100 000 to 2 million cycles; the gain there is 1.25^0.53724.
+  inputs:
+    category:
+      value: 45.0
+      unit: MPa
+    slope:
+      value: 4.3
+      unit: '1'
+    treatment: peening
+    improvement_factor:
+      value: 1.25
+      unit: '1'
+    gamma_mf:
+      value: 1.1
+      unit: '1'
+    cycles:
+      value: 500000.0
+      unit: '1'
+  expect:
+    warnings:
+    - verify_by_tests
+    results:
+      improved_category:
+        value: 56.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      improved_slope:
+        value: 6.32627142
+        unit: '1'
+        rel_tol: 1.0e-06
+      improved_limit:
+        value: 45.4546522
+        unit: MPa
+        rel_tol: 1.0e-06
+      improved_cut_off:
+        value: 28.2530697
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_start:
+        value: 90.3186898
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 63.6646069
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_gain:
+        value: 1.12736431
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7014-V3
+  title: Life on the turned part of the curve
+  kind: hand_calculation
+  source: 60 MPa lies between the strength at 2 million cycles and that at 100 000 cycles; straight line in the log-log diagram.
+  inputs:
+    category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    treatment: tig_or_plasma_dressing
+    improvement_factor:
+      value: 1.2
+      unit: '1'
+    gamma_mf:
+      value: 1.0
+      unit: '1'
+    stress_range:
+      value: 60.0
+      unit: MPa
+  expect:
+    warnings:
+    - verify_by_tests
+    results:
+      life:
+        value: 489100.733
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_before:
+        value: 352163.423
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_gain:
+        value: 1.38884592
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7014-V4
+  title: Grinding and hammer peening together, long life
+  kind: hand_calculation
+  source: At 20 million cycles the old curve has the slope 5.4; the strength is 1.6 times that.
+  inputs:
+    category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    treatment: grinding_and_hammer_peening
+    improvement_factor:
+      value: 1.6
+      unit: '1'
+    gamma_mf:
+      value: 1.1
+      unit: '1'
+    cycles:
+      value: 20000000.0
+      unit: '1'
+  expect:
+    warnings:
+    - verify_by_tests
+    results:
+      improved_category:
+        value: 57.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      improved_slope:
+        value: 7.2872179
+        unit: '1'
+        rel_tol: 1.0e-06
+      improved_limit:
+        value: 43.9927696
+        unit: MPa
+        rel_tol: 1.0e-06
+      improved_cut_off:
+        value: 25.2609584
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_start:
+        value: 86.8877161
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 30.9382702
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_gain:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7014-X1
+  title: Factor 1 gives the usual curve
+  kind: cross_check
+  source: 'Without a gain the curve must be that of A-7006: slope 3.4, limit 36·0.4^(1/3.4), cut-off at 100 million cycles
+    with slope 5.4.'
+  inputs:
+    category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    treatment: peening
+    improvement_factor:
+      value: 1.0
+      unit: '1'
+    gamma_mf:
+      value: 1.0
+      unit: '1'
+    cycles:
+      value: 1000000.0
+      unit: '1'
+    stress_range:
+      value: 30.0
+      unit: MPa
+  expect:
+    warnings:
+    - verify_by_tests
+    results:
+      improved_slope:
+        value: 3.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      improved_limit:
+        value: 27.495481
+        unit: MPa
+        rel_tol: 1.0e-06
+      improved_cut_off:
+        value: 15.788099
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 44.1408544
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life:
+        value: 3717459.38
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7014-B1
+  title: At 100 000 cycles there is no gain
+  kind: boundary
+  source: The curve turns about its point at 100 000 cycles.
+  inputs:
+    category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    treatment: peening
+    improvement_factor:
+      value: 1.3
+      unit: '1'
+    gamma_mf:
+      value: 1.0
+      unit: '1'
+    cycles:
+      value: 100000.0
+      unit: '1'
+  expect:
+    warnings:
+    - verify_by_tests
+    results:
+      design_strength:
+        value: 86.8877161
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7014-B2
+  title: At 2 million cycles the gain is full
+  kind: boundary
+  source: 1.3·36 = 46.8 MPa.
+  inputs:
+    category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    treatment: peening
+    improvement_factor:
+      value: 1.3
+      unit: '1'
+    gamma_mf:
+      value: 1.0
+      unit: '1'
+    cycles:
+      value: 2000000.0
+      unit: '1'
+  expect:
+    warnings:
+    - verify_by_tests
+    results:
+      design_strength:
+        value: 46.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_gain:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7014-B3
+  title: High stress, below 100 000 cycles
+  kind: boundary
+  source: '100 MPa is above the strength at 100 000 cycles, 86.9 MPa: the life stays 2 million·(36/100)^3.4.'
+  inputs:
+    category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    treatment: peening
+    improvement_factor:
+      value: 1.3
+      unit: '1'
+    gamma_mf:
+      value: 1.0
+      unit: '1'
+    stress_range:
+      value: 100.0
+      unit: MPa
+  expect:
+    warnings:
+    - no_gain
+    - verify_by_tests
+    results:
+      life:
+        value: 62009.5384
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7014-B4
+  title: Below the new cut-off limit
+  kind: boundary
+  source: The cut-off limit grows from 15.788 to 20.525 MPa, so 20 MPa does no damage any more.
+  inputs:
+    category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    treatment: peening
+    improvement_factor:
+      value: 1.3
+      unit: '1'
+    gamma_mf:
+      value: 1.0
+      unit: '1'
+    stress_range:
+      value: 20.0
+      unit: MPa
+  expect:
+    warnings:
+    - no_damage
+    - verify_by_tests
+    results:
+      life_before:
+        value: 27888115.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      improved_cut_off:
+        value: 20.5245287
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-7014-B5
+  title: Undercut too deep to grind out
+  kind: boundary
+  source: 0.4 + 0.5 = 0.9 mm against 5 % of 10 mm = 0.5 mm.
+  inputs:
+    category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    treatment: grinding
+    improvement_factor:
+      value: 1.2
+      unit: '1'
+    gamma_mf:
+      value: 1.0
+      unit: '1'
+    cycles:
+      value: 2000000.0
+      unit: '1'
+    thickness:
+      value: 10.0
+      unit: mm
+    undercut:
+      value: 0.4
+      unit: mm
+  expect:
+    warnings:
+    - groove_too_deep
+    - verify_by_tests
+    results:
+      grinding_depth:
+        value: 0.9
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_depth:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-7014-B6
+  title: Largest depth of 2 mm in thick plate
+  kind: boundary
+  source: 5 % of 60 mm is 3 mm, so 2 mm governs.
+  inputs:
+    category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    treatment: grinding
+    improvement_factor:
+      value: 1.2
+      unit: '1'
+    gamma_mf:
+      value: 1.0
+      unit: '1'
+    thickness:
+      value: 60.0
+      unit: mm
+    undercut:
+      value: 1.5
+      unit: mm
+  expect:
+    warnings:
+    - verify_by_tests
+    results:
+      grinding_depth:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_depth:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-7014-R1
+  title: Gain above 30 % for one method
+  kind: reject
+  source: 'H.1(3): up to 30 %.'
+  inputs:
+    category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    treatment: grinding
+    improvement_factor:
+      value: 1.4
+      unit: '1'
+    gamma_mf:
+      value: 1.0
+      unit: '1'
+  expect_error: invalid_value
+- id: A-7014-R2
+  title: Curve that would rise
+  kind: reject
+  source: 'Slope 7: 20^(1/7) = 1.534 is less than 1.6.'
+  inputs:
+    category:
+      value: 71.0
+      unit: MPa
+    slope:
+      value: 7.0
+      unit: '1'
+    treatment: grinding_and_hammer_peening
+    improvement_factor:
+      value: 1.6
+      unit: '1'
+    gamma_mf:
+      value: 1.0
+      unit: '1'
+  expect_error: invalid_value
+- id: A-7014-R3
+  title: Factor below 1
+  kind: reject
+  source: A treatment does not count as a loss.
+  inputs:
+    category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    treatment: peening
+    improvement_factor:
+      value: 0.9
+      unit: '1'
+    gamma_mf:
+      value: 1.0
+      unit: '1'
+  expect_error: out_of_scope

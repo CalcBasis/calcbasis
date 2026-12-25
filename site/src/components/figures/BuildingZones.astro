@@ -1,0 +1,18 @@
+---
+/** Tall building with three pressure zones, each with its pump. Slots: zn (highest tap), z1 (lowest tap), hz (height of a zone), pmin, pst (pressures at the ends of a zone), Hn (head of the highest zone). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 274" role="img" aria-label="A tall building is split into three zones, each fed by its own pump and riser.">
+  <Defs />
+  <rect x="230" y="24" width="120" height="216" fill="#f6f9fa" stroke="#14232b" stroke-width="2" /><g stroke="#c9d3d7" stroke-width="1"><line x1="230" y1="40" x2="350" y2="40" /><line x1="230" y1="60" x2="350" y2="60" /><line x1="230" y1="80" x2="350" y2="80" /><line x1="230" y1="100" x2="350" y2="100" /><line x1="230" y1="120" x2="350" y2="120" /><line x1="230" y1="140" x2="350" y2="140" /><line x1="230" y1="160" x2="350" y2="160" /><line x1="230" y1="180" x2="350" y2="180" /><line x1="230" y1="200" x2="350" y2="200" /></g>
+  <path d="M230 90 H350 M230 156 H350" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" />
+  <path d="M150 232 H262 V166 M150 216 H284 V100 M150 200 H306 V34" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <circle cx="150" cy="200" r="7" fill="#fff" stroke="#14232b" stroke-width="2" /><circle cx="150" cy="216" r="7" fill="#fff" stroke="#14232b" stroke-width="2" /><circle cx="150" cy="232" r="7" fill="#fff" stroke="#14232b" stroke-width="2" />
+  <circle cx="306" cy="34" r="3.5" fill="#b93a0a" /><circle cx="306" cy="86" r="3.5" fill="#b93a0a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="210" y1="35" x2="210" y2="199" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="204" y1="34" x2="230" y2="34" /><line x1="374" y1="35" x2="374" y2="85" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="310" y1="34" x2="380" y2="34" /><line x1="310" y1="86" x2="380" y2="86" /></g>
+  <g class="sym"><Sym s={l.zn} x={202} y={116} anchor="end" /><Sym s={l.hz} x={382} y={66} /><Sym s={l.pmin} x={298} y={50} anchor="end" /><Sym s={l.pst} x={298} y={82} anchor="end" /></g>
+  <g class="note"><text x="150" y="262" text-anchor="middle">one pump for each zone</text><text x="362" y="206">zone 1</text><text x="362" y="130">zone 2</text><text x="400" y="66">zone 3</text></g>
+</svg>

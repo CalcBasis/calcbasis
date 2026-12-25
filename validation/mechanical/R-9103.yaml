@@ -1,0 +1,391 @@
+calculation: mechanical/R-9103
+cases:
+- id: R-9103-V1
+  title: Round tank in winter
+  kind: hand_calculation
+  source: Edge effect from the differential equation of the cylinder; largest edge stress from the closed formula of Timoshenko and Woinowsky-Krieger, article 119. Difference from GB 50069-2002, 4.3.6.
+  inputs:
+    thickness:
+      value: 250.0
+      unit: mm
+    shape: round
+    cause: temperature
+    concrete: C30
+    radius:
+      value: 10.0
+      unit: m
+    height:
+      value: 5.0
+      unit: m
+    inside_temperature:
+      value: 8.0
+      unit: degC
+    outside_temperature:
+      value: -10.0
+      unit: degC
+    conductivity:
+      value: 1.55
+      unit: W/(m*K)
+    air_transfer:
+      value: 23.0
+      unit: W/(m**2*K)
+    stiffness_factor:
+      value: 0.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      difference:
+        value: 14.1780822
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      wall_moment:
+        value: 16.6149401
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      face_stress:
+        value: 1.59503425
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_movement:
+        value: 0.501270903
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_hoop_force:
+        value: 225.571906
+        unit: kN/m
+        rel_tol: 1.0e-06
+      edge_hoop_moment:
+        value: 13.2919521
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 2.17831502
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_reach:
+        value: 3.81304346
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9103-V2
+  title: Moisture difference in a round wall
+  kind: hand_calculation
+  source: Edge effect from the differential equation of the cylinder; largest edge stress from the closed formula of Timoshenko and Woinowsky-Krieger, article 119. Difference from GB 50069-2002, 4.3.6.
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    shape: round
+    cause: moisture
+    concrete: C30
+    radius:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      difference:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      wall_moment:
+        value: 12.5
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      face_stress:
+        value: 1.875
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_movement:
+        value: 0.282842712
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_hoop_force:
+        value: 212.132034
+        unit: kN/m
+        rel_tol: 1.0e-06
+      edge_hoop_moment:
+        value: 10.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 2.56066017
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_reach:
+        value: 3.05043477
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9103-V3
+  title: Flat wall in winter
+  kind: hand_calculation
+  source: Edge effect from the differential equation of the cylinder; largest edge stress from the closed formula of Timoshenko and Woinowsky-Krieger, article 119. Difference from GB 50069-2002, 4.3.6.
+  inputs:
+    thickness:
+      value: 300.0
+      unit: mm
+    shape: flat
+    cause: temperature
+    concrete: C35
+    inside_temperature:
+      value: 5.0
+      unit: degC
+    outside_temperature:
+      value: -8.0
+      unit: degC
+    conductivity:
+      value: 1.6
+      unit: W/(m*K)
+    air_transfer:
+      value: 20.0
+      unit: W/(m**2*K)
+    poisson:
+      value: 0.166666666667
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      difference:
+        value: 10.2631579
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      wall_moment:
+        value: 29.0960526
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      face_stress:
+        value: 1.93973684
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-9103-B1
+  title: Outside warmer than inside
+  kind: boundary
+  source: Edge effect from the differential equation of the cylinder; largest edge stress from the closed formula of Timoshenko and Woinowsky-Krieger, article 119. Difference from GB 50069-2002, 4.3.6.
+  inputs:
+    thickness:
+      value: 250.0
+      unit: mm
+    shape: round
+    cause: temperature
+    concrete: C40
+    radius:
+      value: 15.0
+      unit: m
+    height:
+      value: 6.0
+      unit: m
+    inside_temperature:
+      value: 15.0
+      unit: degC
+    outside_temperature:
+      value: 25.0
+      unit: degC
+    conductivity:
+      value: 1.74
+      unit: W/(m*K)
+    air_transfer:
+      value: 19.0
+      unit: W/(m**2*K)
+  expect:
+    warnings:
+    - outside_is_warmer
+    results:
+      difference:
+        value: 7.31895223
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      wall_moment:
+        value: 15.4860643
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      face_stress:
+        value: 1.48666217
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_movement:
+        value: 0.388146057
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_hoop_force:
+        value: 210.245781
+        unit: kN/m
+        rel_tol: 1.0e-06
+      edge_hoop_moment:
+        value: 12.3888514
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 2.03031286
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_reach:
+        value: 4.67000542
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9103-B2
+  title: No difference at all
+  kind: boundary
+  source: Edge effect from the differential equation of the cylinder; largest edge stress from the closed formula of Timoshenko and Woinowsky-Krieger, article 119. Difference from GB 50069-2002, 4.3.6.
+  inputs:
+    thickness:
+      value: 250.0
+      unit: mm
+    shape: flat
+    cause: temperature
+    concrete: C30
+    inside_temperature:
+      value: 10.0
+      unit: degC
+    outside_temperature:
+      value: 10.0
+      unit: degC
+    conductivity:
+      value: 1.55
+      unit: W/(m*K)
+    air_transfer:
+      value: 23.0
+      unit: W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      difference:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      wall_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      face_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: R-9103-B3
+  title: Uncracked wall in hard frost, low wall
+  kind: boundary
+  source: Edge effect from the differential equation of the cylinder; largest edge stress from the closed formula of Timoshenko and Woinowsky-Krieger, article 119. Difference from GB 50069-2002, 4.3.6.
+  inputs:
+    thickness:
+      value: 400.0
+      unit: mm
+    shape: round
+    cause: temperature
+    concrete: C30
+    radius:
+      value: 12.0
+      unit: m
+    height:
+      value: 3.0
+      unit: m
+    inside_temperature:
+      value: 10.0
+      unit: degC
+    outside_temperature:
+      value: -25.0
+      unit: degC
+    conductivity:
+      value: 1.55
+      unit: W/(m*K)
+    air_transfer:
+      value: 23.0
+      unit: W/(m**2*K)
+  expect:
+    warnings:
+    - wall_cracks
+    - low_wall
+    results:
+      difference:
+        value: 29.9534884
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      wall_moment:
+        value: 149.767442
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      face_stress:
+        value: 5.61627907
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_movement:
+        value: 1.27081888
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_hoop_force:
+        value: 1270.81888
+        unit: kN/m
+        rel_tol: 1.0e-06
+      edge_hoop_moment:
+        value: 119.813953
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 7.67007047
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_reach:
+        value: 5.283508
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9103-R1
+  title: Round wall without radius
+  kind: reject
+  source: The radius is needed for the free top.
+  inputs:
+    thickness: &id001
+      value: 250.0
+      unit: mm
+    shape: round
+    cause: temperature
+    concrete: C30
+    inside_temperature: &id002
+      value: 8.0
+      unit: degC
+    outside_temperature: &id003
+      value: -10.0
+      unit: degC
+    conductivity: &id004
+      value: 1.55
+      unit: W/(m*K)
+    air_transfer: &id005
+      value: 23.0
+      unit: W/(m**2*K)
+    stiffness_factor: &id006
+      value: 0.6
+      unit: '1'
+  expect_error: missing_input
+- id: R-9103-R2
+  title: Radius of 1 m with a thick wall
+  kind: reject
+  source: The shell theory needs a thin wall.
+  inputs:
+    thickness: *id001
+    shape: round
+    cause: temperature
+    concrete: C30
+    radius:
+      value: 1.0
+      unit: m
+    inside_temperature: *id002
+    outside_temperature: *id003
+    conductivity: *id004
+    air_transfer: *id005
+    stiffness_factor: *id006
+  expect_error: out_of_scope
+- id: R-9103-R3
+  title: Moisture with temperatures
+  kind: reject
+  source: The code gives an equal difference.
+  inputs:
+    thickness: *id001
+    shape: round
+    cause: moisture
+    concrete: C30
+    radius:
+      value: 10.0
+      unit: m
+    inside_temperature: *id002
+    outside_temperature: *id003
+    conductivity: *id004
+    air_transfer: *id005
+    stiffness_factor: *id006
+  expect_error: invalid_value

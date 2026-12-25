@@ -1,0 +1,96 @@
+calculation: mechanical/Q-5001
+cases:
+- id: Q-5001-V1
+  title: Pump of 120 m³/h with 10 starts
+  kind: hand_calculation
+  source: 120/(4·10) = 3 m³; a numerical search over the inflow gives the same shortest cycle of 6 min.
+  inputs:
+    pump_flow: 120 m**3/h
+    starts_per_hour: 10 1/hour
+    plan_area: 4 m**2
+    inflow: 40 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 3.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      shortest_cycle:
+        value: 6.0
+        unit: min
+        rel_tol: 1.0e-06
+      level_difference:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+      filling_time:
+        value: 4.5
+        unit: min
+        rel_tol: 1.0e-06
+      emptying_time:
+        value: 2.25
+        unit: min
+        rel_tol: 1.0e-06
+      starts_at_inflow:
+        value: 8.88888889
+        unit: 1/hour
+        rel_tol: 1.0e-06
+- id: Q-5001-V2
+  title: Existing well, two pumps in turn
+  kind: hand_calculation
+  source: 'Each pump starts every second time: 120/(4·2·2) = 7.5.'
+  inputs:
+    pump_flow: 120 m**3/h
+    active_volume: 2 m**3
+    alternating_pumps: 2
+  expect:
+    no_warnings: true
+    results:
+      starts:
+        value: 7.5
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      shortest_cycle:
+        value: 8.0
+        unit: min
+        rel_tol: 1.0e-06
+      volume:
+        value: 2.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: Q-5001-B1
+  title: Inflow of half the pump flow
+  kind: boundary
+  source: The starts at this inflow equal the most starts.
+  inputs:
+    pump_flow: 100 m**3/h
+    starts_per_hour: 6 1/hour
+    inflow: 50 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      starts_at_inflow:
+        value: 6.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      starts:
+        value: 6.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+- id: Q-5001-R1
+  title: Inflow above the pump flow
+  kind: reject
+  source: The pump never stops.
+  inputs:
+    pump_flow: 100 m**3/h
+    starts_per_hour: 6 1/hour
+    inflow: 100 m**3/h
+  expect_error: out_of_scope
+- id: Q-5001-R2
+  title: Neither starts nor volume
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    pump_flow: 100 m**3/h
+  expect_error: missing_input

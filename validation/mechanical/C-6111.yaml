@@ -1,0 +1,399 @@
+calculation: mechanical/C-6111
+cases:
+- id: C-6111-V1
+  title: PHC pile of 500 mm, open tip
+  kind: cross_check
+  source: Areas summed over 100000 rings. λ_p = 0.16·3 = 0.48.
+  inputs:
+    outer_diameter:
+      value: 0.5
+      unit: m
+    wall_thickness:
+      value: 0.125
+      unit: m
+    tip_resistance:
+      value: 5000.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+    - thickness:
+        value: 15.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+    embedment:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      plug_factor:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 0.147262156
+        unit: m**2
+        rel_tol: 0.0001
+      hole_area:
+        value: 0.0490873852
+        unit: m**2
+        rel_tol: 0.0001
+      side_part:
+        value: 2309.0706
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 854.120503
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_capacity:
+        value: 3163.1911
+        unit: kN
+        rel_tol: 0.0001
+      capacity:
+        value: 1581.59555
+        unit: kN
+        rel_tol: 0.0001
+- id: C-6111-V2
+  title: Closed tip with both checks
+  kind: cross_check
+  source: Areas summed over 100000 rings. Shaft 0.7·35900·A.
+  inputs:
+    outer_diameter:
+      value: 0.6
+      unit: m
+    wall_thickness:
+      value: 0.13
+      unit: m
+    tip_resistance:
+      value: 6000.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+    - thickness:
+        value: 15.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+    load:
+      value: 2000.0
+      unit: kN
+    concrete_strength:
+      value: 35.9
+      unit: MPa
+    design_load:
+      value: 2700.0
+      unit: kN
+    tip: closed
+  expect:
+    no_warnings: true
+    results:
+      plug_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 0.191950243
+        unit: m**2
+        rel_tol: 0.0001
+      hole_area:
+        value: 0.0907930958
+        unit: m**2
+        rel_tol: 0.0001
+      side_part:
+        value: 2770.88472
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 1696.46003
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_capacity:
+        value: 4467.34475
+        unit: kN
+        rel_tol: 0.0001
+      capacity:
+        value: 2233.67238
+        unit: kN
+        rel_tol: 0.0001
+      shaft_strength:
+        value: 4823.73645
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_utilization:
+        value: 55.9732073
+        unit: percent
+        rel_tol: 1.0e-06
+      soil_utilization:
+        value: 89.5386459
+        unit: percent
+        rel_tol: 0.0001
+- id: C-6111-V3
+  title: Shaft that is too weak
+  kind: cross_check
+  source: Areas summed over 100000 rings. Shaft 0.8·35900·A.
+  inputs:
+    outer_diameter:
+      value: 0.4
+      unit: m
+    wall_thickness:
+      value: 0.095
+      unit: m
+    tip_resistance:
+      value: 3000.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      side_resistance:
+        value: 40.0
+        unit: kPa
+    concrete_strength:
+      value: 35.9
+      unit: MPa
+    process: jacked_at_top
+    design_load:
+      value: 3000.0
+      unit: kN
+    embedment:
+      value: 1.0
+      unit: m
+  expect:
+    warnings:
+    - overloaded
+    results:
+      plug_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 0.0910276471
+        unit: m**2
+        rel_tol: 0.0001
+      hole_area:
+        value: 0.034636059
+        unit: m**2
+        rel_tol: 0.0001
+      side_part:
+        value: 603.185789
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 314.646212
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_capacity:
+        value: 917.832002
+        unit: kN
+        rel_tol: 0.0001
+      capacity:
+        value: 458.916001
+        unit: kN
+        rel_tol: 0.0001
+      shaft_strength:
+        value: 2614.31403
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6111-B1
+  title: Plug factor just full
+  kind: boundary
+  source: h_b/d = 5 gives 0.8.
+  inputs:
+    outer_diameter:
+      value: 0.5
+      unit: m
+    wall_thickness:
+      value: 0.1
+      unit: m
+    tip_resistance:
+      value: 5000.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+    - thickness:
+        value: 15.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+    embedment:
+      value: 2.5
+      unit: m
+  expect:
+    results:
+      plug_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 0.125663706
+        unit: m**2
+        rel_tol: 0.0001
+      hole_area:
+        value: 0.0706858347
+        unit: m**2
+        rel_tol: 0.0001
+      side_part:
+        value: 2309.0706
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 911.06187
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_capacity:
+        value: 3220.13247
+        unit: kN
+        rel_tol: 0.0001
+      capacity:
+        value: 1610.06623
+        unit: kN
+        rel_tol: 0.0001
+- id: C-6111-R1
+  title: Open tip without a depth
+  kind: reject
+  source: embedment is missing.
+  inputs:
+    outer_diameter:
+      value: 0.5
+      unit: m
+    wall_thickness:
+      value: 0.1
+      unit: m
+    tip_resistance:
+      value: 5000.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+    - thickness:
+        value: 15.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+  expect_error: missing_input
+- id: C-6111-R2
+  title: Walls that fill the pile
+  kind: reject
+  source: Two walls of 0.25 m in 0.5 m.
+  inputs:
+    outer_diameter:
+      value: 0.5
+      unit: m
+    wall_thickness:
+      value: 0.25
+      unit: m
+    tip_resistance:
+      value: 5000.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+    - thickness:
+        value: 15.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+    embedment:
+      value: 2.5
+      unit: m
+  expect_error: invalid_value
+- id: C-6111-R3
+  title: Design load without the concrete strength
+  kind: reject
+  source: concrete_strength is needed.
+  inputs:
+    outer_diameter:
+      value: 0.5
+      unit: m
+    wall_thickness:
+      value: 0.1
+      unit: m
+    tip_resistance:
+      value: 5000.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+    - thickness:
+        value: 15.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+    embedment:
+      value: 2.5
+      unit: m
+    design_load:
+      value: 1000.0
+      unit: kN
+  expect_error: missing_input

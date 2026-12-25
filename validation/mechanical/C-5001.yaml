@@ -1,0 +1,233 @@
+calculation: mechanical/C-5001
+cases:
+- id: C-5001-V1
+  title: Clay, footing of 2 by 4 m
+  kind: hand_calculation
+  source: 150 kPa/6 mm = 25 MPa/m; · 0.15 · (8 + 2)/12.
+  inputs:
+    rule: jgj6
+    pressure:
+      value: 150.0
+      unit: kPa
+    settlement:
+      value: 6.0
+      unit: mm
+    soil: clay
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      measured_modulus:
+        value: 25.0
+        unit: MPa/m
+        rel_tol: 1.0e-06
+      width_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      subgrade_modulus:
+        value: 3.125
+        unit: MPa/m
+        rel_tol: 1.0e-06
+- id: C-5001-V2
+  title: Sand, footing 3 m wide
+  kind: hand_calculation
+  source: (3.3/6)² = 0.3025.
+  inputs:
+    rule: jgj6
+    pressure:
+      value: 200.0
+      unit: kPa
+    settlement:
+      value: 4.0
+      unit: mm
+    soil: sand
+    width:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      subgrade_modulus:
+        value: 15.125
+        unit: MPa/m
+        rel_tol: 1.0e-06
+      width_factor:
+        value: 0.3025
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5001-V3
+  title: 'IS 9214, Appendix D: uncorrected value'
+  kind: published
+  source: 0.07 MPa and 0.38 mm (17.45 − 17.07 mm) give 1.85 MPa/cm in the standard.
+  inputs:
+    rule: plate_only
+    pressure:
+      value: 70.0
+      unit: kPa
+    settlement:
+      value: 0.38
+      unit: mm
+    plate_width:
+      value: 0.75
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      measured_modulus:
+        value: 185.0
+        unit: MPa/m
+        rel_tol: 0.005
+- id: C-5001-V4
+  title: 'IS 9214, Appendix D: correction for wetting'
+  kind: published
+  source: 121 MPa/m (after the charts for the curve and for bending) times 0.8 gives 0.97 MPa/cm.
+  inputs:
+    rule: plate_only
+    pressure:
+      value: 121.0
+      unit: kPa
+    settlement:
+      value: 1.0
+      unit: mm
+    plate_width:
+      value: 0.75
+      unit: m
+    wetting_factor:
+      value: 0.8
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      subgrade_modulus:
+        value: 97.0
+        unit: MPa/m
+        rel_tol: 0.005
+- id: C-5001-V5
+  title: UFC power law
+  kind: hand_calculation
+  source: (1/4)^0.5 = 0.5.
+  inputs:
+    rule: ufc
+    pressure:
+      value: 100.0
+      unit: kPa
+    settlement:
+      value: 2.5
+      unit: mm
+    width:
+      value: 1.2
+      unit: m
+    exponent:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      subgrade_modulus:
+        value: 20.0
+        unit: MPa/m
+        rel_tol: 1.0e-06
+      width_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5001-B1
+  title: Footing as wide as the plate
+  kind: boundary
+  source: All factors are 1 for a square of 0.30 m.
+  inputs:
+    rule: jgj6
+    pressure:
+      value: 150.0
+      unit: kPa
+    settlement:
+      value: 6.0
+      unit: mm
+    soil: clay
+    width:
+      value: 0.3
+      unit: m
+    length:
+      value: 0.3
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      subgrade_modulus:
+        value: 25.0
+        unit: MPa/m
+        rel_tol: 1.0e-06
+- id: C-5001-B2
+  title: UFC for a footing of 3 m
+  kind: boundary
+  source: Above 5 ft the rule does not hold.
+  inputs:
+    rule: ufc
+    pressure:
+      value: 100.0
+      unit: kPa
+    settlement:
+      value: 2.5
+      unit: mm
+    width:
+      value: 3.0
+      unit: m
+  expect:
+    warnings:
+    - footing_too_wide
+    results:
+      subgrade_modulus:
+        value: 10.0475457
+        unit: MPa/m
+        rel_tol: 1.0e-06
+- id: C-5001-R1
+  title: Clay without length
+  kind: reject
+  source: The shape factor needs it.
+  inputs:
+    rule: jgj6
+    pressure:
+      value: 150.0
+      unit: kPa
+    settlement:
+      value: 6.0
+      unit: mm
+    soil: clay
+    width:
+      value: 2.0
+      unit: m
+  expect_error: missing_input
+- id: C-5001-R2
+  title: JGJ 6 with a plate of 0.75 m
+  kind: reject
+  source: Its formulas hold for 0.30 m.
+  inputs:
+    rule: jgj6
+    pressure:
+      value: 150.0
+      unit: kPa
+    settlement:
+      value: 6.0
+      unit: mm
+    soil: sand
+    width:
+      value: 2.0
+      unit: m
+    plate_width:
+      value: 0.75
+      unit: m
+  expect_error: out_of_scope

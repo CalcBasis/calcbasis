@@ -1,0 +1,434 @@
+calculation: mechanical/R-1004
+cases:
+- id: R-1004-V1
+  title: 20 mm bar, past the peak
+  kind: hand_calculation
+  source: Read from the line through the four points. GB/T 50010-2010 (2024 edition), C.3.1.
+  inputs:
+    tensile_strength:
+      value: 2.01
+      unit: MPa
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    slip:
+      value: 2.0
+      unit: mm
+  expect:
+    warnings:
+    - past_the_peak
+    results:
+      split_stress:
+        value: 5.025
+        unit: MPa
+        rel_tol: 1.0e-06
+      split_slip:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_stress:
+        value: 6.03
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_slip:
+        value: 0.8
+        unit: mm
+        rel_tol: 1.0e-06
+      rest_stress:
+        value: 2.01
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_slip:
+        value: 11.0
+        unit: mm
+        rel_tol: 1.0e-06
+      linear_slope:
+        value: 10.05
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      split_slope:
+        value: 3.35
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      falling_slope:
+        value: -0.394117647
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      bond_stress:
+        value: 5.55705882
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_force:
+        value: 349.160304
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: R-1004-V2
+  title: Between splitting and the peak
+  kind: hand_calculation
+  source: Read from the line through the four points. GB/T 50010-2010 (2024 edition), C.3.1.
+  inputs:
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    slip:
+      value: 0.8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      split_stress:
+        value: 3.575
+        unit: MPa
+        rel_tol: 1.0e-06
+      split_slip:
+        value: 0.625
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_stress:
+        value: 4.29
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_slip:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      rest_stress:
+        value: 1.43
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_slip:
+        value: 13.75
+        unit: mm
+        rel_tol: 1.0e-06
+      linear_slope:
+        value: 5.72
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      split_slope:
+        value: 1.90666667
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      falling_slope:
+        value: -0.224313725
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      bond_stress:
+        value: 3.90866667
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_force:
+        value: 306.985962
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: R-1004-V3
+  title: Unloading
+  kind: hand_calculation
+  source: Read from the line through the four points. GB/T 50010-2010 (2024 edition), C.3.1.
+  inputs:
+    tensile_strength:
+      value: 2.39
+      unit: MPa
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    slip:
+      value: 1.95
+      unit: mm
+    largest_slip:
+      value: 2.0
+      unit: mm
+  expect:
+    warnings:
+    - past_the_peak
+    results:
+      split_stress:
+        value: 5.975
+        unit: MPa
+        rel_tol: 1.0e-06
+      split_slip:
+        value: 0.4
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_stress:
+        value: 7.17
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_slip:
+        value: 0.64
+        unit: mm
+        rel_tol: 1.0e-06
+      rest_stress:
+        value: 2.39
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_slip:
+        value: 8.8
+        unit: mm
+        rel_tol: 1.0e-06
+      linear_slope:
+        value: 14.9375
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      split_slope:
+        value: 4.97916667
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      falling_slope:
+        value: -0.585784314
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      unload_stress:
+        value: 6.37333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      rest_slip:
+        value: 1.57333333
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_stress:
+        value: 5.62645833
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_force:
+        value: 282.816643
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: R-1004-V4
+  title: Unloading before the peak
+  kind: hand_calculation
+  source: Read from the line through the four points. GB/T 50010-2010 (2024 edition), C.3.1.
+  inputs:
+    tensile_strength:
+      value: 2.39
+      unit: MPa
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    slip:
+      value: 0.4
+      unit: mm
+    largest_slip:
+      value: 0.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      split_stress:
+        value: 5.975
+        unit: MPa
+        rel_tol: 1.0e-06
+      split_slip:
+        value: 0.4
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_stress:
+        value: 7.17
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_slip:
+        value: 0.64
+        unit: mm
+        rel_tol: 1.0e-06
+      rest_stress:
+        value: 2.39
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_slip:
+        value: 8.8
+        unit: mm
+        rel_tol: 1.0e-06
+      linear_slope:
+        value: 14.9375
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      split_slope:
+        value: 4.97916667
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      falling_slope:
+        value: -0.585784314
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      unload_stress:
+        value: 6.47291667
+        unit: MPa
+        rel_tol: 1.0e-06
+      rest_slip:
+        value: 0.0666666667
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_stress:
+        value: 4.97916667
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_force:
+        value: 250.280215
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: R-1004-B1
+  title: Just at the peak
+  kind: boundary
+  source: Read from the line through the four points. GB/T 50010-2010 (2024 edition), C.3.1.
+  inputs:
+    tensile_strength:
+      value: 2.0
+      unit: MPa
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    slip:
+      value: 0.8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      split_stress:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      split_slip:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_stress:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_slip:
+        value: 0.8
+        unit: mm
+        rel_tol: 1.0e-06
+      rest_stress:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_slip:
+        value: 11.0
+        unit: mm
+        rel_tol: 1.0e-06
+      linear_slope:
+        value: 10.0
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      split_slope:
+        value: 3.33333333
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      falling_slope:
+        value: -0.392156863
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      bond_stress:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_force:
+        value: 376.991118
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: R-1004-B2
+  title: Large slip
+  kind: boundary
+  source: Read from the line through the four points. GB/T 50010-2010 (2024 edition), C.3.1.
+  inputs:
+    tensile_strength:
+      value: 2.0
+      unit: MPa
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    slip:
+      value: 15.0
+      unit: mm
+  expect:
+    warnings:
+    - past_the_peak
+    results:
+      split_stress:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      split_slip:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_stress:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_slip:
+        value: 0.8
+        unit: mm
+        rel_tol: 1.0e-06
+      rest_stress:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_slip:
+        value: 11.0
+        unit: mm
+        rel_tol: 1.0e-06
+      linear_slope:
+        value: 10.0
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      split_slope:
+        value: 3.33333333
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      falling_slope:
+        value: -0.392156863
+        unit: MPa/mm
+        rel_tol: 1.0e-06
+      bond_stress:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_force:
+        value: 125.663706
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: R-1004-R1
+  title: Slip above the largest slip
+  kind: reject
+  source: Unloading means less slip.
+  inputs:
+    tensile_strength: &id001
+      value: 2.39
+      unit: MPa
+    bar_diameter: &id002
+      value: 16.0
+      unit: mm
+    slip:
+      value: 2.5
+      unit: mm
+    largest_slip: &id003
+      value: 2.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-1004-R2
+  title: Unloaded below zero stress
+  kind: reject
+  source: No rule for the other direction.
+  inputs:
+    tensile_strength: *id001
+    bar_diameter: *id002
+    slip:
+      value: 1.5
+      unit: mm
+    largest_slip: *id003
+  expect_error: out_of_scope
+- id: R-1004-R3
+  title: No bar diameter
+  kind: reject
+  source: It is needed.
+  inputs:
+    tensile_strength: *id001
+    slip:
+      value: 1.95
+      unit: mm
+    largest_slip: *id003
+  expect_error: missing_input

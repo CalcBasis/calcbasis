@@ -1,0 +1,12 @@
+---
+/** Section of a triangular jib with its forces. Slots: h, b, Mv, Mh, V, Sh, T, Ft, Fb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 278" role="img" aria-label="Triangular jib from its end with one chord at the top and two at the bottom, and the forces on it.">
+  <Defs />
+  <path d="M220 50 L110 220 M220 50 L330 220 M110 220 H330" fill="none" stroke="#8a989e" stroke-width="5" /><circle cx="220" cy="50" r="13" fill="#dfe5e7" stroke="#14232b" stroke-width="4" /><circle cx="110" cy="220" r="13" fill="#dfe5e7" stroke="#14232b" stroke-width="4" /><circle cx="330" cy="220" r="13" fill="#dfe5e7" stroke="#14232b" stroke-width="4" /><line x1="220" y1="96" x2="220" y2="156" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="232" y1="220" x2="292" y2="220" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M196 196 A30 30 0 1 1 236 200" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)"/>  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M204 50 H52 M94 220 H52" /><line x1="62" y1="52" x2="62" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M110 238 V270 M330 238 V270" /><line x1="112" y1="262" x2="328" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.h} x={44} y={140} /><Sym s={l.b} x={214} y={256} /><Sym s={l.Ft} x={242} y={46} /><Sym s={l.Fb} x={350} y={212} /></g><g class="sym load"><Sym s={l.V} x={228} y={124} /><Sym s={l.Sh} x={262} y={210} /><Sym s={l.T} x={170} y={164} /></g>
+</svg>

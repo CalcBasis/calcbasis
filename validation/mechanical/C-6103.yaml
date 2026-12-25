@@ -1,0 +1,481 @@
+calculation: mechanical/C-6103
+cases:
+- id: C-6103-V1
+  title: Straight pile of 1.2 m
+  kind: cross_check
+  source: Side resistance summed over 200000 slices of the shaft.
+  inputs:
+    shaft_diameter:
+      value: 1.2
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+      granular:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      granular:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 6.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+      granular:
+        value: 1.0
+        unit: '1'
+    tip_resistance:
+      value: 2500.0
+      unit: kPa
+    tip_soil: sand_gravel
+  expect:
+    no_warnings: true
+    results:
+      side_part:
+        value: 4281.30396
+        unit: kN
+        rel_tol: 2.0e-05
+      tip_part:
+        value: 2469.99057
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 3375.64727
+        unit: kN
+        rel_tol: 2.0e-05
+      tip_factor:
+        value: 0.873580465
+        unit: '1'
+        rel_tol: 1.0e-06
+      clay_side_factor:
+        value: 0.922107911
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6103-V2
+  title: Pile with a bell of 2.2 m
+  kind: cross_check
+  source: Side resistance summed over 200000 slices of the shaft. The last 2 m do not count.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+      granular:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      granular:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 6.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+      granular:
+        value: 1.0
+        unit: '1'
+    tip_resistance:
+      value: 3000.0
+      unit: kPa
+    tip_soil: sand_gravel
+    bell_diameter:
+      value: 2.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      side_part:
+        value: 3213.12105
+        unit: kN
+        rel_tol: 2.0e-05
+      tip_part:
+        value: 8139.77249
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 5676.44677
+        unit: kN
+        rel_tol: 2.0e-05
+      counted_length:
+        value: 18.0
+        unit: m
+        rel_tol: 1.0e-06
+      bell_ratio:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6103-V3
+  title: Belled pile to JGJ/T 225
+  kind: cross_check
+  source: Side resistance summed over 200000 slices of the shaft. Characteristic values, no size factor.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      side_resistance:
+        value: 20.0
+        unit: kPa
+      granular:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 7.0
+        unit: m
+      side_resistance:
+        value: 35.0
+        unit: kPa
+      granular:
+        value: 1.0
+        unit: '1'
+    tip_resistance:
+      value: 1400.0
+      unit: kPa
+    tip_soil: sand_gravel
+    load:
+      value: 8500.0
+      unit: kN
+    bell_diameter:
+      value: 2.4
+      unit: m
+    method: jgjt225
+  expect:
+    warnings:
+    - overloaded
+    results:
+      side_part:
+        value: 863.941121
+        unit: kN
+        rel_tol: 2.0e-05
+      tip_part:
+        value: 6333.45079
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 7197.39191
+        unit: kN
+        rel_tol: 2.0e-05
+      tip_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6103-V4
+  title: Belled pile in clay
+  kind: cross_check
+  source: Side resistance summed over 200000 slices of the shaft.
+  inputs:
+    shaft_diameter:
+      value: 0.9
+      unit: m
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      side_resistance:
+        value: 50.0
+        unit: kPa
+      granular:
+        value: 0.0
+        unit: '1'
+    tip_resistance:
+      value: 1500.0
+      unit: kPa
+    tip_soil: clay_silt
+    bell_diameter:
+      value: 1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      side_part:
+        value: 1408.41958
+        unit: kN
+        rel_tol: 2.0e-05
+      tip_part:
+        value: 3116.59609
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2262.50783
+        unit: kN
+        rel_tol: 2.0e-05
+      tip_factor:
+        value: 0.816496581
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6103-B1
+  title: Pile of exactly 0.8 m
+  kind: boundary
+  source: 'All size factors are 1: π·0.8·500 + 2000·π·0.16.'
+  inputs:
+    shaft_diameter:
+      value: 0.8
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 50.0
+        unit: kPa
+      granular:
+        value: 1.0
+        unit: '1'
+    tip_resistance:
+      value: 2000.0
+      unit: kPa
+    tip_soil: clay_silt
+  expect:
+    no_warnings: true
+    results:
+      side_part:
+        value: 1256.63706
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 1005.30965
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1130.97336
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sand_side_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6103-B2
+  title: Belled pile of exactly 6 m
+  kind: boundary
+  source: 'No side resistance: 2000·π kN.'
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+      granular:
+        value: 1.0
+        unit: '1'
+    tip_resistance:
+      value: 2000.0
+      unit: kPa
+    tip_soil: sand_gravel
+    bell_height:
+      value: 1.0
+      unit: m
+    bell_diameter:
+      value: 2.0
+      unit: m
+    method: jgjt225
+  expect:
+    warnings:
+    - short_pile
+    results:
+      side_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      capacity:
+        value: 6283.18531
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6103-B3
+  title: Shaft shorter than two diameters above a bell
+  kind: boundary
+  source: Nothing of the shaft is left.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+      granular:
+        value: 1.0
+        unit: '1'
+    tip_resistance:
+      value: 2000.0
+      unit: kPa
+    tip_soil: sand_gravel
+    bell_diameter:
+      value: 2.0
+      unit: m
+  expect:
+    results:
+      side_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      counted_length:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+- id: C-6103-R1
+  title: Pile of 0.6 m
+  kind: reject
+  source: Not a large pile.
+  inputs:
+    shaft_diameter:
+      value: 0.6
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+      granular:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      granular:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 6.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+      granular:
+        value: 1.0
+        unit: '1'
+    tip_resistance:
+      value: 2500.0
+      unit: kPa
+    tip_soil: sand_gravel
+  expect_error: out_of_scope
+- id: C-6103-R2
+  title: Bell smaller than the shaft
+  kind: reject
+  source: 0.9 m below 1.0 m.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+      granular:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      granular:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 6.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+      granular:
+        value: 1.0
+        unit: '1'
+    tip_resistance:
+      value: 2500.0
+      unit: kPa
+    tip_soil: sand_gravel
+    bell_diameter:
+      value: 0.9
+      unit: m
+  expect_error: invalid_value
+- id: C-6103-R3
+  title: JGJ/T 225 without a bell
+  kind: reject
+  source: That code is for belled piles.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+      granular:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      granular:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 6.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+      granular:
+        value: 1.0
+        unit: '1'
+    tip_resistance:
+      value: 2500.0
+      unit: kPa
+    tip_soil: sand_gravel
+    method: jgjt225
+  expect_error: out_of_scope

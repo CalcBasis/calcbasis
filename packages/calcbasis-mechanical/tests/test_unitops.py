@@ -378,3 +378,29 @@ def test_longer_mixing_raises_the_stage_efficiency():
         assert stage["interfacial_area"] == pytest.approx(tank["interfacial_area"])
         efficiency.append(stage["stage_efficiency"])
     assert 0 < efficiency[0] < efficiency[1] < 1
+
+
+def test_grain_curve_goes_both_ways():
+    for t in (5, 40, 90):
+        found = _run("D-1103", air_temperature=f"{t} degC", relative_humidity=0.55)
+        again = _run("D-1103", air_temperature=f"{t} degC", moisture=found["equilibrium_moisture"])
+        assert again["equilibrium_humidity"] == pytest.approx(0.55)
+
+
+def test_rotary_dryer_pages_agree_with_each_other():
+    shell = _run(
+        "D-4201", dry_gas_flow="10560 kg/h", gas_temperature="135 degC", humidity_ratio=0.015,
+        largest_velocity="1.5 m/s", chosen_diameter="2 m",
+    )  # fmt: skip
+    heat = _run(
+        "D-4202", gas_mass_velocity=f"{shell['mass_velocity']} kg/(m**2*hour)", diameter="2 m", mean_humidity=0.03,
+        heat_duty="250 kW", mean_temperature_difference="50 delta_degC",
+    )  # fmt: skip
+    assert heat["length"] == pytest.approx(heat["transfer_units"] * heat["transfer_unit_length"])
+    kiln = dict(length="14 m", diameter="2 m", dry_solid_flow="1200 kg/h")
+    time = _run(
+        "D-4204", slope=0.04, speed="3 rpm", particle_size="3000 um",
+        gas_mass_velocity=f"{shell['mass_velocity']} kg/(m**2*hour)", **kiln,
+    )["residence_time"]  # fmt: skip
+    filled = _run("D-4205", bulk_density="700 kg/m**3", residence_time=f"{time} min", **kiln)
+    assert filled["dry_holdup"] == pytest.approx(1200 * time / 60)

@@ -1,0 +1,342 @@
+calculation: mechanical/C-5301
+cases:
+- id: C-5301-V1
+  title: Inner column with a moment
+  kind: cross_check
+  source: Critical section summed from 16 000 strips.
+  inputs:
+    column_place: inner
+    moment_x:
+      value: 300.0
+      unit: kN*m
+    soil_pressure:
+      value: 120.0
+      unit: kPa
+    column_load:
+      value: 3000.0
+      unit: kN
+    column_x:
+      value: 500.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 720.0
+      unit: mm
+    concrete_strength:
+      value: 28.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 58.9233545
+        unit: percent
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 0.880247676
+        unit: MPa
+        rel_tol: 1.0e-05
+      perimeter:
+        value: 4880.0
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_moment_x:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      transfer_moment_y:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      polar_property_x:
+        value: 947500786000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 1.49388589
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-5301-V2
+  title: Edge column with moments in both directions
+  kind: cross_check
+  source: The same summation for a section with three sides.
+  inputs:
+    column_place: edge
+    moment_x:
+      value: 250.0
+      unit: kN*m
+    moment_y:
+      value: -120.0
+      unit: kN*m
+    edge_distance_x:
+      value: 300.0
+      unit: mm
+    soil_pressure:
+      value: 150.0
+      unit: kPa
+    column_load:
+      value: 1800.0
+      unit: kN
+    column_x:
+      value: 600.0
+      unit: mm
+    column_y:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 900.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 34.9967393
+        unit: percent
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 0.541161159
+        unit: MPa
+        rel_tol: 1.0e-05
+      perimeter:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_moment_x:
+        value: -222.124531
+        unit: kN*m
+        rel_tol: 1.0e-05
+      transfer_moment_y:
+        value: -120.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      polar_property_x:
+        value: 892911071000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 1.5463188
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-5301-V3
+  title: Corner column
+  kind: cross_check
+  source: The same for two sides.
+  inputs:
+    column_place: corner
+    moment_x:
+      value: 200.0
+      unit: kN*m
+    moment_y:
+      value: 100.0
+      unit: kN*m
+    edge_distance_x:
+      value: 500.0
+      unit: mm
+    edge_distance_y:
+      value: 400.0
+      unit: mm
+    soil_pressure:
+      value: 100.0
+      unit: kPa
+    column_load:
+      value: 1800.0
+      unit: kN
+    column_x:
+      value: 600.0
+      unit: mm
+    column_y:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 900.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    results:
+      utilization:
+        value: 79.3448716
+        unit: percent
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 1.22692467
+        unit: MPa
+        rel_tol: 1.0e-05
+      perimeter:
+        value: 2800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_moment_x:
+        value: -310.733817
+        unit: kN*m
+        rel_tol: 1.0e-05
+      transfer_moment_y:
+        value: -500.733817
+        unit: kN*m
+        rel_tol: 1.0e-05
+      polar_property_x:
+        value: 747503052000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 1.5463188
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-5301-V4
+  title: Commentary formula for an inner column
+  kind: hand_calculation
+  source: J_c = d·(c+d)³/6 + (c+d)·d³/6 + d·(c+d)·(c+d)²/2; v = 3000/(4.88·0.72) + 0.4·300·0.61/J_c.
+  inputs:
+    column_place: inner
+    moment_x:
+      value: 300.0
+      unit: kN*m
+    column_load:
+      value: 3000.0
+      unit: kN
+    column_x:
+      value: 500.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 720.0
+      unit: mm
+    concrete_strength:
+      value: 28.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      polar_property_x:
+        value: 947500800000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.931081008
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-5301-B1
+  title: No moment, long column
+  kind: boundary
+  source: 'β_c = 4: k_c = 3; perimeter 2·(1200 + 300 + 2·720).'
+  inputs:
+    column_place: inner
+    column_load:
+      value: 3000.0
+      unit: kN
+    column_x:
+      value: 1200.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 720.0
+      unit: mm
+    concrete_strength:
+      value: 28.0
+      unit: MPa
+    column_y:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.70861678
+        unit: MPa
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 5880.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-5301-R1
+  title: Edge column without its edge distance
+  kind: reject
+  source: The section cannot be built.
+  inputs:
+    column_place: edge
+    column_load:
+      value: 3000.0
+      unit: kN
+    column_x:
+      value: 500.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 720.0
+      unit: mm
+    concrete_strength:
+      value: 28.0
+      unit: MPa
+  expect_error: missing_input
+- id: C-5301-R2
+  title: Edge distance for an inner column
+  kind: reject
+  source: Contradiction.
+  inputs:
+    column_place: inner
+    edge_distance_x:
+      value: 300.0
+      unit: mm
+    column_load:
+      value: 3000.0
+      unit: kN
+    column_x:
+      value: 500.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 720.0
+      unit: mm
+    concrete_strength:
+      value: 28.0
+      unit: MPa
+  expect_error: invalid_value
+- id: C-5301-R3
+  title: Soil carries everything
+  kind: reject
+  source: 3000 kPa on 1.49 m2.
+  inputs:
+    column_place: inner
+    soil_pressure:
+      value: 3000.0
+      unit: kPa
+    column_load:
+      value: 3000.0
+      unit: kN
+    column_x:
+      value: 500.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 720.0
+      unit: mm
+    concrete_strength:
+      value: 28.0
+      unit: MPa
+  expect_error: out_of_scope

@@ -1,0 +1,373 @@
+calculation: mechanical/A-3302
+cases:
+- id: A-3302-V1
+  title: Uniform moment between supports
+  kind: hand_calculation
+  source: l_f = 0.7·1·2000 = 1400 mm.
+  inputs:
+    member: beam
+    section: i_section
+    length:
+      value: 2000.0
+      unit: mm
+    restraint: full
+    loading: end_moments
+    inertia_major:
+      value: 8000000.0
+      unit: mm**4
+    inertia_minor:
+      value: 500000.0
+      unit: mm**4
+    torsion_constant:
+      value: 10000.0
+      unit: mm**4
+    edge_distance:
+      value: 75.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    moment_ratio:
+      value: 1.0
+      unit: '1'
+    stress:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 104.005554
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 31.4315537
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.954454885
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3302-V2
+  title: Central load on the top flange
+  kind: hand_calculation
+  source: 'k_3 = 0.9·60/6 = 9: l_f = 0.7·0.74·(2000 + 9·75).'
+  inputs:
+    member: beam
+    section: i_section
+    length:
+      value: 2000.0
+      unit: mm
+    restraint: full
+    loading: central_load
+    inertia_major:
+      value: 8000000.0
+      unit: mm**4
+    inertia_minor:
+      value: 500000.0
+      unit: mm**4
+    torsion_constant:
+      value: 10000.0
+      unit: mm**4
+    edge_distance:
+      value: 75.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    load_height:
+      value: 75.0
+      unit: mm
+    flange_width:
+      value: 60.0
+      unit: mm
+    flange_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 1385.65
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.74
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3302-V3
+  title: Solid bar as cantilever
+  kind: hand_calculation
+  source: 'k_1 = 2.5, k_2 = 0.78, k_3 = 0.5: 1.95·(500 + 25).'
+  inputs:
+    member: cantilever
+    section: solid_rectangle
+    length:
+      value: 500.0
+      unit: mm
+    restraint: continuity
+    loading: tip_load
+    inertia_major:
+      value: 833333.333333
+      unit: mm**4
+    inertia_minor:
+      value: 8333.33333333
+      unit: mm**4
+    torsion_constant:
+      value: 33333.3333333
+      unit: mm**4
+    edge_distance:
+      value: 50.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    load_height:
+      value: 50.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 1023.75
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-3302-V4
+  title: Warping counts
+  kind: hand_calculation
+  source: '26·H/(L²·J) = 3: factor 4^(−1/4) = 0.7071.'
+  inputs:
+    member: beam
+    section: i_section
+    length:
+      value: 2000.0
+      unit: mm
+    restraint: full
+    loading: end_moments
+    inertia_major:
+      value: 8000000.0
+      unit: mm**4
+    inertia_minor:
+      value: 500000.0
+      unit: mm**4
+    torsion_constant:
+      value: 10000.0
+      unit: mm**4
+    edge_distance:
+      value: 75.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    moment_ratio:
+      value: 1.0
+      unit: '1'
+    warping_constant:
+      value: 4615384615.38
+      unit: mm**6
+  expect:
+    no_warnings: true
+    results:
+      warping_factor:
+        value: 0.707106781
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 73.5430329
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3302-V5
+  title: Tee with bending about both axes
+  kind: hand_calculation
+  source: √(I_y/J) = 7.0711; l_f = 0.7·(2000 + 5·10·7.0711).
+  inputs:
+    member: beam
+    section: one_axis
+    length:
+      value: 2000.0
+      unit: mm
+    restraint: full
+    loading: end_moments
+    inertia_major:
+      value: 8000000.0
+      unit: mm**4
+    inertia_minor:
+      value: 500000.0
+      unit: mm**4
+    torsion_constant:
+      value: 10000.0
+      unit: mm**4
+    edge_distance:
+      value: 75.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    moment_ratio:
+      value: 1.0
+      unit: '1'
+    shear_centre_offset:
+      value: 10.0
+      unit: mm
+    stress:
+      value: 20.0
+      unit: MPa
+    stress_minor:
+      value: 30.7
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 1647.48737
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.948786844
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3302-V6
+  title: Solid bar against elastic lateral buckling
+  kind: cross_check
+  source: Elastic stress π/L·√(E·I_y·G·J)/W over the permissible stress gives the safety factor of the code, about
+    2 (within 10 %; I_x·(I_x − I_y) for I_x²).
+  inputs:
+    member: beam
+    section: solid_rectangle
+    length:
+      value: 2000.0
+      unit: mm
+    restraint: twist_only
+    loading: end_moments
+    inertia_major:
+      value: 833333.333333
+      unit: mm**4
+    inertia_minor:
+      value: 8333.33333333
+      unit: mm**4
+    torsion_constant:
+      value: 33333.3333333
+      unit: mm**4
+    edge_distance:
+      value: 50.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    moment_ratio:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 33.1793814
+        unit: MPa
+        rel_tol: 0.1
+- id: A-3302-B1
+  title: Opposite end moments
+  kind: boundary
+  source: 'M_1/M_2 = −1: k_2 = 0.4.'
+  inputs:
+    member: beam
+    section: i_section
+    length:
+      value: 2000.0
+      unit: mm
+    restraint: full
+    loading: end_moments
+    inertia_major:
+      value: 8000000.0
+      unit: mm**4
+    inertia_minor:
+      value: 500000.0
+      unit: mm**4
+    torsion_constant:
+      value: 10000.0
+      unit: mm**4
+    edge_distance:
+      value: 75.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    moment_ratio:
+      value: -1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      moment_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 560.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-3302-R1
+  title: Tip load on a beam
+  kind: reject
+  source: tip_load belongs to a cantilever.
+  inputs:
+    member: beam
+    section: i_section
+    length:
+      value: 2000.0
+      unit: mm
+    restraint: full
+    loading: tip_load
+    inertia_major:
+      value: 8000000.0
+      unit: mm**4
+    inertia_minor:
+      value: 500000.0
+      unit: mm**4
+    torsion_constant:
+      value: 10000.0
+      unit: mm**4
+    edge_distance:
+      value: 75.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    flange_width:
+      value: 60.0
+      unit: mm
+    flange_thickness:
+      value: 6.0
+      unit: mm
+  expect_error: invalid_value

@@ -1,0 +1,13 @@
+---
+/** Column that can buckle. Slots: H, l0, b. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="A frame column between two floors. The dashed line shows how it would buckle; the length between its turning points is the effective length.">
+  <Defs />
+  <path d="M120 40 H320 V66 H238 V214 H320 V240 H120 V214 H202 V66 H120 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M220 60 C 204 100 264 112 262 140 C 260 172 204 182 220 222" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M116 53 H80 M116 227 H80" /><line x1="90" y1="55" x2="90" y2="225" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M242 88 H330 M242 194 H330" /><line x1="320" y1="90" x2="320" y2="192" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.H} x={66} y={146} /><Sym s={l.l0} x={330} y={146} /></g>
+</svg>

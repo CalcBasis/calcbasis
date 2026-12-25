@@ -1,0 +1,13 @@
+---
+/** Part of a wall or beam between two hot sides, cut into zones. Slots: b, az, t1, tn, tM, br, w. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 266" role="img" aria-label="Half of the thickness is cut into zones of the same depth. The hot outer concrete is taken away, and the rest counts with the strength of the middle.">
+  <Defs />
+  <rect x="80" y="50" width="280" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="80" y="50" width="44" height="130" fill="#f0a27a" opacity="0.6" /><rect x="316" y="50" width="44" height="130" fill="#f0a27a" opacity="0.6" /><path d="M52 92 c-10 -8 -6 -16 1 -26 c1 8 10 12 7 20 c-1 4 -4 6 -8 6 Z" fill="#f0a27a" stroke="#b93a0e" stroke-width="1.5" /><path d="M52 132 c-10 -8 -6 -16 1 -26 c1 8 10 12 7 20 c-1 4 -4 6 -8 6 Z" fill="#f0a27a" stroke="#b93a0e" stroke-width="1.5" /><path d="M52 172 c-10 -8 -6 -16 1 -26 c1 8 10 12 7 20 c-1 4 -4 6 -8 6 Z" fill="#f0a27a" stroke="#b93a0e" stroke-width="1.5" /><path d="M392 92 c10 8 6 16 -1 26 c-1 -8 -10 -12 -7 -20 c1 -4 4 -6 8 -6 Z" fill="#f0a27a" stroke="#b93a0e" stroke-width="1.5" /><path d="M392 132 c10 8 6 16 -1 26 c-1 -8 -10 -12 -7 -20 c1 -4 4 -6 8 -6 Z" fill="#f0a27a" stroke="#b93a0e" stroke-width="1.5" /><path d="M392 172 c10 8 6 16 -1 26 c-1 -8 -10 -12 -7 -20 c1 -4 4 -6 8 -6 Z" fill="#f0a27a" stroke="#b93a0e" stroke-width="1.5" /><path d="M115 50 V180 M150 50 V180 M185 50 V180" stroke="#14232b" stroke-width="1" stroke-dasharray="6 4" /><path d="M220 40 V190" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" /><path d="M80 62 C96 138 140 160 220 162 C300 160 344 138 360 62" fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M80 184 V246 M360 184 V246" /><line x1="82" y1="238" x2="358" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M124 184 V214 M316 184 V214" /><line x1="82" y1="206" x2="122" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="126" y1="206" x2="314" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.t1} x={88} y={40} /><Sym s={l.tM} x={226} y={150} /><Sym s={l.tn} x={158} y={40} /><Sym s={l.b} x={214} y={258} /><Sym s={l.az} x={94} y={226} /><Sym s={l.br} x={212} y={226} /></g>
+</svg>

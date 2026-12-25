@@ -1,0 +1,14 @@
+---
+/** Bar in a footing from the column to the edge. Slots: L, c1, la, ce, h, x, R, Fs, ze, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 312" role="img" aria-label="Section through one half of a footing: the bar runs from the column to the edge, where the concrete must hold it.">
+  <Defs />
+  <rect x="40" y="90" width="340" height="110" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M270 90 V30 H340 V90" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M305 22 V208" stroke="#14232b" stroke-width="1.2" stroke-dasharray="10 4 2 4" /><path d="M56 184 H380" stroke="#2f6f8f" stroke-width="3" fill="none" />
+  {l.R && <g><line x1="46" y1="228" x2="46" y2="204" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="67" y1="228" x2="67" y2="204" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="88" y1="228" x2="88" y2="204" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="100" y1="184" x2="140" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.la && <g><path d="M270 90 V200" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="7 4" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.la && <g><path d="M56 180 V130 " /><line x1="58" y1="140" x2="268" y2="140" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.x && <g><path d="M40 204 V262 M95 188 V262" /><line x1="42" y1="256" x2="93" y2="256" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.ze && <g><path d="M67 234 V292 M281 204 V292" /><line x1="69" y1="286" x2="279" y2="286" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.ce && <g><path d="M40 86 V56 M56 126 V56" /><path d="M22 66 H38" marker-end="url(#ah)" /><path d="M74 66 H58" marker-end="url(#ah)" /></g>}{l.h && <g><path d="M384 90 H424 M384 200 H424" /><line x1="410" y1="92" x2="410" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<line x1="272" y1="48" x2="338" y2="48" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.la} x={166} y={132} /><Sym s={l.x} x={62} y={276} /><Sym s={l.ze} x={178} y={306} /><Sym s={l.ce} x={78} y={72} /><Sym s={l.h} x={416} y={152} /><Sym s={l.c1} x={310} y={70} /><Sym s={l.db} x={200} y={176} /></g><g class="sym load"><Sym s={l.R} x={100} y={226} /><Sym s={l.Fs} x={112} y={172} /></g>
+</svg>

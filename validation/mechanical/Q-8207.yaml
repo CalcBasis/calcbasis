@@ -1,0 +1,98 @@
+calculation: mechanical/Q-8207
+cases:
+- id: Q-8207-V1
+  title: Air cooled compressor of 75 kW
+  kind: hand_calculation
+  source: 0.92·80 + 3 = 76.6 kW over 8 K.
+  inputs:
+    electrical_power: 80 kW
+    heat_share: 0.92
+    temperature_rise: 8 delta_degC
+    intake_flow: 780 m**3/h
+    other_heat: 3 kW
+    opening_velocity: 3 m/s
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 76.6
+        unit: kW
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 28553.6779
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust_flow:
+        value: 27773.6779
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      free_area:
+        value: 2.64385907
+        unit: m**2
+        rel_tol: 1.0e-06
+      flow_per_kilowatt:
+        value: 356.920974
+        unit: m**3/(hour*kW)
+        rel_tol: 1.0e-06
+- id: Q-8207-V2
+  title: Water cooled machine
+  kind: hand_calculation
+  source: Only 6 % of 200 kW goes to the room, 12 kW over 10 K with 1.1 kg/m³ and 1000 J/(kg·K).
+  inputs:
+    electrical_power: 200 kW
+    heat_share: 0.06
+    temperature_rise: 10 delta_degC
+    density: 1.1 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      supply_flow:
+        value: 3927.27273
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust_flow:
+        value: 3927.27273
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-8207-B1
+  title: The intake decides
+  kind: boundary
+  source: The compressor draws 6000 m³/h.
+  inputs:
+    electrical_power: 200 kW
+    heat_share: 0.06
+    temperature_rise: 10 delta_degC
+    density: 1.1 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    intake_flow: 6000 m**3/h
+  expect:
+    warnings:
+    - intake_decides
+    results:
+      supply_flow:
+        value: 6000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-06
+- id: Q-8207-R1
+  title: No temperature rise
+  kind: reject
+  source: It must be above zero.
+  inputs:
+    electrical_power: 80 kW
+    heat_share: 0.92
+    temperature_rise: 0 delta_degC
+  expect_error: out_of_scope
+- id: Q-8207-R2
+  title: More heat than power
+  kind: reject
+  source: The share cannot exceed 1.
+  inputs:
+    electrical_power: 80 kW
+    heat_share: 1.1
+    temperature_rise: 8 delta_degC
+  expect_error: out_of_scope

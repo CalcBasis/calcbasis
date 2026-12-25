@@ -1,0 +1,294 @@
+calculation: mechanical/C-3203
+cases:
+- id: C-3203-V1
+  title: Two stages with drains and vertical flow
+  kind: cross_check
+  source: Each stage is cut into 200 000 small loads that consolidate on their own.
+  inputs:
+    time:
+      value: 120.0
+      unit: day
+    drainage: both
+    vertical_coefficient:
+      value: 0.0018
+      unit: m**2/day
+    drainage_path:
+      value: 20.0
+      unit: m
+    radial_coefficient:
+      value: 0.0025
+      unit: m**2/day
+    served_diameter:
+      value: 1.47
+      unit: m
+    drain_factor:
+      value: 2.5
+      unit: '1'
+    final_settlement:
+      value: 800.0
+      unit: mm
+    friction_angle:
+      value: 18.0
+      unit: deg
+    stages:
+    - load:
+        value: 60.0
+        unit: kPa
+      start:
+        value: 0.0
+        unit: day
+      end:
+        value: 10.0
+        unit: day
+    - load:
+        value: 40.0
+        unit: kPa
+      start:
+        value: 30.0
+        unit: day
+      end:
+        value: 40.0
+        unit: day
+  expect:
+    warnings:
+    - not_ready
+    results:
+      rate_factor:
+        value: 0.00371326444
+        unit: 1/day
+        rel_tol: 1.0e-06
+      effective_stress_gain:
+        value: 44.618662
+        unit: kPa
+        rel_tol: 0.0001
+      degree:
+        value: 44.618662
+        unit: percent
+        rel_tol: 0.0001
+      settlement:
+        value: 356.949296
+        unit: mm
+        rel_tol: 0.0001
+      strength_gain:
+        value: 14.4974821
+        unit: kPa
+        rel_tol: 0.0001
+      applied_load:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-3203-V2
+  title: During the second stage
+  kind: cross_check
+  source: Each stage is cut into 200 000 small loads that consolidate on their own.
+  inputs:
+    time:
+      value: 35.0
+      unit: day
+    drainage: radial
+    radial_coefficient:
+      value: 0.005
+      unit: m**2/day
+    served_diameter:
+      value: 1.0
+      unit: m
+    drain_factor:
+      value: 2.0
+      unit: '1'
+    stages:
+    - load:
+        value: 60.0
+        unit: kPa
+      start:
+        value: 0.0
+        unit: day
+      end:
+        value: 10.0
+        unit: day
+    - load:
+        value: 40.0
+        unit: kPa
+      start:
+        value: 30.0
+        unit: day
+      end:
+        value: 40.0
+        unit: day
+  expect:
+    no_warnings: true
+    results:
+      rate_factor:
+        value: 0.02
+        unit: 1/day
+        rel_tol: 1.0e-06
+      applied_load:
+        value: 80.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      degree:
+        value: 27.9838768
+        unit: percent
+        rel_tol: 0.0001
+      degree_of_applied_load:
+        value: 34.979846
+        unit: percent
+        rel_tol: 0.0001
+- id: C-3203-V3
+  title: Vertical flow only, long wait
+  kind: cross_check
+  source: Each stage is cut into 200 000 small loads that consolidate on their own.
+  inputs:
+    time:
+      value: 1500.0
+      unit: day
+    drainage: vertical
+    vertical_coefficient:
+      value: 0.02
+      unit: m**2/day
+    drainage_path:
+      value: 5.0
+      unit: m
+    stages:
+    - load:
+        value: 50.0
+        unit: kPa
+      start:
+        value: 0.0
+        unit: day
+      end:
+        value: 20.0
+        unit: day
+  expect:
+    no_warnings: true
+    results:
+      degree:
+        value: 95.7194788
+        unit: percent
+        rel_tol: 0.0001
+- id: C-3203-B1
+  title: Right after the start
+  kind: boundary
+  source: 'Vertical flow alone: the formula gives 1 − 8/π² and is not good yet.'
+  inputs:
+    time:
+      value: 0.001
+      unit: day
+    drainage: vertical
+    vertical_coefficient:
+      value: 0.02
+      unit: m**2/day
+    drainage_path:
+      value: 5.0
+      unit: m
+    stages:
+    - load:
+        value: 50.0
+        unit: kPa
+      start:
+        value: 0.0
+        unit: day
+      end:
+        value: 0.0001
+        unit: day
+  expect:
+    warnings:
+    - early_stage
+    - not_ready
+    results:
+      degree:
+        value: 18.9430531
+        unit: percent
+        rel_tol: 0.001
+- id: C-3203-B2
+  title: Almost sudden load, flow to the drains
+  kind: boundary
+  source: 1 − exp(−β·t) with β·t = 3.
+  inputs:
+    time:
+      value: 150.0
+      unit: day
+    drainage: radial
+    radial_coefficient:
+      value: 0.005
+      unit: m**2/day
+    served_diameter:
+      value: 1.0
+      unit: m
+    drain_factor:
+      value: 2.0
+      unit: '1'
+    stages:
+    - load:
+        value: 50.0
+        unit: kPa
+      start:
+        value: 0.0
+        unit: day
+      end:
+        value: 0.0001
+        unit: day
+  expect:
+    no_warnings: true
+    results:
+      degree:
+        value: 95.0212932
+        unit: percent
+        rel_tol: 1.0e-05
+- id: C-3203-R1
+  title: Stages out of order
+  kind: reject
+  source: The second stage starts before the first one ends.
+  inputs:
+    time:
+      value: 150.0
+      unit: day
+    drainage: radial
+    radial_coefficient:
+      value: 0.005
+      unit: m**2/day
+    served_diameter:
+      value: 1.0
+      unit: m
+    drain_factor:
+      value: 2.0
+      unit: '1'
+    stages:
+    - load:
+        value: 50.0
+        unit: kPa
+      start:
+        value: 0.0
+        unit: day
+      end:
+        value: 10.0
+        unit: day
+    - load:
+        value: 50.0
+        unit: kPa
+      start:
+        value: 5.0
+        unit: day
+      end:
+        value: 20.0
+        unit: day
+  expect_error: invalid_value
+- id: C-3203-R2
+  title: No drain data
+  kind: reject
+  source: Radial flow needs them.
+  inputs:
+    time:
+      value: 150.0
+      unit: day
+    drainage: radial
+    stages:
+    - load:
+        value: 50.0
+        unit: kPa
+      start:
+        value: 0.0
+        unit: day
+      end:
+        value: 10.0
+        unit: day
+  expect_error: missing_input

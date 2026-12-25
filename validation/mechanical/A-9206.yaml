@@ -1,0 +1,253 @@
+calculation: mechanical/A-9206
+cases:
+- id: A-9206-V1
+  title: Short cone, resistances
+  kind: hand_calculation
+  source: L = 1000/sin 30° = 2000 mm, below l_e,2 = 2000·(0.53 + 0.125·0.5236)/0.5 = 2382 mm. r_e = (550 + 900)/cos
+    30° = 1674.3 mm.
+  inputs:
+    small_radius:
+      value: 1000.0
+      unit: mm
+    large_radius:
+      value: 2000.0
+      unit: mm
+    half_angle:
+      value: 30.0
+      unit: deg
+    thickness:
+      value: 6.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+  expect:
+    no_warnings: true
+    results:
+      slant_length:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_resistance:
+        value: 1949.18304
+        unit: kN
+        rel_tol: 1.0e-06
+      pressure_resistance:
+        value: 21.5901649
+        unit: kPa
+        rel_tol: 1.0e-06
+      torsion_resistance:
+        value: 835.98307
+        unit: kN*m
+        rel_tol: 1.0e-06
+      equivalent_radius:
+        value: 1674.31578
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9206-V2
+  title: Long cone, resistances
+  kind: hand_calculation
+  source: L = 2700/sin 50° = 3524.6 mm is above l_e,2 = 3000·(0.53 + 0.125·0.87266)/sin 50° = 2502.8 mm, so the
+    second radius applies.
+  inputs:
+    small_radius:
+      value: 300.0
+      unit: mm
+    large_radius:
+      value: 3000.0
+      unit: mm
+    half_angle:
+      value: 50.0
+      unit: deg
+    thickness:
+      value: 8.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+  expect:
+    no_warnings: true
+    results:
+      slant_length:
+        value: 3524.59968
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_length:
+        value: 2502.79113
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_radius:
+        value: 3024.51759
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_resistance:
+        value: 1139.72517
+        unit: kN
+        rel_tol: 1.0e-06
+      pressure_resistance:
+        value: 14.6751793
+        unit: kPa
+        rel_tol: 1.0e-06
+      torsion_resistance:
+        value: 24.1289744
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-9206-V3
+  title: Pressure alone at half its resistance
+  kind: hand_calculation
+  source: 'One load only: the sum is 0.5^(1.25 + 0.75·χ), below 0.5.'
+  inputs:
+    small_radius:
+      value: 1000.0
+      unit: mm
+    large_radius:
+      value: 2000.0
+      unit: mm
+    half_angle:
+      value: 30.0
+      unit: deg
+    thickness:
+      value: 6.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+    external_pressure:
+      value: 10.7950824432
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9206-V4
+  title: All three loads together
+  kind: hand_calculation
+  source: 50 %, 60 % and 30 % of the single resistances in the sum of the code.
+  inputs:
+    small_radius:
+      value: 1000.0
+      unit: mm
+    large_radius:
+      value: 2000.0
+      unit: mm
+    half_angle:
+      value: 30.0
+      unit: deg
+    thickness:
+      value: 6.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+    axial_force:
+      value: 974.591520954
+      unit: kN
+    external_pressure:
+      value: 12.9540989318
+      unit: kPa
+    torsion:
+      value: 250.794920967
+      unit: kN*m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      interaction:
+        value: 1.00053381
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.00053381
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9206-B1
+  title: Nearly a cylinder
+  kind: boundary
+  source: With r_2 = r_1 + 1 mm over a length of 2 m the cone gives the axial strength of a cylinder of radius 1000
+    mm (A-9201).
+  inputs:
+    small_radius:
+      value: 1000.0
+      unit: mm
+    large_radius:
+      value: 1001.0
+      unit: mm
+    half_angle:
+      value: 0.0286478909502
+      unit: deg
+    thickness:
+      value: 6.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 71.4807615
+        unit: MPa
+        rel_tol: 0.002
+      slant_length:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9206-R1
+  title: Cone too flat
+  kind: reject
+  source: 70° is above 65°.
+  inputs:
+    small_radius:
+      value: 1000.0
+      unit: mm
+    large_radius:
+      value: 2000.0
+      unit: mm
+    half_angle:
+      value: 70.0
+      unit: deg
+    thickness:
+      value: 6.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+  expect_error: out_of_scope
+- id: A-9206-R2
+  title: Radii swapped
+  kind: reject
+  source: The small end is larger than the large end.
+  inputs:
+    small_radius:
+      value: 2000.0
+      unit: mm
+    large_radius:
+      value: 1000.0
+      unit: mm
+    half_angle:
+      value: 30.0
+      unit: deg
+    thickness:
+      value: 6.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+  expect_error: invalid_value

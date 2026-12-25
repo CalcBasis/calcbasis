@@ -1,0 +1,170 @@
+calculation: mechanical/Q-5205
+cases:
+- id: Q-5205-V1
+  title: 40 km with a valley and a hill
+  kind: hand_calculation
+  source: 'Head above the ground by hand: 110, 40 at 10 km, 43 at 18 km, then 9.4167 m less per km until 10 m are
+    left, and 3 m less per km after the hill. A march in steps of 0.1 m gives the same places.'
+  inputs:
+    profile: &id001
+    - distance: 0 km
+      elevation: 100 m
+    - distance: 10 km
+      elevation: 130 m
+    - distance: 18 km
+      elevation: 95 m
+    - distance: 30 km
+      elevation: 160 m
+    - distance: 40 km
+      elevation: 150 m
+    friction_slope: 4 m/km
+    station_head: 110 m
+    booster_head: 100 m
+    least_head: 10 m
+    allowed_head: 120 m
+  expect:
+    no_warnings: true
+    results:
+      boosters:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_booster:
+        value: 21.5044248
+        unit: km
+        rel_tol: 1.0e-06
+      last_booster:
+        value: 36.6666667
+        unit: km
+        rel_tol: 1.0e-06
+      end_head:
+        value: 100.0
+        unit: m
+        rel_tol: 1.0e-06
+      largest_head:
+        value: 110.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-5205-V2
+  title: Level line of 100 km
+  kind: hand_calculation
+  source: '50 m of usable head at 2 m/km reach 25 km: boosters at 25, 50 and 75 km, and the end is met exactly.'
+  inputs:
+    profile:
+    - distance: 0 km
+      elevation: 0 m
+    - distance: 100 km
+      elevation: 0 m
+    friction_slope: 2 m/km
+    station_head: 60 m
+    booster_head: 50 m
+    least_head: 10 m
+  expect:
+    no_warnings: true
+    results:
+      boosters:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_booster:
+        value: 25.0
+        unit: km
+        rel_tol: 1.0e-06
+      last_booster:
+        value: 75.0
+        unit: km
+        rel_tol: 1.0e-06
+      end_head:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-5205-B1
+  title: No booster needed
+  kind: boundary
+  source: 5 km at 2 m/km.
+  inputs:
+    profile:
+    - distance: 0 km
+      elevation: 0 m
+    - distance: 5 km
+      elevation: 20 m
+    friction_slope: 2 m/km
+    station_head: 60 m
+    booster_head: 50 m
+    least_head: 10 m
+  expect:
+    no_warnings: true
+    results:
+      boosters:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      end_head:
+        value: 30.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-5205-B2
+  title: Deep valley
+  kind: boundary
+  source: 200 m down raise the head to 254 m against 160 m allowed.
+  inputs:
+    profile:
+    - distance: 0 km
+      elevation: 300 m
+    - distance: 3 km
+      elevation: 100 m
+    - distance: 6 km
+      elevation: 300 m
+    friction_slope: 2 m/km
+    station_head: 60 m
+    booster_head: 50 m
+    least_head: 10 m
+    allowed_head: 160 m
+  expect:
+    warnings:
+    - head_too_high
+    results:
+      largest_head:
+        value: 254.0
+        unit: m
+        rel_tol: 1.0e-06
+      largest_head_at:
+        value: 3.0
+        unit: km
+        rel_tol: 1.0e-06
+      end_head:
+        value: 48.0
+        unit: m
+        rel_tol: 1.0e-06
+      boosters:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-5205-R1
+  title: Distances not in order
+  kind: reject
+  source: The profile runs backwards.
+  inputs:
+    profile:
+    - distance: 0 km
+      elevation: 0 m
+    - distance: 5 km
+      elevation: 0 m
+    - distance: 4 km
+      elevation: 0 m
+    friction_slope: 2 m/km
+    station_head: 60 m
+    booster_head: 50 m
+    least_head: 10 m
+  expect_error: invalid_value
+- id: Q-5205-R2
+  title: Weak first station
+  kind: reject
+  source: 5 m against a least head of 10 m.
+  inputs:
+    profile: *id001
+    friction_slope: 2 m/km
+    station_head: 5 m
+    booster_head: 50 m
+    least_head: 10 m
+  expect_error: out_of_scope

@@ -1,0 +1,559 @@
+calculation: mechanical/R-3403
+cases:
+- id: R-3403-V1
+  title: Inner span of a floor without beams
+  kind: hand_calculation
+  source: By hand from JGJ/T 268-2012, 5.4.4 to 5.4.10, tables by linear interpolation.
+  inputs:
+    span:
+      value: 8.4
+      unit: m
+    span_across:
+      value: 8.4
+      unit: m
+    clear_span:
+      value: 7.8
+      unit: m
+    load:
+      value: 14.0
+      unit: kPa
+    span_kind: inner
+    live_share:
+      value: 0.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 894.348
+        unit: kN*m
+        rel_tol: 1.0e-06
+      clear_span_used:
+        value: 7.8
+        unit: m
+        rel_tol: 1.0e-06
+      column_strip:
+        value: 4.2
+        unit: m
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      middle_moment:
+        value: 313.0218
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_column_strip:
+        value: 187.81308
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_beam:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      middle_middle_strip:
+        value: 125.20872
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 581.3262
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_column_strip:
+        value: 435.99465
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_beam:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      inner_middle_strip:
+        value: 145.33155
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3403-V2
+  title: End span with beams between all columns
+  kind: hand_calculation
+  source: By hand from JGJ/T 268-2012, 5.4.4 to 5.4.10, tables by linear interpolation.
+  inputs:
+    span:
+      value: 9.0
+      unit: m
+    span_across:
+      value: 8.0
+      unit: m
+    clear_span:
+      value: 8.4
+      unit: m
+    load:
+      value: 15.0
+      unit: kPa
+    span_kind: end_beams
+    beam_stiffness:
+      value: 0.8
+      unit: '1'
+    twist_stiffness:
+      value: 1.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 1058.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+      clear_span_used:
+        value: 8.4
+        unit: m
+        rel_tol: 1.0e-06
+      column_strip:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 60.4444444
+        unit: percent
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 169.344
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_column_strip:
+        value: 57.889891
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_beam:
+        value: 88.460957
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_middle_strip:
+        value: 22.993152
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 603.288
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_column_strip:
+        value: 174.291145
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_beam:
+        value: 266.332535
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_middle_strip:
+        value: 162.66432
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 740.88
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_column_strip:
+        value: 226.740988
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_beam:
+        value: 346.480612
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_middle_strip:
+        value: 167.6584
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3403-V3
+  title: End span with an edge beam only
+  kind: hand_calculation
+  source: By hand from JGJ/T 268-2012, 5.4.4 to 5.4.10, tables by linear interpolation.
+  inputs:
+    span:
+      value: 8.0
+      unit: m
+    span_across:
+      value: 9.0
+      unit: m
+    clear_span:
+      value: 7.4
+      unit: m
+    load:
+      value: 13.0
+      unit: kPa
+    span_kind: end_edge_beam
+    twist_stiffness:
+      value: 1.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 800.865
+        unit: kN*m
+        rel_tol: 1.0e-06
+      clear_span_used:
+        value: 7.4
+        unit: m
+        rel_tol: 1.0e-06
+      column_strip:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      outer_moment:
+        value: 240.2595
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_column_strip:
+        value: 195.210844
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_beam:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      outer_middle_strip:
+        value: 45.0486563
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 400.4325
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_column_strip:
+        value: 240.2595
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_beam:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      middle_middle_strip:
+        value: 160.173
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 560.6055
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_column_strip:
+        value: 420.454125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_beam:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      inner_middle_strip:
+        value: 140.151375
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3403-V4
+  title: Edge strip of a wide panel with stiff beams
+  kind: hand_calculation
+  source: By hand from JGJ/T 268-2012, 5.4.4 to 5.4.10, tables by linear interpolation.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    span_across:
+      value: 9.0
+      unit: m
+    clear_span:
+      value: 5.4
+      unit: m
+    load:
+      value: 12.0
+      unit: kPa
+    span_kind: end_no_beam
+    beam_stiffness:
+      value: 1.4
+      unit: '1'
+    twist_stiffness:
+      value: 0.5
+      unit: '1'
+    strip_width:
+      value: 4.7
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 205.578
+        unit: kN*m
+        rel_tol: 1.0e-06
+      clear_span_used:
+        value: 5.4
+        unit: m
+        rel_tol: 1.0e-06
+      column_strip:
+        value: 2.35
+        unit: m
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 85.0
+        unit: percent
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 53.45028
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_column_strip:
+        value: 7.2157878
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_beam:
+        value: 40.8894642
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_middle_strip:
+        value: 5.345028
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 106.90056
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_column_strip:
+        value: 9.6210504
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_beam:
+        value: 54.5192856
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_middle_strip:
+        value: 42.760224
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 143.9046
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_column_strip:
+        value: 12.951414
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_beam:
+        value: 73.391346
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_middle_strip:
+        value: 57.56184
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3403-B1
+  title: 'Very wide columns: the clear span stops at 0.65·l_1'
+  kind: boundary
+  source: By hand from JGJ/T 268-2012, 5.4.4 to 5.4.10, tables by linear interpolation.
+  inputs:
+    span:
+      value: 8.0
+      unit: m
+    span_across:
+      value: 8.0
+      unit: m
+    clear_span:
+      value: 4.8
+      unit: m
+    load:
+      value: 14.0
+      unit: kPa
+    span_kind: inner
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 378.56
+        unit: kN*m
+        rel_tol: 1.0e-06
+      clear_span_used:
+        value: 5.2
+        unit: m
+        rel_tol: 1.0e-06
+      column_strip:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      middle_moment:
+        value: 132.496
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_column_strip:
+        value: 79.4976
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_beam:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      middle_middle_strip:
+        value: 52.9984
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 246.064
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_column_strip:
+        value: 184.548
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_beam:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      inner_middle_strip:
+        value: 61.516
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3403-B2
+  title: Panel at the side ratio of 2, end span on a wall
+  kind: boundary
+  source: By hand from JGJ/T 268-2012, 5.4.4 to 5.4.10, tables by linear interpolation.
+  inputs:
+    span:
+      value: 5.0
+      unit: m
+    span_across:
+      value: 10.0
+      unit: m
+    clear_span:
+      value: 4.6
+      unit: m
+    load:
+      value: 12.0
+      unit: kPa
+    span_kind: end_simple
+    beam_stiffness:
+      value: 0.3
+      unit: '1'
+    live_share:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 317.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+      clear_span_used:
+        value: 4.6
+        unit: m
+        rel_tol: 1.0e-06
+      column_strip:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 51.0
+        unit: percent
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      outer_column_strip:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      outer_beam:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      outer_middle_strip:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      middle_moment:
+        value: 199.962
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_column_strip:
+        value: 49.9705038
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_beam:
+        value: 52.0101162
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_middle_strip:
+        value: 97.98138
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 238.05
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_column_strip:
+        value: 66.487365
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_beam:
+        value: 69.201135
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_middle_strip:
+        value: 102.3615
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3403-R1
+  title: Panel too long
+  kind: reject
+  source: 5.4.1 ends at a ratio of 2.
+  inputs:
+    span: &id001
+      value: 8.4
+      unit: m
+    span_across:
+      value: 18.0
+      unit: m
+    clear_span: &id002
+      value: 7.8
+      unit: m
+    load: &id003
+      value: 14.0
+      unit: kPa
+    span_kind: inner
+    live_share: &id005
+      value: 0.6
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-3403-R2
+  title: Live load three times the dead load
+  kind: reject
+  source: 5.4.1 ends at 2.
+  inputs:
+    span: *id001
+    span_across: &id004
+      value: 8.4
+      unit: m
+    clear_span: *id002
+    load: *id003
+    span_kind: inner
+    live_share:
+      value: 3.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-3403-R3
+  title: Clear span above the span
+  kind: reject
+  source: The spans are mixed up.
+  inputs:
+    span: *id001
+    span_across: *id004
+    clear_span:
+      value: 9.0
+      unit: m
+    load: *id003
+    span_kind: inner
+    live_share: *id005
+  expect_error: invalid_value

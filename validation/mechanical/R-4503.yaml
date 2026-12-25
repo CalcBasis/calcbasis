@@ -1,0 +1,706 @@
+calculation: mechanical/R-4503
+cases:
+- id: R-4503-V1
+  title: Slender braced column
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.21) to (5.29).
+  inputs:
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    effective_length:
+      value: 6.0
+      unit: m
+    axial_force:
+      value: 1200.0
+      unit: kN
+    large_moment:
+      value: 100.0
+      unit: kN*m
+    small_moment:
+      value: 100.0
+      unit: kN*m
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_area:
+      value: 3217.0
+      unit: mm**2
+    creep_ratio:
+      value: 1.0
+      unit: '1'
+    steel_radius:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 162.883075
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 162.883075
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_moment:
+        value: 118.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      second_moment:
+        value: 44.8830746
+        unit: kN*m
+        rel_tol: 1.0e-06
+      enlargement:
+        value: 1.38036504
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 5092.15756
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 18573.9635
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      concrete_factor_used:
+        value: 0.0701907467
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 51.9615242
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.010625
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4503-V2
+  title: Different end moments
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.21) to (5.29).
+  inputs:
+    height:
+      value: 350.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    effective_length:
+      value: 5.0
+      unit: m
+    axial_force:
+      value: 700.0
+      unit: kN
+    large_moment:
+      value: 80.0
+      unit: kN*m
+    small_moment:
+      value: -20.0
+      unit: kN*m
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_area:
+      value: 1963.0
+      unit: mm**2
+    imperfection:
+      value: 10.0
+      unit: mm
+    creep_ratio:
+      value: 0.8
+      unit: '1'
+    steel_radius:
+      value: 125.0
+      unit: mm
+  expect:
+    warnings:
+    - end_or_least_moment
+    results:
+      design_moment:
+        value: 87.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 63.5244689
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_moment:
+        value: 47.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      second_moment:
+        value: 16.5244689
+        unit: kN*m
+        rel_tol: 1.0e-06
+      enlargement:
+        value: 1.35158444
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 3156.28156
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 7994.95458
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      concrete_factor_used:
+        value: 0.0611254594
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 49.4871659
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.285714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.86952381
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4503-V3
+  title: Round column
+  kind: hand_calculation
+  source: 'EN 1992-1-1, (5.21) to (5.29). Bars in a ring: i_s = r/√2.'
+  inputs:
+    shape: circular
+    height:
+      value: 500.0
+      unit: mm
+    effective_length:
+      value: 8.0
+      unit: m
+    axial_force:
+      value: 1500.0
+      unit: kN
+    large_moment:
+      value: 120.0
+      unit: kN*m
+    small_moment:
+      value: 60.0
+      unit: kN*m
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_area:
+      value: 3927.0
+      unit: mm**2
+    creep_ratio:
+      value: 1.2
+      unit: '1'
+    long_term_factor:
+      value: 0.85
+      unit: '1'
+    steel_radius:
+      value: 141.421356237
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 239.465451
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 239.465451
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_moment:
+        value: 126.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      second_moment:
+        value: 113.465451
+        unit: kN*m
+        rel_tol: 1.0e-06
+      enlargement:
+        value: 1.90051945
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 3554.98151
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 23052.4758
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      concrete_factor_used:
+        value: 0.0815637304
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 64.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.337033997
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.00000468
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4503-V4
+  title: Simple method
+  kind: hand_calculation
+  source: 'EN 1992-1-1, (5.26): K_c = 0.3/(1 + 0.5·φ_ef).'
+  inputs:
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    effective_length:
+      value: 6.0
+      unit: m
+    axial_force:
+      value: 900.0
+      unit: kN
+    large_moment:
+      value: 100.0
+      unit: kN*m
+    small_moment:
+      value: 100.0
+      unit: kN*m
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_area:
+      value: 3217.0
+      unit: mm**2
+    creep_ratio:
+      value: 1.0
+      unit: '1'
+    steel_radius:
+      value: 150.0
+      unit: mm
+    method: simple
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 168.272654
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 168.272654
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_moment:
+        value: 113.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      second_moment:
+        value: 54.7726542
+        unit: kN*m
+        rel_tol: 1.0e-06
+      enlargement:
+        value: 1.48257845
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 3200.829
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 11675.2242
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      concrete_factor_used:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 51.9615242
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.28125
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.010625
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4503-V5
+  title: Parabolic moment
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.29) with c_0 = 9.6.
+  inputs:
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    effective_length:
+      value: 6.0
+      unit: m
+    axial_force:
+      value: 1200.0
+      unit: kN
+    large_moment:
+      value: 100.0
+      unit: kN*m
+    small_moment:
+      value: 100.0
+      unit: kN*m
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_area:
+      value: 3217.0
+      unit: mm**2
+    creep_ratio:
+      value: 1.0
+      unit: '1'
+    steel_radius:
+      value: 150.0
+      unit: mm
+    moment_shape:
+      value: 9.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 155.402562
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 155.402562
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_moment:
+        value: 118.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      second_moment:
+        value: 37.4025621
+        unit: kN*m
+        rel_tol: 1.0e-06
+      enlargement:
+        value: 1.31697087
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 5092.15756
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 18573.9635
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      concrete_factor_used:
+        value: 0.0701907467
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 51.9615242
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.010625
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4503-B1
+  title: Short column
+  kind: boundary
+  source: EN 1992-1-1, (5.21) to (5.29). The end moment decides.
+  inputs:
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    effective_length:
+      value: 3.0
+      unit: m
+    axial_force:
+      value: 800.0
+      unit: kN
+    large_moment:
+      value: 150.0
+      unit: kN*m
+    small_moment:
+      value: -150.0
+      unit: kN*m
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_area:
+      value: 3217.0
+      unit: mm**2
+    steel_radius:
+      value: 150.0
+      unit: mm
+  expect:
+    warnings:
+    - end_or_least_moment
+    results:
+      design_moment:
+        value: 156.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 69.6046686
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_moment:
+        value: 66.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      second_moment:
+        value: 3.60466863
+        unit: kN*m
+        rel_tol: 1.0e-06
+      enlargement:
+        value: 1.05461619
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 18870.8397
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 17208.1423
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      concrete_factor_used:
+        value: 0.0467938311
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 25.9807621
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.010625
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4503-B2
+  title: Close to the buckling load
+  kind: boundary
+  source: EN 1992-1-1, (5.21) to (5.29).
+  inputs:
+    height:
+      value: 300.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    effective_length:
+      value: 7.0
+      unit: m
+    axial_force:
+      value: 650.0
+      unit: kN
+    large_moment:
+      value: 30.0
+      unit: kN*m
+    small_moment:
+      value: 30.0
+      unit: kN*m
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_area:
+      value: 1963.0
+      unit: mm**2
+    creep_ratio:
+      value: 1.5
+      unit: '1'
+    steel_radius:
+      value: 105.0
+      unit: mm
+  expect:
+    warnings:
+    - large_second_order
+    results:
+      design_moment:
+        value: 103.419028
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 103.419028
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_moment:
+        value: 41.375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      second_moment:
+        value: 62.0440278
+        unit: kN*m
+        rel_tol: 1.0e-06
+      enlargement:
+        value: 2.49955354
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 1184.76274
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 5882.03658
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      concrete_factor_used:
+        value: 0.0841133557
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 80.8290377
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.361111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.18111111
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4503-R1
+  title: Axial force above the buckling load
+  kind: reject
+  source: The column buckles.
+  inputs:
+    height: &id001
+      value: 400.0
+      unit: mm
+    width: &id002
+      value: 400.0
+      unit: mm
+    effective_length:
+      value: 12.0
+      unit: m
+    axial_force:
+      value: 4000.0
+      unit: kN
+    large_moment: &id003
+      value: 100.0
+      unit: kN*m
+    small_moment: &id004
+      value: 100.0
+      unit: kN*m
+    concrete_strength: &id005
+      value: 30.0
+      unit: MPa
+    yield_strength: &id006
+      value: 500.0
+      unit: MPa
+    steel_area: &id011
+      value: 3217.0
+      unit: mm**2
+    creep_ratio: &id007
+      value: 1.0
+      unit: '1'
+    steel_radius: &id008
+      value: 150.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-4503-R2
+  title: Too little steel for the simple method
+  kind: reject
+  source: It needs 1 %.
+  inputs:
+    height: *id001
+    width: *id002
+    effective_length: &id009
+      value: 6.0
+      unit: m
+    axial_force: &id010
+      value: 1200.0
+      unit: kN
+    large_moment: *id003
+    small_moment: *id004
+    concrete_strength: *id005
+    yield_strength: *id006
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+    creep_ratio: *id007
+    steel_radius: *id008
+    method: simple
+  expect_error: out_of_scope
+- id: R-4503-R3
+  title: End moments in the wrong order
+  kind: reject
+  source: large_moment is the larger one.
+  inputs:
+    height: *id001
+    width: *id002
+    effective_length: *id009
+    axial_force: *id010
+    large_moment: *id003
+    small_moment:
+      value: -120.0
+      unit: kN*m
+    concrete_strength: *id005
+    yield_strength: *id006
+    steel_area: *id011
+    creep_ratio: *id007
+    steel_radius: *id008
+  expect_error: invalid_value
+- id: R-4503-R4
+  title: Bars outside the section
+  kind: reject
+  source: i_s is below h/2.
+  inputs:
+    height: *id001
+    width: *id002
+    effective_length: *id009
+    axial_force: *id010
+    large_moment: *id003
+    small_moment: *id004
+    concrete_strength: *id005
+    yield_strength: *id006
+    steel_area: *id011
+    creep_ratio: *id007
+    steel_radius:
+      value: 210.0
+      unit: mm
+  expect_error: invalid_value

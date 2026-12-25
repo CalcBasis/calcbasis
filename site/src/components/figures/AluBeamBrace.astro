@@ -1,0 +1,20 @@
+---
+/** Beam from above with braces on the compression flange. Slots: Lbr (length between braces), P (brace force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="A long beam seen from above. Three braces reach from a wall to its flange. The dashed line shows the flange bowing to one side and the other between the braces.">
+  <Defs />
+  <rect x="30" y="30" width="400" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="30" y="150" width="400" height="22" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M60 46 V150 M230 46 V150 M400 46 V150" stroke="#14232b" stroke-width="5" />
+  <path d="M60 161 Q145 205 230 161 Q315 117 400 161" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 5" />
+  <line x1="248" y1="146" x2="248" y2="96" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M60 178 V234 M230 178 V234" stroke-dasharray="3 3" /><line x1="62" y1="226" x2="228" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.Lbr} x={145} y={218} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.P} x={258} y={116} /></g>
+</svg>

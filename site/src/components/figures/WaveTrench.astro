@@ -1,0 +1,16 @@
+---
+/** Machine, open trench and house, section. Slots: H, L, f, vs. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 326" role="img" aria-label="A machine shakes the ground. The waves meet an open trench, and only weak waves reach the house.">
+  <Defs />
+  <path d="M10 120 H176 V250 H200 V120 H430 V320 H10 Z" fill="#efe6d5" stroke="none" /><path d="M10 120 H50 M130 120 H176 V250 H200 V120 H430" fill="none" stroke="#5c4a1e" stroke-width="2" />
+  <rect x="50" y="104" width="80" height="46" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="66" y="70" width="48" height="34" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="90" cy="87" r="11" fill="#ffffff" stroke="#3a4a52" stroke-width="2" /><path d="M310 120 V70 L352.0 44 L394 70 V120 Z" fill="#ffffff" stroke="#14232b" stroke-width="2" /><rect x="325.12" y="82" width="18.48" height="16" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="360.4" y="82" width="18.48" height="16" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" />
+  {l.f && <g><line x1="90" y1="58" x2="90" y2="30" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="90" y1="44" x2="90" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#2f6f8f" stroke-width="1.6" fill="none"><path d="M132 134 C140 122 148 146 156 134 S168 134 172 134" stroke-width="2.6" /><path d="M56 160 A40 40 0 0 0 124 160 M40 176 A62 62 0 0 0 140 176 M26 196 A84 84 0 0 0 156 196" /><path d="M150 272 C190 300 230 290 262 250" stroke-dasharray="5 5" marker-end="url(#ah)" /></g><path d="M214 134 C222 130 230 138 238 134 S254 134 262 134" stroke="#2f6f8f" stroke-width="1.6" fill="none" stroke-width="1.2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.H && <g><path d="M204 250 H244" stroke-dasharray="4 4" /><line x1="234" y1="122" x2="234" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.L && <g><path d="M36 276 V306" stroke="none" /><line x1="28" y1="290" x2="136" y2="290" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.H} x={242} y={196} /><Sym s={l.L} x={78} y={308} /></g><g class="sym load"><Sym s={l.f} x={100} y={42} /></g><g class="sym"><Sym s={l.vs} x={34} y={232} /></g>
+</svg>

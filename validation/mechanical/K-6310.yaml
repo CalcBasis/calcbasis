@@ -1,0 +1,272 @@
+calculation: mechanical/K-6310
+cases:
+- id: K-6310-V1
+  title: Girder over the middle of the bridge
+  kind: cross_check
+  source: Each load shared between four feet by linear equations, in the script of this page.
+  inputs:
+    support_distance:
+      value: 42.0
+      unit: m
+    foot_width:
+      value: 6.0
+      unit: m
+    machine_mass:
+      value: 190.0
+      unit: t
+    machine_center:
+      value: 20.0
+      unit: m
+    trolleys:
+    - mass:
+        value: 85.0
+        unit: t
+      place:
+        value: 6.0
+        unit: m
+    - mass:
+        value: 85.0
+        unit: t
+      place:
+        value: 36.0
+        unit: m
+    load_factor:
+      value: 1.1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      front_support:
+        value: 1804.19011
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_support:
+        value: 1892.91694
+        unit: kN
+        rel_tol: 1.0e-06
+      front_foot:
+        value: 902.095054
+        unit: kN
+        rel_tol: 1.0e-06
+      front_other:
+        value: 902.095054
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_foot:
+        value: 946.458471
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_other:
+        value: 946.458471
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6310-V2
+  title: Edge girder and wind
+  kind: cross_check
+  source: Each load shared between four feet by linear equations, in the script of this page.
+  inputs:
+    support_distance:
+      value: 42.0
+      unit: m
+    foot_width:
+      value: 6.0
+      unit: m
+    machine_mass:
+      value: 190.0
+      unit: t
+    machine_center:
+      value: 20.0
+      unit: m
+    trolleys:
+    - mass:
+        value: 85.0
+        unit: t
+      place:
+        value: 6.0
+        unit: m
+    - mass:
+        value: 85.0
+        unit: t
+      place:
+        value: 36.0
+        unit: m
+    load_factor:
+      value: 1.1
+      unit: '1'
+    side_offset:
+      value: 1.2
+      unit: m
+    wind_force:
+      value: 60.0
+      unit: kN
+    wind_height:
+      value: 7.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      front_support:
+        value: 1804.19011
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_support:
+        value: 1892.91694
+        unit: kN
+        rel_tol: 1.0e-06
+      front_foot:
+        value: 1120.47941
+        unit: kN
+        rel_tol: 1.0e-06
+      front_other:
+        value: 683.710699
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_foot:
+        value: 1164.84283
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_other:
+        value: 728.074116
+        unit: kN
+        rel_tol: 1.0e-06
+      side_safety:
+        value: 4.23233964
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-6310-V3
+  title: Edge girder on a narrow stand
+  kind: cross_check
+  source: Each load shared between four feet by linear equations, in the script of this page.
+  inputs:
+    support_distance:
+      value: 42.0
+      unit: m
+    foot_width:
+      value: 3.0
+      unit: m
+    machine_mass:
+      value: 190.0
+      unit: t
+    machine_center:
+      value: 20.0
+      unit: m
+    trolleys:
+    - mass:
+        value: 85.0
+        unit: t
+      place:
+        value: 6.0
+        unit: m
+    - mass:
+        value: 85.0
+        unit: t
+      place:
+        value: 36.0
+        unit: m
+    load_factor:
+      value: 1.1
+      unit: '1'
+    side_offset:
+      value: 2.6
+      unit: m
+    wind_force:
+      value: 260.0
+      unit: kN
+    wind_height:
+      value: 7.0
+      unit: m
+  expect:
+    warnings:
+    - foot_lifts
+    results:
+      front_support:
+        value: 1804.19011
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_support:
+        value: 1892.91694
+        unit: kN
+        rel_tol: 1.0e-06
+      front_foot:
+        value: 2000.09393
+        unit: kN
+        rel_tol: 1.0e-06
+      front_other:
+        value: -195.903818
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_foot:
+        value: 2044.45734
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_other:
+        value: -151.540401
+        unit: kN
+        rel_tol: 1.0e-06
+      side_safety:
+        value: 0.84178298
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-6310-B1
+  title: Machine alone, center in the middle
+  kind: boundary
+  source: Every foot takes a quarter of the weight.
+  inputs:
+    support_distance:
+      value: 42.0
+      unit: m
+    foot_width:
+      value: 6.0
+      unit: m
+    machine_mass:
+      value: 200.0
+      unit: t
+    machine_center:
+      value: 21.0
+      unit: m
+    trolleys:
+    - mass:
+        value: 0.0
+        unit: t
+      place:
+        value: 0.0
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      front_foot:
+        value: 490.3325
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_other:
+        value: 490.3325
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6310-R1
+  title: Load far beyond the front support
+  kind: reject
+  source: The rear support would lift.
+  inputs:
+    support_distance:
+      value: 42.0
+      unit: m
+    foot_width:
+      value: 6.0
+      unit: m
+    machine_mass:
+      value: 190.0
+      unit: t
+    machine_center:
+      value: 20.0
+      unit: m
+    trolleys:
+    - mass:
+        value: 170.0
+        unit: t
+      place:
+        value: 75.0
+        unit: m
+    load_factor:
+      value: 1.1
+      unit: '1'
+  expect_error: out_of_scope

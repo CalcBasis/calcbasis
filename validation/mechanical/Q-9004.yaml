@@ -1,0 +1,143 @@
+calculation: mechanical/Q-9004
+cases:
+- id: Q-9004-V1
+  title: City gate station from 40 to 10 bar
+  kind: cross_check
+  source: Isentropic end by integrating dT/T = Z·R/(M·cp)·dp/p (scipy solve_ivp), inlet by root search.
+  inputs:
+    mass_flow: 10000 kg/hour
+    inlet_pressure: 4000 kPa
+    outlet_pressure: 1000 kPa
+    inlet_temperature: 8 degC
+    least_outlet_temperature: 3 degC
+    specific_heat: 2.3 kJ/(kg*K)
+    molar_mass: 17 g/mol
+    compressibility: 0.93
+    isentropic_efficiency: 0.8
+    generator_efficiency: 0.92
+    throttling_coefficient: 4.5 K/MPa
+    heater_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      preheat_temperature:
+        value: 68.5472691
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: 65.5472691
+        unit: K
+        rel_tol: 1.0e-06
+      electric_power:
+        value: 385.272282
+        unit: kW
+        rel_tol: 1.0e-06
+      preheat_duty:
+        value: 386.829775
+        unit: kW
+        rel_tol: 1.0e-06
+      fuel_power:
+        value: 429.810861
+        unit: kW
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 3.0
+        unit: degC
+        rel_tol: 1.0e-06
+      regulator_preheat_duty:
+        value: 54.3055556
+        unit: kW
+        rel_tol: 1.0e-06
+      extra_heat_efficiency:
+        value: 1.15862923
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9004-V2
+  title: Small drop with warm gas
+  kind: cross_check
+  source: No preheating is needed.
+  inputs:
+    mass_flow: 10000 kg/hour
+    inlet_pressure: 1000 kPa
+    outlet_pressure: 900 kPa
+    inlet_temperature: 40 degC
+    least_outlet_temperature: -10 degC
+    specific_heat: 2.3 kJ/(kg*K)
+    molar_mass: 17 g/mol
+    compressibility: 0.93
+    isentropic_efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      preheat_temperature:
+        value: 40.0
+        unit: degC
+        rel_tol: 1.0e-06
+      preheat_duty:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-06
+      electric_power:
+        value: 33.0042097
+        unit: kW
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 34.8341237
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Q-9004-B1
+  title: Very large drop
+  kind: boundary
+  source: From 70 to 4 bar in one stage.
+  inputs:
+    mass_flow: 10000 kg/hour
+    inlet_pressure: 7000 kPa
+    outlet_pressure: 400 kPa
+    inlet_temperature: 8 degC
+    least_outlet_temperature: 3 degC
+    specific_heat: 2.3 kJ/(kg*K)
+    molar_mass: 17 g/mol
+    compressibility: 0.93
+    isentropic_efficiency: 0.85
+  expect:
+    warnings:
+    - hot_preheating
+    results:
+      preheat_temperature:
+        value: 163.376164
+        unit: degC
+        rel_tol: 1.0e-06
+      electric_power:
+        value: 1024.62549
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-9004-R1
+  title: Pressures swapped
+  kind: reject
+  source: The outlet is above the inlet.
+  inputs:
+    mass_flow: 10000 kg/hour
+    inlet_pressure: 4000 kPa
+    outlet_pressure: 5000 kPa
+    inlet_temperature: 8 degC
+    least_outlet_temperature: 3 degC
+    specific_heat: 2.3 kJ/(kg*K)
+    molar_mass: 17 g/mol
+    compressibility: 0.93
+    isentropic_efficiency: 0.8
+  expect_error: invalid_value
+- id: Q-9004-R2
+  title: Specific heat too small
+  kind: reject
+  source: 0.5 kJ/(kg·K) for 17 g/mol.
+  inputs:
+    mass_flow: 10000 kg/hour
+    inlet_pressure: 4000 kPa
+    outlet_pressure: 1000 kPa
+    inlet_temperature: 8 degC
+    least_outlet_temperature: 3 degC
+    specific_heat: 0.5 kJ/(kg*K)
+    molar_mass: 17 g/mol
+    compressibility: 0.93
+    isentropic_efficiency: 0.8
+  expect_error: out_of_scope

@@ -1,0 +1,125 @@
+calculation: mechanical/Q-2004
+cases:
+- id: Q-2004-V1
+  title: Cut to 34 m, linear law
+  kind: cross_check
+  source: The scaled curve was put through the duty numerically (scipy brentq).
+  inputs:
+    impeller_diameter: 320 mm
+    shutoff_head: 50 m
+    curve_flow: 200 m**3/h
+    curve_head: 40 m
+    flow: 180 m**3/h
+    head: 34 m
+    flow_law: linear
+  expect:
+    no_warnings: true
+    results:
+      trimmed_diameter:
+        value: 293.633786
+        unit: mm
+        rel_tol: 1.0e-06
+      cut:
+        value: 26.3662145
+        unit: mm
+        rel_tol: 1.0e-06
+      full_flow:
+        value: 196.162713
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      full_head:
+        value: 40.3800475
+        unit: m
+        rel_tol: 1.0e-06
+      power_ratio:
+        value: 0.772623898
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2004-V2
+  title: Cut to 34 m, quadratic law
+  kind: cross_check
+  source: The scaled curve was put through the duty numerically (scipy brentq).
+  inputs:
+    impeller_diameter: 320 mm
+    shutoff_head: 50 m
+    curve_flow: 200 m**3/h
+    curve_head: 40 m
+    flow: 180 m**3/h
+    head: 34 m
+    flow_law: quadratic
+  expect:
+    no_warnings: true
+    results:
+      trimmed_diameter:
+        value: 297.940037
+        unit: mm
+        rel_tol: 1.0e-06
+      cut:
+        value: 22.0599629
+        unit: mm
+        rel_tol: 1.0e-06
+      full_flow:
+        value: 207.641772
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      full_head:
+        value: 39.2212236
+        unit: m
+        rel_tol: 1.0e-06
+      power_ratio:
+        value: 0.751476765
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2004-B1
+  title: Duty on the full curve
+  kind: boundary
+  source: No cut.
+  inputs:
+    impeller_diameter: 320 mm
+    shutoff_head: 50 m
+    curve_flow: 200 m**3/h
+    curve_head: 40 m
+    flow: 200 m**3/h
+    head: 40 m
+  expect:
+    no_warnings: true
+    results:
+      diameter_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_flow:
+        value: 200.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-2004-B2
+  title: Large cut
+  kind: boundary
+  source: The head is halved.
+  inputs:
+    impeller_diameter: 320 mm
+    shutoff_head: 50 m
+    curve_flow: 200 m**3/h
+    curve_head: 40 m
+    flow: 60 m**3/h
+    head: 25 m
+  expect:
+    warnings:
+    - large_cut
+    results:
+      diameter_ratio:
+        value: 0.719722169
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2004-R1
+  title: Duty above the curve
+  kind: reject
+  source: 45 m at 200 m³/h.
+  inputs:
+    impeller_diameter: 320 mm
+    shutoff_head: 50 m
+    curve_flow: 200 m**3/h
+    curve_head: 40 m
+    flow: 200 m**3/h
+    head: 45 m
+  expect_error: out_of_scope

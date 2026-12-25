@@ -1,0 +1,150 @@
+calculation: mechanical/Q-8305
+cases:
+- id: Q-8305-V1
+  title: Steel chamber with rubber seals
+  kind: cross_check
+  source: The seals lead after ten hours; time by root search.
+  inputs:
+    surfaces: &id001
+    - area: 5 m**2
+      outgassing_rate: 2e-05 Pa*m**3/(s*m**2)
+      decay_exponent: 1
+    - area: 0.05 m**2
+      outgassing_rate: 0.001 Pa*m**3/(s*m**2)
+      decay_exponent: 0.5
+    time: 10 hour
+    pumping_speed: 500 L/s
+    leak_rate: 1e-6 Pa*m**3/s
+    pump_ultimate_pressure: 1e-6 Pa
+    target_pressure: 4e-5 Pa
+  expect:
+    no_warnings: true
+    results:
+      outgassing:
+        value: 2.58113883e-05
+        unit: Pa*m**3/s
+        rel_tol: 1.0e-06
+      gas_load:
+        value: 2.68113883e-05
+        unit: Pa*m**3/s
+        rel_tol: 1.0e-06
+      pressure:
+        value: 5.46227766e-05
+        unit: Pa
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 0.612574113
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_pumping_speed:
+        value: 687.471495
+        unit: L/s
+        rel_tol: 1.0e-06
+      time_to_target:
+        value: 16.3256935
+        unit: hour
+        rel_tol: 1.0e-06
+- id: Q-8305-V2
+  title: One steel surface
+  kind: hand_calculation
+  source: '1/t: ten times the time for a tenth of the pressure.'
+  inputs:
+    surfaces:
+    - area: 1 m**2
+      outgassing_rate: 0.0001 Pa*m**3/(s*m**2)
+      decay_exponent: 1
+    time: 1 hour
+    pumping_speed: 100 L/s
+    target_pressure: 1e-5 Pa
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 0.001
+        unit: Pa
+        rel_tol: 1.0e-06
+      time_to_target:
+        value: 100.0
+        unit: hour
+        rel_tol: 1.0e-06
+      needed_pumping_speed:
+        value: 10000.0
+        unit: L/s
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8305-V3
+  title: Leak above the target
+  kind: hand_calculation
+  source: 1e-6/0.5 = 2e-6 Pa from the leak alone.
+  inputs:
+    surfaces: *id001
+    time: 10 hour
+    pumping_speed: 500 L/s
+    leak_rate: 1e-6 Pa*m**3/s
+    pump_ultimate_pressure: 0 Pa
+    target_pressure: 1e-6 Pa
+  expect:
+    warnings:
+    - never
+    results:
+      pressure:
+        value: 5.36227766e-05
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-8305-V4
+  title: Early and easy
+  kind: hand_calculation
+  source: Half an hour of pumping, a mild target.
+  inputs:
+    surfaces: *id001
+    time: 0.5 hour
+    pumping_speed: 500 L/s
+    leak_rate: 1e-6 Pa*m**3/s
+    pump_ultimate_pressure: 1e-6 Pa
+    target_pressure: 10 Pa
+  expect:
+    warnings:
+    - early
+    - at_once
+    results:
+      outgassing:
+        value: 0.000270710678
+        unit: Pa*m**3/s
+        rel_tol: 1.0e-06
+      time_to_target:
+        value: 0.001
+        unit: hour
+        rel_tol: 1.0e-06
+- id: Q-8305-B1
+  title: Constant outgassing
+  kind: boundary
+  source: Exponent zero.
+  inputs:
+    surfaces:
+    - area: 2 m**2
+      outgassing_rate: 0.0001 Pa*m**3/(s*m**2)
+      decay_exponent: 0
+    time: 50 hour
+    pumping_speed: 1000 L/s
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 0.0002
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-8305-R1
+  title: Target at the limit of the pump
+  kind: reject
+  source: Equal to the lowest pressure.
+  inputs:
+    surfaces: *id001
+    time: 10 hour
+    pumping_speed: 500 L/s
+    leak_rate: 1e-6 Pa*m**3/s
+    pump_ultimate_pressure: 1e-6 Pa
+    target_pressure: 1e-6 Pa
+  expect_error: out_of_scope

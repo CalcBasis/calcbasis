@@ -1,0 +1,400 @@
+calculation: mechanical/C-1201
+cases:
+- id: C-1201-V1
+  title: Six groups
+  kind: hand_calculation
+  source: 'φ: mean 19, σ = √2, factor 1 − (1.704/√6 + 4.678/36)·0.0744.'
+  inputs:
+    tests:
+    - friction_angle:
+        value: 18.0
+        unit: deg
+      cohesion:
+        value: 22.0
+        unit: kPa
+    - friction_angle:
+        value: 20.0
+        unit: deg
+      cohesion:
+        value: 18.0
+        unit: kPa
+    - friction_angle:
+        value: 19.0
+        unit: deg
+      cohesion:
+        value: 25.0
+        unit: kPa
+    - friction_angle:
+        value: 21.0
+        unit: deg
+      cohesion:
+        value: 20.0
+        unit: kPa
+    - friction_angle:
+        value: 17.0
+        unit: deg
+      cohesion:
+        value: 24.0
+        unit: kPa
+    - friction_angle:
+        value: 19.0
+        unit: deg
+      cohesion:
+        value: 23.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      friction_angle_mean:
+        value: 19.0
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_angle_variation:
+        value: 0.0744322928
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_angle_factor:
+        value: 0.938548734
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_angle_characteristic:
+        value: 17.8324259
+        unit: deg
+        rel_tol: 1.0e-06
+      cohesion_mean:
+        value: 22.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      cohesion_variation:
+        value: 0.118530953
+        unit: '1'
+        rel_tol: 1.0e-06
+      cohesion_factor:
+        value: 0.902140901
+        unit: '1'
+        rel_tol: 1.0e-06
+      cohesion_characteristic:
+        value: 19.8470998
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1201-V2
+  title: Nine groups
+  kind: hand_calculation
+  source: Mean and sample deviation with numpy.
+  inputs:
+    tests:
+    - friction_angle:
+        value: 25.0
+        unit: deg
+      cohesion:
+        value: 10.0
+        unit: kPa
+    - friction_angle:
+        value: 25.7
+        unit: deg
+      cohesion:
+        value: 12.0
+        unit: kPa
+    - friction_angle:
+        value: 26.4
+        unit: deg
+      cohesion:
+        value: 14.0
+        unit: kPa
+    - friction_angle:
+        value: 27.1
+        unit: deg
+      cohesion:
+        value: 11.0
+        unit: kPa
+    - friction_angle:
+        value: 27.8
+        unit: deg
+      cohesion:
+        value: 13.0
+        unit: kPa
+    - friction_angle:
+        value: 28.5
+        unit: deg
+      cohesion:
+        value: 10.0
+        unit: kPa
+    - friction_angle:
+        value: 29.2
+        unit: deg
+      cohesion:
+        value: 12.0
+        unit: kPa
+    - friction_angle:
+        value: 29.9
+        unit: deg
+      cohesion:
+        value: 14.0
+        unit: kPa
+    - friction_angle:
+        value: 30.6
+        unit: deg
+      cohesion:
+        value: 11.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      friction_angle_mean:
+        value: 27.8
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_angle_variation:
+        value: 0.0689578759
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_angle_factor:
+        value: 0.956849396
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_angle_characteristic:
+        value: 26.6004132
+        unit: deg
+        rel_tol: 1.0e-06
+      cohesion_mean:
+        value: 11.8888889
+        unit: kPa
+        rel_tol: 1.0e-06
+      cohesion_variation:
+        value: 0.12924595
+        unit: '1'
+        rel_tol: 1.0e-06
+      cohesion_factor:
+        value: 0.919123948
+        unit: '1'
+        rel_tol: 1.0e-06
+      cohesion_characteristic:
+        value: 10.9273625
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1201-B1
+  title: Clean sand, equal values
+  kind: boundary
+  source: No scatter and no cohesion.
+  inputs:
+    tests:
+    - friction_angle:
+        value: 32.0
+        unit: deg
+      cohesion:
+        value: 0.0
+        unit: kPa
+    - friction_angle:
+        value: 32.0
+        unit: deg
+      cohesion:
+        value: 0.0
+        unit: kPa
+    - friction_angle:
+        value: 32.0
+        unit: deg
+      cohesion:
+        value: 0.0
+        unit: kPa
+    - friction_angle:
+        value: 32.0
+        unit: deg
+      cohesion:
+        value: 0.0
+        unit: kPa
+    - friction_angle:
+        value: 32.0
+        unit: deg
+      cohesion:
+        value: 0.0
+        unit: kPa
+    - friction_angle:
+        value: 32.0
+        unit: deg
+      cohesion:
+        value: 0.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      friction_angle_characteristic:
+        value: 32.0
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_angle_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cohesion_characteristic:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-1201-B2
+  title: Four groups only
+  kind: boundary
+  source: Fewer than the standard asks for.
+  inputs:
+    tests:
+    - friction_angle:
+        value: 20.0
+        unit: deg
+      cohesion:
+        value: 10.0
+        unit: kPa
+    - friction_angle:
+        value: 22.0
+        unit: deg
+      cohesion:
+        value: 18.0
+        unit: kPa
+    - friction_angle:
+        value: 18.0
+        unit: deg
+      cohesion:
+        value: 12.0
+        unit: kPa
+    - friction_angle:
+        value: 20.0
+        unit: deg
+      cohesion:
+        value: 16.0
+        unit: kPa
+  expect:
+    warnings:
+    - few_tests
+    results:
+      friction_angle_mean:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_angle_variation:
+        value: 0.0816496581
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_angle_factor:
+        value: 0.906562173
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_angle_characteristic:
+        value: 18.1312435
+        unit: deg
+        rel_tol: 1.0e-06
+      cohesion_mean:
+        value: 14.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      cohesion_variation:
+        value: 0.260820265
+        unit: '1'
+        rel_tol: 1.0e-06
+      cohesion_factor:
+        value: 0.701523809
+        unit: '1'
+        rel_tol: 1.0e-06
+      cohesion_characteristic:
+        value: 9.82133332
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1201-B3
+  title: Cohesion scatters
+  kind: boundary
+  source: δ_c = 0.42.
+  inputs:
+    tests:
+    - friction_angle:
+        value: 20.0
+        unit: deg
+      cohesion:
+        value: 10.0
+        unit: kPa
+    - friction_angle:
+        value: 22.0
+        unit: deg
+      cohesion:
+        value: 25.0
+        unit: kPa
+    - friction_angle:
+        value: 18.0
+        unit: deg
+      cohesion:
+        value: 12.0
+        unit: kPa
+    - friction_angle:
+        value: 20.0
+        unit: deg
+      cohesion:
+        value: 16.0
+        unit: kPa
+    - friction_angle:
+        value: 21.0
+        unit: deg
+      cohesion:
+        value: 8.0
+        unit: kPa
+    - friction_angle:
+        value: 19.0
+        unit: deg
+      cohesion:
+        value: 20.0
+        unit: kPa
+  expect:
+    warnings:
+    - large_scatter
+    results:
+      friction_angle_mean:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_angle_variation:
+        value: 0.0707106781
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_angle_factor:
+        value: 0.941621297
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_angle_characteristic:
+        value: 18.8324259
+        unit: deg
+        rel_tol: 1.0e-06
+      cohesion_mean:
+        value: 15.1666667
+        unit: kPa
+        rel_tol: 1.0e-06
+      cohesion_variation:
+        value: 0.426112983
+        unit: '1'
+        rel_tol: 1.0e-06
+      cohesion_factor:
+        value: 0.648201321
+        unit: '1'
+        rel_tol: 1.0e-06
+      cohesion_characteristic:
+        value: 9.83105337
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1201-R1
+  title: No value left
+  kind: reject
+  source: The factor turns negative.
+  inputs:
+    tests:
+    - friction_angle:
+        value: 20.0
+        unit: deg
+      cohesion:
+        value: 1.0
+        unit: kPa
+    - friction_angle:
+        value: 20.0
+        unit: deg
+      cohesion:
+        value: 1.0
+        unit: kPa
+    - friction_angle:
+        value: 20.0
+        unit: deg
+      cohesion:
+        value: 40.0
+        unit: kPa
+  expect_error: out_of_scope

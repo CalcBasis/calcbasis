@@ -1,0 +1,234 @@
+calculation: mechanical/C-4102
+cases:
+- id: C-4102-V1
+  title: Narrow footing with a flat top
+  kind: hand_calculation
+  source: 200·1.2·1.2 = 288 kN against 0.7·1270·1.2·0.55 kN.
+  inputs:
+    width:
+      value: 2.8
+      unit: m
+    length:
+      value: 1.2
+      unit: m
+    column_width:
+      value: 0.4
+      unit: m
+    column_length:
+      value: 0.4
+      unit: m
+    effective_depth:
+      value: 550.0
+      unit: mm
+    net_pressure:
+      value: 200.0
+      unit: kPa
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_force:
+        value: 288.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 586.74
+        unit: kN
+        rel_tol: 1.0e-06
+      section_area:
+        value: 0.66
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: C-4102-V2
+  title: Two steps
+  kind: hand_calculation
+  source: 'Area of the two rectangles: 1.5·0.45 + 0.8·0.4 m²; (800/850)^(1/4).'
+  inputs:
+    width:
+      value: 3.2
+      unit: m
+    length:
+      value: 1.5
+      unit: m
+    column_width:
+      value: 0.5
+      unit: m
+    column_length:
+      value: 0.5
+      unit: m
+    effective_depth:
+      value: 850.0
+      unit: mm
+    net_pressure:
+      value: 220.0
+      unit: kPa
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+    section: stepped
+    top_width:
+      value: 0.8
+      unit: m
+    upper_depth:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_area:
+        value: 0.995
+        unit: m**2
+        rel_tol: 1.0e-06
+      equivalent_width:
+        value: 1.17058824
+        unit: m
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 871.249631
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4102-V3
+  title: Sloped top
+  kind: hand_calculation
+  source: 'Area of a rectangle with a trapezoid on it: 1.5·0.3 + 0.35·(1.5 + 0.6)/2 m².'
+  inputs:
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 1.5
+      unit: m
+    column_width:
+      value: 0.5
+      unit: m
+    column_length:
+      value: 0.5
+      unit: m
+    effective_depth:
+      value: 650.0
+      unit: mm
+    net_pressure:
+      value: 180.0
+      unit: kPa
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+    section: sloped
+    top_width:
+      value: 0.6
+      unit: m
+    upper_depth:
+      value: 350.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_area:
+        value: 0.8175
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: C-4102-B1
+  title: Side equal to the cone
+  kind: boundary
+  source: 0.4 + 2·0.5 = 1.4 m.
+  inputs:
+    width:
+      value: 2.4
+      unit: m
+    length:
+      value: 1.4
+      unit: m
+    column_width:
+      value: 0.4
+      unit: m
+    column_length:
+      value: 0.4
+      unit: m
+    effective_depth:
+      value: 500.0
+      unit: mm
+    net_pressure:
+      value: 100.0
+      unit: kPa
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      cone_width:
+        value: 1.4
+        unit: m
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 140.0
+        unit: kN
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4102-W1
+  title: 'Wide footing: punching decides'
+  kind: hand_calculation
+  source: The side of 2 m is wider than 1.4 m.
+  inputs:
+    width:
+      value: 2.4
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_width:
+      value: 0.4
+      unit: m
+    column_length:
+      value: 0.4
+      unit: m
+    effective_depth:
+      value: 500.0
+      unit: mm
+    net_pressure:
+      value: 100.0
+      unit: kPa
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+  expect:
+    warnings:
+    - punching_decides
+    results:
+      shear_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4102-R1
+  title: Stepped section without its sizes
+  kind: reject
+  source: The upper step is not given.
+  inputs:
+    width:
+      value: 2.4
+      unit: m
+    length:
+      value: 1.4
+      unit: m
+    column_width:
+      value: 0.4
+      unit: m
+    column_length:
+      value: 0.4
+      unit: m
+    effective_depth:
+      value: 500.0
+      unit: mm
+    net_pressure:
+      value: 100.0
+      unit: kPa
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+    section: stepped
+  expect_error: missing_input

@@ -1,0 +1,94 @@
+calculation: mechanical/D-4207
+cases:
+- id: D-4207-P1
+  title: Shell of the example
+  kind: published
+  source: 'NPTEL course 103103027, example 2.3: 35268 lb of material and 66520 lb in total at 3 rpm take 45.08 hp or 33.62
+    kW.'
+  inputs:
+    speed: 3 rpm
+    diameter: 2.459736 m
+    live_load: 15997.29571 kg
+    shell_mass: 14175.66875 kg
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 33.62
+        unit: kW
+        rel_tol: 0.001
+      ring_diameter_used:
+        value: 3.069336
+        unit: m
+        rel_tol: 1.0e-06
+- id: D-4207-V1
+  title: Metric shell
+  kind: hand_calculation
+  source: 'δ = 6.56168 ft, δ_r = 7.87402 ft, w_l = 5926.03 lb, w_g = 27972.25 lb: 3 x 4.75 x 6.56168 x 5926.03/1e5 = 5.54107
+    hp and 3 x 1.845748 x 27972.25/1e5 = 1.548890 hp.'
+  inputs:
+    speed: 3 rpm
+    diameter: 2 m
+    live_load: 2688 kg
+    shell_mass: 10000 kg
+    ring_diameter: 2.4 m
+    drive_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      lifting_power:
+        value: 4.1319759
+        unit: kW
+        rel_tol: 2.0e-05
+      rolling_power:
+        value: 1.15500727
+        unit: kW
+        rel_tol: 2.0e-05
+      motor_power:
+        value: 6.2199802
+        unit: kW
+        rel_tol: 2.0e-05
+      rotating_mass:
+        value: 12688.0
+        unit: kg
+        rel_tol: 1.0e-06
+      torque:
+        value: 16.8289901
+        unit: kN*m
+        rel_tol: 2.0e-05
+- id: D-4207-B1
+  title: Nearly empty shell
+  kind: boundary
+  source: Only the rolling friction is left.
+  inputs:
+    speed: 3 rpm
+    diameter: 2 m
+    live_load: 1e-6 kg
+    shell_mass: 10000 kg
+    ring_diameter: 2.4 m
+  expect:
+    results:
+      power:
+        value: 0.910316258
+        unit: kW
+        rel_tol: 2.0e-05
+- id: D-4207-R1
+  title: Rings smaller than the shell
+  kind: reject
+  source: They run around it.
+  inputs:
+    speed: 3 rpm
+    diameter: 2.459736 m
+    live_load: 15997.29571 kg
+    shell_mass: 14175.66875 kg
+    ring_diameter: 2 m
+  expect_error: out_of_scope
+- id: D-4207-R2
+  title: No material given
+  kind: reject
+  source: It decides the power.
+  inputs:
+    speed: 3 rpm
+    diameter: 2.459736 m
+    shell_mass: 14175.66875 kg
+  expect_error: missing_input

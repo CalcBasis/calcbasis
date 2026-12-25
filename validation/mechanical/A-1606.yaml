@@ -1,0 +1,215 @@
+calculation: mechanical/A-1606
+cases:
+- id: A-1606-V1
+  title: 6061-T6, column
+  kind: published
+  source: Table 3.3.1b of the specification, rounded values. B = 39.4, D = 0.246 ksi, C = 66.
+  inputs:
+    member: column
+    yield_strength:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      intercept:
+        value: 271.653437
+        unit: MPa
+        rel_tol: 0.002
+      slope:
+        value: 1.69611029
+        unit: MPa
+        rel_tol: 0.002073170731707317
+      intersection:
+        value: 66.0
+        unit: '1'
+        rel_tol: 0.008
+- id: A-1606-V2
+  title: 5052-H34, plate
+  kind: published
+  source: Table 3.3.1b of the specification, rounded values. B = 33.1, D = 0.231 ksi, C = 96.
+  inputs:
+    member: plate
+    yield_strength:
+      value: 24.0
+      unit: ksi
+    temper: other
+    modulus:
+      value: 10200.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      intercept:
+        value: 228.216466
+        unit: MPa
+        rel_tol: 0.002
+      slope:
+        value: 1.59268893
+        unit: MPa
+        rel_tol: 0.002207792207792208
+      intersection:
+        value: 96.0
+        unit: '1'
+        rel_tol: 0.008
+- id: A-1606-V3
+  title: 6063-T6, tube
+  kind: published
+  source: Table 3.3.1b of the specification, rounded values. B = 30.5, D = 0.978 ksi, C = 188.
+  inputs:
+    member: tube
+    yield_strength:
+      value: 25.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      intercept:
+        value: 210.290097
+        unit: MPa
+        rel_tol: 0.002
+      slope:
+        value: 6.74307263
+        unit: MPa
+        rel_tol: 0.0005214723926380368
+      intersection:
+        value: 188.0
+        unit: '1'
+        rel_tol: 0.008
+- id: A-1606-V4
+  title: 6061-T6, tube bending
+  kind: published
+  source: Table 3.3.1b of the specification, rounded values. B = 64.8, D = 4.458 ksi, C = 55.
+  inputs:
+    member: tube_bending
+    yield_strength:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      intercept:
+        value: 446.780273
+        unit: MPa
+        rel_tol: 0.002
+      slope:
+        value: 30.736828
+        unit: MPa
+        rel_tol: 0.00011440107671601615
+      intersection:
+        value: 55.0
+        unit: '1'
+        rel_tol: 0.008
+- id: A-1606-V5
+  title: 6063-T5, bar
+  kind: published
+  source: Table 3.3.1b of the specification, rounded values. B = 28.3, D = 0.183 ksi, C = 103.
+  inputs:
+    member: bar
+    yield_strength:
+      value: 16.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      intercept:
+        value: 195.121631
+        unit: MPa
+        rel_tol: 0.002
+      slope:
+        value: 1.26174058
+        unit: MPa
+        rel_tol: 0.0027868852459016396
+      intersection:
+        value: 103.0
+        unit: '1'
+        rel_tol: 0.008
+- id: A-1606-V6
+  title: 5052-H34, shear
+  kind: published
+  source: Table 3.3.1b of the specification, rounded values. B = 21.0, D = 0.116 ksi, C = 120.
+  inputs:
+    member: shear
+    yield_strength:
+      value: 15.0
+      unit: ksi
+    temper: other
+    modulus:
+      value: 10200.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      intercept:
+        value: 144.789903
+        unit: MPa
+        rel_tol: 0.002428571428571429
+      slope:
+        value: 0.799791846
+        unit: MPa
+        rel_tol: 0.004396551724137931
+      intersection:
+        value: 120.0
+        unit: '1'
+        rel_tol: 0.008
+- id: A-1606-B1
+  title: Largest tensile over compressive strength still equal
+  kind: boundary
+  source: Both strengths 25 ksi give the same as one entry.
+  inputs:
+    member: tube_bending
+    yield_strength:
+      value: 25.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    tube_strength:
+      value: 25.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      intercept:
+        value: 315.127674
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope:
+        value: 19.3050757
+        unit: MPa
+        rel_tol: 1.0e-06
+      intersection:
+        value: 70.0
+        unit: '1'
+        rel_tol: 0.01
+- id: A-1606-R1
+  title: Unknown temper
+  kind: reject
+  source: T6 is not a choice; use aged.
+  inputs:
+    member: column
+    yield_strength:
+      value: 35.0
+      unit: ksi
+    temper: T6
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect_error: invalid_value

@@ -1,0 +1,105 @@
+calculation: mechanical/C-2104
+cases:
+- id: C-2104-V1
+  title: Eccentric footing, the edge decides
+  kind: hand_calculation
+  source: 160/200 = 80 %, 228/240 = 95 %.
+  inputs:
+    mean_pressure:
+      value: 160.0
+      unit: kPa
+    bearing_capacity:
+      value: 200.0
+      unit: kPa
+    maximum_pressure:
+      value: 228.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      mean_utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_utilization:
+        value: 95.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 95.0
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_limit:
+        value: 240.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      needed_capacity:
+        value: 190.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2104-V2
+  title: Mean pressure too high
+  kind: hand_calculation
+  source: 210/200 = 105 %.
+  inputs:
+    mean_pressure:
+      value: 210.0
+      unit: kPa
+    bearing_capacity:
+      value: 200.0
+      unit: kPa
+    maximum_pressure:
+      value: 220.0
+      unit: kPa
+  expect:
+    warnings:
+    - capacity_exceeded
+    results:
+      utilization:
+        value: 105.0
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_capacity:
+        value: 210.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2104-B1
+  title: Both limits just reached
+  kind: boundary
+  source: p = f_a and p_max = 1.2·f_a.
+  inputs:
+    mean_pressure:
+      value: 200.0
+      unit: kPa
+    bearing_capacity:
+      value: 200.0
+      unit: kPa
+    maximum_pressure:
+      value: 240.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      mean_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2104-R1
+  title: Largest pressure below the mean
+  kind: reject
+  source: The two pressures cannot belong together.
+  inputs:
+    mean_pressure:
+      value: 200.0
+      unit: kPa
+    bearing_capacity:
+      value: 200.0
+      unit: kPa
+    maximum_pressure:
+      value: 150.0
+      unit: kPa
+  expect_error: invalid_value

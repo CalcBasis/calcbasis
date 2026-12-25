@@ -9,11 +9,13 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from typing import Any, Literal
+from typing import Any, Literal, get_args
 
+from . import editions
 from .units import DIMENSIONLESS
 
 Tier = Literal["open", "cloud", "enterprise"]
+ParamKind = Literal["quantity", "choice", "table"]
 LicenseStatus = Literal["public_domain", "method_cited", "own_derivation", "open_license"]
 # "community_verification": verified by the test cases in this repository and open to checking by anyone
 # (report_issue, GitHub issues). "reviewed": additionally checked by a named reviewer.
@@ -63,7 +65,7 @@ class Param:
     description: str
     unit: str = DIMENSIONLESS
     symbol: str | None = None
-    kind: Literal["quantity", "choice", "table"] = "quantity"
+    kind: ParamKind = "quantity"
     choices: tuple[str, ...] = ()
     fields: tuple[Param, ...] = ()
     min_rows: int = 1
@@ -80,6 +82,12 @@ class Param:
     whole: bool = False
 
     def __post_init__(self) -> None:
+        if self.kind not in get_args(ParamKind):
+            # An unknown kind would skip the unit, range and whole number checks without a message.
+            raise ValueError(
+                f'Param "{self.name}": unknown kind "{self.kind}". Use one of: {", ".join(get_args(ParamKind))}; '
+                "a count is a quantity with whole=True."
+            )
         if self.whole and self.kind != "quantity":
             raise ValueError(f'Param "{self.name}": only a quantity can be a whole number.')
         if self.default is not None and not self.default_reason:
@@ -263,6 +271,11 @@ class Calculation:
             "summary": self.summary,
         }
 
+    @property
+    def old_edition(self) -> str | None:
+        """One line for a list of calculations when this one follows a superseded edition."""
+        return editions.short_notice(self.sources)
+
     def describe(self) -> dict[str, Any]:
         """Everything an agent needs before calling ``run`` (describe_calculation)."""
         return {
@@ -282,6 +295,51 @@ class Calculation:
                 "Any compatible unit is accepted. Dimensionless inputs may be plain numbers. "
                 'Table inputs are a list of objects, one per row, for example [{"x1": "0 mm", "y1": "0 mm"}].'
             ),
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class LazyCalculation:
+    """What search and the listings need to know about a calculation whose module is not imported yet.
+
+    The hosted engine registers these instead of importing every module (scripts/bundle_engine.py): the
+    registry imports ``module`` when the calculation is described or run.
+    """
+
+    id: str
+    name: str
+    version: str
+    tier: Tier
+    summary: str
+    module: str
+    methods: tuple[str, ...] = ()  # titles of the sources
+    keywords: tuple[str, ...] = ()
+    related: tuple[str, ...] = ()
+    old_edition: str | None = None  # Calculation.old_edition
+
+    @classmethod
+    def of(cls, calc: Calculation, module: str) -> LazyCalculation:
+        return cls(
+            id=calc.id,
+            name=calc.name,
+            version=calc.version,
+            tier=calc.tier,
+            summary=calc.summary,
+            module=module,
+            methods=tuple(source.title for source in calc.sources),
+            keywords=calc.keywords,
+            related=calc.related,
+            old_edition=calc.old_edition,
+        )
+
+    def summary_dict(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "name": self.name,
+            "version": self.version,
+            "tier": self.tier,
+            "availability": "available",
+            "summary": self.summary,
         }
 
 
@@ -312,6 +370,10 @@ class PlannedCalculation:
     @property
     def pack(self) -> str:
         return self.id.split("/", 1)[0]
+
+    @property
+    def old_edition(self) -> str | None:
+        return editions.short_notice(methods=self.methods)
 
     def summary_dict(self) -> dict[str, Any]:
         return {

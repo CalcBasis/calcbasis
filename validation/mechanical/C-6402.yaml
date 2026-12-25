@@ -1,0 +1,266 @@
+calculation: mechanical/C-6402
+cases:
+- id: C-6402-V1
+  title: Ultimate load from the measured set
+  kind: hand_calculation
+  source: s = 3 mm, 0.5·(5 + 25) = 15 mm.
+  inputs:
+    hammer_weight:
+      value: 160.0
+      unit: kN
+    drop:
+      value: 3.0
+      unit: m
+    pile_weight:
+      value: 70.0
+      unit: kN
+    helmet_weight:
+      value: 10.0
+      unit: kN
+    restitution:
+      value: 0.32
+      unit: '1'
+    pile_soil_compression:
+      value: 25.0
+      unit: mm
+    pile_type: h_pile
+    set_per_ten:
+      value: 30.0
+      unit: mm
+    pile_length:
+      value: 30.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ultimate_load:
+        value: 13081.6
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 4360.53333
+        unit: kN
+        rel_tol: 1.0e-06
+      energy_after_impact:
+        value: 235.4688
+        unit: kJ
+        rel_tol: 1.0e-06
+      compression_ratio:
+        value: 0.833333333
+        unit: mm/m
+        rel_tol: 1.0e-06
+- id: C-6402-V2
+  title: Final set for a wanted load
+  kind: hand_calculation
+  source: S = 10·(E_1/12 000 − 15).
+  inputs:
+    hammer_weight:
+      value: 160.0
+      unit: kN
+    drop:
+      value: 3.0
+      unit: m
+    pile_weight:
+      value: 70.0
+      unit: kN
+    helmet_weight:
+      value: 10.0
+      unit: kN
+    restitution:
+      value: 0.32
+      unit: '1'
+    pile_soil_compression:
+      value: 25.0
+      unit: mm
+    wanted_load:
+      value: 6000.0
+      unit: kN
+    safety_factor:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      calculated_set:
+        value: 46.224
+        unit: mm
+        rel_tol: 1.0e-06
+      final_set:
+        value: 46.224
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6402-V3
+  title: Larger set of an H-pile, ordered at 50 mm
+  kind: hand_calculation
+  source: Between 50 and 100 mm the code orders 50 mm.
+  inputs:
+    hammer_weight:
+      value: 160.0
+      unit: kN
+    drop:
+      value: 3.0
+      unit: m
+    pile_weight:
+      value: 70.0
+      unit: kN
+    helmet_weight:
+      value: 10.0
+      unit: kN
+    restitution:
+      value: 0.32
+      unit: '1'
+    pile_soil_compression:
+      value: 25.0
+      unit: mm
+    pile_type: h_pile
+    wanted_load:
+      value: 5000.0
+      unit: kN
+    safety_factor:
+      value: 2.0
+      unit: '1'
+    set_per_ten:
+      value: 50.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      calculated_set:
+        value: 85.4688
+        unit: mm
+        rel_tol: 1.0e-06
+      final_set:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 5886.72
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 84.9369428
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6402-B1
+  title: Compression above 1.15 mm/m
+  kind: boundary
+  source: '25 mm on 20 m: the set is discarded.'
+  inputs:
+    hammer_weight:
+      value: 160.0
+      unit: kN
+    drop:
+      value: 3.0
+      unit: m
+    pile_weight:
+      value: 70.0
+      unit: kN
+    helmet_weight:
+      value: 10.0
+      unit: kN
+    restitution:
+      value: 0.32
+      unit: '1'
+    pile_soil_compression:
+      value: 25.0
+      unit: mm
+    pile_type: h_pile
+    set_per_ten:
+      value: 25.0
+      unit: mm
+    pile_length:
+      value: 20.0
+      unit: m
+  expect:
+    warnings:
+    - discard
+    results:
+      compression_ratio:
+        value: 1.25
+        unit: mm/m
+        rel_tol: 1.0e-06
+      ultimate_load:
+        value: 13455.36
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6402-R1
+  title: Hammer too small
+  kind: reject
+  source: The set would be less than 25 mm.
+  inputs:
+    hammer_weight:
+      value: 160.0
+      unit: kN
+    drop:
+      value: 3.0
+      unit: m
+    pile_weight:
+      value: 70.0
+      unit: kN
+    helmet_weight:
+      value: 10.0
+      unit: kN
+    restitution:
+      value: 0.32
+      unit: '1'
+    pile_soil_compression:
+      value: 25.0
+      unit: mm
+    wanted_load:
+      value: 8000.0
+      unit: kN
+  expect_error: out_of_scope
+- id: C-6402-R2
+  title: Safety factor below 2
+  kind: reject
+  source: The code allows no less than 2.
+  inputs:
+    hammer_weight:
+      value: 160.0
+      unit: kN
+    drop:
+      value: 3.0
+      unit: m
+    pile_weight:
+      value: 70.0
+      unit: kN
+    helmet_weight:
+      value: 10.0
+      unit: kN
+    restitution:
+      value: 0.32
+      unit: '1'
+    pile_soil_compression:
+      value: 25.0
+      unit: mm
+    set_per_ten:
+      value: 30.0
+      unit: mm
+    safety_factor:
+      value: 1.5
+      unit: '1'
+  expect_error: out_of_scope
+- id: C-6402-R3
+  title: Neither set nor load
+  kind: reject
+  source: Both are missing.
+  inputs:
+    hammer_weight:
+      value: 160.0
+      unit: kN
+    drop:
+      value: 3.0
+      unit: m
+    pile_weight:
+      value: 70.0
+      unit: kN
+    helmet_weight:
+      value: 10.0
+      unit: kN
+    restitution:
+      value: 0.32
+      unit: '1'
+    pile_soil_compression:
+      value: 25.0
+      unit: mm
+  expect_error: missing_input

@@ -1,0 +1,157 @@
+calculation: mechanical/A-9706
+cases:
+- id: A-9706-V1
+  title: Equal stiffness
+  kind: hand_calculation
+  source: 'E_s/E_a = 2.943: all sizes ·1.310, mass ·0.590; plate ·1.433, mass ·0.493.'
+  inputs:
+    target: stiffness
+    steel_strength:
+      value: 215.0
+      unit: MPa
+    aluminium_strength:
+      value: 200.0
+      unit: MPa
+    steel_inertia:
+      value: 10000000.0
+      unit: mm**4
+    steel_depth:
+      value: 200.0
+      unit: mm
+    steel_thickness:
+      value: 3.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      scale:
+        value: 1.30976173
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia:
+        value: 29428571.4
+        unit: mm**4
+        rel_tol: 1.0e-06
+      depth:
+        value: 261.952345
+        unit: mm
+        rel_tol: 1.0e-06
+      mass_ratio:
+        value: 0.590036255
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.43303367
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness:
+        value: 4.299101
+        unit: mm
+        rel_tol: 1.0e-06
+      plate_mass_ratio:
+        value: 0.49289056
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9706-V2
+  title: Equal strength with a softer alloy
+  kind: hand_calculation
+  source: 'f_s/f_a = 2.25: √2.25 = 1.5 governs over ∛2.25.'
+  inputs:
+    target: strength
+    steel_strength:
+      value: 225.0
+      unit: MPa
+    aluminium_strength:
+      value: 100.0
+      unit: MPa
+    steel_modulus_w:
+      value: 100000.0
+      unit: mm**3
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      scale:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 225000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      area:
+        value: 2250.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9706-V3
+  title: Box made larger all over
+  kind: cross_check
+  source: The box 100 × 200 × 5 mm times the scale factor has just the stiffness asked for.
+  inputs:
+    target: both
+    steel_strength:
+      value: 215.0
+      unit: MPa
+    aluminium_strength:
+      value: 200.0
+      unit: MPa
+    steel_inertia:
+      value: 15224166.6667
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      inertia:
+        value: 44802547.6
+        unit: mm**4
+        rel_tol: 1.0e-06
+      scale:
+        value: 1.30976173
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9706-B1
+  title: Equal strengths
+  kind: boundary
+  source: No change for strength.
+  inputs:
+    target: strength
+    steel_strength:
+      value: 200.0
+      unit: MPa
+    aluminium_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      scale:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_ratio:
+        value: 0.343949045
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9706-R1
+  title: Strength of zero
+  kind: reject
+  source: Not a strength.
+  inputs:
+    target: strength
+    steel_strength:
+      value: 200.0
+      unit: MPa
+    aluminium_strength:
+      value: 0.0
+      unit: MPa
+  expect_error: out_of_scope

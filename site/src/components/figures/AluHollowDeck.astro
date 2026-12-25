@@ -1,0 +1,19 @@
+---
+/** Two hollow deck sections, with upright and with sloping webs. Slots: t1, t2 (sheets), tw (web), h (distance of the sheets), p (pitch). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="Above, a deck panel with two sheets joined by upright webs. Below, a panel whose webs form a zigzag.">
+  <Defs />
+  <rect x="60" y="30" width="300" height="8" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="60" y="98" width="300" height="8" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="87" y="38" width="6" height="60" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="147" y="38" width="6" height="60" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="207" y="38" width="6" height="60" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="267" y="38" width="6" height="60" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="327" y="38" width="6" height="60" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="60" y="176" width="300" height="8" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="60" y="244" width="300" height="8" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M90 244 L120 184 L150 244 L180 184 L210 244 L240 184 L270 244 L300 184 L330 244" fill="none" stroke="#14232b" stroke-width="5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M364 34 H406 M364 102 H406 M364 180 H406 M364 248 H406" /><line x1="396" y1="36" x2="396" y2="100" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="396" y1="182" x2="396" y2="246" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 110 V136 M210 110 V136" /><line x1="152" y1="128" x2="208" y2="128" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 254 V276 M210 254 V276" /><line x1="152" y1="270" x2="208" y2="270" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="40" y1="34" x2="58" y2="34" marker-end="url(#ah)" /><line x1="40" y1="102" x2="58" y2="102" marker-end="url(#ah)" /><line x1="300" y1="68" x2="275" y2="68" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.t1} x={36} y={39} anchor="end" /><Sym s={l.t2} x={36} y={107} anchor="end" /><Sym s={l.tw} x={304} y={73} /><Sym s={l.h} x={404} y={73} /><Sym s={l.h} x={404} y={219} /><Sym s={l.p} x={180} y={146} anchor="middle" /><Sym s={l.p} x={180} y={287} anchor="middle" /></g>
+</svg>

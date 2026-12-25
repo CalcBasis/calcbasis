@@ -1,0 +1,257 @@
+calculation: mechanical/C-9601
+cases:
+- id: C-9601-V1
+  title: Same collar on all sides
+  kind: hand_calculation
+  source: '3.0 by 2.8 m: p = (1200 + 168)/8.4 = 162.86 kPa; ± 6·120/(2.8·9) = 28.57 kPa.'
+  inputs:
+    load:
+      value: 1200.0
+      unit: kN
+    footing_weight:
+      value: 168.0
+      unit: kN
+    moment:
+      value: 120.0
+      unit: kN*m
+    old_length:
+      value: 2.4
+      unit: m
+    old_width:
+      value: 2.2
+      unit: m
+    widening_front:
+      value: 0.3
+      unit: m
+    widening_back:
+      value: 0.3
+      unit: m
+    widening_side:
+      value: 0.3
+      unit: m
+    soil_capacity:
+      value: 180.0
+      unit: kPa
+    old_load:
+      value: 800.0
+      unit: kN
+    collar_height:
+      value: 0.4
+      unit: m
+    allowed_step_ratio:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      mean_pressure:
+        value: 162.857143
+        unit: kPa
+        rel_tol: 1.0e-06
+      max_pressure:
+        value: 191.428571
+        unit: kPa
+        rel_tol: 1.0e-06
+      min_pressure:
+        value: 134.285714
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 90.4761905
+        unit: percent
+        rel_tol: 1.0e-06
+      load_increase:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      old_base_pressure:
+        value: 227.272727
+        unit: kPa
+        rel_tol: 1.0e-06
+      step_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9601-V2
+  title: One-sided collar takes the moment away
+  kind: hand_calculation
+  source: 'Shift 0.25 m = 250/1000: even pressure 1100/(2.5·2) = 220 kPa; the load rises 25 %.'
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    footing_weight:
+      value: 100.0
+      unit: kN
+    moment:
+      value: 250.0
+      unit: kN*m
+    old_length:
+      value: 2.0
+      unit: m
+    old_width:
+      value: 2.0
+      unit: m
+    widening_front:
+      value: 0.5
+      unit: m
+    widening_back:
+      value: 0.0
+      unit: m
+    widening_side:
+      value: 0.0
+      unit: m
+    soil_capacity:
+      value: 220.0
+      unit: kPa
+    old_load:
+      value: 800.0
+      unit: kN
+  expect:
+    warnings:
+    - old_base_carries
+    results:
+      centre_shift:
+        value: 0.25
+        unit: m
+        rel_tol: 1.0e-06
+      new_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      max_pressure:
+        value: 220.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      best_shift:
+        value: 0.25
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9601-V3
+  title: Edge lifts off
+  kind: cross_check
+  source: 'No tension: 200 000 strips and a root search for the pressure line.'
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    footing_weight:
+      value: 100.0
+      unit: kN
+    moment:
+      value: 350.0
+      unit: kN*m
+    old_length:
+      value: 2.0
+      unit: m
+    old_width:
+      value: 2.0
+      unit: m
+    widening_front:
+      value: 0.4
+      unit: m
+    widening_back:
+      value: 0.4
+      unit: m
+    widening_side:
+      value: 0.1
+      unit: m
+    soil_capacity:
+      value: 250.0
+      unit: kPa
+  expect:
+    warnings:
+    - gap
+    results:
+      max_pressure:
+        value: 222.634508
+        unit: kPa
+        rel_tol: 0.0001
+      min_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-9601-B1
+  title: Resultant at the kern
+  kind: boundary
+  source: 'e = 0.5 m = 3/6: zero pressure at one edge.'
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    footing_weight:
+      value: 100.0
+      unit: kN
+    moment:
+      value: 300.0
+      unit: kN*m
+    old_length:
+      value: 2.0
+      unit: m
+    old_width:
+      value: 2.0
+      unit: m
+    widening_front:
+      value: 0.5
+      unit: m
+    widening_back:
+      value: 0.5
+      unit: m
+    widening_side:
+      value: 0.0
+      unit: m
+    soil_capacity:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      max_pressure:
+        value: 200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      min_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      mean_pressure:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9601-R1
+  title: Footing tips over
+  kind: reject
+  source: The resultant lies outside the base.
+  inputs:
+    load:
+      value: 100.0
+      unit: kN
+    footing_weight:
+      value: 10.0
+      unit: kN
+    moment:
+      value: 300.0
+      unit: kN*m
+    old_length:
+      value: 2.0
+      unit: m
+    old_width:
+      value: 2.0
+      unit: m
+    widening_front:
+      value: 0.1
+      unit: m
+    widening_back:
+      value: 0.1
+      unit: m
+    widening_side:
+      value: 0.0
+      unit: m
+    soil_capacity:
+      value: 200.0
+      unit: kPa
+  expect_error: out_of_scope

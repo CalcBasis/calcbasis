@@ -1,0 +1,14 @@
+---
+/** Machine on an inertia block on springs, section. Slots: F, m, mb, ks, ds, A, FT. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 326" role="img" aria-label="A machine stands on a heavy concrete block. Springs carry the block on the floor.">
+  <Defs />
+  <rect x="10" y="276" width="420" height="40" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="90" y="130" width="250" height="80" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="150" y="118" width="120" height="12" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="166" y="78" width="60" height="40" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="246" cy="98" r="18" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" />
+  <path d="M120 210 V214 L130 218.8 L110 228.5 L130 238.2 L110 247.8 L130 257.5 L110 267.2 L120 272 V276" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M165 210 V214 L175 218.8 L155 228.5 L175 238.2 L155 247.8 L175 257.5 L155 267.2 L165 272 V276" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M265 210 V214 L275 218.8 L255 228.5 L275 238.2 L255 247.8 L275 257.5 L255 267.2 L265 272 V276" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M310 210 V214 L320 218.8 L300 228.5 L320 238.2 L300 247.8 L320 257.5 L300 267.2 L310 272 V276" fill="none" stroke="#3a4a52" stroke-width="2" />{l.F && <line x1="220" y1="20" x2="220" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.FT && <line x1="215" y1="220" x2="215" y2="268" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.A && <path d="M352 150 V124" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.A && <path d="M352 150 V178" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.ds && <g><path d="M86 210 H46 M86 276 H46" /><line x1="54" y1="212" x2="54" y2="274" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.ds} x={20} y={248} /></g><g class="sym load"><Sym s={l.F} x={230} y={38} /><Sym s={l.m} x={290} y={100} /><Sym s={l.mb} x={216} y={176} /><Sym s={l.ks} x={338} y={250} /><Sym s={l.FT} x={228} y={250} /><Sym s={l.A} x={366} y={156} /></g>
+</svg>

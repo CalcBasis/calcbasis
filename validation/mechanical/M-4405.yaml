@@ -1,0 +1,379 @@
+calculation: mechanical/M-4405
+cases:
+- id: M-4405-P1
+  title: Turbo gear 7, estimated tooth temperature
+  kind: published
+  source: 'Amendola 2020, table 10, reference 7: flash 38.1 °C, tooth 105.3 °C, contact 143.5 °C, risk 10.1 %, limit
+    177.4 °C, oil at 70 °C.'
+  inputs:
+    scuffing_temperature:
+      value: 177.4
+      unit: degC
+    oil_temperature:
+      value: 70
+      unit: degC
+    lubrication: spray
+    flash_temperature:
+      value: 38.1
+      unit: delta_degC
+  expect:
+    warnings:
+    - moderate_risk
+    results:
+      tooth_temperature_result:
+        value: 105.3
+        unit: degC
+        rel_tol: 0.002
+      contact_temperature:
+        value: 143.5
+        unit: degC
+        rel_tol: 0.002
+      scuffing_probability:
+        value: 10.1
+        unit: percent
+        rel_tol: 0.01
+- id: M-4405-P2
+  title: Turbo gear 8, estimated tooth temperature
+  kind: published
+  source: 'Amendola 2020, table 10, reference 8: flash 35.4 °C, tooth 103.9 °C, contact 139.3 °C, risk 7.6 %, limit
+    177.4 °C, oil at 70 °C.'
+  inputs:
+    scuffing_temperature:
+      value: 177.4
+      unit: degC
+    oil_temperature:
+      value: 70
+      unit: degC
+    lubrication: spray
+    flash_temperature:
+      value: 35.4
+      unit: delta_degC
+  expect:
+    results:
+      tooth_temperature_result:
+        value: 103.9
+        unit: degC
+        rel_tol: 0.002
+      contact_temperature:
+        value: 139.3
+        unit: degC
+        rel_tol: 0.002
+      scuffing_probability:
+        value: 7.6
+        unit: percent
+        rel_tol: 0.01
+- id: M-4405-P3
+  title: Turbo gear 2, estimated tooth temperature
+  kind: published
+  source: 'Amendola 2020, table 10, reference 2: flash 33.6 °C, tooth 102.8 °C, contact 136.4 °C, risk 6.2 %, limit
+    177.4 °C, oil at 70 °C.'
+  inputs:
+    scuffing_temperature:
+      value: 177.4
+      unit: degC
+    oil_temperature:
+      value: 70
+      unit: degC
+    lubrication: spray
+    flash_temperature:
+      value: 33.6
+      unit: delta_degC
+  expect:
+    results:
+      tooth_temperature_result:
+        value: 102.8
+        unit: degC
+        rel_tol: 0.002
+      contact_temperature:
+        value: 136.4
+        unit: degC
+        rel_tol: 0.002
+      scuffing_probability:
+        value: 6.2
+        unit: percent
+        rel_tol: 0.01
+- id: M-4405-P4
+  title: Turbo gear 7, teeth at 100 °C
+  kind: published
+  source: 'Amendola 2020, table 9, reference 7: flash 37.2 °C on teeth of 100 °C, risk 6.5 %.'
+  inputs:
+    scuffing_temperature:
+      value: 177.4
+      unit: degC
+    oil_temperature:
+      value: 70
+      unit: degC
+    tooth_temperature:
+      value: 100
+      unit: degC
+    flash_temperature:
+      value: 37.2
+      unit: delta_degC
+  expect:
+    results:
+      contact_temperature:
+        value: 137.2
+        unit: degC
+        rel_tol: 1.0e-06
+      scuffing_probability:
+        value: 6.5
+        unit: percent
+        rel_tol: 0.015
+- id: M-4405-P5
+  title: Turbo gear 8, teeth at 100 °C
+  kind: published
+  source: 'Amendola 2020, table 9, reference 8: flash 34.9 °C on teeth of 100 °C, risk 5.5 %.'
+  inputs:
+    scuffing_temperature:
+      value: 177.4
+      unit: degC
+    oil_temperature:
+      value: 70
+      unit: degC
+    tooth_temperature:
+      value: 100
+      unit: degC
+    flash_temperature:
+      value: 34.9
+      unit: delta_degC
+  expect:
+    results:
+      contact_temperature:
+        value: 134.9
+        unit: degC
+        rel_tol: 1.0e-06
+      scuffing_probability:
+        value: 5.5
+        unit: percent
+        rel_tol: 0.015
+- id: M-4405-H1
+  title: Flash temperature by Blok's equation
+  kind: hand_calculation
+  source: 31.62·0.8·0.06·400/√0.3·5/[13.796·(√8 + √3)] = 88.1 °C; splash oil at 60 °C; Φ[(197.4 − 180)/27].
+  inputs:
+    scuffing_temperature:
+      value: 180
+      unit: degC
+    oil_temperature:
+      value: 60
+      unit: degC
+    friction_coefficient: 0.06
+    line_load:
+      value: 400
+      unit: N/mm
+    half_width:
+      value: 0.3
+      unit: mm
+    pinion_rolling_speed:
+      value: 8
+      unit: m/s
+    gear_rolling_speed:
+      value: 3
+      unit: m/s
+  expect:
+    warnings:
+    - high_risk
+    results:
+      flash_temperature_result:
+        value: 88.0941484
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      contact_temperature:
+        value: 197.426871
+        unit: degC
+        rel_tol: 1.0e-06
+      scuffing_probability:
+        value: 74.0678853
+        unit: percent
+        rel_tol: 1.0e-06
+      scuffing_ratio:
+        value: 1.09681595
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4405-X1
+  title: Blok's number 0.8 from the heat equation
+  kind: cross_check
+  source: 'Fast moving band source on two half spaces, heat flow like the Hertz pressure, integrated numerically:
+    the highest temperature is found, both bodies share the heat as √v.'
+  inputs:
+    scuffing_temperature:
+      value: 180
+      unit: degC
+    oil_temperature:
+      value: 60
+      unit: degC
+    friction_coefficient: 0.06
+    line_load:
+      value: 400
+      unit: N/mm
+    half_width:
+      value: 0.3
+      unit: mm
+    pinion_rolling_speed:
+      value: 8
+      unit: m/s
+    gear_rolling_speed:
+      value: 3
+      unit: m/s
+  expect:
+    results:
+      flash_temperature_result:
+        value: 86.5506715
+        unit: delta_degC
+        rel_tol: 0.03
+- id: M-4405-X2
+  title: Contact exactly at the scuffing temperature
+  kind: cross_check
+  source: 'The mean of the distribution: 50 %.'
+  inputs:
+    scuffing_temperature:
+      value: 150
+      unit: degC
+    oil_temperature:
+      value: 60
+      unit: degC
+    tooth_temperature:
+      value: 100
+      unit: degC
+    flash_temperature:
+      value: 50
+      unit: delta_degC
+  expect:
+    warnings:
+    - high_risk
+    results:
+      scuffing_probability:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      scuffing_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4405-X3
+  title: The allowable flash temperature gives 10 %
+  kind: cross_check
+  source: θ_f10 of the turbo gears, found by bisection of the normal distribution, put back in.
+  inputs:
+    scuffing_temperature:
+      value: 177.4
+      unit: degC
+    oil_temperature:
+      value: 70
+      unit: degC
+    lubrication: spray
+    flash_temperature:
+      value: 38.0114825903
+      unit: delta_degC
+  expect:
+    results:
+      scuffing_probability:
+        value: 10.0
+        unit: percent
+        rel_tol: 1.0e-05
+      low_risk_temperature:
+        value: 143.297913
+        unit: degC
+        rel_tol: 1.0e-06
+      allowable_flash_temperature:
+        value: 38.0114826
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: M-4405-B1
+  title: Rolling without sliding
+  kind: boundary
+  source: Equal speeds at the pitch point make no heat.
+  inputs:
+    scuffing_temperature:
+      value: 180
+      unit: degC
+    oil_temperature:
+      value: 60
+      unit: degC
+    friction_coefficient: 0.06
+    line_load:
+      value: 400
+      unit: N/mm
+    half_width:
+      value: 0.3
+      unit: mm
+    pinion_rolling_speed:
+      value: 8
+      unit: m/s
+    gear_rolling_speed:
+      value: 8
+      unit: m/s
+  expect:
+    results:
+      flash_temperature_result:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      contact_temperature:
+        value: 60.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: M-4405-B2
+  title: Oil too hot for any load
+  kind: boundary
+  source: 'Spray oil at 150 °C and a limit of 170 °C: nothing is left for the flash.'
+  inputs:
+    scuffing_temperature:
+      value: 170
+      unit: degC
+    oil_temperature:
+      value: 150
+      unit: degC
+    lubrication: spray
+    flash_temperature:
+      value: 5
+      unit: delta_degC
+  expect:
+    warnings:
+    - high_risk
+    results:
+      allowable_flash_temperature:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: M-4405-R1
+  title: Nothing known about the flash
+  kind: reject
+  source: No flash temperature and no contact data.
+  inputs:
+    scuffing_temperature:
+      value: 177.4
+      unit: degC
+    oil_temperature:
+      value: 70
+      unit: degC
+    lubrication: spray
+  expect_error: missing_input
+- id: M-4405-R2
+  title: Both given
+  kind: reject
+  source: The flash temperature and the data for it.
+  inputs:
+    scuffing_temperature:
+      value: 180
+      unit: degC
+    oil_temperature:
+      value: 60
+      unit: degC
+    friction_coefficient: 0.06
+    line_load:
+      value: 400
+      unit: N/mm
+    half_width:
+      value: 0.3
+      unit: mm
+    pinion_rolling_speed:
+      value: 8
+      unit: m/s
+    gear_rolling_speed:
+      value: 3
+      unit: m/s
+    flash_temperature:
+      value: 20
+      unit: delta_degC
+  expect_error: conflicting_inputs

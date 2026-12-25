@@ -1,0 +1,247 @@
+calculation: mechanical/M-4713
+cases:
+- id: M-4713-P1
+  title: Rules at their least values
+  kind: published
+  source: 'IIT Madras, Machine Design II, lecture 16: wall at least 6 mm, cover bolts at least 10 mm, foundation
+    bolts at least 12 mm, gap 15 mm.'
+  inputs:
+    output_torque:
+      value: 100
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      wall_thickness:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cover_thickness:
+        value: 5.4
+        unit: mm
+        rel_tol: 1.0e-06
+      flange_thickness:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cover_bolt:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      foundation_bolt:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      foundation_flange_thickness:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gear_gap:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4713-H1
+  title: Cast iron box for 4000 N·m
+  kind: hand_calculation
+  source: s_T = 2·400^0.25 = 8.94 mm, s_a = 0.025·250 + 1 = 7.25 mm, s_L = 0.007·550 + 6 = 9.85 mm; d = 15.9 → M16,
+    d_f = 20 mm; boss 1.2·150.
+  inputs:
+    output_torque:
+      value: 4000
+      unit: N*m
+    center_distance:
+      value: 250
+      unit: mm
+    largest_dimension:
+      value: 550
+      unit: mm
+    gears: not_case_hardened
+    bearing_outside_diameter:
+      value: 150
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      wall_by_torque:
+        value: 8.94427191
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_by_center_distance:
+        value: 7.25
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_by_size:
+        value: 9.85
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_thickness:
+        value: 9.85
+        unit: mm
+        rel_tol: 1.0e-06
+      cover_bolt:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      foundation_bolt:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cover_bolt_calculated:
+        value: 15.8740105
+        unit: mm
+        rel_tol: 1.0e-06
+      foundation_bolt_calculated:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      base_flange_width_least:
+        value: 42.0
+        unit: mm
+        rel_tol: 1.0e-06
+      base_flange_width_largest:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bolt_spacing_least:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bolt_spacing_largest:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bearing_boss_diameter:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4713-H2
+  title: Welded box with case hardened gears
+  kind: hand_calculation
+  source: s = 0.005·1200 + 4 = 10 mm, flange 2·s, screw 1.5·s; d = 20.8 → M24, d_f = 26.2 → M30.
+  inputs:
+    output_torque:
+      value: 9000
+      unit: N*m
+    construction: welded
+    largest_dimension:
+      value: 1200
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      wall_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      flange_thickness:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      flange_screw_by_wall:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cover_bolt:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      foundation_bolt:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cover_flange_width_least:
+        value: 50.4
+        unit: mm
+        rel_tol: 1.0e-06
+      cover_flange_width_largest:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4713-H3
+  title: Small torque in a large box
+  kind: hand_calculation
+  source: s_T = 6 mm, but s_L = 0.010·900 + 6 = 15 mm.
+  inputs:
+    output_torque:
+      value: 300
+      unit: N*m
+    largest_dimension:
+      value: 900
+      unit: mm
+  expect:
+    warnings:
+    - rules_differ
+    results:
+      wall_thickness:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_by_torque:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4713-B1
+  title: Torque of exactly 1000 N·m
+  kind: boundary
+  source: d = 10 mm to the last digit stays M10; 2·100^0.25 = 6.32 mm.
+  inputs:
+    output_torque:
+      value: 1000
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      cover_bolt:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      foundation_bolt:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_thickness:
+        value: 6.32455532
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4713-B2
+  title: Center distance with a cast steel box
+  kind: boundary
+  source: 'The rule is not for steel: 0.007·500 + 4 = 7.5 mm.'
+  inputs:
+    output_torque:
+      value: 1000
+      unit: N*m
+    construction: cast_steel
+    center_distance:
+      value: 200
+      unit: mm
+    largest_dimension:
+      value: 500
+      unit: mm
+  expect:
+    warnings:
+    - center_distance_unused
+    results:
+      wall_thickness:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4713-R1
+  title: Welded box without its size
+  kind: reject
+  source: The torque rule is for cast iron only.
+  inputs:
+    output_torque:
+      value: 1000
+      unit: N*m
+    construction: welded
+  expect_error: missing_input
+- id: M-4713-R2
+  title: Huge torque
+  kind: reject
+  source: The rule would ask for a bolt above M100.
+  inputs:
+    output_torque:
+      value: 2000000.0
+      unit: N*m
+  expect_error: out_of_scope

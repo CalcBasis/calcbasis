@@ -1,0 +1,15 @@
+---
+/** Stone column in soft clay that bulges below its top, section. Slots: D, S, sv, sr, qs, db. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 356" role="img" aria-label="Two stone columns in soft clay. The loaded one becomes wider near its top, and the clay pushes back.">
+  <Defs />
+  <rect x="10" y="90" width="420" height="230" fill="#d8cfc4" /><rect x="10" y="290" width="420" height="40" fill="#d9d4cb" stroke="#5c5548" stroke-width="2" /><rect x="10" y="76" width="420" height="14" fill="#f3ead2" stroke="#7a5520" stroke-width="1" />
+  <path d="M110 90 Q84 140 110 196 V290 H160 V196 Q186 140 160 90 Z" fill="#b9c2c6" stroke="#3a4a52" stroke-width="2" /><rect x="290" y="90" width="50" height="200" fill="#b9c2c6" stroke="#3a4a52" stroke-width="2" />
+  {l.sv && <g><line x1="120" y1="34" x2="120" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="135" y1="34" x2="135" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="150" y1="34" x2="150" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.qs && <g><line x1="190" y1="48" x2="190" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="220" y1="48" x2="220" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="250" y1="48" x2="250" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.sr && <g><line x1="48" y1="142" x2="92" y2="142" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="222" y1="142" x2="178" y2="142" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.D && <g><line x1="112" y1="240" x2="158" y2="240" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.S && <g><path d="M135 294 V352 M315 294 V352" stroke-dasharray="10 4 2 4" /><line x1="137" y1="344" x2="313" y2="344" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.db && <g><path d="M344 90 H396 M344 196 H396" stroke-dasharray="5 4" /><line x1="386" y1="92" x2="386" y2="194" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.D} x={176} y={246} /><Sym s={l.S} x={225} y={334} /><Sym s={l.db} x={372} y={150} /></g><g class="sym load"><Sym s={l.sv} x={128} y={26} /><Sym s={l.qs} x={212} y={40} /><Sym s={l.sr} x={206} y={168} /></g>
+</svg>

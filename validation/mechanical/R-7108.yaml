@@ -1,0 +1,364 @@
+calculation: mechanical/R-7108
+cases:
+- id: R-7108-V1
+  title: Tendons near the bottom
+  kind: hand_calculation
+  source: 0.18·(1 − 200/500)·1640.5 kN/360 = 492.15 mm²; (0.25 − 0.15)·1640.5/360 = 455.7 mm².
+  inputs:
+    force:
+      value: 1640.5
+      unit: kN
+    edge_distance:
+      value: 150.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    plate_side:
+      value: 200.0
+      unit: mm
+    base_side:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      splitting_steel:
+        value: 492.15
+        unit: mm**2
+        rel_tol: 1.0e-06
+      end_steel:
+        value: 455.694444
+        unit: mm**2
+        rel_tol: 1.0e-06
+      end_tension:
+        value: 164.05
+        unit: kN
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7108-V2
+  title: Tendons at both sides
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.3.8.
+  inputs:
+    force:
+      value: 3200.0
+      unit: kN
+    edge_distance:
+      value: 180.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    plate_side:
+      value: 220.0
+      unit: mm
+    base_side:
+      value: 560.0
+      unit: mm
+    second_force:
+      value: 1100.0
+      unit: kN
+    second_edge_distance:
+      value: 100.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      splitting_steel:
+        value: 971.428571
+        unit: mm**2
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-06
+      zone_height:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_tension:
+        value: 320.0
+        unit: kN
+        rel_tol: 1.0e-06
+      end_steel:
+        value: 888.888889
+        unit: mm**2
+        rel_tol: 1.0e-06
+      end_zone:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_steel_volume:
+        value: 388800.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: R-7108-V3
+  title: Stronger bars
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.3.8.
+  inputs:
+    force:
+      value: 1640.5
+      unit: kN
+    edge_distance:
+      value: 120.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    plate_side:
+      value: 180.0
+      unit: mm
+    base_side:
+      value: 420.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    steel: HRB500
+  expect:
+    no_warnings: true
+    results:
+      splitting_steel:
+        value: 387.901478
+        unit: mm**2
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      zone_height:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_tension:
+        value: 164.05
+        unit: kN
+        rel_tol: 1.0e-06
+      end_steel:
+        value: 377.126437
+        unit: mm**2
+        rel_tol: 1.0e-06
+      end_zone:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_steel_volume:
+        value: 129600.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: R-7108-B1
+  title: Edge distance of 0.2·h
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.3.8. The pull is 0.05·P.
+  inputs:
+    force:
+      value: 1500.0
+      unit: kN
+    edge_distance:
+      value: 200.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    plate_side:
+      value: 200.0
+      unit: mm
+    base_side:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      splitting_steel:
+        value: 500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      zone_height:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_tension:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      end_steel:
+        value: 208.333333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      end_zone:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7108-B2
+  title: Tendons further inside
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.3.8. No formula beyond 0.2·h; the length stops at 1.2·h.
+  inputs:
+    force:
+      value: 1500.0
+      unit: kN
+    edge_distance:
+      value: 450.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    plate_side:
+      value: 200.0
+      unit: mm
+    base_side:
+      value: 600.0
+      unit: mm
+  expect:
+    warnings:
+    - end_bars_by_judgement
+    results:
+      splitting_steel:
+        value: 500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      zone_height:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_tension:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      end_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      end_zone:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7108-B3
+  title: Load that does not spread
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.3.8.
+  inputs:
+    force:
+      value: 1500.0
+      unit: kN
+    edge_distance:
+      value: 150.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    plate_side:
+      value: 300.0
+      unit: mm
+    base_side:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      splitting_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      zone_length:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      zone_height:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_tension:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      end_steel:
+        value: 416.666667
+        unit: mm**2
+        rel_tol: 1.0e-06
+      end_zone:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7108-R1
+  title: Plate higher than its base
+  kind: reject
+  source: l_l is at most l_b.
+  inputs:
+    force:
+      value: 1500.0
+      unit: kN
+    edge_distance:
+      value: 150.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    plate_side:
+      value: 200.0
+      unit: mm
+    base_side:
+      value: 150.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-7108-R2
+  title: Edge distance above half the height
+  kind: reject
+  source: Measure to the nearer edge.
+  inputs:
+    force:
+      value: 1500.0
+      unit: kN
+    edge_distance:
+      value: 600.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    plate_side:
+      value: 200.0
+      unit: mm
+    base_side:
+      value: 600.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-7108-R3
+  title: Second force without its place
+  kind: reject
+  source: Both are needed.
+  inputs:
+    force:
+      value: 1500.0
+      unit: kN
+    edge_distance:
+      value: 150.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    plate_side:
+      value: 200.0
+      unit: mm
+    base_side:
+      value: 600.0
+      unit: mm
+    second_force:
+      value: 600.0
+      unit: kN
+  expect_error: missing_input

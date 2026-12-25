@@ -1,0 +1,334 @@
+calculation: mechanical/R-2004
+cases:
+- id: R-2004-V1
+  title: Three bars of 20 mm at the bottom
+  kind: hand_calculation
+  source: 'GB/T 50010, 9.2.1: (250 − 2·28 − 3·20)/2 = 67 mm; n_max = (194 + 25)/45 = 4.9.'
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bars_per_layer:
+      value: 3.0
+      unit: '1'
+    side_distance:
+      value: 28.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    span:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      steel_area:
+        value: 942.477796
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 250.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 2364.64052
+        unit: mm**2
+        rel_tol: 1.0e-06
+      clear_distance:
+        value: 67.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_clear_distance:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bars_that_fit:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hanger_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_top_length:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      end_top_steel:
+        value: 235.619449
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2004-V2
+  title: Top bars of 25 mm over a support
+  kind: hand_calculation
+  source: Gap of 1.5·25 = 37.5 mm; (300 − 60 − 5·25)/4 = 28.75 mm.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    bars_per_layer:
+      value: 5.0
+      unit: '1'
+    side_distance:
+      value: 30.0
+      unit: mm
+    concrete: C35
+    steel: HRB500
+    position: top
+  expect:
+    warnings:
+    - bars_too_close
+    results:
+      needed_clear_distance:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      clear_distance:
+        value: 28.75
+        unit: mm
+        rel_tol: 1.0e-06
+      bars_that_fit:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_distance:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2004-V3
+  title: Inverted T with two layers
+  kind: hand_calculation
+  source: Area of web and tension flange; the bars spread over the flange.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 65.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bars_per_layer:
+      value: 6.0
+      unit: '1'
+    side_distance:
+      value: 30.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    layers:
+      value: 2.0
+      unit: '1'
+    tension_flange_width:
+      value: 400.0
+      unit: mm
+    tension_flange_height:
+      value: 150.0
+      unit: mm
+  expect:
+    results:
+      steel_area:
+        value: 2412.74316
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      clear_distance:
+        value: 48.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2004-B1
+  title: Height of 300 mm
+  kind: boundary
+  source: From 300 mm on the bars need 10 mm.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    tension_cover:
+      value: 35.0
+      unit: mm
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    bars_per_layer:
+      value: 2.0
+      unit: '1'
+    side_distance:
+      value: 25.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    span:
+      value: 4.0
+      unit: m
+  expect:
+    results:
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hanger_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 157.079633
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2004-B2
+  title: Low beam of short span
+  kind: boundary
+  source: Below 300 mm height 8 mm are enough, and below 4 m span 8 mm for the top bars.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 250.0
+      unit: mm
+    tension_cover:
+      value: 35.0
+      unit: mm
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    bars_per_layer:
+      value: 2.0
+      unit: '1'
+    side_distance:
+      value: 25.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    span:
+      value: 3.0
+      unit: m
+  expect:
+    results:
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hanger_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 100.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2004-B3
+  title: Four bars that just fit
+  kind: boundary
+  source: 4·25 + 3·25 = 175 mm between the stirrup legs.
+  inputs:
+    width:
+      value: 231.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    bars_per_layer:
+      value: 4.0
+      unit: '1'
+    side_distance:
+      value: 28.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    results:
+      clear_distance:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bars_that_fit:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2004-R1
+  title: Half a bar
+  kind: reject
+  source: The number of bars is not whole.
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bars_per_layer:
+      value: 2.5
+      unit: '1'
+    side_distance:
+      value: 28.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: invalid_value
+- id: R-2004-R2
+  title: No room between the stirrups
+  kind: reject
+  source: 2·120 mm leave 10 mm.
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bars_per_layer:
+      value: 2.0
+      unit: '1'
+    side_distance:
+      value: 120.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: invalid_value

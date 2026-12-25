@@ -1,0 +1,305 @@
+calculation: mechanical/R-9507
+cases:
+- id: R-9507-V1
+  title: Residential tower of 180 m
+  kind: hand_calculation
+  source: By hand from JGJ 3-2010, 3.7.6, Table 3.7.6; the sway of a sine wave is a/ω².
+  inputs:
+    height:
+      value: 180.0
+      unit: m
+    along_acceleration:
+      value: 0.083
+      unit: m/s**2
+    building_use: home
+    across_acceleration:
+      value: 0.121
+      unit: m/s**2
+    damping:
+      value: 0.015
+      unit: '1'
+    period:
+      value: 4.6
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 0.15
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      along_utilization:
+        value: 55.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      across_utilization:
+        value: 80.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      sway:
+        value: 64.8546764
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      share_of_gravity:
+        value: 1.23343527
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9507-V2
+  title: Office tower of 250 m
+  kind: hand_calculation
+  source: By hand from JGJ 3-2010, 3.7.6, Table 3.7.6; the sway of a sine wave is a/ω².
+  inputs:
+    height:
+      value: 250.0
+      unit: m
+    along_acceleration:
+      value: 0.12
+      unit: m/s**2
+    building_use: office_hotel
+    across_acceleration:
+      value: 0.19
+      unit: m/s**2
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 0.25
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      along_utilization:
+        value: 48.0
+        unit: percent
+        rel_tol: 1.0e-06
+      check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      across_utilization:
+        value: 76.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 76.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_of_gravity:
+        value: 1.93679918
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9507-V3
+  title: Hotel, along the wind governs
+  kind: hand_calculation
+  source: By hand from JGJ 3-2010, 3.7.6, Table 3.7.6; the sway of a sine wave is a/ω².
+  inputs:
+    height:
+      value: 160.0
+      unit: m
+    along_acceleration:
+      value: 0.11
+      unit: m/s**2
+    building_use: office_hotel
+    across_acceleration:
+      value: 0.07
+      unit: m/s**2
+    damping:
+      value: 0.01
+      unit: '1'
+    period:
+      value: 3.9
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 0.25
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      along_utilization:
+        value: 44.0
+        unit: percent
+        rel_tol: 1.0e-06
+      check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      across_utilization:
+        value: 28.0
+        unit: percent
+        rel_tol: 1.0e-06
+      sway:
+        value: 42.3801181
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 44.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_of_gravity:
+        value: 1.12130479
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9507-B1
+  title: Just at the limit at 150 m
+  kind: boundary
+  source: By hand from JGJ 3-2010, 3.7.6, Table 3.7.6; the sway of a sine wave is a/ω².
+  inputs:
+    height:
+      value: 150.0
+      unit: m
+    along_acceleration:
+      value: 0.15
+      unit: m/s**2
+    building_use: home
+    across_acceleration:
+      value: 0.15
+      unit: m/s**2
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 0.15
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      along_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      across_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_of_gravity:
+        value: 1.52905199
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9507-B2
+  title: Low building with damping 0.05
+  kind: boundary
+  source: By hand from JGJ 3-2010, 3.7.6, Table 3.7.6; the sway of a sine wave is a/ω².
+  inputs:
+    height:
+      value: 120.0
+      unit: m
+    along_acceleration:
+      value: 0.04
+      unit: m/s**2
+    building_use: home
+    across_acceleration:
+      value: 0.03
+      unit: m/s**2
+    damping:
+      value: 0.05
+      unit: '1'
+  expect:
+    warnings:
+    - damping_range
+    results:
+      limit:
+        value: 0.15
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      along_utilization:
+        value: 26.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      check_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      across_utilization:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 26.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      share_of_gravity:
+        value: 0.407747197
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9507-B3
+  title: Too lively, and nothing given across the wind
+  kind: boundary
+  source: By hand from JGJ 3-2010, 3.7.6, Table 3.7.6; the sway of a sine wave is a/ω².
+  inputs:
+    height:
+      value: 200.0
+      unit: m
+    along_acceleration:
+      value: 0.18
+      unit: m/s**2
+    building_use: home
+  expect:
+    warnings:
+    - too_lively
+    - across_wind_missing
+    results:
+      limit:
+        value: 0.15
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      along_utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+      check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_of_gravity:
+        value: 1.83486239
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9507-R1
+  title: Acceleration below zero
+  kind: reject
+  source: Enter its size.
+  inputs:
+    height:
+      value: 180.0
+      unit: m
+    along_acceleration:
+      value: -0.1
+      unit: m/s**2
+    building_use: home
+    across_acceleration:
+      value: 0.1
+      unit: m/s**2
+  expect_error: out_of_scope
+- id: R-9507-R2
+  title: Unknown use
+  kind: reject
+  source: The table has two rows.
+  inputs:
+    height:
+      value: 180.0
+      unit: m
+    along_acceleration:
+      value: 0.1
+      unit: m/s**2
+    building_use: school
+    across_acceleration:
+      value: 0.1
+      unit: m/s**2
+  expect_error: invalid_value

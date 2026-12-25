@@ -1,0 +1,297 @@
+calculation: mechanical/R-1009
+cases:
+- id: R-1009-V1
+  title: Known pressure of 3 MPa
+  kind: hand_calculation
+  source: EN 1992-1-1, 3.1.9, by hand.
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    lateral_stress:
+      value: 3.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      confined_strength:
+        value: 41.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      confined_design_strength:
+        value: 27.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_gain:
+        value: 37.5
+        unit: percent
+        rel_tol: 1.0e-06
+      peak_strain:
+        value: 3.78125
+        unit: mm/m
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 23.5
+        unit: mm/m
+        rel_tol: 1.0e-06
+      lateral_stress_used:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1009-V2
+  title: Round column with hoops
+  kind: hand_calculation
+  source: EN 1992-1-1, 3.1.9, by hand.
+  inputs:
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    core_diameter:
+      value: 420.0
+      unit: mm
+    hoop_diameter:
+      value: 10.0
+      unit: mm
+    hoop_spacing:
+      value: 60.0
+      unit: mm
+    hoop_stress:
+      value: 435.0
+      unit: MPa
+    long_term_factor:
+      value: 0.85
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      confined_strength:
+        value: 45.2199289
+        unit: MPa
+        rel_tol: 1.0e-06
+      confined_design_strength:
+        value: 25.6246264
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_gain:
+        value: 29.199797
+        unit: percent
+        rel_tol: 1.0e-06
+      peak_strain:
+        value: 3.33851751
+        unit: mm/m
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 16.8598376
+        unit: mm/m
+        rel_tol: 1.0e-06
+      lateral_stress_used:
+        value: 2.33797157
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1009-V3
+  title: The same column with a spiral
+  kind: hand_calculation
+  source: EN 1992-1-1, 3.1.9, by hand.
+  inputs:
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    core_diameter:
+      value: 420.0
+      unit: mm
+    hoop_diameter:
+      value: 10.0
+      unit: mm
+    hoop_spacing:
+      value: 60.0
+      unit: mm
+    hoop_stress:
+      value: 435.0
+      unit: MPa
+    arching: spiral
+  expect:
+    no_warnings: true
+    results:
+      confined_strength:
+        value: 45.6695389
+        unit: MPa
+        rel_tol: 1.0e-06
+      confined_design_strength:
+        value: 30.4463592
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_gain:
+        value: 30.4843967
+        unit: percent
+        rel_tol: 1.0e-06
+      peak_strain:
+        value: 3.40523556
+        unit: mm/m
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 17.8875174
+        unit: mm/m
+        rel_tol: 1.0e-06
+      lateral_stress_used:
+        value: 2.51781554
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1009-V4
+  title: Strong concrete with a small pressure
+  kind: hand_calculation
+  source: EN 1992-1-1, 3.1.9, by hand.
+  inputs:
+    concrete_strength:
+      value: 70.0
+      unit: MPa
+    lateral_stress:
+      value: 2.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      confined_strength:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      confined_design_strength:
+        value: 53.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_gain:
+        value: 14.2857143
+        unit: percent
+        rel_tol: 1.0e-06
+      peak_strain:
+        value: 3.15543108
+        unit: mm/m
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 8.37028571
+        unit: mm/m
+        rel_tol: 1.0e-06
+      lateral_stress_used:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1009-B1
+  title: At the change of the two formulas
+  kind: boundary
+  source: EN 1992-1-1, 3.1.9, by hand.
+  inputs:
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    lateral_stress:
+      value: 2.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      confined_strength:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      confined_design_strength:
+        value: 33.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_gain:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+      peak_strain:
+        value: 3.125
+        unit: mm/m
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 13.5
+        unit: mm/m
+        rel_tol: 1.0e-06
+      lateral_stress_used:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1009-B2
+  title: No pressure
+  kind: boundary
+  source: EN 1992-1-1, 3.1.9, by hand.
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    lateral_stress:
+      value: 0.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      confined_strength:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      confined_design_strength:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_gain:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      peak_strain:
+        value: 2.0
+        unit: mm/m
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 3.5
+        unit: mm/m
+        rel_tol: 1.0e-06
+      lateral_stress_used:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: R-1009-R1
+  title: Hoops and pressure together
+  kind: reject
+  source: Only one of them can count.
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    lateral_stress:
+      value: 3.0
+      unit: MPa
+    core_diameter:
+      value: 400.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-1009-R2
+  title: Nothing that holds the concrete
+  kind: reject
+  source: The pressure or the hoops are needed.
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-1009-R3
+  title: Hoops too far apart
+  kind: reject
+  source: The spacing is above the diameter.
+  inputs:
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    core_diameter:
+      value: 200.0
+      unit: mm
+    hoop_diameter:
+      value: 10.0
+      unit: mm
+    hoop_spacing:
+      value: 250.0
+      unit: mm
+    hoop_stress:
+      value: 435.0
+      unit: MPa
+  expect_error: out_of_scope

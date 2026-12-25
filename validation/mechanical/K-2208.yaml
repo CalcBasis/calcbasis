@@ -1,0 +1,286 @@
+calculation: mechanical/K-2208
+cases:
+- id: K-2208-V1
+  title: Half of the lifts at half the range
+  kind: hand_calculation
+  source: k_m = (1 + 0.5³)/2 = 0.5625, Δσ_e = 80·0.5625^(1/3). Two cycles in each lift give exactly two million
+    cycles.
+  inputs:
+    lifts:
+      value: 1000000.0
+      unit: '1'
+    history:
+    - share:
+        value: 50.0
+        unit: percent
+      stress_range:
+        value: 80.0
+        unit: MPa
+      repeats:
+        value: 2.0
+        unit: '1'
+    - share:
+        value: 50.0
+        unit: percent
+      stress_range:
+        value: 40.0
+        unit: MPa
+      repeats:
+        value: 2.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress_cycles:
+        value: 2000000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_range:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      spectrum_factor:
+        value: 0.5625
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_range:
+        value: 66.038545
+        unit: MPa
+        rel_tol: 1.0e-06
+      range_two_million:
+        value: 66.038545
+        unit: MPa
+        rel_tol: 1.0e-06
+      lifts_covered:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-2208-V2
+  title: Four groups, damage counted lift by lift
+  kind: cross_check
+  source: Miner's sum over 1000 blocks of lifts with N = 2·10⁶·(Δσ_C/γ/Δσ)³ for every single cycle, in the script
+    of this page.
+  inputs:
+    lifts:
+      value: 400000.0
+      unit: '1'
+    history:
+    - share:
+        value: 10.0
+        unit: percent
+      stress_range:
+        value: 120.0
+        unit: MPa
+      repeats:
+        value: 1.0
+        unit: '1'
+    - share:
+        value: 25.0
+        unit: percent
+      stress_range:
+        value: 90.0
+        unit: MPa
+      repeats:
+        value: 1.0
+        unit: '1'
+    - share:
+        value: 40.0
+        unit: percent
+      stress_range:
+        value: 60.0
+        unit: MPa
+      repeats:
+        value: 2.0
+        unit: '1'
+    - share:
+        value: 20.0
+        unit: percent
+      stress_range:
+        value: 35.0
+        unit: MPa
+      repeats:
+        value: 4.0
+        unit: '1'
+    detail_range:
+      value: 71.0
+      unit: MPa
+    safety:
+      value: 1.25
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      damage:
+        value: 0.613531978
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_lifts:
+        value: 651962.757
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 84.9726315
+        unit: percent
+        rel_tol: 1.0e-06
+      range_two_million:
+        value: 48.2644547
+        unit: MPa
+        rel_tol: 1.0e-06
+      lifts_covered:
+        value: 95.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-2208-V3
+  title: Slope of five
+  kind: hand_calculation
+  source: 'p·n: 0.2·1 + 0.8·3 = 2.6 cycles per lift. k_m = (0.2 + 2.4·0.7⁵)/2.6.'
+  inputs:
+    lifts:
+      value: 500000.0
+      unit: '1'
+    history:
+    - share:
+        value: 20.0
+        unit: percent
+      stress_range:
+        value: 100.0
+        unit: MPa
+      repeats:
+        value: 1.0
+        unit: '1'
+    - share:
+        value: 80.0
+        unit: percent
+      stress_range:
+        value: 70.0
+        unit: MPa
+      repeats:
+        value: 3.0
+        unit: '1'
+    slope:
+      value: 5.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress_cycles:
+        value: 1300000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spectrum_factor:
+        value: 0.232064615
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_range:
+        value: 74.6658107
+        unit: MPa
+        rel_tol: 1.0e-06
+      range_two_million:
+        value: 68.5021901
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2208-V4
+  title: Detail that is too weak
+  kind: hand_calculation
+  source: 'Two million cycles at 80 MPa against 71 MPa: D = (80/71)³.'
+  inputs:
+    lifts:
+      value: 1000000.0
+      unit: '1'
+    history:
+    - share:
+        value: 100.0
+        unit: percent
+      stress_range:
+        value: 80.0
+        unit: MPa
+      repeats:
+        value: 2.0
+        unit: '1'
+    detail_range:
+      value: 71.0
+      unit: MPa
+  expect:
+    warnings:
+    - fatigue_life_short
+    results:
+      damage:
+        value: 1.43052323
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 112.676056
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_lifts:
+        value: 699044.922
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2208-B1
+  title: Damage of exactly one
+  kind: boundary
+  source: Every cycle is a full one and equals the strength.
+  inputs:
+    lifts:
+      value: 1000000.0
+      unit: '1'
+    history:
+    - share:
+        value: 100.0
+        unit: percent
+      stress_range:
+        value: 71.0
+        unit: MPa
+      repeats:
+        value: 2.0
+        unit: '1'
+    detail_range:
+      value: 71.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      damage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      spectrum_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_lifts:
+        value: 1000000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2208-R1
+  title: Shares above 100 %
+  kind: reject
+  source: 60 % + 50 %.
+  inputs:
+    lifts:
+      value: 1000000.0
+      unit: '1'
+    history:
+    - share:
+        value: 60.0
+        unit: percent
+      stress_range:
+        value: 80.0
+        unit: MPa
+      repeats:
+        value: 1.0
+        unit: '1'
+    - share:
+        value: 50.0
+        unit: percent
+      stress_range:
+        value: 40.0
+        unit: MPa
+      repeats:
+        value: 1.0
+        unit: '1'
+  expect_error: invalid_value

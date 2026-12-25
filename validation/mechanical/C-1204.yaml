@@ -1,0 +1,212 @@
+calculation: mechanical/C-1204
+cases:
+- id: C-1204-V1
+  title: Clean sand
+  kind: hand_calculation
+  source: 'q_t/σ'' = 10000/100: φ = arctan(0.1 + 0.76) = 40.7°.'
+  inputs:
+    cone_resistance:
+      value: 10.0
+      unit: MPa
+    sleeve_friction:
+      value: 50.0
+      unit: kPa
+    total_stress:
+      value: 100.0
+      unit: kPa
+    soil: sand
+  expect:
+    no_warnings: true
+    results:
+      friction_angle:
+        value: 40.695531
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_ratio:
+        value: 0.5
+        unit: percent
+        rel_tol: 1.0e-06
+      behaviour:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_resistance:
+        value: 9900.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1204-V2
+  title: Soft clay with pore pressure
+  kind: hand_calculation
+  source: q_t = 0.8 + 0.2·0.4 = 0.88 MPa; q_n = 780 kPa; s_u = 780/15.
+  inputs:
+    cone_resistance:
+      value: 0.8
+      unit: MPa
+    sleeve_friction:
+      value: 22.0
+      unit: kPa
+    pore_pressure:
+      value: 400.0
+      unit: kPa
+    area_ratio:
+      value: 0.8
+      unit: '1'
+    total_stress:
+      value: 100.0
+      unit: kPa
+    water_pressure:
+      value: 50.0
+      unit: kPa
+    soil: clay
+    cone_factor:
+      value: 15.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      corrected_resistance:
+        value: 0.88
+        unit: MPa
+        rel_tol: 1.0e-06
+      net_resistance:
+        value: 780.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      friction_ratio:
+        value: 2.5
+        unit: percent
+        rel_tol: 1.0e-06
+      pore_pressure_ratio:
+        value: 0.448717949
+        unit: '1'
+        rel_tol: 1.0e-06
+      undrained_strength:
+        value: 52.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      preconsolidation_stress:
+        value: 257.4
+        unit: kPa
+        rel_tol: 1.0e-06
+      overconsolidation_ratio:
+        value: 5.148
+        unit: '1'
+        rel_tol: 1.0e-06
+      behaviour:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1204-B1
+  title: Resistance of just 5 MPa
+  kind: boundary
+  source: In between the two typical ranges.
+  inputs:
+    cone_resistance:
+      value: 5.0
+      unit: MPa
+    total_stress:
+      value: 150.0
+      unit: kPa
+    water_pressure:
+      value: 100.0
+      unit: kPa
+    soil: sand
+  expect:
+    no_warnings: true
+    results:
+      behaviour:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_angle:
+        value: 40.695531
+        unit: deg
+        rel_tol: 1.0e-06
+- id: C-1204-B2
+  title: Loose sand
+  kind: boundary
+  source: '1 MPa: more like clay.'
+  inputs:
+    cone_resistance:
+      value: 1.0
+      unit: MPa
+    total_stress:
+      value: 100.0
+      unit: kPa
+    soil: sand
+  expect:
+    warnings:
+    - not_like_sand
+    results:
+      friction_angle:
+        value: 25.6410058
+        unit: deg
+        rel_tol: 1.0e-06
+- id: C-1204-B3
+  title: Hard clay
+  kind: boundary
+  source: '6 MPa: more like sand.'
+  inputs:
+    cone_resistance:
+      value: 6.0
+      unit: MPa
+    total_stress:
+      value: 100.0
+      unit: kPa
+    soil: clay
+    cone_factor:
+      value: 20.0
+      unit: '1'
+  expect:
+    warnings:
+    - not_like_clay
+    results:
+      undrained_strength:
+        value: 295.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1204-R1
+  title: Clay without a factor
+  kind: reject
+  source: N_kt is a choice of the engineer.
+  inputs:
+    cone_resistance:
+      value: 1.0
+      unit: MPa
+    total_stress:
+      value: 100.0
+      unit: kPa
+    soil: clay
+  expect_error: missing_input
+- id: C-1204-R2
+  title: Water above the total stress
+  kind: reject
+  source: No effective stress is left.
+  inputs:
+    cone_resistance:
+      value: 1.0
+      unit: MPa
+    total_stress:
+      value: 100.0
+      unit: kPa
+    water_pressure:
+      value: 100.0
+      unit: kPa
+    soil: sand
+  expect_error: invalid_value
+- id: C-1204-R3
+  title: Cone sinks
+  kind: reject
+  source: q_t is below the total stress.
+  inputs:
+    cone_resistance:
+      value: 0.09
+      unit: MPa
+    total_stress:
+      value: 100.0
+      unit: kPa
+    soil: clay
+    cone_factor:
+      value: 15.0
+      unit: '1'
+  expect_error: out_of_scope

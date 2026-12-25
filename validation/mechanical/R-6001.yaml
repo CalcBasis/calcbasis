@@ -1,0 +1,547 @@
+calculation: mechanical/R-6001
+cases:
+- id: R-6001-V1
+  title: Middle joint of a frame of grade two
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.6.2-4: η_jb·ΣM_b/(h_b0 − a''_s)·(1 − (h_b0 − a''_s)/(H_c − h_b)).'
+  inputs:
+    left_moment:
+      value: 180.0
+      unit: kN*m
+    beam_height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    seismic_grade: two
+    system: frame
+    right_moment:
+      value: -320.0
+      unit: kN*m
+    column_distance:
+      value: 3.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 1073.07692
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 1298.07692
+        unit: kN
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 225.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 520.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6001-V2
+  title: Edge joint beside walls
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.6.2-4: η_jb·ΣM_b/(h_b0 − a''_s)·(1 − (h_b0 − a''_s)/(H_c − h_b)). One beam only.'
+  inputs:
+    left_moment:
+      value: -250.0
+      unit: kN*m
+    beam_height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    seismic_grade: three
+    system: other
+    column_distance:
+      value: 3.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 566.052227
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 250.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 654.761905
+        unit: kN
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 88.7096774
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 420.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6001-V3
+  title: Top floor
+  kind: hand_calculation
+  source: GB/T 50010, 11.6.2-2, without the term of the column.
+  inputs:
+    left_moment:
+      value: -210.0
+      unit: kN*m
+    beam_height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    seismic_grade: two
+    system: other
+    top_floor: 'yes'
+    right_moment:
+      value: 120.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 761.538462
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 330.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 761.538462
+        unit: kN
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      lever_arm:
+        value: 520.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6001-V4
+  title: Grade one with the real strength of the beams
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.6.2-3: 1.15·ΣM_bua.'
+  inputs:
+    left_moment:
+      value: 260.0
+      unit: kN*m
+    beam_height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    seismic_grade: one
+    system: frame
+    real_moment:
+      value: 900.0
+      unit: kN*m
+    right_moment:
+      value: -420.0
+      unit: kN*m
+    column_distance:
+      value: 3.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 1645.38462
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 900.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 1990.38462
+        unit: kN
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 345.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 520.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6001-V5
+  title: Grade one beside walls
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.6.2-4: η_jb·ΣM_b/(h_b0 − a''_s)·(1 − (h_b0 − a''_s)/(H_c − h_b)).'
+  inputs:
+    left_moment:
+      value: 200.0
+      unit: kN*m
+    beam_height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    seismic_grade: one
+    system: other
+    right_moment:
+      value: -380.0
+      unit: kN*m
+    column_distance:
+      value: 3.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 1244.76923
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 580.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 1505.76923
+        unit: kN
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 261.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 520.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6001-B1
+  title: Grade one with tension at the top on both sides
+  kind: boundary
+  source: 'GB/T 50010, 11.6.2: the smaller moment counts as zero.'
+  inputs:
+    left_moment:
+      value: -120.0
+      unit: kN*m
+    beam_height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    seismic_grade: one
+    system: other
+    right_moment:
+      value: -300.0
+      unit: kN*m
+    column_distance:
+      value: 3.6
+      unit: m
+  expect:
+    warnings:
+    - smaller_moment_dropped
+    results:
+      joint_shear:
+        value: 643.846154
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 778.846154
+        unit: kN
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 135.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 520.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6001-B2
+  title: The same for grade two
+  kind: boundary
+  source: 'GB/T 50010, 11.6.2: only grade one drops the smaller moment, so 300 − 120 counts.'
+  inputs:
+    left_moment:
+      value: -120.0
+      unit: kN*m
+    beam_height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    seismic_grade: two
+    system: other
+    right_moment:
+      value: -300.0
+      unit: kN*m
+    column_distance:
+      value: 3.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 343.384615
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 180.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 415.384615
+        unit: kN
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 72.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 520.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6001-B3
+  title: Grade one frame without the real strength
+  kind: boundary
+  source: 'GB/T 50010, 11.6.2: factor 1.50, with a remark.'
+  inputs:
+    left_moment:
+      value: 200.0
+      unit: kN*m
+    beam_height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    seismic_grade: one
+    system: frame
+    right_moment:
+      value: -300.0
+      unit: kN*m
+    column_distance:
+      value: 3.6
+      unit: m
+  expect:
+    warnings:
+    - use_real_strength
+    results:
+      joint_shear:
+        value: 1192.30769
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 1442.30769
+        unit: kN
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 520.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6001-B4
+  title: Intensity 9 beside walls
+  kind: boundary
+  source: GB/T 50010, 11.6.2-1.
+  inputs:
+    left_moment:
+      value: 200.0
+      unit: kN*m
+    beam_height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    seismic_grade: one
+    system: other
+    real_moment:
+      value: 700.0
+      unit: kN*m
+    intensity_9: 'yes'
+    top_floor: 'yes'
+    right_moment:
+      value: -300.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 1548.07692
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 700.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 1548.07692
+        unit: kN
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      lever_arm:
+        value: 520.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6001-R1
+  title: Moments that cancel
+  kind: reject
+  source: Both beams pull the joint the same way.
+  inputs:
+    left_moment:
+      value: -200.0
+      unit: kN*m
+    beam_height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    seismic_grade: two
+    system: frame
+    right_moment:
+      value: -200.0
+      unit: kN*m
+    column_distance:
+      value: 3.6
+      unit: m
+  expect_error: invalid_value
+- id: R-6001-R2
+  title: No distance of the columns
+  kind: reject
+  source: It is needed below the top floor.
+  inputs:
+    left_moment:
+      value: 100.0
+      unit: kN*m
+    beam_height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    seismic_grade: two
+    system: frame
+    right_moment:
+      value: -200.0
+      unit: kN*m
+  expect_error: missing_input
+- id: R-6001-R3
+  title: Effective depth above the height
+  kind: reject
+  source: The bars lie inside the beam.
+  inputs:
+    left_moment:
+      value: 100.0
+      unit: kN*m
+    beam_height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 610.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    seismic_grade: two
+    system: frame
+    right_moment:
+      value: -200.0
+      unit: kN*m
+    column_distance:
+      value: 3.6
+      unit: m
+  expect_error: invalid_value

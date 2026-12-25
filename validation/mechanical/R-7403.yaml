@@ -1,0 +1,321 @@
+calculation: mechanical/R-7403
+cases:
+- id: R-7403-V1
+  title: Strand bundle as a string
+  kind: hand_calculation
+  source: Ritz method with 14 polynomials, without the closed equations. JGJ 92-2016, 5.4.2; JGJ 369-2016, 9.1.3
+  inputs:
+    tendon_force:
+      value: 1500.0
+      unit: kN
+    tendon_mass:
+      value: 20.0
+      unit: kg/m
+    free_length:
+      value: 7.0
+      unit: m
+    structure_frequency:
+      value: 6.0
+      unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 19.5615199
+        unit: Hz
+        rel_tol: 1.0e-06
+      string_frequency:
+        value: 19.5615199
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_frequency:
+        value: 39.1230398
+        unit: Hz
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 3.26025332
+        unit: '1'
+        rel_tol: 1.0e-06
+      distance:
+        value: 226.025332
+        unit: percent
+        rel_tol: 1.0e-06
+      resonance_length:
+        value: 19.0181444
+        unit: m
+        rel_tol: 1.0e-06
+      largest_length:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 87.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7403-V2
+  title: Stiff duct, hinged
+  kind: hand_calculation
+  source: Ritz method with 14 polynomials, without the closed equations. JGJ 92-2016, 5.4.2; JGJ 369-2016, 9.1.3
+  inputs:
+    tendon_force:
+      value: 1500.0
+      unit: kN
+    tendon_mass:
+      value: 30.0
+      unit: kg/m
+    free_length:
+      value: 7.0
+      unit: m
+    structure_frequency:
+      value: 8.0
+      unit: Hz
+    bending_stiffness:
+      value: 200.0
+      unit: kN*m**2
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 16.1849646
+        unit: Hz
+        rel_tol: 1.0e-05
+      string_frequency:
+        value: 15.9719141
+        unit: Hz
+        rel_tol: 1.0e-05
+      second_frequency:
+        value: 33.6158409
+        unit: Hz
+        rel_tol: 1.0e-05
+      frequency_ratio:
+        value: 2.02312057
+        unit: '1'
+        rel_tol: 1.0e-05
+      distance:
+        value: 102.312057
+        unit: percent
+        rel_tol: 1.0e-05
+      resonance_length:
+        value: 11.7020127
+        unit: m
+        rel_tol: 1.0e-05
+      largest_length:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 87.5
+        unit: percent
+        rel_tol: 1.0e-05
+      slimness:
+        value: 19.1702895
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: R-7403-V3
+  title: Clamped at the holders
+  kind: hand_calculation
+  source: Ritz method with 14 polynomials, without the closed equations. JGJ 92-2016, 5.4.2; JGJ 369-2016, 9.1.3
+  inputs:
+    tendon_force:
+      value: 1200.0
+      unit: kN
+    tendon_mass:
+      value: 30.0
+      unit: kg/m
+    free_length:
+      value: 7.0
+      unit: m
+    structure_frequency:
+      value: 8.0
+      unit: Hz
+    bending_stiffness:
+      value: 400.0
+      unit: kN*m**2
+    ends: fixed
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 17.6479908
+        unit: Hz
+        rel_tol: 1.0e-05
+      string_frequency:
+        value: 14.2857143
+        unit: Hz
+        rel_tol: 1.0e-05
+      second_frequency:
+        value: 38.2775358
+        unit: Hz
+        rel_tol: 1.0e-05
+      frequency_ratio:
+        value: 2.20599885
+        unit: '1'
+        rel_tol: 1.0e-05
+      distance:
+        value: 120.599885
+        unit: percent
+        rel_tol: 1.0e-05
+      resonance_length:
+        value: 11.6963419
+        unit: m
+        rel_tol: 1.0e-05
+      largest_length:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 87.5
+        unit: percent
+        rel_tol: 1.0e-05
+      slimness:
+        value: 12.1243557
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: R-7403-V4
+  title: Long free length, near the frequency of the bridge
+  kind: hand_calculation
+  source: Ritz method with 14 polynomials, without the closed equations. JGJ 92-2016, 5.4.2; JGJ 369-2016, 9.1.3
+  inputs:
+    tendon_force:
+      value: 1000.0
+      unit: kN
+    tendon_mass:
+      value: 40.0
+      unit: kg/m
+    free_length:
+      value: 13.0
+      unit: m
+    structure_frequency:
+      value: 6.0
+      unit: Hz
+    bending_stiffness:
+      value: 100.0
+      unit: kN*m**2
+    ends: fixed
+    rule: jgj369
+  expect:
+    warnings:
+    - long
+    - resonance
+    results:
+      frequency:
+        value: 6.4111246
+        unit: Hz
+        rel_tol: 1.0e-05
+      string_frequency:
+        value: 6.08130319
+        unit: Hz
+        rel_tol: 1.0e-05
+      second_frequency:
+        value: 12.9344309
+        unit: Hz
+        rel_tol: 1.0e-05
+      frequency_ratio:
+        value: 1.06852077
+        unit: '1'
+        rel_tol: 1.0e-05
+      distance:
+        value: 6.85207662
+        unit: percent
+        rel_tol: 1.0e-05
+      resonance_length:
+        value: 11.6528428
+        unit: m
+        rel_tol: 1.0e-05
+      largest_length:
+        value: 11.6528428
+        unit: m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 111.56076
+        unit: percent
+        rel_tol: 1.0e-05
+      slimness:
+        value: 41.1096096
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: R-7403-B1
+  title: Just at the limit of 8 m
+  kind: boundary
+  source: Ritz method with 14 polynomials, without the closed equations. JGJ 92-2016, 5.4.2; JGJ 369-2016, 9.1.3
+  inputs:
+    tendon_force:
+      value: 1500.0
+      unit: kN
+    tendon_mass:
+      value: 20.0
+      unit: kg/m
+    free_length:
+      value: 8.0
+      unit: m
+    structure_frequency:
+      value: 6.0
+      unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 17.1163299
+        unit: Hz
+        rel_tol: 1.0e-06
+      string_frequency:
+        value: 17.1163299
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_frequency:
+        value: 34.2326598
+        unit: Hz
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 2.85272165
+        unit: '1'
+        rel_tol: 1.0e-06
+      distance:
+        value: 185.272165
+        unit: percent
+        rel_tol: 1.0e-06
+      resonance_length:
+        value: 19.0181444
+        unit: m
+        rel_tol: 1.0e-06
+      largest_length:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7403-R1
+  title: No tendon force
+  kind: reject
+  source: A slack tendon is not covered.
+  inputs:
+    tendon_force:
+      value: 0.0
+      unit: kN
+    tendon_mass: &id001
+      value: 20.0
+      unit: kg/m
+    free_length: &id002
+      value: 7.0
+      unit: m
+    structure_frequency: &id003
+      value: 6.0
+      unit: Hz
+  expect_error: out_of_scope
+- id: R-7403-R2
+  title: Gap of zero
+  kind: reject
+  source: The range starts at 1 percent.
+  inputs:
+    tendon_force:
+      value: 1500.0
+      unit: kN
+    tendon_mass: *id001
+    free_length: *id002
+    structure_frequency: *id003
+    frequency_gap:
+      value: 0.0
+      unit: percent
+  expect_error: out_of_scope

@@ -1,0 +1,227 @@
+calculation: mechanical/K-3101
+cases:
+- id: K-3101-V1
+  title: Rail 80 mm high on a flange of 15 mm
+  kind: hand_calculation
+  source: c = 50 + 2·95 = 240 mm. 144 kN on 240 × 8 mm is 75 MPa.
+  inputs:
+    wheel_load:
+      value: 120.0
+      unit: kN
+    impact_factor:
+      value: 1.2
+      unit: '1'
+    rail_height:
+      value: 80.0
+      unit: mm
+    flange_thickness:
+      value: 15.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      load_length:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      web_stress:
+        value: 75.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      line_load:
+        value: 600.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 46.875
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-3101-V2
+  title: With two fillet welds of 5 mm throat and shear
+  kind: hand_calculation
+  source: τ_v = 144 kN/(240·10), τ_h = 300 kN·3000 cm³/(500,000 cm⁴·10 mm).
+  inputs:
+    wheel_load:
+      value: 120.0
+      unit: kN
+    impact_factor:
+      value: 1.2
+      unit: '1'
+    rail_height:
+      value: 80.0
+      unit: mm
+    flange_thickness:
+      value: 15.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    weld_throat:
+      value: 5.0
+      unit: mm
+    shear_force:
+      value: 300.0
+      unit: kN
+    flange_first_moment:
+      value: 3000.0
+      unit: cm**3
+    girder_inertia:
+      value: 500000.0
+      unit: cm**4
+  expect:
+    no_warnings: true
+    results:
+      weld_vertical:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      weld_shear:
+        value: 18.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      weld_stress:
+        value: 62.6418391
+        unit: MPa
+        rel_tol: 1.0e-06
+      weld_utilization:
+        value: 55.3680865
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-3101-V3
+  title: Two wheels close together
+  kind: hand_calculation
+  source: The wheels are 200 mm apart, so each has only 200 mm.
+  inputs:
+    wheel_load:
+      value: 120.0
+      unit: kN
+    impact_factor:
+      value: 1.2
+      unit: '1'
+    rail_height:
+      value: 80.0
+      unit: mm
+    flange_thickness:
+      value: 15.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    wheel_spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    warnings:
+    - wheels_overlap
+    results:
+      load_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      web_stress:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-3101-B1
+  title: Web stress exactly at its limit
+  kind: boundary
+  source: 307.2 kN on 1920 mm².
+  inputs:
+    wheel_load:
+      value: 256.0
+      unit: kN
+    impact_factor:
+      value: 1.2
+      unit: '1'
+    rail_height:
+      value: 80.0
+      unit: mm
+    flange_thickness:
+      value: 15.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-3101-V4
+  title: Thin web
+  kind: hand_calculation
+  source: '3 mm: 200 MPa.'
+  inputs:
+    wheel_load:
+      value: 120.0
+      unit: kN
+    impact_factor:
+      value: 1.2
+      unit: '1'
+    rail_height:
+      value: 80.0
+      unit: mm
+    flange_thickness:
+      value: 15.0
+      unit: mm
+    web_thickness:
+      value: 3.0
+      unit: mm
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      web_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-3101-R1
+  title: Shear force without section values
+  kind: reject
+  source: The shear flow is not known.
+  inputs:
+    wheel_load:
+      value: 120.0
+      unit: kN
+    impact_factor:
+      value: 1.2
+      unit: '1'
+    rail_height:
+      value: 80.0
+      unit: mm
+    flange_thickness:
+      value: 15.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    weld_throat:
+      value: 5.0
+      unit: mm
+    shear_force:
+      value: 300.0
+      unit: kN
+  expect_error: missing_input

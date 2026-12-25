@@ -1,0 +1,116 @@
+calculation: mechanical/H-1002
+cases:
+- id: H-1002-V1
+  title: Lined tube with two layers
+  kind: hand_calculation
+  source: Logarithmic resistances of both layers with films inside and outside.
+  inputs:
+    inner_temperature: 180 degC
+    outer_temperature: 20 degC
+    inner_diameter: 100 mm
+    layers:
+    - thickness: 4 mm
+      conductivity: 45 W/(m*K)
+    - thickness: 50 mm
+      conductivity: 0.05 W/(m*K)
+    inner_coefficient: 500 W/(m**2*K)
+    outer_coefficient: 10 W/(m**2*K)
+    length: 6 m
+  expect:
+    no_warnings: true
+    results:
+      heat_per_length:
+        value: 71.2410295
+        unit: W/m
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 427.446177
+        unit: W
+        rel_tol: 1.0e-06
+      inner_transmittance:
+        value: 1.41729525
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      outer_transmittance:
+        value: 0.681391947
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      outer_surface:
+        value: 30.9022712
+        unit: degC
+        rel_tol: 1.0e-06
+      interface_1:
+        value: 179.527074
+        unit: degC
+        rel_tol: 1.0e-06
+      outer_diameter:
+        value: 208.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-1002-X1
+  title: Insulation as many thin slabs
+  kind: cross_check
+  source: The insulation is cut into 20000 slabs of growing area.
+  inputs:
+    inner_temperature: 180 degC
+    outer_temperature: 20 degC
+    inner_diameter: 108 mm
+    layers:
+    - thickness: 50 mm
+      conductivity: 0.05 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      total_resistance:
+        value: 2.08622481
+        unit: K/W
+        rel_tol: 1.0e-06
+- id: H-1002-P1
+  title: Water to air through a thin brass tube
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 4.11: inner film 0.01895 and wall 0.00044 K·m/W. The text takes the wall
+    as flat, 3.5 % more than the logarithm.'
+  inputs:
+    inner_temperature: 85 degC
+    outer_temperature: 22 degC
+    inner_diameter: 28 mm
+    layers:
+    - thickness: 1 mm
+      conductivity: 26 W/(m*K)
+    inner_coefficient: 600 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      total_resistance:
+        value: 0.01939
+        unit: K/W
+        rel_tol: 0.002
+- id: H-1002-B1
+  title: Thin layer on a great drum
+  kind: boundary
+  source: 'The wall is as good as flat: q = 0.04 x 50/0.01 within 0.1 %.'
+  inputs:
+    inner_temperature: 70 degC
+    outer_temperature: 20 degC
+    inner_diameter: 20 m
+    layers:
+    - thickness: 10 mm
+      conductivity: 0.04 W/(m*K)
+  expect:
+    results:
+      outer_flux:
+        value: 200.0
+        unit: W/m**2
+        rel_tol: 0.001
+- id: H-1002-R1
+  title: No diameter
+  kind: reject
+  source: A cylinder needs one.
+  inputs:
+    inner_temperature: 70 degC
+    outer_temperature: 20 degC
+    inner_diameter: 0 mm
+    layers:
+    - thickness: 10 mm
+      conductivity: 0.04 W/(m*K)
+  expect_error: out_of_scope

@@ -1,0 +1,15 @@
+---
+/** Settlement readings over time and the final value. Slots: t, s, sf, sr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 326" role="img" aria-label="Dots show the measured settlement. A curve through the dots runs to the final settlement.">
+  <Defs />
+  <path d="M60 40 V310 M60 60 H424" stroke="#14232b" stroke-width="1.6" fill="none" /><path d="M418 55 L428 60 L418 65 M55 304 L60 314 L65 304" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <path d="M60.0 60.0 L67.2 96.7 L74.4 122.1 L81.6 140.6 L88.8 154.7 L96.0 165.9 L103.2 174.9 L110.4 182.3 L117.6 188.6 L124.8 193.9 L132.0 198.5 L139.2 202.4 L146.4 205.9 L153.6 209.0 L160.8 211.8 L168.0 214.3 L175.2 216.5 L182.4 218.5 L189.6 220.4 L196.8 222.1 L204.0 223.6 L211.2 225.1 L218.4 226.4 L225.6 227.6 L232.8 228.8 L240.0 229.8 L247.2 230.8 L254.4 231.7 L261.6 232.6 L268.8 233.4 L276.0 234.2 L283.2 234.9 L290.4 235.6 L297.6 236.3 L304.8 236.9 L312.0 237.5 L319.2 238.0 L326.4 238.6 L333.6 239.1 L340.8 239.5 L348.0 240.0 L355.2 240.4 L362.4 240.9 L369.6 241.3 L376.8 241.7 L384.0 242.0 L391.2 242.4 L398.4 242.7 L405.6 243.1 L412.8 243.4" stroke="#2f6f8f" stroke-width="2.2" fill="none" /><circle cx="65.4" cy="88.9" r="5" fill="#b93a0a" /><circle cx="78.0" cy="132.0" r="5" fill="#b93a0a" /><circle cx="96.0" cy="165.9" r="5" fill="#b93a0a" /><circle cx="121.2" cy="191.3" r="5" fill="#b93a0a" /><circle cx="153.6" cy="209.0" r="5" fill="#b93a0a" /><circle cx="196.8" cy="222.1" r="5" fill="#b93a0a" />
+  <path d="M60 260.0 H420" stroke="#5c4a1e" stroke-width="1.8" stroke-dasharray="8 5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.sf && <g><line x1="396" y1="62" x2="396" y2="258" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.sr && <g><path d="M197 222.1 H260" stroke-dasharray="4 4" /><line x1="250" y1="224.1" x2="250" y2="258" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.t} x={400} y={46} /><Sym s={l.s} x={28} y={300} /><Sym s={l.sf} x={364} y={130} /><Sym s={l.sr} x={262} y={246} /></g>
+</svg>

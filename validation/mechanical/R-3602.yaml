@@ -1,0 +1,372 @@
+calculation: mechanical/R-3602
+cases:
+- id: R-3602-V1
+  title: Intensity 8
+  kind: hand_calculation
+  source: JGJ 3-2010, 10.2.23, 10.2.24.
+  inputs:
+    intensity: '8'
+    concrete: C40
+    steel: HRB400
+    shear:
+      value: 1200.0
+      unit: kN
+    floor_width:
+      value: 12.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    given_steel:
+      value: 12000.0
+      unit: mm**2
+    edge_beam_height:
+      value: 700.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 2400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 5392.94118
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 44.5026178
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 5666.66667
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_per_metre:
+        value: 472.222222
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_layer:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_beam_width:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 47.2222222
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_beam_steel:
+        value: 2800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-3602-V2
+  title: Intensity 7, thicker floor of C30
+  kind: hand_calculation
+  source: JGJ 3-2010, 10.2.23, 10.2.24.
+  inputs:
+    intensity: '7'
+    concrete: C30
+    steel: HRB500
+    shear:
+      value: 2000.0
+      unit: kN
+    floor_width:
+      value: 15.0
+      unit: m
+    thickness:
+      value: 220.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 3000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 5551.76471
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 54.0368722
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 5862.06897
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_per_metre:
+        value: 390.804598
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_layer:
+        value: 550.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_beam_width:
+        value: 440.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3602-V3
+  title: Concrete above C50
+  kind: hand_calculation
+  source: JGJ 3-2010, 10.2.23, 10.2.24.
+  inputs:
+    intensity: '8'
+    concrete: C60
+    steel: HRB400
+    shear:
+      value: 2500.0
+      unit: kN
+    floor_width:
+      value: 14.0
+      unit: m
+    thickness:
+      value: 180.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 5000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 7609.41176
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 65.7081014
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 11805.5556
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_per_metre:
+        value: 843.253968
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_layer:
+        value: 450.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_beam_width:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3602-B1
+  title: Intensity 6 without a factor, least thickness governs
+  kind: boundary
+  source: JGJ 3-2010, 10.2.23, 10.2.24.
+  inputs:
+    intensity: '6'
+    concrete: C30
+    steel: HRB400
+    shear:
+      value: 1000.0
+      unit: kN
+    floor_width:
+      value: 12.0
+      unit: m
+    thickness:
+      value: 180.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 3633.88235
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 27.5187775
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 2361.11111
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_per_metre:
+        value: 196.759259
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_layer:
+        value: 450.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_beam_width:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3602-B2
+  title: Exactly at the limit
+  kind: boundary
+  source: JGJ 3-2010, 10.2.23, 10.2.24.
+  inputs:
+    intensity: '8'
+    concrete: C40
+    steel: HRB400
+    shear:
+      value: 2247.05882353
+      unit: kN
+    floor_width:
+      value: 10.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 4494.11765
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 4494.11765
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 10611.1111
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_per_metre:
+        value: 1061.11111
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_layer:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_beam_width:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3602-B3
+  title: Everything too weak
+  kind: boundary
+  source: JGJ 3-2010, 10.2.23, 10.2.24.
+  inputs:
+    intensity: '8'
+    concrete: C25
+    steel: HRB400
+    shear:
+      value: 3000.0
+      unit: kN
+    floor_width:
+      value: 8.0
+      unit: m
+    thickness:
+      value: 160.0
+      unit: mm
+    given_steel:
+      value: 5000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - floor_too_thin
+    - too_little_steel
+    - below_180_mm
+    - weak_concrete
+    results:
+      design_shear:
+        value: 6000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 1792.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 334.821429
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 535.714286
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 14166.6667
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_per_metre:
+        value: 1770.83333
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_layer:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_beam_width:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 283.333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3602-R1
+  title: Intensity 9
+  kind: reject
+  source: Such buildings are not allowed there.
+  inputs:
+    intensity: '9'
+    concrete: C40
+    steel: HRB400
+    shear:
+      value: 1200.0
+      unit: kN
+    floor_width:
+      value: 12.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-3602-R2
+  title: No thickness
+  kind: reject
+  source: It is needed.
+  inputs:
+    intensity: '8'
+    concrete: C40
+    steel: HRB400
+    shear:
+      value: 1200.0
+      unit: kN
+    floor_width:
+      value: 12.0
+      unit: m
+  expect_error: missing_input

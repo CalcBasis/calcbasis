@@ -1,0 +1,241 @@
+calculation: mechanical/K-7204
+cases:
+- id: K-7204-V1
+  title: Two wheels on concrete with a soft pad
+  kind: cross_check
+  source: Rail as about 1500 beam elements on an even bed, in the script of this page.
+  inputs:
+    wheels:
+    - load:
+        value: 200.0
+        unit: kN
+      place:
+        value: 0.0
+        unit: m
+    - load:
+        value: 200.0
+        unit: kN
+      place:
+        value: 0.8
+        unit: m
+    rail_inertia:
+      value: 3000.0
+      unit: cm**4
+    rail_modulus:
+      value: 380.0
+      unit: cm**3
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    bed_stiffness:
+      value: 60.0
+      unit: MPa
+    foot_width:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bed_length:
+        value: 801.169309
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_sink:
+        value: 3.42617428
+        unit: mm
+        rel_tol: 0.0001
+      line_pressure:
+        value: 205.570457
+        unit: N/mm
+        rel_tol: 0.0001
+      largest_moment:
+        value: 35.6435325
+        unit: kN*m
+        rel_tol: 0.0001
+      smallest_moment:
+        value: -13.2819266
+        unit: kN*m
+        rel_tol: 0.0002
+      rail_stress:
+        value: 93.7987698
+        unit: MPa
+        rel_tol: 0.0001
+      bed_pressure:
+        value: 1.37046971
+        unit: MPa
+        rel_tol: 0.0001
+- id: K-7204-V2
+  title: Four wheels on sleepers
+  kind: cross_check
+  source: Rail as about 1500 beam elements on an even bed, in the script of this page.
+  inputs:
+    wheels:
+    - load:
+        value: 150.0
+        unit: kN
+      place:
+        value: 0.0
+        unit: m
+    - load:
+        value: 150.0
+        unit: kN
+      place:
+        value: 1.2
+        unit: m
+    - load:
+        value: 120.0
+        unit: kN
+      place:
+        value: 3.0
+        unit: m
+    - load:
+        value: 120.0
+        unit: kN
+      place:
+        value: 4.2
+        unit: m
+    rail_inertia:
+      value: 2000.0
+      unit: cm**4
+    rail_modulus:
+      value: 260.0
+      unit: cm**3
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    bed_stiffness:
+      value: 25.0
+      unit: MPa
+    sleeper_spacing:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bed_length:
+        value: 901.061222
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_sink:
+        value: 4.66268036
+        unit: mm
+        rel_tol: 0.0001
+      line_pressure:
+        value: 116.567009
+        unit: N/mm
+        rel_tol: 0.0001
+      largest_moment:
+        value: 26.7065426
+        unit: kN*m
+        rel_tol: 0.0001
+      smallest_moment:
+        value: -15.096076
+        unit: kN*m
+        rel_tol: 0.0002
+      rail_stress:
+        value: 102.717472
+        unit: MPa
+        rel_tol: 0.0001
+      sleeper_load:
+        value: 69.9402054
+        unit: kN
+        rel_tol: 0.0001
+- id: K-7204-B1
+  title: One wheel
+  kind: boundary
+  source: 'Closed solution for a long rail: w = P/(2·k·L_e), M_1 = P·L_e/4, M_2 = −M_1·e^(−π/2).'
+  inputs:
+    wheels:
+    - load:
+        value: 200.0
+        unit: kN
+      place:
+        value: 0.0
+        unit: m
+    rail_inertia:
+      value: 3000.0
+      unit: cm**4
+    rail_modulus:
+      value: 380.0
+      unit: cm**3
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    bed_stiffness:
+      value: 60.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      largest_sink:
+        value: 2.0802927
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 40.0584654
+        unit: kN*m
+        rel_tol: 1.0e-06
+      smallest_moment:
+        value: -8.32733683
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: K-7204-B2
+  title: Sleepers far apart
+  kind: cross_check
+  source: Rail as about 1500 beam elements on an even bed, in the script of this page.
+  inputs:
+    wheels:
+    - load:
+        value: 200.0
+        unit: kN
+      place:
+        value: 0.0
+        unit: m
+    rail_inertia:
+      value: 3000.0
+      unit: cm**4
+    rail_modulus:
+      value: 380.0
+      unit: cm**3
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    bed_stiffness:
+      value: 60.0
+      unit: MPa
+    sleeper_spacing:
+      value: 1200.0
+      unit: mm
+  expect:
+    warnings:
+    - sleepers_too_far
+    results:
+      sleeper_load:
+        value: 149.781118
+        unit: kN
+        rel_tol: 0.0001
+- id: K-7204-R1
+  title: No bed
+  kind: reject
+  source: The bed stiffness must be above zero.
+  inputs:
+    wheels:
+    - load:
+        value: 200.0
+        unit: kN
+      place:
+        value: 0.0
+        unit: m
+    rail_inertia:
+      value: 3000.0
+      unit: cm**4
+    rail_modulus:
+      value: 380.0
+      unit: cm**3
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    bed_stiffness:
+      value: 0.0
+      unit: MPa
+  expect_error: out_of_scope

@@ -1,0 +1,326 @@
+calculation: mechanical/C-2307
+cases:
+- id: C-2307-V1
+  title: Clay with cohesion and friction
+  kind: hand_calculation
+  source: 'All five formulas written again: φ = 20° gives N_q = 6.40 and N_c = 14.83.'
+  inputs:
+    cohesion:
+      value: 15.0
+      unit: kPa
+    friction_angle:
+      value: 20.0
+      unit: deg
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ultimate_meyerhof:
+        value: 641.641726
+        unit: kPa
+        rel_tol: 1.0e-06
+      ultimate_hansen:
+        value: 677.185775
+        unit: kPa
+        rel_tol: 1.0e-06
+      ultimate_is6403:
+        value: 530.139875
+        unit: kPa
+        rel_tol: 1.0e-06
+      ultimate_hong_kong:
+        value: 588.201278
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_meyerhof:
+        value: 232.880575
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_hansen:
+        value: 244.728592
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_is6403:
+        value: 195.713292
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_hong_kong:
+        value: 215.067093
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_gb50007:
+        value: 191.601978
+        unit: kPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 191.601978
+        unit: kPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 244.728592
+        unit: kPa
+        rel_tol: 1.0e-06
+      spread:
+        value: 1.27727592
+        unit: '1'
+        rel_tol: 1.0e-06
+      surcharge:
+        value: 28.5
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2307-V2
+  title: Undrained clay, deep footing
+  kind: hand_calculation
+  source: 'φ = 0: N_c = 5.14, M_c = 3.14.'
+  inputs:
+    cohesion:
+      value: 80.0
+      unit: kPa
+    friction_angle:
+      value: 0.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ultimate_meyerhof:
+        value: 661.991118
+        unit: kPa
+        rel_tol: 1.0e-06
+      ultimate_hansen:
+        value: 686.021752
+        unit: kPa
+        rel_tol: 1.0e-06
+      ultimate_is6403:
+        value: 538.592895
+        unit: kPa
+        rel_tol: 1.0e-06
+      ultimate_hong_kong:
+        value: 529.592895
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_meyerhof:
+        value: 250.663706
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_hansen:
+        value: 258.673917
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_is6403:
+        value: 209.530965
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_hong_kong:
+        value: 206.530965
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_gb50007:
+        value: 296.327412
+        unit: kPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 206.530965
+        unit: kPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 296.327412
+        unit: kPa
+        rel_tol: 1.0e-06
+      spread:
+        value: 1.43478443
+        unit: '1'
+        rel_tol: 1.0e-06
+      surcharge:
+        value: 45.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2307-V3
+  title: Dense sand, Hong Kong limit
+  kind: hand_calculation
+  source: φ = 38°, F_S = 2.5; M_b = 5.0 of Table 5.2.5 entered; the Hong Kong value stops at 3000 kPa.
+  inputs:
+    cohesion:
+      value: 0.0
+      unit: kPa
+    friction_angle:
+      value: 38.0
+      unit: deg
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    width:
+      value: 2.5
+      unit: m
+    length:
+      value: 5.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    safety_factor:
+      value: 2.5
+      unit: '1'
+    soil: sand
+    width_factor:
+      value: 5.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      ultimate_meyerhof:
+        value: 4763.07365
+        unit: kPa
+        rel_tol: 1.0e-06
+      ultimate_hansen:
+        value: 3948.2284
+        unit: kPa
+        rel_tol: 1.0e-06
+      ultimate_is6403:
+        value: 3524.071
+        unit: kPa
+        rel_tol: 1.0e-06
+      ultimate_hong_kong:
+        value: 3000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_meyerhof:
+        value: 1928.02946
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_hansen:
+        value: 1602.09136
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_is6403:
+        value: 1432.4284
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_hong_kong:
+        value: 1222.8
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_gb50007:
+        value: 643.596143
+        unit: kPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 643.596143
+        unit: kPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 1928.02946
+        unit: kPa
+        rel_tol: 1.0e-06
+      spread:
+        value: 2.9957132
+        unit: '1'
+        rel_tol: 1.0e-06
+      surcharge:
+        value: 38.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2307-B1
+  title: Friction angle above 40°
+  kind: boundary
+  source: GB 50007 gives no value.
+  inputs:
+    cohesion:
+      value: 0.0
+      unit: kPa
+    friction_angle:
+      value: 42.0
+      unit: deg
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+  expect:
+    warnings:
+    - gb_left_out
+    results:
+      lowest:
+        value: 1012.66667
+        unit: kPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 2394.01942
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2307-R1
+  title: No strength
+  kind: reject
+  source: c = 0 and φ = 0.
+  inputs:
+    cohesion:
+      value: 0.0
+      unit: kPa
+    friction_angle:
+      value: 0.0
+      unit: deg
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+  expect_error: invalid_value
+- id: C-2307-R2
+  title: Length below width
+  kind: reject
+  source: The sides are swapped.
+  inputs:
+    cohesion:
+      value: 10.0
+      unit: kPa
+    friction_angle:
+      value: 20.0
+      unit: deg
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+  expect_error: invalid_value

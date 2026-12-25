@@ -1,0 +1,210 @@
+calculation: mechanical/C-9313
+cases:
+- id: C-9313-V1
+  title: Silicate for 200 m³ of loess
+  kind: hand_calculation
+  source: '200·0.5·0.7 = 70 m³ of 1.13 t/m³. Balance with q of 1.40: q + Q_w = 70 and 1.4·q + Q_w = 79.1, so q =
+    9.1/0.4 = 22.75 m³ and 47.25 t of water.'
+  inputs:
+    method: silicate
+    porosity:
+      value: 50.0
+      unit: percent
+    filling_factor:
+      value: 0.7
+      unit: '1'
+    volume:
+      value: 200.0
+      unit: m**3
+    solution_density:
+      value: 1.13
+      unit: '1'
+    supplied_density:
+      value: 1.4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      solution_volume:
+        value: 70.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      solution_mass:
+        value: 79.1
+        unit: t
+        rel_tol: 1.0e-06
+      supplied_volume:
+        value: 22.75
+        unit: m**3
+        rel_tol: 1.0e-06
+      dilution_water:
+        value: 47.25
+        unit: t
+        rel_tol: 1.0e-06
+      water_ratio:
+        value: 2.07692308
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9313-V2
+  title: Lye for one hole
+  kind: hand_calculation
+  source: 0.8·1.1·π·0.5²·(3 + 0.5)·0.48 m³; 100 kg/m³ of lye from solid lye with 95 %.
+  inputs:
+    method: lye
+    porosity:
+      value: 48.0
+      unit: percent
+    hole_length:
+      value: 3.0
+      unit: m
+    radius:
+      value: 0.5
+      unit: m
+    lye_concentration:
+      value: 100.0
+      unit: kg/m**3
+    lye_purity:
+      value: 95.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      solution_volume:
+        value: 1.16113264
+        unit: m**3
+        rel_tol: 1.0e-06
+      treated_depth:
+        value: 3.5
+        unit: m
+        rel_tol: 1.0e-06
+      radius_check:
+        value: 0.538779325
+        unit: m
+        rel_tol: 1.0e-06
+      lye_mass:
+        value: 122.224489
+        unit: kg
+        rel_tol: 1.0e-06
+- id: C-9313-V3
+  title: Silicate without dilution
+  kind: hand_calculation
+  source: 50·0.45·0.8 = 18 m³, 20.7 t.
+  inputs:
+    method: silicate
+    porosity:
+      value: 45.0
+      unit: percent
+    volume:
+      value: 50.0
+      unit: m**3
+    solution_density:
+      value: 1.15
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      solution_volume:
+        value: 18.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      solution_mass:
+        value: 20.7
+        unit: t
+        rel_tol: 1.0e-06
+- id: C-9313-B1
+  title: Solution as supplied
+  kind: boundary
+  source: 'The same density: no water.'
+  inputs:
+    method: silicate
+    porosity:
+      value: 50.0
+      unit: percent
+    volume:
+      value: 100.0
+      unit: m**3
+    filling_factor:
+      value: 0.6
+      unit: '1'
+    solution_density:
+      value: 1.13
+      unit: '1'
+    supplied_density:
+      value: 1.13
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      dilution_water:
+        value: 0.0
+        unit: t
+        abs_tol: 1.0e-09
+      supplied_volume:
+        value: 30.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: C-9313-W1
+  title: Long reach and weak lye
+  kind: boundary
+  source: 0.6 m and 80 g/L are outside the values of the standard.
+  inputs:
+    method: lye
+    porosity:
+      value: 50.0
+      unit: percent
+    filling_factor:
+      value: 0.6
+      unit: '1'
+    hole_length:
+      value: 4.0
+      unit: m
+    radius:
+      value: 0.6
+      unit: m
+    lye_concentration:
+      value: 80.0
+      unit: kg/m**3
+  expect:
+    warnings:
+    - radius_range
+    results:
+      solution_volume:
+        value: 1.71681755
+        unit: m**3
+        rel_tol: 1.0e-06
+      lye_mass:
+        value: 137.345404
+        unit: kg
+        rel_tol: 1.0e-06
+- id: C-9313-R1
+  title: Supplied solution too weak
+  kind: reject
+  source: 1.10 cannot give 1.13.
+  inputs:
+    method: silicate
+    porosity:
+      value: 50.0
+      unit: percent
+    volume:
+      value: 100.0
+      unit: m**3
+    solution_density:
+      value: 1.13
+      unit: '1'
+    supplied_density:
+      value: 1.1
+      unit: '1'
+  expect_error: invalid_value
+- id: C-9313-R2
+  title: Lye without a hole
+  kind: reject
+  source: The length of the hole is missing.
+  inputs:
+    method: lye
+    porosity:
+      value: 50.0
+      unit: percent
+    radius:
+      value: 0.5
+      unit: m
+  expect_error: missing_input

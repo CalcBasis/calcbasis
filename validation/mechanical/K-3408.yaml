@@ -1,0 +1,274 @@
+calculation: mechanical/K-3408
+cases:
+- id: K-3408-V1
+  title: Two legs, crane at rest
+  kind: cross_check
+  source: Plane frame model with beam elements in the script of this page.
+  inputs:
+    support_distance:
+      value: 8.0
+      unit: m
+    legs:
+    - place:
+        value: 1.5
+        unit: m
+      load:
+        value: 320.0
+        unit: kN
+      couple:
+        value: 0.0
+        unit: kN*m
+    - place:
+        value: 6.5
+        unit: m
+      load:
+        value: 280.0
+        unit: kN
+      couple:
+        value: 0.0
+        unit: kN*m
+    line_mass:
+      value: 0.35
+      unit: t/m
+    section_modulus:
+      value: 9500.0
+      unit: cm**3
+    web_area:
+      value: 180.0
+      unit: cm**2
+    wheels:
+      value: 2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      left_reaction:
+        value: 326.229308
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 301.229311
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 485.652724
+        unit: kN*m
+        rel_tol: 0.0001
+      least_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      largest_shear:
+        value: 326.229308
+        unit: kN
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 51.1213393
+        unit: MPa
+        rel_tol: 0.0001
+      shear_stress:
+        value: 18.1238505
+        unit: MPa
+        rel_tol: 1.0e-06
+      wheel_load:
+        value: 163.114654
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3408-V2
+  title: The same crane while it brakes
+  kind: cross_check
+  source: Plane frame model with beam elements in the script of this page.
+  inputs:
+    support_distance:
+      value: 8.0
+      unit: m
+    legs:
+    - place:
+        value: 1.5
+        unit: m
+      load:
+        value: 320.0
+        unit: kN
+      couple:
+        value: 140.0
+        unit: kN*m
+    - place:
+        value: 6.5
+        unit: m
+      load:
+        value: 280.0
+        unit: kN
+      couple:
+        value: 140.0
+        unit: kN*m
+    line_mass:
+      value: 0.35
+      unit: t/m
+    section_modulus:
+      value: 9500.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      left_reaction:
+        value: 291.229311
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 336.229311
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 572.982597
+        unit: kN*m
+        rel_tol: 0.0001
+      least_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      largest_shear:
+        value: 336.229311
+        unit: kN
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 60.3139575
+        unit: MPa
+        rel_tol: 0.0001
+- id: K-3408-V3
+  title: One leg with a large moment
+  kind: cross_check
+  source: Plane frame model with beam elements in the script of this page.
+  inputs:
+    support_distance:
+      value: 8.0
+      unit: m
+    legs:
+    - place:
+        value: 4.0
+        unit: m
+      load:
+        value: 60.0
+        unit: kN
+      couple:
+        value: -600.0
+        unit: kN*m
+    line_mass:
+      value: 0.35
+      unit: t/m
+  expect:
+    warnings:
+    - support_lifts
+    results:
+      left_reaction:
+        value: 118.72931
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: -31.2706898
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 447.458621
+        unit: kN*m
+        rel_tol: 0.0001
+      least_moment:
+        value: -152.541379
+        unit: kN*m
+        rel_tol: 0.0001
+      largest_shear:
+        value: 118.72931
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3408-B1
+  title: One load in the middle
+  kind: boundary
+  source: M = P·a/4 without own mass.
+  inputs:
+    support_distance:
+      value: 8.0
+      unit: m
+    legs:
+    - place:
+        value: 4.0
+        unit: m
+      load:
+        value: 200.0
+        unit: kN
+      couple:
+        value: 0.0
+        unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      largest_moment:
+        value: 400.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_place:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      left_reaction:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3408-R1
+  title: Leg beyond the support
+  kind: reject
+  source: The beam ends at 8 m.
+  inputs:
+    support_distance:
+      value: 8.0
+      unit: m
+    legs:
+    - place:
+        value: 9.0
+        unit: m
+      load:
+        value: 100.0
+        unit: kN
+      couple:
+        value: 0.0
+        unit: kN*m
+    line_mass:
+      value: 0.35
+      unit: t/m
+  expect_error: invalid_value
+- id: K-3408-R2
+  title: One and a half wheels
+  kind: reject
+  source: Wheels are counted in whole numbers.
+  inputs:
+    support_distance:
+      value: 8.0
+      unit: m
+    legs:
+    - place:
+        value: 1.5
+        unit: m
+      load:
+        value: 320.0
+        unit: kN
+      couple:
+        value: 0.0
+        unit: kN*m
+    - place:
+        value: 6.5
+        unit: m
+      load:
+        value: 280.0
+        unit: kN
+      couple:
+        value: 0.0
+        unit: kN*m
+    line_mass:
+      value: 0.35
+      unit: t/m
+    wheels:
+      value: 1.5
+      unit: '1'
+  expect_error: out_of_scope

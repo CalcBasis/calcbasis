@@ -1,0 +1,547 @@
+calculation: mechanical/R-9804
+cases:
+- id: R-9804-V1
+  title: Floor beam of an office, deflection and cracks
+  kind: hand_calculation
+  source: Hand calculation with Table 7.3.3 and Table 9.3.3 read by hand. GB/T 50152-2012, 9.1.7 and 9.3.
+  inputs:
+    deflection_limit:
+      value: 30.0
+      unit: mm
+    service_moment:
+      value: 180.0
+      unit: kN*m
+    lasting_moment:
+      value: 150.0
+      unit: kN*m
+    lasting_load:
+      value: 6.5
+      unit: kPa
+    service_load:
+      value: 8.0
+      unit: kPa
+    design_load:
+      value: 10.4
+      unit: kPa
+    own_load:
+      value: 4.5
+      unit: kPa
+    member: reinforced
+    sign: deflection
+    measured_middle:
+      value: 8.2
+      unit: mm
+    left_settlement:
+      value: 0.6
+      unit: mm
+    right_settlement:
+      value: 0.4
+      unit: mm
+    own_deflection:
+      value: 3.1
+      unit: mm
+    crack_width:
+      value: 0.12
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      deflection_allowed:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      crack_allowed:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      service_test_load:
+        value: 2.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      limit_test_load:
+        value: 7.98
+        unit: kPa
+        rel_tol: 1.0e-06
+      needed_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_test_load:
+        value: 12.14
+        unit: kPa
+        rel_tol: 1.0e-06
+      real_deflection:
+        value: 10.8
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9804-V2
+  title: 'Prestressed slab: first crack and crushing in bending'
+  kind: hand_calculation
+  source: Hand calculation with Table 7.3.3 and Table 9.3.3 read by hand. GB/T 50152-2012, 9.1.7 and 9.3.
+  inputs:
+    deflection_limit:
+      value: 40.0
+      unit: mm
+    service_moment:
+      value: 240.0
+      unit: kN*m
+    lasting_moment:
+      value: 200.0
+      unit: kN*m
+    lasting_load:
+      value: 7.0
+      unit: kPa
+    service_load:
+      value: 8.5
+      unit: kPa
+    design_load:
+      value: 11.2
+      unit: kPa
+    own_load:
+      value: 5.0
+      unit: kPa
+    member: prestressed
+    sign: bending_crushing
+    measured_middle:
+      value: 9.0
+      unit: mm
+    own_deflection:
+      value: 2.0
+      unit: mm
+    brittle: 'yes'
+    safety_class: one
+    prestress:
+      value: 4.2
+      unit: MPa
+    tension_strength:
+      value: 2.39
+      unit: MPa
+    edge_stress:
+      value: 6.5
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      deflection_allowed:
+        value: 21.8181818
+        unit: mm
+        rel_tol: 1.0e-06
+      crack_allowed:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      service_test_load:
+        value: 3.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      limit_test_load:
+        value: 13.48
+        unit: kPa
+        rel_tol: 1.0e-06
+      needed_factor:
+        value: 1.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_test_load:
+        value: 14.712
+        unit: kPa
+        rel_tol: 1.0e-06
+      real_deflection:
+        value: 11.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 50.4166667
+        unit: percent
+        rel_tol: 1.0e-06
+      crack_factor:
+        value: 1.15527308
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_test_load:
+        value: 4.81982115
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: R-9804-V3
+  title: Shear cracks with the real strength of the bars
+  kind: hand_calculation
+  source: Hand calculation with Table 7.3.3 and Table 9.3.3 read by hand. GB/T 50152-2012, 9.1.7 and 9.3.
+  inputs:
+    deflection_limit:
+      value: 25.0
+      unit: mm
+    service_moment:
+      value: 120.0
+      unit: kN*m
+    lasting_moment:
+      value: 100.0
+      unit: kN*m
+    lasting_load:
+      value: 8.0
+      unit: kPa
+    service_load:
+      value: 10.0
+      unit: kPa
+    design_load:
+      value: 13.0
+      unit: kPa
+    own_load:
+      value: 4.0
+      unit: kPa
+    member: reinforced
+    sign: shear_crack_width
+    long_factor:
+      value: 1.8
+      unit: '1'
+    calculated_deflection:
+      value: 9.0
+      unit: mm
+    measured_middle:
+      value: 6.0
+      unit: mm
+    own_deflection:
+      value: 2.5
+      unit: mm
+    strength_factor:
+      value: 1.12
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      deflection_allowed:
+        value: 10.8
+        unit: mm
+        rel_tol: 1.0e-06
+      crack_allowed:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      service_test_load:
+        value: 4.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      limit_test_load:
+        value: 16.384
+        unit: kPa
+        rel_tol: 1.0e-06
+      needed_factor:
+        value: 1.568
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_test_load:
+        value: 16.8
+        unit: kPa
+        rel_tol: 1.0e-06
+      real_deflection:
+        value: 8.5
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 78.7037037
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9804-V4
+  title: Punching of a slab in a small building
+  kind: hand_calculation
+  source: Hand calculation with Table 7.3.3 and Table 9.3.3 read by hand. GB/T 50152-2012, 9.1.7 and 9.3.
+  inputs:
+    deflection_limit:
+      value: 20.0
+      unit: mm
+    service_moment:
+      value: 60.0
+      unit: kN*m
+    lasting_moment:
+      value: 50.0
+      unit: kN*m
+    lasting_load:
+      value: 9.0
+      unit: kPa
+    service_load:
+      value: 11.0
+      unit: kPa
+    design_load:
+      value: 14.0
+      unit: kPa
+    own_load:
+      value: 6.0
+      unit: kPa
+    member: reinforced
+    sign: punching
+    design_crack: '0.20'
+    safety_class: three
+  expect:
+    no_warnings: true
+    results:
+      deflection_allowed:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      crack_allowed:
+        value: 0.15
+        unit: mm
+        rel_tol: 1.0e-06
+      service_test_load:
+        value: 3.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      limit_test_load:
+        value: 12.27
+        unit: kPa
+        rel_tol: 1.0e-06
+      needed_factor:
+        value: 1.305
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_test_load:
+        value: 14.16
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: R-9804-B1
+  title: Deflection exactly at the limit
+  kind: boundary
+  source: Hand calculation with Table 7.3.3 and Table 9.3.3 read by hand. GB/T 50152-2012, 9.1.7 and 9.3.
+  inputs:
+    deflection_limit:
+      value: 30.0
+      unit: mm
+    service_moment:
+      value: 180.0
+      unit: kN*m
+    lasting_moment:
+      value: 150.0
+      unit: kN*m
+    lasting_load:
+      value: 6.5
+      unit: kPa
+    service_load:
+      value: 8.0
+      unit: kPa
+    design_load:
+      value: 10.4
+      unit: kPa
+    own_load:
+      value: 4.5
+      unit: kPa
+    member: reinforced
+    sign: deflection
+    measured_middle:
+      value: 16.0
+      unit: mm
+    left_settlement:
+      value: 1.0
+      unit: mm
+    right_settlement:
+      value: 1.0
+      unit: mm
+    design_crack: '0.40'
+  expect:
+    no_warnings: true
+    results:
+      deflection_allowed:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      crack_allowed:
+        value: 0.25
+        unit: mm
+        rel_tol: 1.0e-06
+      service_test_load:
+        value: 2.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      limit_test_load:
+        value: 7.98
+        unit: kPa
+        rel_tol: 1.0e-06
+      needed_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_test_load:
+        value: 12.14
+        unit: kPa
+        rel_tol: 1.0e-06
+      real_deflection:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9804-B2
+  title: Beam too soft with wide cracks
+  kind: boundary
+  source: Hand calculation with Table 7.3.3 and Table 9.3.3 read by hand. GB/T 50152-2012, 9.1.7 and 9.3.
+  inputs:
+    deflection_limit:
+      value: 30.0
+      unit: mm
+    service_moment:
+      value: 180.0
+      unit: kN*m
+    lasting_moment:
+      value: 150.0
+      unit: kN*m
+    lasting_load:
+      value: 6.5
+      unit: kPa
+    service_load:
+      value: 8.0
+      unit: kPa
+    design_load:
+      value: 10.4
+      unit: kPa
+    own_load:
+      value: 4.5
+      unit: kPa
+    member: reinforced
+    sign: deflection
+    measured_middle:
+      value: 18.0
+      unit: mm
+    left_settlement:
+      value: 0.5
+      unit: mm
+    right_settlement:
+      value: 0.5
+      unit: mm
+    crack_width:
+      value: 0.24
+      unit: mm
+    design_crack: '0.10'
+  expect:
+    warnings:
+    - too_soft
+    - crack_too_wide
+    results:
+      deflection_allowed:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      crack_allowed:
+        value: 0.07
+        unit: mm
+        rel_tol: 1.0e-06
+      service_test_load:
+        value: 2.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      limit_test_load:
+        value: 7.98
+        unit: kPa
+        rel_tol: 1.0e-06
+      needed_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_test_load:
+        value: 12.14
+        unit: kPa
+        rel_tol: 1.0e-06
+      real_deflection:
+        value: 17.5
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 116.666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9804-R1
+  title: Lasting moment above the characteristic one
+  kind: reject
+  source: The two were swapped.
+  inputs:
+    deflection_limit: &id001
+      value: 30.0
+      unit: mm
+    service_moment: &id002
+      value: 180.0
+      unit: kN*m
+    lasting_moment:
+      value: 200.0
+      unit: kN*m
+    lasting_load: &id003
+      value: 6.5
+      unit: kPa
+    service_load: &id004
+      value: 8.0
+      unit: kPa
+    design_load: &id005
+      value: 10.4
+      unit: kPa
+    own_load: &id007
+      value: 4.5
+      unit: kPa
+    member: reinforced
+    sign: deflection
+  expect_error: invalid_value
+- id: R-9804-R2
+  title: Own weight above the test load
+  kind: reject
+  source: All loads contain the own weight.
+  inputs:
+    deflection_limit: *id001
+    service_moment: *id002
+    lasting_moment: &id006
+      value: 150.0
+      unit: kN*m
+    lasting_load: *id003
+    service_load: *id004
+    design_load: *id005
+    own_load:
+      value: 7.0
+      unit: kPa
+    member: reinforced
+    sign: deflection
+  expect_error: invalid_value
+- id: R-9804-R3
+  title: Prestress without the edge stress
+  kind: reject
+  source: All three stresses are needed for the first crack.
+  inputs:
+    deflection_limit: *id001
+    service_moment: *id002
+    lasting_moment: *id006
+    lasting_load: *id003
+    service_load: *id004
+    design_load: *id005
+    own_load: *id007
+    member: prestressed
+    sign: deflection
+    prestress:
+      value: 4.0
+      unit: MPa
+    tension_strength:
+      value: 2.39
+      unit: MPa
+  expect_error: missing_input

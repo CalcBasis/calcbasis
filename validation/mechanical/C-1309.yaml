@@ -1,0 +1,201 @@
+calculation: mechanical/C-1309
+cases:
+- id: C-1309-V1
+  title: Point load on layered clay, 1.5 m aside
+  kind: hand_calculation
+  source: η = 0.7071; σ = Q/(2π·η²·z²)/(1 + (r/(η·z))²)^1.5 written the other way.
+  inputs:
+    soil: layered_clay
+    load_kind: point
+    force:
+      value: 1000.0
+      unit: kN
+    depth:
+      value: 3.0
+      unit: m
+    offset_x:
+      value: 1.5
+      unit: m
+    poisson_ratio:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 19.2517729
+        unit: kPa
+        rel_tol: 1.0e-06
+      boussinesq_stress:
+        value: 30.3685352
+        unit: kPa
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.633938145
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1309-V2
+  title: Footing 3 by 2 m on layered clay, point off the middle
+  kind: cross_check
+  source: Point loads summed over the area by numerical integration, ν = 0.2.
+  inputs:
+    soil: layered_clay
+    pressure:
+      value: 150.0
+      unit: kPa
+    length:
+      value: 3.0
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    offset_x:
+      value: 0.5
+      unit: m
+    offset_y:
+      value: 0.4
+      unit: m
+    poisson_ratio:
+      value: 0.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 34.3391445
+        unit: kPa
+        rel_tol: 1.0e-06
+      boussinesq_stress:
+        value: 44.1938232
+        unit: kPa
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.777012308
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1309-V3
+  title: Footing 4 by 2 m on sand, below the middle
+  kind: cross_check
+  source: Point loads summed over the area, concentration factor 4.
+  inputs:
+    soil: sand
+    pressure:
+      value: 200.0
+      unit: kPa
+    length:
+      value: 4.0
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 143.812691
+        unit: kPa
+        rel_tol: 1.0e-06
+      boussinesq_stress:
+        value: 124.889513
+        unit: kPa
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.15151935
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1309-V4
+  title: Point outside a footing on sand
+  kind: cross_check
+  source: Numerical integration, the point lies outside in both directions.
+  inputs:
+    soil: sand
+    pressure:
+      value: 200.0
+      unit: kPa
+    length:
+      value: 2.0
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    offset_x:
+      value: 2.5
+      unit: m
+    offset_y:
+      value: -1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 4.36700681
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1309-B1
+  title: Below a point load on sand
+  kind: boundary
+  source: 'σ = 2·Q/(π·z²) against 3·Q/(2·π·z²): ratio 4/3.'
+  inputs:
+    soil: sand
+    load_kind: point
+    force:
+      value: 500.0
+      unit: kN
+    depth:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 79.5774715
+        unit: kPa
+        rel_tol: 1.0e-06
+      boussinesq_stress:
+        value: 59.6831037
+        unit: kPa
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1309-R1
+  title: Clay without a Poisson's ratio
+  kind: reject
+  source: The theory needs it.
+  inputs:
+    soil: layered_clay
+    load_kind: point
+    force:
+      value: 500.0
+      unit: kN
+    depth:
+      value: 2.0
+      unit: m
+  expect_error: missing_input
+- id: C-1309-R2
+  title: Poisson's ratio of 0.495
+  kind: reject
+  source: η falls to zero.
+  inputs:
+    soil: layered_clay
+    load_kind: point
+    force:
+      value: 500.0
+      unit: kN
+    depth:
+      value: 2.0
+      unit: m
+    poisson_ratio:
+      value: 0.495
+      unit: '1'
+  expect_error: out_of_scope

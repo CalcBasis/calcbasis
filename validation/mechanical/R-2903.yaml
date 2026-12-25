@@ -1,0 +1,422 @@
+calculation: mechanical/R-2903
+cases:
+- id: R-2903-V1
+  title: Quarter arc under an even load
+  kind: hand_calculation
+  source: 'Force method in space: one end cut free, six unknown forces, Gauss points. Statics. '
+  inputs:
+    radius:
+      value: 6.0
+      unit: m
+    angle:
+      value: 90.0
+      unit: deg
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    line_load:
+      value: 40.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      end_moment:
+        value: -334.278583
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 123.726225
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_torsion:
+        value: 25.2519378
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_torsion:
+        value: 32.943742
+        unit: kN*m
+        rel_tol: 1.0e-06
+      zero_angle:
+        value: 22.9453224
+        unit: deg
+        rel_tol: 1.0e-06
+      zero_torsion:
+        value: 32.943742
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_shear:
+        value: 188.495559
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 2.85866446
+        unit: '1'
+        rel_tol: 1.0e-06
+      length:
+        value: 9.42477796
+        unit: m
+        rel_tol: 1.0e-06
+      straight_moment:
+        value: -296.088132
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-2903-V2
+  title: Half circle, balcony
+  kind: hand_calculation
+  source: 'Force method in space: one end cut free, six unknown forces, Gauss points. Statics. '
+  inputs:
+    radius:
+      value: 4.0
+      unit: m
+    angle:
+      value: 180.0
+      unit: deg
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    line_load:
+      value: 30.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      end_moment:
+        value: -480.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 131.154981
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_torsion:
+        value: 142.827255
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_torsion:
+        value: 142.827255
+        unit: kN*m
+        rel_tol: 1.0e-06
+      zero_angle:
+        value: 38.2424815
+        unit: deg
+        rel_tol: 1.0e-06
+      zero_torsion:
+        value: 57.9199037
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_shear:
+        value: 188.495559
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 2.29872482
+        unit: '1'
+        rel_tol: 1.0e-06
+      length:
+        value: 12.5663706
+        unit: m
+        rel_tol: 1.0e-06
+      straight_moment:
+        value: -394.784176
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-2903-V3
+  title: Point load alone
+  kind: hand_calculation
+  source: 'Force method in space: one end cut free, six unknown forces, Gauss points. Statics. '
+  inputs:
+    radius:
+      value: 6.0
+      unit: m
+    angle:
+      value: 90.0
+      unit: deg
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    point_load:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      end_moment:
+        value: -136.896956
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 106.398468
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_torsion:
+        value: 12.6328876
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_torsion:
+        value: 18.3090227
+        unit: kN*m
+        rel_tol: 1.0e-06
+      zero_angle:
+        value: 19.5276395
+        unit: deg
+        rel_tol: 1.0e-06
+      zero_torsion:
+        value: 18.3090227
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_shear:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 2.85866446
+        unit: '1'
+        rel_tol: 1.0e-06
+      length:
+        value: 9.42477796
+        unit: m
+        rel_tol: 1.0e-06
+      straight_moment:
+        value: -117.809725
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-2903-V4
+  title: Both loads, cracked for torsion
+  kind: hand_calculation
+  source: 'Force method in space: one end cut free, six unknown forces, Gauss points. Statics. '
+  inputs:
+    radius:
+      value: 8.0
+      unit: m
+    angle:
+      value: 60.0
+      unit: deg
+    width:
+      value: 350.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    line_load:
+      value: 35.0
+      unit: kN/m
+    point_load:
+      value: 60.0
+      unit: kN
+    torsion_share:
+      value: 0.3
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      end_moment:
+        value: -305.088968
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 132.806875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_torsion:
+        value: 18.611723
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_torsion:
+        value: 19.580865
+        unit: kN*m
+        rel_tol: 1.0e-06
+      zero_angle:
+        value: 14.3005197
+        unit: deg
+        rel_tol: 1.0e-06
+      zero_torsion:
+        value: 19.580865
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_shear:
+        value: 176.607657
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 14.4186779
+        unit: '1'
+        rel_tol: 1.0e-06
+      length:
+        value: 8.37758041
+        unit: m
+        rel_tol: 1.0e-06
+      straight_moment:
+        value: -267.534759
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-2903-V5
+  title: Wide flat beam
+  kind: hand_calculation
+  source: 'Force method in space: one end cut free, six unknown forces, Gauss points. Statics. '
+  inputs:
+    radius:
+      value: 5.0
+      unit: m
+    angle:
+      value: 120.0
+      unit: deg
+    width:
+      value: 900.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    line_load:
+      value: 30.0
+      unit: kN/m
+    point_load:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      end_moment:
+        value: -379.050773
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 165.103535
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_torsion:
+        value: 42.895255
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_torsion:
+        value: 51.507201
+        unit: kN*m
+        rel_tol: 1.0e-06
+      zero_angle:
+        value: 29.2030178
+        unit: deg
+        rel_tol: 1.0e-06
+      zero_torsion:
+        value: 51.507201
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_shear:
+        value: 177.079633
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 0.832912446
+        unit: '1'
+        rel_tol: 1.0e-06
+      length:
+        value: 10.4719755
+        unit: m
+        rel_tol: 1.0e-06
+      straight_moment:
+        value: -326.515555
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-2903-B1
+  title: Nearly straight beam
+  kind: boundary
+  source: 'Force method in space: one end cut free, six unknown forces, Gauss points. Statics. '
+  inputs:
+    radius:
+      value: 200.0
+      unit: m
+    angle:
+      value: 10.0
+      unit: deg
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    line_load:
+      value: 20.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      end_moment:
+        value: -2035.75992
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: 1012.33384
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_torsion:
+        value: 0.345173699
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_torsion:
+        value: 33.9326063
+        unit: kN*m
+        rel_tol: 1.0e-06
+      zero_angle:
+        value: 2.88088323
+        unit: deg
+        rel_tol: 1.0e-06
+      zero_torsion:
+        value: 33.9326063
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_shear:
+        value: 349.06585
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 2.85866446
+        unit: '1'
+        rel_tol: 1.0e-06
+      length:
+        value: 34.906585
+        unit: m
+        rel_tol: 1.0e-06
+      straight_moment:
+        value: -2030.7828
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-2903-R1
+  title: No load
+  kind: reject
+  source: Nothing to carry.
+  inputs:
+    radius: &id001
+      value: 6.0
+      unit: m
+    angle:
+      value: 90.0
+      unit: deg
+    width: &id002
+      value: 400.0
+      unit: mm
+    height: &id003
+      value: 700.0
+      unit: mm
+  expect_error: missing_input
+- id: R-2903-R2
+  title: More than half a circle
+  kind: reject
+  source: The range ends at 180 degrees.
+  inputs:
+    radius: *id001
+    angle:
+      value: 200.0
+      unit: deg
+    width: *id002
+    height: *id003
+    line_load:
+      value: 40.0
+      unit: kN/m
+  expect_error: out_of_scope

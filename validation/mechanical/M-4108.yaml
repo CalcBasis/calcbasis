@@ -1,0 +1,181 @@
+calculation: mechanical/M-4108
+cases:
+- id: M-4108-H1
+  title: Pinion shaft between two journals
+  kind: hand_calculation
+  source: 'ISO/TR 10064-3:1996, tables 2 and 3: 0.04·(200/50)·20 = 3.2 against 0.1·50 = 5; 0.15·4·20 = 12 against
+    0.3·50 = 15 µm.'
+  inputs:
+    datum: two_short_surfaces
+    total_pitch_tolerance:
+      value: 50
+      unit: um
+    helix_tolerance:
+      value: 20
+      unit: um
+    face_width:
+      value: 50
+      unit: mm
+    bearing_span:
+      value: 200
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      circularity:
+        value: 3.2
+        unit: um
+        rel_tol: 1.0e-06
+      radial_runout:
+        value: 15.0
+        unit: um
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4108-H2
+  title: Wheel with a long bore
+  kind: hand_calculation
+  source: 'ISO/TR 10064-3:1996, tables 2 and 3: 0.04·8·28 = 8.96 against 5.4; 0.15·8·28 = 33.6 against 16.2 µm.'
+  inputs:
+    datum: one_long_surface
+    total_pitch_tolerance:
+      value: 54
+      unit: um
+    helix_tolerance:
+      value: 28
+      unit: um
+    face_width:
+      value: 40
+      unit: mm
+    bearing_span:
+      value: 320
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cylindricity:
+        value: 5.4
+        unit: um
+        rel_tol: 1.0e-06
+      radial_runout:
+        value: 33.6
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4108-H3
+  title: Disc wheel on a short bore and its face
+  kind: hand_calculation
+  source: 'ISO/TR 10064-3:1996, tables 2 and 3: D_d/b = 5: 0.06·54 = 3.24, 0.06·5·28 = 8.4, 0.3·54 = 16.2, 0.2·5·28
+    = 28 µm.'
+  inputs:
+    datum: short_surface_and_face
+    total_pitch_tolerance:
+      value: 54
+      unit: um
+    helix_tolerance:
+      value: 28
+      unit: um
+    face_width:
+      value: 20
+      unit: mm
+    face_diameter:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      circularity:
+        value: 3.24
+        unit: um
+        rel_tol: 1.0e-06
+      flatness:
+        value: 8.4
+        unit: um
+        rel_tol: 1.0e-06
+      radial_runout:
+        value: 16.2
+        unit: um
+        rel_tol: 1.0e-06
+      axial_runout:
+        value: 28.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4108-B1
+  title: Span at which both limits of the circularity meet
+  kind: boundary
+  source: 0.04·(L/b)·F_β = 0.1·F_p at L/b = 2.5·F_p/F_β = 6.25.
+  inputs:
+    datum: two_short_surfaces
+    total_pitch_tolerance:
+      value: 50
+      unit: um
+    helix_tolerance:
+      value: 20
+      unit: um
+    face_width:
+      value: 40
+      unit: mm
+    bearing_span:
+      value: 250
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      circularity:
+        value: 5.0
+        unit: um
+        rel_tol: 1.0e-06
+      radial_runout:
+        value: 18.75
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4108-B2
+  title: Bearings closer than the gear is wide
+  kind: boundary
+  source: L/b = 0.8.
+  inputs:
+    datum: two_short_surfaces
+    total_pitch_tolerance:
+      value: 50
+      unit: um
+    helix_tolerance:
+      value: 20
+      unit: um
+    face_width:
+      value: 100
+      unit: mm
+    bearing_span:
+      value: 80
+      unit: mm
+  expect:
+    warnings:
+    - short_span
+    results:
+      circularity:
+        value: 0.64
+        unit: um
+        rel_tol: 1.0e-06
+      radial_runout:
+        value: 15.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4108-R1
+  title: End face without its diameter
+  kind: reject
+  source: The flatness needs D_d.
+  inputs:
+    datum: short_surface_and_face
+    total_pitch_tolerance:
+      value: 54
+      unit: um
+    helix_tolerance:
+      value: 28
+      unit: um
+    face_width:
+      value: 20
+      unit: mm
+    bearing_span:
+      value: 100
+      unit: mm
+  expect_error: missing_input

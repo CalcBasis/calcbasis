@@ -1,0 +1,325 @@
+calculation: mechanical/K-8203
+cases:
+- id: K-8203-V1
+  title: Telescopic boom section, top and bottom plate
+  kind: cross_check
+  source: Critical stress from a strut whose stiffness falls above the elastic limit, margin from a root search,
+    in the script of this page.
+  inputs:
+    area_class: uniform
+    gauges:
+    - dead_strain:
+        value: -180.0
+        unit: '1'
+      live_strain:
+        value: -1250.0
+        unit: '1'
+    - dead_strain:
+        value: 210.0
+        unit: '1'
+      live_strain:
+        value: 1310.0
+        unit: '1'
+    yield_strength:
+      value: 690.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      largest_stress:
+        value: 314.64
+        unit: MPa
+        rel_tol: 1.0e-06
+      dead_stress:
+        value: 43.47
+        unit: MPa
+        rel_tol: 1.0e-06
+      live_stress:
+        value: 271.17
+        unit: MPa
+        rel_tol: 1.0e-06
+      margin:
+        value: 2.19298246
+        unit: '1'
+        rel_tol: 1.0e-07
+      needed_margin:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 68.4
+        unit: percent
+        rel_tol: 1.0e-07
+      return_limit:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-8203-V2
+  title: Chord of a lattice jib with four gauges
+  kind: cross_check
+  source: Critical stress from a strut whose stiffness falls above the elastic limit, margin from a root search,
+    in the script of this page.
+  inputs:
+    area_class: column
+    gauges:
+    - dead_strain:
+        value: -150.0
+        unit: '1'
+      live_strain:
+        value: -520.0
+        unit: '1'
+    - dead_strain:
+        value: -110.0
+        unit: '1'
+      live_strain:
+        value: -430.0
+        unit: '1'
+    - dead_strain:
+        value: -140.0
+        unit: '1'
+      live_strain:
+        value: -610.0
+        unit: '1'
+    - dead_strain:
+        value: -120.0
+        unit: '1'
+      live_strain:
+        value: -480.0
+        unit: '1'
+    yield_strength:
+      value: 345.0
+      unit: MPa
+    slenderness:
+      value: 62.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      largest_stress:
+        value: -155.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      dead_stress:
+        value: -31.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      live_stress:
+        value: -126.27
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 132.48
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_stress:
+        value: 155.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 298.100752
+        unit: MPa
+        rel_tol: 1.0e-07
+      margin:
+        value: 1.95919581
+        unit: '1'
+        rel_tol: 1.0e-07
+      needed_margin:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 81.6661608
+        unit: percent
+        rel_tol: 1.0e-07
+      return_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-8203-V3
+  title: Slender lacing that buckles elastically
+  kind: cross_check
+  source: Critical stress from a strut whose stiffness falls above the elastic limit, margin from a root search,
+    in the script of this page.
+  inputs:
+    area_class: column
+    gauges:
+    - dead_strain:
+        value: -60.0
+        unit: '1'
+      live_strain:
+        value: -210.0
+        unit: '1'
+    - dead_strain:
+        value: -55.0
+        unit: '1'
+      live_strain:
+        value: -160.0
+        unit: '1'
+    - dead_strain:
+        value: -50.0
+        unit: '1'
+      live_strain:
+        value: -230.0
+        unit: '1'
+    yield_strength:
+      value: 345.0
+      unit: MPa
+    slenderness:
+      value: 170.0
+      unit: '1'
+    return_deviation:
+      value: 80.0
+      unit: '1'
+  expect:
+    warnings:
+    - margin_too_small
+    - no_return
+    results:
+      largest_stress:
+        value: -57.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      dead_stress:
+        value: -12.42
+        unit: MPa
+        rel_tol: 1.0e-06
+      live_stress:
+        value: -47.61
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 52.785
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_stress:
+        value: 57.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 70.6923222
+        unit: MPa
+        rel_tol: 1.0e-07
+      margin:
+        value: 1.31287616
+        unit: '1'
+        rel_tol: 1.0e-07
+      needed_margin:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 121.869834
+        unit: percent
+        rel_tol: 1.0e-07
+      return_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-8203-V4
+  title: Stress peak at a hole, dead load governs
+  kind: cross_check
+  source: Critical stress from a strut whose stiffness falls above the elastic limit, margin from a root search,
+    in the script of this page.
+  inputs:
+    area_class: concentrated
+    gauges:
+    - dead_strain:
+        value: 1400.0
+        unit: '1'
+      live_strain:
+        value: -300.0
+        unit: '1'
+    - dead_strain:
+        value: 900.0
+        unit: '1'
+      live_strain:
+        value: 400.0
+        unit: '1'
+    yield_strength:
+      value: 355.0
+      unit: MPa
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      largest_stress:
+        value: 280.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      dead_stress:
+        value: 280.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      live_stress:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      margin:
+        value: 1.26785714
+        unit: '1'
+        rel_tol: 1.0e-07
+      needed_margin:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 86.7605634
+        unit: percent
+        rel_tol: 1.0e-07
+      return_limit:
+        value: 53.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-8203-B1
+  title: Exactly at the margin
+  kind: boundary
+  source: A strain of 1000·10⁻⁶ gives 207 MPa, and 310.5 MPa is 1.5 times as much.
+  inputs:
+    area_class: uniform
+    gauges:
+    - dead_strain:
+        value: 400.0
+        unit: '1'
+      live_strain:
+        value: 600.0
+        unit: '1'
+    yield_strength:
+      value: 310.5
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      margin:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 207.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-8203-R1
+  title: Column in tension
+  kind: reject
+  source: A member in tension does not buckle.
+  inputs:
+    area_class: column
+    gauges:
+    - dead_strain:
+        value: 100.0
+        unit: '1'
+      live_strain:
+        value: 300.0
+        unit: '1'
+    yield_strength:
+      value: 345.0
+      unit: MPa
+    slenderness:
+      value: 50.0
+      unit: '1'
+  expect_error: invalid_value

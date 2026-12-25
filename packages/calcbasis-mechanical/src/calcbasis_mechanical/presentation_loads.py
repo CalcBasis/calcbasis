@@ -81,10 +81,11 @@ LOAD_GROUPS = {
         "platform live loads and thermal thrust of pipes and equipment.",
     },
     "load-india": {
-        "name": "Wind and earthquake loads to Indian codes",
-        "name_zh": "风荷载与地震作用（印度规范 IS 875、IS 1893）",
-        "description": "Design wind speed and pressure to IS 875, base shear and storey forces to IS 1893, and the "
-        "earthquake water pressure on dams and walls. Check the edition that is in force for the project.",
+        "name": "Loads to other national codes (Canada, India, Japan, Australia)",
+        "name_zh": "其它国家规范的荷载（加拿大、印度、日本、澳大利亚）",
+        "description": "Wind, snow and earthquake loads and load combinations to the National Building Code of Canada, the Indian standards "
+        "IS 875 and IS 1893, the Building Standard Law of Japan and AS 1170.4. Check the edition that is in force for the "
+        "project.",
     },
     "wind-gb": {
         "name": "Wind loads to GB 50009",
@@ -95,6 +96,72 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "S_o": r"S_o",
+    "S_n": r"S_n",
+    "Q_3": r"Q_3",
+    "p_x": r"p_x",
+    "x_m": r"x_m",
+    "x_n": r"x_n",
+    "x_u": r"x_u",
+    "x_p": r"x_p",
+    "x_30": r"x_{30}",
+    "α_l": r"\alpha_l",
+    "α_s": r"\alpha_s",
+    "C_7": r"C_7",
+    "C_l": r"C_l",
+    "A_0": r"A_0",
+    "b/2": r"b/2",
+    "b/4": r"b/4",
+    "b/8": r"b/8",
+    "F_ws": r"F_{ws}",
+    "C_T": r"C_T",
+    "U_roof": r"U_{roof}",
+    "V_ws": r"V_{ws}",
+    "T_ws": r"T_{ws}",
+    "C_a": r"C_a",
+    "C_a0": r"C_{a0}",
+    "C_au": r"C_{a,u}",
+    "S_s": r"S_s",
+    "S_r": r"S_r",
+    "S/2": r"S/2",
+    "S_u": r"S_u",
+    "x_d": r"x_d",
+    "l_c": r"l_c",
+    "n_c": r"n_c",
+    "w_s1": r"w_{s1}",
+    "l_s1": r"l_{s1}",
+    "w_s2": r"w_{s2}",
+    "w_s3": r"w_{s3}",
+    "l_s3": r"l_{s3}",
+    "h_p1": r"h_{p1}",
+    "h_p2": r"h_{p2}",
+    "I_W": r"I_W",
+    "C_g": r"C_g",
+    "C_gi": r"C_{gi}",
+    "C_pw": r"C_{p,w}",
+    "C_pl": r"C_{p,l}",
+    "F_g": r"F_g",
+    "σ/μ": r"\sigma/\mu",
+    "V_H": r"V_H",
+    "H_h": r"H_h",
+    "f_nD": r"f_{nD}",
+    "C_0": r"C_0",
+    "C_i": r"C_i",
+    "P_B": r"P_B",
+    "W_B": r"W_B",
+    "R_t": r"R_t",
+    "S_k3": r"S_{k3}",
+    "S_p": r"S_{p}",
+    "S_max": r"S_{max}",
+    "S_tot": r"S_{tot}",
+    "Q_d": r"Q_{d}",
+    "h_e": r"h_{e}",
+    "w_e": r"w_{e}",
+    "w_b1": r"w_{b1}",
+    "w_b2": r"w_{b2}",
+    "μ_r1": r"\mu_{r1}",
+    "μ_r2": r"\mu_{r2}",
+    "μ_r3": r"\mu_{r3}",
     "C_e": r"C_{e}",
     "C_e,EN": r"C_{e,EN}",
     "C_t,EN": r"C_{t,EN}",
@@ -945,6 +1012,84 @@ LOAD_SYMBOLS = {
 }
 
 LOADS = {
+    "mechanical/L-4311": {
+        "group": "load-india",
+        "slug": "l-4311-nbc-low-building-wind",
+        "guidance": (
+            "Use this for the frames and the bracing of a low hall or shed in Canada. The pressure q comes "
+            "from mechanical/L-5211. Every corner has to be taken in turn as the windward one, and both load "
+            "cases have to be checked. For purlins, girts and cladding use mechanical/L-4312. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/L-4312": {
+        "group": "load-india",
+        "slug": "l-4312-nbc-cladding-wind",
+        "guidance": (
+            "Use this for one element of the skin of a low building in Canada, such as a panel, a purlin, a "
+            "girt or a fastener. Give its tributary area and its zone. Roof corners and edges have much "
+            "higher suction than the field. For the main frames use mechanical/L-4311. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/L-8309": {
+        "group": "load-india",
+        "slug": "l-8309-nbc-nonstructural-components",
+        "guidance": (
+            "Use this for equipment, ceilings, cladding, pipes, tanks and racks in a building in Canada, and "
+            "for their anchors. Take the peak ground acceleration for the site designation from the 2025 NBC "
+            "Seismic Hazard Tool. The base shear of the building itself is in mechanical/L-8303. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/L-5211": {
+        "group": "load-india",
+        "slug": "l-5211-nbc-canada-climatic-data",
+        "guidance": (
+            "Use this for the ground snow load, the wind pressure and the design temperatures of a place in "
+            "Canada. The values go into the snow load of mechanical/L-5207 and the wind load of "
+            "mechanical/L-4301. Check with the local authority whether the province has other values. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/L-8303": {
+        "group": "load-india",
+        "slug": "l-8303-nbc-canada-static-forces",
+        "guidance": (
+            "Use this for the static earthquake forces of a building in Canada. The six spectral values come "
+            "from the 2025 NBC Seismic Hazard Tool for the site designation of the ground. The result gives "
+            "the Seismic Category and warns where the system is not permitted, too high or needs a dynamic "
+            "analysis. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-8304": {
+        "group": "load-india",
+        "slug": "l-8304-as-1170-static-forces",
+        "guidance": (
+            "Use this for the static earthquake forces of a building in Australia. Give the town and the "
+            "annual probability of exceedance, or your own hazard and probability factors. Check first that "
+            "the earthquake design category allows static analysis. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-4110": {
+        "group": "wind-gb",
+        "slug": "l-4110-portal-frame-wind-load",
+        "guidance": (
+            "Use this for the main frames of light steel halls in China up to 18 m high. Run it for wind "
+            "across and along the building and for both signs of the internal pressure. Purlins, girts and "
+            "panels are in L-4111, and the snow on these roofs is in L-5205. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/L-4111": {
+        "group": "wind-gb",
+        "slug": "l-4111-portal-cladding-wind-load",
+        "guidance": (
+            "Use this for purlins, girts, roof and wall panels and their screws on light steel halls in "
+            "China. Run it once for each zone of the roof or wall. The main frames are in L-4110. It is part "
+            "of the hosted service."
+        ),
+    },
     "mechanical/L-1101": {
         "group": "load-basis",
         "slug": "l-1101-building-material-weights",
@@ -1660,6 +1805,31 @@ LOADS = {
             r"\text{quasi-permanent value} = \psi_2 Q_k",
         ],
     },
+    "mechanical/L-1010": {
+        "group": "load-india",
+        "slug": "l-1010-nbc-load-combinations",
+        "featured_case": "L-1010-V1",
+        "guidance": (
+            "Use this for the governing factored effect on a member in Canada. Enter the unfactored effect "
+            "of each load, such as an axial force or a moment, with one sign convention. The number tells "
+            "the case of the table; 10 is added for the crane table."
+        ),
+        "formulas_latex": [
+            r"1: \quad 1.4 D",
+            r"2: \quad (1.25 D \text{ or } 0.9 D) + 1.5 L + (0.7 S \text{ or } 0.3 W)",
+            r"3: \quad (1.25 D \text{ or } 0.9 D) + 1.0 S + (1.0 L \text{ or } 0.3 W)",
+            r"4: \quad (1.25 D \text{ or } 0.9 D) + 1.0 W + (0.5 L \text{ or } 0.35 S)",
+            r"5: \quad 1.0 D + 1.0 E + 0.5 L + 0.15 S",
+            r"11: \quad (1.25 D \text{ or } 0.9 D) + 1.5 C + 1.0 L + (0.7 S \text{ or } 0.3 W)",
+            r"12: \quad (1.25 D \text{ or } 0.9 D) + 1.5 L + 1.0 C + (0.7 S \text{ or } 0.3 W)",
+            r"13: \quad (1.25 D \text{ or } 0.9 D) + 1.0 S + 1.0 C + 1.0 L",
+            r"14: \quad (1.25 D \text{ or } 0.9 D) + 1.0 W + 1.0 C + 0.5 L",
+            r"15: \quad (1.25 D \text{ or } 0.9 D) + C_7",
+            r"16: \quad 1.0 D + 1.0 E + 1.0 C_d + 0.5 L + 0.15 S",
+            r"\alpha_s = 1.5, \quad 1 + \dfrac{0.6}{h_s} \ge 1.25 \ (h_s > 1.2 \text{ m})",
+            r"\text{companion } L_s: +0.5, \quad 1.5 H \text{ in } 2 \text{ to } 4,\ 11 \text{ to } 15",
+        ],
+    },
     "mechanical/L-1102": {
         "group": "load-basis",
         "slug": "l-1102-layered-dead-load",
@@ -1839,6 +2009,22 @@ LOADS = {
             r"\text{buildings, } A > 50\ \text{m}^2 \text{, operation: } \eta = 0.7",
             r"\text{maintenance: } \eta = 0.7 \ (q \le 10), \ q_d = \max(0.5 q,\ 7) \ (q > 10); \ \text{storage } 0.85",
             r"q_0 \ge 5.0,\ 3.0,\ 3.5,\ 2.0\ \text{kN/m}^2 \text{ (storage, laboratory, stairs, other)}",
+        ],
+    },
+    "mechanical/L-1221": {
+        "group": "load-india",
+        "slug": "l-1221-nbc-live-load-reduction",
+        "featured_case": "L-1221-V1",
+        "guidance": (
+            "Use this for the live load of a beam, column or footing in Canada. Give the specified load of "
+            "the floor use and the tributary area. For columns that carry several floors of the same use, "
+            "add the areas."
+        ),
+        "formulas_latex": [
+            r"r = 0.3 + \sqrt{\dfrac{9.8}{A}} \quad (A > 20 \text{ m}^2)",
+            r"r = 0.5 + \sqrt{\dfrac{20}{A}} \quad (A > 80 \text{ m}^2, \text{ storage, retail, garage, assembly} \ge 4.8 \text{ kPa})",
+            r"r = 1 \quad (\text{assembly} < 4.8 \text{ kPa, minimum roof load, slabs})",
+            r"L = r L_0, \quad P_L = L A",
         ],
     },
     "mechanical/L-1301": {
@@ -2857,18 +3043,40 @@ LOADS = {
             r"\text{masts up to 150 m: } \beta_z = 1.6, \ 2.1 \text{ above the last guys}",
         ],
     },
+    "mechanical/L-4301": {
+        "group": "load-india",
+        "slug": "l-4301-nbc-wind-load",
+        "featured_case": "L-4301-V2",
+        "guidance": (
+            "Use this for the main structure of a rectangular building in Canada. The 1-in-500-year pressure q "
+            "comes from Table C-2 of the code. Take the dynamic procedure below 1 Hz, above 60 m or above "
+            "four widths. The snow is in L-5207 and the earthquake in L-8303."
+        ),
+        "formulas_latex": [
+            r"p = I_W q C_e C_t C_g C_p, \quad p_i = I_W q C_{ei} C_t C_{gi} C_{pi}",
+            r"C_e = \left(\dfrac{h}{10}\right)^{0.2} \ge 0.9, \quad 0.7 \left(\dfrac{h}{12}\right)^{0.3} \ge 0.7, \quad C_g = 2.0",
+            r"C_e = \left(\dfrac{h}{10}\right)^{0.28}, \quad 0.5 \left(\dfrac{h}{12.7}\right)^{0.5}, \quad C_e \le 2.5",
+            r"C_g = 1 + g_p \dfrac{\sigma}{\mu}, \quad \dfrac{\sigma}{\mu} = \sqrt{\dfrac{K}{C_{eH}} \left(B + \dfrac{s F_g}{\beta}\right)}, \quad g_p = \sqrt{2 \ln \nu T} + \dfrac{0.577}{\sqrt{2 \ln \nu T}}",
+            r"s = \dfrac{\pi / 3}{\left(1 + \frac{8 f_{nD} H}{3 V_H}\right) \left(1 + \frac{10 f_{nD} w}{V_H}\right)}, \quad F_g = \dfrac{x_0^2}{(1 + x_0^2)^{4/3}}, \quad x_0 = \dfrac{1220 f_{nD}}{V_H}",
+            r"\nu = f_{nD} \sqrt{\dfrac{s F_g}{s F_g + \beta B}}, \quad V_H = \sqrt{\dfrac{2 I_W q C_{eH}}{\rho}}",
+            r"C_t = \left(1 + \dfrac{\Delta S}{C_g}\right) (1 + \Delta S), \quad \Delta S = \Delta S_{max} \left(1 - \dfrac{|x|}{k L_h}\right) e^{-\alpha z / L_h}",
+            r"F = w \int_0^H (p_w - p_l) \, dz, \quad M = w \int_0^H (p_w - p_l) z \, dz",
+        ],
+    },
     "mechanical/L-4303": {
         "group": "load-india",
         "slug": "l-4303-is-875-wind-load",
         "featured_case": "L-4303-V1",
         "guidance": (
-            "Use this for the wind on buildings and structures in India, height by height, with the coefficients of the code."
+            "Use this for the wind on buildings and structures in India, height by height, with the coefficients of the code. The factors K reduce the pressure; leave them at 1.0 to stay on the safe side."
         ),
         "formulas_latex": [
-            r"V_z = V_b k_1 k_2 k_3 \ (\times 1.15 \text{ offshore})",
+            r"V_z = V_b k_1 k_2 k_3 k_4 \ (\times 1.15 \text{ offshore})",
             r"p_z = 0.6 V_z^2 \ (\text{N/m}^2)",
+            r"p_d = K_d K_a K_c p_z \ge 0.70 p_z",
+            r"K_a = 1.0 \ (\le 10\ \text{m}^2), \ 0.9 \ (25\ \text{m}^2), \ 0.8 \ (\ge 100\ \text{m}^2)",
             r"k_1 = \dfrac{A - B \ln\left[-\frac{1}{N} \ln(1 - P_N)\right]}{A + 4 B}",
-            r"p_n = (C_{pe} - C_{pi}) p_z, \quad F_s = p_n A, \quad F = C_f p_z A",
+            r"p_n = (C_{pe} - C_{pi}) p_d, \quad F_s = p_n A, \quad F = C_f p_d A",
         ],
     },
     "mechanical/L-4307": {
@@ -3306,6 +3514,24 @@ LOADS = {
             r"R_{full} = \dfrac{\mu_r s_0 b L}{2}, \quad R_{half} = \dfrac{3 \mu_r s_0 b L}{8}, \quad V_{mid} = \dfrac{\mu_r s_0 b L}{8}",
         ],
     },
+    "mechanical/L-5205": {
+        "group": "snow-gb",
+        "slug": "l-5205-gb-portal-frame-snow",
+        "featured_case": "L-5205-V2",
+        "guidance": (
+            "Use this for the snow on light steel halls in China, with the drift beside a higher roof, a close "
+            "building or a parapet. The basic snow pressure must have a return period of 100 years. The wind on the "
+            "same halls is in L-4110 and L-4111."
+        ),
+        "formulas_latex": [
+            r"S_k = \mu_r S_0",
+            r"h_b = \dfrac{100 S_0}{\rho}",
+            r"h_d = \max\left(0.416 \sqrt[3]{w_{b1}},\ 0.208 \sqrt[3]{w_{b2}}\right) \sqrt[4]{S_0 + 0.479} - 0.457",
+            r"h_e = \min(h_d,\ h_r - h_b) \dfrac{6 - s}{6}, \quad \text{sliding snow: } 1.4 h_d",
+            r"w_d = 4 h_d \ (h_d \le h_r - h_b), \ \text{else } \dfrac{4 h_d^2}{h_r - h_b} \le 8 (h_r - h_b), \quad w_e = w_d - s",
+            r"S_{max} = \dfrac{h_e \rho}{100}, \quad S_{tot} = S_0 + S_{max}, \quad Q_d = \dfrac{S_{max} w_e}{2}",
+        ],
+    },
     "mechanical/L-5206": {
         "group": "snow-gb",
         "slug": "l-5206-gb-mountain-snow-pressure",
@@ -3319,6 +3545,26 @@ LOADS = {
             r"s_k = \mu_r s",
         ],
     },
+    "mechanical/L-5207": {
+        "group": "load-india",
+        "slug": "l-5207-nbc-snow-load",
+        "featured_case": "L-5207-V3",
+        "guidance": (
+            "Use this for the snow on a roof in Canada. S_s, S_r, T_ws and V_ws come from Table C-2 of the 2025 "
+            "code. For a roof beside a higher one give step_height and the plan of the higher roof; add the lower "
+            "roof areas for the cases II and III."
+        ),
+        "formulas_latex": [
+            r"S = I_s \left[S_s C_b C_w C_s C_a C_T + S_r\right], \quad S_r \le S_s C_b C_w C_s C_a C_T",
+            r"C_b = 0.8 \ (l_c \le 70), \quad 1 - 0.2 \exp\left(-\dfrac{l_c - 70}{100}\right), \quad l_c = 2 w - \dfrac{w^2}{l}",
+            r"C_w = 1.25 - 0.00075 (-T_{ws})^{0.75} V_{ws}^3 \ge 0.5, \quad C_T = 1 - 0.01 T_{in} U_{roof} \sqrt{S_s}",
+            r"F_{ws} = 0.019 (-T_{ws})^{0.45} V_{ws}^{1.6} + 0.45, \quad \gamma = \min(4.0,\ 0.43 S_s + 2.2)",
+            r"C_{a0} = \min\left(\dfrac{\beta \gamma h}{C_b C_w S_s},\ \dfrac{F}{C_b C_w}\right), \quad F = 0.43 \beta F_{ws} \sqrt{\dfrac{\gamma (l_{cs} - 5 h_p')}{S_s}} + C_b C_w",
+            r"x_d = 5 \dfrac{C_b C_w S_s}{\gamma} (C_{a0} - 1), \quad C_a = C_{a0} - (C_{a0} - 1) \dfrac{x}{x_d}",
+            r"h_p' = h_p - \dfrac{0.8 S_s}{\gamma}, \quad 0 \le h_p' \le \dfrac{l_{cs}}{5}",
+            r"C_a = F_{ws} \left(0.25 + \dfrac{\alpha}{20}\right) \ (\alpha \le 20^\circ), \quad 1.25 F_{ws} \ (\alpha > 20^\circ)",
+        ],
+    },
     "mechanical/L-5210": {
         "group": "load-basis",
         "slug": "l-5210-snow-code-comparison",
@@ -3329,6 +3575,90 @@ LOADS = {
             r"s_{EN} = \mu_1 C_{e,EN} C_{t,EN} s_k",
             r"s_{GB} = \mu_r s_0",
             r"s_{US,d} = 1.6 s_{US}, \quad s_{EN,d} = 1.5 s_{EN}, \quad s_{GB,d} = 1.5 s_{GB}",
+        ],
+    },
+    "mechanical/L-5212": {
+        "group": "load-india",
+        "slug": "l-5212-nbc-snow-roof-projection",
+        "featured_case": "L-5212-V1",
+        "guidance": (
+            "Use this for the snow drift beside a penthouse, chimney or rooftop unit in Canada. Give the "
+            "height and the longest side of the projection. S_s, S_r, T_ws and V_ws come from "
+            "mechanical/L-5211. Beside a higher roof use mechanical/L-5207."
+        ),
+        "formulas_latex": [
+            r"C_{a0} = \min\left(\dfrac{0.67 \gamma h}{C_b C_w S_s},\ \dfrac{F_{ws} \gamma l_0}{7.5 C_b C_w S_s} + 1\right)",
+            r"x_d = \min\left(3.35 h,\ \tfrac{2}{3} l_0\right)",
+            r"C_a = C_{a0} - (C_{a0} - 1) \dfrac{x}{x_d}",
+            r"S = I_s \left[S_s C_b C_w C_s C_a C_T + S_r\right], \quad S_r \le S_s C_b C_w C_s C_a C_T",
+            r"F_{ws} = 0.019 (-T_{ws})^{0.45} V_{ws}^{1.6} + 0.45, \quad \gamma = \min(4.0,\ 0.43 S_s + 2.2)",
+        ],
+    },
+    "mechanical/L-5213": {
+        "group": "load-india",
+        "slug": "l-5213-nbc-arch-dome-snow",
+        "featured_case": "L-5213-V2",
+        "guidance": (
+            "Use this for the snow on a barrel roof or a dome in Canada. Give rise and span; the calculation "
+            "finds the slopes, the uniform load and the unbalanced load on the downwind half. Without a "
+            "distance the point is the edge."
+        ),
+        "formulas_latex": [
+            r"S = I_s \left[S_s C_b C_w C_s C_a C_T + S_r\right], \quad S_r \le S_s C_b C_w C_s C_a C_T",
+            r"\alpha_e \le 30^\circ: \quad C_a = \dfrac{F_{ws} x h}{0.03 C_b C_w b^2} \ \left(\dfrac{h}{b} \le 0.12\right), \quad \dfrac{4 F_{ws} x}{C_b C_w b}",
+            r"\alpha_e > 30^\circ,\ x < x_{30}: \quad C_a = \dfrac{F_{ws} x h}{0.06 C_b C_w x_{30} b} \ \left(\dfrac{h}{b} \le 0.12\right), \quad \dfrac{2 F_{ws} x}{C_b C_w x_{30}}",
+            r"\alpha_e > 30^\circ,\ x \ge x_{30}: \quad C_a = \dfrac{F_{ws} h}{0.06 C_b C_w b} \ \left(\dfrac{h}{b} \le 0.12\right), \quad \dfrac{2 F_{ws}}{C_b C_w}",
+            r"C_a(x, y) = C_a(x, 0) \left(1 - \dfrac{y}{r}\right)",
+            r"R = \dfrac{b^2 / 4 + h^2}{2 h}, \quad \sin \alpha = \dfrac{x}{R}",
+        ],
+    },
+    "mechanical/L-5214": {
+        "group": "load-india",
+        "slug": "l-5214-nbc-valley-snow",
+        "featured_case": "L-5214-V1",
+        "guidance": (
+            "Use this for the valley between two roof slopes in Canada. Give the horizontal distance from "
+            "the valley to the peak; calculate each side on its own. Check all three cases for the rafters "
+            "and the valley beam."
+        ),
+        "formulas_latex": [
+            r"S = I_s \left[S_s C_b C_w C_s C_a C_T + S_r\right], \quad S_r \le S_s C_b C_w C_s C_a C_T",
+            r"\text{II}: \quad C_a = \dfrac{1}{C_b} \ \left(x \le \dfrac{b}{4}\right), \quad \dfrac{0.5}{C_b} \ \left(x \le \dfrac{b}{2}\right)",
+            r"\text{III}: \quad C_a = \dfrac{1.5}{C_b} \ \left(x \le \dfrac{b}{8}\right), \quad \dfrac{0.5}{C_b} \ \left(x \le \dfrac{b}{2}\right)",
+        ],
+    },
+    "mechanical/L-5215": {
+        "group": "load-india",
+        "slug": "l-5215-nbc-sliding-snow",
+        "featured_case": "L-5215-V1",
+        "guidance": (
+            "Use this for a lower roof below a sloped upper roof in Canada. Take the drift length and the "
+            "peak drift load from mechanical/L-5207 and add the sliding snow of this calculation."
+        ),
+        "formulas_latex": [
+            r"S = I_s \left[S_s C_b C_w C_s C_a C_T + S_r\right], \quad S_r \le S_s C_b C_w C_s C_a C_T",
+            r"Q_s = 0.5 S l_u, \quad C_a = 1.0",
+            r"p_0 = \dfrac{2 Q_s}{x_d}, \quad p_x = p_0 \left(1 - \dfrac{x}{x_d}\right)",
+        ],
+    },
+    "mechanical/L-5216": {
+        "group": "load-india",
+        "slug": "l-5216-nbc-solar-panel-snow",
+        "featured_case": "L-5216-V5",
+        "guidance": (
+            "Use this for a roof with solar panels in Canada. Give the panel width along its slope, the gaps "
+            "and the height above the roof. The calculation finds which of the three panel classes applies. "
+            "Compare the loads with those of the roof without panels."
+        ),
+        "formulas_latex": [
+            r"S = I_s \left[S_s C_b C_w C_s C_a C_T + S_r\right], \quad S_r \le S_s C_b C_w C_s C_a C_T",
+            r"d_s = \dfrac{C_b C_w S_s}{\gamma}, \quad h_e = h_g + w_p \sin \theta + t \cos \theta",
+            r"\text{flush, } w_g \ge w_p: \quad C_a = 0 \text{ on panels}, \quad 2 \text{ over } w_p",
+            r"\text{flush, } w_g < w_p: \quad C_a = 0 \text{ over } w_g, \quad 1 \text{ on the rest}, \quad 2 \text{ in gaps}",
+            r"\text{raised, flat}: \quad C_a = 1, \quad x_u = \min(2 h_g,\ 2 w_g)",
+            r"\text{raised, sloped}: \quad S_{max} = S_p(x - w_p) + S",
+            r"\text{tilted}: \quad C_a = 2 \text{ over } w_p \cos \theta",
+            r"C_n = 1.25, \quad 1.294 - 0.1471 (h_g - d_s), \quad 1.0; \quad x_n = 5 (h_e - d_s)",
         ],
     },
     "mechanical/L-5301": {
@@ -4293,14 +4623,33 @@ LOADS = {
         "slug": "l-8305-is-1893-base-shear",
         "featured_case": "L-8305-V1",
         "guidance": (
-            "Use this for the static earthquake design of regular buildings in India, once for each direction."
+            "Use this for the static earthquake design of regular buildings in India, once for each direction. Outside zone II, or from 15 m height, the code asks for a dynamic analysis; the base shear from here is then its lower bound."
         ),
         "formulas_latex": [
-            r"A_h = \dfrac{Z}{2} \dfrac{I}{R} \dfrac{S_a}{g}, \quad A_v = \dfrac{2}{3} A_h",
-            r"\dfrac{S_a}{g} = 1 + 15 T \ (T \le 0.1\ \text{s}), \ 2.5, \ \dfrac{1.00}{T},\ \dfrac{1.36}{T} \text{ or } \dfrac{1.67}{T}",
-            r"T_a = 0.075 h^{0.75} \text{ (RC frame)}, \ 0.085 h^{0.75} \text{ (steel frame)}, \ \dfrac{0.09 h}{\sqrt{d}} \text{ (other)}",
+            r"A_h = \dfrac{Z}{2} \dfrac{I}{R} \dfrac{S_a}{g} \ge \rho, \quad A_v = \dfrac{2}{3} \dfrac{Z}{2} \dfrac{I}{R} \cdot 2.5",
+            r"\dfrac{S_a}{g} = 2.5, \text{ then } \dfrac{1.00}{T},\ \dfrac{1.36}{T} \text{ or } \dfrac{1.67}{T}, \text{ constant from } 4\ \text{s}",
+            r"T_a = 0.075 h^{0.75} \text{ (RC frame)}, \ 0.080 h^{0.75} \text{ (composite)}, \ 0.085 h^{0.75} \text{ (steel frame)}, \ \dfrac{0.09 h}{\sqrt{d}} \text{ (other)}",
+            r"\text{RC walls: } \dfrac{0.09 h}{\sqrt{d}} \le T_a = \dfrac{0.075 h^{0.75}}{\sqrt{A_w}} \le 0.075 h^{0.75}, \quad A_w = \sum A_{wi}\left[0.2 + \left(\dfrac{L_{wi}}{h}\right)^2\right]",
             r"V_B = A_h W",
             r"Q_i = V_B \dfrac{W_i h_i^2}{\sum W_j h_j^2}",
+        ],
+    },
+    "mechanical/L-8306": {
+        "group": "load-india",
+        "slug": "l-8306-japan-storey-shear",
+        "featured_case": "L-8306-V3",
+        "guidance": (
+            "Use this for the earthquake forces of a building in Japan. C_0 = 0.2 gives the forces for "
+            "allowable stresses, C_0 = 1.0 the elastic demand for the ultimate check, which you multiply by "
+            "D_s and F_es yourself."
+        ),
+        "formulas_latex": [
+            r"Q_i = C_i \sum_{j \ge i} W_j, \quad C_i = Z R_t A_i C_0",
+            r"T = h (0.02 + 0.01 \alpha)",
+            r"R_t = 1 \ (T < T_c), \quad 1 - 0.2 \left(\dfrac{T}{T_c} - 1\right)^2 \ (T < 2 T_c), \quad \dfrac{1.6 T_c}{T}",
+            r"A_i = 1 + \left(\dfrac{1}{\sqrt{\alpha_i}} - \alpha_i\right) \dfrac{2 T}{1 + 3 T}",
+            r"P_i = Q_i - Q_{i+1}",
+            r"k = 0.1 \left(1 - \dfrac{H}{40}\right) Z, \quad H \le 20 \text{ m}",
         ],
     },
     "mechanical/L-8307": {
@@ -4611,7 +4960,7 @@ LOADS = {
         "featured_case": "L-8008-V1",
         "guidance": (
             "Use this to check saturated sand and silt for liquefaction by the standard penetration test and "
-            "to grade a borehole by its liquefaction index. Give each SPT point with the thickness and mid- "
+            "to grade a borehole by its liquefaction index. Give each SPT point with the thickness and mid-"
             "depth of the soil it represents."
         ),
         "formulas_latex": [

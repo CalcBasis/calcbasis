@@ -1,0 +1,221 @@
+calculation: mechanical/C-4106
+cases:
+- id: C-4106-V1
+  title: Stepped footing that meets all rules
+  kind: hand_calculation
+  source: Eight rules by hand; 14 mm at 150 mm on 600 mm height.
+  inputs:
+    side:
+      value: 3.0
+      unit: m
+    height:
+      value: 600.0
+      unit: mm
+    cushion_thickness:
+      value: 100.0
+      unit: mm
+    cover:
+      value: 45.0
+      unit: mm
+    concrete_grade: 30.0
+    bar_diameter:
+      value: 14.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    steps:
+    - step_height:
+        value: 300.0
+        unit: mm
+    - step_height:
+        value: 300.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      rules_failed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rules_checked:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 1026.2536
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.171042267
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_length:
+        value: 2.7
+        unit: m
+        rel_tol: 1.0e-06
+      minimum_cover:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4106-V2
+  title: Sloped footing with many faults
+  kind: hand_calculation
+  source: 'Edge 150 mm, slope 0.5, cover 50 mm on soil, C20, 8 mm bars at 250 mm with 0.05 %: seven rules fail.'
+  inputs:
+    side:
+      value: 2.0
+      unit: m
+    height:
+      value: 400.0
+      unit: mm
+    cushion_thickness:
+      value: 0.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    concrete_grade: 20.0
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    bar_spacing:
+      value: 250.0
+      unit: mm
+    shape: sloped
+    edge_height:
+      value: 150.0
+      unit: mm
+    top_slope: 0.5
+  expect:
+    warnings:
+    - rules_not_met
+    results:
+      rules_failed:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rules_checked:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_cover:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_length:
+        value: 1.9
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4106-V3
+  title: Strip footing with distribution steel
+  kind: hand_calculation
+  source: '8 mm at 250 mm over 12 mm at 150 mm: (64/250)/(144/150).'
+  inputs:
+    side:
+      value: 1.8
+      unit: m
+    height:
+      value: 300.0
+      unit: mm
+    cushion_thickness:
+      value: 100.0
+      unit: mm
+    cover:
+      value: 40.0
+      unit: mm
+    concrete_grade: 25.0
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    kind: strip
+    distribution_diameter:
+      value: 8.0
+      unit: mm
+    distribution_spacing:
+      value: 250.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      distribution_share:
+        value: 26.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      rules_failed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rules_checked:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4106-B1
+  title: Everything exactly at its limit
+  kind: boundary
+  source: Edge 200 mm, slope 1:3, cushion 70 mm, cover 40 mm, C25, 10 mm bars at 100 mm, side 2.5 m.
+  inputs:
+    side:
+      value: 2.5
+      unit: m
+    height:
+      value: 500.0
+      unit: mm
+    cushion_thickness:
+      value: 70.0
+      unit: mm
+    cover:
+      value: 40.0
+      unit: mm
+    concrete_grade: 25.0
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    bar_spacing:
+      value: 100.0
+      unit: mm
+    shape: sloped
+    edge_height:
+      value: 200.0
+      unit: mm
+    top_slope: 0.3333333333333333
+  expect:
+    no_warnings: true
+    results:
+      rules_failed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bar_length:
+        value: 2.25
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4106-R1
+  title: Strip footing without distribution steel
+  kind: reject
+  source: The bars along the wall are not given.
+  inputs:
+    side:
+      value: 1.8
+      unit: m
+    height:
+      value: 300.0
+      unit: mm
+    cushion_thickness:
+      value: 100.0
+      unit: mm
+    cover:
+      value: 40.0
+      unit: mm
+    concrete_grade: 25.0
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    kind: strip
+  expect_error: missing_input

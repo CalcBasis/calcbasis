@@ -1,0 +1,421 @@
+calculation: mechanical/T-8103
+cases:
+- id: T-8103-V1
+  title: Gasoline of RVP 10 psi at 62.5 °F
+  kind: hand_calculation
+  source: AP-42, Section 7.1 (June 2026), Figure 7.1-14b, evaluated by hand in the log10 form. The sample line drawn
+    on Figure 7.1-14a gives about 5.4 psi.
+  inputs:
+    temperature:
+      value: 16.9444444444
+      unit: degC
+    liquid: refined_rvp
+    reid_vapor_pressure:
+      value: 68.94757293
+      unit: kPa
+    distillation_slope:
+      value: 1.66666666667
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure:
+        value: 37.5749327
+        unit: kPa
+        rel_tol: 0.003
+      pressure_at_100f:
+        value: 73.5730719
+        unit: kPa
+        rel_tol: 0.003
+- id: T-8103-P1
+  title: Motor gasoline RVP 13 at 60 °F
+  kind: published
+  source: 'AP-42, Section 7.1 (June 2026), Table 7.1-2: constants A and B and the pressure at 60 °F.'
+  inputs:
+    temperature:
+      value: 15.5555555556
+      unit: degC
+    liquid: refined_rvp
+    reid_vapor_pressure:
+      value: 89.631844809
+      unit: kPa
+    distillation_slope:
+      value: 1.66666666667
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      used_a:
+        value: 11.644
+        unit: '1'
+        rel_tol: 0.0001
+      used_b:
+        value: 2802.0
+        unit: K
+        rel_tol: 0.0001
+      vapor_pressure:
+        value: 48.2633011
+        unit: kPa
+        rel_tol: 0.012
+- id: T-8103-P2
+  title: Motor gasoline RVP 10 at 60 °F
+  kind: published
+  source: 'AP-42, Section 7.1 (June 2026), Table 7.1-2: constants A and B and the pressure at 60 °F.'
+  inputs:
+    temperature:
+      value: 15.5555555556
+      unit: degC
+    liquid: refined_rvp
+    reid_vapor_pressure:
+      value: 68.94757293
+      unit: kPa
+    distillation_slope:
+      value: 1.66666666667
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      used_a:
+        value: 11.724
+        unit: '1'
+        rel_tol: 0.0001
+      used_b:
+        value: 2909.61111
+        unit: K
+        rel_tol: 0.0001
+      vapor_pressure:
+        value: 35.8527379
+        unit: kPa
+        rel_tol: 0.012
+- id: T-8103-P3
+  title: Motor gasoline RVP 7 at 60 °F
+  kind: published
+  source: 'AP-42, Section 7.1 (June 2026), Table 7.1-2: constants A and B and the pressure at 60 °F.'
+  inputs:
+    temperature:
+      value: 15.5555555556
+      unit: degC
+    liquid: refined_rvp
+    reid_vapor_pressure:
+      value: 48.263301051
+      unit: kPa
+    distillation_slope:
+      value: 1.66666666667
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      used_a:
+        value: 11.833
+        unit: '1'
+        rel_tol: 0.0001
+      used_b:
+        value: 3055.88889
+        unit: K
+        rel_tol: 0.0001
+      vapor_pressure:
+        value: 24.1316505
+        unit: kPa
+        rel_tol: 0.012
+- id: T-8103-P4
+  title: Mixture of benzene, toluene and cyclohexane
+  kind: published
+  source: 'AP-42, Section 7.1 (June 2026), worked example 1, step 4b: 0.9553 psi and 78.59 lb/lb-mole. The example
+    rounds the mole fractions to two digits.'
+  inputs:
+    temperature:
+      value: 12.5388888889
+      unit: degC
+    liquid: chemicals
+    components:
+    - amount: 2812.0
+      molar_mass:
+        value: 78.11
+        unit: g/mol
+      antoine_a: 6.906
+      antoine_b: 1211.0
+      antoine_c: 220.79
+    - amount: 258.0
+      molar_mass:
+        value: 92.14
+        unit: g/mol
+      antoine_a: 7.017
+      antoine_b: 1377.6
+      antoine_c: 222.64
+    - amount: 101.0
+      molar_mass:
+        value: 84.16
+        unit: g/mol
+      antoine_a: 6.845
+      antoine_b: 1203.5
+      antoine_c: 222.86
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure:
+        value: 6.58656164
+        unit: kPa
+        rel_tol: 0.005
+      vapor_molar_mass:
+        value: 78.59
+        unit: g/mol
+        rel_tol: 0.002
+- id: T-8103-P5
+  title: Pure benzene
+  kind: published
+  source: 'AP-42, Section 7.1 (June 2026), worked example 1, step 4b: 1.005 psi at 12.54 °C.'
+  inputs:
+    temperature:
+      value: 12.54
+      unit: degC
+    liquid: chemicals
+    components:
+    - amount: 1.0
+      molar_mass:
+        value: 78.11
+        unit: g/mol
+      antoine_a: 6.906
+      antoine_b: 1211.0
+      antoine_c: 220.79
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure:
+        value: 6.92923108
+        unit: kPa
+        rel_tol: 0.001
+      vapor_molar_mass:
+        value: 78.11
+        unit: g/mol
+        rel_tol: 1.0e-06
+- id: T-8103-P6
+  title: Constants of gasoline RVP 13
+  kind: published
+  source: 'AP-42, Section 7.1 (June 2026), worked example 4, step 7: 7.36 psi at 63.15 °F.'
+  inputs:
+    temperature:
+      value: 17.3055555556
+      unit: degC
+    liquid: constants
+    constant_a: 11.644
+    constant_b:
+      value: 2802.0
+      unit: K
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure:
+        value: 50.7454137
+        unit: kPa
+        rel_tol: 0.002
+- id: T-8103-V2
+  title: Temperature at which gasoline reaches a limit
+  kind: hand_calculation
+  source: T = B/(A − ln P) with A and B of Figure 7.1-15.
+  inputs:
+    temperature:
+      value: 20.0
+      unit: degC
+    liquid: refined_rvp
+    reid_vapor_pressure:
+      value: 62.0528156385
+      unit: kPa
+    distillation_slope:
+      value: 1.66666666667
+      unit: delta_degC
+    pressure_limit:
+      value: 76.5318059542
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      limit_temperature:
+        value: 42.6751072
+        unit: degC
+        rel_tol: 1.0e-06
+- id: T-8103-X1
+  title: Crude oil of RVP 5 psi at 70 °F
+  kind: cross_check
+  source: Figure 7.1-13b in its log10 form against the constants A and B of Figure 7.1-16.
+  inputs:
+    temperature:
+      value: 21.1111111111
+      unit: degC
+    liquid: crude_rvp
+    reid_vapor_pressure:
+      value: 34.4737864658
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure:
+        value: 24.029262
+        unit: kPa
+        rel_tol: 0.003
+- id: T-8103-W1
+  title: Light crude oil in the sun
+  kind: hand_calculation
+  source: Above 3.6 psi, where AP-42 says that the equation reads high.
+  inputs:
+    temperature:
+      value: 32.2222222222
+      unit: degC
+    liquid: crude_rvp
+    reid_vapor_pressure:
+      value: 68.9475729317
+      unit: kPa
+  expect:
+    warnings:
+    - crude_reads_high
+    results:
+      vapor_pressure:
+        value: 81.9544396
+        unit: kPa
+        rel_tol: 0.003
+- id: T-8103-W2
+  title: Gasoline that boils on a mountain
+  kind: hand_calculation
+  source: RVP 15 at 120 °F and 80 kPa air pressure.
+  inputs:
+    temperature:
+      value: 48.8888888889
+      unit: degC
+    liquid: refined_rvp
+    reid_vapor_pressure:
+      value: 103.421359398
+      unit: kPa
+    distillation_slope:
+      value: 1.66666666667
+      unit: delta_degC
+    atmospheric_pressure:
+      value: 80.0
+      unit: kPa
+    pressure_limit:
+      value: 76.6
+      unit: kPa
+  expect:
+    warnings:
+    - boils
+    - above_limit
+    results:
+      pressure_ratio:
+        value: 188.060237
+        unit: percent
+        rel_tol: 0.003
+- id: T-8103-B1
+  title: Smallest Reid vapour pressure of the equation
+  kind: boundary
+  source: 'RVP = 1 psi: ln RVP = 0, so A = 15.64 − 1.854·√S and B = 8742 − 1042·√S.'
+  inputs:
+    temperature:
+      value: 15.5555555556
+      unit: degC
+    liquid: refined_rvp
+    reid_vapor_pressure:
+      value: 6.89475729317
+      unit: kPa
+    distillation_slope:
+      value: 1.66666666667
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      used_a:
+        value: 12.4287778
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_b:
+        value: 3854.0017
+        unit: K
+        rel_tol: 1.0e-06
+- id: T-8103-B2
+  title: Mixture with one empty partner gives the pure liquid
+  kind: boundary
+  source: 'A trace of toluene in benzene: nearly the pure pressure.'
+  inputs:
+    temperature:
+      value: 20.0
+      unit: degC
+    liquid: chemicals
+    components:
+    - amount: 1.0
+      molar_mass:
+        value: 78.11
+        unit: g/mol
+      antoine_a: 6.906
+      antoine_b: 1211.0
+      antoine_c: 220.79
+    - amount: 1.0e-09
+      molar_mass:
+        value: 92.14
+        unit: g/mol
+      antoine_a: 7.017
+      antoine_b: 1377.6
+      antoine_c: 222.64
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure:
+        value: 10.0374731
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-8103-R1
+  title: Reid vapour pressure above the chart
+  kind: reject
+  source: The refined equation ends at 20 psi.
+  inputs:
+    temperature:
+      value: 16.9444444444
+      unit: degC
+    liquid: refined_rvp
+    reid_vapor_pressure:
+      value: 150.0
+      unit: kPa
+    distillation_slope:
+      value: 1.66666666667
+      unit: delta_degC
+  expect_error: out_of_scope
+- id: T-8103-R2
+  title: Crude oil below the chart
+  kind: reject
+  source: The crude equation starts at 2 psi.
+  inputs:
+    temperature:
+      value: 16.9444444444
+      unit: degC
+    liquid: crude_rvp
+    reid_vapor_pressure:
+      value: 7.0
+      unit: kPa
+    distillation_slope:
+      value: 1.66666666667
+      unit: delta_degC
+  expect_error: out_of_scope
+- id: T-8103-R3
+  title: No list of chemicals
+  kind: reject
+  source: Choice chemicals without components.
+  inputs:
+    temperature:
+      value: 20.0
+      unit: degC
+    liquid: chemicals
+  expect_error: missing_input
+- id: T-8103-R4
+  title: Antoine constants for kelvin
+  kind: reject
+  source: C = −52 is a constant for kelvin; it gives no value in °C.
+  inputs:
+    temperature:
+      value: 20.0
+      unit: degC
+    liquid: chemicals
+    components:
+    - amount: 1.0
+      molar_mass:
+        value: 78.0
+        unit: g/mol
+      antoine_a: 4.0
+      antoine_b: 1200.0
+      antoine_c: -52.0
+  expect_error: out_of_scope

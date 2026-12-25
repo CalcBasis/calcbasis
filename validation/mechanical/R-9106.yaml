@@ -1,0 +1,329 @@
+calculation: mechanical/R-9106
+cases:
+- id: R-9106-V1
+  title: Class 1, wall of 300 mm with 6 m of water
+  kind: hand_calculation
+  source: EN 1992-3:2006, 7.3.1, note to (111) and (112).
+  inputs:
+    tightness_class: '1'
+    water_depth:
+      value: 6.0
+      unit: m
+    thickness:
+      value: 300.0
+      unit: mm
+    crack_width:
+      value: 0.12
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_pressed_depth:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      head_ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sealing_width:
+        value: 0.125
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_width:
+        value: 0.125
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 96.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9106-V2
+  title: Class 1 in bending with a deep pressed zone
+  kind: hand_calculation
+  source: EN 1992-3:2006, 7.3.1, note to (111) and (112).
+  inputs:
+    tightness_class: '1'
+    water_depth:
+      value: 5.0
+      unit: m
+    thickness:
+      value: 400.0
+      unit: mm
+    pressed_depth:
+      value: 80.0
+      unit: mm
+    crack_width:
+      value: 0.2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_pressed_depth:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      head_ratio:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      sealing_width:
+        value: 0.1625
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_width:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 66.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9106-V3
+  title: Class 2 with a pressed zone
+  kind: hand_calculation
+  source: EN 1992-3:2006, 7.3.1, note to (111) and (112).
+  inputs:
+    tightness_class: '2'
+    water_depth:
+      value: 4.0
+      unit: m
+    thickness:
+      value: 300.0
+      unit: mm
+    pressed_depth:
+      value: 55.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_pressed_depth:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      head_ratio:
+        value: 13.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      sealing_width:
+        value: 0.158333333
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_width:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-9106-V4
+  title: Class 0 in a dry room
+  kind: hand_calculation
+  source: EN 1992-3:2006, 7.3.1, note to (111) and (112).
+  inputs:
+    tightness_class: '0'
+    water_depth:
+      value: 3.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    exposure: X0_XC1
+  expect:
+    no_warnings: true
+    results:
+      least_pressed_depth:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      head_ratio:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sealing_width:
+        value: 0.15
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_width:
+        value: 0.4
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-9106-B1
+  title: Shallow tank with a thick wall
+  kind: boundary
+  source: EN 1992-3:2006, 7.3.1, note to (111) and (112).
+  inputs:
+    tightness_class: '1'
+    water_depth:
+      value: 1.5
+      unit: m
+    thickness:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_pressed_depth:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      head_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sealing_width:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_width:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-9106-B2
+  title: Very high head, strain that keeps changing
+  kind: boundary
+  source: EN 1992-3:2006, 7.3.1, note to (111) and (112).
+  inputs:
+    tightness_class: '1'
+    water_depth:
+      value: 12.0
+      unit: m
+    thickness:
+      value: 300.0
+      unit: mm
+    strain_range:
+      value: 0.2
+      unit: mm/m
+    crack_width:
+      value: 0.1
+      unit: mm
+  expect:
+    warnings:
+    - no_healing
+    - crack_too_wide
+    results:
+      least_pressed_depth:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      head_ratio:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sealing_width:
+        value: 0.05
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_width:
+        value: 0.05
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 200.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9106-B3
+  title: Class 2 with cracks through the wall
+  kind: boundary
+  source: EN 1992-3:2006, 7.3.1, note to (111) and (112).
+  inputs:
+    tightness_class: '2'
+    water_depth:
+      value: 4.0
+      unit: m
+    thickness:
+      value: 300.0
+      unit: mm
+    pressed_depth:
+      value: 20.0
+      unit: mm
+    crack_width:
+      value: 0.1
+      unit: mm
+  expect:
+    warnings:
+    - cracks_go_through
+    results:
+      least_pressed_depth:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      head_ratio:
+        value: 13.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      sealing_width:
+        value: 0.158333333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-9106-B4
+  title: Class 3 with a pressed zone
+  kind: boundary
+  source: EN 1992-3:2006, 7.3.1, note to (111) and (112).
+  inputs:
+    tightness_class: '3'
+    water_depth:
+      value: 4.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    pressed_depth:
+      value: 40.0
+      unit: mm
+  expect:
+    warnings:
+    - class_3
+    results:
+      least_pressed_depth:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      head_ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sealing_width:
+        value: 0.125
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_width:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-9106-R1
+  title: Pressed zone thicker than the wall
+  kind: reject
+  source: This cannot be.
+  inputs:
+    tightness_class: '1'
+    water_depth:
+      value: 4.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    pressed_depth:
+      value: 250.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-9106-R2
+  title: Unknown class
+  kind: reject
+  source: The classes are 0 to 3.
+  inputs:
+    tightness_class: '4'
+    water_depth:
+      value: 4.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-9106-R3
+  title: No thickness
+  kind: reject
+  source: It is needed.
+  inputs:
+    tightness_class: '1'
+    water_depth:
+      value: 4.0
+      unit: m
+  expect_error: missing_input

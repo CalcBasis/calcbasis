@@ -1,0 +1,127 @@
+calculation: mechanical/Q-7001
+cases:
+- id: Q-7001-V1
+  title: Natural gas from 20 to 60 bar
+  kind: cross_check
+  source: dT/dp of small steps integrated numerically, and the polytropic work as the integral of v·dp.
+  inputs:
+    suction_pressure: 2000 kPa
+    discharge_pressure: 6000 kPa
+    suction_temperature: 30 degC
+    molar_mass: 18.5 g/mol
+    heat_capacity_ratio: 1.28
+    compressibility: 0.95
+    polytropic_efficiency: 0.8
+    mass_flow: 36000 kg/h
+    mechanical_efficiency: 0.97
+  expect:
+    no_warnings: true
+    results:
+      work:
+        value: 207.329579
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 136.22415
+        unit: degC
+        rel_tol: 1.0e-06
+      polytropic_work:
+        value: 165.863663
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      isentropic_work:
+        value: 160.737727
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      isothermal_work:
+        value: 142.196232
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      isentropic_result:
+        value: 0.775276388
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_power:
+        value: 2073.29579
+        unit: kW
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 2137.41834
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-7001-V2
+  title: Air from 1 to 3 bar
+  kind: cross_check
+  source: 'Real air in CoolProp: isentropic work and temperature within 0.5 %.'
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 300 kPa
+    suction_temperature: 20 degC
+    molar_mass: 28.9647 g/mol
+    heat_capacity_ratio: 1.4
+    isentropic_efficiency: 0.75
+  expect:
+    no_warnings: true
+    results:
+      isentropic_work:
+        value: 108.586154
+        unit: kJ/kg
+        rel_tol: 0.005
+      isentropic_temperature:
+        value: 127.800756
+        unit: degC
+        rel_tol: 0.005
+      work:
+        value: 144.781538
+        unit: kJ/kg
+        rel_tol: 0.005
+- id: Q-7001-B1
+  title: No losses, hot gas
+  kind: boundary
+  source: All efficiencies are one and the three works agree in order.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 900 kPa
+    suction_temperature: 20 degC
+    molar_mass: 28.9647 g/mol
+    heat_capacity_ratio: 1.4
+    isentropic_efficiency: 1
+  expect:
+    warnings:
+    - hot_discharge
+    results:
+      work:
+        value: 257.251645
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      polytropic_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 276.05011
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Q-7001-R1
+  title: Expansion
+  kind: reject
+  source: The discharge pressure is lower.
+  inputs:
+    suction_pressure: 300 kPa
+    discharge_pressure: 100 kPa
+    suction_temperature: 20 degC
+    molar_mass: 29 g/mol
+    heat_capacity_ratio: 1.4
+    isentropic_efficiency: 0.8
+  expect_error: invalid_value
+- id: Q-7001-R2
+  title: No efficiency
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 300 kPa
+    suction_temperature: 20 degC
+    molar_mass: 29 g/mol
+    heat_capacity_ratio: 1.4
+  expect_error: missing_input

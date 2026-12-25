@@ -1,0 +1,166 @@
+calculation: mechanical/Q-2306
+cases:
+- id: Q-2306-V1
+  title: End suction pump at 2900 rpm
+  kind: cross_check
+  source: The polynomial as a product of vectors.
+  inputs:
+    pump_type: ESOB
+    nominal_speed: '2900'
+    flow: 100 m**3/h
+    head: 32 m
+    efficiency: 0.8
+    part_load_efficiency: 0.76
+    overload_efficiency: 0.79
+  expect:
+    no_warnings: true
+    results:
+      specific_speed:
+        value: 35.9239649
+        unit: '1'
+        rel_tol: 1.0e-06
+      c_value:
+        value: 130.27
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_efficiency:
+        value: 0.774506909
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_efficiency_2013:
+        value: 0.721206909
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_part_load_efficiency:
+        value: 0.733458043
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_overload_efficiency:
+        value: 0.762889306
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.0254930906
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: Q-2306-V2
+  title: Vertical multistage pump
+  kind: cross_check
+  source: 'Head of one of three stages: 20 m.'
+  inputs:
+    pump_type: MS-V
+    nominal_speed: '2900'
+    flow: 10 m**3/h
+    head: 60 m
+    stages: 3
+  expect:
+    no_warnings: true
+    results:
+      specific_speed:
+        value: 16.161224
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_efficiency:
+        value: 0.477242781
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_efficiency_2013:
+        value: 0.434842781
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2306-V3
+  title: Inline pump below the limit
+  kind: cross_check
+  source: 60 % measured.
+  inputs:
+    pump_type: ESCCi
+    nominal_speed: '1450'
+    flow: 50 m**3/h
+    head: 20 m
+    efficiency: 0.6
+  expect:
+    warnings:
+    - below_limit
+    results:
+      specific_speed:
+        value: 18.0687978
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_efficiency:
+        value: 0.632809687
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: -0.0328096867
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: Q-2306-V4
+  title: Submersible pump with twelve stages
+  kind: cross_check
+  source: The test asks for nine.
+  inputs:
+    pump_type: MSS
+    nominal_speed: '2900'
+    flow: 5 m**3/h
+    head: 100 m
+    stages: 12
+  expect:
+    warnings:
+    - stages
+    results:
+      least_efficiency:
+        value: 0.529573288
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2306-R1
+  title: Multistage at 1450 rpm
+  kind: reject
+  source: No C value.
+  inputs:
+    pump_type: MSS
+    nominal_speed: '1450'
+    flow: 100 m**3/h
+    head: 32 m
+    stages: 9
+  expect_error: out_of_scope
+- id: Q-2306-R2
+  title: Specific speed too low
+  kind: reject
+  source: 2 m³/s·… below 6.
+  inputs:
+    pump_type: ESOB
+    nominal_speed: '2900'
+    flow: 6 m**3/h
+    head: 130 m
+  expect_error: out_of_scope
+- id: Q-2306-R3
+  title: Two stages on an end suction pump
+  kind: reject
+  source: One stage only.
+  inputs:
+    pump_type: ESOB
+    nominal_speed: '2900'
+    flow: 100 m**3/h
+    head: 32 m
+    stages: 2
+  expect_error: invalid_value
+- id: Q-2306-B1
+  title: Specific speed at the upper end
+  kind: boundary
+  source: 80 rpm.
+  inputs:
+    pump_type: ESOB
+    nominal_speed: '2900'
+    flow: 100 m**3/h
+    head: 11.0037924632 m
+  expect:
+    no_warnings: true
+    results:
+      specific_speed:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_efficiency:
+        value: 0.737837176
+        unit: '1'
+        rel_tol: 1.0e-06

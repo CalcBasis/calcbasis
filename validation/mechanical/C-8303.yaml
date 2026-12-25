@@ -1,0 +1,167 @@
+calculation: mechanical/C-8303
+cases:
+- id: C-8303-V1
+  title: Weight of 5 t from 10 m
+  kind: hand_calculation
+  source: u = 1.4·50·√(10/(9000·2·10⁶)) = 1.650 mm; ω² = 2·10⁶·9.80665/9000; 500 kJ.
+  inputs:
+    drop_weight:
+      value: 50.0
+      unit: kN
+    drop_height:
+      value: 10.0
+      unit: m
+    total_weight:
+      value: 9000.0
+      unit: kN
+    stiffness:
+      value: 2000000.0
+      unit: kN/m
+    soil_class: '2'
+    soil: clay
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 1.64991582
+        unit: mm
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 3.59558822
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 7.4297502
+        unit: Hz
+        rel_tol: 1.0e-06
+      allowed_acceleration_used:
+        value: 8.8
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 65.9966329
+        unit: percent
+        rel_tol: 1.0e-06
+      energy:
+        value: 500.0
+        unit: kJ
+        rel_tol: 1.0e-06
+      least_iron_layer:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-8303-V2
+  title: From the balance of momentum
+  kind: hand_calculation
+  source: A blow without rebound gives v = G_0·√(2·g·H)/G and u = v/ω = G_0·√(2·H/(G·K_z)). The factor 1.4 stands
+    for √2.
+  inputs:
+    drop_weight:
+      value: 30.0
+      unit: kN
+    drop_height:
+      value: 8.0
+      unit: m
+    total_weight:
+      value: 6000.0
+      unit: kN
+    stiffness:
+      value: 1500000.0
+      unit: kN/m
+    soil_class: '1'
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 1.26491106
+        unit: mm
+        rel_tol: 0.0102
+- id: C-8303-V3
+  title: Large blow
+  kind: hand_calculation
+  source: '1500 kJ: 1.5 m of iron, 4.95 mm.'
+  inputs:
+    drop_weight:
+      value: 100.0
+      unit: kN
+    drop_height:
+      value: 15.0
+      unit: m
+    total_weight:
+      value: 12000.0
+      unit: kN
+    stiffness:
+      value: 1000000.0
+      unit: kN/m
+    soil_class: '3'
+  expect:
+    warnings:
+    - moves_too_much
+    results:
+      displacement:
+        value: 4.94974747
+        unit: mm
+        rel_tol: 1.0e-06
+      least_iron_layer:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 197.989899
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8303-B1
+  title: Energy of 1200 kJ
+  kind: boundary
+  source: The thin layer still suffices.
+  inputs:
+    drop_weight:
+      value: 80.0
+      unit: kN
+    drop_height:
+      value: 15.0
+      unit: m
+    total_weight:
+      value: 20000.0
+      unit: kN
+    stiffness:
+      value: 3000000.0
+      unit: kN/m
+    soil_class: '1'
+    allowed_acceleration:
+      value: 12.0
+      unit: m/s**2
+  expect:
+    no_warnings: true
+    results:
+      energy:
+        value: 1200.0
+        unit: kJ
+        rel_tol: 1.0e-06
+      least_iron_layer:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      allowed_acceleration_used:
+        value: 12.0
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: C-8303-R1
+  title: Weight heavier than the pit
+  kind: reject
+  source: The numbers are mixed up.
+  inputs:
+    drop_weight:
+      value: 500.0
+      unit: kN
+    drop_height:
+      value: 10.0
+      unit: m
+    total_weight:
+      value: 400.0
+      unit: kN
+    stiffness:
+      value: 1000000.0
+      unit: kN/m
+    soil_class: '1'
+  expect_error: invalid_value

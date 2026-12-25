@@ -1,0 +1,304 @@
+calculation: mechanical/R-3107
+cases:
+- id: R-3107-V1
+  title: Edge beams of a panel of 4 m by 6 m
+  kind: cross_check
+  source: Load, moments at held ends and at midspan by integration over the beam.
+  inputs:
+    short_side:
+      value: 4.0
+      unit: m
+    long_side:
+      value: 6.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      peak_load:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      short_beam_total:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+      long_beam_total:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      short_even_ends:
+        value: 12.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_even_ends:
+        value: 16.2962963
+        unit: kN/m
+        rel_tol: 1.0e-06
+      short_moment:
+        value: 26.6666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      long_moment:
+        value: 76.6666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      short_even_middle:
+        value: 13.3333333
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_even_middle:
+        value: 17.037037
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-3107-V2
+  title: Inner beam between two panels
+  kind: cross_check
+  source: Load, moments at held ends and at midspan by integration over the beam.
+  inputs:
+    short_side:
+      value: 3.6
+      unit: m
+    long_side:
+      value: 7.2
+      unit: m
+    load:
+      value: 8.0
+      unit: kPa
+    slabs:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      peak_load:
+        value: 28.8
+        unit: kN/m
+        rel_tol: 1.0e-06
+      short_beam_total:
+        value: 51.84
+        unit: kN
+        rel_tol: 1.0e-06
+      long_beam_total:
+        value: 155.52
+        unit: kN
+        rel_tol: 1.0e-06
+      short_even_ends:
+        value: 18.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_even_ends:
+        value: 25.65
+        unit: kN/m
+        rel_tol: 1.0e-06
+      short_moment:
+        value: 31.104
+        unit: kN*m
+        rel_tol: 1.0e-06
+      long_moment:
+        value: 171.072
+        unit: kN*m
+        rel_tol: 1.0e-06
+      short_even_middle:
+        value: 19.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_even_middle:
+        value: 26.4
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-3107-V3
+  title: Panel close to a square
+  kind: cross_check
+  source: Load, moments at held ends and at midspan by integration over the beam.
+  inputs:
+    short_side:
+      value: 5.0
+      unit: m
+    long_side:
+      value: 5.6
+      unit: m
+    load:
+      value: 12.5
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      peak_load:
+        value: 31.25
+        unit: kN/m
+        rel_tol: 1.0e-06
+      short_beam_total:
+        value: 78.125
+        unit: kN
+        rel_tol: 1.0e-06
+      long_beam_total:
+        value: 96.875
+        unit: kN
+        rel_tol: 1.0e-06
+      short_even_ends:
+        value: 19.53125
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_even_ends:
+        value: 21.5742373
+        unit: kN/m
+        rel_tol: 1.0e-06
+      short_moment:
+        value: 65.1041667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      long_moment:
+        value: 89.9479167
+        unit: kN*m
+        rel_tol: 1.0e-06
+      short_even_middle:
+        value: 20.8333333
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_even_middle:
+        value: 22.9458971
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-3107-B1
+  title: Square panel
+  kind: boundary
+  source: Load, moments at held ends and at midspan by integration over the beam. Both beams get the same triangle.
+  inputs:
+    short_side:
+      value: 5.0
+      unit: m
+    long_side:
+      value: 5.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      peak_load:
+        value: 25.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      short_beam_total:
+        value: 62.5
+        unit: kN
+        rel_tol: 1.0e-06
+      long_beam_total:
+        value: 62.5
+        unit: kN
+        rel_tol: 1.0e-06
+      short_even_ends:
+        value: 15.625
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_even_ends:
+        value: 15.625
+        unit: kN/m
+        rel_tol: 1.0e-06
+      short_moment:
+        value: 52.0833333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      long_moment:
+        value: 52.0833333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      short_even_middle:
+        value: 16.6666667
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_even_middle:
+        value: 16.6666667
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-3107-B2
+  title: Long panel
+  kind: boundary
+  source: Load, moments at held ends and at midspan by integration over the beam.
+  inputs:
+    short_side:
+      value: 2.0
+      unit: m
+    long_side:
+      value: 7.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kPa
+  expect:
+    warnings:
+    - one_way
+    results:
+      peak_load:
+        value: 10.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      short_beam_total:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      long_beam_total:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      short_even_ends:
+        value: 6.25
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_even_ends:
+        value: 9.62099125
+        unit: kN/m
+        rel_tol: 1.0e-06
+      short_moment:
+        value: 3.33333333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      long_moment:
+        value: 59.5833333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      short_even_middle:
+        value: 6.66666667
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_even_middle:
+        value: 9.72789116
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-3107-R1
+  title: Sides swapped
+  kind: reject
+  source: long_side is below short_side.
+  inputs:
+    short_side:
+      value: 6.0
+      unit: m
+    long_side:
+      value: 4.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kPa
+  expect_error: invalid_value
+- id: R-3107-R2
+  title: Three slabs on one beam
+  kind: reject
+  source: A beam carries one or two slabs.
+  inputs:
+    short_side:
+      value: 4.0
+      unit: m
+    long_side:
+      value: 6.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kPa
+    slabs:
+      value: 3.0
+      unit: '1'
+  expect_error: out_of_scope

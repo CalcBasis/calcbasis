@@ -1,0 +1,111 @@
+calculation: mechanical/H-2103
+cases:
+- id: H-2103-P1
+  title: Last winter below ground in high summer
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 5.7: ξ = 3π/4 at 2.783 m, coldest near midsummer of the surface; there Θ
+    = e^(−3π/4)·cos(3π/4).'
+  inputs:
+    mean_temperature: 10 degC
+    amplitude: 15 delta_degC
+    period: 365 day
+    conductivity: 0.278 W/(m*K)
+    density: 2000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    depth: 2.783 m
+    time: 0 s
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 8.99470341
+        unit: degC
+        rel_tol: 0.0001
+      damping:
+        value: 0.0947802713
+        unit: '1'
+        rel_tol: 0.001
+- id: H-2103-V1
+  title: Concrete wall over a day
+  kind: cross_check
+  source: Runge-Kutta solution of k·θ'' = i·ω·ρ·c·θ from deep inside to the surface.
+  inputs:
+    mean_temperature: 25 degC
+    amplitude: 12 delta_degC
+    period: 1 day
+    conductivity: 1.5 W/(m*K)
+    density: 2300 kg/m**3
+    specific_heat: 900 J/(kg*K)
+    depth: 150 mm
+    time: 8 hour
+    amplitude_limit: 1 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      depth_amplitude:
+        value: 4.14688684
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      delay:
+        value: 14611.0942
+        unit: s
+        rel_tol: 1.0e-06
+      flux_amplitude:
+        value: 180.320503
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      highest_temperature:
+        value: 29.1468868
+        unit: degC
+        rel_tol: 1.0e-06
+      lowest_temperature:
+        value: 20.8531132
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature:
+        value: 27.1283279
+        unit: degC
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 350.794253
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-2103-B1
+  title: At the surface
+  kind: boundary
+  source: No damping and no delay.
+  inputs:
+    mean_temperature: 10 degC
+    amplitude: 15 delta_degC
+    period: 365 day
+    conductivity: 0.278 W/(m*K)
+    density: 2000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    depth: 0 mm
+  expect:
+    results:
+      damping:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      delay:
+        value: 0.0
+        unit: s
+        abs_tol: 1.0e-09
+      highest_temperature:
+        value: 25.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-2103-R1
+  title: Below absolute zero
+  kind: reject
+  source: A swing of 300 K about 10 °C.
+  inputs:
+    mean_temperature: 10 degC
+    amplitude: 300 delta_degC
+    period: 365 day
+    conductivity: 0.278 W/(m*K)
+    density: 2000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    depth: 0 mm
+  expect_error: out_of_scope

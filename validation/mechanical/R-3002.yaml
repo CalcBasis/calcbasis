@@ -1,0 +1,485 @@
+calculation: mechanical/R-3002
+cases:
+- id: R-3002-V1
+  title: Floor slab of 120 mm
+  kind: cross_check
+  source: Steel by bisection on the moment of the stress block; the rest by hand from GB/T 50010, 9.1.3 and 9.1.6 to 9.1.8.
+  inputs:
+    moment:
+      value: 14.0
+      unit: kN*m/m
+    thickness:
+      value: 120.0
+      unit: mm
+    effective_depth:
+      value: 95.0
+      unit: mm
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      steel_by_moment:
+        value: 434.35451
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 434.35451
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 180.819617
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 434.35451
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_steel:
+        value: 180.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_spacing:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 251.327412
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_steel:
+        value: 120.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3002-V2
+  title: Thick slab with large point loads
+  kind: cross_check
+  source: Steel by bisection on the moment of the stress block; the rest by hand from GB/T 50010, 9.1.3 and 9.1.6 to 9.1.8.
+  inputs:
+    moment:
+      value: 70.0
+      unit: kN*m/m
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 215.0
+      unit: mm
+    bar_diameter:
+      value: 14.0
+      unit: mm
+    spacing:
+      value: 125.0
+      unit: mm
+    cross_diameter:
+      value: 10.0
+      unit: mm
+    concrete: C35
+    steel: HRB400
+    point_loads: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      steel_by_moment:
+        value: 949.598969
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 949.598969
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 162.108474
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 1231.50432
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_steel:
+        value: 375.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 410.50144
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_steel:
+        value: 250.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3002-V3
+  title: 'Light load: the least steel governs'
+  kind: cross_check
+  source: Steel by bisection on the moment of the stress block; the rest by hand from GB/T 50010, 9.1.3 and 9.1.6 to 9.1.8.
+  inputs:
+    moment:
+      value: 4.0
+      unit: kN*m/m
+    thickness:
+      value: 150.0
+      unit: mm
+    effective_depth:
+      value: 125.0
+      unit: mm
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      steel_by_moment:
+        value: 89.6991084
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 167.551608
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_steel:
+        value: 225.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_spacing:
+        value: 223.402144
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 251.327412
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_steel:
+        value: 150.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3002-B1
+  title: HRB500 on beams
+  kind: boundary
+  source: Steel by bisection on the moment of the stress block; the rest by hand from GB/T 50010, 9.1.3 and 9.1.6 to 9.1.8. 0.15 % in place of 0.20 %.
+  inputs:
+    moment:
+      value: 4.0
+      unit: kN*m/m
+    thickness:
+      value: 150.0
+      unit: mm
+    effective_depth:
+      value: 125.0
+      unit: mm
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C30
+    steel: HRB500
+  expect:
+    results:
+      steel_by_moment:
+        value: 74.2337449
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 225.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 225.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 251.327412
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_steel:
+        value: 225.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_spacing:
+        value: 223.402144
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 251.327412
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_steel:
+        value: 150.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3002-B2
+  title: HRB500 in a cantilever slab
+  kind: boundary
+  source: Steel by bisection on the moment of the stress block; the rest by hand from GB/T 50010, 9.1.3 and 9.1.6 to 9.1.8. The lower value is not allowed.
+  inputs:
+    moment:
+      value: 4.0
+      unit: kN*m/m
+    thickness:
+      value: 150.0
+      unit: mm
+    effective_depth:
+      value: 125.0
+      unit: mm
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C30
+    steel: HRB500
+    cantilever: 'yes'
+  expect:
+    results:
+      steel_by_moment:
+        value: 74.2337449
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 167.551608
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_steel:
+        value: 225.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_spacing:
+        value: 223.402144
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 251.327412
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_steel:
+        value: 150.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3002-B3
+  title: Bars too far apart
+  kind: boundary
+  source: Steel by bisection on the moment of the stress block; the rest by hand from GB/T 50010, 9.1.3 and 9.1.6 to 9.1.8. At most 200 mm up to a thickness of 150 mm.
+  inputs:
+    moment:
+      value: 8.0
+      unit: kN*m/m
+    thickness:
+      value: 150.0
+      unit: mm
+    effective_depth:
+      value: 125.0
+      unit: mm
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    spacing:
+      value: 220.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - spacing_too_large
+    results:
+      steel_by_moment:
+        value: 181.079693
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 514.078798
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_steel:
+        value: 225.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_spacing:
+        value: 223.402144
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 251.327412
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_steel:
+        value: 150.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3002-B4
+  title: Slab just above 150 mm
+  kind: boundary
+  source: Steel by bisection on the moment of the stress block; the rest by hand from GB/T 50010, 9.1.3 and 9.1.6 to 9.1.8. 1.5·160 = 240 mm.
+  inputs:
+    moment:
+      value: 12.0
+      unit: kN*m/m
+    thickness:
+      value: 160.0
+      unit: mm
+    effective_depth:
+      value: 135.0
+      unit: mm
+    bar_diameter:
+      value: 14.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    results:
+      steel_by_moment:
+        value: 252.875933
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 320.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 320.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 641.4085
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_steel:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_spacing:
+        value: 209.43951
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 251.327412
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_steel:
+        value: 160.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3002-R1
+  title: Slab too thin
+  kind: reject
+  source: The stress block would pass ξ_b.
+  inputs:
+    moment:
+      value: 60.0
+      unit: kN*m/m
+    thickness:
+      value: 100.0
+      unit: mm
+    effective_depth:
+      value: 75.0
+      unit: mm
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-3002-R2
+  title: Effective depth above the thickness
+  kind: reject
+  source: h_0 must be below h.
+  inputs:
+    moment:
+      value: 10.0
+      unit: kN*m/m
+    thickness:
+      value: 100.0
+      unit: mm
+    effective_depth:
+      value: 100.0
+      unit: mm
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: invalid_value

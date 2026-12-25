@@ -1,0 +1,13 @@
+---
+/** Column with a sloping crack. Slots: V, N, h, H, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="A column between two floors is pushed sideways. A sloping crack crosses its ties, and the axial force helps to hold it closed.">
+  <Defs />
+  <path d="M100 62 H340 V84 H262 V214 H340 V236 H100 V214 H178 V84 H100 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M190 66 V232 M250 66 V232" stroke="#2f6f8f" stroke-width="4" /><path d="M188 94 H252 M188 114 H252 M188 134 H252 M188 154 H252 M188 174 H252 M188 194 H252" stroke="#2f6f8f" stroke-width="2.5" /><path d="M180 106 L206 134 L232 160 L260 188" fill="none" stroke="#b93a0a" stroke-width="3" /><line x1="220" y1="14" x2="220" y2="58" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M34 73 H92" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" /><path d="M406 225 H348" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M178 240 V262 M262 240 V262" /><line x1="180" y1="254" x2="260" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" />{l.H && <g><path d="M266 84 H316 M266 214 H316" /><line x1="306" y1="86" x2="306" y2="212" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<path d="M174 134 H138 M174 154 H138" /><line x1="146" y1="135" x2="146" y2="153" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.h} x={214} y={274} /><Sym s={l.H} x={314} y={154} /><Sym s={l.s} x={124} y={150} /></g><g class="sym load"><Sym s={l.V} x={50} y={62} /><Sym s={l.N} x={232} y={34} /></g>
+</svg>

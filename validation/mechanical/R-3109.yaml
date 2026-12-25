@@ -1,0 +1,587 @@
+calculation: mechanical/R-3109
+cases:
+- id: R-3109-V1
+  title: Inner panel 5.4 m by 6 m, all edges fixed
+  kind: hand_calculation
+  source: 'Ritz solution of the plate with polynomials, then the clauses by hand: GB/T 50010-2010 (2024 edition), 7.1.2, 7.1.4, 7.2.3, 7.2.5.'
+  inputs:
+    span_a:
+      value: 5.4
+      unit: m
+    span_b:
+      value: 6.0
+      unit: m
+    load:
+      value: 7.5
+      unit: kPa
+    thickness:
+      value: 140.0
+      unit: mm
+    diameter_a:
+      value: 10.0
+      unit: mm
+    spacing_a:
+      value: 150.0
+      unit: mm
+    diameter_b:
+      value: 10.0
+      unit: mm
+    spacing_b:
+      value: 200.0
+      unit: mm
+    edge_left: fixed
+    edge_right: fixed
+    edge_bottom: fixed
+    edge_top: fixed
+    concrete: C30
+    steel: HRB400
+    top_diameter:
+      value: 12.0
+      unit: mm
+    top_spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 13.0926323
+        unit: mm
+        rel_tol: 0.004
+      deflection_limit:
+        value: 27.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 48.4912306
+        unit: percent
+        rel_tol: 0.004
+      crack_a:
+        value: 0.0238006333
+        unit: mm
+        rel_tol: 0.008
+      crack_b:
+        value: 0.0332048069
+        unit: mm
+        rel_tol: 0.008
+      moment_a:
+        value: 5.56120137
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_b:
+        value: 4.57609707
+        unit: kN*m/m
+        rel_tol: 0.002
+      stress_a:
+        value: 106.158043
+        unit: MPa
+        rel_tol: 0.002
+      stress_b:
+        value: 127.563607
+        unit: MPa
+        rel_tol: 0.002
+      short_term_stiffness:
+        value: 1493.9648
+        unit: kN*m
+        rel_tol: 0.004
+      long_term_stiffness:
+        value: 746.9824
+        unit: kN*m
+        rel_tol: 0.004
+      edge_moment:
+        value: 12.8625666
+        unit: kN*m/m
+        rel_tol: 0.002
+      crack_edge:
+        value: 0.0820153509
+        unit: mm
+        rel_tol: 0.008
+      stress_edge:
+        value: 172.005534
+        unit: MPa
+        rel_tol: 0.002
+      crack_utilization:
+        value: 27.3384503
+        unit: percent
+        rel_tol: 0.008
+- id: R-3109-V2
+  title: Corner panel, two edges fixed
+  kind: hand_calculation
+  source: 'Ritz solution of the plate with polynomials, then the clauses by hand: GB/T 50010-2010 (2024 edition), 7.1.2, 7.1.4, 7.2.3, 7.2.5.'
+  inputs:
+    span_a:
+      value: 4.8
+      unit: m
+    span_b:
+      value: 4.2
+      unit: m
+    load:
+      value: 7.0
+      unit: kPa
+    thickness:
+      value: 120.0
+      unit: mm
+    diameter_a:
+      value: 10.0
+      unit: mm
+    spacing_a:
+      value: 200.0
+      unit: mm
+    diameter_b:
+      value: 10.0
+      unit: mm
+    spacing_b:
+      value: 150.0
+      unit: mm
+    edge_left: simple
+    edge_right: fixed
+    edge_bottom: simple
+    edge_top: fixed
+    concrete: C30
+    steel: HRB400
+    top_diameter:
+      value: 10.0
+      unit: mm
+    top_spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 13.256417
+        unit: mm
+        rel_tol: 0.004
+      deflection_limit:
+        value: 21.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 63.1257953
+        unit: percent
+        rel_tol: 0.004
+      crack_a:
+        value: 0.033675635
+        unit: mm
+        rel_tol: 0.008
+      crack_b:
+        value: 0.0244403362
+        unit: mm
+        rel_tol: 0.008
+      moment_a:
+        value: 3.75698697
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_b:
+        value: 4.71751238
+        unit: kN*m/m
+        rel_tol: 0.002
+      stress_a:
+        value: 129.372397
+        unit: MPa
+        rel_tol: 0.002
+      stress_b:
+        value: 109.011312
+        unit: MPa
+        rel_tol: 0.002
+      short_term_stiffness:
+        value: 922.984014
+        unit: kN*m
+        rel_tol: 0.004
+      long_term_stiffness:
+        value: 461.492007
+        unit: kN*m
+        rel_tol: 0.004
+      edge_moment:
+        value: 10.1177087
+        unit: kN*m/m
+        rel_tol: 0.002
+      crack_edge:
+        value: 0.141837596
+        unit: mm
+        rel_tol: 0.008
+      stress_edge:
+        value: 233.797945
+        unit: MPa
+        rel_tol: 0.002
+      crack_utilization:
+        value: 47.2791987
+        unit: percent
+        rel_tol: 0.008
+- id: R-3109-V3
+  title: Single slab on four simple edges, long side along a
+  kind: hand_calculation
+  source: 'Ritz solution of the plate with polynomials, then the clauses by hand: GB/T 50010-2010 (2024 edition), 7.1.2, 7.1.4, 7.2.3, 7.2.5.'
+  inputs:
+    span_a:
+      value: 6.0
+      unit: m
+    span_b:
+      value: 4.5
+      unit: m
+    load:
+      value: 6.5
+      unit: kPa
+    thickness:
+      value: 150.0
+      unit: mm
+    diameter_a:
+      value: 10.0
+      unit: mm
+    spacing_a:
+      value: 200.0
+      unit: mm
+    diameter_b:
+      value: 12.0
+      unit: mm
+    spacing_b:
+      value: 150.0
+      unit: mm
+    edge_left: simple
+    edge_right: simple
+    edge_bottom: simple
+    edge_top: simple
+    concrete: C40
+    steel: HRB400
+    allowed_width:
+      value: 0.2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 19.6727598
+        unit: mm
+        rel_tol: 0.004
+      deflection_limit:
+        value: 22.5
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 87.4344878
+        unit: percent
+        rel_tol: 0.004
+      crack_a:
+        value: 0.0402563253
+        unit: mm
+        rel_tol: 0.008
+      crack_b:
+        value: 0.0280441817
+        unit: mm
+        rel_tol: 0.008
+      moment_a:
+        value: 5.80945585
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_b:
+        value: 8.99358496
+        unit: kN*m/m
+        rel_tol: 0.002
+      stress_a:
+        value: 150.479685
+        unit: MPa
+        rel_tol: 0.002
+      stress_b:
+        value: 110.56834
+        unit: MPa
+        rel_tol: 0.002
+      short_term_stiffness:
+        value: 1796.25105
+        unit: kN*m
+        rel_tol: 0.004
+      long_term_stiffness:
+        value: 898.125527
+        unit: kN*m
+        rel_tol: 0.004
+      crack_utilization:
+        value: 20.1281627
+        unit: percent
+        rel_tol: 0.008
+- id: R-3109-B1
+  title: 'Little load: the slab is not cracked, the stiffness stops at that of the plain section'
+  kind: boundary
+  source: 'Ritz solution of the plate with polynomials, then the clauses by hand: GB/T 50010-2010 (2024 edition), 7.1.2, 7.1.4, 7.2.3, 7.2.5.'
+  inputs:
+    span_a:
+      value: 4.0
+      unit: m
+    span_b:
+      value: 4.0
+      unit: m
+    load:
+      value: 4.0
+      unit: kPa
+    thickness:
+      value: 150.0
+      unit: mm
+    diameter_a:
+      value: 8.0
+      unit: mm
+    spacing_a:
+      value: 200.0
+      unit: mm
+    diameter_b:
+      value: 8.0
+      unit: mm
+    spacing_b:
+      value: 200.0
+      unit: mm
+    edge_left: fixed
+    edge_right: fixed
+    edge_bottom: fixed
+    edge_top: fixed
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 1.90751656
+        unit: mm
+        rel_tol: 0.004
+      deflection_limit:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 9.5375828
+        unit: percent
+        rel_tol: 0.004
+      crack_a:
+        value: 0.00951850891
+        unit: mm
+        rel_tol: 0.008
+      crack_b:
+        value: 0.0116784417
+        unit: mm
+        rel_tol: 0.008
+      moment_a:
+        value: 1.35314646
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_b:
+        value: 1.35314646
+        unit: kN*m/m
+        rel_tol: 0.002
+      stress_a:
+        value: 49.1151131
+        unit: MPa
+        rel_tol: 0.002
+      stress_b:
+        value: 52.4449512
+        unit: MPa
+        rel_tol: 0.002
+      short_term_stiffness:
+        value: 1358.50616
+        unit: kN*m
+        rel_tol: 0.004
+      long_term_stiffness:
+        value: 679.253081
+        unit: kN*m
+        rel_tol: 0.004
+      edge_moment:
+        value: 3.28639155
+        unit: kN*m/m
+        rel_tol: 0.002
+      crack_utilization:
+        value: 3.89281391
+        unit: percent
+        rel_tol: 0.008
+- id: R-3109-B2
+  title: 'Thin slab over a span above 7 m, strict limit: too soft and too wide cracks'
+  kind: boundary
+  source: 'Ritz solution of the plate with polynomials, then the clauses by hand: GB/T 50010-2010 (2024 edition), 7.1.2, 7.1.4, 7.2.3, 7.2.5.'
+  inputs:
+    span_a:
+      value: 7.5
+      unit: m
+    span_b:
+      value: 8.0
+      unit: m
+    load:
+      value: 7.5
+      unit: kPa
+    thickness:
+      value: 180.0
+      unit: mm
+    diameter_a:
+      value: 12.0
+      unit: mm
+    spacing_a:
+      value: 130.0
+      unit: mm
+    diameter_b:
+      value: 12.0
+      unit: mm
+    spacing_b:
+      value: 150.0
+      unit: mm
+    edge_left: simple
+    edge_right: simple
+    edge_bottom: simple
+    edge_top: simple
+    concrete: C30
+    steel: HRB400
+    cover:
+      value: 30.0
+      unit: mm
+    allowed_width:
+      value: 0.15
+      unit: mm
+    strict_limit: 'yes'
+  expect:
+    warnings:
+    - crack_too_wide
+    - deflection_too_large
+    results:
+      deflection:
+        value: 83.4429215
+        unit: mm
+        rel_tol: 0.004
+      deflection_limit:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 333.771686
+        unit: percent
+        rel_tol: 0.004
+      crack_a:
+        value: 0.115581578
+        unit: mm
+        rel_tol: 0.008
+      crack_b:
+        value: 0.182022805
+        unit: mm
+        rel_tol: 0.008
+      moment_a:
+        value: 20.8241724
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_b:
+        value: 18.8633756
+        unit: kN*m/m
+        rel_tol: 0.002
+      stress_a:
+        value: 191.063172
+        unit: MPa
+        rel_tol: 0.002
+      stress_b:
+        value: 217.853787
+        unit: MPa
+        rel_tol: 0.002
+      short_term_stiffness:
+        value: 2617.50934
+        unit: kN*m
+        rel_tol: 0.004
+      long_term_stiffness:
+        value: 1308.75467
+        unit: kN*m
+        rel_tol: 0.004
+      crack_utilization:
+        value: 121.348537
+        unit: percent
+        rel_tol: 0.008
+- id: R-3109-R1
+  title: One-way slab
+  kind: reject
+  source: From l_2/l_1 = 3 on the slab works one way.
+  inputs:
+    span_a: &id001
+      value: 5.4
+      unit: m
+    span_b:
+      value: 16.5
+      unit: m
+    load: &id002
+      value: 7.5
+      unit: kPa
+    thickness: &id003
+      value: 140.0
+      unit: mm
+    diameter_a: &id004
+      value: 10.0
+      unit: mm
+    spacing_a: &id005
+      value: 150.0
+      unit: mm
+    diameter_b: &id006
+      value: 10.0
+      unit: mm
+    spacing_b: &id007
+      value: 200.0
+      unit: mm
+    edge_left: fixed
+    edge_right: fixed
+    edge_bottom: fixed
+    edge_top: fixed
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-3109-R2
+  title: Top bars without a spacing
+  kind: reject
+  source: Both are needed.
+  inputs:
+    span_a: *id001
+    span_b:
+      value: 6.0
+      unit: m
+    load: *id002
+    thickness: *id003
+    diameter_a: *id004
+    spacing_a: *id005
+    diameter_b: *id006
+    spacing_b: *id007
+    edge_left: fixed
+    edge_right: fixed
+    edge_bottom: fixed
+    edge_top: fixed
+    concrete: C30
+    steel: HRB400
+    top_diameter:
+      value: 10.0
+      unit: mm
+  expect_error: missing_input
+- id: R-3109-R3
+  title: Top bars on simple edges
+  kind: reject
+  source: There is no top moment.
+  inputs:
+    span_a:
+      value: 5.4
+      unit: m
+    span_b:
+      value: 6.0
+      unit: m
+    load:
+      value: 7.5
+      unit: kPa
+    thickness:
+      value: 140.0
+      unit: mm
+    diameter_a:
+      value: 10.0
+      unit: mm
+    spacing_a:
+      value: 150.0
+      unit: mm
+    diameter_b:
+      value: 10.0
+      unit: mm
+    spacing_b:
+      value: 200.0
+      unit: mm
+    edge_left: simple
+    edge_right: simple
+    edge_bottom: simple
+    edge_top: simple
+    concrete: C30
+    steel: HRB400
+    top_diameter:
+      value: 10.0
+      unit: mm
+    top_spacing:
+      value: 150.0
+      unit: mm
+  expect_error: invalid_value

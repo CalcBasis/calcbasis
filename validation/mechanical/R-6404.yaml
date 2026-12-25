@@ -1,0 +1,312 @@
+calculation: mechanical/R-6404
+cases:
+- id: R-6404-V1
+  title: Bars of 16 mm in a beam
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 4.2.7, 8.3.1 and 8.4.6. Stirrups counted one by one.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    lap_length:
+      value: 790.0
+      unit: mm
+    bars_in_bundle: 1
+    member: beam_column
+    compression: 'no'
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_count:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bundle_area:
+        value: 201.06193
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_count:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6404-V2
+  title: Bundle of two bars of 16 mm
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 4.2.7, 8.3.1 and 8.4.6. Stirrups counted one by one.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    lap_length:
+      value: 1100.0
+      unit: mm
+    bars_in_bundle: 2
+    member: beam_column
+    compression: 'no'
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 22.627417
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 5.65685425
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_count:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bundle_area:
+        value: 402.12386
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_count:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6404-V3
+  title: Slab bars of two sizes
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 4.2.7, 8.3.1 and 8.4.6. Stirrups counted one by one.
+  inputs:
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    lap_length:
+      value: 500.0
+      unit: mm
+    bars_in_bundle: 1
+    member: slab_wall
+    compression: 'no'
+    smallest_diameter:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_count:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bundle_area:
+        value: 113.097336
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6404-B1
+  title: Compression bars of 28 mm
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 4.2.7, 8.3.1 and 8.4.6. Stirrups counted one by one.
+  inputs:
+    bar_diameter:
+      value: 28.0
+      unit: mm
+    lap_length:
+      value: 1000.0
+      unit: mm
+    bars_in_bundle: 1
+    member: beam_column
+    compression: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_count:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bundle_area:
+        value: 615.75216
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_count:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_stirrups:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6404-B2
+  title: Three bars of 28 mm, the largest bundle
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 4.2.7, 8.3.1 and 8.4.6. Stirrups counted one by one.
+  inputs:
+    bar_diameter:
+      value: 28.0
+      unit: mm
+    lap_length:
+      value: 2000.0
+      unit: mm
+    bars_in_bundle: 3
+    member: beam_column
+    compression: 'no'
+  expect:
+    warnings:
+    - lap_not_advised
+    results:
+      equivalent_diameter:
+        value: 48.4974226
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 12.1243557
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_count:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bundle_area:
+        value: 1847.25648
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_count:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6404-B3
+  title: Tension bars of exactly 25 mm
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 4.2.7, 8.3.1 and 8.4.6. Stirrups counted one by one.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    lap_length:
+      value: 1200.0
+      unit: mm
+    bars_in_bundle: 1
+    member: beam_column
+    compression: 'no'
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 6.25
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_count:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bundle_area:
+        value: 490.873852
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_count:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6404-R1
+  title: Bundle of three bars of 32 mm
+  kind: reject
+  source: At most two are allowed.
+  inputs:
+    bar_diameter:
+      value: 32.0
+      unit: mm
+    lap_length:
+      value: 2000.0
+      unit: mm
+    bars_in_bundle: 3
+    member: beam_column
+    compression: 'no'
+  expect_error: out_of_scope
+- id: R-6404-R2
+  title: Bundle of bars of 36 mm
+  kind: reject
+  source: None is allowed.
+  inputs:
+    bar_diameter:
+      value: 36.0
+      unit: mm
+    lap_length:
+      value: 2000.0
+      unit: mm
+    bars_in_bundle: 2
+    member: beam_column
+    compression: 'no'
+  expect_error: out_of_scope
+- id: R-6404-R3
+  title: Thin bar above the thick one
+  kind: reject
+  source: They are swapped.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    lap_length:
+      value: 790.0
+      unit: mm
+    bars_in_bundle: 1
+    member: beam_column
+    compression: 'no'
+    smallest_diameter:
+      value: 20.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-6404-R4
+  title: No lap length
+  kind: reject
+  source: It is needed.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bars_in_bundle: 1
+    member: beam_column
+    compression: 'no'
+  expect_error: missing_input

@@ -1,0 +1,13 @@
+---
+/** Wall that bows out of its plane. Slots: q, h, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 274" role="img" aria-label="Cut through a thin wall between two floors. The dashed line shows how it would bow out under its load.">
+  <Defs />
+  <path d="M70 60 H350 V80 H70 Z M70 214 H350 V234 H70 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="200" y="80" width="20" height="134" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M210 80 C 214 112 252 120 252 147 C 252 174 214 182 210 214" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 4" /><line x1="210" y1="12" x2="210" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M196 80 H132 M196 214 H132" /><line x1="142" y1="82" x2="142" y2="212" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M200 226 V262 M220 226 V262" /><path d="M180 254 H198" marker-end="url(#ah)" /><path d="M240 254 H222" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.h} x={122} y={152} /><Sym s={l.t} x={252} y={260} /></g><g class="sym load"><Sym s={l.q} x={226} y={30} /></g>
+</svg>

@@ -1,0 +1,244 @@
+calculation: mechanical/C-9002
+cases:
+- id: C-9002-V1
+  title: Two piers with a tie beam, one leg in uplift
+  kind: cross_check
+  source: Plane frame of 68 beam elements with fixed feet and piers that do not get shorter.
+  inputs:
+    pier_height:
+      value: 3.0
+      unit: m
+    load_1:
+      value: 900.0
+      unit: kN
+    horizontal_1:
+      value: 80.0
+      unit: kN
+    load_2:
+      value: -300.0
+      unit: kN
+    horizontal_2:
+      value: 50.0
+      unit: kN
+    tie_beam: 'yes'
+    span:
+      value: 6.0
+      unit: m
+    pier_side:
+      value: 800.0
+      unit: mm
+    pier_width:
+      value: 800.0
+      unit: mm
+    beam_height:
+      value: 600.0
+      unit: mm
+    beam_width:
+      value: 300.0
+      unit: mm
+    beam_load:
+      value: 8.0
+      unit: kN/m
+  expect:
+    warnings:
+    - uplift
+    results:
+      foot_moment_1:
+        value: 155.834084
+        unit: kN*m
+        rel_tol: 0.001
+      foot_moment_2:
+        value: 169.965629
+        unit: kN*m
+        rel_tol: 0.001
+      beam_force:
+        value: -27.6449087
+        unit: kN
+        rel_tol: 0.001
+      beam_end_1:
+        value: 9.52466291
+        unit: kN*m
+        rel_tol: 0.002
+      beam_end_2:
+        value: -54.6756244
+        unit: kN*m
+        rel_tol: 0.002
+      beam_middle:
+        value: 13.4245193
+        unit: kN*m
+        rel_tol: 0.002
+      foot_shear_1:
+        value: 52.3550913
+        unit: kN
+        rel_tol: 0.001
+      foot_shear_2:
+        value: 77.6449087
+        unit: kN
+        rel_tol: 0.001
+      free_moment_1:
+        value: 240.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      foot_load_2:
+        value: -300.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-9002-V2
+  title: Legs pushed apart
+  kind: cross_check
+  source: The same frame; the beam is pulled and takes nearly the whole load.
+  inputs:
+    pier_height:
+      value: 2.5
+      unit: m
+    load_1:
+      value: 500.0
+      unit: kN
+    horizontal_1:
+      value: -60.0
+      unit: kN
+    load_2:
+      value: 500.0
+      unit: kN
+    horizontal_2:
+      value: 60.0
+      unit: kN
+    tie_beam: 'yes'
+    span:
+      value: 4.0
+      unit: m
+    pier_side:
+      value: 500.0
+      unit: mm
+    pier_width:
+      value: 600.0
+      unit: mm
+    beam_height:
+      value: 500.0
+      unit: mm
+    beam_width:
+      value: 250.0
+      unit: mm
+    beam_depth:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      foot_moment_1:
+        value: 5.40516777
+        unit: kN*m
+        rel_tol: 0.001
+      foot_moment_2:
+        value: -5.40516777
+        unit: kN*m
+        rel_tol: 0.001
+      beam_force:
+        value: 72.4131589
+        unit: kN
+        rel_tol: 0.001
+      beam_middle:
+        value: -3.33753399
+        unit: kN*m
+        rel_tol: 0.002
+- id: C-9002-V3
+  title: Leaning piers without a beam
+  kind: hand_calculation
+  source: M_1 = (−90 + 1000·0.1)·2 = 20, M_2 = (110 − 1000·0.1)·2 = 20 kN·m; upright −180 and 220.
+  inputs:
+    pier_height:
+      value: 2.0
+      unit: m
+    load_1:
+      value: 1000.0
+      unit: kN
+    horizontal_1:
+      value: -90.0
+      unit: kN
+    load_2:
+      value: 1000.0
+      unit: kN
+    horizontal_2:
+      value: 110.0
+      unit: kN
+    pier_slope:
+      value: 0.1
+      unit: '1'
+    pier_weight:
+      value: 30.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      foot_moment_1:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      foot_moment_2:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      foot_load_1:
+        value: 1030.0
+        unit: kN
+        rel_tol: 1.0e-06
+      line_load_1:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-9002-B1
+  title: Load exactly along the pier
+  kind: boundary
+  source: 'H = N·s on both sides: no bending.'
+  inputs:
+    pier_height:
+      value: 2.0
+      unit: m
+    load_1:
+      value: 1000.0
+      unit: kN
+    horizontal_1:
+      value: -100.0
+      unit: kN
+    load_2:
+      value: 800.0
+      unit: kN
+    horizontal_2:
+      value: 80.0
+      unit: kN
+    pier_slope:
+      value: 0.1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      foot_moment_1:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      foot_moment_2:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: C-9002-R1
+  title: Beam without a section
+  kind: reject
+  source: The sections are missing.
+  inputs:
+    pier_height:
+      value: 2.0
+      unit: m
+    load_1:
+      value: 1000.0
+      unit: kN
+    horizontal_1:
+      value: -100.0
+      unit: kN
+    load_2:
+      value: 800.0
+      unit: kN
+    horizontal_2:
+      value: 80.0
+      unit: kN
+    tie_beam: 'yes'
+  expect_error: missing_input

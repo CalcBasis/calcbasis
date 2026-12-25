@@ -1,0 +1,342 @@
+calculation: mechanical/M-4302
+cases:
+- id: M-4302-P1
+  title: Helical pair
+  kind: published
+  source: 'Shigley chapter 14, metric edition, example 14-5: J = 0.45·0.94 = 0.423 and 0.54·0.98 = 0.529, d_P =
+    49.075 mm, W_t = 645 N. The printed stress of 34.55 MPa does not follow from the printed terms, which give 24.5
+    MPa.'
+  inputs:
+    power:
+      value: 2.9828
+      unit: kW
+    pinion_speed:
+      value: 1800
+      unit: rpm
+    normal_module:
+      value: 2.5
+      unit: mm
+    pinion_teeth: 17
+    gear_teeth: 52
+    helix_angle:
+      value: 30
+      unit: deg
+    face_width:
+      value: 38.1
+      unit: mm
+    dynamic_factor: 1.404
+    distribution_factor: 1.208
+    size_factor: 1.043
+    pinion_bending_factor: 0.45
+    pinion_mate_factor: 0.94
+    gear_bending_factor: 0.54
+    gear_mate_factor: 0.98
+    pinion_allowable:
+      value: 248.525811765
+      unit: MPa
+  expect:
+    results:
+      pinion_diameter:
+        value: 49.075
+        unit: mm
+        rel_tol: 0.0001
+      force:
+        value: 0.6449
+        unit: kN
+        rel_tol: 0.001
+      pinion_geometry_used:
+        value: 0.423
+        unit: '1'
+        rel_tol: 1.0e-06
+      gear_geometry_used:
+        value: 0.529
+        unit: '1'
+        rel_tol: 0.001
+      pinion_stress:
+        value: 24.5209873
+        unit: MPa
+        rel_tol: 0.0001
+      gear_stress:
+        value: 19.6001089
+        unit: MPa
+        rel_tol: 0.0001
+      pinion_safety:
+        value: 10.1352286
+        unit: '1'
+        rel_tol: 0.0001
+- id: M-4302-P2
+  title: Spur pair
+  kind: published
+  source: 'Example 14-4: J = 0.30 and 0.40, K_s = 1.4708, σ_P = 64.44 MPa, S_FP = 3.856.'
+  inputs:
+    tangential_force:
+      value: 0.74467
+      unit: kN
+    normal_module:
+      value: 2.5
+      unit: mm
+    pinion_teeth: 17
+    gear_teeth: 52
+    face_width:
+      value: 38.1
+      unit: mm
+    dynamic_factor: 1.377
+    distribution_factor: 1.22
+    size_factor: 1.4708
+    pinion_bending_factor: 0.3
+    gear_bending_factor: 0.4
+    pinion_allowable:
+      value: 248.525811765
+      unit: MPa
+  expect:
+    results:
+      pinion_stress:
+        value: 64.44
+        unit: MPa
+        rel_tol: 0.002
+      pinion_safety:
+        value: 3.856
+        unit: '1'
+        rel_tol: 0.003
+- id: M-4302-H1
+  title: Spur pair with a thin rim on the gear
+  kind: hand_calculation
+  source: σ = W/(F·m·J); K_B = 1.3 for the gear; 200 and 180 MPa allowed.
+  inputs:
+    tangential_force:
+      value: 5
+      unit: kN
+    normal_module:
+      value: 4
+      unit: mm
+    pinion_teeth: 20
+    gear_teeth: 60
+    face_width:
+      value: 40
+      unit: mm
+    dynamic_factor: 1.2
+    distribution_factor: 1.3
+    pinion_bending_factor: 0.33
+    gear_bending_factor: 0.41
+    gear_rim_factor: 1.3
+    pinion_allowable:
+      value: 200
+      unit: MPa
+    gear_allowable:
+      value: 180
+      unit: MPa
+  expect:
+    results:
+      pinion_stress:
+        value: 147.727273
+        unit: MPa
+        rel_tol: 1.0e-06
+      gear_stress:
+        value: 154.573171
+        unit: MPa
+        rel_tol: 1.0e-06
+      pinion_safety:
+        value: 1.35384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      gear_safety:
+        value: 1.16449704
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_force:
+        value: 5.82248521
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-4302-X1
+  title: Power or force
+  kind: cross_check
+  source: P = W·v with v = 4.189 m/s gives the same stress.
+  inputs:
+    normal_module:
+      value: 4
+      unit: mm
+    pinion_teeth: 20
+    gear_teeth: 60
+    face_width:
+      value: 40
+      unit: mm
+    dynamic_factor: 1.2
+    distribution_factor: 1.3
+    pinion_bending_factor: 0.33
+    gear_bending_factor: 0.41
+    power:
+      value: 20.9439510239
+      unit: kW
+    pinion_speed:
+      value: 1000
+      unit: rpm
+    pinion_allowable:
+      value: 200
+      unit: MPa
+  expect:
+    results:
+      pinion_stress:
+        value: 147.727273
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_power:
+        value: 28.3548875
+        unit: kW
+        rel_tol: 1.0e-06
+      pitch_line_velocity:
+        value: 4.1887902
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-4302-X2
+  title: Helical teeth in the transverse section
+  kind: cross_check
+  source: The transverse module m_n/cos ψ makes the pinion larger and the stress smaller by cos ψ at the same force.
+  inputs:
+    tangential_force:
+      value: 5
+      unit: kN
+    normal_module:
+      value: 4
+      unit: mm
+    pinion_teeth: 20
+    gear_teeth: 60
+    face_width:
+      value: 40
+      unit: mm
+    dynamic_factor: 1.2
+    distribution_factor: 1.3
+    pinion_bending_factor: 0.33
+    gear_bending_factor: 0.41
+    helix_angle:
+      value: 20
+      unit: deg
+  expect:
+    results:
+      pinion_stress:
+        value: 138.818228
+        unit: MPa
+        rel_tol: 1.0e-06
+      pinion_diameter:
+        value: 85.1342218
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4302-B1
+  title: Overloaded gear
+  kind: boundary
+  source: 100 MPa allowed.
+  inputs:
+    tangential_force:
+      value: 5
+      unit: kN
+    normal_module:
+      value: 4
+      unit: mm
+    pinion_teeth: 20
+    gear_teeth: 60
+    face_width:
+      value: 40
+      unit: mm
+    dynamic_factor: 1.2
+    distribution_factor: 1.3
+    pinion_bending_factor: 0.33
+    gear_bending_factor: 0.41
+    gear_allowable:
+      value: 100
+      unit: MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      gear_safety:
+        value: 0.841025641
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4302-B2
+  title: Equal gears
+  kind: boundary
+  source: Ratio 1, the same J.
+  inputs:
+    tangential_force:
+      value: 5
+      unit: kN
+    normal_module:
+      value: 4
+      unit: mm
+    pinion_teeth: 20
+    gear_teeth: 20
+    face_width:
+      value: 40
+      unit: mm
+    dynamic_factor: 1.2
+    distribution_factor: 1.3
+    pinion_bending_factor: 0.33
+    gear_bending_factor: 0.33
+  expect:
+    results:
+      gear_stress:
+        value: 147.727273
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-4302-R1
+  title: Geometry factor above 1
+  kind: reject
+  source: A Lewis factor or a typing slip.
+  inputs:
+    tangential_force:
+      value: 5
+      unit: kN
+    normal_module:
+      value: 4
+      unit: mm
+    pinion_teeth: 20
+    gear_teeth: 60
+    face_width:
+      value: 40
+      unit: mm
+    dynamic_factor: 1.2
+    distribution_factor: 1.3
+    pinion_bending_factor: 3.3
+    gear_bending_factor: 0.41
+  expect_error: invalid_value
+- id: M-4302-R2
+  title: Broken number of teeth
+  kind: reject
+  source: 20.5 teeth.
+  inputs:
+    tangential_force:
+      value: 5
+      unit: kN
+    normal_module:
+      value: 4
+      unit: mm
+    pinion_teeth: 20.5
+    gear_teeth: 60
+    face_width:
+      value: 40
+      unit: mm
+    dynamic_factor: 1.2
+    distribution_factor: 1.3
+    pinion_bending_factor: 0.33
+    gear_bending_factor: 0.41
+  expect_error: invalid_value
+- id: M-4302-R3
+  title: Very wide
+  kind: reject
+  source: 200 mm on an 80 mm pinion.
+  inputs:
+    tangential_force:
+      value: 5
+      unit: kN
+    normal_module:
+      value: 4
+      unit: mm
+    pinion_teeth: 20
+    gear_teeth: 60
+    face_width:
+      value: 200
+      unit: mm
+    dynamic_factor: 1.2
+    distribution_factor: 1.3
+    pinion_bending_factor: 0.33
+    gear_bending_factor: 0.41
+  expect_error: out_of_scope

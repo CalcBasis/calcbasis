@@ -1,0 +1,430 @@
+calculation: mechanical/R-5204
+cases:
+- id: R-5204-V1
+  title: Short beam lowered to 87 %
+  kind: hand_calculation
+  source: JGJ 3-2010, 7.2.21, 7.2.22, 7.2.26 with its commentary. Factor from a root search on the shear force.
+  inputs:
+    concrete: C40
+    seismic_grade: two
+    intensity: '8_9'
+    moments:
+      value: 500.0
+      unit: kN*m
+    clear_span:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 660.0
+      unit: mm
+    gravity_shear:
+      value: 10.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.869835294
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowered_moments:
+        value: 434.917647
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lowered_shear:
+        value: 444.917647
+        unit: kN
+        rel_tol: 1.0e-06
+      least_moments:
+        value: 250.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 57.4821467
+        unit: percent
+        rel_tol: 1.0e-06
+      first_shear:
+        value: 510.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 444.917647
+        unit: kN
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.71428571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5204-V2
+  title: Long beam, elastic moments given
+  kind: hand_calculation
+  source: JGJ 3-2010, 7.2.21, 7.2.22, 7.2.26 with its commentary. Factor from a root search on the shear force.
+  inputs:
+    concrete: C35
+    seismic_grade: one
+    intensity: '8_9'
+    moments:
+      value: 900.0
+      unit: kN*m
+    clear_span:
+      value: 2000.0
+      unit: mm
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 555.0
+      unit: mm
+    gravity_shear:
+      value: 30.0
+      unit: kN
+    elastic_moments:
+      value: 1050.0
+      unit: kN*m
+    wind_moments:
+      value: 150.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.880693816
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowered_moments:
+        value: 792.624434
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lowered_shear:
+        value: 545.205882
+        unit: kN
+        rel_tol: 1.0e-06
+      least_moments:
+        value: 525.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 66.2356568
+        unit: percent
+        rel_tol: 1.0e-06
+      first_shear:
+        value: 615.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 545.205882
+        unit: kN
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5204-V3
+  title: Intensity 7, grade three
+  kind: hand_calculation
+  source: JGJ 3-2010, 7.2.21, 7.2.22, 7.2.26 with its commentary. Factor from a root search on the shear force.
+  inputs:
+    concrete: C40
+    seismic_grade: three
+    intensity: '6_7'
+    moments:
+      value: 700.0
+      unit: kN*m
+    clear_span:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    gravity_shear:
+      value: 15.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.890030558
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowered_moments:
+        value: 623.02139
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lowered_shear:
+        value: 471.882353
+        unit: kN
+        rel_tol: 1.0e-06
+      least_moments:
+        value: 560.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 89.8845543
+        unit: percent
+        rel_tol: 1.0e-06
+      first_shear:
+        value: 528.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 471.882353
+        unit: kN
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5204-B1
+  title: Limit not reached
+  kind: boundary
+  source: JGJ 3-2010, 7.2.21, 7.2.22, 7.2.26 with its commentary. Factor from a root search on the shear force.
+  inputs:
+    concrete: C40
+    seismic_grade: two
+    intensity: '8_9'
+    moments:
+      value: 150.0
+      unit: kN*m
+    clear_span:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    gravity_shear:
+      value: 10.0
+      unit: kN
+  expect:
+    warnings:
+    - no_change_needed
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowered_moments:
+        value: 150.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lowered_shear:
+        value: 130.0
+        unit: kN
+        rel_tol: 1.0e-06
+      least_moments:
+        value: 75.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 12.9903209
+        unit: percent
+        rel_tol: 1.0e-06
+      first_shear:
+        value: 130.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 471.882353
+        unit: kN
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5204-B2
+  title: Lowered too far
+  kind: boundary
+  source: JGJ 3-2010, 7.2.21, 7.2.22, 7.2.26 with its commentary. Factor from a root search on the shear force.
+  inputs:
+    concrete: C40
+    seismic_grade: two
+    intensity: '6_7'
+    moments:
+      value: 700.0
+      unit: kN*m
+    clear_span:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 660.0
+      unit: mm
+    gravity_shear:
+      value: 10.0
+      unit: kN
+  expect:
+    warnings:
+    - lowered_too_far
+    results:
+      reduction_factor:
+        value: 0.621310924
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowered_moments:
+        value: 434.917647
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lowered_shear:
+        value: 444.917647
+        unit: kN
+        rel_tol: 1.0e-06
+      least_moments:
+        value: 560.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 128.760009
+        unit: percent
+        rel_tol: 1.0e-06
+      first_shear:
+        value: 710.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 444.917647
+        unit: kN
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.71428571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5204-B3
+  title: Wind governs the least value
+  kind: boundary
+  source: JGJ 3-2010, 7.2.21, 7.2.22, 7.2.26 with its commentary. Factor from a root search on the shear force.
+  inputs:
+    concrete: C40
+    seismic_grade: two
+    intensity: '8_9'
+    moments:
+      value: 500.0
+      unit: kN*m
+    clear_span:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 660.0
+      unit: mm
+    gravity_shear:
+      value: 10.0
+      unit: kN
+    wind_moments:
+      value: 400.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.869835294
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowered_moments:
+        value: 434.917647
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lowered_shear:
+        value: 444.917647
+        unit: kN
+        rel_tol: 1.0e-06
+      least_moments:
+        value: 400.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 91.9714348
+        unit: percent
+        rel_tol: 1.0e-06
+      first_shear:
+        value: 510.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 444.917647
+        unit: kN
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.71428571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5204-R1
+  title: Gravity alone above the limit
+  kind: reject
+  source: Lowering the moments cannot help.
+  inputs:
+    concrete: C30
+    seismic_grade: two
+    intensity: '8_9'
+    moments:
+      value: 300.0
+      unit: kN*m
+    clear_span:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 660.0
+      unit: mm
+    gravity_shear:
+      value: 900.0
+      unit: kN
+  expect_error: out_of_scope
+- id: R-5204-R2
+  title: No moments
+  kind: reject
+  source: They are needed.
+  inputs:
+    concrete: C30
+    seismic_grade: two
+    intensity: '8_9'
+    clear_span:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 660.0
+      unit: mm
+    gravity_shear:
+      value: 10.0
+      unit: kN
+  expect_error: missing_input

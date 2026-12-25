@@ -1,0 +1,15 @@
+---
+/** Mast of a tower crane on a cap with piles, section. Slots: F, V, M, h, bm, G, s, N, Nt. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 340" role="img" aria-label="The mast of a crane stands on a concrete cap. One pile is pressed and the other can be pulled.">
+  <Defs />
+  <rect x="10" y="130" width="420" height="190" fill="#efe6d5" /><path d="M10 130 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="96" y="190" width="28" height="110" fill="#cfd6d9" stroke="#3a4a52" stroke-width="1.6" /><rect x="316" y="190" width="28" height="110" fill="#cfd6d9" stroke="#3a4a52" stroke-width="1.6" /><rect x="70" y="130" width="300" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M190 130 V20 M250 130 V20 M190 130 L250 100 L190 70 L250 40 M190 40 L250 70 L190 100 L250 130 M190 100 H250 M190 70 H250 M190 40 H250" fill="none" stroke="#3a4a52" stroke-width="3" />
+  {l.F && <line x1="220" y1="4" x2="220" y2="52" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.V && <line x1="128" y1="116" x2="186" y2="116" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.M && <path d="M164 92 A56 56 0 0 1 270.4 67.4" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.N && <line x1="330" y1="328" x2="330" y2="304" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.Nt && <line x1="110" y1="304" x2="110" y2="330" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.h && <g><path d="M374 190 H410" /><line x1="396" y1="132" x2="396" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.bm && <g><path d="M190 134 V166 M250 134 V166" /><line x1="192" y1="158" x2="248" y2="158" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.s && <g><path d="M110 194 V256 M330 194 V256" stroke-dasharray="10 4 2 4" /><line x1="112" y1="248" x2="328" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.h} x={412} y={166} /><Sym s={l.bm} x={220} y={180} /><Sym s={l.s} x={220} y={240} /></g><g class="sym load"><Sym s={l.F} x={238} y={16} /><Sym s={l.V} x={118} y={104} /><Sym s={l.M} x={296} y={66} /><Sym s={l.G} x={92} y={166} /><Sym s={l.N} x={356} y={322} /><Sym s={l.Nt} x={44} y={322} /></g>
+</svg>

@@ -1,0 +1,549 @@
+calculation: mechanical/R-8303
+cases:
+- id: R-8303-V1
+  title: Floor panel of 60 mm at C20
+  kind: hand_calculation
+  source: W = 1000·60²/6 = 600000 mm³; 0.6e6/600000 = 1.0 MPa; f'_tk = 1.54 MPa.
+  inputs:
+    cube_strength:
+      value: 20.0
+      unit: MPa
+    moment:
+      value: 0.6
+      unit: kN*m
+    area:
+      value: 60000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 600000.0
+      unit: mm**3
+    top_modulus:
+      value: 600000.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      bottom_stress:
+        value: -1.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: 1.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 1.54
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 64.93506
+        unit: percent
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 10.72
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-8303-V2
+  title: Prestressed slab on lifting
+  kind: hand_calculation
+  source: GB 50666-2011, 9.2.3, with stresses as N/A + M·y/I
+  inputs:
+    cube_strength:
+      value: 32.0
+      unit: MPa
+    moment:
+      value: 6.0
+      unit: kN*m
+    area:
+      value: 180000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 4500000.0
+      unit: mm**3
+    top_modulus:
+      value: 4500000.0
+      unit: mm**3
+    prestress:
+      value: 480.0
+      unit: kN
+    prestress_offset:
+      value: 35.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bottom_stress:
+        value: 5.06666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: 0.266666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression:
+        value: 5.06666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      compression_strength:
+        value: 21.42
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_strength:
+        value: 2.086
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 17.136
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.086
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 29.5673825
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: R-8303-V3
+  title: End of a prestressed member
+  kind: hand_calculation
+  source: GB 50666-2011, 9.2.3, with stresses as N/A + M·y/I
+  inputs:
+    cube_strength:
+      value: 37.5
+      unit: MPa
+    moment:
+      value: -1.0
+      unit: kN*m
+    area:
+      value: 144000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 2880000.0
+      unit: mm**3
+    top_modulus:
+      value: 2880000.0
+      unit: mm**3
+    prestress:
+      value: 900.0
+      unit: kN
+    prestress_offset:
+      value: 27.0
+      unit: mm
+    end_section: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      bottom_stress:
+        value: 15.0347222
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: -2.53472222
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression:
+        value: 15.0347222
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension:
+        value: 2.53472222
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_strength:
+        value: 25.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_strength:
+        value: 2.295
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 20.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.754
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 74.8741147
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 92.0378439
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8303-V4
+  title: Beam that may crack
+  kind: cross_check
+  source: GB 50666-2011, 9.2.3, with stresses as N/A + M·y/I
+  inputs:
+    cube_strength:
+      value: 24.0
+      unit: MPa
+    moment:
+      value: 70.0
+      unit: kN*m
+    area:
+      value: 125000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 10416666.6667
+      unit: mm**3
+    top_modulus:
+      value: 10416666.6667
+      unit: mm**3
+    bars:
+      value: 1256.0
+      unit: mm**2
+    effective_depth:
+      value: 455.0
+      unit: mm
+    cracks_allowed: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      bottom_stress:
+        value: -6.72
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: 6.72
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression:
+        value: 6.72
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension:
+        value: 6.72
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_strength:
+        value: 16.04
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_strength:
+        value: 1.732
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 12.832
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 1.732
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 52.3690773
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 387.990762
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 140.791926
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_limit:
+        value: 280.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 50.2828309
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8303-B1
+  title: Cracks although none are wanted
+  kind: boundary
+  source: GB 50666-2011, 9.2.3, with stresses as N/A + M·y/I
+  inputs:
+    cube_strength:
+      value: 20.0
+      unit: MPa
+    moment:
+      value: 1.2
+      unit: kN*m
+    area:
+      value: 60000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 600000.0
+      unit: mm**3
+    top_modulus:
+      value: 600000.0
+      unit: mm**3
+  expect:
+    warnings:
+    - cracks
+    results:
+      bottom_stress:
+        value: -2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_strength:
+        value: 13.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_strength:
+        value: 1.54
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 10.72
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 1.54
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 18.6567164
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 129.87013
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8303-B2
+  title: Steel stress too high
+  kind: boundary
+  source: GB 50666-2011, 9.2.3, with stresses as N/A + M·y/I
+  inputs:
+    cube_strength:
+      value: 24.0
+      unit: MPa
+    moment:
+      value: 150.0
+      unit: kN*m
+    area:
+      value: 125000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 10416666.6667
+      unit: mm**3
+    top_modulus:
+      value: 10416666.6667
+      unit: mm**3
+    bars:
+      value: 942.0
+      unit: mm**2
+    effective_depth:
+      value: 455.0
+      unit: mm
+    cracks_allowed: 'yes'
+    steel: HRB500
+  expect:
+    warnings:
+    - steel_stress
+    results:
+      bottom_stress:
+        value: -14.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: 14.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression:
+        value: 14.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension:
+        value: 14.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_strength:
+        value: 16.04
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_strength:
+        value: 1.732
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 12.832
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 1.732
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 112.219451
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 831.408776
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 402.262647
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_limit:
+        value: 350.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 114.932185
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8303-B3
+  title: Concrete too young for the prestress
+  kind: boundary
+  source: GB 50666-2011, 9.2.3, with stresses as N/A + M·y/I
+  inputs:
+    cube_strength:
+      value: 22.0
+      unit: MPa
+    moment:
+      value: 0.0
+      unit: kN*m
+    area:
+      value: 120000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 2400000.0
+      unit: mm**3
+    top_modulus:
+      value: 2400000.0
+      unit: mm**3
+    prestress:
+      value: 1600.0
+      unit: kN
+    prestress_offset:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - crushing
+    results:
+      bottom_stress:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: 6.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      compression_strength:
+        value: 14.72
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_strength:
+        value: 1.636
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 11.776
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 1.636
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 169.836957
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: R-8303-R1
+  title: Very young concrete
+  kind: reject
+  source: The table starts at C20.
+  inputs:
+    cube_strength:
+      value: 15.0
+      unit: MPa
+    moment:
+      value: 0.6
+      unit: kN*m
+    area:
+      value: 60000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 600000.0
+      unit: mm**3
+    top_modulus:
+      value: 600000.0
+      unit: mm**3
+  expect_error: out_of_scope
+- id: R-8303-R2
+  title: Cracks allowed without steel
+  kind: reject
+  source: Steel must be given.
+  inputs:
+    cube_strength:
+      value: 20.0
+      unit: MPa
+    moment:
+      value: 0.6
+      unit: kN*m
+    area:
+      value: 60000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 600000.0
+      unit: mm**3
+    top_modulus:
+      value: 600000.0
+      unit: mm**3
+    cracks_allowed: 'yes'
+  expect_error: missing_input
+- id: R-8303-R3
+  title: End section without tendons
+  kind: reject
+  source: The higher limit needs prestress.
+  inputs:
+    cube_strength:
+      value: 20.0
+      unit: MPa
+    moment:
+      value: 0.6
+      unit: kN*m
+    area:
+      value: 60000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 600000.0
+      unit: mm**3
+    top_modulus:
+      value: 600000.0
+      unit: mm**3
+    end_section: 'yes'
+  expect_error: invalid_value

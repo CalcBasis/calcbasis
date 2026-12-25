@@ -1,0 +1,276 @@
+calculation: mechanical/K-4016
+cases:
+- id: K-4016-V1
+  title: Wide load that is still clear
+  kind: cross_check
+  source: Distance of the load corner from the line of the boom edge, solved for its roots, in the script of this
+    page.
+  inputs:
+    boom_length:
+      value: 36.0
+      unit: m
+    boom_angle:
+      value: 65.0
+      unit: deg
+    boom_depth:
+      value: 1.6
+      unit: m
+    foot_height:
+      value: 2.0
+      unit: m
+    hook_drop:
+      value: 6.0
+      unit: m
+    sling_height:
+      value: 5.0
+      unit: m
+    load_width:
+      value: 6.0
+      unit: m
+    load_height:
+      value: 2.5
+      unit: m
+    least_clearance:
+      value: 0.5
+      unit: m
+    obstacle_height:
+      value: 15.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      clearance:
+        value: 1.12987752
+        unit: m
+        rel_tol: 1.0e-08
+      least_drop:
+        value: 9.50958282
+        unit: m
+        rel_tol: 1.0e-08
+      head_height:
+        value: 34.6270803
+        unit: m
+        rel_tol: 1.0e-06
+      bottom_height:
+        value: 21.1270803
+        unit: m
+        rel_tol: 1.0e-06
+      highest_bottom:
+        value: 22.6174975
+        unit: m
+        rel_tol: 1.0e-06
+      widest_load:
+        value: 7.38998589
+        unit: m
+        rel_tol: 1.0e-08
+      obstacle_room:
+        value: 7.61749751
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-4016-V2
+  title: Load too high at a steep boom
+  kind: cross_check
+  source: Distance of the load corner from the line of the boom edge, solved for its roots, in the script of this
+    page.
+  inputs:
+    boom_length:
+      value: 36.0
+      unit: m
+    boom_angle:
+      value: 76.0
+      unit: deg
+    boom_depth:
+      value: 1.6
+      unit: m
+    foot_height:
+      value: 2.0
+      unit: m
+    hook_drop:
+      value: 4.0
+      unit: m
+    sling_height:
+      value: 5.0
+      unit: m
+    load_width:
+      value: 6.0
+      unit: m
+    load_height:
+      value: 2.5
+      unit: m
+    least_clearance:
+      value: 0.5
+      unit: m
+    head_offset:
+      value: 0.6
+      unit: m
+  expect:
+    warnings:
+    - load_hits_boom
+    results:
+      clearance:
+        value: -0.951412683
+        unit: m
+        rel_tol: 1.0e-08
+      least_drop:
+        value: 14.9995094
+        unit: m
+        rel_tol: 1.0e-08
+      head_height:
+        value: 36.9306461
+        unit: m
+        rel_tol: 1.0e-06
+      bottom_height:
+        value: 25.4306461
+        unit: m
+        rel_tol: 1.0e-06
+      highest_bottom:
+        value: 19.4311368
+        unit: m
+        rel_tol: 1.0e-06
+      widest_load:
+        value: 3.00830861
+        unit: m
+        rel_tol: 1.0e-08
+- id: K-4016-V3
+  title: Roof that is too high
+  kind: cross_check
+  source: Distance of the load corner from the line of the boom edge, solved for its roots, in the script of this
+    page.
+  inputs:
+    boom_length:
+      value: 36.0
+      unit: m
+    boom_angle:
+      value: 65.0
+      unit: deg
+    boom_depth:
+      value: 1.6
+      unit: m
+    foot_height:
+      value: 2.0
+      unit: m
+    hook_drop:
+      value: 6.0
+      unit: m
+    sling_height:
+      value: 5.0
+      unit: m
+    load_width:
+      value: 6.0
+      unit: m
+    load_height:
+      value: 2.5
+      unit: m
+    least_clearance:
+      value: 0.5
+      unit: m
+    obstacle_height:
+      value: 28.0
+      unit: m
+  expect:
+    warnings:
+    - obstacle_too_high
+    results:
+      clearance:
+        value: 1.12987752
+        unit: m
+        rel_tol: 1.0e-08
+      least_drop:
+        value: 9.50958282
+        unit: m
+        rel_tol: 1.0e-08
+      head_height:
+        value: 34.6270803
+        unit: m
+        rel_tol: 1.0e-06
+      bottom_height:
+        value: 21.1270803
+        unit: m
+        rel_tol: 1.0e-06
+      highest_bottom:
+        value: 22.6174975
+        unit: m
+        rel_tol: 1.0e-06
+      widest_load:
+        value: 7.38998589
+        unit: m
+        rel_tol: 1.0e-08
+      obstacle_room:
+        value: -5.38250249
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-4016-B1
+  title: Load that just touches the boom
+  kind: boundary
+  source: At 45 degrees with a drop of w/2 + D/√2 the corner touches the boom.
+  inputs:
+    boom_length:
+      value: 36.0
+      unit: m
+    boom_angle:
+      value: 45.0
+      unit: deg
+    boom_depth:
+      value: 1.6
+      unit: m
+    foot_height:
+      value: 2.0
+      unit: m
+    hook_drop:
+      value: 2.1313708499
+      unit: m
+    sling_height:
+      value: 2.0
+      unit: m
+    load_width:
+      value: 6.0
+      unit: m
+    load_height:
+      value: 2.5
+      unit: m
+    least_clearance:
+      value: 0.0
+      unit: m
+  expect:
+    results:
+      least_drop:
+        value: 4.13137085
+        unit: m
+        rel_tol: 1.0e-06
+      widest_load:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-4016-R1
+  title: Boom straight up
+  kind: reject
+  source: The angle can be 89.9 degrees at most.
+  inputs:
+    boom_length:
+      value: 36.0
+      unit: m
+    boom_angle:
+      value: 90.0
+      unit: deg
+    boom_depth:
+      value: 1.6
+      unit: m
+    foot_height:
+      value: 2.0
+      unit: m
+    hook_drop:
+      value: 6.0
+      unit: m
+    sling_height:
+      value: 5.0
+      unit: m
+    load_width:
+      value: 6.0
+      unit: m
+    load_height:
+      value: 2.5
+      unit: m
+    least_clearance:
+      value: 0.5
+      unit: m
+  expect_error: out_of_scope

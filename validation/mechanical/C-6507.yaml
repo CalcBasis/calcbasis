@@ -1,0 +1,409 @@
+calculation: mechanical/C-6507
+cases:
+- id: C-6507-V1
+  title: Bored piles below a basement
+  kind: hand_calculation
+  source: π·0.6·(8·50·0.7 + 7·80·0.6) = 1161.1 kN, half of it for a load of 40·9 = 360 kN; soil 10·9·15.
+  inputs:
+    pile_size:
+      value: 0.6
+      unit: m
+    layers:
+    - thickness:
+        value: 8.0
+        unit: m
+      side_resistance:
+        value: 50.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+      liquefaction_factor:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 7.0
+        unit: m
+      side_resistance:
+        value: 80.0
+        unit: kPa
+      uplift_factor:
+        value: 0.6
+        unit: '1'
+      liquefaction_factor:
+        value: 1.0
+        unit: '1'
+    net_uplift:
+      value: 40.0
+      unit: kPa
+    spacing_x:
+      value: 3.0
+      unit: m
+    spacing_y:
+      value: 3.0
+      unit: m
+    soil_unit_weight:
+      value: 10.0
+      unit: kN/m**3
+    design_load:
+      value: 486.0
+      unit: kN
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      ultimate_resistance:
+        value: 1161.13264
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 580.566322
+        unit: kN
+        rel_tol: 1.0e-06
+      pile_load:
+        value: 360.0
+        unit: kN
+        rel_tol: 1.0e-06
+      pile_utilization:
+        value: 62.0084194
+        unit: percent
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 1350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_utilization:
+        value: 26.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_area:
+        value: 14.5141581
+        unit: m**2
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 1350.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6507-V2
+  title: Soil that liquefies, too much uplift
+  kind: hand_calculation
+  source: π·0.5·(6·30·0.7·0.33 + 6·60·0.7) = 461.2 kN; load 50·6.25 = 312.5 kN.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+      liquefaction_factor:
+        value: 0.33
+        unit: '1'
+    - thickness:
+        value: 6.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+      liquefaction_factor:
+        value: 1.0
+        unit: '1'
+    net_uplift:
+      value: 50.0
+      unit: kPa
+    spacing_x:
+      value: 2.5
+      unit: m
+    spacing_y:
+      value: 2.5
+      unit: m
+    soil_unit_weight:
+      value: 9.0
+      unit: kN/m**3
+  expect:
+    warnings:
+    - overloaded
+    results:
+      ultimate_resistance:
+        value: 461.154386
+        unit: kN
+        rel_tol: 1.0e-06
+      pile_load:
+        value: 312.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6507-V3
+  title: Hollow driven pile with a core
+  kind: hand_calculation
+  source: Core 400/(300·π·0.25) = 1.70 m, so 3 m; driven piles need 4·0.5 = 2 m.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+      liquefaction_factor:
+        value: 1.0
+        unit: '1'
+    net_uplift:
+      value: 30.0
+      unit: kPa
+    spacing_x:
+      value: 1.8
+      unit: m
+    spacing_y:
+      value: 3.0
+      unit: m
+    soil_unit_weight:
+      value: 10.0
+      unit: kN/m**3
+    pile_kind: displacement
+    design_load:
+      value: 400.0
+      unit: kN
+    bore_diameter:
+      value: 0.25
+      unit: m
+  expect:
+    warnings:
+    - too_close
+    results:
+      core_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      capacity:
+        value: 395.840674
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6507-V4
+  title: Long core
+  kind: hand_calculation
+  source: 900/(200·π·0.3) = 4.775 m.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 20.0
+        unit: m
+      side_resistance:
+        value: 70.0
+        unit: kPa
+      uplift_factor:
+        value: 0.8
+        unit: '1'
+      liquefaction_factor:
+        value: 1.0
+        unit: '1'
+    net_uplift:
+      value: 40.0
+      unit: kPa
+    spacing_x:
+      value: 2.0
+      unit: m
+    spacing_y:
+      value: 2.0
+      unit: m
+    soil_unit_weight:
+      value: 10.0
+      unit: kN/m**3
+    design_load:
+      value: 900.0
+      unit: kN
+    bore_diameter:
+      value: 0.3
+      unit: m
+    core_bond:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      core_length:
+        value: 4.77464829
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6507-B1
+  title: Weight of the soil just enough
+  kind: boundary
+  source: 'p_f = γ_s·l: 100 % whatever the spacing is.'
+  inputs:
+    pile_size:
+      value: 0.8
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 200.0
+        unit: kPa
+      uplift_factor:
+        value: 0.8
+        unit: '1'
+      liquefaction_factor:
+        value: 1.0
+        unit: '1'
+    net_uplift:
+      value: 100.0
+      unit: kPa
+    spacing_x:
+      value: 2.4
+      unit: m
+    spacing_y:
+      value: 2.4
+      unit: m
+    soil_unit_weight:
+      value: 10.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      soil_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6507-R1
+  title: Core without a load
+  kind: reject
+  source: design_load is needed.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+      liquefaction_factor:
+        value: 1.0
+        unit: '1'
+    net_uplift:
+      value: 30.0
+      unit: kPa
+    spacing_x:
+      value: 2.0
+      unit: m
+    spacing_y:
+      value: 2.0
+      unit: m
+    soil_unit_weight:
+      value: 10.0
+      unit: kN/m**3
+    bore_diameter:
+      value: 0.25
+      unit: m
+  expect_error: missing_input
+- id: C-6507-R2
+  title: Bore as wide as the pile
+  kind: reject
+  source: 0.5 m in 0.5 m.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+      liquefaction_factor:
+        value: 1.0
+        unit: '1'
+    net_uplift:
+      value: 30.0
+      unit: kPa
+    spacing_x:
+      value: 2.0
+      unit: m
+    spacing_y:
+      value: 2.0
+      unit: m
+    soil_unit_weight:
+      value: 10.0
+      unit: kN/m**3
+    design_load:
+      value: 400.0
+      unit: kN
+    bore_diameter:
+      value: 0.5
+      unit: m
+  expect_error: invalid_value
+- id: C-6507-R3
+  title: No side resistance
+  kind: reject
+  source: Nothing holds the pile.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      side_resistance:
+        value: 0.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+      liquefaction_factor:
+        value: 1.0
+        unit: '1'
+    net_uplift:
+      value: 30.0
+      unit: kPa
+    spacing_x:
+      value: 2.0
+      unit: m
+    spacing_y:
+      value: 2.0
+      unit: m
+    soil_unit_weight:
+      value: 10.0
+      unit: kN/m**3
+  expect_error: invalid_value

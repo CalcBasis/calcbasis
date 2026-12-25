@@ -1,0 +1,272 @@
+calculation: mechanical/K-3308
+cases:
+- id: K-3308-V1
+  title: Everything in the middle
+  kind: hand_calculation
+  source: '50 t on four wheels: 12.5 t each.'
+  inputs:
+    trolley_mass:
+      value: 10.0
+      unit: t
+    load_mass:
+      value: 40.0
+      unit: t
+    wheel_base:
+      value: 2.0
+      unit: m
+    trolley_gauge:
+      value: 2.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      largest_wheel_load:
+        value: 122.583125
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_wheel_load:
+        value: 122.583125
+        unit: kN
+        rel_tol: 1.0e-06
+      left_rail:
+        value: 245.16625
+        unit: kN
+        rel_tol: 1.0e-06
+      uneven:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: K-3308-V2
+  title: Hook 0.25 m to the left, trolley mass 0.2 m to the rear
+  kind: hand_calculation
+  source: 'Load: 40 t·0.6 on the left rail, half per axle: 12 t and 8 t. Trolley: 0.6 on the rear axle: 3 t behind,
+    2 t in front.'
+  inputs:
+    trolley_mass:
+      value: 10.0
+      unit: t
+    load_mass:
+      value: 40.0
+      unit: t
+    wheel_base:
+      value: 2.0
+      unit: m
+    trolley_gauge:
+      value: 2.5
+      unit: m
+    hook_y:
+      value: 0.25
+      unit: m
+    trolley_x:
+      value: -0.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      front_left:
+        value: 137.2931
+        unit: kN
+        rel_tol: 1.0e-06
+      front_right:
+        value: 98.0665
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_left:
+        value: 147.09975
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_right:
+        value: 107.87315
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_wheel_load:
+        value: 147.09975
+        unit: kN
+        rel_tol: 1.0e-06
+      left_rail:
+        value: 284.39285
+        unit: kN
+        rel_tol: 1.0e-06
+      right_rail:
+        value: 205.93965
+        unit: kN
+        rel_tol: 1.0e-06
+      uneven:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-3308-V3
+  title: Braking force and dynamic factor
+  kind: hand_calculation
+  source: 1.25·40 t + 10 t = 60 t, 15 t per wheel. 30 kN at 1 m on 2 m move 15 kN, 7.5 kN per wheel.
+  inputs:
+    trolley_mass:
+      value: 10.0
+      unit: t
+    load_mass:
+      value: 40.0
+      unit: t
+    wheel_base:
+      value: 2.0
+      unit: m
+    trolley_gauge:
+      value: 2.5
+      unit: m
+    dynamic_factor:
+      value: 1.25
+      unit: '1'
+    travel_force:
+      value: 30.0
+      unit: kN
+    force_height:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      front_left:
+        value: 154.59975
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_right:
+        value: 139.59975
+        unit: kN
+        rel_tol: 1.0e-06
+      left_rail:
+        value: 294.1995
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3308-V4
+  title: All offsets at the same time
+  kind: cross_check
+  source: 'Rail and axle sums from moments about the right rail and the rear axle: left rail and front axle match.'
+  inputs:
+    trolley_mass:
+      value: 10.0
+      unit: t
+    load_mass:
+      value: 40.0
+      unit: t
+    wheel_base:
+      value: 2.0
+      unit: m
+    trolley_gauge:
+      value: 2.5
+      unit: m
+    dynamic_factor:
+      value: 1.1
+      unit: '1'
+    trolley_x:
+      value: 0.1
+      unit: m
+    trolley_y:
+      value: -0.15
+      unit: m
+    hook_x:
+      value: -0.3
+      unit: m
+    hook_y:
+      value: 0.4
+      unit: m
+    travel_force:
+      value: 12.0
+      unit: kN
+    force_height:
+      value: 0.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      left_rail:
+        value: 327.934376
+        unit: kN
+        rel_tol: 1.0e-06
+      front_left:
+        value: 125.806884
+        unit: kN
+        rel_tol: 1.0e-06
+      front_right:
+        value: 83.9521014
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3308-B1
+  title: Hook above the left rail
+  kind: boundary
+  source: The load goes to the left rail alone. The right wheels carry 2.5 t each.
+  inputs:
+    trolley_mass:
+      value: 10.0
+      unit: t
+    load_mass:
+      value: 40.0
+      unit: t
+    wheel_base:
+      value: 2.0
+      unit: m
+    trolley_gauge:
+      value: 2.5
+      unit: m
+    hook_y:
+      value: 1.25
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      front_left:
+        value: 220.649625
+        unit: kN
+        rel_tol: 1.0e-06
+      front_right:
+        value: 24.516625
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3308-V5
+  title: Hook outside the rails
+  kind: hand_calculation
+  source: 'At 1.5 m the share is 1.1 and −0.1: −2 t + 2.5 t. At 2 m it is −0.3: −6 t + 2.5 t.'
+  inputs:
+    trolley_mass:
+      value: 10.0
+      unit: t
+    load_mass:
+      value: 40.0
+      unit: t
+    wheel_base:
+      value: 2.0
+      unit: m
+    trolley_gauge:
+      value: 2.5
+      unit: m
+    hook_y:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - wheel_lifts
+    results:
+      smallest_wheel_load:
+        value: -34.323275
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_wheel_load:
+        value: 279.489525
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3308-R1
+  title: No wheel base
+  kind: reject
+  source: The axles need a distance.
+  inputs:
+    trolley_mass:
+      value: 10.0
+      unit: t
+    load_mass:
+      value: 40.0
+      unit: t
+    wheel_base:
+      value: 0.0
+      unit: m
+    trolley_gauge:
+      value: 2.5
+      unit: m
+  expect_error: out_of_scope

@@ -1,0 +1,18 @@
+---
+/** Round or ring-shaped slab below a ring wall. Slots: N, M, p, r1, r2, r3, r4, h, h1, h2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 340" role="img" aria-label="Section through a round slab with a ring-shaped wall on it. The soil presses from below, more on one side.">
+  <Defs />
+  <rect x="10" y="170" width="420" height="50" fill="#efe6d5" />
+  <path d="M50 170 V146 L110 120 V60 H146 V120 H294 V60 H330 V120 L390 146 V170 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />{l.r4 && <path d="M180 119 V171 H260 V119 Z" fill="#fff" />}{l.r4 && <path d="M146 120 L180 146 V170 M294 120 L260 146 V170" fill="none" stroke="#fff" stroke-width="0.1" />}
+  {l.r4 && <path d="M180 120 V170 M260 120 V170" fill="none" stroke="#14232b" stroke-width="2" />}
+  <line x1="220" y1="10" x2="220" y2="50" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M244 14 A 32 32 0 0 1 250 54" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="70" y1="183" x2="70" y2="174" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="100" y1="186" x2="100" y2="174" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="130" y1="188" x2="130" y2="174" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="160" y1="190" x2="160" y2="174" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="280" y1="198" x2="280" y2="174" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="310" y1="200" x2="310" y2="174" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="340" y1="202" x2="340" y2="174" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="370" y1="204" x2="370" y2="174" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M50 184 L390 214" stroke="#b93a0a" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M220 60 V336" stroke-dasharray="10 4 2 4" /><path d="M390 176 V336 M330 124 V304 M294 124 V272" /><line x1="222" y1="326" x2="388" y2="326" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="222" y1="296" x2="328" y2="296" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="222" y1="264" x2="292" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" />{l.r4 && <g><path d="M260 174 V240" /><line x1="222" y1="232" x2="258" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+  {l.h && <g><path d="M106 120 H24 M46 170 H24" /><line x1="32" y1="122" x2="32" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h1 && <g><path d="M394 146 H420 M394 170 H420" /><line x1="412" y1="148" x2="412" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.r1} x={352} y={318} /><Sym s={l.r2} x={306} y={288} /><Sym s={l.r3} x={270} y={256} /><Sym s={l.r4} x={236} y={250} /><Sym s={l.h} x={14} y={150} /><Sym s={l.h1} x={424} y={164} /></g><g class="sym load"><Sym s={l.N} x={196} y={28} /><Sym s={l.M} x={276} y={34} /><Sym s={l.p} x={402} y={206} /></g>
+</svg>

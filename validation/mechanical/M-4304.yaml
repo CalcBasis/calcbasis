@@ -1,0 +1,330 @@
+calculation: mechanical/M-4304
+cases:
+- id: M-4304-P1
+  title: Pair of the worked example
+  kind: published
+  source: 'Shigley chapter 14, example 14-4: 17 and 52 teeth, J_P = 0.30 and J_G = 0.40 read from figure 14-6 by
+    the authors.'
+  inputs:
+    pinion_teeth: 17
+    gear_teeth: 52
+  expect:
+    warnings:
+    - undercut_pinion
+    results:
+      pinion_geometry_factor:
+        value: 0.3
+        unit: '1'
+        rel_tol: 0.04
+      gear_geometry_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 0.02
+- id: M-4304-P2
+  title: Chart, 17 teeth with a mate of 17
+  kind: published
+  source: 'Shigley chapter 14, figure 14-6, load at the highest point of single tooth contact: J = 0.292 read from
+    the enlarged chart.'
+  inputs:
+    pinion_teeth: 17
+    gear_teeth: 17
+  expect:
+    results:
+      pinion_geometry_factor:
+        value: 0.292
+        unit: '1'
+        rel_tol: 0.012
+- id: M-4304-P3
+  title: Chart, 20 teeth with a mate of 1000
+  kind: published
+  source: 'Shigley chapter 14, figure 14-6, load at the highest point of single tooth contact: J = 0.3455 read from
+    the enlarged chart.'
+  inputs:
+    pinion_teeth: 20
+    gear_teeth: 1000
+  expect:
+    results:
+      pinion_geometry_factor:
+        value: 0.3455
+        unit: '1'
+        rel_tol: 0.012
+- id: M-4304-P4
+  title: Chart, 24 teeth with a mate of 17
+  kind: published
+  source: 'Shigley chapter 14, figure 14-6, load at the highest point of single tooth contact: J = 0.334 read from
+    the enlarged chart.'
+  inputs:
+    pinion_teeth: 17
+    gear_teeth: 24
+  expect:
+    results:
+      gear_geometry_factor:
+        value: 0.334
+        unit: '1'
+        rel_tol: 0.012
+- id: M-4304-P5
+  title: Chart, 50 teeth with a mate of 17
+  kind: published
+  source: 'Shigley chapter 14, figure 14-6, load at the highest point of single tooth contact: J = 0.395 read from
+    the enlarged chart.'
+  inputs:
+    pinion_teeth: 17
+    gear_teeth: 50
+  expect:
+    results:
+      gear_geometry_factor:
+        value: 0.395
+        unit: '1'
+        rel_tol: 0.012
+- id: M-4304-P6
+  title: Chart, 50 teeth with a mate of 50
+  kind: published
+  source: 'Shigley chapter 14, figure 14-6, load at the highest point of single tooth contact: J = 0.4255 read from
+    the enlarged chart.'
+  inputs:
+    pinion_teeth: 50
+    gear_teeth: 50
+  expect:
+    results:
+      pinion_geometry_factor:
+        value: 0.4255
+        unit: '1'
+        rel_tol: 0.012
+- id: M-4304-P7
+  title: Chart, 125 teeth with a mate of 85
+  kind: published
+  source: 'Shigley chapter 14, figure 14-6, load at the highest point of single tooth contact: J = 0.482 read from
+    the enlarged chart.'
+  inputs:
+    pinion_teeth: 85
+    gear_teeth: 125
+  expect:
+    results:
+      gear_geometry_factor:
+        value: 0.482
+        unit: '1'
+        rel_tol: 0.012
+- id: M-4304-P8
+  title: Chart, 17 teeth loaded at the tip
+  kind: published
+  source: 'Shigley chapter 14, figure 14-6, load applied at the tip: J = 0.228 read from the enlarged chart.'
+  inputs:
+    pinion_teeth: 17
+    gear_teeth: 40
+    load_position: tip
+  expect:
+    results:
+      pinion_geometry_factor:
+        value: 0.228
+        unit: '1'
+        rel_tol: 0.012
+- id: M-4304-P9
+  title: Chart, 30 teeth loaded at the tip
+  kind: published
+  source: 'Shigley chapter 14, figure 14-6, load applied at the tip: J = 0.26 read from the enlarged chart.'
+  inputs:
+    pinion_teeth: 30
+    gear_teeth: 40
+    load_position: tip
+  expect:
+    results:
+      pinion_geometry_factor:
+        value: 0.26
+        unit: '1'
+        rel_tol: 0.012
+- id: M-4304-P10
+  title: Chart, 80 teeth loaded at the tip
+  kind: published
+  source: 'Shigley chapter 14, figure 14-6, load applied at the tip: J = 0.292 read from the enlarged chart.'
+  inputs:
+    pinion_teeth: 40
+    gear_teeth: 80
+    load_position: tip
+  expect:
+    results:
+      gear_geometry_factor:
+        value: 0.292
+        unit: '1'
+        rel_tol: 0.012
+- id: M-4304-P11
+  title: Chart, 275 teeth loaded at the tip
+  kind: published
+  source: 'Shigley chapter 14, figure 14-6, load applied at the tip: J = 0.308 read from the enlarged chart.'
+  inputs:
+    pinion_teeth: 40
+    gear_teeth: 275
+    load_position: tip
+  expect:
+    results:
+      gear_geometry_factor:
+        value: 0.308
+        unit: '1'
+        rel_tol: 0.012
+- id: M-4304-X1
+  title: Root curve by offsetting the path of the tool corner
+  kind: cross_check
+  source: The path of the centre of the tool corner while the gear rolls, offset by the corner radius with finite
+    differences; weakest section by a search over 200 001 points.
+  inputs:
+    pinion_teeth: 25
+    gear_teeth: 40
+  expect:
+    results:
+      pinion_geometry_factor:
+        value: 0.356929587
+        unit: '1'
+        rel_tol: 0.0001
+      gear_geometry_factor:
+        value: 0.390025038
+        unit: '1'
+        rel_tol: 0.0001
+      pinion_form_factor:
+        value: 0.656247918
+        unit: '1'
+        rel_tol: 0.0001
+- id: M-4304-X2
+  title: 25° teeth with a sharper tool
+  kind: cross_check
+  source: The path of the centre of the tool corner while the gear rolls, offset by the corner radius with finite
+    differences; weakest section by a search over 200 001 points.
+  inputs:
+    pinion_teeth: 30
+    gear_teeth: 30
+    pressure_angle:
+      value: 25
+      unit: deg
+    dedendum_coefficient: 1.25
+    root_radius_coefficient: 0.3
+  expect:
+    results:
+      pinion_geometry_factor:
+        value: 0.464027099
+        unit: '1'
+        rel_tol: 0.0001
+      gear_geometry_factor:
+        value: 0.464027099
+        unit: '1'
+        rel_tol: 0.0001
+      pinion_form_factor:
+        value: 0.866331244
+        unit: '1'
+        rel_tol: 0.0001
+- id: M-4304-X3
+  title: Shifted profiles
+  kind: cross_check
+  source: The path of the centre of the tool corner while the gear rolls, offset by the corner radius with finite
+    differences; weakest section by a search over 200 001 points.
+  inputs:
+    pinion_teeth: 20
+    gear_teeth: 60
+    pinion_shift: 0.2
+    tooth_thinning: 0
+  expect:
+    results:
+      pinion_geometry_factor:
+        value: 0.391732759
+        unit: '1'
+        rel_tol: 0.0001
+      gear_geometry_factor:
+        value: 0.381243538
+        unit: '1'
+        rel_tol: 0.0001
+      pinion_form_factor:
+        value: 0.747181499
+        unit: '1'
+        rel_tol: 0.0001
+- id: M-4304-H1
+  title: Contact ratio and root radius
+  kind: hand_calculation
+  source: '40 and 40 teeth: r_a = 21, r_b = 18.794; b − r_T = 1.05, r_f = 0.35 + 1.05²/21.05.'
+  inputs:
+    pinion_teeth: 40
+    gear_teeth: 40
+  expect:
+    no_warnings: true
+    results:
+      contact_ratio:
+        value: 1.71353362
+        unit: '1'
+        rel_tol: 1.0e-06
+      pinion_fillet_radius:
+        value: 0.402375297
+        unit: '1'
+        rel_tol: 1.0e-06
+      gear_fillet_radius:
+        value: 0.402375297
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4304-B1
+  title: Rack-like gear
+  kind: boundary
+  source: 1000 teeth, both sides near the chart value for the rack, 0.546.
+  inputs:
+    pinion_teeth: 1000
+    gear_teeth: 1000
+  expect:
+    results:
+      pinion_geometry_factor:
+        value: 0.543
+        unit: '1'
+        rel_tol: 0.01
+- id: M-4304-B2
+  title: Undercut pinion
+  kind: boundary
+  source: 12 teeth lose part of the foot.
+  inputs:
+    pinion_teeth: 12
+    gear_teeth: 40
+  expect:
+    warnings:
+    - undercut_pinion
+    results: {}
+- id: M-4304-R1
+  title: Wheels swapped
+  kind: reject
+  source: 40 on 20.
+  inputs:
+    pinion_teeth: 40
+    gear_teeth: 20
+  expect_error: invalid_value
+- id: M-4304-R2
+  title: Pointed pinion
+  kind: reject
+  source: 8 teeth with a shift of 0.6.
+  inputs:
+    pinion_teeth: 8
+    gear_teeth: 40
+    pinion_shift: 0.6
+    addendum_coefficient: 1.2
+  expect_error: invalid_value
+- id: M-4304-R3
+  title: Broken number of teeth
+  kind: reject
+  source: 20.5.
+  inputs:
+    pinion_teeth: 20.5
+    gear_teeth: 40
+  expect_error: invalid_value
+- id: M-4304-R5
+  title: Deep undercut
+  kind: reject
+  source: '8 teeth with a shift of −0.5: the foot is cut away.'
+  inputs:
+    pinion_teeth: 8
+    gear_teeth: 40
+    pinion_shift: -0.5
+  expect_error: out_of_scope
+- id: M-4304-R4
+  title: Stub teeth out of contact
+  kind: reject
+  source: 8 on 8 teeth with an addendum of 0.6.
+  inputs:
+    pinion_teeth: 8
+    gear_teeth: 8
+    addendum_coefficient: 0.6
+    pressure_angle:
+      value: 30
+      unit: deg
+    dedendum_coefficient: 1.0
+    root_radius_coefficient: 0.2
+  expect_error: out_of_scope

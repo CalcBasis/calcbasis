@@ -1,0 +1,154 @@
+calculation: mechanical/Q-3009
+cases:
+- id: Q-3009-V1
+  title: New and worn ring in water
+  kind: cross_check
+  source: Bernoulli's equation with Colebrook's friction by root search (scipy brentq).
+  inputs:
+    ring_diameter: 200 mm
+    clearance: 0.25 mm
+    length: 20 mm
+    pressure_difference: 400 kPa
+    density: 998 kg/m**3
+    viscosity: 1 mPa*s
+    pump_flow: 250 m**3/h
+    pump_pressure: 550 kPa
+    worn_clearance: 0.5 mm
+  expect:
+    no_warnings: true
+    results:
+      gap_velocity:
+        value: 16.9441737
+        unit: m/s
+        rel_tol: 1.0e-06
+      leakage:
+        value: 9.58170449
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 8455.14268
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.032300521
+        unit: '1'
+        rel_tol: 1.0e-06
+      volumetric_efficiency:
+        value: 0.963087905
+        unit: '1'
+        rel_tol: 1.0e-06
+      wasted_power:
+        value: 1.46387152
+        unit: kW
+        rel_tol: 1.0e-06
+      worn_leakage:
+        value: 22.5388496
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      worn_volumetric_efficiency:
+        value: 0.917300416
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3009-V2
+  title: Oil in the gap
+  kind: cross_check
+  source: 'Laminar: 12·μ·v·L/s² for the friction.'
+  inputs:
+    ring_diameter: 200 mm
+    clearance: 0.25 mm
+    length: 20 mm
+    pressure_difference: 400 kPa
+    density: 900 kg/m**3
+    viscosity: 200 mPa*s
+    rings: 2
+  expect:
+    no_warnings: true
+    results:
+      gap_velocity:
+        value: 0.520595133
+        unit: m/s
+        rel_tol: 1.0e-06
+      leakage:
+        value: 0.588779224
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 1.17133905
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 81.9574828
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3009-V3
+  title: Rough ring of a small pump
+  kind: cross_check
+  source: Roughness of 0.01 mm; the pump delivers 20 m³/h.
+  inputs:
+    ring_diameter: 200 mm
+    clearance: 0.25 mm
+    length: 20 mm
+    pressure_difference: 400 kPa
+    density: 998 kg/m**3
+    viscosity: 1 mPa*s
+    roughness: 0.01 mm
+    pump_flow: 20 m**3/h
+  expect:
+    warnings:
+    - much_leakage
+    results:
+      leakage:
+        value: 8.39464595
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.0534367527
+        unit: '1'
+        rel_tol: 1.0e-06
+      volumetric_efficiency:
+        value: 0.70435814
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3009-B1
+  title: Plate without length
+  kind: boundary
+  source: 'Hardly any wall: an orifice with the loss factor 1.5.'
+  inputs:
+    ring_diameter: 200 mm
+    clearance: 0.25 mm
+    length: 0.000001 mm
+    pressure_difference: 400 kPa
+    density: 998 kg/m**3
+    viscosity: 1 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      gap_velocity:
+        value: 23.1171395
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-3009-R1
+  title: Gap too wide
+  kind: reject
+  source: 20 mm for a ring of 200 mm.
+  inputs:
+    ring_diameter: 200 mm
+    clearance: 20 mm
+    length: 20 mm
+    pressure_difference: 400 kPa
+    density: 998 kg/m**3
+    viscosity: 1 mPa*s
+  expect_error: out_of_scope
+- id: Q-3009-R2
+  title: Wall too rough
+  kind: reject
+  source: 0.1 mm in a gap of 0.25 mm.
+  inputs:
+    ring_diameter: 200 mm
+    clearance: 0.25 mm
+    length: 20 mm
+    pressure_difference: 400 kPa
+    density: 998 kg/m**3
+    viscosity: 1 mPa*s
+    roughness: 0.1 mm
+  expect_error: out_of_scope

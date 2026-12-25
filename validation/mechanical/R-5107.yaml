@@ -1,0 +1,470 @@
+calculation: mechanical/R-5107
+cases:
+- id: R-5107-V1
+  title: Bottom zone, grade one
+  kind: hand_calculation
+  source: JGJ 3-2010, 8.2.2; GB 55008-2021, 4.4.7 and 4.4.8
+  inputs:
+    wall_thickness:
+      value: 300.0
+      unit: mm
+    clear_height:
+      value: 4.5
+      unit: m
+    column_width:
+      value: 700.0
+      unit: mm
+    column_depth:
+      value: 700.0
+      unit: mm
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    seismic_grade: one
+    zone: bottom
+    concrete: C40
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_utilization:
+        value: 66.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      hidden_beam_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hidden_beam_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beam_ratio:
+        value: 0.4
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_steel:
+        value: 720.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_steel:
+        value: 750.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      anchorage:
+        value: 406.736842
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_room:
+        value: 650.0
+        unit: mm
+        rel_tol: 1.0e-06
+      close_ties:
+        value: 4500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5107-V2
+  title: Above the bottom zone, beam depth of the frame
+  kind: hand_calculation
+  source: JGJ 3-2010, 8.2.2; GB 55008-2021, 4.4.7 and 4.4.8
+  inputs:
+    wall_thickness:
+      value: 250.0
+      unit: mm
+    clear_height:
+      value: 3.0
+      unit: m
+    column_width:
+      value: 600.0
+      unit: mm
+    column_depth:
+      value: 600.0
+      unit: mm
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    seismic_grade: two
+    zone: other
+    concrete: C40
+    steel: HRB400
+    beam_depth:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_utilization:
+        value: 64.0
+        unit: percent
+        rel_tol: 1.0e-06
+      hidden_beam_width:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hidden_beam_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beam_ratio:
+        value: 0.30875
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_steel:
+        value: 463.125
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_steel:
+        value: 625.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      anchorage:
+        value: 338.947368
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_room:
+        value: 550.0
+        unit: mm
+        rel_tol: 1.0e-06
+      close_ties:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5107-V3
+  title: Opening beside the column
+  kind: hand_calculation
+  source: JGJ 3-2010, 8.2.2; GB 55008-2021, 4.4.7 and 4.4.8
+  inputs:
+    wall_thickness:
+      value: 200.0
+      unit: mm
+    clear_height:
+      value: 2.9
+      unit: m
+    column_width:
+      value: 500.0
+      unit: mm
+    column_depth:
+      value: 500.0
+      unit: mm
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    seismic_grade: three
+    zone: other
+    concrete: C30
+    steel: HRB400
+    opening_at_column: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      hidden_beam_width:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hidden_beam_depth:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beam_ratio:
+        value: 0.25
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_steel:
+        value: 200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_steel:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      anchorage:
+        value: 370.06993
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_room:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      close_ties:
+        value: 2900.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5107-V4
+  title: Plain bars, tall storey
+  kind: hand_calculation
+  source: JGJ 3-2010, 8.2.2; GB 55008-2021, 4.4.7 and 4.4.8
+  inputs:
+    wall_thickness:
+      value: 180.0
+      unit: mm
+    clear_height:
+      value: 4.2
+      unit: m
+    column_width:
+      value: 500.0
+      unit: mm
+    column_depth:
+      value: 500.0
+      unit: mm
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    seismic_grade: four
+    zone: other
+    concrete: C30
+    steel: HPB300
+    column_cover:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_utilization:
+        value: 88.8888889
+        unit: percent
+        rel_tol: 1.0e-06
+      hidden_beam_width:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hidden_beam_depth:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beam_ratio:
+        value: 0.291296296
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_steel:
+        value: 188.76
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_steel:
+        value: 450.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      anchorage:
+        value: 241.678322
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_room:
+        value: 460.0
+        unit: mm
+        rel_tol: 1.0e-06
+      close_ties:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5107-B1
+  title: Bottom zone, thickness just at the limit
+  kind: boundary
+  source: JGJ 3-2010, 8.2.2; GB 55008-2021, 4.4.7 and 4.4.8
+  inputs:
+    wall_thickness:
+      value: 200.0
+      unit: mm
+    clear_height:
+      value: 3.6
+      unit: m
+    column_width:
+      value: 600.0
+      unit: mm
+    column_depth:
+      value: 600.0
+      unit: mm
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    seismic_grade: two
+    zone: bottom
+    concrete: C35
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      hidden_beam_width:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hidden_beam_depth:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beam_ratio:
+        value: 0.3
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_steel:
+        value: 240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_steel:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      anchorage:
+        value: 369.171975
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_room:
+        value: 550.0
+        unit: mm
+        rel_tol: 1.0e-06
+      close_ties:
+        value: 3600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5107-B2
+  title: Too thin, and the bars need a bend
+  kind: boundary
+  source: JGJ 3-2010, 8.2.2; GB 55008-2021, 4.4.7 and 4.4.8
+  inputs:
+    wall_thickness:
+      value: 180.0
+      unit: mm
+    clear_height:
+      value: 3.6
+      unit: m
+    column_width:
+      value: 160.0
+      unit: mm
+    column_depth:
+      value: 400.0
+      unit: mm
+    bar_diameter:
+      value: 14.0
+      unit: mm
+    seismic_grade: one
+    zone: bottom
+    concrete: C30
+    steel: HRB500
+  expect:
+    warnings:
+    - bend_the_bars
+    - column_too_narrow
+    - wall_too_thin
+    results:
+      least_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_utilization:
+        value: 111.111111
+        unit: percent
+        rel_tol: 1.0e-06
+      hidden_beam_width:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hidden_beam_depth:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beam_ratio:
+        value: 0.4
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_steel:
+        value: 259.2
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_steel:
+        value: 450.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      anchorage:
+        value: 685.657343
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_room:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      close_ties:
+        value: 3600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5107-R1
+  title: No thickness
+  kind: reject
+  source: The wall needs a thickness.
+  inputs:
+    clear_height: &id001
+      value: 4.5
+      unit: m
+    column_width: &id002
+      value: 700.0
+      unit: mm
+    column_depth: &id003
+      value: 700.0
+      unit: mm
+    bar_diameter: &id005
+      value: 12.0
+      unit: mm
+    seismic_grade: one
+    zone: bottom
+    concrete: C40
+    steel: HRB400
+  expect_error: missing_input
+- id: R-5107-R2
+  title: Bars of 32 mm in a wall
+  kind: reject
+  source: Wall bars go up to 25 mm.
+  inputs:
+    wall_thickness: &id004
+      value: 300.0
+      unit: mm
+    clear_height: *id001
+    column_width: *id002
+    column_depth: *id003
+    bar_diameter:
+      value: 32.0
+      unit: mm
+    seismic_grade: one
+    zone: bottom
+    concrete: C40
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-5107-R3
+  title: Unknown grade
+  kind: reject
+  source: There is no such grade.
+  inputs:
+    wall_thickness: *id004
+    clear_height: *id001
+    column_width: *id002
+    column_depth: *id003
+    bar_diameter: *id005
+    seismic_grade: five
+    zone: bottom
+    concrete: C40
+    steel: HRB400
+  expect_error: invalid_value

@@ -1,0 +1,14 @@
+---
+/** Bored pile with a wide foot in rock. Slots: N, D, Ds, Db, Ls, Pb, Ps. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 334" role="img" aria-label="A bored pile goes through soil into rock. Its foot is wider than its shaft.">
+  <Defs />
+  <rect x="10" y="50" width="420" height="120" fill="#efe6d5" /><path d="M10 170 H430 V330 H10 Z" fill="#d9d4cb" stroke="#5c5548" stroke-width="2" /><path d="M10 50 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M30 210 L84 190 M40 290 L110 262 M340 214 L410 196 M330 300 L400 282" fill="none" stroke="#5c5548" stroke-width="1.8" /><path d="M188 50 H252 V222 L286 280 H154 L188 222 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.N && <line x1="220" y1="4" x2="220" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.Ps && <g><line x1="178" y1="214" x2="178" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="262" y1="214" x2="262" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.Pb && <g><line x1="170" y1="316" x2="170" y2="284" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="195" y1="316" x2="195" y2="284" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="220" y1="316" x2="220" y2="284" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="245" y1="316" x2="245" y2="284" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="270" y1="316" x2="270" y2="284" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.Ds && <g><line x1="190" y1="150" x2="250" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.D && <g><line x1="190" y1="90" x2="250" y2="90" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Ls && <g><path d="M290 280 H330" /><line x1="318" y1="172" x2="318" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Db && <g><line x1="158" y1="270" x2="282" y2="270" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.Ds} x={210} y={142} /><Sym s={l.D} x={214} y={82} /><Sym s={l.Ls} x={326} y={256} /><Sym s={l.Db} x={212} y={262} /></g><g class="sym load"><Sym s={l.N} x={230} y={24} /><Sym s={l.Ps} x={136} y={204} /><Sym s={l.Pb} x={286} y={312} /></g><text x="24" y="74" text-anchor="start" font-size="13" fill="#3a4a52">soil</text><text x="24" y="322" text-anchor="start" font-size="13" fill="#3a4a52">rock</text>
+</svg>

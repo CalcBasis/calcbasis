@@ -1,0 +1,156 @@
+calculation: mechanical/A-1009
+cases:
+- id: A-1009-P1
+  title: CC1, SC1, welded
+  kind: published
+  source: 'EN 1999-1-1, table A.3: EXC1.'
+  inputs:
+    consequence_class: CC1
+    service_category: SC1
+    welded: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      execution_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1009-P2
+  title: CC1, SC2, welded
+  kind: published
+  source: 'EN 1999-1-1, table A.3: EXC2.'
+  inputs:
+    consequence_class: CC1
+    service_category: SC2
+    welded: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      execution_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1009-P3
+  title: CC2, SC1, not welded
+  kind: published
+  source: 'EN 1999-1-1, table A.3: EXC2.'
+  inputs:
+    consequence_class: CC2
+    service_category: SC1
+    welded: 'no'
+  expect:
+    no_warnings: true
+    results:
+      execution_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1009-P4
+  title: CC2, SC2, not welded
+  kind: published
+  source: 'EN 1999-1-1, table A.3: EXC3.'
+  inputs:
+    consequence_class: CC2
+    service_category: SC2
+    welded: 'no'
+  expect:
+    no_warnings: true
+    results:
+      execution_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1009-P5
+  title: CC3, SC2, welded
+  kind: published
+  source: 'EN 1999-1-1, table A.3: EXC4.'
+  inputs:
+    consequence_class: CC3
+    service_category: SC2
+    welded: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      execution_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1009-P6
+  title: High consequences, static, welded
+  kind: published
+  source: 'EN 1999-1-1, table A.3: EXC3 with the note on class 4.'
+  inputs:
+    consequence_class: CC3
+    service_category: SC1
+    welded: 'yes'
+  expect:
+    warnings:
+    - check_class_4
+    results:
+      execution_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1009-V1
+  title: Utilization grade
+  kind: hand_calculation
+  source: 120/200 = 0.6.
+  inputs:
+    consequence_class: CC2
+    service_category: SC1
+    welded: 'yes'
+    load_effect:
+      value: 120.0
+      unit: kN
+    resistance:
+      value: 200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      utilization_grade:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      execution_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1009-B1
+  title: Extreme consequences
+  kind: boundary
+  source: The marked fields of the table step up to class 4.
+  inputs:
+    consequence_class: CC3
+    service_category: SC1
+    welded: 'no'
+    extreme: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      execution_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1009-R1
+  title: Step up without high consequences
+  kind: reject
+  source: CC2 has no marked field.
+  inputs:
+    consequence_class: CC2
+    service_category: SC1
+    welded: 'no'
+    extreme: 'yes'
+  expect_error: invalid_value
+- id: A-1009-R2
+  title: Utilization grade without resistance
+  kind: reject
+  source: R_k is missing.
+  inputs:
+    consequence_class: CC2
+    service_category: SC1
+    welded: 'no'
+    load_effect:
+      value: 120.0
+      unit: kN
+  expect_error: missing_input

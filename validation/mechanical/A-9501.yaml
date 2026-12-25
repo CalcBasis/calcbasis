@@ -1,0 +1,223 @@
+calculation: mechanical/A-9501
+cases:
+- id: A-9501-V1
+  title: Panel of 600 mm over 1200 mm
+  kind: hand_calculation
+  source: 6.24·1.2²/8 = 1.1232 kN·m; 56.16 MPa; 5·3.15·1200⁴/(384·70000·10⁶).
+  inputs:
+    span:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 600.0
+      unit: mm
+    design_pressure:
+      value: 10.4
+      unit: kPa
+    characteristic_pressure:
+      value: 5.25
+      unit: kPa
+    section_modulus:
+      value: 20000.0
+      unit: mm**3
+    inertia:
+      value: 1000000.0
+      unit: mm**4
+    design_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 1.1232
+        unit: kN*m
+        rel_tol: 1.0e-06
+      stress:
+        value: 56.16
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.215
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 1.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9501-V2
+  title: Face plate 400 × 400 × 4 mm
+  kind: published
+  source: 'JGJ 386-2016, worked example in the commentary of 4.3.1: moment 0.09 kN·m/m, deflection 0.42 mm, limit
+    1 mm. The stress printed there (33.74 MPa) uses a moment rounded to 0.09; 6·0.0513·10.4·400²/(4²·1000) = 32.01.'
+  inputs:
+    span:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 600.0
+      unit: mm
+    design_pressure:
+      value: 10.4
+      unit: kPa
+    characteristic_pressure:
+      value: 5.25
+      unit: kPa
+    section_modulus:
+      value: 20000.0
+      unit: mm**3
+    inertia:
+      value: 1000000.0
+      unit: mm**4
+    design_strength:
+      value: 200.0
+      unit: MPa
+    face_thickness:
+      value: 4.0
+      unit: mm
+    rib_spacing:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      face_deflection:
+        value: 0.42
+        unit: mm
+        rel_tol: 0.03
+      face_deflection_limit:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      face_stress:
+        value: 33.74
+        unit: MPa
+        rel_tol: 0.06
+- id: A-9501-V3
+  title: Longer field with other factors
+  kind: hand_calculation
+  source: 'm = 0.08, k = 0.0025 on 300 mm: 6·0.08·0.0104·75² = 28.08 MPa in soft metal of 25 MPa.'
+  inputs:
+    span:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 600.0
+      unit: mm
+    design_pressure:
+      value: 10.4
+      unit: kPa
+    characteristic_pressure:
+      value: 5.25
+      unit: kPa
+    section_modulus:
+      value: 20000.0
+      unit: mm**3
+    inertia:
+      value: 1000000.0
+      unit: mm**4
+    design_strength:
+      value: 200.0
+      unit: MPa
+    face_thickness:
+      value: 4.0
+      unit: mm
+    rib_spacing:
+      value: 300.0
+      unit: mm
+    moment_factor:
+      value: 0.08
+      unit: '1'
+    deflection_factor:
+      value: 0.0025
+      unit: '1'
+    face_strength:
+      value: 25.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      face_stress:
+        value: 28.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      face_deflection:
+        value: 0.259136719
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.1232
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9501-B1
+  title: Deflection at 1/400 of a short span
+  kind: boundary
+  source: 'Span 400 mm: limit 1 mm; I chosen for 1 mm.'
+  inputs:
+    span:
+      value: 400.0
+      unit: mm
+    width:
+      value: 600.0
+      unit: mm
+    design_pressure:
+      value: 10.4
+      unit: kPa
+    characteristic_pressure:
+      value: 5.25
+      unit: kPa
+    section_modulus:
+      value: 20000.0
+      unit: mm**3
+    inertia:
+      value: 15000.0
+      unit: mm**4
+    design_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9501-R1
+  title: Face plate without its rib spacing
+  kind: reject
+  source: rib_spacing is missing.
+  inputs:
+    span:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 600.0
+      unit: mm
+    design_pressure:
+      value: 10.4
+      unit: kPa
+    characteristic_pressure:
+      value: 5.25
+      unit: kPa
+    section_modulus:
+      value: 20000.0
+      unit: mm**3
+    inertia:
+      value: 1000000.0
+      unit: mm**4
+    design_strength:
+      value: 200.0
+      unit: MPa
+    face_thickness:
+      value: 4.0
+      unit: mm
+  expect_error: missing_input

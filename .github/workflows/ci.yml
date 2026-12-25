@@ -32,7 +32,7 @@ jobs:
           uv run ruff check .
           uv run ruff format --check .
       - name: Unit tests and verification cases (pytest)
-        run: uv run pytest
+        run: uv run pytest -n auto --dist worksteal --durations=10
       - name: Verification report
         run: uv run python -m calcbasis.validation validation --pack calcbasis_mechanical | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Catalog is complete and up to date
@@ -114,11 +114,15 @@ jobs:
         with:
           node-version: 22
       - name: Bundle the engine packages into the Python Worker
-        run: python3 scripts/bundle_engine.py
+        run: |
+          uv sync --locked
+          uv run python scripts/bundle_engine.py
       - name: Install Worker dependencies
         run: |
           (cd workers/engine && npm ci && uv sync && uv run pywrangler sync)
           (cd workers/gateway && npm ci)
+      - name: Memory and upload size of the engine
+        run: node scripts/engine_size.mjs
       - name: Start both Workers locally
         run: |
           cd workers/gateway

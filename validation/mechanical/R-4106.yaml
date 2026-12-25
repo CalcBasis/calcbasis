@@ -1,0 +1,686 @@
+calculation: mechanical/R-4106
+cases:
+- id: R-4106-V1
+  title: I-section, large eccentricity
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.2.17 and 6.2.18. Depth from a root search; moments summed layer by layer about the centroid.
+  inputs:
+    force:
+      value: 700.0
+      unit: kN
+    width:
+      value: 120.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    compression_steel:
+      value: 1256.0
+      unit: mm**2
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    flange_width:
+      value: 400.0
+      unit: mm
+    flange_height:
+      value: 150.0
+      unit: mm
+    tension_flange_width:
+      value: 400.0
+      unit: mm
+    tension_flange_height:
+      value: 150.0
+      unit: mm
+    moment:
+      value: 400.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 539.534766
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 122.377622
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_depth:
+        value: 0.162089566
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 797.430617
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 26.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      centroid:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 180000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.271950272
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 74.1379473
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4106-V2
+  title: I-section, small eccentricity
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.2.17 and 6.2.18. Depth from a root search; moments summed layer by layer about the centroid.
+  inputs:
+    force:
+      value: 2300.0
+      unit: kN
+    width:
+      value: 150.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    tension_steel:
+      value: 1520.0
+      unit: mm**2
+    compression_steel:
+      value: 1520.0
+      unit: mm**2
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C35
+    steel: HRB400
+    flange_width:
+      value: 400.0
+      unit: mm
+    flange_height:
+      value: 160.0
+      unit: mm
+    tension_flange_width:
+      value: 400.0
+      unit: mm
+    tension_flange_height:
+      value: 160.0
+      unit: mm
+    moment:
+      value: 300.0
+      unit: kN*m
+  expect:
+    warnings:
+    - small_eccentricity
+    results:
+      moment_strength:
+        value: 761.247199
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 552.259867
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_depth:
+        value: 0.645917973
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 360.977043
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centroid:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 215000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.640579307
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 196.454584
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 39.409012
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4106-V3
+  title: T-section with unequal bars
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.2.17 and 6.2.18. Depth from a root search; moments summed layer by layer about the centroid.
+  inputs:
+    force:
+      value: 900.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_steel:
+      value: 1800.0
+      unit: mm**2
+    compression_steel:
+      value: 900.0
+      unit: mm**2
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C40
+    steel: HRB400
+    compression_cover:
+      value: 40.0
+      unit: mm
+    flange_width:
+      value: 500.0
+      unit: mm
+    flange_height:
+      value: 120.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 483.922932
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 136.335079
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_depth:
+        value: 0.24564879
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 557.692147
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centroid:
+        value: 260.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 180000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.261780105
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-4106-V4
+  title: The block reaches the far flange
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.2.17 and 6.2.18. Depth from a root search; moments summed layer by layer about the centroid.
+  inputs:
+    force:
+      value: 3600.0
+      unit: kN
+    width:
+      value: 150.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    tension_steel:
+      value: 1520.0
+      unit: mm**2
+    compression_steel:
+      value: 1520.0
+      unit: mm**2
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C35
+    steel: HRB400
+    flange_width:
+      value: 400.0
+      unit: mm
+    flange_height:
+      value: 160.0
+      unit: mm
+    tension_flange_width:
+      value: 400.0
+      unit: mm
+    tension_flange_height:
+      value: 160.0
+      unit: mm
+  expect:
+    warnings:
+    - small_eccentricity
+    results:
+      moment_strength:
+        value: 321.86378
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 785.175112
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_depth:
+        value: 0.918333464
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 119.406606
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centroid:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 215000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 1.00264587
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: -150.875167
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-4106-B1
+  title: No flange, as a rectangle
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 6.2.17 and 6.2.18. Depth from a root search; moments summed layer by layer about the centroid.
+  inputs:
+    force:
+      value: 800.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    compression_steel:
+      value: 1256.0
+      unit: mm**2
+    tension_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 317.963144
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 139.86014
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_depth:
+        value: 0.304043782
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 417.45393
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centroid:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 200000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.27972028
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-4106-B2
+  title: Low force, bars near the force do not yield
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 6.2.17 and 6.2.18. Depth from a root search; moments summed layer by layer about the centroid.
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    width:
+      value: 120.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    compression_steel:
+      value: 1256.0
+      unit: mm**2
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    flange_width:
+      value: 400.0
+      unit: mm
+    flange_height:
+      value: 150.0
+      unit: mm
+    tension_flange_width:
+      value: 400.0
+      unit: mm
+    tension_flange_height:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 353.866933
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 17.4825175
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_depth:
+        value: 0.0231556523
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 3565.336
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 26.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      centroid:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 180000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.0388500389
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-4106-B3
+  title: Force above f_c·A, far side checked
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 6.2.17 and 6.2.18. Depth from a root search; moments summed layer by layer about the centroid.
+  inputs:
+    force:
+      value: 3400.0
+      unit: kN
+    width:
+      value: 150.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    tension_steel:
+      value: 600.0
+      unit: mm**2
+    compression_steel:
+      value: 3000.0
+      unit: mm**2
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    flange_width:
+      value: 400.0
+      unit: mm
+    flange_height:
+      value: 160.0
+      unit: mm
+    tension_flange_width:
+      value: 400.0
+      unit: mm
+    tension_flange_height:
+      value: 160.0
+      unit: mm
+    moment:
+      value: 60.0
+      unit: kN*m
+  expect:
+    warnings:
+    - small_eccentricity
+    results:
+      moment_strength:
+        value: 619.139068
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 756.719446
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_depth:
+        value: 0.885051984
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 212.099726
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centroid:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 215000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 1.10587087
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: -108.441279
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 9.69087611
+        unit: percent
+        rel_tol: 1.0e-06
+      reverse_utilization:
+        value: 99.9202539
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4106-R1
+  title: Force above the strength
+  kind: reject
+  source: No depth can balance it.
+  inputs:
+    force:
+      value: 9000.0
+      unit: kN
+    width:
+      value: 120.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    compression_steel:
+      value: 1256.0
+      unit: mm**2
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    flange_width:
+      value: 400.0
+      unit: mm
+    flange_height:
+      value: 150.0
+      unit: mm
+    tension_flange_width:
+      value: 400.0
+      unit: mm
+    tension_flange_height:
+      value: 150.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-4106-R2
+  title: Flanges fill the section
+  kind: reject
+  source: They leave no web.
+  inputs:
+    force:
+      value: 700.0
+      unit: kN
+    width:
+      value: 120.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    compression_steel:
+      value: 1256.0
+      unit: mm**2
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    flange_width:
+      value: 400.0
+      unit: mm
+    flange_height:
+      value: 700.0
+      unit: mm
+    tension_flange_width:
+      value: 400.0
+      unit: mm
+    tension_flange_height:
+      value: 150.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-4106-R3
+  title: Flange without thickness
+  kind: reject
+  source: Both sizes are needed.
+  inputs:
+    force:
+      value: 700.0
+      unit: kN
+    width:
+      value: 120.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    compression_steel:
+      value: 1256.0
+      unit: mm**2
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    flange_width:
+      value: 400.0
+      unit: mm
+    tension_flange_width:
+      value: 400.0
+      unit: mm
+    tension_flange_height:
+      value: 150.0
+      unit: mm
+  expect_error: missing_input

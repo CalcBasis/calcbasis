@@ -1,0 +1,423 @@
+calculation: mechanical/C-3007
+cases:
+- id: C-3007-V1
+  title: Raft of 20 m by 40 m in a pit of 6 m
+  kind: cross_check
+  source: Stress areas by Gauss integration.
+  inputs:
+    pressure:
+      value: 300.0
+      unit: kPa
+    soil_pressure:
+      value: 110.0
+      unit: kPa
+    width:
+      value: 20.0
+      unit: m
+    length:
+      value: 40.0
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      modulus:
+        value: 12.0
+        unit: MPa
+      rebound_modulus:
+        value: 60.0
+        unit: MPa
+    - thickness:
+        value: 10.0
+        unit: m
+      modulus:
+        value: 18.0
+        unit: MPa
+      rebound_modulus:
+        value: 90.0
+        unit: MPa
+    - thickness:
+        value: 20.0
+        unit: m
+      modulus:
+        value: 30.0
+        unit: MPa
+      rebound_modulus:
+        value: 150.0
+        unit: MPa
+    excavation_depth:
+      value: 6.0
+      unit: m
+    bearing_capacity:
+      value: 250.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      recompression:
+        value: 10.2127535
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_settlement:
+        value: 54.3234449
+        unit: mm
+        rel_tol: 1.0e-06
+      settlement:
+        value: 64.5361984
+        unit: mm
+        rel_tol: 1.0e-06
+      net_pressure:
+        value: 190.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      mean_modulus:
+        value: 18.5930319
+        unit: MPa
+        rel_tol: 1.0e-06
+      used_factor:
+        value: 0.256278722
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_share:
+        value: 0.71469533
+        unit: percent
+        rel_tol: 1.0e-06
+      rebound_reach:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      recompression_share:
+        value: 15.8248452
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-3007-V2
+  title: Corner, with local records for depth and factors
+  kind: cross_check
+  source: The rebound reaches 9 m, ψ_r = 1.2, ψ_s = 0.5.
+  inputs:
+    pressure:
+      value: 180.0
+      unit: kPa
+    soil_pressure:
+      value: 90.0
+      unit: kPa
+    width:
+      value: 8.0
+      unit: m
+    length:
+      value: 16.0
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      modulus:
+        value: 8.0
+        unit: MPa
+      rebound_modulus:
+        value: 40.0
+        unit: MPa
+    - thickness:
+        value: 6.0
+        unit: m
+      modulus:
+        value: 10.0
+        unit: MPa
+      rebound_modulus:
+        value: 45.0
+        unit: MPa
+    - thickness:
+        value: 14.0
+        unit: m
+      modulus:
+        value: 20.0
+        unit: MPa
+      rebound_modulus:
+        value: 80.0
+        unit: MPa
+    rebound_depth:
+      value: 9.0
+      unit: m
+    experience_factor:
+      value: 0.5
+      unit: '1'
+    rebound_factor:
+      value: 1.2
+      unit: '1'
+    excavation_depth:
+      value: 5.0
+      unit: m
+    point: corner
+  expect:
+    no_warnings: true
+    results:
+      recompression:
+        value: 5.25584015
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_settlement:
+        value: 14.917671
+        unit: mm
+        rel_tol: 1.0e-06
+      rebound_reach:
+        value: 9.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-3007-B1
+  title: Building lighter than the soil it replaces
+  kind: boundary
+  source: Only recompression by 80 kPa.
+  inputs:
+    pressure:
+      value: 80.0
+      unit: kPa
+    soil_pressure:
+      value: 120.0
+      unit: kPa
+    width:
+      value: 20.0
+      unit: m
+    length:
+      value: 40.0
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      modulus:
+        value: 12.0
+        unit: MPa
+      rebound_modulus:
+        value: 60.0
+        unit: MPa
+    - thickness:
+        value: 10.0
+        unit: m
+      modulus:
+        value: 18.0
+        unit: MPa
+      rebound_modulus:
+        value: 90.0
+        unit: MPa
+    - thickness:
+        value: 20.0
+        unit: m
+      modulus:
+        value: 30.0
+        unit: MPa
+      rebound_modulus:
+        value: 150.0
+        unit: MPa
+    excavation_depth:
+      value: 6.0
+      unit: m
+  expect:
+    warnings:
+    - recompression_only
+    results:
+      settlement:
+        value: 7.4274571
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_settlement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      net_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      recompression_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-3007-B2
+  title: Layers shallower than the pit
+  kind: boundary
+  source: The layers end at 5 m.
+  inputs:
+    pressure:
+      value: 300.0
+      unit: kPa
+    soil_pressure:
+      value: 110.0
+      unit: kPa
+    width:
+      value: 20.0
+      unit: m
+    length:
+      value: 40.0
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      modulus:
+        value: 12.0
+        unit: MPa
+      rebound_modulus:
+        value: 60.0
+        unit: MPa
+    excavation_depth:
+      value: 6.0
+      unit: m
+    experience_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - layers_end_early
+    - layers_too_shallow
+    results:
+      recompression:
+        value: 9.05826689
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3007-B3
+  title: Moduli in the wrong columns
+  kind: boundary
+  source: Recompression is stiffer than first loading.
+  inputs:
+    pressure:
+      value: 300.0
+      unit: kPa
+    soil_pressure:
+      value: 110.0
+      unit: kPa
+    width:
+      value: 20.0
+      unit: m
+    length:
+      value: 40.0
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      modulus:
+        value: 60.0
+        unit: MPa
+      rebound_modulus:
+        value: 12.0
+        unit: MPa
+    - thickness:
+        value: 40.0
+        unit: m
+      modulus:
+        value: 90.0
+        unit: MPa
+      rebound_modulus:
+        value: 18.0
+        unit: MPa
+    excavation_depth:
+      value: 6.0
+      unit: m
+    experience_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - moduli_swapped
+    results:
+      recompression:
+        value: 51.0637675
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3007-R1
+  title: No depth for the rebound
+  kind: reject
+  source: Neither pit nor record.
+  inputs:
+    pressure:
+      value: 300.0
+      unit: kPa
+    soil_pressure:
+      value: 110.0
+      unit: kPa
+    width:
+      value: 20.0
+      unit: m
+    length:
+      value: 40.0
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      modulus:
+        value: 12.0
+        unit: MPa
+      rebound_modulus:
+        value: 60.0
+        unit: MPa
+    - thickness:
+        value: 10.0
+        unit: m
+      modulus:
+        value: 18.0
+        unit: MPa
+      rebound_modulus:
+        value: 90.0
+        unit: MPa
+    - thickness:
+        value: 20.0
+        unit: m
+      modulus:
+        value: 30.0
+        unit: MPa
+      rebound_modulus:
+        value: 150.0
+        unit: MPa
+    experience_factor:
+      value: 1.0
+      unit: '1'
+  expect_error: missing_input
+- id: C-3007-R2
+  title: No bearing capacity and no factor
+  kind: reject
+  source: Table 5.3.5 needs f_ak.
+  inputs:
+    pressure:
+      value: 300.0
+      unit: kPa
+    soil_pressure:
+      value: 110.0
+      unit: kPa
+    width:
+      value: 20.0
+      unit: m
+    length:
+      value: 40.0
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      modulus:
+        value: 12.0
+        unit: MPa
+      rebound_modulus:
+        value: 60.0
+        unit: MPa
+    - thickness:
+        value: 10.0
+        unit: m
+      modulus:
+        value: 18.0
+        unit: MPa
+      rebound_modulus:
+        value: 90.0
+        unit: MPa
+    - thickness:
+        value: 20.0
+        unit: m
+      modulus:
+        value: 30.0
+        unit: MPa
+      rebound_modulus:
+        value: 150.0
+        unit: MPa
+    excavation_depth:
+      value: 6.0
+      unit: m
+  expect_error: missing_input

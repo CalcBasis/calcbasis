@@ -1,0 +1,14 @@
+---
+/** Precast beam that opens at the column, with a tendon in its middle and bars in ducts. Slots: x, Lu, h, Ap, As, Ac, M, spe. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="The beam rocks on its lower corner. The bars stretch over their free length and the long tendon pulls the gap shut again.">
+  <Defs />
+  <rect x="40" y="10" width="80" height="230" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><g transform="rotate(5 122 186)"><rect x="122" y="66" width="270" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M122 84 H300 M122 168 H300" stroke="#2f6f8f" stroke-width="4" fill="none" /><path d="M126 84 H196 M126 168 H196" stroke="#fff" stroke-width="10" opacity=".6" /><path d="M122 84 H300 M122 168 H300" stroke="#2f6f8f" stroke-width="3" fill="none" /><path d="M122 126 H392" stroke="#b93a0a" stroke-width="4" fill="none" /></g>
+  <path d="M50 84 H134 M50 168 H124" stroke="#2f6f8f" stroke-width="3" fill="none" /><path d="M20 126 H128" stroke="#b93a0a" stroke-width="4" fill="none" /><path d="M12 116 h8 v20 h-8 Z" fill="#b93a0a" /><path d="M360 60 A46 46 0 0 1 366 128" stroke="#b93a0a" stroke-width="3" fill="none" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M122 62 V30 M133 62 V30" opacity=".0" /><path d="M150 82 L196 100" opacity="0" /><path d="M128 62 V50 M206 88 V50" /><line x1="130" y1="56" x2="204" y2="56" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M284 98 L300 40" /><path d="M260 182 L280 226" /><path d="M250 138 L300 160" opacity="0" /></g>
+  <g class="sym"><Sym s={l.Lu} x={160} y={50} /><Sym s={l.As} x={296} y={34} /><Sym s={l.Ac} x={284} y={240} /><Sym s={l.M} x={388} y={70} /><Sym s={l.Ap} x={66} y={116} /><Sym s={l.h} x={404} y={200} /></g>
+</svg>

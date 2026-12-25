@@ -1,0 +1,238 @@
+calculation: mechanical/K-4301
+cases:
+- id: K-4301-V1
+  title: 12 kN at 4 m
+  kind: hand_calculation
+  source: 'M = 48 kN·m. E·I = 32 000 kN·m² for the column and 16 000 for the jib. θ = 48·3/32 000 = 4.5 mrad: 18
+    mm at the hook. Jib: 12·64/(3·16 000) = 16 mm.'
+  inputs:
+    reach:
+      value: 4.0
+      unit: m
+    jib_height:
+      value: 3.0
+      unit: m
+    load:
+      value: 12.0
+      unit: kN
+    column_inertia:
+      value: 16000.0
+      unit: cm**4
+    column_modulus:
+      value: 1000.0
+      unit: cm**3
+    column_area:
+      value: 100.0
+      unit: cm**2
+    jib_inertia:
+      value: 8000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      column_moment:
+        value: 48.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 49.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      head_rotation:
+        value: 4.5
+        unit: mrad
+        rel_tol: 1.0e-06
+      head_displacement:
+        value: 6.75
+        unit: mm
+        rel_tol: 1.0e-06
+      jib_bending:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hook_deflection:
+        value: 34.0
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deflection:
+        value: 34.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_ratio:
+        value: 205.882353
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-4301-V2
+  title: With the weight of the jib
+  kind: cross_check
+  source: Plane frame model with beam elements in the script of this page.
+  inputs:
+    reach:
+      value: 4.0
+      unit: m
+    jib_height:
+      value: 3.0
+      unit: m
+    load:
+      value: 12.0
+      unit: kN
+    column_inertia:
+      value: 16000.0
+      unit: cm**4
+    column_modulus:
+      value: 1000.0
+      unit: cm**3
+    column_area:
+      value: 100.0
+      unit: cm**2
+    jib_inertia:
+      value: 8000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    jib_weight:
+      value: 0.5
+      unit: kN/m
+    column_weight:
+      value: 3.0
+      unit: kN
+    deflection_limit:
+      value: 200.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      column_moment:
+        value: 52.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 17.0
+        unit: kN
+        rel_tol: 1.0e-06
+      head_rotation:
+        value: 4.87499995
+        unit: mrad
+        rel_tol: 1.0e-06
+      head_displacement:
+        value: 7.3124999
+        unit: mm
+        rel_tol: 1.0e-05
+      hook_deflection:
+        value: 36.4999998
+        unit: mm
+        rel_tol: 1.0e-05
+- id: K-4301-V3
+  title: Soft column
+  kind: hand_calculation
+  source: With a limit of 250 the ratio 7000/34 = 206 is too small.
+  inputs:
+    reach:
+      value: 4.0
+      unit: m
+    jib_height:
+      value: 3.0
+      unit: m
+    load:
+      value: 12.0
+      unit: kN
+    column_inertia:
+      value: 16000.0
+      unit: cm**4
+    column_modulus:
+      value: 1000.0
+      unit: cm**3
+    column_area:
+      value: 100.0
+      unit: cm**2
+    jib_inertia:
+      value: 8000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    deflection_limit:
+      value: 250.0
+      unit: '1'
+  expect:
+    warnings:
+    - too_soft
+    results:
+      deflection_ratio:
+        value: 205.882353
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-4301-B1
+  title: Very stiff jib
+  kind: boundary
+  source: 'Only the rotation of the column is left: 18 mm.'
+  inputs:
+    reach:
+      value: 4.0
+      unit: m
+    jib_height:
+      value: 3.0
+      unit: m
+    load:
+      value: 12.0
+      unit: kN
+    column_inertia:
+      value: 16000.0
+      unit: cm**4
+    column_modulus:
+      value: 1000.0
+      unit: cm**3
+    column_area:
+      value: 100.0
+      unit: cm**2
+    jib_inertia:
+      value: 8000000000000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      hook_deflection:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-4301-R1
+  title: No reach
+  kind: reject
+  source: The hook must stand off the column.
+  inputs:
+    reach:
+      value: 0.0
+      unit: m
+    jib_height:
+      value: 3.0
+      unit: m
+    load:
+      value: 12.0
+      unit: kN
+    column_inertia:
+      value: 16000.0
+      unit: cm**4
+    column_modulus:
+      value: 1000.0
+      unit: cm**3
+    column_area:
+      value: 100.0
+      unit: cm**2
+    jib_inertia:
+      value: 8000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+  expect_error: out_of_scope

@@ -1,0 +1,17 @@
+---
+/** A wall of three layers with the temperature through it. Slots: t1, t2 (fluids), ts1, ts2 (surfaces), b1, b2 (between layers), q (heat flux), h1, h2 (coefficients or film resistances), s1, s2, s3 (values of the layers), R (whole wall), td (dew point). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The temperature falls through a wall of three layers, most in the insulating one.">
+  <Defs />
+
+  <rect x="140" y="30" width="52" height="190" fill="#d7dee2" /><rect x="192" y="30" width="86" height="190" fill="#f6ecc9" /><rect x="278" y="30" width="42" height="190" fill="#e4dccb" /><g stroke="#14232b" stroke-width="2"><line x1="140" y1="30" x2="140" y2="220"  /><line x1="192" y1="30" x2="192" y2="220"  /><line x1="278" y1="30" x2="278" y2="220"  /><line x1="320" y1="30" x2="320" y2="220"  /></g>
+  <path d="M40 62 H104 Q128 64 140 78 L192 86 L278 168 L320 176 Q332 190 356 192 H420" stroke="#b93a0a" stroke-width="2.5" fill="none" />
+  {l.td && <line x1="70" y1="112" x2="190" y2="112" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="5 4" />}
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none">{l.q && <line x1="204" y1="204" x2="262" y2="204" marker-end="url(#af)" />}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.R && <><line x1="140" y1="224" x2="140" y2="252" /><line x1="320" y1="224" x2="320" y2="252" /><line x1="142" y1="244" x2="318" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /></>}</g>
+  <g class="sym"><Sym s={l.t1} x={44} y={52} /><Sym s={l.t2} x={416} y={182} anchor="end" /><Sym s={l.ts1} x={134} y={98} anchor="end" /><Sym s={l.ts2} x={328} y={170} /><Sym s={l.b1} x={198} y={82} /><Sym s={l.b2} x={272} y={184} anchor="end" /><Sym s={l.q} x={232} y={196} anchor="middle" /><Sym s={l.h1} x={92} y={150} anchor="middle" /><Sym s={l.h2} x={368} y={150} anchor="middle" /><Sym s={l.s1} x={166} y={50} anchor="middle" /><Sym s={l.s2} x={235} y={50} anchor="middle" /><Sym s={l.s3} x={299} y={50} anchor="middle" /><Sym s={l.R} x={230} y={268} anchor="middle" /><Sym s={l.td} x={66} y={117} anchor="end" /></g>
+</svg>

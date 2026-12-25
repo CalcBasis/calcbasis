@@ -1,0 +1,320 @@
+calculation: mechanical/R-5009
+cases:
+- id: R-5009-V1
+  title: Wall of 140 mm in a house of three storeys
+  kind: hand_calculation
+  source: Steel for 1 m of wall, by hand. GB/T 50010-2010 (2024 edition), 9.4.5.
+  inputs:
+    storeys: 3
+    building_height:
+      value: 9.6
+      unit: m
+    thickness:
+      value: 140.0
+      unit: mm
+    bar_diameter:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 210.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 239.35944
+        unit: mm
+        rel_tol: 1.0e-06
+      used_spacing:
+        value: 230.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 218.545576
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.156103983
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 96.0897969
+        unit: percent
+        rel_tol: 1.0e-06
+      ordinary_steel:
+        value: 280.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      mass:
+        value: 3.43116554
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+- id: R-5009-V2
+  title: Two layers with a given spacing
+  kind: hand_calculation
+  source: Steel for 1 m of wall, by hand. GB/T 50010-2010 (2024 edition), 9.4.5.
+  inputs:
+    storeys: 2
+    building_height:
+      value: 7.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 300.0
+      unit: mm
+    layers: 2
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      used_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 335.103216
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.167551608
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      ordinary_steel:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      mass:
+        value: 5.2611205
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+- id: R-5009-V3
+  title: Bars too far apart
+  kind: hand_calculation
+  source: Steel for 1 m of wall, by hand. GB/T 50010-2010 (2024 edition), 9.4.5.
+  inputs:
+    storeys: 2
+    building_height:
+      value: 7.0
+      unit: m
+    thickness:
+      value: 160.0
+      unit: mm
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 250.0
+      unit: mm
+  expect:
+    warnings:
+    - bars_too_far_apart
+    results:
+      least_thickness:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 209.43951
+        unit: mm
+        rel_tol: 1.0e-06
+      used_spacing:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 201.06193
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.125663706
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 119.366207
+        unit: percent
+        rel_tol: 1.0e-06
+      ordinary_steel:
+        value: 320.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      mass:
+        value: 3.1566723
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+- id: R-5009-B1
+  title: 'Limits of the rule: 10 m and 120 mm'
+  kind: boundary
+  source: Steel for 1 m of wall, by hand. GB/T 50010-2010 (2024 edition), 9.4.5.
+  inputs:
+    storeys: 3
+    building_height:
+      value: 10.0
+      unit: m
+    thickness:
+      value: 120.0
+      unit: mm
+    bar_diameter:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 180.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 279.25268
+        unit: mm
+        rel_tol: 1.0e-06
+      used_spacing:
+        value: 270.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 186.168454
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.155140378
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 96.6866279
+        unit: percent
+        rel_tol: 1.0e-06
+      ordinary_steel:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      mass:
+        value: 2.92284472
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+- id: R-5009-B2
+  title: Too thin, thin bars
+  kind: boundary
+  source: Steel for 1 m of wall, by hand. GB/T 50010-2010 (2024 edition), 9.4.5.
+  inputs:
+    storeys: 2
+    building_height:
+      value: 6.0
+      unit: m
+    thickness:
+      value: 100.0
+      unit: mm
+    bar_diameter:
+      value: 6.0
+      unit: mm
+  expect:
+    warnings:
+    - too_thin
+    - thin_bars
+    results:
+      least_thickness:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 150.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 188.495559
+        unit: mm
+        rel_tol: 1.0e-06
+      used_spacing:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 157.079633
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.157079633
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 95.4929659
+        unit: percent
+        rel_tol: 1.0e-06
+      ordinary_steel:
+        value: 200.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      mass:
+        value: 2.46615023
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+- id: R-5009-R1
+  title: Four storeys
+  kind: reject
+  source: Three at most.
+  inputs:
+    storeys: 4
+    building_height: &id003
+      value: 9.6
+      unit: m
+    thickness: &id001
+      value: 140.0
+      unit: mm
+    bar_diameter: &id002
+      value: 8.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-5009-R2
+  title: Building too high
+  kind: reject
+  source: 10 m at most.
+  inputs:
+    storeys: 3
+    building_height:
+      value: 10.5
+      unit: m
+    thickness: *id001
+    bar_diameter: *id002
+  expect_error: out_of_scope
+- id: R-5009-R3
+  title: Part of a storey
+  kind: reject
+  source: Whole numbers only.
+  inputs:
+    storeys: 2.5
+    building_height: *id003
+    thickness: *id001
+    bar_diameter: *id002
+  expect_error: out_of_scope

@@ -1,0 +1,463 @@
+calculation: mechanical/R-9104
+cases:
+- id: R-9104-V1
+  title: Sliding base
+  kind: hand_calculation
+  source: Numerical solution of the equation of the wall
+  inputs:
+    height:
+      value: 8.0
+      unit: m
+    radius:
+      value: 15.0
+      unit: m
+    thickness:
+      value: 250.0
+      unit: mm
+    residual_stress:
+      value: 1.0
+      unit: MPa
+    tendon_area:
+      value: 140.0
+      unit: mm**2
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    base: sliding
+  expect:
+    no_warnings: true
+    results:
+      base_ring_force:
+        value: 1450.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      top_ring_force:
+        value: 250.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      tendon_force:
+        value: 140.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_spacing:
+        value: 96.5517241
+        unit: mm
+        rel_tol: 1.0e-06
+      tendon_count:
+        value: 49.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_reach:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      empty_hoop_stress:
+        value: 5.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      empty_hoop_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      empty_base_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      empty_inner_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      empty_inner_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      full_base_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      top_spacing:
+        value: 560.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-9104-V2
+  title: Hinged base
+  kind: hand_calculation
+  source: Numerical solution of the equation of the wall
+  inputs:
+    height:
+      value: 8.0
+      unit: m
+    radius:
+      value: 15.0
+      unit: m
+    thickness:
+      value: 250.0
+      unit: mm
+    residual_stress:
+      value: 1.0
+      unit: MPa
+    tendon_area:
+      value: 140.0
+      unit: mm**2
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    base: hinged
+    allowed_compression:
+      value: 12.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      base_ring_force:
+        value: 1450.0
+        unit: kN/m
+        rel_tol: 0.001
+      top_ring_force:
+        value: 250.0
+        unit: kN/m
+        rel_tol: 0.001
+      tendon_force:
+        value: 140.0
+        unit: kN
+        rel_tol: 0.001
+      base_spacing:
+        value: 96.5517241
+        unit: mm
+        rel_tol: 0.001
+      tendon_count:
+        value: 49.0
+        unit: '1'
+        rel_tol: 0.001
+      full_reach:
+        value: 2.3340708
+        unit: m
+        rel_tol: 0.001
+      empty_hoop_stress:
+        value: 4.42143463
+        unit: MPa
+        rel_tol: 0.001
+      empty_hoop_height:
+        value: 2.5444
+        unit: m
+        rel_tol: 0.001
+      empty_base_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      empty_inner_moment:
+        value: 34.4210622
+        unit: kN*m/m
+        rel_tol: 0.001
+      empty_inner_height:
+        value: 1.1672
+        unit: m
+        rel_tol: 0.001
+      full_base_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      top_spacing:
+        value: 560.0
+        unit: mm
+        rel_tol: 0.001
+      utilization:
+        value: 36.8452886
+        unit: percent
+        rel_tol: 0.001
+- id: R-9104-V3
+  title: Fixed base, other liquid
+  kind: hand_calculation
+  source: Numerical solution of the equation of the wall
+  inputs:
+    height:
+      value: 12.0
+      unit: m
+    radius:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 350.0
+      unit: mm
+    residual_stress:
+      value: 0.8
+      unit: MPa
+    tendon_area:
+      value: 280.0
+      unit: mm**2
+    effective_stress:
+      value: 1050.0
+      unit: MPa
+    base: fixed
+    liquid_weight:
+      value: 10.5
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      base_ring_force:
+        value: 2800.0
+        unit: kN/m
+        rel_tol: 0.001
+      top_ring_force:
+        value: 280.0
+        unit: kN/m
+        rel_tol: 0.001
+      tendon_force:
+        value: 294.0
+        unit: kN
+        rel_tol: 0.001
+      base_spacing:
+        value: 105.0
+        unit: mm
+        rel_tol: 0.001
+      tendon_count:
+        value: 63.0
+        unit: '1'
+        rel_tol: 0.001
+      full_reach:
+        value: 4.78251343
+        unit: m
+        rel_tol: 0.001
+      empty_hoop_stress:
+        value: 5.23447357
+        unit: MPa
+        rel_tol: 0.001
+      empty_hoop_height:
+        value: 4.4934
+        unit: m
+        rel_tol: 0.001
+      empty_base_moment:
+        value: 244.741156
+        unit: kN*m/m
+        rel_tol: 0.001
+      empty_inner_moment:
+        value: 60.3780439
+        unit: kN*m/m
+        rel_tol: 0.001
+      empty_inner_height:
+        value: 3.0228
+        unit: m
+        rel_tol: 0.001
+      full_base_moment:
+        value: 28.8720511
+        unit: kN*m/m
+        rel_tol: 0.001
+      top_spacing:
+        value: 1050.0
+        unit: mm
+        rel_tol: 0.001
+- id: R-9104-B1
+  title: No residual stress
+  kind: boundary
+  source: Numerical solution of the equation of the wall
+  inputs:
+    height:
+      value: 6.0
+      unit: m
+    radius:
+      value: 10.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    residual_stress:
+      value: 0.0
+      unit: MPa
+    tendon_area:
+      value: 140.0
+      unit: mm**2
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    base: sliding
+  expect:
+    no_warnings: true
+    results:
+      base_ring_force:
+        value: 600.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      top_ring_force:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      tendon_force:
+        value: 140.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_spacing:
+        value: 233.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      tendon_count:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_reach:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      empty_hoop_stress:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      empty_hoop_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      empty_base_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      empty_inner_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      empty_inner_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      full_base_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+- id: R-9104-B2
+  title: Empty wall pressed too hard
+  kind: boundary
+  source: Numerical solution of the equation of the wall
+  inputs:
+    height:
+      value: 8.0
+      unit: m
+    radius:
+      value: 15.0
+      unit: m
+    thickness:
+      value: 150.0
+      unit: mm
+    residual_stress:
+      value: 1.5
+      unit: MPa
+    tendon_area:
+      value: 140.0
+      unit: mm**2
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    base: hinged
+    allowed_compression:
+      value: 5.0
+      unit: MPa
+  expect:
+    warnings:
+    - pressed_too_hard
+    results:
+      base_ring_force:
+        value: 1425.0
+        unit: kN/m
+        rel_tol: 0.001
+      top_ring_force:
+        value: 225.0
+        unit: kN/m
+        rel_tol: 0.001
+      tendon_force:
+        value: 140.0
+        unit: kN
+        rel_tol: 0.001
+      base_spacing:
+        value: 98.245614
+        unit: mm
+        rel_tol: 0.001
+      tendon_count:
+        value: 48.0
+        unit: '1'
+        rel_tol: 0.001
+      full_reach:
+        value: 1.8086658
+        unit: m
+        rel_tol: 0.001
+      empty_hoop_stress:
+        value: 7.78429719
+        unit: MPa
+        rel_tol: 0.001
+      empty_hoop_height:
+        value: 2.0804
+        unit: m
+        rel_tol: 0.001
+      empty_base_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      empty_inner_moment:
+        value: 20.3034372
+        unit: kN*m/m
+        rel_tol: 0.001
+      empty_inner_height:
+        value: 0.9044
+        unit: m
+        rel_tol: 0.001
+      full_base_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      top_spacing:
+        value: 622.222222
+        unit: mm
+        rel_tol: 0.001
+      utilization:
+        value: 155.685944
+        unit: percent
+        rel_tol: 0.001
+- id: R-9104-R1
+  title: Thick wall
+  kind: reject
+  source: Thin shell theory ends at a tenth of the radius.
+  inputs:
+    height: &id001
+      value: 8.0
+      unit: m
+    radius: &id002
+      value: 15.0
+      unit: m
+    thickness:
+      value: 1600.0
+      unit: mm
+    residual_stress: &id003
+      value: 1.0
+      unit: MPa
+    tendon_area: &id004
+      value: 140.0
+      unit: mm**2
+    effective_stress: &id006
+      value: 1000.0
+      unit: MPa
+    base: sliding
+  expect_error: out_of_scope
+- id: R-9104-R2
+  title: No tendon stress
+  kind: reject
+  source: The spacing needs it.
+  inputs:
+    height: *id001
+    radius: *id002
+    thickness: &id005
+      value: 250.0
+      unit: mm
+    residual_stress: *id003
+    tendon_area: *id004
+    base: sliding
+  expect_error: missing_input
+- id: R-9104-R3
+  title: Unknown base
+  kind: reject
+  source: There is no such base.
+  inputs:
+    height: *id001
+    radius: *id002
+    thickness: *id005
+    residual_stress: *id003
+    tendon_area: *id004
+    effective_stress: *id006
+    base: glued
+  expect_error: invalid_value

@@ -1,0 +1,253 @@
+calculation: mechanical/C-8209
+cases:
+- id: C-8209-V1
+  title: Column of 9 m, 1.2 m deep, 3000 rpm
+  kind: cross_check
+  source: Finite elements of a bar fixed at both ends, 60 elements.
+  inputs:
+    code: is2974_3
+    column_height:
+      value: 9.0
+      unit: m
+    column_depth:
+      value: 1.2
+      unit: m
+    column_width:
+      value: 1.0
+      unit: m
+    modulus:
+      value: 30000.0
+      unit: MPa
+    speed:
+      value: 3000.0
+      unit: rpm
+  expect:
+    warnings:
+    - column_resonance
+    results:
+      column_frequency_1:
+        value: 52.7528751
+        unit: Hz
+        rel_tol: 1.0e-05
+      column_frequency_2:
+        value: 145.415357
+        unit: Hz
+        rel_tol: 1.0e-05
+      column_frequency_ratio:
+        value: 1.0550575
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: C-8209-V2
+  title: Girder and mat to the Indian rules
+  kind: hand_calculation
+  source: 6/2.4 = 2.5; 2.4/1.2 = 2; 0.07·8^(4/3) = 1.12 m; (5·1.5³/8)/(1·1.2³/9) = 10.99; 0.1/12 = 0.83 %.
+  inputs:
+    code: is2974_3
+    girder_span:
+      value: 6.0
+      unit: m
+    girder_depth:
+      value: 2.4
+      unit: m
+    girder_width:
+      value: 1.2
+      unit: m
+    column_height:
+      value: 9.0
+      unit: m
+    column_depth:
+      value: 1.2
+      unit: m
+    column_width:
+      value: 1.0
+      unit: m
+    mat_thickness:
+      value: 1.5
+      unit: m
+    mat_span:
+      value: 8.0
+      unit: m
+    mat_strip_width:
+      value: 5.0
+      unit: m
+    load_offset:
+      value: 0.1
+      unit: m
+    mat_dimension:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      girder_span_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      girder_depth_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mat_thickness:
+        value: 1.12
+        unit: m
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 10.9863281
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.833333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8209-V3
+  title: Sizes to GB 50040
+  kind: hand_calculation
+  source: 6/5 = 1.2 m; 8/10 = 0.8 m; 24/12 = 2.0 m.
+  inputs:
+    code: gb50040
+    girder_span:
+      value: 6.0
+      unit: m
+    girder_depth:
+      value: 1.5
+      unit: m
+    girder_width:
+      value: 1.0
+      unit: m
+    column_height:
+      value: 8.0
+      unit: m
+    column_depth:
+      value: 1.0
+      unit: m
+    column_width:
+      value: 0.7
+      unit: m
+    mat_thickness:
+      value: 1.8
+      unit: m
+    mat_length:
+      value: 24.0
+      unit: m
+  expect:
+    warnings:
+    - column_too_slender
+    - mat_too_thin
+    results:
+      least_deck_depth:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      least_column_width:
+        value: 0.8
+        unit: m
+        rel_tol: 1.0e-06
+      least_mat_thickness:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-8209-V4
+  title: Shallow generator girder, thin mat, loads off centre
+  kind: hand_calculation
+  source: 8/2 = 4 > 3.5; 0.07·10^(4/3) = 1.508 m; 0.5/12 = 4.2 %.
+  inputs:
+    code: is2974_3
+    girder: generator
+    girder_span:
+      value: 8.0
+      unit: m
+    girder_depth:
+      value: 2.0
+      unit: m
+    girder_width:
+      value: 1.6
+      unit: m
+    mat_thickness:
+      value: 1.4
+      unit: m
+    mat_span:
+      value: 10.0
+      unit: m
+    load_offset:
+      value: 0.5
+      unit: m
+    mat_dimension:
+      value: 12.0
+      unit: m
+  expect:
+    warnings:
+    - girder_too_shallow
+    - mat_too_thin
+    - eccentricity_large
+    results:
+      girder_span_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      girder_depth_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_mat_thickness:
+        value: 1.50810428
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 4.16666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8209-B1
+  title: Smallest sizes of GB 50040
+  kind: boundary
+  source: Deck 0.8 m and column 0.45 m.
+  inputs:
+    code: gb50040
+    girder_span:
+      value: 3.0
+      unit: m
+    girder_depth:
+      value: 0.8
+      unit: m
+    girder_width:
+      value: 0.8
+      unit: m
+    column_height:
+      value: 4.0
+      unit: m
+    column_depth:
+      value: 0.45
+      unit: m
+    column_width:
+      value: 0.45
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_deck_depth:
+        value: 0.8
+        unit: m
+        rel_tol: 1.0e-06
+      least_column_width:
+        value: 0.45
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-8209-R1
+  title: Nothing given
+  kind: reject
+  source: No part to check.
+  inputs:
+    code: is2974_3
+  expect_error: missing_input
+- id: C-8209-R2
+  title: Girder without a width
+  kind: reject
+  source: The rule needs all three.
+  inputs:
+    code: is2974_3
+    girder_span:
+      value: 6.0
+      unit: m
+    girder_depth:
+      value: 2.0
+      unit: m
+  expect_error: missing_input

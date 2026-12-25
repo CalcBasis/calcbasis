@@ -1,0 +1,232 @@
+calculation: mechanical/C-9509
+cases:
+- id: C-9509-V1
+  title: Plain box in a straight pit
+  kind: hand_calculation
+  source: 3·2·0.5; pit 4·3·1.6; blinding 3.2·2.2·0.1.
+  inputs:
+    boxes:
+    - length:
+        value: 3.0
+        unit: m
+      width:
+        value: 2.0
+        unit: m
+      height:
+        value: 0.5
+        unit: m
+    depth:
+      value: 1.5
+      unit: m
+    blinding_thickness:
+      value: 0.1
+      unit: m
+    blinding_overhang:
+      value: 0.1
+      unit: m
+    working_space:
+      value: 0.5
+      unit: m
+    steel_content:
+      value: 80.0
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      concrete_volume:
+        value: 3.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      formwork_area:
+        value: 5.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      blinding_volume:
+        value: 0.704
+        unit: m**3
+        rel_tol: 1.0e-06
+      excavation_volume:
+        value: 19.2
+        unit: m**3
+        rel_tol: 1.0e-06
+      backfill_volume:
+        value: 15.496
+        unit: m**3
+        rel_tol: 1.0e-06
+      steel_mass:
+        value: 240.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: C-9509-X1
+  title: Six stepped footings with a stub in sloped pits
+  kind: cross_check
+  source: The pit is cut into 200 000 slices. The stub stands 0.4 m out of the ground, so 0.8 m of it is below.
+  inputs:
+    boxes:
+    - length:
+        value: 4.0
+        unit: m
+      width:
+        value: 3.0
+        unit: m
+      height:
+        value: 0.6
+        unit: m
+    - length:
+        value: 2.0
+        unit: m
+      width:
+        value: 1.5
+        unit: m
+      height:
+        value: 0.6
+        unit: m
+    - length:
+        value: 0.8
+        unit: m
+      width:
+        value: 0.6
+        unit: m
+      height:
+        value: 1.2
+        unit: m
+    depth:
+      value: 2.0
+      unit: m
+    blinding_thickness:
+      value: 0.1
+      unit: m
+    blinding_overhang:
+      value: 0.1
+      unit: m
+    working_space:
+      value: 0.3
+      unit: m
+    side_slope:
+      value: 0.5
+      unit: '1'
+    count:
+      value: 6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      concrete_volume:
+        value: 57.456
+        unit: m**3
+        rel_tol: 1.0e-06
+      excavation_volume:
+        value: 335.664
+        unit: m**3
+        rel_tol: 1.0e-08
+      backfill_volume:
+        value: 271.296
+        unit: m**3
+        rel_tol: 1.0e-08
+      pit_top_length:
+        value: 6.7
+        unit: m
+        rel_tol: 1.0e-06
+      pit_top_width:
+        value: 5.7
+        unit: m
+        rel_tol: 1.0e-06
+      formwork_area:
+        value: 95.76
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: C-9509-B1
+  title: Slab on the ground
+  kind: boundary
+  source: No pit at all.
+  inputs:
+    boxes:
+    - length:
+        value: 5.0
+        unit: m
+      width:
+        value: 4.0
+        unit: m
+      height:
+        value: 0.2
+        unit: m
+    depth:
+      value: 0.0
+      unit: m
+    working_space:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      concrete_volume:
+        value: 4.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      excavation_volume:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-09
+      backfill_volume:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-09
+- id: C-9509-R1
+  title: Box wider than the one below
+  kind: reject
+  source: The order is wrong.
+  inputs:
+    boxes:
+    - length:
+        value: 1.0
+        unit: m
+      width:
+        value: 1.0
+        unit: m
+      height:
+        value: 1.0
+        unit: m
+    - length:
+        value: 2.0
+        unit: m
+      width:
+        value: 2.0
+        unit: m
+      height:
+        value: 0.5
+        unit: m
+    depth:
+      value: 1.0
+      unit: m
+    working_space:
+      value: 0.3
+      unit: m
+  expect_error: out_of_scope
+- id: C-9509-R2
+  title: Blinding wider than the pit
+  kind: reject
+  source: Give more working space.
+  inputs:
+    boxes:
+    - length:
+        value: 2.0
+        unit: m
+      width:
+        value: 2.0
+        unit: m
+      height:
+        value: 0.5
+        unit: m
+    depth:
+      value: 1.0
+      unit: m
+    blinding_thickness:
+      value: 0.1
+      unit: m
+    blinding_overhang:
+      value: 0.2
+      unit: m
+    working_space:
+      value: 0.1
+      unit: m
+  expect_error: invalid_value

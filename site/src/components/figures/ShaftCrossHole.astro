@@ -1,0 +1,15 @@
+---
+/** Shaft with a hole across it. Slots: d, h, f, t, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Side view of a shaft with a round hole through it. Arrows at both ends pull along the shaft and a curved arrow shows the torque. Red marks sit at the upper and lower edge of the hole.">
+  <Defs />
+  <rect x="70" y="70" width="300" height="96" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><circle cx="220" cy="118" r="20" fill="#fff" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="50.0" y1="118.0" x2="390.0" y2="118.0" stroke-dasharray="12 4 2 4" /><line x1="220.0" y1="60.0" x2="220.0" y2="176.0" stroke-dasharray="12 4 2 4" /><line x1="200.0" y1="118.0" x2="200.0" y2="214.0" stroke-dasharray="2 4" /><line x1="240.0" y1="118.0" x2="240.0" y2="214.0" stroke-dasharray="2 4" /><line x1="200.0" y1="206.0" x2="240.0" y2="206.0" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="120.0" y1="70.0" x2="120.0" y2="166.0" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="66.0" y1="118.0" x2="22.0" y2="118.0" marker-end="url(#af)" /><line x1="374.0" y1="118.0" x2="418.0" y2="118.0" marker-end="url(#af)" /><path d="M330 176 A10 60 0 0 0 330 60" marker-end="url(#af)" />
+  <path d="M206 98 Q220 92 234 98 M206 138 Q220 144 234 138" stroke-width="4" /></g>
+  <g class="sym halo"><Sym s={l.d} x="128" y="112" /><Sym s={l.h} x="250" y="211" /></g><g class="sym load halo"><Sym s={l.f} x="30" y="106" /><Sym s={l.t} x="344" y="54" /><Sym s={l.s} x="228" y="88" /></g>
+</svg>

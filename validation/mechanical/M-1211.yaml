@@ -1,0 +1,175 @@
+calculation: mechanical/M-1211
+cases:
+- id: M-1211-H1
+  title: Cross hole near a shoulder
+  kind: hand_calculation
+  source: 'K_1 = 1.8 (r = 3 mm), K_2 = 2.2 (r = 2 mm), 4 mm apart: below 2·3 = 6 mm, so K = 1 + 0.8 + 1.2 = 3.0;
+    100 MPa.'
+  inputs:
+    first_factor: 1.8
+    second_factor: 2.2
+    first_radius:
+      value: 3
+      unit: mm
+    second_radius:
+      value: 2
+      unit: mm
+    distance:
+      value: 4
+      unit: mm
+    nominal_stress:
+      value: 100
+      unit: MPa
+  expect:
+    warnings:
+    - notches_interact
+    results:
+      combined_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      clear_distance:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      superposed_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      product_factor:
+        value: 3.96
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_stress:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1211-H2
+  title: The same notches far apart
+  kind: hand_calculation
+  source: '10 mm: each acts alone, K = 2.2.'
+  inputs:
+    first_factor: 1.8
+    second_factor: 2.2
+    first_radius:
+      value: 3
+      unit: mm
+    second_radius:
+      value: 2
+      unit: mm
+    distance:
+      value: 10
+      unit: mm
+    nominal_stress:
+      value: 100
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      combined_factor:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_stress:
+        value: 220.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1211-X1
+  title: Sum and product
+  kind: cross_check
+  source: K_1·K_2 − (K_1 + K_2 − 1) = (K_1 − 1)·(K_2 − 1), here 0.96.
+  inputs:
+    first_factor: 1.8
+    second_factor: 2.2
+    first_radius:
+      value: 3
+      unit: mm
+    second_radius:
+      value: 2
+      unit: mm
+    distance:
+      value: 0
+      unit: mm
+  expect:
+    warnings:
+    - notches_interact
+    - same_place
+    results:
+      superposed_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      product_factor:
+        value: 3.96
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1211-X2
+  title: No second notch
+  kind: cross_check
+  source: K_2 = 1 leaves the first factor in every result.
+  inputs:
+    first_factor: 2.5
+    second_factor: 1
+    first_radius:
+      value: 1
+      unit: mm
+    second_radius:
+      value: 1
+      unit: mm
+    distance:
+      value: 1
+      unit: mm
+  expect:
+    results:
+      combined_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      superposed_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      product_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1211-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: 6 mm counts as apart.
+  inputs:
+    first_factor: 1.8
+    second_factor: 2.2
+    first_radius:
+      value: 3
+      unit: mm
+    second_radius:
+      value: 2
+      unit: mm
+    distance:
+      value: 6
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      combined_factor:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1211-R1
+  title: Factor below 1
+  kind: reject
+  source: A notch never helps.
+  inputs:
+    first_factor: 0.8
+    second_factor: 2
+    first_radius:
+      value: 1
+      unit: mm
+    second_radius:
+      value: 1
+      unit: mm
+    distance:
+      value: 1
+      unit: mm
+  expect_error: out_of_scope

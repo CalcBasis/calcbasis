@@ -1,0 +1,298 @@
+calculation: mechanical/C-6808
+cases:
+- id: C-6808-V1
+  title: Pipe 1000 × 14 below the water
+  kind: hand_calculation
+  source: 'Sealed inside: 50·0.03 = 1.5 mm from outside. √(305/(14.5·206000)) decides.'
+  inputs:
+    section: pipe
+    diameter:
+      value: 1000.0
+      unit: mm
+    wall:
+      value: 14.0
+      unit: mm
+    steel_strength:
+      value: 305.0
+      unit: MPa
+    years:
+      value: 50.0
+      unit: '1'
+    surroundings: below_water
+    inside: sealed
+    load:
+      value: 8000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      loss_per_face:
+        value: 1.5
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_left:
+        value: 12.5
+        unit: mm
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.0101049067
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_wall:
+        value: 10.1049067
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_use:
+        value: 72.1779051
+        unit: percent
+        rel_tol: 1.0e-06
+      area_new:
+        value: 43366.545
+        unit: mm**2
+        rel_tol: 1.0e-06
+      area_left:
+        value: 38661.2246
+        unit: mm**2
+        rel_tol: 1.0e-06
+      area_loss:
+        value: 10.8501159
+        unit: percent
+        rel_tol: 1.0e-06
+      strength_left:
+        value: 11791.6735
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 67.8444836
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6808-V2
+  title: Pipe 700 × 10, open, coated for 20 years
+  kind: hand_calculation
+  source: '30·0.05 = 1.5 mm on both faces: 7 mm are left. 305/(0.388·206000).'
+  inputs:
+    section: pipe
+    diameter:
+      value: 700.0
+      unit: mm
+    wall:
+      value: 10.0
+      unit: mm
+    steel_strength:
+      value: 305.0
+      unit: MPa
+    years:
+      value: 50.0
+      unit: '1'
+    protected_years:
+      value: 20.0
+      unit: '1'
+    surroundings: above_water
+  expect:
+    no_warnings: true
+    results:
+      thickness_left:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.00381593434
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_left:
+        value: 15173.8925
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-6808-V3
+  title: H pile 400 × 400 × 13 × 21
+  kind: hand_calculation
+  source: 'c = 0.03·50 = 1.5 mm on all faces: outline 397 × 397, flanges 18 mm, web 10 mm.'
+  inputs:
+    section: h_section
+    depth:
+      value: 400.0
+      unit: mm
+    flange_width:
+      value: 400.0
+      unit: mm
+    web:
+      value: 13.0
+      unit: mm
+    flange:
+      value: 21.0
+      unit: mm
+    steel_strength:
+      value: 305.0
+      unit: MPa
+    years:
+      value: 50.0
+      unit: '1'
+    surroundings: below_water
+  expect:
+    no_warnings: true
+    results:
+      thickness_left:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area_new:
+        value: 21454.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      area_left:
+        value: 17902.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-6808-V4
+  title: Measured corrosion
+  kind: hand_calculation
+  source: 0.02 mm a year for 100 years.
+  inputs:
+    section: pipe
+    diameter:
+      value: 900.0
+      unit: mm
+    wall:
+      value: 12.0
+      unit: mm
+    steel_strength:
+      value: 205.0
+      unit: MPa
+    years:
+      value: 100.0
+      unit: '1'
+    corrosion_rate:
+      value: 0.02
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      loss_per_face:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_left:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.00828436679
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6808-B1
+  title: Pipe of 600 mm
+  kind: boundary
+  source: '1/80 counts: 7.5 mm.'
+  inputs:
+    section: pipe
+    diameter:
+      value: 600.0
+      unit: mm
+    wall:
+      value: 7.5
+      unit: mm
+    steel_strength:
+      value: 305.0
+      unit: MPa
+    years:
+      value: 10.0
+      unit: '1'
+    surroundings: below_water
+  expect:
+    no_warnings: true
+    results:
+      least_wall:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_use:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6808-B2
+  title: Wall too thin
+  kind: boundary
+  source: 1000 × 8.
+  inputs:
+    section: pipe
+    diameter:
+      value: 1000.0
+      unit: mm
+    wall:
+      value: 8.0
+      unit: mm
+    steel_strength:
+      value: 305.0
+      unit: MPa
+    years:
+      value: 50.0
+      unit: '1'
+    surroundings: below_water
+  expect:
+    warnings:
+    - wall_too_thin
+    results:
+      thickness_left:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6808-R1
+  title: Rusted through
+  kind: reject
+  source: 0.3 mm a year for 50 years on both faces.
+  inputs:
+    section: pipe
+    diameter:
+      value: 600.0
+      unit: mm
+    wall:
+      value: 14.0
+      unit: mm
+    steel_strength:
+      value: 305.0
+      unit: MPa
+    years:
+      value: 50.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: C-6808-R2
+  title: H pile without plates
+  kind: reject
+  source: web and flange are missing.
+  inputs:
+    section: h_section
+    depth:
+      value: 400.0
+      unit: mm
+    flange_width:
+      value: 400.0
+      unit: mm
+    steel_strength:
+      value: 305.0
+      unit: MPa
+    years:
+      value: 50.0
+      unit: '1'
+  expect_error: missing_input
+- id: C-6808-R3
+  title: Pipe with a flange
+  kind: reject
+  source: This size belongs to an H pile.
+  inputs:
+    section: pipe
+    diameter:
+      value: 600.0
+      unit: mm
+    wall:
+      value: 14.0
+      unit: mm
+    flange:
+      value: 20.0
+      unit: mm
+    steel_strength:
+      value: 305.0
+      unit: MPa
+    years:
+      value: 5.0
+      unit: '1'
+  expect_error: invalid_value

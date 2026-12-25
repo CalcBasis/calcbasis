@@ -1,0 +1,505 @@
+calculation: mechanical/M-6304
+cases:
+- id: M-6304-P1
+  title: Application factor, smooth load, smooth driver
+  kind: published
+  source: 'ISO 10823:2004, table 2: f_1 = 1.0.'
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driver_teeth: 25
+    driven_teeth: 50
+    driver_machine: smooth
+    driven_machine: smooth
+  expect:
+    results:
+      application_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6304-P2
+  title: Application factor, smooth load, slight driver
+  kind: published
+  source: 'ISO 10823:2004, table 2: f_1 = 1.1.'
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driver_teeth: 25
+    driven_teeth: 50
+    driver_machine: slight
+    driven_machine: smooth
+  expect:
+    results:
+      application_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6304-P3
+  title: Application factor, smooth load, moderate driver
+  kind: published
+  source: 'ISO 10823:2004, table 2: f_1 = 1.3.'
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driver_teeth: 25
+    driven_teeth: 50
+    driver_machine: moderate
+    driven_machine: smooth
+  expect:
+    results:
+      application_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6304-P4
+  title: Application factor, moderate load, smooth driver
+  kind: published
+  source: 'ISO 10823:2004, table 2: f_1 = 1.4.'
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driver_teeth: 25
+    driven_teeth: 50
+    driver_machine: smooth
+    driven_machine: moderate
+  expect:
+    results:
+      application_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6304-P5
+  title: Application factor, moderate load, slight driver
+  kind: published
+  source: 'ISO 10823:2004, table 2: f_1 = 1.5.'
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driver_teeth: 25
+    driven_teeth: 50
+    driver_machine: slight
+    driven_machine: moderate
+  expect:
+    results:
+      application_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6304-P6
+  title: Application factor, moderate load, moderate driver
+  kind: published
+  source: 'ISO 10823:2004, table 2: f_1 = 1.7.'
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driver_teeth: 25
+    driven_teeth: 50
+    driver_machine: moderate
+    driven_machine: moderate
+  expect:
+    results:
+      application_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6304-P7
+  title: Application factor, heavy load, smooth driver
+  kind: published
+  source: 'ISO 10823:2004, table 2: f_1 = 1.8.'
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driver_teeth: 25
+    driven_teeth: 50
+    driver_machine: smooth
+    driven_machine: heavy
+  expect:
+    results:
+      application_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6304-P8
+  title: Application factor, heavy load, slight driver
+  kind: published
+  source: 'ISO 10823:2004, table 2: f_1 = 1.9.'
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driver_teeth: 25
+    driven_teeth: 50
+    driver_machine: slight
+    driven_machine: heavy
+  expect:
+    results:
+      application_factor:
+        value: 1.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6304-P9
+  title: Application factor, heavy load, moderate driver
+  kind: published
+  source: 'ISO 10823:2004, table 2: f_1 = 2.1.'
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driver_teeth: 25
+    driven_teeth: 50
+    driver_machine: moderate
+    driven_machine: heavy
+  expect:
+    results:
+      application_factor:
+        value: 2.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6304-P10
+  title: Factor f3 of the standard
+  kind: published
+  source: 'ISO 10823:1996, table 5: f_3 = 2.533 for a difference of 10 teeth. a_0 = 40·p: X_0 = 80 + 25 + 2.533/40.'
+  inputs:
+    power:
+      value: 5
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driven_machine: smooth
+    pitch:
+      value: 10
+      unit: mm
+    driver_teeth: 20
+    driven_teeth: 30
+    centre_distance:
+      value: 400
+      unit: mm
+  expect:
+    results:
+      links_exact:
+        value: 105.063325
+        unit: '1'
+        rel_tol: 1.0e-06
+      links:
+        value: 106.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6304-P11
+  title: Factor f4 of the standard
+  kind: published
+  source: 'ISO 10823:1996, table 6: (X − z_s)/(z_2 − z_1) = 2.00 gives f_4 = 0.244 21, so a = f_4·p·(2·X − 90) for
+    30 and 60 teeth and 90 links.'
+  inputs:
+    power:
+      value: 5
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driven_machine: smooth
+    pitch:
+      value: 10
+      unit: mm
+    driver_teeth: 30
+    driven_teeth: 60
+    centre_distance:
+      value: 215
+      unit: mm
+  expect:
+    results:
+      links:
+        value: 90.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_distance_result:
+        value: 219.789
+        unit: mm
+        rel_tol: 5.0e-05
+- id: M-6304-H1
+  title: Conveyor drive with a duplex chain
+  kind: hand_calculation
+  source: '10 kW at 970/min, 20 and 40 teeth, moderate shocks: P_c = 10·1.4·(19/20)^1.08; for one strand over 1.7;
+    v = 970·20·25.4/60000.'
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    driver_speed:
+      value: 970
+      unit: rpm
+    driver_teeth: 20
+    driven_teeth: 40
+    driven_machine: moderate
+    strands: duplex
+    pitch:
+      value: 25.4
+      unit: mm
+    chart_rating:
+      value: 20
+      unit: kW
+  expect:
+    no_warnings: true
+    results:
+      corrected_power:
+        value: 13.2455358
+        unit: kW
+        rel_tol: 1.0e-06
+      chart_power:
+        value: 7.79149162
+        unit: kW
+        rel_tol: 1.0e-06
+      tooth_factor:
+        value: 0.946109697
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.389574581
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      driven_speed:
+        value: 485.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      chain_speed:
+        value: 8.21266667
+        unit: m/s
+        rel_tol: 1.0e-06
+      chain_force:
+        value: 1.2176313
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-6304-H2
+  title: Torque in place of power, triplex chain, chart of 1996
+  kind: hand_calculation
+  source: P = M·n/9550 with 191 N·m at 1000/min; factor (25/17)^1.08; strands 2.5.
+  inputs:
+    torque:
+      value: 191
+      unit: N*m
+    driver_speed:
+      value: 1000
+      unit: rpm
+    driver_teeth: 17
+    driven_teeth: 51
+    driven_machine: smooth
+    strands: triplex
+    chart_teeth: 25
+  expect:
+    no_warnings: true
+    results:
+      power_result:
+        value: 20.0
+        unit: kW
+        rel_tol: 1.0e-06
+      corrected_power:
+        value: 30.3333496
+        unit: kW
+        rel_tol: 1.0e-06
+      chart_power:
+        value: 12.1333398
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-6304-X1
+  title: Small wheel driven
+  kind: cross_check
+  source: 'Speeding up from 40 to 20 teeth: the small wheel counts for the factor and turns twice as fast.'
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    driver_speed:
+      value: 485
+      unit: rpm
+    driver_teeth: 40
+    driven_teeth: 20
+    driven_machine: moderate
+  expect:
+    results:
+      corrected_power:
+        value: 13.2455358
+        unit: kW
+        rel_tol: 1.0e-06
+      small_speed:
+        value: 970.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6304-X2
+  title: Equal wheels
+  kind: cross_check
+  source: X_0 = 2·a_0/p + z, and the centre distance p·(X − z)/2.
+  inputs:
+    power:
+      value: 5
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driven_machine: smooth
+    pitch:
+      value: 10
+      unit: mm
+    driver_teeth: 25
+    driven_teeth: 25
+    centre_distance:
+      value: 401
+      unit: mm
+  expect:
+    results:
+      links_exact:
+        value: 105.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      links:
+        value: 106.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_distance_result:
+        value: 405.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6304-B1
+  title: Chain too small
+  kind: boundary
+  source: Rated 5 kW.
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    driver_speed:
+      value: 970
+      unit: rpm
+    driver_teeth: 19
+    driven_teeth: 38
+    driven_machine: smooth
+    chart_rating:
+      value: 5
+      unit: kW
+  expect:
+    warnings:
+    - chain_too_small
+    results:
+      utilization:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6304-B2
+  title: Everything outside good practice
+  kind: boundary
+  source: 13 and 130 teeth driving a press.
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    driver_speed:
+      value: 970
+      unit: rpm
+    driver_teeth: 13
+    driven_teeth: 130
+    driven_machine: heavy
+  expect:
+    warnings:
+    - few_teeth
+    - many_teeth
+    - impulse_load
+    - ratio_outside
+    results: {}
+- id: M-6304-R1
+  title: Wheels overlap
+  kind: reject
+  source: Centre distance 100 mm for 30 and 60 teeth of pitch 10 mm.
+  inputs:
+    power:
+      value: 5
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driven_machine: smooth
+    pitch:
+      value: 10
+      unit: mm
+    driver_teeth: 30
+    driven_teeth: 60
+    centre_distance:
+      value: 100
+      unit: mm
+  expect_error: invalid_value
+- id: M-6304-R2
+  title: No pitch
+  kind: reject
+  source: A centre distance needs the pitch.
+  inputs:
+    power:
+      value: 5
+      unit: kW
+    driver_speed:
+      value: 500
+      unit: rpm
+    driven_machine: smooth
+    driver_teeth: 20
+    driven_teeth: 40
+    centre_distance:
+      value: 500
+      unit: mm
+  expect_error: missing_input
+- id: M-6304-R3
+  title: Power and torque
+  kind: reject
+  source: Both given.
+  inputs:
+    power:
+      value: 5
+      unit: kW
+    torque:
+      value: 100
+      unit: N*m
+    driver_speed:
+      value: 500
+      unit: rpm
+    driven_machine: smooth
+    driver_teeth: 20
+    driven_teeth: 40
+  expect_error: conflicting_inputs

@@ -1,0 +1,242 @@
+calculation: mechanical/C-6310
+cases:
+- id: C-6310-V1
+  title: 177.8 mm casing through 3 m of water
+  kind: hand_calculation
+  source: The limit of the soil modulus is the one for which the smallest elastic buckling load over all wave lengths
+    equals the yield load of the casing. λ = 3000/58.6 is below C_c = 84.6, so the parabola holds.
+  inputs:
+    casing_diameter:
+      value: 177.8
+      unit: mm
+    wall_thickness:
+      value: 12.65
+      unit: mm
+    yield_strength:
+      value: 552.0
+      unit: MPa
+    weak_length:
+      value: 3.0
+      unit: m
+    soil_modulus:
+      value: 0.0
+      unit: kPa
+    grout_strength:
+      value: 27.6
+      unit: MPa
+    load:
+      value: 900.0
+      unit: kN
+  expect:
+    warnings:
+    - can_buckle
+    results:
+      soil_modulus_limit:
+        value: 728.952735
+        unit: kPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 51.2291756
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 212.603832
+        unit: MPa
+        rel_tol: 1.0e-06
+      unreduced_load:
+        value: 1904.41989
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 1560.6189
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_load:
+        value: 4936.44136
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 57.6694286
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6310-V2
+  title: 'Void of 6 m: elastic buckling'
+  kind: hand_calculation
+  source: 'λ is above C_c: F_a = π²·E/(2.12·λ²).'
+  inputs:
+    casing_diameter:
+      value: 177.8
+      unit: mm
+    wall_thickness:
+      value: 12.65
+      unit: mm
+    yield_strength:
+      value: 552.0
+      unit: MPa
+    weak_length:
+      value: 6.0
+      unit: m
+    soil_modulus:
+      value: 0.0
+      unit: kPa
+    grout_strength:
+      value: 27.6
+      unit: MPa
+  expect:
+    warnings:
+    - can_buckle
+    results:
+      allowable_stress:
+        value: 88.6950033
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness_border:
+        value: 84.5688314
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.341870966
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 651.065865
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6310-V3
+  title: Soft clay of 5 MPa holds the pile
+  kind: hand_calculation
+  source: The soil is stiffer than the limit, so no reduction; the bar of 1000 mm² takes the place of grout.
+  inputs:
+    casing_diameter:
+      value: 177.8
+      unit: mm
+    wall_thickness:
+      value: 12.65
+      unit: mm
+    yield_strength:
+      value: 552.0
+      unit: MPa
+    weak_length:
+      value: 6.0
+      unit: m
+    soil_modulus:
+      value: 5000.0
+      unit: kPa
+    grout_strength:
+      value: 27.6
+      unit: MPa
+    bar_area:
+      value: 1000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 2152.81989
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 6563.25044
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-6310-B1
+  title: Very short void
+  kind: boundary
+  source: 'λ near 0: F_y/2.12 = 0.4717·F_y, a little above 0.47·F_y, so no gain is taken.'
+  inputs:
+    casing_diameter:
+      value: 177.8
+      unit: mm
+    wall_thickness:
+      value: 12.65
+      unit: mm
+    yield_strength:
+      value: 552.0
+      unit: MPa
+    weak_length:
+      value: 0.05
+      unit: m
+    soil_modulus:
+      value: 0.0
+      unit: kPa
+    grout_strength:
+      value: 27.6
+      unit: MPa
+  expect:
+    warnings:
+    - can_buckle
+    results:
+      reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 1904.41989
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6310-W1
+  title: Overloaded in the void
+  kind: boundary
+  source: 1500 kN on the pile of the second case.
+  inputs:
+    casing_diameter:
+      value: 177.8
+      unit: mm
+    wall_thickness:
+      value: 12.65
+      unit: mm
+    yield_strength:
+      value: 552.0
+      unit: MPa
+    weak_length:
+      value: 6.0
+      unit: m
+    soil_modulus:
+      value: 0.0
+      unit: kPa
+    grout_strength:
+      value: 27.6
+      unit: MPa
+    load:
+      value: 1500.0
+      unit: kN
+  expect:
+    warnings:
+    - can_buckle
+    - overloaded
+    results:
+      utilization:
+        value: 230.391436
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6310-R1
+  title: Bar too large
+  kind: reject
+  source: 20000 mm² do not fit into the casing.
+  inputs:
+    casing_diameter:
+      value: 177.8
+      unit: mm
+    wall_thickness:
+      value: 12.65
+      unit: mm
+    yield_strength:
+      value: 552.0
+      unit: MPa
+    weak_length:
+      value: 6.0
+      unit: m
+    soil_modulus:
+      value: 0.0
+      unit: kPa
+    grout_strength:
+      value: 27.6
+      unit: MPa
+    bar_area:
+      value: 20000.0
+      unit: mm**2
+  expect_error: invalid_value

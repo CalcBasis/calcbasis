@@ -1,0 +1,570 @@
+calculation: mechanical/R-2506
+cases:
+- id: R-2506-V1
+  title: Beam of 300 mm by 500 mm
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 9.2.1.1 and 9.2.2: ρ_w = 0.08·√30/500 = 0.0876 %.'
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+    compression_bar:
+      value: 16.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 203.332064
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 6000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 262.906828
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      link_ratio:
+        value: 0.0876356092
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 337.5
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_leg_spacing:
+        value: 337.5
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_bar_spacing:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_steel:
+        value: 250.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      holding_spacing:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2506-V2
+  title: T-beam with links of 400 MPa
+  kind: hand_calculation
+  source: EN 1992-1-1, 9.2.1.1 and 9.2.2.
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    link_strength:
+      value: 400.0
+      unit: MPa
+    section_area:
+      value: 210000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 225.339363
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 8400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 295.803989
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      link_ratio:
+        value: 0.118321596
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 405.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_leg_spacing:
+        value: 405.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_bar_spacing:
+        value: 648.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2506-V3
+  title: Deep beam
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 7.3.3 (3): 0.4·0.5·f_ctm·(b·h/2)/f_yk on the sides.'
+  inputs:
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1120.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_area:
+      value: 3000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 674.761221
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 19200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 350.542437
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      link_ratio:
+        value: 0.0876356092
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 840.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_leg_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_bar_spacing:
+        value: 1344.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_steel:
+        value: 750.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      skin_steel:
+        value: 278.060943
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2506-V4
+  title: Links at 60 degrees
+  kind: hand_calculation
+  source: EN 1992-1-1, (9.6N) and (9.7N) with cot 60° = 0.577.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    link_angle:
+      value: 60.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 203.332064
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 6000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 227.683992
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      link_ratio:
+        value: 0.0876356092
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 532.355716
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_leg_spacing:
+        value: 337.5
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_bar_spacing:
+        value: 425.884573
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2506-V5
+  title: Weak concrete, 0.13 % governs
+  kind: hand_calculation
+  source: 'EN 1992-1-1, (9.1N): 0.26·f_ctm/f_yk = 0.0010 for C16/20.'
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    concrete_strength:
+      value: 16.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 175.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 6000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 192.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      link_ratio:
+        value: 0.064
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 337.5
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_leg_spacing:
+        value: 337.5
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_bar_spacing:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2506-B1
+  title: Beam of just 1 m
+  kind: boundary
+  source: EN 1992-1-1, 7.3.3 (3) starts at 1000 mm.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 940.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 424.73809
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 12000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 262.906828
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      link_ratio:
+        value: 0.0876356092
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 705.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_leg_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_bar_spacing:
+        value: 1128.0
+        unit: mm
+        rel_tol: 1.0e-06
+      skin_steel:
+        value: 173.788089
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2506-B2
+  title: Too little steel
+  kind: boundary
+  source: EN 1992-1-1, 9.2.1.1 (2).
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_area:
+      value: 150.0
+      unit: mm**2
+  expect:
+    warnings:
+    - too_little_steel
+    results:
+      minimum_steel:
+        value: 203.332064
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 6000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 262.906828
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      link_ratio:
+        value: 0.0876356092
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 337.5
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_leg_spacing:
+        value: 337.5
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_bar_spacing:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_steel:
+        value: 37.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2506-B3
+  title: Too much steel
+  kind: boundary
+  source: 'EN 1992-1-1, 9.2.1.1 (3): 4 % of the section is 6000 mm².'
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_area:
+      value: 6500.0
+      unit: mm**2
+  expect:
+    warnings:
+    - too_much_steel
+    results:
+      minimum_steel:
+        value: 203.332064
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 6000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 262.906828
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      link_ratio:
+        value: 0.0876356092
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 337.5
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_leg_spacing:
+        value: 337.5
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_bar_spacing:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_steel:
+        value: 1625.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2506-B4
+  title: Bars of 40 mm
+  kind: boundary
+  source: EN 1992-1-1, J.1 (1).
+  inputs:
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 720.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 40.0
+      unit: mm
+  expect:
+    warnings:
+    - surface_steel
+    results:
+      minimum_steel:
+        value: 433.775071
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 12800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 350.542437
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      link_ratio:
+        value: 0.0876356092
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_leg_spacing:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_bar_spacing:
+        value: 864.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2506-R1
+  title: Bars outside the beam
+  kind: reject
+  source: d is below h.
+  inputs:
+    width: &id001
+      value: 300.0
+      unit: mm
+    height: &id002
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 520.0
+      unit: mm
+    concrete_strength: &id003
+      value: 30.0
+      unit: MPa
+    yield_strength: &id004
+      value: 500.0
+      unit: MPa
+  expect_error: invalid_value
+- id: R-2506-R2
+  title: Section smaller than the web
+  kind: reject
+  source: A_c is at least b_w·h.
+  inputs:
+    width: *id001
+    height: *id002
+    effective_depth: &id005
+      value: 450.0
+      unit: mm
+    concrete_strength: *id003
+    yield_strength: *id004
+    section_area:
+      value: 100000.0
+      unit: mm**2
+  expect_error: invalid_value
+- id: R-2506-R3
+  title: Flat links
+  kind: reject
+  source: Shear steel stands at 45 to 90 degrees.
+  inputs:
+    width: *id001
+    height: *id002
+    effective_depth: *id005
+    concrete_strength: *id003
+    yield_strength: *id004
+    link_angle:
+      value: 30.0
+      unit: deg
+  expect_error: out_of_scope

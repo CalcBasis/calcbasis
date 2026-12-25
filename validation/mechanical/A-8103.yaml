@@ -1,0 +1,132 @@
+calculation: mechanical/A-8103
+cases:
+- id: A-8103-V1
+  title: Hollow section of 4 mm
+  kind: published
+  source: 'EN 1999-1-2:2007, table 3: 1/t = 250.'
+  inputs:
+    shape: thin_closed
+    thickness:
+      value: 4.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_factor:
+        value: 250.0
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: A-8103-V2
+  title: I-section with shadow effect
+  kind: hand_calculation
+  source: 800 mm/2000 mm² = 400; box 2·(200 + 100)/2000 = 300; 0.9·300/400.
+  inputs:
+    shape: contour
+    area:
+      value: 2000.0
+      unit: mm**2
+    perimeter:
+      value: 800.0
+      unit: mm
+    width:
+      value: 100.0
+      unit: mm
+    height:
+      value: 200.0
+      unit: mm
+    i_section: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      section_factor:
+        value: 400.0
+        unit: 1/m
+        rel_tol: 1.0e-06
+      box_factor:
+        value: 300.0
+        unit: 1/m
+        rel_tol: 1.0e-06
+      shadow_factor:
+        value: 0.675
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8103-V3
+  title: Box casing on three sides
+  kind: hand_calculation
+  source: (2·200 + 100)/2000 = 250.
+  inputs:
+    shape: box_three_sides
+    area:
+      value: 2000.0
+      unit: mm**2
+    width:
+      value: 100.0
+      unit: mm
+    height:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_factor:
+        value: 250.0
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: A-8103-V4
+  title: Flat bar heated all round
+  kind: hand_calculation
+  source: 2·(100 + 10)/1000 = 220.
+  inputs:
+    shape: flat_four_sides
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_factor:
+        value: 220.0
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: A-8103-B1
+  title: No re-entrant parts
+  kind: boundary
+  source: 'Outline and box are the same: k_sh = 1.'
+  inputs:
+    shape: contour
+    area:
+      value: 20000.0
+      unit: mm**2
+    perimeter:
+      value: 600.0
+      unit: mm
+    width:
+      value: 100.0
+      unit: mm
+    height:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shadow_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 30.0
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: A-8103-R1
+  title: Outline without a perimeter
+  kind: reject
+  source: The perimeter is needed.
+  inputs:
+    shape: contour
+    area:
+      value: 2000.0
+      unit: mm**2
+  expect_error: missing_input

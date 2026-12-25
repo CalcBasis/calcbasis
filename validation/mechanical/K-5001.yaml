@@ -1,0 +1,324 @@
+calculation: mechanical/K-5001
+cases:
+- id: K-5001-V1
+  title: Crane at work
+  kind: hand_calculation
+  source: 46 t of parts with 18·0 + 7·24 − 4·6 − 12·11 + 5·1 = 17 t·m. Load 1.25·2 t at 50 m. Wind 10·20 + 5·42
+    = 410 kN·m.
+  inputs:
+    parts:
+    - mass:
+        value: 18.0
+        unit: t
+      lever:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 7.0
+        unit: t
+      lever:
+        value: 24.0
+        unit: m
+    - mass:
+        value: 4.0
+        unit: t
+      lever:
+        value: -6.0
+        unit: m
+    - mass:
+        value: 12.0
+        unit: t
+      lever:
+        value: -11.0
+        unit: m
+    - mass:
+        value: 5.0
+        unit: t
+      lever:
+        value: 1.0
+        unit: m
+    leg_distance:
+      value: 1.6
+      unit: m
+    load_mass:
+      value: 2.0
+      unit: t
+    load_radius:
+      value: 50.0
+      unit: m
+    dynamic_factor:
+      value: 1.25
+      unit: '1'
+    winds:
+    - force:
+        value: 10.0
+        unit: kN
+      height:
+        value: 20.0
+        unit: m
+    - force:
+        value: 5.0
+        unit: kN
+      height:
+        value: 42.0
+        unit: m
+    slewing_torque:
+      value: 80.0
+      unit: kN*m
+  expect:
+    warnings:
+    - leg_pulls
+    results:
+      vertical:
+        value: 475.622525
+        unit: kN
+        rel_tol: 1.0e-06
+      own_moment:
+        value: 166.71305
+        unit: kN*m
+        rel_tol: 1.0e-06
+      weight_moment:
+        value: 1392.5443
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wind_moment:
+        value: 410.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment:
+        value: 1802.5443
+        unit: kN*m
+        rel_tol: 1.0e-06
+      horizontal:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 3.78986319
+        unit: m
+        rel_tol: 1.0e-06
+      leg_shear:
+        value: 21.4276695
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-5001-V2
+  title: Leg loads of the same crane
+  kind: cross_check
+  source: Four legs share the moment by their distance from the bending axis, in the script of this page.
+  inputs:
+    parts:
+    - mass:
+        value: 18.0
+        unit: t
+      lever:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 7.0
+        unit: t
+      lever:
+        value: 24.0
+        unit: m
+    - mass:
+        value: 4.0
+        unit: t
+      lever:
+        value: -6.0
+        unit: m
+    - mass:
+        value: 12.0
+        unit: t
+      lever:
+        value: -11.0
+        unit: m
+    - mass:
+        value: 5.0
+        unit: t
+      lever:
+        value: 1.0
+        unit: m
+    leg_distance:
+      value: 1.6
+      unit: m
+    load_mass:
+      value: 2.0
+      unit: t
+    load_radius:
+      value: 50.0
+      unit: m
+    dynamic_factor:
+      value: 1.25
+      unit: '1'
+    winds:
+    - force:
+        value: 10.0
+        unit: kN
+      height:
+        value: 20.0
+        unit: m
+    - force:
+        value: 5.0
+        unit: kN
+      height:
+        value: 42.0
+        unit: m
+  expect:
+    warnings:
+    - leg_pulls
+    results:
+      leg_push:
+        value: 915.525192
+        unit: kN
+        rel_tol: 1.0e-06
+      leg_pull:
+        value: 677.71393
+        unit: kN
+        rel_tol: 1.0e-06
+      side_push:
+        value: 682.200725
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-5001-V3
+  title: Storm, crane turns with the wind
+  kind: hand_calculation
+  source: Without load the moment is 17 t·m plus 40·25 = 1000 kN·m.
+  inputs:
+    parts:
+    - mass:
+        value: 18.0
+        unit: t
+      lever:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 7.0
+        unit: t
+      lever:
+        value: 24.0
+        unit: m
+    - mass:
+        value: 4.0
+        unit: t
+      lever:
+        value: -6.0
+        unit: m
+    - mass:
+        value: 12.0
+        unit: t
+      lever:
+        value: -11.0
+        unit: m
+    - mass:
+        value: 5.0
+        unit: t
+      lever:
+        value: 1.0
+        unit: m
+    leg_distance:
+      value: 1.6
+      unit: m
+    winds:
+    - force:
+        value: 40.0
+        unit: kN
+      height:
+        value: 25.0
+        unit: m
+  expect:
+    warnings:
+    - leg_pulls
+    results:
+      vertical:
+        value: 451.1059
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 1166.71305
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-5001-V4
+  title: Empty crane leaning backward
+  kind: hand_calculation
+  source: '40 t at −0.5 m: −20 t·m. The leg loads stay pressures: 10·g ± 20·g/(2·√2).'
+  inputs:
+    parts:
+    - mass:
+        value: 40.0
+        unit: t
+      lever:
+        value: -0.5
+        unit: m
+    leg_distance:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      own_moment:
+        value: -196.133
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment:
+        value: 196.133
+        unit: kN*m
+        rel_tol: 1.0e-06
+      leg_push:
+        value: 167.409987
+        unit: kN
+        rel_tol: 1.0e-06
+      leg_pull:
+        value: -28.7230128
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-5001-B1
+  title: Balanced crane
+  kind: boundary
+  source: No moment, every leg takes a quarter.
+  inputs:
+    parts:
+    - mass:
+        value: 10.0
+        unit: t
+      lever:
+        value: 3.0
+        unit: m
+    - mass:
+        value: 10.0
+        unit: t
+      lever:
+        value: -3.0
+        unit: m
+    leg_distance:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      leg_push:
+        value: 49.03325
+        unit: kN
+        rel_tol: 1.0e-06
+      side_push:
+        value: 49.03325
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-5001-R1
+  title: Slewing torque without leg distance
+  kind: reject
+  source: The torque becomes a leg force only with the distance of the legs.
+  inputs:
+    parts:
+    - mass:
+        value: 10.0
+        unit: t
+      lever:
+        value: 0.0
+        unit: m
+    slewing_torque:
+      value: 50.0
+      unit: kN*m
+  expect_error: missing_input

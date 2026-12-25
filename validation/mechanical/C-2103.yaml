@@ -1,0 +1,150 @@
+calculation: mechanical/C-2103
+cases:
+- id: C-2103-V1
+  title: Intact rock of 12 MPa
+  kind: hand_calculation
+  source: 0.5·12 MPa.
+  inputs:
+    rock_mass: intact
+    rock_strength:
+      value: 12.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      bearing_capacity:
+        value: 6000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2103-V2
+  title: Six samples of fairly intact rock
+  kind: hand_calculation
+  source: Mean and standard deviation by a statistics library, factor of Appendix J by hand, lower end 0.2.
+  inputs:
+    rock_mass: fairly_intact
+    tests:
+    - strength:
+        value: 21.0
+        unit: MPa
+    - strength:
+        value: 24.0
+        unit: MPa
+    - strength:
+        value: 19.5
+        unit: MPa
+    - strength:
+        value: 26.0
+        unit: MPa
+    - strength:
+        value: 22.5
+        unit: MPa
+    - strength:
+        value: 20.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      mean_strength:
+        value: 22.1666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      variation:
+        value: 0.112932231
+        unit: '1'
+        rel_tol: 1.0e-06
+      statistics_factor:
+        value: 0.906763203
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_capacity:
+        value: 4019.98353
+        unit: kPa
+        rel_tol: 1.0e-06
+      highest_capacity:
+        value: 10049.9588
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2103-B1
+  title: Samples that are all equal
+  kind: boundary
+  source: 'No scatter: the statistical factor is 1.'
+  inputs:
+    rock_mass: fairly_broken
+    tests:
+    - strength:
+        value: 10.0
+        unit: MPa
+    - strength:
+        value: 10.0
+        unit: MPa
+    - strength:
+        value: 10.0
+        unit: MPa
+    - strength:
+        value: 10.0
+        unit: MPa
+    - strength:
+        value: 10.0
+        unit: MPa
+    - strength:
+        value: 10.0
+        unit: MPa
+    reduction_factor: 0.2
+  expect:
+    no_warnings: true
+    results:
+      statistics_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_capacity:
+        value: 2000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2103-W1
+  title: Three samples and a factor above the range
+  kind: hand_calculation
+  source: 0.3·8 MPa.
+  inputs:
+    rock_mass: fairly_broken
+    tests:
+    - strength:
+        value: 8.0
+        unit: MPa
+    - strength:
+        value: 8.0
+        unit: MPa
+    - strength:
+        value: 8.0
+        unit: MPa
+    reduction_factor: 0.3
+  expect:
+    warnings:
+    - few_tests
+    - factor_outside_range
+    results:
+      bearing_capacity:
+        value: 2400.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2103-R1
+  title: Neither strength nor tests
+  kind: reject
+  source: No strength given.
+  inputs:
+    rock_mass: intact
+  expect_error: invalid_value
+- id: C-2103-R2
+  title: Tests that scatter too much
+  kind: reject
+  source: 1 and 30 MPa.
+  inputs:
+    rock_mass: intact
+    tests:
+    - strength:
+        value: 1.0
+        unit: MPa
+    - strength:
+        value: 30.0
+        unit: MPa
+  expect_error: out_of_scope

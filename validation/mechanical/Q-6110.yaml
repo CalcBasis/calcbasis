@@ -1,0 +1,139 @@
+calculation: mechanical/Q-6110
+cases:
+- id: Q-6110-V1
+  title: Average industrial dust
+  kind: hand_calculation
+  source: 3500 ft/min; a duct of 200 mm for 2200 m³/h.
+  inputs:
+    flow: 2200 m**3/h
+    material: average_industrial_dust
+    duct_diameter: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      least_velocity:
+        value: 17.78
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 209.194023
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 19.4522708
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_pressure:
+        value: 227.034504
+        unit: Pa
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 1.09405348
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_flow:
+        value: 2010.87063
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-6110-V2
+  title: Own velocity
+  kind: hand_calculation
+  source: π/4·0.2²·20 m/s = 2262 m³/h fill 200 mm exactly.
+  inputs:
+    flow: 2261.94671058465 m**3/h
+    transport_velocity: 20 m/s
+  expect:
+    no_warnings: true
+    results:
+      largest_diameter:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 20.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_pressure:
+        value: 240.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6110-V3
+  title: Duct too wide
+  kind: hand_calculation
+  source: 250 mm for grain dust.
+  inputs:
+    flow: 1500 m**3/h
+    material: grain_dust
+    duct_diameter: 250 mm
+  expect:
+    warnings:
+    - dust_settles
+    results:
+      least_velocity:
+        value: 15.24
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity:
+        value: 8.48826363
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-6110-V4
+  title: Moist dust in a narrow duct
+  kind: hand_calculation
+  source: The source names no upper value.
+  inputs:
+    flow: 2200 m**3/h
+    material: heavy_or_moist_dust
+    duct_diameter: 150 mm
+  expect:
+    warnings:
+    - open_ended
+    - fast
+    results:
+      least_velocity:
+        value: 22.86
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity:
+        value: 34.5818148
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-6110-R1
+  title: Neither dust nor velocity
+  kind: reject
+  source: Nothing to size with.
+  inputs:
+    flow: 2200 m**3/h
+  expect_error: missing_input
+- id: Q-6110-R2
+  title: Dust and velocity
+  kind: reject
+  source: One contradicts the other.
+  inputs:
+    flow: 2200 m**3/h
+    material: lead_dust
+    transport_velocity: 10 m/s
+  expect_error: invalid_value
+- id: Q-6110-B1
+  title: Duct exactly at the largest size
+  kind: boundary
+  source: The velocity equals the least one.
+  inputs:
+    flow: 2261.94671058465 m**3/h
+    transport_velocity: 20 m/s
+    duct_diameter: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      velocity_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_flow:
+        value: 2261.94671
+        unit: m**3/h
+        rel_tol: 1.0e-06

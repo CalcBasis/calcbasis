@@ -1,0 +1,21 @@
+---
+/** A plate with a lip at its free edge and a plate between two held edges with a rib. Slots: b, t, c. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="Left, a plate that starts at a web and ends in a short lip pointing down. Right, a plate between two webs with one rib in its middle. The width, the thickness and the height of lip and rib are marked.">
+  <Defs />
+  <path d="M40 70 H184 V122 H170 V84 H54 V186 H40 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M250 70 H430 V186 H416 V84 H347 V122 H333 V84 H264 V186 H250 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M54 66 V36 M184 66 V36 M264 66 V36 M416 66 V36" /><line x1="56" y1="44" x2="182" y2="44" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="266" y1="44" x2="414" y2="44" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M188 84 H218 M188 122 H218" /><line x1="210" y1="86" x2="210" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M351 122 H380" /><line x1="372" y1="86" x2="372" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="110" y1="108" x2="110" y2="85" marker-end="url(#ah)" /><line x1="110" y1="52" x2="110" y2="69" marker-end="url(#ah)" />
+    <line x1="298" y1="108" x2="298" y2="85" marker-end="url(#ah)" /><line x1="298" y1="52" x2="298" y2="69" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.b} x={140} y={34} anchor="middle" /><Sym s={l.b} x={340} y={34} anchor="middle" /><Sym s={l.t} x={120} y={106} /><Sym s={l.t} x={308} y={106} /><Sym s={l.c} x={218} y={108} /><Sym s={l.c} x={380} y={108} /></g>
+  <g class="note"><text x="112" y="212" text-anchor="middle">with a lip</text><text x="340" y="212" text-anchor="middle">with a rib</text></g>
+</svg>

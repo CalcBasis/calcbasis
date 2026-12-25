@@ -1,0 +1,15 @@
+---
+/** Test plate and the footing it stands for. Slots: p, s, Bp, b. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 304" role="img" aria-label="Left: a small plate that is pressed into the soil in a test. It feels only the soil just below. Right: a wide footing that reaches much deeper.">
+  <Defs />
+  <rect x="10" y="80" width="420" height="220" fill="#efe6d5" /><path d="M10 80 H430" stroke="#7d6b45" stroke-width="2" />
+  <path d="M60 92 A 30 44 0 0 0 120 92 Z M190 92 A 104 170 0 0 0 398 92 Z" fill="#f4c9b8" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" />
+  <rect x="66" y="80" width="48" height="12" fill="#3a4a52" /><rect x="204" y="66" width="180" height="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><line x1="90" y1="30" x2="90" y2="76" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="224" y1="34" x2="224" y2="62" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="259" y1="34" x2="259" y2="62" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="294" y1="34" x2="294" y2="62" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="329" y1="34" x2="329" y2="62" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="364" y1="34" x2="364" y2="62" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M66 96 V166 M114 96 V166" /><line x1="68" y1="158" x2="112" y2="158" marker-start="url(#ah)" marker-end="url(#ah)" />{l.b && <g><path d="M204 96 V276 M384 96 V276" /><line x1="206" y1="268" x2="382" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<path d="M62 92 H26 M62 80 H26" /><path d="M36 60 V78" marker-end="url(#ah)" /><path d="M36 112 V94" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Bp} x={84} y={182} /><Sym s={l.b} x={350} y={262} /><Sym s={l.s} x={18} y={108} /></g><g class="sym load"><Sym s={l.p} x={104} y={44} /></g><text x="90" y="20" text-anchor="middle" font-size="13" fill="#3a4a52">test</text><text x="294" y="20" text-anchor="middle" font-size="13" fill="#3a4a52">footing</text>
+</svg>

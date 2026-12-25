@@ -1,0 +1,449 @@
+calculation: mechanical/C-1105
+cases:
+- id: C-1105-V1
+  title: 'Example of 3.5.2: gravel with 10 % fines'
+  kind: published
+  source: 'IS 1498:1970, 3.5.2: 10 percent fines, Cu of 20, Cc of 2.0 and Ip of 6 is GW-GM.'
+  inputs:
+    fines:
+      value: 10.0
+      unit: percent
+    gravel:
+      value: 60.0
+      unit: percent
+    d10:
+      value: 0.5
+      unit: mm
+    d30:
+      value: 3.16227766017
+      unit: mm
+    d60:
+      value: 10.0
+      unit: mm
+    liquid_limit:
+      value: 20.0
+      unit: percent
+    plastic_limit:
+      value: 14.0
+      unit: percent
+    system: is1498
+  expect:
+    no_warnings: true
+    results:
+      group:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_group:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      uniformity:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plasticity_index:
+        value: 6.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1105-V2
+  title: Clean sand, poorly graded
+  kind: hand_calculation
+  source: C_u = 0.3/0.1 = 3 is below 6.
+  inputs:
+    fines:
+      value: 2.0
+      unit: percent
+    gravel:
+      value: 5.0
+      unit: percent
+    d10:
+      value: 0.1
+      unit: mm
+    d30:
+      value: 0.2
+      unit: mm
+    d60:
+      value: 0.3
+      unit: mm
+    system: uscs
+  expect:
+    no_warnings: true
+    results:
+      group:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_group:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      uniformity:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1105-V3
+  title: Clayey sand
+  kind: hand_calculation
+  source: 'A-line at w_L = 40: 14.6. I_p = 20 lies above.'
+  inputs:
+    fines:
+      value: 30.0
+      unit: percent
+    gravel:
+      value: 10.0
+      unit: percent
+    liquid_limit:
+      value: 40.0
+      unit: percent
+    plastic_limit:
+      value: 20.0
+      unit: percent
+    system: uscs
+  expect:
+    no_warnings: true
+    results:
+      group:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_group:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      plasticity_index:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+      a_line:
+        value: 14.6
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1105-V4
+  title: Fat clay
+  kind: hand_calculation
+  source: 'A-line at 70: 36.5; I_p = 42.'
+  inputs:
+    fines:
+      value: 95.0
+      unit: percent
+    gravel:
+      value: 0.0
+      unit: percent
+    liquid_limit:
+      value: 70.0
+      unit: percent
+    plastic_limit:
+      value: 28.0
+      unit: percent
+    system: uscs
+  expect:
+    no_warnings: true
+    results:
+      group:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_group:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      a_line:
+        value: 36.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1105-V5
+  title: Clay of medium compressibility
+  kind: hand_calculation
+  source: w_L = 42 lies between 35 and 50, a group that only IS 1498 has.
+  inputs:
+    fines:
+      value: 80.0
+      unit: percent
+    gravel:
+      value: 0.0
+      unit: percent
+    liquid_limit:
+      value: 42.0
+      unit: percent
+    plastic_limit:
+      value: 20.0
+      unit: percent
+    system: is1498
+  expect:
+    no_warnings: true
+    results:
+      group:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_group:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-1105-V6
+  title: The same clay in the original system
+  kind: hand_calculation
+  source: 'Below 50: lean clay.'
+  inputs:
+    fines:
+      value: 80.0
+      unit: percent
+    gravel:
+      value: 0.0
+      unit: percent
+    liquid_limit:
+      value: 42.0
+      unit: percent
+    plastic_limit:
+      value: 20.0
+      unit: percent
+    system: uscs
+  expect:
+    no_warnings: true
+    results:
+      group:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_group:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-1105-V7
+  title: Organic silt
+  kind: hand_calculation
+  source: Organic fines with w_L = 60.
+  inputs:
+    fines:
+      value: 90.0
+      unit: percent
+    gravel:
+      value: 0.0
+      unit: percent
+    liquid_limit:
+      value: 60.0
+      unit: percent
+    plastic_limit:
+      value: 40.0
+      unit: percent
+    organic: 'yes'
+    system: is1498
+  expect:
+    no_warnings: true
+    results:
+      group:
+        value: 17.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_group:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-1105-B1
+  title: Hatched zone of the chart
+  kind: boundary
+  source: I_p = 5 above the A-line (3.65) at w_L = 25.
+  inputs:
+    fines:
+      value: 70.0
+      unit: percent
+    gravel:
+      value: 0.0
+      unit: percent
+    liquid_limit:
+      value: 25.0
+      unit: percent
+    plastic_limit:
+      value: 20.0
+      unit: percent
+    system: uscs
+  expect:
+    no_warnings: true
+    results:
+      group:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_group:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      a_line:
+        value: 3.65
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1105-B2
+  title: Silty and clayey gravel
+  kind: boundary
+  source: 'More than 12 % fines in the hatched zone: GM-GC.'
+  inputs:
+    fines:
+      value: 20.0
+      unit: percent
+    gravel:
+      value: 55.0
+      unit: percent
+    liquid_limit:
+      value: 25.0
+      unit: percent
+    plastic_limit:
+      value: 20.0
+      unit: percent
+    system: uscs
+  expect:
+    no_warnings: true
+    results:
+      group:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_group:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1105-B3
+  title: Half fines and no plasticity
+  kind: boundary
+  source: 50 % fines is still coarse; I_p = 0 is silt.
+  inputs:
+    fines:
+      value: 50.0
+      unit: percent
+    gravel:
+      value: 0.0
+      unit: percent
+    liquid_limit:
+      value: 20.0
+      unit: percent
+    plastic_limit:
+      value: 20.0
+      unit: percent
+    system: uscs
+  expect:
+    no_warnings: true
+    results:
+      group:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_group:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      plasticity_index:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: C-1105-B4
+  title: Liquid limit of 50 %
+  kind: boundary
+  source: I_p = 15 below the A-line (21.9). The original system starts its high group at 50, IS 1498 above 50.
+  inputs:
+    fines:
+      value: 90.0
+      unit: percent
+    gravel:
+      value: 0.0
+      unit: percent
+    liquid_limit:
+      value: 50.0
+      unit: percent
+    plastic_limit:
+      value: 35.0
+      unit: percent
+    system: uscs
+  expect:
+    no_warnings: true
+    results:
+      group:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_group:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-1105-B5
+  title: Above the U-line
+  kind: boundary
+  source: 'U-line at 60: 46.8; I_p = 50.'
+  inputs:
+    fines:
+      value: 90.0
+      unit: percent
+    gravel:
+      value: 0.0
+      unit: percent
+    liquid_limit:
+      value: 60.0
+      unit: percent
+    plastic_limit:
+      value: 10.0
+      unit: percent
+    system: uscs
+  expect:
+    warnings:
+    - above_u_line
+    results:
+      group:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_group:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-1105-R1
+  title: No grain sizes
+  kind: reject
+  source: Clean sand needs its grading.
+  inputs:
+    fines:
+      value: 3.0
+      unit: percent
+    gravel:
+      value: 10.0
+      unit: percent
+    system: uscs
+  expect_error: missing_input
+- id: C-1105-R2
+  title: No limits
+  kind: reject
+  source: A fine soil needs its limits.
+  inputs:
+    fines:
+      value: 60.0
+      unit: percent
+    gravel:
+      value: 10.0
+      unit: percent
+    system: uscs
+  expect_error: missing_input
+- id: C-1105-R3
+  title: Shares above 100 %
+  kind: reject
+  source: 60 + 50.
+  inputs:
+    fines:
+      value: 60.0
+      unit: percent
+    gravel:
+      value: 50.0
+      unit: percent
+    liquid_limit:
+      value: 40.0
+      unit: percent
+    plastic_limit:
+      value: 20.0
+      unit: percent
+    system: uscs
+  expect_error: invalid_value

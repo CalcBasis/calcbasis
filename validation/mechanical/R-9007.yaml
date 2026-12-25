@@ -1,0 +1,411 @@
+calculation: mechanical/R-9007
+cases:
+- id: R-9007-V1
+  title: Large cement silo, limited tension
+  kind: hand_calculation
+  source: Equal strain of concrete, bars and tendons. GB 50077-2017, 5.3
+  inputs:
+    pressure:
+      value: 120.0
+      unit: kPa
+    diameter:
+      value: 18.0
+      unit: m
+    thickness:
+      value: 350.0
+      unit: mm
+    tendons:
+      value: 800.0
+      unit: mm**2/m
+    tendon_strength:
+      value: 1320.0
+      unit: MPa
+    remaining_stress:
+      value: 1000.0
+      unit: MPa
+    bars:
+      value: 1800.0
+      unit: mm**2/m
+    concrete: C40
+    crack_class: limited
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 82.3943662
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 1704.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      design_force:
+        value: 1404.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      force:
+        value: 1080.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      prestress_degree:
+        value: 0.61971831
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_stress:
+        value: 2.97293864
+        unit: MPa
+        rel_tol: 1.0e-06
+      prestress_stress:
+        value: 2.23166388
+        unit: MPa
+        rel_tol: 1.0e-06
+      net_stress:
+        value: 0.741274758
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_tendons:
+        value: 572.727273
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      crack_tendons:
+        value: 208.970048
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-9007-V2
+  title: No tension
+  kind: hand_calculation
+  source: Equal strain of concrete, bars and tendons. GB 50077-2017, 5.3
+  inputs:
+    pressure:
+      value: 120.0
+      unit: kPa
+    diameter:
+      value: 18.0
+      unit: m
+    thickness:
+      value: 400.0
+      unit: mm
+    tendons:
+      value: 1200.0
+      unit: mm**2/m
+    tendon_strength:
+      value: 1320.0
+      unit: MPa
+    remaining_stress:
+      value: 1050.0
+      unit: MPa
+    bars:
+      value: 2200.0
+      unit: mm**2/m
+    concrete: C40
+    crack_class: full
+    steel: HRB400
+  expect:
+    warnings:
+    - degree
+    results:
+      utilization:
+        value: 59.0909091
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 2376.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      design_force:
+        value: 1404.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      force:
+        value: 1080.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      prestress_degree:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_stress:
+        value: 2.58782763
+        unit: MPa
+        rel_tol: 1.0e-06
+      prestress_stress:
+        value: 3.07213324
+        unit: MPa
+        rel_tol: 1.0e-06
+      net_stress:
+        value: -0.484305613
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_tendons:
+        value: 463.636364
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      crack_tendons:
+        value: 1010.82632
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-9007-V3
+  title: Cracks allowed
+  kind: hand_calculation
+  source: Equal strain of concrete, bars and tendons. GB 50077-2017, 5.3
+  inputs:
+    pressure:
+      value: 150.0
+      unit: kPa
+    diameter:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 300.0
+      unit: mm
+    tendons:
+      value: 700.0
+      unit: mm**2/m
+    tendon_strength:
+      value: 1320.0
+      unit: MPa
+    remaining_stress:
+      value: 1000.0
+      unit: MPa
+    bars:
+      value: 2600.0
+      unit: mm**2/m
+    concrete: C50
+    crack_class: partial
+    steel: HRB400
+  expect:
+    warnings:
+    - degree
+    - too_weak
+    results:
+      utilization:
+        value: 104.83871
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 1860.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      design_force:
+        value: 1950.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      force:
+        value: 1500.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      prestress_degree:
+        value: 0.496774194
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_stress:
+        value: 4.75091002
+        unit: MPa
+        rel_tol: 1.0e-06
+      prestress_stress:
+        value: 2.24522715
+        unit: MPa
+        rel_tol: 1.0e-06
+      net_stress:
+        value: 2.50568287
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_tendons:
+        value: 768.181818
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-9007-V4
+  title: Tension above the class
+  kind: hand_calculation
+  source: Equal strain of concrete, bars and tendons. GB 50077-2017, 5.3
+  inputs:
+    pressure:
+      value: 140.0
+      unit: kPa
+    diameter:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 300.0
+      unit: mm
+    tendons:
+      value: 850.0
+      unit: mm**2/m
+    tendon_strength:
+      value: 1320.0
+      unit: MPa
+    remaining_stress:
+      value: 900.0
+      unit: MPa
+    bars:
+      value: 2000.0
+      unit: mm**2/m
+    concrete: C30
+    crack_class: full
+    steel: HRB400
+  expect:
+    warnings:
+    - tension
+    results:
+      utilization:
+        value: 98.805646
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 1842.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      design_force:
+        value: 1820.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      force:
+        value: 1400.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      prestress_degree:
+        value: 0.609120521
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_stress:
+        value: 4.43026292
+        unit: MPa
+        rel_tol: 1.0e-06
+      prestress_stress:
+        value: 2.46390037
+        unit: MPa
+        rel_tol: 1.0e-06
+      net_stress:
+        value: 1.96636254
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_tendons:
+        value: 833.333333
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      crack_tendons:
+        value: 1528.35866
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-9007-B1
+  title: Tension just gone
+  kind: boundary
+  source: Equal strain of concrete, bars and tendons. GB 50077-2017, 5.3
+  inputs:
+    pressure:
+      value: 120.0
+      unit: kPa
+    diameter:
+      value: 18.0
+      unit: m
+    thickness:
+      value: 350.0
+      unit: mm
+    tendons:
+      value: 1062.13957158
+      unit: mm**2/m
+    tendon_strength:
+      value: 1320.0
+      unit: MPa
+    remaining_stress:
+      value: 1000.0
+      unit: MPa
+    bars:
+      value: 1800.0
+      unit: mm**2/m
+    concrete: C40
+    crack_class: full
+    steel: HRB400
+  expect:
+    warnings:
+    - degree
+    results:
+      utilization:
+        value: 68.4869952
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 2050.02423
+        unit: kN/m
+        rel_tol: 1.0e-06
+      design_force:
+        value: 1404.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      force:
+        value: 1080.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      prestress_degree:
+        value: 0.683906176
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_stress:
+        value: 2.96225088
+        unit: MPa
+        rel_tol: 1.0e-06
+      prestress_stress:
+        value: 2.96509139
+        unit: MPa
+        rel_tol: 1.0e-06
+      net_stress:
+        value: -0.00284051608
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_tendons:
+        value: 572.727273
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      crack_tendons:
+        value: 1061.12206
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-9007-R1
+  title: Unknown crack class
+  kind: reject
+  source: Only three classes.
+  inputs:
+    pressure: &id001
+      value: 120.0
+      unit: kPa
+    diameter: &id002
+      value: 18.0
+      unit: m
+    thickness: &id003
+      value: 350.0
+      unit: mm
+    tendons:
+      value: 800.0
+      unit: mm**2/m
+    tendon_strength: &id004
+      value: 1320.0
+      unit: MPa
+    remaining_stress: &id005
+      value: 1000.0
+      unit: MPa
+    bars: &id006
+      value: 1800.0
+      unit: mm**2/m
+    concrete: C40
+    crack_class: none
+    steel: HRB400
+  expect_error: invalid_value
+- id: R-9007-R2
+  title: No tendons
+  kind: reject
+  source: Not a prestressed wall.
+  inputs:
+    pressure: *id001
+    diameter: *id002
+    thickness: *id003
+    tendons:
+      value: 0.0
+      unit: mm**2/m
+    tendon_strength: *id004
+    remaining_stress: *id005
+    bars: *id006
+    concrete: C40
+    crack_class: limited
+    steel: HRB400
+  expect_error: out_of_scope

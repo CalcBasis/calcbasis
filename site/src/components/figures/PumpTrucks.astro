@@ -1,0 +1,14 @@
+---
+/** Trucks bring concrete to a pump that fills a foundation. Slots: V, Q, L, N, Vc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Mixer trucks drive to a pump. The pump sends the concrete through a pipe into the foundation.">
+  <Defs />
+  <path d="M10 230 H290 V290 H430" fill="none" stroke="#7d6b45" stroke-width="2" /><path d="M20 215 h70 v-10 h-70 Z" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><path d="M24 203 L34 169 L68 175 L76 203 Z" fill="#b9c1c5" stroke="#3a4a52" stroke-width="1.5" /><path d="M78 205 v-28 h18 l10 14 v14 Z" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="36" cy="221" r="9" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="56" cy="221" r="9" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="92" cy="221" r="9" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><path d="M120 215 h70 v-10 h-70 Z" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><path d="M124 203 L134 169 L168 175 L176 203 Z" fill="#b9c1c5" stroke="#3a4a52" stroke-width="1.5" /><path d="M178 205 v-28 h18 l10 14 v14 Z" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="136" cy="221" r="9" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="156" cy="221" r="9" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="192" cy="221" r="9" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="222" y="196" width="50" height="24" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="234" cy="222" r="8" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="262" cy="222" r="8" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" />
+  <path d="M246 196 L276 90 L380 70 V200" fill="none" stroke="#3a4a52" stroke-width="6" stroke-linejoin="round" /><rect x="310" y="232" width="110" height="58" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />{l.Q && <line x1="380" y1="204" x2="380" y2="230" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M20 238 V276 M206 238 V276" />{l.L && <g><line x1="22" y1="268" x2="204" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.L} x={108} y={260} /><Sym s={l.N} x={104} y={150} /></g><g class="sym load"><Sym s={l.V} x={46} y={190} /><Sym s={l.Q} x={390} y={176} /><Sym s={l.Vc} x={352} y={268} /></g>
+</svg>

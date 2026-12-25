@@ -1,0 +1,377 @@
+calculation: mechanical/K-3415
+cases:
+- id: K-3415-V1
+  title: Container crane with eight tyres, brake and wind
+  kind: cross_check
+  source: Balance as equations and friction integrated over the contact area, in the script of this page.
+  inputs:
+    span:
+      value: 23.47
+      unit: m
+    wheel_base:
+      value: 6.4
+      unit: m
+    crane_mass:
+      value: 105.0
+      unit: t
+    trolley_mass:
+      value: 22.0
+      unit: t
+    load_mass:
+      value: 41.0
+      unit: t
+    trolley_place:
+      value: 4.0
+      unit: m
+    tyres: 2
+    tyre_pressure:
+      value: 1.0
+      unit: MPa
+    contact_width:
+      value: 400.0
+      unit: mm
+    friction:
+      value: 0.7
+      unit: '1'
+    acceleration:
+      value: 0.2
+      unit: m/s**2
+    crane_height:
+      value: 12.0
+      unit: m
+    trolley_height:
+      value: 21.0
+      unit: m
+    wind_force:
+      value: 60.0
+      unit: kN
+    wind_height:
+      value: 13.0
+      unit: m
+    rolling_resistance:
+      value: 0.02
+      unit: '1'
+    pin_distance:
+      value: 0.45
+      unit: m
+    steering_lever:
+      value: 0.5
+      unit: m
+    permissible_load:
+      value: 250.0
+      unit: kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      side_load:
+        value: 1027.37298
+        unit: kN
+        rel_tol: 1.0e-06
+      corner_load:
+        value: 628.609012
+        unit: kN
+        rel_tol: 1.0e-06
+      least_corner:
+        value: 222.400879
+        unit: kN
+        rel_tol: 1.0e-06
+      tyre_load:
+        value: 314.304506
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_area:
+        value: 3143.04506
+        unit: cm**2
+        rel_tol: 1.0e-06
+      contact_length:
+        value: 785.761266
+        unit: mm
+        rel_tol: 1.0e-06
+      tyre_torque:
+        value: 51.5084742
+        unit: kN*m
+        rel_tol: 1.0e-06
+      corner_torque:
+        value: 108.67443
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cylinder_force:
+        value: 217.348859
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 125.721802
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-3415-V2
+  title: Trolley at the far side, four tyres a corner
+  kind: cross_check
+  source: Balance as equations and friction integrated over the contact area, in the script of this page.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    wheel_base:
+      value: 7.0
+      unit: m
+    crane_mass:
+      value: 90.0
+      unit: t
+    trolley_mass:
+      value: 18.0
+      unit: t
+    load_mass:
+      value: 35.0
+      unit: t
+    trolley_place:
+      value: 17.0
+      unit: m
+    tyres: 4
+    tyre_pressure:
+      value: 0.9
+      unit: MPa
+    contact_width:
+      value: 380.0
+      unit: mm
+    friction:
+      value: 0.6
+      unit: '1'
+    permissible_load:
+      value: 200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      side_load:
+        value: 883.088832
+        unit: kN
+        rel_tol: 1.0e-06
+      corner_load:
+        value: 441.544416
+        unit: kN
+        rel_tol: 1.0e-06
+      least_corner:
+        value: 259.631059
+        unit: kN
+        rel_tol: 1.0e-06
+      tyre_load:
+        value: 110.386104
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_area:
+        value: 1226.51227
+        unit: cm**2
+        rel_tol: 1.0e-06
+      contact_length:
+        value: 322.766386
+        unit: mm
+        rel_tol: 1.0e-06
+      tyre_torque:
+        value: 8.92201371
+        unit: kN*m
+        rel_tol: 1.0e-06
+      corner_torque:
+        value: 35.6880548
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 55.193052
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-3415-V3
+  title: Small boat crane with single tyres
+  kind: cross_check
+  source: Balance as equations and friction integrated over the contact area, in the script of this page.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    wheel_base:
+      value: 5.0
+      unit: m
+    crane_mass:
+      value: 8.0
+      unit: t
+    trolley_mass:
+      value: 1.5
+      unit: t
+    load_mass:
+      value: 10.0
+      unit: t
+    trolley_place:
+      value: 3.0
+      unit: m
+    tyres: 1
+    tyre_pressure:
+      value: 0.7
+      unit: MPa
+    contact_width:
+      value: 300.0
+      unit: mm
+    friction:
+      value: 0.8
+      unit: '1'
+    rolling_resistance:
+      value: 0.03
+      unit: '1'
+    pin_distance:
+      value: 0.3
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      side_load:
+        value: 95.6148375
+        unit: kN
+        rel_tol: 1.0e-06
+      corner_load:
+        value: 47.8074187
+        unit: kN
+        rel_tol: 1.0e-06
+      least_corner:
+        value: 47.8074187
+        unit: kN
+        rel_tol: 1.0e-06
+      tyre_load:
+        value: 47.8074187
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_area:
+        value: 682.963125
+        unit: cm**2
+        rel_tol: 1.0e-06
+      contact_length:
+        value: 227.654375
+        unit: mm
+        rel_tol: 1.0e-06
+      tyre_torque:
+        value: 3.8825651
+        unit: kN*m
+        rel_tol: 1.0e-06
+      corner_torque:
+        value: 4.31283187
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-3415-B1
+  title: Square contact area
+  kind: boundary
+  source: For a square of side s the mean distance from the middle is s·[√2 + ln(1 + √2)]/6.
+  inputs:
+    span:
+      value: 10.0
+      unit: m
+    wheel_base:
+      value: 5.0
+      unit: m
+    crane_mass:
+      value: 20.0
+      unit: t
+    trolley_mass:
+      value: 5.0
+      unit: t
+    load_mass:
+      value: 15.0
+      unit: t
+    trolley_place:
+      value: 5.0
+      unit: m
+    tyres: 1
+    tyre_pressure:
+      value: 1.0
+      unit: MPa
+    contact_width:
+      value: 313.155712067
+      unit: mm
+    friction:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      contact_length:
+        value: 313.155712
+        unit: mm
+        rel_tol: 1.0e-06
+      tyre_torque:
+        value: 5.8748063
+        unit: kN*m
+        rel_tol: 1.0e-06
+      corner_load:
+        value: 98.0665
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3415-R1
+  title: Corner lifts in strong wind
+  kind: reject
+  source: A lifted corner is outside the method.
+  inputs:
+    span:
+      value: 10.0
+      unit: m
+    wheel_base:
+      value: 5.0
+      unit: m
+    crane_mass:
+      value: 20.0
+      unit: t
+    trolley_mass:
+      value: 5.0
+      unit: t
+    load_mass:
+      value: 0.0
+      unit: t
+    trolley_place:
+      value: 5.0
+      unit: m
+    tyres: 2
+    tyre_pressure:
+      value: 1.0
+      unit: MPa
+    contact_width:
+      value: 300.0
+      unit: mm
+    friction:
+      value: 0.5
+      unit: '1'
+    wind_force:
+      value: 200.0
+      unit: kN
+    wind_height:
+      value: 10.0
+      unit: m
+  expect_error: out_of_scope
+- id: K-3415-R2
+  title: Trolley outside the span
+  kind: reject
+  source: The trolley must be between the sides.
+  inputs:
+    span:
+      value: 10.0
+      unit: m
+    wheel_base:
+      value: 5.0
+      unit: m
+    crane_mass:
+      value: 20.0
+      unit: t
+    trolley_mass:
+      value: 5.0
+      unit: t
+    load_mass:
+      value: 0.0
+      unit: t
+    trolley_place:
+      value: 12.0
+      unit: m
+    tyres: 2
+    tyre_pressure:
+      value: 1.0
+      unit: MPa
+    contact_width:
+      value: 300.0
+      unit: mm
+    friction:
+      value: 0.5
+      unit: '1'
+  expect_error: invalid_value

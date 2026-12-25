@@ -1,0 +1,417 @@
+calculation: mechanical/C-8705
+cases:
+- id: C-8705-V1
+  title: One anchor far from edges
+  kind: hand_calculation
+  source: 0.5·640·157/1.3; pry-out 2·38.34/2.5.
+  inputs:
+    anchor_type: undercut
+    group_shear:
+      value: 10.0
+      unit: kN
+    tension_characteristic:
+      value: 38.34
+      unit: kN
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    embedment:
+      value: 100.0
+      unit: mm
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+    cube_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      steel_resistance:
+        value: 38.6461538
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 25.8757962
+        unit: percent
+        rel_tol: 1.0e-06
+      pryout_resistance:
+        value: 30.672
+        unit: kN
+        rel_tol: 1.0e-06
+      pryout_utilization:
+        value: 32.6030256
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 32.6030256
+        unit: percent
+        rel_tol: 1.0e-06
+      combined_steel:
+        value: 6.69556828
+        unit: percent
+        rel_tol: 1.0e-06
+      combined_concrete:
+        value: 18.6160209
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8705-V2
+  title: Two anchors along an edge
+  kind: hand_calculation
+  source: V_0 with l_f = 100 mm, c_1 = 150 mm; width 225 + 200 + 225 mm. The group factor 0.8 for the bolts.
+  inputs:
+    anchor_type: undercut
+    group_shear:
+      value: 10.0
+      unit: kN
+    count:
+      value: 2.0
+      unit: '1'
+    tension_characteristic:
+      value: 60.0
+      unit: kN
+    edge:
+      value: 150.0
+      unit: mm
+    front_count:
+      value: 2.0
+      unit: '1'
+    front_spacing:
+      value: 200.0
+      unit: mm
+    member_thickness:
+      value: 300.0
+      unit: mm
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    embedment:
+      value: 100.0
+      unit: mm
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+    cube_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      edge_resistance:
+        value: 13.2110998
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_utilization:
+        value: 75.6939254
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_resistance:
+        value: 30.9169231
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 16.1723726
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8705-V3
+  title: Corner, thin member, oblique and off the centre
+  kind: hand_calculation
+  source: ψ_s = 0.8, ψ_h = √(300/250), ψ_α at 30°, ψ_ec = 1/(1 + 60/600), ψ_re = 1.4; earthquake.
+  inputs:
+    anchor_type: expansion
+    seismic: 'yes'
+    group_shear:
+      value: 5.0
+      unit: kN
+    tension_characteristic:
+      value: 40.0
+      unit: kN
+    edge:
+      value: 200.0
+      unit: mm
+    side_edge_1:
+      value: 100.0
+      unit: mm
+    member_thickness:
+      value: 250.0
+      unit: mm
+    shear_angle:
+      value: 30.0
+      unit: deg
+    eccentricity:
+      value: 30.0
+      unit: mm
+    edge_bars: bars_and_stirrups
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    embedment:
+      value: 100.0
+      unit: mm
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+    cube_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      edge_resistance:
+        value: 5.6209304
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_resistance:
+        value: 23.1876923
+        unit: kN
+        rel_tol: 1.0e-06
+      pryout_resistance:
+        value: 19.2
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8705-V4
+  title: Raised plate with tension
+  kind: hand_calculation
+  source: l_0 = 30 + 8 mm; W_el of a round bar with 157 mm²; α_M = 2; 60 % of the bending strength is left.
+  inputs:
+    anchor_type: undercut
+    group_shear:
+      value: 3.0
+      unit: kN
+    tension_characteristic:
+      value: 40.0
+      unit: kN
+    lever_arm:
+      value: 30.0
+      unit: mm
+    restraint:
+      value: 2.0
+      unit: '1'
+    steel_tension_use:
+      value: 40.0
+      unit: percent
+    concrete_tension_use:
+      value: 50.0
+      unit: percent
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    embedment:
+      value: 100.0
+      unit: mm
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+    cube_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      lever_resistance:
+        value: 5.17642669
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_resistance:
+        value: 5.17642669
+        unit: kN
+        rel_tol: 1.0e-06
+      combined_steel:
+        value: 49.587863
+        unit: percent
+        rel_tol: 1.0e-06
+      combined_concrete:
+        value: 38.2258349
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8705-B1
+  title: Narrow and thin member
+  kind: boundary
+  source: 'h and both side edges below 1.5·400 mm: c_1 counts as 200/1.5 = 133.3 mm. Uncracked C50.'
+  inputs:
+    anchor_type: undercut
+    concrete_state: uncracked
+    group_shear:
+      value: 5.0
+      unit: kN
+    tension_characteristic:
+      value: 40.0
+      unit: kN
+    edge:
+      value: 400.0
+      unit: mm
+    side_edge_1:
+      value: 150.0
+      unit: mm
+    side_edge_2:
+      value: 200.0
+      unit: mm
+    member_thickness:
+      value: 180.0
+      unit: mm
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    embedment:
+      value: 100.0
+      unit: mm
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+    cube_strength:
+      value: 50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      edge_resistance:
+        value: 10.6413633
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8705-B2
+  title: Shallow bonded anchor, overloaded
+  kind: boundary
+  source: k = 1 below 60 mm.
+  inputs:
+    anchor_type: bonded
+    group_shear:
+      value: 20.0
+      unit: kN
+    tension_characteristic:
+      value: 15.0
+      unit: kN
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    embedment:
+      value: 55.0
+      unit: mm
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+    cube_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    warnings:
+    - anchor_overloaded
+    results:
+      pryout_resistance:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      pryout_utilization:
+        value: 333.333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8705-R1
+  title: Bolt used up by tension
+  kind: reject
+  source: Nothing is left for shear.
+  inputs:
+    anchor_type: undercut
+    group_shear:
+      value: 5.0
+      unit: kN
+    tension_characteristic:
+      value: 40.0
+      unit: kN
+    steel_tension_use:
+      value: 100.0
+      unit: percent
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    embedment:
+      value: 100.0
+      unit: mm
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+    cube_strength:
+      value: 30.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: C-8705-R2
+  title: Side edge alone
+  kind: reject
+  source: edge is missing.
+  inputs:
+    anchor_type: undercut
+    group_shear:
+      value: 5.0
+      unit: kN
+    tension_characteristic:
+      value: 40.0
+      unit: kN
+    side_edge_1:
+      value: 100.0
+      unit: mm
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    embedment:
+      value: 100.0
+      unit: mm
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+    cube_strength:
+      value: 30.0
+      unit: MPa
+  expect_error: missing_input
+- id: C-8705-R3
+  title: Edge without a thickness
+  kind: reject
+  source: member_thickness is missing.
+  inputs:
+    anchor_type: undercut
+    group_shear:
+      value: 5.0
+      unit: kN
+    tension_characteristic:
+      value: 40.0
+      unit: kN
+    edge:
+      value: 100.0
+      unit: mm
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    embedment:
+      value: 100.0
+      unit: mm
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+    cube_strength:
+      value: 30.0
+      unit: MPa
+  expect_error: missing_input

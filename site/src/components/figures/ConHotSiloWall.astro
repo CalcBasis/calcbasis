@@ -1,0 +1,15 @@
+---
+/** Cut through a silo wall with hot goods inside, a layer of goods at rest and cold air outside. Slots: Ts, Ta, h1, h, dT, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 248" role="img" aria-label="The heat flows outwards. In the wall the temperature falls, so the cold side is pulled.">
+  <Defs />
+  <rect x="20" y="30" width="110" height="170" fill="#e6cdb0" /><rect x="130" y="30" width="70" height="170" fill="#efe6d5" stroke="#14232b" stroke-width="1" stroke-dasharray="6 4" /><rect x="200" y="30" width="80" height="170" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M20 52 H130 L200 92 L280 142 C290 160 300 166 320 168 H420" stroke="#b93a0a" stroke-width="3" fill="none" /><path d="M264 34 V196" stroke="#2f6f8f" stroke-width="3" fill="none" />
+  <path d="M206 214 A60 26 0 0 0 274 214" stroke="none" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M130 204 V226 M200 204 V226 M280 204 V226" /><line x1="132" y1="218" x2="198" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="202" y1="218" x2="278" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M200 92 H308 M280 142 H308" stroke-dasharray="3 4" /><line x1="300" y1="94" x2="300" y2="140" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Ts} x={60} y={74} /><Sym s={l.Ta} x={370} y={156} /><Sym s={l.h1} x={156} y={240} /><Sym s={l.h} x={236} y={240} /><Sym s={l.dT} x={310} y={122} /></g>
+</svg>

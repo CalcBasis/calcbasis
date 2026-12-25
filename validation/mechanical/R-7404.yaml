@@ -1,0 +1,574 @@
+calculation: mechanical/R-7404
+cases:
+- id: R-7404-V1
+  title: Rectangle with carbon tendons, the concrete crushes
+  kind: hand_calculation
+  source: Block from the stress curve of the concrete by numerical integration. JGJ 369-2016, 10.3.
+  inputs:
+    fibre: carbon
+    surroundings: indoor
+    concrete: C40
+    steel: HRB400
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    bars:
+      value: 942.0
+      unit: mm**2
+    effective_depth:
+      value: 555.0
+      unit: mm
+    tendons:
+      value: 500.0
+      unit: mm**2
+    tendon_depth:
+      value: 500.0
+      unit: mm
+    tendon_strength:
+      value: 2000.0
+      unit: MPa
+    tendon_modulus:
+      value: 150000.0
+      unit: MPa
+    zero_stress:
+      value: 1000.0
+      unit: MPa
+    moment:
+      value: 480.0
+      unit: kN*m
+    service_stress:
+      value: 1000.0
+      unit: MPa
+  expect:
+    warnings:
+    - tendon_breaks_first
+    results:
+      strength:
+        value: 443.400102
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tendon_stress:
+        value: 1428.57143
+        unit: MPa
+        rel_tol: 1.0e-05
+      tendon_design_strength:
+        value: 1428.57143
+        unit: MPa
+        rel_tol: 1.0e-05
+      lasting_strength:
+        value: 1428.57143
+        unit: MPa
+        rel_tol: 1.0e-05
+      concrete_strain:
+        value: 2.71569117
+        unit: mm/m
+        rel_tol: 1.0e-05
+      block_depth:
+        value: 193.570918
+        unit: mm
+        rel_tol: 1.0e-05
+      balanced_tendon_depth:
+        value: 214.385151
+        unit: mm
+        rel_tol: 1.0e-05
+      balanced_steel_depth:
+        value: 287.294118
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 108.254373
+        unit: percent
+        rel_tol: 1.0e-05
+      lasting_utilization:
+        value: 70.0
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-7404-V2
+  title: Little steel, the tendon breaks
+  kind: hand_calculation
+  source: Block from the stress curve of the concrete by numerical integration. JGJ 369-2016, 10.3.
+  inputs:
+    fibre: carbon
+    surroundings: outdoor
+    concrete: C50
+    steel: HRB400
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    bars:
+      value: 763.0
+      unit: mm**2
+    effective_depth:
+      value: 655.0
+      unit: mm
+    tendons:
+      value: 300.0
+      unit: mm**2
+    tendon_depth:
+      value: 600.0
+      unit: mm
+    tendon_strength:
+      value: 2000.0
+      unit: MPa
+    tendon_modulus:
+      value: 150000.0
+      unit: MPa
+    zero_stress:
+      value: 1000.0
+      unit: MPa
+    moment:
+      value: 400.0
+      unit: kN*m
+  expect:
+    warnings:
+    - tendon_breaks_first
+    results:
+      strength:
+        value: 370.367613
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tendon_stress:
+        value: 1298.7013
+        unit: MPa
+        rel_tol: 1.0e-05
+      tendon_design_strength:
+        value: 1298.7013
+        unit: MPa
+        rel_tol: 1.0e-05
+      lasting_strength:
+        value: 1298.7013
+        unit: MPa
+        rel_tol: 1.0e-05
+      concrete_strain:
+        value: 0.903792732
+        unit: mm/m
+        rel_tol: 1.0e-05
+      block_depth:
+        value: 130.406888
+        unit: mm
+        rel_tol: 1.0e-05
+      balanced_tendon_depth:
+        value: 299.35695
+        unit: mm
+        rel_tol: 1.0e-05
+      balanced_steel_depth:
+        value: 339.058824
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 108.000804
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-7404-V3
+  title: T-shaped beam
+  kind: hand_calculation
+  source: Block from the stress curve of the concrete by numerical integration. JGJ 369-2016, 10.3.
+  inputs:
+    fibre: carbon
+    surroundings: indoor
+    concrete: C40
+    steel: HRB400
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    bars:
+      value: 1520.0
+      unit: mm**2
+    effective_depth:
+      value: 655.0
+      unit: mm
+    tendons:
+      value: 400.0
+      unit: mm**2
+    tendon_depth:
+      value: 600.0
+      unit: mm
+    tendon_strength:
+      value: 1900.0
+      unit: MPa
+    tendon_modulus:
+      value: 145000.0
+      unit: MPa
+    zero_stress:
+      value: 950.0
+      unit: MPa
+    flange_width:
+      value: 1200.0
+      unit: mm
+    flange_height:
+      value: 120.0
+      unit: mm
+    moment:
+      value: 600.0
+      unit: kN*m
+  expect:
+    warnings:
+    - tendon_breaks_first
+    results:
+      strength:
+        value: 633.144284
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tendon_stress:
+        value: 1357.14286
+        unit: MPa
+        rel_tol: 1.0e-05
+      tendon_design_strength:
+        value: 1357.14286
+        unit: MPa
+        rel_tol: 1.0e-05
+      lasting_strength:
+        value: 1357.14286
+        unit: MPa
+        rel_tol: 1.0e-05
+      concrete_strain:
+        value: 0.815295653
+        unit: mm/m
+        rel_tol: 1.0e-05
+      block_depth:
+        value: 93.5473921
+        unit: mm
+        rel_tol: 1.0e-05
+      balanced_tendon_depth:
+        value: 259.337043
+        unit: mm
+        rel_tol: 1.0e-05
+      balanced_steel_depth:
+        value: 339.058824
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 94.7651294
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-7404-V4
+  title: Aramid tendons, top bars left out
+  kind: hand_calculation
+  source: Block from the stress curve of the concrete by numerical integration. JGJ 369-2016, 10.3.
+  inputs:
+    fibre: aramid
+    surroundings: indoor
+    concrete: C40
+    steel: HRB400
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    bars:
+      value: 942.0
+      unit: mm**2
+    effective_depth:
+      value: 555.0
+      unit: mm
+    tendons:
+      value: 400.0
+      unit: mm**2
+    tendon_depth:
+      value: 500.0
+      unit: mm
+    tendon_strength:
+      value: 1400.0
+      unit: MPa
+    tendon_modulus:
+      value: 70000.0
+      unit: MPa
+    zero_stress:
+      value: 600.0
+      unit: MPa
+    top_bars:
+      value: 628.0
+      unit: mm**2
+  expect:
+    warnings:
+    - tendon_breaks_first
+    results:
+      strength:
+        value: 322.405628
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tendon_stress:
+        value: 833.333333
+        unit: MPa
+        rel_tol: 1.0e-05
+      tendon_design_strength:
+        value: 833.333333
+        unit: MPa
+        rel_tol: 1.0e-05
+      lasting_strength:
+        value: 583.333333
+        unit: MPa
+        rel_tol: 1.0e-05
+      concrete_strain:
+        value: 1.38154176
+        unit: mm/m
+        rel_tol: 1.0e-05
+      block_depth:
+        value: 104.976876
+        unit: mm
+        rel_tol: 1.0e-05
+      balanced_tendon_depth:
+        value: 198.994975
+        unit: mm
+        rel_tol: 1.0e-05
+      balanced_steel_depth:
+        value: 287.294118
+        unit: mm
+        rel_tol: 1.0e-05
+- id: R-7404-V5
+  title: Top bars that work
+  kind: hand_calculation
+  source: Block from the stress curve of the concrete by numerical integration. JGJ 369-2016, 10.3.
+  inputs:
+    fibre: carbon
+    surroundings: indoor
+    concrete: C40
+    steel: HRB400
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    bars:
+      value: 1520.0
+      unit: mm**2
+    effective_depth:
+      value: 555.0
+      unit: mm
+    tendons:
+      value: 500.0
+      unit: mm**2
+    tendon_depth:
+      value: 500.0
+      unit: mm
+    tendon_strength:
+      value: 2000.0
+      unit: MPa
+    tendon_modulus:
+      value: 150000.0
+      unit: MPa
+    zero_stress:
+      value: 1000.0
+      unit: MPa
+    top_bars:
+      value: 402.0
+      unit: mm**2
+  expect:
+    warnings:
+    - tendon_breaks_first
+    results:
+      strength:
+        value: 541.449494
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tendon_stress:
+        value: 1428.57143
+        unit: MPa
+        rel_tol: 1.0e-05
+      tendon_design_strength:
+        value: 1428.57143
+        unit: MPa
+        rel_tol: 1.0e-05
+      lasting_strength:
+        value: 1428.57143
+        unit: MPa
+        rel_tol: 1.0e-05
+      concrete_strain:
+        value: 2.9176634
+        unit: mm/m
+        rel_tol: 1.0e-05
+      block_depth:
+        value: 203.44565
+        unit: mm
+        rel_tol: 1.0e-05
+      balanced_tendon_depth:
+        value: 214.385151
+        unit: mm
+        rel_tol: 1.0e-05
+      balanced_steel_depth:
+        value: 287.294118
+        unit: mm
+        rel_tol: 1.0e-05
+- id: R-7404-B1
+  title: Close to the balanced depth
+  kind: boundary
+  source: Block from the stress curve of the concrete by numerical integration. JGJ 369-2016, 10.3.
+  inputs:
+    fibre: carbon
+    surroundings: indoor
+    concrete: C40
+    steel: HRB400
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    bars:
+      value: 600.0
+      unit: mm**2
+    effective_depth:
+      value: 555.0
+      unit: mm
+    tendons:
+      value: 708.769709791
+      unit: mm**2
+    tendon_depth:
+      value: 500.0
+      unit: mm
+    tendon_strength:
+      value: 2000.0
+      unit: MPa
+    tendon_modulus:
+      value: 150000.0
+      unit: MPa
+    zero_stress:
+      value: 1000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 494.434077
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tendon_stress:
+        value: 1428.52177
+        unit: MPa
+        rel_tol: 1.0e-05
+      tendon_design_strength:
+        value: 1428.57143
+        unit: MPa
+        rel_tol: 1.0e-05
+      lasting_strength:
+        value: 1428.57143
+        unit: MPa
+        rel_tol: 1.0e-05
+      concrete_strain:
+        value: 3.3
+        unit: mm/m
+        rel_tol: 1.0e-05
+      block_depth:
+        value: 214.396678
+        unit: mm
+        rel_tol: 1.0e-05
+      balanced_tendon_depth:
+        value: 214.385151
+        unit: mm
+        rel_tol: 1.0e-05
+      balanced_steel_depth:
+        value: 287.294118
+        unit: mm
+        rel_tol: 1.0e-05
+- id: R-7404-R1
+  title: Too many tendons
+  kind: reject
+  source: The bars do not yield.
+  inputs:
+    fibre: carbon
+    surroundings: indoor
+    concrete: C40
+    steel: HRB400
+    width: &id001
+      value: 300.0
+      unit: mm
+    height: &id002
+      value: 600.0
+      unit: mm
+    bars: &id003
+      value: 942.0
+      unit: mm**2
+    effective_depth: &id004
+      value: 555.0
+      unit: mm
+    tendons:
+      value: 3000.0
+      unit: mm**2
+    tendon_depth: &id005
+      value: 500.0
+      unit: mm
+    tendon_strength: &id006
+      value: 2000.0
+      unit: MPa
+    tendon_modulus: &id007
+      value: 150000.0
+      unit: MPa
+    zero_stress: &id009
+      value: 1000.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-7404-R2
+  title: Prestress above the design strength
+  kind: reject
+  source: It must be below.
+  inputs:
+    fibre: carbon
+    surroundings: indoor
+    concrete: C40
+    steel: HRB400
+    width: *id001
+    height: *id002
+    bars: *id003
+    effective_depth: *id004
+    tendons: &id008
+      value: 500.0
+      unit: mm**2
+    tendon_depth: *id005
+    tendon_strength: *id006
+    tendon_modulus: *id007
+    zero_stress:
+      value: 1500.0
+      unit: MPa
+  expect_error: invalid_value
+- id: R-7404-R3
+  title: Concrete above C50
+  kind: reject
+  source: The rule ends at C50.
+  inputs:
+    fibre: carbon
+    surroundings: indoor
+    concrete: C60
+    steel: HRB400
+    width: *id001
+    height: *id002
+    bars: *id003
+    effective_depth: *id004
+    tendons: *id008
+    tendon_depth: *id005
+    tendon_strength: *id006
+    tendon_modulus: *id007
+    zero_stress: *id009
+  expect_error: out_of_scope
+- id: R-7404-R4
+  title: Flange width without its height
+  kind: reject
+  source: Both belong together.
+  inputs:
+    fibre: carbon
+    surroundings: indoor
+    concrete: C40
+    steel: HRB400
+    width: *id001
+    height: *id002
+    bars: *id003
+    effective_depth: *id004
+    tendons: *id008
+    tendon_depth: *id005
+    tendon_strength: *id006
+    tendon_modulus: *id007
+    zero_stress: *id009
+    flange_width:
+      value: 900.0
+      unit: mm
+  expect_error: missing_input

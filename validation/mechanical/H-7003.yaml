@@ -1,0 +1,92 @@
+calculation: mechanical/H-7003
+cases:
+- id: H-7003-V1
+  title: Wall unit with four bridges
+  kind: hand_calculation
+  source: 0.45 + (0.28 − 0.084 + 0.432 + 0.3)/7.84.
+  inputs:
+    transmittance: 0.45 W/(m**2*K)
+    area: 7.84 m**2
+    bridges:
+    - linear_transmittance: 0.1 W/(m*K)
+      length: 2.8 m
+    - linear_transmittance: -0.03 W/(m*K)
+      length: 2.8 m
+    - linear_transmittance: 0.12 W/(m*K)
+      length: 3.6 m
+    - linear_transmittance: 0.05 W/(m*K)
+      length: 6 m
+    indoor_temperature: 18 degC
+    outdoor_temperature: -9 degC
+  expect:
+    no_warnings: true
+    results:
+      mean_transmittance:
+        value: 0.568367347
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      bridge_transmittance:
+        value: 0.118367347
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      bridge_share:
+        value: 0.208258528
+        unit: '1'
+        rel_tol: 1.0e-06
+      worst_bridge:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 120.312
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-7003-B1
+  title: Bridges lose the most
+  kind: boundary
+  source: A balcony slab without a break in a well insulated wall.
+  inputs:
+    transmittance: 0.2 W/(m**2*K)
+    area: 3 m**2
+    bridges:
+    - linear_transmittance: 0.9 W/(m*K)
+      length: 1 m
+  expect:
+    warnings:
+    - bridges_dominate
+    results:
+      mean_transmittance:
+        value: 0.5
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      bridge_share:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7003-B2
+  title: Bridge without effect
+  kind: boundary
+  source: ψ = 0 leaves K as it is.
+  inputs:
+    transmittance: 0.2 W/(m**2*K)
+    area: 3 m**2
+    bridges:
+    - linear_transmittance: 0 W/(m*K)
+      length: 1 m
+  expect:
+    results:
+      mean_transmittance:
+        value: 0.2
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7003-R1
+  title: Negative sum
+  kind: reject
+  source: The bridges cannot give back more than the wall loses.
+  inputs:
+    transmittance: 0.2 W/(m**2*K)
+    area: 3 m**2
+    bridges:
+    - linear_transmittance: -1 W/(m*K)
+      length: 1 m
+  expect_error: out_of_scope

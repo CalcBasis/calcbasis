@@ -1,0 +1,423 @@
+calculation: mechanical/R-4502
+cases:
+- id: R-4502-V1
+  title: Braced column
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.1) to (5.6).
+  inputs:
+    case: braced_column
+    length:
+      value: 5.0
+      unit: m
+    axial_force:
+      value: 1500.0
+      unit: kN
+    effective_length:
+      value: 4.0
+      unit: m
+    section_depth:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      inclination:
+        value: 4.47213595
+        unit: mrad
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.894427191
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 8.94427191
+        unit: mm
+        rel_tol: 1.0e-06
+      imperfection_moment:
+        value: 13.4164079
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_force:
+        value: 13.4164079
+        unit: kN
+        rel_tol: 1.0e-06
+      simple_eccentricity:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4502-V2
+  title: Column that can sway
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.1) to (5.6).
+  inputs:
+    case: unbraced_column
+    length:
+      value: 6.0
+      unit: m
+    axial_force:
+      value: 800.0
+      unit: kN
+    effective_length:
+      value: 13.0
+      unit: m
+    section_depth:
+      value: 750.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      inclination:
+        value: 4.0824829
+        unit: mrad
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.816496581
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 26.5361389
+        unit: mm
+        rel_tol: 1.0e-06
+      imperfection_moment:
+        value: 21.2289111
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_force:
+        value: 3.26598632
+        unit: kN
+        rel_tol: 1.0e-06
+      least_eccentricity:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4502-V3
+  title: Walls that brace a building of 20 m
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.1) to (5.6). α_h is at its lower limit.
+  inputs:
+    case: bracing
+    length:
+      value: 20.0
+      unit: m
+    members: 10
+    force_above:
+      value: 9000.0
+      unit: kN
+    force_below:
+      value: 12000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      inclination:
+        value: 2.47206616
+        unit: mrad
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_factor:
+        value: 0.741619849
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_force:
+        value: 7.41619849
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-4502-V4
+  title: Floor
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.1) to (5.6).
+  inputs:
+    case: floor
+    length:
+      value: 3.6
+      unit: m
+    members: 12
+    force_above:
+      value: 9000.0
+      unit: kN
+    force_below:
+      value: 12000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      inclination:
+        value: 3.67990036
+        unit: mrad
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_factor:
+        value: 0.735980072
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_force:
+        value: 38.6389538
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-4502-V5
+  title: Roof
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.1) to (5.6).
+  inputs:
+    case: roof
+    length:
+      value: 4.0
+      unit: m
+    members: 8
+    force_above:
+      value: 2400.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      inclination:
+        value: 3.75
+        unit: mrad
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_force:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-4502-B1
+  title: Height of 4 m
+  kind: boundary
+  source: EN 1992-1-1, (5.1) to (5.6). 2/√4 = 1.
+  inputs:
+    case: braced_column
+    length:
+      value: 4.0
+      unit: m
+    axial_force:
+      value: 1000.0
+      unit: kN
+    effective_length:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      inclination:
+        value: 5.0
+        unit: mrad
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      imperfection_moment:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_force:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      simple_eccentricity:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4502-B2
+  title: Height of 9 m
+  kind: boundary
+  source: EN 1992-1-1, (5.1) to (5.6). 2/√9 = 2/3.
+  inputs:
+    case: bracing
+    length:
+      value: 9.0
+      unit: m
+    members: 1
+    force_above:
+      value: 0.0
+      unit: kN
+    force_below:
+      value: 1000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      inclination:
+        value: 3.33333333
+        unit: mrad
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_force:
+        value: 3.33333333
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-4502-B3
+  title: Section of 600 mm
+  kind: boundary
+  source: 'EN 1992-1-1, 6.1 (4): h/30 = 20 mm.'
+  inputs:
+    case: braced_column
+    length:
+      value: 4.0
+      unit: m
+    axial_force:
+      value: 1000.0
+      unit: kN
+    effective_length:
+      value: 4.0
+      unit: m
+    section_depth:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      inclination:
+        value: 5.0
+        unit: mrad
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      imperfection_moment:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_force:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      simple_eccentricity:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4502-R1
+  title: Column without its force
+  kind: reject
+  source: axial_force is missing.
+  inputs:
+    case: braced_column
+    length:
+      value: 4.0
+      unit: m
+    effective_length:
+      value: 4.0
+      unit: m
+  expect_error: missing_input
+- id: R-4502-R2
+  title: Bracing without a number of members
+  kind: reject
+  source: members is missing.
+  inputs:
+    case: bracing
+    length:
+      value: 20.0
+      unit: m
+    force_above:
+      value: 1.0
+      unit: kN
+    force_below:
+      value: 2.0
+      unit: kN
+  expect_error: missing_input
+- id: R-4502-R3
+  title: Less force below the floor
+  kind: reject
+  source: The force grows downwards.
+  inputs:
+    case: bracing
+    length:
+      value: 20.0
+      unit: m
+    members: 4
+    force_above:
+      value: 2000.0
+      unit: kN
+    force_below:
+      value: 1000.0
+      unit: kN
+  expect_error: invalid_value
+- id: R-4502-R4
+  title: Roof without its force
+  kind: reject
+  source: force_above is missing.
+  inputs:
+    case: roof
+    members: 4
+    length:
+      value: 4.0
+      unit: m
+  expect_error: missing_input
+- id: R-4502-R5
+  title: Floor without its forces
+  kind: reject
+  source: Both forces are needed.
+  inputs:
+    case: floor
+    members: 4
+    length:
+      value: 4.0
+      unit: m
+    force_below:
+      value: 100.0
+      unit: kN
+  expect_error: missing_input

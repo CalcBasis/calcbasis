@@ -1,0 +1,278 @@
+calculation: mechanical/C-4005
+cases:
+- id: C-4005-V1
+  title: Centred concrete wall, net pressure
+  kind: hand_calculation
+  source: 'Cantilever of 1.05 m under 200 kPa: 210 kN/m and 110.25 kN·m/m.'
+  inputs:
+    width:
+      value: 2.4
+      unit: m
+    wall_width:
+      value: 0.3
+      unit: m
+    maximum_pressure:
+      value: 200.0
+      unit: kPa
+    height:
+      value: 350.0
+      unit: mm
+    effective_depth:
+      value: 300.0
+      unit: mm
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_force:
+        value: 210.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      moment:
+        value: 110.25
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 266.7
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 78.7401575
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_by_moment:
+        value: 1134.25926
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_steel:
+        value: 170.138889
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: C-4005-V2
+  title: Brick wall with an eccentric load and gross pressures
+  kind: hand_calculation
+  source: Shear and moment of the overhang by numerical integration; the section for the moment lies 60 mm inside
+    the wall.
+  inputs:
+    width:
+      value: 2.0
+      unit: m
+    wall_width:
+      value: 0.37
+      unit: m
+    maximum_pressure:
+      value: 260.0
+      unit: kPa
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 250.0
+      unit: mm
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+    steel_strength:
+      value: 300.0
+      unit: MPa
+    minimum_pressure:
+      value: 140.0
+      unit: kPa
+    weight_pressure:
+      value: 24.0
+      unit: kPa
+    wall: brick
+    brick_length:
+      value: 240.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_force:
+        value: 172.41325
+        unit: kN/m
+        rel_tol: 1.0e-06
+      moment:
+        value: 83.6445312
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      moment_arm:
+        value: 0.875
+        unit: m
+        rel_tol: 1.0e-06
+      required_steel:
+        value: 1239.17824
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: C-4005-V3
+  title: 'Thick footing: depth factor'
+  kind: hand_calculation
+  source: 'h_0 = 1250 mm: (800/1250)^(1/4) = √0.8.'
+  inputs:
+    width:
+      value: 6.0
+      unit: m
+    wall_width:
+      value: 0.5
+      unit: m
+    maximum_pressure:
+      value: 150.0
+      unit: kPa
+    height:
+      value: 1300.0
+      unit: mm
+    effective_depth:
+      value: 1250.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    results:
+      depth_factor:
+        value: 0.894427191
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 1119.15202
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-4005-B1
+  title: 'Light load: the smallest steel decides'
+  kind: boundary
+  source: 0.15 % of 1000·400 mm².
+  inputs:
+    width:
+      value: 1.2
+      unit: m
+    wall_width:
+      value: 0.3
+      unit: m
+    maximum_pressure:
+      value: 100.0
+      unit: kPa
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 350.0
+      unit: mm
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      required_steel:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      distribution_steel:
+        value: 90.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      moment:
+        value: 10.125
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: C-4005-W1
+  title: Footing too thin for shear
+  kind: hand_calculation
+  source: 300·1.35 kN/m against 0.7·1.1·250 kN/m.
+  inputs:
+    width:
+      value: 3.0
+      unit: m
+    wall_width:
+      value: 0.3
+      unit: m
+    maximum_pressure:
+      value: 300.0
+      unit: kPa
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 250.0
+      unit: mm
+    tensile_strength:
+      value: 1.1
+      unit: MPa
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    warnings:
+    - shear_exceeded
+    results:
+      shear_utilization:
+        value: 210.38961
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4005-R1
+  title: Brick wall without the brick length
+  kind: reject
+  source: The place of the section is not known.
+  inputs:
+    width:
+      value: 2.0
+      unit: m
+    wall_width:
+      value: 0.24
+      unit: m
+    maximum_pressure:
+      value: 200.0
+      unit: kPa
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 250.0
+      unit: mm
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+    steel_strength:
+      value: 300.0
+      unit: MPa
+    wall: brick
+  expect_error: missing_input
+- id: C-4005-R2
+  title: Wall wider than the footing
+  kind: reject
+  source: No overhang.
+  inputs:
+    width:
+      value: 0.3
+      unit: m
+    wall_width:
+      value: 0.4
+      unit: m
+    maximum_pressure:
+      value: 200.0
+      unit: kPa
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 250.0
+      unit: mm
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+    steel_strength:
+      value: 300.0
+      unit: MPa
+  expect_error: invalid_value

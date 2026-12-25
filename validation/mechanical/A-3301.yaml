@@ -1,0 +1,299 @@
+calculation: mechanical/A-3301
+cases:
+- id: A-3301-V1
+  title: Holes in the tension flange
+  kind: hand_calculation
+  source: 100 N/mm² gross; 100·1000/800 = 125.
+  inputs:
+    moment:
+      value: 20.0
+      unit: kN*m
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    distance_tension:
+      value: 100.0
+      unit: mm
+    distance_compression:
+      value: 100.0
+      unit: mm
+    tension_gross:
+      value: 1000.0
+      unit: mm**2
+    tension_net:
+      value: 800.0
+      unit: mm**2
+    compression_gross:
+      value: 1000.0
+      unit: mm**2
+    compression_net:
+      value: 1000.0
+      unit: mm**2
+    compression_slenderness:
+      value: 40.0
+      unit: '1'
+    proof_tension:
+      value: 255.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_tension:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_compression:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_tension:
+        value: 153.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_compression:
+        value: 115.962619
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.862346855
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3301-V2
+  title: Web shear
+  kind: hand_calculation
+  source: 60000/(200·5) = 60; p_q,av = 0.85·0.6·138.75 = 70.76.
+  inputs:
+    moment:
+      value: 5.0
+      unit: kN*m
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    distance_tension:
+      value: 100.0
+      unit: mm
+    distance_compression:
+      value: 100.0
+      unit: mm
+    tension_gross:
+      value: 1000.0
+      unit: mm**2
+    tension_net:
+      value: 800.0
+      unit: mm**2
+    compression_gross:
+      value: 1000.0
+      unit: mm**2
+    compression_net:
+      value: 1000.0
+      unit: mm**2
+    compression_slenderness:
+      value: 40.0
+      unit: '1'
+    shear_force:
+      value: 60.0
+      unit: kN
+    overall_depth:
+      value: 200.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    proof_tension:
+      value: 255.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_shear:
+        value: 70.7625
+        unit: MPa
+        rel_tol: 1.0e-06
+      web_ratio:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_limit:
+        value: 65.0
+        unit: '1'
+        rel_tol: 0.01
+      utilization:
+        value: 0.84790673
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3301-V3
+  title: Slender web
+  kind: hand_calculation
+  source: 'd/t = 100: 5.35·π²·68900/(12·0.8911)/10⁴ = 34.0 N/mm².'
+  inputs:
+    moment:
+      value: 5.0
+      unit: kN*m
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    distance_tension:
+      value: 100.0
+      unit: mm
+    distance_compression:
+      value: 100.0
+      unit: mm
+    tension_gross:
+      value: 1000.0
+      unit: mm**2
+    tension_net:
+      value: 800.0
+      unit: mm**2
+    compression_gross:
+      value: 1000.0
+      unit: mm**2
+    compression_net:
+      value: 1000.0
+      unit: mm**2
+    compression_slenderness:
+      value: 40.0
+      unit: '1'
+    shear_force:
+      value: 40.0
+      unit: kN
+    overall_depth:
+      value: 300.0
+      unit: mm
+    clear_depth:
+      value: 300.0
+      unit: mm
+    web_thickness:
+      value: 3.0
+      unit: mm
+    proof_tension:
+      value: 255.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    warnings:
+    - stiffeners
+    - limit_exceeded
+    results:
+      shear_stress:
+        value: 44.4444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_shear:
+        value: 34.0224089
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3301-B1
+  title: No moment
+  kind: boundary
+  source: Only shear acts.
+  inputs:
+    moment:
+      value: 0.0
+      unit: kN*m
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    distance_tension:
+      value: 100.0
+      unit: mm
+    distance_compression:
+      value: 100.0
+      unit: mm
+    tension_gross:
+      value: 1000.0
+      unit: mm**2
+    tension_net:
+      value: 800.0
+      unit: mm**2
+    compression_gross:
+      value: 1000.0
+      unit: mm**2
+    compression_net:
+      value: 1000.0
+      unit: mm**2
+    compression_slenderness:
+      value: 40.0
+      unit: '1'
+    proof_tension:
+      value: 255.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-3301-R1
+  title: Net area above gross area
+  kind: reject
+  source: 1200 of 1000 mm².
+  inputs:
+    moment:
+      value: 20.0
+      unit: kN*m
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    distance_tension:
+      value: 100.0
+      unit: mm
+    distance_compression:
+      value: 100.0
+      unit: mm
+    tension_gross:
+      value: 1000.0
+      unit: mm**2
+    tension_net:
+      value: 1200.0
+      unit: mm**2
+    compression_gross:
+      value: 1000.0
+      unit: mm**2
+    compression_net:
+      value: 1000.0
+      unit: mm**2
+    compression_slenderness:
+      value: 40.0
+      unit: '1'
+    proof_tension:
+      value: 255.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect_error: invalid_value

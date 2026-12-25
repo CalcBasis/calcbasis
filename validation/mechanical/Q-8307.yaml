@@ -1,0 +1,133 @@
+calculation: mechanical/Q-8307
+cases:
+- id: Q-8307-V1
+  title: Chamber from 1 to 5 mbar in 10 min
+  kind: hand_calculation
+  source: 0.5 m³·400 Pa/600 s; mass from the ideal gas law.
+  inputs:
+    volume: 0.5 m**3
+    start_pressure: 100 Pa
+    end_pressure: 500 Pa
+    duration: 10 min
+    allowed_leak_rate: 0.1 Pa*m**3/s
+    pump_speed: 60 m**3/h
+  expect:
+    warnings:
+    - not_tight
+    results:
+      leak_rate:
+        value: 0.333333333
+        unit: Pa*m**3/s
+        rel_tol: 1.0e-06
+      leak_rate_mbar:
+        value: 3.33333333
+        unit: mbar*L/s
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 0.0142602191
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      helium_leak_rate:
+        value: 0.896689447
+        unit: Pa*m**3/s
+        rel_tol: 1.0e-06
+      rise_rate:
+        value: 40.0
+        unit: Pa/min
+        rel_tol: 1.0e-06
+      limit_share:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      held_pressure:
+        value: 20.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      allowed_duration:
+        value: 33.3333333
+        unit: min
+        rel_tol: 1.0e-06
+- id: Q-8307-V2
+  title: Helium itself
+  kind: hand_calculation
+  source: The same gas leaks at the same rate.
+  inputs:
+    volume: 1 m**3
+    start_pressure: 0 Pa
+    end_pressure: 60 Pa
+    duration: 1 min
+    molar_mass: 4.002602 g/mol
+    temperature: 0 degC
+  expect:
+    no_warnings: true
+    results:
+      leak_rate:
+        value: 1.0
+        unit: Pa*m**3/s
+        rel_tol: 1.0e-06
+      helium_leak_rate:
+        value: 1.0
+        unit: Pa*m**3/s
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 0.00634467702
+        unit: kg/hour
+        rel_tol: 1.0e-06
+- id: Q-8307-B1
+  title: Exactly the allowed leak
+  kind: boundary
+  source: No warning at the limit.
+  inputs:
+    volume: 1 m**3
+    start_pressure: 0 Pa
+    end_pressure: 60 Pa
+    duration: 1 min
+    allowed_leak_rate: 1 Pa*m**3/s
+  expect:
+    no_warnings: true
+    results:
+      limit_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_duration:
+        value: 1.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Q-8307-B2
+  title: Nearly full of air
+  kind: boundary
+  source: The leak is no longer choked.
+  inputs:
+    volume: 1 m**3
+    start_pressure: 0 Pa
+    end_pressure: 60000 Pa
+    duration: 1000 min
+  expect:
+    warnings:
+    - rise_too_high
+    results:
+      leak_rate:
+        value: 1.0
+        unit: Pa*m**3/s
+        rel_tol: 1.0e-06
+- id: Q-8307-R1
+  title: Falling pressure
+  kind: reject
+  source: The pump still runs.
+  inputs:
+    volume: 1 m**3
+    start_pressure: 100 Pa
+    end_pressure: 50 Pa
+    duration: 1 min
+  expect_error: invalid_value
+- id: Q-8307-R2
+  title: No duration
+  kind: reject
+  source: The time must be positive.
+  inputs:
+    volume: 1 m**3
+    start_pressure: 0 Pa
+    end_pressure: 50 Pa
+    duration: 0 min
+  expect_error: out_of_scope

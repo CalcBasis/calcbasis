@@ -1,0 +1,275 @@
+calculation: mechanical/C-1402
+cases:
+- id: C-1402-V1
+  title: C30/37 with 500 MPa bars to EN 1992
+  kind: hand_calculation
+  source: EN 1992-1-1, Table 3.1 prints 2.9 MPa, 2.0 MPa and 33 GPa for this class.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      concrete_stress:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 2.9
+        unit: MPa
+        rel_tol: 0.01
+      design_tension:
+        value: 1.35333333
+        unit: MPa
+        rel_tol: 0.01
+      concrete_modulus:
+        value: 33000.0
+        unit: MPa
+        rel_tol: 0.01
+      steel_strength:
+        value: 434.782609
+        unit: MPa
+        rel_tol: 1.0e-06
+      block_depth_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 0.448
+        unit: '1'
+        rel_tol: 1.0e-06
+      crushing_strain:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1402-V2
+  title: C70/85 to EN 1992
+  kind: hand_calculation
+  source: Table 3.1 prints 4.6 MPa, 41 GPa and 2.7 ‰; λ = 0.75, η = 0.9; α_cc = 0.85.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 70.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    long_term_factor: 0.85
+  expect:
+    results:
+      concrete_stress:
+        value: 35.7
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 4.6
+        unit: MPa
+        rel_tol: 0.01
+      concrete_modulus:
+        value: 41000.0
+        unit: MPa
+        rel_tol: 0.01
+      crushing_strain:
+        value: 2.656
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_depth_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 0.326499198
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1402-V3
+  title: 4000 psi concrete with Grade 60 bars
+  kind: hand_calculation
+  source: 'ACI 318-95: 0.85·4000 = 3400 psi, 57000·√4000 = 3 604 997 psi, 7.5·√4000 = 474.34 psi.'
+  inputs:
+    code: aci318_95
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect:
+    warnings:
+    - resistance_factor
+    results:
+      concrete_stress:
+        value: 23.4421748
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_modulus:
+        value: 24855.5759
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 3.27047021
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_strength:
+        value: 413.685438
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_modulus:
+        value: 199947.962
+        unit: MPa
+        rel_tol: 1.0e-06
+      block_depth_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 0.443877551
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1402-V4
+  title: M25 with Fe 415 to IS 456
+  kind: hand_calculation
+  source: 5000·5 = 25 000 MPa, 0.7·5 = 3.5 MPa; the note to 38.1 prints 0.48.
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      concrete_stress:
+        value: 11.1666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_modulus:
+        value: 25000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 3.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_strength:
+        value: 361.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 0.48
+        unit: '1'
+        rel_tol: 0.005
+- id: C-1402-V5
+  title: C45 to the Hong Kong code
+  kind: hand_calculation
+  source: Table 3.2 prints 26.4 kN/mm².
+  inputs:
+    code: hk2013
+    concrete_strength:
+      value: 45.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    results:
+      concrete_stress:
+        value: 20.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_modulus:
+        value: 26400.0
+        unit: MPa
+        rel_tol: 0.003
+      steel_strength:
+        value: 435.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      block_depth_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1402-B1
+  title: C80 to the Hong Kong code
+  kind: boundary
+  source: 'Above 70 MPa: 0.72 and 0.33; strain 0.0035 − 0.00006·√20. Table 3.2 prints 34.2.'
+  inputs:
+    code: hk2013
+    concrete_strength:
+      value: 80.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    results:
+      concrete_modulus:
+        value: 34200.0
+        unit: MPa
+        rel_tol: 0.003
+      block_depth_factor:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 0.33
+        unit: '1'
+        rel_tol: 1.0e-06
+      crushing_strain:
+        value: 3.23167184
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1402-B2
+  title: 8000 psi concrete
+  kind: boundary
+  source: β_1 reaches its least value of 0.65 at 8000 psi.
+  inputs:
+    code: aci318_95
+    concrete_strength:
+      value: 55.1580583453
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect:
+    results:
+      block_depth_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1402-R1
+  title: Bars that the code does not cover
+  kind: reject
+  source: EN 1992-1-1 covers 400 to 600 MPa.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: C-1402-R2
+  title: M60 to IS 456
+  kind: reject
+  source: 'Table 2, note 2: the values may not apply above M55.'
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 60.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect_error: out_of_scope

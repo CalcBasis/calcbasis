@@ -1,5 +1,6 @@
 import dataclasses
 import json
+import sys
 
 import pytest
 from calcbasis import (
@@ -15,6 +16,7 @@ from calcbasis import (
     run,
     units,
 )
+from calcbasis.model import LazyCalculation
 
 SRC = Source(title="Test source", license_status="own_derivation")
 
@@ -421,3 +423,67 @@ def test_long_choice_lists_are_shortened_and_suggest_close_names():
             run("test/rect", {"city": given}, registry=registry)
         assert exc.value.details["closest"] == []
         assert "Examples: Town 000" in str(exc.value)
+
+
+LAZY_MODULE = """
+from calcbasis import Calculation, Output, Param, Source, register
+
+register(
+    Calculation(
+        id="lazytest/double",
+        name="Twice a length",
+        version="1.0.0",
+        summary="Doubles a length.",
+        inputs=(Param("a", "Length", "mm"),),
+        outputs=(Output("b", "Twice the length", "mm"),),
+        formula=lambda v, ctx: {"b": 2 * v["a"]},
+        sources=(Source("Own derivation", "own_derivation"),),
+        keywords=("doubling",),
+    )
+)
+"""
+
+
+def test_a_lazy_calculation_is_imported_when_it_is_used(tmp_path, monkeypatch):
+    (tmp_path / "lazy_double.py").write_text(LAZY_MODULE, encoding="utf-8")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    registry = Registry()
+    monkeypatch.setattr("calcbasis.registry.default_registry", registry)
+    entry = LazyCalculation(
+        id="lazytest/double",
+        name="Twice a length",
+        version="1.0.0",
+        tier="open",
+        summary="Doubles a length.",
+        module="lazy_double",
+        methods=("Own derivation",),
+        keywords=("doubling",),
+    )
+    registry.register_lazy(entry)
+    with pytest.raises(ValueError, match="already registered"):
+        registry.register_lazy(entry)
+    listed = api.search_calculations("doubling", registry=registry)["calculations"]
+    assert [c["id"] for c in listed] == ["lazytest/double"]
+    assert "lazy_double" not in sys.modules
+
+    done = api.run_calculation("lazytest/double", {"a": "3 mm"}, registry=registry)
+    assert done["status"] == "ok"
+    assert "lazy_double" in sys.modules
+    sys.modules.pop("lazy_double")
+    assert LazyCalculation.of(registry.get("lazytest/double"), "lazy_double") == entry
+    assert api.search_calculations("doubling", registry=registry)["calculations"] == listed
+
+
+def test_a_lazy_entry_whose_module_lacks_the_calculation_is_a_defect():
+    registry = Registry()
+    registry.register_lazy(
+        LazyCalculation(id="lazytest/none", name="x", version="1.0.0", tier="open", summary="x", module="json")
+    )
+    assert api.describe_calculation("lazytest/none", registry=registry)["error"]["code"] == "internal_error"
+
+
+@pytest.mark.parametrize("kind", ["integer", "int", "number", ""])
+def test_unknown_param_kind_is_refused(kind):
+    # An unknown kind used to skip the range and whole number checks without a message (errata E-0019 to E-0021).
+    with pytest.raises(ValueError, match="unknown kind"):
+        Param("stages", "Number of stages.", kind=kind, hard_min=1, hard_max=6)

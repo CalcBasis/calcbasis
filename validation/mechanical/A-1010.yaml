@@ -1,0 +1,140 @@
+calculation: mechanical/A-1010
+cases:
+- id: A-1010-V1
+  title: Tie with known tension
+  kind: hand_calculation
+  source: 250 + 2.9·40 = 366.
+  inputs:
+    check: tie_other
+    length:
+      value: 3660.0
+      unit: mm
+    tie_stress:
+      value: 40.0
+      unit: MPa
+    radius_of_gyration:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness_limit:
+        value: 366.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_radius:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 305.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1010-V2
+  title: Mullion
+  kind: hand_calculation
+  source: 3500/175 = 20 mm.
+  inputs:
+    check: mullion
+    length:
+      value: 3500.0
+      unit: mm
+    deflection:
+      value: 25.0
+      unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      deflection_limit:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1010-V3
+  title: Member that carries glass
+  kind: hand_calculation
+  source: 2800²/280000 = 28 mm.
+  inputs:
+    check: glass
+    length:
+      value: 2800.0
+      unit: mm
+    deflection:
+      value: 14.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1010-V4
+  title: Thin section of a purlin
+  kind: hand_calculation
+  source: 3000/200 = 15 mm; 1.1 mm is below 1.2 mm.
+  inputs:
+    check: purlin_dead
+    length:
+      value: 3000.0
+      unit: mm
+    thickness:
+      value: 1.1
+      unit: mm
+  expect:
+    warnings:
+    - too_thin
+    results:
+      deflection_limit:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 1.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-1010-B1
+  title: Strut at the limit
+  kind: boundary
+  source: L/r = 120.
+  inputs:
+    check: strut_shock
+    length:
+      value: 2400.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1010-R1
+  title: Tie without its stress
+  kind: reject
+  source: tie_stress is missing.
+  inputs:
+    check: tie_other
+    length:
+      value: 3000.0
+      unit: mm
+  expect_error: missing_input

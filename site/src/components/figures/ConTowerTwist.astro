@@ -1,0 +1,13 @@
+---
+/** Plan of a floor that moves and twists. Slots: d1, d2, B, ph. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 266" role="img" aria-label="Plan of a floor. It moves under the earthquake and turns at the same time, so one edge moves further than the other.">
+  <Defs />
+  <rect x="70" y="130" width="260" height="90" fill="none" stroke="#14232b" stroke-width="1.5" stroke-dasharray="6 4" /><path d="M70 100 L330 52 L330 142 L70 190 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" opacity="0.9" /><line x1="110" y1="256" x2="110" y2="230" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="170" y1="256" x2="170" y2="230" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="230" y1="256" x2="230" y2="230" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="290" y1="256" x2="290" y2="230" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="62" y1="102" x2="62" y2="128" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M56 100 H70 M56 130 H70" /><path d="M334 130 H352 M334 52 H352" /><line x1="344" y1="54" x2="344" y2="128" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M70 40 V96 M330 40 V48" /><line x1="72" y1="44" x2="328" y2="44" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.d1} x={34} y={122} /><Sym s={l.d2} x={352} y={98} /><Sym s={l.B} x={196} y={36} /><Sym s={l.ph} x={190} y={136} /></g>
+</svg>

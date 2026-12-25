@@ -1,0 +1,271 @@
+calculation: mechanical/K-7007
+cases:
+- id: K-7007-V1
+  title: Counter-jib in place, jib section on the hook
+  kind: cross_check
+  source: Heaviest part and missing ballast from root searches on the moment balance, in the script of this page.
+  inputs:
+    parts:
+    - mass:
+        value: 28.0
+        unit: t
+      lever:
+        value: 2.3
+        unit: m
+    - mass:
+        value: 18.0
+        unit: t
+      lever:
+        value: 2.3
+        unit: m
+    - mass:
+        value: 6.0
+        unit: t
+      lever:
+        value: 6.5
+        unit: m
+    - mass:
+        value: 9.0
+        unit: t
+      lever:
+        value: -3.0
+        unit: m
+    part_mass:
+      value: 2.0
+      unit: t
+    part_radius:
+      value: 14.0
+      unit: m
+    part_height:
+      value: 38.0
+      unit: m
+    wind_moment:
+      value: 150.0
+      unit: kN*m
+    motion_moment:
+      value: 25.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      holding_moment:
+        value: 1420.00292
+        unit: kN*m
+        rel_tol: 1.0e-06
+      own_tipping_moment:
+        value: 264.77955
+        unit: kN*m
+        rel_tol: 1.0e-06
+      part_moment:
+        value: 318.519992
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 74.53054
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_moment:
+        value: 832.830082
+        unit: kN*m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.70503318
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_part:
+        value: 4.98777277
+        unit: t
+        rel_tol: 1.0e-08
+      missing_ballast:
+        value: 0.0
+        unit: t
+        abs_tol: 1.0e-09
+- id: K-7007-V2
+  title: Too little ballast
+  kind: cross_check
+  source: Heaviest part and missing ballast from root searches on the moment balance, in the script of this page.
+  inputs:
+    parts:
+    - mass:
+        value: 18.0
+        unit: t
+      lever:
+        value: 2.3
+        unit: m
+    - mass:
+        value: 6.0
+        unit: t
+      lever:
+        value: 6.5
+        unit: m
+    - mass:
+        value: 9.0
+        unit: t
+      lever:
+        value: -3.0
+        unit: m
+    part_mass:
+      value: 5.0
+      unit: t
+    part_radius:
+      value: 12.0
+      unit: m
+    part_height:
+      value: 30.0
+      unit: m
+    wind_moment:
+      value: 90.0
+      unit: kN*m
+    ballast_lever:
+      value: 2.3
+      unit: m
+  expect:
+    warnings:
+    - not_stable
+    results:
+      holding_moment:
+        value: 788.45466
+        unit: kN*m
+        rel_tol: 1.0e-06
+      own_tipping_moment:
+        value: 264.77955
+        unit: kN*m
+        rel_tol: 1.0e-06
+      part_moment:
+        value: 682.54284
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 147.09975
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_moment:
+        value: 1184.42214
+        unit: kN*m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.665687202
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_part:
+        value: 2.61362613
+        unit: t
+        rel_tol: 1.0e-08
+      missing_ballast:
+        value: 17.5554113
+        unit: t
+        rel_tol: 1.0e-08
+- id: K-7007-V3
+  title: Base and mast only
+  kind: cross_check
+  source: Heaviest part and missing ballast from root searches on the moment balance, in the script of this page.
+  inputs:
+    parts:
+    - mass:
+        value: 60.0
+        unit: t
+      lever:
+        value: 3.0
+        unit: m
+    part_mass:
+      value: 6.0
+      unit: t
+    part_radius:
+      value: 8.0
+      unit: m
+    part_height:
+      value: 20.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      holding_moment:
+        value: 1765.197
+        unit: kN*m
+        rel_tol: 1.0e-06
+      own_tipping_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      part_moment:
+        value: 546.034272
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 117.6798
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_moment:
+        value: 663.714072
+        unit: kN*m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 2.65957447
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_part:
+        value: 15.9574468
+        unit: t
+        rel_tol: 1.0e-08
+      missing_ballast:
+        value: 0.0
+        unit: t
+        abs_tol: 1.0e-09
+- id: K-7007-B1
+  title: Just stable
+  kind: boundary
+  source: 12.6 t at 1 m hold 1 t with 1.16 times 10 m and 0.1 times 10 m.
+  inputs:
+    parts:
+    - mass:
+        value: 12.6
+        unit: t
+      lever:
+        value: 1.0
+        unit: m
+    part_mass:
+      value: 1.0
+      unit: t
+    part_radius:
+      value: 10.0
+      unit: m
+    part_height:
+      value: 10.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_part:
+        value: 1.0
+        unit: t
+        rel_tol: 1.0e-06
+      missing_ballast:
+        value: 0.0
+        unit: t
+        abs_tol: 1.0e-09
+- id: K-7007-R1
+  title: Part without mass
+  kind: reject
+  source: The lifted part needs a mass.
+  inputs:
+    parts:
+    - mass:
+        value: 12.6
+        unit: t
+      lever:
+        value: 1.0
+        unit: m
+    part_mass:
+      value: 0.0
+      unit: t
+    part_radius:
+      value: 10.0
+      unit: m
+    part_height:
+      value: 10.0
+      unit: m
+  expect_error: out_of_scope

@@ -1,0 +1,16 @@
+---
+/** Firm crust that slides on liquefied sand and pushes on piles, section. Slots: dl, h, T, D, Pc, Pl, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 336" role="img" aria-label="A firm top layer slides on wet sand toward a river and pushes on the piles. The piles bend.">
+  <Defs />
+  <path d="M10 70 H390 L430 130 V330 H10 Z" fill="#efe6d5" stroke="none" /><path d="M10 140 H430 V240 H10 Z" fill="#cfe3ee" stroke="none" /><rect x="10" y="240" width="420" height="90" fill="#d9cba9" stroke="none" /><path d="M10 70 H390 L430 130" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M10 140 H430 M10 240 H430" stroke="#2f6f8f" stroke-width="1.8" stroke-dasharray="7 4" />
+  <circle cx="40" cy="160" r="2.6" fill="#2f6f8f" /><circle cx="70" cy="190" r="2.6" fill="#2f6f8f" /><circle cx="110" cy="216" r="2.6" fill="#2f6f8f" /><circle cx="60" cy="222" r="2.6" fill="#2f6f8f" /><circle cx="140" cy="170" r="2.6" fill="#2f6f8f" /><circle cx="330" cy="166" r="2.6" fill="#2f6f8f" /><circle cx="360" cy="200" r="2.6" fill="#2f6f8f" /><circle cx="400" cy="180" r="2.6" fill="#2f6f8f" /><circle cx="320" cy="222" r="2.6" fill="#2f6f8f" /><circle cx="390" cy="222" r="2.6" fill="#2f6f8f" /><circle cx="250" cy="190" r="2.6" fill="#2f6f8f" />
+  <path d="M190 66 C190 150 164 210 164 312 H186 C186 210 212 150 212 66 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M284 66 C284 150 258 210 258 312 H280 C280 210 306 150 306 66 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="180" y="40" width="140" height="34" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.Pc && <g><line x1="116" y1="84" x2="164" y2="84" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="108" y1="104" x2="164" y2="104" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="100" y1="124" x2="164" y2="124" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.Pl && <g><line x1="126" y1="170" x2="158" y2="170" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="122" y1="204" x2="154" y2="204" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.dl && <line x1="340" y1="56" x2="384" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.M && <path d="M150 262 A34 34 0 1 1 154 226" stroke="#b93a0a" stroke-width="2.4" fill="none" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.h && <g><line x1="28" y1="72" x2="28" y2="138" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.T && <g><line x1="28" y1="142" x2="28" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.D && <g><path d="M236 296 H256 M302 296 H282" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.h} x={36} y={112} /><Sym s={l.T} x={36} y={200} /><Sym s={l.D} x={306} y={301} /></g><g class="sym load"><Sym s={l.Pc} x={72} y={108} /><Sym s={l.Pl} x={90} y={190} /><Sym s={l.dl} x={350} y={46} /><Sym s={l.M} x={108} y={268} /></g>
+</svg>

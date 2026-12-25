@@ -1,0 +1,300 @@
+calculation: mechanical/C-6203
+cases:
+- id: C-6203-V1
+  title: Pipe pile in sand below the water
+  kind: cross_check
+  source: The pile is cut into 200000 slices.
+  inputs:
+    shape: round
+    pile_size:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      beta:
+        value: 0.3
+        unit: '1'
+    - thickness:
+        value: 9.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      beta:
+        value: 0.45
+        unit: '1'
+    toe_factor:
+      value: 60.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shaft_resistance:
+        value: 534.38491
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_resistance:
+        value: 1085.73442
+        unit: kN
+        rel_tol: 1.0e-06
+      nominal_resistance:
+        value: 1620.11933
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_stress:
+        value: 144.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-6203-V2
+  title: Square pile in one layer
+  kind: hand_calculation
+  source: σ_v = 50 kPa, 1.2·0.25·50·10 = 150 kN; toe 100·20·0.09 = 180 kN.
+  inputs:
+    shape: square
+    pile_size:
+      value: 0.3
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      beta:
+        value: 0.25
+        unit: '1'
+    toe_factor:
+      value: 20.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shaft_resistance:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_resistance:
+        value: 180.0
+        unit: kN
+        rel_tol: 1.0e-06
+      nominal_resistance:
+        value: 330.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6203-V3
+  title: Three layers below fill, too much load
+  kind: cross_check
+  source: The pile is cut into 200000 slices.
+  inputs:
+    shape: round
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      unit_weight:
+        value: 17.0
+        unit: kN/m**3
+      beta:
+        value: 0.2
+        unit: '1'
+    - thickness:
+        value: 6.0
+        unit: m
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+      beta:
+        value: 0.25
+        unit: '1'
+    - thickness:
+        value: 5.0
+        unit: m
+      unit_weight:
+        value: 11.0
+        unit: kN/m**3
+      beta:
+        value: 0.6
+        unit: '1'
+    toe_factor:
+      value: 100.0
+      unit: '1'
+    resistance_factor:
+      value: 0.5
+      unit: '1'
+    load:
+      value: 3500.0
+      unit: kN
+    ground_pressure:
+      value: 20.0
+      unit: kPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      shaft_resistance:
+        value: 1102.22778
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_resistance:
+        value: 3750.27623
+        unit: kN
+        rel_tol: 1.0e-06
+      nominal_resistance:
+        value: 4852.50401
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_stress:
+        value: 191.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      usable_resistance:
+        value: 2426.25201
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6203-B1
+  title: Friction only, beta of 1
+  kind: boundary
+  source: The toe factor is zero, and β = 1 is still accepted.
+  inputs:
+    shape: round
+    pile_size:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      unit_weight:
+        value: 19.0
+        unit: kN/m**3
+      beta:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 5.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      beta:
+        value: 0.5
+        unit: '1'
+    toe_factor:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shaft_resistance:
+        value: 675.442421
+        unit: kN
+        rel_tol: 1.0e-06
+      nominal_resistance:
+        value: 675.442421
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_stress:
+        value: 145.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      toe_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: C-6203-B2
+  title: Beta above 1
+  kind: boundary
+  source: The manual calls such values rare.
+  inputs:
+    shape: round
+    pile_size:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      unit_weight:
+        value: 19.0
+        unit: kN/m**3
+      beta:
+        value: 1.2
+        unit: '1'
+    toe_factor:
+      value: 30.0
+      unit: '1'
+  expect:
+    warnings:
+    - beta_above_one
+    results:
+      shaft_resistance:
+        value: 358.141563
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_resistance:
+        value: 358.141563
+        unit: kN
+        rel_tol: 1.0e-06
+      nominal_resistance:
+        value: 716.283125
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_stress:
+        value: 95.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-6203-R1
+  title: All factors zero
+  kind: reject
+  source: Nothing holds the pile.
+  inputs:
+    shape: round
+    pile_size:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      unit_weight:
+        value: 19.0
+        unit: kN/m**3
+      beta:
+        value: 0.0
+        unit: '1'
+    toe_factor:
+      value: 0.0
+      unit: '1'
+  expect_error: invalid_value
+- id: C-6203-R2
+  title: Soil without weight
+  kind: reject
+  source: The unit weight must be above zero.
+  inputs:
+    shape: round
+    pile_size:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      unit_weight:
+        value: 0.0
+        unit: kN/m**3
+      beta:
+        value: 0.3
+        unit: '1'
+    toe_factor:
+      value: 0.0
+      unit: '1'
+  expect_error: out_of_scope

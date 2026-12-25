@@ -1,0 +1,18 @@
+---
+/** Plate with lengthwise ribs under compression, from above and in section. Slots: N, L, b, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="A rectangular plate seen from above with three ribs along it, pressed at its two ends. Below it the section across the ribs. The length, the width and the thickness are marked.">
+  <Defs />
+  <rect x="100" y="50" width="240" height="160" fill="#f4f1ea" stroke="#14232b" stroke-width="1.8" /><path d="M100 90 H340" stroke="#14232b" stroke-width="5" /><path d="M100 130 H340" stroke="#14232b" stroke-width="5" /><path d="M100 170 H340" stroke="#14232b" stroke-width="5" />
+  <line x1="60" y1="70" x2="94" y2="70" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="380" y1="70" x2="346" y2="70" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="60" y1="110" x2="94" y2="110" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="380" y1="110" x2="346" y2="110" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="60" y1="150" x2="94" y2="150" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="380" y1="150" x2="346" y2="150" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="60" y1="190" x2="94" y2="190" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="380" y1="190" x2="346" y2="190" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <path d="M100 246 H340 V254 H284 V276 H278 V254 H223 V276 H217 V254 H162 V276 H156 V254 H100 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M100 46 V20 M340 46 V20 M344 50 H416 M344 210 H416 M344 246 H372 M344 254 H372" /><line x1="102" y1="28" x2="338" y2="28" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="408" y1="52" x2="408" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="364" y1="228" x2="364" y2="245" marker-end="url(#ah)" /><line x1="364" y1="272" x2="364" y2="255" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.L} x={220} y={20} anchor="middle" /><Sym s={l.b} x={416} y={134} /><Sym s={l.t} x={376} y={256} /></g>
+  <g class="sym load"><Sym s={l.N} x={38} y={134} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,340 @@
+calculation: mechanical/K-6312
+cases:
+- id: K-6312-V1
+  title: Stiff trolley with the ladle off the middle
+  kind: cross_check
+  source: Loads of the four rails from linear equations, in the script of this page.
+  inputs:
+    trolley_frame: stiff
+    span:
+      value: 27.0
+      unit: m
+    outer_distance:
+      value: 9.6
+      unit: m
+    inner_distance:
+      value: 4.2
+      unit: m
+    outer_inertia:
+      value: 21000000.0
+      unit: cm**4
+    inner_inertia:
+      value: 8500000.0
+      unit: cm**4
+    load_mass:
+      value: 225.0
+      unit: t
+    trolley_mass:
+      value: 88.0
+      unit: t
+    load_offset:
+      value: 0.25
+      unit: m
+    dynamic_factor: 1.15
+    outer_modulus:
+      value: 145000.0
+      unit: cm**3
+    inner_modulus:
+      value: 72000.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      outer_load:
+        value: 1271.66035
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_load:
+        value: 500.75646
+        unit: kN
+        rel_tol: 1.0e-06
+      far_inner_load:
+        value: 479.035915
+        unit: kN
+        rel_tol: 1.0e-06
+      far_outer_load:
+        value: 1149.00316
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_share:
+        value: 71.1864407
+        unit: percent
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 8583.70738
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 3380.1061
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_deflection:
+        value: 11.8244949
+        unit: mm
+        rel_tol: 1.0e-06
+      inner_deflection:
+        value: 11.5037224
+        unit: mm
+        rel_tol: 1.0e-06
+      total_force:
+        value: 3400.45589
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_stress:
+        value: 59.197982
+        unit: MPa
+        rel_tol: 1.0e-06
+      inner_stress:
+        value: 46.9459181
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-6312-V2
+  title: Hinged trolley, second trolley with load
+  kind: cross_check
+  source: Loads of the four rails from linear equations, in the script of this page.
+  inputs:
+    trolley_frame: hinged
+    span:
+      value: 24.0
+      unit: m
+    outer_distance:
+      value: 8.8
+      unit: m
+    inner_distance:
+      value: 3.6
+      unit: m
+    outer_inertia:
+      value: 16000000.0
+      unit: cm**4
+    inner_inertia:
+      value: 9000000.0
+      unit: cm**4
+    load_mass:
+      value: 180.0
+      unit: t
+    trolley_mass:
+      value: 70.0
+      unit: t
+    load_offset:
+      value: 0.3
+      unit: m
+    pin_distance:
+      value: 7.0
+      unit: m
+    second_trolley_mass:
+      value: 65.0
+      unit: t
+    outer_modulus:
+      value: 120000.0
+      unit: cm**3
+    inner_modulus:
+      value: 75000.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      outer_load:
+        value: 850.96936
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_load:
+        value: 450.51319
+        unit: kN
+        rel_tol: 1.0e-06
+      far_inner_load:
+        value: 398.139213
+        unit: kN
+        rel_tol: 1.0e-06
+      far_outer_load:
+        value: 752.040737
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_share:
+        value: 65.3846154
+        unit: percent
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 5105.81616
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 4615.37589
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_deflection:
+        value: 7.29402308
+        unit: mm
+        rel_tol: 1.0e-06
+      inner_deflection:
+        value: 11.7215896
+        unit: mm
+        rel_tol: 1.0e-06
+      total_force:
+        value: 2451.6625
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_stress:
+        value: 42.548468
+        unit: MPa
+        rel_tol: 1.0e-06
+      inner_stress:
+        value: 61.5383452
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-6312-V3
+  title: Stiff trolley with the second trolley at midspan
+  kind: cross_check
+  source: Loads of the four rails from linear equations, in the script of this page.
+  inputs:
+    trolley_frame: stiff
+    span:
+      value: 22.0
+      unit: m
+    outer_distance:
+      value: 8.0
+      unit: m
+    inner_distance:
+      value: 3.4
+      unit: m
+    outer_inertia:
+      value: 9000000.0
+      unit: cm**4
+    inner_inertia:
+      value: 5500000.0
+      unit: cm**4
+    load_mass:
+      value: 125.0
+      unit: t
+    trolley_mass:
+      value: 52.0
+      unit: t
+    second_trolley_mass:
+      value: 40.0
+      unit: t
+  expect:
+    warnings:
+    - second_trolley
+    results:
+      outer_load:
+        value: 538.689429
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_load:
+        value: 329.199096
+        unit: kN
+        rel_tol: 1.0e-06
+      far_inner_load:
+        value: 329.199096
+        unit: kN
+        rel_tol: 1.0e-06
+      far_outer_load:
+        value: 538.689429
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_share:
+        value: 62.0689655
+        unit: percent
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 2962.79186
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 2889.32653
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_deflection:
+        value: 6.32271279
+        unit: mm
+        rel_tol: 1.0e-06
+      inner_deflection:
+        value: 10.0897117
+        unit: mm
+        rel_tol: 1.0e-06
+      total_force:
+        value: 1735.77705
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6312-B1
+  title: Pins above the outer rails
+  kind: boundary
+  source: With the pins at the outer rails, the inner girders get nothing.
+  inputs:
+    trolley_frame: hinged
+    span:
+      value: 24.0
+      unit: m
+    outer_distance:
+      value: 8.0
+      unit: m
+    inner_distance:
+      value: 3.6
+      unit: m
+    outer_inertia:
+      value: 16000000.0
+      unit: cm**4
+    inner_inertia:
+      value: 9000000.0
+      unit: cm**4
+    load_mass:
+      value: 100.0
+      unit: t
+    trolley_mass:
+      value: 50.0
+      unit: t
+    pin_distance:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      outer_load:
+        value: 735.49875
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      far_outer_load:
+        value: 735.49875
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-6312-R1
+  title: Trolley that lifts off
+  kind: reject
+  source: The load lies outside the pins.
+  inputs:
+    trolley_frame: hinged
+    span:
+      value: 24.0
+      unit: m
+    outer_distance:
+      value: 8.0
+      unit: m
+    inner_distance:
+      value: 3.6
+      unit: m
+    outer_inertia:
+      value: 16000000.0
+      unit: cm**4
+    inner_inertia:
+      value: 9000000.0
+      unit: cm**4
+    load_mass:
+      value: 100.0
+      unit: t
+    trolley_mass:
+      value: 10.0
+      unit: t
+    pin_distance:
+      value: 6.0
+      unit: m
+    load_offset:
+      value: 3.6
+      unit: m
+  expect_error: out_of_scope

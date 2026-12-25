@@ -1,0 +1,115 @@
+calculation: mechanical/D-4205
+cases:
+- id: D-4205-V1
+  title: Two hours in a shell of 2 m
+  kind: hand_calculation
+  source: 2400 kg of dry solid take 3.42857 m³ of 43.9823 m³.
+  inputs:
+    dry_solid_flow: 1200 kg/h
+    bulk_density: 700 kg/m**3
+    length: 14 m
+    diameter: 2 m
+    residence_time: 120 min
+    mean_moisture: 0.12
+  expect:
+    no_warnings: true
+    results:
+      dry_holdup:
+        value: 2400.0
+        unit: kg
+        rel_tol: 1.0e-06
+      live_load:
+        value: 2688.0
+        unit: kg
+        rel_tol: 1.0e-06
+      holdup_volume:
+        value: 3.42857143
+        unit: m**3
+        rel_tol: 1.0e-06
+      shell_volume:
+        value: 43.9823
+        unit: m**3
+        rel_tol: 1.0e-06
+      filling:
+        value: 0.0779534
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4205-P1
+  title: Filling of a tenth
+  kind: published
+  source: 'NPTEL course 103103027, example 2.3: a tenth of 73.3 ft x 8.07 ft is 374.92 ft³.'
+  inputs:
+    dry_solid_flow: 10774 kg/h
+    bulk_density: 1500 kg/m**3
+    length: 22.34184 m
+    diameter: 2.459736 m
+    wanted_filling: 0.1
+  expect:
+    no_warnings: true
+    results:
+      holdup_volume:
+        value: 10.6165521
+        unit: m**3
+        rel_tol: 0.0001
+- id: D-4205-V2
+  title: Time for a filling
+  kind: hand_calculation
+  source: The way back from V1.
+  inputs:
+    dry_solid_flow: 1200 kg/h
+    bulk_density: 700 kg/m**3
+    length: 14 m
+    diameter: 2 m
+    mean_moisture: 0.12
+    wanted_filling: 0.07795344151439772
+  expect:
+    no_warnings: true
+    results:
+      residence_time_result:
+        value: 120.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: D-4205-B1
+  title: Nearly empty
+  kind: boundary
+  source: The gas passes beside the material.
+  inputs:
+    dry_solid_flow: 1200 kg/h
+    bulk_density: 700 kg/m**3
+    length: 14 m
+    diameter: 2 m
+    residence_time: 10 min
+    mean_moisture: 0.12
+  expect:
+    warnings:
+    - filling
+    results:
+      dry_holdup:
+        value: 200.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-4205-R1
+  title: More than the shell holds
+  kind: reject
+  source: 48 h.
+  inputs:
+    dry_solid_flow: 1200 kg/h
+    bulk_density: 700 kg/m**3
+    length: 14 m
+    diameter: 2 m
+    residence_time: 2880 min
+    mean_moisture: 0.12
+  expect_error: out_of_scope
+- id: D-4205-R2
+  title: Time and filling
+  kind: reject
+  source: One gives the other.
+  inputs:
+    dry_solid_flow: 1200 kg/h
+    bulk_density: 700 kg/m**3
+    length: 14 m
+    diameter: 2 m
+    residence_time: 120 min
+    mean_moisture: 0.12
+    wanted_filling: 0.1
+  expect_error: invalid_value

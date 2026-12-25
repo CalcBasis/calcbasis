@@ -1,0 +1,222 @@
+calculation: mechanical/C-8005
+cases:
+- id: C-8005-V1
+  title: Friction piles below a cap in clay
+  kind: hand_calculation
+  source: 'l = 12 m: l_t = 1.8 + 0.6·2/5 = 2.04 m; m_0 = 2.04·40·2.1 = 171.36 t; m_r = 400/(1.8·40^1.5); δ_d = 2/√40.'
+  inputs:
+    pile_length:
+      value: 12.0
+      unit: m
+    pile_type: friction
+    soil: clay
+    cap_contact: 'yes'
+    embedment_depth:
+      value: 2.0
+      unit: m
+    inertia_x:
+      value: 1500.0
+      unit: t*m**2
+    inertia_z:
+      value: 2500.0
+      unit: t*m**2
+    mass:
+      value: 400.0
+      unit: t
+    base_x:
+      value: 8.0
+      unit: m
+    base_y:
+      value: 5.0
+      unit: m
+    pile_soil_density:
+      value: 2.1
+      unit: t/m**3
+    soil_density:
+      value: 1.8
+      unit: t/m**3
+  expect:
+    no_warnings: true
+    results:
+      added_mass:
+        value: 171.36
+        unit: t
+        rel_tol: 1.0e-06
+      vertical_mass:
+        value: 571.36
+        unit: t
+        rel_tol: 1.0e-06
+      horizontal_mass:
+        value: 468.544
+        unit: t
+        rel_tol: 1.0e-06
+      total_inertia_x:
+        value: 1757.04
+        unit: t*m**2
+        rel_tol: 1.0e-06
+      total_inertia_z:
+        value: 2928.4
+        unit: t*m**2
+        rel_tol: 1.0e-06
+      vertical_damping:
+        value: 0.267378296
+        unit: '1'
+        rel_tol: 1.0e-06
+      coupled_damping:
+        value: 0.160681532
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8005-V2
+  title: Long end-bearing piles
+  kind: hand_calculation
+  source: 'l_t = 2.4 m; δ_d is cut at 0.6: β_z = 1.6, β = 1.84.'
+  inputs:
+    pile_length:
+      value: 22.0
+      unit: m
+    pile_type: end_bearing
+    embedment_depth:
+      value: 5.0
+      unit: m
+    mass:
+      value: 400.0
+      unit: t
+    base_x:
+      value: 8.0
+      unit: m
+    base_y:
+      value: 5.0
+      unit: m
+    pile_soil_density:
+      value: 2.1
+      unit: t/m**3
+    soil_density:
+      value: 1.8
+      unit: t/m**3
+  expect:
+    no_warnings: true
+    results:
+      moving_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      added_mass:
+        value: 201.6
+        unit: t
+        rel_tol: 1.0e-06
+      embedment_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_damping:
+        value: 0.170714823
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsional_damping:
+        value: 0.0981610234
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8005-V3
+  title: Cap without contact to sand
+  kind: hand_calculation
+  source: The end-bearing value 0.10 counts.
+  inputs:
+    pile_length:
+      value: 8.0
+      unit: m
+    pile_type: friction
+    soil: silt_or_sand
+    cap_contact: 'no'
+    mass:
+      value: 400.0
+      unit: t
+    base_x:
+      value: 8.0
+      unit: m
+    base_y:
+      value: 5.0
+      unit: m
+    pile_soil_density:
+      value: 2.1
+      unit: t/m**3
+    soil_density:
+      value: 1.8
+      unit: t/m**3
+  expect:
+    no_warnings: true
+    results:
+      moving_length:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+      vertical_damping:
+        value: 0.106696765
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_ratio:
+        value: 0.878410461
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8005-B1
+  title: Piles of exactly 15 m
+  kind: boundary
+  source: The upper end of the table.
+  inputs:
+    pile_length:
+      value: 15.0
+      unit: m
+    pile_type: friction
+    cap_contact: 'yes'
+    mass:
+      value: 400.0
+      unit: t
+    base_x:
+      value: 8.0
+      unit: m
+    base_y:
+      value: 5.0
+      unit: m
+    pile_soil_density:
+      value: 2.1
+      unit: t/m**3
+    soil_density:
+      value: 1.8
+      unit: t/m**3
+  expect:
+    no_warnings: true
+    results:
+      moving_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      vertical_damping:
+        value: 0.14937547
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8005-R1
+  title: Far too light
+  kind: reject
+  source: 1 t on 40 m².
+  inputs:
+    pile_length:
+      value: 15.0
+      unit: m
+    pile_type: friction
+    soil: clay
+    cap_contact: 'yes'
+    mass:
+      value: 1.0
+      unit: t
+    base_x:
+      value: 8.0
+      unit: m
+    base_y:
+      value: 5.0
+      unit: m
+    pile_soil_density:
+      value: 2.1
+      unit: t/m**3
+    soil_density:
+      value: 1.8
+      unit: t/m**3
+  expect_error: out_of_scope

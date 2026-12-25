@@ -1,0 +1,302 @@
+calculation: mechanical/C-4403
+cases:
+- id: C-4403-V1
+  title: Edge column 0.2 m from the boundary
+  kind: hand_calculation
+  source: e = 0.8, R1 = 800·6/5.2 = 923.08; V = 1080·0.8/5.2 = 166.15, M_s = 166.15·4.2 = 697.85; x0 = 2·5.2/6 =
+    1.7333, M = 1080·(1.7333 − 0.2) − 623.08·1.7333²/2 = 720.
+  inputs:
+    service_load_1:
+      value: 800.0
+      unit: kN
+    design_load_1:
+      value: 1080.0
+      unit: kN
+    service_load_2:
+      value: 1500.0
+      unit: kN
+    design_load_2:
+      value: 2000.0
+      unit: kN
+    spacing:
+      value: 6.0
+      unit: m
+    edge_distance:
+      value: 0.2
+      unit: m
+    footing_length:
+      value: 2.0
+      unit: m
+    net_allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 0.8
+        unit: m
+        rel_tol: 1.0e-06
+      reaction_1:
+        value: 923.076923
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_2:
+        value: 1376.92308
+        unit: kN
+        rel_tol: 1.0e-06
+      width_1:
+        value: 2.30769231
+        unit: m
+        rel_tol: 1.0e-06
+      area_2:
+        value: 7.5
+        unit: m**2
+        rel_tol: 1.0e-06
+      side_2:
+        value: 2.73861279
+        unit: m
+        rel_tol: 1.0e-06
+      strap_shear:
+        value: 166.153846
+        unit: kN
+        rel_tol: 1.0e-06
+      strap_moment:
+        value: 697.846154
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_place:
+        value: 1.73333333
+        unit: m
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 720.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_pressure_1:
+        value: 270.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-4403-V2
+  title: Uplift counted for footing 2
+  kind: hand_calculation
+  source: 'e = 0.65: R1 = 450·5/4.35, R2 = 1350 − R1; moment at the inner edge taken from the other side: V·3.45.'
+  inputs:
+    service_load_1:
+      value: 450.0
+      unit: kN
+    design_load_1:
+      value: 600.0
+      unit: kN
+    service_load_2:
+      value: 900.0
+      unit: kN
+    design_load_2:
+      value: 1200.0
+      unit: kN
+    spacing:
+      value: 5.0
+      unit: m
+    edge_distance:
+      value: 0.25
+      unit: m
+    footing_length:
+      value: 1.8
+      unit: m
+    net_allowable_pressure:
+      value: 150.0
+      unit: kPa
+    count_uplift: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      reaction_1:
+        value: 517.241379
+        unit: kN
+        rel_tol: 1.0e-06
+      area_2:
+        value: 5.55172414
+        unit: m**2
+        rel_tol: 1.0e-06
+      strap_shear:
+        value: 89.6551724
+        unit: kN
+        rel_tol: 1.0e-06
+      strap_moment:
+        value: 309.310345
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_reaction_2:
+        value: 1110.34483
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4403-V3
+  title: Moment as the sum of all forces on the left
+  kind: hand_calculation
+  source: 'At 2.4 m: 1500·(2.4 − 0.3) − R1d·1.2 = V·(5.5 − 2.1).'
+  inputs:
+    service_load_1:
+      value: 1000.0
+      unit: kN
+    design_load_1:
+      value: 1500.0
+      unit: kN
+    service_load_2:
+      value: 2000.0
+      unit: kN
+    design_load_2:
+      value: 2800.0
+      unit: kN
+    spacing:
+      value: 5.5
+      unit: m
+    edge_distance:
+      value: 0.3
+      unit: m
+    footing_length:
+      value: 2.4
+      unit: m
+    net_allowable_pressure:
+      value: 250.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      strap_moment:
+        value: 997.826087
+        unit: kN*m
+        rel_tol: 1.0e-06
+      reaction_1:
+        value: 1195.65217
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4403-B1
+  title: Almost centred column
+  kind: boundary
+  source: 'e = 0.001 m: hardly any strap force.'
+  inputs:
+    service_load_1:
+      value: 800.0
+      unit: kN
+    design_load_1:
+      value: 1080.0
+      unit: kN
+    service_load_2:
+      value: 1500.0
+      unit: kN
+    design_load_2:
+      value: 2000.0
+      unit: kN
+    spacing:
+      value: 6.0
+      unit: m
+    edge_distance:
+      value: 0.999
+      unit: m
+    footing_length:
+      value: 2.0
+      unit: m
+    net_allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 0.001
+        unit: m
+        rel_tol: 1.0e-05
+      strap_shear:
+        value: 0.180030005
+        unit: kN
+        rel_tol: 1.0e-05
+- id: C-4403-R1
+  title: Column in the middle
+  kind: reject
+  source: No eccentricity.
+  inputs:
+    service_load_1:
+      value: 800.0
+      unit: kN
+    design_load_1:
+      value: 1080.0
+      unit: kN
+    service_load_2:
+      value: 1500.0
+      unit: kN
+    design_load_2:
+      value: 2000.0
+      unit: kN
+    spacing:
+      value: 6.0
+      unit: m
+    edge_distance:
+      value: 1.0
+      unit: m
+    footing_length:
+      value: 2.0
+      unit: m
+    net_allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: C-4403-R2
+  title: Footing reaches column 2
+  kind: reject
+  source: 7 m footing on 6 m spacing.
+  inputs:
+    service_load_1:
+      value: 800.0
+      unit: kN
+    design_load_1:
+      value: 1080.0
+      unit: kN
+    service_load_2:
+      value: 1500.0
+      unit: kN
+    design_load_2:
+      value: 2000.0
+      unit: kN
+    spacing:
+      value: 6.0
+      unit: m
+    edge_distance:
+      value: 0.2
+      unit: m
+    footing_length:
+      value: 7.0
+      unit: m
+    net_allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect_error: invalid_value
+- id: C-4403-R3
+  title: Light inner column
+  kind: reject
+  source: Column 2 with 50 kN is lifted.
+  inputs:
+    service_load_1:
+      value: 800.0
+      unit: kN
+    design_load_1:
+      value: 1080.0
+      unit: kN
+    service_load_2:
+      value: 50.0
+      unit: kN
+    design_load_2:
+      value: 60.0
+      unit: kN
+    spacing:
+      value: 6.0
+      unit: m
+    edge_distance:
+      value: 0.2
+      unit: m
+    footing_length:
+      value: 2.0
+      unit: m
+    net_allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect_error: out_of_scope

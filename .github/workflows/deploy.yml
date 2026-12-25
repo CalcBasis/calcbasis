@@ -64,7 +64,7 @@ jobs:
         if: steps.secrets.outputs.ready == 'true'
         run: |
           uv sync --locked
-          uv run pytest
+          uv run pytest -n auto --dist worksteal --durations=10
       - name: Decide whether the closed-tier pack is deployed
         id: closed
         if: steps.secrets.outputs.ready == 'true'
@@ -96,17 +96,19 @@ jobs:
         if: steps.secrets.outputs.ready == 'true'
         run: |
           if [ -n "$WITH_CLOSED_PACK" ]; then
-            python3 scripts/bundle_engine.py --extra-src calcbasis-pro/src/calcbasis_pro
+            uv run python scripts/bundle_engine.py --extra-src calcbasis-pro/src/calcbasis_pro
           else
-            python3 scripts/bundle_engine.py
+            uv run python scripts/bundle_engine.py
           fi
+      - name: Check the memory and upload size of the engine
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          (cd workers/engine && npm ci && uv sync && uv run pywrangler sync)
+          node scripts/engine_size.mjs
       - name: Deploy the engine (Python Worker)
         if: steps.secrets.outputs.ready == 'true'
         working-directory: workers/engine
-        run: |
-          npm ci
-          uv sync
-          uv run pywrangler deploy
+        run: uv run pywrangler deploy
       - name: Deploy the gateway (TypeScript Worker)
         if: steps.secrets.outputs.ready == 'true'
         working-directory: workers/gateway
@@ -155,8 +157,8 @@ jobs:
         run: |
           # Wait until the build just uploaded is the one answering: a new custom domain can take a moment
           # to get its certificate, and a new Worker version takes a moment to replace the old one everywhere.
-          # The expected fingerprint comes from the same packs that were bundled (see extra_packs.py).
-          EXPECTED=$(PYTHONPATH="workers/engine/src${WITH_CLOSED_PACK:+:calcbasis-pro/src}" uv run python -c "import importlib, calcbasis_mechanical; from extra_packs import EXTRA_PACKS; [importlib.import_module(m) for m in EXTRA_PACKS]; from calcbasis import api; print(api.ping()['catalog_fingerprint'])")
+          # The expected fingerprint comes from the same packs that were bundled (see extra_packs.py and calculation_index.py).
+          EXPECTED=$(PYTHONPATH="workers/engine/src${WITH_CLOSED_PACK:+:calcbasis-pro/src}" uv run python -c "import importlib, calcbasis_mechanical; from extra_packs import EXTRA_PACKS; [importlib.import_module(m) for m in EXTRA_PACKS]; import calculation_index; from calcbasis import api; print(api.ping()['catalog_fingerprint'])")
           LIVE=none
           for i in $(seq 1 36); do
             if BODY=$(curl -sf -w '\n%{time_total}' "$URL/healthz"); then

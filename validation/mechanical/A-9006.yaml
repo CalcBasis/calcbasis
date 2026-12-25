@@ -1,0 +1,152 @@
+calculation: mechanical/A-9006
+cases:
+- id: A-9006-V1
+  title: Moment and support force
+  kind: hand_calculation
+  source: 0.94·0.6² + 0.7² = 0.8284.
+  inputs:
+    moment:
+      value: 0.6
+      unit: kN*m
+    moment_resistance:
+      value: 1.0
+      unit: kN*m
+    reaction:
+      value: 1.4
+      unit: kN
+    reaction_resistance:
+      value: 2.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment_reaction:
+        value: 0.8284
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.91016482
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9006-V2
+  title: Moment and shear
+  kind: hand_calculation
+  source: 0.6² + 0.5² = 0.61.
+  inputs:
+    moment:
+      value: 0.6
+      unit: kN*m
+    moment_resistance:
+      value: 1.0
+      unit: kN*m
+    shear:
+      value: 1.0
+      unit: kN
+    shear_resistance:
+      value: 2.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment_shear:
+        value: 0.61
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.781024968
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9006-V3
+  title: Everything together, too much
+  kind: hand_calculation
+  source: 0.94·0.64 + 0.64 = 1.2416.
+  inputs:
+    moment:
+      value: 0.8
+      unit: kN*m
+    moment_resistance:
+      value: 1.0
+      unit: kN*m
+    reaction:
+      value: 1.6
+      unit: kN
+    reaction_resistance:
+      value: 2.0
+      unit: kN
+    shear:
+      value: 1.0
+      unit: kN
+    shear_resistance:
+      value: 2.0
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      moment_reaction:
+        value: 1.2416
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_shear:
+        value: 0.89
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.11427106
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9006-B1
+  title: Shear check just met
+  kind: boundary
+  source: 0.6² + 0.8² = 1.
+  inputs:
+    moment:
+      value: 0.6
+      unit: kN*m
+    moment_resistance:
+      value: 1.0
+      unit: kN*m
+    shear:
+      value: 1.6
+      unit: kN
+    shear_resistance:
+      value: 2.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment_shear:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9006-R1
+  title: Moment alone
+  kind: reject
+  source: No second force.
+  inputs:
+    moment:
+      value: 0.6
+      unit: kN*m
+    moment_resistance:
+      value: 1.0
+      unit: kN*m
+  expect_error: invalid_value
+- id: A-9006-R2
+  title: Support force without its resistance
+  kind: reject
+  source: reaction_resistance is missing.
+  inputs:
+    moment:
+      value: 0.6
+      unit: kN*m
+    moment_resistance:
+      value: 1.0
+      unit: kN*m
+    reaction:
+      value: 1.0
+      unit: kN
+  expect_error: missing_input

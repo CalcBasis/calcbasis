@@ -1,0 +1,408 @@
+calculation: mechanical/R-3404
+cases:
+- id: R-3404-V1
+  title: Along the tubes, moment and shear
+  kind: hand_calculation
+  source: Bending from 200 000 strips and a root search; shear by hand from JGJ/T 268-2012, 6.3.3 and 6.3.4.
+  inputs:
+    thickness:
+      value: 250.0
+      unit: mm
+    tube_diameter:
+      value: 150.0
+      unit: mm
+    rib:
+      value: 50.0
+      unit: mm
+    bars:
+      value: 785.0
+      unit: mm**2
+    direction: along
+    concrete: C30
+    steel: HRB400
+    moment:
+      value: 50.0
+      unit: kN*m/m
+    shear:
+      value: 45.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 60.7925958
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 19.7622378
+        unit: mm
+        rel_tol: 1.0e-06
+      flange:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 56.30625
+        unit: kN/m
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 82.2468581
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 640.21396
+        unit: mm**2
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 79.9200799
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3404-V2
+  title: Across the tubes
+  kind: hand_calculation
+  source: Bending from 200 000 strips and a root search; shear by hand from JGJ/T 268-2012, 6.3.3 and 6.3.4.
+  inputs:
+    thickness:
+      value: 300.0
+      unit: mm
+    tube_diameter:
+      value: 200.0
+      unit: mm
+    rib:
+      value: 60.0
+      unit: mm
+    bars:
+      value: 785.0
+      unit: mm**2
+    direction: across
+    concrete: C35
+    steel: HRB400
+    moment:
+      value: 60.0
+      unit: kN*m/m
+    shear:
+      value: 30.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 75.3238994
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 16.9221557
+        unit: mm
+        rel_tol: 1.0e-06
+      flange:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 275.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      flange_shear:
+        value: 78.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      rib_shear:
+        value: 45.2884615
+        unit: kN/m
+        rel_tol: 1.0e-06
+      across_factor:
+        value: 0.961538462
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 45.2884615
+        unit: kN/m
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 79.655993
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 621.184534
+        unit: mm**2
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 66.2420382
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3404-V3
+  title: Thick slab of C40 with HRB500
+  kind: hand_calculation
+  source: Bending from 200 000 strips and a root search; shear by hand from JGJ/T 268-2012, 6.3.3 and 6.3.4.
+  inputs:
+    thickness:
+      value: 400.0
+      unit: mm
+    tube_diameter:
+      value: 250.0
+      unit: mm
+    rib:
+      value: 80.0
+      unit: mm
+    bars:
+      value: 1200.0
+      unit: mm**2
+    direction: along
+    concrete: C40
+    steel: HRB500
+    bar_centre:
+      value: 35.0
+      unit: mm
+    moment:
+      value: 150.0
+      unit: kN*m/m
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 183.396911
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 27.3298429
+        unit: mm
+        rel_tol: 1.0e-06
+      flange:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 365.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 105.916364
+        unit: kN/m
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 81.7898182
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 974.351714
+        unit: mm**2
+        rel_tol: 1.0e-05
+- id: R-3404-B1
+  title: Flange too thin for the bars
+  kind: boundary
+  source: Bending from 200 000 strips and a root search; shear by hand from JGJ/T 268-2012, 6.3.3 and 6.3.4.
+  inputs:
+    thickness:
+      value: 250.0
+      unit: mm
+    tube_diameter:
+      value: 200.0
+      unit: mm
+    rib:
+      value: 50.0
+      unit: mm
+    bars:
+      value: 1800.0
+      unit: mm**2
+    direction: along
+    concrete: C30
+    steel: HRB400
+    moment:
+      value: 80.0
+      unit: kN*m/m
+    shear:
+      value: 40.0
+      unit: kN/m
+  expect:
+    warnings:
+    - flange_too_thin
+    results:
+      moment_strength:
+        value: 75.96875
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 45.3146853
+        unit: mm
+        rel_tol: 1.0e-06
+      flange:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 45.045
+        unit: kN/m
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 105.306458
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 88.8000888
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3404-B2
+  title: Few bars, too weak in both
+  kind: boundary
+  source: Bending from 200 000 strips and a root search; shear by hand from JGJ/T 268-2012, 6.3.3 and 6.3.4.
+  inputs:
+    thickness:
+      value: 250.0
+      unit: mm
+    tube_diameter:
+      value: 175.0
+      unit: mm
+    rib:
+      value: 50.0
+      unit: mm
+    bars:
+      value: 400.0
+      unit: mm**2
+    direction: across
+    concrete: C30
+    steel: HRB400
+    moment:
+      value: 40.0
+      unit: kN*m/m
+    shear:
+      value: 60.0
+      unit: kN/m
+  expect:
+    warnings:
+    - few_bars
+    - too_weak_in_bending
+    - too_weak_in_shear
+    results:
+      moment_strength:
+        value: 31.674965
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 10.0699301
+        unit: mm
+        rel_tol: 1.0e-06
+      flange:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      flange_shear:
+        value: 53.625
+        unit: kN/m
+        rel_tol: 1.0e-06
+      rib_shear:
+        value: 33.7638889
+        unit: kN/m
+        rel_tol: 1.0e-06
+      across_factor:
+        value: 0.944444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 33.7638889
+        unit: kN/m
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 126.282697
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 508.28024
+        unit: mm**2
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 177.704648
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3404-R1
+  title: Tube too small for the table
+  kind: reject
+  source: 4.2.2 starts at 0.45.
+  inputs:
+    thickness: &id001
+      value: 250.0
+      unit: mm
+    tube_diameter:
+      value: 100.0
+      unit: mm
+    rib: &id002
+      value: 50.0
+      unit: mm
+    bars: &id006
+      value: 785.0
+      unit: mm**2
+    direction: along
+    concrete: C30
+    steel: HRB400
+    moment: &id003
+      value: 50.0
+      unit: kN*m/m
+    shear: &id004
+      value: 45.0
+      unit: kN/m
+  expect_error: out_of_scope
+- id: R-3404-R2
+  title: No bars
+  kind: reject
+  source: The bars are needed.
+  inputs:
+    thickness: *id001
+    tube_diameter: &id005
+      value: 150.0
+      unit: mm
+    rib: *id002
+    direction: along
+    concrete: C30
+    steel: HRB400
+    moment: *id003
+    shear: *id004
+  expect_error: missing_input
+- id: R-3404-R3
+  title: Bars at 150 mm from the face
+  kind: reject
+  source: The limit for bar_centre is 100 mm.
+  inputs:
+    thickness: *id001
+    tube_diameter: *id005
+    rib: *id002
+    bars: *id006
+    direction: along
+    concrete: C30
+    steel: HRB400
+    moment: *id003
+    shear: *id004
+    bar_centre:
+      value: 150.0
+      unit: mm
+  expect_error: out_of_scope

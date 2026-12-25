@@ -1,0 +1,187 @@
+calculation: mechanical/C-7204
+cases:
+- id: C-7204-V1
+  title: Anchor in rock
+  kind: hand_calculation
+  source: 2·300/(0.8·π·0.15·500); three bars of 25 mm.
+  inputs:
+    load:
+      value: 300.0
+      unit: kN
+    ground: rock
+    anchor_diameter:
+      value: 150.0
+      unit: mm
+    bond_strength:
+      value: 500.0
+      unit: kPa
+    bond_length:
+      value: 4.0
+      unit: m
+    bar_count:
+      value: 3.0
+      unit: '1'
+    bar_diameter:
+      value: 25.0
+      unit: mm
+  expect:
+    warnings:
+    - too_little_steel
+    results:
+      length_needed:
+        value: 3.18309886
+        unit: m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 1666.66667
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 1472.62156
+        unit: mm**2
+        rel_tol: 1.0e-06
+      ultimate_strength:
+        value: 753.982237
+        unit: kN
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 376.991118
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 79.5774715
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 113.176848
+        unit: percent
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-7204-V2
+  title: Anchor in soil
+  kind: hand_calculation
+  source: 2·200/(π·0.2·80) = 7.96 m; strands of 1320 MPa.
+  inputs:
+    load:
+      value: 200.0
+      unit: kN
+    ground: soil
+    anchor_diameter:
+      value: 200.0
+      unit: mm
+    bond_strength:
+      value: 80.0
+      unit: kPa
+    steel_strength:
+      value: 1320.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      length_needed:
+        value: 7.95774715
+        unit: m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 303.030303
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 1.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-7204-V3
+  title: Long thin anchor
+  kind: hand_calculation
+  source: More than 8 m, and 130 mm is too thin.
+  inputs:
+    load:
+      value: 250.0
+      unit: kN
+    ground: soil
+    anchor_diameter:
+      value: 130.0
+      unit: mm
+    bond_strength:
+      value: 60.0
+      unit: kPa
+    bond_length:
+      value: 10.0
+      unit: m
+  expect:
+    warnings:
+    - thin_anchor
+    - long_anchor
+    - too_short
+    results:
+      length_needed:
+        value: 20.4044799
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-7204-B1
+  title: Length exactly right
+  kind: boundary
+  source: Pull of half the ultimate strength.
+  inputs:
+    load:
+      value: 376.991118431
+      unit: kN
+    ground: rock
+    anchor_diameter:
+      value: 150.0
+      unit: mm
+    bond_strength:
+      value: 500.0
+      unit: kPa
+    bond_length:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      length_needed:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-7204-R1
+  title: Bars without their number
+  kind: reject
+  source: Give both or neither.
+  inputs:
+    load:
+      value: 300.0
+      unit: kN
+    ground: rock
+    anchor_diameter:
+      value: 150.0
+      unit: mm
+    bond_strength:
+      value: 500.0
+      unit: kPa
+    bar_diameter:
+      value: 25.0
+      unit: mm
+  expect_error: missing_input
+- id: C-7204-R2
+  title: No bond
+  kind: reject
+  source: Zero is not allowed.
+  inputs:
+    load:
+      value: 300.0
+      unit: kN
+    ground: rock
+    anchor_diameter:
+      value: 150.0
+      unit: mm
+    bond_strength:
+      value: 0.0
+      unit: kPa
+  expect_error: out_of_scope

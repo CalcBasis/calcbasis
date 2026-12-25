@@ -1,0 +1,14 @@
+---
+/** Column between two floors in an earthquake. Slots: Mt, Mb, V, H. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 254" role="img" aria-label="A column whose two ends are turned the same way by the earthquake. The sum of both moments over the clear height gives the shear force.">
+  <Defs />
+  <path d="M110 40 H330 V68 H246 V212 H330 V240 H110 V212 H194 V68 H110 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="195" y="69" width="50" height="22" fill="#f3ddd3" /><rect x="195" y="189" width="50" height="22" fill="#f3ddd3" /><path d="M204 44 V236 M236 44 V236" stroke="#2f6f8f" stroke-width="3.5" />
+  <path d="M264 104 A 50 34 0 0 0 176 104" fill="none" stroke="#b93a0a" stroke-width="2.8" marker-end="url(#af)" transform="translate(0 4)" /><path d="M176 176 A 50 34 0 0 0 264 176" fill="none" stroke="#b93a0a" stroke-width="2.8" marker-end="url(#af)" transform="translate(0 -4)" /><path d="M118 82 H190" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" /><path d="M322 198 H250" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M106 68 H70 M106 212 H70" /><line x1="80" y1="70" x2="80" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.H} x={50} y={146} /></g><g class="sym load"><Sym s={l.Mt} x={274} y={112} /><Sym s={l.Mb} x={274} y={174} /><Sym s={l.V} x={128} y={106} /></g>
+</svg>

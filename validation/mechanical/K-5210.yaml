@@ -1,0 +1,279 @@
+calculation: mechanical/K-5210
+cases:
+- id: K-5210-V1
+  title: Balance with a mast section on the hook
+  kind: hand_calculation
+  source: 6·25 − 5·8 − 13·11 = −33 t·m, held by 2 t at 16.5 m. 26 t on the cylinder.
+  inputs:
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_center:
+      value: 25.0
+      unit: m
+    counter_jib_mass:
+      value: 5.0
+      unit: t
+    counter_jib_center:
+      value: 8.0
+      unit: m
+    counterweight:
+      value: 13.0
+      unit: t
+    counterweight_radius:
+      value: 11.0
+      unit: m
+    trolley_mass:
+      value: 0.5
+      unit: t
+    balance_mass:
+      value: 1.5
+      unit: t
+    roller_distance:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      balance_radius:
+        value: 16.5
+        unit: m
+        rel_tol: 1.0e-06
+      lifted_mass:
+        value: 26.0
+        unit: t
+        rel_tol: 1.0e-06
+      jack_force:
+        value: 254.9729
+        unit: kN
+        rel_tol: 1.0e-06
+      rest_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      moment_per_metre:
+        value: 19.6133
+        unit: kN
+        rel_tol: 1.0e-06
+      empty_moment:
+        value: -323.61945
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-5210-V2
+  title: Trolley 3 m too far out
+  kind: hand_calculation
+  source: 2 t·3 m = 6 t·m are left, held by rollers 5 m apart.
+  inputs:
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_center:
+      value: 25.0
+      unit: m
+    counter_jib_mass:
+      value: 5.0
+      unit: t
+    counter_jib_center:
+      value: 8.0
+      unit: m
+    counterweight:
+      value: 13.0
+      unit: t
+    counterweight_radius:
+      value: 11.0
+      unit: m
+    trolley_mass:
+      value: 0.5
+      unit: t
+    balance_mass:
+      value: 1.5
+      unit: t
+    roller_distance:
+      value: 5.0
+      unit: m
+    trolley_radius:
+      value: 19.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      rest_moment:
+        value: 58.8399
+        unit: kN*m
+        rel_tol: 1.0e-06
+      roller_force:
+        value: 11.76798
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-5210-V3
+  title: Cylinder behind the mast axis
+  kind: cross_check
+  source: 'The center of all masses must lie above the cylinder: Σ m·x = −1.1 m·33 t gives the radius.'
+  inputs:
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_center:
+      value: 25.0
+      unit: m
+    counter_jib_mass:
+      value: 5.0
+      unit: t
+    counter_jib_center:
+      value: 8.0
+      unit: m
+    counterweight:
+      value: 13.0
+      unit: t
+    counterweight_radius:
+      value: 11.0
+      unit: m
+    trolley_mass:
+      value: 0.5
+      unit: t
+    balance_mass:
+      value: 1.5
+      unit: t
+    roller_distance:
+      value: 5.0
+      unit: m
+    head_mass:
+      value: 7.0
+      unit: t
+    head_center:
+      value: 0.4
+      unit: m
+    jack_offset:
+      value: -1.1
+      unit: m
+  expect:
+    warnings:
+    - no_balance
+    results:
+      balance_radius:
+        value: -3.05
+        unit: m
+        rel_tol: 1.0e-06
+      lifted_mass:
+        value: 33.0
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-5210-V4
+  title: Trolley cannot reach the place
+  kind: hand_calculation
+  source: With 0.5 t alone the trolley would have to stand at 66 m.
+  inputs:
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_center:
+      value: 25.0
+      unit: m
+    counter_jib_mass:
+      value: 5.0
+      unit: t
+    counter_jib_center:
+      value: 8.0
+      unit: m
+    counterweight:
+      value: 13.0
+      unit: t
+    counterweight_radius:
+      value: 11.0
+      unit: m
+    trolley_mass:
+      value: 0.5
+      unit: t
+    balance_mass:
+      value: 0.0
+      unit: t
+    roller_distance:
+      value: 5.0
+      unit: m
+    largest_radius:
+      value: 50.0
+      unit: m
+  expect:
+    warnings:
+    - no_balance
+    results:
+      balance_radius:
+        value: 66.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-5210-B1
+  title: Crane in balance on its own
+  kind: boundary
+  source: 'A jib center of 30.5 m makes 183 t·m on both sides: the trolley stands on the axis.'
+  inputs:
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_center:
+      value: 30.5
+      unit: m
+    counter_jib_mass:
+      value: 5.0
+      unit: t
+    counter_jib_center:
+      value: 8.0
+      unit: m
+    counterweight:
+      value: 13.0
+      unit: t
+    counterweight_radius:
+      value: 11.0
+      unit: m
+    trolley_mass:
+      value: 0.5
+      unit: t
+    balance_mass:
+      value: 1.5
+      unit: t
+    roller_distance:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      balance_radius:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      empty_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: K-5210-R1
+  title: Nothing to move
+  kind: reject
+  source: A trolley or a balance mass is needed.
+  inputs:
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_center:
+      value: 25.0
+      unit: m
+    counter_jib_mass:
+      value: 5.0
+      unit: t
+    counter_jib_center:
+      value: 8.0
+      unit: m
+    counterweight:
+      value: 13.0
+      unit: t
+    counterweight_radius:
+      value: 11.0
+      unit: m
+    trolley_mass:
+      value: 0.0
+      unit: t
+    balance_mass:
+      value: 0.0
+      unit: t
+    roller_distance:
+      value: 5.0
+      unit: m
+  expect_error: invalid_value

@@ -1,0 +1,491 @@
+calculation: mechanical/R-6501
+cases:
+- id: R-6501-V1
+  title: Two bent bars beside four straight ones
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.7.2, 9.7.3, 11.1.9 and 8.3.1, as a balance of forces.
+  inputs:
+    shear:
+      value: 150.0
+      unit: kN
+    straight_diameter:
+      value: 12.0
+      unit: mm
+    bent_diameter:
+      value: 16.0
+      unit: mm
+    straight_count: 4
+    concrete: C30
+    steel: HRB400
+    straight_role: loaded
+    earthquake: 'no'
+    bent_count: 2
+  expect:
+    no_warnings: true
+    results:
+      shear_factor:
+        value: 0.663713995
+        unit: '1'
+        rel_tol: 1.0e-06
+      straight_area:
+        value: 452.389342
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bent_anchorage:
+        value: 563.916084
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_anchorage:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_strength:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 324.678578
+        unit: mm**2
+        rel_tol: 1.0e-06
+      straight_share:
+        value: 53.617346
+        unit: percent
+        rel_tol: 1.0e-06
+      bent_area:
+        value: 402.12386
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength:
+        value: 166.595417
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 90.038491
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6501-V2
+  title: Straight bars as a detail, C40
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.7.2, 9.7.3, 11.1.9 and 8.3.1, as a balance of forces.
+  inputs:
+    shear:
+      value: 120.0
+      unit: kN
+    straight_diameter:
+      value: 10.0
+      unit: mm
+    bent_diameter:
+      value: 16.0
+      unit: mm
+    straight_count: 4
+    concrete: C40
+    steel: HRB400
+    straight_role: detail_only
+    earthquake: 'no'
+    bent_count: 3
+  expect:
+    no_warnings: true
+    results:
+      shear_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      straight_area:
+        value: 314.159265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bent_anchorage:
+        value: 471.578947
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_anchorage:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_strength:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 560.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bent_area:
+        value: 603.185789
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength:
+        value: 129.254098
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 92.8403835
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6501-V3
+  title: The same load in an earthquake
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.7.2, 9.7.3, 11.1.9 and 8.3.1, as a balance of forces.
+  inputs:
+    shear:
+      value: 150.0
+      unit: kN
+    straight_diameter:
+      value: 12.0
+      unit: mm
+    bent_diameter:
+      value: 18.0
+      unit: mm
+    straight_count: 4
+    concrete: C30
+    steel: HRB400
+    straight_role: loaded
+    earthquake: 'yes'
+    bent_count: 3
+  expect:
+    warnings:
+    - closed_stirrup
+    results:
+      shear_factor:
+        value: 0.663713995
+        unit: '1'
+        rel_tol: 1.0e-06
+      straight_area:
+        value: 452.389342
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bent_anchorage:
+        value: 697.846154
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_anchorage:
+        value: 198.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_strength:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 499.678578
+        unit: mm**2
+        rel_tol: 1.0e-06
+      straight_share:
+        value: 42.8938768
+        unit: percent
+        rel_tol: 1.0e-06
+      bent_area:
+        value: 763.407015
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength:
+        value: 195.210589
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 76.8400939
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6501-V4
+  title: HPB300 bars, needed area only
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.7.2, 9.7.3, 11.1.9 and 8.3.1, as a balance of forces.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    straight_diameter:
+      value: 12.0
+      unit: mm
+    bent_diameter:
+      value: 14.0
+      unit: mm
+    straight_count: 4
+    concrete: C25
+    steel: HPB300
+    straight_role: loaded
+    earthquake: 'no'
+  expect:
+    no_warnings: true
+    results:
+      shear_factor:
+        value: 0.638212318
+        unit: '1'
+        rel_tol: 1.0e-06
+      straight_area:
+        value: 452.389342
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bent_anchorage:
+        value: 476.220472
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_anchorage:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_strength:
+        value: 270.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 157.617955
+        unit: mm**2
+        rel_tol: 1.0e-06
+      straight_share:
+        value: 69.6022515
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6501-B1
+  title: Bend of exactly 45 degrees, thin concrete factor at 0.7
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 9.7.2, 9.7.3, 11.1.9 and 8.3.1, as a balance of forces.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    straight_diameter:
+      value: 8.0
+      unit: mm
+    bent_diameter:
+      value: 16.0
+      unit: mm
+    straight_count: 4
+    concrete: C60
+    steel: HRB400
+    straight_role: loaded
+    earthquake: 'no'
+    bent_count: 2
+    bend_angle:
+      value: 45.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      shear_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      straight_area:
+        value: 201.06193
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bent_anchorage:
+        value: 395.294118
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_anchorage:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_strength:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 290.737478
+        unit: mm**2
+        rel_tol: 1.0e-06
+      straight_share:
+        value: 37.6991118
+        unit: percent
+        rel_tol: 1.0e-06
+      bent_area:
+        value: 402.12386
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength:
+        value: 123.86851
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.7307682
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6501-B2
+  title: Straight bars are enough
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 9.7.2, 9.7.3, 11.1.9 and 8.3.1, as a balance of forces.
+  inputs:
+    shear:
+      value: 40.0
+      unit: kN
+    straight_diameter:
+      value: 16.0
+      unit: mm
+    bent_diameter:
+      value: 12.0
+      unit: mm
+    straight_count: 4
+    concrete: C30
+    steel: HRB400
+    straight_role: loaded
+    earthquake: 'no'
+    bent_count: 2
+  expect:
+    no_warnings: true
+    results:
+      shear_factor:
+        value: 0.593849364
+        unit: '1'
+        rel_tol: 1.0e-06
+      straight_area:
+        value: 804.247719
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bent_anchorage:
+        value: 422.937063
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_anchorage:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_strength:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      straight_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      bent_area:
+        value: 226.194671
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength:
+        value: 176.399393
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 22.675815
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6501-B3
+  title: Too weak and too flat
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 9.7.2, 9.7.3, 11.1.9 and 8.3.1, as a balance of forces.
+  inputs:
+    shear:
+      value: 300.0
+      unit: kN
+    straight_diameter:
+      value: 12.0
+      unit: mm
+    bent_diameter:
+      value: 12.0
+      unit: mm
+    straight_count: 4
+    concrete: C30
+    steel: HRB400
+    straight_role: loaded
+    earthquake: 'no'
+    bent_count: 2
+    bend_angle:
+      value: 10.0
+      unit: deg
+  expect:
+    warnings:
+    - too_few_bars
+    - bend_angle
+    results:
+      shear_factor:
+        value: 0.663713995
+        unit: '1'
+        rel_tol: 1.0e-06
+      straight_area:
+        value: 452.389342
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bent_anchorage:
+        value: 422.937063
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_anchorage:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_strength:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 1024.67858
+        unit: mm**2
+        rel_tol: 1.0e-06
+      straight_share:
+        value: 26.808673
+        unit: percent
+        rel_tol: 1.0e-06
+      bent_area:
+        value: 226.194671
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength:
+        value: 128.896306
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 232.745228
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6501-R1
+  title: Straight bars above 50 mm
+  kind: reject
+  source: The factor would be below zero.
+  inputs:
+    shear:
+      value: 150.0
+      unit: kN
+    straight_diameter:
+      value: 55.0
+      unit: mm
+    bent_diameter:
+      value: 16.0
+      unit: mm
+    straight_count: 4
+    concrete: C30
+    steel: HRB400
+    straight_role: loaded
+    earthquake: 'no'
+    bent_count: 2
+  expect_error: out_of_scope
+- id: R-6501-R2
+  title: No straight bars
+  kind: reject
+  source: At least one is needed.
+  inputs:
+    shear:
+      value: 150.0
+      unit: kN
+    straight_diameter:
+      value: 12.0
+      unit: mm
+    bent_diameter:
+      value: 16.0
+      unit: mm
+    straight_count: 0
+    concrete: C30
+    steel: HRB400
+    straight_role: loaded
+    earthquake: 'no'
+    bent_count: 2
+  expect_error: out_of_scope
+- id: R-6501-R3
+  title: No shear force
+  kind: reject
+  source: It is needed.
+  inputs:
+    straight_diameter:
+      value: 12.0
+      unit: mm
+    bent_diameter:
+      value: 16.0
+      unit: mm
+    straight_count: 4
+    concrete: C30
+    steel: HRB400
+    straight_role: loaded
+    earthquake: 'no'
+    bent_count: 2
+  expect_error: missing_input

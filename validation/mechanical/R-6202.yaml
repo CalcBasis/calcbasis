@@ -1,0 +1,604 @@
+calculation: mechanical/R-6202
+cases:
+- id: R-6202-V1
+  title: Corbel with a crane beam
+  kind: hand_calculation
+  source: EN 1992-1-1, J.3 and 6.5.4. Balance of moments about the node at the column, solved by bisection.
+  inputs:
+    vertical_force:
+      value: 500.0
+      unit: kN
+    distance:
+      value: 150.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    plate_length:
+      value: 200.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    horizontal_force:
+      value: 50.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      main_steel:
+        value: 619.314999
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 269.267391
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 543.679746
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_angle:
+        value: 66.8762885
+        unit: deg
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 434.427032
+        unit: mm
+        rel_tol: 1.0e-06
+      node_stress:
+        value: 6.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_strength:
+        value: 14.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_utilization:
+        value: 41.7780749
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 78.3831327
+        unit: kN
+        rel_tol: 1.0e-06
+      level_links:
+        value: 154.82875
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6202-V2
+  title: Load farther out
+  kind: hand_calculation
+  source: EN 1992-1-1, J.3 and 6.5.4. Balance of moments about the node at the column, solved by bisection. Vertical links of 0.5·F_Ed/f_yd.
+  inputs:
+    vertical_force:
+      value: 500.0
+      unit: kN
+    distance:
+      value: 260.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    plate_length:
+      value: 200.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      main_steel:
+        value: 799.003838
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 347.392973
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 608.836495
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_angle:
+        value: 55.2089702
+        unit: deg
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 425.327204
+        unit: mm
+        rel_tol: 1.0e-06
+      node_stress:
+        value: 6.87776108
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_strength:
+        value: 14.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_utilization:
+        value: 45.9743387
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 85.3299922
+        unit: kN
+        rel_tol: 1.0e-06
+      upright_links:
+        value: 575.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6202-V3
+  title: Stronger concrete
+  kind: hand_calculation
+  source: EN 1992-1-1, J.3 and 6.5.4. Balance of moments about the node at the column, solved by bisection.
+  inputs:
+    vertical_force:
+      value: 900.0
+      unit: kN
+    distance:
+      value: 260.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    plate_length:
+      value: 250.0
+      unit: mm
+    concrete_strength:
+      value: 45.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    horizontal_force:
+      value: 90.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      main_steel:
+        value: 1253.02781
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 544.794701
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 1004.46637
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_angle:
+        value: 63.6369274
+        unit: deg
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 616.890513
+        unit: mm
+        rel_tol: 1.0e-06
+      node_stress:
+        value: 9.05621505
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_strength:
+        value: 20.91
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_utilization:
+        value: 43.3104498
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 134.250676
+        unit: kN
+        rel_tol: 1.0e-06
+      level_links:
+        value: 313.256953
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6202-V4
+  title: Bars of 400 MPa
+  kind: hand_calculation
+  source: EN 1992-1-1, J.3 and 6.5.4. Balance of moments about the node at the column, solved by bisection.
+  inputs:
+    vertical_force:
+      value: 300.0
+      unit: kN
+    distance:
+      value: 150.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 350.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    plate_length:
+      value: 180.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      main_steel:
+        value: 476.899057
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 165.877933
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 342.805322
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_angle:
+        value: 61.0606338
+        unit: deg
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 331.569119
+        unit: mm
+        rel_tol: 1.0e-06
+      node_stress:
+        value: 5.55555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_strength:
+        value: 12.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_utilization:
+        value: 43.5729847
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 49.7282536
+        unit: kN
+        rel_tol: 1.0e-06
+      level_links:
+        value: 119.224764
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6202-B1
+  title: Load very close to the column
+  kind: boundary
+  source: EN 1992-1-1, J.3 and 6.5.4. Balance of moments about the node at the column, solved by bisection. The angle stops at tan θ = 2.5.
+  inputs:
+    vertical_force:
+      value: 200.0
+      unit: kN
+    distance:
+      value: 60.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    plate_length:
+      value: 150.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - steep_strut
+    results:
+      main_steel:
+        value: 184.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 215.406592
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_angle:
+        value: 68.1985905
+        unit: deg
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 185.511364
+        unit: mm
+        rel_tol: 1.0e-06
+      node_stress:
+        value: 3.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_strength:
+        value: 14.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_utilization:
+        value: 22.2816399
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 74.246212
+        unit: kN
+        rel_tol: 1.0e-06
+      level_links:
+        value: 46.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6202-B2
+  title: Short plate
+  kind: boundary
+  source: EN 1992-1-1, J.3 and 6.5.4. Balance of moments about the node at the column, solved by bisection.
+  inputs:
+    vertical_force:
+      value: 600.0
+      unit: kN
+    distance:
+      value: 150.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    plate_length:
+      value: 90.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - node_too_weak
+    results:
+      main_steel:
+        value: 676.060809
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 293.939482
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 668.132037
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_angle:
+        value: 63.8998063
+        unit: deg
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 422.164822
+        unit: mm
+        rel_tol: 1.0e-06
+      node_stress:
+        value: 22.2222222
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_strength:
+        value: 14.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_utilization:
+        value: 148.544266
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 66.6225901
+        unit: kN
+        rel_tol: 1.0e-06
+      level_links:
+        value: 169.015202
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6202-B3
+  title: Load at half the height
+  kind: boundary
+  source: EN 1992-1-1, J.3 and 6.5.4. Balance of moments about the node at the column, solved by bisection. a_c = 0.5·h_c still takes horizontal links.
+  inputs:
+    vertical_force:
+      value: 350.0
+      unit: kN
+    distance:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    plate_length:
+      value: 200.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      main_steel:
+        value: 509.503958
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 221.52346
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 414.213282
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_angle:
+        value: 57.6692915
+        unit: deg
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 434.2668
+        unit: mm
+        rel_tol: 1.0e-06
+      node_stress:
+        value: 4.65459239
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_strength:
+        value: 14.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      node_utilization:
+        value: 31.1135855
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 74.246212
+        unit: kN
+        rel_tol: 1.0e-06
+      level_links:
+        value: 127.37599
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6202-R1
+  title: Load too far out
+  kind: reject
+  source: The strut would be flatter than 45 degrees, J.3 (1).
+  inputs:
+    vertical_force:
+      value: 500.0
+      unit: kN
+    distance:
+      value: 480.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    plate_length:
+      value: 200.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-6202-R2
+  title: Corbel too shallow
+  kind: reject
+  source: The pressed concrete cannot balance the moment.
+  inputs:
+    vertical_force:
+      value: 3000.0
+      unit: kN
+    distance:
+      value: 150.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    plate_length:
+      value: 200.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-6202-R3
+  title: Bars below the corbel
+  kind: reject
+  source: d must be below h_c.
+  inputs:
+    vertical_force:
+      value: 500.0
+      unit: kN
+    distance:
+      value: 150.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 520.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    plate_length:
+      value: 200.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect_error: invalid_value

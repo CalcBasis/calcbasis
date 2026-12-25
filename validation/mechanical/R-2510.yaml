@@ -1,0 +1,596 @@
+calculation: mechanical/R-2510
+cases:
+- id: R-2510-V1
+  title: Web in bending
+  kind: hand_calculation
+  source: EN 1992-1-1, (7.1), (7.6N) or (7.7N), Tables 7.2N and 7.3N read by hand. k = 0.86, k_c = 0.4.
+  inputs:
+    loading: bending
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    bar_distance:
+      value: 50.0
+      unit: mm
+    steel_stress:
+      value: 280.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 266.888851
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_area:
+        value: 75000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_depth:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.86
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_diameter:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 11.9853855
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2510-V2
+  title: Wall that cannot shorten
+  kind: hand_calculation
+  source: EN 1992-1-1, (7.1), (7.6N) or (7.7N), Tables 7.2N and 7.3N read by hand. k = 1.0, k_c = 1.0.
+  inputs:
+    loading: tension
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    bar_distance:
+      value: 45.0
+      unit: mm
+    steel_stress:
+      value: 240.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    crack_width: '0.2'
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 3620.58519
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_area:
+        value: 300000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_depth:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_diameter:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 9.98782122
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2510-V3
+  title: Deep web with axial tension
+  kind: hand_calculation
+  source: 'EN 1992-1-1, (7.1), (7.6N) or (7.7N), Tables 7.2N and 7.3N read by hand. σ_c = −0.5 MPa: k_1 = 2/3·1000/1200.'
+  inputs:
+    loading: bending
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    bar_distance:
+      value: 80.0
+      unit: mm
+    steel_stress:
+      value: 200.0
+      unit: MPa
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    axial_stress:
+      value: -0.5
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 1463.465
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_area:
+        value: 284281.057
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_depth:
+        value: 710.702641
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 0.493459037
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_diameter:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 60.6542191
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2510-V4
+  title: Axial compression
+  kind: hand_calculation
+  source: 'EN 1992-1-1, (7.1), (7.6N) or (7.7N), Tables 7.2N and 7.3N read by hand. σ_c = 1 MPa: k_1 = 1.5.'
+  inputs:
+    loading: bending
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    bar_distance:
+      value: 60.0
+      unit: mm
+    steel_stress:
+      value: 320.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    axial_stress:
+      value: 1.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 161.610079
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_area:
+        value: 89202.8793
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_depth:
+        value: 297.342931
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 0.307933852
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 7.62087023
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2510-V5
+  title: Flange in tension
+  kind: hand_calculation
+  source: 'EN 1992-1-1, (7.1), (7.6N) or (7.7N), Tables 7.2N and 7.3N read by hand. k from the width of 600 mm: 0.79.'
+  inputs:
+    loading: tension
+    width:
+      value: 600.0
+      unit: mm
+    height:
+      value: 150.0
+      unit: mm
+    bar_distance:
+      value: 40.0
+      unit: mm
+    steel_stress:
+      value: 360.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    crack_width: '0.4'
+    part: flange
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 572.05246
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_area:
+        value: 90000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_depth:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.79
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 4.6817912
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2510-V6
+  title: Young concrete
+  kind: hand_calculation
+  source: EN 1992-1-1, (7.1), (7.6N) or (7.7N), Tables 7.2N and 7.3N read by hand. f_ct = 1.9 MPa.
+  inputs:
+    loading: bending
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    bar_distance:
+      value: 45.0
+      unit: mm
+    steel_stress:
+      value: 200.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    tension_strength:
+      value: 1.9
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 570.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_area:
+        value: 150000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_depth:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_diameter:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 10.9195402
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2510-B1
+  title: Stress between two rows
+  kind: boundary
+  source: EN 1992-1-1, (7.1), (7.6N) or (7.7N), Tables 7.2N and 7.3N read by hand. 290 MPa reads the row of 320 MPa.
+  inputs:
+    loading: bending
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    bar_distance:
+      value: 50.0
+      unit: mm
+    steel_stress:
+      value: 290.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 257.685787
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_area:
+        value: 75000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_depth:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.86
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 9.98782122
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2510-B2
+  title: Stress above the table of the spacings
+  kind: boundary
+  source: EN 1992-1-1, (7.1), (7.6N) or (7.7N), Tables 7.2N and 7.3N read by hand. Table 7.3N ends at 360 MPa.
+  inputs:
+    loading: bending
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    bar_distance:
+      value: 50.0
+      unit: mm
+    steel_stress:
+      value: 400.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 186.822196
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_area:
+        value: 75000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_depth:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.86
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 5.99269273
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2510-B3
+  title: Stress above both tables
+  kind: boundary
+  source: EN 1992-1-1, Table 7.2N ends at 450 MPa.
+  inputs:
+    loading: bending
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    bar_distance:
+      value: 50.0
+      unit: mm
+    steel_stress:
+      value: 500.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    warnings:
+    - no_table_value
+    results:
+      minimum_steel:
+        value: 149.457757
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_area:
+        value: 75000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_depth:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.86
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2510-B4
+  title: High compression
+  kind: boundary
+  source: 'EN 1992-1-1, (7.2): k_c falls to zero.'
+  inputs:
+    loading: bending
+    width: &id001
+      value: 300.0
+      unit: mm
+    height: &id002
+      value: 500.0
+      unit: mm
+    bar_distance: &id003
+      value: 50.0
+      unit: mm
+    steel_stress: &id004
+      value: 280.0
+      unit: MPa
+    concrete_strength: &id005
+      value: 30.0
+      unit: MPa
+    axial_stress:
+      value: 5.0
+      unit: MPa
+  expect:
+    warnings:
+    - pressed_section
+    results:
+      minimum_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      stress_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-2510-R1
+  title: Cracked by the axial tension
+  kind: reject
+  source: σ_c is below −f_ct.
+  inputs:
+    loading: bending
+    width: *id001
+    height: *id002
+    bar_distance: *id003
+    steel_stress: *id004
+    concrete_strength: *id005
+    axial_stress:
+      value: -3.5
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-2510-R2
+  title: Flange in bending
+  kind: reject
+  source: A flange beside the web is in tension.
+  inputs:
+    loading: bending
+    width: *id001
+    height: *id002
+    bar_distance: *id003
+    steel_stress: *id004
+    concrete_strength: *id005
+    part: flange
+  expect_error: invalid_value
+- id: R-2510-R3
+  title: Bars in the middle
+  kind: reject
+  source: a_s is below h/2.
+  inputs:
+    loading: bending
+    width: *id001
+    height: *id002
+    bar_distance:
+      value: 260.0
+      unit: mm
+    steel_stress: *id004
+    concrete_strength: *id005
+  expect_error: invalid_value
+- id: R-2510-R4
+  title: Axial stress with pure tension
+  kind: reject
+  source: Only for bending.
+  inputs:
+    loading: tension
+    width: *id001
+    height: *id002
+    bar_distance: *id003
+    steel_stress: *id004
+    concrete_strength: *id005
+    axial_stress:
+      value: 1.0
+      unit: MPa
+  expect_error: invalid_value

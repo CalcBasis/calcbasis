@@ -1,0 +1,13 @@
+---
+/** Anvil and block as two masses on two springs. Slots: V, ma, mb, k1, k2, aa, ab. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 304" role="img" aria-label="Two masses above each other on springs. A blow hits the upper one.">
+  <Defs />
+  <rect x="150" y="56" width="140" height="50" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="110" y="156" width="220" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M180 106 V110 L187 113.5 L173 120.5 L187 127.5 L173 134.5 L187 141.5 L173 148.5 L180 152 V156" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M260 106 V110 L267 113.5 L253 120.5 L267 127.5 L253 134.5 L267 141.5 L253 148.5 L260 152 V156" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M140 216 V220 L147 223.7 L133 231.0 L147 238.3 L133 245.7 L147 253.0 L133 260.3 L140 264 V268" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M220 216 V220 L227 223.7 L213 231.0 L227 238.3 L213 245.7 L227 253.0 L213 260.3 L220 264 V268" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M300 216 V220 L307 223.7 L293 231.0 L307 238.3 L293 245.7 L307 253.0 L293 260.3 L300 264 V268" fill="none" stroke="#3a4a52" stroke-width="2" /><rect x="90" y="268" width="260" height="30" fill="#efe6d5" /><path d="M90 268 H350" fill="none" stroke="#5c4a1e" stroke-width="2" />{l.V && <line x1="220" y1="10" x2="220" y2="52" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  {l.aa && <line x1="312" y1="64" x2="312" y2="98" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.ab && <line x1="352" y1="170" x2="352" y2="204" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g class="sym"><Sym s={l.ma} x={220} y={86} /><Sym s={l.mb} x={220} y={192} /></g><g class="sym load"><Sym s={l.V} x={230} y={28} /><Sym s={l.k1} x={276} y={136} /><Sym s={l.k2} x={318} y={248} /><Sym s={l.aa} x={326} y={86} /><Sym s={l.ab} x={366} y={192} /></g>
+</svg>

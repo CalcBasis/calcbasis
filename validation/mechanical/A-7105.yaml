@@ -1,0 +1,1143 @@
+calculation: mechanical/A-7105
+cases:
+- id: A-7105-P1
+  title: FAT 36, two stress ranges
+  kind: published
+  source: 'IIW-1823-07, table 4.3-2: N = 9.331e+10/Δσ³ and 4.143e+13/Δσ⁵. D = 10⁵·30³/9.331e+10 + 10⁷·14⁵/4.143e+13 = 0.1588.'
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 30.0
+        unit: MPa
+      cycles:
+        value: 100000.0
+        unit: '1'
+    - stress_range:
+        value: 14.0
+        unit: MPa
+      cycles:
+        value: 10000000.0
+        unit: '1'
+    loading: variable
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 36.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      damage:
+        value: 0.158750915
+        unit: '1'
+        rel_tol: 0.004
+- id: A-7105-P2
+  title: FAT 28, two stress ranges
+  kind: published
+  source: 'IIW-1823-07, table 4.3-2: N = 4.390e+10/Δσ³ and 1.179e+13/Δσ⁵. D = 10⁵·25³/4.390e+10 + 10⁷·10⁵/1.179e+13 = 0.1204.'
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 25.0
+        unit: MPa
+      cycles:
+        value: 100000.0
+        unit: '1'
+    - stress_range:
+        value: 10.0
+        unit: MPa
+      cycles:
+        value: 10000000.0
+        unit: '1'
+    loading: variable
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 28.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      damage:
+        value: 0.120409897
+        unit: '1'
+        rel_tol: 0.004
+- id: A-7105-P3
+  title: FAT 22, two stress ranges
+  kind: published
+  source: 'IIW-1823-07, table 4.3-2: N = 2.130e+10/Δσ³ and 3.531e+12/Δσ⁵. D = 10⁵·20³/2.130e+10 + 10⁷·8⁵/3.531e+12 = 0.1304.'
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 20.0
+        unit: MPa
+      cycles:
+        value: 100000.0
+        unit: '1'
+    - stress_range:
+        value: 8.0
+        unit: MPa
+      cycles:
+        value: 10000000.0
+        unit: '1'
+    loading: variable
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 22.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      damage:
+        value: 0.130359592
+        unit: '1'
+        rel_tol: 0.004
+- id: A-7105-P4
+  title: FAT 18, two stress ranges
+  kind: published
+  source: 'IIW-1823-07, table 4.3-2: N = 1.166e+10/Δσ³ and 1.295e+12/Δσ⁵. D = 10⁵·15³/1.166e+10 + 10⁷·7⁵/1.295e+12 = 0.1587.'
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 15.0
+        unit: MPa
+      cycles:
+        value: 100000.0
+        unit: '1'
+    - stress_range:
+        value: 7.0
+        unit: MPa
+      cycles:
+        value: 10000000.0
+        unit: '1'
+    loading: variable
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 18.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      damage:
+        value: 0.158728895
+        unit: '1'
+        rel_tol: 0.004
+- id: A-7105-P5
+  title: FAT 12, two stress ranges
+  kind: published
+  source: 'IIW-1823-07, table 4.3-2: N = 3.456e+09/Δσ³ and 1.705e+11/Δσ⁵. D = 10⁵·10³/3.456e+09 + 10⁷·5⁵/1.705e+11 = 0.2122.'
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 10.0
+        unit: MPa
+      cycles:
+        value: 100000.0
+        unit: '1'
+    - stress_range:
+        value: 5.0
+        unit: MPa
+      cycles:
+        value: 10000000.0
+        unit: '1'
+    loading: variable
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 12.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      damage:
+        value: 0.212219643
+        unit: '1'
+        rel_tol: 0.004
+- id: A-7105-P6
+  title: FAT 36, constant load below the knee
+  kind: published
+  source: 'IIW-1823-07, table 4.3-2: N = 1.362e36/Δσ²² for a constant load. D = 10⁸·18²²/1.362e36 = 0.3033. The table rounds
+    the knee to 21.1 MPa, which the power of 22 turns into 5 %.'
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 18.0
+        unit: MPa
+      cycles:
+        value: 100000000.0
+        unit: '1'
+    loading: constant
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 36.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      damage:
+        value: 0.303262007
+        unit: '1'
+        rel_tol: 0.06
+- id: A-7105-P7
+  title: Metal without weld
+  kind: published
+  source: 'IIW-1823-07, table 4.3-2, base material FAT 71: D = 10⁵·60⁵/3.623e15 + 10⁷·30⁹/2.548e22 = 0.02919.'
+  inputs:
+    method: base_metal
+    spectrum:
+    - stress_range:
+        value: 60.0
+        unit: MPa
+      cycles:
+        value: 100000.0
+        unit: '1'
+    - stress_range:
+        value: 30.0
+        unit: MPa
+      cycles:
+        value: 10000000.0
+        unit: '1'
+    loading: variable
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 71.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      damage:
+        value: 0.0291877583
+        unit: '1'
+        rel_tol: 0.006
+- id: A-7105-P8
+  title: Shear in a fillet weld
+  kind: published
+  source: 'IIW-1823-07, table 4.3-2, shear FAT 28: D_τ = 10⁶·20⁵/3.442e13 + 10⁸·10⁹/9.223e17 = 0.2014.'
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 5.0
+        unit: MPa
+      cycles:
+        value: 100000.0
+        unit: '1'
+    loading: variable
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 28.0
+      unit: MPa
+    shear_spectrum:
+    - stress_range:
+        value: 20.0
+        unit: MPa
+      cycles:
+        value: 1000000.0
+        unit: '1'
+    - stress_range:
+        value: 10.0
+        unit: MPa
+      cycles:
+        value: 100000000.0
+        unit: '1'
+    shear_class:
+      value: 28.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_damage:
+        value: 0.201393795
+        unit: '1'
+        rel_tol: 0.004
+- id: A-7105-V1
+  title: Stiffener on a girder, varying load
+  kind: hand_calculation
+  source: FAT_d = 28/1.1 = 25.4545 MPa, knee 14.886 MPa. N = 2·10⁶·(25.4545/30)³ = 1.2217e6 and 10⁷·(14.886/10)⁵ = 7.3097e7;
+    D = 0.08185 + 0.06840 = 0.15026 against 0.5.
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 30.0
+        unit: MPa
+      cycles:
+        value: 100000.0
+        unit: '1'
+    - stress_range:
+        value: 10.0
+        unit: MPa
+      cycles:
+        value: 5000000.0
+        unit: '1'
+    loading: variable
+    gamma_m:
+      value: 1.1
+      unit: '1'
+    fat_class:
+      value: 28.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.300518891
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 0.150259445
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage_limit:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 3.32757783
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_range:
+        value: 13.3916986
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 18.6316773
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_class:
+        value: 25.4545455
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7105-V2
+  title: Thick plate and low residual stress
+  kind: hand_calculation
+  source: f_R = 1.2 + 0.4·0.5 = 1.4, t = max(40, 60) = 60 mm, f_t = (25/60)^0.3 = 0.76901.
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 25.0
+        unit: MPa
+      cycles:
+        value: 1000000.0
+        unit: '1'
+    loading: constant
+    gamma_m:
+      value: 1.25
+      unit: '1'
+    fat_class:
+      value: 28.0
+      unit: MPa
+    stress_ratio:
+      value: -0.5
+      unit: '1'
+    residual_stress: low
+    thickness:
+      value: 40.0
+      unit: mm
+    toe_distance:
+      value: 120.0
+      unit: mm
+    joint_kind: attachment_as_welded
+  expect:
+    warnings:
+    - residual_stress
+    results:
+      utilization:
+        value: 0.556995884
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 0.556995884
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 1.7953454
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_range:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 30.3847742
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_class:
+        value: 24.1164113
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 0.769018216
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7105-V3
+  title: Normal and shear stress together
+  kind: hand_calculation
+  source: 'Constant load, 10⁶ cycles: (20/(25·2^(1/3)))² + (12/(28·2^0.2))² = 0.4032 + 0.1392.'
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 20.0
+        unit: MPa
+      cycles:
+        value: 1000000.0
+        unit: '1'
+    loading: constant
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 25.0
+      unit: MPa
+    shear_spectrum:
+    - stress_range:
+        value: 12.0
+        unit: MPa
+      cycles:
+        value: 1000000.0
+        unit: '1'
+    shear_class:
+      value: 28.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.542373196
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 0.256
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 3.90625
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_range:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 31.4980262
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_class:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_damage:
+        value: 0.00239871551
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_equivalent:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 32.1635539
+        unit: MPa
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.542373196
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7105-V4
+  title: Notch stress without a class
+  kind: hand_calculation
+  source: FAT 71 for a radius of 1 mm; N = 2·10⁶·(71/60)³ = 3.3140e6.
+  inputs:
+    method: notch
+    spectrum:
+    - stress_range:
+        value: 60.0
+        unit: MPa
+      cycles:
+        value: 1000000.0
+        unit: '1'
+    loading: constant
+    gamma_m:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - check_metal
+    results:
+      utilization:
+        value: 0.301750994
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 0.301750994
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 3.31399074
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_range:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 89.4543945
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_class:
+        value: 71.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7105-V5
+  title: Medium residual stress and load factor
+  kind: hand_calculation
+  source: f_R = 0.9 + 0.4·0.75 = 1.2, stress ranges times 1.1.
+  inputs:
+    method: hot_spot
+    spectrum:
+    - stress_range:
+        value: 20.0
+        unit: MPa
+      cycles:
+        value: 200000.0
+        unit: '1'
+    - stress_range:
+        value: 12.0
+        unit: MPa
+      cycles:
+        value: 3000000.0
+        unit: '1'
+    loading: variable_mean
+    gamma_m:
+      value: 1.15
+      unit: '1'
+    fat_class:
+      value: 40.0
+      unit: MPa
+    gamma_f:
+      value: 1.1
+      unit: '1'
+    stress_ratio:
+      value: -0.75
+      unit: '1'
+    residual_stress: medium
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    warnings:
+    - residual_stress
+    results:
+      utilization:
+        value: 0.128850193
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 0.0257700386
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage_limit:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 7.76095074
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_range:
+        value: 20.3488755
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 35.6864545
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_class:
+        value: 41.7391304
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7105-X1
+  title: Mixed ranges against equation (4.4)
+  kind: cross_check
+  source: 'Equation (4.4) with the knee: {1/0.5·(Σn_i·Δσ_i³ + Δσ_L^(3−5)·Σn_j·Δσ_j⁵)/Σn}^(1/3), result above the knee.'
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 35.0
+        unit: MPa
+      cycles:
+        value: 800000.0
+        unit: '1'
+    - stress_range:
+        value: 12.0
+        unit: MPa
+      cycles:
+        value: 500000.0
+        unit: '1'
+    loading: variable
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 28.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      equivalent_range:
+        value: 37.6766453
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-7105-X2
+  title: All ranges below the knee, equation (4.5)
+  kind: cross_check
+  source: '{1/0.5·Σn_j·Δσ_j⁵/Σn}^(1/5).'
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 10.0
+        unit: MPa
+      cycles:
+        value: 10000000.0
+        unit: '1'
+    - stress_range:
+        value: 8.0
+        unit: MPa
+      cycles:
+        value: 30000000.0
+        unit: '1'
+    loading: variable
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 28.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_range:
+        value: 9.98298218
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-7105-B1
+  title: The metal without weld governs
+  kind: boundary
+  source: 'FAT 50 at 150 MPa: the weld would last 2·10⁶/27 = 74 074 cycles, the metal 2·10⁶·(71/150)⁵ = 47 520.'
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 150.0
+        unit: MPa
+      cycles:
+        value: 20000.0
+        unit: '1'
+    loading: constant
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.420886069
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 0.420886069
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 2.37593989
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_range:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 178.343937
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_class:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7105-B2
+  title: Curve of the 7000 series
+  kind: boundary
+  source: 2·10⁶·(80/150)⁵ = 86 302 cycles for the metal, so the weld governs.
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 150.0
+        unit: MPa
+      cycles:
+        value: 20000.0
+        unit: '1'
+    loading: constant
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 50.0
+      unit: MPa
+    alloy: '7000'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.27
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 0.27
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 3.7037037
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_range:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 200.950915
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_class:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7105-B3
+  title: R below −1
+  kind: boundary
+  source: The factor stays 1.6.
+  inputs:
+    method: base_metal
+    spectrum:
+    - stress_range:
+        value: 60.0
+        unit: MPa
+      cycles:
+        value: 1000000.0
+        unit: '1'
+    loading: constant
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 71.0
+      unit: MPa
+    stress_ratio:
+      value: -2.0
+      unit: '1'
+    residual_stress: low
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 9.47266628e-05
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 9.47266628e-05
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 10556.6899
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_range:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 130.492133
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_class:
+        value: 113.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7105-B4
+  title: High R gives no gain
+  kind: boundary
+  source: 'R = 0.6 > 0.5: f_R = 1.'
+  inputs:
+    method: base_metal
+    spectrum:
+    - stress_range:
+        value: 50.0
+        unit: MPa
+      cycles:
+        value: 1000000.0
+        unit: '1'
+    loading: constant
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 71.0
+      unit: MPa
+    stress_ratio:
+      value: 0.6
+      unit: '1'
+    residual_stress: low
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0531036586
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 0.0531036586
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 18.8310943
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_range:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 81.5575832
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_class:
+        value: 71.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7105-B5
+  title: Plate of 25 mm
+  kind: boundary
+  source: Up to 25 mm there is no reduction.
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 20.0
+        unit: MPa
+      cycles:
+        value: 1000000.0
+        unit: '1'
+    loading: constant
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 28.0
+      unit: MPa
+    thickness:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.182215743
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 0.182215743
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 5.488
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_range:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 35.2777894
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_class:
+        value: 28.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7105-B6
+  title: Few cycles, high stress
+  kind: boundary
+  source: 200 MPa > 1.5·120 MPa; 9000 cycles.
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 200.0
+        unit: MPa
+      cycles:
+        value: 9000.0
+        unit: '1'
+    loading: constant
+    gamma_m:
+      value: 1.0
+      unit: '1'
+    fat_class:
+      value: 36.0
+      unit: MPa
+    proof_strength:
+      value: 120.0
+      unit: MPa
+  expect:
+    warnings:
+    - beyond_elastic
+    - low_cycles
+    results:
+      utilization:
+        value: 0.798124695
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 0.798124695
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 1.25293705
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_range:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 209.226093
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_class:
+        value: 36.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7105-R1
+  title: No class
+  kind: reject
+  source: Nominal stress needs a class.
+  inputs:
+    method: nominal
+    spectrum: &id002
+    - stress_range:
+        value: 20.0
+        unit: MPa
+      cycles:
+        value: 1000000.0
+        unit: '1'
+    loading: constant
+    gamma_m: &id001
+      value: 1.0
+      unit: '1'
+  expect_error: missing_input
+- id: A-7105-R2
+  title: Constant load with two ranges
+  kind: reject
+  source: Two ranges are a variable load.
+  inputs:
+    method: nominal
+    spectrum:
+    - stress_range:
+        value: 20.0
+        unit: MPa
+      cycles:
+        value: 1000000.0
+        unit: '1'
+    - stress_range:
+        value: 10.0
+        unit: MPa
+      cycles:
+        value: 1000000.0
+        unit: '1'
+    loading: constant
+    gamma_m: *id001
+    fat_class:
+      value: 28.0
+      unit: MPa
+  expect_error: invalid_value
+- id: A-7105-R3
+  title: Thick plate without the kind of joint
+  kind: reject
+  source: The exponent depends on it.
+  inputs:
+    method: nominal
+    spectrum: *id002
+    loading: constant
+    gamma_m: *id001
+    fat_class:
+      value: 28.0
+      unit: MPa
+    thickness:
+      value: 40.0
+      unit: mm
+  expect_error: missing_input
+- id: A-7105-R4
+  title: Shear without a class
+  kind: reject
+  source: Shear needs its own class.
+  inputs:
+    method: nominal
+    spectrum: *id002
+    loading: constant
+    gamma_m: *id001
+    fat_class:
+      value: 28.0
+      unit: MPa
+    shear_spectrum:
+    - stress_range:
+        value: 20.0
+        unit: MPa
+      cycles:
+        value: 1000000.0
+        unit: '1'
+  expect_error: missing_input

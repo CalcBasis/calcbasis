@@ -1,0 +1,344 @@
+calculation: mechanical/A-3604
+cases:
+- id: A-3604-P1
+  title: 5050-H34 tube, 10 in, wall 0.050 in
+  kind: published
+  source: 'Kissell lecture, slides 102, 103: λ = 108 = λ_2, F_s/Ω = 3.4 ksi. The slide takes R = 5 in; here R is at mid-thickness.'
+  inputs:
+    outer_diameter:
+      value: 254.0
+      unit: mm
+    thickness:
+      value: 1.27
+      unit: mm
+    length:
+      value: 2438.4
+      unit: mm
+    temper: other
+    tensile_yield:
+      value: 137.8951459
+      unit: MPa
+    tensile_ultimate:
+      value: 172.3689323
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 108.0
+        unit: '1'
+        rel_tol: 0.02
+      second_limit:
+        value: 108.0
+        unit: '1'
+        rel_tol: 0.02
+      available_stress:
+        value: 23.4421748
+        unit: MPa
+        rel_tol: 0.02
+- id: A-3604-P2
+  title: 6351-T6 tube
+  kind: published
+  source: 'Errata 1 of the manual, table 2-23 (6351-T6), torsion: F/Ω = 17.5 − 0.117·λ from 34.7 to 61. D = 6, t = 0.125,
+    L = 40 in.'
+  inputs:
+    outer_diameter:
+      value: 152.4
+      unit: mm
+    thickness:
+      value: 3.175
+      unit: mm
+    length:
+      value: 1016.0
+      unit: mm
+    temper: aged
+    tensile_yield:
+      value: 255.1060198
+      unit: MPa
+    tensile_ultimate:
+      value: 289.5798063
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      available_stress:
+        value: 88.333085
+        unit: MPa
+        rel_tol: 0.012
+      first_limit:
+        value: 34.7
+        unit: '1'
+        rel_tol: 0.012
+      second_limit:
+        value: 61.0
+        unit: '1'
+        rel_tol: 0.012
+- id: A-3604-V1
+  title: Mast in 6061-T6
+  kind: hand_calculation
+  source: 'D = 8, t = 0.1, L = 120 in: elastic buckling of the wall.'
+  inputs:
+    outer_diameter:
+      value: 203.2
+      unit: mm
+    thickness:
+      value: 2.54
+      unit: mm
+    length:
+      value: 3048.0
+      unit: mm
+    temper: aged
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_ultimate:
+      value: 262.0007771
+      unit: MPa
+    torque:
+      value: 4.519393161
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      available_torque:
+        value: 9.21474419
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_stress:
+        value: 58.0766273
+        unit: MPa
+        rel_tol: 2.0e-06
+      nominal_stress:
+        value: 95.8264351
+        unit: MPa
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 67.7512356
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_limit:
+        value: 35.2919396
+        unit: '1'
+        rel_tol: 2.0e-06
+      second_limit:
+        value: 63.1570614
+        unit: '1'
+        rel_tol: 2.0e-06
+      polar_inertia:
+        value: 16120392.2
+        unit: mm**4
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.490452374
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3604-V2
+  title: Thick tube, factored loads
+  kind: hand_calculation
+  source: Rupture 0.75·0.6·38 = 17.1 ksi against 0.90·21 = 18.9 ksi.
+  inputs:
+    outer_diameter:
+      value: 101.6
+      unit: mm
+    thickness:
+      value: 12.7
+      unit: mm
+    length:
+      value: 1524.0
+      unit: mm
+    temper: aged
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_ultimate:
+      value: 262.0007771
+      unit: MPa
+    method: lrfd
+    torque:
+      value: 11.2984829
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      available_torque:
+        value: 16.5967935
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_stress:
+        value: 117.90035
+        unit: MPa
+        rel_tol: 2.0e-06
+      nominal_stress:
+        value: 144.789903
+        unit: MPa
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 15.3539042
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_limit:
+        value: 35.2919396
+        unit: '1'
+        rel_tol: 2.0e-06
+      second_limit:
+        value: 63.1570614
+        unit: '1'
+        rel_tol: 2.0e-06
+      polar_inertia:
+        value: 7151099.31
+        unit: mm**4
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.680762998
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3604-V3
+  title: Overloaded
+  kind: hand_calculation
+  source: 5052-H32.
+  inputs:
+    outer_diameter:
+      value: 127.0
+      unit: mm
+    thickness:
+      value: 3.175
+      unit: mm
+    length:
+      value: 1219.2
+      unit: mm
+    temper: other
+    tensile_yield:
+      value: 158.5794177
+      unit: MPa
+    tensile_ultimate:
+      value: 213.7374761
+      unit: MPa
+    torque:
+      value: 9.038786322
+      unit: kN*m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      available_torque:
+        value: 4.30213921
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_stress:
+        value: 57.6652428
+        unit: MPa
+        rel_tol: 2.0e-06
+      nominal_stress:
+        value: 95.1476506
+        unit: MPa
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 39.1060349
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_limit:
+        value: 41.8012772
+        unit: '1'
+        rel_tol: 2.0e-06
+      second_limit:
+        value: 100.068374
+        unit: '1'
+        rel_tol: 2.0e-06
+      polar_inertia:
+        value: 4737443.67
+        unit: mm**4
+        rel_tol: 2.0e-06
+      utilization:
+        value: 2.1009981
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3604-B1
+  title: Very short tube
+  kind: boundary
+  source: Yielding.
+  inputs:
+    outer_diameter:
+      value: 152.4
+      unit: mm
+    thickness:
+      value: 6.35
+      unit: mm
+    length:
+      value: 152.4
+      unit: mm
+    temper: aged
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_ultimate:
+      value: 262.0007771
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      available_torque:
+        value: 16.4684504
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_stress:
+        value: 80.6156237
+        unit: MPa
+        rel_tol: 2.0e-06
+      nominal_stress:
+        value: 144.789903
+        unit: MPa
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 16.0403004
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_limit:
+        value: 35.2919396
+        unit: '1'
+        rel_tol: 2.0e-06
+      second_limit:
+        value: 63.1570614
+        unit: '1'
+        rel_tol: 2.0e-06
+      polar_inertia:
+        value: 15566410.8
+        unit: mm**4
+        rel_tol: 2.0e-06
+- id: A-3604-R1
+  title: Solid bar
+  kind: reject
+  source: t = D/2.
+  inputs:
+    outer_diameter: &id001
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 50.0
+      unit: mm
+    length: &id002
+      value: 1000.0
+      unit: mm
+    temper: aged
+    tensile_yield: &id003
+      value: 240.0
+      unit: MPa
+    tensile_ultimate:
+      value: 262.0
+      unit: MPa
+  expect_error: invalid_value
+- id: A-3604-R2
+  title: Strengths swapped
+  kind: reject
+  source: F_tu < F_ty.
+  inputs:
+    outer_diameter: *id001
+    thickness:
+      value: 5.0
+      unit: mm
+    length: *id002
+    temper: aged
+    tensile_yield: *id003
+    tensile_ultimate:
+      value: 200.0
+      unit: MPa
+  expect_error: invalid_value

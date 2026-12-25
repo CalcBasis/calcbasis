@@ -1,0 +1,132 @@
+calculation: mechanical/H-1007
+cases:
+- id: H-1007-V1
+  title: Six steel pins per square metre
+  kind: hand_calculation
+  source: The conductivities are weighted with the areas.
+  inputs:
+    thickness: 100 mm
+    conductivity: 0.04 W/(m*K)
+    fastener_conductivity: 50 W/(m*K)
+    fastener_diameter: 8 mm
+    fastener_density: 6 1/m**2
+    film_1: 0.13 m**2*K/W
+    film_2: 0.04 m**2*K/W
+    temperature_difference: 40 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      share:
+        value: 0.000301592895
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_conductivity:
+        value: 0.055067581
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      clear_transmittance:
+        value: 0.374531835
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      transmittance:
+        value: 0.503537229
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      added_share:
+        value: 0.344444402
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_transmittance:
+        value: 0.021500899
+        unit: W/K
+        rel_tol: 1.0e-06
+      equal_thickness:
+        value: 137.668953
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 20.1414892
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-1007-V2
+  title: Spacers of plastic given by their share
+  kind: hand_calculation
+  source: k_e = 0.03 x 0.98 + 0.25 x 0.02.
+  inputs:
+    thickness: 80 mm
+    conductivity: 0.03 W/(m*K)
+    fastener_conductivity: 0.25 W/(m*K)
+    area_share: 0.02
+  expect:
+    no_warnings: true
+    results:
+      equivalent_conductivity:
+        value: 0.0344
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      transmittance:
+        value: 0.43
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      added_share:
+        value: 0.146666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-1007-B1
+  title: Bolts carry most of the heat
+  kind: boundary
+  source: 0.1 % of copper.
+  inputs:
+    thickness: 100 mm
+    conductivity: 0.04 W/(m*K)
+    fastener_conductivity: 400 W/(m*K)
+    area_share: 0.001
+  expect:
+    warnings:
+    - strong_bridge
+    results:
+      equivalent_conductivity:
+        value: 0.43996
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-1007-B2
+  title: No fasteners
+  kind: boundary
+  source: Nothing is added.
+  inputs:
+    thickness: 100 mm
+    conductivity: 0.04 W/(m*K)
+    fastener_conductivity: 400 W/(m*K)
+    area_share: 0
+  expect:
+    results:
+      added_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      equal_thickness:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-1007-R1
+  title: Share and number together
+  kind: reject
+  source: One fixes the other.
+  inputs:
+    thickness: 100 mm
+    conductivity: 0.04 W/(m*K)
+    fastener_conductivity: 50 W/(m*K)
+    area_share: 0.001
+    fastener_diameter: 8 mm
+    fastener_density: 6 1/m**2
+  expect_error: invalid_value
+- id: H-1007-R2
+  title: Diameter without number
+  kind: reject
+  source: Both are needed.
+  inputs:
+    thickness: 100 mm
+    conductivity: 0.04 W/(m*K)
+    fastener_conductivity: 50 W/(m*K)
+    fastener_diameter: 8 mm
+  expect_error: missing_input

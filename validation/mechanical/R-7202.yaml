@@ -1,0 +1,319 @@
+calculation: mechanical/R-7202
+cases:
+- id: R-7202-V1
+  title: Class two
+  kind: hand_calculation
+  source: 600/50 = 12 MPa, less 10 MPa of prestress leaves 2 MPa of tension.
+  inputs:
+    crack_class: two
+    concrete: C40
+    moment:
+      value: 600.0
+      unit: kN*m
+    section_modulus:
+      value: 50000000.0
+      unit: mm**3
+    section_area:
+      value: 350000.0
+      unit: mm**2
+    prestress:
+      value: 10.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      net_stress:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 2.39
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zero_moment:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_prestress:
+        value: 9.61
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7202-V2
+  title: Class one with an axial pull
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 7.1.1 and 7.1.5.
+  inputs:
+    crack_class: one
+    concrete: C50
+    moment:
+      value: 500.0
+      unit: kN*m
+    section_modulus:
+      value: 60000000.0
+      unit: mm**3
+    section_area:
+      value: 400000.0
+      unit: mm**2
+    prestress:
+      value: 11.0
+      unit: MPa
+    axial_force:
+      value: 300.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      net_stress:
+        value: -1.91666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      edge_stress:
+        value: 9.08333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 82.5757576
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_prestress:
+        value: 9.08333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      zero_moment:
+        value: 615.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-7202-V3
+  title: Quasi-permanent load in environment 2a
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 7.1.1 and 7.1.5.
+  inputs:
+    crack_class: three_2a
+    concrete: C40
+    moment:
+      value: 520.0
+      unit: kN*m
+    section_modulus:
+      value: 50000000.0
+      unit: mm**3
+    section_area:
+      value: 350000.0
+      unit: mm**2
+    prestress:
+      value: 9.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      net_stress:
+        value: 1.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 2.39
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 10.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 91.3081651
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_prestress:
+        value: 8.01
+        unit: MPa
+        rel_tol: 1.0e-06
+      zero_moment:
+        value: 450.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-7202-B1
+  title: Stress of just zero
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 7.1.1 and 7.1.5.
+  inputs:
+    crack_class: one
+    concrete: C40
+    moment:
+      value: 500.0
+      unit: kN*m
+    section_modulus:
+      value: 50000000.0
+      unit: mm**3
+    section_area:
+      value: 350000.0
+      unit: mm**2
+    prestress:
+      value: 10.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      net_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      stress_limit:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      edge_stress:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_prestress:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zero_moment:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-7202-B2
+  title: Class one with tension
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 7.1.1 and 7.1.5.
+  inputs:
+    crack_class: one
+    concrete: C40
+    moment:
+      value: 600.0
+      unit: kN*m
+    section_modulus:
+      value: 50000000.0
+      unit: mm**3
+    section_area:
+      value: 350000.0
+      unit: mm**2
+    prestress:
+      value: 10.0
+      unit: MPa
+  expect:
+    warnings:
+    - tension_too_high
+    results:
+      net_stress:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      edge_stress:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_prestress:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zero_moment:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-7202-B3
+  title: Class two above f_tk
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 7.1.1 and 7.1.5.
+  inputs:
+    crack_class: two
+    concrete: C40
+    moment:
+      value: 700.0
+      unit: kN*m
+    section_modulus:
+      value: 50000000.0
+      unit: mm**3
+    section_area:
+      value: 350000.0
+      unit: mm**2
+    prestress:
+      value: 10.0
+      unit: MPa
+  expect:
+    warnings:
+    - tension_too_high
+    results:
+      net_stress:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 2.39
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 14.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 112.99435
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_prestress:
+        value: 11.61
+        unit: MPa
+        rel_tol: 1.0e-06
+      zero_moment:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-7202-R1
+  title: No section modulus
+  kind: reject
+  source: The stress needs it.
+  inputs:
+    crack_class: one
+    concrete: C40
+    moment:
+      value: 500.0
+      unit: kN*m
+    section_modulus:
+      value: 0.0
+      unit: mm**3
+    section_area:
+      value: 350000.0
+      unit: mm**2
+    prestress:
+      value: 10.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-7202-R2
+  title: No prestress
+  kind: reject
+  source: This check is for prestressed members.
+  inputs:
+    crack_class: one
+    concrete: C40
+    moment:
+      value: 500.0
+      unit: kN*m
+    section_modulus:
+      value: 50000000.0
+      unit: mm**3
+    section_area:
+      value: 350000.0
+      unit: mm**2
+    prestress:
+      value: 0.0
+      unit: MPa
+  expect_error: out_of_scope

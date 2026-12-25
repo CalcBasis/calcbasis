@@ -1,0 +1,14 @@
+---
+/** Beam with the line of the tension in its bars. Slots: al, F, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 266" role="img" aria-label="A beam above, and the pull in its bars below. The dashed line is the pull from bending, and the full line lies farther out.">
+  <Defs />
+  <rect x="40" y="30" width="370" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M46 80 H404" stroke="#2f6f8f" stroke-width="4" /><path d="M56 80 L102 36 M106 80 L152 36 M156 80 L202 36" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" fill="none" /><path d="M60 92 L48 112 H72 Z" fill="#8fa0a8" /><line x1="60" y1="138" x2="60" y2="116" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M60 150 H410" stroke="#14232b" stroke-width="1.6" /><path d="M60 150 Q190 246 410 250" stroke="#14232b" stroke-width="1.6" stroke-dasharray="6 4" fill="none" /><path d="M60 180 Q150 246 330 250 H410" stroke="#b93a0a" stroke-width="2.4" fill="none" /><path d="M60 150 V180" stroke="#b93a0a" stroke-width="2.4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.al && <g><path d="M106 206 H146" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<path d="M380 152 V248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.al} x={150} y={196} /></g><g class="sym load"><Sym s={l.V} x={22} y={132} /><Sym s={l.F} x={388} y={206} /></g><text x="250" y="178" text-anchor="middle" font-size="13" fill="#3a4a52">pull in the bars</text>
+</svg>

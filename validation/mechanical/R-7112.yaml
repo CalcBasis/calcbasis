@@ -1,0 +1,436 @@
+calculation: mechanical/R-7112
+cases:
+- id: R-7112-V1
+  title: Grouted beam
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 10.1.15, 10.1.17 and 7.2.3, equations by hand.
+  inputs:
+    strength_moment:
+      value: 1500.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    section_modulus:
+      value: 62000000.0
+      unit: mm**3
+    prestress:
+      value: 9.5
+      unit: MPa
+    member: bonded
+    concrete: C40
+    steel: HRB400
+    shape: rectangle
+    crack_class: two
+  expect:
+    no_warnings: true
+    results:
+      cracking_moment:
+        value: 777.33678
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 51.822452
+        unit: percent
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.271
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7112-V2
+  title: Unbonded beam, bars take a quarter of the pull
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 10.1.15, 10.1.17 and 7.2.3, equations by hand.
+  inputs:
+    strength_moment:
+      value: 900.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    section_modulus:
+      value: 36000000.0
+      unit: mm**3
+    prestress:
+      value: 7.0
+      unit: MPa
+    member: unbonded_beam
+    concrete: C40
+    steel: HRB400
+    shape: rectangle
+    crack_class: two
+    tendon_area:
+      value: 980.0
+      unit: mm**2
+    tendon_stress:
+      value: 1150.0
+      unit: MPa
+    tendon_depth:
+      value: 700.0
+      unit: mm
+    bar_depth:
+      value: 755.0
+      unit: mm
+    bar_area:
+      value: 1520.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      cracking_moment:
+        value: 365.3577
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 40.5953
+        unit: percent
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.3175
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_steel:
+        value: 967.500613
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 967.500613
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 63.6513561
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7112-V3
+  title: Unbonded slab strip
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 10.1.15, 10.1.17 and 7.2.3, equations by hand.
+  inputs:
+    strength_moment:
+      value: 95.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 200.0
+      unit: mm
+    section_modulus:
+      value: 6800000.0
+      unit: mm**3
+    prestress:
+      value: 3.2
+      unit: MPa
+    member: unbonded_slab
+    concrete: C35
+    steel: HRB400
+    shape: rectangle
+    crack_class: two
+    bar_area:
+      value: 565.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      cracking_moment:
+        value: 44.948
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 47.3136842
+        unit: percent
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 70.7964602
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7112-V4
+  title: I-section with thin flanges and HRB500
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 10.1.15, 10.1.17 and 7.2.3, equations by hand.
+  inputs:
+    strength_moment:
+      value: 2400.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 1400.0
+      unit: mm
+    section_modulus:
+      value: 130000000.0
+      unit: mm**3
+    prestress:
+      value: 6.5
+      unit: MPa
+    member: unbonded_beam
+    concrete: C50
+    steel: HRB500
+    shape: i_thin
+    crack_class: two
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    tendon_stress:
+      value: 1200.0
+      unit: MPa
+    tendon_depth:
+      value: 1250.0
+      unit: mm
+    bar_depth:
+      value: 1350.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cracking_moment:
+        value: 1209.03714
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 50.3765476
+        unit: percent
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.06071429
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_steel:
+        value: 1191.99659
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1191.99659
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7112-B1
+  title: Class one with exactly 75 %
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 10.1.15, 10.1.17 and 7.2.3, equations by hand.
+  inputs:
+    strength_moment:
+      value: 900.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    section_modulus:
+      value: 36000000.0
+      unit: mm**3
+    prestress:
+      value: 7.0
+      unit: MPa
+    member: unbonded_beam
+    concrete: C40
+    steel: HRB400
+    shape: rectangle
+    crack_class: one
+    tendon_area:
+      value: 980.0
+      unit: mm**2
+    tendon_stress:
+      value: 1150.0
+      unit: MPa
+    tendon_depth:
+      value: 700.0
+      unit: mm
+    bar_depth:
+      value: 755.0
+      unit: mm
+    tendon_share:
+      value: 75.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      cracking_moment:
+        value: 365.3577
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 40.5953
+        unit: percent
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.3175
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 720.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7112-B2
+  title: Height below 400 mm, brittle
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 10.1.15, 10.1.17 and 7.2.3, equations by hand.
+  inputs:
+    strength_moment:
+      value: 60.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 250.0
+      unit: mm
+    section_modulus:
+      value: 10500000.0
+      unit: mm**3
+    prestress:
+      value: 3.0
+      unit: MPa
+    member: bonded
+    concrete: C40
+    steel: HRB400
+    shape: rectangle
+    crack_class: two
+  expect:
+    warnings:
+    - brittle
+    results:
+      cracking_moment:
+        value: 70.39725
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 117.32875
+        unit: percent
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.55
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7112-B3
+  title: Too few bars
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 10.1.15, 10.1.17 and 7.2.3, equations by hand.
+  inputs:
+    strength_moment:
+      value: 95.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 200.0
+      unit: mm
+    section_modulus:
+      value: 6800000.0
+      unit: mm**3
+    prestress:
+      value: 3.2
+      unit: MPa
+    member: unbonded_slab
+    concrete: C35
+    steel: HRB400
+    shape: rectangle
+    crack_class: two
+    bar_area:
+      value: 300.0
+      unit: mm**2
+  expect:
+    warnings:
+    - too_little_steel
+    results:
+      cracking_moment:
+        value: 44.948
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 47.3136842
+        unit: percent
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 133.333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7112-R1
+  title: Unbonded beam without the tendon stress
+  kind: reject
+  source: It is needed.
+  inputs:
+    strength_moment:
+      value: 900.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    section_modulus:
+      value: 36000000.0
+      unit: mm**3
+    prestress:
+      value: 7.0
+      unit: MPa
+    member: unbonded_beam
+    concrete: C40
+    steel: HRB400
+    shape: rectangle
+    crack_class: two
+    tendon_area:
+      value: 980.0
+      unit: mm**2
+    tendon_depth:
+      value: 700.0
+      unit: mm
+    bar_depth:
+      value: 755.0
+      unit: mm
+  expect_error: missing_input
+- id: R-7112-R2
+  title: Share above 100 %
+  kind: reject
+  source: This cannot be.
+  inputs:
+    strength_moment:
+      value: 1500.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    section_modulus:
+      value: 62000000.0
+      unit: mm**3
+    prestress:
+      value: 9.5
+      unit: MPa
+    member: bonded
+    concrete: C40
+    steel: HRB400
+    shape: rectangle
+    crack_class: two
+    tendon_share:
+      value: 120.0
+      unit: percent
+  expect_error: out_of_scope

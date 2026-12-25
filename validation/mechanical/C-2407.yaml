@@ -1,0 +1,221 @@
+calculation: mechanical/C-2407
+cases:
+- id: C-2407-V1
+  title: Tower footing in dense clay backfill
+  kind: hand_calculation
+  source: Soil body as a stack of 20000 slices with sides at 25°.
+  inputs:
+    uplift:
+      value: 400.0
+      unit: kN
+    base_width:
+      value: 2.4
+      unit: m
+    uplift_depth:
+      value: 3.0
+      unit: m
+    footing_volume:
+      value: 0.5
+      unit: m**3
+    footing_weight:
+      value: 60.0
+      unit: kN
+    soil: hard_clay
+  expect:
+    results:
+      soil_volume:
+        value: 45.2524328
+        unit: m**3
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 760.791357
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 423.252821
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_depth:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      top_width:
+        value: 5.19784595
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2407-V2
+  title: Round footing below the critical depth, with a horizontal force
+  kind: hand_calculation
+  source: Soil body of slices over 1.5·d and a straight column below it; H/F = 0.4 gives 0.9.
+  inputs:
+    uplift:
+      value: 100.0
+      unit: kN
+    base_width:
+      value: 1.5
+      unit: m
+    uplift_depth:
+      value: 4.0
+      unit: m
+    footing_volume:
+      value: 0.8
+      unit: m**3
+    footing_weight:
+      value: 40.0
+      unit: kN
+    shape: round
+    horizontal_force:
+      value: 40.0
+      unit: kN
+    soil: plastic_clay
+  expect:
+    results:
+      soil_volume:
+        value: 12.9902907
+        unit: m**3
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 175.540186
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_depth:
+        value: 2.25
+        unit: m
+        rel_tol: 1.0e-06
+      capacity:
+        value: 116.341522
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.859538353
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2407-B1
+  title: 'Loose fill: straight column only'
+  kind: boundary
+  source: 'Uplift angle 0: 2·2·2 m³ of soil at 15 kN/m³.'
+  inputs:
+    uplift:
+      value: 120.0
+      unit: kN
+    base_width:
+      value: 2.0
+      unit: m
+    uplift_depth:
+      value: 2.0
+      unit: m
+    footing_volume:
+      value: 0.0
+      unit: m**3
+    footing_weight:
+      value: 56.0
+      unit: kN
+    soil: loose
+  expect:
+    warnings:
+    - uplift
+    results:
+      soil_volume:
+        value: 8.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2407-B2
+  title: Horizontal force equal to the uplift, steep slab
+  kind: boundary
+  source: 0.75·0.8 = 0.6.
+  inputs:
+    uplift:
+      value: 100.0
+      unit: kN
+    base_width:
+      value: 2.0
+      unit: m
+    uplift_depth:
+      value: 3.0
+      unit: m
+    footing_volume:
+      value: 0.0
+      unit: m**3
+    footing_weight:
+      value: 0.0
+      unit: kN
+    horizontal_force:
+      value: 100.0
+      unit: kN
+    slab_angle:
+      value: 40.0
+      unit: deg
+    soil: fine_sand
+  expect:
+    results:
+      reduction:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 365.972774
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-2407-R1
+  title: Too deep for the method
+  kind: reject
+  source: h_t/b = 5 in clay; the limit is 4.5.
+  inputs:
+    uplift:
+      value: 100.0
+      unit: kN
+    base_width:
+      value: 1.0
+      unit: m
+    uplift_depth:
+      value: 5.0
+      unit: m
+    footing_volume:
+      value: 0.2
+      unit: m**3
+    footing_weight:
+      value: 10.0
+      unit: kN
+    soil: hard_clay
+  expect_error: out_of_scope
+- id: C-2407-R2
+  title: Horizontal force larger than the uplift
+  kind: reject
+  source: H/F = 1.5.
+  inputs:
+    uplift:
+      value: 100.0
+      unit: kN
+    base_width:
+      value: 2.0
+      unit: m
+    uplift_depth:
+      value: 3.0
+      unit: m
+    footing_volume:
+      value: 0.2
+      unit: m**3
+    footing_weight:
+      value: 10.0
+      unit: kN
+    horizontal_force:
+      value: 150.0
+      unit: kN
+    soil: hard_clay
+  expect_error: out_of_scope

@@ -1,0 +1,160 @@
+calculation: mechanical/A-1304
+cases:
+- id: A-1304-V1
+  title: At the proof strength
+  kind: hand_calculation
+  source: Strain 200/70000 + 0.002 = 0.0048571; slope 1/(1/70000 + 0.002·20/200) = 4666.7 MPa.
+  inputs:
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    exponent:
+      value: 20.0
+      unit: '1'
+    stress:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strain:
+        value: 0.00485714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      secant_modulus:
+        value: 41176.4706
+        unit: MPa
+        rel_tol: 1.0e-06
+      tangent_modulus:
+        value: 4666.66667
+        unit: MPa
+        rel_tol: 1.0e-06
+      reduced_modulus:
+        value: 11791.4762
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1304-V2
+  title: Slope found from two strains
+  kind: cross_check
+  source: Difference of the strains at 169.99 and 170.01 MPa.
+  inputs:
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    exponent:
+      value: 20.0
+      unit: '1'
+    stress:
+      value: 170.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tangent_modulus:
+        value: 42724.8075
+        unit: MPa
+        rel_tol: 1.0e-05
+      secant_modulus:
+        value: 67834.7413
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1304-V3
+  title: Buckling of struts with slenderness 40
+  kind: cross_check
+  source: Bisection on σ·λ² = π²·E_t(σ).
+  inputs:
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    exponent:
+      value: 20.0
+      unit: '1'
+    stress:
+      value: 100.0
+      unit: MPa
+    slenderness:
+      value: 40.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      buckling_stress:
+        value: 177.397602
+        unit: MPa
+        rel_tol: 1.0e-06
+      elastic_buckling_stress:
+        value: 431.795193
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1304-V4
+  title: Slender strut stays elastic
+  kind: hand_calculation
+  source: 'λ = 120: π²·70000/14400 = 47.98 MPa; the plastic strain there is far below 10⁻¹⁰.'
+  inputs:
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    exponent:
+      value: 20.0
+      unit: '1'
+    stress:
+      value: 10.0
+      unit: MPa
+    slenderness:
+      value: 120.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      buckling_stress:
+        value: 47.9772436
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: A-1304-B1
+  title: No stress
+  kind: boundary
+  source: All moduli equal E.
+  inputs:
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    exponent:
+      value: 20.0
+      unit: '1'
+    stress:
+      value: 0.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      secant_modulus:
+        value: 70000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tangent_modulus:
+        value: 70000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      reduced_modulus:
+        value: 70000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      strain:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-1304-R1
+  title: Exponent below 1
+  kind: reject
+  source: 0.5 is outside the range.
+  inputs:
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    exponent:
+      value: 0.5
+      unit: '1'
+    stress:
+      value: 100.0
+      unit: MPa
+  expect_error: out_of_scope

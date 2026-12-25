@@ -1,0 +1,343 @@
+calculation: mechanical/R-9504
+cases:
+- id: R-9504-V1
+  title: Frame storey
+  kind: hand_calculation
+  source: (9000 + 9600)/3.1 = 6000 kN; 6000/6400 = 0.9375.
+  inputs:
+    strength_above:
+      value: 6400.0
+      unit: kN
+    column_moment_top:
+      value: 9000.0
+      unit: kN*m
+    column_moment_bottom:
+      value: 9600.0
+      unit: kN*m
+    clear_height:
+      value: 3.1
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 6000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 0.9375
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_strength:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: R-9504-V2
+  title: Frame with walls
+  kind: hand_calculation
+  source: JGJ 3-2010, 3.5.3 and 3.5.8, worked by hand
+  inputs:
+    strength_above:
+      value: 21000.0
+      unit: kN
+    column_moment_top:
+      value: 7000.0
+      unit: kN*m
+    column_moment_bottom:
+      value: 7400.0
+      unit: kN*m
+    clear_height:
+      value: 2.9
+      unit: m
+    other_strength:
+      value: 14500.0
+      unit: kN
+    shear:
+      value: 6000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 19465.5172
+        unit: kN
+        rel_tol: 1.0e-06
+      column_strength:
+        value: 4965.51724
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 0.926929392
+        unit: '1'
+        rel_tol: 1.0e-06
+      wanted_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 70.1240035
+        unit: percent
+        rel_tol: 1.0e-06
+      missing_strength:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shear_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raised_shear:
+        value: 6000.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-9504-V3
+  title: Walls only, class b
+  kind: hand_calculation
+  source: JGJ 3-2010, 3.5.3 and 3.5.8, worked by hand
+  inputs:
+    strength_above:
+      value: 30000.0
+      unit: kN
+    other_strength:
+      value: 24500.0
+      unit: kN
+    shear:
+      value: 8200.0
+      unit: kN
+    height_class: b
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 24500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      column_strength:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      strength_ratio:
+        value: 0.816666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      wanted_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 91.8367347
+        unit: percent
+        rel_tol: 1.0e-06
+      missing_strength:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shear_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raised_shear:
+        value: 8200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-9504-B1
+  title: Exactly at 0.80
+  kind: boundary
+  source: JGJ 3-2010, 3.5.3 and 3.5.8, worked by hand
+  inputs:
+    strength_above:
+      value: 10000.0
+      unit: kN
+    other_strength:
+      value: 8000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 8000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      column_strength:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      strength_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      wanted_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 81.25
+        unit: percent
+        rel_tol: 1.0e-06
+      missing_strength:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shear_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9504-B2
+  title: Weak storey
+  kind: boundary
+  source: JGJ 3-2010, 3.5.3 and 3.5.8, worked by hand
+  inputs:
+    strength_above:
+      value: 9000.0
+      unit: kN
+    column_moment_top:
+      value: 7000.0
+      unit: kN*m
+    column_moment_bottom:
+      value: 7400.0
+      unit: kN*m
+    clear_height:
+      value: 4.6
+      unit: m
+    other_strength:
+      value: 3300.0
+      unit: kN
+    shear:
+      value: 2500.0
+      unit: kN
+  expect:
+    warnings:
+    - weak_storey
+    results:
+      strength:
+        value: 6430.43478
+        unit: kN
+        rel_tol: 1.0e-06
+      column_strength:
+        value: 3130.43478
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 0.714492754
+        unit: '1'
+        rel_tol: 1.0e-06
+      wanted_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 90.9736308
+        unit: percent
+        rel_tol: 1.0e-06
+      missing_strength:
+        value: 769.565217
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      raised_shear:
+        value: 3125.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-9504-B3
+  title: Weaker than allowed
+  kind: boundary
+  source: JGJ 3-2010, 3.5.3 and 3.5.8, worked by hand
+  inputs:
+    strength_above:
+      value: 9000.0
+      unit: kN
+    column_moment_top:
+      value: 6000.0
+      unit: kN*m
+    column_moment_bottom:
+      value: 6400.0
+      unit: kN*m
+    clear_height:
+      value: 4.6
+      unit: m
+    other_strength:
+      value: 2500.0
+      unit: kN
+  expect:
+    warnings:
+    - too_weak
+    results:
+      strength:
+        value: 5195.65217
+        unit: kN
+        rel_tol: 1.0e-06
+      column_strength:
+        value: 2695.65217
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 0.577294686
+        unit: '1'
+        rel_tol: 1.0e-06
+      wanted_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 112.594142
+        unit: percent
+        rel_tol: 1.0e-06
+      missing_strength:
+        value: 2004.34783
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9504-R1
+  title: No strength at all
+  kind: reject
+  source: Nothing is given.
+  inputs:
+    strength_above:
+      value: 9000.0
+      unit: kN
+  expect_error: missing_input
+- id: R-9504-R2
+  title: Moments without the clear height
+  kind: reject
+  source: Three values belong together.
+  inputs:
+    strength_above:
+      value: 9000.0
+      unit: kN
+    column_moment_top:
+      value: 6000.0
+      unit: kN*m
+    column_moment_bottom:
+      value: 6400.0
+      unit: kN*m
+  expect_error: missing_input
