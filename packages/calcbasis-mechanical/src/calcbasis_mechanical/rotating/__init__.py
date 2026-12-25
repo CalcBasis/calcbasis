@@ -2,6 +2,7 @@
 
 from . import (  # noqa: F401  (import registers the calculations)
     q1001_flow_head_power_coefficients,
+    q1002_specific_speed_diameter,
     q1005_specific_speed_units,
     q1006_tip_speed_mach,
     q1008_number_of_stages,
@@ -34,6 +35,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     q2206_slurry_pumps_in_series,
     q2302_pump_test_head,
     q2303_test_uncertainty,
+    q2304_cn_pump_grades,
     q2306_minimum_efficiency_index,
     q3001_impeller_eye,
     q3002_impeller_velocity_triangle,
@@ -51,6 +53,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     q3203_critical_speed_margin,
     q3206_blade_pass_frequency,
     q3207_casing_wall,
+    q3208_impeller_stress,
     q3302_seal_flush,
     q3304_canned_pump_cooling,
     q3306_bearing_housing_heat,
@@ -109,6 +112,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     q6205_axial_fan_thrust,
     q6206_jet_fans,
     q6302_eu_fan_efficiency,
+    q6303_fan_energy_index,
     q7001_compression_work,
     q7002_compressor_efficiencies,
     q7004_schultz_polytropic_work,

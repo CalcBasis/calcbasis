@@ -40,6 +40,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'trash-rack-intake' | 'roots-with-backing' | 'compressor-plenum' | 'disc-in-housing'
   | 'air-lift-pump' | 'axial-blade-triangles' | 'impeller-eye-triangle' | 'volute-torus'
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
+  | 'impeller-disc-stress' | 'reference-fan'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8906,6 +8907,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { d: 'd', Rc: 'R_c', t: 't', p: 'p' },
     caption: 'The stress is highest on the side that faces the shaft.',
   },
+  'mechanical/Q-3208': {
+    figure: 'impeller-disc-stress', title: 'Impeller disc with the pull of its blades',
+    labels: { D2: 'D_2', d: 'd', t: 't', Db: 'D_b', pb: 'p_b', sb: 'σ_t' },
+    caption: 'The blades are counted as a pull at the outer edge of the disc.',
+  },
   'mechanical/Q-3304': {
     figure: 'sealless-pump', title: 'Path of the cooling flow',
     labels: { Q: 'Q', Qc: 'Q_c', t1: 't_1', t2: 't_2', Pe: 'P_e' },
@@ -9045,6 +9051,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'tunnel-jet-fans', title: 'Jet fans in a tunnel',
     labels: { L: 'L', vt: 'v_t', vj: 'v_j', pa: 'Δ p_a', At: 'A_t' },
     caption: 'The thrust of the jets makes up for the friction, the portals and a pressure against the flow.',
+  },
+  'mechanical/Q-6303': {
+    figure: 'reference-fan', title: 'Reference fan and real fan at the same duty',
+    labels: { P0: 'P_0', Pr: 'P_r', Pa: 'P_a', Q: 'Q', p: 'p_f' },
+    caption: 'FEI is P_0 over P_a.',
   },
   'mechanical/Q-7110': {
     figure: 'aeration-tank', title: 'From the filter to the bubbles',

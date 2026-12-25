@@ -3099,6 +3099,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/M-2005": ("shaft diameter for a torque", "按扭矩选轴径", "传动轴直径", "轴径"),
     "mechanical/M-2006": ("shaft strength check", "同时受弯矩和扭矩", "轴的强度校核", "轴径"),
     "mechanical/Q-1001": ("dimensionless fan curve", "non-dimensional pump curve", "无因次性能曲线"),
+    "mechanical/Q-1002": (
+        "Cordier diagram sigma delta",
+        "specific diameter Ds turbomachine",
+        "Cordier 图 选型",
+        "比直径 选叶轮直径",
+    ),
     "mechanical/Q-1005": ("specific speed units", "Ns to nq", "比转数换算"),
     "mechanical/Q-1006": (
         "叶轮外缘线速度",
@@ -3226,6 +3232,14 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "accuracy of measured pump efficiency",
         "how accurate is a pump efficiency test",
     ),
+    "mechanical/Q-2304": (
+        "minimum allowable pump efficiency China",
+        "水泵 能效限定值 国标",
+        "GB 19762 水泵 一级能效",
+        "清水泵 能效 1级 2级 3级",
+        "离心泵 能效 1级 2级 3级 多少",
+        "GB 32284 石油化工离心泵 能效",
+    ),
     "mechanical/Q-2306": (
         "EU efficiency requirement for clean water pumps",
         "水泵 出口欧盟 能效",
@@ -3257,6 +3271,14 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/Q-3203": ("rotor resonance margin variable speed", "转子 临界转速 裕度 变频"),
     "mechanical/Q-3206": ("vane passing frequency", "fan tone frequency", "叶频"),
     "mechanical/Q-3207": ("volute casing stress", "barrel pump casing thickness", "泵壳体 强度 计算"),
+    "mechanical/Q-3208": (
+        "how fast can an impeller turn before it bursts",
+        "叶轮 最高 能转多快 强度",
+        "maximum tip speed of impeller material strength",
+        "叶轮 许用 圆周速度",
+        "impeller overspeed stress",
+        "叶轮 圆周速度 上限 强度",
+    ),
     "mechanical/Q-3302": (
         "mechanical seal flush flow",
         "机封 冲洗 流量",
@@ -3466,6 +3488,11 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "欧盟 风机 能效要求",
         "ErP fan regulation efficiency grade N",
         "ecodesign fan 327/2011 successor",
+    ),
+    "mechanical/Q-6303": (
+        "AMCA 208 FEI reference fan power",
+        "FEP reference fan electrical power",
+        "美国 风机 能效 指数 FEI",
     ),
     "mechanical/Q-7001": (
         "adiabatic compression",

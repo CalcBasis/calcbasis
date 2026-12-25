@@ -667,17 +667,17 @@ vapour pressure and condensation inside the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 183 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 187 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 14 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 39 |
+| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 15 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 41 |
 | [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 18 |
 | [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 16 |
-| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 21 |
+| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 22 |
 | [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 25 |
 | [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 19 |
 | [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 10 |
@@ -713,7 +713,8 @@ turbines, storm water storage, the first choice of a centrifugal compressor, air
 the number of stages, slip factors, disc friction, trash racks, equivalent duct diameters, duct leakage classes, surge
 stability, Roots pumps with a backing pump, radial inflow turbines, margins of a pump, inducers, the impeller eye,
 casing walls, air lift pumps, blade angles of axial fans, voltage unbalance, the heat of motor starts, impeller
-dimensions, vaned diffusers, rotating stall, steam and gas ejectors, and the sound attenuation of ducts.
+dimensions, vaned diffusers, rotating stall, steam and gas ejectors, the sound attenuation of ducts,
+the pump efficiency grades of China, the fan energy index, and the centrifugal stress of impellers.
 
 </details>
 

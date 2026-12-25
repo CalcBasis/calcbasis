@@ -802,3 +802,46 @@ FAN_NOISE_VALUE = Source(
     url="https://eur-lex.europa.eu/eli/reg/2024/1834/oj",
     note="Characteristic noise emission value and the limit of 32 dB(A) for a low noise fan, read in the Official Journal text.",
 )
+CN_PUMP_GRADES = Source(
+    title="GB 19762-2025 离心泵能效限定值及能效等级 (Minimum allowable values of energy efficiency and energy efficiency grades "
+    "for centrifugal pumps)",
+    publisher="Standardization Administration of China",
+    year=2025,
+    section="Clauses 4 to 6, equations (1) to (7), tables 1 to 3, annexes A and B",
+    license_status="method_cited",
+    url="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=71D054118B5AD7FDAF8F83BCEDA0DA81",
+    note="Read on 2026-12-25 in the official online reading copy. The equations are checked with the three worked examples "
+    "of the annexes. Example A.2 prints 2960 rpm in one line, but its result belongs to the 2950 rpm of its data.",
+)
+FAN_ENERGY_INDEX = Source(
+    title="Calculating In Situ Fan Energy Index (FEI), Report #E25-346",
+    publisher="Northwest Energy Efficiency Alliance (Cascade Energy)",
+    year=2025,
+    license_status="method_cited",
+    url="https://neea.org/wp-content/uploads/2025/07/Calculating-In-Situ-Fan-Energy-Index.pdf",
+    note="Restates the equations of ANSI/AMCA 208-18 for the reference fan in SI units. The same constants stand in the "
+    "source code of the MEASUR tools of Oak Ridge National Laboratory (class FanEnergyIndex), which takes the motor "
+    "efficiency at the shaft power instead of the motor output. The AMCA standard itself was not read.",
+)
+FAN_INDEX_CODE = Source(
+    title="10 CFR Part 431, Subpart J, Appendix A: test method for fans and blowers",
+    publisher="U.S. Department of Energy",
+    year=2023,
+    license_status="public_domain",
+    url="https://www.law.cornell.edu/cfr/text/10/appendix-A_to_subpart_J_of_part_431",
+    note="Takes the index from ANSI/AMCA 214-21, sections 4 and 5, and rounds it to two decimals.",
+)
+IMPELLER_STRESS = _own(
+    "Rotating disc with a pull at its outer edge",
+    "Theory of elasticity for a flat disc of constant thickness: the stress from its own mass and, by superposition, Lamé's "
+    "solution for a tension at the outer edge.",
+)
+CORDIER_NUMBERS = Source(
+    title="Y. Lattner, M. Geller, N. Kluck: Efficiency Approximation of Centrifugal Compressors in the Cordier-Diagram, "
+    "15th European Conference on Turbomachinery (ETC15), paper ETC2023-222",
+    year=2023,
+    license_status="method_cited",
+    url="https://opus4.bsz-bw.de/fhdo/files/3366/ETC2023_222_FullPaper_Preprint.pdf",
+    note="Defines the speed number and the diameter number of the Cordier diagram. The constants used here follow from "
+    "σ = √φ/ψ^0.75 and δ = ψ^0.25/√φ.",
+)

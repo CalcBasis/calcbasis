@@ -9,11 +9,12 @@ ROTATING_GROUPS = {
         "name": "Selection, power and test data of pumps and fans",
         "name_zh": "泵与风机选型、功率和实测",
         "description": (
-            "Dimensionless coefficients and specific speeds of pumps and fans in five systems, the number "
-            "of stages, tip speed and Mach number, the power chain from the fluid to the mains, energy "
-            "over a load profile, speed control against throttling and bypass, life cycle cost and "
-            "payback, the efficiency of a pump set from site readings or from the rise of the "
-            "temperature, test points converted to rated speed, and the stability of a head curve."
+            "Dimensionless coefficients and specific speeds of pumps and fans in five systems, the speed "
+            "and diameter numbers of the Cordier diagram, the number of stages, tip speed and Mach "
+            "number, the power chain from the fluid to the mains, energy over a load profile, speed "
+            "control against throttling and bypass, life cycle cost and payback, the efficiency of a pump "
+            "set from site readings or from the rise of the temperature, test points converted to rated "
+            "speed, and the stability of a head curve."
         ),
     },
     "centrifugal-pumps": {
@@ -26,10 +27,11 @@ ROTATING_GROUPS = {
             "head, NPSH at another speed, margins of the rated point, inducers, less NPSH with hot "
             "liquids, the impeller eye, main dimensions of the impeller, vaned diffusers, the wall of the "
             "casing, head from gauge readings and the uncertainty of a test, the least efficiency of the "
-            "European Union, theoretical head from the velocity triangles, slip factors, disc friction, "
-            "volute sections, leakage of wear rings, slurry pumps, axial and radial thrust, balance "
-            "drums, the temperature of bearing housings, seal flush, motor overload over the curve, and "
-            "the blade pass frequency."
+            "European Union, the efficiency grades of China, the centrifugal stress of impellers, "
+            "theoretical head from the velocity triangles, slip factors, disc friction, volute sections, "
+            "leakage of wear rings, slurry pumps, axial and radial thrust, balance drums, the temperature "
+            "of bearing housings, seal flush, motor overload over the curve, and the blade pass "
+            "frequency."
         ),
     },
     "displacement-pumps": {
@@ -59,12 +61,12 @@ ROTATING_GROUPS = {
         "name_zh": "风机与风道",
         "description": (
             "Total and static pressure of fans, their efficiencies, the least efficiency of the European "
-            "Union and the operating point, fan laws for speed, size and density, blade angles of axial "
-            "fans, the thrust of axial fans and on bends and flexible connectors, the correction for "
-            "altitude, temperature and compressibility, the heat that a fan gives the air, pressure loss "
-            "of a duct run, duct sizes by equal friction and static regain, equivalent diameters, leakage "
-            "classes, exhaust hoods, ducts that carry dust, stacks with their draft, air ejectors, and "
-            "jet fans in tunnels."
+            "Union, the fan energy index and the operating point, fan laws for speed, size and density, "
+            "blade angles of axial fans, the thrust of axial fans and on bends and flexible connectors, "
+            "the correction for altitude, temperature and compressibility, the heat that a fan gives the "
+            "air, pressure loss of a duct run, duct sizes by equal friction and static regain, equivalent "
+            "diameters, leakage classes, exhaust hoods, ducts that carry dust, stacks with their draft, "
+            "air ejectors, and jet fans in tunnels."
         ),
     },
     "gas-compression": {
@@ -140,6 +142,8 @@ ROTATING_SYMBOLS = {
     "Q_15": r"Q_{15}",
     "Q_20": r"Q_{20}",
     "Q_60": r"Q_{60}",
+    "FEI": r"\mathrm{FEI}",
+    "FEI_w": r"\mathrm{FEI}_w",
     "ΔL_63": r"\Delta L_{63}",
     "ΔL_125": r"\Delta L_{125}",
     "ΔL_250": r"\Delta L_{250}",
@@ -198,6 +202,23 @@ ROTATING = {
             r"\psi = \frac{2 Y}{u_2^2}, \quad C_H = \frac{Y}{(\omega D)^2}",
             r"\lambda_P = \frac{P}{\frac{\rho}{2} \cdot \frac{\pi}{4} D^2 u_2^3}, \quad C_P = \frac{P}{\rho\, \omega^3 D^5}",
             r"\eta = \frac{\rho\, Q\, Y}{P} = \frac{\varphi \psi}{\lambda_P}",
+        ],
+    },
+    "mechanical/Q-1002": {
+        "group": "machine-selection",
+        "slug": "q-1002-specific-speed-and-diameter",
+        "featured_case": "Q-1002-V1",
+        "guidance": (
+            "Diagrams use different definitions, so check which one yours has before you compare. Give "
+            "speed and diameter to place an existing machine. To size a new one, choose a speed that a "
+            "motor offers, read the diameter number at the speed number found here, and enter it as "
+            "wanted_diameter_number."
+        ),
+        "formulas_latex": [
+            r"\sigma = \sqrt[4]{2 \pi^2}\, \frac{n \sqrt{q}}{60\, Y_s^{0.75}}, \quad \omega_s = \frac{\omega \sqrt{q}}{Y_s^{0.75}}",
+            r"\delta = \sqrt[4]{\frac{\pi^2}{8}}\, \frac{D_2 Y_s^{0.25}}{\sqrt{q}}, \quad D_s = \frac{D_2 Y_s^{0.25}}{\sqrt{q}}",
+            r"\varphi = \frac{4 q}{\pi D_2^2 u_2} = \frac{1}{\sigma \delta^3}, \quad \psi = \frac{2 Y_s}{u_2^2} = \frac{1}{\sigma^2 \delta^2}",
+            r"Y_s = \frac{g H}{N}, \; \frac{\Delta p}{\rho N} \text{ or } \frac{Y}{N}",
         ],
     },
     "mechanical/Q-1005": {
@@ -708,6 +729,22 @@ ROTATING = {
             r"u_{QN} = \sqrt{u_Q^2 + u_N^2}, \quad u_{HN} = \sqrt{u_H^2 + 4 u_N^2}, \quad u_{PN} = \sqrt{u_P^2 + 9 u_N^2}",
         ],
     },
+    "mechanical/Q-2304": {
+        "group": "centrifugal-pumps",
+        "slug": "q-2304-china-pump-efficiency-grades",
+        "featured_case": "Q-2304-V1",
+        "guidance": (
+            "Take flow, head and efficiency at the best point of the curve with the full impeller, not at "
+            "the duty point. For a double suction pump give the whole flow and choose double: only the "
+            "specific speed uses half of it, as in annex B of the standard. Grade 1 is the best."
+        ),
+        "formulas_latex": [
+            r"n_s = \frac{3.65\, n \sqrt{q}}{(H / N)^{0.75}}",
+            r"100 \eta_i = -8.44 a^2 - 0.48 b^2 + 0.09 a b + 84.63 a + 8.5 b - C_i \text{ (one stage)}, \quad a = \ln n_s, \; b = \ln Q",
+            r"100 \eta_i = -6.93 a^2 - 0.19 b^2 - 0.4 a b + 72.67 a + 8.73 b - C_i \text{ (several stages)}",
+            r"\eta_i = \eta_b(\ln Q) - \Delta \eta(n_s) + c_i \text{ (petrochemical)}",
+        ],
+    },
     "mechanical/Q-2306": {
         "group": "centrifugal-pumps",
         "slug": "q-2306-water-pump-mei-efficiency",
@@ -986,6 +1023,23 @@ ROTATING = {
             r"\text{cylinder: } f = 1; \quad \text{volute: } f = \frac{2 R_c - r}{2 (R_c - r)}, \quad r = \frac{d}{2}",
             r"\sigma = \frac{f p (d + s)}{2 s}, \quad s = t - c",
             r"p_t = k p, \quad u = \frac{\sigma}{\sigma_z E}",
+        ],
+    },
+    "mechanical/Q-3208": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3208-impeller-centrifugal-stress",
+        "featured_case": "Q-3208-V1",
+        "guidance": (
+            "Use it to see whether a tip speed is reasonable before the design goes further. Split the "
+            "blade mass between the two shrouds of a closed impeller and check each. Compare the growth "
+            "of the bore with the interference of the shrink fit: when the bore grows more than the fit, "
+            "the impeller comes loose."
+        ),
+        "formulas_latex": [
+            r"\sigma_d = \frac{\rho \omega^2}{16} \left[(3 + \nu) D_2^2 + (1 - \nu) d^2\right], \quad \omega = k_o \frac{\pi n}{30}",
+            r"p_b = \frac{m_b \omega^2 D_b}{2 \pi D_2 t}",
+            r"\sigma_b = \frac{2 p_b D_2^2}{D_2^2 - d^2}",
+            r"\sigma_t = \sigma_d + \sigma_b, \quad \Delta_d = \frac{d\, \sigma_t}{E}, \quad n_{zul} = k_o n \sqrt{\frac{\sigma_{zul}}{\sigma_t}}",
         ],
     },
     "mechanical/Q-3302": {
@@ -1920,6 +1974,23 @@ ROTATING = {
             r"\text{jet fans: } \frac{7.32 \ln P_e - 21.25 + N}{100} \ \text{or} \ \frac{1.73 \ln P_e - 8.35 + N}{100}",
             r"\text{mixed flow, static: } N = 57 + \frac{7 (\alpha - 45)}{25}",
             r"\text{centrifugal, } \sigma_{BEP} < 0.12,\ P_e < 10\ \text{kW, total: } \eta_{min} = 2.95 \sigma_{BEP} + 0.2",
+        ],
+    },
+    "mechanical/Q-6303": {
+        "group": "fans-ducts",
+        "slug": "q-6303-fan-energy-index",
+        "featured_case": "Q-6303-V1",
+        "guidance": (
+            "Give the pressure as it is at the real density, not converted to standard air. The electric "
+            "power includes motor, belt and controller. An index of 1.10 means about 9 % less power than "
+            "the reference fan. Building codes and rebates ask for a least index: put it in wanted_index "
+            "to see the largest power."
+        ),
+        "formulas_latex": [
+            r"P_r = \frac{(Q + 0.118)(p_f + 100 \rho / 1.199)}{1000\, \eta_0}, \quad \eta_0 = 0.66 \text{ (total)}, \; 0.60 \text{ (static)}",
+            r"\eta_t = 0.96 \left(\frac{P_r}{P_r + 1.64}\right)^{0.05}",
+            r"\eta_m = -0.003812 x^4 + 0.025834 x^3 - 0.072577 x^2 + 0.125559 x + 0.850274, \quad x = \log_{10} \frac{P_r}{\eta_t}",
+            r"P_0 = \frac{P_r}{\eta_t \eta_m}, \quad FEI = \frac{P_0}{P_a}, \quad P_x = \frac{P_0}{FEI_w}",
         ],
     },
     "mechanical/Q-7001": {

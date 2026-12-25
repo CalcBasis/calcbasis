@@ -739,3 +739,45 @@ def test_two_silencers_in_a_row_add_up():
     row = {k: f"{one[k]} dB" for k in one if k.startswith("loss_")}
     two = _run("Q-9206", silencer="low_3ft", other_losses=[row], **fan)
     assert two["loss_1000"] == pytest.approx(2.0 * one["loss_1000"])
+
+
+@pytest.mark.parametrize("flow", ["99.9999 m**3/h", "250 m**3/h", "3000 m**3/h"])
+def test_chinese_pump_grades_are_in_order(flow):
+    for kind, stages in (
+        ("inline", 1),
+        ("multistage", 4),
+        ("petrochemical_single_stage", 1),
+        ("petrochemical_multistage", 4),
+    ):
+        r = _run("Q-2304", pump_type=kind, flow=flow, head=f"{40 * stages} m", speed="1480 rpm", stages=stages)
+        assert r["grade_1"] > r["grade_2"] > r["grade_3"]
+        at_limit = _run(
+            "Q-2304",
+            pump_type=kind,
+            flow=flow,
+            head=f"{40 * stages} m",
+            speed="1480 rpm",
+            stages=stages,
+            measured_efficiency=r["grade_2"],
+        )
+        assert at_limit["grade"] == 2
+
+
+def test_reference_motor_curve_meets_its_plateau():
+    r = [_run("Q-6303", flow="250000 m**3/h", pressure=f"{p} Pa") for p in range(1400, 1800, 5)]
+    motors = [x["reference_motor_efficiency"] for x in r]
+    assert motors[-1] == 0.962 and motors[0] != 0.962
+    assert max(abs(a - b) for a, b in zip(motors, motors[1:], strict=False)) < 5e-4
+
+
+def test_impeller_disc_agrees_with_the_machine_element():
+    a = _run("Q-3208", outer_diameter="500 mm", bore="120 mm", speed="9000 rpm")
+    b = _run("M-7311", outer_diameter="500 mm", bore="120 mm", speed="9000 rpm")
+    assert a["bore_stress"] == pytest.approx(b["largest_hoop_stress"], rel=1e-3)
+
+
+def test_cordier_numbers_agree_with_the_coefficients():
+    duty = {"flow": "100 m**3/h", "head": "50 m", "speed": "2950 rpm", "impeller_diameter": "209 mm"}
+    a, b = _run("Q-1002", **duty), _run("Q-1001", **duty)
+    assert a["flow_coefficient"] == pytest.approx(b["flow_coefficient"], rel=1e-12)
+    assert a["head_coefficient"] == pytest.approx(b["head_coefficient"], rel=1e-12)
