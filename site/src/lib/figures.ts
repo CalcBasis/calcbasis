@@ -41,6 +41,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'air-lift-pump' | 'axial-blade-triangles' | 'impeller-eye-triangle' | 'volute-torus'
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
+  | 'intake-model' | 'fan-part-load'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -9328,6 +9329,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D2: 'D_2', D3: 'D_3', c2: 'c_2' },
     caption: 'The throat between two vanes sets the flow at which diffuser and impeller fit together.',
   },
+  'mechanical/Q-3007': {
+    figure: 'axial-stage', title: 'Rotor and stator blades of the pump stage',
+    labels: { ca: 'c_a', u: 'u', b1: 'β_1', b2: 'β_2', a1: 'α_1', a2: 'α_2' },
+    caption: 'Angles count from the axis. β belongs to the velocity seen from the rotor, α to that seen from the casing.',
+  },
   'mechanical/Q-3008': {
     figure: 'disc-in-housing', title: 'Impeller as a disc in its casing',
     labels: { D: 'D', s: 's', n: 'n', P: 'P_d' },
@@ -9433,6 +9439,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Qi: 'Q_p', Qo: 'Q_o', Vp: 'V_p', tp: 't_p' },
     caption: 'Example with two pumps that start one after the other. The storage peaks where the inflow falls to the pumped flow.',
   },
+  'mechanical/Q-5006': {
+    figure: 'intake-model', title: 'Intake at full size and its model',
+    labels: { S: 'S', D: 'D', Q: 'Q', Sm: 'S_m', Dm: 'D_m', Qm: 'Q_m', n: 'n_m' },
+    caption: 'All lengths of the model are smaller by the scale λ.',
+  },
   'mechanical/Q-5009': {
     figure: 'trash-rack-intake', title: 'Trash rack from the side and from above',
     labels: { H1: 'H_1', V1: 'V_1', dh: 'Δ h', beta: 'β', b: 'b', e: 'e' },
@@ -9477,6 +9488,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'fan-system', title: 'Fan on its ducts',
     labels: { px: 'p_x', p: 'p', Q: 'Q' },
     caption: 'The fan works where the curves cross. Left of its largest pressure flow and pressure may swing.',
+  },
+  'mechanical/Q-6008': {
+    figure: 'fan-part-load', title: 'Power at part load with three kinds of control',
+    labels: { y: 'y', x: 'x', yd: 'y_d', yv: 'y_v', ys: 'y_s' },
+    caption: 'Drawn from the three polynomials.',
   },
   'mechanical/Q-6106': {
     figure: 'static-regain', title: 'Duct behind a branch',

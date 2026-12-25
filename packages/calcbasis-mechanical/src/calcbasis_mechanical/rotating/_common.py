@@ -845,3 +845,36 @@ CORDIER_NUMBERS = Source(
     note="Defines the speed number and the diameter number of the Cordier diagram. The constants used here follow from "
     "σ = √φ/ψ^0.75 and δ = ψ^0.25/√φ.",
 )
+AXIAL_PUMPS = Source(
+    title="NASA SP-8125: Liquid rocket engine axial-flow turbopumps (Space Vehicle Design Criteria)",
+    publisher="National Aeronautics and Space Administration",
+    year=1978,
+    section="Equations (3) to (13), sections 2.2.2 and 3.2.2, tables II and III",
+    license_status="public_domain",
+    url="https://ntrs.nasa.gov/citations/19780023221",
+    note="Read on the printed pages. The diffusion factors of two tested rotors of table II are verification cases; they are "
+    "met within a few percent, because the free vortex here neglects the change of the axial velocity.",
+)
+INTAKE_MODEL = Source(
+    title="UFGS 35 45 02.00 10: Submersible pump, axial-flow and mixed-flow type (May 2021, change 1 of August 2023)",
+    publisher="U.S. Army Corps of Engineers",
+    year=2023,
+    section="Paragraph 2.6.3",
+    license_status="method_cited",
+    url="https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS%2035%2045%2002.00%2010.pdf",
+    note="Froude number ratio of one on the impeller diameter, Reynolds number above 30 000 and Weber number above 120 in "
+    "all runs, runs at 1.5 times the scaled flow, swirl below 5 degrees and velocities within 10 percent.",
+)
+SIMILITUDE = _own(
+    "Froude similitude",
+    "Equal Froude numbers and the same water give the scale of flow, velocity and time and the fall of the Reynolds and "
+    "Weber numbers with the scale.",
+)
+FAN_PART_LOAD = Source(
+    title="EnergyPlus Input Output Reference, Group Fans: table of fan coefficient values",
+    publisher="U.S. Department of Energy",
+    license_status="method_cited",
+    url="https://github.com/NREL/EnergyPlus/blob/develop/doc/input-output-reference/src/overview/group-fans.tex",
+    note="Polynomials of the share of full load power for inlet vanes, discharge dampers and a variable speed motor, described "
+    "there as commonly used values.",
+)

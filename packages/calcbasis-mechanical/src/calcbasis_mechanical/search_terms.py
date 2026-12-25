@@ -4011,6 +4011,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Q-3005": ("spiral case of a fan size", "离心泵蜗壳", "蜗壳各断面"),
     "mechanical/Q-3006": ("diffuser vane inlet angle", "diffuser cone angle channel length", "导叶 扩散角 计算"),
+    "mechanical/Q-3007": (
+        "propeller pump blade angles",
+        "轴流泵 叶片角",
+        "轴流泵 叶片 扩散因子",
+        "axial pump rotor stall margin",
+    ),
     "mechanical/Q-3008": ("windage of a rotating disc in a housing", "disk friction power", "圆盘摩擦损失 计算"),
     "mechanical/Q-3009": ("worn impeller ring internal leak", "水泵 内漏 口环 磨损"),
     "mechanical/Q-3101": ("impeller thrust on bearing", "离心泵 轴向力 推力轴承"),
@@ -4120,6 +4126,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Q-5003": ("float switch levels", "lag pump on level", "浮球开关高度", "启停水位"),
     "mechanical/Q-5005": ("storm water pump station storage routing", "泵站 调蓄 演算"),
+    "mechanical/Q-5006": (
+        "pump sump physical model",
+        "swirl angle limit 5 degrees",
+        "泵站 模型试验 旋流角",
+        "进水池 物理模型 比尺",
+    ),
     "mechanical/Q-5009": ("bar screen head loss", "coarse screen pump station", "拦污栅 计算"),
     "mechanical/Q-5101": ("pump coast down", "pump rundown power failure", "水泵惰走时间"),
     "mechanical/Q-5106": (
@@ -4192,6 +4204,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "风机并联风量",
         "air delivered by a fan at duct losses",
         "how much air a fan delivers",
+    ),
+    "mechanical/Q-6008": (
+        "fan inlet vane control power",
+        "风机 导叶调节 功率",
+        "风机 变频 挡板 节能 对比",
+        "fan VFD vs damper power",
     ),
     "mechanical/Q-6011": (
         "fan heat pickup",
