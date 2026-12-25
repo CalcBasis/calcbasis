@@ -1,5 +1,6 @@
 import dataclasses
 import json
+import math
 import sys
 
 import pytest
@@ -175,11 +176,47 @@ def test_formula_defects_do_not_leak(reg):
         inputs=(),
         outputs=(Output("x", "x"),),
         sources=(SRC,),
-        formula=lambda v, ctx: {"x": 1 / 0},
+        formula=lambda v, ctx: {"x": {}["missing"]},
     )
     reg.register(broken)
     result = api.run_calculation("test/broken", {}, registry=reg)
     assert result["error"]["code"] == "internal_error" and "Traceback" not in json.dumps(result)
+
+
+@pytest.mark.parametrize(
+    ("formula", "kind"),
+    [
+        (lambda v, ctx: {"x": 1 / 0}, "ZeroDivisionError"),
+        (lambda v, ctx: {"x": math.exp(1.0e6)}, "OverflowError"),
+        (lambda v, ctx: {"x": 10.0**400}, "OverflowError"),
+        (lambda v, ctx: {"x": math.sqrt(-1.0)}, "ValueError"),
+        (lambda v, ctx: {"x": (-8.0) ** 0.5}, "ComplexResult"),
+        (lambda v, ctx: {"x": 1.0 if (-8.0) ** 0.5 > 1.0 else 0.0}, "ComplexResult"),
+    ],
+)
+def test_arithmetic_breakdown_is_a_marked_refusal(reg, formula, kind):
+    """A formula that divides by zero, overflows or leaves the real numbers refuses; it is not an internal error."""
+    calc = Calculation(
+        id="test/breaks", name="Breaks", version="1.0.0", summary="Breaks down.", inputs=(),
+        outputs=(Output("x", "x"),), sources=(SRC,), formula=formula,
+    )  # fmt: skip
+    reg.register(calc)
+    error = api.run_calculation("test/breaks", {}, registry=reg)["error"]
+    assert error["code"] == "out_of_scope" and error["details"] == {"numeric_failure": kind}
+    assert "No result is returned" in error["message"] and error["hint"]
+
+
+@pytest.mark.parametrize("exc", [ValueError("bad row"), TypeError("unsupported operand"), IndexError("list")])
+def test_other_formula_errors_stay_internal(reg, exc):
+    def formula(v, ctx):
+        raise exc
+
+    calc = Calculation(
+        id="test/defect", name="Defect", version="1.0.0", summary="Has a defect.", inputs=(),
+        outputs=(Output("x", "x"),), sources=(SRC,), formula=formula,
+    )  # fmt: skip
+    reg.register(calc)
+    assert api.run_calculation("test/defect", {}, registry=reg)["error"]["code"] == "internal_error"
 
 
 def test_search(reg):

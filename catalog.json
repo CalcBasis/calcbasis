@@ -72271,7 +72271,7 @@
       "group": "aluminium-fire",
       "slug": "a-8101-en-bare-member-heating",
       "guidance": "Use this first when a structure has no fire protection. Most bare aluminium members reach their critical temperature within a few minutes. Stocky parts heat more slowly than thin ones.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -72578,7 +72578,7 @@
       "group": "aluminium-fire",
       "slug": "a-8102-en-insulated-member-heating",
       "guidance": "Use this to choose the thickness of the fire protection. Aluminium must stay much cooler than steel, so it needs far more insulation. Check with the maker that the boards stay fixed: the metal below grows twice as much as steel.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -73141,7 +73141,7 @@
       "group": "aluminium-fire",
       "slug": "a-8104-en-fire-void",
       "guidance": "Use this for beams and hangers above a ceiling that was tested for fire. Enter the temperature measured in the void, not the fire curve below the ceiling.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -129888,7 +129888,7 @@
       "group": "foundation-bearing",
       "slug": "c-2203-hansen-bearing-capacity",
       "guidance": "Use this when a footing carries a real horizontal force, has a tilted base, or stands on sloping ground. A horizontal force lowers the capacity quickly: a tenth of the vertical load already costs a fifth or more. The calculation tries both directions of the footing and keeps the weaker one.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -188734,6 +188734,16 @@
       "guidance": "Use this to see whether a hammer can drive a pile to the resistance that is needed, and with which stresses. Take the allowed stresses from mechanical/C-6210. For a quick look at the blow count use mechanical/C-6211. It is part of the hosted service.",
       "updated": "2026-12-25T19:30:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Inputs that need more than 200 000 time steps for one blow are refused.",
+          "reason": "A very light or very stiff part makes the stable time step tiny, and the run did not finish.",
+          "effect_on_results": "No result changes. Such inputs did not finish and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -284091,7 +284101,7 @@
       "group": "crystallization",
       "slug": "d-3101-nucleation-rate",
       "guidance": "Use this to compare supersaturations or to turn a measured interfacial energy into a nucleation rate. The supersaturation itself is in mechanical/D-3006. For plants with crystals in the slurry use mechanical/D-3201 and mechanical/D-3202.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -296140,6 +296150,16 @@
       "guidance": "Use this to size a direct heat rotary dryer in one run, from the feed to the shell, the flights and the filling. Round the diameter and length to a standard shell and run it again. If the filling falls outside 5 to 15 %, change the slope or the speed. It is part of the hosted service.",
       "updated": "2026-12-25T19:30:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "velocity_share of zero gives the invalid_value message.",
+          "reason": "The allowed range included zero, which ended in a division by zero.",
+          "effect_on_results": "No result changes. A share of zero returned an internal error and now returns invalid_value.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -327693,7 +327713,7 @@
       "group": "hydraulic-pumps-motors",
       "slug": "f-2204-hydraulic-motor-size",
       "guidance": "Use this for a winch, a conveyor or a mixer: give torque and speed at the load and the gearbox if there is one. Use the pressure that is left after valves and lines. Then enter the next larger motor of the catalogue to get its working pressure and its flow. Check the starting torque separately when it starts under load.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -330561,7 +330581,7 @@
       "group": "hydraulic-pumps-motors",
       "slug": "f-2305-hydrostatic-drive-range",
       "guidance": "Use this to choose pump, motor and engine of a drive that needs both pull and speed. Below the base speed the pump sets the speed and the full torque is there; above it the motor goes to a smaller displacement and the torque falls. A smaller engine only cuts the corner between the two.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -357047,7 +357067,7 @@
       "group": "hydraulic-accumulators",
       "slug": "f-6004-accumulator-precharge",
       "guidance": "Use this as the first step when you choose an accumulator. The precharge holds at the working temperature; mechanical/F-6005 gives the pressure to fill at another temperature. Then work out the size with mechanical/F-6101 or mechanical/F-6102. If the pressure ratio is too large for a bladder, take a piston accumulator.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -363072,7 +363092,7 @@
       "group": "hydraulic-heat-balance",
       "slug": "f-7101-hydraulic-system-heat",
       "guidance": "Use this for the heat load of a power pack before choosing a cooler. Give averages over the working cycle: the share of the oil that runs over the relief valve counts most. Leave a share out when it does not apply. Take the result to mechanical/F-7105 for the oil temperature and the cooler.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -469124,7 +469144,7 @@
       "group": "steel-joints",
       "slug": "g-6004-gb-panel-zone-shear",
       "guidance": "Use this for a rigid beam-to-column joint. The beam moments enter the column as a pair of flange forces, and the piece of column web between them, the panel zone, carries those forces in shear. A stocky panel can take more than the ordinary shear strength because the column flanges help. A slender panel can take less because it may buckle. A column that is heavily loaded in compression has less to spare for shear.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -489898,7 +489918,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7107-channel-elastic-buckling",
       "guidance": "Use this for the elastic buckling loads that mechanical/G-7105 and G-7106 need. It analyses the whole channel, so flange, web and lip help each other. For sizes from an SSMA designation use mechanical/G-7113.",
-      "updated": "2026-12-25T20:21:49+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -582034,7 +582054,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7711-joist-floor-walking",
       "guidance": "Use it in the first layout of a floor in a house. A thicker board often helps as much as a deeper joist.",
-      "updated": "2026-12-25T20:21:49+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -614361,6 +614381,16 @@
       "updated": "2026-12-25T19:30:53+00:00",
       "changes": [
         {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "All wheel pairs at the guidance means give the invalid_value message.",
+          "reason": "With every distance e_j at zero the centre of rotation is 0/0, which ended in an internal error.",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return invalid_value.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-22",
           "kind": "added",
@@ -619700,7 +619730,7 @@
       "group": "steel-fire",
       "slug": "g-8401-en-fire-curves",
       "guidance": "Use this to find the gas temperature of a fire at a given time to EN 1991-1-2: the standard (ISO 834), external or hydrocarbon nominal curve, or the annex A parametric curve of a compartment from the opening factor O, the thermal inertia b of the boundary and the fire load density q_t,d. Give the member surface temperature as well to get the net convective and radiative heat flux to it.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -620278,7 +620308,7 @@
       "group": "steel-fire",
       "slug": "g-8403-en-unprotected-steel-heating",
       "guidance": "Use this to find the temperature of an unprotected steel member after a given time in a standard, external or hydrocarbon fire, by the step-by-step method of EN 1993-1-2 clause 4.2.5.1. Give the section factor A_m/V (and k_sh for I-sections) and the exposure time; add a critical temperature to get the time at which it is reached.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -620595,7 +620625,7 @@
       "group": "steel-fire",
       "slug": "g-8404-en-protected-steel-heating",
       "guidance": "Use this to find the temperature of a steel member insulated by a fire protection material (board or spray) after a given time in a standard, external or hydrocarbon fire, by equation (4.27) of EN 1993-1-2 clause 4.2.5.2. Give A_p/V, the protection thickness and its λ_p, c_p and ρ_p from the product assessment; add a critical temperature for the time it is reached.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -622231,7 +622261,7 @@
       "group": "steel-fire",
       "slug": "g-8411-en-protection-thickness",
       "guidance": "Use this to find the thickness of a fire protection material needed to keep an insulated steel member at or below its critical temperature for a required fire resistance time (for example R60, R90), by solving equation (4.27) of EN 1993-1-2 clause 4.2.5.2 for d_p. Give A_p/V, the time, the critical temperature and λ_p, c_p and ρ_p of the product.",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -623553,7 +623583,7 @@
       "group": "steel-fire",
       "slug": "g-8413-gb-fire-member-check",
       "guidance": "Use this to check a steel member in fire to GB 51249-2017 by the load-bearing capacity method of 7.1 or the critical temperature method of 7.2: give the steel temperature, structural or fire-resistant steel, the ambient design strength, the design forces in fire and the section data, with α_c or α_b from tables 7.1.2 and 7.1.4 for the stability checks, and it returns f_T and E_sT at that temperature and the utilization of the chosen check; with method critical_temperature it returns the load ratios R and R', the strength critical temperature T'_d and the critical temperature T_d (enter T''_d from tables 7.2.2, 7.2.3 or 7.2.5 for the stability checks).",
-      "updated": "2026-12-25T20:17:55+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.1.1",
@@ -726076,6 +726106,16 @@
       "updated": "2026-12-25T19:30:53+00:00",
       "changes": [
         {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A span of more than about 1700 decay lengths of the distortion is refused.",
+          "reason": "The number of pieces along the girder grew with the span without a limit, so very long spans did not finish.",
+          "effect_on_results": "No result changes for girders of usual proportions. Longer spans now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-25",
           "kind": "added",
@@ -749233,7 +749273,7 @@
       "group": "crane-towers",
       "slug": "k-5104-jib-chord-bending",
       "guidance": "Use this after the page for the chords of the jib. The trolley runs on the lower chords, so its wheels bend them between the joints on top of the chord force. Shorter panels help directly, since the moment grows with the panel length. Two wheels close together act almost like one wheel with twice the load.",
-      "updated": "2026-12-25T20:21:49+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -854241,6 +854281,16 @@
       "updated": "2026-12-25T19:30:53+00:00",
       "changes": [
         {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A strength at which the roughness factor is zero or less is refused.",
+          "reason": "At very large strengths the roughness factor turned negative, and the search for the allowed stress factor never ended.",
+          "effect_on_results": "No result changes. Such inputs did not finish and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-23",
           "kind": "added",
@@ -864498,6 +864548,16 @@
       "guidance": "Use this for the crankshaft of a marine or stationary diesel engine when the moments of the crankthrow are known. For other shafts take mechanical/M-2012. It is part of the hosted service.",
       "updated": "2026-12-25T19:30:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A shaft without any alternating stress at the pin gives the invalid_value message.",
+          "reason": "With additional_stress of zero and no moment or torque the acceptability factor is a division by zero, which ended in an internal error.",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return invalid_value.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -887297,7 +887357,7 @@
       "group": "rolling-bearings",
       "slug": "m-3113-bearing-load-distribution",
       "guidance": "Use this to find the load of the most loaded ball or roller for a contact stress check, or to see how clearance narrows the load zone. The often used rule Q = 5 F/n already covers a normal clearance. A slight preload spreads the load over more elements and makes the bearing stiffer.",
-      "updated": "2026-12-25T20:21:49+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -941954,7 +942014,7 @@
       "group": "isolation-buffers",
       "slug": "m-5601-rubber-block-spring",
       "guidance": "Use this for machine mounts, bridge bearings and bonded buffers. Between plates a thin pad is many times stiffer in compression than in shear, because the rubber cannot get out of the way. Metal sheets inside the pad make it stiffer against pressing and leave the shear as it was.",
-      "updated": "2026-12-25T20:21:49+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1020457,7 +1020517,7 @@
       "group": "surge",
       "slug": "p-503-slow-closure-surge",
       "guidance": "Use this when a valve closes more slowly than the pipe period, where the Joukowsky pressure is too pessimistic. Give the effective closure time, not the stroke time. The Michaud value is the usual quick estimate; with the static head the Allievi value for uniform closure of the valve area is also returned, and it can be the higher of the two when the Joukowsky head is several times the static head.",
-      "updated": "2026-12-25T20:21:49+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.1.1",
@@ -1020708,7 +1020768,7 @@
       "group": "surge",
       "slug": "p-504-closure-time-surge",
       "guidance": "Use this to find how slowly a valve must close to keep the surge within an allowable pressure rise. The answer is an effective closure time; the actuator stroke time has to be longer. If the allowable rise already covers the Joukowsky pressure, any closure time will do.",
-      "updated": "2026-12-25T20:21:49+00:00",
+      "updated": "2026-12-25T20:36:28+00:00",
       "changes": [
         {
           "version": "1.1.1",
@@ -1091772,6 +1091832,16 @@
       "guidance": "Use this to compare numbers of stages and to size steam and cooling water of a vacuum set. Lower the condenser temperature to see how fast the steam falls. Set search to yes for better pressures between the stages. It is part of the hosted service.",
       "updated": "2026-12-25T19:30:53+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Vapour without air is refused when a condenser takes all of it before a later stage.",
+          "reason": "With no air the condenser left nothing for the next stage, and the gas properties of an empty flow ended in an internal error.",
+          "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",

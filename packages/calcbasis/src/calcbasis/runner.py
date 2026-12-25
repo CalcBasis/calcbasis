@@ -303,6 +303,34 @@ def _check_ranges(calc: Calculation, values: Mapping[str, Any], ctx: Context) ->
         )
 
 
+# What went wrong inside a formula, in the words of the refusal.
+_NUMERIC_FAILURES = {
+    "ZeroDivisionError": "a division by zero",
+    "OverflowError": "a number too large to hold",
+    "ValueError": "a root, logarithm or inverse sine or cosine of a value outside its range",
+    "ComplexResult": "a root of a negative value",
+}
+
+
+def _numeric_failure(calc_id: str, exc: BaseException | None, kind: str | None = None) -> CalcError:
+    """The refusal for a formula that broke down arithmetically.
+
+    The inputs passed every check and still led to a division by zero, an overflow, a math domain error or a
+    complex number. No result exists, so the caller gets a refusal that says so instead of "internal error".
+    details.numeric_failure is the fixed mark of this path: our own input sweeps count it as a finding, since a
+    missing check in the calculation is behind it. Every other exception still ends as internal_error.
+    """
+    kind = kind or type(exc).__name__
+    return CalcError(
+        errors.OUT_OF_SCOPE,
+        f"{calc_id} cannot be worked out for these inputs: they lead to {_NUMERIC_FAILURES[kind]} inside the "
+        "formula. No result is returned.",
+        hint="An input is probably zero, far too small or far too large for this method, or the sizes do not fit "
+        "together. Check the values and their units. If the inputs are sound, report it with report_issue.",
+        details={"numeric_failure": kind},
+    )
+
+
 def run(
     calc_id: str,
     inputs: Mapping[str, Any],
@@ -340,7 +368,18 @@ def run(
             details={"unknown": bad, "valid_outputs": sorted(known_outputs)},
         )
 
-    computed = calc.formula(values, ctx)
+    try:
+        computed = calc.formula(values, ctx)
+    except (ZeroDivisionError, OverflowError) as exc:
+        raise _numeric_failure(calc.id, exc) from None
+    except ValueError as exc:
+        if str(exc) != "math domain error":
+            raise
+        raise _numeric_failure(calc.id, exc) from None
+    except TypeError as exc:
+        if "complex" not in str(exc):
+            raise
+        raise _numeric_failure(calc.id, exc, "ComplexResult") from None
 
     # Hash the inputs as the formula saw them, including resolved defaults.
     hash_inputs = {name: values.get(name) for name in (p.name for p in calc.inputs)}
@@ -358,6 +397,8 @@ def run(
     for out in calc.outputs:
         if out.name not in computed or computed[out.name] is None:
             continue
+        if isinstance(computed[out.name], complex):
+            raise _numeric_failure(calc.id, None, "ComplexResult")
         value = float(computed[out.name])
         if not math.isfinite(value):
             raise CalcError(
