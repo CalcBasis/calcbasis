@@ -1,0 +1,14 @@
+---
+/** A thick wall with hot gas on one face and the other face insulated, with the temperature at three times. Slots: tg, h, q, tw, tb, tx, x, L, t0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The heated face runs ahead. The insulated face notices the gas only after a while.">
+  <Defs />
+
+  <rect x="180" y="34" width="160" height="186" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="340" y="34" width="26" height="186" fill="#f6ecc9" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="116" y1="60" x2="174" y2="60" marker-end="url(#af)" /><line x1="116" y1="100" x2="174" y2="100" marker-end="url(#af)" /><line x1="116" y1="140" x2="174" y2="140" marker-end="url(#af)" /><line x1="116" y1="180" x2="174" y2="180" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="60" y1="210" x2="60" y2="50" marker-end="url(#ah)" /><line x1="84" y1="210" x2="84" y2="50" marker-end="url(#ah)" /></g>
+  <path d="M180 150 Q198 200 232 204 H340" stroke="#e0a18a" stroke-width="2" fill="none" /><path d="M180 116 Q220 176 340 190" stroke="#d9744f" stroke-width="2" fill="none" /><path d="M180 76 Q226 132 340 146" stroke="#b93a0a" stroke-width="2.5" fill="none" /><circle cx="236" cy="120" r="4" fill="#14232b" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="236" y1="126" x2="236" y2="240"  /><line x1="180" y1="224" x2="180" y2="268"  /><line x1="340" y1="224" x2="340" y2="268"  /><line x1="182" y1="234" x2="234" y2="234" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="182" y1="260" x2="338" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.tg} x={40} y={40} /><Sym s={l.h} x={96} y={46} /><Sym s={l.q} x={140} y={92} anchor="middle" /><Sym s={l.tw} x={188} y={70} /><Sym s={l.tb} x={334} y={138} anchor="end" /><Sym s={l.tx} x={246} y={116} /><Sym s={l.x} x={208} y={250} anchor="middle" /><Sym s={l.L} x={260} y={276} anchor="middle" /><Sym s={l.t0} x={334} y={214} anchor="end" /></g>
+</svg>

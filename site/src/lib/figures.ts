@@ -47,6 +47,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'two-arcs' | 'radiating-fin' | 'gas-heated-wall' | 'uneven-slab' | 'melting-curve' | 'free-bodies' | 'mirror-surfaces' | 'band-emissivity' | 'plate-collector' | 'shallow-trench' | 'patch-heater'
   | 'buried-body' | 'two-cylinders' | 'rectangle-field' | 'flux-steps' | 'stratified-tank' | 'annulus-heated' | 'round-jet' | 'jet-array' | 'heat-network' | 'ground-loop-pipes' | 'hall-heat-load' | 'quench-cooling' | 'induction-bar' | 'soft-vacuum'
   | 'heat-pipe-run' | 'heat-pipe-tilt' | 'wick-kinds' | 'well-in-pipe' | 'probe-in-duct' | 'probe-fast-gas' | 'sensor-step-ramp' | 'surface-sensor' | 'wall-waves' | 'walls-by-sun' | 'window-front' | 'window-section' | 'overhang-fins'
   | 'mli-blanket' | 'vacuum-gap' | 'property-integral' | 'cold-neck' | 'cryo-vessel' | 'cryo-line' | 'plate-fin-sink' | 'junction-chain' | 'cold-plate-channels' | 'cabinet-air' | 'peltier-module'
@@ -7536,6 +7537,61 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'soft-vacuum', title: 'Conductivity over pressure',
     labels: { tc: 't_c', th: 't_h', s: 's', p: 'p', ka: 'k_a', q: 'q' },
     caption: 'Multilayer insulation is best in a good vacuum and loses the most when it gets worse.',
+  },
+  'mechanical/H-1204': {
+    figure: 'two-arcs', title: 'Two arcs on one circle',
+    labels: { al: 'α', be: 'β', ga: 'γ', de: 'δ', t1: 't_1', t2: 't_2', ki: 'k_i', ke: 'k_e', Q: 'Q' },
+    caption: 'The shape factor is the same for the rod and for the solid around it.',
+  },
+  'mechanical/H-1307': {
+    figure: 'radiating-fin', title: 'A fin in empty space',
+    labels: { L: 'L', Lr: 'L', delta: 'δ', tb: 't_b', te: 't_e', ts: 't_s', Q: 'Q', D: 'D' },
+    caption: 'A longer fin adds area, but the tip is too cold to give off much.',
+  },
+  'mechanical/H-2010': {
+    figure: 'gas-heated-wall', title: 'Three times after the gas came',
+    labels: { tg: 't_g', h: 'h', q: 'q', tw: 't_w', tb: 't_b', tx: 't_x', x: 'x', L: 'L', t0: 't_0' },
+    caption: 'The spread between the faces is largest soon after the start.',
+  },
+  'mechanical/H-2011': {
+    figure: 'uneven-slab', title: 'Heat set free on a slope',
+    labels: { G0: 'G_0', GL: 'G_L', q: 'q', tw: 't_w', tb: 't_b', tx: 't_x', x: 'x', L: 'L', tf: 't_f', h: 'h' },
+    caption: 'Heat set free near the insulated face has the longest way out.',
+  },
+  'mechanical/H-2302': {
+    figure: 'melting-curve', title: 'Heat at one temperature',
+    labels: { tm: 't_m', r: 'r', cs: 'c_s', cl: 'c_l', dv: 'Δ v', V: 'V', m: 'm', Q: 'Q' },
+    caption: 'Leave room in the container for the growth on melting.',
+  },
+  'mechanical/H-3202': {
+    figure: 'free-bodies', title: 'Warm layers that rise',
+    labels: { D: 'D', Dc: 'D', H: 'H', tw: 't_w', tf: 't_f', Q: 'Q', h: 'h' },
+    caption: 'On a body colder than the fluid the layer flows down instead.',
+  },
+  'mechanical/H-4006': {
+    figure: 'mirror-surfaces', title: 'Mirror and matt',
+    labels: { t1: 't_1', t2: 't_2', D1: 'D_1', D2: 'D_2', e1: 'ε_1', e2: 'ε_2', Qs: 'Q_s', Qd: 'Q_d' },
+    caption: 'Between two parallel plates both give the same heat.',
+  },
+  'mechanical/H-4007': {
+    figure: 'band-emissivity', title: 'Emissivity in bands',
+    labels: { e1: 'ε_1i', e2: 'ε_2i', l: 'λ_i', t1: 't_1', t2: 't_2' },
+    caption: 'A hot body radiates at short waves, a cool one at long waves.',
+  },
+  'mechanical/H-4305': {
+    figure: 'plate-collector', title: 'From the sun to the liquid',
+    labels: { I: 'I', tc: 't_c', tp: 't_p', W: 'W', D: 'D', hw: 'h_w', hg: 'h_g', Ub: 'U_b', ta: 't_a', Q: 'Q' },
+    caption: 'The colder the liquid comes in, the less heat the plate loses.',
+  },
+  'mechanical/H-6009': {
+    figure: 'shallow-trench', title: 'A pipe under a cover',
+    labels: { ta: 't_a', tf: 't_f', ts: 't_s', s: 's_i', di: 'd_i', Q: 'Q', ha: 'h_a', Ki: 'K_i' },
+    caption: 'The best thickness balances the cost of insulation and heat.',
+  },
+  'mechanical/H-9109': {
+    figure: 'patch-heater', title: 'Trace, supply and duty',
+    labels: { A: 'A', Pn: 'P_n', V: 'V_1', I: 'I', R: 'R', w: 'w', d: 'd_1', P: 'P_1' },
+    caption: 'The guidance for the watt density depends on how the heater is mounted.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

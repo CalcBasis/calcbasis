@@ -1,0 +1,147 @@
+calculation: mechanical/H-9109
+cases:
+- id: H-9109-V1
+  title: 10 W at a duty cycle of 70 %
+  kind: published
+  source: 'NASA guidebook, section 5.2.1.3: the heater becomes 10 W/0.7 = 14.3 W.'
+  inputs:
+    needed_power: 10 W
+    heater_area: 100 cm**2
+    lowest_voltage: 28 V
+    mounting: thick_plate
+  expect:
+    no_warnings: true
+    results:
+      least_power:
+        value: 14.3
+        unit: W
+        rel_tol: 0.002
+      largest_duty_cycle:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      nominal_resistance:
+        value: 54.88
+        unit: ohm
+        rel_tol: 1.0e-06
+      watt_density:
+        value: 0.142857143
+        unit: W/cm**2
+        rel_tol: 1.0e-06
+      allowed_density:
+        value: 0.697501395
+        unit: W/cm**2
+        rel_tol: 1.0e-06
+- id: H-9109-V2
+  title: The same at 80 %
+  kind: published
+  source: 'The guidebook: 12.5 W after MIL-STD-1540.'
+  inputs:
+    needed_power: 10 W
+    heater_area: 100 cm**2
+    lowest_voltage: 28 V
+    mounting: thick_plate
+    duty_cycle: 0.8
+  expect:
+    no_warnings: true
+    results:
+      least_power:
+        value: 12.5
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-9109-V3
+  title: Supply from 24 V to 32 V, 5 % tolerance
+  kind: hand_calculation
+  source: R = 24²·0.7/(20·1.05) = 19.2 Ω; at most 32²/(19.2·0.95) = 56.1 W.
+  inputs:
+    needed_power: 20 W
+    heater_area: 50 cm**2
+    lowest_voltage: 24 V
+    highest_voltage: 32 V
+    resistance_tolerance: 0.05
+    mounting: thin_or_curved
+  expect:
+    warnings:
+    - dense
+    results:
+      nominal_resistance:
+        value: 19.2
+        unit: ohm
+        rel_tol: 1.0e-06
+      least_power:
+        value: 28.5714286
+        unit: W
+        rel_tol: 1.0e-06
+      largest_power:
+        value: 56.1403509
+        unit: W
+        rel_tol: 1.0e-06
+      largest_current:
+        value: 1.75438596
+        unit: A
+        rel_tol: 1.0e-06
+      watt_density:
+        value: 1.12280702
+        unit: W/cm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.21951189
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 160.975595
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: H-9109-V4
+  title: Film over a gap
+  kind: published
+  source: 'JPL in table 7: 0.5 W/cm².'
+  inputs:
+    needed_power: 10 W
+    heater_area: 100 cm**2
+    lowest_voltage: 28 V
+    mounting: over_voids
+  expect:
+    no_warnings: true
+    results:
+      allowed_density:
+        value: 0.5
+        unit: W/cm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.285714286
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9109-B1
+  title: Heater at hand that is just enough
+  kind: boundary
+  source: '78.4 Ω give 10 W at 28 V: always on.'
+  inputs:
+    needed_power: 10 W
+    heater_area: 100 cm**2
+    lowest_voltage: 28 V
+    mounting: thick_plate
+    resistance: 78.4 ohm
+  expect:
+    warnings:
+    - little_margin
+    results:
+      largest_duty_cycle:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_power:
+        value: 10.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-9109-R1
+  title: Voltages exchanged
+  kind: reject
+  source: The highest is below the lowest.
+  inputs:
+    needed_power: 10 W
+    heater_area: 100 cm**2
+    lowest_voltage: 28 V
+    mounting: thick_plate
+    highest_voltage: 24 V
+  expect_error: out_of_scope

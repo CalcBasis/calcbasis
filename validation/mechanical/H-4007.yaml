@@ -1,0 +1,132 @@
+calculation: mechanical/H-4007
+cases:
+- id: H-4007-V1
+  title: Hot metal plates
+  kind: cross_check
+  source: Planck's law integrated in each band by adaptive quadrature.
+  inputs:
+    bands:
+    - upper_wavelength: 1 um
+      emissivity_1: 0.42
+      emissivity_2: 0.44
+    - upper_wavelength: 2 um
+      emissivity_1: 0.33
+      emissivity_2: 0.28
+    - upper_wavelength: 4 um
+      emissivity_1: 0.24
+      emissivity_2: 0.17
+    - emissivity_1: 0.13
+      emissivity_2: 0.08
+    temperature_1: 3000 K
+    temperature_2: 1500 K
+  expect:
+    warnings:
+    - not_grey
+    results:
+      heat_flux:
+        value: 809716.752
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      mean_emissivity_1:
+        value: 0.32494754
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_emissivity_2:
+        value: 0.178512279
+        unit: '1'
+        rel_tol: 1.0e-06
+      grey_flux:
+        value: 560722.251
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      mean_absorptance_1:
+        value: 0.236903976
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4007-V2
+  title: Selective solar coating against a black sun
+  kind: cross_check
+  source: 'The same integrals: absorbs 0.93 of sunlight and sends out 0.1.'
+  inputs:
+    bands:
+    - upper_wavelength: 3 um
+      emissivity_1: 0.95
+      emissivity_2: 1
+    - emissivity_1: 0.1
+      emissivity_2: 1
+    temperature_1: 80 degC
+    temperature_2: 5772 K
+    area_ratio: 0
+  expect:
+    warnings:
+    - not_grey
+    results:
+      heat_flux:
+        value: -58653228.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      mean_emissivity_1:
+        value: 0.100520815
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_absorptance_1:
+        value: 0.931913384
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4007-B1
+  title: One band
+  kind: boundary
+  source: 'Grey surfaces: both fluxes agree.'
+  inputs:
+    bands:
+    - emissivity_1: 0.6
+      emissivity_2: 0.4
+    temperature_1: 600 K
+    temperature_2: 300 K
+    area_ratio: 0.3
+  expect:
+    results:
+      heat_flux:
+        value: 3254.88421
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      grey_flux:
+        value: 3254.88421
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      effective_emissivity:
+        value: 0.472440945
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4007-R1
+  title: Bands out of order
+  kind: reject
+  source: The ends have to grow.
+  inputs:
+    bands:
+    - upper_wavelength: 4 um
+      emissivity_1: 0.3
+      emissivity_2: 0.3
+    - upper_wavelength: 2 um
+      emissivity_1: 0.3
+      emissivity_2: 0.3
+    - emissivity_1: 0.1
+      emissivity_2: 0.1
+    temperature_1: 600 K
+    temperature_2: 300 K
+  expect_error: out_of_scope
+- id: H-4007-R2
+  title: Last band with an end
+  kind: reject
+  source: The rest of the radiation would be lost.
+  inputs:
+    bands:
+    - upper_wavelength: 2 um
+      emissivity_1: 0.3
+      emissivity_2: 0.3
+    - upper_wavelength: 4 um
+      emissivity_1: 0.3
+      emissivity_2: 0.3
+    temperature_1: 600 K
+    temperature_2: 300 K
+  expect_error: invalid_value

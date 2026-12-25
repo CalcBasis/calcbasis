@@ -1,0 +1,148 @@
+calculation: mechanical/H-4006
+cases:
+- id: H-4006-V1
+  title: Vacuum bottle, silvered
+  kind: published
+  source: 'NASA SP-164, example 4-1: 1.52 Btu/h with mirrors and 1.64 Btu/h with matt walls (spheres of 6 in and 6.5 in).'
+  inputs:
+    shape: spheres
+    inner_diameter: 152.4 mm
+    outer_diameter: 165.1 mm
+    temperature_1: 93.33333333 degC
+    temperature_2: 21.11111111 degC
+    emissivity_1: 0.02
+    emissivity_2: 0.02
+    mirror_share: 1
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 0.445468026
+        unit: W
+        rel_tol: 0.013
+      matt_heat_flow:
+        value: 0.480636555
+        unit: W
+        rel_tol: 0.013
+      effective_emissivity:
+        value: 0.0101010101
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4006-V2
+  title: Shell that reflects 60 % like a mirror
+  kind: cross_check
+  source: Two million rays followed from the inner sphere (ε 0.5) to a shell of twice its size (ε 0.2).
+  inputs:
+    shape: spheres
+    inner_diameter: 100 mm
+    outer_diameter: 200 mm
+    temperature_1: 300 degC
+    temperature_2: 20 degC
+    emissivity_1: 0.5
+    emissivity_2: 0.2
+    mirror_share: 0.6
+  expect:
+    no_warnings: true
+    results:
+      effective_emissivity:
+        value: 0.2708035
+        unit: '1'
+        rel_tol: 0.003
+      heat_flow:
+        value: 48.4955216
+        unit: W
+        rel_tol: 0.003
+- id: H-4006-V3
+  title: Matt pipe shell
+  kind: hand_calculation
+  source: 1/ε_e = 1/0.3 + 0.5·9, area 0.314 m².
+  inputs:
+    shape: cylinders
+    inner_diameter: 100 mm
+    outer_diameter: 200 mm
+    length: 1 m
+    temperature_1: 300 degC
+    temperature_2: 20 degC
+    emissivity_1: 0.3
+    emissivity_2: 0.1
+    mirror_share: 0
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 228.612911
+        unit: W
+        rel_tol: 1.0e-06
+      mirror_heat_flow:
+        value: 145.200092
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-4006-B1
+  title: Plates
+  kind: boundary
+  source: The kind of reflection makes no difference.
+  inputs:
+    shape: plates
+    area: 2 m**2
+    temperature_1: 300 degC
+    temperature_2: 20 degC
+    emissivity_1: 0.3
+    emissivity_2: 0.1
+    mirror_share: 0.35
+  expect:
+    results:
+      heat_flow:
+        value: 924.372497
+        unit: W
+        rel_tol: 1.0e-06
+      matt_heat_flow:
+        value: 924.372497
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-4006-B2
+  title: Black shell
+  kind: boundary
+  source: 'Nothing comes back: the emissivity of the body counts.'
+  inputs:
+    shape: spheres
+    inner_diameter: 152.4 mm
+    outer_diameter: 165.1 mm
+    temperature_1: 93.33333333 degC
+    temperature_2: 21.11111111 degC
+    emissivity_1: 0.02
+    emissivity_2: 1
+    mirror_share: 1
+  expect:
+    results:
+      effective_emissivity:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4006-R1
+  title: Shell inside the body
+  kind: reject
+  source: The outer body has to be larger.
+  inputs:
+    shape: spheres
+    inner_diameter: 152.4 mm
+    outer_diameter: 150 mm
+    temperature_1: 93.33333333 degC
+    temperature_2: 21.11111111 degC
+    emissivity_1: 0.02
+    emissivity_2: 0.02
+    mirror_share: 1
+  expect_error: out_of_scope
+- id: H-4006-R2
+  title: Length left out
+  kind: reject
+  source: Cylinders need it.
+  inputs:
+    shape: cylinders
+    inner_diameter: 152.4 mm
+    outer_diameter: 165.1 mm
+    temperature_1: 93.33333333 degC
+    temperature_2: 21.11111111 degC
+    emissivity_1: 0.02
+    emissivity_2: 0.02
+    mirror_share: 1
+  expect_error: missing_input
