@@ -1,0 +1,391 @@
+calculation: mechanical/H-1009
+cases:
+- id: H-1009-V1
+  title: Alumina in epoxy resin
+  kind: hand_calculation
+  source: Bruggeman from the root of its implicit equation, Levy from the root of its quadratic equation, the bounds from
+    their usual form with k_1 and k_2.
+  inputs:
+    matrix_conductivity: 0.2 W/(m*K)
+    filler_conductivity: 30 W/(m*K)
+    filler_fraction: 0.4
+  expect:
+    warnings:
+    - models_differ
+    results:
+      wiener_low:
+        value: 0.331858407
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      wiener_high:
+        value: 12.12
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_low:
+        value: 0.587012987
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_high:
+        value: 9.39036885
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      maxwell:
+        value: 0.587012987
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      bruggeman:
+        value: 3.85767125
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      hamilton_crosser:
+        value: 0.587012987
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      lewis_nielsen:
+        value: 0.682699364
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      levy:
+        value: 1.68883976
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-1009-V2
+  title: Brick with pores of air
+  kind: hand_calculation
+  source: The same for a phase that conducts less; the lower of the two isotropic bounds is that with the air as matrix.
+  inputs:
+    matrix_conductivity: 1.2 W/(m*K)
+    filler_conductivity: 0.026 W/(m*K)
+    filler_fraction: 0.3
+  expect:
+    warnings:
+    - models_differ
+    results:
+      wiener_low:
+        value: 0.0824960338
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      wiener_high:
+        value: 0.8478
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_low:
+        value: 0.175001395
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_high:
+        value: 0.74361817
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      maxwell:
+        value: 0.74361817
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      bruggeman:
+        value: 0.681587736
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      hamilton_crosser:
+        value: 0.74361817
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      lewis_nielsen:
+        value: 0.685186831
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      levy:
+        value: 0.485503884
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-1009-V3
+  title: Metal flakes
+  kind: hand_calculation
+  source: Sphericity 0.5 gives n = 6, as the ratio is above 100; A = 4.93 for grains ten times as long as thick, loose packing
+    of fibres 0.52.
+  inputs:
+    matrix_conductivity: 0.25 W/(m*K)
+    filler_conductivity: 200 W/(m*K)
+    filler_fraction: 0.15
+    sphericity: 0.5
+    shape_constant: 4.93
+    packing_limit: 0.52
+  expect:
+    no_warnings: true
+    results:
+      wiener_low:
+        value: 0.294052782
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      wiener_high:
+        value: 30.2125
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_low:
+        value: 0.381770872
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_high:
+        value: 21.2880732
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      maxwell:
+        value: 0.381770872
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      bruggeman:
+        value: 0.452417712
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      hamilton_crosser:
+        value: 0.512387798
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      lewis_nielsen:
+        value: 0.534239293
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      levy:
+        value: 0.566122543
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-1009-V4
+  title: Phases that differ little
+  kind: hand_calculation
+  source: With a ratio of 1.5 the two isotropic bounds are 0.4 % apart, and the models agree.
+  inputs:
+    matrix_conductivity: 1 W/(m*K)
+    filler_conductivity: 1.5 W/(m*K)
+    filler_fraction: 0.5
+  expect:
+    no_warnings: true
+    results:
+      wiener_low:
+        value: 1.2
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      wiener_high:
+        value: 1.25
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_low:
+        value: 1.23076923
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_high:
+        value: 1.23529412
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      maxwell:
+        value: 1.23076923
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      bruggeman:
+        value: 1.23318249
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      hamilton_crosser:
+        value: 1.23076923
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      lewis_nielsen:
+        value: 1.27929331
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      levy:
+        value: 1.23303028
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-1009-B1
+  title: No grains
+  kind: boundary
+  source: Everything is the matrix.
+  inputs:
+    matrix_conductivity: 0.2 W/(m*K)
+    filler_conductivity: 30 W/(m*K)
+    filler_fraction: 0
+  expect:
+    results:
+      wiener_low:
+        value: 0.2
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      wiener_high:
+        value: 0.2
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_low:
+        value: 0.2
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_high:
+        value: 0.2
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      maxwell:
+        value: 0.2
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      bruggeman:
+        value: 0.2
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      hamilton_crosser:
+        value: 0.2
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      lewis_nielsen:
+        value: 0.2
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      levy:
+        value: 0.2
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-1009-B2
+  title: Both phases alike
+  kind: boundary
+  source: Everything is 2 W/(m·K), also with G = 0 in the equation of Levy.
+  inputs:
+    matrix_conductivity: 2 W/(m*K)
+    filler_conductivity: 2 W/(m*K)
+    filler_fraction: 0.4
+  expect:
+    results:
+      wiener_low:
+        value: 2.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      wiener_high:
+        value: 2.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_low:
+        value: 2.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_high:
+        value: 2.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      maxwell:
+        value: 2.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      bruggeman:
+        value: 2.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      hamilton_crosser:
+        value: 2.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      lewis_nielsen:
+        value: 2.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      levy:
+        value: 2.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-1009-P1
+  title: More grains than fit
+  kind: hand_calculation
+  source: Above the packing limit the equation of Lewis and Nielsen is left out.
+  inputs:
+    matrix_conductivity: 1 W/(m*K)
+    filler_conductivity: 5 W/(m*K)
+    filler_fraction: 0.7
+  expect:
+    warnings:
+    - above_packing
+    results:
+      wiener_low:
+        value: 2.27272727
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      wiener_high:
+        value: 3.8
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_low:
+        value: 3.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_high:
+        value: 3.52459016
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      maxwell:
+        value: 3.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      bruggeman:
+        value: 3.42906229
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      hamilton_crosser:
+        value: 3.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      levy:
+        value: 3.28116754
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-1009-P2
+  title: Sphericity without effect
+  kind: hand_calculation
+  source: 'The ratio is 50: n stays 3.'
+  inputs:
+    matrix_conductivity: 1 W/(m*K)
+    filler_conductivity: 50 W/(m*K)
+    filler_fraction: 0.1
+    sphericity: 0.6
+  expect:
+    warnings:
+    - shape_unused
+    results:
+      wiener_low:
+        value: 1.10864745
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      wiener_high:
+        value: 5.9
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_low:
+        value: 1.31210191
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      isotropic_high:
+        value: 4.41075121
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      maxwell:
+        value: 1.31210191
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      bruggeman:
+        value: 1.38610833
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      hamilton_crosser:
+        value: 1.31210191
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      lewis_nielsen:
+        value: 1.27486785
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      levy:
+        value: 1.61841131
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-1009-R1
+  title: Percent entered
+  kind: reject
+  source: 40 is not a fraction.
+  inputs:
+    matrix_conductivity: 0.2 W/(m*K)
+    filler_conductivity: 30 W/(m*K)
+    filler_fraction: 40
+  expect_error: out_of_scope

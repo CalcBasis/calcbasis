@@ -1,0 +1,400 @@
+calculation: mechanical/H-6004
+cases:
+- id: H-6004-V1
+  title: Steam of 250 °C, glass wool and polyurethane
+  kind: hand_calculation
+  source: Root by bracketing; the temperatures are counted from the steam side.
+  inputs:
+    steam_temperature: 250 degC
+    pipe_diameter: 273 mm
+    inner_layers:
+    - thickness: 80 mm
+      conductivity: 0.055 W/(m*K)
+    outer_conductivity: 0.03 W/(m*K)
+    depth: 1.6 m
+    ground_conductivity: 1.5 W/(m*K)
+    ground_temperature: 15 degC
+    outer_limit: 200 degC
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 11.0820379
+        unit: mm
+        rel_tol: 1.0e-06
+      jacket_temperature:
+        value: 50.0
+        unit: degC
+        rel_tol: 1.0e-06
+      joint_temperature:
+        value: 83.1124039
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 125.030289
+        unit: W/m
+        rel_tol: 1.0e-06
+      jacket_diameter:
+        value: 455.164076
+        unit: mm
+        rel_tol: 1.0e-06
+      ground_resistance:
+        value: 0.279932168
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      insulation_resistance:
+        value: 1.59961239
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      joint_allowed:
+        value: 160.0
+        unit: degC
+        rel_tol: 1.0e-06
+      joint_utilization:
+        value: 0.519452524
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-6004-V2
+  title: Three layers with an air gap
+  kind: hand_calculation
+  source: The gap of 20 mm enters with 0.12 W/(m·K); film at the surface.
+  inputs:
+    steam_temperature: 300 degC
+    pipe_diameter: 325 mm
+    inner_layers:
+    - thickness: 60 mm
+      conductivity: 0.06 W/(m*K)
+    - thickness: 20 mm
+      conductivity: 0.12 W/(m*K)
+    - thickness: 60 mm
+      conductivity: 0.055 W/(m*K)
+    outer_conductivity: 0.045 W/(m*K)
+    depth: 1.8 m
+    ground_conductivity: 1.4 W/(m*K)
+    ground_temperature: 18 degC
+    outer_limit: 250 degC
+    surface_coefficient: 12 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 48.684218
+        unit: mm
+        rel_tol: 1.0e-06
+      jacket_temperature:
+        value: 50.0
+        unit: degC
+        rel_tol: 1.0e-06
+      joint_temperature:
+        value: 112.378867
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 118.188374
+        unit: W/m
+        rel_tol: 1.0e-06
+      jacket_diameter:
+        value: 702.368436
+        unit: mm
+        rel_tol: 1.0e-06
+      ground_resistance:
+        value: 0.270754211
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      insulation_resistance:
+        value: 2.11526727
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      joint_allowed:
+        value: 200.0
+        unit: degC
+        rel_tol: 1.0e-06
+      joint_utilization:
+        value: 0.561894337
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-6004-V3
+  title: Given thickness checked
+  kind: hand_calculation
+  source: Resistances in series.
+  inputs:
+    steam_temperature: 200 degC
+    pipe_diameter: 219 mm
+    inner_layers:
+    - thickness: 100 mm
+      conductivity: 0.05 W/(m*K)
+    outer_conductivity: 0.03 W/(m*K)
+    depth: 1.5 m
+    ground_conductivity: 1.5 W/(m*K)
+    ground_temperature: 12 degC
+    outer_limit: 120 degC
+    outer_thickness: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      jacket_temperature:
+        value: 27.1960513
+        unit: degC
+        rel_tol: 1.0e-06
+      joint_temperature:
+        value: 80.7317639
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 57.7516464
+        unit: W/m
+        rel_tol: 1.0e-06
+      jacket_diameter:
+        value: 499.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ground_resistance:
+        value: 0.263127586
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      insulation_resistance:
+        value: 2.99219086
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      joint_allowed:
+        value: 96.0
+        unit: degC
+        rel_tol: 1.0e-06
+      joint_utilization:
+        value: 0.840955874
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-6004-P1
+  title: Joint too hot
+  kind: hand_calculation
+  source: The inner layer is too thin for the outer material.
+  inputs:
+    steam_temperature: 300 degC
+    pipe_diameter: 273 mm
+    inner_layers:
+    - thickness: 40 mm
+      conductivity: 0.06 W/(m*K)
+    outer_conductivity: 0.03 W/(m*K)
+    depth: 1.6 m
+    ground_conductivity: 1.5 W/(m*K)
+    ground_temperature: 15 degC
+    outer_limit: 120 degC
+  expect:
+    warnings:
+    - hot_joint
+    results:
+      thickness:
+        value: 49.9337772
+        unit: mm
+        rel_tol: 1.0e-06
+      jacket_temperature:
+        value: 50.0
+        unit: degC
+        rel_tol: 1.0e-06
+      joint_temperature:
+        value: 214.931146
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 124.788595
+        unit: W/m
+        rel_tol: 1.0e-06
+      jacket_diameter:
+        value: 452.867554
+        unit: mm
+        rel_tol: 1.0e-06
+      ground_resistance:
+        value: 0.28047435
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      insulation_resistance:
+        value: 2.00338822
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      joint_allowed:
+        value: 96.0
+        unit: degC
+        rel_tol: 1.0e-06
+      joint_utilization:
+        value: 2.23886611
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-6004-P2
+  title: Given thickness too small
+  kind: hand_calculation
+  source: The jacket is above 50 °C.
+  inputs:
+    steam_temperature: 300 degC
+    pipe_diameter: 273 mm
+    inner_layers:
+    - thickness: 40 mm
+      conductivity: 0.06 W/(m*K)
+    outer_conductivity: 0.05 W/(m*K)
+    depth: 1.6 m
+    ground_conductivity: 1.2 W/(m*K)
+    ground_temperature: 20 degC
+    outer_thickness: 20 mm
+  expect:
+    warnings:
+    - hot_jacket
+    results:
+      thickness:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      jacket_temperature:
+        value: 94.2871605
+        unit: degC
+        rel_tol: 1.0e-06
+      joint_temperature:
+        value: 162.968919
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 201.012653
+        unit: W/m
+        rel_tol: 1.0e-06
+      jacket_diameter:
+        value: 393.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ground_resistance:
+        value: 0.369564598
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      insulation_resistance:
+        value: 1.02338254
+        unit: m*K/W
+        rel_tol: 1.0e-06
+- id: H-6004-B1
+  title: Inner layers are enough
+  kind: boundary
+  source: No outer layer is needed.
+  inputs:
+    steam_temperature: 150 degC
+    pipe_diameter: 159 mm
+    inner_layers:
+    - thickness: 200 mm
+      conductivity: 0.045 W/(m*K)
+    outer_conductivity: 0.03 W/(m*K)
+    depth: 1.6 m
+    ground_conductivity: 1.5 W/(m*K)
+    ground_temperature: 10 degC
+  expect:
+    warnings:
+    - no_outer_layer
+    results:
+      thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      jacket_temperature:
+        value: 17.6734014
+        unit: degC
+        rel_tol: 1.0e-06
+      joint_temperature:
+        value: 17.6734014
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 29.7590814
+        unit: W/m
+        rel_tol: 1.0e-06
+      jacket_diameter:
+        value: 559.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ground_resistance:
+        value: 0.257850749
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      insulation_resistance:
+        value: 4.44659555
+        unit: m*K/W
+        rel_tol: 1.0e-06
+- id: H-6004-B2
+  title: One layer alone
+  kind: boundary
+  source: Without inner layers the joint is the pipe itself.
+  inputs:
+    steam_temperature: 180 degC
+    pipe_diameter: 219 mm
+    inner_layers: []
+    outer_conductivity: 0.045 W/(m*K)
+    depth: 1.5 m
+    ground_conductivity: 1.5 W/(m*K)
+    ground_temperature: 12 degC
+  expect:
+    results:
+      thickness:
+        value: 39.4820865
+        unit: mm
+        rel_tol: 1.0e-06
+      jacket_temperature:
+        value: 50.0
+        unit: degC
+        rel_tol: 1.0e-06
+      joint_temperature:
+        value: 180.0
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 119.377889
+        unit: W/m
+        rel_tol: 1.0e-06
+      jacket_diameter:
+        value: 297.964173
+        unit: mm
+        rel_tol: 1.0e-06
+      ground_resistance:
+        value: 0.318316903
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      insulation_resistance:
+        value: 1.08897888
+        unit: m*K/W
+        rel_tol: 1.0e-06
+- id: H-6004-R1
+  title: Limit cannot be kept
+  kind: reject
+  source: Dry ground at 45 °C.
+  inputs:
+    steam_temperature: 300 degC
+    pipe_diameter: 500 mm
+    inner_layers: []
+    outer_conductivity: 0.2 W/(m*K)
+    depth: 1 m
+    ground_conductivity: 0.4 W/(m*K)
+    ground_temperature: 45 degC
+  expect_error: out_of_scope
+- id: H-6004-R2
+  title: Outer layer conducts like ground
+  kind: reject
+  source: 2 W/(m·K) is no insulation.
+  inputs:
+    steam_temperature: 300 degC
+    pipe_diameter: 273 mm
+    inner_layers: []
+    outer_conductivity: 2 W/(m*K)
+    depth: 1.5 m
+    ground_conductivity: 1.5 W/(m*K)
+    ground_temperature: 15 degC
+  expect_error: out_of_scope
+- id: H-6004-R3
+  title: Pipe colder than the ground
+  kind: reject
+  source: The equation is for heat losses.
+  inputs:
+    steam_temperature: 5 degC
+    pipe_diameter: 273 mm
+    inner_layers: []
+    outer_conductivity: 0.03 W/(m*K)
+    depth: 1.5 m
+    ground_conductivity: 1.5 W/(m*K)
+    ground_temperature: 15 degC
+    outer_thickness: 30 mm
+  expect_error: out_of_scope

@@ -1,0 +1,14 @@
+---
+/** Water in a wall over the months of a year, rising in winter and gone by summer. Slots: mmax, jm, ma, mc, md. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="What condenses in the cold months has to dry out before the next autumn.">
+  <Defs />
+
+  <path d="M50 30 V230 H430" stroke="#14232b" stroke-width="1.5" fill="none" /><rect x="122" y="220" width="20" height="10" fill="#8fb9cf" stroke="#14232b" stroke-width="1" /><rect x="152" y="172" width="20" height="58" fill="#8fb9cf" stroke="#14232b" stroke-width="1" /><rect x="182" y="126" width="20" height="104" fill="#8fb9cf" stroke="#14232b" stroke-width="1" /><rect x="212" y="108" width="20" height="122" fill="#8fb9cf" stroke="#14232b" stroke-width="1" /><rect x="242" y="118" width="20" height="112" fill="#8fb9cf" stroke="#14232b" stroke-width="1" /><rect x="272" y="160" width="20" height="70" fill="#8fb9cf" stroke="#14232b" stroke-width="1" /><rect x="302" y="206" width="20" height="24" fill="#8fb9cf" stroke="#14232b" stroke-width="1" />
+  {l.ma && <path d="M50 74 H430" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="7 5" />}<g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="104" y1="170" x2="150" y2="112" marker-end="url(#ah)" /><line x1="268" y1="102" x2="322" y2="166" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.mmax} x={222} y={100} anchor="middle" /><Sym s={l.ma} x={430} y={64} anchor="end" /><Sym s={l.mc} x={116} y={128} anchor="end" /><Sym s={l.md} x={306} y={122} /><Sym s={l.jm} x={222} y={252} anchor="middle" /></g><g class="note"><text x="56" y="188" text-anchor="start">condenses</text><text x="314" y="142" text-anchor="start">dries out</text><text x="430" y="252" text-anchor="end">months</text></g>
+</svg>

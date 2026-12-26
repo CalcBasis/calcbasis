@@ -1,0 +1,560 @@
+calculation: mechanical/H-7304
+cases:
+- id: H-7304-V1
+  title: Light wall with a dense render
+  kind: cross_check
+  source: Hourly steps of the same balance, solved at each joint by iteration instead of with a convex line.
+  inputs:
+    layers:
+    - thickness: 12 mm
+      conductivity: 0.33 W/(m*K)
+      permeability: 8e-05 g/(m*hour*Pa)
+    - thickness: 120 mm
+      conductivity: 0.045 W/(m*K)
+      permeability: 0.00049 g/(m*hour*Pa)
+    - thickness: 20 mm
+      conductivity: 0.93 W/(m*K)
+      permeability: 2e-05 g/(m*hour*Pa)
+    months:
+    - days: 31 day
+      outdoor_temperature: 13 degC
+      outdoor_humidity: 0.6
+      indoor_temperature: 20 degC
+      indoor_humidity: 0.55
+    - days: 30 day
+      outdoor_temperature: 4 degC
+      outdoor_humidity: 0.62
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: -3 degC
+      outdoor_humidity: 0.6
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: -5 degC
+      outdoor_humidity: 0.55
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 28 day
+      outdoor_temperature: -1 degC
+      outdoor_humidity: 0.5
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: 6 degC
+      outdoor_humidity: 0.5
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 30 day
+      outdoor_temperature: 14 degC
+      outdoor_humidity: 0.5
+      indoor_temperature: 20 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: 20 degC
+      outdoor_humidity: 0.55
+      indoor_temperature: 23 degC
+      indoor_humidity: 0.55
+    - days: 30 day
+      outdoor_temperature: 24 degC
+      outdoor_humidity: 0.65
+      indoor_temperature: 25 degC
+      indoor_humidity: 0.6
+    - days: 31 day
+      outdoor_temperature: 26 degC
+      outdoor_humidity: 0.78
+      indoor_temperature: 26 degC
+      indoor_humidity: 0.65
+    - days: 31 day
+      outdoor_temperature: 25 degC
+      outdoor_humidity: 0.8
+      indoor_temperature: 26 degC
+      indoor_humidity: 0.65
+    - days: 30 day
+      outdoor_temperature: 20 degC
+      outdoor_humidity: 0.7
+      indoor_temperature: 23 degC
+      indoor_humidity: 0.6
+  expect:
+    no_warnings: true
+    results:
+      peak_water:
+        value: 2561.96653
+        unit: g/m**2
+        rel_tol: 0.002
+      peak_month:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      peak_plane:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      condensed:
+        value: 2561.96653
+        unit: g/m**2
+        rel_tol: 0.002
+      dried:
+        value: 2561.96653
+        unit: g/m**2
+        rel_tol: 0.002
+      left_over:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      yearly_gain:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      wet_months:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: H-7304-V2
+  title: Flat roof with a tight membrane
+  kind: cross_check
+  source: Hourly steps of the same balance, solved at each joint by iteration instead of with a convex line. Water gathers
+    at more than one joint.
+  inputs:
+    layers:
+    - thickness: 120 mm
+      conductivity: 1.74 W/(m*K)
+      permeability: 1.58e-05 g/(m*hour*Pa)
+    - thickness: 20 mm
+      conductivity: 0.93 W/(m*K)
+      permeability: 2.1e-05 g/(m*hour*Pa)
+    - thickness: 100 mm
+      conductivity: 0.18 W/(m*K)
+      permeability: 0.0003 g/(m*hour*Pa)
+    - thickness: 60 mm
+      conductivity: 0.042 W/(m*K)
+      permeability: 2.34e-05 g/(m*hour*Pa)
+    - thickness: 20 mm
+      conductivity: 0.93 W/(m*K)
+      permeability: 2.1e-05 g/(m*hour*Pa)
+    - thickness: 4 mm
+      conductivity: 0.17 W/(m*K)
+      permeability: 6e-07 g/(m*hour*Pa)
+    months:
+    - days: 31 day
+      outdoor_temperature: 13 degC
+      outdoor_humidity: 0.6
+      indoor_temperature: 20 degC
+      indoor_humidity: 0.55
+    - days: 30 day
+      outdoor_temperature: 4 degC
+      outdoor_humidity: 0.62
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: -3 degC
+      outdoor_humidity: 0.6
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: -5 degC
+      outdoor_humidity: 0.55
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 28 day
+      outdoor_temperature: -1 degC
+      outdoor_humidity: 0.5
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: 6 degC
+      outdoor_humidity: 0.5
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 30 day
+      outdoor_temperature: 14 degC
+      outdoor_humidity: 0.5
+      indoor_temperature: 20 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: 20 degC
+      outdoor_humidity: 0.55
+      indoor_temperature: 23 degC
+      indoor_humidity: 0.55
+    - days: 30 day
+      outdoor_temperature: 24 degC
+      outdoor_humidity: 0.65
+      indoor_temperature: 25 degC
+      indoor_humidity: 0.6
+    - days: 31 day
+      outdoor_temperature: 26 degC
+      outdoor_humidity: 0.78
+      indoor_temperature: 26 degC
+      indoor_humidity: 0.65
+    - days: 31 day
+      outdoor_temperature: 25 degC
+      outdoor_humidity: 0.8
+      indoor_temperature: 26 degC
+      indoor_humidity: 0.65
+    - days: 30 day
+      outdoor_temperature: 20 degC
+      outdoor_humidity: 0.7
+      indoor_temperature: 23 degC
+      indoor_humidity: 0.6
+  expect:
+    no_warnings: true
+    results:
+      peak_water:
+        value: 30.6145234
+        unit: g/m**2
+        rel_tol: 0.002
+      peak_month:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      peak_plane:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      condensed:
+        value: 30.6145234
+        unit: g/m**2
+        rel_tol: 0.002
+      dried:
+        value: 30.6145234
+        unit: g/m**2
+        rel_tol: 0.002
+      left_over:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      yearly_gain:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      wet_months:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: H-7304-V3
+  title: Two planes at once
+  kind: cross_check
+  source: Hourly steps of the same balance, solved at each joint by iteration instead of with a convex line.
+  inputs:
+    layers:
+    - thickness: 100 mm
+      conductivity: 0.6 W/(m*K)
+      permeability: 3e-05 g/(m*hour*Pa)
+    - thickness: 50 mm
+      conductivity: 0.04 W/(m*K)
+      permeability: 0.0001 g/(m*hour*Pa)
+    - thickness: 100 mm
+      conductivity: 0.6 W/(m*K)
+      permeability: 8e-06 g/(m*hour*Pa)
+    - thickness: 50 mm
+      conductivity: 0.04 W/(m*K)
+      permeability: 0.0001 g/(m*hour*Pa)
+    - thickness: 10 mm
+      conductivity: 0.9 W/(m*K)
+      permeability: 6e-06 g/(m*hour*Pa)
+    months:
+    - days: 31 day
+      outdoor_temperature: 13 degC
+      outdoor_humidity: 0.6
+      indoor_temperature: 20 degC
+      indoor_humidity: 0.55
+    - days: 30 day
+      outdoor_temperature: 4 degC
+      outdoor_humidity: 0.62
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: -3 degC
+      outdoor_humidity: 0.6
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: -5 degC
+      outdoor_humidity: 0.55
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 28 day
+      outdoor_temperature: -1 degC
+      outdoor_humidity: 0.5
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: 6 degC
+      outdoor_humidity: 0.5
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 30 day
+      outdoor_temperature: 14 degC
+      outdoor_humidity: 0.5
+      indoor_temperature: 20 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: 20 degC
+      outdoor_humidity: 0.55
+      indoor_temperature: 23 degC
+      indoor_humidity: 0.55
+    - days: 30 day
+      outdoor_temperature: 24 degC
+      outdoor_humidity: 0.65
+      indoor_temperature: 25 degC
+      indoor_humidity: 0.6
+    - days: 31 day
+      outdoor_temperature: 26 degC
+      outdoor_humidity: 0.78
+      indoor_temperature: 26 degC
+      indoor_humidity: 0.65
+    - days: 31 day
+      outdoor_temperature: 25 degC
+      outdoor_humidity: 0.8
+      indoor_temperature: 26 degC
+      indoor_humidity: 0.65
+    - days: 30 day
+      outdoor_temperature: 20 degC
+      outdoor_humidity: 0.7
+      indoor_temperature: 23 degC
+      indoor_humidity: 0.6
+  expect:
+    no_warnings: true
+    results:
+      peak_water:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      peak_month:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      peak_plane:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      condensed:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      dried:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      left_over:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      yearly_gain:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      wet_months:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-7304-B1
+  title: Warm season alone
+  kind: boundary
+  source: Nothing condenses.
+  inputs:
+    layers:
+    - thickness: 12 mm
+      conductivity: 0.33 W/(m*K)
+      permeability: 8e-05 g/(m*hour*Pa)
+    - thickness: 120 mm
+      conductivity: 0.045 W/(m*K)
+      permeability: 0.00049 g/(m*hour*Pa)
+    - thickness: 20 mm
+      conductivity: 0.93 W/(m*K)
+      permeability: 2e-05 g/(m*hour*Pa)
+    months:
+    - days: 90 day
+      outdoor_temperature: 30 degC
+      outdoor_humidity: 0.75
+      indoor_temperature: 24 degC
+      indoor_humidity: 0.55
+  expect:
+    results:
+      peak_water:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      peak_month:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      peak_plane:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      condensed:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      dried:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      left_over:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      yearly_gain:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      wet_months:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-7304-V4
+  title: One cold span by hand
+  kind: hand_calculation
+  source: 'One joint, one span: the water is 2400 h times the difference of the two flows; the second year adds the same.'
+  inputs:
+    layers:
+    - thickness: 100 mm
+      conductivity: 0.04 W/(m*K)
+      permeability: 0.0001 g/(m*hour*Pa)
+    - thickness: 100 mm
+      conductivity: 1 W/(m*K)
+      permeability: 1e-05 g/(m*hour*Pa)
+    months:
+    - days: 100 day
+      outdoor_temperature: -10 degC
+      outdoor_humidity: 0.8
+      indoor_temperature: 20 degC
+      indoor_humidity: 0.5
+  expect:
+    warnings:
+    - gathers
+    results:
+      peak_water:
+        value: 4142.61054
+        unit: g/m**2
+        rel_tol: 1.0e-06
+      condensed:
+        value: 2071.30527
+        unit: g/m**2
+        rel_tol: 1.0e-06
+      dried:
+        value: 0.0
+        unit: g/m**2
+        abs_tol: 1.0e-09
+      left_over:
+        value: 2071.30527
+        unit: g/m**2
+        rel_tol: 1.0e-06
+      yearly_gain:
+        value: 2071.30527
+        unit: g/m**2
+        rel_tol: 1.0e-06
+      peak_plane:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7304-P1
+  title: More than allowed
+  kind: cross_check
+  source: A tenth of the water that gathers is allowed.
+  inputs:
+    layers: &id003
+    - &id001
+      thickness: 12 mm
+      conductivity: 0.33 W/(m*K)
+      permeability: 8e-05 g/(m*hour*Pa)
+    - thickness: 120 mm
+      conductivity: 0.045 W/(m*K)
+      permeability: 0.00049 g/(m*hour*Pa)
+    - thickness: 20 mm
+      conductivity: 0.93 W/(m*K)
+      permeability: 2e-05 g/(m*hour*Pa)
+    months: &id002
+    - days: 31 day
+      outdoor_temperature: 13 degC
+      outdoor_humidity: 0.6
+      indoor_temperature: 20 degC
+      indoor_humidity: 0.55
+    - days: 30 day
+      outdoor_temperature: 4 degC
+      outdoor_humidity: 0.62
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: -3 degC
+      outdoor_humidity: 0.6
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: -5 degC
+      outdoor_humidity: 0.55
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 28 day
+      outdoor_temperature: -1 degC
+      outdoor_humidity: 0.5
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: 6 degC
+      outdoor_humidity: 0.5
+      indoor_temperature: 18 degC
+      indoor_humidity: 0.5
+    - days: 30 day
+      outdoor_temperature: 14 degC
+      outdoor_humidity: 0.5
+      indoor_temperature: 20 degC
+      indoor_humidity: 0.5
+    - days: 31 day
+      outdoor_temperature: 20 degC
+      outdoor_humidity: 0.55
+      indoor_temperature: 23 degC
+      indoor_humidity: 0.55
+    - days: 30 day
+      outdoor_temperature: 24 degC
+      outdoor_humidity: 0.65
+      indoor_temperature: 25 degC
+      indoor_humidity: 0.6
+    - days: 31 day
+      outdoor_temperature: 26 degC
+      outdoor_humidity: 0.78
+      indoor_temperature: 26 degC
+      indoor_humidity: 0.65
+    - days: 31 day
+      outdoor_temperature: 25 degC
+      outdoor_humidity: 0.8
+      indoor_temperature: 26 degC
+      indoor_humidity: 0.65
+    - days: 30 day
+      outdoor_temperature: 20 degC
+      outdoor_humidity: 0.7
+      indoor_temperature: 23 degC
+      indoor_humidity: 0.6
+    allowed_water: 256.197 g/m**2
+  expect:
+    warnings:
+    - too_wet
+    results:
+      utilization:
+        value: 10.0
+        unit: '1'
+        rel_tol: 0.003
+- id: H-7304-R1
+  title: A single layer
+  kind: reject
+  source: There is no joint.
+  inputs:
+    layers:
+    - *id001
+    months: *id002
+  expect_error: invalid_value
+- id: H-7304-R2
+  title: Percent entered
+  kind: reject
+  source: 50 is not a fraction.
+  inputs:
+    layers: *id003
+    months:
+    - days: 31 day
+      outdoor_temperature: 13 degC
+      outdoor_humidity: 0.6
+      indoor_temperature: 20 degC
+      indoor_humidity: 50
+  expect_error: out_of_scope

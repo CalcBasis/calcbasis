@@ -1,0 +1,14 @@
+---
+/** A level cylinder that turns in still air or liquid, seen from its end. Slots: D, n, u, ts, tf, h, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The surface drags a layer of fluid along. The faster it turns, the thinner the layer.">
+  <Defs />
+
+  <circle cx="190" cy="136" r="96" fill="#f6e3da" /><circle cx="190" cy="136" r="74" fill="#eaa58c" stroke="#14232b" stroke-width="2" /><circle cx="190" cy="136" r="4" fill="#14232b" /><g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M233.0 61.5 A86 86 0 0 1 270.8 165.4" marker-end="url(#ah)" /><path d="M104.0 136.0 A86 86 0 0 1 160.6 55.2" marker-end="url(#ah)" /><path d="M233.0 210.5 A86 86 0 0 1 140.7 206.4" marker-end="url(#ah)" /></g>
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M161.8 146.3 A30 30 0 0 1 218.2 125.7" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="290" y1="136" x2="326" y2="136" marker-end="url(#af)" /><line x1="122" y1="68" x2="98" y2="44" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="116" y1="140" x2="116" y2="262"  /><line x1="264" y1="140" x2="264" y2="262"  /><line x1="118" y1="254" x2="262" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.D} x={190} y={248} anchor="middle" /><Sym s={l.n} x={190} y={98} anchor="middle" /><Sym s={l.u} x={264} y={64} /><Sym s={l.ts} x={190} y={180} anchor="middle" /><Sym s={l.tf} x={400} y={76} anchor="middle" /><Sym s={l.h} x={90} y={38} anchor="end" /><Sym s={l.Q} x={332} y={141} /></g><g class="note"><text x="400" y="54" text-anchor="middle">fluid at rest</text></g>
+</svg>

@@ -1,0 +1,723 @@
+calculation: mechanical/H-5112
+cases:
+- id: H-5112-T1
+  title: Warm space of the worked example
+  kind: published
+  source: 'Worked example of test 117: E·h_r, h_c and R'' = 2.67 h·ft²·°F/Btu; the curve is read again here.'
+  inputs:
+    heat_flow: horizontal
+    warm_temperature: 26.416667 degC
+    cold_temperature: 17.694444 degC
+    warm_gap: 50.8 mm
+    warm_foil_emissivity: 0.09090909
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 0.47021419
+        unit: m**2*K/W
+        rel_tol: 0.01
+      warm_convection:
+        value: 1.60127026
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      warm_radiation:
+        value: 0.528078491
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+- id: H-5112-T2
+  title: Cold space of the worked example
+  kind: published
+  source: 'Worked example of test 117: E·h_r, h_c and R'' = 3.10 h·ft²·°F/Btu; the curve is read again here.'
+  inputs:
+    heat_flow: horizontal
+    warm_temperature: -10.5 degC
+    cold_temperature: -19.722222 degC
+    cold_gap: 88.9 mm
+    cold_foil_emissivity: 0.03010033
+  expect:
+    warnings:
+    - mean_temperature
+    results:
+      resistance:
+        value: 0.545941569
+        unit: m**2*K/W
+        rel_tol: 0.01
+      cold_convection:
+        value: 1.71483553
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      cold_radiation:
+        value: 0.11924353
+        unit: W/(m**2*K)
+        rel_tol: 0.02
+- id: H-5112-T3
+  title: 'Table 2, test 5: warm space, heat flow down'
+  kind: published
+  source: R' = 6.69 h·ft²·°F/Btu, for the temperatures of the test; E = 0.03, depth 1 11/16 in.
+  inputs:
+    heat_flow: down
+    warm_temperature: 23.027778 degC
+    cold_temperature: 6.1339454 degC
+    warm_gap: 42.8625 mm
+    warm_foil_emissivity: 0.03010033
+  expect:
+    no_warnings: true
+    results:
+      warm_space_resistance:
+        value: 1.17817713
+        unit: m**2*K/W
+        rel_tol: 0.025
+- id: H-5112-T8
+  title: 'Table 2, test 5: cold space, heat flow down'
+  kind: published
+  source: R' = 6.74 h·ft²·°F/Btu, for the temperatures of the test; E = 0.03, depth 1 11/16 in.
+  inputs:
+    heat_flow: down
+    warm_temperature: 6.1339454 degC
+    cold_temperature: -20.027778 degC
+    cold_gap: 42.8625 mm
+    cold_foil_emissivity: 0.03010033
+  expect:
+    no_warnings: true
+    results:
+      cold_space_resistance:
+        value: 1.18698264
+        unit: m**2*K/W
+        rel_tol: 0.025
+- id: H-5112-T4
+  title: 'Table 2, test 4: warm space, heat flow down_45'
+  kind: published
+  source: R' = 3.68 h·ft²·°F/Btu, for the temperatures of the test; E = 0.03, depth 1 11/16 in.
+  inputs:
+    heat_flow: down_45
+    warm_temperature: 17.583333 degC
+    cold_temperature: 2.3728395 degC
+    warm_gap: 42.8625 mm
+    warm_foil_emissivity: 0.03010033
+  expect:
+    no_warnings: true
+    results:
+      warm_space_resistance:
+        value: 0.648085476
+        unit: m**2*K/W
+        rel_tol: 0.025
+- id: H-5112-T9
+  title: 'Table 2, test 4: cold space, heat flow down_45'
+  kind: published
+  source: R' = 3.41 h·ft²·°F/Btu, for the temperatures of the test; E = 0.03, depth 1 11/16 in.
+  inputs:
+    heat_flow: down_45
+    warm_temperature: 2.3728395 degC
+    cold_temperature: -15.805556 degC
+    cold_gap: 42.8625 mm
+    cold_foil_emissivity: 0.03010033
+  expect:
+    no_warnings: true
+    results:
+      cold_space_resistance:
+        value: 0.600535726
+        unit: m**2*K/W
+        rel_tol: 0.025
+- id: H-5112-T5
+  title: 'Table 2, test 7: warm space, heat flow horizontal'
+  kind: published
+  source: R' = 2.54 h·ft²·°F/Btu, for the temperatures of the test; E = 0.03, depth 1 11/16 in.
+  inputs:
+    heat_flow: horizontal
+    warm_temperature: 20.027778 degC
+    cold_temperature: 2.5052267 degC
+    warm_gap: 42.8625 mm
+    warm_foil_emissivity: 0.03010033
+  expect:
+    no_warnings: true
+    results:
+      warm_space_resistance:
+        value: 0.447319867
+        unit: m**2*K/W
+        rel_tol: 0.025
+- id: H-5112-T10
+  title: 'Table 2, test 7: cold space, heat flow horizontal'
+  kind: published
+  source: R' = 2.42 h·ft²·°F/Btu, for the temperatures of the test; E = 0.03, depth 1 11/16 in.
+  inputs:
+    heat_flow: horizontal
+    warm_temperature: 2.5052267 degC
+    cold_temperature: -17.138889 degC
+    cold_gap: 42.8625 mm
+    cold_foil_emissivity: 0.03010033
+  expect:
+    no_warnings: true
+    results:
+      cold_space_resistance:
+        value: 0.426186645
+        unit: m**2*K/W
+        rel_tol: 0.025
+- id: H-5112-T6
+  title: 'Table 2, test 2: warm space, heat flow up_45'
+  kind: published
+  source: R' = 2.27 h·ft²·°F/Btu, for the temperatures of the test; E = 0.03, depth 1 11/16 in.
+  inputs:
+    heat_flow: up_45
+    warm_temperature: 16.916667 degC
+    cold_temperature: 1.9779693 degC
+    warm_gap: 42.8625 mm
+    warm_foil_emissivity: 0.03010033
+  expect:
+    no_warnings: true
+    results:
+      warm_space_resistance:
+        value: 0.399770117
+        unit: m**2*K/W
+        rel_tol: 0.025
+- id: H-5112-T11
+  title: 'Table 2, test 2: cold space, heat flow up_45'
+  kind: published
+  source: R' = 2.19 h·ft²·°F/Btu, for the temperatures of the test; E = 0.03, depth 1 11/16 in.
+  inputs:
+    heat_flow: up_45
+    warm_temperature: 1.9779693 degC
+    cold_temperature: -14.027778 degC
+    cold_gap: 42.8625 mm
+    cold_foil_emissivity: 0.03010033
+  expect:
+    no_warnings: true
+    results:
+      cold_space_resistance:
+        value: 0.385681302
+        unit: m**2*K/W
+        rel_tol: 0.025
+- id: H-5112-T7
+  title: 'Table 2, test 9: warm space, heat flow up'
+  kind: published
+  source: R' = 1.92 h·ft²·°F/Btu, for the temperatures of the test; E = 0.03, depth 1 11/16 in.
+  inputs:
+    heat_flow: up
+    warm_temperature: 19.222222 degC
+    cold_temperature: 2.6371882 degC
+    warm_gap: 42.8625 mm
+    warm_foil_emissivity: 0.03010033
+  expect:
+    no_warnings: true
+    results:
+      warm_space_resistance:
+        value: 0.338131553
+        unit: m**2*K/W
+        rel_tol: 0.025
+- id: H-5112-T12
+  title: 'Table 2, test 9: cold space, heat flow up'
+  kind: published
+  source: R' = 1.81 h·ft²·°F/Btu, for the temperatures of the test; E = 0.03, depth 1 11/16 in.
+  inputs:
+    heat_flow: up
+    warm_temperature: 2.6371882 degC
+    cold_temperature: -16.555556 degC
+    cold_gap: 42.8625 mm
+    cold_foil_emissivity: 0.03010033
+  expect:
+    no_warnings: true
+    results:
+      cold_space_resistance:
+        value: 0.318759432
+        unit: m**2*K/W
+        rel_tol: 0.025
+- id: H-5112-V1
+  title: Foil in the middle of a wall cavity
+  kind: cross_check
+  source: Both spaces solved together with a root finder of its own.
+  inputs:
+    heat_flow: horizontal
+    warm_temperature: 18 degC
+    cold_temperature: 2 degC
+    warm_gap: 45 mm
+    cold_gap: 45 mm
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 1.09458242
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      conductance:
+        value: 0.913590407
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 14.6174465
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      warm_space_resistance:
+        value: 0.547397015
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      cold_space_resistance:
+        value: 0.547185406
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      warm_difference:
+        value: 8.00154659
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      cold_difference:
+        value: 7.99845341
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      warm_convection:
+        value: 1.55979853
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_convection:
+        value: 1.58220734
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_radiation:
+        value: 0.267029115
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_radiation:
+        value: 0.245326775
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_emittance:
+        value: 0.0497237569
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_emittance:
+        value: 0.0497237569
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5112-V2
+  title: Foil-faced blanket between two spaces
+  kind: cross_check
+  source: Both spaces solved together with a root finder of its own.
+  inputs:
+    heat_flow: horizontal
+    warm_temperature: 20 degC
+    cold_temperature: -5 degC
+    warm_gap: 50 mm
+    cold_gap: 40 mm
+    insulation_resistance: 1.3 m**2*K/W
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 2.5004779
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      conductance:
+        value: 0.399923551
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 9.99808876
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      warm_space_resistance:
+        value: 0.594812775
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      cold_space_resistance:
+        value: 0.605665125
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      warm_difference:
+        value: 5.94699092
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      cold_difference:
+        value: 6.05549368
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      warm_convection:
+        value: 1.40563734
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_convection:
+        value: 1.42617308
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_radiation:
+        value: 0.275563947
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_radiation:
+        value: 0.224904325
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_emittance:
+        value: 0.0497237569
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_emittance:
+        value: 0.0497237569
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5112-V3
+  title: Foil under a roof in summer
+  kind: cross_check
+  source: Both spaces solved together with a root finder of its own.
+  inputs:
+    heat_flow: down
+    warm_temperature: 45 degC
+    cold_temperature: 28 degC
+    warm_gap: 60 mm
+    cold_gap: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 2.37677925
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      conductance:
+        value: 0.420737433
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 7.15253635
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      warm_space_resistance:
+        value: 1.16729879
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      cold_space_resistance:
+        value: 1.20948046
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      warm_difference:
+        value: 8.34914702
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      cold_difference:
+        value: 8.65085298
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      warm_convection:
+        value: 0.507600564
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_convection:
+        value: 0.50531348
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_radiation:
+        value: 0.349078129
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_radiation:
+        value: 0.321487804
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_emittance:
+        value: 0.0497237569
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_emittance:
+        value: 0.0497237569
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5112-V4
+  title: Ordinary surfaces for comparison
+  kind: cross_check
+  source: Both spaces solved together with a root finder of its own.
+  inputs:
+    heat_flow: horizontal
+    warm_temperature: 18 degC
+    cold_temperature: 2 degC
+    warm_gap: 45 mm
+    cold_gap: 45 mm
+    warm_foil_emissivity: 0.9
+    cold_foil_emissivity: 0.9
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 0.345628429
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      conductance:
+        value: 2.89328052
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 46.2924883
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      warm_space_resistance:
+        value: 0.168257757
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      cold_space_resistance:
+        value: 0.177370672
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      warm_difference:
+        value: 7.78907026
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      cold_difference:
+        value: 8.21092974
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      warm_convection:
+        value: 1.54454104
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_convection:
+        value: 1.59655944
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_radiation:
+        value: 4.39872135
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_radiation:
+        value: 4.04135121
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_emittance:
+        value: 0.818181818
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_emittance:
+        value: 0.818181818
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5112-V5
+  title: Sloping roof in winter
+  kind: cross_check
+  source: Both spaces solved together with a root finder of its own.
+  inputs:
+    heat_flow: up_45
+    warm_temperature: 18 degC
+    cold_temperature: 3 degC
+    warm_gap: 40 mm
+    cold_gap: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 0.915161079
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      conductance:
+        value: 1.09270381
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 16.3905572
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      warm_space_resistance:
+        value: 0.451474147
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      cold_space_resistance:
+        value: 0.463686931
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      warm_difference:
+        value: 7.39991283
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      cold_difference:
+        value: 7.60008717
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      warm_convection:
+        value: 1.94709704
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_convection:
+        value: 1.90918333
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_radiation:
+        value: 0.267869211
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_radiation:
+        value: 0.247444201
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_emittance:
+        value: 0.0497237569
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_emittance:
+        value: 0.0497237569
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5112-B1
+  title: Small difference across thin spaces
+  kind: boundary
+  source: 'Still air there: h_c = 0.0252/s.'
+  inputs:
+    heat_flow: down
+    warm_temperature: 12 degC
+    cold_temperature: 10 degC
+    warm_gap: 20 mm
+    cold_gap: 20 mm
+  expect:
+    warnings:
+    - curve_end
+    results:
+      resistance:
+        value: 1.31181338
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      conductance:
+        value: 0.762303556
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 1.52460711
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      warm_space_resistance:
+        value: 0.654488378
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      cold_space_resistance:
+        value: 0.657324997
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      warm_difference:
+        value: 0.997837635
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      cold_difference:
+        value: 1.00216237
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      warm_convection:
+        value: 1.26779076
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_convection:
+        value: 1.26392905
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_radiation:
+        value: 0.260120258
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_radiation:
+        value: 0.257388413
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_emittance:
+        value: 0.0497237569
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_emittance:
+        value: 0.0497237569
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5112-B2
+  title: Space thinner than tested
+  kind: boundary
+  source: Only a warning.
+  inputs:
+    heat_flow: horizontal
+    warm_temperature: 20 degC
+    cold_temperature: 0 degC
+    warm_gap: 12 mm
+    cold_gap: 12 mm
+  expect:
+    warnings:
+    - curve_end
+    - thin_space
+    results:
+      resistance:
+        value: 0.847605021
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      conductance:
+        value: 1.1797948
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 23.5958961
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      warm_space_resistance:
+        value: 0.415587666
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      cold_space_resistance:
+        value: 0.432017355
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      warm_difference:
+        value: 9.80616338
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      cold_difference:
+        value: 10.1938366
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      warm_convection:
+        value: 2.13612801
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_convection:
+        value: 2.07176631
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_radiation:
+        value: 0.27010317
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      cold_radiation:
+        value: 0.242955509
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      warm_emittance:
+        value: 0.0497237569
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_emittance:
+        value: 0.0497237569
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5112-R1
+  title: No space
+  kind: reject
+  source: One is needed.
+  inputs:
+    heat_flow: up
+    warm_temperature: 20 degC
+    cold_temperature: 0 degC
+  expect_error: missing_input
+- id: H-5112-R2
+  title: Space deeper than tested
+  kind: reject
+  source: The tests end at 86 mm.
+  inputs:
+    heat_flow: up
+    warm_temperature: 20 degC
+    cold_temperature: 0 degC
+    warm_gap: 140 mm
+  expect_error: out_of_scope
+- id: H-5112-R3
+  title: Temperatures exchanged
+  kind: reject
+  source: The warm side is colder.
+  inputs:
+    heat_flow: up
+    warm_temperature: 0 degC
+    cold_temperature: 20 degC
+    warm_gap: 40 mm
+  expect_error: out_of_scope
+- id: H-5112-R4
+  title: Beyond the curves
+  kind: reject
+  source: Δt·s³ is over 4000 °F·in³.
+  inputs:
+    heat_flow: horizontal
+    warm_temperature: 90 degC
+    cold_temperature: 10 degC
+    warm_gap: 88 mm
+  expect_error: out_of_scope

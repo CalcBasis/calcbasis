@@ -1,0 +1,14 @@
+---
+/** A roof board under a membrane, dry on the left and wet on the right. Slots: s, w, Cd, Cw, Ro, qd, qw. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="Water fills the pores of the board and carries heat that still air would hold back.">
+  <Defs />
+
+  <rect x="50" y="94" width="390" height="80" fill="#f0dfa8" stroke="#14232b" stroke-width="2" /><rect x="245" y="94" width="195" height="80" fill="#8fb9cf" fill-opacity="0.45" stroke="none" /><path d="M245 94 V174" stroke="#14232b" stroke-width="2" stroke-dasharray="6 4" /><rect x="50" y="82" width="390" height="12" fill="#14232b" /><rect x="50" y="174" width="390" height="30" fill="#d7dee2" stroke="#14232b" stroke-width="2" />
+  <g fill="#2f6f8f"><circle cx="262" cy="150" r="5" /><circle cx="286" cy="128" r="5" /><circle cx="306" cy="158" r="5" /><circle cx="330" cy="140" r="5" /><circle cx="352" cy="160" r="5" /><circle cx="376" cy="132" r="5" /><circle cx="398" cy="154" r="5" /><circle cx="420" cy="140" r="5" /><circle cx="274" cy="164" r="5" /><circle cx="342" cy="118" r="5" /><circle cx="408" cy="118" r="5" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="130" y1="248" x2="130" y2="214" marker-end="url(#af)" /><line x1="130" y1="76" x2="130" y2="58" marker-end="url(#af)" /><line x1="342" y1="248" x2="342" y2="212" marker-end="url(#af)" /><line x1="322" y1="248" x2="322" y2="212" marker-end="url(#af)" /><line x1="362" y1="248" x2="362" y2="212" marker-end="url(#af)" /><line x1="322" y1="76" x2="322" y2="40" marker-end="url(#af)" /><line x1="342" y1="76" x2="342" y2="40" marker-end="url(#af)" /><line x1="362" y1="76" x2="362" y2="40" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="26" y1="94" x2="46" y2="94"  /><line x1="26" y1="174" x2="46" y2="174"  /><line x1="34" y1="96" x2="34" y2="172" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.s} x={26} y={138} anchor="end" /><Sym s={l.Cd} x={146} y={140} anchor="middle" /><Sym s={l.w} x={382} y={110} anchor="middle" /><Sym s={l.Cw} x={300} y={112} anchor="middle" /><Sym s={l.Ro} x={200} y={193} anchor="middle" /><Sym s={l.qd} x={150} y={240} /><Sym s={l.qw} x={382} y={240} /></g><g class="note"><text x="146" y="30" text-anchor="middle">dry</text><text x="400" y="30" text-anchor="middle">wet</text><text x="196" y="74" text-anchor="middle">membrane</text></g>
+</svg>

@@ -1,0 +1,14 @@
+---
+/** A steam pipe with two layers of insulation and a jacket in the ground, cut across. Slots: H, d, si, so, D, ts, to, tJ, tg, h, kg, q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 320" role="img" aria-label="The joint between the layers must not get too hot for the outer material, nor the jacket for the ground.">
+  <Defs />
+
+  <rect x="20" y="50" width="420" height="260" fill="#e4d6bd" /><path d="M20 50 H440" stroke="#14232b" stroke-width="2" /><circle cx="200" cy="186" r="94" fill="#f6e3da" stroke="#14232b" stroke-width="2" /><circle cx="200" cy="186" r="62" fill="#f0dfa8" stroke="#14232b" stroke-width="2" /><circle cx="200" cy="186" r="30" fill="#eaa58c" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="296" y1="186" x2="328" y2="186" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="50" y1="186" x2="104" y2="186"  /><line x1="62" y1="54" x2="62" y2="182" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="200" y1="154" x2="200" y2="126" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="200" y1="122" x2="200" y2="94" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="254" y1="156" x2="336" y2="118"  /><line x1="270" y1="122" x2="336" y2="84"  /><line x1="106" y1="190" x2="106" y2="304"  /><line x1="294" y1="190" x2="294" y2="304"  /><line x1="108" y1="298" x2="292" y2="298" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.H} x={70} y={120} /><Sym s={l.si} x={208} y={144} /><Sym s={l.so} x={208} y={112} /><Sym s={l.ts} x={200} y={191} anchor="middle" /><Sym s={l.to} x={342} y={122} /><Sym s={l.tJ} x={342} y={88} /><Sym s={l.D} x={150} y={292} anchor="middle" /><Sym s={l.tg} x={410} y={250} anchor="middle" /><Sym s={l.kg} x={410} y={276} anchor="middle" /><Sym s={l.h} x={400} y={40} anchor="middle" /><Sym s={l.q} x={334} y={191} /></g>
+</svg>
