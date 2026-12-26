@@ -1,0 +1,127 @@
+calculation: mechanical/J-5103
+cases:
+- id: J-5103-V1
+  title: C24 indoors
+  kind: hand_calculation
+  source: 11000/1.6.
+  inputs:
+    material: solid_timber
+    service_class: '1'
+    mean_modulus: 11000 MPa
+  expect:
+    no_warnings: true
+    results:
+      final_modulus:
+        value: 6875.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5103-V2
+  title: Ultimate limit state with a floor load
+  kind: hand_calculation
+  source: 'ψ_2 = 0.3: 11000/1.18.'
+  inputs:
+    material: solid_timber
+    service_class: '1'
+    mean_modulus: 11000 MPa
+    limit_state: ultimate
+    quasi_permanent: 0.3
+  expect:
+    no_warnings: true
+    results:
+      final_modulus:
+        value: 9322.0339
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5103-V3
+  title: Green timber under a roof
+  kind: hand_calculation
+  source: k_def = 0.8 + 1.0.
+  inputs:
+    material: solid_timber
+    service_class: '2'
+    mean_modulus: 11000 MPa
+    dries_out: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      creep_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_modulus:
+        value: 3928.57143
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5103-V4
+  title: Slip of a glulam joint
+  kind: hand_calculation
+  source: k_def = 2·0.6.
+  inputs:
+    material: glulam
+    service_class: '1'
+    mean_modulus: 10 MPa
+    joint: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      creep_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_modulus:
+        value: 4.54545455
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5103-V5
+  title: OSB/3 in service class 2
+  kind: hand_calculation
+  source: 1/(1 + 2.25).
+  inputs:
+    material: osb_3_4
+    service_class: '2'
+    mean_modulus: 4930 MPa
+  expect:
+    no_warnings: true
+    results:
+      creep_factor:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 0.307692308
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5103-B1
+  title: No lasting part
+  kind: boundary
+  source: 'ψ_2 = 0: no creep.'
+  inputs:
+    material: solid_timber
+    service_class: '1'
+    mean_modulus: 11000 MPa
+    limit_state: ultimate
+    quasi_permanent: 0
+  expect:
+    no_warnings: true
+    results:
+      final_modulus:
+        value: 11000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5103-R1
+  title: Plywood for dry rooms in the open
+  kind: reject
+  source: Not allowed.
+  inputs:
+    material: plywood_636_1
+    service_class: '3'
+    mean_modulus: 11000 MPa
+  expect_error: out_of_scope

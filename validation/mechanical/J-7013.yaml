@@ -1,0 +1,137 @@
+calculation: mechanical/J-7013
+cases:
+- id: J-7013-V1
+  title: M20 rod with 30 kN
+  kind: hand_calculation
+  source: 30000/3.8 = 7895 mm², t = √(30000/430).
+  inputs:
+    force: 30 kN
+    diameter: 20 mm
+    thread_area: 245 mm**2
+    rod_strength: 170 MPa
+    bearing_strength: 3.8 MPa
+    washer_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.720288115
+        unit: '1'
+        rel_tol: 1.0e-06
+      washer_area:
+        value: 7894.73684
+        unit: mm**2
+        rel_tol: 1.0e-06
+      washer_side:
+        value: 90.6029586
+        unit: mm
+        rel_tol: 1.0e-06
+      washer_thickness:
+        value: 8.3526907
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7013-V2
+  title: Two M16 rods with 40 kN
+  kind: hand_calculation
+  source: 20 kN each, strength 0.85.
+  inputs:
+    force: 40 kN
+    diameter: 16 mm
+    thread_area: 157 mm**2
+    rod_strength: 170 MPa
+    bearing_strength: 3.8 MPa
+    washer_strength: 215 MPa
+    rods: '2'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.881581557
+        unit: '1'
+        rel_tol: 1.0e-06
+      washer_area:
+        value: 5263.15789
+        unit: mm**2
+        rel_tol: 1.0e-06
+      washer_side:
+        value: 73.9203614
+        unit: mm
+        rel_tol: 1.0e-06
+      washer_thickness:
+        value: 6.81994339
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7013-B1
+  title: Rod of 10 mm
+  kind: boundary
+  source: Below the advised 12 mm.
+  inputs:
+    force: 5 kN
+    diameter: 10 mm
+    thread_area: 58 mm**2
+    rod_strength: 170 MPa
+    bearing_strength: 3.8 MPa
+    washer_strength: 215 MPa
+  expect:
+    warnings:
+    - thin_rod
+    results:
+      utilization:
+        value: 0.507099391
+        unit: '1'
+        rel_tol: 1.0e-06
+      washer_area:
+        value: 1315.78947
+        unit: mm**2
+        rel_tol: 1.0e-06
+      washer_side:
+        value: 37.3407189
+        unit: mm
+        rel_tol: 1.0e-06
+      washer_thickness:
+        value: 3.4099717
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7013-B2
+  title: Too much force
+  kind: boundary
+  source: 50 kN.
+  inputs:
+    force: 50 kN
+    diameter: 20 mm
+    thread_area: 245 mm**2
+    rod_strength: 170 MPa
+    bearing_strength: 3.8 MPa
+    washer_strength: 215 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.20048019
+        unit: '1'
+        rel_tol: 1.0e-06
+      washer_area:
+        value: 13157.8947
+        unit: mm**2
+        rel_tol: 1.0e-06
+      washer_side:
+        value: 116.069178
+        unit: mm
+        rel_tol: 1.0e-06
+      washer_thickness:
+        value: 10.7832773
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7013-R1
+  title: No force
+  kind: reject
+  source: It must be positive.
+  inputs:
+    force: 0 kN
+    diameter: 20 mm
+    thread_area: 245 mm**2
+    rod_strength: 170 MPa
+    bearing_strength: 3.8 MPa
+    washer_strength: 215 MPa
+  expect_error: out_of_scope

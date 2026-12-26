@@ -1,0 +1,279 @@
+calculation: mechanical/J-6606
+cases:
+- id: J-6606-V1
+  title: Two planks 50 mm x 200 mm, 2.5 m
+  kind: hand_calculation
+  source: 'S/d = 50: 0.329 · 2.5 · 9800/2500 = 3.2242 MPa on 20000 mm² gives 64.484 kN.'
+  inputs:
+    length: 2.5 m
+    member_thickness: 50 mm
+    member_width: 200 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 50 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.775386142
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 3.2242
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 64.484
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      member_stress:
+        value: 3.2242
+        unit: MPa
+        rel_tol: 1.0e-06
+      whole_stress:
+        value: 7.45430025
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 32.7301946
+        unit: '1'
+        rel_tol: 1.0e-06
+      restraint_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6606-far
+  title: Fasteners farther from the end
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.6.3
+  inputs:
+    length: 2.5 m
+    member_thickness: 50 mm
+    member_width: 200 mm
+    fastener_position: far
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 50 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.646155119
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 3.86904
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 77.3808
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      member_stress:
+        value: 3.86904
+        unit: MPa
+        rel_tol: 1.0e-06
+      whole_stress:
+        value: 7.45430025
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 35.8541318
+        unit: '1'
+        rel_tol: 1.0e-06
+      restraint_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6606-middle
+  title: Intermediate, three members
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.6.3
+  inputs:
+    length: 1.4 m
+    member_thickness: 50 mm
+    member_width: 150 mm
+    members: 3
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.416182272
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 6.40744896
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 144.167602
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      member_stress:
+        value: 6.40744896
+        unit: MPa
+        rel_tol: 1.0e-06
+      whole_stress:
+        value: 7.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 32.7301946
+        unit: '1'
+        rel_tol: 1.0e-06
+      restraint_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6606-width
+  title: The width governs
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.6.3
+  inputs:
+    length: 3 m
+    member_thickness: 75 mm
+    member_width: 75 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.882217122
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 2.015125
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 22.6701563
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 1.77777778
+        unit: MPa
+        rel_tol: 1.0e-06
+      member_stress:
+        value: 5.0378125
+        unit: MPa
+        rel_tol: 1.0e-06
+      whole_stress:
+        value: 2.015125
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 32.7301946
+        unit: '1'
+        rel_tol: 1.0e-06
+      restraint_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6606-held
+  title: Just above K_10
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.6.3
+  inputs:
+    length: 1.7 m
+    member_thickness: 50 mm
+    member_width: 200 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 120 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.15384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 5.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 104.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      member_stress:
+        value: 5.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      whole_stress:
+        value: 7.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 34.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 32.7301946
+        unit: '1'
+        rel_tol: 1.0e-06
+      restraint_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6606-slender
+  title: S/d of one member above 80
+  kind: reject
+  source: 7.6.3.4 stops at 80.
+  inputs:
+    length: 4.5 m
+    member_thickness: 50 mm
+    member_width: 200 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 50 kN
+  expect_error: out_of_scope
+- id: J-6606-narrow
+  title: S/b above 50
+  kind: reject
+  source: The whole may not pass 50 the other way.
+  inputs:
+    length: 2.5 m
+    member_thickness: 50 mm
+    member_width: 45 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 50 kN
+  expect_error: out_of_scope

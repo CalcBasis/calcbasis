@@ -1,0 +1,276 @@
+calculation: mechanical/J-5201
+cases:
+- id: J-5201-V1
+  title: Group B, grade I, inside
+  kind: hand_calculation
+  source: 'Table 9 as printed: 12.0, 7.8, 2.5, 0.64 and 0.91 MPa.'
+  inputs:
+    group: B
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 7.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_strength:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.64
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_along_grain:
+        value: 0.91
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 9800.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_modulus:
+        value: 9800.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_slope_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5201-select-wind
+  title: Group A, select grade, wind
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 6.2 to 6.4, Tables
+    9 to 11
+  inputs:
+    group: A
+    grade: select
+    duration: wind_earthquake
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 27.7704
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 18.05076
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_strength:
+        value: 6.1712
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 1.61994
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_along_grain:
+        value: 2.3142
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 12600.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_modulus:
+        value: 16758.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_slope_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 1.33
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5201-outside
+  title: Group C, grade II, outside, low durability
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 6.2 to 6.4, Tables
+    9 to 11
+  inputs:
+    group: C
+    grade: grade_2
+    location: outside
+    low_durability: 'yes'
+    duration: two_months
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 5.474
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 3.1556
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_strength:
+        value: 0.7084
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.378672
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_along_grain:
+        value: 0.54096
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 5600.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_modulus:
+        value: 6440.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_slope_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5201-wet-slope
+  title: Group B in a wet place, grain 1 in 11
+  kind: hand_calculation
+  source: 'Halfway between 1 in 10 and 1 in 12: 0.85 for beams, 0.78 for posts.'
+  inputs:
+    group: B
+    location: wet
+    grain_slope: 11
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 6.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 4.056
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_strength:
+        value: 1.41666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.544
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_along_grain:
+        value: 0.7735
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 9800.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_modulus:
+        value: 9800.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_slope_factor:
+        value: 0.78
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5201-low-inside
+  title: Low durability does not count inside
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 6.2 to 6.4, Tables
+    9 to 11
+  inputs:
+    group: A
+    low_durability: 'yes'
+    grain_slope: 20
+    duration: impact
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 36.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 23.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_strength:
+        value: 8.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 2.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_along_grain:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 12600.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_modulus:
+        value: 25200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_slope_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5201-steep
+  title: Grain of 1 in 8
+  kind: reject
+  source: Table 10 starts at 1 in 10.
+  inputs:
+    group: A
+    grain_slope: 8
+  expect_error: out_of_scope
+- id: J-5201-group
+  title: No such group
+  kind: reject
+  source: There are the groups A, B and C.
+  inputs:
+    group: D
+  expect_error: invalid_value

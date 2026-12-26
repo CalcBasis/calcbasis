@@ -1,0 +1,127 @@
+calculation: mechanical/X-5106
+cases:
+- id: X-5106-V1
+  title: Water in a tube, 50 mm below the rim
+  kind: cross_check
+  source: The profile integrated numerically with the flux searched; the time by integrating the growing layer.
+  inputs:
+    temperature: 25 degC
+    diffusivity: 2.5e-5 m**2/s
+    thickness: 50 mm
+    partial_pressure_1: 3.17 kPa
+    molar_mass: 18.015 g/mol
+    liquid_density: 997 kg/m**3
+    fall: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      flux:
+        value: 0.000649597101
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+      drift_factor:
+        value: 1.01597685
+        unit: '1'
+        rel_tol: 1.0e-07
+      mass_flux:
+        value: 0.0421289704
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-07
+      film_coefficient:
+        value: 0.000204920221
+        unit: mol/(m**2*s*kPa)
+        rel_tol: 1.0e-07
+      level_speed:
+        value: 0.0422557376
+        unit: mm/h
+        rel_tol: 1.0e-07
+      time:
+        value: 260.319678
+        unit: h
+        rel_tol: 1.0e-06
+- id: X-5106-V2
+  title: Volatile solvent near its boiling point
+  kind: cross_check
+  source: 'The same integration for 80 and 5 kPa: the vapour carries itself along.'
+  inputs:
+    temperature: 50 degC
+    diffusivity: 1e-5 m**2/s
+    thickness: 20 mm
+    partial_pressure_1: 80 kPa
+    partial_pressure_2: 5 kPa
+  expect:
+    no_warnings: true
+    results:
+      flux:
+        value: 0.0284318931
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+      drift_factor:
+        value: 2.03710237
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-5106-V3
+  title: Equal counterflow
+  kind: hand_calculation
+  source: N = D·Δp/(R·T·z).
+  inputs:
+    mode: counterflow
+    temperature: 25 degC
+    diffusivity: 2.5e-5 m**2/s
+    thickness: 50 mm
+    partial_pressure_1: 3.17 kPa
+  expect:
+    no_warnings: true
+    results:
+      flux:
+        value: 0.000639381797
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      drift_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5106-B1
+  title: Trace of vapour
+  kind: boundary
+  source: At very low partial pressure both cases agree.
+  inputs:
+    temperature: 25 degC
+    diffusivity: 2.5e-5 m**2/s
+    thickness: 50 mm
+    partial_pressure_1: 0.000001 kPa
+  expect:
+    results:
+      drift_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-5106-B2
+  title: Vapour from outside
+  kind: boundary
+  source: The flux turns round.
+  inputs:
+    mode: counterflow
+    temperature: 25 degC
+    diffusivity: 2.5e-5 m**2/s
+    thickness: 50 mm
+    partial_pressure_1: 1 kPa
+    partial_pressure_2: 2 kPa
+  expect:
+    warnings:
+    - condensation
+    results:
+      flux:
+        value: -0.000201697728
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+- id: X-5106-R1
+  title: Boiling liquid
+  kind: reject
+  source: The vapour pressure reaches the total pressure.
+  inputs:
+    temperature: 100 degC
+    diffusivity: 3.5e-5 m**2/s
+    thickness: 50 mm
+    partial_pressure_1: 101.325 kPa
+  expect_error: out_of_scope

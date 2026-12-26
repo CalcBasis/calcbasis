@@ -1,0 +1,300 @@
+calculation: mechanical/J-7213
+cases:
+- id: J-7213-V1
+  title: Dowel of 12 mm in C24
+  kind: hand_calculation
+  source: 420^1.5·12/23 = 4491 N/mm.
+  inputs:
+    fastener: dowel
+    diameter: 12 mm
+    density_1: 420 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      slip_modulus:
+        value: 4490.83755
+        unit: N/mm
+        rel_tol: 1.0e-06
+      ultimate_modulus:
+        value: 2993.8917
+        unit: N/mm
+        rel_tol: 1.0e-06
+      joint_stiffness:
+        value: 4.49083755
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      slip:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      final_slip:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-7213-V2
+  title: Joint with a steel plate and creep
+  kind: hand_calculation
+  source: Double stiffness, 16 planes, 80 kN, k_def = 1.2.
+  inputs:
+    fastener: dowel
+    diameter: 12 mm
+    density_1: 420 kg/m**3
+    stiff_member: 'yes'
+    planes: 16
+    force: 80 kN
+    creep_factor: 1.2
+  expect:
+    no_warnings: true
+    results:
+      slip_modulus:
+        value: 8981.67511
+        unit: N/mm
+        rel_tol: 1.0e-06
+      ultimate_modulus:
+        value: 5987.7834
+        unit: N/mm
+        rel_tol: 1.0e-06
+      joint_stiffness:
+        value: 143.706802
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      slip:
+        value: 0.55668903
+        unit: mm
+        rel_tol: 1.0e-06
+      final_slip:
+        value: 1.22471587
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7213-V3
+  title: Bolts with play
+  kind: hand_calculation
+  source: 1 mm more.
+  inputs:
+    fastener: dowel
+    diameter: 12 mm
+    density_1: 420 kg/m**3
+    planes: 4
+    force: 10 kN
+    clearance: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      slip_modulus:
+        value: 4490.83755
+        unit: N/mm
+        rel_tol: 1.0e-06
+      ultimate_modulus:
+        value: 2993.8917
+        unit: N/mm
+        rel_tol: 1.0e-06
+      joint_stiffness:
+        value: 17.9633502
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      slip:
+        value: 1.55668903
+        unit: mm
+        rel_tol: 1.0e-06
+      final_slip:
+        value: 1.55668903
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7213-V4
+  title: Nail between two kinds of timber
+  kind: hand_calculation
+  source: Root of 420·600.
+  inputs:
+    fastener: nail
+    diameter: 4 mm
+    density_1: 420 kg/m**3
+    density_2: 600 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      slip_modulus:
+        value: 1136.52016
+        unit: N/mm
+        rel_tol: 1.0e-06
+      ultimate_modulus:
+        value: 757.680107
+        unit: N/mm
+        rel_tol: 1.0e-06
+      joint_stiffness:
+        value: 1.13652016
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      slip:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      final_slip:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-7213-V5
+  title: Staple
+  kind: hand_calculation
+  source: 420^1.5·1.5^0.8/80.
+  inputs:
+    fastener: staple
+    diameter: 1.5 mm
+    density_1: 420 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      slip_modulus:
+        value: 148.818511
+        unit: N/mm
+        rel_tol: 1.0e-06
+      ultimate_modulus:
+        value: 99.2123409
+        unit: N/mm
+        rel_tol: 1.0e-06
+      joint_stiffness:
+        value: 0.148818511
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      slip:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      final_slip:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-7213-V6
+  title: Connector of 80 mm, ring
+  kind: hand_calculation
+  source: Table 7.1.
+  inputs:
+    fastener: ring
+    diameter: 80 mm
+    density_1: 420 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      slip_modulus:
+        value: 16800.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      ultimate_modulus:
+        value: 11200.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      joint_stiffness:
+        value: 16.8
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      slip:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      final_slip:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-7213-V7
+  title: Connector of 80 mm, toothed_c1
+  kind: hand_calculation
+  source: Table 7.1.
+  inputs:
+    fastener: toothed_c1
+    diameter: 80 mm
+    density_1: 420 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      slip_modulus:
+        value: 12600.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      ultimate_modulus:
+        value: 8400.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      joint_stiffness:
+        value: 12.6
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      slip:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      final_slip:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-7213-V8
+  title: Connector of 80 mm, toothed_c10
+  kind: hand_calculation
+  source: Table 7.1.
+  inputs:
+    fastener: toothed_c10
+    diameter: 80 mm
+    density_1: 420 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      slip_modulus:
+        value: 16800.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      ultimate_modulus:
+        value: 11200.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      joint_stiffness:
+        value: 16.8
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      slip:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      final_slip:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-7213-B1
+  title: No force
+  kind: boundary
+  source: The slip is the play alone.
+  inputs:
+    fastener: dowel
+    diameter: 12 mm
+    density_1: 420 kg/m**3
+    clearance: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      slip_modulus:
+        value: 4490.83755
+        unit: N/mm
+        rel_tol: 1.0e-06
+      ultimate_modulus:
+        value: 2993.8917
+        unit: N/mm
+        rel_tol: 1.0e-06
+      joint_stiffness:
+        value: 4.49083755
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      slip:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      final_slip:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7213-R1
+  title: Half a fastener
+  kind: reject
+  source: Whole numbers only.
+  inputs:
+    fastener: dowel
+    diameter: 12 mm
+    density_1: 420 kg/m**3
+    planes: 2.5
+  expect_error: out_of_scope

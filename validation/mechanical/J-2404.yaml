@@ -1,0 +1,287 @@
+calculation: mechanical/J-2404
+cases:
+- id: J-2404-V1
+  title: Panel held on four edges
+  kind: hand_calculation
+  source: The yield lines are moved in steps of 1/4000 of the panel; μ = 0.25, h/l = 0.75.
+  inputs:
+    load: 0.6 kN/m**2
+    wall_length: 4 m
+    height: 3 m
+    wall_thickness: 150 mm
+    strength_bed: 0.1 MPa
+    strength_across: 0.4 MPa
+    material_factor: 2.0
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.754307703
+        unit: '1'
+        rel_tol: 1.0e-05
+      coefficient_across:
+        value: 0.0589302893
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_across:
+        value: 0.565730778
+        unit: kN
+        rel_tol: 1.0e-05
+      capacity_across:
+        value: 0.75
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_bed:
+        value: 0.141432694
+        unit: kN
+        rel_tol: 1.0e-05
+      capacity_bed:
+        value: 0.1875
+        unit: kN
+        rel_tol: 1.0e-06
+      orthogonal_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 0.795431357
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+- id: J-2404-V2
+  title: Vertical load helps
+  kind: hand_calculation
+  source: '0.3 MPa counts with 0.2·f_d = 0.2 MPa: f_xd1,app = 0.25 MPa.'
+  inputs:
+    load: 1.5 kN/m**2
+    wall_length: 4 m
+    height: 3 m
+    wall_thickness: 150 mm
+    strength_bed: 0.1 MPa
+    strength_across: 0.4 MPa
+    material_factor: 2.0
+    vertical_stress: 0.3 MPa
+    strength: 1 MPa
+    bottom: continuous
+    left: continuous
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.579784348
+        unit: '1'
+        rel_tol: 1.0e-05
+      coefficient_across:
+        value: 0.0181182609
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_across:
+        value: 0.434838261
+        unit: kN
+        rel_tol: 1.0e-05
+      capacity_across:
+        value: 0.75
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_bed:
+        value: 0.543547826
+        unit: kN
+        rel_tol: 1.0e-05
+      capacity_bed:
+        value: 0.9375
+        unit: kN
+        rel_tol: 1.0e-06
+      orthogonal_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 2.58716884
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+- id: J-2404-V3
+  title: Free top, continuous sides, overloaded
+  kind: hand_calculation
+  source: Garden wall between heavy piers.
+  inputs:
+    load: 2.5 kN/m**2
+    wall_length: 4 m
+    height: 3 m
+    wall_thickness: 150 mm
+    strength_bed: 0.1 MPa
+    strength_across: 0.4 MPa
+    material_factor: 2.0
+    top: free
+    left: continuous
+    right: continuous
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.54121006
+        unit: '1'
+        rel_tol: 1.0e-05
+      coefficient_across:
+        value: 0.0476476886
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_across:
+        value: 1.90590754
+        unit: kN
+        rel_tol: 1.0e-05
+      capacity_across:
+        value: 0.75
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_bed:
+        value: 0.476476886
+        unit: kN
+        rel_tol: 1.0e-05
+      capacity_bed:
+        value: 0.1875
+        unit: kN
+        rel_tol: 1.0e-06
+      orthogonal_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 0.983783293
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+- id: J-2404-P1
+  title: Annex E, table E
+  kind: published
+  source: 'All edges supported, μ = 0.25 and h/l = 1.0: the table prints 0.071.'
+  inputs:
+    load: 0.6 kN/m**2
+    wall_length: 4 m
+    height: 4 m
+    wall_thickness: 150 mm
+    strength_bed: 0.1 MPa
+    strength_across: 0.4 MPa
+    material_factor: 2.0
+  expect:
+    no_warnings: true
+    results:
+      coefficient_across:
+        value: 0.071
+        unit: '1'
+        rel_tol: 0.02
+- id: J-2404-P2
+  title: Annex E, table A
+  kind: published
+  source: 'Free top, μ = 0.25 and h/l = 1.0: the table prints 0.094.'
+  inputs:
+    load: 0.4 kN/m**2
+    wall_length: 4 m
+    height: 4 m
+    wall_thickness: 150 mm
+    strength_bed: 0.1 MPa
+    strength_across: 0.4 MPa
+    material_factor: 2.0
+    top: free
+  expect:
+    no_warnings: true
+    results:
+      coefficient_across:
+        value: 0.094
+        unit: '1'
+        rel_tol: 0.02
+- id: J-2404-P3
+  title: Annex E, table K
+  kind: published
+  source: 'One free side, the other continuous, μ = 1.0 and h/l = 1.0: the table prints 0.056.'
+  inputs:
+    load: 0.6 kN/m**2
+    wall_length: 4 m
+    height: 4 m
+    wall_thickness: 150 mm
+    strength_bed: 0.4 MPa
+    strength_across: 0.4 MPa
+    material_factor: 2.0
+    right: free
+    left: continuous
+  expect:
+    no_warnings: true
+    results:
+      coefficient_across:
+        value: 0.056
+        unit: '1'
+        rel_tol: 0.02
+- id: J-2404-B1
+  title: Square isotropic panel
+  kind: boundary
+  source: The classic result w·l²/24.
+  inputs:
+    load: 0.6 kN/m**2
+    wall_length: 4 m
+    height: 4 m
+    wall_thickness: 150 mm
+    strength_bed: 0.4 MPa
+    strength_across: 0.4 MPa
+    material_factor: 2.0
+  expect:
+    no_warnings: true
+    results:
+      coefficient_across:
+        value: 0.0416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      orthogonal_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2404-B2
+  title: Thick wall
+  kind: boundary
+  source: 300 mm is above the 250 mm of Annex E.
+  inputs:
+    load: 0.6 kN/m**2
+    wall_length: 4 m
+    height: 4 m
+    wall_thickness: 300 mm
+    strength_bed: 0.4 MPa
+    strength_across: 0.4 MPa
+    material_factor: 2.0
+  expect:
+    warnings:
+    - thick_wall
+    results:
+      coefficient_across:
+        value: 0.0416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_across:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2404-R1
+  title: Two free edges
+  kind: reject
+  source: Only two edges hold the panel.
+  inputs:
+    load: 0.6 kN/m**2
+    wall_length: 4 m
+    height: 3 m
+    wall_thickness: 150 mm
+    strength_bed: 0.1 MPa
+    strength_across: 0.4 MPa
+    material_factor: 2.0
+    left: free
+    top: free
+  expect_error: out_of_scope
+- id: J-2404-R2
+  title: Compressive strength missing
+  kind: reject
+  source: The vertical stress is capped by f_d.
+  inputs:
+    load: 0.6 kN/m**2
+    wall_length: 4 m
+    height: 3 m
+    wall_thickness: 150 mm
+    strength_bed: 0.1 MPa
+    strength_across: 0.4 MPa
+    material_factor: 2.0
+    vertical_stress: 0.1 MPa
+  expect_error: missing_input

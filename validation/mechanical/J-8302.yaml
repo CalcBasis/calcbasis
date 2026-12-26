@@ -1,0 +1,302 @@
+calculation: mechanical/J-8302
+cases:
+- id: J-8302-V1
+  title: Three layers of 40 mm, 20 kN
+  kind: hand_calculation
+  source: 'ΔS = 1000 · 40 · 40 = 1.6e6 mm³, I = 1.38667e8 mm⁴: τ = 0.2308 MPa against 0.38 · 1.4 = 0.532 MPa.'
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    width: 1000 mm
+    shear_force: 20 kN
+    shear_strength: 1.4 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.43377675
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.230769231
+        unit: MPa
+        rel_tol: 1.0e-06
+      rolling_strength:
+        value: 0.532
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 46.1066667
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_modulus:
+        value: 10000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 138666667.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      static_moment:
+        value: 1600000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: J-8302-five-layers
+  title: Five layers of two grades
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex G
+  inputs:
+    layers:
+    - thickness: 35 mm
+      along: 1
+      modulus: 11000 MPa
+    - thickness: 30 mm
+      along: 0
+      modulus: 8000 MPa
+    - thickness: 35 mm
+      along: 1
+      modulus: 9000 MPa
+    - thickness: 30 mm
+      along: 0
+      modulus: 8000 MPa
+    - thickness: 35 mm
+      along: 1
+      modulus: 11000 MPa
+    width: 1000 mm
+    shear_force: 45 kN
+    shear_strength: 1.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.587292443
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.334756692
+        unit: MPa
+        rel_tol: 1.0e-06
+      rolling_strength:
+        value: 0.57
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 76.6228147
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_modulus:
+        value: 10333.3333
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 325549395.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      static_moment:
+        value: 2421774.19
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: J-8302-grooved
+  title: Boards with grooves
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex G
+  inputs:
+    layers:
+    - thickness: 35 mm
+      along: 1
+      modulus: 11000 MPa
+    - thickness: 30 mm
+      along: 0
+      modulus: 8000 MPa
+    - thickness: 35 mm
+      along: 1
+      modulus: 9000 MPa
+    - thickness: 30 mm
+      along: 0
+      modulus: 8000 MPa
+    - thickness: 35 mm
+      along: 1
+      modulus: 11000 MPa
+    width: 1000 mm
+    shear_force: 20 kN
+    shear_strength: 1.5 MPa
+    grooved: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.450850764
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.148780752
+        unit: MPa
+        rel_tol: 1.0e-06
+      rolling_strength:
+        value: 0.33
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 44.3605769
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_modulus:
+        value: 10333.3333
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 325549395.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      static_moment:
+        value: 2421774.19
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: J-8302-vacuum
+  title: Glued at 0.1 MPa
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex G
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    width: 1000 mm
+    shear_force: 20 kN
+    shear_strength: 1.4 MPa
+    glue_pressure: 0.1 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.749250749
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.230769231
+        unit: MPa
+        rel_tol: 1.0e-06
+      rolling_strength:
+        value: 0.308
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 26.6933333
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_modulus:
+        value: 10000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 138666667.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      static_moment:
+        value: 1600000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: J-8302-narrow
+  title: Narrow panel, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex G
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    width: 300 mm
+    shear_force: 12 kN
+    shear_strength: 1.4 MPa
+    narrow: 'yes'
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.4985015
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.461538462
+        unit: MPa
+        rel_tol: 1.0e-06
+      rolling_strength:
+        value: 0.308
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 8.008
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_modulus:
+        value: 10000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 41600000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      static_moment:
+        value: 480000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: J-8302-low-pressure
+  title: Glued at 0.05 MPa
+  kind: reject
+  source: G.0.6 needs more than 0.07 MPa.
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 0
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    width: 1000 mm
+    shear_force: 20 kN
+    shear_strength: 1.4 MPa
+    glue_pressure: 0.05 MPa
+  expect_error: out_of_scope
+- id: J-8302-no-cross
+  title: All layers along the span
+  kind: reject
+  source: No layer rolls.
+  inputs:
+    layers:
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    - thickness: 40 mm
+      along: 1
+      modulus: 10000 MPa
+    width: 1000 mm
+    shear_force: 20 kN
+    shear_strength: 1.4 MPa
+  expect_error: out_of_scope

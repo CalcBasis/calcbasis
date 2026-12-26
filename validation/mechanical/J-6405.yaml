@@ -1,0 +1,151 @@
+calculation: mechanical/J-6405
+cases:
+- id: J-6405-V1
+  title: Bottom chord with a ceiling
+  kind: hand_calculation
+  source: 2/10 + 4.5/15.
+  inputs:
+    axial_force: 40 kN
+    moment: 3 kN*m
+    width: 100 mm
+    depth: 200 mm
+    axial_strength: 10 MPa
+    bending_strength: 15 MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_stress:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_strong:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6405-V2
+  title: The same member in compression
+  kind: hand_calculation
+  source: (2/10)² + 0.3.
+  inputs:
+    axial_force: -40 kN
+    moment: 3 kN*m
+    width: 100 mm
+    depth: 200 mm
+    axial_strength: 10 MPa
+    bending_strength: 15 MPa
+  expect:
+    warnings:
+    - check_buckling
+    results:
+      axial_stress:
+        value: -2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6405-V3
+  title: Tension with two moments
+  kind: hand_calculation
+  source: 0.2 + 0.3 + 0.7·0.2.
+  inputs:
+    axial_force: 40 kN
+    moment: 3 kN*m
+    width: 100 mm
+    depth: 200 mm
+    axial_strength: 10 MPa
+    bending_strength: 15 MPa
+    moment_weak: 1 kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_weak:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6405-V4
+  title: Board product
+  kind: hand_calculation
+  source: 0.2 + 0.3 + 0.2.
+  inputs:
+    axial_force: 40 kN
+    moment: 3 kN*m
+    width: 100 mm
+    depth: 200 mm
+    axial_strength: 10 MPa
+    bending_strength: 15 MPa
+    moment_weak: 1 kN*m
+    product: board
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6405-B1
+  title: Pure tension at the limit
+  kind: boundary
+  source: 200 kN on 20000 mm² is 10 MPa.
+  inputs:
+    axial_force: 200 kN
+    moment: 0 kN*m
+    width: 100 mm
+    depth: 200 mm
+    axial_strength: 10 MPa
+    bending_strength: 15 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6405-B2
+  title: Above the limit
+  kind: boundary
+  source: 0.8 + 0.3.
+  inputs:
+    axial_force: 160 kN
+    moment: 3 kN*m
+    width: 100 mm
+    depth: 200 mm
+    axial_strength: 10 MPa
+    bending_strength: 15 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6405-R1
+  title: No strength
+  kind: reject
+  source: The strength must be positive.
+  inputs:
+    axial_force: 40 kN
+    moment: 3 kN*m
+    width: 100 mm
+    depth: 200 mm
+    axial_strength: 0 MPa
+    bending_strength: 15 MPa
+  expect_error: out_of_scope

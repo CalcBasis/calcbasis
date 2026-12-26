@@ -1,0 +1,276 @@
+calculation: mechanical/J-8107
+cases:
+- id: J-8107-V1
+  title: Flat board 150 x 25 over 0.6 m with a worker of 1 kN
+  kind: hand_calculation
+  source: M = 1 · 0.6/4 + 0.1 · 0.36/8 = 0.1545 kN·m; W = 15 625 mm³; 9.89/(1.2 · 13) = 0.634.
+  inputs:
+    member: board
+    roof_angle: 0 deg
+    span: 0.6 m
+    width: 150 mm
+    depth: 25 mm
+    bending_strength: 13 MPa
+    dead_load: 0.1 kN/m
+    live_load: 0.2 kN/m
+    worker_load: 1 kN
+    service_load: 0 kN/m
+    limit_ratio: 150
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.633846154
+        unit: '1'
+        rel_tol: 1.0e-06
+      roof_utilization:
+        value: 0.0664615385
+        unit: '1'
+        rel_tol: 1.0e-06
+      worker_utilization:
+        value: 0.633846154
+        unit: '1'
+        rel_tol: 1.0e-06
+      normal_moment:
+        value: 0.1545
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slope_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-8107-rafter
+  title: Rafter 60 x 100 at 25°
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 7.4.2
+  inputs:
+    member: rafter
+    roof_angle: 25 deg
+    span: 1.8 m
+    width: 60 mm
+    depth: 100 mm
+    bending_strength: 13 MPa
+    dead_load: 0.5 kN/m
+    live_load: 0.6 kN/m
+    worker_load: 1 kN
+    service_load: 0.85 kN/m
+    modulus: 9000 MPa
+    limit_ratio: 150
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.379080661
+        unit: '1'
+        rel_tol: 1.0e-06
+      roof_utilization:
+        value: 0.310584707
+        unit: '1'
+        rel_tol: 1.0e-06
+      worker_utilization:
+        value: 0.379080661
+        unit: '1'
+        rel_tol: 1.0e-06
+      normal_moment:
+        value: 0.591365831
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slope_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      deflection:
+        value: 2.33997342
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.194997785
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8107-batten
+  title: Batten 60 x 60 at 30°, both directions
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 7.4.2
+  inputs:
+    member: batten
+    roof_angle: 30 deg
+    span: 0.9 m
+    width: 60 mm
+    depth: 60 mm
+    bending_strength: 13 MPa
+    dead_load: 0.25 kN/m
+    live_load: 0.3 kN/m
+    worker_load: 0.8 kN
+    service_load: 0.4 kN/m
+    modulus: 9000 MPa
+    limit_ratio: 150
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.49939831
+        unit: '1'
+        rel_tol: 1.0e-06
+      roof_utilization:
+        value: 0.162543888
+        unit: '1'
+        rel_tol: 1.0e-06
+      worker_utilization:
+        value: 0.49939831
+        unit: '1'
+        rel_tol: 1.0e-06
+      normal_moment:
+        value: 0.177805841
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slope_moment:
+        value: 0.10265625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.3515625
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.05859375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8107-weak
+  title: Batten 40 x 40 that breaks under a worker
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 7.4.2
+  inputs:
+    member: batten
+    roof_angle: 30 deg
+    span: 0.9 m
+    width: 40 mm
+    depth: 40 mm
+    bending_strength: 13 MPa
+    dead_load: 0.25 kN/m
+    live_load: 0.3 kN/m
+    worker_load: 1 kN
+    service_load: 0 kN/m
+    limit_ratio: 150
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.05488722
+        unit: '1'
+        rel_tol: 1.0e-06
+      roof_utilization:
+        value: 0.548585623
+        unit: '1'
+        rel_tol: 1.0e-06
+      worker_utilization:
+        value: 2.05488722
+        unit: '1'
+        rel_tol: 1.0e-06
+      normal_moment:
+        value: 0.216776984
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slope_moment:
+        value: 0.12515625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-8107-soft
+  title: Long rafter that bends too much
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 7.4.2
+  inputs:
+    member: rafter
+    roof_angle: 20 deg
+    span: 4 m
+    width: 60 mm
+    depth: 120 mm
+    bending_strength: 17 MPa
+    dead_load: 0.4 kN/m
+    live_load: 0.5 kN/m
+    worker_load: 0 kN
+    service_load: 0.8 kN/m
+    modulus: 9000 MPa
+    limit_ratio: 150
+  expect:
+    warnings:
+    - too_soft
+    results:
+      utilization:
+        value: 0.690950456
+        unit: '1'
+        rel_tol: 1.0e-06
+      roof_utilization:
+        value: 0.690950456
+        unit: '1'
+        rel_tol: 1.0e-06
+      worker_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      normal_moment:
+        value: 1.69144672
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slope_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      deflection:
+        value: 32.2253985
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 1.20845244
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8107-no-load
+  title: No load
+  kind: reject
+  source: A load is needed.
+  inputs:
+    member: board
+    roof_angle: 0 deg
+    span: 0.6 m
+    width: 150 mm
+    depth: 25 mm
+    bending_strength: 13 MPa
+    dead_load: 0 kN/m
+    live_load: 0 kN/m
+    worker_load: 0 kN
+    service_load: 0 kN/m
+    limit_ratio: 150
+  expect_error: missing_input
+- id: J-8107-no-modulus
+  title: Deflection without the modulus
+  kind: reject
+  source: The modulus is needed.
+  inputs:
+    member: rafter
+    roof_angle: 25 deg
+    span: 1.8 m
+    width: 60 mm
+    depth: 100 mm
+    bending_strength: 13 MPa
+    dead_load: 0.5 kN/m
+    live_load: 0.6 kN/m
+    worker_load: 1 kN
+    service_load: 0.85 kN/m
+    limit_ratio: 150
+  expect_error: missing_input

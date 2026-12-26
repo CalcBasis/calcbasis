@@ -1,0 +1,295 @@
+calculation: mechanical/J-6705
+cases:
+- id: J-6705-V1
+  title: Beam end on 3.5 in x 3.5 in with 5000 lb
+  kind: hand_calculation
+  source: 5000/12.25 = 408.2 psi on 625 psi.
+  inputs:
+    force: 22.2411080763 kN
+    width: 3.5 in
+    length: 3.5 in
+    bearing_strength: 625 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.653061224
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 408.163265
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 625.0
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 34.0566967
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 2.28571429
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-6705-sill
+  title: Stud on a sill plate
+  kind: hand_calculation
+  source: C_b = 1.875/1.5 = 1.25.
+  inputs:
+    force: 22.2411080763 kN
+    width: 5.5 in
+    length: 1.5 in
+    bearing_strength: 565 psi
+    position: inner
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.858138911
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 606.060606
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 706.25
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_area_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 25.9178413
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 1.60901046
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-6705-handbook
+  title: Hankinson formula at 35 degrees
+  kind: published
+  source: 'NDS 2024, Appendix J, sample solution: 5030 and 2620 at 35° give 3870, read from the nomograph.'
+  inputs:
+    force: 1 kN
+    width: 1 in
+    length: 1 in
+    bearing_strength: 2620 psi
+    compressive_strength: 5030 psi
+    angle: 35 deg
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 3870.0
+        unit: psi
+        rel_tol: 0.004
+- id: J-6705-rafter
+  title: Rafter at 60 degrees, inner bearing
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.10 and 4.2.6
+  inputs:
+    force: 13.3446648458 kN
+    width: 1.5 in
+    length: 3.5 in
+    bearing_strength: 625 psi
+    position: inner
+    angle: 60 deg
+    compressive_strength: 1350 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.725174945
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 571.428571
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 787.987196
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_area_factor:
+        value: 1.10714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 18.4019938
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 2.77037037
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-6705-washer
+  title: Washer of 2 in with a hole, dent of 0.02 in
+  kind: hand_calculation
+  source: C_b = 2.375/2 = 1.1875.
+  inputs:
+    force: 3.55857729221 kN
+    width: 2 in
+    length: 2 in
+    bearing_strength: 625 psi
+    position: inner
+    area: 2.8 in**2
+    small_deformation: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.527345762
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 285.714286
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 541.796875
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_area_factor:
+        value: 1.1875
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 6.7480912
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 0.876712329
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-6705-six
+  title: Bearing of 6 in has no increase
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.10 and 4.2.6
+  inputs:
+    force: 40.0339945373 kN
+    width: 3.5 in
+    length: 6 in
+    bearing_strength: 625 psi
+    position: inner
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.685714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 428.571429
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 625.0
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 58.3829087
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 4.11428571
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-6705-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.10 and 4.2.6
+  inputs:
+    force: 40.0339945373 kN
+    width: 3.5 in
+    length: 3.5 in
+    bearing_strength: 625 psi
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.1755102
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 734.693878
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 625.0
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 34.0566967
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 4.11428571
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-6705-end-grain
+  title: End grain above 75 %
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.10 and 4.2.6
+  inputs:
+    force: 53.3786593831 kN
+    width: 3.5 in
+    length: 3.5 in
+    bearing_strength: 625 psi
+    angle: 0 deg
+    compressive_strength: 1200 psi
+  expect:
+    warnings:
+    - metal_plate
+    results:
+      utilization:
+        value: 0.816326531
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 979.591837
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 1200.0
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 65.3888577
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 2.85714286
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-6705-no-along
+  title: Angle without F_c*
+  kind: reject
+  source: The formula needs both values.
+  inputs:
+    force: 5 kN
+    width: 50 mm
+    length: 50 mm
+    bearing_strength: 4 MPa
+    angle: 40 deg
+  expect_error: missing_input

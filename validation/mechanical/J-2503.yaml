@@ -1,0 +1,217 @@
+calculation: mechanical/J-2503
+cases:
+- id: J-2503-V1
+  title: SP 20, Example 13, mortar M1
+  kind: published
+  source: The handbook finds a height of 1.46 m for a tension of 0.07 MPa.
+  inputs:
+    unit_weight: 20 kN/m**3
+    thickness: 220 mm
+    wind_pressure: 0.75 kN/m**2
+    height: 1.46 m
+    mortar: M1
+  expect:
+    warnings:
+    - thinner_than_table
+    results:
+      tension:
+        value: 0.07
+        unit: MPa
+        rel_tol: 0.01
+      permissible_tension:
+        value: 0.07
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.01
+- id: J-2503-V2
+  title: SP 20, Example 13, mortar M2
+  kind: published
+  source: The handbook rounds the height for 0.05 MPa down to 1.25 m.
+  inputs:
+    unit_weight: 20 kN/m**3
+    thickness: 220 mm
+    wind_pressure: 0.75 kN/m**2
+    height: 1.25 m
+    mortar: M2
+  expect:
+    warnings:
+    - table_needs_better_mortar
+    results:
+      tension:
+        value: 0.05
+        unit: MPa
+        rel_tol: 0.06
+      permissible_tension:
+        value: 0.05
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-2503-V3
+  title: Thick wall that stands by its weight
+  kind: hand_calculation
+  source: 't = 450 mm, H = 1.8 m in M3: F = 20·0.45²/(0.75·1.8) = 3, and the foot is just free of tension.'
+  inputs:
+    unit_weight: 20 kN/m**3
+    thickness: 450 mm
+    wind_pressure: 0.75 kN/m**2
+    height: 1.8 m
+    mortar: M3
+  expect:
+    warnings:
+    - table_needs_better_mortar
+    results:
+      safety_foot:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_damp_course:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_ratio:
+        value: 5.77192982
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_thickness:
+        value: 311.854103
+        unit: mm
+        rel_tol: 1.0e-06
+      permissible_tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+- id: J-2503-V4
+  title: Damp-proof course above the ground
+  kind: hand_calculation
+  source: 'H = 2 m, H_d = 1.8 m, p = 0.285: 1800/(0.75·10) = 240 mm. At the course 20·0.23²/(0.285·1.8).'
+  inputs:
+    unit_weight: 20 kN/m**3
+    thickness: 230 mm
+    plaster: 30 mm
+    wind_pressure: 0.285 kN/m**2
+    height: 2 m
+    mortar: M1
+    damp_course_height: 1.8 m
+  expect:
+    no_warnings: true
+    results:
+      table_thickness:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      table_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_damp_course:
+        value: 2.06237817
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.72731569
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2503-V5
+  title: Boundary wall
+  kind: hand_calculation
+  source: The higher tension of 0.10 MPa.
+  inputs:
+    unit_weight: 20 kN/m**3
+    thickness: 220 mm
+    wind_pressure: 0.75 kN/m**2
+    height: 1.6 m
+    mortar: M1
+    boundary_wall: 'yes'
+  expect:
+    warnings:
+    - thinner_than_table
+    results:
+      tension:
+        value: 0.0870082645
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_tension:
+        value: 0.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.870082645
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2503-B1
+  title: End of the table
+  kind: boundary
+  source: '1.15 kN/m²: ratio 4.'
+  inputs:
+    unit_weight: 20 kN/m**3
+    thickness: 250 mm
+    wind_pressure: 1.15 kN/m**2
+    height: 1 m
+    mortar: H1
+  expect:
+    no_warnings: true
+    results:
+      table_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_thickness:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2503-B2
+  title: Too high
+  kind: boundary
+  source: 2.5 m fails both ways; the overturning check is the closer one.
+  inputs:
+    unit_weight: 20 kN/m**3
+    thickness: 220 mm
+    wind_pressure: 0.75 kN/m**2
+    height: 2.5 m
+    mortar: M1
+  expect:
+    warnings:
+    - unsafe
+    - thinner_than_table
+    results:
+      utilization:
+        value: 2.90547521
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_foot:
+        value: 0.516266667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2503-R1
+  title: Strong wind
+  kind: reject
+  source: 1.5 kN/m² is beyond the table.
+  inputs:
+    unit_weight: 20 kN/m**3
+    thickness: 220 mm
+    wind_pressure: 1.5 kN/m**2
+    height: 1 m
+    mortar: M1
+  expect_error: out_of_scope
+- id: J-2503-R2
+  title: Damp-proof course too low
+  kind: reject
+  source: It would lie below the foot.
+  inputs:
+    unit_weight: 20 kN/m**3
+    thickness: 220 mm
+    wind_pressure: 0.75 kN/m**2
+    height: 1 m
+    mortar: M1
+    damp_course_height: 1.2 m
+  expect_error: out_of_scope

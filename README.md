@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,505** in total: 4,830 open source, 675 closed source in the hosted service |
-| **Verification cases** | **33,330**: 2,362 from published literature, 12,691 hand calculations, 2,581 cross-checks, 6,942 boundary and 8,754 reject cases |
+| **Calculations** | **5,676** in total: 5,001 open source, 675 closed source in the hosted service |
+| **Verification cases** | **34,690**: 2,439 from published literature, 13,277 hand calculations, 2,647 cross-checks, 7,239 boundary and 9,088 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -582,7 +582,7 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 102 open, 9 hosted, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 110 open, 9 hosted, more being added</summary>
 
 <br>
 
@@ -595,8 +595,8 @@ complete circuits follow.
 | [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 | – |
 | [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 | – |
 | [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 | – |
-| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 12 | 1 |
-| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 9 | 1 |
+| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 15 | 1 |
+| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 14 | 1 |
 | [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 | – |
 | [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 | – |
 
@@ -650,27 +650,37 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🗼 Distillation and absorption</b> · 37 open, more being added</summary>
+<summary><b>🗼 Distillation and absorption</b> · 72 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 9 |
-| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 12 |
-| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 6 |
-| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 5 |
-| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 5 |
+| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 17 |
+| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 20 |
+| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 15 |
+| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 11 |
+| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 9 |
 
+Properties: vapour pressure and heat of vaporization from the critical point, liquid density at another temperature,
+density and viscosity of a liquid mixture, diffusivity in gases and liquids, Peng-Robinson and Soave-Redlich-Kwong.
 Vapour-liquid equilibrium: Antoine constants, vapour pressure from two or three boiling points, activity coefficients
-by Margules, van Laar and Wilson, binary azeotropes, bubble and dew points, flashes with and without heat, Henry's
-law. Distillation: balances and feed condition, batch columns with constant or rising reflux, simple and molecular
-distillation, live steam, the products of an existing column, the split of a feed with many components, solvent swaps,
-pressure swing, steam distillation. Absorption: the loop of absorber and stripper, recirculated liquid, solvent
-losses, forms of the mass transfer coefficient, transfer units from a column test, the Hatta number and the
-enhancement factor. Amine circulation, lean and rich exchanger and reboiler duty, saturation of flue gas, air
-stripping of water, condenser and reboiler duties, column pressure from the coolant, vapour recompression, the least
-work of a separation and tests at total reflux. Tray and packing hydraulics are listed under process vessel sizing.
+by Margules, van Laar, Wilson and NRTL, boiling curves with x-y data, binary azeotropes, bubble and dew points,
+flashes with and without heat, Henry's law and its units. Distillation: balances and feed condition, several feeds and
+side draws, partial condenser and cold reflux, actual trays with the Murphree efficiency, least reflux with a tangent
+pinch, order of columns, batch columns with constant or rising reflux, their heat and time, simple, vacuum and
+molecular distillation, live steam, the products of an existing column, the split of a feed with many components,
+solvent swaps, pressure swing, steam distillation. Absorption: the loop of absorber and stripper, concentrated gases
+and curved equilibrium, warming by the heat of absorption, recirculated liquid, solvent losses, two-film theory,
+diffusion through a stagnant film, the analogy with heat transfer, forms of the mass transfer coefficient, transfer
+units from a column test, the Hatta number, the enhancement factor and slow reactions in the bulk. Amine circulation,
+lean and rich exchanger and reboiler duty, glycol regeneration, saturation of flue gas, alkali of acid gas scrubbers,
+limestone scrubbers with gypsum and tower size, air stripping of water and its off-gas, condenser and reboiler duties,
+heat balance with feed preheating, column pressure from the coolant, vapour recompression, vent losses, the least work
+of a separation, tests at total reflux, tray temperatures corrected for pressure, fouling and flooding seen from the
+pressure loss. Trays and packings: efficiency of absorber trays, point and tray efficiency, hold-up, loading,
+flooding, pressure loss and transfer units by Billet and Schultes, operating range. More hydraulics are listed under
+process vessel sizing.
 
 </details>
 
@@ -806,27 +816,25 @@ length of a field of boreholes for a ground source heat pump; the solar absorpta
 | [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 8 |
 
 Comfort: PMV and PPD, draughts, floors, layers of air and radiant asymmetry after ISO 7730, mean radiant and operative
-temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Loads after GB
-50736: hours of the summer design day, degree days, heating load of a room, cold air through gaps, cooling load of
+temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Loads after
+GB 50736: hours of the summer design day, degree days, heating load of a room, cold air through gaps, cooling load of
 walls, windows, people, lights and machines, sum of the rooms hour by hour, fresh air, leaking air and coil load with
-bypass. Ventilation: fresh air, carbon dioxide and pollutants in rooms, general ventilation, air and heat balance of
-workshops, warm air rising, wind and both together, emergency air change, refrigeration plant rooms, equipment rooms,
-garages, kitchens, clean rooms and air leakage tests. Smoke control after GB 51251: design fire, smoke plumes in rooms,
-under balconies and from windows, clear height, exhaust of zones, corridors and atria, inlets, natural vents, make-up
-air, shared systems, supply air of escape stairs and lobbies, and the push at their doors. After reports of NBS and
-NIST: flames and virtual origin, temperature of the plume, filling time and exhaust of atria, hot air under the roof,
-air against smoke, leakage of gaps and walls, stack effect, pressure of a fire room, stairs, smoke zones, purging and
-moving lifts; garages after GB 50067. Air distribution: round, slot, cold and attached jets, side wall outlets,
-diffusers, draught temperature and ADPI, ventilation effectiveness, displacement and underfloor supply, return grilles,
-cold downdraught, thermal plumes, and the velocity and leakage of ducts. Air conditioning: supply air for the loads of a
-room, dew point and bypass factor of cooling coils, systems with return air, fresh air and reheat, several zones,
-variable air volume terminals, winter heating and humidifying, evaporative cooling, filters in series, condensate drains
-and traps, pressure of air handlers, heat recovery from exhaust air, dedicated outdoor air and specific fan power.
-Radiators and radiant surfaces: heat output, size and flow of radiators, surface temperature, heat, pipe loops and dew
-point of floor heating and radiant cooling. Water systems: flow, pipe size and friction, gravity head, index loop and
-balance, balancing and control valves, electricity of the pumps, make-up water and buffer tanks. Cooling towers: range
-and approach, Merkel number, least air flow, fill height, cold water at other weather, load or fan speed, evaporation,
-cycles of concentration, blowdown and make-up water.
+bypass. Ventilation: fresh
+air, carbon dioxide and pollutants in rooms, general ventilation, air and heat balance of workshops, warm air rising,
+wind and both together, emergency air change, refrigeration plant rooms, equipment rooms, garages, kitchens, clean rooms
+and air leakage tests. Smoke control after GB 51251: design fire, smoke plumes in rooms, under balconies and from
+windows, clear height, exhaust of zones, corridors and atria, inlets, natural vents, make-up air, shared systems, supply
+air of escape stairs and lobbies, and the push at their doors. After reports of NBS and NIST: flames and virtual origin,
+temperature of the plume, filling time and exhaust of atria, hot air under the roof, air against smoke, leakage of gaps and
+walls, stack effect, pressure of a fire room, stairs, smoke zones, purging and moving lifts; garages after GB 50067. Air
+distribution: round, slot, cold and attached jets, side wall outlets, diffusers, draught temperature and ADPI,
+ventilation effectiveness, displacement and underfloor supply, return grilles, cold downdraught, thermal plumes, and the
+velocity and leakage of ducts. Air conditioning: supply air for the loads of a room, dew point and bypass factor of cooling
+coils, systems with return air, fresh air and reheat, winter heating and humidifying, evaporative cooling, filters in
+series, condensate traps, heat recovery from exhaust air, dedicated outdoor air and specific fan power. Radiators and
+radiant surfaces: heat output, size and flow of radiators, surface temperature, heat, pipe loops and dew point of floor
+heating and radiant cooling. Cooling towers: range and approach, Merkel number, least air flow, fill height, cold water
+at other weather, load or fan speed, evaporation, cycles of concentration, blowdown and make-up water.
 
 </details>
 
@@ -891,22 +899,38 @@ compression from test data or in small steps with an equation of state, and the 
 </details>
 
 <details>
-<summary><b>🧱 Masonry structures</b> · 20 open, more being added</summary>
+<summary><b>🧱 Masonry and timber structures</b> · 148 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 5 |
-| [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 7 |
+| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 10 |
+| [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 9 |
 | [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 8 |
+| [Lintels, cantilevers and canopies in masonry](https://calcbasis.com/calculations/mechanical/masonry-lintels/) | 5 |
+| [Composite and reinforced masonry](https://calcbasis.com/calculations/mechanical/masonry-reinforced/) | 4 |
+| [Masonry walls to Eurocode 6](https://calcbasis.com/calculations/mechanical/masonry-eurocode/) | 6 |
+| [Masonry walls to IS 1905](https://calcbasis.com/calculations/mechanical/masonry-india/) | 2 |
+| [Timber strengths and factors](https://calcbasis.com/calculations/mechanical/timber-material/) | 9 |
+| [Timber members](https://calcbasis.com/calculations/mechanical/timber-members/) | 20 |
+| [Timber joints to the Chinese code](https://calcbasis.com/calculations/mechanical/timber-joints/) | 13 |
+| [Timber joints to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-joints-en/) | 12 |
+| [Timber floors, walls and bracing to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-systems-en/) | 6 |
+| [Timber in fire](https://calcbasis.com/calculations/mechanical/timber-fire/) | 6 |
+| [Light timber frames and cross-laminated timber](https://calcbasis.com/calculations/mechanical/timber-systems/) | 15 |
+| [Timber to the Indian code IS 883](https://calcbasis.com/calculations/mechanical/timber-india/) | 8 |
+| [Timber to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-nds/) | 6 |
+| [Timber joints to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-joints-nds/) | 5 |
+| [Timber walls and diaphragms to the American SDPWS](https://calcbasis.com/calculations/mechanical/timber-systems-us/) | 4 |
 
-To the Chinese code GB 50003, with the general code GB 55007. Design strengths of brick and block masonry with the
-factors for small sections, cement mortar and workmanship, grouted blocks, tension, bending and shear strength, elastic
-modulus, thermal movement and friction. The scheme of a building from its cross walls, wind on outer walls, the
-eccentricity from floor beams, walls with pilasters, the height to thickness check and effective heights. Members under
-central and eccentric load, loads on a small area, beam ends with and without a pad, spreader beams, bending and shear.
-Timber follows.
+Masonry to the Chinese code GB 50003, Eurocode 6 and the Indian code IS 1905: design strengths with their factors, the
+scheme of a building, slenderness, members under central, eccentric and local load, shear and bending, lintels,
+cantilevers and canopies, reinforced blockwork, walls under wind and basement walls. Timber to the Chinese code GB
+50005, Eurocode 5, the Indian code IS 883 and the American standards NDS, SDPWS and FDS: design strengths with load
+duration, moisture and size, beams, ties, columns, purlins, box and spaced columns, notches and deflection, joints
+with steps, nails, screws, bolts, dowels, staples and truss plates, light timber floors, roofs and shear walls,
+cross-laminated timber, vibration, fire and earthquake.
 
 </details>
 
@@ -1119,7 +1143,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,830 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,001 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

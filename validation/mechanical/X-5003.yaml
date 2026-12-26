@@ -1,0 +1,142 @@
+calculation: mechanical/X-5003
+cases:
+- id: X-5003-V1
+  title: 30 % in the gas
+  kind: cross_check
+  source: Integrated with scipy.quad.
+  inputs:
+    gas_in: 0.3
+    gas_out: 0.02
+    slope: 0.8
+    liquid_ratio: 1.0
+    unit_height: 0.6 m
+  expect:
+    no_warnings: true
+    results:
+      transfer_units:
+        value: 7.33822612
+        unit: '1'
+        rel_tol: 1.0e-07
+      simple_units:
+        value: 7.17152313
+        unit: '1'
+        rel_tol: 1.0e-07
+      bulk_part:
+        value: 0.166702996
+        unit: '1'
+        rel_tol: 1.0e-05
+      log_mean_units:
+        value: 7.13140195
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_out:
+        value: 0.289855072
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      packed_height:
+        value: 4.40293567
+        unit: m
+        rel_tol: 1.0e-07
+- id: X-5003-V2
+  title: 8 % in the gas, loaded solvent
+  kind: cross_check
+  source: Integrated with scipy.quad.
+  inputs:
+    gas_in: 0.08
+    gas_out: 0.004
+    liquid_in: 0.001
+    slope: 1.5
+    liquid_ratio: 2.1
+  expect:
+    no_warnings: true
+    results:
+      transfer_units:
+        value: 8.28624601
+        unit: '1'
+        rel_tol: 1.0e-07
+      simple_units:
+        value: 8.24664629
+        unit: '1'
+        rel_tol: 1.0e-07
+      bulk_part:
+        value: 0.0395997242
+        unit: '1'
+        rel_tol: 1.0e-05
+      log_mean_units:
+        value: 8.5752812
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_out:
+        value: 0.0389203218
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_ratio:
+        value: 2.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5003-B1
+  title: Very dilute gas
+  kind: boundary
+  source: All three counts agree with the closed formula ln[(1 − 1/A)·y1/y2 + 1/A]/(1 − 1/A).
+  inputs:
+    gas_in: 1.0e-06
+    gas_out: 1.0e-08
+    slope: 1
+    liquid_ratio: 1.25
+  expect:
+    results:
+      transfer_units:
+        value: 15.1747649
+        unit: '1'
+        rel_tol: 1.0e-05
+      simple_units:
+        value: 15.1747649
+        unit: '1'
+        rel_tol: 1.0e-05
+      log_mean_units:
+        value: 15.1747649
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-5003-B2
+  title: Substance that dissolves completely
+  kind: boundary
+  source: Without back pressure N_1 = ln(y1/y2).
+  inputs:
+    gas_in: 0.3
+    gas_out: 0.02
+    slope: 1.0e-09
+    liquid_ratio: 1
+  expect:
+    results:
+      simple_units:
+        value: 2.7080502
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 2.87100822
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5003-R1
+  title: Too little liquid
+  kind: reject
+  source: The driving force would vanish.
+  inputs:
+    gas_in: 0.3
+    gas_out: 0.02
+    slope: 0.8
+    liquid_ratio: 0.6
+  expect_error: out_of_scope
+- id: X-5003-R2
+  title: Gas gets richer
+  kind: reject
+  source: That is stripping.
+  inputs:
+    gas_in: 0.02
+    gas_out: 0.3
+    slope: 0.8
+    liquid_ratio: 2
+  expect_error: invalid_value

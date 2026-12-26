@@ -1,0 +1,541 @@
+calculation: mechanical/J-6701
+cases:
+- id: J-6701-V1
+  title: Joist 1.5 in x 9.25 in under a nailed floor
+  kind: hand_calculation
+  source: S = 21.39 in³, 18000/21.39 = 841.5 psi on 1100 psi.
+  inputs:
+    width: 1.5 in
+    depth: 9.25 in
+    moment: 2.033726922 kN*m
+    bending_strength: 1100 psi
+    modulus_min: 580000 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.764991035
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 841.490139
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 1100.0
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      effective_length:
+        value: 0.0
+        unit: ft
+        abs_tol: 1.0e-06
+      design_moment:
+        value: 2.65849772
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-6701-even-load
+  title: Beam 3.5 in x 11.25 in held at its ends over 12 ft
+  kind: hand_calculation
+  source: l_e = 1.63 · 12 + 3 · 0.9375 = 22.3725 ft.
+  inputs:
+    width: 3.5 in
+    depth: 11.25 in
+    moment: 6.779089742 kN*m
+    bending_strength: 1000 psi
+    modulus_min: 580000 psi
+    unsupported_length: 12 ft
+    loading: uniform
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.834115617
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 812.698413
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 974.323459
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.974323459
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 15.7020407
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 22.3725
+        unit: ft
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 8.12727829
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-6701-short
+  title: Same beam held every 4 ft
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.3 and 5.3.6
+  inputs:
+    width: 3.5 in
+    depth: 11.25 in
+    moment: 6.779089742 kN*m
+    bending_strength: 1000 psi
+    modulus_min: 580000 psi
+    unsupported_length: 4 ft
+    loading: uniform
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.818743905
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 812.698413
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 992.616138
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.992616138
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.52933173
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 8.24
+        unit: ft
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 8.2798659
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-6701-point
+  title: Load at midspan, held there
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.3 and 5.3.6
+  inputs:
+    width: 3.5 in
+    depth: 11.25 in
+    moment: 6.779089742 kN*m
+    bending_strength: 1000 psi
+    modulus_min: 580000 psi
+    unsupported_length: 8 ft
+    loading: point_braced
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.819284567
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 812.698413
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 991.96109
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.99196109
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.89248323
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 8.88
+        unit: ft
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 8.27440185
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-6701-cantilever
+  title: Cantilever with a load at its end
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.3 and 5.3.6
+  inputs:
+    width: 3.5 in
+    depth: 11.25 in
+    moment: 4.519393161 kN*m
+    bending_strength: 1000 psi
+    modulus_min: 580000 psi
+    unsupported_length: 8 ft
+    loading: cantilever_point
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.54960595
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 541.798942
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 985.795262
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.985795262
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.567816
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 14.3325
+        unit: ft
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 8.22296985
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-6701-slender
+  title: Other loading above 14.3 depths
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.3 and 5.3.6
+  inputs:
+    width: 2.5 in
+    depth: 11.25 in
+    moment: 2.259696581 kN*m
+    bending_strength: 1000 psi
+    modulus_min: 580000 psi
+    unsupported_length: 16 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.44558391
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 379.259259
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 851.151153
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.851151153
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 25.217137
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 29.44
+        unit: ft
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 5.07131547
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-6701-glulam
+  title: Glulam 6.75 in x 24 in over 40 ft, held all along
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.3 and 5.3.6
+  inputs:
+    width: 6.75 in
+    depth: 24 in
+    moment: 101.6863461 kN*m
+    bending_strength: 2400 psi
+    modulus_min: 930000 psi
+    material: other_glulam
+    zero_moment_length: 40 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.679992811
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1388.88889
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 2042.50525
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 0.851043855
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      effective_length:
+        value: 0.0
+        unit: ft
+        abs_tol: 1.0e-06
+      design_moment:
+        value: 149.540325
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-6701-pine
+  title: Southern pine glulam, held at 10 ft
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.3 and 5.3.6
+  inputs:
+    width: 5 in
+    depth: 24.75 in
+    moment: 101.6863461 kN*m
+    bending_strength: 2760 psi
+    modulus_min: 900000 psi
+    unsupported_length: 10 ft
+    loading: third_points
+    material: southern_pine_glulam
+    zero_moment_length: 30 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.673430636
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1763.0854
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 2618.06533
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.954695339
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 0.948574395
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 14.1274201
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 16.8
+        unit: ft
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 150.997505
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-6701-flat
+  title: 'Wider than deep: no buckling'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.3 and 5.3.6
+  inputs:
+    width: 5.5 in
+    depth: 3.5 in
+    moment: 0.5649241451 kN*m
+    bending_strength: 1000 psi
+    modulus_min: 580000 psi
+    unsupported_length: 12 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.445269017
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 445.269017
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 1000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      effective_length:
+        value: 0.0
+        unit: ft
+        abs_tol: 1.0e-06
+      design_moment:
+        value: 1.26872548
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-6701-seven
+  title: At 7 depths the second column counts
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.3 and 5.3.6
+  inputs:
+    width: 3.5 in
+    depth: 12 in
+    moment: 6.779089742 kN*m
+    bending_strength: 1000 psi
+    modulus_min: 580000 psi
+    unsupported_length: 7 ft
+    loading: uniform
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.725539371
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 714.285714
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 984.489254
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.984489254
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 13.0150306
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 14.41
+        unit: ft
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 9.34351741
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-6701-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.3 and 5.3.6
+  inputs:
+    width: 1.5 in
+    depth: 9.25 in
+    moment: 4.519393161 kN*m
+    bending_strength: 1100 psi
+    modulus_min: 580000 psi
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.69998008
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1869.97809
+        unit: psi
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 1100.0
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      effective_length:
+        value: 0.0
+        unit: ft
+        abs_tol: 1.0e-06
+      design_moment:
+        value: 2.65849772
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-6701-rb
+  title: R_B above 50
+  kind: reject
+  source: 3.3.3.7 stops at 50.
+  inputs:
+    width: 1.5 in
+    depth: 11.25 in
+    moment: 1.12984829 kN*m
+    bending_strength: 1000 psi
+    modulus_min: 580000 psi
+    unsupported_length: 30 ft
+  expect_error: out_of_scope
+- id: J-6701-no-length
+  title: Glulam without its length
+  kind: reject
+  source: The volume factor needs it.
+  inputs:
+    width: 1.5 in
+    depth: 11.25 in
+    moment: 1.12984829 kN*m
+    bending_strength: 1000 psi
+    modulus_min: 580000 psi
+    unsupported_length: 10 ft
+    material: other_glulam
+  expect_error: missing_input

@@ -1,0 +1,130 @@
+calculation: mechanical/J-5303
+cases:
+- id: J-5303-V1
+  title: 12 and 3 MPa at 30 degrees
+  kind: hand_calculation
+  source: 12 · 3/(12 · 0.25 + 3 · 0.75) = 36/5.25 = 6.857 MPa.
+  inputs:
+    strength_along: 12 MPa
+    strength_across: 3 MPa
+    angle: 30 deg
+    stress: 5 MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 6.85714286
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.729166667
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.571428571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5303-45
+  title: At 45 degrees
+  kind: hand_calculation
+  source: 2 · 8 · 2/(8 + 2) = 3.2 MPa.
+  inputs:
+    strength_along: 8 MPa
+    strength_across: 2 MPa
+    angle: 45 deg
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 3.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5303-power
+  title: Power of 1.75
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.5.8.3.1 (g)
+  inputs:
+    strength_along: 21 MPa
+    strength_across: 2.5 MPa
+    angle: 20 deg
+    exponent: 1.75
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 9.62524661
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      ratio:
+        value: 0.458345077
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5303-along
+  title: Along the grain
+  kind: boundary
+  source: The strength along the grain comes back.
+  inputs:
+    strength_along: 10 MPa
+    strength_across: 2 MPa
+    angle: 0 deg
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5303-across
+  title: Across the grain, overloaded
+  kind: boundary
+  source: The strength across the grain comes back.
+  inputs:
+    strength_along: 10 MPa
+    strength_across: 2 MPa
+    angle: 90 deg
+    stress: 2.5 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      strength:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5303-angle
+  title: Angle of 100 degrees
+  kind: reject
+  source: The angle ends at 90.
+  inputs:
+    strength_along: 10 MPa
+    strength_across: 2 MPa
+    angle: 100 deg
+  expect_error: out_of_scope

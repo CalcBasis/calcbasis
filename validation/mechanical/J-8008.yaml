@@ -1,0 +1,310 @@
+calculation: mechanical/J-8008
+cases:
+- id: J-8008-V1
+  title: 38 x 140 stud at 406 mm under roof load and wind
+  kind: hand_calculation
+  source: N = 20 · 0.406 = 8.12 kN, M_0 = 0.8 · 0.406 · 2.7²/8 = 0.296 kN·m, e = 7 mm.
+  inputs:
+    wood: dimension
+    length: 2.7 m
+    stud_width: 38 mm
+    stud_depth: 140 mm
+    spacing: 406 mm
+    wall_load: 20 kN/m
+    wind_load: 0.8 kN/m**2
+    compressive_strength: 13.8 MPa
+    bending_strength: 14.7 MPa
+    service_wind: 0.6 kN/m**2
+    modulus: 9700 MPa
+    compressive_strength_k: 18 MPa
+    modulus_k: 5700 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.30395076
+        unit: '1'
+        rel_tol: 1.0e-06
+      force:
+        value: 8.12
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.295974
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 0.30395076
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.244136011
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.634701157
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.99992141
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.266656187
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8008-inner
+  title: Sawn stud of an inner wall, no panels
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.1 to 9.3.3
+    and 5.3.2
+  inputs:
+    wood: other_sawn
+    length: 2.4 m
+    stud_width: 50 mm
+    stud_depth: 100 mm
+    spacing: 400 mm
+    wall_load: 8 kN/m
+    wind_load: 0 kN/m**2
+    compressive_strength: 10 MPa
+    bending_strength: 13 MPa
+    bare_stud: 'yes'
+    service_wind: 0 kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.629070167
+        unit: '1'
+        rel_tol: 1.0e-06
+      force:
+        value: 3.2
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      strength_utilization:
+        value: 0.0787692308
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.629070167
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.379870571
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-8008-offset
+  title: Given eccentricity and a flexible finish
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.1 to 9.3.3
+    and 5.3.2
+  inputs:
+    wood: dimension
+    length: 3 m
+    stud_width: 38 mm
+    stud_depth: 184 mm
+    spacing: 610 mm
+    wall_load: 12 kN/m
+    wind_load: 1 kN/m**2
+    eccentricity: 25 mm
+    compressive_strength: 12.6 MPa
+    bending_strength: 13.5 MPa
+    service_wind: 0.7 kN/m**2
+    modulus: 9700 MPa
+    finish: flexible
+    compressive_strength_k: 18 MPa
+    modulus_k: 5700 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.383379586
+        unit: '1'
+        rel_tol: 1.0e-06
+      force:
+        value: 7.32
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.68625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 0.383379586
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.208900167
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.711174687
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.35355374
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.196129479
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8008-weak
+  title: Stud that is overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.1 to 9.3.3
+    and 5.3.2
+  inputs:
+    wood: dimension
+    length: 3 m
+    stud_width: 38 mm
+    stud_depth: 89 mm
+    spacing: 610 mm
+    wall_load: 30 kN/m
+    wind_load: 1 kN/m**2
+    compressive_strength: 13.8 MPa
+    bending_strength: 14.7 MPa
+    service_wind: 0 kN/m**2
+    compressive_strength_k: 18 MPa
+    modulus_k: 5700 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 15.6360989
+        unit: '1'
+        rel_tol: 1.0e-06
+      force:
+        value: 18.3
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.68625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 1.43310771
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 15.6360989
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.207767805
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 4.45
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-8008-soft
+  title: Stud that bends too much
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.1 to 9.3.3
+    and 5.3.2
+  inputs:
+    wood: dimension
+    length: 3.6 m
+    stud_width: 38 mm
+    stud_depth: 89 mm
+    spacing: 406 mm
+    wall_load: 2 kN/m
+    wind_load: 0.6 kN/m**2
+    compressive_strength: 13.8 MPa
+    bending_strength: 20 MPa
+    service_wind: 0.6 kN/m**2
+    modulus: 9700 MPa
+    compressive_strength_k: 18 MPa
+    modulus_k: 5700 MPa
+  expect:
+    warnings:
+    - too_soft
+    results:
+      utilization:
+        value: 0.414323124
+        unit: '1'
+        rel_tol: 1.0e-06
+      force:
+        value: 0.812
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.394632
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 0.414323124
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.28690735
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.144283198
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 4.45
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 24.6026542
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 2.46026542
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8008-no-modulus
+  title: Deflection without the modulus
+  kind: reject
+  source: The modulus is needed.
+  inputs:
+    wood: dimension
+    length: 2.7 m
+    stud_width: 38 mm
+    stud_depth: 140 mm
+    spacing: 406 mm
+    wall_load: 20 kN/m
+    wind_load: 0.8 kN/m**2
+    compressive_strength: 13.8 MPa
+    bending_strength: 14.7 MPa
+    service_wind: 0.6 kN/m**2
+    compressive_strength_k: 18 MPa
+    modulus_k: 5700 MPa
+  expect_error: missing_input

@@ -1,0 +1,95 @@
+calculation: mechanical/J-6103
+cases:
+- id: J-6103-V1
+  title: Notch of a quarter
+  kind: hand_calculation
+  source: 0.5556·(4/3)² = 0.988 MPa.
+  inputs:
+    shear_force: 8 kN
+    width: 120 mm
+    depth: 240 mm
+    remaining_depth: 180 mm
+    shear_strength: 1.4 MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 0.987654321
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.705467372
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 11.34
+        unit: kN
+        rel_tol: 1.0e-06
+      notch_share:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      notch_limit:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6103-V2
+  title: Glulam with a small notch
+  kind: hand_calculation
+  source: 570 of 600 mm.
+  inputs:
+    shear_force: 50 kN
+    width: 120 mm
+    depth: 600 mm
+    remaining_depth: 570 mm
+    shear_strength: 2 MPa
+    product: glulam
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 1.21494873
+        unit: MPa
+        rel_tol: 1.0e-06
+      notch_share:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      notch_limit:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6103-B1
+  title: Half of the depth cut away
+  kind: boundary
+  source: Too deep and overloaded.
+  inputs:
+    shear_force: 8 kN
+    width: 120 mm
+    depth: 240 mm
+    remaining_depth: 120 mm
+    shear_strength: 1.4 MPa
+  expect:
+    warnings:
+    - notch_too_deep
+    - overloaded
+    results:
+      shear_stress:
+        value: 3.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.38095238
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6103-R1
+  title: No notch
+  kind: reject
+  source: Use mechanical/J-6102.
+  inputs:
+    shear_force: 8 kN
+    width: 120 mm
+    depth: 240 mm
+    remaining_depth: 240 mm
+    shear_strength: 1.4 MPa
+  expect_error: out_of_scope

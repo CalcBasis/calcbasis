@@ -1,0 +1,16 @@
+---
+/** Wall of reinforced blocks with a horizontal force. Slots: V, N (forces), h (length), s (spacing of the horizontal bars), Ash (horizontal bars). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 282" role="img" aria-label="A block wall seen from the side with a horizontal force at its top. A crack runs across it, held by horizontal bars.">
+  <Defs />
+  <rect x="130" y="60" width="220" height="170" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M130 77 H350 M130 94 H350 M130 111 H350 M130 128 H350 M130 145 H350 M130 162 H350 M130 179 H350 M130 196 H350 M130 213 H350" fill="none" stroke="#c9a48e" stroke-width="1" /><path d="M134 77 H346 M134 111 H346 M134 145 H346 M134 179 H346 M134 213 H346" stroke="#b93a0a" stroke-width="2.5" />
+  <path d="M136 66 L200 120 L230 150 L342 226" fill="none" stroke="#14232b" stroke-width="2" stroke-dasharray="7 4" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="60" y1="72" x2="126" y2="72" marker-end="url(#ah)" /><line x1="240" y1="16" x2="240" y2="56" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="130" y1="254" x2="350" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="370" y1="111" x2="370" y2="145" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M348 111 H376 M348 145 H376" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.V} x={74} y={64} /><Sym s={l.N} x={248} y={32} /><Sym s={l.h} x={240} y={274} anchor="middle" /><Sym s={l.s} x={378} y={134} /><Sym s={l.Ash} x={356} y={82} /></g>
+  <g class="note"></g>
+</svg>

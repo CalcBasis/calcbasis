@@ -1,0 +1,246 @@
+calculation: mechanical/J-9202
+cases:
+- id: J-9202-V1
+  title: Floor of 4.2 m by 6 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 7.3.3
+  inputs:
+    span: 4.2 m
+    width: 6 m
+    mass: 60 kg/m**2
+    stiffness_along: 1.6 MN*m**2/m
+    stiffness_across: 0.01 MN*m**2/m
+    deflection_limit: 1.5 mm/kN
+    damping: 0.01
+    point_deflection: 1.1 mm/kN
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 14.5413813
+        unit: Hz
+        rel_tol: 1.0e-06
+      impulse_velocity:
+        value: 0.0123364695
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_limit:
+        value: 0.0195356392
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_utilization:
+        value: 0.631485325
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.733333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      modes:
+        value: 8.13334822
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_base:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9202-stiff
+  title: Stiff, wide floor
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 7.3.3
+  inputs:
+    span: 3.6 m
+    width: 9 m
+    mass: 90 kg/m**2
+    stiffness_along: 2.5 MN*m**2/m
+    stiffness_across: 0.05 MN*m**2/m
+    deflection_limit: 0.8 mm/kN
+    damping: 0.02
+    point_deflection: 0.5 mm/kN
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 20.20057
+        unit: Hz
+        rel_tol: 1.0e-06
+      impulse_velocity:
+        value: 0.00720735712
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_limit:
+        value: 0.0544705943
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_utilization:
+        value: 0.132316477
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      modes:
+        value: 8.69088533
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_base:
+        value: 132.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9202-soft
+  title: Long floor below 8 Hz that is too soft
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 7.3.3
+  inputs:
+    span: 6 m
+    width: 5 m
+    mass: 70 kg/m**2
+    stiffness_along: 1.4 MN*m**2/m
+    stiffness_across: 0.008 MN*m**2/m
+    deflection_limit: 1.5 mm/kN
+    damping: 0.01
+    point_deflection: 1.9 mm/kN
+  expect:
+    warnings:
+    - low_frequency
+    - too_soft
+    results:
+      frequency:
+        value: 6.17067075
+        unit: Hz
+        rel_tol: 1.0e-06
+      impulse_velocity:
+        value: 0.00869971295
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_limit:
+        value: 0.0132865864
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_utilization:
+        value: 0.654774124
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 1.26666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      modes:
+        value: 7.67055824
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_base:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9202-light
+  title: Light floor with a high velocity
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 7.3.3
+  inputs:
+    span: 3 m
+    width: 3 m
+    mass: 15 kg/m**2
+    stiffness_along: 1.0 MN*m**2/m
+    stiffness_across: 0.002 MN*m**2/m
+    deflection_limit: 4 mm/kN
+    damping: 0.01
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 45.0642075
+        unit: Hz
+        rel_tol: 1.0e-06
+      impulse_velocity:
+        value: 0.0047761194
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_limit:
+        value: 0.116588943
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_utilization:
+        value: 0.0409654577
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      modes:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      velocity_base:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9202-above-40
+  title: No mode below 40 Hz
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 7.3.3
+  inputs:
+    span: 1.5 m
+    width: 3 m
+    mass: 20 kg/m**2
+    stiffness_along: 1.5 MN*m**2/m
+    stiffness_across: 0.01 MN*m**2/m
+    deflection_limit: 2 mm/kN
+    damping: 0.01
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 191.19124
+        unit: Hz
+        rel_tol: 1.0e-06
+      impulse_velocity:
+        value: 0.00551724138
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_limit:
+        value: 54.3815227
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_utilization:
+        value: 0.000101454338
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      modes:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      velocity_base:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9202-turned
+  title: Stiffer across than along
+  kind: reject
+  source: Equation 7.7 needs (EI)_b below (EI)_l.
+  inputs:
+    span: 4 m
+    width: 5 m
+    mass: 60 kg/m**2
+    stiffness_along: 1 MN*m**2/m
+    stiffness_across: 1.2 MN*m**2/m
+    deflection_limit: 1 mm/kN
+  expect_error: out_of_scope
+- id: J-9202-limit-range
+  title: Limit outside Figure 7.2
+  kind: reject
+  source: The figure runs from 0.5 to 4 mm/kN.
+  inputs:
+    span: 4 m
+    width: 5 m
+    mass: 60 kg/m**2
+    stiffness_along: 1 MN*m**2/m
+    stiffness_across: 0.01 MN*m**2/m
+    deflection_limit: 5 mm/kN
+  expect_error: out_of_scope

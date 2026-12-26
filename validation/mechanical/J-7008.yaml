@@ -1,0 +1,145 @@
+calculation: mechanical/J-7008
+cases:
+- id: J-7008-V1
+  title: 12 mm screw with 80 mm of thread
+  kind: hand_calculation
+  source: 43.2·0.5^1.5·12^0.75 = 98.5 N/mm.
+  inputs:
+    relative_density: 0.5
+    diameter: 12 mm
+    thread_length: 80 mm
+    force: 5 kN
+  expect:
+    no_warnings: true
+    results:
+      withdrawal_per_length:
+        value: 98.4747049
+        unit: N/mm
+        rel_tol: 1.0e-06
+      withdrawal_capacity:
+        value: 7.87797639
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 7.87797639
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.634680755
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7008-V2
+  title: Pull at 60°
+  kind: hand_calculation
+  source: 7.88 kN along the screw and 3 kN across it.
+  inputs:
+    relative_density: 0.5
+    diameter: 12 mm
+    thread_length: 80 mm
+    angle: 60 deg
+    shear_capacity: 3 kN
+  expect:
+    no_warnings: true
+    results:
+      withdrawal_per_length:
+        value: 98.4747049
+        unit: N/mm
+        rel_tol: 1.0e-06
+      withdrawal_capacity:
+        value: 7.87797639
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 5.60112862
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7008-V3
+  title: End grain, wet, in a row
+  kind: hand_calculation
+  source: 0.75·0.8·0.9.
+  inputs:
+    relative_density: 0.5
+    diameter: 12 mm
+    thread_length: 80 mm
+    end_grain: 'yes'
+    moist: 'yes'
+    group_factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      withdrawal_per_length:
+        value: 53.1763406
+        unit: N/mm
+        rel_tol: 1.0e-06
+      withdrawal_capacity:
+        value: 4.25410725
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 4.25410725
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7008-B1
+  title: Pure shear
+  kind: boundary
+  source: The shear capacity comes back.
+  inputs:
+    relative_density: 0.5
+    diameter: 12 mm
+    thread_length: 80 mm
+    angle: 0 deg
+    shear_capacity: 3 kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7008-B2
+  title: Too much pull
+  kind: boundary
+  source: 10 kN.
+  inputs:
+    relative_density: 0.5
+    diameter: 12 mm
+    thread_length: 80 mm
+    force: 10 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      withdrawal_per_length:
+        value: 98.4747049
+        unit: N/mm
+        rel_tol: 1.0e-06
+      withdrawal_capacity:
+        value: 7.87797639
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 7.87797639
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.26936151
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7008-R1
+  title: Angle without a shear capacity
+  kind: reject
+  source: It is needed.
+  inputs:
+    relative_density: 0.5
+    diameter: 12 mm
+    thread_length: 80 mm
+    angle: 45 deg
+  expect_error: missing_input

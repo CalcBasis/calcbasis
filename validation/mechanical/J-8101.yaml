@@ -1,0 +1,202 @@
+calculation: mechanical/J-8101
+cases:
+- id: J-8101-V1
+  title: Top chord with purlins at 0.4 m
+  kind: hand_calculation
+  source: N = (22 + 20)/2 = 21 kN, M = 0.6 kN·m, l_x = 0.8 · 2.5 = 2 m.
+  inputs:
+    member: top_chord
+    start_force: 22 kN
+    end_force: 20 kN
+    node_spacing: 2.5 m
+    start_moment: 0 kN*m
+    middle_moment: 0.45 kN*m
+    end_moment: -0.6 kN*m
+    lateral_spacing: 0.4 m
+    trusses: 8
+    truss_spacing: 610 mm
+    sheathed: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      axial_force:
+        value: 21.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      in_plane_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 0.4
+        unit: m
+        rel_tol: 1.0e-06
+      sharing_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8101-web
+  title: Compressed web
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.4.4 to 9.4.6
+  inputs:
+    member: web
+    start_force: 6 kN
+    end_force: 6 kN
+    node_spacing: 1.8 m
+    start_moment: 0 kN*m
+    middle_moment: 0 kN*m
+    end_moment: 0 kN*m
+    trusses: 8
+    truss_spacing: 610 mm
+    sheathed: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      axial_force:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      in_plane_length:
+        value: 1.44
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+      sharing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8101-bottom
+  title: Pulled bottom chord, trusses at 1200 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.4.4 to 9.4.6
+  inputs:
+    member: bottom_chord
+    start_force: -18 kN
+    end_force: -14 kN
+    node_spacing: 3 m
+    start_moment: 0.3 kN*m
+    middle_moment: -0.2 kN*m
+    end_moment: 0.1 kN*m
+    trusses: 8
+    truss_spacing: 1200 mm
+    sheathed: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      axial_force:
+        value: -16.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.3
+        unit: kN*m
+        rel_tol: 1.0e-06
+      in_plane_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      sharing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8101-uplift
+  title: Bottom chord compressed by wind
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.4.4 to 9.4.6
+  inputs:
+    member: bottom_chord
+    start_force: 4 kN
+    end_force: 3 kN
+    node_spacing: 3 m
+    start_moment: 0 kN*m
+    middle_moment: 0 kN*m
+    end_moment: 0 kN*m
+    trusses: 1
+  expect:
+    warnings:
+    - bottom_chord
+    results:
+      axial_force:
+        value: 3.5
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      in_plane_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      sharing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8101-two
+  title: Only two trusses
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.4.4 to 9.4.6
+  inputs:
+    member: top_chord
+    start_force: 22 kN
+    end_force: 20 kN
+    node_spacing: 2.5 m
+    start_moment: 0 kN*m
+    middle_moment: 0 kN*m
+    end_moment: 0 kN*m
+    lateral_spacing: 0.4 m
+    trusses: 2
+    truss_spacing: 610 mm
+    sheathed: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      axial_force:
+        value: 21.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      in_plane_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 0.4
+        unit: m
+        rel_tol: 1.0e-06
+      sharing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8101-no-length
+  title: No distance of the nodes
+  kind: reject
+  source: The lengths need it.
+  inputs:
+    member: web
+    start_force: 6 kN
+    end_force: 6 kN
+  expect_error: missing_input

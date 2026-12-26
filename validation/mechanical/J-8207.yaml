@@ -1,0 +1,476 @@
+calculation: mechanical/J-8207
+cases:
+- id: J-8207-V1
+  title: Wall of 8 ft by 8 ft with 4000 lb
+  kind: hand_calculation
+  source: 'ν = 500 lb/ft: 8·500·512/(1.6e6·10.5·8) = 0.0152, 500·8/20000 = 0.2, 8·0.125/8 = 0.125 in. T = 4000 lb.'
+  inputs:
+    force: 17.792886461 kN
+    height: 8 ft
+    length: 8 ft
+    modulus: 1600000.0 psi
+    post_area: 10.5 in**2
+    stiffness: 3.50253673973 kN/mm
+    anchor_slip: 0.125 in
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.340238095
+        unit: in
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 0.00354414683
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.0152380952
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.2
+        unit: in
+        rel_tol: 1.0e-06
+      anchor_part:
+        value: 0.125
+        unit: in
+        rel_tol: 1.0e-06
+      wall_stiffness:
+        value: 2.05887394
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 7.29695147
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 17.7928865
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_force:
+        value: 17.7928865
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8207-woodworks-a
+  title: 'WoodWorks lines A and B: 0.020 and 0.227 in'
+  kind: published
+  source: 'WoodWorks, Design Example of a Cantilever Wood Diaphragm (July 2026), 5.4.3: 840 lb/ft, EA = 42075000
+    lb. The source divides the anchor term by the arm of 7.312 ft, the standard by b, so only the first two terms
+    are compared.'
+  inputs:
+    force: 29.8920492546 kN
+    height: 10 ft
+    length: 8 ft
+    arm: 7.312 ft
+    modulus: 1700000.0 psi
+    post_area: 24.75 in**2
+    stiffness: 6.4796929685 kN/mm
+    anchor_slip: 0.203 in
+  expect:
+    no_warnings: true
+    results:
+      unit_shear:
+        value: 12.2588785
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.02
+        unit: in
+        rel_tol: 0.01
+      shear_part:
+        value: 0.227
+        unit: in
+        rel_tol: 0.001
+- id: J-8207-woodworks-2
+  title: 'WoodWorks lines 2 and 3: 0.018 and 0.215 in'
+  kind: published
+  source: 'WoodWorks, Design Example of a Cantilever Wood Diaphragm (July 2026), 5.4.3: 645 lb/ft, EA = 28050000
+    lb. Only the first two terms are compared, as above.'
+  inputs:
+    force: 28.6910294184 kN
+    height: 10 ft
+    length: 10 ft
+    arm: 9.5 ft
+    modulus: 1700000.0 psi
+    post_area: 16.5 in**2
+    stiffness: 5.25380510959 kN/mm
+    anchor_slip: 0.196 in
+  expect:
+    no_warnings: true
+    results:
+      unit_shear:
+        value: 9.41306739
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.018
+        unit: in
+        rel_tol: 0.03
+      shear_part:
+        value: 0.215
+        unit: in
+        rel_tol: 0.001
+- id: J-8207-awc-perforated
+  title: 'AWC E3.3: end force of 3538 lb'
+  kind: published
+  source: 'AWC Example E3.3, as reported in the Tekla Tedds verification of perforated walls under wind: 5520 lb,
+    9 ft, C_o = 0.78, Σb_i = 18 ft.'
+  inputs:
+    force: 24.5541833162 kN
+    height: 9 ft
+    length: 18 ft
+    modulus: 1600000.0 psi
+    post_area: 15.75 in**2
+    stiffness: 3.50253673973 kN/mm
+    anchor_slip: 0.1 in
+    opening_factor: 0.78
+  expect:
+    no_warnings: true
+    results:
+      end_force:
+        value: 15.7378081
+        unit: kN
+        rel_tol: 0.0002
+- id: J-8207-dead-load
+  title: Dead load helps, posts inside the ends
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.3.4, 4.3.6.4
+  inputs:
+    force: 13.3446648458 kN
+    height: 9 ft
+    length: 6 ft
+    arm: 5.5 ft
+    modulus: 1400000.0 psi
+    post_area: 8.25 in**2
+    stiffness: 2.45177571781 kN/mm
+    anchor_slip: 0.15 in
+    dead_load: 3.6484757343 kN/m
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.588506494
+        unit: in
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 0.0054491342
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.0420779221
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.321428571
+        unit: in
+        rel_tol: 1.0e-06
+      anchor_part:
+        value: 0.225
+        unit: in
+        rel_tol: 1.0e-06
+      wall_stiffness:
+        value: 0.892735283
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 7.29695147
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 21.8367243
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_force:
+        value: 18.1972702
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8207-unblocked
+  title: Unblocked panels
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.3.4, 4.3.6.4
+  inputs:
+    force: 5.33786593831 kN
+    height: 8 ft
+    length: 8 ft
+    modulus: 1400000.0 psi
+    post_area: 8.25 in**2
+    stiffness: 1.57614153288 kN/mm
+    anchor_slip: 0.1 in
+    unblocked_factor: 0.6
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.333304473
+        unit: in
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 0.0034719216
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.0110822511
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.222222222
+        unit: in
+        rel_tol: 1.0e-06
+      anchor_part:
+        value: 0.1
+        unit: in
+        rel_tol: 1.0e-06
+      wall_stiffness:
+        value: 0.630511203
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 2.18908544
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 5.33786594
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_force:
+        value: 5.33786594
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8207-fiberboard
+  title: Narrow fiberboard wall
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.3.4, 4.3.6.4:
+    times √2.'
+  inputs:
+    force: 4.00339945373 kN
+    height: 8 ft
+    length: 4 ft
+    modulus: 1400000.0 psi
+    post_area: 8.25 in**2
+    stiffness: 0.875634184932 kN/mm
+    anchor_slip: 0.1 in
+    fiberboard: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.820170401
+        unit: in
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 0.00854344167
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.0282108056
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.509116882
+        unit: in
+        rel_tol: 1.0e-06
+      anchor_part:
+        value: 0.282842712
+        unit: in
+        rel_tol: 1.0e-06
+      wall_stiffness:
+        value: 0.192172448
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 3.28362816
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 8.00679891
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_force:
+        value: 8.00679891
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8207-fiberboard-wide
+  title: Long fiberboard wall, no increase
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.3.4, 4.3.6.4
+  inputs:
+    force: 4.00339945373 kN
+    height: 8 ft
+    length: 12 ft
+    modulus: 1400000.0 psi
+    post_area: 8.25 in**2
+    stiffness: 0.875634184932 kN/mm
+    anchor_slip: 0.1 in
+    fiberboard: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.188883117
+        unit: in
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 0.00196753247
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.00221645022
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.12
+        unit: in
+        rel_tol: 1.0e-06
+      anchor_part:
+        value: 0.0666666667
+        unit: in
+        rel_tol: 1.0e-06
+      wall_stiffness:
+        value: 0.834453369
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 1.09454272
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 2.66893297
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_force:
+        value: 2.66893297
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8207-perforated
+  title: Perforated wall with C_o = 0.7
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.3.4, 4.3.6.4
+  inputs:
+    force: 17.792886461 kN
+    height: 9 ft
+    length: 14 ft
+    modulus: 1600000.0 psi
+    post_area: 10.5 in**2
+    stiffness: 3.8527904137 kN/mm
+    anchor_slip: 0.12 in
+    opening_factor: 0.7
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.254239521
+        unit: in
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 0.00235406964
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.010120783
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.166975881
+        unit: in
+        rel_tol: 1.0e-06
+      anchor_part:
+        value: 0.0771428571
+        unit: in
+        rel_tol: 1.0e-06
+      wall_stiffness:
+        value: 2.7553047
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 5.95669508
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 16.3404059
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_force:
+        value: 16.3404059
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8207-no-uplift
+  title: Dead load holds the wall down
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.3.4, 4.3.6.4
+  inputs:
+    force: 4.44822161526 kN
+    height: 8 ft
+    length: 12 ft
+    modulus: 1600000.0 psi
+    post_area: 10.5 in**2
+    stiffness: 3.50253673973 kN/mm
+    anchor_slip: 0 in
+    dead_load: 5.83756117488 kN/m
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.035026455
+        unit: in
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 0.000364858907
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.00169312169
+        unit: in
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 0.0333333333
+        unit: in
+        rel_tol: 1.0e-06
+      anchor_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      wall_stiffness:
+        value: 4.99984474
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 1.21615858
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 2.96548108
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-8207-arm
+  title: Arm longer than the wall
+  kind: reject
+  source: It cannot be.
+  inputs:
+    force: 17.792886461 kN
+    height: 8 ft
+    length: 8 ft
+    modulus: 1600000.0 psi
+    post_area: 10.5 in**2
+    stiffness: 3.50253673973 kN/mm
+    anchor_slip: 0.125 in
+    arm: 9 ft
+  expect_error: out_of_scope
+- id: J-8207-perforated-dead
+  title: Perforated wall with dead load
+  kind: reject
+  source: Not covered.
+  inputs:
+    force: 17.792886461 kN
+    height: 8 ft
+    length: 8 ft
+    modulus: 1600000.0 psi
+    post_area: 10.5 in**2
+    stiffness: 3.50253673973 kN/mm
+    anchor_slip: 0.125 in
+    opening_factor: 0.8
+    dead_load: 1 kN/m
+  expect_error: out_of_scope

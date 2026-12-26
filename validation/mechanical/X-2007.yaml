@@ -1,0 +1,125 @@
+calculation: mechanical/X-2007
+cases:
+- id: X-2007-V1
+  title: Total condenser, reflux 40 K too cold
+  kind: hand_calculation
+  source: 6 kJ/mol of sensible heat condense 0.1948 mol of vapour per mole of reflux.
+  inputs:
+    condenser: total
+    reflux_ratio: 2
+    boiling_temperature: 80 degC
+    reflux_temperature: 40 degC
+    heat_capacity: 150 J/(mol*K)
+    heat_of_vaporization: 30.8 kJ/mol
+    top_fraction: 0.95
+    distillate: 50 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      internal_reflux:
+        value: 2.38961039
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_reflux:
+        value: 0.194805195
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_slope:
+        value: 0.704980843
+        unit: '1'
+        rel_tol: 1.0e-06
+      specific_duty:
+        value: 110.4
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      duty:
+        value: 1533.33333
+        unit: kW
+        rel_tol: 1.0e-06
+      top_vapor:
+        value: 150.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      internal_vapor:
+        value: 169.480519
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      reflux_fraction:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_vapor_fraction:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2007-V2
+  title: Partial condenser
+  kind: cross_check
+  source: Equilibrium in the condenser solved with scipy, then the balance of the condenser.
+  inputs:
+    condenser: partial
+    reflux_ratio: 2
+    boiling_temperature: 80 degC
+    reflux_temperature: 80 degC
+    heat_capacity: 150 J/(mol*K)
+    heat_of_vaporization: 30.8 kJ/mol
+    top_fraction: 0.95
+    relative_volatility: 2.5
+  expect:
+    no_warnings: true
+    results:
+      internal_reflux:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_reflux:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      specific_duty:
+        value: 61.6
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      reflux_fraction:
+        value: 0.88372093
+        unit: '1'
+        rel_tol: 1.0e-09
+      top_vapor_fraction:
+        value: 0.905813953
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: X-2007-B1
+  title: Very cold reflux
+  kind: boundary
+  source: More than 30 % extra liquid gives a warning.
+  inputs:
+    condenser: total
+    reflux_ratio: 1
+    boiling_temperature: 120 degC
+    reflux_temperature: 20 degC
+    heat_capacity: 200 J/(mol*K)
+    heat_of_vaporization: 33 kJ/mol
+  expect:
+    warnings:
+    - cold_reflux
+    results:
+      extra_reflux:
+        value: 0.606060606
+        unit: '1'
+        rel_tol: 1.0e-06
+      internal_reflux:
+        value: 1.60606061
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2007-R1
+  title: Reflux above its boiling point
+  kind: reject
+  source: It would flash.
+  inputs:
+    condenser: total
+    reflux_ratio: 2
+    boiling_temperature: 80 degC
+    reflux_temperature: 90 degC
+    heat_capacity: 150 J/(mol*K)
+    heat_of_vaporization: 30.8 kJ/mol
+  expect_error: invalid_value

@@ -1,0 +1,310 @@
+calculation: mechanical/J-6602
+cases:
+- id: J-6602-V1
+  title: 100 mm x 200 mm with 6 kN
+  kind: hand_calculation
+  source: 1.5 · 6000/20000 = 0.45 MPa.
+  inputs:
+    width: 100 mm
+    depth: 200 mm
+    shear_strength: 0.64 MPa
+    shear_force: 6 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.703125
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.45
+        unit: MPa
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 8.53333333
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6602-handbook
+  title: Teak beam 10 cm x 12 cm, 250 kg at the support
+  kind: published
+  source: 'SP 33:1986, Appendix K, example 1: 3.1 kg/cm² = 0.304 MPa.'
+  inputs:
+    width: 100 mm
+    depth: 120 mm
+    shear_strength: 0.9218 MPa
+    shear_force: 2.45166 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 0.30400615
+        unit: MPa
+        rel_tol: 0.01
+      utilization:
+        value: 0.329787234
+        unit: '1'
+        rel_tol: 0.01
+- id: J-6602-loads
+  title: Even load and two point loads
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.5.7
+  inputs:
+    width: 100 mm
+    depth: 250 mm
+    shear_strength: 1.05 MPa
+    span: 4 m
+    uniform_load: 8 kN
+    point_loads:
+    - load: 5 kN
+      distance: 0.5 m
+    - load: 4 kN
+      distance: 2 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.508321308
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.533737374
+        unit: MPa
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 8.8956229
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_depth:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 17.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6602-bottom
+  title: Bottom notch of a fifth of the depth
+  kind: hand_calculation
+  source: The counted depth is 0.8² · 200 = 128 mm.
+  inputs:
+    width: 100 mm
+    depth: 200 mm
+    shear_strength: 0.64 MPa
+    shear_force: 5 kN
+    notch: bottom
+    notch_depth: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.915527344
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.5859375
+        unit: MPa
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_depth:
+        value: 128.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 5.46133333
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6602-top-short
+  title: Top notch of 100 mm length
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.5.7
+  inputs:
+    width: 100 mm
+    depth: 200 mm
+    shear_strength: 0.64 MPa
+    shear_force: 5 kN
+    notch: top
+    notch_depth: 40 mm
+    notch_length: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.651041667
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.416666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_depth:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 7.68
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6602-top-long
+  title: Top notch as long as the beam is deep
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.5.7
+  inputs:
+    width: 100 mm
+    depth: 200 mm
+    shear_strength: 0.64 MPa
+    shear_force: 5 kN
+    notch: top
+    notch_depth: 40 mm
+    notch_length: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.732421875
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.46875
+        unit: MPa
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_depth:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 6.82666667
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6602-deep
+  title: Notch of half the depth, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.5.7
+  inputs:
+    width: 100 mm
+    depth: 200 mm
+    shear_strength: 0.64 MPa
+    shear_force: 5 kN
+    notch: bottom
+    notch_depth: 100 mm
+  expect:
+    warnings:
+    - deep_notch
+    - overloaded
+    results:
+      utilization:
+        value: 2.34375
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_depth:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2.13333333
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6602-nothing
+  title: No load at all
+  kind: reject
+  source: A force or loads are needed.
+  inputs:
+    width: 100 mm
+    depth: 200 mm
+    shear_strength: 0.64 MPa
+  expect_error: missing_input
+- id: J-6602-no-span
+  title: Loads without the span
+  kind: reject
+  source: The reaction needs the span.
+  inputs:
+    width: 100 mm
+    depth: 200 mm
+    shear_strength: 0.64 MPa
+    uniform_load: 5 kN
+  expect_error: missing_input
+- id: J-6602-outside
+  title: Point load outside the span
+  kind: reject
+  source: It must lie in the span.
+  inputs:
+    width: 100 mm
+    depth: 200 mm
+    shear_strength: 0.64 MPa
+    span: 3 m
+    point_loads:
+    - load: 5 kN
+      distance: 3.5 m
+  expect_error: out_of_scope
+- id: J-6602-short
+  title: Span of two depths
+  kind: reject
+  source: No even load would count.
+  inputs:
+    width: 100 mm
+    depth: 200 mm
+    shear_strength: 0.64 MPa
+    span: 0.4 m
+    uniform_load: 5 kN
+  expect_error: out_of_scope
+- id: J-6602-through
+  title: Notch as deep as the beam
+  kind: reject
+  source: Nothing is left.
+  inputs:
+    width: 100 mm
+    depth: 200 mm
+    shear_strength: 0.64 MPa
+    shear_force: 5 kN
+    notch: bottom
+    notch_depth: 200 mm
+  expect_error: out_of_scope
+- id: J-6602-no-depth
+  title: Notch without its depth
+  kind: reject
+  source: The depth is needed.
+  inputs:
+    width: 100 mm
+    depth: 200 mm
+    shear_strength: 0.64 MPa
+    shear_force: 5 kN
+    notch: bottom
+  expect_error: missing_input
+- id: J-6602-no-length
+  title: Top notch without its length
+  kind: reject
+  source: The length is needed.
+  inputs:
+    width: 100 mm
+    depth: 200 mm
+    shear_strength: 0.64 MPa
+    shear_force: 5 kN
+    notch: top
+    notch_depth: 30 mm
+  expect_error: missing_input

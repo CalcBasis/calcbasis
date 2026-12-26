@@ -1,0 +1,211 @@
+calculation: mechanical/X-2110
+cases:
+- id: X-2110-V1
+  title: Four substances
+  kind: cross_check
+  source: All cut trees listed and the roots found with scipy.
+  inputs:
+    components:
+    - flow: 30 kmol/h
+      volatility: 8
+    - flow: 30 kmol/h
+      volatility: 4
+    - flow: 20 kmol/h
+      volatility: 2
+    - flow: 20 kmol/h
+      volatility: 1
+  expect:
+    no_warnings: true
+    results:
+      best_vapor:
+        value: 239.558449
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      best_first_cut:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      direct_vapor:
+        value: 239.558449
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      indirect_vapor:
+        value: 330.044422
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      worst_vapor:
+        value: 330.044422
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      saving:
+        value: 0.27416301
+        unit: '1'
+        rel_tol: 1.0e-07
+      sequences:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_real_vapor:
+        value: 271.470139
+        unit: kmol/h
+        rel_tol: 1.0e-08
+- id: X-2110-V2
+  title: Five substances, vapour feed
+  kind: cross_check
+  source: All cut trees listed and the roots found with scipy.
+  inputs:
+    components:
+    - flow: 10 kmol/h
+      volatility: 9
+    - flow: 15 kmol/h
+      volatility: 6
+    - flow: 50 kmol/h
+      volatility: 2.5
+    - flow: 10 kmol/h
+      volatility: 1.6
+    - flow: 15 kmol/h
+      volatility: 1
+    feed_quality: 0
+    reflux_factor: 1.1
+  expect:
+    warnings:
+    - close_race
+    results:
+      best_vapor:
+        value: 390.156361
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      best_first_cut:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      direct_vapor:
+        value: 440.397535
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      indirect_vapor:
+        value: 486.939768
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      worst_vapor:
+        value: 539.598422
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      saving:
+        value: 0.276950517
+        unit: '1'
+        rel_tol: 1.0e-07
+      sequences:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_real_vapor:
+        value: 417.171997
+        unit: kmol/h
+        rel_tol: 1.0e-08
+- id: X-2110-V3
+  title: Much of the heaviest
+  kind: cross_check
+  source: All cut trees listed and the roots found with scipy.
+  inputs:
+    components:
+    - flow: 5 kmol/h
+      volatility: 6
+    - flow: 5 kmol/h
+      volatility: 3
+    - flow: 90 kmol/h
+      volatility: 1
+  expect:
+    no_warnings: true
+    results:
+      best_vapor:
+        value: 69.0
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      best_first_cut:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      direct_vapor:
+        value: 82.5
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      indirect_vapor:
+        value: 69.0
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      worst_vapor:
+        value: 82.5
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      saving:
+        value: 0.163636364
+        unit: '1'
+        rel_tol: 1.0e-07
+      sequences:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_real_vapor:
+        value: 79.8
+        unit: kmol/h
+        rel_tol: 1.0e-08
+- id: X-2110-B1
+  title: Two orders close together
+  kind: boundary
+  source: All cut trees listed and the roots found with scipy. The second best needs less than 5 % more.
+  inputs:
+    components:
+    - flow: 33 kmol/h
+      volatility: 3
+    - flow: 34 kmol/h
+      volatility: 1.8
+    - flow: 33 kmol/h
+      volatility: 1
+  expect:
+    results:
+      best_vapor:
+        value: 262.003511
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      best_first_cut:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      direct_vapor:
+        value: 262.003511
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      indirect_vapor:
+        value: 292.130267
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      worst_vapor:
+        value: 292.130267
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      saving:
+        value: 0.103127813
+        unit: '1'
+        rel_tol: 1.0e-07
+      sequences:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_real_vapor:
+        value: 301.004213
+        unit: kmol/h
+        rel_tol: 1.0e-08
+- id: X-2110-R1
+  title: Not sorted
+  kind: reject
+  source: The lightest comes first.
+  inputs:
+    components:
+    - flow: 30 kmol/h
+      volatility: 4
+    - flow: 30 kmol/h
+      volatility: 8
+    - flow: 20 kmol/h
+      volatility: 1
+  expect_error: invalid_value

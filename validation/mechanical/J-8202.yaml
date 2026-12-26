@@ -1,0 +1,233 @@
+calculation: mechanical/J-8202
+cases:
+- id: J-8202-V1
+  title: Three panels of 1.2 m, 2.4 m high
+  kind: hand_calculation
+  source: c = 1; F = 3 · 1.2 · 0.6 · 1.2/0.1 = 25.92 kN; uplift 15/3 · 2.4/1.2 = 10 kN.
+  inputs:
+    panels:
+    - width: 1.2 m
+      count: 3
+    height: 2.4 m
+    fastener_capacity: 0.6 kN
+    spacing: 100 mm
+    force: 15 kN
+    stud_gap: 555 mm
+    sheet_thickness: 11 mm
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 25.92
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.578703704
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_per_length:
+        value: 7.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8202-mixed
+  title: Wide and narrow panels, sheets on both sides
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.4.2
+  inputs:
+    panels:
+    - width: 1.2 m
+      count: 4
+    - width: 0.9 m
+      count: 2
+    - width: 0.7 m
+      count: 1
+    height: 2.6 m
+    fastener_capacity: 0.55 kN
+    spacing: 75 mm
+    second_side: same
+    force: 30 kN
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 106.547692
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.281564052
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift:
+        value: 11.8932656
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_per_length:
+        value: 17.6
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8202-similar
+  title: Other sheets with similar nails
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.4.2
+  inputs:
+    panels:
+    - width: 1.2 m
+      count: 2
+    height: 2.5 m
+    fastener_capacity: 0.6 kN
+    spacing: 100 mm
+    second_side: similar
+    second_capacity: 0.4 kN
+    second_spacing: 150 mm
+    force: 12 kN
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 22.1184
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.542534722
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift:
+        value: 12.5
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_per_length:
+        value: 9.6
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8202-gypsum
+  title: Weaker sheet on the first side, other nails
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.4.2
+  inputs:
+    panels:
+    - width: 1.2 m
+      count: 2
+    - width: 0.6 m
+      count: 1
+    height: 2.4 m
+    fastener_capacity: 0.3 kN
+    spacing: 150 mm
+    second_side: other
+    second_capacity: 0.6 kN
+    second_spacing: 100 mm
+    force: 12 kN
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 22.68
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.529100529
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift:
+        value: 10.6666667
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_per_length:
+        value: 8.4
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8202-narrow
+  title: Panel narrower than a quarter of the height does not count
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.4.2
+  inputs:
+    panels:
+    - width: 1.2 m
+      count: 2
+    - width: 0.5 m
+      count: 1
+    height: 2.4 m
+    fastener_capacity: 0.6 kN
+    spacing: 100 mm
+    force: 0 kN
+  expect:
+    warnings:
+    - narrow_panel
+    results:
+      design_capacity:
+        value: 17.28
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      uplift:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      capacity_per_length:
+        value: 7.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8202-weak
+  title: Overloaded wall with a thin sheet
+  kind: hand_calculation
+  source: 1.2 · 0.6 · 1.2/0.15 = 5.76 kN; 600/5 = 120 is above 100.
+  inputs:
+    panels:
+    - width: 1.2 m
+      count: 1
+    height: 2.4 m
+    fastener_capacity: 0.6 kN
+    spacing: 150 mm
+    force: 8 kN
+    stud_gap: 600 mm
+    sheet_thickness: 5 mm
+  expect:
+    warnings:
+    - overloaded
+    - sheet_buckling
+    results:
+      design_capacity:
+        value: 5.76
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.38888889
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_per_length:
+        value: 4.8
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8202-second-missing
+  title: Second side without its nails
+  kind: reject
+  source: Other sheets need a capacity and a spacing.
+  inputs:
+    panels:
+    - width: 1.2 m
+    height: 2.4 m
+    fastener_capacity: 0.6 kN
+    spacing: 100 mm
+    second_side: other
+  expect_error: missing_input
+- id: J-8202-too-narrow
+  title: No panel is wide enough
+  kind: reject
+  source: 0.5 m is below 2.4/4.
+  inputs:
+    panels:
+    - width: 0.5 m
+    height: 2.4 m
+    fastener_capacity: 0.6 kN
+    spacing: 100 mm
+  expect_error: missing_input

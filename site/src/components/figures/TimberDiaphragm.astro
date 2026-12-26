@@ -1,0 +1,16 @@
+---
+/** Floor diaphragm in plan. Slots: q (load), l (span), b (width), F (edge beam force), v (shear flow). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 246" role="img" aria-label="A sheathed floor seen from above: an even load acts on its long edge, walls hold its short edges, and panels are laid in staggered rows.">
+  <Defs />
+  <rect x="70" y="60" width="300" height="120" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M70 100 H370 M70 140 H370 M145 60 V100 M220 60 V100 M295 60 V100 M107 100 V140 M182 100 V140 M257 100 V140 M332 100 V140 M145 140 V180 M220 140 V180 M295 140 V180" stroke="#c39a5b" stroke-width="1.5" />
+  <path d="M70 60 H370 M70 180 H370" stroke="#8a5a1f" stroke-width="6" /><rect x="56" y="54" width="12" height="132" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="372" y="54" width="12" height="132" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="80" y1="26" x2="80" y2="54" marker-end="url(#ah)" /><line x1="120" y1="26" x2="120" y2="54" marker-end="url(#ah)" /><line x1="160" y1="26" x2="160" y2="54" marker-end="url(#ah)" /><line x1="200" y1="26" x2="200" y2="54" marker-end="url(#ah)" /><line x1="240" y1="26" x2="240" y2="54" marker-end="url(#ah)" /><line x1="280" y1="26" x2="280" y2="54" marker-end="url(#ah)" /><line x1="320" y1="26" x2="320" y2="54" marker-end="url(#ah)" /><line x1="360" y1="26" x2="360" y2="54" marker-end="url(#ah)" /><path d="M80 26 H360" /><line x1="80" y1="78" x2="80" y2="118" marker-end="url(#ah)" /><line x1="360" y1="78" x2="360" y2="118" marker-end="url(#ah)" /><line x1="240" y1="196" x2="290" y2="196" marker-end="url(#ah)" /><line x1="200" y1="196" x2="150" y2="196" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70" y1="222" x2="370" y2="222" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="410" y1="60" x2="410" y2="180" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M70 190 V228 M370 190 V228 M388 60 H416 M388 180 H416" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.q} x={220} y={18} anchor="middle" /><Sym s={l.v} x={90} y={96} /><Sym s={l.F} x={220} y={201} anchor="middle" /><Sym s={l.l} x={220} y={240} anchor="middle" /><Sym s={l.b} x={418} y={124} /></g>
+  <g class="note"></g>
+</svg>

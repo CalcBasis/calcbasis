@@ -233,11 +233,11 @@ HVAC_SYMBOLS = {
     "Q_day": r"Q_{day}",
     "Q_Sm": r"Q_{Sm}",
     "ΔP_si": r"\Delta P_{si}",
-    "Δt_ra": r"\Delta t_{ra}",
-    "ΔP_i": r"\Delta P_i",
-    "Δt_j": r"\Delta t_j",
     "ΔP_bi": r"\Delta P_{bi}",
     "ΔP_ri": r"\Delta P_{ri}",
+    "Δt_j": r"\Delta t_j",
+    "ΔP_i": r"\Delta P_i",
+    "Δt_ra": r"\Delta t_{ra}",
     "Δρ": r"\Delta \rho",
 }
 

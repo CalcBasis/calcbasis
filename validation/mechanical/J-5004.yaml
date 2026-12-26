@@ -1,0 +1,156 @@
+calculation: mechanical/J-5004
+cases:
+- id: J-5004-V1
+  title: Chinese fir IIc, 40 by 185 mm
+  kind: hand_calculation
+  source: 1.2·8, 1.05·10.5, 1.2·6.
+  inputs:
+    species: chinese_fir
+    grade: IIc
+    width: 40 mm
+    depth: 185 mm
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 9.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 11.025
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 7.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 1.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_strength:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 9500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5004-V2
+  title: Larch Ic, 90 by 235 mm
+  kind: hand_calculation
+  source: 1.2·11 for 90 mm of width, 1.1·5.1.
+  inputs:
+    species: dahurian_larch
+    grade: Ic
+    width: 90 mm
+    depth: 235 mm
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 13.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 15.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 5.61
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 1.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 13000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5004-V3
+  title: Larch IVc stud, 40 by 90 mm
+  kind: hand_calculation
+  source: 1.5·5, 1.15·9, 1.5·2.
+  inputs:
+    species: dahurian_larch
+    grade: IVc
+    width: 40 mm
+    depth: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 7.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 10.35
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 11000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5004-B1
+  title: Largest depth
+  kind: boundary
+  source: '285 mm: the table values.'
+  inputs:
+    species: chinese_fir
+    grade: Ic
+    width: 40 mm
+    depth: 285 mm
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 9.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 11.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 6.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5004-B2
+  title: Depth between two sizes
+  kind: boundary
+  source: 200 mm counts as 235 mm.
+  inputs:
+    species: chinese_fir
+    grade: IIIc
+    width: 65 mm
+    depth: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 8.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 5.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5004-R1
+  title: Chinese fir IVc
+  kind: reject
+  source: Not in the table.
+  inputs:
+    species: chinese_fir
+    grade: IVc
+    width: 40 mm
+    depth: 185 mm
+  expect_error: out_of_scope

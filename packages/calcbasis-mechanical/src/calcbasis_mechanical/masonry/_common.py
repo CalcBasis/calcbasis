@@ -261,3 +261,303 @@ BEARING_MASONRY = Param(
     choices=("solid", "grouted_block", "open_block", "open_perforated"),
 )
 GROUT = tuple(k.replace("C", "Cb") for k in list(CONCRETE)[:5])
+
+
+# ---- lintels, cantilevers and reinforced masonry ----
+COMPOSITE_FACTOR = (  # Table 8.2.3: height to thickness, then the factor for 0, 0.2, 0.4, 0.6, 0.8 and 1.0 % of bars
+    (8.0, (0.91, 0.93, 0.95, 0.97, 0.99, 1.00)),
+    (10.0, (0.87, 0.90, 0.92, 0.94, 0.96, 0.98)),
+    (12.0, (0.82, 0.85, 0.88, 0.91, 0.93, 0.95)),
+    (14.0, (0.77, 0.80, 0.83, 0.86, 0.89, 0.92)),
+    (16.0, (0.72, 0.75, 0.78, 0.81, 0.84, 0.87)),
+    (18.0, (0.67, 0.70, 0.73, 0.76, 0.79, 0.81)),
+    (20.0, (0.62, 0.65, 0.68, 0.71, 0.73, 0.75)),
+    (22.0, (0.58, 0.61, 0.64, 0.66, 0.68, 0.70)),
+    (24.0, (0.54, 0.57, 0.59, 0.61, 0.63, 0.65)),
+    (26.0, (0.50, 0.52, 0.54, 0.56, 0.58, 0.60)),
+    (28.0, (0.46, 0.48, 0.50, 0.52, 0.54, 0.56)),
+)
+GROUTED_STRENGTH = positive(
+    "strength",
+    "Design compressive strength f_g of the grouted masonry, from mechanical/J-1003.",
+    "MPa",
+    "f_g",
+)
+BAR_GRADES = {"HPB300": (270.0, 0.57), "HRB400": (360.0, 0.52)}  # design strength, limit depth of 9.2.4
+WALL_WEIGHT = positive(
+    "wall_weight",
+    "Characteristic weight of one square metre of the wall face, with plaster.",
+    "kN/m**2",
+    "g_w",
+)
+TIP_LOAD = not_negative(
+    "tip_load",
+    "Design load at the free end, for example a railing or a cross beam.",
+    "kN",
+    "F",
+    default=0.0,
+    default_reason="no load at the end",
+)
+
+
+def between(low: float, high: float, share: float) -> float:
+    return low + (high - low) * share
+
+
+def composite_factor(ratio: float, percent: float) -> float:
+    """Table 8.2.3 with straight lines between its values; below a ratio of 8 the first row holds."""
+    ratio, percent = max(ratio, 8.0), min(percent, 1.0)
+    row = min(int((ratio - 8.0) / 2.0), len(COMPOSITE_FACTOR) - 2)
+    column = min(int(percent / 0.2), 4)
+    down, right = (ratio - COMPOSITE_FACTOR[row][0]) / 2.0, percent / 0.2 - column
+    first, second = COMPOSITE_FACTOR[row][1], COMPOSITE_FACTOR[row + 1][1]
+    return between(
+        between(first[column], first[column + 1], right), between(second[column], second[column + 1], right), down
+    )
+
+
+def tipping_distance(embedment: float, depth: float, supported: bool) -> float:
+    """Distance of the tipping point from the outer face in mm, 7.4.2 (both lengths in mm)."""
+    distance = 0.13 * embedment
+    if embedment >= 2.2 * depth:
+        distance = min(0.3 * depth, distance)
+    return 0.5 * distance if supported else distance
+
+
+# ---- Eurocode 6 ----
+_CEN = "European Committee for Standardization (CEN)"
+_EC_COPY = "https://www.phd.eng.br/wp-content/uploads/2015/02/en.1996."
+en1996 = _read(
+    "EN 1996-1-1:2005, Design of masonry structures, Part 1-1: General rules for reinforced and unreinforced masonry",
+    _CEN,
+    2005,
+    _EC_COPY + "1.1.2005.pdf",
+)
+en1996_3 = _read(
+    "EN 1996-3:2006, Design of masonry structures, Part 3: Simplified calculation methods for unreinforced masonry",
+    _CEN,
+    2006,
+    _EC_COPY + "3.2006.pdf",
+)
+EC_SCOPE = (
+    "Follows the first generation of Eurocode 6 with the values that it recommends. The National Annex of your country "
+    "can set others, and a second generation of the code is on its way."
+)
+EC_UNITS = ("clay", "calcium_silicate", "aggregate_concrete", "aerated_concrete", "manufactured_stone", "natural_stone")
+EC_UNIT = Param(
+    "unit_material",
+    "Material of the bricks or blocks. aerated_concrete: autoclaved aerated concrete.",
+    kind="choice",
+    choices=EC_UNITS,
+)
+# Table 3.3, K: general purpose mortar, thin layer mortar, lightweight mortar up to 800 kg/m³ and up to 1300 kg/m³.
+EC_K = {
+    ("clay", 1): (0.55, 0.75, 0.30, 0.40),
+    ("clay", 2): (0.45, 0.70, 0.25, 0.30),
+    ("clay", 3): (0.35, 0.50, 0.20, 0.25),
+    ("clay", 4): (0.35, 0.35, 0.20, 0.25),
+    ("calcium_silicate", 1): (0.55, 0.80, None, None),
+    ("calcium_silicate", 2): (0.45, 0.65, None, None),
+    ("aggregate_concrete", 1): (0.55, 0.80, 0.45, 0.45),
+    ("aggregate_concrete", 2): (0.45, 0.65, 0.45, 0.45),
+    ("aggregate_concrete", 3): (0.40, 0.50, None, None),
+    ("aggregate_concrete", 4): (0.35, None, None, None),
+    ("aerated_concrete", 1): (0.55, 0.80, 0.45, 0.45),
+    ("manufactured_stone", 1): (0.45, 0.75, None, None),
+    ("natural_stone", 1): (0.45, None, None, None),
+}
+EC_DESIGN_STRENGTH = positive(
+    "strength",
+    "Design compressive strength f_d of the masonry: f_k from mechanical/J-1101 over the partial factor.",
+    "MPa",
+    "f_d",
+)
+EC_MATERIAL_FACTOR = Param(
+    "material_factor",
+    "Partial factor of the masonry. EN 1996-1-1 recommends 1.5 to 3.0, by units, mortar and class of the workmanship.",
+    symbol="γ_M",
+    hard_min=1.0,
+)
+EC_PERPENDS = Param(
+    "perpend_joints",
+    "filled or unfilled: the upright joints between the units. Unfilled ones need units that touch each other.",
+    kind="choice",
+    choices=("filled", "unfilled"),
+    default="filled",
+    default_reason="upright joints with mortar",
+)
+
+
+def ec_shear_strength(initial: float, stress: float, unit_strength: float, perpends: str) -> tuple[float, float]:
+    """Characteristic shear strength and its upper limit in MPa, equations 3.5 and 3.6."""
+    share, limit = (1.0, 0.065 * unit_strength) if perpends == "filled" else (0.5, 0.045 * unit_strength)
+    return min(share * initial + 0.4 * stress, limit), limit
+
+
+def _largest(a: float, b: float, c: float, d: float, e: float, limit: float) -> float:
+    """Largest value of (a - b·x)·x/(c + d·x + e·x²) for x up to the limit."""
+    square = a * e + b * d
+    root = math.sqrt((b * c) ** 2 + square * a * c)
+    x = min((root - b * c) / square, limit) if square > 0.0 else min(a / (2.0 * b), limit)
+    return (a - b * x) * x / (c + d * x + e * x * x)
+
+
+def _pair(first: int, second: int) -> float:
+    return (math.sqrt(1.0 + first) + math.sqrt(1.0 + second)) ** 2
+
+
+def panel_four_edges(ratio: float, mu: float, left: int, right: int, bottom: int, top: int) -> float:
+    """Yield line coefficient of a wall held on four edges; an edge counts 1 if it is continuous, else 0."""
+    sides, ends = _pair(left, right), _pair(bottom, top)
+    level = _largest(ratio / 2.0, ratio / 6.0, ratio * sides, mu * ends / ratio, 0.0, 1.0)
+    upright = _largest(ratio / 2.0, 1.0 / 6.0, mu * ends, ratio * sides, 0.0, ratio)
+    return max(level, upright)
+
+
+def panel_free_edge(ratio: float, mu: float, left: int, right: int, bottom: int) -> float:
+    """The same with a free top edge."""
+    sides = _pair(left, right)
+    inside = _largest(ratio / 2.0, 1.0 / 6.0, mu * (1.0 + bottom), ratio * sides, 0.0, ratio)
+    through = _largest(ratio / 2.0, ratio / 6.0, ratio * sides, mu * bottom / ratio, mu / ratio, 1.0)
+    return max(inside, through)
+
+
+# ---- IS 1905 (India) ----
+_BIS = "Bureau of Indian Standards"
+_IS_COPY = "https://law.resource.org/pub/in/bis/S03/"
+is1905 = _read(
+    "IS 1905:1987, Code of practice for structural use of unreinforced masonry (third revision)",
+    _BIS,
+    1987,
+    _IS_COPY + "is.1905.1987.pdf",
+)
+nbc_masonry = _read(
+    "SP 7:2005, National Building Code of India, Part 6, Section 4: Masonry",
+    _BIS,
+    2005,
+    _IS_COPY + "is.sp.7.2005.pdf",
+)
+sp20 = _read("SP 20(S&T):1991, Handbook on masonry design and construction", _BIS, 1991, _IS_COPY + "is.sp.20.1991.pdf")
+IS_SCOPE = (
+    "Follows IS 1905:1987, a code of permissible stresses: use loads without load factors. The tables were read from "
+    "the 1987 print and compared with the National Building Code of 2005; look for later amendments."
+)
+IS_MORTARS = ("H1", "H2", "M1", "M2", "M3", "L1", "L2")
+IS_MORTAR = Param(
+    "mortar",
+    "Grade of the mortar in Table 1 of the code. Cement to sand is 1:3 for H1 and 1:4 for H2, both with a little "
+    "lime, 1:5 for M1, 1:6 for M2, 1:7 for M3 and 1:8 for L1.",
+    kind="choice",
+    choices=IS_MORTARS,
+)
+IS_UNIT_STRENGTH = positive(
+    "unit_strength",
+    "Crushing strength of the bricks or blocks.",
+    "MPa",
+    "f_u",
+)
+IS_UNIT_SHAPE = Param(
+    "unit_shape",
+    "Height of a brick or block over its width, as laid.",
+    symbol="r_u",
+    required=False,
+    default=0.75,
+    default_reason="flat bricks, which get no increase",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+    hard_max=4.0,
+)
+IS_STONE = Param(
+    "random_rubble",
+    "yes: random rubble masonry, which gets 75 % of the stress.",
+    kind="choice",
+    choices=("no", "yes"),
+    required=False,
+    default="no",
+    default_reason="bricks, blocks or stones in courses",
+)
+_IS_UNITS = (3.5, 5.0, 7.5, 10.0, 12.5, 15.0, 17.5, 20.0, 25.0, 30.0, 35.0, 40.0)
+IS_BASIC = {  # Table 8, MPa, for the unit strengths above
+    "H1": (0.35, 0.50, 0.75, 1.00, 1.16, 1.31, 1.45, 1.59, 1.91, 2.21, 2.50, 3.05),
+    "H2": (0.35, 0.50, 0.74, 0.96, 1.09, 1.19, 1.30, 1.41, 1.62, 1.85, 2.10, 2.50),
+    "M1": (0.35, 0.50, 0.74, 0.96, 1.06, 1.13, 1.20, 1.27, 1.47, 1.69, 1.90, 2.20),
+    "M2": (0.35, 0.44, 0.59, 0.81, 0.94, 1.03, 1.10, 1.17, 1.34, 1.51, 1.65, 1.90),
+    "M3": (0.25, 0.41, 0.56, 0.75, 0.87, 0.95, 1.02, 1.10, 1.25, 1.41, 1.55, 1.78),
+    "L1": (0.25, 0.36, 0.53, 0.67, 0.76, 0.83, 0.90, 0.97, 1.11, 1.26, 1.40, 1.06),
+    "L2": (0.25, 0.31, 0.42, 0.53, 0.58, 0.61, 0.65, 0.69, 0.73, 0.78, 0.85, 0.95),
+}
+_IS_SLENDER = (6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 22.0, 24.0, 26.0, 27.0)
+_IS_ECCENTRIC = (0.0, 1.0 / 24.0, 1.0 / 12.0, 1.0 / 6.0, 0.25, 1.0 / 3.0)
+IS_REDUCTION = (  # Table 9: a row for each eccentricity ratio above, a column for each slenderness ratio
+    (1.00, 0.95, 0.89, 0.84, 0.78, 0.73, 0.67, 0.62, 0.56, 0.51, 0.45, 0.43),
+    (1.00, 0.95, 0.88, 0.83, 0.76, 0.71, 0.64, 0.59, 0.52, 0.47, 0.40, 0.38),
+    (1.00, 0.94, 0.87, 0.81, 0.74, 0.68, 0.61, 0.55, 0.48, 0.42, 0.35, 0.33),
+    (1.00, 0.93, 0.85, 0.78, 0.70, 0.63, 0.55, 0.48, 0.40, 0.33, 0.25, 0.22),
+    (1.00, 0.92, 0.83, 0.75, 0.66, 0.58, 0.49, 0.41, 0.32, 0.24),
+    (1.00, 0.91, 0.81, 0.72, 0.66, 0.53, 0.43, 0.34, 0.24),
+)
+_IS_SHAPES = (0.75, 1.0, 1.5, 2.0)
+IS_SHAPE = (  # Table 10: a row for each strength of the units, a column for each shape above
+    (5.0, (1.0, 1.2, 1.5, 1.8)),
+    (7.5, (1.0, 1.1, 1.3, 1.5)),
+    (10.0, (1.0, 1.1, 1.2, 1.3)),
+    (15.0, (1.0, 1.0, 1.1, 1.2)),
+)
+
+
+def _on_line(points, values, x: float) -> float:
+    """Value at x between the points of a table; the end values hold outside of it."""
+    if x <= points[0]:
+        return values[0]
+    for i in range(1, len(points)):
+        if x <= points[i]:
+            return between(values[i - 1], values[i], (x - points[i - 1]) / (points[i] - points[i - 1]))
+    return values[len(points) - 1]
+
+
+def is_basic_stress(calc_id: str, v) -> float:
+    """Basic compressive stress in MPa, Table 8."""
+    if v["unit_strength"] < 3.5:
+        raise scope_error(calc_id, "Table 8 starts at units of 3.5 MPa.", "Use stronger bricks or blocks.")
+    stress = _on_line(_IS_UNITS, IS_BASIC[v["mortar"]], v["unit_strength"])
+    return stress * (0.75 if v["random_rubble"] == "yes" else 1.0)
+
+
+def is_stress_reduction(calc_id: str, slenderness: float, eccentricity: float) -> float:
+    """Stress reduction factor for the slenderness ratio and the eccentricity over the thickness, Table 9."""
+    if slenderness > 27.0:
+        raise scope_error(calc_id, "the slenderness ratio is above 27.", "Use a thicker wall or closer supports.")
+    if eccentricity > 1.0 / 3.0 + 1e-9:
+        raise scope_error(calc_id, "the load is off centre by more than t/3.", "Bring the load closer to the middle.")
+    ends = [i for i in range(1, 6) if eccentricity <= _IS_ECCENTRIC[i] + 1e-9][0]
+    share = min((eccentricity - _IS_ECCENTRIC[ends - 1]) / (_IS_ECCENTRIC[ends] - _IS_ECCENTRIC[ends - 1]), 1.0)
+    rows = [IS_REDUCTION[ends - 1], IS_REDUCTION[ends]]
+    if any(slenderness > _IS_SLENDER[len(row) - 1] for row in rows[1 if share == 1.0 else 0 :]):
+        raise scope_error(
+            calc_id,
+            "Table 9 gives no factor for a wall this slender with a load this far off centre.",
+            "Use a thicker wall or bring the load closer to the middle.",
+        )
+    low, high = (_on_line(_IS_SLENDER[: len(row)], row, slenderness) for row in rows)
+    return between(low, high, share)
+
+
+def is_shape_factor(unit_strength: float, shape: float) -> float:
+    """Shape modification factor, Table 10; 1.0 for units above 15 MPa."""
+    if unit_strength > 15.0:
+        return 1.0
+    return _on_line([s for s, _ in IS_SHAPE], [_on_line(_IS_SHAPES, row, shape) for _, row in IS_SHAPE], unit_strength)
+
+
+def is_area_factor(area: float) -> float:
+    """Area reduction factor for a section in m², clause 5.4.1.2."""
+    return min(0.7 + 1.5 * area, 1.0)
+
+
+def is_tension(mortar: str, boundary_wall: bool) -> float:
+    """Permissible tension across the bed joints in MPa, clause 5.4.2."""
+    if mortar in ("H1", "H2", "M1"):
+        return 0.10 if boundary_wall else 0.07
+    if mortar == "M2":
+        return 0.07 if boundary_wall else 0.05
+    return 0.0

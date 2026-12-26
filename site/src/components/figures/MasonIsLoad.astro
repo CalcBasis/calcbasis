@@ -1,0 +1,16 @@
+---
+/** Wall with a vertical load off centre and the stress at its foot. Slots: W (load), e (distance from the middle), t (thickness), tc (compressed part), f1 (edge stress). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 316" role="img" aria-label="A wall carries a load to the right of its middle. The stress at the foot grows towards the right edge and is zero at the left.">
+  <Defs />
+  <rect x="170" y="60" width="100" height="130" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M170 76 H270 M170 92 H270 M170 108 H270 M170 124 H270 M170 140 H270 M170 156 H270 M170 172 H270 M170 188 H270" fill="none" stroke="#c9a48e" stroke-width="1" /><path d="M220 34 V200" stroke="#6b7f88" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <path d="M196 200 H270 V246 Z" fill="#e9b8a8" stroke="#b3402a" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="246" y1="10" x2="246" y2="58" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="220" y1="48" x2="246" y2="48" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="196" y1="262" x2="270" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="170" y1="290" x2="270" y2="290" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M170 194 V296 M270 250 V296 M196 204 V268" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.W} x={254} y={24} /><Sym s={l.e} x={210} y={46} anchor="end" /><Sym s={l.tc} x={233} y={280} anchor="middle" /><Sym s={l.t} x={182} y={308} anchor="middle" /><Sym s={l.f1} x={278} y={232} /></g>
+  <g class="note"></g>
+</svg>

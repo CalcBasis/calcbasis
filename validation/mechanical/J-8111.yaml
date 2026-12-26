@@ -1,0 +1,181 @@
+calculation: mechanical/J-8111
+cases:
+- id: J-8111-V1
+  title: Compressed chord of a truss with purlins
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.5
+  inputs:
+    member: solid
+    compression: 60 kN
+    support_spacing: 1.2 m
+  expect:
+    no_warnings: true
+    results:
+      support_force:
+        value: 1.2
+        unit: kN
+        rel_tol: 1.0e-06
+      support_stiffness:
+        value: 200.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      straightness_limit:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8111-beams
+  title: Eight glulam beams of 20 m on one bracing
+  kind: hand_calculation
+  source: N_d = 0.4 · 180/0.9 = 80 kN; q_d = √(15/20) · 8 · 80/(30 · 20) = 0.9238 kN/m.
+  inputs:
+    member: glulam
+    moment: 180 kN*m
+    depth: 900 mm
+    instability_factor: 0.6
+    support_spacing: 2.4 m
+    members: 8
+    bracing_span: 20 m
+  expect:
+    no_warnings: true
+    results:
+      support_force:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-06
+      support_stiffness:
+        value: 133.333333
+        unit: kN/m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      straightness_limit:
+        value: 4.8
+        unit: mm
+        rel_tol: 1.0e-06
+      bracing_load:
+        value: 0.923760431
+        unit: kN/m
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8111-short
+  title: Bracing of 12 m with other factors
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.5
+  inputs:
+    member: solid
+    compression: 35 kN
+    support_spacing: 0.6 m
+    members: 10
+    bracing_span: 12 m
+    stiffness_factor: 2
+    force_factor: 65
+    system_factor: 50
+  expect:
+    no_warnings: true
+    results:
+      support_force:
+        value: 0.538461538
+        unit: kN
+        rel_tol: 1.0e-06
+      support_stiffness:
+        value: 116.666667
+        unit: kN/m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 35.0
+        unit: kN
+        rel_tol: 1.0e-06
+      straightness_limit:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bracing_load:
+        value: 0.583333333
+        unit: kN/m
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8111-knee
+  title: Bracing of exactly 15 m
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.5
+  inputs:
+    member: glulam
+    compression: 50 kN
+    support_spacing: 3 m
+    members: 4
+    bracing_span: 15 m
+  expect:
+    no_warnings: true
+    results:
+      support_force:
+        value: 0.625
+        unit: kN
+        rel_tol: 1.0e-06
+      support_stiffness:
+        value: 66.6666667
+        unit: kN/m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      straightness_limit:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bracing_load:
+        value: 0.444444444
+        unit: kN/m
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8111-stable
+  title: Beam that needs no support
+  kind: boundary
+  source: k_crit = 1 gives N_d = 0.
+  inputs:
+    member: solid
+    moment: 10 kN*m
+    depth: 220 mm
+    instability_factor: 1
+    support_spacing: 2 m
+  expect:
+    warnings:
+    - stable_beam
+    results:
+      support_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-8111-no-force
+  title: No compression and no moment
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    member: solid
+    support_spacing: 2 m
+  expect_error: missing_input
+- id: J-8111-factor
+  title: Stiffness factor above its range
+  kind: reject
+  source: Table 9.2 gives 4 to 1.
+  inputs:
+    member: solid
+    compression: 10 kN
+    support_spacing: 2 m
+    stiffness_factor: 5
+  expect_error: out_of_scope
