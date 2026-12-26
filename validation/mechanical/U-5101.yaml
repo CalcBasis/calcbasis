@@ -1,0 +1,173 @@
+calculation: mechanical/U-5101
+cases:
+- id: U-5101-V1
+  title: Reversible isomerisation in a liquid
+  kind: cross_check
+  source: Integral by an adaptive method; equilibrium and fastest point by other solvers.
+  inputs:
+    order: 1
+    rate_constant: 31.1 1/h
+    reference_temperature: 87 degC
+    activation_energy: 65.7 kJ/mol
+    concentration: 9.3 mol/L
+    reaction_enthalpy: -6.9 kJ/mol
+    density: 600 kg/m**3
+    specific_heat: 2.7 kJ/(kg*K)
+    equilibrium_constant: 2.5
+    flow: 17 m**3/h
+    feed_temperature: 57 degC
+    conversion: 0.6
+  expect:
+    no_warnings: true
+    results:
+      space_time:
+        value: 7.03351779
+        unit: min
+        rel_tol: 1.0e-06
+      volume_result:
+        value: 1.99283004
+        unit: m**3
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 80.7666667
+        unit: degC
+        rel_tol: 1.0e-06
+      rise_full:
+        value: 39.6111111
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      conversion_equilibrium:
+        value: 0.716408754
+        unit: '1'
+        rel_tol: 1.0e-06
+      fastest_conversion:
+        value: 0.348304968
+        unit: '1'
+        rel_tol: 1.0e-05
+      volume_tank:
+        value: 2.84693521
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-5101-V2
+  title: Gas of second order that expands
+  kind: cross_check
+  source: Same method; the volume grows with moles and temperature.
+  inputs:
+    phase: gas
+    order: 2
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    initial_rate: 0.15 mol/(L*min)
+    expansion: 0.5
+    flow: 10 m**3/h
+    feed_temperature: 50 degC
+    conversion: 0.9
+  expect:
+    no_warnings: true
+    results:
+      space_time:
+        value: 9.59729741
+        unit: min
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 147.2
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-5101-V3
+  title: Conversion in 2 m³
+  kind: cross_check
+  source: Differential equation along the tube.
+  inputs:
+    order: 1
+    rate_constant: 31.1 1/h
+    reference_temperature: 87 degC
+    activation_energy: 65.7 kJ/mol
+    concentration: 9.3 mol/L
+    reaction_enthalpy: -6.9 kJ/mol
+    density: 600 kg/m**3
+    specific_heat: 2.7 kJ/(kg*K)
+    equilibrium_constant: 2.5
+    flow: 17 m**3/h
+    feed_temperature: 57 degC
+    volume: 2 m**3
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.601504214
+        unit: '1'
+        rel_tol: 1.0e-07
+      outlet_temperature:
+        value: 80.8262503
+        unit: degC
+        rel_tol: 1.0e-07
+- id: U-5101-B1
+  title: Reaction without heat
+  kind: boundary
+  source: 'Isothermal plug flow: τ = ln 10/k.'
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: 0 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    flow: 10 m**3/h
+    feed_temperature: 60 degC
+    conversion: 0.9
+  expect:
+    results:
+      space_time:
+        value: 46.0517019
+        unit: min
+        rel_tol: 1.0e-06
+      volume_tank:
+        value: 30.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      fastest_conversion:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-5101-R1
+  title: Beyond equilibrium
+  kind: reject
+  source: The adiabatic equilibrium is near 0.72.
+  inputs:
+    order: 1
+    rate_constant: 31.1 1/h
+    reference_temperature: 87 degC
+    activation_energy: 65.7 kJ/mol
+    concentration: 9.3 mol/L
+    reaction_enthalpy: -6.9 kJ/mol
+    density: 600 kg/m**3
+    specific_heat: 2.7 kJ/(kg*K)
+    equilibrium_constant: 2.5
+    flow: 17 m**3/h
+    feed_temperature: 57 degC
+    conversion: 0.8
+  expect_error: out_of_scope
+- id: U-5101-R2
+  title: Reversible reaction of second order
+  kind: reject
+  source: Only first order is covered.
+  inputs:
+    order: 2
+    reference_temperature: 87 degC
+    activation_energy: 65.7 kJ/mol
+    concentration: 9.3 mol/L
+    reaction_enthalpy: -6.9 kJ/mol
+    density: 600 kg/m**3
+    specific_heat: 2.7 kJ/(kg*K)
+    initial_rate: 1 mol/(L*min)
+    equilibrium_constant: 2.5
+    flow: 17 m**3/h
+    feed_temperature: 57 degC
+    conversion: 0.3
+  expect_error: invalid_value

@@ -1,0 +1,181 @@
+calculation: mechanical/U-1205
+cases:
+- id: U-1205-V1
+  title: Isomerisation in a liquid
+  kind: cross_check
+  source: Enthalpy balance and mass action law solved by another solver. Rise at full conversion 60 000/200 = 300 K.
+  inputs:
+    phase: liquid
+    species:
+    - coefficient: -1
+      feed: 100 kmol/h
+      heat_capacity: 200 J/(mol*K)
+    - coefficient: 1
+      feed: 0 kmol/h
+      heat_capacity: 200 J/(mol*K)
+    equilibrium_constant: 1000.0
+    reference_temperature: 76.85 degC
+    reaction_enthalpy: -60 kJ/mol
+    inlet_temperature: 26.85 degC
+    volume_flow: 100 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.668884172
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_end:
+        value: 227.515252
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 200.665252
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      rise_full:
+        value: 300.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-1205-V2
+  title: Sulphur dioxide in one bed
+  kind: cross_check
+  source: Gas with a change of moles and of the heat capacity; same method.
+  inputs:
+    species:
+    - coefficient: -2
+      feed: 10 kmol/h
+      heat_capacity: 48 J/(mol*K)
+    - coefficient: -1
+      feed: 11 kmol/h
+      heat_capacity: 32 J/(mol*K)
+    - coefficient: 2
+      feed: 0 kmol/h
+      heat_capacity: 70 J/(mol*K)
+    - coefficient: 0
+      feed: 79 kmol/h
+      heat_capacity: 30.5 J/(mol*K)
+    equilibrium_constant: 2400.0
+    reference_temperature: 500 degC
+    reaction_enthalpy: -196 kJ/mol
+    inlet_temperature: 420 degC
+    pressure: 1 bar
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.654517732
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_end:
+        value: 616.468772
+        unit: degC
+        rel_tol: 1.0e-06
+      rise_full:
+        value: 298.288657
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-1205-V3
+  title: Dehydrogenation with steam cools itself
+  kind: cross_check
+  source: Reaction that takes up heat; same method.
+  inputs:
+    species:
+    - coefficient: -1
+      feed: 10 kmol/h
+      heat_capacity: 190 J/(mol*K)
+    - coefficient: 1
+      feed: 0 kmol/h
+      heat_capacity: 170 J/(mol*K)
+    - coefficient: 1
+      feed: 0 kmol/h
+      heat_capacity: 29 J/(mol*K)
+    - coefficient: 0
+      feed: 90 kmol/h
+      heat_capacity: 38 J/(mol*K)
+    equilibrium_constant: 0.4
+    reference_temperature: 600 degC
+    reaction_enthalpy: 120 kJ/mol
+    inlet_temperature: 620 degC
+    pressure: 1.2 bar
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.500542319
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_end:
+        value: 507.875809
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: -112.124191
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-1205-B1
+  title: Reaction without heat
+  kind: boundary
+  source: The temperature stays; X = K/(1 + K).
+  inputs:
+    species:
+    - coefficient: -1
+      feed: 1 kmol/h
+      heat_capacity: 50 J/(mol*K)
+    - coefficient: 1
+      feed: 0 kmol/h
+      heat_capacity: 50 J/(mol*K)
+    equilibrium_constant: 3
+    reference_temperature: 100 degC
+    reaction_enthalpy: 0 kJ/mol
+    inlet_temperature: 200 degC
+    pressure: 1 bar
+  expect:
+    results:
+      conversion:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      conversion_isothermal:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1205-R1
+  title: Gas without pressure
+  kind: reject
+  source: Partial pressures are needed.
+  inputs:
+    species:
+    - coefficient: -1
+      feed: 1 kmol/h
+      heat_capacity: 50 J/(mol*K)
+    - coefficient: 1
+      feed: 0 kmol/h
+      heat_capacity: 50 J/(mol*K)
+    equilibrium_constant: 3
+    reference_temperature: 100 degC
+    reaction_enthalpy: -10 kJ/mol
+    inlet_temperature: 200 degC
+  expect_error: missing_input
+- id: U-1205-R2
+  title: Feed beyond equilibrium
+  kind: reject
+  source: K = 1 but three times as much product.
+  inputs:
+    species:
+    - coefficient: -1
+      feed: 1 kmol/h
+      heat_capacity: 50 J/(mol*K)
+    - coefficient: 1
+      feed: 3 kmol/h
+      heat_capacity: 50 J/(mol*K)
+    equilibrium_constant: 1
+    reference_temperature: 100 degC
+    reaction_enthalpy: -10 kJ/mol
+    inlet_temperature: 100 degC
+    pressure: 1 bar
+  expect_error: out_of_scope

@@ -1,0 +1,151 @@
+calculation: mechanical/N-4110
+cases:
+- id: N-4110-V1
+  title: Steady fire after 2 minutes
+  kind: hand_calculation
+  source: s = 2; t·Q^(1/3)·H^(−4/3)/s = 18.90.
+  inputs:
+    ceiling_height: 20 m
+    floor_area: 800 m**2
+    heat_release: 5000 kW
+    time: 120 s
+  expect:
+    no_warnings: true
+    results:
+      smoke_height:
+        value: 5.74104414
+        unit: m
+        rel_tol: 1.0e-06
+      shape:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_time:
+        value: 9.40507676
+        unit: s
+        rel_tol: 1.0e-06
+- id: N-4110-V2
+  title: Steady fire down to 10 m
+  kind: hand_calculation
+  source: exp(0.61/0.28) = 8.83.
+  inputs:
+    ceiling_height: 20 m
+    floor_area: 800 m**2
+    heat_release: 5000 kW
+    height: 10 m
+  expect:
+    no_warnings: true
+    results:
+      filling_time:
+        value: 56.0903571
+        unit: s
+        rel_tol: 1.0e-06
+- id: N-4110-V3
+  title: Fast fire down to 10 m
+  kind: published
+  source: 'NISTIR 5516, equation 20: t = 0.937·t_g^(2/5)·H^(4/5)·(A/H²)^(3/5)·(z/H)^(−0.69).'
+  inputs:
+    ceiling_height: 20 m
+    floor_area: 800 m**2
+    fire: growing
+    growth_time: 150 s
+    height: 10 m
+  expect:
+    no_warnings: true
+    results:
+      filling_time:
+        value: 186.779318
+        unit: s
+        rel_tol: 0.001
+- id: N-4110-V4
+  title: Fast fire after 4 minutes
+  kind: hand_calculation
+  source: z/H = 0.91·(t/scale)^(−1.45).
+  inputs:
+    ceiling_height: 20 m
+    floor_area: 800 m**2
+    fire: growing
+    growth_time: 150 s
+    time: 240 s
+  expect:
+    no_warnings: true
+    results:
+      smoke_height:
+        value: 6.95006568
+        unit: m
+        rel_tol: 1.0e-06
+      start_time:
+        value: 115.77937
+        unit: s
+        rel_tol: 1.0e-06
+- id: N-4110-B1
+  title: Down to 20 % of the height
+  kind: boundary
+  source: exp(0.91/0.28).
+  inputs:
+    ceiling_height: 20 m
+    floor_area: 800 m**2
+    heat_release: 5000 kW
+    height: 4 m
+  expect:
+    results:
+      filling_time:
+        value: 163.758451
+        unit: s
+        rel_tol: 1.0e-06
+- id: N-4110-P1
+  title: Right at the start
+  kind: hand_calculation
+  source: The smoke is still at the ceiling.
+  inputs:
+    ceiling_height: 20 m
+    floor_area: 800 m**2
+    heat_release: 5000 kW
+    time: 5 s
+  expect:
+    warnings:
+    - not_yet_down
+    results:
+      smoke_height:
+        value: 20.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4110-R1
+  title: Tower
+  kind: reject
+  source: A/H² = 0.25.
+  inputs:
+    ceiling_height: 20 m
+    floor_area: 100 m**2
+    heat_release: 5000 kW
+    time: 60 s
+  expect_error: out_of_scope
+- id: N-4110-R2
+  title: Late
+  kind: reject
+  source: Below 20 % of the height.
+  inputs:
+    ceiling_height: 20 m
+    floor_area: 800 m**2
+    heat_release: 5000 kW
+    time: 600 s
+  expect_error: out_of_scope
+- id: N-4110-R3
+  title: Neither time nor height
+  kind: reject
+  source: Nothing to calculate.
+  inputs:
+    ceiling_height: 20 m
+    floor_area: 800 m**2
+    heat_release: 5000 kW
+  expect_error: missing_input
+- id: N-4110-R4
+  title: Growth time left out
+  kind: reject
+  source: A growing fire needs it.
+  inputs:
+    ceiling_height: 20 m
+    floor_area: 800 m**2
+    fire: growing
+    time: 100 s
+  expect_error: missing_input

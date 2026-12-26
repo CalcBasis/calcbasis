@@ -1,0 +1,137 @@
+calculation: mechanical/U-3304
+cases:
+- id: U-3304-V1
+  title: Second order against first order
+  kind: hand_calculation
+  source: 'S = 2·C: from 4 to 0.4 mol/L the mean of S/(1 + S) is 1 − ln(9/1.8)/7.2; the tank has 0.8/1.8.'
+  inputs:
+    wanted_constant: 1
+    unwanted_constant: 0.5
+    wanted_order_a: 2
+    unwanted_order_a: 1
+    concentration_a: 4 mol/L
+    conversion: 0.9
+  expect:
+    no_warnings: true
+    results:
+      selectivity_feed:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      selectivity_end:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_plug_flow:
+        value: 0.776466957
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_tank:
+        value: 0.444444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_plug_flow:
+        value: 0.698820261
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_tank:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      order_gap_a:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3304-V2
+  title: Two reactants and another temperature
+  kind: cross_check
+  source: Mean by numerical integration; constants after Arrhenius.
+  inputs:
+    wanted_constant: 2
+    unwanted_constant: 1
+    wanted_order_a: 0.5
+    unwanted_order_a: 1
+    wanted_order_b: 1
+    unwanted_order_b: 0.3
+    concentration_a: 2 mol/L
+    concentration_b: 3 mol/L
+    conversion: 0.8
+    reference_temperature: 50 degC
+    temperature: 80 degC
+    wanted_energy: 70 kJ/mol
+    unwanted_energy: 50 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      selectivity_feed:
+        value: 5.7427984
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_plug_flow:
+        value: 0.859589273
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_tank:
+        value: 0.882794903
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_gap:
+        value: 20.0
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      order_gap_b:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3304-B1
+  title: Same orders
+  kind: boundary
+  source: The selectivity is the ratio of the constants everywhere.
+  inputs:
+    wanted_constant: 3
+    unwanted_constant: 1
+    wanted_order_a: 1
+    unwanted_order_a: 1
+    concentration_a: 4 mol/L
+    conversion: 0.9
+  expect:
+    results:
+      share_plug_flow:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_tank:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      order_gap_a:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-3304-R1
+  title: B runs out
+  kind: reject
+  source: 1.8 mol/L A need 1.8 mol/L B.
+  inputs:
+    wanted_constant: 3
+    unwanted_constant: 1
+    wanted_order_a: 1
+    unwanted_order_a: 1
+    wanted_order_b: 1
+    concentration_a: 2 mol/L
+    concentration_b: 1.5 mol/L
+    conversion: 0.9
+  expect_error: invalid_value
+- id: U-3304-R2
+  title: Order in B without B
+  kind: reject
+  source: Its concentration is missing.
+  inputs:
+    wanted_constant: 3
+    unwanted_constant: 1
+    wanted_order_a: 1
+    unwanted_order_a: 1
+    wanted_order_b: 1
+    concentration_a: 2 mol/L
+    conversion: 0.9
+  expect_error: missing_input

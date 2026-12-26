@@ -1,0 +1,127 @@
+calculation: mechanical/N-4210
+cases:
+- id: N-4210-V1
+  title: Vent as large as the gaps
+  kind: published
+  source: 'NBS Handbook 141, section 6.2.1: half of the building pressure.'
+  inputs:
+    building_pressure: 50 Pa
+    enclosure_area: 0.1 m**2
+    vent_area: 0.1 m**2
+  expect:
+    no_warnings: true
+    results:
+      pressure_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_pressure:
+        value: 25.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 1510.46351
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4210-V2
+  title: Vent three times as large
+  kind: published
+  source: 'NBS Handbook 141, section 6.2.1: 0.90 of the building pressure.'
+  inputs:
+    building_pressure: 50 Pa
+    enclosure_area: 0.1 m**2
+    vent_area: 0.3 m**2
+  expect:
+    no_warnings: true
+    results:
+      pressure_share:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_pressure:
+        value: 45.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-4210-V3
+  title: Wanted 40 Pa
+  kind: hand_calculation
+  source: 0.1·√(40/10) = 0.2 m².
+  inputs:
+    building_pressure: 50 Pa
+    enclosure_area: 0.1 m**2
+    wanted_pressure: 40 Pa
+  expect:
+    no_warnings: true
+    results:
+      needed_vent_area:
+        value: 0.2
+        unit: m**2
+        rel_tol: 1.0e-06
+      exhaust_flow:
+        value: 1910.602
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4210-B1
+  title: Vent just large enough
+  kind: boundary
+  source: 0.2 m² give 40 Pa.
+  inputs:
+    building_pressure: 50 Pa
+    enclosure_area: 0.1 m**2
+    vent_area: 0.2 m**2
+    wanted_pressure: 40 Pa
+  expect:
+    results:
+      zone_pressure:
+        value: 40.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      needed_vent_area:
+        value: 0.2
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4210-P1
+  title: Vent too small
+  kind: hand_calculation
+  source: '0.05 m²: 10 Pa.'
+  inputs:
+    building_pressure: 50 Pa
+    enclosure_area: 0.1 m**2
+    vent_area: 0.05 m**2
+    wanted_pressure: 25 Pa
+  expect:
+    warnings:
+    - vent_too_small
+    results:
+      zone_pressure:
+        value: 10.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      needed_vent_area:
+        value: 0.1
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4210-P2
+  title: More than the building pressure
+  kind: hand_calculation
+  source: 60 Pa take a fan.
+  inputs:
+    building_pressure: 50 Pa
+    enclosure_area: 0.1 m**2
+    wanted_pressure: 60 Pa
+  expect:
+    warnings:
+    - fan_needed
+    results:
+      exhaust_flow:
+        value: 2340.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4210-R1
+  title: Neither vent nor wanted pressure
+  kind: reject
+  source: Nothing to calculate.
+  inputs:
+    building_pressure: 50 Pa
+    enclosure_area: 0.1 m**2
+  expect_error: missing_input

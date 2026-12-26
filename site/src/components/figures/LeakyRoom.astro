@@ -1,0 +1,14 @@
+---
+/** A pressurised room with a supply, a closed door with gaps, and walls that leak. Slots: L, Ls, dp, A (gap), v. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="Air escapes around the door and through fine gaps in the walls.">
+  <Defs />
+
+  <rect x="120" y="50" width="220" height="160" fill="#e4f0f5" /><path d="M20 210 H440" stroke="#14232b" stroke-width="2" /><path d="M120 50 H340 V96" stroke="#14232b" stroke-width="7" fill="none" /><path d="M120 50 V210" stroke="#14232b" stroke-width="7" /><rect x="335" y="103" width="10" height="100" fill="#c9a26c" stroke="#14232b" stroke-width="2" /><rect x="30" y="66" width="92" height="30" fill="#eef3f5" stroke="#14232b" stroke-width="2" /><circle cx="54" cy="81" r="13" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M54 71 V91 M44 81 H64" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="76" y1="81" x2="164" y2="81" marker-end="url(#ah)" /><line x1="312" y1="99" x2="396" y2="99" marker-end="url(#ah)" /><line x1="312" y1="206" x2="396" y2="206" marker-end="url(#ah)" /><line x1="142" y1="150" x2="86" y2="150" marker-end="url(#ah)" /><line x1="142" y1="184" x2="86" y2="184" marker-end="url(#ah)" /><line x1="230" y1="72" x2="230" y2="24" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Ls} x={76} y={56} anchor="middle" /><Sym s={l.dp} x={230} y={140} anchor="middle" /><Sym s={l.L} x={402} y={103} /><Sym s={l.A} x={330} y={156} anchor="end" /><Sym s={l.v} x={402} y={196} /><Sym s={l.r} x={96} y={138} anchor="middle" /></g>
+</svg>

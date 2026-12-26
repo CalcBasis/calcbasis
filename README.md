@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,320** in total: 4,645 open source, 675 closed source in the hosted service |
-| **Verification cases** | **32,097**: 2,235 from published literature, 12,243 hand calculations, 2,464 cross-checks, 6,745 boundary and 8,410 reject cases |
+| **Calculations** | **5,453** in total: 4,778 open source, 675 closed source in the hosted service |
+| **Verification cases** | **32,967**: 2,338 from published literature, 12,570 hand calculations, 2,551 cross-checks, 6,880 boundary and 8,628 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -685,22 +685,43 @@ process vessel sizing.
 </details>
 
 <details>
-<summary><b>⚗️ Chemical reactors</b> · 29 open, more being added</summary>
+<summary><b>⚗️ Chemical reactors</b> · 116 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Stoichiometry of reactors](https://calcbasis.com/calculations/mechanical/reaction-stoichiometry/) | 6 |
-| [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 5 |
-| [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 11 |
-| [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 7 |
+| [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 12 |
+| [Reaction heat and equilibrium](https://calcbasis.com/calculations/mechanical/reaction-heat/) | 11 |
+| [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 17 |
+| [Heat and temperature of reactors](https://calcbasis.com/calculations/mechanical/reactor-heat/) | 14 |
+| [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 8 |
+| [Catalyst particles and beds](https://calcbasis.com/calculations/mechanical/catalyst-particles/) | 11 |
+| [Reaction safety](https://calcbasis.com/calculations/mechanical/reaction-safety/) | 11 |
+| [Reactors for waste gas and water](https://calcbasis.com/calculations/mechanical/treatment-reactors/) | 8 |
+| [Gas-solid and slurry reactors](https://calcbasis.com/calculations/mechanical/multiphase-reactors/) | 6 |
+| [Polymerization](https://calcbasis.com/calculations/mechanical/polymer-reactors/) | 7 |
+| [Electrochemical reactors](https://calcbasis.com/calculations/mechanical/electrochemical-reactors/) | 5 |
 
 Stoichiometry: conversion, yield and selectivity, limiting reactant, composition with change of volume, several
-reactions at once, recycle with purge, raw material for a yearly output. Rates: Arrhenius equation, half-life,
-approach to equilibrium, space velocity. Reactors: batch, semi-batch, stirred tanks alone and in series, plug flow
-also for gases that swell, sizes from measured rates, tubes, packed beds with pressure drop, series reactions. Real
-reactors: tracer tests with a pulse or a step, residence time distribution, tanks in series, axial dispersion.
+reactions at once, recycle with purge, raw material for a yearly output. Heat and equilibrium: heat of reaction and
+equilibrium constants from the NASA gas data, adiabatic temperature rise, equilibrium conversion, water-gas shift.
+Rates: Arrhenius equation, order from tests with one or several reactants, units of rate constants, half-life,
+adsorption on a catalyst, loss of activity, approach to equilibrium, space velocity. Reactors: batch and its best time,
+semi-batch, stirred tanks alone and in series with their best sizes, start-up, plug flow also for gases that swell,
+laminar flow, recycle, sizes from measured rates, tubes, packed beds with pressure drop, series and parallel reactions.
+Temperature: cooling duty, adiabatic and cooled reactors, several steady states and their stability, beds with cooling
+or cold gas in between, best temperature, dosing limited by the cooling, reflux and loop cooling, scale-up. Real
+reactors: tracer tests with a pulse or a step, residence time distribution, tanks in series, axial dispersion, bypass
+and dead zones. Catalyst particles: effective diffusivity, Thiele modulus and effectiveness factor, apparent activation
+energy, Weisz-Prater and Mears criteria, mass transfer, proportions of a bed, coke burn-off. Solids and slurries:
+shrinking core and shrinking particle, mixed sizes, bubbles in fluidized beds, slurry reactors, hydrogenation. Safety:
+highest temperature after loss of cooling, time to maximum rate, severity grades and hazard classes, critical
+temperature and size by Semenov and Frank-Kamenetskii, phi factor, time left to act, quench and quench tank. Waste gas
+and water: SCR and SNCR against NOx, thermal and catalytic incinerators, explosive limit of waste gas, disinfection
+contact time. Polymers: Carothers equation, gel point, radical polymerization, initiator half-life, copolymer
+composition, heat. Electrolysis: law of Faraday, limiting current, recirculated tank, cell voltage, size of a plant.
 
 </details>
 
@@ -777,21 +798,41 @@ length of a field of boreholes for a ground source heat pump; the solar absorpta
 </details>
 
 <details>
-<summary><b>💨 Heating, ventilation and air conditioning</b> · 18 open, more being added</summary>
+<summary><b>💨 Heating, ventilation and air conditioning</b> · 107 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Thermal comfort and heat stress](https://calcbasis.com/calculations/mechanical/thermal-comfort/) | 8 |
-| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 3 |
+| [Heating and cooling loads of buildings](https://calcbasis.com/calculations/mechanical/building-loads/) | 11 |
+| [Ventilation and indoor air](https://calcbasis.com/calculations/mechanical/ventilation/) | 15 |
+| [Room air distribution and ducts](https://calcbasis.com/calculations/mechanical/room-air-distribution/) | 18 |
+| [Smoke control in buildings](https://calcbasis.com/calculations/mechanical/smoke-control/) | 30 |
+| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 11 |
+| [Radiators and radiant surfaces](https://calcbasis.com/calculations/mechanical/heating-cooling-terminals/) | 7 |
 | [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 7 |
 
 Comfort: PMV and PPD, draughts, floors, layers of air and radiant asymmetry after ISO 7730, mean radiant and operative
-temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Air conditioning:
-supply air for the loads of a room, dew point and bypass factor of cooling coils, systems with return air, fresh air
-and reheat. Cooling towers: range and approach, Merkel number, least air flow, fill height, cold water at other weather,
-load or fan speed, evaporation, cycles of concentration, blowdown and make-up water.
+temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Loads after
+GB 50736: hours of the summer design day, degree days, heating load of a room, cold air through gaps, cooling load of
+walls, windows, people, lights and machines, sum of the rooms hour by hour, fresh air, leaking air and coil load with
+bypass. Ventilation: fresh
+air, carbon dioxide and pollutants in rooms, general ventilation, air and heat balance of workshops, warm air rising,
+wind and both together, emergency air change, refrigeration plant rooms, equipment rooms, garages, kitchens, clean rooms
+and air leakage tests. Smoke control after GB 51251: design fire, smoke plumes in rooms, under balconies and from
+windows, clear height, exhaust of zones, corridors and atria, inlets, natural vents, make-up air, shared systems, supply
+air of escape stairs and lobbies, and the push at their doors. After reports of NBS and NIST: flames and virtual origin,
+temperature of the plume, filling time and exhaust of atria, hot air under the roof, air against smoke, leakage of gaps and
+walls, stack effect, pressure of a fire room, stairs, smoke zones, purging and moving lifts; garages after GB 50067. Air
+distribution: round, slot, cold and attached jets, side wall outlets, diffusers, draught temperature and ADPI,
+ventilation effectiveness, displacement and underfloor supply, return grilles, cold downdraught, thermal plumes, and the
+velocity and leakage of ducts. Air conditioning: supply air for the loads of a room, dew point and bypass factor of cooling
+coils, systems with return air, fresh air and reheat, winter heating and humidifying, evaporative cooling, filters in
+series, condensate traps, heat recovery from exhaust air, dedicated outdoor air and specific fan power. Radiators and
+radiant surfaces: heat output, size and flow of radiators, surface temperature, heat, pipe loops and dew point of floor
+heating and radiant cooling. Cooling towers: range and approach, Merkel number, least air flow, fill height, cold water
+at other weather, load or fan speed, evaporation, cycles of concentration, blowdown and make-up water.
 
 </details>
 
@@ -1084,7 +1125,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,645 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,778 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

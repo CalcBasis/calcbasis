@@ -1,0 +1,153 @@
+calculation: mechanical/U-9207
+cases:
+- id: U-9207-V1
+  title: Example of the cost manual
+  kind: published
+  source: 'EPA cost manual, 6th edition, section 3.2 chapter 2, example (20000 scfm, 100 °F, benzene and methyl chloride
+    1000 ppmv each, heat recovery 0.70) at 1600 °F: preheat 1150 °F, exhaust 550 °F, methane 167 scfm, flue gas 20,167 scfm.'
+  inputs:
+    gas_flow: 33980.2159104 m**3/h
+    gas_heat: 131.6516 kJ/kg
+    gas_temperature: 37.77777777777778 degC
+    recovery: 0.7
+    outlet_temperature: 871.1111111111111 degC
+  expect:
+    no_warnings: true
+    results:
+      preheat:
+        value: 621.111111
+        unit: degC
+        rel_tol: 1.0e-06
+      exhaust:
+        value: 287.777778
+        unit: degC
+        rel_tol: 1.0e-06
+      fuel_flow:
+        value: 283.734803
+        unit: m**3/h
+        rel_tol: 0.004
+      flue_flow:
+        value: 34263.9507
+        unit: m**3/h
+        rel_tol: 0.0001
+- id: U-9207-V2
+  title: Without heat recovery at 760 °C
+  kind: cross_check
+  source: Heat balance per kg of waste gas solved with another root finder.
+  inputs:
+    gas_flow: 10000 m**3/h
+    gas_heat: 50 kJ/kg
+    gas_temperature: 30 degC
+    outlet_temperature: 760 degC
+    residence_time: 0.5 s
+  expect:
+    no_warnings: true
+    results:
+      preheat:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+      exhaust:
+        value: 760.0
+        unit: degC
+        rel_tol: 1.0e-06
+      fuel_flow:
+        value: 297.703082
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fuel_power:
+        value: 2703.0107
+        unit: kW
+        rel_tol: 1.0e-06
+      chamber_volume:
+        value: 4.95605863
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-9207-V3
+  title: Propane, own data
+  kind: cross_check
+  source: Same balance.
+  inputs:
+    gas_flow: 5000 m**3/h
+    gas_heat: 100 kJ/kg
+    gas_temperature: 80 degC
+    recovery: 0.5
+    outlet_temperature: 850 degC
+    specific_heat: 1.1 kJ/(kg*K)
+    loss: 0.05
+    fuel_heat: 46000 kJ/kg
+    fuel_density: 1.8 kg/m**3
+    fuel_temperature: 20 degC
+    gas_density: 1.2 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      preheat:
+        value: 465.0
+        unit: degC
+        rel_tol: 1.0e-06
+      exhaust:
+        value: 465.0
+        unit: degC
+        rel_tol: 1.0e-06
+      fuel_flow:
+        value: 27.319341
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flue_flow:
+        value: 5027.31934
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: U-9207-B1
+  title: Fuel set by the stable flame
+  kind: boundary
+  source: The balance asks for less than 5 % of the heat, so 5 % is taken.
+  inputs:
+    gas_flow: 10000 m**3/h
+    gas_heat: 330 kJ/kg
+    gas_temperature: 38 degC
+    recovery: 0.7
+  expect:
+    warnings:
+    - flame_minimum
+    results:
+      fuel_flow:
+        value: 16.3700571
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: U-9207-B2
+  title: More heat than needed
+  kind: boundary
+  source: The waste gas alone gets hotter than wanted.
+  inputs:
+    gas_flow: 10000 m**3/h
+    gas_heat: 600 kJ/kg
+    gas_temperature: 38 degC
+    recovery: 0.7
+  expect:
+    warnings:
+    - too_much_heat
+    results:
+      fuel_flow:
+        value: 16.3700571
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: U-9207-R1
+  title: Weak fuel
+  kind: reject
+  source: 1200 kJ/kg cannot carry its own flue gas to 871 °C safely.
+  inputs:
+    gas_flow: 10000 m**3/h
+    gas_heat: 50 kJ/kg
+    gas_temperature: 38 degC
+    fuel_heat: 1200 kJ/kg
+  expect_error: out_of_scope
+- id: U-9207-R2
+  title: Inlet hotter than the chamber
+  kind: reject
+  source: 900 °C before 871 °C.
+  inputs:
+    gas_flow: 10000 m**3/h
+    gas_heat: 50 kJ/kg
+    gas_temperature: 900 degC
+  expect_error: out_of_scope

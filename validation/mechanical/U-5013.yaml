@@ -1,0 +1,138 @@
+calculation: mechanical/U-5013
+cases:
+- id: U-5013-V1
+  title: 500 kW, 10 K drop
+  kind: hand_calculation
+  source: 500 kW/(900·2·10) kJ/m³ = 100 m³/h; equal differences of 45 K at both ends.
+  inputs:
+    heat_load: 500 kW
+    reactor_temperature: 80 degC
+    temperature_drop: 10 delta_degC
+    density: 900 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    coolant_inlet: 25 degC
+    coolant_outlet: 35 degC
+    heat_transfer: 500 W/(m**2*K)
+    volume: 10 m**3
+  expect:
+    no_warnings: true
+    results:
+      loop_flow:
+        value: 100.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      loop_mass:
+        value: 90000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      return_temperature:
+        value: 70.0
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 45.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      area:
+        value: 22.2222222
+        unit: m**2
+        rel_tol: 1.0e-06
+      coolant_flow:
+        value: 43062.201
+        unit: kg/h
+        rel_tol: 1.0e-06
+      turnover_time:
+        value: 6.0
+        unit: min
+        rel_tol: 1.0e-06
+      duty:
+        value: 500.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-5013-V2
+  title: With pump of 3 bar
+  kind: hand_calculation
+  source: The shaft power 3/(36·0.5) kWh per m³ comes on top.
+  inputs:
+    heat_load: 500 kW
+    reactor_temperature: 80 degC
+    temperature_drop: 10 delta_degC
+    density: 900 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    coolant_inlet: 25 degC
+    coolant_outlet: 45 degC
+    heat_transfer: 500 W/(m**2*K)
+    pump_pressure: 3 bar
+    pump_efficiency: 0.5
+    correction: 0.9
+  expect:
+    no_warnings: true
+    results:
+      loop_flow:
+        value: 103.448276
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      duty:
+        value: 517.241379
+        unit: kW
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 17.2413793
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 35.8117123
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      area:
+        value: 28.8867159
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: U-5013-B1
+  title: Nearly equal differences at both ends
+  kind: boundary
+  source: The logarithmic mean goes over into the plain one.
+  inputs:
+    heat_load: 500 kW
+    reactor_temperature: 80 degC
+    temperature_drop: 10 delta_degC
+    density: 900 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    coolant_inlet: 25 degC
+    coolant_outlet: 35.00000000001 degC
+    heat_transfer: 500 W/(m**2*K)
+  expect:
+    results:
+      mean_difference:
+        value: 45.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-5013-R1
+  title: Content colder than the coolant
+  kind: reject
+  source: No heat flows at the cold end.
+  inputs:
+    heat_load: 500 kW
+    reactor_temperature: 80 degC
+    temperature_drop: 60 delta_degC
+    density: 900 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    coolant_inlet: 25 degC
+    coolant_outlet: 35 degC
+    heat_transfer: 500 W/(m**2*K)
+  expect_error: out_of_scope
+- id: U-5013-R2
+  title: Pump heat larger than the cooling
+  kind: reject
+  source: The drop is too small for this pressure.
+  inputs:
+    heat_load: 500 kW
+    reactor_temperature: 80 degC
+    temperature_drop: 0.1 delta_degC
+    density: 900 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    coolant_inlet: 25 degC
+    coolant_outlet: 35 degC
+    heat_transfer: 500 W/(m**2*K)
+    pump_pressure: 10 bar
+  expect_error: out_of_scope

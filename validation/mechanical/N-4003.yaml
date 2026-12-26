@@ -1,0 +1,126 @@
+calculation: mechanical/N-4003
+cases:
+- id: N-4003-V1
+  title: Two-storey building with a gallery
+  kind: published
+  source: 'Worked example of the explanation to clause 4.6.11: W = 5 m, 59.29 kg/s.'
+  inputs:
+    heat_release: 2.5 MW
+    opening_width: 3 m
+    balcony_depth: 2 m
+    balcony_height: 7 m
+    height: 2.4 m
+  expect:
+    no_warnings: true
+    results:
+      plume_width:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 59.29
+        unit: kg/s
+        rel_tol: 0.001
+- id: N-4003-V2
+  title: Vents instead of fans
+  kind: hand_calculation
+  source: 'The cube root of 2500·25 is 39.69; half of 1750 kW warms the layer: below 15 K.'
+  inputs:
+    heat_release: 2.5 MW
+    opening_width: 3 m
+    balcony_depth: 2 m
+    balcony_height: 7 m
+    height: 2.4 m
+    exhaust: natural
+  expect:
+    warnings:
+    - cold_smoke
+    results:
+      mass_flow:
+        value: 59.2894293
+        unit: kg/s
+        rel_tol: 1.0e-06
+      convective:
+        value: 1750.0
+        unit: kW
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 14.6119914
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 34.6119914
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 186734.09
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4003-V3
+  title: Shop without sprinklers
+  kind: hand_calculation
+  source: 0.36·(8000·8²)^(1/3)·(1 + 1).
+  inputs:
+    heat_release: 8 MW
+    opening_width: 6 m
+    balcony_depth: 2 m
+    balcony_height: 4 m
+    height: 1 m
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 57.6
+        unit: kg/s
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 96.259626
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 116.259626
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 229541.134
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4003-B1
+  title: Layer at the balcony
+  kind: boundary
+  source: 'Z_b = 0: only the height below the balcony counts.'
+  inputs:
+    heat_release: 2.5 MW
+    opening_width: 3 m
+    balcony_depth: 2 m
+    balcony_height: 7 m
+    height: 0 m
+  expect:
+    results:
+      mass_flow:
+        value: 25.0015666
+        unit: kg/s
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 69.302588
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 89.302588
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 92736.304
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4003-R1
+  title: Layer 15 m above the balcony
+  kind: reject
+  source: The equation of the standard ends there.
+  inputs:
+    heat_release: 2.5 MW
+    opening_width: 3 m
+    balcony_depth: 2 m
+    balcony_height: 7 m
+    height: 15 m
+  expect_error: out_of_scope

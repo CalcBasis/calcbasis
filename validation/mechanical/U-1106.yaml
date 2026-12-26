@@ -1,0 +1,130 @@
+calculation: mechanical/U-1106
+cases:
+- id: U-1106-V1
+  title: Semi-batch process with 25 % piled up
+  kind: hand_calculation
+  source: 400 kJ/kg over 2 kJ/(kg·K) = 200 K; a quarter is 50 K.
+  inputs:
+    reaction_enthalpy: -200 kJ/mol
+    concentration: 2 mol/L
+    density: 1000 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    temperature: 80 degC
+    share: 0.25
+    limit_temperature: 140 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_per_mass:
+        value: 400.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      rise_full:
+        value: 200.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      rise:
+        value: 50.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      end_temperature:
+        value: 130.0
+        unit: degC
+        rel_tol: 1.0e-06
+      margin:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      share_max:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1106-V2
+  title: Heat from a calorimeter
+  kind: hand_calculation
+  source: 150/1.8 K.
+  inputs:
+    mass_heat: 150 kJ/kg
+    specific_heat: 1.8 kJ/(kg*K)
+    temperature: 50 degC
+  expect:
+    no_warnings: true
+    results:
+      rise_full:
+        value: 83.3333333
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      end_temperature:
+        value: 133.333333
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-1106-P1
+  title: Boiling point is passed
+  kind: hand_calculation
+  source: 80 + 200 °C.
+  inputs:
+    reaction_enthalpy: -200 kJ/mol
+    concentration: 2 mol/L
+    density: 1000 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    temperature: 80 degC
+    limit_temperature: 140 degC
+  expect:
+    warnings:
+    - limit_reached
+    results:
+      end_temperature:
+        value: 280.0
+        unit: degC
+        rel_tol: 1.0e-06
+      margin:
+        value: -140.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      share_max:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1106-B1
+  title: Nothing piled up
+  kind: boundary
+  source: No reactant, no rise.
+  inputs:
+    reaction_enthalpy: -200 kJ/mol
+    concentration: 2 mol/L
+    density: 1000 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    temperature: 80 degC
+    share: 0
+  expect:
+    results:
+      rise:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      end_temperature:
+        value: 80.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-1106-R1
+  title: Two sources of the heat
+  kind: reject
+  source: Either the calorimeter or the reaction.
+  inputs:
+    reaction_enthalpy: -200 kJ/mol
+    concentration: 2 mol/L
+    density: 1000 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    temperature: 80 degC
+    mass_heat: 150 kJ/kg
+  expect_error: invalid_value
+- id: U-1106-R2
+  title: No density
+  kind: reject
+  source: The heat per mass cannot be found.
+  inputs:
+    reaction_enthalpy: -200 kJ/mol
+    concentration: 2 mol/L
+    specific_heat: 2 kJ/(kg*K)
+    temperature: 80 degC
+  expect_error: missing_input

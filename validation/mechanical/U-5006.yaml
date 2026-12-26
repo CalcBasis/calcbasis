@@ -1,0 +1,137 @@
+calculation: mechanical/U-5006
+cases:
+- id: U-5006-V1
+  title: From 50 °C to 95 %
+  kind: cross_check
+  source: Integral by an adaptive method; fastest rise by a search.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    start_temperature: 50 degC
+    conversion: 0.95
+  expect:
+    no_warnings: true
+    results:
+      time_result:
+        value: 5.93758905
+        unit: min
+        rel_tol: 1.0e-06
+      temperature_result:
+        value: 152.6
+        unit: degC
+        rel_tol: 1.0e-06
+      time_isothermal:
+        value: 163.756395
+        unit: min
+        rel_tol: 1.0e-06
+      fastest_rise:
+        value: 490.064274
+        unit: delta_degC/min
+        rel_tol: 2.0e-06
+      fastest_temperature:
+        value: 142.072303
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-5006-V2
+  title: After 20 minutes from 30 °C
+  kind: cross_check
+  source: Differential equation solved numerically.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    start_temperature: 30 degC
+    time: 20 min
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.053933896
+        unit: '1'
+        rel_tol: 1.0e-07
+      temperature_result:
+        value: 35.8248608
+        unit: degC
+        rel_tol: 1.0e-07
+- id: U-5006-V3
+  title: Second order that takes up heat
+  kind: cross_check
+  source: Integral by an adaptive method, rise −48 K.
+  inputs:
+    order: 2
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: 40 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    rate_constant_second: 0.02 L/(mol*min)
+    start_temperature: 80 degC
+    conversion: 0.6
+  expect:
+    no_warnings: true
+    results:
+      time_result:
+        value: 28.3245239
+        unit: min
+        rel_tol: 1.0e-06
+      temperature_result:
+        value: 51.2
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-5006-B1
+  title: Reaction without heat
+  kind: boundary
+  source: 'First order at 60 °C: ln 10/0.05.'
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: 0 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    start_temperature: 60 degC
+    conversion: 0.9
+  expect:
+    results:
+      time_result:
+        value: 46.0517019
+        unit: min
+        rel_tol: 1.0e-06
+      time_isothermal:
+        value: 46.0517019
+        unit: min
+        rel_tol: 1.0e-06
+      temperature_result:
+        value: 60.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-5006-R1
+  title: Long after the end
+  kind: reject
+  source: More than 99.99 % has reacted.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    reference_temperature: 60 degC
+    activation_energy: 90 kJ/mol
+    concentration: 3 mol/L
+    reaction_enthalpy: -90 kJ/mol
+    density: 1000 kg/m**3
+    specific_heat: 2.5 kJ/(kg*K)
+    start_temperature: 50 degC
+    time: 60 min
+  expect_error: out_of_scope

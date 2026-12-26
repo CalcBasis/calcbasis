@@ -1,0 +1,206 @@
+calculation: mechanical/N-4209
+cases:
+- id: N-4209-V1
+  title: Stair of 20 floors
+  kind: published
+  source: 'NBS Handbook 141, section 4.5.2: b = 1.39 Pa/m, 106 Pa at the top, 3.9 m³/s.'
+  inputs:
+    stair_height: 66 m
+    floors: 20
+    outdoor_temperature: -10 degC
+    stair_gap_area: 0.03 m**2
+    wall_gap_area: 0.118 m**2
+    bottom_pressure: 20 Pa
+    least_pressure: 13 Pa
+    largest_pressure: 137 Pa
+  expect:
+    no_warnings: true
+    results:
+      gradient:
+        value: 1.39
+        unit: Pa/m
+        rel_tol: 0.003
+      top_pressure:
+        value: 106.0
+        unit: Pa
+        rel_tol: 0.002
+      supply_flow:
+        value: 14040.0
+        unit: m**3/h
+        rel_tol: 0.005
+- id: N-4209-V2
+  title: Leakier stair
+  kind: published
+  source: 'NBS Handbook 141, section 4.5.2: 0.050 m² instead of 0.030 m²: 6.5 m³/s at the same pressures; here the top is
+    a little lower.'
+  inputs:
+    stair_height: 66 m
+    floors: 20
+    outdoor_temperature: -10 degC
+    stair_gap_area: 0.05 m**2
+    wall_gap_area: 0.118 m**2
+    bottom_pressure: 20 Pa
+    least_pressure: 13 Pa
+    largest_pressure: 137 Pa
+  expect:
+    no_warnings: true
+    results:
+      supply_flow:
+        value: 23400.0
+        unit: m**3/h
+        rel_tol: 0.03
+- id: N-4209-V3
+  title: Height limit
+  kind: published
+  source: 'NBS Handbook 141, section 4.4: 25 to 149 Pa at −18 °C: 69 m.'
+  inputs:
+    stair_height: 66 m
+    floors: 20
+    outdoor_temperature: -18 degC
+    stair_gap_area: 0.001 m**2
+    wall_gap_area: 1 m**2
+    bottom_pressure: 25 Pa
+    largest_pressure: 149 Pa
+  expect:
+    no_warnings: true
+    results:
+      height_limit:
+        value: 69.0
+        unit: m
+        rel_tol: 0.003
+- id: N-4209-V4
+  title: Summer
+  kind: hand_calculation
+  source: '35 °C outdoors: the pressure falls towards the top.'
+  inputs:
+    stair_height: 30 m
+    floors: 10
+    outdoor_temperature: 35 degC
+    indoor_temperature: 24 degC
+    stair_gap_area: 0.04 m**2
+    wall_gap_area: 0.08 m**2
+    bottom_pressure: 60 Pa
+    largest_pressure: 100 Pa
+  expect:
+    no_warnings: true
+    results:
+      top_pressure:
+        value: 50.0179116
+        unit: Pa
+        rel_tol: 1.0e-06
+      gradient:
+        value: -0.41592035
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 8959.16843
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 54.9711668
+        unit: Pa
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 0.0357770876
+        unit: m**2
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 225.403734
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4209-B1
+  title: Same temperature
+  kind: boundary
+  source: 'Even pressure: L = 10·0.65·0.04·√(2·36/1.2) m³/s.'
+  inputs:
+    stair_height: 30 m
+    floors: 10
+    outdoor_temperature: 21 degC
+    stair_gap_area: 0.04 m**2
+    wall_gap_area: 0.08 m**2
+    bottom_pressure: 36 Pa
+    largest_pressure: 100 Pa
+  expect:
+    results:
+      top_pressure:
+        value: 36.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 36.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 7250.22482
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4209-P1
+  title: Too tall
+  kind: hand_calculation
+  source: 120 m at −18 °C.
+  inputs:
+    stair_height: 120 m
+    floors: 40
+    outdoor_temperature: -18 degC
+    stair_gap_area: 0.03 m**2
+    wall_gap_area: 0.12 m**2
+    bottom_pressure: 20 Pa
+    largest_pressure: 120 Pa
+  expect:
+    warnings:
+    - pressure_too_high
+    - pressure_too_low
+    - too_tall
+    results:
+      top_pressure:
+        value: 223.192597
+        unit: Pa
+        rel_tol: 1.0e-06
+      gradient:
+        value: 1.79910112
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 38595.2055
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 113.350583
+        unit: Pa
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 0.029104275
+        unit: m**2
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 56.1044063
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4209-R1
+  title: Negative at the top
+  kind: reject
+  source: Little pressure on a hot day.
+  inputs:
+    stair_height: 100 m
+    floors: 30
+    outdoor_temperature: 40 degC
+    indoor_temperature: 22 degC
+    stair_gap_area: 0.03 m**2
+    wall_gap_area: 0.12 m**2
+    bottom_pressure: 5 Pa
+    largest_pressure: 100 Pa
+  expect_error: out_of_scope
+- id: N-4209-R2
+  title: Limits swapped
+  kind: reject
+  source: Largest below least.
+  inputs:
+    stair_height: 66 m
+    floors: 20
+    outdoor_temperature: -10 degC
+    stair_gap_area: 0.03 m**2
+    wall_gap_area: 0.118 m**2
+    bottom_pressure: 20 Pa
+    least_pressure: 13 Pa
+    largest_pressure: 10 Pa
+  expect_error: out_of_scope

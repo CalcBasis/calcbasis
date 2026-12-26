@@ -1,0 +1,170 @@
+calculation: mechanical/U-2201
+cases:
+- id: U-2201-V1
+  title: Reactant that needs two sites, past its maximum
+  kind: hand_calculation
+  source: 's = 1 + 3 + 0.5 = 4.5: r = 0.01·3/20.25; best pressure (1 + 0.5)/1.'
+  inputs:
+    mechanism: dual_site
+    rate_constant: 0.01 mol/(kg*s*bar)
+    pressure_a: 3 bar
+    adsorption_a: 1 1/bar
+    pressure_c: 1 bar
+    adsorption_c: 0.5 1/bar
+  expect:
+    warnings:
+    - past_maximum
+    results:
+      rate:
+        value: 0.00148148148
+        unit: mol/(kg*s)
+        rel_tol: 1.0e-06
+      inhibition:
+        value: 20.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      vacant_share:
+        value: 0.222222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      coverage_a:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      coverage_c:
+        value: 0.111111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      order_a:
+        value: -0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_pressure_a:
+        value: 1.5
+        unit: bar
+        rel_tol: 1.0e-06
+- id: U-2201-V2
+  title: Two adsorbed reactants
+  kind: cross_check
+  source: Rate by hand; apparent orders by numerical differentiation.
+  inputs:
+    mechanism: two_adsorbed
+    rate_constant_second: 0.02 mol/(kg*s*bar**2)
+    pressure_a: 2 bar
+    pressure_b: 1 bar
+    pressure_c: 2 bar
+    adsorption_a: 0.4 1/bar
+    adsorption_b: 1.5 1/bar
+    adsorption_c: 0.3 1/bar
+  expect:
+    no_warnings: true
+    results:
+      rate:
+        value: 0.00262984878
+        unit: mol/(kg*s)
+        rel_tol: 1.0e-06
+      order_a:
+        value: 0.589743589
+        unit: '1'
+        rel_tol: 1.0e-06
+      order_b:
+        value: 0.230769231
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2201-V3
+  title: Reactant from the gas
+  kind: hand_calculation
+  source: 's = 1 + 4: r = 0.1·2·3/5.'
+  inputs:
+    mechanism: eley_rideal
+    rate_constant_second: 0.1 mol/(kg*s*bar**2)
+    pressure_a: 2 bar
+    pressure_b: 3 bar
+    adsorption_a: 2 1/bar
+  expect:
+    no_warnings: true
+    results:
+      rate:
+        value: 0.12
+        unit: mol/(kg*s)
+        rel_tol: 1.0e-06
+      order_a:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      order_b:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2201-V4
+  title: Single site with a product that inhibits
+  kind: hand_calculation
+  source: 's = 1 + 1 + 2: r = 0.2·1/4.'
+  inputs:
+    mechanism: single_site
+    rate_constant: 0.2 mol/(kg*s*bar)
+    pressure_a: 1 bar
+    pressure_b: 4 bar
+    adsorption_a: 1 1/bar
+    adsorption_b: 0.5 1/bar
+  expect:
+    no_warnings: true
+    results:
+      rate:
+        value: 0.05
+        unit: mol/(kg*s)
+        rel_tol: 1.0e-06
+      order_a:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      order_b:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2201-B1
+  title: Nothing adsorbs
+  kind: boundary
+  source: Plain first order.
+  inputs:
+    mechanism: single_site
+    rate_constant: 0.2 mol/(kg*s*bar)
+    pressure_a: 3 bar
+    adsorption_a: 0 1/bar
+  expect:
+    results:
+      rate:
+        value: 0.6
+        unit: mol/(kg*s)
+        rel_tol: 1.0e-06
+      order_a:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vacant_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2201-R1
+  title: Wrong rate constant
+  kind: reject
+  source: Two reactants need the one per bar².
+  inputs:
+    mechanism: two_adsorbed
+    rate_constant: 0.2 mol/(kg*s*bar)
+    pressure_a: 3 bar
+    pressure_b: 1 bar
+    adsorption_a: 1 1/bar
+  expect_error: missing_input
+- id: U-2201-R2
+  title: Adsorbed B with Eley-Rideal
+  kind: reject
+  source: Then it is another mechanism.
+  inputs:
+    mechanism: eley_rideal
+    rate_constant_second: 0.1 mol/(kg*s*bar**2)
+    pressure_a: 2 bar
+    pressure_b: 3 bar
+    adsorption_a: 2 1/bar
+    adsorption_b: 1 1/bar
+  expect_error: invalid_value

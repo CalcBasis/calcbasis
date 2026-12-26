@@ -1,0 +1,80 @@
+calculation: mechanical/U-6012
+cases:
+- id: U-6012-V1
+  title: Hydrazine in a thruster bed of 0.05 m
+  kind: hand_calculation
+  source: 'Data of Fogler, example 11-3 (k_c = 3.52 m/s, a_c = 1163 m²/m³), in a bed of 0.05 m: X = 1 − exp(−3.52·1163·0.05/15).'
+  inputs:
+    transfer_coefficient: 3.52 m/s
+    diameter: 3.0083333333333333 mm
+    void_fraction: 0.3
+    velocity: 15 m/s
+    length: 0.05 m
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.999999923
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_surface:
+        value: 1396.12188
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+- id: U-6012-V2
+  title: Length for 99 %
+  kind: hand_calculation
+  source: a_c = 900, one unit = 0.5/(0.02·900) = 0.02778 m, ln 100 units.
+  inputs:
+    transfer_coefficient: 0.02 m/s
+    diameter: 4 mm
+    void_fraction: 0.4
+    velocity: 0.5 m/s
+    conversion: 0.99
+  expect:
+    no_warnings: true
+    results:
+      unit_length:
+        value: 0.0277777778
+        unit: m
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 4.60517019
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_result:
+        value: 0.127921394
+        unit: m
+        rel_tol: 1.0e-06
+      conversion_result:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6012-B1
+  title: Very short bed
+  kind: boundary
+  source: The conversion follows the length.
+  inputs:
+    transfer_coefficient: 0.02 m/s
+    diameter: 4 mm
+    void_fraction: 0.4
+    velocity: 0.5 m/s
+    length: 0.000001 m
+  expect:
+    results:
+      conversion_result:
+        value: 3.6e-05
+        unit: '1'
+        rel_tol: 2.0e-05
+- id: U-6012-R1
+  title: Length and conversion
+  kind: reject
+  source: Exactly one is wanted.
+  inputs:
+    transfer_coefficient: 3.52 m/s
+    diameter: 3.0083333333333333 mm
+    void_fraction: 0.3
+    velocity: 15 m/s
+    length: 0.05 m
+    conversion: 0.9
+  expect_error: invalid_value

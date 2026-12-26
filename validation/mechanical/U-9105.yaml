@@ -1,0 +1,142 @@
+calculation: mechanical/U-9105
+cases:
+- id: U-9105-V1
+  title: Chlorine, 100 kg/h
+  kind: hand_calculation
+  source: Charge flow 2·F·100/(3.6·70.906·0.95) A in all cells together, 15.92 m², six cells.
+  inputs:
+    production: 100 kg/h
+    molar_mass: 70.906 g/mol
+    electrons: 2
+    current_efficiency: 0.95
+    current_density: 5000 A/m**2
+    cell_area: 2.7 m**2
+    cell_voltage: 3.1 V
+  expect:
+    no_warnings: true
+    results:
+      area_total:
+        value: 15.9152035
+        unit: m**2
+        rel_tol: 1.0e-06
+      cells_line:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cells_total:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_current:
+        value: 13262.6696
+        unit: A
+        rel_tol: 1.0e-06
+      density_working:
+        value: 4912.09983
+        unit: A/m**2
+        rel_tol: 1.0e-06
+      line_voltage:
+        value: 18.6
+        unit: V
+        rel_tol: 1.0e-06
+      power_direct:
+        value: 246.685654
+        unit: kW
+        rel_tol: 1.0e-06
+      power_grid:
+        value: 259.669109
+        unit: kW
+        rel_tol: 1.0e-06
+      rectifier_current:
+        value: 14588.9365
+        unit: A
+        rel_tol: 1.0e-06
+      rectifier_voltage:
+        value: 20.46
+        unit: V
+        rel_tol: 1.0e-06
+      energy_specific:
+        value: 2596.69109
+        unit: kW*h/t
+        rel_tol: 1.0e-06
+- id: U-9105-V2
+  title: Two lines
+  kind: hand_calculation
+  source: 318.4 m² on two lines of 59 cells.
+  inputs:
+    production: 2000 kg/h
+    molar_mass: 70.906 g/mol
+    electrons: 2
+    current_efficiency: 0.95
+    current_density: 5000 A/m**2
+    cell_area: 2.7 m**2
+    cell_voltage: 3.1 V
+    lines: 2
+    busbar_voltage: 3 V
+    reserve: 1.2
+    rectifier_efficiency: 0.97
+  expect:
+    no_warnings: true
+    results:
+      cells_line:
+        value: 59.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cells_total:
+        value: 118.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_current:
+        value: 13487.4606
+        unit: A
+        rel_tol: 1.0e-06
+      current_total:
+        value: 26974.9211
+        unit: A
+        rel_tol: 1.0e-06
+      line_voltage:
+        value: 185.9
+        unit: V
+        rel_tol: 1.0e-06
+      power_grid:
+        value: 5169.72973
+        unit: kW
+        rel_tol: 1.0e-06
+      rectifier_voltage:
+        value: 223.08
+        unit: V
+        rel_tol: 1.0e-06
+- id: U-9105-B1
+  title: One long line
+  kind: boundary
+  source: More than 1000 V.
+  inputs:
+    production: 20000 kg/h
+    molar_mass: 70.906 g/mol
+    electrons: 2
+    current_efficiency: 0.95
+    current_density: 5000 A/m**2
+    cell_area: 2.7 m**2
+    cell_voltage: 3.1 V
+  expect:
+    warnings:
+    - high_voltage
+    results:
+      cells_line:
+        value: 1179.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9105-R1
+  title: Half a line
+  kind: reject
+  source: Lines are whole.
+  inputs:
+    production: 100 kg/h
+    molar_mass: 70.906 g/mol
+    electrons: 2
+    current_efficiency: 0.95
+    current_density: 5000 A/m**2
+    cell_area: 2.7 m**2
+    cell_voltage: 3.1 V
+    lines: 1.5
+  expect_error: out_of_scope

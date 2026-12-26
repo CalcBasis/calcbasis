@@ -1,0 +1,123 @@
+calculation: mechanical/U-9001
+cases:
+- id: U-9001-V1
+  title: Conversion 0.99 with equal amounts
+  kind: hand_calculation
+  source: X_n = 1/(1 − 0.99) = 100, X_g = 1.99/0.01 = 199; nylon 6,6 with 113.16 g/mol per unit.
+  inputs:
+    conversion: 0.99
+    unit_mass: 113.16 g/mol
+    end_mass: 18.02 g/mol
+  expect:
+    no_warnings: true
+    results:
+      degree:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dispersity:
+        value: 1.99
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_degree:
+        value: 199.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      number_mass:
+        value: 11334.02
+        unit: g/mol
+        rel_tol: 1.0e-06
+      mass_mass:
+        value: 22518.84
+        unit: g/mol
+        rel_tol: 1.0e-06
+- id: U-9001-V2
+  title: Distribution summed up
+  kind: cross_check
+  source: Number and mass averages summed over 40,000 chain lengths of the distribution (1 − p)·p^(i−1).
+  inputs:
+    conversion: 0.98
+  expect:
+    no_warnings: true
+    results:
+      degree:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_degree:
+        value: 99.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9001-V3
+  title: End capper of 2 %
+  kind: hand_calculation
+  source: 'Molecules counted: 2.02 at the start, 2.02 − 2·0.995 at the end.'
+  inputs:
+    conversion: 0.995
+    end_capper: 0.02
+  expect:
+    no_warnings: true
+    results:
+      ratio_used:
+        value: 0.980392157
+        unit: '1'
+        rel_tol: 1.0e-06
+      degree:
+        value: 67.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      degree_highest:
+        value: 101.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9001-V4
+  title: Conversion for 80 units with a ratio of 0.98
+  kind: hand_calculation
+  source: X_n = 1.98/(1.98 − 1.96·p).
+  inputs:
+    wanted_degree: 80
+    ratio: 0.98
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.997576531
+        unit: '1'
+        rel_tol: 1.0e-06
+      degree_highest:
+        value: 99.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9001-B1
+  title: No conversion
+  kind: boundary
+  source: 'Only monomers: X_n = 1.'
+  inputs:
+    conversion: 0
+  expect:
+    results:
+      degree:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dispersity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9001-R1
+  title: Chain length out of reach
+  kind: reject
+  source: A ratio of 0.98 allows 99 units at most.
+  inputs:
+    wanted_degree: 150
+    ratio: 0.98
+  expect_error: out_of_scope
+- id: U-9001-R2
+  title: Ratio and end capper
+  kind: reject
+  source: Only one of them.
+  inputs:
+    conversion: 0.9
+    ratio: 0.98
+    end_capper: 0.01
+  expect_error: invalid_value

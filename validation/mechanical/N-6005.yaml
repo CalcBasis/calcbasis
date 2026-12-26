@@ -1,0 +1,152 @@
+calculation: mechanical/N-6005
+cases:
+- id: N-6005-V1
+  title: Four grilles in a room of 6 m
+  kind: hand_calculation
+  source: v_0 = 0.3333/0.08 = 4.167 m/s; v_L = 6·4.167·0.14142/6 = 0.5893 m/s.
+  inputs:
+    total_flow: 1200 m**3/h
+    outlets: 4
+    outlet_area: 0.02 m**2
+    wall_jet_constant: 6
+    room_length: 6 m
+    temperature_difference: 8 delta_degC
+  expect:
+    warnings:
+    - draught
+    results:
+      outlet_velocity:
+        value: 4.16666667
+        unit: m/s
+        rel_tol: 1.0e-06
+      wall_velocity:
+        value: 0.589255651
+        unit: m/s
+        rel_tol: 1.0e-06
+      zone_velocity:
+        value: 0.412478956
+        unit: m/s
+        rel_tol: 1.0e-06
+      throw:
+        value: 17.6776695
+        unit: m
+        rel_tol: 1.0e-06
+      throw_share:
+        value: 2.94627825
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_number:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_difference:
+        value: 1.13137085
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-6005-V2
+  title: With the least number
+  kind: hand_calculation
+  source: Seven grilles keep 0.236 m/s.
+  inputs:
+    total_flow: 1200 m**3/h
+    outlets: 7
+    outlet_area: 0.02 m**2
+    wall_jet_constant: 6
+    room_length: 6 m
+    temperature_difference: 8 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      zone_velocity:
+        value: 0.23570226
+        unit: m/s
+        rel_tol: 1.0e-06
+      least_number:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6005-V3
+  title: Throw equal to the room
+  kind: published
+  source: 'Nielsen 1999: a throw to 0.2 m/s equal to the length gives up to about 0.15 m/s in the occupied zone (ratio 0.7).'
+  inputs:
+    total_flow: 101.8233764909 m**3/h
+    outlets: 1
+    outlet_area: 0.02 m**2
+    wall_jet_constant: 6
+    room_length: 6 m
+  expect:
+    no_warnings: true
+    results:
+      throw_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_velocity:
+        value: 0.14
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6005-V4
+  title: Narrow jet
+  kind: hand_calculation
+  source: 'One jet of small width: ratio 0.3.'
+  inputs:
+    total_flow: 300 m**3/h
+    outlets: 1
+    outlet_area: 0.02 m**2
+    wall_jet_constant: 6
+    room_length: 6 m
+    return_ratio: 0.3
+  expect:
+    no_warnings: true
+    results:
+      zone_velocity:
+        value: 0.176776695
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6005-B1
+  title: Exactly the allowed velocity
+  kind: boundary
+  source: The number of grilles is just enough.
+  inputs:
+    total_flow: 1200 m**3/h
+    outlets: 4
+    outlet_area: 0.02 m**2
+    wall_jet_constant: 6
+    room_length: 6 m
+    temperature_difference: 8 delta_degC
+    allowed_velocity: 0.412478955692 m/s
+  expect:
+    results:
+      least_number:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_velocity:
+        value: 0.412478956
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6005-R1
+  title: Outlets far too small
+  kind: reject
+  source: The air would leave at 208 m/s.
+  inputs:
+    total_flow: 1200 m**3/h
+    outlets: 4
+    outlet_area: 4 cm**2
+    wall_jet_constant: 6
+    room_length: 6 m
+    temperature_difference: 8 delta_degC
+  expect_error: out_of_scope
+- id: N-6005-R2
+  title: Room shorter than the core
+  kind: reject
+  source: 1 m² outlet, 5 m room.
+  inputs:
+    total_flow: 1200 m**3/h
+    outlets: 4
+    outlet_area: 1 m**2
+    wall_jet_constant: 6
+    room_length: 5 m
+    temperature_difference: 8 delta_degC
+  expect_error: out_of_scope

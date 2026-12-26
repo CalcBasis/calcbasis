@@ -1,0 +1,99 @@
+calculation: mechanical/N-7011
+cases:
+- id: N-7011-V1
+  title: Chilled ceiling
+  kind: cross_check
+  source: Dew point from PsychroLib; α·R = 0.5.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    surface_coefficient: 10 W/(m**2*K)
+    resistance: 0.05 m**2*K/W
+    water_temperature: 16 degC
+  expect:
+    no_warnings: true
+    results:
+      dew_point:
+        value: 16.2672112
+        unit: degC
+        rel_tol: 0.002
+      lowest_surface:
+        value: 17.2672112
+        unit: degC
+        rel_tol: 0.002
+      lowest_water:
+        value: 12.9008168
+        unit: degC
+        rel_tol: 0.004
+      largest_flux:
+        value: 87.3278879
+        unit: W/m**2
+        rel_tol: 0.005
+      surface_at_water:
+        value: 19.3333333
+        unit: degC
+        rel_tol: 1.0e-06
+      reserve:
+        value: 3.06612212
+        unit: delta_degC
+        rel_tol: 0.02
+- id: N-7011-V2
+  title: Water too cold
+  kind: cross_check
+  source: (8 + 13)/1.5 = 14 °C is below the dew point.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    surface_coefficient: 10 W/(m**2*K)
+    resistance: 0.05 m**2*K/W
+    water_temperature: 8 degC
+  expect:
+    warnings:
+    - condensation_risk
+    results:
+      surface_at_water:
+        value: 14.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-7011-V3
+  title: Two kelvin margin
+  kind: cross_check
+  source: The water may be 1.5·1 K less cold.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    surface_coefficient: 10 W/(m**2*K)
+    resistance: 0.05 m**2*K/W
+    margin: 2 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      lowest_water:
+        value: 14.4008168
+        unit: degC
+        rel_tol: 0.004
+- id: N-7011-B1
+  title: No resistance
+  kind: boundary
+  source: The surface has the temperature of the water.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    surface_coefficient: 10 W/(m**2*K)
+    resistance: 0 m**2*K/W
+  expect:
+    results:
+      lowest_water:
+        value: 17.2672112
+        unit: degC
+        rel_tol: 0.002
+- id: N-7011-R1
+  title: Very humid room
+  kind: reject
+  source: The dew point is at the air temperature.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 1
+    surface_coefficient: 10 W/(m**2*K)
+    resistance: 0.05 m**2*K/W
+  expect_error: out_of_scope

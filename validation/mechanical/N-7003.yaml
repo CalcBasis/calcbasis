@@ -1,0 +1,123 @@
+calculation: mechanical/N-7003
+cases:
+- id: N-7003-V1
+  title: 30 kg/h
+  kind: cross_check
+  source: Root search on the return temperature.
+  inputs:
+    rated_output: 1000 W
+    rated_excess: 44.5 delta_degC
+    exponent: 1.3
+    flow_temperature: 75 degC
+    room_temperature: 20 degC
+    water_flow: 30 kg/h
+  expect:
+    no_warnings: true
+    results:
+      return_temperature:
+        value: 49.3596898
+        unit: degC
+        rel_tol: 1.0e-06
+      output:
+        value: 894.633156
+        unit: W
+        rel_tol: 1.0e-06
+      excess:
+        value: 40.8473465
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_output:
+        value: 1317.0537
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-7003-V2
+  title: 900 W wanted
+  kind: cross_check
+  source: As above; then the flow from the balance.
+  inputs:
+    rated_output: 1000 W
+    rated_excess: 44.5 delta_degC
+    exponent: 1.3
+    flow_temperature: 75 degC
+    room_temperature: 20 degC
+    heat_wanted: 900 W
+  expect:
+    no_warnings: true
+    results:
+      return_temperature:
+        value: 49.6624494
+        unit: degC
+        rel_tol: 1.0e-06
+      flow:
+        value: 30.5405898
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-7003-V3
+  title: Arithmetic mean
+  kind: hand_calculation
+  source: 'At the rated output (75 + t_r)/2 − 20 = 44.5: t_r = 54 °C.'
+  inputs:
+    rated_output: 1000 W
+    rated_excess: 44.5 delta_degC
+    exponent: 1.3
+    flow_temperature: 75 degC
+    room_temperature: 20 degC
+    heat_wanted: 1000 W
+    mean: arithmetic
+  expect:
+    no_warnings: true
+    results:
+      return_temperature:
+        value: 54.0
+        unit: degC
+        rel_tol: 1.0e-06
+      flow:
+        value: 40.943055
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-7003-B1
+  title: Very large flow
+  kind: boundary
+  source: The return comes close to the flow and the heat to its largest value.
+  inputs:
+    rated_output: 1000 W
+    rated_excess: 44.5 delta_degC
+    exponent: 1.3
+    flow_temperature: 75 degC
+    room_temperature: 20 degC
+    water_flow: 1000000 kg/h
+  expect:
+    results:
+      output:
+        value: 1317.0537
+        unit: W
+        rel_tol: 0.0001
+      return_temperature:
+        value: 75.0
+        unit: degC
+        rel_tol: 0.0001
+- id: N-7003-R1
+  title: Too much heat
+  kind: reject
+  source: Not even an endless flow gives it.
+  inputs:
+    rated_output: 1000 W
+    rated_excess: 44.5 delta_degC
+    exponent: 1.3
+    flow_temperature: 75 degC
+    room_temperature: 20 degC
+    heat_wanted: 1500 W
+  expect_error: out_of_scope
+- id: N-7003-R2
+  title: Flow and heat
+  kind: reject
+  source: One fixes the other.
+  inputs:
+    rated_output: 1000 W
+    rated_excess: 44.5 delta_degC
+    exponent: 1.3
+    flow_temperature: 75 degC
+    room_temperature: 20 degC
+    heat_wanted: 900 W
+    water_flow: 30 kg/h
+  expect_error: invalid_value

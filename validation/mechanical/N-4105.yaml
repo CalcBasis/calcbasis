@@ -1,0 +1,131 @@
+calculation: mechanical/N-4105
+cases:
+- id: N-4105-V1
+  title: Vents and inlets of the same size
+  kind: published
+  source: 'Worked example of the explanation to clause 4.6.15: 23 K, 316.15 K, 35.6 m².'
+  inputs:
+    mass_flow: 60.31 kg/s
+    heat_release: 4 MW
+    layer_depth: 2.9 m
+    area_ratio: 1
+  expect:
+    no_warnings: true
+    results:
+      temperature_rise_used:
+        value: 23.0
+        unit: delta_degC
+        rel_tol: 0.002
+      effective_area:
+        value: 35.6
+        unit: m**2
+        rel_tol: 0.002
+- id: N-4105-V2
+  title: Given inlets, found by trial
+  kind: cross_check
+  source: The ratio 0.8 was assumed, the inlets set from the vents, and the calculation has to find the vents again.
+  inputs:
+    mass_flow: 20 kg/s
+    temperature_rise: 60 delta_degC
+    layer_depth: 1.5 m
+    inlet_area: 21.0935786671 m**2
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 10.1249178
+        unit: m**2
+        rel_tol: 1.0e-06
+      vent_area:
+        value: 16.8748629
+        unit: m**2
+        rel_tol: 1.0e-06
+      inlet_speed:
+        value: 0.790129875
+        unit: m/s
+        rel_tol: 1.0e-06
+      vent_flow:
+        value: 72280.4025
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4105-V3
+  title: Other coefficients
+  kind: hand_calculation
+  source: The effective area stays, the areas change.
+  inputs:
+    mass_flow: 20 kg/s
+    temperature_rise: 60 delta_degC
+    layer_depth: 1.5 m
+    area_ratio: 0.8
+    vent_coefficient: 0.5
+    inlet_coefficient: 0.7
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 10.1249178
+        unit: m**2
+        rel_tol: 1.0e-06
+      vent_area:
+        value: 20.2498355
+        unit: m**2
+        rel_tol: 1.0e-06
+      inlets_needed:
+        value: 18.0802103
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4105-B1
+  title: Air enters freely
+  kind: boundary
+  source: 'Ratio 0: only the vents hold the smoke back, (M/ρ_0)·T/√(2·g·d_b·Δt·T_0).'
+  inputs:
+    mass_flow: 20 kg/s
+    temperature_rise: 60 delta_degC
+    layer_depth: 1.5 m
+    area_ratio: 0
+  expect:
+    results:
+      effective_area:
+        value: 8.18213085
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4105-P1
+  title: Small doors
+  kind: hand_calculation
+  source: Vents four times as large as the inlets.
+  inputs:
+    mass_flow: 20 kg/s
+    temperature_rise: 300 delta_degC
+    layer_depth: 6 m
+    area_ratio: 4
+  expect:
+    warnings:
+    - inlet_speed
+    results:
+      inlets_needed:
+        value: 3.82143211
+        unit: m**2
+        rel_tol: 1.0e-06
+      inlet_speed:
+        value: 4.36136668
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-4105-R1
+  title: Inlets far too small
+  kind: reject
+  source: No vent can draw the smoke through 1 m² of inlets.
+  inputs:
+    mass_flow: 20 kg/s
+    temperature_rise: 60 delta_degC
+    layer_depth: 1.5 m
+    inlet_area: 1 m**2
+  expect_error: out_of_scope
+- id: N-4105-R2
+  title: Inlets left out
+  kind: reject
+  source: They change the result.
+  inputs:
+    mass_flow: 60.31 kg/s
+    heat_release: 4 MW
+    layer_depth: 2.9 m
+  expect_error: missing_input

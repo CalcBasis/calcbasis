@@ -1,0 +1,146 @@
+calculation: mechanical/U-1102
+cases:
+- id: U-1102-V1
+  title: Methane burnt to steam
+  kind: hand_calculation
+  source: '−393.51 − 2·241.826 + 74.6 = −802.562 kJ/mol; 1 kmol/h: 802562/3600 kW.'
+  inputs:
+    species:
+    - coefficient: -1
+      formation_enthalpy: -74.6 kJ/mol
+      molar_mass: 16.043 g/mol
+    - coefficient: -2
+      formation_enthalpy: 0 kJ/mol
+      molar_mass: 31.998 g/mol
+    - coefficient: 1
+      formation_enthalpy: -393.51 kJ/mol
+      molar_mass: 44.009 g/mol
+    - coefficient: 2
+      formation_enthalpy: -241.826 kJ/mol
+      molar_mass: 18.015 g/mol
+    reacted: 1 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      reaction_heat:
+        value: -802.562
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      per_key:
+        value: -802.562
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      per_mass:
+        value: 50025.681
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 222.933889
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-1102-V2
+  title: Ammonia synthesis per mole of hydrogen
+  kind: hand_calculation
+  source: 2·(−45.94) = −91.88 for 3 mol H2.
+  inputs:
+    species:
+    - coefficient: -3
+      formation_enthalpy: 0 kJ/mol
+    - coefficient: -1
+      formation_enthalpy: 0 kJ/mol
+    - coefficient: 2
+      formation_enthalpy: -45.94 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      reaction_heat:
+        value: -91.88
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      per_key:
+        value: -30.6266667
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: U-1102-V3
+  title: Steam reforming takes up heat
+  kind: hand_calculation
+  source: −110.535 + 74.6 + 241.826 = 205.891 kJ/mol.
+  inputs:
+    species:
+    - coefficient: -1
+      formation_enthalpy: -74.6 kJ/mol
+      molar_mass: 16.043 g/mol
+    - coefficient: -1
+      formation_enthalpy: -241.826 kJ/mol
+      molar_mass: 18.015 g/mol
+    - coefficient: 1
+      formation_enthalpy: -110.535 kJ/mol
+      molar_mass: 28.01 g/mol
+    - coefficient: 3
+      formation_enthalpy: 0 kJ/mol
+      molar_mass: 2.016 g/mol
+    reacted: 100 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      reaction_heat:
+        value: 205.891
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: -5719.19444
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-1102-B1
+  title: Shift of an isomer without heat
+  kind: boundary
+  source: Equal enthalpies of formation.
+  inputs:
+    species:
+    - coefficient: -1
+      formation_enthalpy: -100 kJ/mol
+      molar_mass: 58.1 g/mol
+    - coefficient: 1
+      formation_enthalpy: -100 kJ/mol
+      molar_mass: 58.1 g/mol
+    reacted: 0 kmol/h
+  expect:
+    results:
+      reaction_heat:
+        value: 0.0
+        unit: kJ/mol
+        abs_tol: 1.0e-09
+      heat_flow:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: U-1102-R1
+  title: Equation not balanced
+  kind: reject
+  source: One mole of oxygen is missing.
+  inputs:
+    species:
+    - coefficient: -1
+      formation_enthalpy: -74.6 kJ/mol
+      molar_mass: 16.043 g/mol
+    - coefficient: -1
+      formation_enthalpy: 0 kJ/mol
+      molar_mass: 31.998 g/mol
+    - coefficient: 1
+      formation_enthalpy: -393.51 kJ/mol
+      molar_mass: 44.009 g/mol
+    - coefficient: 2
+      formation_enthalpy: -241.826 kJ/mol
+      molar_mass: 18.015 g/mol
+  expect_error: invalid_value
+- id: U-1102-R2
+  title: Product in the first row
+  kind: reject
+  source: The key must be used.
+  inputs:
+    species:
+    - coefficient: 1
+      formation_enthalpy: -393.51 kJ/mol
+    - coefficient: -1
+      formation_enthalpy: 0 kJ/mol
+  expect_error: invalid_value

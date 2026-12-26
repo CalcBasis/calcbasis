@@ -1,0 +1,103 @@
+calculation: mechanical/U-5012
+cases:
+- id: U-5012-V1
+  title: From one litre to one cubic metre
+  kind: hand_calculation
+  source: 'H = D: a = 5/D; a thousand times the volume leaves a tenth.'
+  inputs:
+    volume_small: 1 L
+    volume_large: 1 m**3
+    time_small: 1 h
+    difference: 40 delta_degC
+    heat_transfer_small: 300 W/(m**2*K)
+    heat_transfer_large: 300 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      specific_area_small:
+        value: 46.1317537
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      release_small:
+        value: 553.581045
+        unit: W/L
+        rel_tol: 1.0e-06
+      release_large:
+        value: 55.3581045
+        unit: W/L
+        rel_tol: 1.0e-06
+      time_large:
+        value: 10.0
+        unit: h
+        rel_tol: 1.0e-06
+      coil_needed:
+        value: 41.5185783
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: U-5012-V2
+  title: Other shape, coil and lower coefficient
+  kind: hand_calculation
+  source: Side and bottom of both cylinders added up, 3 m² of coil.
+  inputs:
+    volume_small: 10 L
+    volume_large: 4 m**3
+    height_ratio_small: 1.2
+    height_ratio_large: 1.5
+    heat_transfer_small: 400 W/(m**2*K)
+    heat_transfer_large: 250 W/(m**2*K)
+    coil_area: 3 m**2
+    time_small: 0.5 h
+  expect:
+    no_warnings: true
+    results:
+      specific_area_small:
+        value: 21.9956664
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+      specific_area_large:
+        value: 3.85489676
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+      time_large:
+        value: 4.56472227
+        unit: h
+        rel_tol: 1.0e-06
+      coil_needed:
+        value: 128.352678
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: U-5012-B1
+  title: Same size
+  kind: boundary
+  source: Nothing changes.
+  inputs:
+    volume_small: 1 m**3
+    volume_large: 1 m**3
+    time_small: 2 h
+  expect:
+    results:
+      area_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_large:
+        value: 2.0
+        unit: h
+        rel_tol: 1.0e-06
+      coil_needed:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-09
+- id: U-5012-R1
+  title: Only one coefficient
+  kind: reject
+  source: Both or none.
+  inputs:
+    volume_small: 1 L
+    volume_large: 1 m**3
+    heat_transfer_small: 300 W/(m**2*K)
+  expect_error: missing_input

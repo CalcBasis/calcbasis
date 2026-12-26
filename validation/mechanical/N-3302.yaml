@@ -1,0 +1,154 @@
+calculation: mechanical/N-3302
+cases:
+- id: N-3302-V1
+  title: Room with five persons
+  kind: hand_calculation
+  source: 5·10⁶ + 0.625·10⁶ particles per minute in 130 m³.
+  inputs:
+    floor_area: 50 m**2
+    room_height: 2.6 m
+    allowed: 352000 1/m**3
+    persons: 5
+    person_emission: 1000000 1/min
+    surface_emission: 12500 1/(m**2*min)
+    outdoor_particles: 1e8 1/m**3
+    prefilter_efficiency: 0.5
+  expect:
+    no_warnings: true
+    results:
+      generation:
+        value: 43269.2308
+        unit: 1/(m**3*min)
+        rel_tol: 1.0e-06
+      supply_particles:
+        value: 5070.4
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 7.48322958
+        unit: 1/h
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 972.819846
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fresh_flow:
+        value: 194.563969
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      recovery_time:
+        value: 36.9239254
+        unit: min
+        rel_tol: 1.0e-06
+- id: N-3302-V2
+  title: The balance closes
+  kind: cross_check
+  source: 'Course of the particles by Runge-Kutta: after a long time the room has the allowed number.'
+  inputs:
+    floor_area: 50 m**2
+    room_height: 2.6 m
+    allowed: 352000 1/m**3
+    persons: 5
+    person_emission: 1000000 1/min
+    surface_emission: 12500 1/(m**2*min)
+    outdoor_particles: 1e8 1/m**3
+    prefilter_efficiency: 0
+    fresh_share: 0
+    final_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      air_changes:
+        value: 7.37543706
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3302-V3
+  title: Unidirectional flow
+  kind: hand_calculation
+  source: '0.45 m/s over 20 m²: 32 400 m³/h.'
+  inputs:
+    flow: unidirectional
+    floor_area: 20 m**2
+    room_height: 2.5 m
+    velocity: 0.45 m/s
+  expect:
+    no_warnings: true
+    results:
+      supply_flow:
+        value: 32400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 648.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3302-P1
+  title: Clean class with persons
+  kind: hand_calculation
+  source: '20 000 particles allowed: more than 100 air changes.'
+  inputs:
+    floor_area: 50 m**2
+    room_height: 2.6 m
+    allowed: 20000 1/m**3
+    persons: 5
+    person_emission: 1000000 1/min
+    surface_emission: 12500 1/(m**2*min)
+    outdoor_particles: 1e8 1/m**3
+    prefilter_efficiency: 0.5
+    final_efficiency: 1
+  expect:
+    warnings:
+    - many_changes
+    results:
+      air_changes:
+        value: 129.807692
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3302-B1
+  title: Perfect filter
+  kind: boundary
+  source: The supply air has no particles.
+  inputs:
+    floor_area: 50 m**2
+    room_height: 2.6 m
+    allowed: 352000 1/m**3
+    persons: 5
+    person_emission: 1000000 1/min
+    surface_emission: 12500 1/(m**2*min)
+    outdoor_particles: 1e8 1/m**3
+    prefilter_efficiency: 0.5
+    final_efficiency: 1
+  expect:
+    results:
+      supply_particles:
+        value: 0.0
+        unit: 1/m**3
+        abs_tol: 1.0e-09
+      air_changes:
+        value: 7.37543706
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3302-R1
+  title: Poor filters
+  kind: reject
+  source: The supply air is dirtier than allowed.
+  inputs:
+    floor_area: 50 m**2
+    room_height: 2.6 m
+    allowed: 352000 1/m**3
+    persons: 5
+    person_emission: 1000000 1/min
+    surface_emission: 12500 1/(m**2*min)
+    outdoor_particles: 1e8 1/m**3
+    prefilter_efficiency: 0.5
+    final_efficiency: 0.9
+  expect_error: out_of_scope
+- id: N-3302-R2
+  title: No velocity
+  kind: reject
+  source: Unidirectional flow needs it.
+  inputs:
+    flow: unidirectional
+    floor_area: 20 m**2
+    room_height: 2.5 m
+  expect_error: missing_input

@@ -1,0 +1,140 @@
+calculation: mechanical/N-7006
+cases:
+- id: N-7006-V1
+  title: Living room
+  kind: hand_calculation
+  source: 1.2·1200/20 = 72 W/m²; 18 + 9.82·0.72^0.969.
+  inputs:
+    load: 1200 W
+    area: 20 m**2
+    furniture_factor: 1.2
+    room_temperature: 18 degC
+  expect:
+    no_warnings: true
+    results:
+      needed_flux:
+        value: 72.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 25.1427702
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_limit:
+        value: 29.0
+        unit: degC
+        rel_tol: 1.0e-06
+      largest_flux:
+        value: 112.423678
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      extra_heat:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+- id: N-7006-V2
+  title: Too much for the floor
+  kind: hand_calculation
+  source: 150 W/m² would need 34.5 °C; the rest comes from elsewhere.
+  inputs:
+    load: 3000 W
+    area: 20 m**2
+    room_temperature: 20 degC
+  expect:
+    warnings:
+    - floor_too_warm
+    results:
+      needed_flux:
+        value: 150.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 34.5460112
+        unit: degC
+        rel_tol: 1.0e-06
+      extra_heat:
+        value: 1172.11225
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-7006-V3
+  title: Heat from the floor above
+  kind: hand_calculation
+  source: 1200 − 200 = 1000 W.
+  inputs:
+    load: 1200 W
+    area: 20 m**2
+    furniture_factor: 1.2
+    room_temperature: 18 degC
+    heat_from_above: 200 W
+  expect:
+    no_warnings: true
+    results:
+      heat_from_surface:
+        value: 1000.0
+        unit: W
+        rel_tol: 1.0e-06
+      needed_flux:
+        value: 60.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-7006-V4
+  title: Cooled floor
+  kind: hand_calculation
+  source: 26 − 0.171·40^0.989.
+  inputs:
+    use: floor_cooling
+    load: 800 W
+    area: 20 m**2
+    room_temperature: 26 degC
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 19.4319955
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-7006-V5
+  title: Cooled ceiling
+  kind: hand_calculation
+  source: 26 − 0.175·60^0.976.
+  inputs:
+    use: ceiling_cooling
+    load: 1200 W
+    area: 20 m**2
+    room_temperature: 26 degC
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 16.482702
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-7006-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: The heat per area for 29 °C.
+  inputs:
+    load: 1827.887751351357 W
+    area: 20 m**2
+    room_temperature: 20 degC
+  expect:
+    results:
+      surface_temperature:
+        value: 29.0
+        unit: degC
+        rel_tol: 1.0e-06
+      extra_heat:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+- id: N-7006-R1
+  title: Heat from above is enough
+  kind: reject
+  source: Nothing is left to give.
+  inputs:
+    load: 1200 W
+    area: 20 m**2
+    furniture_factor: 1.2
+    room_temperature: 18 degC
+    heat_from_above: 1300 W
+  expect_error: out_of_scope

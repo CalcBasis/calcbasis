@@ -1,0 +1,124 @@
+calculation: mechanical/N-6202
+cases:
+- id: N-6202-V1
+  title: Low pressure supply duct
+  kind: hand_calculation
+  source: 0.1056·400^0.65 = 5.19 m³/(h·m²).
+  inputs:
+    pressure: 400 Pa
+    surface: 200 m**2
+    system_flow: 20000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.1056
+        unit: '1'
+        rel_tol: 1.0e-06
+      specific_leakage:
+        value: 5.18803518
+        unit: m**3/(h*m**2)
+        rel_tol: 1.0e-06
+      allowed_leakage:
+        value: 1037.60704
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      share:
+        value: 0.0518803518
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6202-V2
+  title: Smoke exhaust duct
+  kind: published
+  source: 'GB 51251, clause 6.3.3 (5): smoke exhaust ducts count as medium pressure.'
+  inputs:
+    service: smoke_exhaust
+    pressure: 400 Pa
+    surface: 100 m**2
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.0352
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_leakage:
+        value: 172.934506
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-6202-V3
+  title: Round duct with high pressure
+  kind: hand_calculation
+  source: Half of 0.0117·2000^0.65.
+  inputs:
+    duct: round_metal
+    pressure: 2000 Pa
+    surface: 50 m**2
+    measured_leakage: 50 m**3/h
+  expect:
+    warnings:
+    - test_failed
+    results:
+      coefficient:
+        value: 0.0117
+        unit: '1'
+        rel_tol: 1.0e-06
+      specific_leakage:
+        value: 0.818135737
+        unit: m**3/(h*m**2)
+        rel_tol: 1.0e-06
+      use:
+        value: 1.22229106
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6202-V4
+  title: Plastic duct that passes
+  kind: hand_calculation
+  source: Half of the low pressure value.
+  inputs:
+    duct: non_metal
+    pressure: 300 Pa
+    surface: 80 m**2
+    measured_leakage: 100 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.580961396
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6202-B1
+  title: Highest low pressure
+  kind: boundary
+  source: 500 Pa belongs to the low class.
+  inputs:
+    pressure: 500 Pa
+    surface: 1 m**2
+  expect:
+    results:
+      coefficient:
+        value: 0.1056
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6202-B2
+  title: Highest medium pressure
+  kind: boundary
+  source: 1500 Pa belongs to the medium class.
+  inputs:
+    pressure: 1500 Pa
+    surface: 1 m**2
+  expect:
+    results:
+      coefficient:
+        value: 0.0352
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6202-R1
+  title: Leaks more than it moves
+  kind: reject
+  source: 100 m³/h through 1000 m².
+  inputs:
+    pressure: 500 Pa
+    surface: 1000 m**2
+    system_flow: 100 m**3/h
+  expect_error: out_of_scope

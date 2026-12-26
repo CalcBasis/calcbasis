@@ -1,0 +1,112 @@
+calculation: mechanical/U-5011
+cases:
+- id: U-5011-V1
+  title: Toluene boiling at the atmosphere
+  kind: hand_calculation
+  source: 500 kW over 360 kJ/kg = 5000 kg/h; ideal gas; mean difference of 85.6 and 75.6 K.
+  inputs:
+    heat_released: 500 kW
+    evaporation_heat: 360 kJ/kg
+    molar_mass: 92.14 g/mol
+    boiling_temperature: 110.6 degC
+    riser_diameter: 300 mm
+    vessel_diameter: 2 m
+    water_in: 25 degC
+    water_out: 35 degC
+    condenser_coefficient: 500 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      vapour_flow:
+        value: 5000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      condenser_duty:
+        value: 500.0
+        unit: kW
+        rel_tol: 1.0e-06
+      vapour_volume:
+        value: 1708.78632
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      riser_velocity:
+        value: 6.7151059
+        unit: m/s
+        rel_tol: 1.0e-06
+      surface_velocity:
+        value: 0.151089883
+        unit: m/s
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 80.4965025
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      condenser_area:
+        value: 12.4229
+        unit: m**2
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 42959.4272
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: U-5011-V2
+  title: Jacket helps, condensate subcooled by 30 K
+  kind: hand_calculation
+  source: 300 kW over 400 + 2·30 kJ/kg.
+  inputs:
+    heat_released: 380 kW
+    heat_jacket: 80 kW
+    evaporation_heat: 400 kJ/kg
+    liquid_specific_heat: 2 kJ/(kg*K)
+    subcooling: 30 delta_degC
+    boiling_temperature: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      vapour_flow:
+        value: 2347.82609
+        unit: kg/h
+        rel_tol: 1.0e-06
+      condenser_duty:
+        value: 300.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-5011-B1
+  title: No jacket, condensate at the boiling point
+  kind: boundary
+  source: The defaults.
+  inputs:
+    heat_released: 100 kW
+    evaporation_heat: 360 kJ/kg
+    boiling_temperature: 80 degC
+  expect:
+    results:
+      vapour_flow:
+        value: 1000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      condenser_duty:
+        value: 100.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-5011-R1
+  title: Jacket takes all the heat
+  kind: reject
+  source: Nothing boils.
+  inputs:
+    heat_released: 100 kW
+    heat_jacket: 100 kW
+    evaporation_heat: 360 kJ/kg
+    boiling_temperature: 80 degC
+  expect_error: out_of_scope
+- id: U-5011-R2
+  title: Water hotter than the vapour
+  kind: reject
+  source: Condensation is not possible.
+  inputs:
+    heat_released: 100 kW
+    evaporation_heat: 360 kJ/kg
+    boiling_temperature: 40 degC
+    water_in: 25 degC
+    water_out: 45 degC
+  expect_error: invalid_value

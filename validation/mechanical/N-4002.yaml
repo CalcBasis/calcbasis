@@ -1,0 +1,122 @@
+calculation: mechanical/N-4002
+cases:
+- id: N-4002-V1
+  title: Three-storey space in a shop
+  kind: published
+  source: 'Worked example of the explanation to clause 4.6.11 to 4.6.13: Z_1 = 3.97 m, 60.31 kg/s, 45.97 K, 58.1 m³/s.'
+  inputs:
+    heat_release: 4 MW
+    height: 11.1 m
+  expect:
+    no_warnings: true
+    results:
+      flame_limit:
+        value: 3.97
+        unit: m
+        rel_tol: 0.001
+      mass_flow:
+        value: 60.31
+        unit: kg/s
+        rel_tol: 0.001
+      temperature_rise:
+        value: 45.97
+        unit: delta_degC
+        rel_tol: 0.001
+      volume_flow:
+        value: 209160.0
+        unit: m**3/h
+        rel_tol: 0.001
+      convective:
+        value: 2800.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-4002-V2
+  title: The same with vents and cold air
+  kind: hand_calculation
+  source: Half of the heat counts; volume at −5 °C outdoors.
+  inputs:
+    heat_release: 4 MW
+    height: 11.1 m
+    exhaust: natural
+    ambient_temperature: -5 degC
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 60.3133759
+        unit: kg/s
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 22.9822754
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 17.9822754
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 179694.733
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4002-B1
+  title: At the tip of the flames
+  kind: boundary
+  source: 'Z = Z_1: the equation for the flames, 0.032·Q_c^0.6·Z.'
+  inputs:
+    heat_release: 4 MW
+    height: 3 m
+  expect:
+    warnings:
+    - flames_in_layer
+    results:
+      mass_flow:
+        value: 11.2348183
+        unit: kg/s
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 246.757639
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 266.757639
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 62075.0217
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4002-P1
+  title: Small fire in a high hall
+  kind: hand_calculation
+  source: '0.5 MW, 14 m: the smoke has cooled down.'
+  inputs:
+    heat_release: 0.5 MW
+    height: 14 m
+  expect:
+    warnings:
+    - cold_smoke
+    results:
+      mass_flow:
+        value: 41.3206308
+        unit: kg/s
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 8.38648022
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      smoke_temperature:
+        value: 28.3864802
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 127508.213
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4002-R1
+  title: Layer almost on the fire
+  kind: reject
+  source: The smoke would be hotter than flames.
+  inputs:
+    heat_release: 4 MW
+    height: 0.2 m
+  expect_error: out_of_scope
