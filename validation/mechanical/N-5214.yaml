@@ -1,0 +1,166 @@
+calculation: mechanical/N-5214
+cases:
+- id: N-5214-V1
+  title: Fresh air unit that dries the air
+  kind: cross_check
+  source: 'Humidity from PsychroLib: 157.6 kg/h of water for 25 kW.'
+  inputs:
+    inlet_temperature: 33 degC
+    inlet_relative_humidity: 0.7
+    outlet_temperature: 18 degC
+    outlet_relative_humidity: 0.9
+    air_flow: 2 kg/s
+    compressor_power: 22 kW
+    fan_power: 3 kW
+  expect:
+    no_warnings: true
+    results:
+      water:
+        value: 77.7140378
+        unit: kg/h
+        rel_tol: 1.0e-06
+      total_power:
+        value: 25.0
+        unit: kW
+        rel_tol: 1.0e-06
+      removal_efficiency:
+        value: 3.10856151
+        unit: kg/(kW*h)
+        rel_tol: 1.0e-06
+      cooling:
+        value: 86.1429099
+        unit: kW
+        rel_tol: 1.0e-06
+      latent:
+        value: 53.989669
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 3.4457164
+        unit: '1'
+        rel_tol: 1.0e-06
+      latent_ratio:
+        value: 2.15958676
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5214-V2
+  title: Wheel with heat for the regeneration
+  kind: cross_check
+  source: Heat of 15 kW counted with a ratio of 0.9, so 22.67 kW in all; the air leaves warmer than it came.
+  inputs:
+    inlet_temperature: 30 degC
+    inlet_relative_humidity: 0.8
+    outlet_temperature: 25 degC
+    outlet_relative_humidity: 0.45
+    air_flow: 1.5 kg/s
+    compressor_power: 4 kW
+    fan_power: 2 kW
+    heat_input: 15 kW
+    heat_cop: 0.9
+  expect:
+    no_warnings: true
+    results:
+      total_power:
+        value: 22.6666667
+        unit: kW
+        rel_tol: 1.0e-06
+      water:
+        value: 68.5503361
+        unit: kg/h
+        rel_tol: 1.0e-06
+      removal_efficiency:
+        value: 3.02427953
+        unit: kg/(kW*h)
+        rel_tol: 1.0e-06
+- id: N-5214-V3
+  title: Energy for a season
+  kind: cross_check
+  source: 20 000 kg of water at this rate.
+  inputs:
+    inlet_temperature: 33 degC
+    inlet_relative_humidity: 0.7
+    outlet_temperature: 18 degC
+    outlet_relative_humidity: 0.9
+    air_flow: 2 kg/s
+    compressor_power: 22 kW
+    fan_power: 3 kW
+    season_water: 20000 kg
+  expect:
+    no_warnings: true
+    results:
+      season_energy:
+        value: 6433.84405
+        unit: kW*h
+        rel_tol: 1.0e-06
+      season_hours:
+        value: 257.353762
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-5214-B1
+  title: Fans not counted
+  kind: boundary
+  source: 'Only the compressors: the value is better.'
+  inputs:
+    inlet_temperature: 33 degC
+    inlet_relative_humidity: 0.7
+    outlet_temperature: 18 degC
+    outlet_relative_humidity: 0.9
+    air_flow: 2 kg/s
+    compressor_power: 22 kW
+  expect:
+    results:
+      total_power:
+        value: 22.0
+        unit: kW
+        rel_tol: 1.0e-06
+      removal_efficiency:
+        value: 3.53245626
+        unit: kg/(kW*h)
+        rel_tol: 1.0e-06
+- id: N-5214-P1
+  title: Air that leaves warm
+  kind: hand_calculation
+  source: The outlet of the wheel is warmer than its inlet.
+  inputs:
+    inlet_temperature: 26 degC
+    inlet_relative_humidity: 0.7
+    outlet_temperature: 35 degC
+    outlet_relative_humidity: 0.2
+    air_flow: 1 kg/s
+    compressor_power: 0 kW
+    fan_power: 1.5 kW
+    heat_input: 20 kW
+  expect:
+    warnings:
+    - outlet_warmer
+    results:
+      total_power:
+        value: 21.5
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-5214-R1
+  title: Air that is not dried
+  kind: reject
+  source: The same state before and behind.
+  inputs:
+    inlet_temperature: 33 degC
+    inlet_relative_humidity: 0.7
+    outlet_temperature: 33 degC
+    outlet_relative_humidity: 0.7
+    air_flow: 2 kg/s
+    compressor_power: 22 kW
+    fan_power: 3 kW
+  expect_error: out_of_scope
+- id: N-5214-R2
+  title: Unit without energy
+  kind: reject
+  source: No power at all.
+  inputs:
+    inlet_temperature: 33 degC
+    inlet_relative_humidity: 0.7
+    outlet_temperature: 18 degC
+    outlet_relative_humidity: 0.9
+    air_flow: 2 kg/s
+    compressor_power: 0 kW
+    fan_power: 0 kW
+  expect_error: out_of_scope

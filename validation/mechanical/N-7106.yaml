@@ -1,0 +1,155 @@
+calculation: mechanical/N-7106
+cases:
+- id: N-7106-V1
+  title: Direct return
+  kind: hand_calculation
+  source: 'Third loop: 12 + 12 + 30 = 54 kPa; first loop 40 kPa.'
+  inputs:
+    branches:
+    - supply_loss: 5 kPa
+      branch_loss: 30 kPa
+      return_loss: 5 kPa
+    - supply_loss: 4 kPa
+      branch_loss: 30 kPa
+      return_loss: 4 kPa
+    - supply_loss: 3 kPa
+      branch_loss: 30 kPa
+      return_loss: 3 kPa
+    plant_loss: 60 kPa
+  expect:
+    warnings:
+    - not_balanced
+    results:
+      index_loss:
+        value: 114.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      pump_pressure:
+        value: 119.7
+        unit: kPa
+        rel_tol: 1.0e-06
+      pump_head:
+        value: 12.2060031
+        unit: m
+        rel_tol: 1.0e-06
+      index_branch:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      network_loss:
+        value: 54.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_loss:
+        value: 40.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      imbalance:
+        value: 25.9259259
+        unit: percent
+        rel_tol: 1.0e-06
+- id: N-7106-V2
+  title: Reverse return
+  kind: hand_calculation
+  source: 'Loops: 5 + 12 + 30 = 47, 9 + 9 + 30 = 48, 12 + 5 + 30 = 47 kPa.'
+  inputs:
+    branches:
+    - supply_loss: 5 kPa
+      branch_loss: 30 kPa
+      return_loss: 3 kPa
+    - supply_loss: 4 kPa
+      branch_loss: 30 kPa
+      return_loss: 4 kPa
+    - supply_loss: 3 kPa
+      branch_loss: 30 kPa
+      return_loss: 5 kPa
+    arrangement: reverse
+    margin: 0
+  expect:
+    no_warnings: true
+    results:
+      network_loss:
+        value: 48.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      index_branch:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_loss:
+        value: 47.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      pump_pressure:
+        value: 48.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      imbalance:
+        value: 2.08333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: N-7106-V3
+  title: The near unit rules
+  kind: hand_calculation
+  source: An air handler with 60 kPa next to the plant.
+  inputs:
+    branches:
+    - supply_loss: 5 kPa
+      branch_loss: 60 kPa
+      return_loss: 5 kPa
+    - supply_loss: 4 kPa
+      branch_loss: 30 kPa
+      return_loss: 4 kPa
+    - supply_loss: 3 kPa
+      branch_loss: 30 kPa
+      return_loss: 3 kPa
+    plant_loss: 60 kPa
+  expect:
+    warnings:
+    - not_balanced
+    results:
+      index_branch:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_loss:
+        value: 130.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: N-7106-B1
+  title: One unit
+  kind: boundary
+  source: Both arrangements are the same.
+  inputs:
+    branches:
+    - supply_loss: 5 kPa
+      branch_loss: 30 kPa
+      return_loss: 5 kPa
+    arrangement: reverse
+  expect:
+    results:
+      network_loss:
+        value: 40.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      imbalance:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: N-7106-R1
+  title: Branch without loss
+  kind: reject
+  source: 0 kPa.
+  inputs:
+    branches:
+    - supply_loss: 5 kPa
+      branch_loss: 0 kPa
+      return_loss: 5 kPa
+  expect_error: out_of_scope
+- id: N-7106-R2
+  title: No branches
+  kind: reject
+  source: The table is missing.
+  inputs:
+    plant_loss: 60 kPa
+  expect_error: missing_input

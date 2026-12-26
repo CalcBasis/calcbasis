@@ -1,0 +1,145 @@
+calculation: mechanical/N-7112
+cases:
+- id: N-7112-V1
+  title: Radiator heating at 75/50 °C
+  kind: hand_calculation
+  source: Shaft power 80/3600·1000·9.80665·15/0.7 W, over 0.88; limit 0.003858·(17 + 3.45)/25.
+  inputs:
+    pumps: &id001
+    - number: 1
+      flow: 80 m**3/h
+      head: 15 m
+      efficiency: 0.7
+    heat_load: 2000 kW
+    temperature_difference: 25 delta_degC
+    pipe_length: 300 m
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 0.00265331439
+        unit: '1'
+        rel_tol: 0.0005
+      limit:
+        value: 0.003155844
+        unit: '1'
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 5.30662879
+        unit: kW
+        rel_tol: 0.0005
+      length_factor:
+        value: 0.0115
+        unit: 1/m
+        rel_tol: 1.0e-06
+      flow_factor:
+        value: 0.003858
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.840762216
+        unit: '1'
+        rel_tol: 0.0005
+- id: N-7112-V2
+  title: Two stages and 600 m
+  kind: hand_calculation
+  source: B = 21, α = 0.003833 + 3.067/600 = 0.008945; the larger pump gives A.
+  inputs:
+    pumps:
+    - number: 2
+      flow: 50 m**3/h
+      head: 10 m
+      efficiency: 0.65
+    - number: 2
+      flow: 45 m**3/h
+      head: 8 m
+      efficiency: 0.65
+    heat_load: 2000 kW
+    temperature_difference: 25 delta_degC
+    pipe_length: 600 m
+    stages: secondary
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 0.0044559892
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 0.00894466667
+        unit: 1/m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.00409624615
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7112-V3
+  title: Pump far too strong
+  kind: hand_calculation
+  source: 40 m.
+  inputs:
+    pumps:
+    - number: 1
+      flow: 80 m**3/h
+      head: 40 m
+      efficiency: 0.6
+    heat_load: 2000 kW
+    temperature_difference: 25 delta_degC
+    pipe_length: 300 m
+  expect:
+    warnings:
+    - above_limit
+    results:
+      ratio:
+        value: 0.008256
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7112-B1
+  title: 400 m
+  kind: boundary
+  source: 'α is continuous: 0.003833 + 3.067/400 = 0.0115, which shows the misprint 0.0015.'
+  inputs:
+    pumps: *id001
+    heat_load: 2000 kW
+    temperature_difference: 25 delta_degC
+    pipe_length: 400 m
+  expect:
+    results:
+      length_factor:
+        value: 0.0115
+        unit: 1/m
+        rel_tol: 0.0001
+- id: N-7112-B2
+  title: 1000 m
+  kind: boundary
+  source: 0.003833 + 0.003067 = 0.0069.
+  inputs:
+    pumps: *id001
+    heat_load: 2000 kW
+    temperature_difference: 25 delta_degC
+    pipe_length: 1000 m
+  expect:
+    results:
+      length_factor:
+        value: 0.0069
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: N-7112-R1
+  title: Load slip
+  kind: reject
+  source: 2 kW for a pump of 80 m³/h.
+  inputs:
+    pumps: *id001
+    heat_load: 2 kW
+    temperature_difference: 25 delta_degC
+    pipe_length: 300 m
+  expect_error: out_of_scope
+- id: N-7112-R2
+  title: No pumps
+  kind: reject
+  source: The table is missing.
+  inputs:
+    heat_load: 2000 kW
+    temperature_difference: 25 delta_degC
+    pipe_length: 300 m
+  expect_error: missing_input

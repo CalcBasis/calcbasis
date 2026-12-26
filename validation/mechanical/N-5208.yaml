@@ -1,0 +1,147 @@
+calculation: mechanical/N-5208
+cases:
+- id: N-5208-V1
+  title: Office zone
+  kind: hand_calculation
+  source: 3600·5/(1.2·1.01·10) = 1485 m³/h; 30 % of it.
+  inputs:
+    sensible_load: 5 kW
+    room_temperature: 25 degC
+    supply_temperature: 15 degC
+  expect:
+    no_warnings: true
+    results:
+      maximum_flow:
+        value: 1485.14851
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_flow:
+        value: 445.544554
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      share:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      overcooling:
+        value: 1.5
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-5208-V2
+  title: Reheat in winter
+  kind: hand_calculation
+  source: '1.5 kW on 446 m³/h: 10 K above 20 °C, and the coil also warms the air from 15 to 20 °C.'
+  inputs:
+    sensible_load: 5 kW
+    room_temperature: 25 degC
+    supply_temperature: 15 degC
+    heating_load: 1.5 kW
+  expect:
+    warnings:
+    - warm_air
+    results:
+      warm_temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+      reheat:
+        value: 2.25
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-5208-V3
+  title: Fresh air rules
+  kind: hand_calculation
+  source: 300 m³/h with 40 % fresh air need 750 m³/h.
+  inputs:
+    sensible_load: 5 kW
+    room_temperature: 25 degC
+    supply_temperature: 15 degC
+    fresh_flow: 300 m**3/h
+    fresh_share: 0.4
+    heating_load: 1.5 kW
+  expect:
+    no_warnings: true
+    results:
+      fresh_minimum:
+        value: 750.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_flow:
+        value: 750.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      share:
+        value: 0.505
+        unit: '1'
+        rel_tol: 1.0e-06
+      warm_temperature:
+        value: 25.9405941
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-5208-V4
+  title: Hardly any control range
+  kind: hand_calculation
+  source: 1250 of 1485 m³/h.
+  inputs:
+    sensible_load: 5 kW
+    room_temperature: 25 degC
+    supply_temperature: 15 degC
+    fresh_flow: 1250 m**3/h
+  expect:
+    warnings:
+    - narrow_range
+    results:
+      share:
+        value: 0.841666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5208-B1
+  title: Constant flow
+  kind: boundary
+  source: The smallest flow is the largest.
+  inputs:
+    sensible_load: 5 kW
+    room_temperature: 25 degC
+    supply_temperature: 15 degC
+    minimum_share: 1
+  expect:
+    warnings:
+    - narrow_range
+    results:
+      share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      overcooling:
+        value: 5.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-5208-R1
+  title: Fresh air above the cooling air
+  kind: reject
+  source: 2000 of 1485 m³/h.
+  inputs:
+    sensible_load: 5 kW
+    room_temperature: 25 degC
+    supply_temperature: 15 degC
+    fresh_flow: 2000 m**3/h
+  expect_error: out_of_scope
+- id: N-5208-R2
+  title: Warm supply air
+  kind: reject
+  source: 25 °C cannot cool.
+  inputs:
+    sensible_load: 5 kW
+    room_temperature: 25 degC
+    supply_temperature: 25 degC
+  expect_error: out_of_scope
+- id: N-5208-R3
+  title: Heat too large for the flow
+  kind: reject
+  source: 20 kW on 446 m³/h.
+  inputs:
+    sensible_load: 5 kW
+    room_temperature: 25 degC
+    supply_temperature: 15 degC
+    heating_load: 20 kW
+  expect_error: out_of_scope

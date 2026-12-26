@@ -1,0 +1,13 @@
+---
+/** A cold room with the heat flows into it. Slots: Q1, Q2, Q3, Q4, Q5, QS, Qj, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="All heat that enters or arises must be taken out by the air cooler.">
+  <Defs />
+
+  <rect x="100" y="50" width="280" height="190" fill="#eef5fa" stroke="#14232b" stroke-width="9" /><rect x="250" y="62" width="100" height="34" fill="#dcebf2" stroke="#14232b" stroke-width="2" /><circle cx="268" cy="79" r="12" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M268 70 V88 M259 79 H277" stroke="#14232b" stroke-width="2" /><rect x="130" y="200" width="44" height="34" fill="#e9d9b8" stroke="#14232b" stroke-width="2" /><rect x="176" y="200" width="44" height="34" fill="#e9d9b8" stroke="#14232b" stroke-width="2" /><rect x="150" y="166" width="44" height="34" fill="#e9d9b8" stroke="#14232b" stroke-width="2" /><path d="M376 170 V236" stroke="#fff" stroke-width="11" /><path d="M388 236 L420 200 V130 L388 166" stroke="#14232b" stroke-width="2" fill="none" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="60" y1="120" x2="92" y2="120" marker-end="url(#af)" /><line x1="160" y1="18" x2="160" y2="42" marker-end="url(#af)" /><line x1="436" y1="226" x2="392" y2="210" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.Q1} x={56} y={112} anchor="end" /><Sym s={l.Q3} x={168} y={26} /><Sym s={l.Q5} x={440} y={246} anchor="end" /><Sym s={l.Q2} x={174} y={154} anchor="middle" /><Sym s={l.p} x={240} y={222} /><Sym s={l.Q4} x={264} y={116} /><Sym s={l.QS} x={330} y={116} /><Sym s={l.Qj} x={360} y={34} anchor="middle" /></g>
+</svg>

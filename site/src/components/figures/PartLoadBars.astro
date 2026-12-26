@@ -1,0 +1,13 @@
+---
+/** Four load points of a chiller with their weights. Slots: A, B, C, D, I. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="The points at 75 and 50 % load count most.">
+  <Defs />
+
+  <path d="M40 220 H430 M40 220 V30" stroke="#14232b" stroke-width="2" /><rect x="60" y="116" width="60" height="104" fill="#dcebf2" stroke="#14232b" stroke-width="2" /><text x="90" y="212" text-anchor="middle" class="note">1.2 %</text><rect x="150" y="96" width="60" height="124" fill="#7fa9bd" stroke="#14232b" stroke-width="2" /><text x="180" y="212" text-anchor="middle" class="note">32.8 %</text><rect x="240" y="76" width="60" height="144" fill="#7fa9bd" stroke="#14232b" stroke-width="2" /><text x="270" y="212" text-anchor="middle" class="note">39.7 %</text><rect x="330" y="108" width="60" height="112" fill="#dcebf2" stroke="#14232b" stroke-width="2" /><text x="360" y="212" text-anchor="middle" class="note">26.3 %</text><path d="M50 96 H420" stroke="#c4572b" stroke-width="3" stroke-dasharray="4 4" />
+  <g class="sym"><Sym s={l.A} x={90} y={242} anchor="middle" /><Sym s={l.B} x={180} y={242} anchor="middle" /><Sym s={l.C} x={270} y={242} anchor="middle" /><Sym s={l.D} x={360} y={242} anchor="middle" /><Sym s={l.I} x={424} y={88} anchor="end" /></g>
+</svg>

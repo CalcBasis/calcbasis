@@ -1,0 +1,110 @@
+calculation: mechanical/N-8310
+cases:
+- id: N-8310-V1
+  title: COP 5
+  kind: hand_calculation
+  source: 5·3600/1055.056 = 17.06 Btu/(W·h); 3.51685/5 = 0.703 kW per ton.
+  inputs:
+    cop: 5
+    capacity: 1000 kW
+  expect:
+    no_warnings: true
+    results:
+      eer_result:
+        value: 17.0607082
+        unit: '1'
+        rel_tol: 1.0e-06
+      kw_per_ton_result:
+        value: 0.703370568
+        unit: '1'
+        rel_tol: 1.0e-06
+      kcal_result:
+        value: 4.29922614
+        unit: '1'
+        rel_tol: 1.0e-06
+      power:
+        value: 200.0
+        unit: kW
+        rel_tol: 1.0e-06
+      tons:
+        value: 284.345136
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8310-V2
+  title: EER 12 is one kW per ton
+  kind: published
+  source: By definition 12 000 Btu/h over 1 kW is 12 Btu/(W·h).
+  inputs:
+    eer: 12
+  expect:
+    no_warnings: true
+    results:
+      kw_per_ton_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cop_result:
+        value: 3.516853
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8310-V3
+  title: 0.6 kW per ton
+  kind: hand_calculation
+  source: 3.516853/0.6 = 5.861.
+  inputs:
+    kw_per_ton: 0.6
+  expect:
+    no_warnings: true
+    results:
+      cop_result:
+        value: 5.861421
+        unit: '1'
+        rel_tol: 1.0e-06
+      eer_result:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8310-V4
+  title: Kilocalories
+  kind: hand_calculation
+  source: 2.5 kcal/(W·h)·1.163.
+  inputs:
+    kcal_per_wh: 2.5
+  expect:
+    no_warnings: true
+    results:
+      cop_result:
+        value: 2.9075
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8310-B1
+  title: Electric heater
+  kind: boundary
+  source: COP 1 is 3.412 Btu/(W·h).
+  inputs:
+    cop: 1
+  expect:
+    results:
+      eer_result:
+        value: 3.412142
+        unit: '1'
+        rel_tol: 1.0e-06
+      kcal_result:
+        value: 0.859845228
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8310-R1
+  title: Two values
+  kind: reject
+  source: cop and eer.
+  inputs:
+    cop: 5
+    eer: 17
+  expect_error: invalid_value
+- id: N-8310-R2
+  title: Wrong unit
+  kind: reject
+  source: EER 190 would be COP 55.7.
+  inputs:
+    eer: 190
+  expect_error: out_of_scope

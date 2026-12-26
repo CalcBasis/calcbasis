@@ -1,0 +1,100 @@
+calculation: mechanical/N-8402
+cases:
+- id: N-8402-V1
+  title: Chilled water for a day
+  kind: hand_calculation
+  source: 3600·10000/(0.85·1000·4.187·8) = 1264.4 m³.
+  inputs:
+    energy: 10000 kWh
+    temperature_difference: 8 delta_degC
+    water_depth: 12 m
+    charging_hours: 8 h
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 1264.41788
+        unit: m**3
+        rel_tol: 1.0e-06
+      unit_storage:
+        value: 7.90877778
+        unit: kWh/m**3
+        rel_tol: 1.0e-06
+      ideal_volume:
+        value: 1074.75519
+        unit: m**3
+        rel_tol: 1.0e-06
+      diameter:
+        value: 11.5826985
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.03602801
+        unit: '1'
+        rel_tol: 1.0e-06
+      charging_capacity:
+        value: 1470.58824
+        unit: kW
+        rel_tol: 1.0e-06
+      charging_flow:
+        value: 158.052235
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-8402-V2
+  title: Hot water tank
+  kind: hand_calculation
+  source: 972 kg/m³, 30 K, K = 0.9.
+  inputs:
+    energy: 2000 kWh
+    temperature_difference: 30 delta_degC
+    performance: 0.9
+    density: 972 kg/m**3
+    specific_heat: 4.197 kJ/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 65.3677442
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-8402-B1
+  title: Ideal tank
+  kind: boundary
+  source: K = 1 gives the ideal volume; 1 kWh per K in 0.86 m³.
+  inputs:
+    energy: 1.163 kWh
+    temperature_difference: 1 delta_degC
+    performance: 1
+    specific_heat: 4.1868 kJ/(kg*K)
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      volume:
+        value: 1.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      ideal_volume:
+        value: 1.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-8402-R1
+  title: Impossible depth
+  kind: reject
+  source: 80 m.
+  inputs:
+    energy: 10000 kWh
+    temperature_difference: 8 delta_degC
+    water_depth: 80 m
+    charging_hours: 8 h
+  expect_error: out_of_scope
+- id: N-8402-R2
+  title: No temperature difference
+  kind: reject
+  source: Zero.
+  inputs:
+    energy: 10000 kWh
+    temperature_difference: 0 delta_degC
+    water_depth: 12 m
+    charging_hours: 8 h
+  expect_error: out_of_scope

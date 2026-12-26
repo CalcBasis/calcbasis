@@ -81,6 +81,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'refrigeration-cycle' | 'heat-levels' | 'refrigerant-piston' | 'condenser-heat' | 'refrigerant-line' | 'air-source-heat-pump' | 'balance-point' | 'source-water-pump' | 'part-load-bars' | 'chiller-plant' | 'efficiency-scale' | 'ice-storage-day' | 'storage-tank-layers' | 'cold-room-heat' | 'freezing-curve' | 'cold-room-door' | 'clean-room-particles' | 'room-pressure' | 'open-cooling-system'
+  | 'zone-fresh-air' | 'air-unit-pressure' | 'condensate-drain' | 'vav-box' | 'water-pipe' | 'water-loop' | 'gravity-heating' | 'parallel-loops' | 'valve-circuit' | 'make-up-water' | 'buffer-tank'
   | 'murphree-steps' | 'tangent-pinch' | 'packing-loads' | 'scrubber-loop'
   | 'column-streams' | 'condenser-reflux' | 'column-orders' | 'batch-cycle' | 'pressure-profile' | 'absorber-lines' | 'bubble-shift' | 'loss-over-load' | 'stefan-tube' | 'cubic-isotherm' | 'equilibrium-curve' | 'towards-critical'
   | 'bubble-bed' | 'runaway-grades' | 'hazard-ladders' | 'shrinking-sphere' | 'mixed-sizes' | 'coke-burning-bed' | 'batch-tangent' | 'unequal-tanks' | 'start-up-curve' | 'laminar-tube' | 'tube-with-recycle' | 'bypass-tank' | 'swinging-reactor' | 'outer-cooler' | 'cold-shot-beds' | 'best-temperature' | 'bent-arrhenius' | 'dump-tank' | 'branched-net' | 'cell-with-tank' | 'voltage-stack'
@@ -3974,6 +3976,181 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'duct-shapes', title: 'Air that leaks from ducts',
     labels: { p: 'p_w', Q: 'Q_a', A: 'A_d', V: 'V' },
     caption: 'Ducts leak at their seams and joints.',
+  },
+  'mechanical/N-5008': {
+    figure: 'zone-fresh-air', title: 'One system for zones with different needs',
+    labels: { Vot: 'V_ot', Vst: 'V_st', X: 'X', Y: 'Y', Z: 'Z', Vs: 'V_si', Vo: 'V_oi' },
+    caption: 'The red zone asks for the greatest share of fresh air.',
+  },
+  'mechanical/N-5114': {
+    figure: 'air-unit-pressure', title: 'Pressures of an air handling unit',
+    labels: { dpi: 'Δ p_i', dps: 'Δ p_s', dpr: 'Δ p_r', pt: 'p_t', pe: 'p_e', vf: 'v_f', dpin: 'Δ p_in' },
+    caption: 'The external pressure is what the unit leaves for the ducts.',
+  },
+  'mechanical/N-5116': {
+    figure: 'condensate-drain', title: 'Drain pipe of a cooling coil',
+    labels: { V: 'V', w1: 'w_1', w2: 'w_2', Mw: 'M_w', i: 'i', d: 'd', h: 'h_d', v: 'v' },
+    caption: 'The space above the water lets air pass.',
+  },
+  'mechanical/N-5208': {
+    figure: 'vav-box', title: 'Terminal with damper and reheat coil',
+    labels: { ts: 't_s', tn: 't_n', th: 't_h', Vmax: 'V_max', Vmin: 'V_min', Qs: 'Q_s', Qr: 'Q_r', Qh: 'Q_h' },
+    caption: 'The smallest flow keeps the room supplied with fresh air.',
+  },
+  'mechanical/N-7009': {
+    figure: 'water-pipe', title: 'Pipe of a heating loop',
+    labels: { G: 'G', v: 'v', d: 'd_c', dw: 'd_w', s: 'δ', l: 'l', R: 'R', dP: 'Δ P' },
+    caption: 'Small pipes lose much pressure: the loss grows with about the fifth power of the diameter.',
+  },
+  'mechanical/N-7101': {
+    figure: 'water-loop', title: 'Units on a common pipe',
+    labels: { G: 'G', Q: 'Q', dt: 'Δ t', Gj: 'G_s', Qj: 'Q_j' },
+    caption: 'Each unit adds the flow that its load and temperature difference need.',
+  },
+  'mechanical/N-7102': {
+    figure: 'water-pipe', title: 'Chilled water pipe',
+    labels: { G: 'G', v: 'v', d: 'd_j', l: 'l', R: 'R', dP: 'Δ P', d1: 'd_1', d2: 'd_2' },
+    caption: 'Diameters between the two limits give the usual friction per metre.',
+  },
+  'mechanical/N-7103': {
+    figure: 'gravity-heating', title: 'Two storeys of a two-pipe heating system',
+    labels: { tg: 't_g', th: 't_h', rg: 'ρ_g', rh: 'ρ_h', h: 'h', p: 'H_g' },
+    caption: 'The higher radiator gets the additional pressure.',
+  },
+  'mechanical/N-7104': {
+    figure: 'parallel-loops', title: 'Loops between the same two points',
+    labels: { Pb: 'Δ P_i', Pmin: 'Δ P_min', Pmax: 'Δ P_max', Px: 'Δ P_x' },
+    caption: 'A valve in the near loop takes the excess pressure.',
+  },
+  'mechanical/N-7106': {
+    figure: 'parallel-loops', title: 'Branches of a two-pipe system',
+    labels: { P0: 'Δ P_0', H: 'H', Ps: 'Δ P_si', Pb: 'Δ P_bi', Pr: 'Δ P_ri' },
+    caption: 'With direct return, as drawn, the last branch has the longest way. With reverse return all ways are about as long.',
+  },
+  'mechanical/N-7107': {
+    figure: 'valve-circuit', title: 'Balancing valve in a branch',
+    labels: { G: 'G', Pv: 'Δ P_v', K: 'K_v', lv: 'l_v' },
+    caption: 'The valve takes the pressure that the branch does not need.',
+  },
+  'mechanical/N-7109': {
+    figure: 'valve-circuit', title: 'Control valve and coil',
+    labels: { G: 'G', Pc: 'Δ P_c', Pv: 'Δ P_min', P: 'Δ P', K: 'K_vs', S: 'S', lv: 'l_v' },
+    caption: 'The authority is the share of the valve in the pressure of the branch.',
+  },
+  'mechanical/N-7112': {
+    figure: 'water-loop', title: 'Heating system with its pump',
+    labels: { G: 'G_i', Q: 'Q', dt: 'Δ T', H: 'H_i', L: 'Σ L', eta: 'η_i' },
+    caption: 'The pipe length counts supply and return.',
+  },
+  'mechanical/N-7113': {
+    figure: 'water-loop', title: 'Air conditioning water system with its pump',
+    labels: { G: 'G_i', Q: 'Q', dt: 'Δ T', H: 'H_i', L: 'Σ L', eta: 'η_i' },
+    caption: 'The pipe length counts supply and return.',
+  },
+  'mechanical/N-7202': {
+    figure: 'make-up-water', title: 'Make-up water of a closed system',
+    labels: { Vs: 'V_s', Vt: 'V_t', Gp: 'G_p', Gm: 'G_m', pp: 'p_p', p0: 'p_0', hs: 'h_s', ht: 'h_t', pa: 'p_a' },
+    caption: 'The pressure is kept where the pipe of the make-up pump joins.',
+  },
+  'mechanical/N-7204': {
+    figure: 'buffer-tank', title: 'Machine, buffer tank and load',
+    labels: { Q: 'Q_min', Ql: 'Q_l', V: 'V_b', Vs: 'V_s', dt: 'Δ t_b', tau: 'τ' },
+    caption: 'While the machine runs, the tank changes its temperature by the control band.',
+  },
+  'mechanical/N-3301': {
+    figure: 'clean-room-particles', title: 'Counting particles in a clean room',
+    labels: { N: 'N', D: 'D', Cn: 'C_n', Cm: 'C_m' },
+    caption: 'All particles of this size and larger are counted.',
+  },
+  'mechanical/N-3304': {
+    figure: 'room-pressure', title: 'Clean room under pressure',
+    labels: { dp: 'Δ p', Q: 'Q', V: 'V', Li: 'L_i', qi: 'q_i', Ve: 'V_e', Vf: 'V_f' },
+    caption: 'The air that keeps the pressure leaves through the gaps.',
+  },
+  'mechanical/N-8001': {
+    figure: 'refrigeration-cycle', title: 'Single-stage cycle',
+    labels: { Qe: 'Q_e', Qc: 'Q_c', W: 'W', he: 'h_e', h1: 'h_1', h2: 'h_2', h3: 'h_3', m: 'm_r', eta: 'η_s' },
+    caption: 'The condenser gives off the heat of the evaporator and the work of the compressor.',
+  },
+  'mechanical/N-8002': {
+    figure: 'heat-levels', title: 'Machine between two temperatures',
+    labels: { tL: 't_L', tH: 't_H', dt: 'Δ t_L', COP: 'COP', eta: 'η_II', w: 'w_min', tL2: 't_L2', tH2: 't_H2', COP2: 'COP_2' },
+    caption: 'The smaller the lift, the less power is needed.',
+  },
+  'mechanical/N-8006': {
+    figure: 'refrigerant-piston', title: 'Cylinder and its pressure over the volume',
+    labels: { eps: 'ε', D: 'D', L: 'L', pe: 'p_e', pc: 'p_c', n: 'n', N: 'N', Ve: 'V_e', ts: 't_sc' },
+    caption: 'The gas left in the clearance expands before new gas can enter.',
+  },
+  'mechanical/N-8101': {
+    figure: 'condenser-heat', title: 'Heat flows and temperatures of a condenser',
+    labels: { Qe: 'Q_e', W: 'W_c', Qc: 'Q_c', m: 'm_c', t1: 't_1', t2: 't_2', tc: 't_c', UA: 'UA', HRR: 'HRR' },
+    caption: 'The coolant takes up the refrigeration load and the power.',
+  },
+  'mechanical/N-8109': {
+    figure: 'refrigerant-line', title: 'Refrigerant line with a rise',
+    labels: { m: 'm_r', d: 'd', l: 'l', H: 'H', v: 'v', dp: 'Δ p', dt: 'Δ t_s', rho: 'ρ' },
+    caption: 'The pressure loss lowers the saturation temperature at the end of the line.',
+  },
+  'mechanical/N-8204': {
+    figure: 'air-source-heat-pump', title: 'Heat pumps for a building',
+    labels: { q: 'q', Q: 'Q', n: 'n', P: 'P', Qh: 'Q_h', k1: 'k_1', k2: 'k_2' },
+    caption: 'Cold air and frost on the coil lower the output.',
+  },
+  'mechanical/N-8205': {
+    figure: 'balance-point', title: 'Load line and capacity line',
+    labels: { Qd: 'Q_d', Qhp: 'Q_hp', Qx: 'Q_x', tbp: 't_bp', td: 't_d', t0: 't_0', Qbp: 'Q_bp' },
+    caption: 'Left of the crossing an auxiliary heater must help.',
+  },
+  'mechanical/N-8208': {
+    figure: 'source-water-pump', title: 'Heat pump with well water in winter',
+    labels: { G: 'G', t1: 't_1', t2: 't_2', dt: 'Δ t', Qw: 'Q_w', P: 'P', Q: 'Q' },
+    caption: 'In summer the heat flows the other way and the water gets warmer.',
+  },
+  'mechanical/N-8301': {
+    figure: 'part-load-bars', title: 'Load points and their weights',
+    labels: { A: 'COP_A', B: 'COP_B', C: 'COP_C', D: 'COP_D', I: 'IPLV' },
+    caption: 'The points at 75 and 50 % load count most.',
+  },
+  'mechanical/N-8309': {
+    figure: 'chiller-plant', title: 'What counts in SCOP',
+    labels: { Qc: 'Q_c', Pi: 'P_i', Gp: 'G_p', Hp: 'H_p', Ep: 'E_p', Pt: 'P_t', SCOP: 'SCOP' },
+    caption: 'Chilled water pumps do not count.',
+  },
+  'mechanical/N-8310': {
+    figure: 'efficiency-scale', title: 'One efficiency on three scales',
+    labels: { COP: 'COP_1', EER: 'EER_1', kt: 'e_t1' },
+    caption: 'A high COP is a high EER and a low power per ton.',
+  },
+  'mechanical/N-8401': {
+    figure: 'ice-storage-day', title: 'A day with ice storage',
+    labels: { qc: 'q_c', qi: 'q_i', qp: 'q_p', Qs: 'Q_s', n1: 'n_1', n2: 'n_2' },
+    caption: 'The chiller makes ice at night. By day the store takes what is above its capacity.',
+  },
+  'mechanical/N-8402': {
+    figure: 'storage-tank-layers', title: 'Tank with layers of warm and cold water',
+    labels: { L: 'L', Q: 'Q', dt: 'Δ t', H: 'H', D: 'D', G: 'G_1', K: 'K' },
+    caption: 'The thinner the mixed layer, the better the tank.',
+  },
+  'mechanical/N-8501': {
+    figure: 'cold-room-heat', title: 'Heat flows into a cold room',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', Q3: 'Q_3', Q4: 'Q_4', Q5: 'Q_5', QS: 'Q_S', Qj: 'Q_j' },
+    caption: 'Old edition of the code: for reference only.',
+  },
+  'mechanical/N-8504': {
+    figure: 'freezing-curve', title: 'Temperature of the goods over the heat taken out',
+    labels: { t1: 't_1', tf: 't_f', t2: 't_2', q1: 'q_1', qf: 'q_f', q2: 'q_2', m: 'm', tau: 'τ' },
+    caption: 'Most heat goes when the water freezes.',
+  },
+  'mechanical/N-8505': {
+    figure: 'cold-room-door', title: 'Open door of a cold room',
+    labels: { tr: 't_r', to: 't_o', H: 'H', W: 'W', Vd: 'V_d', Vr: 'V_r', na: 'n_a', E: 'E', Q: 'Q' },
+    caption: 'Cold air runs out below and warm air comes in above.',
+  },
+  'mechanical/N-9104': {
+    figure: 'open-cooling-system', title: 'Water balance of an open system',
+    labels: { Qr: 'Q_r', dt: 'Δ t', Qe: 'Q_e', Qw: 'Q_w', Qb: 'Q_b', Qm: 'Q_m', ta: 't_a', N: 'N' },
+    caption: 'Only pure water evaporates. The salts leave with blowdown and drift.',
   },
   'mechanical/N-5001': {
     figure: 'supply-line', title: 'From supply air to room air',

@@ -1,0 +1,14 @@
+---
+/** Refrigeration cycle with evaporator, compressor, condenser and expansion valve. Slots: Qe, Qc, W, he, h1, h2, h3, m, tL, tH, COP, eta. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="The compressor lifts the heat from the evaporator to the condenser.">
+  <Defs />
+
+  <path d="M130 240 H70 V174 M70 126 V60 H130" stroke="#2f6f8f" stroke-width="4" fill="none" /><path d="M330 60 H390 V126 M390 174 V240 H330" stroke="#c4572b" stroke-width="4" fill="none" /><path d="M330 60 H390 V130" stroke="#c4572b" stroke-width="4" fill="none" /><path d="M70 126 V60 H130" stroke="none" fill="none" /><rect x="130" y="36" width="200" height="48" fill="#f7dcc8" stroke="#14232b" stroke-width="2" /><rect x="130" y="216" width="200" height="48" fill="#dcebf2" stroke="#14232b" stroke-width="2" /><path d="M330 240 H390 V174" stroke="#2f6f8f" stroke-width="4" fill="none" /><path d="M130 60 H70 V136" stroke="#c4572b" stroke-width="4" fill="none" /><circle cx="390" cy="150" r="24" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M376 132 L414 150 L376 168" stroke="#14232b" stroke-width="2" fill="none" /><path d="M61 136 H79 L61 164 H79 Z" fill="#fff" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="34" x2="230" y2="8" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="230" y1="292" x2="230" y2="268" marker-end="url(#ah)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="446" y1="150" x2="418" y2="150" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Qc} x={242} y={20} /><Sym s={l.Qe} x={242} y={288} /><Sym s={l.W} x={424} y={140} /><Sym s={l.he} x={340} y={262} /><Sym s={l.h1} x={382} y={200} anchor="end" /><Sym s={l.h2} x={382} y={104} anchor="end" /><Sym s={l.h3} x={82} y={104} /><Sym s={l.m} x={82} y={200} /><Sym s={l.tH} x={230} y={66} anchor="middle" /><Sym s={l.tL} x={230} y={246} anchor="middle" /><Sym s={l.COP} x={230} y={142} anchor="middle" /><Sym s={l.eta} x={230} y={166} anchor="middle" /></g>
+</svg>
