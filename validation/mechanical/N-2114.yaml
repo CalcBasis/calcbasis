@@ -1,0 +1,232 @@
+calculation: mechanical/N-2114
+cases:
+- id: N-2114-V1
+  title: Office against the outside wall, half glass
+  kind: published
+  source: Table 35.1 gives 4.5 TR for every 1000 ft² at 50 % glass; 500 m² is 5.382 of those.
+  inputs:
+    floor_area: 500 m**2
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 85.1739491
+        unit: kW
+        rel_tol: 1.0e-06
+      refrigeration_tons:
+        value: 24.2187984
+        unit: '1'
+        rel_tol: 1.0e-06
+      before_diversity:
+        value: 85.1739491
+        unit: kW
+        rel_tol: 1.0e-06
+      counted_by:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_per_area:
+        value: 170.347898
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      area_per_capacity:
+        value: 5.87033953
+        unit: m**2/kW
+        rel_tol: 1.0e-06
+- id: N-2114-V2
+  title: Inside zone of the same office
+  kind: published
+  source: The table gives 2.8 TR for every 1000 ft².
+  inputs:
+    application: office_internal
+    floor_area: 500 m**2
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 52.9971239
+        unit: kW
+        rel_tol: 1.0e-06
+      refrigeration_tons:
+        value: 15.0694746
+        unit: '1'
+        rel_tol: 1.0e-06
+      before_diversity:
+        value: 52.9971239
+        unit: kW
+        rel_tol: 1.0e-06
+      counted_by:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_per_area:
+        value: 105.994248
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      area_per_capacity:
+        value: 9.43447424
+        unit: m**2/kW
+        rel_tol: 1.0e-06
+- id: N-2114-V3
+  title: Hotel of 120 double rooms
+  kind: published
+  source: 1.0 TR a room gives 120 TR.
+  inputs:
+    application: hotel_double
+    rooms: 120
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 422.022336
+        unit: kW
+        rel_tol: 1.0e-06
+      refrigeration_tons:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      before_diversity:
+        value: 422.022336
+        unit: kW
+        rel_tol: 1.0e-06
+      counted_by:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2114-V4
+  title: Theatre of 800 seats
+  kind: published
+  source: 0.07 TR a seat gives 56 TR.
+  inputs:
+    application: theatre
+    seats: 800
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 196.943757
+        unit: kW
+        rel_tol: 1.0e-06
+      refrigeration_tons:
+        value: 56.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      before_diversity:
+        value: 196.943757
+        unit: kW
+        rel_tol: 1.0e-06
+      counted_by:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2114-V5
+  title: Office between two lines of the table, with an allowance
+  kind: cross_check
+  source: 62.5 % glass lies between 50 % and 75 %, read in a straight line, and nine tenths is taken.
+  inputs:
+    floor_area: 300 m**2
+    glass_share: 0.625
+    diversity: 0.9
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 48.549151
+        unit: kW
+        rel_tol: 1.0e-06
+      refrigeration_tons:
+        value: 13.8047151
+        unit: '1'
+        rel_tol: 1.0e-06
+      before_diversity:
+        value: 53.9435011
+        unit: kW
+        rel_tol: 1.0e-06
+      counted_by:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_per_area:
+        value: 161.830503
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      area_per_capacity:
+        value: 6.17930476
+        unit: m**2/kW
+        rel_tol: 1.0e-06
+- id: N-2114-B1
+  title: Hardly any glass
+  kind: boundary
+  source: Below a quarter the table stays at 3.5 TR.
+  inputs:
+    floor_area: 200 m**2
+    glass_share: 0.1
+  expect:
+    results:
+      capacity:
+        value: 26.4985619
+        unit: kW
+        rel_tol: 1.0e-06
+      refrigeration_tons:
+        value: 7.53473729
+        unit: '1'
+        rel_tol: 1.0e-06
+      before_diversity:
+        value: 26.4985619
+        unit: kW
+        rel_tol: 1.0e-06
+      counted_by:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_per_area:
+        value: 132.49281
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      area_per_capacity:
+        value: 7.54757939
+        unit: m**2/kW
+        rel_tol: 1.0e-06
+- id: N-2114-P1
+  title: Computer room
+  kind: cross_check
+  source: 9 TR for every 1000 ft² is over 300 W/m².
+  inputs:
+    application: computer_room
+    floor_area: 100 m**2
+  expect:
+    warnings:
+    - very_large
+    results:
+      capacity:
+        value: 34.0695796
+        unit: kW
+        rel_tol: 1.0e-06
+      refrigeration_tons:
+        value: 9.68751938
+        unit: '1'
+        rel_tol: 1.0e-06
+      before_diversity:
+        value: 34.0695796
+        unit: kW
+        rel_tol: 1.0e-06
+      counted_by:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_per_area:
+        value: 340.695796
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      area_per_capacity:
+        value: 2.93516976
+        unit: m**2/kW
+        rel_tol: 1.0e-06
+- id: N-2114-R1
+  title: Hotel without its rooms
+  kind: reject
+  source: The table counts a hotel by the room.
+  inputs:
+    application: hotel_single
+    floor_area: 2000 m**2
+  expect_error: missing_input

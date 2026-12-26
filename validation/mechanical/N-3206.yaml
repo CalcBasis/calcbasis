@@ -1,0 +1,266 @@
+calculation: mechanical/N-3206
+cases:
+- id: N-3206-V1
+  title: Public toilet, showers and a changing room
+  kind: hand_calculation
+  source: 8, 6 and 2.5 air changes over 62 m² of floor give 1 035 m³/h.
+  inputs:
+    rooms:
+    - floor_area: 30 m**2
+      height: 3 m
+      air_changes: 8 1/h
+    - floor_area: 12 m**2
+      height: 3 m
+      air_changes: 6 1/h
+    - floor_area: 20 m**2
+      height: 3 m
+      air_changes: 2.5 1/h
+  expect:
+    no_warnings: true
+    results:
+      exhaust:
+        value: 1086.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 977.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      imbalance:
+        value: 108.6
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_flow:
+        value: 1194.6
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      shaft_area:
+        value: 0.0603333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      shaft_side:
+        value: 0.245628446
+        unit: m
+        rel_tol: 1.0e-06
+      volume:
+        value: 186.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      mean_changes:
+        value: 5.83870968
+        unit: 1/h
+        rel_tol: 1.0e-06
+      largest:
+        value: 720.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3206-V2
+  title: Single cubicle at ten changes
+  kind: published
+  source: Table 3 asks for 10 an hour for a single cubicle or a room with fewer than five heads.
+  inputs:
+    rooms:
+    - floor_area: 4 m**2
+      height: 2.6 m
+      air_changes: 10 1/h
+    supply_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      exhaust:
+        value: 104.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 83.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      imbalance:
+        value: 20.8
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_flow:
+        value: 114.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      shaft_area:
+        value: 0.00577777778
+        unit: m**2
+        rel_tol: 1.0e-06
+      shaft_side:
+        value: 0.076011695
+        unit: m
+        rel_tol: 1.0e-06
+      volume:
+        value: 10.4
+        unit: m**3
+        rel_tol: 1.0e-06
+      mean_changes:
+        value: 10.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      largest:
+        value: 104.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3206-V3
+  title: Natural shaft at 1.2 m/s
+  kind: cross_check
+  source: Table 6.6.4-2 keeps a natural exhaust shaft at 1.0 m/s to 1.5 m/s, which makes the shaft much larger.
+  inputs:
+    rooms:
+    - floor_area: 25 m**2
+      height: 3.2 m
+      air_changes: 7 1/h
+    - floor_area: 18 m**2
+      height: 3.2 m
+      air_changes: 6.5 1/h
+    shaft_velocity: 1.2 m/s
+    fan_margin: 1.15
+  expect:
+    no_warnings: true
+    results:
+      exhaust:
+        value: 934.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 840.96
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      imbalance:
+        value: 93.44
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_flow:
+        value: 1074.56
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      shaft_area:
+        value: 0.216296296
+        unit: m**2
+        rel_tol: 1.0e-06
+      shaft_side:
+        value: 0.465076656
+        unit: m
+        rel_tol: 1.0e-06
+      volume:
+        value: 137.6
+        unit: m**3
+        rel_tol: 1.0e-06
+      mean_changes:
+        value: 6.79069767
+        unit: 1/h
+        rel_tol: 1.0e-06
+      largest:
+        value: 560.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3206-B1
+  title: Make-up air as large as the exhaust
+  kind: boundary
+  source: At a share of one nothing is left over and the room is not under pressure.
+  inputs:
+    rooms:
+    - floor_area: 16 m**2
+      height: 3 m
+      air_changes: 6 1/h
+    supply_share: 1.0
+  expect:
+    results:
+      exhaust:
+        value: 288.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 288.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      imbalance:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      fan_flow:
+        value: 316.8
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      shaft_area:
+        value: 0.016
+        unit: m**2
+        rel_tol: 1.0e-06
+      shaft_side:
+        value: 0.126491106
+        unit: m
+        rel_tol: 1.0e-06
+      volume:
+        value: 48.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      mean_changes:
+        value: 6.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      largest:
+        value: 288.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3206-P1
+  title: More changes than the table holds
+  kind: cross_check
+  source: 14 an hour is above everything in table 3.
+  inputs:
+    rooms:
+    - floor_area: 6 m**2
+      height: 2.8 m
+      air_changes: 14 1/h
+  expect:
+    warnings:
+    - many_changes
+    results:
+      exhaust:
+        value: 235.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply:
+        value: 211.68
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      imbalance:
+        value: 23.52
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_flow:
+        value: 258.72
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      shaft_area:
+        value: 0.0130666667
+        unit: m**2
+        rel_tol: 1.0e-06
+      shaft_side:
+        value: 0.114309521
+        unit: m
+        rel_tol: 1.0e-06
+      volume:
+        value: 16.8
+        unit: m**3
+        rel_tol: 1.0e-06
+      mean_changes:
+        value: 14.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      largest:
+        value: 235.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3206-R1
+  title: Make-up air larger than the exhaust
+  kind: reject
+  source: The code asks for the room to stay under pressure.
+  inputs:
+    rooms:
+    - floor_area: 16 m**2
+      height: 3 m
+      air_changes: 6 1/h
+    supply_share: 1.2
+  expect_error: out_of_scope

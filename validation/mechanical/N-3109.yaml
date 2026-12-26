@@ -1,0 +1,161 @@
+calculation: mechanical/N-3109
+cases:
+- id: N-3109-V1
+  title: Toluene in a paint shop
+  kind: hand_calculation
+  source: 24·10⁶/(92.14·20) = 13 024 m³ for every kg, five times over for safety.
+  inputs:
+    molar_mass: 92.14 g/mol
+    threshold_value: 20.0
+    evaporation_rate: 0.5 kg/h
+    volume: 900 m**3
+  expect:
+    no_warnings: true
+    results:
+      air_per_kg:
+        value: 65118.2982
+        unit: m**3/kg
+        rel_tol: 1.0e-06
+      air_per_kg_without_factor:
+        value: 13023.6596
+        unit: m**3/kg
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 32559.1491
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      undiluted_vapour:
+        value: 0.130236596
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 36.1768324
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3109-V2
+  title: Acetone with the lowest factor
+  kind: hand_calculation
+  source: A limit of 250 ppm and a molar mass of 58 give 1653 m³ for every kg before the factor.
+  inputs:
+    molar_mass: 58.08 g/mol
+    threshold_value: 250.0
+    safety_factor: 3.0
+    evaporation_rate: 2 kg/h
+  expect:
+    no_warnings: true
+    results:
+      air_per_kg:
+        value: 4958.67769
+        unit: m**3/kg
+        rel_tol: 1.0e-06
+      air_per_kg_without_factor:
+        value: 1652.89256
+        unit: m**3/kg
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 9917.35537
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      undiluted_vapour:
+        value: 0.826446281
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3109-V3
+  title: The fan that is there is too small
+  kind: cross_check
+  source: 20 000 m³/h leaves 6.5 ppm, which is below the limit but above a fifth of it.
+  inputs:
+    molar_mass: 92.14 g/mol
+    threshold_value: 20.0
+    evaporation_rate: 0.5 kg/h
+    available_flow: 20000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      air_per_kg:
+        value: 65118.2982
+        unit: m**3/kg
+        rel_tol: 1.0e-06
+      air_per_kg_without_factor:
+        value: 13023.6596
+        unit: m**3/kg
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 32559.1491
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      undiluted_vapour:
+        value: 0.130236596
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      reached_concentration:
+        value: 6.51182982
+        unit: '1'
+        rel_tol: 1.0e-06
+      concentration_ratio:
+        value: 0.325591491
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3109-P1
+  title: Far too little air
+  kind: cross_check
+  source: 4000 m³/h leaves 32.6 ppm, above the limit of 20 ppm.
+  inputs:
+    molar_mass: 92.14 g/mol
+    threshold_value: 20.0
+    evaporation_rate: 0.5 kg/h
+    available_flow: 4000 m**3/h
+  expect:
+    warnings:
+    - above_limit
+    results:
+      air_per_kg:
+        value: 65118.2982
+        unit: m**3/kg
+        rel_tol: 1.0e-06
+      air_per_kg_without_factor:
+        value: 13023.6596
+        unit: m**3/kg
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 32559.1491
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      undiluted_vapour:
+        value: 0.130236596
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      reached_concentration:
+        value: 32.5591491
+        unit: '1'
+        rel_tol: 1.0e-06
+      concentration_ratio:
+        value: 1.62795746
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3109-B1
+  title: Largest factor of the clause, without a rate
+  kind: boundary
+  source: Ten is the top of the 3 to 10 of the clause, and without a rate only the air for every kg comes out.
+  inputs:
+    molar_mass: 92.14 g/mol
+    threshold_value: 20.0
+    safety_factor: 10.0
+  expect:
+    results:
+      air_per_kg:
+        value: 130236.596
+        unit: m**3/kg
+        rel_tol: 1.0e-06
+      air_per_kg_without_factor:
+        value: 13023.6596
+        unit: m**3/kg
+        rel_tol: 1.0e-06
+- id: N-3109-R1
+  title: Limit of zero
+  kind: reject
+  source: A limit of zero would ask for endless air.
+  inputs:
+    molar_mass: 92.14 g/mol
+    threshold_value: 0.0
+  expect_error: out_of_scope

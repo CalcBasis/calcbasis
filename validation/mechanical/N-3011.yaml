@@ -1,0 +1,227 @@
+calculation: mechanical/N-3011
+cases:
+- id: N-3011-V1
+  title: Room of 20 m² with one fan
+  kind: published
+  source: 'Table 40.1 of the lecture: 20.9 m² takes a 48 in fan, and 20 m² lies just below it.'
+  inputs:
+    floor_area: 20 m**2
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 1199.4931
+        unit: mm
+        rel_tol: 1.0e-06
+      fans:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_each:
+        value: 20.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      setting_rise:
+        value: 4.0
+        unit: K
+        rel_tol: 1.0e-06
+      saving_low:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving_high:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      blade_height:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      ceiling_gap:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-3011-V2
+  title: Room of 30 m², with the power of the fan
+  kind: cross_check
+  source: The fan still fits one unit, and 2.5 m³/s against 20 Pa at 0.35 takes 142.9 W.
+  inputs:
+    floor_area: 30 m**2
+    fan_flow: 2.5 m**3/s
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 1285.52425
+        unit: mm
+        rel_tol: 1.0e-06
+      fans:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_each:
+        value: 30.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      setting_rise:
+        value: 4.0
+        unit: K
+        rel_tol: 1.0e-06
+      saving_low:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving_high:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      blade_height:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      ceiling_gap:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+      power:
+        value: 142.857143
+        unit: W
+        rel_tol: 1.0e-06
+      total_power:
+        value: 142.857143
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-3011-V3
+  title: Hall of 70 m² takes three fans
+  kind: hand_calculation
+  source: 70/34.84 asks for three fans, each over 23.3 m².
+  inputs:
+    floor_area: 70 m**2
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 1236.93505
+        unit: mm
+        rel_tol: 1.0e-06
+      fans:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_each:
+        value: 23.3333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      setting_rise:
+        value: 4.0
+        unit: K
+        rel_tol: 1.0e-06
+      saving_low:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving_high:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      blade_height:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      ceiling_gap:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-3011-B1
+  title: Small room with a low ceiling
+  kind: boundary
+  source: Below 13.94 m² the table stays at 42 in, and 2.6 m leaves only 0.3 m above the blades.
+  inputs:
+    floor_area: 10 m**2
+    room_height: 2.6 m
+  expect:
+    warnings:
+    - low_ceiling
+    results:
+      diameter:
+        value: 1066.8
+        unit: mm
+        rel_tol: 1.0e-06
+      fans:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_each:
+        value: 10.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      setting_rise:
+        value: 4.0
+        unit: K
+        rel_tol: 1.0e-06
+      saving_low:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving_high:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      blade_height:
+        value: 2.3
+        unit: m
+        rel_tol: 1.0e-06
+      ceiling_gap:
+        value: 0.3
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-3011-P1
+  title: Setting not raised at all
+  kind: cross_check
+  source: With the same setting the fan saves nothing.
+  inputs:
+    floor_area: 20 m**2
+    raised_setting: 25 degC
+  expect:
+    warnings:
+    - no_rise
+    results:
+      diameter:
+        value: 1199.4931
+        unit: mm
+        rel_tol: 1.0e-06
+      fans:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_each:
+        value: 20.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      setting_rise:
+        value: 0.0
+        unit: K
+        abs_tol: 1.0e-09
+      saving_low:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving_high:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      blade_height:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      ceiling_gap:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-3011-R1
+  title: No floor area
+  kind: reject
+  source: The table is read by the area the fan serves.
+  inputs:
+    room_height: 3 m
+  expect_error: missing_input

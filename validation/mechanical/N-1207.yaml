@@ -1,0 +1,266 @@
+calculation: mechanical/N-1207
+cases:
+- id: N-1207-V1
+  title: Classroom with people close together
+  kind: hand_calculation
+  source: The density 0.6 per m² is above 0.4, so 30 · 0.9 = 27 µg/h is counted.
+  inputs:
+    occupants: 30
+    floor_area: 50 m**2
+  expect:
+    no_warnings: true
+    results:
+      total_strength:
+        value: 27.0
+        unit: ug/h
+        rel_tol: 1.0e-06
+      people_strength:
+        value: 27.0
+        unit: ug/h
+        rel_tol: 1.0e-06
+      other_strength:
+        value: 0.0
+        unit: ug/h
+        abs_tol: 1.0e-09
+      density:
+        value: 0.6
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      volume_per_person:
+        value: 5.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      strength_per_area:
+        value: 0.54
+        unit: ug/(h*m**2)
+        rel_tol: 1.0e-06
+      strength_per_volume:
+        value: 0.18
+        unit: ug/(h*m**3)
+        rel_tol: 1.0e-06
+      people_counted:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1207-V2
+  title: Office with few people
+  kind: hand_calculation
+  source: 0.13 per m² is below 0.4 in a room 3 m high, so the people are left out.
+  inputs:
+    occupants: 4
+    floor_area: 30 m**2
+  expect:
+    no_warnings: true
+    results:
+      total_strength:
+        value: 0.0
+        unit: ug/h
+        abs_tol: 1.0e-09
+      people_strength:
+        value: 0.0
+        unit: ug/h
+        abs_tol: 1.0e-09
+      other_strength:
+        value: 0.0
+        unit: ug/h
+        abs_tol: 1.0e-09
+      density:
+        value: 0.133333333
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      volume_per_person:
+        value: 22.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      strength_per_area:
+        value: 0.0
+        unit: ug/(h*m**2)
+        abs_tol: 1.0e-09
+      strength_per_volume:
+        value: 0.0
+        unit: ug/(h*m**3)
+        abs_tol: 1.0e-09
+      people_counted:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-1207-V3
+  title: Classroom with a printer and a cooking plate
+  kind: hand_calculation
+  source: 27 µg/h from the people and 420 µg/h from the two other sources.
+  inputs:
+    occupants: 40
+    floor_area: 50 m**2
+    other_sources:
+    - strength: 300 ug/h
+    - strength: 120 ug/h
+  expect:
+    no_warnings: true
+    results:
+      total_strength:
+        value: 456.0
+        unit: ug/h
+        rel_tol: 1.0e-06
+      people_strength:
+        value: 36.0
+        unit: ug/h
+        rel_tol: 1.0e-06
+      other_strength:
+        value: 420.0
+        unit: ug/h
+        rel_tol: 1.0e-06
+      density:
+        value: 0.8
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      volume_per_person:
+        value: 3.75
+        unit: m**3
+        rel_tol: 1.0e-06
+      strength_per_area:
+        value: 9.12
+        unit: ug/(h*m**2)
+        rel_tol: 1.0e-06
+      strength_per_volume:
+        value: 3.04
+        unit: ug/(h*m**3)
+        rel_tol: 1.0e-06
+      people_counted:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1207-V4
+  title: Tall hall, each person with room to spare
+  kind: cross_check
+  source: 8 m high and 16 m³ a person, so the explanation lets the people be left out.
+  inputs:
+    occupants: 100
+    floor_area: 200 m**2
+    room_height: 8 m
+  expect:
+    warnings:
+    - tall_space
+    results:
+      total_strength:
+        value: 0.0
+        unit: ug/h
+        abs_tol: 1.0e-09
+      people_strength:
+        value: 0.0
+        unit: ug/h
+        abs_tol: 1.0e-09
+      other_strength:
+        value: 0.0
+        unit: ug/h
+        abs_tol: 1.0e-09
+      density:
+        value: 0.5
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      volume_per_person:
+        value: 16.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      strength_per_area:
+        value: 0.0
+        unit: ug/(h*m**2)
+        abs_tol: 1.0e-09
+      strength_per_volume:
+        value: 0.0
+        unit: ug/(h*m**3)
+        abs_tol: 1.0e-09
+      people_counted:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-1207-B1
+  title: Tall hall, people packed in
+  kind: boundary
+  source: 3 m³ a person is below 6.25 m³, so even in a tall space the people count.
+  inputs:
+    occupants: 100
+    floor_area: 50 m**2
+    room_height: 6 m
+  expect:
+    results:
+      total_strength:
+        value: 90.0
+        unit: ug/h
+        rel_tol: 1.0e-06
+      people_strength:
+        value: 90.0
+        unit: ug/h
+        rel_tol: 1.0e-06
+      other_strength:
+        value: 0.0
+        unit: ug/h
+        abs_tol: 1.0e-09
+      density:
+        value: 2.0
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      volume_per_person:
+        value: 3.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      strength_per_area:
+        value: 1.8
+        unit: ug/(h*m**2)
+        rel_tol: 1.0e-06
+      strength_per_volume:
+        value: 0.3
+        unit: ug/(h*m**3)
+        rel_tol: 1.0e-06
+      people_counted:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1207-B2
+  title: Exactly 0.4 person for every square metre
+  kind: boundary
+  source: At the threshold itself the clause does not count the people, because it asks for more than 0.4.
+  inputs:
+    occupants: 20
+    floor_area: 50 m**2
+  expect:
+    results:
+      total_strength:
+        value: 0.0
+        unit: ug/h
+        abs_tol: 1.0e-09
+      people_strength:
+        value: 0.0
+        unit: ug/h
+        abs_tol: 1.0e-09
+      other_strength:
+        value: 0.0
+        unit: ug/h
+        abs_tol: 1.0e-09
+      density:
+        value: 0.4
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      volume_per_person:
+        value: 7.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      strength_per_area:
+        value: 0.0
+        unit: ug/(h*m**2)
+        abs_tol: 1.0e-09
+      strength_per_volume:
+        value: 0.0
+        unit: ug/(h*m**3)
+        abs_tol: 1.0e-09
+      people_counted:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-1207-R1
+  title: Room with no floor
+  kind: reject
+  source: The density of the people needs an area.
+  inputs:
+    occupants: 20
+    floor_area: 0 m**2
+  expect_error: out_of_scope

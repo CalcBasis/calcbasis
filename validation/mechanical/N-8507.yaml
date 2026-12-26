@@ -1,0 +1,257 @@
+calculation: mechanical/N-8507
+cases:
+- id: N-8507-V1
+  title: Block of meat 60 mm thick in a blast freezer
+  kind: hand_calculation
+  source: ρL/ΔT = 8.62·10⁶, and the two terms give 3.29 h.
+  inputs:
+    thickness: 60 mm
+    medium_temperature: -30 degC
+    surface_coefficient: 30 W/(m**2*K)
+    capacity: 20 kW
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 3.29262452
+        unit: h
+        rel_tol: 1.0e-06
+      surface_part:
+        value: 2.39463602
+        unit: h
+        rel_tol: 1.0e-06
+      conduction_part:
+        value: 0.897988506
+        unit: h
+        rel_tol: 1.0e-06
+      surface_share:
+        value: 0.727272727
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_p:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_r:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_difference:
+        value: 29.0
+        unit: K
+        rel_tol: 1.0e-06
+      heat_removed:
+        value: 250.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      biot_number:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_rate:
+        value: 288.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-8507-V2
+  title: Round fruit of 80 mm
+  kind: cross_check
+  source: A sphere freezes in a third of the time of a slab of the same size, because P and R are smaller.
+  inputs:
+    shape: sphere
+    thickness: 80 mm
+    medium_temperature: -25 degC
+    surface_coefficient: 20 W/(m**2*K)
+    density: 1050 kg/m**3
+    latent_heat: 270 kJ/kg
+    freezing_temperature: -2 degC
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 3.04347826
+        unit: h
+        rel_tol: 1.0e-06
+      surface_part:
+        value: 2.2826087
+        unit: h
+        rel_tol: 1.0e-06
+      conduction_part:
+        value: 0.760869565
+        unit: h
+        rel_tol: 1.0e-06
+      surface_share:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_p:
+        value: 0.166666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_r:
+        value: 0.0416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_difference:
+        value: 23.0
+        unit: K
+        rel_tol: 1.0e-06
+      heat_removed:
+        value: 270.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      biot_number:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8507-V3
+  title: Sausage in brine
+  kind: cross_check
+  source: Brine takes the heat away quickly, so the frozen layer takes nearly all of the time.
+  inputs:
+    shape: cylinder
+    thickness: 50 mm
+    medium_temperature: -35 degC
+    surface_coefficient: 500 W/(m**2*K)
+    conductivity: 1.5 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 0.263820806
+        unit: h
+        rel_tol: 1.0e-06
+      surface_part:
+        value: 0.0510620915
+        unit: h
+        rel_tol: 1.0e-06
+      conduction_part:
+        value: 0.212758715
+        unit: h
+        rel_tol: 1.0e-06
+      surface_share:
+        value: 0.193548387
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_p:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_r:
+        value: 0.0625
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_difference:
+        value: 34.0
+        unit: K
+        rel_tol: 1.0e-06
+      heat_removed:
+        value: 250.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      biot_number:
+        value: 16.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8507-B1
+  title: Thin slab in still air
+  kind: boundary
+  source: The Biot number is 0.125, so the film outside takes almost the whole of the time.
+  inputs:
+    thickness: 25 mm
+    medium_temperature: -18 degC
+    surface_coefficient: 6 W/(m**2*K)
+  expect:
+    results:
+      time:
+        value: 8.77629698
+        unit: h
+        rel_tol: 1.0e-06
+      surface_part:
+        value: 8.51034858
+        unit: h
+        rel_tol: 1.0e-06
+      conduction_part:
+        value: 0.265948393
+        unit: h
+        rel_tol: 1.0e-06
+      surface_share:
+        value: 0.96969697
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_p:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_r:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_difference:
+        value: 17.0
+        unit: K
+        rel_tol: 1.0e-06
+      heat_removed:
+        value: 250.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      biot_number:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8507-P1
+  title: Very thin slab, the film alone decides
+  kind: cross_check
+  source: A Biot number under 0.1 leaves the answer hanging on the surface coefficient.
+  inputs:
+    thickness: 10 mm
+    medium_temperature: -20 degC
+    surface_coefficient: 5 W/(m**2*K)
+  expect:
+    warnings:
+    - film_controls
+    results:
+      time:
+        value: 3.69304337
+        unit: h
+        rel_tol: 1.0e-06
+      surface_part:
+        value: 3.65497076
+        unit: h
+        rel_tol: 1.0e-06
+      conduction_part:
+        value: 0.0380726121
+        unit: h
+        rel_tol: 1.0e-06
+      surface_share:
+        value: 0.989690722
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_p:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_r:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_difference:
+        value: 19.0
+        unit: K
+        rel_tol: 1.0e-06
+      heat_removed:
+        value: 250.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      biot_number:
+        value: 0.0416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8507-R1
+  title: Medium warmer than the freezing point
+  kind: reject
+  source: Nothing freezes above its own freezing temperature.
+  inputs:
+    thickness: 60 mm
+    medium_temperature: 2 degC
+    surface_coefficient: 30 W/(m**2*K)
+  expect_error: out_of_scope
