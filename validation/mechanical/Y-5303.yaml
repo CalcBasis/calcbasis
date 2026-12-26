@@ -1,0 +1,125 @@
+calculation: mechanical/Y-5303
+cases:
+- id: Y-5303-V1
+  title: Dome of 25 mm over a radius of 50 mm
+  kind: cross_check
+  source: Each step dh stretches the top by dh/R both ways; the steps are added up.
+  inputs:
+    opening_radius: 50 mm
+    height: 25 mm
+    thickness: 1 mm
+    strength_coefficient: 550 MPa
+    hardening_exponent: 0.22
+    strain_limit: 0.6
+  expect:
+    no_warnings: true
+    results:
+      dome_radius:
+        value: 62.5
+        unit: mm
+        rel_tol: 1.0e-06
+      top_strain:
+        value: 0.446287103
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_thickness:
+        value: 0.64
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure:
+        value: 9.43208695
+        unit: MPa
+        rel_tol: 1.0e-06
+      force:
+        value: 74.0794377
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 29.5744318
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_thickness:
+        value: 0.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5303-V2
+  title: Shallow dome, no hardening
+  kind: hand_calculation
+  source: R = 252.5 mm; p = 2·200·t/R.
+  inputs:
+    opening_radius: 50 mm
+    height: 5 mm
+    thickness: 1 mm
+    strength_coefficient: 200 MPa
+    hardening_exponent: 0
+  expect:
+    no_warnings: true
+    results:
+      dome_radius:
+        value: 252.5
+        unit: mm
+        rel_tol: 1.0e-06
+      top_thickness:
+        value: 0.980296049
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure:
+        value: 1.55294424
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-5303-B1
+  title: Half ball
+  kind: boundary
+  source: The top keeps a quarter of its thickness.
+  inputs:
+    opening_radius: 50 mm
+    height: 50 mm
+    thickness: 1 mm
+    strength_coefficient: 550 MPa
+    hardening_exponent: 0.22
+    strain_limit: 0.5
+  expect:
+    warnings:
+    - sheet_tears
+    results:
+      dome_radius:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      top_thickness:
+        value: 0.25
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_thickness:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5303-B2
+  title: Thick sheet
+  kind: boundary
+  source: 6 mm over a radius of 50 mm.
+  inputs:
+    opening_radius: 50 mm
+    height: 25 mm
+    thickness: 6 mm
+    strength_coefficient: 550 MPa
+    hardening_exponent: 0.22
+  expect:
+    warnings:
+    - thick_sheet
+    results:
+      top_thickness:
+        value: 3.84
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5303-R1
+  title: Higher than a half ball
+  kind: reject
+  source: 60 mm over 50 mm.
+  inputs:
+    opening_radius: 50 mm
+    height: 60 mm
+    thickness: 1 mm
+    strength_coefficient: 550 MPa
+    hardening_exponent: 0.22
+  expect_error: out_of_scope

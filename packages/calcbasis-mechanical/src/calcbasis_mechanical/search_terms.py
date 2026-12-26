@@ -9924,6 +9924,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "铁屑量",
         "铁屑重量",
     ),
+    "mechanical/Y-1004": ("G50 S limit", "G96 恒线速"),
     "mechanical/Y-1005": ("spindle stalls", "enough torque at low rpm", "主轴闷车", "主轴带不动"),
     "mechanical/Y-1006": ("inside arc feed reduction", "铣圆弧进给"),
     "mechanical/Y-1007": ("acceleration limited feed", "实际进给达不到"),
@@ -9935,9 +9936,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "只知道硬度算切削力",
         "麦钱特公式",
     ),
+    "mechanical/Y-1105": ("ASA to ORS tool angles", "主剖面前角"),
     "mechanical/Y-1107": ("45 degree lead angle feed", "lead angle chip thinning", "45度主偏角", "主偏角进给"),
+    "mechanical/Y-1108": ("Stabler rule", "斜刃切削力"),
     "mechanical/Y-1109": ("round insert chip thinning turning", "圆刀片切屑厚度"),
     "mechanical/Y-1201": ("kc1.1 and mc", "kc11", "kc1.1切削力", "kc 值"),
+    "mechanical/Y-1204": ("Kienzle constants regression", "测力仪数据拟合"),
     "mechanical/Y-1205": (
         "power for machining",
         "horsepower needed to cut",
@@ -9951,7 +9955,9 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "需要多少千瓦",
     ),
     "mechanical/Y-1207": ("machine tool kWh", "加工用电", "加工一个零件用电", "零件用多少电"),
+    "mechanical/Y-1301": ("chip heat power", "切屑带走多少热"),
     "mechanical/Y-1302": ("how hot does the tool get", "tool tip temperature", "刀尖温度", "刀尖有多热"),
+    "mechanical/Y-1303": ("primary shear zone heat", "剪切面温度"),
     "mechanical/Y-1304": ("insert lasts longer at lower speed", "tool life exponent", "刀具能用多久", "刀片寿命延长"),
     "mechanical/Y-1305": (
         "double the feed tool life",
@@ -9959,6 +9965,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "进给加大刀具寿命",
         "加大切深寿命",
     ),
+    "mechanical/Y-1307": ("VB 0.3 mm criterion", "磨损量 VB", "刀片磨损还能切多久", "磨损到0.3"),
     "mechanical/Y-1308": (
         "tool life usage variable speed",
         "刀具寿命累计",
@@ -10002,6 +10009,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "车圆锥",
         "车锥度转多少度",
     ),
+    "mechanical/Y-2009": ("cut-off blade force", "切槽切削力"),
     "mechanical/Y-2010": ("crankshaft turning balance", "偏心夹具平衡"),
     "mechanical/Y-2101": (
         "feed with small stepover",
@@ -10081,6 +10089,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Y-2206": ("G73 G83 time", "深孔钻时间"),
     "mechanical/Y-2207": ("long drill breaks", "钻头失稳"),
+    "mechanical/Y-2208": ("deep hole drill coolant", "枪钻冷却液"),
     "mechanical/Y-2210": (
         "chamfer tool depth",
         "how deep to plunge a countersink",
@@ -10115,9 +10124,19 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/Y-2306": ("multi start thread helix", "多头螺纹车削"),
     "mechanical/Y-2307": ("thread mill programming", "螺纹铣削时间"),
     "mechanical/Y-2308": ("roll threading blank", "搓丝坯径", "滚螺纹坯料直径", "滚M10螺纹"),
+    "mechanical/Y-2309": ("roll threads force", "滚丝力"),
     "mechanical/Y-2310": ("micrometer over wires on a thread", "reading over wires", "M值计算", "三针直径", "量针直径"),
     "mechanical/Y-2311": ("127 tooth gear metric thread inch lathe", "交换齿轮怎么配"),
     "mechanical/Y-2401": ("pull force of a keyway broach", "broach teeth in contact", "拉床拉力", "拉花键孔", "拉键槽"),
+    "mechanical/Y-2402": ("broach gullet fill ratio", "拉刀设计"),
+    "mechanical/Y-2403": ("broach tooth breakage", "拉刀断齿"),
+    "mechanical/Y-2404": (
+        "slotting machine time",
+        "插床 插削时间",
+        "plane a flat surface on a shaper",
+        "牛头刨床刨平面",
+        "刨平面多久",
+    ),
     "mechanical/Y-2405": (
         "saw through a round bar",
         "how long to saw",
@@ -10140,6 +10159,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "how long to hob a gear",
         "time to hob a gear",
     ),
+    "mechanical/Y-2503": ("hob chip load", "滚刀进给"),
     "mechanical/Y-2505": ("hob scallops", "滚齿齿面波纹"),
     "mechanical/Y-2506": (
         "shaper cutter strokes per minute",
@@ -10181,6 +10201,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "aggressiveness of grinding",
     ),
     "mechanical/Y-3005": ("wheel in a bore", "contact arc length grinding", "磨削接触弧长", "等效砂轮直径"),
+    "mechanical/Y-3006": ("wheel loading check", "砂轮容屑", "electroplated wheel load up", "deep cut wheel loading"),
     "mechanical/Y-3007": (
         "grinder motor size",
         "tangential grinding force",
@@ -10188,6 +10209,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "磨削力计算",
         "removal rate per mm wheel width",
     ),
+    "mechanical/Y-3008": ("grinding burn threshold", "磨削区温度"),
     "mechanical/Y-3009": ("G ratio wheel cost per part", "砂轮成本", "砂轮能磨多少件", "一片砂轮"),
     "mechanical/Y-3010": (
         "wheel explodes",
@@ -10199,9 +10221,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "砂轮炸裂",
     ),
     "mechanical/Y-3011": ("centerless output parts per hour", "无心磨产量"),
+    "mechanical/Y-3012": ("centerless grinding roundness", "三棱圆"),
     "mechanical/Y-3013": ("dressing lead", "砂轮修整进给"),
     "mechanical/Y-3101": ("cylinder hone angle", "气缸珩磨网纹"),
     "mechanical/Y-3102": ("lapping time pressure speed", "研磨时间", "lap to remove microns", "how long to lap"),
+    "mechanical/Y-3103": ("peening Avrami coverage", "抛丸覆盖率"),
+    "mechanical/Y-3104": ("Almen saturation point", "阿尔门试片"),
     "mechanical/Y-3201": (
         "EDM removal rate",
         "die sinking EDM",
@@ -10210,6 +10235,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "RC generator",
         "放电能量",
     ),
+    "mechanical/Y-3202": ("EDM relaxation generator power", "弛张式电源"),
     "mechanical/Y-3203": ("wire offset compensation", "线切割补偿量", "wire EDM thick die time"),
     "mechanical/Y-3204": (
         "sinker EDM electrodes",
@@ -10225,7 +10251,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "电解加工电流",
         "electrolytic machining gap",
     ),
+    "mechanical/Y-3206": ("electrochemical deburring gap", "电解去毛刺间隙", "ECM without tool feed", "不进给间隙"),
     "mechanical/Y-3207": ("electrolyte boiling gap", "电解液温升"),
+    "mechanical/Y-3301": ("AJM MRR", "气体磨料射流"),
+    "mechanical/Y-3302": ("USM MRR", "超声打孔"),
     "mechanical/Y-3303": (
         "waterjet pump horsepower",
         "water jet at 4000 bar",
@@ -10233,6 +10262,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "水刀流量",
         "high pressure water orifice flow",
     ),
+    "mechanical/Y-3304": ("ultra high pressure water pump", "水刀 增压缸"),
     "mechanical/Y-3306": (
         "waterjet cutting speed",
         "garnet waterjet speed",
@@ -10247,6 +10277,9 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "plasma cutting speed",
         "激光功率选多大",
     ),
+    "mechanical/Y-3402": ("M2 focus diameter", "焦点直径"),
+    "mechanical/Y-3403": ("plasma cut time", "等离子切割时间"),
+    "mechanical/Y-3405": ("oxyacetylene cutting oxygen use", "一瓶氧气能割多少米"),
     "mechanical/Y-3406": (
         "time to laser cut a sheet",
         "plasma cut parts time",
@@ -10274,6 +10307,13 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "车削颤振最大切多宽",
     ),
     "mechanical/Y-4005": ("sweet spot milling speed", "振刀转速", "stability lobes spindle speed"),
+    "mechanical/Y-4007": (
+        "lathe bed saddle reactions",
+        "活顶尖载荷",
+        "live centre load turning a shaft",
+        "live centre",
+    ),
+    "mechanical/Y-4008": ("HSK taper loose speed", "刀柄锥面松动转速"),
     "mechanical/Y-4009": (
         "servo motor sizing ball screw axis",
         "滑台电机选型",
@@ -10289,6 +10329,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "round and diamond pin fixture",
     ),
     "mechanical/Y-4103": ("locating pin clearance", "心轴间隙跳动", "圆柱销定位误差"),
+    "mechanical/Y-4104": ("3-2-1 fixture reactions", "钻孔时工件翘起"),
     "mechanical/Y-4105": ("drill jig accuracy", "钻模精度"),
     "mechanical/Y-4106": (
         "tolerance conversion datum change",
@@ -10319,6 +10360,13 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/Y-4204": ("toe clamp torque", "T-slot stud torque", "码铁压板力矩", "step block clamp force"),
     "mechanical/Y-4205": ("vice handle torque", "台虎钳夹紧力"),
     "mechanical/Y-4206": ("vacuum chuck milling", "真空吸附装夹", "真空吸盘铣削", "吸盘能吸住工件吗"),
+    "mechanical/Y-4207": (
+        "magnet pull force steel plate",
+        "磁吸盘能吸多大力",
+        "薄工件电磁吸盘",
+        "电磁吸盘吸不住",
+        "magnetic chuck thin work",
+    ),
     "mechanical/Y-4208": (
         "thin wall sleeve boring roundness",
         "three lobed bore after unclamping",
@@ -10375,6 +10423,9 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "冲小孔冲针会断",
         "冲针断裂",
     ),
+    "mechanical/Y-5013": ("fineblanking", "精冲力"),
+    "mechanical/Y-5014": ("burr height clearance", "毛刺高度"),
+    "mechanical/Y-5015": ("transfer press off centre load", "连续模 偏载"),
     "mechanical/Y-5016": ("squaring shear force", "shear blade rake", "剪板机吨位", "剪切不锈钢板厚度"),
     "mechanical/Y-5101": (
         "V die bending force",
@@ -10385,6 +10436,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "how many tons to bend",
         "折弯钢板要多少吨",
     ),
+    "mechanical/Y-5103": ("coining tonnage", "压死弯 吨位"),
     "mechanical/Y-5104": ("sheet metal k factor chart", "neutral axis bend", "折弯因子", "钣金K因子"),
     "mechanical/Y-5105": ("unfold bracket length", "钣金下料尺寸", "折弯补偿", "developed length sheet metal"),
     "mechanical/Y-5107": (
@@ -10413,7 +10465,9 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "折弯用多大的V槽",
         "V槽宽度",
     ),
+    "mechanical/Y-5111": ("press brake ram sag", "折弯机中间凸度"),
     "mechanical/Y-5201": ("blank size for deep drawing", "拉深毛坯尺寸", "杯形件下料"),
+    "mechanical/Y-5202": ("square cup blank", "方盒毛坯"),
     "mechanical/Y-5203": ("tonnage for deep drawing", "拉伸件压力机吨位", "cup drawing press size"),
     "mechanical/Y-5204": (
         "blank holder force drawn cup",
@@ -10431,6 +10485,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "how many drawing steps",
     ),
     "mechanical/Y-5207": ("drawing die corner radius", "拉深间隙"),
+    "mechanical/Y-5208": ("can body ironing", "罐身减薄"),
     "mechanical/Y-5209": (
         "normal anisotropy",
         "制耳",
@@ -10438,7 +10493,15 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "ears form on a drawn cup",
         "direction of ears",
     ),
+    "mechanical/Y-5210": ("force stroke curve area", "拉深功率", "按功选压力机", "拉深件选压力机"),
     "mechanical/Y-5301": ("extruded hole for tapping", "翻孔底孔", "flanged hole height"),
+    "mechanical/Y-5302": ("hole extrusion force", "翻孔力", "内孔翻边压力", "翻边压力", "hole flanging force"),
+    "mechanical/Y-5303": ("bulge test pressure", "鼓包 压力"),
+    "mechanical/Y-5304": ("spinning cone thickness", "旋压减薄"),
+    "mechanical/Y-5305": ("cone spinning roller load", "旋轮力"),
+    "mechanical/Y-5306": ("hydroform burst pressure tube", "管材胀形压力"),
+    "mechanical/Y-5308": ("hydroforming press tonnage", "管件液压成形合模"),
+    "mechanical/Y-5309": ("skin stretch press force", "蒙皮拉形力"),
     "mechanical/Y-5401": ("forming limit of steel sheet", "forming limit diagram", "circle grid strain margin"),
     "mechanical/Y-5402": ("plastic instability of sheet", "maximum load criterion"),
     "mechanical/Y-5403": (
@@ -10451,8 +10514,16 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "biaxial stretching thickness",
     ),
     "mechanical/Y-5404": ("Hollomon fit", "strain hardening exponent", "加工硬化指数"),
+    "mechanical/Y-5405": (
+        "Hill quadratic yield criterion",
+        "Hill屈服准则",
+        "三个方向的r值",
+        "Hill48系数",
+        "r-values in three directions",
+    ),
     "mechanical/Y-5501": ("plate roll setting", "rolling a shell from plate", "卷圆", "卷板预弯半径"),
     "mechanical/Y-5502": ("capacity of plate roll", "卷板机能力", "plate bending roll tonnage"),
+    "mechanical/Y-5504": ("plate rolling pre-bend allowance", "筒节展开下料"),
     "mechanical/Y-5505": (
         "弯管减薄",
         "extrados thinning",
@@ -10461,12 +10532,29 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "how much does the wall thin when bending a tube",
     ),
     "mechanical/Y-5506": ("pipe bending moment force", "弯管力", "bar bending torque"),
+    "mechanical/Y-5507": (
+        "pipe bending spring back",
+        "管子回弹",
+        "弯管回弹",
+        "弯管多弯几度",
+        "弯管要多弯几度",
+        "overbend a tube",
+    ),
     "mechanical/Y-5508": (
         "pipe bend developed length",
         "起弯点位置",
         "tubing take-up gain",
         "how long to cut a tube with bends",
     ),
+    "mechanical/Y-5509": ("profile bender capacity", "H 型钢 滚弯", "型钢弯圆", "槽钢滚圆", "滚圆力"),
+    "mechanical/Y-5510": (
+        "cold roll forming stations",
+        "成形道次",
+        "冷弯型钢几道成形",
+        "冷弯型钢成形道次",
+        "number of forming passes",
+    ),
+    "mechanical/Y-5511": ("sheet straightener roll depth", "矫平 压弯量"),
     "mechanical/Y-6001": ("upset a bar to a lower height", "open die forging load", "圆柱压缩力", "work of upsetting"),
     "mechanical/Y-6002": (
         "slab analysis forging",
@@ -10487,6 +10575,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "forge a part with a hammer",
         "锻锤打几下",
     ),
+    "mechanical/Y-6010": ("press tonnage curve", "冲床许用吨位曲线"),
+    "mechanical/Y-6011": ("hot deformation resistance", "热锻变形抗力"),
     "mechanical/Y-6101": (
         "angle of bite rolling",
         "轧机咬入角",
@@ -10501,6 +10591,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "roll force for strip",
         "rolling force of wide strip",
     ),
+    "mechanical/Y-6103": ("hot strip mill pass force", "热轧力矩"),
+    "mechanical/Y-6108": ("roll camber calender", "辊子中凸度"),
     "mechanical/Y-6201": ("direct and indirect extrusion", "billet extrusion force", "正挤压 反向挤压"),
     "mechanical/Y-6202": (
         "extrusion press tonnage",
@@ -10509,9 +10601,14 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "press force to extrude an aluminium profile",
         "extrude aluminium",
     ),
+    "mechanical/Y-6203": ("forward rod extrusion", "正挤压凸模压力"),
+    "mechanical/Y-6204": ("impact extrusion force", "冲击挤压力"),
+    "mechanical/Y-6205": ("billet length for profile", "铝型材 挤压 出材率", "铝棒挤出多少米型材", "一根铝棒"),
     "mechanical/Y-6206": ("draw bench force", "拉拔功率", "冷拔力", "wire temperature rise drawing"),
     "mechanical/Y-6207": ("maximum area reduction 63 percent", "拉丝模配模", "die sequence wire", "拉丝几道模"),
+    "mechanical/Y-6209": ("tube sinking force", "冷拔管 拉拔力"),
     "mechanical/Y-6301": ("powder metal press size", "装粉深度", "fill height powder die"),
+    "mechanical/Y-6302": ("powder compressibility curve", "粉末压缩曲线"),
     "mechanical/Y-6303": (
         "how tall can a bush be pressed",
         "density variation in compact",
@@ -10528,6 +10625,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "porosity of a sintered part",
         "sintered iron copper",
     ),
+    "mechanical/Y-6306": ("interconnected porosity oil", "浸油增重"),
     "mechanical/Y-7001": (
         "casting freezing time",
         "volume to surface ratio casting",
@@ -10550,7 +10648,15 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Y-7012": ("furnace charge mix", "熔化多少铁水"),
     "mechanical/Y-7013": ("spin casting rpm", "G force casting"),
+    "mechanical/Y-7014": ("CE cup liquidus", "共晶成分", "灰铸铁碳当量", "hypoeutectic grey iron"),
     "mechanical/Y-7101": ("ingate size die casting", "压铸充型时间"),
+    "mechanical/Y-7102": (
+        "cold shut fill speed",
+        "浇不足 充型",
+        "metal freezes before the wall is full",
+        "fill a thin wall",
+        "薄壁充型时间",
+    ),
     "mechanical/Y-7103": ("mold clamp tonnage", "press tonnage plastic part", "胀模力", "锁模力投影面积"),
     "mechanical/Y-7104": ("plunger speed air entrapment", "shot sleeve fill percentage"),
     "mechanical/Y-7105": ("pq squared die casting machine", "shot end performance"),
@@ -10609,10 +10715,24 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "metal powder needed",
     ),
     "mechanical/Y-8001": ("Ms formula steel", "Ms temperature Andrews equation"),
+    "mechanical/Y-8002": (
+        "austenitizing temperature",
+        "淬火加热温度",
+        "淬火加热温度",
+        "淬火加热到多少度",
+        "temperature to austenitize steel",
+    ),
     "mechanical/Y-8003": ("DI value steel", "alloy multiplying factor hardenability", "末端淬透性成分"),
     "mechanical/Y-8004": ("end quench hardness distance", "J15 hardness"),
     "mechanical/Y-8005": ("H value oil quench", "through hardening diameter", "淬透直径计算"),
     "mechanical/Y-8006": ("tempering time temperature equivalent", "PWHT equivalent time", "回火参数计算"),
+    "mechanical/Y-8007": (
+        "low temperature tempering hardness",
+        "回火硬度估算",
+        "tempering temperature for a hardness",
+        "tempering temperature for 500 HV",
+        "回火温度",
+    ),
     "mechanical/Y-8008": (
         "JMAK recrystallization fraction",
         "再结晶分数",
@@ -10620,6 +10740,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "austenite transformed percent",
     ),
     "mechanical/Y-8010": (
+        "how much quench oil",
         "quench oil volume per kg",
         "quench oil cooler size",
         "淬火油槽容积",
@@ -10635,6 +10756,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "hours to carburize a case",
     ),
     "mechanical/Y-8103": ("carbon profile after diffusion stage", "碳势分段"),
+    "mechanical/Y-8104": ("carbon potential dew point", "氧探头碳势"),
+    "mechanical/Y-8105": ("nitriding hours case depth", "氮化多久", "渗氮时间", "渗氮多少小时", "how long to nitride"),
     "mechanical/Y-8106": (
         "equivalent time at temperature diffusion",
         "渗碳时温度波动",
@@ -10668,6 +10791,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/Y-9004": ("availability performance quality", "设备利用率"),
     "mechanical/Y-9005": ("machine requirement planning", "CNC capacity", "设备台数计算", "需要多少台机床", "机床台数"),
     "mechanical/Y-9006": ("80 percent learning curve", "Wright Crawford curve", "ramp up hours"),
+    "mechanical/Y-9007": ("bending operation time", "折弯单件工时"),
+    "mechanical/Y-9008": ("fixturing time by weight", "装夹辅助时间"),
     "mechanical/Y-9101": (
         "cost per part tooling amortization",
         "模具费分摊",
@@ -10711,6 +10836,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/Y-9404": ("sine plate setting", "sine bar 5 inch"),
     "mechanical/Y-9405": ("taper angle two rollers", "internal taper two balls", "燕尾槽跨棒距", "两个钢球测锥孔"),
     "mechanical/Y-9406": ("arc radius chord height", "弓高弦长求半径"),
+    "mechanical/Y-9407": ("convert Ra to Rz", "Ra Rz 关系"),
 }
 
 # Sizes and designations in a query that say what it is about. Each is a regular expression on the

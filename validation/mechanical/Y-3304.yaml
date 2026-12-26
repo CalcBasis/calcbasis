@@ -1,0 +1,103 @@
+calculation: mechanical/Y-3304
+cases:
+- id: Y-3304-V1
+  title: Example of the lesson
+  kind: published
+  source: 100 bar and a ratio of 40 give 4000 bar.
+  inputs:
+    oil_pressure: 10 MPa
+    area_ratio: 40
+    plunger_diameter: 20 mm
+    stroke: 200 mm
+    water_flow: 3 L/min
+  expect:
+    no_warnings: true
+    results:
+      water_pressure:
+        value: 400.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      oil_flow:
+        value: 120.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      oil_power:
+        value: 20.0
+        unit: kW
+        rel_tol: 1.0e-06
+      water_power:
+        value: 20.0
+        unit: kW
+        rel_tol: 1.0e-06
+      stroke_rate:
+        value: 47.7464829
+        unit: 1/min
+        rel_tol: 1.0e-06
+- id: Y-3304-V2
+  title: From the diameters, with compression
+  kind: hand_calculation
+  source: Piston 100 mm, plunger 22 mm, 12 % compression, 95 % efficiency.
+  inputs:
+    oil_pressure: 20 MPa
+    piston_diameter: 100 mm
+    plunger_diameter: 22 mm
+    stroke: 180 mm
+    water_flow: 3.6 L/min
+    compression: 0.12
+    efficiency: 0.95
+    discharge_factor: 0.7
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 19.661157
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_pressure:
+        value: 373.561983
+        unit: MPa
+        rel_tol: 1.0e-06
+      stroke_rate:
+        value: 59.7877322
+        unit: 1/min
+        rel_tol: 1.0e-06
+      oil_flow:
+        value: 80.432006
+        unit: L/min
+        rel_tol: 1.0e-06
+      oil_power:
+        value: 26.8106687
+        unit: kW
+        rel_tol: 1.0e-06
+      orifice:
+        value: 0.355331327
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3304-B1
+  title: Ratio just above one
+  kind: boundary
+  source: Hardly any boost.
+  inputs:
+    oil_pressure: 10 MPa
+    area_ratio: 1.0001
+    plunger_diameter: 20 mm
+    stroke: 200 mm
+    water_flow: 3 L/min
+  expect:
+    no_warnings: true
+    results:
+      water_pressure:
+        value: 10.001
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-3304-R1
+  title: Oil side smaller
+  kind: reject
+  source: A ratio of 0.96.
+  inputs:
+    oil_pressure: 10 MPa
+    piston_diameter: 28 mm
+    plunger_diameter: 20 mm
+    stroke: 200 mm
+    water_flow: 3 L/min
+  expect_error: out_of_scope

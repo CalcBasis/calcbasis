@@ -1,0 +1,89 @@
+calculation: mechanical/Y-5302
+cases:
+- id: Y-5302-V1
+  title: 20 mm hole to a 30 mm collar
+  kind: cross_check
+  source: Work of each ring integrated twice, over strain and radius.
+  inputs:
+    pilot_diameter: 20 mm
+    flange_diameter: 30 mm
+    thickness: 2 mm
+    strength_coefficient: 500 MPa
+    hardening_exponent: 0.2
+  expect:
+    no_warnings: true
+    results:
+      work:
+        value: 42.8261193
+        unit: J
+        rel_tol: 1.0e-05
+      mean_force:
+        value: 8.56522387
+        unit: kN
+        rel_tol: 1.0e-05
+      largest_force:
+        value: 12.8478358
+        unit: kN
+        rel_tol: 1.0e-05
+      edge_strain:
+        value: 0.405465108
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_thickness:
+        value: 1.63299316
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5302-V2
+  title: No hardening, longer stroke
+  kind: hand_calculation
+  source: The integral of r·ln(r_1/r) in closed form.
+  inputs:
+    pilot_diameter: 20 mm
+    flange_diameter: 30 mm
+    thickness: 2 mm
+    strength_coefficient: 300 MPa
+    hardening_exponent: 0
+    stroke: 12 mm
+    friction_share: 0.25
+    peak_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      work:
+        value: 51.7266903
+        unit: J
+        rel_tol: 1.0e-05
+      largest_force:
+        value: 8.62111504
+        unit: kN
+        rel_tol: 1.0e-05
+- id: Y-5302-B1
+  title: Edge past its limit
+  kind: boundary
+  source: ln 1.5 = 0.405 against 0.35.
+  inputs:
+    pilot_diameter: 20 mm
+    flange_diameter: 30 mm
+    thickness: 2 mm
+    strength_coefficient: 500 MPa
+    hardening_exponent: 0.2
+    edge_strain_limit: 0.35
+  expect:
+    warnings:
+    - edge_tears
+    results:
+      edge_strain:
+        value: 0.405465108
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5302-R1
+  title: Hole as large as the collar
+  kind: reject
+  source: Nothing to widen.
+  inputs:
+    pilot_diameter: 30 mm
+    flange_diameter: 30 mm
+    thickness: 2 mm
+    strength_coefficient: 500 MPa
+    hardening_exponent: 0.2
+  expect_error: out_of_scope

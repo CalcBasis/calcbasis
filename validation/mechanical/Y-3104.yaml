@@ -1,0 +1,134 @@
+calculation: mechanical/Y-3104
+cases:
+- id: Y-3104-V1
+  title: Strips on an exact curve
+  kind: cross_check
+  source: Time at which doubling adds a tenth, found as a root.
+  inputs:
+    strips:
+    - time: 1 min
+      arc_height: 0.165201310765 mm
+    - time: 2 min
+      arc_height: 0.239431044602 mm
+    - time: 4 min
+      arc_height: 0.287771338806 mm
+    - time: 8 min
+      arc_height: 0.299501532818 mm
+  expect:
+    no_warnings: true
+    results:
+      saturation_time:
+        value: 2.87823137
+        unit: min
+        rel_tol: 1.0e-06
+      intensity:
+        value: 0.27
+        unit: mm
+        rel_tol: 1.0e-06
+      final_height:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+      time_covered:
+        value: 2.77948468
+        unit: '1'
+        rel_tol: 1.0e-06
+      fit_error:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-06
+- id: Y-3104-V2
+  title: Scattered strips
+  kind: cross_check
+  source: Curve fitted by a numerical library.
+  inputs:
+    strips:
+    - time: 0.5 min
+      arc_height: 0.11 mm
+    - time: 1 min
+      arc_height: 0.17 mm
+    - time: 2 min
+      arc_height: 0.215 mm
+    - time: 4 min
+      arc_height: 0.24 mm
+    - time: 8 min
+      arc_height: 0.247 mm
+    - time: 8 min
+      arc_height: 0.243 mm
+    least_intensity: 0.2 mm
+    largest_intensity: 0.25 mm
+  expect:
+    no_warnings: true
+    results:
+      final_height:
+        value: 0.2431792
+        unit: mm
+        rel_tol: 1.0e-05
+      saturation_time:
+        value: 1.95453167
+        unit: min
+        rel_tol: 1.0e-05
+      intensity:
+        value: 0.21886128
+        unit: mm
+        rel_tol: 1.0e-05
+      fit_error:
+        value: 2.82827989
+        unit: um
+        rel_tol: 1.0e-05
+- id: Y-3104-B1
+  title: Curve too short and too strong
+  kind: boundary
+  source: Saturation at 4.6 min, longest strip 5 min; 0.36 mm against 0.30 allowed.
+  inputs:
+    strips:
+    - time: 1 min
+      arc_height: 0.157387736115 mm
+    - time: 2 min
+      arc_height: 0.252848223531 mm
+    - time: 3 min
+      arc_height: 0.310747935941 mm
+    - time: 5 min
+      arc_height: 0.36716600055 mm
+    largest_intensity: 0.3 mm
+  expect:
+    warnings:
+    - curve_too_short
+    - intensity_out_of_range
+    results:
+      saturation_time:
+        value: 4.60517019
+        unit: min
+        rel_tol: 1.0e-06
+      intensity:
+        value: 0.36
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3104-R1
+  title: Heights in a straight line
+  kind: reject
+  source: No knee to be found.
+  inputs:
+    strips:
+    - time: 1 min
+      arc_height: 0.05 mm
+    - time: 2 min
+      arc_height: 0.1 mm
+    - time: 3 min
+      arc_height: 0.15 mm
+    - time: 4 min
+      arc_height: 0.2 mm
+  expect_error: out_of_scope
+- id: Y-3104-R2
+  title: Three strips
+  kind: reject
+  source: The specification asks for four.
+  inputs:
+    strips:
+    - time: 1 min
+      arc_height: 0.157387736115 mm
+    - time: 2 min
+      arc_height: 0.252848223531 mm
+    - time: 3 min
+      arc_height: 0.310747935941 mm
+  expect_error: invalid_value

@@ -1,0 +1,14 @@
+---
+/** Backward extrusion of a can. Slots: D (die), d (punch), H (can), s (bottom), F (force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 292" role="img" aria-label="A punch pushes into metal in a closed die, and the metal flows up around it as the wall of a can.">
+  <Defs />
+  <path d="M90 60 H150 V220 H310 V60 H370 V256 H90 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M150 84 H172 V188 H288 V84 H310 V220 H150 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M172 20 H288 V188 H172 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M230 10 V262" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" /><g stroke="#b93a0a" stroke-width="2" fill="none"><line x1="230" y1="30" x2="230" y2="76" marker-end="url(#af)" /><line x1="161" y1="150" x2="161" y2="100" marker-end="url(#af)" /><line x1="299" y1="150" x2="299" y2="100" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M312 84 H416 M312 220 H416" /><line x1="408" y1="86" x2="408" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="174" y1="130" x2="286" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 222 V286 M310 222 V286" /><line x1="152" y1="278" x2="308" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M200 170 V186" marker-end="url(#ah)" /><path d="M200 238 V222" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.D} x={230} y={272} anchor="middle" /><Sym s={l.d} x={250} y={124} /><Sym s={l.H} x={416} y={156} /><Sym s={l.s} x={208} y={210} /><Sym s={l.F} x={240} y={50} /></g>
+  <g class="note"><text x="120" y="150" text-anchor="middle">die</text><text x="256" y="166" text-anchor="middle">punch</text></g>
+</svg>

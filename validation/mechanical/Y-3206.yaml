@@ -1,0 +1,163 @@
+calculation: mechanical/Y-3206
+cases:
+- id: Y-3206-V1
+  title: Standing tool for 5 min
+  kind: cross_check
+  source: dh/dt = C/h integrated numerically.
+  inputs:
+    voltage: 12 V
+    overvoltage: 2 V
+    resistivity: 60 ohm*mm
+    equivalent_mass: 27.92 g/mol
+    density: 7860 kg/m**3
+    start_gap: 0.2 mm
+    time: 5 min
+  expect:
+    no_warnings: true
+    results:
+      machining_constant:
+        value: 0.368155736
+        unit: mm**2/min
+        rel_tol: 1.0e-06
+      gap:
+        value: 1.92913384
+        unit: mm
+        rel_tol: 1.0e-06
+      depth:
+        value: 1.72913384
+        unit: mm
+        rel_tol: 1.0e-06
+      start_rate:
+        value: 1.84077868
+        unit: mm/min
+        rel_tol: 1.0e-06
+      end_rate:
+        value: 0.190839914
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: Y-3206-V2
+  title: Fed at 0.5 mm/min from a wide gap
+  kind: cross_check
+  source: Integrated for 2 min; time until 5 % above the steady gap.
+  inputs:
+    voltage: 12 V
+    overvoltage: 2 V
+    resistivity: 60 ohm*mm
+    equivalent_mass: 27.92 g/mol
+    density: 7860 kg/m**3
+    start_gap: 1.5 mm
+    time: 2 min
+    feed_rate: 0.5 mm/min
+  expect:
+    no_warnings: true
+    results:
+      gap:
+        value: 1.08251674
+        unit: mm
+        rel_tol: 1.0e-06
+      steady_gap:
+        value: 0.736311473
+        unit: mm
+        rel_tol: 1.0e-06
+      depth:
+        value: 0.582516741
+        unit: mm
+        rel_tol: 1.0e-06
+      settling_time:
+        value: 5.91909073
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-3206-V3
+  title: Start close to the work
+  kind: cross_check
+  source: From 0.05 mm the gap opens towards the steady gap.
+  inputs:
+    voltage: 12 V
+    overvoltage: 2 V
+    resistivity: 60 ohm*mm
+    equivalent_mass: 27.92 g/mol
+    density: 7860 kg/m**3
+    start_gap: 0.05 mm
+    time: 0.3 min
+    feed_rate: 1 mm/min
+  expect:
+    no_warnings: true
+    results:
+      gap:
+        value: 0.295941979
+        unit: mm
+        rel_tol: 1.0e-06
+      steady_gap:
+        value: 0.368155736
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3206-V4
+  title: Problem 3 of the lesson
+  kind: hand_calculation
+  source: Voltage for a gap of 2 mm at 0.25 mm/min in iron; the lesson's own last equation gives 13.73 V.
+  inputs:
+    start_gap: 2 mm
+    time: 10 min
+    feed_rate: 0.25 mm/min
+    voltage: 13.7853379533 V
+    overvoltage: 2.5 V
+    resistivity: 50 ohm*mm
+    equivalent_mass: 28 g/mol
+    density: 7860 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      steady_gap:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gap:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+      settling_time:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+- id: Y-3206-B1
+  title: Fed so fast that it shorts
+  kind: boundary
+  source: The steady gap is 0.03 mm.
+  inputs:
+    voltage: 12 V
+    overvoltage: 2 V
+    resistivity: 60 ohm*mm
+    equivalent_mass: 27.92 g/mol
+    density: 7860 kg/m**3
+    start_gap: 0.03 mm
+    time: 1 min
+    feed_rate: 12.2718578801 mm/min
+  expect:
+    warnings:
+    - short_circuit
+    results:
+      steady_gap:
+        value: 0.03
+        unit: mm
+        rel_tol: 1.0e-06
+      gap:
+        value: 0.03
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3206-R1
+  title: Voltage below the overvoltage
+  kind: reject
+  source: No current flows.
+  inputs:
+    voltage: 1.5 V
+    overvoltage: 2 V
+    resistivity: 60 ohm*mm
+    equivalent_mass: 27.92 g/mol
+    density: 7860 kg/m**3
+    start_gap: 0.2 mm
+    time: 5 min
+  expect_error: out_of_scope

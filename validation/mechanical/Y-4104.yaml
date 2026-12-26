@@ -1,0 +1,166 @@
+calculation: mechanical/Y-4104
+cases:
+- id: Y-4104-V1
+  title: Weight, clamp and drill
+  kind: cross_check
+  source: Three equations of balance solved by a numerical library.
+  inputs:
+    pads:
+    - x: 0 mm
+      y: 0 mm
+    - x: 200 mm
+      y: 0 mm
+    - x: 100 mm
+      y: 150 mm
+    loads:
+    - force: 300 N
+      x: 100 mm
+      y: 50 mm
+    - force: 1000 N
+      x: 90 mm
+      y: 40 mm
+    - force: 500 N
+      x: 150 mm
+      y: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      reaction_1:
+        value: 541.666667
+        unit: N
+        rel_tol: 1.0e-06
+      reaction_2:
+        value: 691.666667
+        unit: N
+        rel_tol: 1.0e-06
+      reaction_3:
+        value: 566.666667
+        unit: N
+        rel_tol: 1.0e-06
+      smallest:
+        value: 541.666667
+        unit: N
+        rel_tol: 1.0e-06
+      total:
+        value: 1800.0
+        unit: N
+        rel_tol: 1.0e-06
+      centre_x:
+        value: 108.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_y:
+        value: 47.2222222
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-4104-V2
+  title: Load at the centre of the triangle
+  kind: hand_calculation
+  source: A third on each pad.
+  inputs:
+    pads:
+    - x: 0 mm
+      y: 0 mm
+    - x: 200 mm
+      y: 0 mm
+    - x: 100 mm
+      y: 150 mm
+    loads:
+    - force: 900 N
+      x: 100 mm
+      y: 50 mm
+    least_reaction: 300 N
+  expect:
+    no_warnings: true
+    results:
+      reaction_1:
+        value: 300.0
+        unit: N
+        rel_tol: 1.0e-06
+      reaction_2:
+        value: 300.0
+        unit: N
+        rel_tol: 1.0e-06
+      reaction_3:
+        value: 300.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-4104-B1
+  title: Load on the edge between two pads
+  kind: boundary
+  source: The third pad carries nothing.
+  inputs:
+    pads:
+    - x: 0 mm
+      y: 0 mm
+    - x: 200 mm
+      y: 0 mm
+    - x: 100 mm
+      y: 150 mm
+    loads:
+    - force: 400 N
+      x: 50 mm
+      y: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      reaction_1:
+        value: 300.0
+        unit: N
+        rel_tol: 1.0e-06
+      reaction_2:
+        value: 100.0
+        unit: N
+        rel_tol: 1.0e-06
+      reaction_3:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+- id: Y-4104-B2
+  title: Drill beside the pads
+  kind: boundary
+  source: The work tips over the edge.
+  inputs:
+    pads:
+    - x: 0 mm
+      y: 0 mm
+    - x: 200 mm
+      y: 0 mm
+    - x: 100 mm
+      y: 150 mm
+    loads:
+    - force: 200 N
+      x: 100 mm
+      y: 50 mm
+    - force: 300 N
+      x: 260 mm
+      y: 0 mm
+  expect:
+    warnings:
+    - pad_lifts
+    results:
+      smallest:
+        value: -23.3333333
+        unit: N
+        rel_tol: 1.0e-06
+      reaction_2:
+        value: 456.666667
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-4104-R1
+  title: Pads on one line
+  kind: reject
+  source: Nothing holds the work across.
+  inputs:
+    pads:
+    - x: 0 mm
+      y: 0 mm
+    - x: 100 mm
+      y: 50 mm
+    - x: 200 mm
+      y: 100 mm
+    loads:
+    - force: 100 N
+      x: 50 mm
+      y: 20 mm
+  expect_error: out_of_scope

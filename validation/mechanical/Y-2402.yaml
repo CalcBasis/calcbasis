@@ -1,0 +1,119 @@
+calculation: mechanical/Y-2402
+cases:
+- id: Y-2402-V1
+  title: 1.5 mm stock, 0.05 mm rise
+  kind: hand_calculation
+  source: 30 teeth, 4 in the cut, chip 2 of 20 mm².
+  inputs:
+    cut_length: 40 mm
+    stock: 1.5 mm
+    rise: 0.05 mm
+    pitch: 12 mm
+    gullet_area: 20 mm**2
+    finishing_teeth: 4
+  expect:
+    no_warnings: true
+    results:
+      cutting_teeth:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      teeth_in_cut:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fill:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_cut:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_rise:
+        value: 0.175
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_gullet:
+        value: 5.71428571
+        unit: mm**2
+        rel_tol: 1.0e-06
+      toothed_length:
+        value: 408.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2402-V2
+  title: Gullet too small
+  kind: hand_calculation
+  source: 100 mm of 0.08 mm chip is 8 mm² in a gullet of 16 mm².
+  inputs:
+    cut_length: 100 mm
+    stock: 1.5 mm
+    rise: 0.08 mm
+    pitch: 12 mm
+    gullet_area: 16 mm**2
+  expect:
+    warnings:
+    - gullet_full
+    results:
+      fill:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      cutting_teeth:
+        value: 19.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      teeth_in_cut:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_cut:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_gullet:
+        value: 22.8571429
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: Y-2402-B1
+  title: Work as long as one pitch, gullet just full
+  kind: boundary
+  source: 0.35 filled; only one tooth cuts.
+  inputs:
+    cut_length: 7 mm
+    stock: 1 mm
+    rise: 0.1 mm
+    pitch: 7 mm
+    gullet_area: 2 mm**2
+  expect:
+    warnings:
+    - one_tooth
+    results:
+      fill:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      teeth_in_cut:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_cut:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cutting_teeth:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2402-R1
+  title: No rise
+  kind: reject
+  source: The teeth would not cut.
+  inputs:
+    cut_length: 40 mm
+    stock: 1.5 mm
+    rise: 0 mm
+    pitch: 12 mm
+    gullet_area: 20 mm**2
+  expect_error: out_of_scope

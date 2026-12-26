@@ -1,0 +1,104 @@
+calculation: mechanical/Y-5306
+cases:
+- id: Y-5306-V1
+  title: Tube 60 × 2, corner of 8 mm
+  kind: cross_check
+  source: Radial balance dσ/dr = σ'/r integrated through the corner.
+  inputs:
+    outer_diameter: 60 mm
+    thickness: 2 mm
+    yield_strength: 300 MPa
+    tensile_strength: 450 MPa
+    corner_radius: 8 mm
+    corner_thickness: 1.8 mm
+    corner_flow_stress: 600 MPa
+    part_perimeter: 210 mm
+  expect:
+    no_warnings: true
+    results:
+      yield_pressure:
+        value: 20.6896552
+        unit: MPa
+        rel_tol: 1.0e-06
+      burst_pressure:
+        value: 31.0344828
+        unit: MPa
+        rel_tol: 1.0e-06
+      corner_pressure:
+        value: 176.594531
+        unit: MPa
+        rel_tol: 1.0e-06
+      corner_estimate:
+        value: 175.644589
+        unit: MPa
+        rel_tol: 1.0e-06
+      expansion:
+        value: 11.4084602
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5306-V2
+  title: No corner given
+  kind: hand_calculation
+  source: '1.5 mm wall on 101.5 mm: 3 percent of the strength.'
+  inputs:
+    outer_diameter: 101.5 mm
+    thickness: 1.5 mm
+    yield_strength: 300 MPa
+    tensile_strength: 450 MPa
+  expect:
+    no_warnings: true
+    results:
+      yield_pressure:
+        value: 9.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      burst_pressure:
+        value: 13.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-5306-B1
+  title: Sharp corner, tube too large
+  kind: boundary
+  source: Radius 1.5 times the wall; perimeter below the tube.
+  inputs:
+    outer_diameter: 60 mm
+    thickness: 2 mm
+    yield_strength: 300 MPa
+    tensile_strength: 450 MPa
+    corner_radius: 3 mm
+    corner_flow_stress: 500 MPa
+    part_perimeter: 179.070781255 mm
+  expect:
+    warnings:
+    - tight_corner
+    - tube_too_large
+    results:
+      corner_pressure:
+        value: 634.284101
+        unit: MPa
+        rel_tol: 1.0e-06
+      expansion:
+        value: -5.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5306-R1
+  title: Thick tube
+  kind: reject
+  source: 8 mm wall on 60 mm.
+  inputs:
+    outer_diameter: 60 mm
+    thickness: 8 mm
+    yield_strength: 300 MPa
+    tensile_strength: 450 MPa
+  expect_error: out_of_scope
+- id: Y-5306-R2
+  title: Corner without flow stress
+  kind: reject
+  source: Both are needed.
+  inputs:
+    outer_diameter: 60 mm
+    thickness: 2 mm
+    yield_strength: 300 MPa
+    tensile_strength: 450 MPa
+    corner_radius: 8 mm
+  expect_error: missing_input

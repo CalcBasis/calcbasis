@@ -1,0 +1,185 @@
+calculation: mechanical/Y-6209
+cases:
+- id: Y-6209-V1
+  title: Fixed cylindrical plug
+  kind: cross_check
+  source: Balance of slices integrated from entry to exit.
+  inputs:
+    process: fixed_plug
+    start_diameter: 40 mm
+    start_thickness: 3 mm
+    end_diameter: 34 mm
+    end_thickness: 2.4 mm
+    die_angle: 12 deg
+    die_friction: 0.05
+    plug_friction: 0.05
+    flow_stress: 500 MPa
+    end_strength: 650 MPa
+    speed: 20 m/min
+  expect:
+    no_warnings: true
+    results:
+      reduction:
+        value: 31.6756757
+        unit: percent
+        rel_tol: 1.0e-06
+      drawing_stress:
+        value: 296.058315
+        unit: MPa
+        rel_tol: 1.0e-06
+      drawing_force:
+        value: 70.5383765
+        unit: kN
+        rel_tol: 1.0e-06
+      tube_use:
+        value: 45.547433
+        unit: percent
+        rel_tol: 1.0e-06
+      elongation:
+        value: 1.46360759
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_reduction:
+        value: 61.2980974
+        unit: percent
+        rel_tol: 1.0e-06
+      power:
+        value: 23.5127922
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-6209-V2
+  title: Moving mandrel with equal friction
+  kind: hand_calculation
+  source: 'The friction cancels: σ'' times ln(A_0/A_1).'
+  inputs:
+    process: moving_mandrel
+    start_diameter: 40 mm
+    start_thickness: 3 mm
+    end_diameter: 34 mm
+    end_thickness: 2.4 mm
+    die_angle: 12 deg
+    die_friction: 0.05
+    plug_friction: 0.05
+    flow_stress: 500 MPa
+    end_strength: 650 MPa
+  expect:
+    no_warnings: true
+    results:
+      drawing_stress:
+        value: 219.915225
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_reduction:
+        value: 67.5617864
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6209-V3
+  title: Floating plug of 9°
+  kind: cross_check
+  source: Both cones enter the balance.
+  inputs:
+    process: floating_plug
+    start_diameter: 40 mm
+    start_thickness: 3 mm
+    end_diameter: 34 mm
+    end_thickness: 2.4 mm
+    die_angle: 12 deg
+    die_friction: 0.04
+    plug_friction: 0.04
+    flow_stress: 500 MPa
+    end_strength: 650 MPa
+    plug_angle: 9 deg
+  expect:
+    no_warnings: true
+    results:
+      drawing_stress:
+        value: 416.58635
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_reduction:
+        value: 52.9216885
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6209-V4
+  title: Sinking at constant wall
+  kind: cross_check
+  source: Only the die rubs.
+  inputs:
+    process: sinking
+    start_diameter: 40 mm
+    start_thickness: 3 mm
+    end_diameter: 35 mm
+    end_thickness: 3 mm
+    die_angle: 12 deg
+    die_friction: 0.05
+    plug_friction: 0
+    flow_stress: 500 MPa
+    end_strength: 650 MPa
+  expect:
+    no_warnings: true
+    results:
+      drawing_stress:
+        value: 88.1528576
+        unit: MPa
+        rel_tol: 1.0e-06
+      reduction:
+        value: 13.5135135
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6209-B1
+  title: Plug slips through and the tube breaks
+  kind: boundary
+  source: 2° with a friction of 0.04.
+  inputs:
+    process: floating_plug
+    start_diameter: 40 mm
+    start_thickness: 3 mm
+    end_diameter: 33 mm
+    end_thickness: 1.6 mm
+    die_angle: 12 deg
+    die_friction: 0.02
+    plug_friction: 0.04
+    flow_stress: 500 MPa
+    end_strength: 400 MPa
+    plug_angle: 2 deg
+  expect:
+    warnings:
+    - plug_not_held
+    - tube_breaks
+    results:
+      drawing_stress:
+        value: 537.147847
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-6209-R1
+  title: Plug without thinning the wall
+  kind: reject
+  source: 3 mm before and after.
+  inputs:
+    process: fixed_plug
+    start_diameter: 40 mm
+    start_thickness: 3 mm
+    end_diameter: 34 mm
+    end_thickness: 3 mm
+    die_angle: 12 deg
+    die_friction: 0.05
+    plug_friction: 0.05
+    flow_stress: 500 MPa
+    end_strength: 650 MPa
+  expect_error: out_of_scope
+- id: Y-6209-R2
+  title: Friction of a plug in sinking
+  kind: reject
+  source: There is none.
+  inputs:
+    process: sinking
+    start_diameter: 40 mm
+    start_thickness: 3 mm
+    end_diameter: 34 mm
+    end_thickness: 2.4 mm
+    die_angle: 12 deg
+    die_friction: 0.05
+    plug_friction: 0.05
+    flow_stress: 500 MPa
+    end_strength: 650 MPa
+  expect_error: invalid_value

@@ -1,0 +1,101 @@
+calculation: mechanical/Y-3302
+cases:
+- id: Y-3302-V1
+  title: Glass, 100 µm grit
+  kind: cross_check
+  source: Mean force of the grains set equal to the feed force, solved numerically.
+  inputs:
+    feed_force: 40 N
+    amplitude: 25 um
+    frequency: 20 kHz
+    tool_area: 100 mm**2
+    grit_diameter: 100 um
+    bulge_diameter: 30 um
+    concentration: 0.3
+    work_strength: 6000 MPa
+    tool_strength: 1500 MPa
+  expect:
+    no_warnings: true
+    results:
+      removal_rate:
+        value: 1393.8807
+        unit: mm**3/min
+        rel_tol: 1.0e-06
+      penetration_rate:
+        value: 13.938807
+        unit: mm/min
+        rel_tol: 1.0e-06
+      work_indent:
+        value: 0.702728369
+        unit: um
+        rel_tol: 1.0e-06
+      tool_indent:
+        value: 2.81091348
+        unit: um
+        rel_tol: 1.0e-06
+      grains:
+        value: 5729.57795
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3302-V2
+  title: 'Problem 3 of the lesson: half more force, 70 % less grit'
+  kind: cross_check
+  source: The rate goes up by 0.3^0.25·1.5^0.75 = 1.003.
+  inputs:
+    feed_force: 60 N
+    amplitude: 25 um
+    frequency: 20 kHz
+    tool_area: 100 mm**2
+    grit_diameter: 100 um
+    bulge_diameter: 30 um
+    concentration: 0.09
+    work_strength: 6000 MPa
+    tool_strength: 1500 MPa
+  expect:
+    no_warnings: true
+    results:
+      removal_rate:
+        value: 1398.2163
+        unit: mm**3/min
+        rel_tol: 1.0e-06
+      work_indent:
+        value: 1.5713484
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-3302-B1
+  title: Force too high
+  kind: boundary
+  source: The dents are deeper than the amplitude of 5 µm.
+  inputs:
+    feed_force: 100 N
+    amplitude: 2 um
+    frequency: 20 kHz
+    tool_area: 100 mm**2
+    grit_diameter: 100 um
+    bulge_diameter: 30 um
+    concentration: 0.05
+    work_strength: 6000 MPa
+    tool_strength: 1500 MPa
+  expect:
+    warnings:
+    - force_too_high
+    results:
+      work_indent:
+        value: 0.769800359
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-3302-R1
+  title: Bulges larger than the grain
+  kind: reject
+  source: 200 µm on a grain of 100 µm.
+  inputs:
+    feed_force: 40 N
+    amplitude: 25 um
+    frequency: 20 kHz
+    tool_area: 100 mm**2
+    grit_diameter: 100 um
+    bulge_diameter: 200 um
+    concentration: 0.3
+    work_strength: 6000 MPa
+    tool_strength: 1500 MPa
+  expect_error: out_of_scope

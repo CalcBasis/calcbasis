@@ -1,0 +1,150 @@
+calculation: mechanical/Y-5511
+cases:
+- id: Y-5511-V1
+  title: 70 % of a 3 mm sheet
+  kind: cross_check
+  source: Curvature integrated twice from roll to roll; stress over the section integrated.
+  inputs:
+    thickness: 3 mm
+    width: 1500 mm
+    roll_pitch: 100 mm
+    yield_strength: 300 MPa
+    plastic_share: 0.7
+  expect:
+    no_warnings: true
+    results:
+      penetration_result:
+        value: 4.90830636
+        unit: mm
+        rel_tol: 1.0e-06
+      bend_radius:
+        value: 339.56044
+        unit: mm
+        rel_tol: 1.0e-06
+      yield_radius:
+        value: 1131.86813
+        unit: mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 982.125
+        unit: N*m
+        rel_tol: 1.0e-06
+      roll_force:
+        value: 39.285
+        unit: kN
+        rel_tol: 1.0e-06
+      plastic_share_result:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5511-V2
+  title: Depth given
+  kind: cross_check
+  source: The depth of the first case gives its share back.
+  inputs:
+    thickness: 3 mm
+    width: 1500 mm
+    roll_pitch: 100 mm
+    yield_strength: 300 MPa
+    penetration: 4.90830636462 mm
+    roll_diameter: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      plastic_share_result:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      roll_force:
+        value: 39.285
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5511-B1
+  title: Surface just yields
+  kind: boundary
+  source: 'A share of zero: two thirds of the plastic moment.'
+  inputs:
+    thickness: 3 mm
+    width: 1500 mm
+    roll_pitch: 100 mm
+    yield_strength: 300 MPa
+    plastic_share: 0
+  expect:
+    no_warnings: true
+    results:
+      bend_radius:
+        value: 1131.86813
+        unit: mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 675.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      penetration_result:
+        value: 1.47249191
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5511-B2
+  title: Too little depth
+  kind: boundary
+  source: 'Half of that depth: half the moment.'
+  inputs:
+    thickness: 3 mm
+    width: 1500 mm
+    roll_pitch: 100 mm
+    yield_strength: 300 MPa
+    penetration: 0.736245954693 mm
+  expect:
+    warnings:
+    - stays_elastic
+    results:
+      moment:
+        value: 337.5
+        unit: N*m
+        rel_tol: 1.0e-06
+      plastic_share_result:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-5511-B3
+  title: Bend tighter than the roll
+  kind: boundary
+  source: 97 % of the sheet over rolls of 90 mm.
+  inputs:
+    thickness: 3 mm
+    width: 1500 mm
+    roll_pitch: 100 mm
+    yield_strength: 300 MPa
+    plastic_share: 0.97
+    roll_diameter: 90 mm
+  expect:
+    warnings:
+    - wraps_roll
+    results:
+      bend_radius:
+        value: 33.956044
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5511-R1
+  title: Whole thickness
+  kind: reject
+  source: The middle never yields.
+  inputs:
+    thickness: 3 mm
+    width: 1500 mm
+    roll_pitch: 100 mm
+    yield_strength: 300 MPa
+    plastic_share: 1
+  expect_error: out_of_scope
+- id: Y-5511-R2
+  title: Share and depth
+  kind: reject
+  source: One gives the other.
+  inputs:
+    thickness: 3 mm
+    width: 1500 mm
+    roll_pitch: 100 mm
+    yield_strength: 300 MPa
+    plastic_share: 0.5
+    penetration: 2 mm
+  expect_error: invalid_value

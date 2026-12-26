@@ -33,6 +33,9 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'riser-on-plate' | 'sprue-gating' | 'cope-lift' | 'core-in-mould' | 'pattern-allowance' | 'centrifugal-mould' | 'mold-clamp' | 'shot-sleeve' | 'mould-cooling' | 'injection-unit' | 'melt-channel' | 'runner-branches' | 'sleeve-on-core' | 'support-plate' | 'sheet-heater' | 'thermoformed-part' | 'extruder-screw' | 'parison-blow' | 'squeeze-disc' | 'laminate-section' | 'resin-front' | 'laser-hatch' | 'printed-bead' | 'powder-bed'
   | 'jominy-bar' | 'quenched-bar' | 'quench-tank' | 'transformation-curve' | 'carbon-profile' | 'boost-diffuse' | 'furnace-cycle' | 'scan-hardening' | 'electrolyte-bath' | 'oxide-layer' | 'coated-sheet' | 'wet-dry-film' | 'spray-tracks' | 'piece-time-bar' | 'line-balance' | 'equipment-time-bars' | 'learning-curve' | 'break-even-lines' | 'stock-sawtooth' | 'stations-in-line' | 'machine-queue' | 'control-chart' | 'ewma-chart' | 'sampling-curve' | 'gauge-spread' | 'warm-part-length' | 'sine-bar' | 'taper-over-pins' | 'arc-chord-height'
   | 'arc-tool-path' | 'move-speed-profile' | 'nose-in-cut' | 'eccentric-work' | 'ramp-moves' | 'plunge-steps' | 'thread-mill-orbit' | 'peck-cycle' | 'centre-hole' | 'rolled-profile' | 'saw-teeth' | 'long-drill' | 'wheel-life' | 'centreless-wheels' | 'dresser-lead' | 'honing-cross' | 'lap-plate' | 'wire-offset' | 'electrode-wear' | 'common-cut-grid' | 'runout-teeth' | 'stability-pockets' | 'bushing-tilt' | 'allowance-layers' | 'vise-jaws' | 'vacuum-plate' | 'pressed-sleeve' | 'lever-clamp' | 'coolant-jet'
+  | 'facing-disc' | 'rake-planes' | 'flank-wear-curve' | 'parting-blade' | 'shaper-stroke' | 'grit-chip-room' | 'grinding-heat' | 'peen-dents' | 'almen-curve' | 'spark-circuit' | 'grain-dent' | 'ultrasonic-slurry' | 'water-intensifier' | 'plasma-bevel' | 'lathe-centres-forces' | 'die-stations-plan' | 'bottoming-die' | 'brake-bending' | 'ironing-pass' | 'stroke-work-area' | 'shear-spin-cone' | 'tube-in-square-die' | 'tube-seal-plunger' | 'stretch-over-block' | 'shell-flat-ends' | 'section-three-rolls' | 'press-force-curve' | 'roll-crown-sag' | 'tube-plug-die' | 'oil-in-pores'
+  | 'oblique-edge' | 'broach-tooth' | 'centreless-contacts' | 'three-pads' | 'magnetic-chuck' | 'box-blank' | 'sheet-dome' | 'hill-locus' | 'tube-springback' | 'roll-forming-flower' | 'sheet-leveller' | 'can-extrusion' | 'heckel-line' | 'thin-wall-fill' | 'temper-softening' | 'layer-growth' | 'regular-marks'
+  | 'deep-hole-drill' | 'thread-roll-dies' | 'hob-chip-comma' | 'beam-focus' | 'hollow-shank-seat' | 'fine-blanking' | 'sheared-edge' | 'hot-stress-curves' | 'sticking-roll-hill' | 'rod-extrusion-die' | 'probe-carbon-curve'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
@@ -16999,5 +17002,320 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'pulley-disc-bending', title: 'Pulley with two flat end discs',
     labels: { F2: 'F', a: 'a', b: 'b', d: 'd', Dh: 'D_h', Di: 'D_i', t: 't' },
     caption: 'Each disc brings half of F to the shaft. The dashed line is the bent shaft, drawn much too deep. It tilts the hubs and bends the discs.',
+  },
+  'mechanical/Y-1004': {
+    figure: 'facing-disc', title: 'Facing towards the centre',
+    labels: { D1: 'D_1', Dg: 'D_g', D2: 'D_2', n: 'n_1', f: 'f' },
+    caption: 'Outside the shaded core the cutting speed is held; inside it the spindle is at its limit and the speed drops.',
+  },
+  'mechanical/Y-1105': {
+    figure: 'rake-planes', title: 'One face, four slopes',
+    labels: { k: 'κ', gx: 'γ_x', gy: 'γ_y', go: 'γ_o', la: 'λ' },
+    caption: 'All four angles describe the same flat face; two of them fix the others.',
+  },
+  'mechanical/Y-1307': {
+    figure: 'flank-wear-curve', title: 'Wear over time',
+    labels: { Vx: 'V_x', T: 'T' },
+    caption: 'The tool life is read where the line between two readings crosses the limit.',
+  },
+  'mechanical/Y-2009': {
+    figure: 'parting-blade', title: 'Blade in the bar',
+    labels: { w: 'w', f: 'f', D: 'D', n: 'n' },
+    caption: 'The blade cuts over its full width; near the centre the cutting speed falls to nothing.',
+  },
+  'mechanical/Y-2402': {
+    figure: 'broach-teeth', title: 'Teeth in the cut',
+    labels: { l: 'L', p: 'p' },
+    caption: 'All chip of a tooth has to stay in the gullet until the tooth leaves the work.',
+  },
+  'mechanical/Y-2404': {
+    figure: 'shaper-stroke', title: 'One double stroke',
+    labels: { Lw: 'L_w', le: 'l_e', Ls: 'L_s', vc: 'v_c', vr: 'v_r' },
+    caption: 'Only the way forward cuts; the faster the way back, the less time is lost.',
+  },
+  'mechanical/Y-3006': {
+    figure: 'grit-chip-room', title: 'Room between the grits',
+    labels: { sg: 's_g', hg: 'h_g', vs: 'v_s', vw: 'v_w' },
+    caption: 'If the chips do not fit between the grits, the wheel loads up and burns the work.',
+  },
+  'mechanical/Y-3008': {
+    figure: 'grinding-heat', title: 'Heat in the contact',
+    labels: { q: 'q', lc: 'l_c', ae: 'a_e', vw: 'v_w', Tm: 'T_m' },
+    caption: 'The heat is taken as a triangle over the contact that moves along the work.',
+  },
+  'mechanical/Y-3103': {
+    figure: 'peen-dents', title: 'Dents after one and after many passes',
+    labels: { C1: 'C_1', CN: 'C_N' },
+    caption: 'Each pass covers the same share of what is still free, so full coverage is never quite reached.',
+  },
+  'mechanical/Y-3104': {
+    figure: 'almen-curve', title: 'Arc height of the strips',
+    labels: { ts: 't_s', Is: 'I_s', he: 'h_e' },
+    caption: 'Saturation is the time after which twice the time adds a tenth to the arc height.',
+  },
+  'mechanical/Y-3202': {
+    figure: 'spark-circuit', title: 'Circuit and voltage of the capacitor',
+    labels: { U0: 'U_0', Rc: 'R_c', C: 'C', Uc: 'U_c', Ud: 'U_d', tc: 't_c' },
+    caption: 'The energy of the capacitor goes into one spark; then it is charged again.',
+  },
+  'mechanical/Y-3206': {
+    figure: 'ecm-gap', title: 'Tool and work',
+    labels: { vf: 'f', s: 'h_1', U: 'U' },
+    caption: 'A wide gap dissolves slowly and closes, a narrow one dissolves fast and opens, until both meet at the steady gap.',
+  },
+  'mechanical/Y-3301': {
+    figure: 'grain-dent', title: 'Dent of one grain',
+    labels: { dg: 'd_g', de: 'δ', v: 'v' },
+    caption: 'The energy of the grain is used up by the dent; brittle work breaks out further than the dent.',
+  },
+  'mechanical/Y-3302': {
+    figure: 'ultrasonic-slurry', title: 'Tool, slurry and work',
+    labels: { F: 'F', a0: 'a_0', dg: 'd_g' },
+    caption: 'The force splits over the grains; a hard work and a soft tool take different dents.',
+  },
+  'mechanical/Y-3304': {
+    figure: 'water-intensifier', title: 'Double-acting intensifier',
+    labels: { po: 'p_o', pw: 'p_w', D: 'D', d: 'd', s: 's' },
+    caption: 'The pressure grows by the ratio of the ring around the plunger to the plunger itself.',
+  },
+  'mechanical/Y-3403': {
+    figure: 'plasma-bevel', title: 'Bevel cut',
+    labels: { s: 's', b: 'b', be: 'β' },
+    caption: 'For a bevel the length of the cut face counts, not the thickness of the plate.',
+  },
+  'mechanical/Y-4007': {
+    figure: 'lathe-centres-forces', title: 'Forces on a shaft between centres',
+    labels: { Fc: 'F_c', Fa: 'F_a', Vh: 'V_h', Vt: 'V_t', x: 'x', L: 'L', K: 'K', D: 'D' },
+    caption: 'The closer the tool is to the tailstock, the more of the cut the tailstock carries.',
+  },
+  'mechanical/Y-5015': {
+    figure: 'die-stations-plan', title: 'Stations under the slide',
+    labels: { Fi: 'F_i', xi: 'x_i', F: 'F', xc: 'x_c', a: 'a', b: 'b' },
+    caption: 'The sum of the forces acts at the load centre; the die should be shifted until this point lies under the middle of the press.',
+  },
+  'mechanical/Y-5103': {
+    figure: 'bottoming-die', title: 'Bend at the bottom of the stroke',
+    labels: { Fc: 'F_c', w: 'w', p: 'p' },
+    caption: 'The width counts as seen along the stroke, not along the slope.',
+  },
+  'mechanical/Y-5111': {
+    figure: 'brake-bending', title: 'Ram and bed under load',
+    labels: { b: 'b', Lr: 'L_r', Lb: 'L_b', dr: 'δ_r', db: 'δ_b' },
+    caption: 'Only the bend between the middle and the ends of the part has to be made up by crowning.',
+  },
+  'mechanical/Y-5208': {
+    figure: 'ironing-pass', title: 'Wall in the ironing die',
+    labels: { t0: 't_0', t1: 't_1', al: 'α', Fp: 'F_p' },
+    caption: 'The punch rubs along with the wall and carries part of the load through the die.',
+  },
+  'mechanical/Y-5210': {
+    figure: 'stroke-work-area', title: 'Work of a stroke',
+    labels: { Fm: 'F_m', Wf: 'W_f' },
+    caption: 'The rectangle with the mean force has the same area as the curve.',
+  },
+  'mechanical/Y-5304': {
+    figure: 'shear-spin-cone', title: 'Blank and cone',
+    labels: { t0: 't_0', t1: 't_1', al: 'α' },
+    caption: 'Every ring keeps its distance from the axis; a steeper cone gets a thinner wall.',
+  },
+  'mechanical/Y-5306': {
+    figure: 'tube-in-square-die', title: 'Tube in the die',
+    labels: { p: 'p_c', rc: 'r_c' },
+    caption: 'The flat sides lie against the die early; the corner needs by far the highest pressure.',
+  },
+  'mechanical/Y-5308': {
+    figure: 'tube-seal-plunger', title: 'End of the tube',
+    labels: { Fa: 'F_a', p: 'p', lg: 'l_g', Fc: 'F_c' },
+    caption: 'The plunger works against the pressure, the friction in the guide and the wall itself.',
+  },
+  'mechanical/Y-5309': {
+    figure: 'stretch-over-block', title: 'Sheet over a block',
+    labels: { R: 'R', ph: 'φ', Fg: 'F_g', F0: 'F_0' },
+    caption: 'Friction on the block leaves the crown with the smallest pull and the least stretch.',
+  },
+  'mechanical/Y-5504': {
+    figure: 'shell-flat-ends', title: 'Shell with flat ends',
+    labels: { Di: 'D_i', lf: 'l_f', ep: 'e_p' },
+    caption: 'The dashed circle is the wanted shape; the flat ends leave a peak at the seam.',
+  },
+  'mechanical/Y-5509': {
+    figure: 'section-three-rolls', title: 'Bar between three rolls',
+    labels: { F: 'F', Fo: 'F_o', L: 'L' },
+    caption: 'Under load the bar must be bent tighter than wanted because it springs back.',
+  },
+  'mechanical/Y-6010': {
+    figure: 'press-force-curve', title: 'Allowed force over the stroke',
+    labels: { Fn: 'F_n', Fa: 'F_a', F: 'F', s: 's', sn: 's_n' },
+    caption: 'The point of the job must lie below the curve.',
+  },
+  'mechanical/Y-6108': {
+    figure: 'roll-crown-sag', title: 'Rolls bend apart',
+    labels: { b: 'b', L: 'L', D: 'D' },
+    caption: 'A crown ground on the rolls makes up for the bend at one force only.',
+  },
+  'mechanical/Y-6205': {
+    figure: 'extrusion-container', title: 'Billet, container and die',
+    labels: { F: 'F', D0: 'D_b', L: 'L_b', A1: 'A' },
+    caption: 'The last piece of the billet, the butt, stays in the container and is cut off.',
+  },
+  'mechanical/Y-6209': {
+    figure: 'tube-plug-die', title: 'Tube between die and plug',
+    labels: { t0: 't_0', t1: 't_1', al: 'α', F: 'F' },
+    caption: 'Friction at a plug that stands still adds to the pull; a mandrel that moves along takes some of it away.',
+  },
+  'mechanical/Y-6306': {
+    figure: 'oil-in-pores', title: 'Oil between the grains',
+    labels: { Po: 'P_o', Pc: 'P_c' },
+    caption: 'Weighing tells how much of the pore space the oil can reach.',
+  },
+  'mechanical/Y-1108': {
+    figure: 'oblique-edge', title: 'Inclined edge from above',
+    labels: { b: 'b', i: 'i', h: 'η', Fc: 'F_c', Fr: 'F_r' },
+    caption: 'The edge is turned from the square to the cutting motion, so the chip pushes the tool sideways.',
+  },
+  'mechanical/Y-2403': {
+    figure: 'broach-tooth', title: 'Tooth of a broach',
+    labels: { h: 'h', t: 't', q: 'q', fz: 'f_z', s: 'σ' },
+    caption: 'The force at the edge bends the tooth; the stress is largest at the root.',
+  },
+  'mechanical/Y-3012': {
+    figure: 'centreless-contacts', title: 'Three contacts of the work',
+    labels: { h: 'h', dw: 'd_w', ds: 'd_s', dr: 'd_r', g: 'γ' },
+    caption: 'Work above the line of the wheel centres turns an error into one of another shape, which rounds it off.',
+  },
+  'mechanical/Y-4104': {
+    figure: 'three-pads', title: 'Pads from above',
+    labels: { N1: 'N_1', N2: 'N_2', N3: 'N_3', F: 'F', xc: 'x_c', yc: 'y_c' },
+    caption: 'As long as the sum of the forces falls inside the triangle, every pad carries load.',
+  },
+  'mechanical/Y-4207': {
+    figure: 'magnetic-chuck', title: 'Flux through the work',
+    labels: { t: 't', wp: 'w_p', B: 'B', Fs: 'F_s', Fm: 'F_m' },
+    caption: 'The flux must pass sideways through the work; a thin part is saturated and holds less.',
+  },
+  'mechanical/Y-5202': {
+    figure: 'box-blank', title: 'Box and blank from above',
+    labels: { A: 'A', B: 'B', a: 'a', b: 'b', R: 'R', rc: 'r_c' },
+    caption: 'Walls are folded out straight; each corner gets an arc with the area of a quarter cup.',
+  },
+  'mechanical/Y-5302': {
+    figure: 'hole-flange', title: 'Hole with a collar',
+    labels: { d0: 'd_0', D: 'd_1', t: 't' },
+    caption: 'All the metal between the pilot hole and the collar is stretched to the size of the collar.',
+  },
+  'mechanical/Y-5303': {
+    figure: 'sheet-dome', title: 'Dome from a clamped sheet',
+    labels: { a: 'a', h: 'h', t: 't', t0: 't_0', p: 'p', R: 'R' },
+    caption: 'No sheet flows in from the rim, so the dome is paid for by its thickness.',
+  },
+  'mechanical/Y-5305': {
+    figure: 'shear-spin-cone', title: 'Blank and cone',
+    labels: { t0: 't_0', t1: 't', al: 'α' },
+    caption: 'The work of the shear in each ring comes from the drive of the spindle.',
+  },
+  'mechanical/Y-5405': {
+    figure: 'hill-locus', title: 'Yield loci',
+    labels: { sx: 'σ_x', sy: 'σ_y', s0: 'σ_0', sb: 'σ_b' },
+    caption: 'A large r value pushes the locus out where both stresses pull.',
+  },
+  'mechanical/Y-5507': {
+    figure: 'tube-springback', title: 'In the tool and after release',
+    labels: { R: 'R', D: 'D', dth: 'Δθ' },
+    caption: 'Released, the tube opens and its radius grows.',
+  },
+  'mechanical/Y-5510': {
+    figure: 'roll-forming-flower', title: 'Leg folded over five stands',
+    labels: { a: 'a', H: 'H', L: 'L', d: 'd' },
+    caption: 'The edge runs a longer way than the bend line and is stretched by the difference.',
+  },
+  'mechanical/Y-5511': {
+    figure: 'sheet-leveller', title: 'Sheet between the rolls',
+    labels: { T: 'T', dl: 'δ', F: 'F' },
+    caption: 'Each roll bends the sheet the other way, past its yield point.',
+  },
+  'mechanical/Y-6204': {
+    figure: 'can-extrusion', title: 'Can, punch and die',
+    labels: { D: 'D', d: 'd', H: 'H', s: 's', F: 'F' },
+    caption: 'The metal under the punch can only escape upwards and becomes the wall.',
+  },
+  'mechanical/Y-6302': {
+    figure: 'heckel-line', title: 'Samples on a straight line',
+    labels: { p: 'p', A: 'A_H', k: 'k_H' },
+    caption: 'At low pressure the grains only slide together, and the points lie off the line.',
+  },
+  'mechanical/Y-7102': {
+    figure: 'thin-wall-fill', title: 'Metal in a thin wall',
+    labels: { s: 's', l: 'l', v: 'v', Td: 'T_d', Tm: 'T_m' },
+    caption: 'Both faces take heat while the metal runs; it must reach the end before it freezes.',
+  },
+  'mechanical/Y-8007': {
+    figure: 'temper-softening', title: 'Softening of martensite',
+    labels: { HV: 'HV', HVq: 'HV_q', T: 'T' },
+    caption: 'The curve ends at 400 °C, where other processes take over.',
+  },
+  'mechanical/Y-8105': {
+    figure: 'layer-growth', title: 'Depth over time',
+    labels: { x1: 'x_1', t1: 't_1', x: 'x', t: 't' },
+    caption: 'Twice the depth takes four times as long; a hotter job grows faster.',
+  },
+  'mechanical/Y-9407': {
+    figure: 'regular-marks', title: 'Regular marks of the same height',
+    labels: { Rt: 'R_t' },
+    caption: 'The same height gives a different Ra for each shape.',
+  },
+  'mechanical/Y-2208': {
+    figure: 'deep-hole-drill', title: 'Way of the coolant',
+    labels: { d: 'd', L: 'L', Q: 'Q', vf: 'v_f' },
+    caption: 'The narrow duct takes the pressure; the flute needs enough speed to carry the chips.',
+  },
+  'mechanical/Y-2309': {
+    figure: 'thread-roll-dies', title: 'Blank between two dies',
+    labels: { dk: 'd_k', P: 'P_x', T: 'T_x', v: 'v' },
+    caption: 'Every half turn the other die meets the ridge and presses it a little deeper.',
+  },
+  'mechanical/Y-2503': {
+    figure: 'hob-chip-comma', title: 'Chip between two passes of the tooth',
+    labels: { fa: 'f_a', T: 'T', hx: 'h_x' },
+    caption: 'Each turn of the gear moves the hob on by the feed; the chip lies between the two arcs.',
+  },
+  'mechanical/Y-3402': {
+    figure: 'beam-focus', title: 'Lens and focus',
+    labels: { D: 'D', f: 'f', d0: 'd_f', z: 'z', d: 'd' },
+    caption: 'A wide beam at the lens gives a small focus with little depth.',
+  },
+  'mechanical/Y-4008': {
+    figure: 'hollow-shank-seat', title: 'Shank in the spindle',
+    labels: { d: 'd', di: 'd_i', D: 'D', L: 'L', F: 'F_d' },
+    caption: 'At speed the wide spindle grows more than the thin shank, and the seat loses its interference.',
+  },
+  'mechanical/Y-5013': {
+    figure: 'fine-blanking', title: 'Three forces on the sheet',
+    labels: { Fs: 'F_s', Fr: 'F_r', Fc: 'F_c', t: 't' },
+    caption: 'The ring and the counter punch keep the sheet under pressure, so it shears without a crack.',
+  },
+  'mechanical/Y-5014': {
+    figure: 'sheared-edge', title: 'Zones of the cut edge',
+    labels: { t: 't', hr: 'h_r', hb: 'h_b', hf: 'h_f', hg: 'h_g', th: 'θ_f' },
+    caption: 'The smooth band is sheared; below it the sheet has cracked.',
+  },
+  'mechanical/Y-6011': {
+    figure: 'hot-stress-curves', title: 'Flow stress of steel 43CrNi',
+    labels: { s: 'σ', T: 'T' },
+    caption: 'Drawn with the constants of the source: a hotter and slower pass needs less force.',
+  },
+  'mechanical/Y-6103': {
+    figure: 'sticking-roll-hill', title: 'Pressure on the arc of contact',
+    labels: { h1: 'h_1', h2: 'h_2', hn: 'h_n', pm: 'p_m', l: 'l' },
+    caption: 'Drawn for strip from 10 to 7 mm. Friction points to the neutral point from both sides.',
+  },
+  'mechanical/Y-6203': {
+    figure: 'rod-extrusion-die', title: 'Punch, billet and die',
+    labels: { F: 'F', D: 'D', d: 'd', a: 'α', L: 'L' },
+    caption: 'A steep cone shears the metal, a slim one rubs on a long wall; the best angle lies between.',
+  },
+  'mechanical/Y-8104': {
+    figure: 'probe-carbon-curve', title: 'Voltage and carbon',
+    labels: { E: 'E', Cp: 'C_p' },
+    caption: 'A few millivolts more mean much more carbon.',
   },
 };

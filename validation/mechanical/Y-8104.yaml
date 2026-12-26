@@ -1,0 +1,202 @@
+calculation: mechanical/Y-8104
+cases:
+- id: Y-8104-V1
+  title: Endothermic gas at 925 °C, 0.30 % CO₂
+  kind: cross_check
+  source: Oxygen from CO + ½O₂ = CO₂, voltage from Nernst's law with R and F, carbon by a root search in the equation
+    of the patent.
+  inputs:
+    temperature: 925 degC
+    carbon_monoxide: 20 percent
+    hydrogen: 40 percent
+    carbon_dioxide: 0.30 percent
+  expect:
+    no_warnings: true
+    results:
+      carbon_potential:
+        value: 0.497547936
+        unit: percent
+        rel_tol: 1.0e-05
+      carbon_activity:
+        value: 0.285235271
+        unit: '1'
+        rel_tol: 1.0e-06
+      oxygen_exponent:
+        value: -19.2016
+        unit: '1'
+        rel_tol: 1.0e-06
+      probe_reading:
+        value: 1100.83371
+        unit: mV
+        rel_tol: 1.0e-06
+      dioxide_reading:
+        value: 0.3
+        unit: percent
+        rel_tol: 1.0e-06
+      dew_reading:
+        value: 2.81690693
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8104-V2
+  title: The same gas by its dew point
+  kind: cross_check
+  source: The three instruments must agree.
+  inputs:
+    temperature: 925 degC
+    carbon_monoxide: 20 percent
+    hydrogen: 40 percent
+    dew_point: 2.816906929 degC
+  expect:
+    no_warnings: true
+    results:
+      carbon_potential:
+        value: 0.497547936
+        unit: percent
+        rel_tol: 1.0e-05
+      carbon_activity:
+        value: 0.285235271
+        unit: '1'
+        rel_tol: 1.0e-05
+      oxygen_exponent:
+        value: -19.2016
+        unit: '1'
+        rel_tol: 1.0e-05
+      probe_reading:
+        value: 1100.83371
+        unit: mV
+        rel_tol: 1.0e-05
+      dioxide_reading:
+        value: 0.3
+        unit: percent
+        rel_tol: 1.0e-05
+      dew_reading:
+        value: 2.81690693
+        unit: degC
+        rel_tol: 1.0e-05
+- id: Y-8104-V3
+  title: The same gas by the probe
+  kind: cross_check
+  source: As V1, from the voltage.
+  inputs:
+    temperature: 925 degC
+    carbon_monoxide: 20 percent
+    hydrogen: 40 percent
+    probe_voltage: 1100.8337 mV
+  expect:
+    no_warnings: true
+    results:
+      carbon_potential:
+        value: 0.497547936
+        unit: percent
+        rel_tol: 1.0e-05
+      carbon_activity:
+        value: 0.285235271
+        unit: '1'
+        rel_tol: 0.002
+      oxygen_exponent:
+        value: -19.2016
+        unit: '1'
+        rel_tol: 0.0001
+      probe_reading:
+        value: 1100.83371
+        unit: mV
+        rel_tol: 1.0e-05
+      dioxide_reading:
+        value: 0.3
+        unit: percent
+        rel_tol: 1.0e-05
+      dew_reading:
+        value: 2.81690693
+        unit: degC
+        rel_tol: 0.0001
+- id: Y-8104-B1
+  title: Gas analysis of the thesis, without hydrogen
+  kind: published
+  source: '925 °C, 19.76 % CO and 0.31 % CO₂: activity 0.27. No dew point without hydrogen.'
+  inputs:
+    temperature: 925 degC
+    carbon_monoxide: 19.76 percent
+    carbon_dioxide: 0.31 percent
+  expect:
+    no_warnings: true
+    results:
+      carbon_activity:
+        value: 0.27
+        unit: '1'
+        rel_tol: 0.03
+- id: Y-8104-B2
+  title: Gas that drops soot
+  kind: boundary
+  source: '0.05 % CO₂: activity above 1.'
+  inputs:
+    temperature: 925 degC
+    carbon_monoxide: 20 percent
+    hydrogen: 40 percent
+    carbon_dioxide: 0.05 percent
+  expect:
+    warnings:
+    - soot
+    results:
+      carbon_potential:
+        value: 1.94533108
+        unit: percent
+        rel_tol: 1.0e-05
+      carbon_activity:
+        value: 1.71141163
+        unit: '1'
+        rel_tol: 1.0e-06
+      oxygen_exponent:
+        value: -20.7579025
+        unit: '1'
+        rel_tol: 1.0e-06
+      probe_reading:
+        value: 1193.33202
+        unit: mV
+        rel_tol: 1.0e-06
+      dioxide_reading:
+        value: 0.05
+        unit: percent
+        rel_tol: 1.0e-06
+      dew_reading:
+        value: -20.1222429
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8104-R1
+  title: No reading
+  kind: reject
+  source: One of the three is needed.
+  inputs:
+    temperature: 925 degC
+    carbon_monoxide: 20 percent
+    hydrogen: 40 percent
+  expect_error: missing_input
+- id: Y-8104-R2
+  title: Two readings
+  kind: reject
+  source: They would contradict each other.
+  inputs:
+    temperature: 925 degC
+    carbon_monoxide: 20 percent
+    hydrogen: 40 percent
+    carbon_dioxide: 0.3 percent
+    dew_point: 0 degC
+  expect_error: invalid_value
+- id: Y-8104-R3
+  title: Dew point without hydrogen
+  kind: reject
+  source: The balance needs both.
+  inputs:
+    temperature: 925 degC
+    carbon_monoxide: 20 percent
+    dew_point: 0 degC
+  expect_error: missing_input
+- id: Y-8104-R4
+  title: Voltage far too high
+  kind: reject
+  source: 1.35 V does not belong to such a gas.
+  inputs:
+    temperature: 925 degC
+    carbon_monoxide: 20 percent
+    hydrogen: 40 percent
+    probe_voltage: 1350 mV
+  expect_error: out_of_scope

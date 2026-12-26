@@ -1,0 +1,120 @@
+calculation: mechanical/Y-8002
+cases:
+- id: Y-8002-V1
+  title: 42CrMo4
+  kind: cross_check
+  source: Products of two vectors.
+  inputs:
+    carbon: 0.42 percent
+    manganese: 0.75 percent
+    silicon: 0.25 percent
+    chromium: 1.05 percent
+    molybdenum: 0.2 percent
+  expect:
+    no_warnings: true
+    results:
+      ac1:
+        value: 735.783
+        unit: degC
+        rel_tol: 1.0e-06
+      ac3_andrews:
+        value: 795.915964
+        unit: degC
+        rel_tol: 1.0e-06
+      ac3_hougardy:
+        value: 788.75
+        unit: degC
+        rel_tol: 1.0e-06
+      ac3_difference:
+        value: 7.16596382
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      hardening_temperature:
+        value: 835.915964
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8002-V2
+  title: Plain steel with 0.25 % carbon
+  kind: hand_calculation
+  source: 910 − 101.5 + 13.41; 902 − 63.75 + 5.7 − 6.6.
+  inputs:
+    carbon: 0.25 percent
+    manganese: 0.6 percent
+    silicon: 0.3 percent
+    above: 30 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      ac1:
+        value: 730.005
+        unit: degC
+        rel_tol: 1.0e-06
+      ac3_andrews:
+        value: 821.91
+        unit: degC
+        rel_tol: 1.0e-06
+      ac3_hougardy:
+        value: 837.35
+        unit: degC
+        rel_tol: 1.0e-06
+      hardening_temperature:
+        value: 867.35
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8002-B1
+  title: Every element at the end of the fit
+  kind: boundary
+  source: No warning of the range.
+  inputs:
+    carbon: 0.68 percent
+    manganese: 2.04 percent
+    silicon: 1.75 percent
+    chromium: 2.3 percent
+    nickel: 3.85 percent
+    molybdenum: 1.05 percent
+    vanadium: 0.38 percent
+    copper: 0.38 percent
+  expect:
+    warnings:
+    - ac3_below_ac1
+    results:
+      ac1:
+        value: 701.452
+        unit: degC
+        rel_tol: 1.0e-06
+      ac3_andrews:
+        value: 835.053912
+        unit: degC
+        rel_tol: 1.0e-06
+      ac3_hougardy:
+        value: 685.46
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8002-B2
+  title: Eutectoid steel
+  kind: boundary
+  source: 0.8 % carbon lies outside the fit, and Ac3 falls below Ac1.
+  inputs:
+    carbon: 0.8 percent
+    manganese: 0.3 percent
+    silicon: 0.3 percent
+  expect:
+    warnings:
+    - outside_fit
+    - ac3_below_ac1
+    results:
+      ac1:
+        value: 718.2
+        unit: degC
+        rel_tol: 1.0e-06
+      ac3_hougardy:
+        value: 700.4
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8002-R1
+  title: Tool steel with 1.5 % carbon
+  kind: reject
+  source: The equations stop at 0.8 %.
+  inputs:
+    carbon: 1.5 percent
+  expect_error: out_of_scope

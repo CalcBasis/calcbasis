@@ -1,0 +1,112 @@
+calculation: mechanical/Y-9407
+cases:
+- id: Y-9407-V1
+  title: Marks of a round nose, 10 µm high
+  kind: cross_check
+  source: Parabola integrated over one mark.
+  inputs:
+    profile: arc
+    total_height: 10 um
+  expect:
+    no_warnings: true
+    results:
+      ra_result:
+        value: 2.5660012
+        unit: um
+        rel_tol: 1.0e-06
+      rq_result:
+        value: 2.98142397
+        unit: um
+        rel_tol: 1.0e-06
+      height_over_ra:
+        value: 3.89711432
+        unit: '1'
+        rel_tol: 1.0e-06
+      rq_over_ra:
+        value: 1.161895
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9407-V2
+  title: Sine wave from Ra
+  kind: cross_check
+  source: Integrated over one wave.
+  inputs:
+    profile: sine
+    ra: 1.6 um
+  expect:
+    no_warnings: true
+    results:
+      height_result:
+        value: 5.02654825
+        unit: um
+        rel_tol: 1.0e-06
+      rq_result:
+        value: 1.77715318
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-9407-V3
+  title: Triangles from Rq
+  kind: cross_check
+  source: Integrated over one mark.
+  inputs:
+    profile: triangle
+    rq: 2 um
+  expect:
+    no_warnings: true
+    results:
+      height_result:
+        value: 6.92820323
+        unit: um
+        rel_tol: 1.0e-06
+      ra_result:
+        value: 1.73205081
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-9407-B1
+  title: Flat steps at the limit
+  kind: boundary
+  source: Ra and Rq are half the height.
+  inputs:
+    profile: square
+    total_height: 6.3 um
+    height_limit: 6.3 um
+  expect:
+    no_warnings: true
+    results:
+      ra_result:
+        value: 3.15
+        unit: um
+        rel_tol: 1.0e-06
+      rq_result:
+        value: 3.15
+        unit: um
+        rel_tol: 1.0e-06
+      rq_over_ra:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9407-B2
+  title: Too rough
+  kind: boundary
+  source: Ra 3.2 of triangles is 12.8 µm high.
+  inputs:
+    profile: triangle
+    ra: 3.2 um
+    height_limit: 12.5 um
+  expect:
+    warnings:
+    - too_rough
+    results:
+      height_result:
+        value: 12.8
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-9407-R1
+  title: Ra and height
+  kind: reject
+  source: One gives the other.
+  inputs:
+    profile: sine
+    ra: 1.6 um
+    total_height: 8 um
+  expect_error: invalid_value

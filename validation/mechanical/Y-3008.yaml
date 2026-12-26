@@ -1,0 +1,122 @@
+calculation: mechanical/Y-3008
+cases:
+- id: Y-3008-V1
+  title: Dry pass with 0.02 mm
+  kind: cross_check
+  source: Heat conduction under a triangular flux, solved by integration; the factor 1.0638 is rounded to 1.064.
+  inputs:
+    specific_energy: 50 J/mm**3
+    depth_of_cut: 0.02 mm
+    work_speed: 12 m/min
+    wheel_diameter: 300 mm
+    heat_share: 0.6
+    conductivity: 45 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 500 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      temperature_rise:
+        value: 435.380199
+        unit: delta_degC
+        rel_tol: 0.0003
+      surface_temperature:
+        value: 455.380199
+        unit: degC
+        rel_tol: 0.0003
+      heat_flux:
+        value: 81.6496581
+        unit: W/mm**2
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 4.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      contact_length:
+        value: 2.44948974
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3008-V2
+  title: Creep feed in titanium
+  kind: hand_calculation
+  source: 2 mm deep at 0.6 m/min with 5 % of the heat; equation written in metres.
+  inputs:
+    specific_energy: 30 J/mm**3
+    depth_of_cut: 2 mm
+    work_speed: 0.6 m/min
+    wheel_diameter: 400 mm
+    heat_share: 0.05
+    conductivity: 20 W/(m*K)
+    density: 4400 kg/m**3
+    specific_heat: 700 J/(kg*K)
+    burn_temperature: 820 degC
+  expect:
+    no_warnings: true
+    results:
+      temperature_rise:
+        value: 241.82435
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      burn_energy:
+        value: 99.2455886
+        unit: J/mm**3
+        rel_tol: 1.0e-06
+- id: Y-3008-B1
+  title: Above the burn temperature
+  kind: boundary
+  source: The rise is above 400 K.
+  inputs:
+    specific_energy: 50 J/mm**3
+    depth_of_cut: 0.02 mm
+    work_speed: 12 m/min
+    wheel_diameter: 300 mm
+    heat_share: 0.6
+    conductivity: 45 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 500 J/(kg*K)
+    burn_temperature: 420 degC
+  expect:
+    warnings:
+    - burn
+    results:
+      burn_energy:
+        value: 45.9302165
+        unit: J/mm**3
+        rel_tol: 1.0e-06
+- id: Y-3008-B2
+  title: Very slow work
+  kind: boundary
+  source: '0.02 m/min: heat runs ahead of the wheel.'
+  inputs:
+    specific_energy: 50 J/mm**3
+    depth_of_cut: 0.02 mm
+    work_speed: 0.02 m/min
+    wheel_diameter: 300 mm
+    heat_share: 0.6
+    conductivity: 45 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 500 J/(kg*K)
+  expect:
+    warnings:
+    - slow_work
+    results:
+      removal_rate:
+        value: 0.00666666667
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: Y-3008-R1
+  title: Work hotter than the burn limit
+  kind: reject
+  source: Start above the limit.
+  inputs:
+    specific_energy: 50 J/mm**3
+    depth_of_cut: 0.02 mm
+    work_speed: 12 m/min
+    wheel_diameter: 300 mm
+    heat_share: 0.6
+    conductivity: 45 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 500 J/(kg*K)
+    start_temperature: 500 degC
+    burn_temperature: 420 degC
+  expect_error: out_of_scope

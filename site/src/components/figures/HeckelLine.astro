@@ -1,0 +1,13 @@
+---
+/** Line of Heckel through pressed samples. Slots: p (pressure), A (intercept), k (slope). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="The logarithm of one over the open share grows in a straight line with the pressure.">
+  <Defs />
+  <path d="M50 24 V220 H435" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 158 L407 53" fill="none" stroke="#2f6f8f" stroke-width="2.5" /><circle cx="134" cy="137" r="4" fill="#b93a0a" /><circle cx="218" cy="104" r="4" fill="#b93a0a" /><circle cx="302" cy="81" r="4" fill="#b93a0a" /><circle cx="386" cy="63" r="4" fill="#b93a0a" /><path d="M50 220 C62 186 76 172 100 143" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M218 108 H302 V84" /></g>
+  <g class="sym"><Sym s={l.p} x={436} y={238} anchor="end" /><Sym s={l.A} x={42} y={162} anchor="end" /><Sym s={l.k} x={310} y={99} /></g>
+  <g class="note"><text x="60" y="30">ln(1/(1 − relative density))</text><text x="100" y="204">grains slide together</text></g>
+</svg>

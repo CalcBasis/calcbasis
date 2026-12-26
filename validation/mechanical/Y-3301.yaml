@@ -1,0 +1,111 @@
+calculation: mechanical/Y-3301
+cases:
+- id: Y-3301-V1
+  title: Problem 1 of the lesson
+  kind: published
+  source: 48 mm³/min with the factor rounded to 1; 1.043 is kept here.
+  inputs:
+    behaviour: brittle
+    abrasive_flow: 2 g/min
+    jet_speed: 200 m/s
+    abrasive_density: 3000 kg/m**3
+    flow_strength: 4 GPa
+    grain_size: 50 um
+  expect:
+    no_warnings: true
+    results:
+      removal_rate:
+        value: 50.0827066
+        unit: mm**3/min
+        rel_tol: 0.002
+- id: Y-3301-V2
+  title: Glass-like work, 30 µm grains
+  kind: cross_check
+  source: Energy of one grain set equal to the work of the dent, solved numerically.
+  inputs:
+    behaviour: brittle
+    abrasive_flow: 3 g/min
+    jet_speed: 150 m/s
+    abrasive_density: 3900 kg/m**3
+    flow_strength: 6 GPa
+    grain_size: 30 um
+    volume: 50 mm**3
+  expect:
+    no_warnings: true
+    results:
+      removal_rate:
+        value: 33.7539892
+        unit: mm**3/min
+        rel_tol: 1.0e-06
+      indent_depth:
+        value: 1.48113132
+        unit: um
+        rel_tol: 1.0e-06
+      volume_per_grain:
+        value: 620.341513
+        unit: um**3
+        rel_tol: 1.0e-06
+      impact_rate:
+        value: 906865.773
+        unit: 1/s
+        rel_tol: 1.0e-06
+      time:
+        value: 1.4813064
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-3301-V3
+  title: Ductile work
+  kind: cross_check
+  source: The model reduces to half of m·v²/H.
+  inputs:
+    behaviour: ductile
+    abrasive_flow: 5 g/min
+    jet_speed: 200 m/s
+    abrasive_density: 3900 kg/m**3
+    flow_strength: 1.5 GPa
+    grain_size: 50 um
+  expect:
+    no_warnings: true
+    results:
+      removal_rate:
+        value: 66.6666667
+        unit: mm**3/min
+        rel_tol: 1.0e-06
+      indent_depth:
+        value: 6.58280589
+        unit: um
+        rel_tol: 1.0e-06
+      volume_per_grain:
+        value: 3403.39204
+        unit: um**3
+        rel_tol: 1.0e-06
+- id: Y-3301-B1
+  title: Dent almost a quarter of the grain
+  kind: boundary
+  source: Just below the end of the model.
+  inputs:
+    behaviour: brittle
+    abrasive_flow: 2 g/min
+    jet_speed: 707.106780479 m/s
+    abrasive_density: 3000 kg/m**3
+    flow_strength: 4 GPa
+    grain_size: 50 um
+  expect:
+    no_warnings: true
+    results:
+      indent_depth:
+        value: 12.5
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-3301-R1
+  title: Soft work
+  kind: reject
+  source: At 0.05 GPa the grains would sink in.
+  inputs:
+    behaviour: brittle
+    abrasive_flow: 2 g/min
+    jet_speed: 200 m/s
+    abrasive_density: 3000 kg/m**3
+    flow_strength: 0.05 GPa
+    grain_size: 50 um
+  expect_error: out_of_scope
