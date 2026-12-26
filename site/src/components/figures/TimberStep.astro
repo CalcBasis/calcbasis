@@ -1,0 +1,16 @@
+---
+/** Step joint of a strut and a chord. Slots: N (force in the strut), a (angle), hc (notch), l (shear length), h (depth of the chord), b (width). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 262" role="img" aria-label="A sloping strut is let into a horizontal chord with one step; the end of the chord sticks out beyond it.">
+  <Defs />
+  <path d="M40 130 H150 L162.5 155 L240 130 H350 V210 H40 Z" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M150 130 L162.5 155 L240 130 L400 50 L375 0 L140 110 Z" fill="#ecd3a4" stroke="#14232b" stroke-width="2" />
+  <path d="M44 172 H346 M44 186 H346 M44 199 H346" stroke="#c39a5b" stroke-width="1" /><path d="M165 126 L372 24 M200 132 L385 40" stroke="#c39a5b" stroke-width="1" /><path d="M162.5 155 H40" stroke="#b3402a" stroke-width="2" stroke-dasharray="6 4" />
+  <rect x="398" y="130" width="46" height="80" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="350" y1="46" x2="290" y2="76" marker-end="url(#ah)" /></g><path d="M300 130 A60 60 0 0 0 294 103" fill="none" stroke="#14232b" stroke-width="1" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="40" y1="240" x2="162.5" y2="240" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="24" y1="130" x2="24" y2="155" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="364" y1="130" x2="364" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="398" y1="232" x2="444" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M40 214 V246 M162.5 160 V246 M18 130 H36 M18 155 H36 M354 130 H370 M354 210 H370 M398 214 V238 M444 214 V238" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.N} x={340} y={102} /><Sym s={l.a} x={306} y={122} /><Sym s={l.hc} x={24} y={122} anchor="middle" /><Sym s={l.l} x={101} y={258} anchor="middle" /><Sym s={l.h} x={372} y={175} /><Sym s={l.b} x={421} y={250} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

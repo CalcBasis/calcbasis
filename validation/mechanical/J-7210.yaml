@@ -1,0 +1,159 @@
+calculation: mechanical/J-7210
+cases:
+- id: J-7210-V1
+  title: Hanger on a beam of 90 by 400 mm
+  kind: hand_calculation
+  source: 14·90·√(250/0.375) = 32.5 kN.
+  inputs:
+    width: 90 mm
+    depth: 400 mm
+    loaded_edge_distance: 250 mm
+    modification_factor: 0.8
+    shear_left: 10 kN
+    shear_right: 6 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 32.5330601
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 20.0203447
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.4994919
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7210-V2
+  title: Low bolts
+  kind: hand_calculation
+  source: 100 mm from the loaded edge.
+  inputs:
+    width: 90 mm
+    depth: 400 mm
+    loaded_edge_distance: 100 mm
+    modification_factor: 0.8
+    shear_right: 8 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 14.5492268
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 8.95337033
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.893518274
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7210-V3
+  title: Punched metal plate of 150 mm
+  kind: hand_calculation
+  source: 1.5^0.35.
+  inputs:
+    width: 90 mm
+    depth: 400 mm
+    loaded_edge_distance: 250 mm
+    modification_factor: 0.8
+    plate_width: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 37.4935753
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 23.0729694
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      plate_factor:
+        value: 1.15247613
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7210-V4
+  title: Narrow plate
+  kind: hand_calculation
+  source: The factor stays at 1.
+  inputs:
+    width: 90 mm
+    depth: 400 mm
+    loaded_edge_distance: 250 mm
+    modification_factor: 0.8
+    plate_width: 80 mm
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 32.5330601
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 20.0203447
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7210-B1
+  title: Too much force
+  kind: boundary
+  source: 25 kN.
+  inputs:
+    width: 90 mm
+    depth: 400 mm
+    loaded_edge_distance: 250 mm
+    modification_factor: 0.8
+    shear_left: 25 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      characteristic_capacity:
+        value: 32.5330601
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 20.0203447
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.24872975
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7210-R1
+  title: Fastener outside the beam
+  kind: reject
+  source: 450 mm in a depth of 400 mm.
+  inputs:
+    width: 90 mm
+    depth: 400 mm
+    loaded_edge_distance: 450 mm
+    modification_factor: 0.8
+  expect_error: out_of_scope

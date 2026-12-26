@@ -1,0 +1,190 @@
+calculation: mechanical/J-8201
+cases:
+- id: J-8201-V1
+  title: Roof of 24 m by 8 m
+  kind: hand_calculation
+  source: F_d = 5 · 24²/(8 · 8) = 45 kN, v = 5 · 24/(2 · 8) = 7.5 kN/m, v_d = 1.2 · 0.7/0.1 = 8.4 kN/m.
+  inputs:
+    span: 24 m
+    width: 8 m
+    load: 5 kN/m
+    fastener_capacity: 0.7 kN
+    spacing: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      edge_force:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 7.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 8.4
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.892857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 112.0
+        unit: mm
+        rel_tol: 1.0e-06
+      inner_edge_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8201-overloaded
+  title: Nails too far apart
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.3.2
+  inputs:
+    span: 30 m
+    width: 6 m
+    load: 6 kN/m
+    fastener_capacity: 0.6 kN
+    spacing: 150 mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      edge_force:
+        value: 112.5
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 15.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 4.8
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      inner_edge_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8201-twice
+  title: Span of exactly two widths
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.3.2
+  inputs:
+    span: 16 m
+    width: 8 m
+    load: 4 kN/m
+    fastener_capacity: 0.7 kN
+    spacing: 120 mm
+  expect:
+    no_warnings: true
+    results:
+      edge_force:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 32.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 4.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 7.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.571428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      inner_edge_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8201-wide-nails
+  title: Spacing above 150 mm
+  kind: boundary
+  source: 10.8.1 allows at most 150 mm along the edges.
+  inputs:
+    span: 24 m
+    width: 8 m
+    load: 1 kN/m
+    fastener_capacity: 0.7 kN
+    spacing: 200 mm
+  expect:
+    warnings:
+    - wide_spacing
+    results:
+      edge_force:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 1.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 4.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.357142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      inner_edge_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8201-short
+  title: Span below two widths
+  kind: reject
+  source: The simplified method covers 2b to 6b.
+  inputs:
+    span: 12 m
+    width: 8 m
+    load: 5 kN/m
+    fastener_capacity: 0.7 kN
+    spacing: 100 mm
+  expect_error: out_of_scope
+- id: J-8201-long
+  title: Span above six widths
+  kind: reject
+  source: The simplified method covers 2b to 6b.
+  inputs:
+    span: 50 m
+    width: 8 m
+    load: 5 kN/m
+    fastener_capacity: 0.7 kN
+    spacing: 100 mm
+  expect_error: out_of_scope

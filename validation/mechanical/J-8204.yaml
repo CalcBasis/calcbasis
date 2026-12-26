@@ -1,0 +1,1041 @@
+calculation: mechanical/J-8204
+cases:
+- id: J-8204-V1
+  title: Wall of 8 ft by 10 ft in wind
+  kind: hand_calculation
+  source: ν_r = 1000/2 = 500 lb/ft, V_r = 5000 lb, 4000 lb gives 0.8.
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 8 ft
+    length: 10 ft
+    force: 17.792886461 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 22.2411081
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 7.29695147
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 14.5939029
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-awc-gypsum
+  title: 'AWC E3.3: panels with gypsum in wind, 657.5 lb/ft'
+  kind: published
+  source: 'AWC Example E3.3, as reported in the Tekla Tedds verification of perforated walls under wind: 1065 and
+    250 lb/ft together 1315, ASD 657.5.'
+  inputs:
+    load: wind
+    nominal_shear: 15.5425066281 kN/m
+    height: 9 ft
+    length: 18 ft
+    other_face: gypsum
+    other_nominal: 3.6484757343 kN/m
+  expect:
+    no_warnings: true
+    results:
+      unit_strength:
+        value: 9.59549118
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 19.1909824
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8204-awc-panels
+  title: 'AWC E3.3: panels alone in wind, 532.5 lb/ft'
+  kind: published
+  source: 'AWC Example E3.3, as reported in the Tekla Tedds verification of perforated walls under wind: 1065 lb/ft,
+    ASD 532.5.'
+  inputs:
+    load: wind
+    nominal_shear: 15.5425066281 kN/m
+    height: 9 ft
+    length: 18 ft
+  expect:
+    no_warnings: true
+    results:
+      unit_strength:
+        value: 7.77125331
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8204-narrow
+  title: Narrow wall in an earthquake, LRFD
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.1.4, 4.3.3, 4.3.5:
+    k_b = 1.25 - 0.125·3 = 0.875.'
+  inputs:
+    load: seismic
+    method: LRFD
+    nominal_shear: 19.993647024 kN/m
+    height: 9 ft
+    length: 3 ft
+    force: 6.67233242289 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.834202294
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 7.99845849
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 8.74722057
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 17.4944411
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-narrow-capacity
+  title: The same wall, sharing by strength
+  kind: hand_calculation
+  source: k_b = 2·3/9 = 0.667. Worked out in Python apart from the engine, from the printed equations of SDPWS 2027,
+    4.1.4, 4.3.3, 4.3.5
+  inputs:
+    load: seismic
+    method: LRFD
+    nominal_shear: 19.993647024 kN/m
+    height: 9 ft
+    length: 3 ft
+    sharing: capacity
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 6.09406361
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 6.66454901
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 13.329098
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-unblocked
+  title: Unblocked panels on light framing
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.1.4, 4.3.3, 4.3.5:
+    C_ub = 0.6, k_G = 0.92.'
+  inputs:
+    load: seismic
+    system: panels_unblocked
+    nominal_shear: 10.6535491442 kN/m
+    height: 10 ft
+    length: 8 ft
+    gravity: 0.42
+    stud_spacing: 16 in
+    field_nails: 12 in
+    force: 4.00339945373 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.781715307
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 5.12130109
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 2.10027112
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 5.88075913
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 0.92
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-unblocked-6-12
+  title: Unblocked, nails 6 in, studs 12 in
+  kind: hand_calculation
+  source: Table 4.3.5.3 of SDPWS 2027, value by hand.
+  inputs:
+    load: wind
+    system: panels_unblocked
+    nominal_shear: 10.6535491442 kN/m
+    height: 8 ft
+    length: 8 ft
+    stud_spacing: 12 in
+    field_nails: 6 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 12.9888071
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 5.32677457
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 10.6535491
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-unblocked-6-16
+  title: Unblocked, nails 6 in, studs 16 in
+  kind: hand_calculation
+  source: Table 4.3.5.3 of SDPWS 2027, value by hand.
+  inputs:
+    load: wind
+    system: panels_unblocked
+    nominal_shear: 10.6535491442 kN/m
+    height: 8 ft
+    length: 8 ft
+    stud_spacing: 16 in
+    field_nails: 6 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 10.3910457
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 4.26141966
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 8.52283932
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-unblocked-6-20
+  title: Unblocked, nails 6 in, studs 20 in
+  kind: hand_calculation
+  source: Table 4.3.5.3 of SDPWS 2027, value by hand.
+  inputs:
+    load: wind
+    system: panels_unblocked
+    nominal_shear: 10.6535491442 kN/m
+    height: 8 ft
+    length: 8 ft
+    stud_spacing: 20 in
+    field_nails: 6 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 7.79328427
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 3.19606474
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 6.39212949
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-unblocked-6-24
+  title: Unblocked, nails 6 in, studs 24 in
+  kind: hand_calculation
+  source: Table 4.3.5.3 of SDPWS 2027, value by hand.
+  inputs:
+    load: wind
+    system: panels_unblocked
+    nominal_shear: 10.6535491442 kN/m
+    height: 8 ft
+    length: 8 ft
+    stud_spacing: 24 in
+    field_nails: 6 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 6.49440356
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 2.66338729
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 5.32677457
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-unblocked-12-12
+  title: Unblocked, nails 12 in, studs 12 in
+  kind: hand_calculation
+  source: Table 4.3.5.3 of SDPWS 2027, value by hand.
+  inputs:
+    load: wind
+    system: panels_unblocked
+    nominal_shear: 10.6535491442 kN/m
+    height: 8 ft
+    length: 8 ft
+    stud_spacing: 12 in
+    field_nails: 12 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 10.3910457
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 4.26141966
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 8.52283932
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-unblocked-12-20
+  title: Unblocked, nails 12 in, studs 20 in
+  kind: hand_calculation
+  source: Table 4.3.5.3 of SDPWS 2027, value by hand.
+  inputs:
+    load: wind
+    system: panels_unblocked
+    nominal_shear: 10.6535491442 kN/m
+    height: 8 ft
+    length: 8 ft
+    stud_spacing: 20 in
+    field_nails: 12 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 6.49440356
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 2.66338729
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 5.32677457
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-unblocked-12-24
+  title: Unblocked, nails 12 in, studs 24 in
+  kind: hand_calculation
+  source: Table 4.3.5.3 of SDPWS 2027, value by hand.
+  inputs:
+    load: wind
+    system: panels_unblocked
+    nominal_shear: 10.6535491442 kN/m
+    height: 8 ft
+    length: 8 ft
+    stud_spacing: 24 in
+    field_nails: 12 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 5.19552285
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 2.13070983
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 4.26141966
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-same
+  title: Panels on both faces, different nails
+  kind: hand_calculation
+  source: K_min = min(1370/22, 730/15), G_a = 37 kips/in. Worked out in Python apart from the engine, from the printed
+    equations of SDPWS 2027, 4.1.4, 4.3.3, 4.3.5
+  inputs:
+    load: seismic
+    nominal_shear: 19.993647024 kN/m
+    height: 8 ft
+    length: 6 ft
+    other_face: same
+    other_nominal: 10.6535491442 kN/m
+    stiffness: 3.8527904137 kN/mm
+    other_stiffness: 2.6269025548 kN/mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 17.1637808
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 9.38526948
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 26.2787546
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 6.47969297
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: J-8204-different-double
+  title: Different systems, twice the weaker
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.1.4, 4.3.3, 4.3.5
+  inputs:
+    load: seismic
+    nominal_shear: 7.2969514686 kN/m
+    height: 8 ft
+    length: 8 ft
+    other_face: different
+    other_nominal: 5.83756117488 kN/m
+    stiffness: 2.27664888082 kN/mm
+    other_stiffness: 1.22588785891 kN/mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 10.1673637
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 4.16968655
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 11.6751223
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 2.45177572
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: J-8204-different-larger
+  title: Different systems, the larger governs
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.1.4, 4.3.3, 4.3.5
+  inputs:
+    load: seismic
+    nominal_shear: 19.993647024 kN/m
+    height: 8 ft
+    length: 8 ft
+    other_face: different
+    other_nominal: 4.37817088116 kN/m
+    stiffness: 3.8527904137 kN/mm
+    other_stiffness: 1.22588785891 kN/mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 17.4116103
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 7.14058822
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 19.993647
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 3.85279041
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: J-8204-fiberboard
+  title: Fiberboard, h/b = 2
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.1.4, 4.3.3, 4.3.5:
+    k_b = 0.91.'
+  inputs:
+    load: wind
+    system: fiberboard
+    nominal_shear: 8.75634176232 kN/m
+    height: 8 ft
+    length: 4 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 4.857458
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 3.9841355
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 7.968271
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-fiberboard-capacity
+  title: Fiberboard, sharing by strength
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.1.4, 4.3.3, 4.3.5:
+    k_b = 0.55.'
+  inputs:
+    load: wind
+    method: LRFD
+    system: fiberboard
+    nominal_shear: 8.75634176232 kN/m
+    height: 8 ft
+    length: 4 ft
+    sharing: capacity
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 4.69732203
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 3.85279038
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 4.81598797
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-limit
+  title: Panels at h/b = 3.5
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.1.4, 4.3.3, 4.3.5
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 8.75 ft
+    length: 2.5 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 4.51772508
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 5.92877307
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 11.8575461
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 0.8125
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.1.4, 4.3.3, 4.3.5
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 8 ft
+    length: 10 ft
+    force: 26.6893296916 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 22.2411081
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 7.29695147
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_total:
+        value: 14.5939029
+        unit: kN/m
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unblocked_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-8204-too-narrow
+  title: h/b above 3.5
+  kind: reject
+  source: Table 4.3.3.
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 9 ft
+    length: 2.5 ft
+  expect_error: out_of_scope
+- id: J-8204-gypsum-narrow
+  title: Unblocked gypsum with h/b of 2
+  kind: reject
+  source: Table 4.3.3, note 1.
+  inputs:
+    load: wind
+    system: gypsum
+    nominal_shear: 4.37817088116 kN/m
+    height: 8 ft
+    length: 4 ft
+  expect_error: out_of_scope
+- id: J-8204-high
+  title: Unblocked wall above 16 ft
+  kind: reject
+  source: 4.3.5.3.
+  inputs:
+    load: wind
+    system: panels_unblocked
+    nominal_shear: 10.6535491442 kN/m
+    height: 17 ft
+    length: 10 ft
+  expect_error: out_of_scope
+- id: J-8204-gypsum-seismic
+  title: Gypsum added in an earthquake
+  kind: reject
+  source: 4.3.5.4.2 allows it in wind only.
+  inputs:
+    load: seismic
+    nominal_shear: 14.5939029372 kN/m
+    height: 8 ft
+    length: 8 ft
+    other_face: gypsum
+    other_nominal: 3.6484757343 kN/m
+  expect_error: out_of_scope
+- id: J-8204-two-high
+  title: High-capacity wall with two faces
+  kind: reject
+  source: It has one sheathed face.
+  inputs:
+    load: wind
+    system: high_capacity
+    nominal_shear: 29.1878058744 kN/m
+    height: 8 ft
+    length: 8 ft
+    other_face: different
+    other_nominal: 3.6484757343 kN/m
+  expect_error: out_of_scope
+- id: J-8204-no-stiffness
+  title: Two equal faces without stiffness
+  kind: reject
+  source: G_a is needed.
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 8 ft
+    length: 8 ft
+    other_face: same
+    other_nominal: 10 kN/m
+  expect_error: missing_input
+- id: J-8204-no-second
+  title: Other face without its value
+  kind: reject
+  source: It is needed.
+  inputs:
+    load: wind
+    nominal_shear: 14.5939029372 kN/m
+    height: 8 ft
+    length: 8 ft
+    other_face: different
+  expect_error: missing_input

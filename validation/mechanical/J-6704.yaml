@@ -1,0 +1,409 @@
+calculation: mechanical/J-6704
+cases:
+- id: J-6704-V1
+  title: Stud 1.5 in x 5.5 in with 1650 lb and wind
+  kind: hand_calculation
+  source: f_c = 200 psi, f_b1 = 400 psi, F_cE1 = 0.822 · 580000/20² = 1191.9 psi.
+  inputs:
+    action: compression
+    depth: 5.5 in
+    width: 1.5 in
+    force: 7.33956566518 kN
+    moment_edge: 0.341779107809 kN*m
+    axial_strength: 800 psi
+    bending_strength_edge: 2000 psi
+    modulus_min: 580000 psi
+    length_strong: 9.166666666666666 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.302826646
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.302826646
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_check:
+        value: 2.0e-97
+        unit: '1'
+        abs_tol: 1.0e-06
+      axial_stress:
+        value: 200.0
+        unit: psi
+        rel_tol: 1.0e-06
+      bending_stress_edge:
+        value: 400.0
+        unit: psi
+        rel_tol: 1.0e-06
+      bending_stress_flat:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      amplification_edge:
+        value: 1.20163323
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification_flat:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6704-biaxial
+  title: Post bent both ways
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.9 and 15.4.1
+  inputs:
+    action: compression
+    depth: 7.5 in
+    width: 5.5 in
+    force: 44.4822161526 kN
+    moment_edge: 2.25969658055 kN*m
+    moment_flat: 0.903878632221 kN*m
+    axial_strength: 700 psi
+    bending_strength_edge: 1300 psi
+    bending_strength_flat: 1300 psi
+    modulus_min: 470000 psi
+    length_strong: 12 ft
+    length_weak: 12 ft
+    beam_effective_length: 22 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.794700584
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.794700584
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_check:
+        value: 0.432162528
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 242.424242
+        unit: psi
+        rel_tol: 1.0e-06
+      bending_stress_edge:
+        value: 387.878788
+        unit: psi
+        rel_tol: 1.0e-06
+      bending_stress_flat:
+        value: 211.570248
+        unit: psi
+        rel_tol: 1.0e-06
+      amplification_edge:
+        value: 1.30092754
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification_flat:
+        value: 1.76106729
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6704-eccentric
+  title: Load off the centre both ways
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.9 and 15.4.1
+  inputs:
+    action: compression
+    depth: 10.5 in
+    width: 6.75 in
+    force: 88.9644323052 kN
+    moment_edge: 1.12984829028 kN*m
+    eccentricity_edge: 1.5 in
+    eccentricity_flat: 0.5 in
+    axial_strength: 1300 psi
+    bending_strength_edge: 2000 psi
+    bending_strength_flat: 1800 psi
+    modulus_min: 950000 psi
+    modulus_min_weak: 840000 psi
+    length_strong: 14 ft
+    length_weak: 14 ft
+    beam_effective_length: 25 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.326586538
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.326586538
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_check:
+        value: 0.253650284
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 282.186949
+        unit: psi
+        rel_tol: 1.0e-06
+      bending_stress_edge:
+        value: 80.6248425
+        unit: psi
+        rel_tol: 1.0e-06
+      bending_stress_flat:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      amplification_edge:
+        value: 1.10193865
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification_flat:
+        value: 1.33985447
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6704-flat
+  title: Plank bent on its wide face alone
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.9 and 15.4.1
+  inputs:
+    action: compression
+    depth: 9.25 in
+    width: 1.5 in
+    force: 4.44822161526 kN
+    moment_flat: 0.101686346125 kN*m
+    axial_strength: 400 psi
+    bending_strength_edge: 1000 psi
+    bending_strength_flat: 1200 psi
+    modulus_min: 580000 psi
+    length_strong: 4 ft
+    length_weak: 4 ft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.288281118
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.288281118
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_check:
+        value: 0.154798645
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 72.0720721
+        unit: psi
+        rel_tol: 1.0e-06
+      bending_stress_edge:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      bending_stress_flat:
+        value: 259.459459
+        unit: psi
+        rel_tol: 1.0e-06
+      amplification_edge:
+        value: 1.00408731
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification_flat:
+        value: 1.18315002
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6704-tension
+  title: Truss chord in tension and bending
+  kind: hand_calculation
+  source: f_t = 363.6 psi and f_b = 528.9 psi.
+  inputs:
+    action: tension
+    depth: 5.5 in
+    width: 1.5 in
+    force: 13.3446648458 kN
+    moment_edge: 0.45193931611 kN*m
+    axial_strength: 800 psi
+    bending_strength_edge: 1300 psi
+    bending_strength_tension: 1500 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.807162534
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.807162534
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_check:
+        value: 0.127145582
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 363.636364
+        unit: psi
+        rel_tol: 1.0e-06
+      bending_stress_edge:
+        value: 528.92562
+        unit: psi
+        rel_tol: 1.0e-06
+      bending_stress_flat:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      amplification_edge:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification_flat:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6704-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.9 and 15.4.1
+  inputs:
+    action: compression
+    depth: 5.5 in
+    width: 1.5 in
+    force: 17.792886461 kN
+    moment_edge: 1.01686346125 kN*m
+    axial_strength: 800 psi
+    bending_strength_edge: 1500 psi
+    modulus_min: 580000 psi
+    length_strong: 9 ft
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.6725004
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction:
+        value: 1.6725004
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_check:
+        value: 4.84848485e-97
+        unit: '1'
+        abs_tol: 1.0e-06
+      axial_stress:
+        value: 484.848485
+        unit: psi
+        rel_tol: 1.0e-06
+      bending_stress_edge:
+        value: 1190.08264
+        unit: psi
+        rel_tol: 1.0e-06
+      bending_stress_flat:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      amplification_edge:
+        value: 1.64508442
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification_flat:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6704-buckles
+  title: Axial stress above F_cE1
+  kind: reject
+  source: The growth has no limit then.
+  inputs:
+    action: compression
+    depth: 5.5 in
+    width: 1.5 in
+    force: 60 kN
+    moment_edge: 0.341779107809 kN*m
+    axial_strength: 800 psi
+    bending_strength_edge: 2000 psi
+    modulus_min: 580000 psi
+    length_strong: 9 ft
+  expect_error: out_of_scope
+- id: J-6704-no-modulus
+  title: Compression without its modulus
+  kind: reject
+  source: The growth needs it.
+  inputs:
+    action: compression
+    depth: 5.5 in
+    width: 1.5 in
+    force: 7.33956566518 kN
+    moment_edge: 0.341779107809 kN*m
+    axial_strength: 800 psi
+    bending_strength_edge: 2000 psi
+    length_strong: 9 ft
+  expect_error: missing_input
+- id: J-6704-no-flat
+  title: Weak-axis bending without its strength
+  kind: reject
+  source: F_b2' is needed.
+  inputs:
+    action: compression
+    depth: 5.5 in
+    width: 1.5 in
+    force: 7.33956566518 kN
+    moment_edge: 0.341779107809 kN*m
+    axial_strength: 800 psi
+    bending_strength_edge: 2000 psi
+    modulus_min: 580000 psi
+    length_strong: 9 ft
+    moment_flat: 0.05 kN*m
+  expect_error: missing_input
+- id: J-6704-order
+  title: Faces in the wrong order
+  kind: reject
+  source: The wide face is the depth.
+  inputs:
+    action: compression
+    depth: 5.5 in
+    width: 7 in
+    force: 7.33956566518 kN
+    moment_edge: 0.341779107809 kN*m
+    axial_strength: 800 psi
+    bending_strength_edge: 2000 psi
+    modulus_min: 580000 psi
+    length_strong: 9 ft
+  expect_error: out_of_scope
+- id: J-6704-nothing
+  title: No load
+  kind: reject
+  source: There is nothing to check.
+  inputs:
+    action: compression
+    depth: 5.5 in
+    width: 1.5 in
+    axial_strength: 800 psi
+    bending_strength_edge: 2000 psi
+    modulus_min: 580000 psi
+    length_strong: 9 ft
+  expect_error: missing_input
+- id: J-6704-tension-star
+  title: Tension without F_b*
+  kind: reject
+  source: It is needed for the first sum.
+  inputs:
+    action: tension
+    depth: 5.5 in
+    width: 1.5 in
+    force: 13.3446648458 kN
+    moment_edge: 0.45193931611 kN*m
+    axial_strength: 800 psi
+    bending_strength_edge: 1300 psi
+  expect_error: missing_input
+- id: J-6704-tension-biaxial
+  title: Tension with weak-axis bending
+  kind: reject
+  source: 3.9.1 has one axis.
+  inputs:
+    action: tension
+    depth: 5.5 in
+    width: 1.5 in
+    force: 13.3446648458 kN
+    moment_edge: 0.45193931611 kN*m
+    axial_strength: 800 psi
+    bending_strength_edge: 1300 psi
+    bending_strength_tension: 1500 psi
+    moment_flat: 0.05 kN*m
+  expect_error: out_of_scope

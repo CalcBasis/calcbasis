@@ -1,0 +1,265 @@
+calculation: mechanical/J-8003
+cases:
+- id: J-8003-V1
+  title: Floor 12 m x 8 m, 4 kN/m
+  kind: hand_calculation
+  source: M = 4 · 12²/8 = 72 kN·m, N = 72/8 = 9 kN, v = 24/8 = 3 kN/m.
+  inputs:
+    length: 12 m
+    width: 8 m
+    edge_distance: 8 m
+    load: 4 kN/m
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+      global_force:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      moment:
+        value: 72.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      opening_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      shear_flow:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8003-opening
+  title: Stair opening 3 m x 2 m near the edge
+  kind: hand_calculation
+  source: M_2 = 2 · 3²/12 = 1.5 kN·m, 1.5/1.5 = 1 kN more.
+  inputs:
+    length: 12 m
+    width: 8 m
+    edge_distance: 8 m
+    load: 4 kN/m
+    opening_width: 2 m
+    opening_length: 3 m
+    opening_edge: 1.5 m
+    opening_end: 3 m
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      global_force:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_force:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 72.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      opening_moment:
+        value: 1.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8003-end-opening
+  title: Opening 0.5 m from the end
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.2.5 and 9.2.6
+  inputs:
+    length: 10 m
+    width: 7 m
+    edge_distance: 6.9 m
+    load: 5 kN/m
+    side_load: 3 kN/m
+    opening_width: 2.5 m
+    opening_length: 2 m
+    opening_edge: 1 m
+    opening_end: 0.5 m
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 10.057971
+        unit: kN
+        rel_tol: 1.0e-06
+      global_force:
+        value: 9.05797101
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_force:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 62.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      opening_moment:
+        value: 1.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 5.55555556
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8003-end-limit
+  title: 'Opening 0.61 m from the end: the full width counts'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.2.5 and 9.2.6
+  inputs:
+    length: 10 m
+    width: 7 m
+    edge_distance: 6.9 m
+    load: 5 kN/m
+    opening_width: 2.5 m
+    opening_length: 2 m
+    opening_edge: 1 m
+    opening_end: 0.61 m
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 7.0
+        unit: m
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 9.89130435
+        unit: kN
+        rel_tol: 1.0e-06
+      global_force:
+        value: 9.05797101
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_force:
+        value: 0.833333333
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 62.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      opening_moment:
+        value: 0.833333333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 3.57142857
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8003-long
+  title: Floor 5 times as long as wide
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.2.5 and 9.2.6
+  inputs:
+    length: 20 m
+    width: 4 m
+    edge_distance: 4 m
+    load: 3 kN/m
+  expect:
+    warnings:
+    - long_floor
+    results:
+      effective_width:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 37.5
+        unit: kN
+        rel_tol: 1.0e-06
+      global_force:
+        value: 37.5
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      moment:
+        value: 150.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      opening_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      shear_flow:
+        value: 7.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8003-wide-opening
+  title: Opening of 4 m
+  kind: reject
+  source: 9.2.5 allows 3.5 m.
+  inputs:
+    length: 12 m
+    width: 8 m
+    edge_distance: 8 m
+    load: 4 kN/m
+    opening_width: 4 m
+    opening_length: 3 m
+    opening_edge: 1.5 m
+    opening_end: 3 m
+  expect_error: out_of_scope
+- id: J-8003-close-opening
+  title: Opening 0.5 m from the edge
+  kind: reject
+  source: 9.2.5 asks for 0.6 m.
+  inputs:
+    length: 12 m
+    width: 8 m
+    edge_distance: 8 m
+    load: 4 kN/m
+    opening_width: 2 m
+    opening_length: 3 m
+    opening_edge: 0.5 m
+    opening_end: 3 m
+  expect_error: out_of_scope
+- id: J-8003-edges
+  title: Edge members outside the floor
+  kind: reject
+  source: They lie inside the width.
+  inputs:
+    length: 12 m
+    width: 8 m
+    edge_distance: 9 m
+    load: 4 kN/m
+  expect_error: out_of_scope
+- id: J-8003-no-place
+  title: Opening without its place
+  kind: reject
+  source: Its size and place are needed.
+  inputs:
+    length: 12 m
+    width: 8 m
+    edge_distance: 8 m
+    load: 4 kN/m
+    opening_width: 2 m
+  expect_error: missing_input

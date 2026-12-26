@@ -1,0 +1,341 @@
+calculation: mechanical/J-6604
+cases:
+- id: J-6604-V1
+  title: Post 150 mm x 150 mm, 1.5 m
+  kind: hand_calculation
+  source: 'S/d = 10, so the full 7.8 MPa counts: 175.5 kN.'
+  inputs:
+    length: 1.5 m
+    least_side: 150 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.56980057
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 7.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 175.5
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 4.44444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 20.7003927
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_side:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6604-handbook
+  title: Teak column 15 cm x 15 cm, 5 m, 6000 kg
+  kind: published
+  source: 'SP 33:1986, Appendix K, example 2: S/d = 33.3 and 33.4 kg/cm², from rounded figures.'
+  inputs:
+    length: 5 m
+    least_side: 150 mm
+    compressive_strength: 9.414384 MPa
+    modulus: 10806.9283 MPa
+    force: 58.839900 kN
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 33.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.6085689
+        unit: MPa
+        rel_tol: 0.005
+      permissible_stress:
+        value: 3.2754211
+        unit: MPa
+        rel_tol: 0.03
+      column_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6604-middle
+  title: Intermediate column
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.6.1
+  inputs:
+    length: 2.4 m
+    least_side: 150 mm
+    other_side: 200 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.485058785
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 6.8720193
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 206.160579
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 3.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 20.7003927
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_side:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6604-held
+  title: Just above K_8 the stress stays at two thirds
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.6.1
+  inputs:
+    length: 3.3 m
+    least_side: 150 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 80 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.683760684
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 5.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 117.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 3.55555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 20.7003927
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_side:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6604-long
+  title: Long column
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.6.1
+  inputs:
+    length: 4.5 m
+    least_side: 125 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 30 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.771763538
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 2.48780864
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 38.87201
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 1.92
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 36.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 20.7003927
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_side:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6604-round
+  title: Round pole, tapered
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.6.1
+  inputs:
+    shape: circle
+    length: 4 m
+    least_side: 150 mm
+    large_end: 210 mm
+    compressive_strength: 11.7 MPa
+    modulus: 12600 MPa
+    force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.577653094
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 5.87775862
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 103.868569
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 3.39530545
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 26.5568982
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 19.1648396
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_side:
+        value: 150.62
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6604-taper-limit
+  title: 'Strong taper: at most 1.5 times the small end'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.6.1
+  inputs:
+    length: 4 m
+    least_side: 100 mm
+    large_end: 300 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 60 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.32332568
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 4.53403125
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 45.3403125
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 26.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 20.7003927
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_side:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6604-slender
+  title: S/d above 50
+  kind: reject
+  source: 7.6.1.6 stops at 50.
+  inputs:
+    length: 8 m
+    least_side: 150 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 50 kN
+  expect_error: out_of_scope
+- id: J-6604-order
+  title: Sides in the wrong order
+  kind: reject
+  source: The least side comes first.
+  inputs:
+    length: 3 m
+    least_side: 150 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 50 kN
+    other_side: 100 mm
+  expect_error: out_of_scope
+- id: J-6604-taper-order
+  title: Large end below the small one
+  kind: reject
+  source: The small end comes first.
+  inputs:
+    length: 3 m
+    least_side: 150 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 50 kN
+    large_end: 100 mm
+  expect_error: out_of_scope

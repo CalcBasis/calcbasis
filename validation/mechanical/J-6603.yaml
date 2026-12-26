@@ -1,0 +1,274 @@
+calculation: mechanical/J-6603
+cases:
+- id: J-6603-V1
+  title: Beam end, 100 mm x 75 mm with 15 kN
+  kind: hand_calculation
+  source: 15000/7500 = 2 MPa on 2.5 MPa.
+  inputs:
+    force: 15 kN
+    width: 100 mm
+    length: 75 mm
+    bearing_strength: 2.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 18.75
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6603-post
+  title: Post of 100 mm on a sill
+  kind: hand_calculation
+  source: K_7 = 1.10 at 100 mm.
+  inputs:
+    force: 25 kN
+    width: 100 mm
+    length: 100 mm
+    bearing_strength: 2.5 MPa
+    position: inner
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 2.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 27.5
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6603-between
+  title: Length of 60 mm
+  kind: hand_calculation
+  source: K_7 = 1.20 - 0.07 · 10/25 = 1.172.
+  inputs:
+    force: 10 kN
+    width: 80 mm
+    length: 60 mm
+    bearing_strength: 4 MPa
+    position: inner
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.444397042
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.08333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 4.688
+        unit: MPa
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.172
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 22.5024
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 31.25
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6603-rafter
+  title: Rafter at 30 degrees to the grain
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.5.8
+  inputs:
+    force: 20 kN
+    width: 75 mm
+    length: 60 mm
+    bearing_strength: 2.5 MPa
+    angle: 30 deg
+    compressive_strength: 7.8 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.871794872
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 4.44444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 5.09803922
+        unit: MPa
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 22.9411765
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 52.3076923
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6603-washer
+  title: Round washer of 50 mm
+  kind: hand_calculation
+  source: K_7 = 1.20 for the diameter.
+  inputs:
+    force: 5 kN
+    width: 50 mm
+    length: 50 mm
+    bearing_strength: 2.5 MPa
+    position: inner
+    area: 1800 mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.925925926
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.77777778
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 5.4
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6603-long
+  title: Length of 200 mm, overloaded
+  kind: boundary
+  source: No increase from 150 mm.
+  inputs:
+    force: 60 kN
+    width: 100 mm
+    length: 200 mm
+    bearing_strength: 2.5 MPa
+    position: inner
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6603-tiny
+  title: Length of 10 mm
+  kind: boundary
+  source: K_7 stays at 1.67.
+  inputs:
+    force: 1 kN
+    width: 100 mm
+    length: 10 mm
+    bearing_strength: 2.5 MPa
+    position: inner
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.239520958
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 1.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 4.175
+        unit: MPa
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.67
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 4.175
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6603-no-along
+  title: Angle without the strength along the grain
+  kind: reject
+  source: The formula needs both.
+  inputs:
+    force: 5 kN
+    width: 50 mm
+    length: 50 mm
+    bearing_strength: 2 MPa
+    angle: 40 deg
+  expect_error: missing_input

@@ -1,0 +1,501 @@
+calculation: mechanical/J-7201
+cases:
+- id: J-7201-V1
+  title: Nails of 4 mm between two boards
+  kind: hand_calculation
+  source: Both sides 19.0 MPa; two hinges, 1.15·√(2·6617·19·4).
+  inputs:
+    shear: single
+    fastener: round_nail
+    diameter: 4 mm
+    thickness_1: 45 mm
+    thickness_2: 45 mm
+    embedment_1: 19 MPa
+    embedment_2: 19 MPa
+    yield_moment: 6617 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 1.153321
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 0.709736003
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7201-V2
+  title: The same with a withdrawal capacity
+  kind: hand_calculation
+  source: A quarter of 0.4 kN, below 15 % of the yield part.
+  inputs:
+    shear: single
+    fastener: round_nail
+    diameter: 4 mm
+    thickness_1: 45 mm
+    thickness_2: 45 mm
+    embedment_1: 19 MPa
+    embedment_2: 19 MPa
+    yield_moment: 6617 N*mm
+    axial_capacity: 0.4 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 1.253321
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 0.771274464
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.1
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7201-V3
+  title: Bolts of 16 mm in double shear
+  kind: hand_calculation
+  source: Equation 8.7 with β = 0.63 and a full rope effect of 25 %.
+  inputs:
+    shear: double
+    fastener: bolt
+    diameter: 16 mm
+    thickness_1: 60 mm
+    thickness_2: 100 mm
+    embedment_1: 24.1 MPa
+    embedment_2: 15.2 MPa
+    yield_moment: 162000 N*mm
+    axial_capacity: 15 kN
+    modification_factor: 0.8
+    effective_number: 4
+    force: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 12.1431938
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 59.7818773
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 2.42863876
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.669099095
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7201-V4
+  title: Panel of 12 mm on a stud
+  kind: hand_calculation
+  source: Mode (d), the panel turns.
+  inputs:
+    shear: single
+    fastener: other_nail
+    diameter: 3.1 mm
+    thickness_1: 9 mm
+    thickness_2: 60 mm
+    embedment_1: 38 MPa
+    embedment_2: 20 MPa
+    yield_moment: 3410 N*mm
+    axial_capacity: 0.6 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 0.743320982
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 0.457428297
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.15
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7201-V5
+  title: Thin members and a stiff dowel
+  kind: hand_calculation
+  source: 'Mode (c): both turn.'
+  inputs:
+    shear: single
+    fastener: dowel
+    diameter: 20 mm
+    thickness_1: 40 mm
+    thickness_2: 45 mm
+    embedment_1: 22 MPa
+    embedment_2: 22 MPa
+    yield_moment: 290000 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 7.76866071
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 4.78071429
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7201-V6
+  title: Thin middle member
+  kind: hand_calculation
+  source: Mode (h).
+  inputs:
+    shear: double
+    fastener: dowel
+    diameter: 12 mm
+    thickness_1: 80 mm
+    thickness_2: 40 mm
+    embedment_1: 25 MPa
+    embedment_2: 25 MPa
+    yield_moment: 75000 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 7.38461538
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7201-V7
+  title: Short penetration
+  kind: hand_calculation
+  source: Mode (e) with equation 8.6 as printed.
+  inputs:
+    shear: single
+    fastener: screw
+    diameter: 8 mm
+    thickness_1: 80 mm
+    thickness_2: 40 mm
+    embedment_1: 24 MPa
+    embedment_2: 20 MPa
+    yield_moment: 20000 N*mm
+    axial_capacity: 3 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 3.57572727
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 2.20044755
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.75
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7201-V8
+  title: Thin head side of soft board
+  kind: hand_calculation
+  source: Mode (a).
+  inputs:
+    shear: single
+    fastener: dowel
+    diameter: 20 mm
+    thickness_1: 10 mm
+    thickness_2: 100 mm
+    embedment_1: 10 MPa
+    embedment_2: 25 MPa
+    yield_moment: 290000 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 2.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 1.23076923
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7201-V9
+  title: Soft member at the point
+  kind: hand_calculation
+  source: Mode (b).
+  inputs:
+    shear: single
+    fastener: dowel
+    diameter: 20 mm
+    thickness_1: 100 mm
+    thickness_2: 10 mm
+    embedment_1: 25 MPa
+    embedment_2: 10 MPa
+    yield_moment: 290000 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 2.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 1.23076923
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7201-V10
+  title: Outer member turns
+  kind: hand_calculation
+  source: Mode (j).
+  inputs:
+    shear: double
+    fastener: bolt
+    diameter: 12 mm
+    thickness_1: 40 mm
+    thickness_2: 120 mm
+    embedment_1: 25 MPa
+    embedment_2: 25 MPa
+    yield_moment: 75000 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 5.9801277
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 7.36015717
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7201-B1
+  title: Too much force
+  kind: boundary
+  source: 2 kN on one nail.
+  inputs:
+    shear: single
+    fastener: round_nail
+    diameter: 4 mm
+    thickness_1: 45 mm
+    thickness_2: 45 mm
+    embedment_1: 19 MPa
+    embedment_2: 19 MPa
+    yield_moment: 6617 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 2 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      characteristic_capacity:
+        value: 1.153321
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 0.709736003
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 2.8179492
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7201-V11
+  title: Thin outer members
+  kind: hand_calculation
+  source: Mode (g).
+  inputs:
+    shear: double
+    fastener: dowel
+    diameter: 20 mm
+    thickness_1: 15 mm
+    thickness_2: 150 mm
+    embedment_1: 20 MPa
+    embedment_2: 25 MPa
+    yield_moment: 290000 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 7.38461538
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7201-R1
+  title: Factor for load duration above 1.1
+  kind: reject
+  source: No such value in the standard.
+  inputs:
+    shear: single
+    fastener: bolt
+    diameter: 12 mm
+    thickness_1: 60 mm
+    thickness_2: 60 mm
+    embedment_1: 25 MPa
+    embedment_2: 25 MPa
+    yield_moment: 75000 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 1.3
+    effective_number: 1
+    force: 0 kN
+  expect_error: out_of_scope

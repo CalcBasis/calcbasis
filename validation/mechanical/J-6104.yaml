@@ -1,0 +1,160 @@
+calculation: mechanical/J-6104
+cases:
+- id: J-6104-V1
+  title: Floor beam
+  kind: hand_calculation
+  source: 5·q·l⁴/(384·E·I) against 16 mm.
+  inputs:
+    span: 4 m
+    width: 120 mm
+    depth: 240 mm
+    uniform_load: 4 kN/m
+    modulus: 9000 MPa
+    use: floor
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 10.7167353
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.669795953
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 250.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_middle:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6104-V2
+  title: Purlin from a log
+  kind: hand_calculation
+  source: 120 mm at the thin end, 133.5 mm at mid-span; l/200 up to 3.3 m.
+  inputs:
+    span: 3 m
+    section: log
+    width: 120 mm
+    uniform_load: 1 kN/m
+    modulus: 10350 MPa
+    use: purlin
+  expect:
+    no_warnings: true
+    results:
+      diameter_middle:
+        value: 133.5
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 6.5356455
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6104-V3
+  title: Point load at mid-span
+  kind: hand_calculation
+  source: P·l³/(48·E·I) for a main roof beam.
+  inputs:
+    span: 4 m
+    width: 120 mm
+    depth: 240 mm
+    uniform_load: 0 kN/m
+    modulus: 9000 MPa
+    use: roof_industrial
+    point_load: 10 kN
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 10.7167353
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 33.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6104-V4
+  title: Wall stud behind plasterboard
+  kind: hand_calculation
+  source: l/360 for a rigid lining.
+  inputs:
+    span: 2.7 m
+    width: 40 mm
+    depth: 140 mm
+    uniform_load: 0.4 kN/m
+    modulus: 9500 MPa
+    use: stud_rigid
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 3.1854249
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6104-B1
+  title: Purlin just above 3.3 m
+  kind: boundary
+  source: l/250.
+  inputs:
+    span: 3.4 m
+    width: 120 mm
+    depth: 240 mm
+    uniform_load: 4 kN/m
+    modulus: 9000 MPa
+    use: purlin
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 13.6
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 250.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6104-B2
+  title: Too soft
+  kind: boundary
+  source: Six times the load.
+  inputs:
+    span: 4 m
+    width: 120 mm
+    depth: 240 mm
+    uniform_load: 24 kN/m
+    modulus: 9000 MPa
+    use: floor
+  expect:
+    warnings:
+    - too_soft
+    results:
+      utilization:
+        value: 4.01877572
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6104-R1
+  title: No load
+  kind: reject
+  source: Nothing to check.
+  inputs:
+    span: 4 m
+    width: 120 mm
+    depth: 240 mm
+    uniform_load: 0 kN/m
+    modulus: 9000 MPa
+    use: floor
+  expect_error: missing_input

@@ -1,0 +1,415 @@
+calculation: mechanical/J-9006
+cases:
+- id: J-9006-V1
+  title: Glulam beam 190 x 495, 60 minutes, three sides
+  kind: hand_calculation
+  source: 'd_ef = 42 + 7 = 49 mm: 92 x 446 mm.'
+  inputs:
+    width: 190 mm
+    depth: 495 mm
+    char_depth: 42 mm
+    time: 60 min
+    exposure: three
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 49.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 92.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 446.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 41032.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 3050045.33
+        unit: mm**3
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_area:
+        value: 48018.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 3625359.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.89462285
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 0.83139656
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.93613506
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9006-column
+  title: Column on four sides, 30 minutes
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2 4.2
+  inputs:
+    width: 200 mm
+    depth: 200 mm
+    char_depth: 24 mm
+    time: 30 min
+    exposure: four
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 31.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 138.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 138.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 19044.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 438012.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_area:
+        value: 23104.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 585301.333
+        unit: mm**3
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.868421053
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 0.789473684
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.920255183
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9006-short-fire
+  title: 'Ten minutes: half the layer'
+  kind: hand_calculation
+  source: k_0 = 0.5.
+  inputs:
+    width: 140 mm
+    depth: 300 mm
+    char_depth: 8 mm
+    time: 10 min
+    exposure: three
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 11.5
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 117.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 288.5
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 33754.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 1623028.88
+        unit: mm**3
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_area:
+        value: 36208.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 1762122.67
+        unit: mm**3
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.951115776
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 0.921785241
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.970373197
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9006-protected
+  title: Protected beam, charring from 38.5 minutes
+  kind: hand_calculation
+  source: k_0 = 30/38.5 before charring starts.
+  inputs:
+    width: 190 mm
+    depth: 495 mm
+    char_depth: 0 mm
+    time: 30 min
+    exposure: three
+    char_start: 38.5 min
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 5.45454545
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 179.090909
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 489.545455
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 87673.1405
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 7153331.24
+        unit: mm**3
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 0.779220779
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_area:
+        value: 94050.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 7759125.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.937267411
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 0.899627858
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.961980249
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9006-protected-early
+  title: Charring from 15 minutes, still k_0 from 20 minutes
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2 4.2
+  inputs:
+    width: 190 mm
+    depth: 495 mm
+    char_depth: 3 mm
+    time: 18 min
+    exposure: three
+    char_start: 15 min
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 9.3
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 171.4
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 485.7
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 83248.98
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 6739004.93
+        unit: mm**3
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_area:
+        value: 90528.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 7423296.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.935489572
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 0.896783316
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.960902771
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9006-slab
+  title: Slab from below
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2 4.2
+  inputs:
+    width: 1000 mm
+    depth: 160 mm
+    char_depth: 42 mm
+    time: 60 min
+    exposure: bottom
+  expect:
+    warnings:
+    - properties_method
+    results:
+      effective_depth:
+        value: 49.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 111.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 111000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 2053500.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_area:
+        value: 118000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 2320666.67
+        unit: mm**3
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.957627119
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 0.93220339
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.974319466
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9006-sides
+  title: Fire on both sides only
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2 4.2
+  inputs:
+    width: 90 mm
+    depth: 240 mm
+    char_depth: 24 mm
+    time: 30 min
+    exposure: sides
+  expect:
+    warnings:
+    - properties_method
+    results:
+      effective_depth:
+        value: 31.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 6720.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 268800.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_area:
+        value: 10080.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 403200.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.761904762
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 0.619047619
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.855699856
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9006-gone
+  title: Nothing is left
+  kind: reject
+  source: 90 - 2 · 49 is negative.
+  inputs:
+    width: 90 mm
+    depth: 300 mm
+    char_depth: 42 mm
+    time: 60 min
+  expect_error: out_of_scope

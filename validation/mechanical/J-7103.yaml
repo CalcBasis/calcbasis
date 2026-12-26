@@ -1,0 +1,141 @@
+calculation: mechanical/J-7103
+cases:
+- id: J-7103-V1
+  title: Shear along a chord
+  kind: hand_calculation
+  source: 120·100 = 12 kN.
+  inputs:
+    force: 10 kN
+    length_1: 100 mm
+    shear_strength_1: 120 N/mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_1:
+        value: 120.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      strength_2:
+        value: 0.0
+        unit: N/mm
+        abs_tol: 1.0e-06
+- id: J-7103-V2
+  title: Web at 45°
+  kind: hand_calculation
+  source: 'Half-way: 150 and 115 N/mm.'
+  inputs:
+    force: 10 kN
+    length_1: 100 mm
+    shear_strength_1: 120 N/mm
+    angle: 45 deg
+    tensile_strength_1: 180 N/mm
+    length_2: 60 mm
+    shear_strength_2: 90 N/mm
+    tensile_strength_2: 140 N/mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.456621005
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 21.9
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_1:
+        value: 150.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      strength_2:
+        value: 115.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: J-7103-B1
+  title: At 90°
+  kind: boundary
+  source: Tension across the first line, shear along the second.
+  inputs:
+    force: 10 kN
+    length_1: 100 mm
+    shear_strength_1: 120 N/mm
+    angle: 90 deg
+    tensile_strength_1: 180 N/mm
+    length_2: 60 mm
+    shear_strength_2: 90 N/mm
+    tensile_strength_2: 140 N/mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.427350427
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 23.4
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_1:
+        value: 180.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      strength_2:
+        value: 90.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: J-7103-B2
+  title: Too much force
+  kind: boundary
+  source: 15 kN.
+  inputs:
+    force: 15 kN
+    length_1: 100 mm
+    shear_strength_1: 120 N/mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_1:
+        value: 120.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      strength_2:
+        value: 0.0
+        unit: N/mm
+        abs_tol: 1.0e-06
+- id: J-7103-R1
+  title: Angle without the tensile strength
+  kind: reject
+  source: It is needed.
+  inputs:
+    force: 10 kN
+    length_1: 100 mm
+    shear_strength_1: 120 N/mm
+    angle: 30 deg
+  expect_error: missing_input
+- id: J-7103-R2
+  title: Second line without strengths
+  kind: reject
+  source: They are needed.
+  inputs:
+    force: 10 kN
+    length_1: 100 mm
+    shear_strength_1: 120 N/mm
+    length_2: 50 mm
+  expect_error: missing_input

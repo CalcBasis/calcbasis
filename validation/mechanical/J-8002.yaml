@@ -1,0 +1,126 @@
+calculation: mechanical/J-8002
+cases:
+- id: J-8002-V1
+  title: Spruce-pine-fir floor, 11 mm panels, wind
+  kind: hand_calculation
+  source: 4.5 · 0.8 · 1.25 = 4.5 kN/m, times 8 m = 36 kN.
+  inputs:
+    shear_strength: 4.5 kN/m
+    effective_width: 8 m
+    frame_wood: spruce_fir
+    force: 30 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_capacity:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_strength:
+        value: 4.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8002-damp
+  title: Damp panels, no short load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.2.4
+  inputs:
+    shear_strength: 6.4 kN/m
+    effective_width: 10 m
+    frame_wood: hemlock_fir
+    damp_panels: 'yes'
+    wind_or_earthquake: 'no'
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_capacity:
+        value: 46.08
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      strength_factor:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_strength:
+        value: 4.608
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8002-thin-nails
+  title: Nails of 2.84 mm in place of 3.25 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.2.4
+  inputs:
+    shear_strength: 5.7 kN/m
+    effective_width: 6 m
+    frame_wood: larch_pine
+    nail_ratio: 0.874
+    force: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_capacity:
+        value: 32.655699
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.612450525
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.954845
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_strength:
+        value: 5.4426165
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8002-other
+  title: Other wood, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.2.4
+  inputs:
+    shear_strength: 3.3 kN/m
+    effective_width: 5 m
+    frame_wood: other
+    force: 40 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      shear_capacity:
+        value: 14.4375
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.77056277
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_strength:
+        value: 2.8875
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8002-no-wood
+  title: Wood of the frame not given
+  kind: reject
+  source: Table 9.2.4-2 needs it.
+  inputs:
+    shear_strength: 4 kN/m
+    effective_width: 5 m
+  expect_error: missing_input

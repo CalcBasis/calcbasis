@@ -1,0 +1,505 @@
+calculation: mechanical/J-6702
+cases:
+- id: J-6702-V1
+  title: Beam 3.5 in x 11.25 in with 3000 lb and 400 lb/ft
+  kind: hand_calculation
+  source: V = 3000 - 400 · 0.9375 = 2625 lb, V_r = 2/3 · 180 · 39.375 = 4725 lb.
+  inputs:
+    width: 3.5 in
+    depth: 11.25 in
+    shear_strength: 180 psi
+    shear_force: 13.3446648458 kN
+    uniform_load: 5.83756117488 kN/m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.555555556
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 21.0178471
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 11.6765817
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 100.0
+        unit: psi
+        rel_tol: 1.0e-06
+      remaining_depth:
+        value: 11.25
+        unit: in
+        rel_tol: 1.0e-06
+      notch_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6702-tension
+  title: Notch of a quarter in the lower face
+  kind: hand_calculation
+  source: 0.75³ = 0.421875 of the whole beam.
+  inputs:
+    width: 3.5 in
+    depth: 12 in
+    shear_strength: 180 psi
+    shear_force: 6.67233242289 kN
+    weakening: tension_notch
+    notch_depth: 3 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.705467372
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 9.45803121
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 6.67233242
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 71.4285714
+        unit: psi
+        rel_tol: 1.0e-06
+      remaining_depth:
+        value: 9.0
+        unit: in
+        rel_tol: 1.0e-06
+      notch_ratio:
+        value: 0.421875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6702-compression
+  title: Upper notch 6 in long
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.4, 4.4.3 and 5.4.5
+  inputs:
+    width: 3.5 in
+    depth: 12 in
+    shear_strength: 180 psi
+    shear_force: 11.1205540382 kN
+    weakening: compression_notch
+    notch_depth: 3 in
+    notch_length: 6 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.595238095
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 18.6825308
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 11.120554
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 119.047619
+        unit: psi
+        rel_tol: 1.0e-06
+      remaining_depth:
+        value: 9.0
+        unit: in
+        rel_tol: 1.0e-06
+      notch_ratio:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6702-compression-long
+  title: Upper notch longer than the depth that is left
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.4, 4.4.3 and 5.4.5
+  inputs:
+    width: 3.5 in
+    depth: 12 in
+    shear_strength: 180 psi
+    shear_force: 11.1205540382 kN
+    weakening: compression_notch
+    notch_depth: 3 in
+    notch_length: 20 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.661375661
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 16.8142777
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 11.120554
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 119.047619
+        unit: psi
+        rel_tol: 1.0e-06
+      remaining_depth:
+        value: 9.0
+        unit: in
+        rel_tol: 1.0e-06
+      notch_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6702-inner
+  title: Upper notch away from the end
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.4, 4.4.3 and 5.4.5
+  inputs:
+    width: 3.5 in
+    depth: 12 in
+    shear_strength: 180 psi
+    shear_force: 11.1205540382 kN
+    weakening: inner_compression_notch
+    notch_depth: 1.5 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.566893424
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 19.6166573
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 11.120554
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 102.040816
+        unit: psi
+        rel_tol: 1.0e-06
+      remaining_depth:
+        value: 10.5
+        unit: in
+        rel_tol: 1.0e-06
+      notch_ratio:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6702-bolts
+  title: Hung from bolts near the end
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.4, 4.4.3 and 5.4.5
+  inputs:
+    width: 3.5 in
+    depth: 12 in
+    shear_strength: 180 psi
+    shear_force: 6.67233242289 kN
+    weakening: connection
+    effective_depth: 9 in
+    end_distance: 6 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.705467372
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 9.45803121
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 6.67233242
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 71.4285714
+        unit: psi
+        rel_tol: 1.0e-06
+      remaining_depth:
+        value: 9.0
+        unit: in
+        rel_tol: 1.0e-06
+      notch_ratio:
+        value: 0.421875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6702-bolts-far
+  title: Bolts 5 depths from the end
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.4, 4.4.3 and 5.4.5
+  inputs:
+    width: 3.5 in
+    depth: 12 in
+    shear_strength: 180 psi
+    shear_force: 6.67233242289 kN
+    weakening: connection
+    effective_depth: 9 in
+    end_distance: 60 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.396825397
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 16.8142777
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 6.67233242
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 71.4285714
+        unit: psi
+        rel_tol: 1.0e-06
+      remaining_depth:
+        value: 9.0
+        unit: in
+        rel_tol: 1.0e-06
+      notch_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6702-glulam
+  title: Glulam with a lower notch of 2 in
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.4, 4.4.3 and 5.4.5
+  inputs:
+    width: 5.125 in
+    depth: 24 in
+    shear_strength: 265 psi
+    shear_force: 35.5857729221 kN
+    weakening: tension_notch
+    notch_depth: 2 in
+    material: glulam
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.663840045
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 53.605945
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 35.5857729
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 106.430155
+        unit: psi
+        rel_tol: 1.0e-06
+      remaining_depth:
+        value: 22.0
+        unit: in
+        rel_tol: 1.0e-06
+      notch_ratio:
+        value: 0.554583333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6702-pole
+  title: Round pole
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.4, 4.4.3 and 5.4.5
+  inputs:
+    shape: circle
+    depth: 10 in
+    shear_strength: 150 psi
+    shear_force: 13.3446648458 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.339530545
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 39.3032822
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 13.3446648
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 50.9295818
+        unit: psi
+        rel_tol: 1.0e-06
+      remaining_depth:
+        value: 10.0
+        unit: in
+        rel_tol: 1.0e-06
+      notch_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6702-pole-notch
+  title: Round pole with a notch
+  kind: hand_calculation
+  source: The area that is left is found by integration.
+  inputs:
+    shape: circle
+    depth: 10 in
+    shear_strength: 150 psi
+    shear_force: 8.89644323052 kN
+    weakening: tension_notch
+    notch_depth: 2 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.463942838
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 19.1757313
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 8.89644323
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 44.5385125
+        unit: psi
+        rel_tol: 1.0e-06
+      remaining_depth:
+        value: 8.0
+        unit: in
+        rel_tol: 1.0e-06
+      notch_ratio:
+        value: 0.487891348
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6702-deep
+  title: Notch of 40 %, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.4, 4.4.3 and 5.4.5
+  inputs:
+    width: 3.5 in
+    depth: 12 in
+    shear_strength: 180 psi
+    shear_force: 13.3446648458 kN
+    weakening: tension_notch
+    notch_depth: 4.8 in
+  expect:
+    warnings:
+    - deep_notch
+    - overloaded
+    results:
+      utilization:
+        value: 2.75573192
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 4.84251198
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_shear:
+        value: 13.3446648
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 178.571429
+        unit: psi
+        rel_tol: 1.0e-06
+      remaining_depth:
+        value: 7.2
+        unit: in
+        rel_tol: 1.0e-06
+      notch_ratio:
+        value: 0.216
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6702-no-width
+  title: Rectangle without its width
+  kind: reject
+  source: The width is needed.
+  inputs:
+    depth: 12 in
+    shear_strength: 180 psi
+    shear_force: 6.67233242289 kN
+  expect_error: missing_input
+- id: J-6702-no-depth
+  title: Notch without its depth
+  kind: reject
+  source: The depth is needed.
+  inputs:
+    width: 3.5 in
+    depth: 12 in
+    shear_strength: 180 psi
+    shear_force: 6.67233242289 kN
+    weakening: tension_notch
+  expect_error: missing_input
+- id: J-6702-no-length
+  title: Upper notch without its length
+  kind: reject
+  source: The length is needed.
+  inputs:
+    width: 3.5 in
+    depth: 12 in
+    shear_strength: 180 psi
+    shear_force: 6.67233242289 kN
+    weakening: compression_notch
+    notch_depth: 2 in
+  expect_error: missing_input
+- id: J-6702-through
+  title: Notch as deep as the beam
+  kind: reject
+  source: Nothing is left.
+  inputs:
+    width: 3.5 in
+    depth: 12 in
+    shear_strength: 180 psi
+    shear_force: 6.67233242289 kN
+    weakening: tension_notch
+    notch_depth: 12 in
+  expect_error: out_of_scope
+- id: J-6702-no-bolts
+  title: Connection without its place
+  kind: reject
+  source: The effective depth is needed.
+  inputs:
+    width: 3.5 in
+    depth: 12 in
+    shear_strength: 180 psi
+    shear_force: 6.67233242289 kN
+    weakening: connection
+  expect_error: missing_input
+- id: J-6702-deep-bolts
+  title: Effective depth above the depth
+  kind: reject
+  source: It is part of the depth.
+  inputs:
+    width: 3.5 in
+    depth: 12 in
+    shear_strength: 180 psi
+    shear_force: 6.67233242289 kN
+    weakening: connection
+    effective_depth: 13 in
+    end_distance: 5 in
+  expect_error: out_of_scope
+- id: J-6702-round-top
+  title: Upper notch in a round beam
+  kind: reject
+  source: The code has no equation.
+  inputs:
+    shape: circle
+    depth: 10 in
+    shear_strength: 150 psi
+    shear_force: 5 kN
+    weakening: compression_notch
+    notch_depth: 1 in
+    notch_length: 3 in
+  expect_error: out_of_scope

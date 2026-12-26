@@ -1,0 +1,277 @@
+calculation: mechanical/J-9201
+cases:
+- id: J-9201-V1
+  title: 38 x 235 joists at 406 mm, 15.5 mm plywood, nails
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex Q, by repeated
+    insertion.
+  inputs:
+    joist_spacing: 406 mm
+    joist_width: 38 mm
+    joist_depth: 235 mm
+    joist_modulus: 9700 MPa
+    joist_mass: 4.0 kg/m
+    panel_thickness: 15.5 mm
+    panel_density: 500 kg/m**3
+    axial_along: 47 MN/m
+    bending_along: 0.63 kN*m**2/m
+    bending_across: 2.0 kN*m**2/m
+    span: 3.6 m
+  expect:
+    no_warnings: true
+    results:
+      longest_span:
+        value: 4.02007457
+        unit: m
+        rel_tol: 1.0e-06
+      basic_span:
+        value: 4.02007457
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.895505777
+        unit: '1'
+        rel_tol: 1.0e-06
+      composite_stiffness:
+        value: 0.410037149
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      line_mass:
+        value: 7.1465
+        unit: kg/m
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 0.41701925
+        unit: '1'
+        rel_tol: 1.0e-06
+      bracing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9201-glued
+  title: The same floor glued and braced
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex Q
+  inputs:
+    joist_spacing: 406 mm
+    joist_width: 38 mm
+    joist_depth: 235 mm
+    joist_modulus: 9700 MPa
+    joist_mass: 4.0 kg/m
+    panel_thickness: 15.5 mm
+    panel_density: 500 kg/m**3
+    axial_along: 47 MN/m
+    bending_along: 0.63 kN*m**2/m
+    bending_across: 2.0 kN*m**2/m
+    glued: 'yes'
+    bracing: cross_strap
+    span: 4 m
+  expect:
+    no_warnings: true
+    results:
+      longest_span:
+        value: 4.64680801
+        unit: m
+        rel_tol: 1.0e-06
+      basic_span:
+        value: 4.30260001
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.860805953
+        unit: '1'
+        rel_tol: 1.0e-06
+      composite_stiffness:
+        value: 0.518520856
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      line_mass:
+        value: 7.1465
+        unit: kg/m
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 0.413297626
+        unit: '1'
+        rel_tol: 1.0e-06
+      bracing_factor:
+        value: 1.08
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9201-topping
+  title: With 38 mm of concrete
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex Q
+  inputs:
+    joist_spacing: 406 mm
+    joist_width: 38 mm
+    joist_depth: 235 mm
+    joist_modulus: 9700 MPa
+    joist_mass: 4.0 kg/m
+    panel_thickness: 15.5 mm
+    panel_density: 500 kg/m**3
+    axial_along: 47 MN/m
+    bending_along: 0.63 kN*m**2/m
+    axial_across: 71 MN/m
+    bending_across: 2.0 kN*m**2/m
+    topping_thickness: 38 mm
+    topping_modulus: 22 GPa
+    topping_density: 2300 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      longest_span:
+        value: 3.90223916
+        unit: m
+        rel_tol: 1.0e-06
+      basic_span:
+        value: 3.90223916
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      composite_stiffness:
+        value: 0.595377543
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      line_mass:
+        value: 42.6309
+        unit: kg/m
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 0.162172153
+        unit: '1'
+        rel_tol: 1.0e-06
+      bracing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9201-i-joist
+  title: I-joists of 302 mm by their stiffness
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex Q
+  inputs:
+    joist_spacing: 488 mm
+    joist_depth: 302 mm
+    joist_mass: 4.5 kg/m
+    joist_bending: 1.0 MN*m**2
+    joist_axial: 30 MN
+    panel_thickness: 18 mm
+    panel_density: 600 kg/m**3
+    axial_along: 37 MN/m
+    bending_along: 0.72 kN*m**2/m
+    bending_across: 2.8 kN*m**2/m
+    glued: 'yes'
+    panel_gap: 1.22 m
+  expect:
+    no_warnings: true
+    results:
+      longest_span:
+        value: 5.1078391
+        unit: m
+        rel_tol: 1.0e-06
+      basic_span:
+        value: 5.1078391
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      composite_stiffness:
+        value: 1.16455621
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      line_mass:
+        value: 9.7704
+        unit: kg/m
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 0.448108841
+        unit: '1'
+        rel_tol: 1.0e-06
+      bracing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9201-too-long
+  title: Joists that are too long
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 Annex Q
+  inputs:
+    joist_spacing: 406 mm
+    joist_width: 38 mm
+    joist_depth: 235 mm
+    joist_modulus: 9700 MPa
+    joist_mass: 4.0 kg/m
+    panel_thickness: 15.5 mm
+    panel_density: 500 kg/m**3
+    axial_along: 47 MN/m
+    bending_along: 0.63 kN*m**2/m
+    bending_across: 2.0 kN*m**2/m
+    span: 6 m
+  expect:
+    warnings:
+    - too_long
+    results:
+      longest_span:
+        value: 4.02007457
+        unit: m
+        rel_tol: 1.0e-06
+      basic_span:
+        value: 4.02007457
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.49250963
+        unit: '1'
+        rel_tol: 1.0e-06
+      composite_stiffness:
+        value: 0.410037149
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      line_mass:
+        value: 7.1465
+        unit: kg/m
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 0.41701925
+        unit: '1'
+        rel_tol: 1.0e-06
+      bracing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9201-no-joist
+  title: Joist without its modulus
+  kind: reject
+  source: The stiffness of the joist is needed.
+  inputs:
+    joist_spacing: 406 mm
+    joist_width: 38 mm
+    joist_depth: 235 mm
+    joist_mass: 4.0 kg/m
+    panel_thickness: 15.5 mm
+    panel_density: 500 kg/m**3
+    axial_along: 47 MN/m
+    bending_along: 0.63 kN*m**2/m
+    bending_across: 2.0 kN*m**2/m
+  expect_error: missing_input
+- id: J-9201-no-topping
+  title: Topping without its modulus
+  kind: reject
+  source: Table Q.0.1-2 gives it.
+  inputs:
+    joist_spacing: 406 mm
+    joist_width: 38 mm
+    joist_depth: 235 mm
+    joist_modulus: 9700 MPa
+    joist_mass: 4.0 kg/m
+    panel_thickness: 15.5 mm
+    panel_density: 500 kg/m**3
+    axial_along: 47 MN/m
+    bending_along: 0.63 kN*m**2/m
+    bending_across: 2.0 kN*m**2/m
+    topping_thickness: 38 mm
+  expect_error: missing_input

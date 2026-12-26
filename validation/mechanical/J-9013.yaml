@@ -1,0 +1,635 @@
+calculation: mechanical/J-9013
+cases:
+- id: J-9013-V1
+  title: Beam of 8 in by 16 in after one hour
+  kind: hand_calculation
+  source: a_eff = 1.8 in, left 4.4 in by 14.2 in, S = 147.87 in³, M_f = 2.85·1500·147.87/12 = 52679 lb·ft.
+  inputs:
+    time: 60 min
+    width: 8 in
+    depth: 16 in
+    bending_strength: 1500 psi
+    shear_strength: 170 psi
+    moment: 40.6745384499 kN*m
+    shear: 22.2411080763 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.569492838
+        unit: '1'
+        rel_tol: 1.0e-06
+      char_depth:
+        value: 1.5
+        unit: in
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 1.8
+        unit: in
+        rel_tol: 1.0e-06
+      width_left:
+        value: 4.4
+        unit: in
+        rel_tol: 1.0e-06
+      depth_left:
+        value: 14.2
+        unit: in
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 71.422388
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 86.619923
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      compression_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9013-tr10-beam
+  title: 'TR10 example 1: glulam beam, 40145 lb·ft and 17933 lb'
+  kind: published
+  source: AWC Technical Report 10 (2021), Example 1.
+  inputs:
+    time: 60 min
+    width: 6.75 in
+    depth: 13.5 in
+    material: glulam
+    bending_strength: 2400 psi
+    volume_factor: 0.98
+    shear_strength: 265 psi
+    moment: 41.1829701806 kN*m
+    shear: 30.025495903 kN
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 1.8
+        unit: in
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 54.4293115
+        unit: kN*m
+        rel_tol: 0.002
+      shear_resistance:
+        value: 79.7699582
+        unit: kN
+        rel_tol: 0.002
+- id: J-9013-tr10-column
+  title: 'TR10 example 2: glulam column, 36689 lb'
+  kind: published
+  source: 'AWC Technical Report 10 (2021), Example 2: C_P = 0.2189.'
+  inputs:
+    time: 60 min
+    width: 8.5 in
+    depth: 9.625 in
+    side_faces: 2
+    edge_faces: 2
+    material: glulam
+    compression_strength: 2200 psi
+    modulus_min: 900000 psi
+    length_deep: 14 ft
+    length_wide: 14 ft
+    compression: 97.8608755357 kN
+  expect:
+    no_warnings: true
+    results:
+      column_factor:
+        value: 0.2189
+        unit: '1'
+        rel_tol: 0.002
+      compression_resistance:
+        value: 163.200803
+        unit: kN
+        rel_tol: 0.002
+- id: J-9013-tr10-tie
+  title: 'TR10 example 3: tie of 6x6, 0.93'
+  kind: published
+  source: 'AWC Technical Report 10 (2021), Example 3: 554/1069 + 683/1639, printed 0.93.'
+  inputs:
+    time: 60 min
+    width: 5.5 in
+    depth: 5.5 in
+    side_faces: 2
+    edge_faces: 2
+    bending_strength: 575 psi
+    tension_strength: 375 psi
+    moment: 0.0881281666415 kN*m
+    tension: 8.89644323052 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.93
+        unit: '1'
+        rel_tol: 0.008
+- id: J-9013-table-60
+  title: 'Table 3.3.1.2: 60 minutes, 1.8 in'
+  kind: published
+  source: FDS 2024, Table 3.3.1.2. Printed to one decimal.
+  inputs:
+    time: 60 min
+    width: 12 in
+    depth: 20 in
+    bending_strength: 1500 psi
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 1.8
+        unit: in
+        rel_tol: 0.02
+- id: J-9013-table-90
+  title: 'Table 3.3.1.2: 90 minutes, 2.5 in'
+  kind: published
+  source: FDS 2024, Table 3.3.1.2. Printed to one decimal.
+  inputs:
+    time: 90 min
+    width: 12 in
+    depth: 20 in
+    bending_strength: 1500 psi
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 2.5
+        unit: in
+        rel_tol: 0.02
+- id: J-9013-table-120
+  title: 'Table 3.3.1.2: 120 minutes, 3.2 in'
+  kind: published
+  source: FDS 2024, Table 3.3.1.2. Printed to one decimal.
+  inputs:
+    time: 120 min
+    width: 12 in
+    depth: 20 in
+    bending_strength: 1500 psi
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 3.2
+        unit: in
+        rel_tol: 0.02
+- id: J-9013-long-beam
+  title: Sawn beam that can buckle
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of FDS 2024, 3.2, 3.3 and NDS 2024,
+    3.3.3, 3.7.1
+  inputs:
+    time: 60 min
+    width: 7.5 in
+    depth: 15.5 in
+    bending_strength: 1300 psi
+    beam_length: 28 ft
+    modulus_min: 580000 psi
+    moment: 20.337269225 kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.4464722
+        unit: '1'
+        rel_tol: 1.0e-06
+      char_depth:
+        value: 1.5
+        unit: in
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 1.8
+        unit: in
+        rel_tol: 1.0e-06
+      width_left:
+        value: 3.9
+        unit: in
+        rel_tol: 1.0e-06
+      depth_left:
+        value: 13.7
+        unit: in
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 45.5510315
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      tension_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      compression_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      beam_factor:
+        value: 0.891939464
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9013-glulam-buckles
+  title: Glulam beam, C_L below C_V
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of FDS 2024, 3.2, 3.3 and NDS 2024,
+    3.3.3, 3.7.1
+  inputs:
+    time: 90 min
+    width: 8.75 in
+    depth: 24 in
+    material: glulam
+    bending_strength: 2400 psi
+    volume_factor: 0.95
+    beam_length: 40 ft
+    modulus_min: 850000 psi
+    moment: 40.6745384499 kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.458392211
+        unit: '1'
+        rel_tol: 1.0e-06
+      char_depth:
+        value: 2.08570774
+        unit: in
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 2.50284929
+        unit: in
+        rel_tol: 1.0e-06
+      width_left:
+        value: 3.74430143
+        unit: in
+        rel_tol: 1.0e-06
+      depth_left:
+        value: 21.4971507
+        unit: in
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 88.7330488
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      tension_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      compression_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      beam_factor:
+        value: 0.398132668
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9013-column
+  title: Sawn column, weak direction governs
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of FDS 2024, 3.2, 3.3 and NDS 2024,
+    3.3.3, 3.7.1
+  inputs:
+    time: 45 min
+    width: 7.5 in
+    depth: 9.5 in
+    side_faces: 2
+    edge_faces: 2
+    compression_strength: 1000 psi
+    modulus_min: 470000 psi
+    length_deep: 12 ft
+    length_wide: 8 ft
+    compression: 44.4822161526 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.236720674
+        unit: '1'
+        rel_tol: 1.0e-06
+      char_depth:
+        value: 1.18717862
+        unit: in
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 1.42461434
+        unit: in
+        rel_tol: 1.0e-06
+      width_left:
+        value: 4.65077132
+        unit: in
+        rel_tol: 1.0e-06
+      depth_left:
+        value: 6.65077132
+        unit: in
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      shear_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      tension_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      compression_resistance:
+        value: 187.910145
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.529355104
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9013-tie-bends
+  title: Tie with bending and buckling
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of FDS 2024, 3.2, 3.3 and NDS 2024,
+    3.3.3, 3.7.1
+  inputs:
+    time: 30 min
+    width: 5.5 in
+    depth: 11.5 in
+    bending_strength: 900 psi
+    volume_factor: 0.9
+    beam_length: 20 ft
+    tension_strength: 600 psi
+    modulus_min: 510000 psi
+    moment: 2.71163589666 kN*m
+    tension: 13.3446648458 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.213255067
+        unit: '1'
+        rel_tol: 1.0e-06
+      char_depth:
+        value: 0.853795522
+        unit: in
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 1.02455463
+        unit: in
+        rel_tol: 1.0e-06
+      width_left:
+        value: 3.45089075
+        unit: in
+        rel_tol: 1.0e-06
+      depth_left:
+        value: 10.4754454
+        unit: in
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 15.8851241
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      tension_resistance:
+        value: 274.970582
+        unit: kN
+        rel_tol: 1.0e-06
+      compression_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      beam_factor:
+        value: 0.964974079
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9013-rate
+  title: Other char rate, one side in the fire
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of FDS 2024, 3.2, 3.3 and NDS 2024,
+    3.3.3, 3.7.1
+  inputs:
+    time: 75 min
+    char_rate: 1.6 in/hour
+    width: 6 in
+    depth: 12 in
+    side_faces: 1
+    edge_faces: 0
+    shear_strength: 180 psi
+    shear: 8.89644323052 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.136570779
+        unit: '1'
+        rel_tol: 1.0e-06
+      char_depth:
+        value: 1.91826156
+        unit: in
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 2.30191387
+        unit: in
+        rel_tol: 1.0e-06
+      width_left:
+        value: 3.69808613
+        unit: in
+        rel_tol: 1.0e-06
+      depth_left:
+        value: 12.0
+        unit: in
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      shear_resistance:
+        value: 65.1416304
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      compression_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9013-over
+  title: Two hours, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of FDS 2024, 3.2, 3.3 and NDS 2024,
+    3.3.3, 3.7.1
+  inputs:
+    time: 120 min
+    width: 8 in
+    depth: 16 in
+    bending_strength: 1500 psi
+    moment: 40.6745384499 kN*m
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.83001141
+        unit: '1'
+        rel_tol: 1.0e-06
+      char_depth:
+        value: 2.6352914
+        unit: in
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 3.16234969
+        unit: in
+        rel_tol: 1.0e-06
+      width_left:
+        value: 1.67530063
+        unit: in
+        rel_tol: 1.0e-06
+      depth_left:
+        value: 12.8376503
+        unit: in
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 22.2263852
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      tension_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      compression_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9013-gone
+  title: Nothing left
+  kind: reject
+  source: 3.5 in against 3.6 in.
+  inputs:
+    time: 60 min
+    width: 3.5 in
+    depth: 12 in
+    bending_strength: 1000 psi
+  expect_error: out_of_scope
+- id: J-9013-three-hours
+  title: More than two hours
+  kind: reject
+  source: The method ends at 2 h.
+  inputs:
+    time: 180 min
+    width: 20 in
+    depth: 30 in
+    bending_strength: 1000 psi
+  expect_error: out_of_scope
+- id: J-9013-mixed
+  title: Compression with bending
+  kind: reject
+  source: Not covered.
+  inputs:
+    time: 60 min
+    width: 8 in
+    depth: 12 in
+    bending_strength: 1000 psi
+    compression_strength: 900 psi
+    moment: 1.35581794833 kN*m
+    compression: 4.44822161526 kN
+  expect_error: out_of_scope
+- id: J-9013-slender
+  title: Column with l/d above 50
+  kind: reject
+  source: 3.7.1.4 of the NDS.
+  inputs:
+    time: 30 min
+    width: 7.5 in
+    depth: 7.5 in
+    side_faces: 2
+    edge_faces: 2
+    compression_strength: 900 psi
+    modulus_min: 500000 psi
+    length_deep: 33 ft
+    length_wide: 33 ft
+  expect_error: out_of_scope
+- id: J-9013-thin
+  title: Beam left too thin for its length
+  kind: reject
+  source: R_B passes 50.
+  inputs:
+    time: 60 min
+    width: 4.5 in
+    depth: 24 in
+    bending_strength: 900 psi
+    beam_length: 30 ft
+    modulus_min: 500000 psi
+  expect_error: out_of_scope
+- id: J-9013-no-value
+  title: Moment without F_b
+  kind: reject
+  source: It is needed.
+  inputs:
+    time: 60 min
+    width: 8 in
+    depth: 12 in
+    moment: 10 kN*m
+  expect_error: missing_input
+- id: J-9013-no-modulus
+  title: Column without E_min
+  kind: reject
+  source: It is needed.
+  inputs:
+    time: 60 min
+    width: 8 in
+    depth: 12 in
+    compression_strength: 900 psi
+    length_deep: 3 m
+  expect_error: missing_input

@@ -1,0 +1,343 @@
+calculation: mechanical/J-5002
+cases:
+- id: J-5002-V1
+  title: Sawn beam 150 mm wide in the open
+  kind: hand_calculation
+  source: 0.9·1.1 on the strengths, 0.85 on the modulus.
+  inputs:
+    product: sawn
+    outdoor: 'yes'
+    width: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      factor_bending:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_compression:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_tension:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_shear:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_bearing:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_modulus:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5002-V2
+  title: Uncut log for 100 years
+  kind: hand_calculation
+  source: 1.15·0.9 in bending and compression and for the modulus.
+  inputs:
+    product: log
+    design_life: '100'
+  expect:
+    no_warnings: true
+    results:
+      factor_bending:
+        value: 1.035
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_compression:
+        value: 1.035
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_tension:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_shear:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_bearing:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_modulus:
+        value: 1.035
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5002-V3
+  title: Wet larch
+  kind: hand_calculation
+  source: 0.9 on bearing, bending and the modulus.
+  inputs:
+    product: sawn
+    wet: 'yes'
+    larch: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      factor_bending:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_compression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_tension:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_shear:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_bearing:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_modulus:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5002-V4
+  title: Joists of 40 by 185 mm under snow
+  kind: hand_calculation
+  source: 'ρ = 0.5: 0.915·0.83; size 1.2, 1.05, 1.2; shared load 1.15.'
+  inputs:
+    product: dimension
+    width: 40 mm
+    depth: 185 mm
+    joists: 'yes'
+    load_ratio: 0.5
+    leading_load: snow
+  expect:
+    no_warnings: true
+    results:
+      factor_bending:
+        value: 1.048041
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_compression:
+        value: 0.7974225
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_tension:
+        value: 0.91134
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_shear:
+        value: 0.75945
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_bearing:
+        value: 0.75945
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_modulus:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5002-V5
+  title: Glulam under permanent load for 25 years
+  kind: hand_calculation
+  source: 0.8·1.05.
+  inputs:
+    product: engineered
+    permanent_only: 'yes'
+    design_life: '25'
+  expect:
+    no_warnings: true
+    results:
+      factor_bending:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_compression:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_tension:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_shear:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_bearing:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_modulus:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5002-V6
+  title: Hot workshop, tower and repair together
+  kind: hand_calculation
+  source: 0.8·0.9·1.2 and 0.8.
+  inputs:
+    product: sawn
+    hot: 'yes'
+    structure_not_building: 'yes'
+    temporary: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      factor_bending:
+        value: 0.864
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_compression:
+        value: 0.864
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_tension:
+        value: 0.864
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_shear:
+        value: 0.864
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_bearing:
+        value: 0.864
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_modulus:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5002-B1
+  title: Load ratio of 1
+  kind: boundary
+  source: No reduction for wind on sawn timber either.
+  inputs:
+    product: engineered
+    load_ratio: 1.0
+    leading_load: wind
+  expect:
+    no_warnings: true
+    results:
+      factor_bending:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_compression:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_tension:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_shear:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_bearing:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_modulus:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5002-B2
+  title: Side just below 150 mm
+  kind: boundary
+  source: No gain.
+  inputs:
+    product: sawn
+    width: 149 mm
+  expect:
+    no_warnings: true
+    results:
+      factor_bending:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_compression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_tension:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_shear:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_bearing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_modulus:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5002-B3
+  title: Largest dimension lumber
+  kind: boundary
+  source: '90 by 285 mm: 1.1 in bending only.'
+  inputs:
+    product: dimension
+    width: 90 mm
+    depth: 285 mm
+  expect:
+    no_warnings: true
+    results:
+      factor_bending:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_compression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_tension:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_shear:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_bearing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_modulus:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5002-R1
+  title: Dimension lumber without a size
+  kind: reject
+  source: Both sides are needed.
+  inputs:
+    product: dimension
+  expect_error: missing_input
+- id: J-5002-R2
+  title: Dimension lumber too deep
+  kind: reject
+  source: 300 mm.
+  inputs:
+    product: dimension
+    width: 40 mm
+    depth: 300 mm
+  expect_error: out_of_scope
+- id: J-5002-R3
+  title: Wet glulam
+  kind: reject
+  source: The rule is for sawn timber.
+  inputs:
+    product: engineered
+    wet: 'yes'
+  expect_error: out_of_scope
