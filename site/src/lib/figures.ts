@@ -10,7 +10,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'deck-diaphragm' | 'deck-diaphragm-perforated' | 'deck-diaphragm-cellular' | 'deck-diaphragm-fill' | 'deck-cover-plate' | 'double-skin-panel' | 'deck-edge-load' | 'stressed-skin-roof' | 'floor-diaphragm' | 'sheeting-spans' | 'purlin-overlaps' | 'sag-rods' | 'roof-purlin' | 'wall-girt' | 'purlin-under-sheet' | 'purlin-roof-anchor' | 'stud-wall-wind' | 'veneer-stud-wall' | 'box-header' | 'l-header' | 'sheathed-shear-wall' | 'shear-wall-openings' | 'strap-braced-wall' | 'strap-wall-column' | 'strap-end-connection' | 'strap-wall-anchor' | 'joist-floor-comfort' | 'sway-frame-load' | 'bolted-moment-frame' | 'truss-web-eccentric' | 'thin-gusset-plate' | 'coped-heel' | 'effective-lipped-channel' | 'thin-column' | 'thin-beam-sideways' | 'web-crippling' | 'web-crippling-hole' | 'thin-web-shear' | 'sheet-screw' | 'sheet-to-wood' | 'sheet-over-insulation' | 'sheet-bolt-pattern' | 'staggered-tear' | 'arc-spot-weld' | 'deck-side-lap' | 'thin-sheet-welds' | 'bent-corner' | 'flange-curling' | 'thin-tube' | 'stud-in-track' | 'joist-bearing-stiffener' | 'built-up-i' | 'brace-forces' | 'lipped-channel-section' | 'distortional-buckling' | 'thin-section-modes' | 'holed-member-modes' | 'effective-width-inner' | 'effective-width-gradient' | 'effective-width-outer' | 'effective-width-hole' | 'flange-lip-spring' | 'intermediate-stiffener' | 'stiffened-flange' | 'stiffened-lipped-flange' | 'trapezoidal-flange' | 'eyebar' | 'chord-gusset-splice' | 'gusset-shear-plane' | 'elastomeric-bearing' | 'pot-bearing' | 'spherical-bearing' | 'disc-bearing' | 'bearing-anchor-rods' | 'bridge-bolted-joint' | 'flange-web-weld' | 'crack-splice-plates' | 'connection-angle-bend' | 'double-nut-base' | 'lost-column-joint' | 'double-tee-joint' | 'slotted-web-joint' | 'cast-bracket-joint' | 'flange-holes-hinge' | 'semi-rigid-joint' | 'flange-angle-joint' | 'hole-fatigue' | 'gusset-fold' | 'strut-splice' | 'beam-splice' | 'column-splice-storey' | 'partial-weld-splice' | 'seated-beam' | 'base-shear' | 'shear-lug' | 'base-rotation' | 'embedded-base' | 'roller-bearing' | 'cube-stresses' | 'plate-net-bending' | 'ribbed-tube-flange' | 'tube-end-plate' | 'plate-on-hss' | 'tube-k-joint' | 'tube-t-joint' | 'moment-rotation' | 'joint-springs' | 'panel-zone' | 'column-flange-force' | 'flange-couple' | 'bolted-flange-plates' | 'welded-moment-joint' | 'extended-end-plate' | 'dog-bone' | 'frame-end-plate' | 'haunched-joint' | 'uniform-force' | 'whitmore-section' | 'truss-gusset' | 'shear-lag' | 'floor-frame-steel' | 'floor-bay-beams' | 'beam-lateral-braces' | 'truss-sag' | 'masonry-triangle' | 'silo-wall-pressure' | 'pipe-rack-loads' | 'stepped-bent-crane' | 'tapered-frame' | 'tapered-member' | 'frame-member-tolerances' | 'tower-sway-accel' | 'falsework-overturning' | 'joint-restrainers' | 'column-steel-jacket' | 'ductile-end-frame' | 'crack-stop-hole' | 'buried-steel-pipe' | 'high-mast' | 'tunnel-rib' | 'blast-frame' | 'open-web-joist' | 'building-ties' | 'guide-rail' | 'utility-pole' | 'miter-gate' | 'cantilever-column' | 'bridge-wind-section' | 'girder-bridge-section' | 'truck-on-span' | 'bridge-wind' | 'curved-girders-plan' | 'truck-in-curve' | 'curved-single-girder' | 'tub-girder-lateral' | 'cross-frame' | 'curved-girder-lift' | 'bearing-movement' | 'deck-joint' | 'skewed-support' | 'damaged-member' | 'vee-heat' | 'jacked-column' | 'flange-jacking' | 'falsework-beam' | 'steel-post-section' | 'chevron-beam' | 'ebf-link' | 'steel-plate-wall' | 'truss-moment-frame' | 'buckling-restrained-brace' | 'beam-end-hinges' | 'strong-column-joint' | 'lead-rubber-bearing' | 'friction-pendulum' | 'temperature-block' | 'beam-deflection-parts' | 'gable-drift' | 'ponding-roof' | 'truss-panels' | 'brace-eccentricity' | 'vierendeel-girder' | 'space-grid' | 'portal-moments' | 'substitute-frame' | 'portal-method' | 'linked-columns' | 'storey-racking' | 'floor-plate-panel' | 'industrial-stairs' | 'fixed-ladder' | 'steel-platform' | 'lifting-spreader' | 'pinned-plate' | 'two-leg-sling' | 'lift-points-plan' | 'beam-two-slings' | 'steel-stack' | 'lattice-tower-panel' | 'vortex-shedding' | 'equipment-legs' | 'sign-on-post' | 'solar-table' | 'scaffold-upright' | 'pallet-rack-sway' | 'suspension-cable' | 'section-tolerances' | 'bent-member' | 'guyed-column' | 'transport-size' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'flange-into-web' | 'open-stiffener-twist' | 'girder-proportions' | 'girder-cover-plate' | 'tub-stiffened-flange' | 'beam-web-opening' | 'cellular-beam' | 'corrugated-web-girder' | 'tub-pier-diaphragm' | 'tub-distortion' | 'orthotropic-deck-ribs' | 'curved-flange-cutting' | 'growing-crack' | 'blast-door-plate' | 'door-plate-stiffener' | 'fragment-on-plate' | 'gate-skin-plate' | 'wall-panel-pressure' | 'girder-local-load' | 'rail-wheel-local-load' | 'beam-opposed-forces' | 'web-sidesway' | 'beam-end-bearing' | 'flange-pulled' | 'bearing-stiffeners' | 'rigid-end-post' | 'compressed-plate-panel' | 'girder-web-panel' | 'girder-web-tension' | 'girder-web-stiffened' | 'tapered-web-panel' | 'effective-i-section' | 'hybrid-girder' | 'shear-lag-flange' | 'deck-diaphragm' | 'deck-diaphragm-perforated' | 'deck-diaphragm-cellular' | 'deck-diaphragm-fill' | 'deck-cover-plate' | 'double-skin-panel' | 'deck-edge-load' | 'stressed-skin-roof' | 'floor-diaphragm' | 'sheeting-spans' | 'purlin-overlaps' | 'sag-rods' | 'roof-purlin' | 'wall-girt' | 'purlin-under-sheet' | 'purlin-roof-anchor' | 'stud-wall-wind' | 'veneer-stud-wall' | 'box-header' | 'l-header' | 'sheathed-shear-wall' | 'shear-wall-openings' | 'strap-braced-wall' | 'strap-wall-column' | 'strap-end-connection' | 'strap-wall-anchor' | 'joist-floor-comfort' | 'sway-frame-load' | 'bolted-moment-frame' | 'truss-web-eccentric' | 'thin-gusset-plate' | 'coped-heel' | 'effective-lipped-channel' | 'thin-column' | 'thin-beam-sideways' | 'web-crippling' | 'web-crippling-hole' | 'thin-web-shear' | 'sheet-screw' | 'sheet-to-wood' | 'sheet-over-insulation' | 'sheet-bolt-pattern' | 'staggered-tear' | 'arc-spot-weld' | 'deck-side-lap' | 'thin-sheet-welds' | 'bent-corner' | 'flange-curling' | 'thin-tube' | 'stud-in-track' | 'joist-bearing-stiffener' | 'built-up-i' | 'brace-forces' | 'lipped-channel-section' | 'distortional-buckling' | 'thin-section-modes' | 'holed-member-modes' | 'effective-width-inner' | 'effective-width-gradient' | 'effective-width-outer' | 'effective-width-hole' | 'flange-lip-spring' | 'intermediate-stiffener' | 'stiffened-flange' | 'stiffened-lipped-flange' | 'trapezoidal-flange' | 'eyebar' | 'chord-gusset-splice' | 'gusset-shear-plane' | 'elastomeric-bearing' | 'pot-bearing' | 'spherical-bearing' | 'disc-bearing' | 'bearing-anchor-rods' | 'bridge-bolted-joint' | 'flange-web-weld' | 'crack-splice-plates' | 'connection-angle-bend' | 'double-nut-base' | 'lost-column-joint' | 'double-tee-joint' | 'slotted-web-joint' | 'cast-bracket-joint' | 'flange-holes-hinge' | 'semi-rigid-joint' | 'flange-angle-joint' | 'hole-fatigue' | 'gusset-fold' | 'strut-splice' | 'beam-splice' | 'column-splice-storey' | 'partial-weld-splice' | 'seated-beam' | 'base-shear' | 'shear-lug' | 'base-rotation' | 'embedded-base' | 'roller-bearing' | 'cube-stresses' | 'plate-net-bending' | 'ribbed-tube-flange' | 'tube-end-plate' | 'plate-on-hss' | 'tube-k-joint' | 'tube-t-joint' | 'moment-rotation' | 'joint-springs' | 'panel-zone' | 'column-flange-force' | 'flange-couple' | 'bolted-flange-plates' | 'welded-moment-joint' | 'extended-end-plate' | 'dog-bone' | 'frame-end-plate' | 'haunched-joint' | 'uniform-force' | 'whitmore-section' | 'truss-gusset' | 'shear-lag' | 'floor-frame-steel' | 'floor-bay-beams' | 'beam-lateral-braces' | 'truss-sag' | 'masonry-triangle' | 'silo-wall-pressure' | 'pipe-rack-loads' | 'stepped-bent-crane' | 'tapered-frame' | 'tapered-member' | 'frame-member-tolerances' | 'tower-sway-accel' | 'falsework-overturning' | 'joint-restrainers' | 'column-steel-jacket' | 'ductile-end-frame' | 'crack-stop-hole' | 'buried-steel-pipe' | 'high-mast' | 'tunnel-rib' | 'blast-frame' | 'open-web-joist' | 'building-ties' | 'guide-rail' | 'utility-pole' | 'miter-gate' | 'cantilever-column' | 'bridge-wind-section' | 'girder-bridge-section' | 'truck-on-span' | 'bridge-wind' | 'curved-girders-plan' | 'truck-in-curve' | 'curved-single-girder' | 'tub-girder-lateral' | 'cross-frame' | 'curved-girder-lift' | 'bearing-movement' | 'deck-joint' | 'skewed-support' | 'damaged-member' | 'vee-heat' | 'jacked-column' | 'flange-jacking' | 'falsework-beam' | 'steel-post-section' | 'chevron-beam' | 'ebf-link' | 'steel-plate-wall' | 'truss-moment-frame' | 'buckling-restrained-brace' | 'beam-end-hinges' | 'strong-column-joint' | 'lead-rubber-bearing' | 'friction-pendulum' | 'temperature-block' | 'beam-deflection-parts' | 'gable-drift' | 'ponding-roof' | 'truss-panels' | 'brace-eccentricity' | 'vierendeel-girder' | 'space-grid' | 'portal-moments' | 'substitute-frame' | 'portal-method' | 'linked-columns' | 'storey-racking' | 'floor-plate-panel' | 'industrial-stairs' | 'fixed-ladder' | 'steel-platform' | 'lifting-spreader' | 'pinned-plate' | 'two-leg-sling' | 'lift-points-plan' | 'beam-two-slings' | 'steel-stack' | 'lattice-tower-panel' | 'vortex-shedding' | 'equipment-legs' | 'sign-on-post' | 'solar-table' | 'scaffold-upright' | 'pallet-rack-sway' | 'suspension-cable' | 'section-tolerances' | 'bent-member' | 'guyed-column' | 'transport-size' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
   | 'con-storey-shortening' | 'con-span-bars' | 'con-equivalent-column' | 'con-chord-floor' | 'con-boundary-wall' | 'con-joint-pull' | 'con-standard-hooks' | 'con-tension-area' | 'con-weak-floor' | 'con-fibre-crack' | 'con-fibre-cube' | 'con-load-test' | 'con-old-storey' | 'con-shear-keys' | 'con-sleeve-row' | 'con-tendon-column' | 'con-tendon-joint' | 'con-rocking-joint' | 'con-tower-section' | 'con-warm-wall' | 'con-pipe-rack' | 'con-dome-load' | 'con-external-tee' | 'con-mesh-lap' | 'con-flat-moments' | 'con-flat-frame' | 'con-load-width' | 'con-stud-rings' | 'con-twist-strip' | 'con-long-building' | 'con-prestress-end' | 'con-cut-bars' | 'con-headed-bar' | 'con-age-steps' | 'con-facade-panel' | 'con-box-frame' | 'con-core-batch' | 'con-void-slab' | 'con-tube-panel' | 'con-tube-bending' | 'con-void-panel' | 'con-shaped-column' | 'con-shaped-shear' | 'con-shaped-kinds' | 'con-shaped-joint' | 'con-silo-wall' | 'con-cone-hopper' | 'con-silo' | 'con-dome' | 'con-ribbed-shell' | 'con-ring-columns' | 'con-lost-column' | 'con-removed-column' | 'con-wall-brace' | 'con-jacketed-beam' | 'con-angle-column' | 'con-glued-bar' | 'con-external-tendon' | 'con-wrapped-column' | 'con-top-sway' | 'con-performance' | 'con-tower-tips' | 'con-shored-floors' | 'con-storey-frame' | 'con-frame-drift' | 'con-yield-fan' | 'con-hillerborg-strips' | 'con-stepped-bent' | 'con-hollow-core' | 'con-ribbed-slab' | 'con-fire-zones' | 'con-fire-moments' | 'con-near-load' | 'con-beam-cross' | 'con-crack-points' | 'con-bar-ends' | 'con-fatigue-curve' | 'con-head-punching' | 'con-braced-building' | 'con-half-joint' | 'con-strut-tie-beam' | 'con-staggered-laps' | 'con-bar-bend' | 'con-bearing-length' | 'con-tee-fatigue' | 'con-stair-beams' | 'con-folded-stair' | 'con-slab-opening' | 'con-floor-shares' | 'con-i-column' | 'con-lap-bundle' | 'con-bent-anchors' | 'con-batch-tension' | 'con-curved-tendon' | 'con-least-steel' | 'con-web-stress' | 'con-transfer-floor' | 'con-floor-beam' | 'con-transfer-column' | 'con-short-legs' | 'con-coupled-walls' | 'con-flat-slab-walls' | 'con-core-frame' | 'con-transfer-beam' | 'con-transfer-ratio' | 'con-flat-beam-joint' | 'con-hidden-beam' | 'con-cantilever-bars' | 'con-bar-cut-off' | 'con-deep-mesh' | 'con-deep-hangers' | 'con-flat-beam' | 'con-canopy-beam' | 'con-edge-top-bars' | 'con-web-bars' | 'con-two-way-shear' | 'con-wall-bending' | 'con-lowered-moments' | 'con-diagonal-bars' | 'con-wall-hole' | 'con-falling-curve' | 'con-confined-core' | 'con-strain-parts' | 'con-held-shrinkage' | 'con-outer-cover' | 'con-chloride-depth' | 'con-floor-shortens' | 'con-ring-section' | 'con-bent-up-bars' | 'con-kinked-beam' | 'con-box-torsion' | 'con-workshop-bent' | 'con-prestress-tee' | 'con-prestress-tee-height' | 'con-fire-column' | 'con-hot-factors' | 'con-hot-heat' | 'con-isotherm' | 'con-tank-crack' | 'con-restrained-wall' | 'con-mix-parts' | 'con-mix-aggregate' | 'con-cube-results' | 'con-enlarged-beam' | 'con-jacketed-column' | 'con-glued-plate' | 'con-fibre-beam' | 'con-fibre-strips' | 'con-round-tank' | 'con-flat-tank-wall' | 'con-formwork-ties' | 'con-shoring-post' | 'con-drift-limit' | 'con-tall-weight' | 'con-soft-storey' | 'con-weak-storey' | 'con-tower-twist' | 'con-tower-base' | 'con-topped-beam' | 'con-topping-joint' | 'con-mould-lift' | 'con-lift-points' | 'con-handling-stress' | 'con-slab-bar-spacing' | 'con-two-way-slab' | 'con-flat-slab-strips' | 'con-punching-perimeter-en' | 'con-punching-links' | 'con-integrity-bars' | 'con-grid-beams' | 'con-stair-slab' | 'con-cantilever-slab' | 'con-prestress-bending' | 'con-unbonded-beam' | 'con-prestress-shear' | 'con-anchor-spiral' | 'con-end-splitting' | 'con-net-stress' | 'con-prestress-crack' | 'con-camber' | 'con-tendon-count' | 'con-tendon-jack' | 'con-slip-line' | 'con-duct-friction' | 'con-loss-time' | 'con-shortening' | 'con-loss-stack' | 'con-tendon-stretch' | 'con-tendon-profile' | 'con-transfer' | 'con-secondary-moment' | 'con-prestress-section' | 'con-lifting' | 'con-span-moments' | 'con-flat-strips' | 'con-mean-curve' | 'con-design-curves' | 'con-strength-age' | 'con-creep' | 'con-shrinkage' | 'con-floor-ties' | 'con-lean-column' | 'con-biaxial' | 'con-flange-shear' | 'con-tension-shift' | 'con-cracked-section' | 'con-span-depth' | 'con-corbel-strut' | 'con-node-kinds' | 'con-bottle-strut' | 'con-bond-length' | 'con-interface' | 'con-joint' | 'con-joint-plan' | 'con-joint-ties' | 'con-joint-bars' | 'con-corbel' | 'con-lap-zone' | 'con-bar-row' | 'con-bar-swap' | 'con-wall-section' | 'con-wall-shear' | 'con-wall-joint' | 'con-wall-buckle' | 'con-wall-zone' | 'con-wall-ends' | 'con-wall-bars' | 'con-coupling-beam' | 'con-wall-openings' | 'con-dual-system' | 'con-wall-plan' | 'con-tied-column' | 'con-spiral-column' | 'con-column-length' | 'con-column-area' | 'con-column-bow' | 'con-storey-sway' | 'con-eccentric' | 'con-force-moment' | 'con-tension-member' | 'con-column-shear' | 'con-frame-joint' | 'con-quake-column' | 'con-dense-ties' | 'con-stress-curve' | 'con-redistribution' | 'con-deep-beam' | 'con-floor-swing' | 'con-quake-beam' | 'con-dense-stirrups' | 'con-slab-ways' | 'con-slab-bars' | 'con-yield-lines' | 'con-slab-share' | 'con-column-head' | 'con-punching' | 'con-punch-moment'
   | 'con-tee-slab' | 'con-tee-stress' | 'con-strains' | 'con-bar-gaps' | 'con-side-bars' | 'con-web-crush' | 'con-stirrups' | 'con-hanger' | 'con-torsion-parts' | 'con-torsion-cage' | 'con-torsion-bars' | 'con-crack-width' | 'con-stiffness' | 'con-deflection'
   | 'alu-screw-chase' | 'alu-angle-beam' | 'alu-beam-brace'
@@ -3332,6 +3332,336 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'coped-heel', title: 'End of a bottom chord that is cut back',
     labels: { R: 'R_u', h: 'h', c: 'c', dc: 'd_c' },
     caption: 'At the heel of the truss the bottom chord is cut back over the length c and the depth d_c, to make room for the sloping top chord. This weakens the web just where the reaction R_u presses on it. A stiffener (blue) helps to carry it.',
+  },
+  'mechanical/G-5001': {
+    figure: 'compressed-plate-panel', title: 'Plate held along its edges and pressed',
+    labels: { a: 'a', b: 'b', s1: 'σ_cr' },
+    caption: 'The plate buckles in waves about as long as it is wide (blue). The stress σ_cr at which this happens grows with the thickness and falls with the width b. One edge may also be free, or the stress may change over the width.',
+  },
+  'mechanical/G-5007': {
+    figure: 'compressed-plate-panel', title: 'Plate panel pressed along its length',
+    labels: { a: 'a', b: 'b', s1: 'σ_cr,p', b1: 'b_1' },
+    caption: 'A long panel buckles in waves like a plate. A short one buckles in one half-wave like a column, which is more sudden. The stiffener along the panel (dark blue) lifts the buckling stress.',
+  },
+  'mechanical/G-5002': {
+    figure: 'girder-web-panel', title: 'Web panel in shear',
+    labels: { V: 'V_cr', a: 'a', h: 'd', tw: 't' },
+    caption: 'The shear force V distorts the thin web between two stiffeners (blue), and it buckles in slanting waves (red). The closer the stiffeners, the higher the stress at which this happens.',
+  },
+  'mechanical/G-5011': {
+    figure: 'girder-web-panel', title: 'Web panel between two stiffeners',
+    labels: { V: 'τ_cr', a: 'a', h: 'h_0', tw: 't_w' },
+    caption: 'The shear force V distorts the thin web between two stiffeners (blue), and it buckles in slanting waves (red). Bending and a local load on the flange can also make the web buckle. Each of the three has its own critical stress.',
+  },
+  'mechanical/G-5012': {
+    figure: 'girder-web-panel', title: 'Web panel with stiffeners across it',
+    labels: { V: 'V', F: 'σ_c', a: 'a', h: 'h_0', tw: 't_w' },
+    caption: 'The shear force V distorts the thin web between two stiffeners (blue), and it buckles in slanting waves (red). Bending and the local stress σ_c under a load on the flange act at the same time. The check adds the share of each.',
+  },
+  'mechanical/G-5013': {
+    figure: 'girder-web-stiffened', title: 'Web panel with a stiffener along it',
+    labels: { V: 'V', F: 'σ_c', a: 'a', h: 'h_0', tw: 't_w', h1: 'h_1' },
+    caption: 'A stiffener along the web, a distance h_1 from the compressed edge, divides the panel in two. The upper part is mostly pressed and the lower part is mostly sheared. Each part has its own check.',
+  },
+  'mechanical/G-5014': {
+    figure: 'girder-web-panel', title: 'Web of a welded beam with its stiffeners',
+    labels: { h: 'h_0', tw: 't_w' },
+    caption: 'The thinner the web is for its depth, the sooner it buckles. The ratio h_0/t_w decides if stiffeners across the web (blue) are needed, and if one along the web is needed as well.',
+  },
+  'mechanical/G-5101': {
+    figure: 'girder-web-tension', title: 'Web in shear after it has buckled',
+    labels: { V: 'V_Ed', a: 'a', h: 'h_w', tw: 't' },
+    caption: 'After the thin web has buckled, it still carries more shear. It then pulls like a slanting band (red) between the flanges and the stiffeners.',
+  },
+  'mechanical/G-5102': {
+    figure: 'girder-web-tension', title: 'Flanges that help to anchor the web',
+    labels: { V: 'V_bf,Rd', a: 'a', h: 'h_w', tw: 't', bf: 'b_f', tf: 't_f' },
+    caption: 'After it has buckled, the web pulls like a slanting band (red). The band also hangs on the flanges over a length c. Stiff flanges that are not used up by bending add the resistance V_bf,Rd.',
+  },
+  'mechanical/G-5103': {
+    figure: 'girder-web-tension', title: 'Girder web with shear and bending',
+    labels: { V: 'V_Ed' },
+    caption: 'After it has buckled, the web pulls like a slanting band (red). Where the shear V_Ed is large, less of the web is left for bending, so the moment resistance falls.',
+  },
+  'mechanical/G-5105': {
+    figure: 'girder-web-tension', title: 'Web in shear after it has buckled',
+    labels: { V: 'V', F: 'F', a: 'a', h: 'h_0', tw: 't_w' },
+    caption: 'The thin web may buckle and then pull like a slanting band (red). The stiffeners between the panels are pressed by this pull, and by any load F above them. The one at the support is also pulled sideways by the force H.',
+  },
+  'mechanical/G-5106': {
+    figure: 'girder-web-tension', title: 'Girder with a web that may buckle',
+    labels: { V: 'V', tw: 't_w' },
+    caption: 'The thin web may buckle and then pull like a slanting band (red). For bending, only a part of its compressed depth counts. Large shear lowers the moment that the girder can carry.',
+  },
+  'mechanical/G-5107': {
+    figure: 'girder-web-tension', title: 'Slanting pull in a buckled web',
+    labels: { V: 'V_u', a: 'a', h: 'h_w', tw: 't_w' },
+    caption: 'After it has buckled, the web pulls like a slanting band (red). The three models assume different widths and slopes of this band, so they give different strengths.',
+  },
+  'mechanical/G-5304': {
+    figure: 'girder-web-tension', title: 'Stiffeners between the panels of a web',
+    labels: { V: 'V_r', a: 'a', h: 'h', tw: 't_w' },
+    caption: 'The stiffeners (blue) must be stiff enough to keep the web straight along their line. If the buckled web works as a slanting band (red), they must also hold the ends of this band apart.',
+  },
+  'mechanical/G-5305': {
+    figure: 'girder-web-tension', title: 'Stiffeners between the panels of a web',
+    labels: { V: 'V_Ed', a: 'a', h: 'h_w', tw: 't', bs: 'b_s' },
+    caption: 'The stiffeners (blue) must be stiff enough to keep the web straight along their line. If the web pulls like a slanting band (red), it presses on them with the force N_st.',
+  },
+  'mechanical/G-5306': {
+    figure: 'girder-web-panel', title: 'Stiffeners across a beam web',
+    labels: { a: 'a', h: 'h_0', tw: 't_w', bs: 'b_s' },
+    caption: 'The stiffeners (blue) divide the web into panels. The code limits their spacing a and asks for a least width b_s and a least thickness, so that they stay straight when the web tries to buckle.',
+  },
+  'mechanical/G-5307': {
+    figure: 'girder-web-stiffened', title: 'Stiffener along a beam web',
+    labels: { a: 'a', h: 'h_0', tw: 't_w', h1: 'h_1' },
+    caption: 'The stiffener along the web lies in the part that is pressed by bending, a distance h_1 from the edge. It must be stiff enough to keep the web straight there.',
+  },
+  'mechanical/G-5402': {
+    figure: 'girder-web-tension', title: 'Welded plate girder',
+    labels: { V: 'V_r', a: 'a', h: 'h', tw: 't_w', bf: 'b_f', tf: 't_f', bs: 'b_st' },
+    caption: 'The flanges carry most of the moment and the thin web carries the shear V_r. The web may buckle and then pull like a slanting band (red) between the stiffeners. The stiffeners and the welds between web and flange are checked too.',
+  },
+  'mechanical/G-7182': {
+    figure: 'girder-web-tension', title: 'Web of a bridge girder in shear',
+    labels: { V: 'V_u', a: 'd_o', h: 'D', tw: 't_w' },
+    caption: 'The thin web buckles under the shear V_u and then pulls like a slanting band (red) between the stiffeners (blue). An end panel has nothing beside it to hold this pull, so it may only use its buckling strength.',
+  },
+  'mechanical/G-7186': {
+    figure: 'girder-web-tension', title: 'Stiffeners of a bridge girder',
+    labels: { V: 'V_u', a: 'd_o', h: 'D', tw: 't_w', bf: 'b_f', bs: 'b_t' },
+    caption: 'The stiffeners (blue) must keep the web straight along their line and hold the ends of the slanting pull (red). This needs a least width b_t, a least thickness and a least moment of inertia.',
+  },
+  'mechanical/G-7196': {
+    figure: 'girder-web-stiffened', title: 'Stiffener along the web of a bridge girder',
+    labels: { a: 'd_o', h: 'D', tw: 't_w', h1: 'd_s' },
+    caption: 'The stiffener along the web keeps its pressed part from buckling in bending. The best place is at two fifths of the depth in compression, measured from the compression flange.',
+  },
+  'mechanical/G-7715': {
+    figure: 'girder-web-tension', title: 'Thin web that works with folds',
+    labels: { V: 'V', a: 'd', h: 'h_e', tw: 't' },
+    caption: 'A very thin web buckles into slanting folds at a small load. It then carries the shear V partly by its shear stress and partly by the pull along the folds (red). This pull presses the stiffeners and bends the flanges.',
+  },
+  'mechanical/G-7208': {
+    figure: 'tapered-web-panel', title: 'Web of a frame member that changes its depth',
+    labels: { h1: 'h_w1', h0: 'h_w0', a: 'a', V: 'V', s1: 'σ_1' },
+    caption: 'Bending presses one edge of the thin web with the stress σ_1, and a part of the pressed depth buckles and is left out. The shear V is then carried by the buckled web, which pulls along slanting lines (red).',
+  },
+  'mechanical/G-5006': {
+    figure: 'effective-i-section', title: 'I-section with a web too thin to work fully',
+    labels: { b1: 'b_1', t1: 't_f1', b2: 'b_2', t2: 't_f2', h: 'h_w', tw: 't_w', eN: 'e_N' },
+    caption: 'The middle of the pressed part of the web buckles and is left out (faint). The centre of the rest (red) moves by e_N from the centre of the full section, so a compression also bends the member.',
+  },
+  'mechanical/G-5404': {
+    figure: 'hybrid-girder', title: 'Girder with a web of weaker steel',
+    labels: { h: 'b̄', tw: 't_w', s: 'σ_w,Ed' },
+    caption: 'The flanges (blue) are of a stronger steel than the web. Near the flanges the web already yields while the flanges still work elastically, so the stress in the web is cut off there. The buckling check of the web then uses the yield strength of the flanges.',
+  },
+  'mechanical/G-7185': {
+    figure: 'hybrid-girder', title: 'Bridge girder with a web of weaker steel',
+    labels: { tw: 't_w', b: 'b_fc', tf: 't_fc' },
+    caption: 'If the web is of a weaker steel than the flanges (blue), it yields first and its stress is cut off. The factor R_h allows for this. If the web is so thin that it buckles in bending, the factor R_b shifts its share to the flange.',
+  },
+  'mechanical/G-5008': {
+    figure: 'shear-lag-flange', title: 'Wide flange with uneven stress',
+    labels: { b0: 'b_0', be: 'b_eff' },
+    caption: 'The webs pass the force into the flange through shear. A wide flange lags behind far from the webs, so its stress is lower there. The calculation counts only a strip of width b_eff beside each web (blue) with the full stress.',
+  },
+  'mechanical/G-5016': {
+    figure: 'girder-local-load', title: 'Load on the flange of a girder',
+    labels: { ss: 's_s', a: 'a', h: 'h_w', tw: 't_w', bf: 'b_f', tf: 't_f', b1: 'b_1' },
+    caption: 'The load spreads through the flange and presses on the web, which can yield, crumple or buckle just below. A stiffener along the web, at the depth b_1, helps. The calculation compares the 2006 and the 2024 edition of the rule.',
+  },
+  'mechanical/G-5202': {
+    figure: 'girder-local-load', title: 'Load on the flange of a beam',
+    labels: { F: 'R_r', ss: 'l_b', x: 'x', tw: 't_w', k: 'k' },
+    caption: 'The force spreads through the flange and the fillet (dashed) down to the depth k. Over the length that it reaches there, the web can yield. Near the end of the beam it can spread to one side only.',
+  },
+  'mechanical/G-5203': {
+    figure: 'girder-local-load', title: 'Load on the flange of a beam',
+    labels: { F: 'R_r', ss: 'l_b', x: 'x', tw: 't_w', tf: 't_f' },
+    caption: 'The web can crumple just below the loaded flange (red) when it is thin. A longer bearing l_b helps, and a load near the end of the beam is worse.',
+  },
+  'mechanical/G-5206': {
+    figure: 'girder-local-load', title: 'Load on the flange of a girder',
+    labels: { ss: 's_s', a: 'a', h: 'h_w', tw: 't_w', bf: 'b_f', tf: 't_f' },
+    caption: 'The load spreads through the flange over the length ℓ_y. Below it the web can yield, crumple or buckle (red). Stiffeners at the distance a help when they are close.',
+  },
+  'mechanical/G-5208': {
+    figure: 'rail-wheel-local-load', title: 'Wheel load over the web of a beam',
+    labels: { F: 'F', lz: 'l_z', hR: 'h_R', hy: 'h_y', tw: 't_w' },
+    caption: 'The rail and the flange spread the wheel load F before it reaches the web. At the upper edge of the web it acts over the length l_z and presses the web with the stress σ_c.',
+  },
+  'mechanical/G-5205': {
+    figure: 'beam-opposed-forces', title: 'Web pressed from both sides',
+    labels: { R: 'R_r', h: 'h', tw: 't_w', x: 'x' },
+    caption: 'Two forces R_r press on the beam at the same place from above and below. The web between them can bow sideways like a column (red). Near the end of the beam it carries only half as much.',
+  },
+  'mechanical/G-5204': {
+    figure: 'web-sidesway', title: 'Web that sways under a load',
+    labels: { R: 'R_r', Lb: 'L_b', h: 'h', bf: 'b_f' },
+    caption: 'The top flange is held sideways at the load, but the bottom flange is not. The pressed web can then push the bottom flange sideways (red). The longer the free length L_b, the sooner this happens.',
+  },
+  'mechanical/G-5209': {
+    figure: 'beam-end-bearing', title: 'End of a beam on its support',
+    labels: { R: 'R_r', lb: 'l_b', d: 'd', k: 'k', tw: 't_w' },
+    caption: 'The reaction R_r presses on the web over the bearing length l_b, plus a little more on one side only. Without a stiffener the web can yield or crumple there (red).',
+  },
+  'mechanical/G-5201': {
+    figure: 'flange-pulled', title: 'Flange that is pulled by a plate across it',
+    labels: { R: 'R_r', bf: 'b_f', tf: 't_f', bp: 'b_l' },
+    caption: 'The plate pulls on the flange with the force R_r. The flange bends away from the web (red), so most of the pull goes through the middle of the weld. A flange that is too thin overloads the weld there.',
+  },
+  'mechanical/G-5211': {
+    figure: 'flange-pulled', title: 'Plate welded across an open flange',
+    labels: { bp: 'b_p', tf: 't_f', tw: 't_w', be: 'b_eff' },
+    caption: 'The flange is stiff only near the web, so the plate pulls hardest in its middle. Only the width b_eff (dark blue) is counted. Without stiffeners behind the flange, a wide plate cannot use its full strength.',
+  },
+  'mechanical/G-5301': {
+    figure: 'bearing-stiffeners', title: 'Stiffeners over a support',
+    labels: { R: 'R_r', bs: 'b_s', ts: 't_s', tw: 't_w', h: 'h', c: 'c' },
+    caption: 'The plates on both sides of the web (blue) carry the force into it. Together with a strip of the web they work like a short column. Their ends press on the flange, without the corner that is clipped off for the weld.',
+  },
+  'mechanical/G-5303': {
+    figure: 'bearing-stiffeners', title: 'Stiffeners over a support',
+    labels: { R: 'N', bs: 'b_s', ts: 't_s', tw: 't_w', h: 'h_0' },
+    caption: 'The plates on both sides of the web (blue) carry the force into it. Together with a strip of the web they work like a short column. Their ends also press on the flange.',
+  },
+  'mechanical/G-7187': {
+    figure: 'bearing-stiffeners', title: 'Stiffeners over a bridge bearing',
+    labels: { R: 'R_u', bs: 'b_t', ts: 't_p', tw: 't_w', h: 'D', c: 'c', s: 's' },
+    caption: 'The plates on both sides of the web (blue) carry the force into it. Together with a strip of the web they work like a short column. Their ends press on the flange, without the corner c that is cut off for the weld. A large reaction may need more than one pair.',
+  },
+  'mechanical/G-5302': {
+    figure: 'rigid-end-post', title: 'Two stiffeners that form an end post',
+    labels: { e: 'e', h: 'h_w', A: 'A_e' },
+    caption: 'The buckled web pulls like a slanting band (red), and at the end of the girder nothing beside it holds this pull. Two stiffeners a distance e apart (blue) work with the web between them like a short upright beam and take it.',
+  },
+  'mechanical/G-5004': {
+    figure: 'effective-width-gradient', title: 'Compressed plate between two walls',
+    labels: { w: 'b', t: 't', b1: 'b_e1', b2: 'b_e2' },
+    caption: 'A thin plate ripples between its edges (blue), so its middle takes less stress. Only the parts b_e1 and b_e2 beside the edges are counted. Where one edge is pressed less, or pulled, the parts are not equal.',
+  },
+  'mechanical/G-5005': {
+    figure: 'effective-width-outer', title: 'Compressed plate with one free edge',
+    labels: { w: 'c', t: 't', b: 'b_eff' },
+    caption: 'A plate with a free edge buckles sideways at that edge (blue). Only the width b_eff next to the wall is counted. It matters which edge has the larger stress.',
+  },
+  'mechanical/G-5010': {
+    figure: 'effective-width-outer', title: 'Slender compressed plate',
+    labels: { w: 'b', t: 't', b: 'b_e' },
+    caption: 'A slender plate buckles (blue), and only the width b_e next to the held edge is counted. In a plate that is held at both edges, half of b_e lies at each edge.',
+  },
+  'mechanical/G-5308': {
+    figure: 'flange-web-weld', title: 'Welds between the web and a flange',
+    labels: { V: 'V_Ed', t: 't' },
+    caption: 'The flange force changes along the girder, and the welds pass this change from the web to the flange. The calculation gives the force per length v_Ed that the welds at one flange carry together.',
+  },
+  'mechanical/G-5015': {
+    figure: 'flange-into-web', title: 'Flanges of a bent girder press on the web',
+    labels: { h: 'h_w', A: 'A_fc' },
+    caption: 'When the girder bends, its flanges are curved, and their forces push them towards each other. The web between them must be thick enough not to buckle under this push, or the flange would fold into it.',
+  },
+  'mechanical/G-5309': {
+    figure: 'open-stiffener-twist', title: 'Flat stiffener that may tilt',
+    labels: { b: 'b', t: 't' },
+    caption: 'A stiffener that is pressed along its length can tilt about its foot (red) before the plate buckles. A bar that is not too tall for its thickness, b/t, does not do this.',
+  },
+  'mechanical/G-5401': {
+    figure: 'girder-proportions', title: 'First sizes of a plate girder',
+    labels: { L: 'L', h: 'h', tw: 't_w' },
+    caption: 'A deeper girder needs thinner flanges but a larger web. At the depth h_opt the sum is smallest. The limit on the sag over the span L asks for at least the depth h_min.',
+  },
+  'mechanical/G-7651': {
+    figure: 'girder-proportions', title: 'First sizes of a bridge girder',
+    labels: { L: 'L', h: 'D', tw: 't_w', bf: 'b_c', tf: 't_c', bt: 'b_t' },
+    caption: 'The span L gives the least depth. The depth and the lengths that can be shipped then give the least thickness of the web and the least width of the flanges.',
+  },
+  'mechanical/G-5403': {
+    figure: 'girder-cover-plate', title: 'Extra flange plate over the middle of a beam',
+    labels: { L: 'L', Lp: 'L_p', t: 't', t0: 't_0', M: 'M_max', Mr: 'M_r', x: 'x_e' },
+    caption: 'The extra plate (blue) is needed only where the moment (red) is larger than M_r, which the beam carries without it (blue line). The plate goes on a little beyond that point, so that its welds can pass the force on.',
+  },
+  'mechanical/G-7638': {
+    figure: 'girder-cover-plate', title: 'Cover plate on a part of a bridge girder',
+    labels: { Lp: 'L_cp', t: 't_cp', t0: 't_f' },
+    caption: 'The cover plate (blue) must reach far enough beyond the point where it is no longer needed, so that its welds can pass its force on. The end of the plate is a place where fatigue cracks can start.',
+  },
+  'mechanical/G-5405': {
+    figure: 'tub-stiffened-flange', title: 'Wide bottom flange of a tub girder',
+    labels: { w: 'w', tf: 't_f', Is: 'I_s', T: 'T' },
+    caption: 'Over a support the bottom flange is pressed. It can buckle between the stiffeners (blue), which divide it into strips of width w. The torque T adds a shear that runs around the section and lowers the strength.',
+  },
+  'mechanical/G-5406': {
+    figure: 'beam-web-opening', title: 'Opening in a beam web',
+    labels: { h: 'h', a0: 'a_0', h0: 'h_0', V: 'V_Ed', Ar: 'A_r' },
+    caption: 'There is no web to carry the shear V_Ed at the opening. The parts above and below it (tees) must carry it by bending, most at the corners of the opening. Strips along its edges (blue) make them stronger.',
+  },
+  'mechanical/G-5407': {
+    figure: 'beam-web-opening', title: 'Openings in a beam web',
+    labels: { h: 'h', a0: 'a_0', h0: 'd_0', ht: 'h_t', s: 's', c: 'c' },
+    caption: 'The code limits the size of the opening, the depth h_t that is left above and below it, the clear distance s to the next one and the distance c from the end of the beam. A round opening has the diameter d_0.',
+  },
+  'mechanical/G-5408': {
+    figure: 'cellular-beam', title: 'Beam with round openings',
+    labels: { h: 'h', d0: 'd_0', s: 's', V: 'V_Ed', Vh: 'V_h' },
+    caption: 'The shear V_Ed bends the parts above and below each opening. The change of the bending force along the beam also shears the narrow web between two openings with the force V_h (red), and this can be the weakest place.',
+  },
+  'mechanical/G-5410': {
+    figure: 'corrugated-web-girder', title: 'Girder with a folded web',
+    labels: { h: 'h_w', a1: 'a_1', a3: 'a_3', a4: 'a_4', V: 'V_Ed', tw: 't_w' },
+    caption: 'The folds make a thin web stiff against buckling in shear. It can still buckle in one flat fold, or over several folds at once. For bending only the flanges count, because the web gives way along the girder like an accordion.',
+  },
+  'mechanical/G-7618': {
+    figure: 'tub-pier-diaphragm', title: 'Plate inside a tub girder over a pier',
+    labels: { V: 'V_1', T: 'T_1', D: 'D', a: 'a' },
+    caption: 'The sloping webs bring their shear to the plate inside the tub (light blue), which passes it on to the bearings. The torque adds more shear, and the distance a between web and bearing bends the plate.',
+  },
+  'mechanical/G-7620': {
+    figure: 'tub-distortion', title: 'Tub girder that is pushed out of shape',
+    labels: { a: 'a', b: 'b', h: 'h', T: 'T_r', tw: 't_w', tb: 't_b' },
+    caption: 'A torque does not only twist the girder. It also pushes the section out of shape (red), which bends the walls and adds stress along the girder. Frames inside the girder hold it back. The stresses matter for fatigue.',
+  },
+  'mechanical/G-7634': {
+    figure: 'orthotropic-deck-ribs', title: 'Steel deck plate with hollow ribs',
+    labels: { a: 'a', bb: 'b_b', hr: 'h_r', s: 's', td: 't_d', tr: 't_r' },
+    caption: 'The deck is also the top flange of the bridge, so it is pressed along the ribs. Each rib with its strip of deck of width s works like a column between two floorbeams. Wheels bend it at the same time.',
+  },
+  'mechanical/G-7652': {
+    figure: 'curved-flange-cutting', title: 'Curved flanges cut from one plate',
+    labels: { w: 'w', L: 'L', bf: 'b_f' },
+    caption: 'Curved flanges are cut from a wide plate one beside the other, and the corners are scrap. If each flange is made of shorter pieces that are joined in the shop, the curve needs less width and less steel is lost, but there are more welds.',
+  },
+  'mechanical/G-7656': {
+    figure: 'growing-crack', title: 'Crack that grows in a steel plate',
+    labels: { ci: 'c_i', cf: 'c_f', s: 'σ_r' },
+    caption: 'Each load cycle with the stress range σ_r makes the crack a little longer. It grows from the length c_i to c_f, slowly at first and then faster and faster. At the critical length the plate breaks at once.',
+  },
+  'mechanical/G-7691': {
+    figure: 'blast-door-plate', title: 'Plate of a blast door',
+    labels: { p: 'p', H: 'H', L: 'L', t: 't', X: 'X_m' },
+    caption: 'The blast presses the plate against the frame for a very short time. The plate moves by X_m at its middle and may stay bent, as long as it does not turn too far at its edges. Then it springs back and pulls on its latches and hinges.',
+  },
+  'mechanical/G-7700': {
+    figure: 'door-plate-stiffener', title: 'Stiffener of a blast door',
+    labels: { p: 'p', b: 'b', h: 'h', tw: 't_w', bf: 'b_f', tp: 't_p', L: 'L' },
+    caption: 'The stiffener (dark blue) and a strip of the door plate (light blue) work together as a beam. It carries the blast on a strip of width b to its supports. Under the short pulse it may bend for good.',
+  },
+  'mechanical/G-7695': {
+    figure: 'fragment-on-plate', title: 'Fragment that hits a steel plate',
+    labels: { Vs: 'V_s', t: 't', d: 'd', Vr: 'V_r' },
+    caption: 'The fragment hits the plate with the speed V_s. If this is more than the speed V_x at which it just goes through, it leaves the plate with the smaller speed V_r. Otherwise it stops in the steel.',
+  },
+  'mechanical/G-7716': {
+    figure: 'gate-skin-plate', title: 'Skin plate of a water gate',
+    labels: { p: 'p', S: 'S', s: 's', t: 't', h: 'h', ts: 't_s' },
+    caption: 'The water presses the skin plate against the ribs (blue), and the plate bends between them (red). Each rib then works as a beam of span S and carries its strip of width s to the girders above and below.',
+  },
+  'mechanical/G-9412': {
+    figure: 'wall-panel-pressure', title: 'Panel of a bin or tank wall',
+    labels: { a: 'a', b: 'b', t: 't', pb: 'p_b', pt: 'p_t', w: 'w_max' },
+    caption: 'The pressure grows from p_t at the top to p_b at the bottom, so the plate bends most a little below its middle. The edges may be free to turn or held. The largest moments lie near the middle, and at the edges when these are held.',
   },
   'mechanical/G-4401': {
     figure: 'braced-column', title: 'Column held by a brace',

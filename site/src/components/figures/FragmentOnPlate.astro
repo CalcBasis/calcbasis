@@ -1,0 +1,22 @@
+---
+/** Steel fragment that hits a plate. Slots: Vs, t, d, Vr, x, W. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 210" role="img" aria-label="A fragment flies against a steel plate from the left. If the plate is too thin, it leaves the plate on the other side with less speed.">
+  <Defs />
+  <rect x="210" y="30" width="34" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M70 90 H110 L128 105 L110 120 H70 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="2" />
+  <line x1="134" y1="105" x2="190" y2="105" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M66 90 H40 M66 120 H40" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="48" y1="91" x2="48" y2="119" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <path d="M210 88 H244 M210 122 H244" fill="none" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="4 3" />
+  <path d="M210 26 V8 M244 26 V8" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="190" y1="16" x2="209" y2="16" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <line x1="264" y1="16" x2="245" y2="16" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.Vr && <><path d="M270 90 H310 L328 105 L310 120 H270 Z" fill="#ffffff" stroke="#3a4a52" stroke-width="1.5" stroke-dasharray="5 4" /><line x1="334" y1="105" x2="376" y2="105" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={42} y={110} anchor="end" /><Sym s={l.t} x={268} y={21} /></g>
+  <g class="sym load halo"><Sym s={l.Vs} x={158} y={96} anchor="middle" /><Sym s={l.Vr} x={352} y={96} anchor="middle" /></g>
+</svg>

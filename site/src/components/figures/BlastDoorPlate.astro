@@ -1,0 +1,30 @@
+---
+/** Blast door over an opening. Slots: p, H, L, t, X, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 260" role="img" aria-label="Left, the door from the front with the clear opening. Right, a cut: the blast presses on the door, which bends into the opening.">
+  <Defs />
+  <rect x="50" y="40" width="150" height="180" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M66 56 H184 V204 H66 Z" fill="none" stroke="#3a4a52" stroke-width="1.3" stroke-dasharray="6 4" />
+  <line x1="67" y1="86" x2="183" y2="86" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="96" y1="57" x2="96" y2="203" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <rect x="330" y="22" width="40" height="34" fill="#d9d5cb" stroke="#14232b" stroke-width="2" />
+  <rect x="330" y="204" width="40" height="34" fill="#d9d5cb" stroke="#14232b" stroke-width="2" />
+  <rect x="318" y="40" width="12" height="180" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="262" y1="48" x2="312" y2="48" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="262" y1="75" x2="312" y2="75" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="262" y1="102" x2="312" y2="102" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="262" y1="129" x2="312" y2="129" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="262" y1="156" x2="312" y2="156" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="262" y1="183" x2="312" y2="183" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="262" y1="210" x2="312" y2="210" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <path d="M262 44 V214" fill="none" stroke="#b93a0a" stroke-width="1.5" />
+  <path d="M324 48 Q366 130 324 212" fill="none" stroke="#b93a0a" stroke-width="2.2" stroke-dasharray="7 4" />
+  {l.t && <><path d="M318 224 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M330 240 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="298" y1="248" x2="317" y2="248" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.H} x={125} y={80} anchor="middle" /><Sym s={l.L} x={102} y={150} /><Sym s={l.t} x={292} y={253} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.p} x={254} y={134} anchor="end" /><Sym s={l.X} x={354} y={134} /></g>
+  <g class="note"><text x="125" y="244" text-anchor="middle">from the front</text></g>
+</svg>
