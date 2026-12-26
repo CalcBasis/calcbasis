@@ -1,0 +1,313 @@
+calculation: mechanical/J-6203
+cases:
+- id: J-6203-V1
+  title: Post of 250 by 400 mm with moments about both axes
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.5.2 with
+    the stability factors of 5.1.4 and 5.4.4
+  inputs:
+    force: 300 kN
+    moment_depth: 60 kN*m
+    moment_width: 15 kN*m
+    width: 250 mm
+    depth: 400 mm
+    effective_length_depth: 5 m
+    effective_length_width: 5 m
+    lateral_length: 8 m
+    compressive_strength: 18 MPa
+    bending_strength: 21 MPa
+    bending_strength_width: 19 MPa
+    volume_factor: 0.95
+    modulus: 9500 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.856160076
+        unit: '1'
+        rel_tol: 1.0e-06
+      printed_utilization:
+        value: 0.792804125
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 0.0911337291
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_part:
+        value: 0.50404397
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_part:
+        value: 0.260982377
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.552089108
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 0.990058206
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_depth:
+        value: 28.576
+        unit: MPa
+        rel_tol: 1.0e-06
+      critical_width:
+        value: 11.1625
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6203-wind
+  title: Column in a wall, held across its width
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.5.2 with
+    the stability factors of 5.1.4 and 5.4.4
+  inputs:
+    force: 120 kN
+    moment_depth: 35 kN*m
+    width: 150 mm
+    depth: 350 mm
+    effective_length_depth: 6 m
+    effective_length_width: 1.2 m
+    compressive_strength: 18 MPa
+    bending_strength: 21 MPa
+    bending_strength_width: 19 MPa
+    modulus: 9500 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.67443237
+        unit: '1'
+        rel_tol: 1.0e-06
+      printed_utilization:
+        value: 0.656713601
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 0.0338437372
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_part:
+        value: 0.640588632
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      column_factor:
+        value: 0.690256143
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_depth:
+        value: 15.1934028
+        unit: MPa
+        rel_tol: 1.0e-06
+      critical_width:
+        value: 69.765625
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6203-eccentric
+  title: Eccentric load, e = 62.5 mm on 250 by 250 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.5.2 with
+    the stability factors of 5.1.4 and 5.4.4
+  inputs:
+    force: 250 kN
+    moment_depth: 15.625 kN*m
+    width: 250 mm
+    depth: 250 mm
+    effective_length_depth: 3.3 m
+    effective_length_width: 3.3 m
+    compressive_strength: 16 MPa
+    bending_strength: 18 MPa
+    bending_strength_width: 18 MPa
+    modulus: 6500 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.5313184
+        unit: '1'
+        rel_tol: 1.0e-06
+      printed_utilization:
+        value: 0.494355835
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 0.0994625648
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_part:
+        value: 0.431855835
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      column_factor:
+        value: 0.792702416
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_depth:
+        value: 17.5332874
+        unit: MPa
+        rel_tol: 1.0e-06
+      critical_width:
+        value: 17.5332874
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6203-axial
+  title: 'No moment: the square of the column check'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.5.2 with
+    the stability factors of 5.1.4 and 5.4.4
+  inputs:
+    force: 400 kN
+    width: 200 mm
+    depth: 300 mm
+    effective_length_depth: 4 m
+    effective_length_width: 4 m
+    lateral_length: 8 m
+    compressive_strength: 18 MPa
+    bending_strength: 21 MPa
+    bending_strength_width: 19 MPa
+    modulus: 9500 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.450043107
+        unit: '1'
+        rel_tol: 1.0e-06
+      printed_utilization:
+        value: 0.137174211
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 0.450043107
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      width_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      column_factor:
+        value: 0.552089108
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 0.987989423
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_depth:
+        value: 25.115625
+        unit: MPa
+        rel_tol: 1.0e-06
+      critical_width:
+        value: 11.1625
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6203-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.5.2 with
+    the stability factors of 5.1.4 and 5.4.4
+  inputs:
+    force: 500 kN
+    moment_depth: 80 kN*m
+    moment_width: 20 kN*m
+    width: 200 mm
+    depth: 400 mm
+    effective_length_depth: 5 m
+    effective_length_width: 5 m
+    lateral_length: 9 m
+    compressive_strength: 18 MPa
+    bending_strength: 21 MPa
+    bending_strength_width: 19 MPa
+    modulus: 9500 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 6.71745472
+        unit: '1'
+        rel_tol: 1.0e-06
+      printed_utilization:
+        value: 5.95949746
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 0.859761601
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_part:
+        value: 0.933003692
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_part:
+        value: 4.92468942
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.374471258
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 0.979894046
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_depth:
+        value: 28.576
+        unit: MPa
+        rel_tol: 1.0e-06
+      critical_width:
+        value: 7.144
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6203-buckles
+  title: The load is above the critical one
+  kind: reject
+  source: ''
+  inputs:
+    force: 200 kN
+    width: 150 mm
+    depth: 300 mm
+    effective_length_depth: 5 m
+    effective_length_width: 5 m
+    compressive_strength: 18 MPa
+    bending_strength: 21 MPa
+    bending_strength_width: 19 MPa
+    modulus: 9500 MPa
+  expect_error: out_of_scope
+- id: J-6203-slender
+  title: l_0/b above 50
+  kind: reject
+  source: ''
+  inputs:
+    force: 100 kN
+    width: 150 mm
+    depth: 300 mm
+    effective_length_depth: 5 m
+    effective_length_width: 8 m
+    compressive_strength: 18 MPa
+    bending_strength: 21 MPa
+    bending_strength_width: 19 MPa
+    modulus: 9500 MPa
+  expect_error: out_of_scope

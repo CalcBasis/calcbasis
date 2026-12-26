@@ -1,0 +1,140 @@
+calculation: mechanical/Z-9203
+cases:
+- id: Z-9203-V1
+  title: 500 m belt with 60 m of lift
+  kind: cross_check
+  source: The motion is integrated over time.
+  inputs:
+    length: 500 m
+    lift: 60 m
+    line_load: 120 kg/m
+    moving_mass: 45 t
+    friction: 0.015
+    line_mass: 70 kg/m
+    trip_speed: 3.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      net_force:
+        value: 56.6334037
+        unit: kN
+        rel_tol: 1.0e-06
+      first_acceleration:
+        value: 0.53936575
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      greatest_speed:
+        value: 17.5284647
+        unit: m/s
+        rel_tol: 1.0e-07
+      way_to_greatest:
+        value: 458.333333
+        unit: m
+        rel_tol: 1.0e-06
+      discharged_mass:
+        value: 55.0
+        unit: t
+        rel_tol: 1.0e-06
+      end_speed:
+        value: 17.3967616
+        unit: m/s
+        rel_tol: 1.0e-07
+      trip_time:
+        value: 6.51510471
+        unit: s
+        rel_tol: 1.0e-06
+      trip_way:
+        value: 11.4243267
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-9203-B1
+  title: No friction at all
+  kind: boundary
+  source: The speed grows until the last material leaves.
+  inputs:
+    length: 200 m
+    lift: 20 m
+    line_load: 300 kg/m
+    moving_mass: 20 t
+    friction: 0
+    line_mass: 50 kg/m
+  expect:
+    no_warnings: true
+    results:
+      greatest_speed:
+        value: 14.5258603
+        unit: m/s
+        rel_tol: 1.0e-07
+      way_to_greatest:
+        value: 200.0
+        unit: m
+        rel_tol: 1.0e-06
+      end_speed:
+        value: 14.5258603
+        unit: m/s
+        rel_tol: 1.0e-07
+      discharged_mass:
+        value: 60.0
+        unit: t
+        rel_tol: 1.0e-06
+- id: Z-9203-B2
+  title: Nearly level belt
+  kind: boundary
+  source: '10 m of lift over 500 m: friction of 0.03 holds the belt.'
+  inputs:
+    length: 500 m
+    lift: 10 m
+    line_load: 120 kg/m
+    moving_mass: 45 t
+    friction: 0.03
+    line_mass: 70 kg/m
+    trip_speed: 3.5 m/s
+  expect:
+    warnings:
+    - stays_put
+    results:
+      greatest_speed:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-06
+      first_acceleration:
+        value: 0.0
+        unit: m/s**2
+        abs_tol: 1.0e-06
+      net_force:
+        value: -16.1809725
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-9203-B3
+  title: Trip speed never reached
+  kind: boundary
+  source: The alarm is set to 100 m/s.
+  inputs:
+    length: 500 m
+    lift: 60 m
+    line_load: 120 kg/m
+    moving_mass: 45 t
+    friction: 0.015
+    line_mass: 70 kg/m
+    trip_speed: 100 m/s
+  expect:
+    warnings:
+    - never_trips
+    results:
+      net_force:
+        value: 56.6334037
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-9203-R1
+  title: Lift above the length
+  kind: reject
+  source: This is no slope.
+  inputs:
+    length: 500 m
+    lift: 600 m
+    line_load: 120 kg/m
+    moving_mass: 45 t
+    friction: 0.015
+    line_mass: 70 kg/m
+    trip_speed: 3.5 m/s
+  expect_error: invalid_value

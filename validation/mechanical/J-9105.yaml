@@ -1,0 +1,230 @@
+calculation: mechanical/J-9105
+cases:
+- id: J-9105-V1
+  title: Nailed walls and floors, 15 mm OSB with 2.8 mm nails
+  kind: hand_calculation
+  source: EN 1998-1:2004, 8.3, Tables 8.1 and 8.2, read off by hand
+  inputs:
+    structure: nailed_walls_nailed_diaphragms
+    fastener_diameter: 2.8 mm
+    member_thickness: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      behaviour_factor:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_factor:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ductility_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_ratio:
+        value: 5.35714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9105-portal
+  title: 'Portal frame with 16 mm dowels in 140 mm timber: reduced value, irregular height'
+  kind: hand_calculation
+  source: EN 1998-1:2004, 8.3, Tables 8.1 and 8.2, read off by hand
+  inputs:
+    structure: portal_frames
+    regular_height: 'no'
+    fastener_diameter: 16 mm
+    member_thickness: 140 mm
+  expect:
+    warnings:
+    - reduced_value
+    results:
+      behaviour_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ductility_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_ratio:
+        value: 8.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_ratio:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9105-medium
+  title: Portal frame of medium ductility, details open
+  kind: hand_calculation
+  source: EN 1998-1:2004, 8.3, Tables 8.1 and 8.2, read off by hand
+  inputs:
+    structure: portal_frames
+    high_ductility: 'no'
+  expect:
+    warnings:
+    - details_open
+    results:
+      behaviour_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      ductility_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      full_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_ratio:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9105-thin
+  title: Sheathing thinner than three nails
+  kind: boundary
+  source: EN 1998-1:2004, 8.3, Tables 8.1 and 8.2, read off by hand
+  inputs:
+    structure: nailed_walls_nailed_diaphragms
+    fastener_diameter: 3.1 mm
+    member_thickness: 9 mm
+  expect:
+    warnings:
+    - thin_members
+    results:
+      behaviour_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_factor:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ductility_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_ratio:
+        value: 2.90322581
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9105-edge
+  title: Exactly ten diameters and 12 mm
+  kind: boundary
+  source: EN 1998-1:2004, 8.3, Tables 8.1 and 8.2, read off by hand
+  inputs:
+    structure: nailed_trusses
+    fastener_diameter: 12 mm
+    member_thickness: 120 mm
+  expect:
+    no_warnings: true
+    results:
+      behaviour_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ductility_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_ratio:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9105-arch
+  title: Three-pinned arch, irregular
+  kind: boundary
+  source: EN 1998-1:2004, 8.3, Tables 8.1 and 8.2, read off by hand
+  inputs:
+    structure: brittle
+    regular_height: 'no'
+  expect:
+    no_warnings: true
+    results:
+      behaviour_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      ductility_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      full_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      reduced_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-9105-ductile
+  title: Ductility choice for a wall
+  kind: reject
+  source: ''
+  inputs:
+    structure: mixed
+    high_ductility: 'no'
+  expect_error: invalid_value
+- id: J-9105-sizes
+  title: Diameter without thickness
+  kind: reject
+  source: ''
+  inputs:
+    structure: mixed
+    fastener_diameter: 12 mm
+  expect_error: missing_input

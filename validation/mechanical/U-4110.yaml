@@ -1,0 +1,93 @@
+calculation: mechanical/U-4110
+cases:
+- id: U-4110-V1
+  title: Slow reaction
+  kind: hand_calculation
+  source: 's = 0.06/60 = 0.001 1/s, 20 s: 1 − e^(−0.02); allowed −ln 0.95/0.001 s.'
+  inputs:
+    mixing_time: 20 s
+    rate_constant: 0.06 1/min
+    concentration: 1 mol/L
+    space_time: 60 min
+  expect:
+    no_warnings: true
+    results:
+      reacted_share:
+        value: 0.0198013267
+        unit: '1'
+        rel_tol: 1.0e-06
+      reaction_time:
+        value: 1000.0
+        unit: s
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_mixing:
+        value: 51.2932944
+        unit: s
+        rel_tol: 1.0e-06
+      turnover_share:
+        value: 0.00555555556
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4110-V2
+  title: Fast second order reaction, slow tank
+  kind: hand_calculation
+  source: 's = 6·0.5/60 = 0.05 1/s, 30 s: 1.5/2.5 = 0.6; 0.1/0.9/0.05 s.'
+  inputs:
+    mixing_time: 30 s
+    order: 2
+    rate_constant_second: 6 L/(mol*min)
+    concentration: 0.5 mol/L
+    tolerated_share: 0.1
+    space_time: 4 min
+  expect:
+    warnings:
+    - mixing_matters
+    - slow_mixing
+    results:
+      reacted_share:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_mixing:
+        value: 2.22222222
+        unit: s
+        rel_tol: 1.0e-06
+      turnover_share:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4110-B1
+  title: 'Order 0: used up while mixing'
+  kind: boundary
+  source: 0.02/s·100 s is more than there is.
+  inputs:
+    mixing_time: 100 s
+    order: 0
+    initial_rate: 1.2 mol/(L*min)
+    concentration: 1 mol/L
+  expect:
+    warnings:
+    - mixing_matters
+    results:
+      reacted_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4110-R1
+  title: Rate constant of the wrong order
+  kind: reject
+  source: First order constant with order 2.
+  inputs:
+    mixing_time: 20 s
+    order: 2
+    rate_constant: 0.06 1/min
+    concentration: 1 mol/L
+  expect_error: invalid_value

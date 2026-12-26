@@ -1,0 +1,186 @@
+calculation: mechanical/Z-2209
+cases:
+- id: Z-2209-V1
+  title: Level conveyor of 800 m
+  kind: cross_check
+  source: The power is worked out forwards with f = 0.022.
+  inputs:
+    speed: 2.5 m/s
+    mass_flow: 900 t/h
+    length: 800 m
+    belt_line_mass: 15 kg/m
+    carry_roller_mass: 12 kg/m
+    return_roller_mass: 5 kg/m
+    secondary_factor: 1.14
+    efficiency: 0.9
+    motor_power: 80.34392212 kW
+  expect:
+    no_warnings: true
+    results:
+      friction:
+        value: 0.022
+        unit: '1'
+        rel_tol: 1.0e-06
+      drive_force:
+        value: 28923.812
+        unit: N
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 28923.812
+        unit: N
+        rel_tol: 1.0e-06
+      energy_per_tonne:
+        value: 0.0892710246
+        unit: kWh/t
+        rel_tol: 1.0e-06
+      energy_per_tonne_km:
+        value: 0.111588781
+        unit: kWh/(t*km)
+        rel_tol: 1.0e-06
+- id: Z-2209-V2
+  title: Rising 24 m, with skirts and scrapers
+  kind: cross_check
+  source: Forwards with f = 0.019 and 1500 N of special resistances; 6000 h per year.
+  inputs:
+    speed: 2.5 m/s
+    mass_flow: 900 t/h
+    length: 800 m
+    belt_line_mass: 15 kg/m
+    carry_roller_mass: 12 kg/m
+    return_roller_mass: 5 kg/m
+    secondary_factor: 1.14
+    efficiency: 0.9
+    motor_power: 138.904646292 kW
+    lift: 24 m
+    special_force: 1500 N
+    yearly_hours: 6000 h
+  expect:
+    no_warnings: true
+    results:
+      friction:
+        value: 0.019
+        unit: '1'
+        rel_tol: 1.0e-06
+      lift_force:
+        value: 23535.96
+        unit: N
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 24969.7127
+        unit: N
+        rel_tol: 1.0e-06
+      yearly_energy:
+        value: 833.427878
+        unit: MWh
+        rel_tol: 1.0e-06
+- id: Z-2209-V3
+  title: Empty belt
+  kind: cross_check
+  source: 'Forwards with f = 0.021 and no load: the two strands balance, so the lift takes no force.'
+  inputs:
+    speed: 2.5 m/s
+    mass_flow: 0 t/h
+    length: 800 m
+    belt_line_mass: 15 kg/m
+    carry_roller_mass: 12 kg/m
+    return_roller_mass: 5 kg/m
+    secondary_factor: 1.14
+    efficiency: 0.9
+    motor_power: 24.5135029386 kW
+    lift: 24 m
+  expect:
+    no_warnings: true
+    results:
+      friction:
+        value: 0.021
+        unit: '1'
+        rel_tol: 1.0e-06
+      lift_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      drive_force:
+        value: 8824.86106
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-2209-B1
+  title: Friction above the range of the code
+  kind: boundary
+  source: The power belongs to f = 0.036.
+  inputs:
+    speed: 2.5 m/s
+    mass_flow: 900 t/h
+    length: 800 m
+    belt_line_mass: 15 kg/m
+    carry_roller_mass: 12 kg/m
+    return_roller_mass: 5 kg/m
+    secondary_factor: 1.14
+    efficiency: 0.9
+    motor_power: 131.47187256 kW
+  expect:
+    warnings:
+    - high_friction
+    results:
+      friction:
+        value: 0.036
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-2209-B2
+  title: Steep conveyor
+  kind: boundary
+  source: The lift takes more than 80 % of the force.
+  inputs:
+    speed: 2.5 m/s
+    mass_flow: 900 t/h
+    length: 800 m
+    belt_line_mass: 15 kg/m
+    carry_roller_mass: 12 kg/m
+    return_roller_mass: 5 kg/m
+    secondary_factor: 1.14
+    efficiency: 0.9
+    motor_power: 453.412878161 kW
+    lift: 140 m
+  expect:
+    warnings:
+    - lift_dominates
+    results:
+      friction:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-06
+      lift_force:
+        value: 137293.1
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-2209-R1
+  title: Less power than the lift needs
+  kind: reject
+  source: 100 kg/m over 24 m need 23.5 kN, 40 kW give 14.4 kN.
+  inputs:
+    speed: 2.5 m/s
+    mass_flow: 900 t/h
+    length: 800 m
+    belt_line_mass: 15 kg/m
+    carry_roller_mass: 12 kg/m
+    return_roller_mass: 5 kg/m
+    secondary_factor: 1.14
+    efficiency: 0.9
+    motor_power: 40 kW
+    lift: 24 m
+  expect_error: out_of_scope
+- id: Z-2209-R2
+  title: Lift as long as the conveyor
+  kind: reject
+  source: 800 m of lift on 800 m.
+  inputs:
+    speed: 2.5 m/s
+    mass_flow: 900 t/h
+    length: 800 m
+    belt_line_mass: 15 kg/m
+    carry_roller_mass: 12 kg/m
+    return_roller_mass: 5 kg/m
+    secondary_factor: 1.14
+    efficiency: 0.9
+    motor_power: 400 kW
+    lift: 800 m
+  expect_error: invalid_value

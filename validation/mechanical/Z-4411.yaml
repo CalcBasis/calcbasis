@@ -1,0 +1,124 @@
+calculation: mechanical/Z-4411
+cases:
+- id: Z-4411-V1
+  title: 5 m of height from rest
+  kind: cross_check
+  source: The motion along the helix is integrated over time.
+  inputs:
+    slope: 18 deg
+    radius: 1.2 m
+    bed_friction: 0.2
+    guard_friction: 0.25
+    height: 5 m
+    load_height: 250 mm
+    load_width: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      final_speed:
+        value: 2.48652742
+        unit: m/s
+        rel_tol: 1.0e-06
+      end_speed:
+        value: 2.48373186
+        unit: m/s
+        rel_tol: 1.0e-07
+      slide_time:
+        value: 7.98531886
+        unit: s
+        rel_tol: 1.0e-06
+      turns:
+        value: 2.04095228
+        unit: '1'
+        rel_tol: 1.0e-06
+      guard_ratio:
+        value: 0.474154793
+        unit: '1'
+        rel_tol: 1.0e-06
+      steepest_friction:
+        value: 0.324919696
+        unit: '1'
+        rel_tol: 1.0e-06
+      tipping_speed:
+        value: 3.14624683
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-4411-V2
+  title: Load that arrives fast
+  kind: cross_check
+  source: 4 m/s at the start is above the final speed, so the load slows down.
+  inputs:
+    slope: 25 deg
+    radius: 0.8 m
+    bed_friction: 0.3
+    guard_friction: 0.2
+    height: 2 m
+    first_speed: 4 m/s
+  expect:
+    no_warnings: true
+    results:
+      end_speed:
+        value: 2.90833869
+        unit: m/s
+        rel_tol: 1.0e-07
+      slide_time:
+        value: 1.44017322
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-4411-B1
+  title: Rough load
+  kind: boundary
+  source: A friction of 0.4 on a slope of 18° holds the load.
+  inputs:
+    slope: 18 deg
+    radius: 1.2 m
+    bed_friction: 0.4
+    guard_friction: 0.25
+    height: 5 m
+    load_height: 250 mm
+    load_width: 400 mm
+  expect:
+    warnings:
+    - load_stops
+    results:
+      final_speed:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-06
+      end_speed:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-06
+- id: Z-4411-B2
+  title: Tall, narrow load
+  kind: boundary
+  source: 800 mm high and 200 mm wide tips below its final speed.
+  inputs:
+    slope: 18 deg
+    radius: 1.2 m
+    bed_friction: 0.05
+    guard_friction: 0.25
+    height: 10 m
+    load_height: 400 mm
+    load_width: 200 mm
+  expect:
+    warnings:
+    - load_tips
+    results:
+      tipping_speed:
+        value: 1.75880545
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-4411-R1
+  title: Slope of 85°
+  kind: reject
+  source: Above the range of a chute.
+  inputs:
+    slope: 85 deg
+    radius: 1.2 m
+    bed_friction: 0.2
+    guard_friction: 0.25
+    height: 5 m
+    load_height: 250 mm
+    load_width: 400 mm
+  expect_error: out_of_scope

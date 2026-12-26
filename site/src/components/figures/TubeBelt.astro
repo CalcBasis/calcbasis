@@ -1,0 +1,14 @@
+---
+/** Section of a belt closed to a tube. Slots: d (inner diameter), h (depth of the material), lo (lap), B (width of the flat belt). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 242" role="img" aria-label="A round tube of belt, about three quarters full, with its edges lapped at the top; beside it the flat belt.">
+  <Defs />
+  <path d="M76.7 78.0 A80 80 0 1 0 223.3 78.0 Z" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><path d="M129.7 28.5 A84 84 0 1 0 170.3 28.5 A84 84 0 0 0 150 26 L115.5 24.7" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" />
+  <path d="M290 110 H430" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70" y1="214" x2="230" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="252" y1="78.0" x2="252" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="290" y1="126" x2="430" y2="126" marker-start="url(#ah)" marker-end="url(#ah)" />{l.lo && <line x1="118" y1="12" x2="172" y2="12" marker-start="url(#ah)" marker-end="url(#ah)" />}</g><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M223.3 78.0 H258 M150 190 H258 M70 110 V218 M230 110 V218" /></g>
+  <g class="sym"><Sym s={l.d} x={150} y={232} anchor="middle" /><Sym s={l.h} x={262} y={138} /><Sym s={l.B} x={360} y={144} anchor="middle" /><Sym s={l.lo} x={182} y={16} /></g>
+  <g class="note"></g>
+</svg>

@@ -1,0 +1,557 @@
+calculation: mechanical/J-8208
+cases:
+- id: J-8208-V1
+  title: One panel of 4 ft by 10 ft in wind
+  kind: hand_calculation
+  source: ν_s = 3·2605/4 = 1953.75 lb/ft, V_r = 0.5·1953.75·4 = 3907.5 lb, T = 1.5·3907.5·10/4 = 14653 lb, slip
+    3·(3000/24)/6700 in.
+  inputs:
+    load: wind
+    height: 10 ft
+    panel_length: 4 ft
+    connectors: 3
+    thickness: 4.125 in
+    force: 13.3446648458 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.767754319
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 17.381426
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 14.2564189
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_shear:
+        value: 28.5128379
+        unit: kN/m
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_connectors:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      hold_down:
+        value: 65.1803474
+        unit: kN
+        rel_tol: 1.0e-06
+      drift:
+        value: 0.0559701493
+        unit: in
+        rel_tol: 1.0e-06
+      panel_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      nail_part:
+        value: 0.0559701493
+        unit: in
+        rel_tol: 1.0e-06
+      rotation_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+- id: J-8208-nehrp-3
+  title: 'NEHRP example, storey 3: 1096 and 548 lb/ft'
+  kind: published
+  source: '2020 NEHRP Provisions training material, CLT shear wall example (NIBS, 2022): panels of 4.75 ft by 9.5
+    ft, LRFD.'
+  inputs:
+    load: seismic
+    method: LRFD
+    height: 9.5 ft
+    panel_length: 4.75 ft
+    panels: 2
+    connectors: 2
+    thickness: 4.125 in
+  expect:
+    no_warnings: true
+    results:
+      nominal_shear:
+        value: 15.9949176
+        unit: kN/m
+        rel_tol: 0.001
+      unit_strength:
+        value: 7.99745881
+        unit: kN/m
+        rel_tol: 0.001
+      edge_connectors:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8208-nehrp-2
+  title: 'NEHRP example, storey 2: 2193 and 1097 lb/ft'
+  kind: published
+  source: '2020 NEHRP Provisions training material, CLT shear wall example (NIBS, 2022): panels of 4.75 ft by 9.5
+    ft, LRFD.'
+  inputs:
+    load: seismic
+    method: LRFD
+    height: 9.5 ft
+    panel_length: 4.75 ft
+    panels: 2
+    connectors: 4
+    thickness: 4.125 in
+  expect:
+    no_warnings: true
+    results:
+      nominal_shear:
+        value: 32.0044291
+        unit: kN/m
+        rel_tol: 0.001
+      unit_strength:
+        value: 16.0095115
+        unit: kN/m
+        rel_tol: 0.001
+      edge_connectors:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8208-nehrp-1
+  title: 'NEHRP example, storey 1: 2742 and 1371 lb/ft'
+  kind: published
+  source: '2020 NEHRP Provisions training material, CLT shear wall example (NIBS, 2022): panels of 4.75 ft by 9.5
+    ft, LRFD.'
+  inputs:
+    load: seismic
+    method: LRFD
+    height: 9.5 ft
+    panel_length: 4.75 ft
+    panels: 2
+    connectors: 5
+    thickness: 4.125 in
+  expect:
+    no_warnings: true
+    results:
+      nominal_shear:
+        value: 40.0164819
+        unit: kN/m
+        rel_tol: 0.001
+      unit_strength:
+        value: 20.0082409
+        unit: kN/m
+        rel_tol: 0.001
+      edge_connectors:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8208-drift
+  title: Two panels with all parts of the drift
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.1.4 and Appendix
+    B
+  inputs:
+    load: seismic
+    height: 9.5 ft
+    panel_length: 4.75 ft
+    panels: 2
+    connectors: 4
+    thickness: 4.125 in
+    force: 31.1375513068 kN
+    arm: 8.5 ft
+    bending_stiffness: 91834.0690336 kN*m**2
+    shear_stiffness: 19.2639518771 kN/mm
+    anchor_slip: 0.098 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.94049904
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 33.107478
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 11.4337194
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_shear:
+        value: 32.0144144
+        unit: kN/m
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_connectors:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hold_down:
+        value: 74.0049509
+        unit: kN
+        rel_tol: 1.0e-06
+      drift:
+        value: 0.329923377
+        unit: in
+        rel_tol: 1.0e-06
+      panel_part:
+        value: 0.117650989
+        unit: in
+        rel_tol: 1.0e-06
+      nail_part:
+        value: 0.114272388
+        unit: in
+        rel_tol: 1.0e-06
+      rotation_part:
+        value: 0.098
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-8208-single-drift
+  title: One panel, no slip in vertical joints
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.1.4 and Appendix
+    B
+  inputs:
+    load: wind
+    method: LRFD
+    height: 10 ft
+    panel_length: 3 ft
+    connectors: 4
+    thickness: 4.125 in
+    force: 17.792886461 kN
+    bending_stiffness: 34437.7758876 kN*m**2
+    shear_stiffness: 19.2639518771 kN/mm
+    anchor_slip: 0.1 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.479846449
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 37.0803754
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 40.5515916
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_shear:
+        value: 50.6894895
+        unit: kN/m
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_connectors:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      hold_down:
+        value: 185.401877
+        unit: kN
+        rel_tol: 1.0e-06
+      drift:
+        value: 0.702515604
+        unit: in
+        rel_tol: 1.0e-06
+      panel_part:
+        value: 0.313212121
+        unit: in
+        rel_tol: 1.0e-06
+      nail_part:
+        value: 0.0559701493
+        unit: in
+        rel_tol: 1.0e-06
+      rotation_part:
+        value: 0.333333333
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-8208-both-faces
+  title: Connectors on both faces, light wood
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.1.4 and Appendix
+    B: C_G = 0.92 at G = 0.38.'
+  inputs:
+    load: seismic
+    height: 9 ft
+    panel_length: 3 ft
+    panels: 3
+    connectors: 3
+    faces: both
+    thickness: 6.875 in
+    gravity: 0.38
+    force: 40.0339945373 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.584160895
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 68.5324795
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 24.982677
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_shear:
+        value: 69.9514956
+        unit: kN/m
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 0.92
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_connectors:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hold_down:
+        value: 137.064959
+        unit: kN
+        rel_tol: 1.0e-06
+      drift:
+        value: 0.0839552239
+        unit: in
+        rel_tol: 1.0e-06
+      panel_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      nail_part:
+        value: 0.0839552239
+        unit: in
+        rel_tol: 1.0e-06
+      rotation_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+- id: J-8208-light
+  title: G = 0.35
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.1.4 and Appendix
+    B
+  inputs:
+    load: wind
+    height: 8 ft
+    panel_length: 4 ft
+    connectors: 2
+    thickness: 4.125 in
+    gravity: 0.35
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_shear:
+        value: 9.96535088
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 8.17368019
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_shear:
+        value: 16.3473604
+        unit: kN/m
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 0.86
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_connectors:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      hold_down:
+        value: 29.8960527
+        unit: kN
+        rel_tol: 1.0e-06
+      drift:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      panel_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      nail_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      rotation_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+- id: J-8208-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of SDPWS 2027, 4.1.4 and Appendix
+    B
+  inputs:
+    load: wind
+    height: 10 ft
+    panel_length: 4 ft
+    connectors: 3
+    thickness: 4.125 in
+    force: 22.2411080763 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.27959053
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 17.381426
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_strength:
+        value: 14.2564189
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nominal_shear:
+        value: 28.5128379
+        unit: kN/m
+        rel_tol: 1.0e-06
+      gravity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_connectors:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      hold_down:
+        value: 65.1803474
+        unit: kN
+        rel_tol: 1.0e-06
+      drift:
+        value: 0.0932835821
+        unit: in
+        rel_tol: 1.0e-06
+      panel_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      nail_part:
+        value: 0.0932835821
+        unit: in
+        rel_tol: 1.0e-06
+      rotation_part:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+- id: J-8208-wide
+  title: h/b_s below 2
+  kind: reject
+  source: Appendix B.3 or the shape of the wall.
+  inputs:
+    load: wind
+    height: 10 ft
+    panel_length: 6 ft
+    connectors: 3
+    thickness: 4.125 in
+  expect_error: out_of_scope
+- id: J-8208-narrow
+  title: h/b_s above 4
+  kind: reject
+  source: Appendix B.3 or the shape of the wall.
+  inputs:
+    load: wind
+    height: 10 ft
+    panel_length: 2 ft
+    connectors: 3
+    thickness: 4.125 in
+  expect_error: out_of_scope
+- id: J-8208-one-angle
+  title: One connector
+  kind: reject
+  source: Appendix B.3 or the shape of the wall.
+  inputs:
+    load: wind
+    height: 10 ft
+    panel_length: 4 ft
+    connectors: 1
+    thickness: 4.125 in
+  expect_error: out_of_scope
+- id: J-8208-thin
+  title: Panel too thin
+  kind: reject
+  source: Appendix B.3 or the shape of the wall.
+  inputs:
+    load: wind
+    height: 10 ft
+    panel_length: 4 ft
+    connectors: 3
+    thickness: 3 in
+  expect_error: out_of_scope
+- id: J-8208-thin-both
+  title: Too thin for both faces
+  kind: reject
+  source: Appendix B.3 or the shape of the wall.
+  inputs:
+    load: wind
+    height: 10 ft
+    panel_length: 4 ft
+    connectors: 3
+    thickness: 4.125 in
+    faces: both
+  expect_error: out_of_scope
+- id: J-8208-arm
+  title: Arm longer than the wall
+  kind: reject
+  source: Appendix B.3 or the shape of the wall.
+  inputs:
+    load: wind
+    height: 10 ft
+    panel_length: 4 ft
+    connectors: 3
+    thickness: 4.125 in
+    arm: 5 ft
+  expect_error: out_of_scope
+- id: J-8208-half
+  title: Bending stiffness without shear stiffness
+  kind: reject
+  source: Both are needed.
+  inputs:
+    load: wind
+    height: 10 ft
+    panel_length: 4 ft
+    connectors: 3
+    thickness: 4.125 in
+    bending_stiffness: 1e5 kN*m**2
+  expect_error: missing_input

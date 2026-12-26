@@ -1,0 +1,16 @@
+---
+/** Wall with fibre strips across a possible crack. Slots: V (shear), Af (area of a strip), al (angle of the strip). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 226" role="img" aria-label="A brick wall with two crossed strips of fibre cloth. A stepped crack could run along the diagonal, and the strips hold it together.">
+  <Defs />
+  <rect x="110" y="50" width="240" height="150" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M110 66 H350 M110 82 H350 M110 98 H350 M110 114 H350 M110 130 H350 M110 146 H350 M110 162 H350 M110 178 H350 M110 194 H350" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="96" y="36" width="268" height="14" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="96" y="200" width="268" height="14" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><path d="M125 200 h20 v-15 h20 v-15 h20 v-15 h20 v-15 h20 v-15 h20 v-15 h20 v-15 h20 v-15 h20 v-15 h20 v-15" fill="none" stroke="#b3402a" stroke-width="3" />
+  <path d="M110 66 L128 50 L350 184 L332 200 Z M110 184 L128 200 L350 66 L332 50 Z" fill="#33424a" fill-opacity="0.72" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="40" y1="43" x2="92" y2="43" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M119 192 H190 M170 192 A51 51 0 0 0 163 166 M330 178 L386 168" stroke-width="1.2" /></g>
+  <g class="sym"><Sym s={l.V} x={48} y={32} /><Sym s={l.al} x={178} y={184} /><Sym s={l.Af} x={390} y={172} /></g>
+  <g class="note"></g>
+</svg>

@@ -1,0 +1,88 @@
+calculation: mechanical/U-9304
+cases:
+- id: U-9304-V1
+  title: Setpoint example of the manual
+  kind: published
+  source: 'Printed: 24.1 %, factor 2.22 and 11.3 mJ/cm².'
+  inputs:
+    red: 25.1 mJ/cm**2
+    bias: 1.79
+    standard_deviation: 1.9 mJ/cm**2
+  expect:
+    no_warnings: true
+    results:
+      uncertainty:
+        value: 0.241
+        unit: '1'
+        rel_tol: 0.003
+      validation_factor:
+        value: 2.22
+        unit: '1'
+        rel_tol: 0.002
+      validated_dose:
+        value: 11.3
+        unit: mJ/cm**2
+        rel_tol: 0.003
+- id: U-9304-V2
+  title: Both extra uncertainties count
+  kind: hand_calculation
+  source: √(0.1² + 0.15² + 0.35²) = 0.39370.
+  inputs:
+    red: 40 mJ/cm**2
+    bias: 1.5
+    fit_uncertainty: 0.1
+    sensor_uncertainty: 0.15
+    dose_response_uncertainty: 0.35
+    required_dose: 12 mJ/cm**2
+  expect:
+    no_warnings: true
+    results:
+      uncertainty:
+        value: 0.393700394
+        unit: '1'
+        rel_tol: 1.0e-06
+      validated_dose:
+        value: 19.1337154
+        unit: mJ/cm**2
+        rel_tol: 1.0e-06
+      red_needed:
+        value: 25.0866071
+        unit: mJ/cm**2
+        rel_tol: 1.0e-06
+      dose_margin:
+        value: 1.59447628
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-9304-B1
+  title: On the limits that the manual lets pass
+  kind: boundary
+  source: 10 % and 30 % do not count.
+  inputs:
+    red: 30 mJ/cm**2
+    bias: 2
+    fit_uncertainty: 0.2
+    sensor_uncertainty: 0.1
+    dose_response_uncertainty: 0.3
+    required_dose: 15 mJ/cm**2
+  expect:
+    warnings:
+    - dose_short
+    results:
+      validation_factor:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      validated_dose:
+        value: 12.5
+        unit: mJ/cm**2
+        rel_tol: 1.0e-06
+- id: U-9304-R1
+  title: Both methods at once
+  kind: reject
+  source: One of them.
+  inputs:
+    red: 30 mJ/cm**2
+    bias: 2
+    fit_uncertainty: 0.2
+    standard_deviation: 1 mJ/cm**2
+  expect_error: invalid_value

@@ -1,0 +1,125 @@
+calculation: mechanical/Z-5002
+cases:
+- id: Z-5002-V1
+  title: Tube of 300 mm, three quarters full
+  kind: cross_check
+  source: Depth by integrating the width of the circle.
+  inputs:
+    inner_diameter: 300 mm
+    filling: 0.75
+    speed: 3 m/s
+    bulk_density: 850 kg/m**3
+    belt_thickness: 10 mm
+    lap: 130 mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 0.053014376
+        unit: m**2
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 572.555261
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 486.671972
+        unit: t/h
+        rel_tol: 1.0e-06
+      load_per_length:
+        value: 45.0622196
+        unit: kg/m
+        rel_tol: 1.0e-06
+      belt_width:
+        value: 1103.89372
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_diameter:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      fill_depth:
+        value: 210.595913
+        unit: mm
+        rel_tol: 1.0e-05
+- id: Z-5002-V2
+  title: Half full
+  kind: hand_calculation
+  source: The depth is the radius; for four times the flow the diameter doubles.
+  inputs:
+    inner_diameter: 300 mm
+    filling: 0.5
+    speed: 3 m/s
+    bulk_density: 850 kg/m**3
+    belt_thickness: 10 mm
+    lap: 130 mm
+    wanted_flow: 324.447981299 t/h
+  expect:
+    no_warnings: true
+    results:
+      fill_depth:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 0.0353429174
+        unit: m**2
+        rel_tol: 1.0e-06
+      needed_diameter:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5002-B1
+  title: Completely full
+  kind: boundary
+  source: The depth equals the diameter.
+  inputs:
+    inner_diameter: 300 mm
+    filling: 1
+    speed: 3 m/s
+    bulk_density: 850 kg/m**3
+    belt_thickness: 10 mm
+    lap: 130 mm
+  expect:
+    no_warnings: true
+    results:
+      fill_depth:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 0.0706858347
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: Z-5002-B2
+  title: Four times the flow
+  kind: boundary
+  source: The tube is too small; twice the diameter is needed.
+  inputs:
+    inner_diameter: 300 mm
+    filling: 0.75
+    speed: 3 m/s
+    bulk_density: 850 kg/m**3
+    belt_thickness: 10 mm
+    lap: 130 mm
+    wanted_flow: 1946.6878878 t/h
+  expect:
+    warnings:
+    - too_small
+    results:
+      needed_diameter:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5002-R1
+  title: Filled above its section
+  kind: reject
+  source: A share of 1.1.
+  inputs:
+    inner_diameter: 300 mm
+    filling: 1.1
+    speed: 3 m/s
+    bulk_density: 850 kg/m**3
+    belt_thickness: 10 mm
+    lap: 130 mm
+  expect_error: out_of_scope

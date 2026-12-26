@@ -1,0 +1,158 @@
+calculation: mechanical/N-8505
+cases:
+- id: N-8505-V1
+  title: Door of a frozen store
+  kind: cross_check
+  source: Velocity over the upper half of the door integrated numerically, air states from PsychroLib.
+  inputs:
+    room_temperature: -18 degC
+    outside_temperature: 25 degC
+    outside_humidity: 0.6
+    door_width: 2 m
+    door_height: 2.5 m
+    open_share: 0.05
+  expect:
+    no_warnings: true
+    results:
+      door_flow:
+        value: 2.15958193
+        unit: m**3/s
+        rel_tol: 0.001
+      open_door_heat:
+        value: 180.277204
+        unit: kW
+        rel_tol: 0.001
+      door_heat:
+        value: 9.01386022
+        unit: kW
+        rel_tol: 0.001
+      heat:
+        value: 9.01386022
+        unit: kW
+        rel_tol: 0.001
+      enthalpy_difference:
+        value: 71.8559057
+        unit: kJ/kg
+        rel_tol: 0.001
+      density_difference:
+        value: 0.207350079
+        unit: kg/m**3
+        rel_tol: 0.001
+      water:
+        value: 121.43453
+        unit: kg/day
+        rel_tol: 0.002
+- id: N-8505-V2
+  title: With a strip curtain
+  kind: cross_check
+  source: 85 % kept back.
+  inputs:
+    room_temperature: -18 degC
+    outside_temperature: 25 degC
+    outside_humidity: 0.6
+    door_width: 2 m
+    door_height: 2.5 m
+    open_share: 0.05
+    protection: 0.85
+  expect:
+    no_warnings: true
+    results:
+      door_flow:
+        value: 0.323937289
+        unit: m**3/s
+        rel_tol: 0.001
+      heat:
+        value: 1.35207903
+        unit: kW
+        rel_tol: 0.001
+- id: N-8505-V3
+  title: Ventilated fruit store
+  kind: cross_check
+  source: 'Two changes of 600 m³ per day: 1200 m³/(86400·v).'
+  inputs:
+    room_temperature: 2 degC
+    outside_temperature: 30 degC
+    outside_humidity: 0.7
+    room_volume: 600 m**3
+    air_changes: 2 1/day
+  expect:
+    no_warnings: true
+    results:
+      ventilation_heat:
+        value: 1.04226454
+        unit: kW
+        rel_tol: 0.001
+      door_heat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      water:
+        value: 20.1695001
+        unit: kg/day
+        rel_tol: 0.002
+- id: N-8505-B1
+  title: Closed door
+  kind: boundary
+  source: No air passes a closed door.
+  inputs:
+    room_temperature: -18 degC
+    outside_temperature: 25 degC
+    outside_humidity: 0.6
+    door_width: 2 m
+    door_height: 2.5 m
+    open_share: 0
+  expect:
+    results:
+      heat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      water:
+        value: 0.0
+        unit: kg/day
+        abs_tol: 1.0e-09
+- id: N-8505-R1
+  title: Warm room
+  kind: reject
+  source: The room is warmer than outside.
+  inputs:
+    room_temperature: 25 degC
+    outside_temperature: 25 degC
+    outside_humidity: 0.6
+    door_width: 2 m
+    door_height: 2.5 m
+    open_share: 0.05
+  expect_error: out_of_scope
+- id: N-8505-R2
+  title: Door without height
+  kind: reject
+  source: Only the width is given.
+  inputs:
+    room_temperature: -18 degC
+    outside_temperature: 25 degC
+    outside_humidity: 0.6
+    door_width: 2 m
+    open_share: 0.05
+  expect_error: missing_input
+- id: N-8505-R3
+  title: Changes without volume
+  kind: reject
+  source: The volume is missing.
+  inputs:
+    room_temperature: -18 degC
+    outside_temperature: 25 degC
+    outside_humidity: 0.6
+    door_width: 2 m
+    door_height: 2.5 m
+    open_share: 0.05
+    air_changes: 2 1/day
+  expect_error: missing_input
+- id: N-8505-R4
+  title: Dry desert air
+  kind: reject
+  source: Dry air of 6 °C has less enthalpy than humid air of 5 °C.
+  inputs:
+    room_temperature: 5 degC
+    outside_temperature: 6 degC
+    outside_humidity: 0
+  expect_error: out_of_scope

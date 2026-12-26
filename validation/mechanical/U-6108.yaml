@@ -1,0 +1,103 @@
+calculation: mechanical/U-6108
+cases:
+- id: U-6108-V1
+  title: Coking riser of 30 m
+  kind: cross_check
+  source: ∫a·dt by scipy with √t as variable; 5 s of the catalyst.
+  inputs:
+    initial_rate: 120 mol/(m**3*s)
+    order: 1
+    concentration: 100 mol/m**3
+    gas_velocity: 7.5 m/s
+    particle_velocity: 6 m/s
+    coking_factor: 7.6
+    length: 30 m
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.374268185
+        unit: '1'
+        rel_tol: 1.0e-06
+      activity_top:
+        value: 0.05557372
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_time:
+        value: 5.0
+        unit: s
+        rel_tol: 1.0e-06
+      conversion_fresh:
+        value: 0.991770253
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_activity:
+        value: 0.0976736273
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6108-V2
+  title: 'Exponential decay, second order: length for the conversion'
+  kind: cross_check
+  source: The way back from the integration by scipy must give 48 m.
+  inputs:
+    initial_rate: 40 mol/(m**3*s)
+    order: 2
+    concentration: 100 mol/m**3
+    gas_velocity: 8 m/s
+    decay: exponential
+    decay_constant: 0.5 1/s
+    conversion: 0.431873169162
+  expect:
+    no_warnings: true
+    results:
+      length_result:
+        value: 48.0
+        unit: m
+        rel_tol: 1.0e-06
+      activity_top:
+        value: 0.0497870684
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6108-B1
+  title: Hardly any time
+  kind: boundary
+  source: 'The activity is still 1: X = 1.2·0.8·1e−9·(1 − 2/3·7.6·√1e−9).'
+  inputs:
+    initial_rate: 120 mol/(m**3*s)
+    order: 1
+    concentration: 100 mol/m**3
+    gas_velocity: 7.5 m/s
+    particle_velocity: 6 m/s
+    coking_factor: 7.6
+    length: 6e-9 m
+  expect:
+    results:
+      mean_activity:
+        value: 0.999839778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6108-R1
+  title: Factor missing
+  kind: reject
+  source: Coking needs it.
+  inputs:
+    initial_rate: 120 mol/(m**3*s)
+    order: 1
+    concentration: 100 mol/m**3
+    gas_velocity: 7.5 m/s
+    particle_velocity: 6 m/s
+    length: 30 m
+  expect_error: missing_input
+- id: U-6108-R2
+  title: Spent before the conversion
+  kind: reject
+  source: The integral of the activity ends at 2 s.
+  inputs:
+    initial_rate: 40 mol/(m**3*s)
+    order: 1
+    concentration: 100 mol/m**3
+    gas_velocity: 8 m/s
+    decay: exponential
+    decay_constant: 0.5 1/s
+    conversion: 0.9
+  expect_error: out_of_scope

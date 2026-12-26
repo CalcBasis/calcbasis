@@ -1,0 +1,169 @@
+calculation: mechanical/J-1106
+cases:
+- id: J-1106-V1
+  title: Clay wall 12 m long that grows and warms up
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 3.7.2 to 3.7.4
+  inputs:
+    masonry: clay
+    characteristic_strength: 5.1 MPa
+    creep_coefficient: '1.0'
+    length: 12 m
+    stress: 0.5 MPa
+    moisture_strain: 0.3 mm/m
+    thermal_coefficient: 6e-6 1/K
+    temperature_change: 25 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 5100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      long_term_modulus:
+        value: 2550.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 2040.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      movement:
+        value: 3.04705882
+        unit: mm
+        rel_tol: 1.0e-06
+      load_strain:
+        value: 0.196078431
+        unit: mm/m
+        rel_tol: 1.0e-06
+      lowest_creep:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_creep:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_moisture:
+        value: -0.2
+        unit: mm/m
+        rel_tol: 1.0e-06
+      highest_moisture:
+        value: 1.0
+        unit: mm/m
+        rel_tol: 1.0e-06
+      lowest_thermal:
+        value: 4.0e-06
+        unit: 1/K
+        rel_tol: 1.0e-06
+      highest_thermal:
+        value: 8.0e-06
+        unit: 1/K
+        rel_tol: 1.0e-06
+- id: J-1106-aac
+  title: Aerated concrete that shrinks and cools, modulus of 700·f_k
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 3.7.2 to 3.7.4
+  inputs:
+    masonry: aerated_concrete
+    characteristic_strength: 2.4 MPa
+    modulus_ratio: '700'
+    creep_coefficient: '1.5'
+    length: 6 m
+    stress: 0.3 MPa
+    moisture_strain: -0.4 mm/m
+    thermal_coefficient: 8e-6 1/K
+    temperature_change: -15 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 1680.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      long_term_modulus:
+        value: 672.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      movement:
+        value: -5.79857143
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1106-stone
+  title: 'Granite: no creep range'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 3.7.2 to 3.7.4
+  inputs:
+    masonry: igneous_stone
+    characteristic_strength: 8 MPa
+    creep_coefficient: '0'
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 8000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      long_term_modulus:
+        value: 8000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest_thermal:
+        value: 5.0e-06
+        unit: 1/K
+        rel_tol: 1.0e-06
+      highest_thermal:
+        value: 9.0e-06
+        unit: 1/K
+        rel_tol: 1.0e-06
+- id: J-1106-house
+  title: 'Modulus of the wall in the workshop example: 5100 MPa'
+  kind: published
+  source: 'Eurocodes: Background and Applications, JRC workshop on EN 1996, https://eurocodes.jrc.ec.europa.eu,
+    Haseltine, four-storey house: E = 1000 · 5.1 = 5100 MPa'
+  inputs:
+    masonry: clay
+    characteristic_strength: 5.1 MPa
+    creep_coefficient: '0.5'
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 5100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1106-ranges
+  title: All three values outside the ranges for calcium silicate
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 3.7.2 to 3.7.4
+  inputs:
+    masonry: calcium_silicate
+    characteristic_strength: 6 MPa
+    creep_coefficient: '2.5'
+    moisture_strain: 0.1 mm/m
+    thermal_coefficient: 1.2e-5 1/K
+    temperature_change: 10 delta_degC
+  expect:
+    warnings:
+    - unusual_creep
+    - unusual_moisture
+    - unusual_thermal
+    results:
+      movement:
+        value: 0.22
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1106-strength
+  title: No strength
+  kind: reject
+  source: ''
+  inputs:
+    masonry: clay
+    characteristic_strength: 0 MPa
+    creep_coefficient: '1.0'
+    length: 12 m
+    stress: 0.5 MPa
+    moisture_strain: 0.3 mm/m
+    thermal_coefficient: 6e-6 1/K
+    temperature_change: 25 delta_degC
+  expect_error: out_of_scope

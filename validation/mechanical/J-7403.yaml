@@ -1,0 +1,712 @@
+calculation: mechanical/J-7403
+cases:
+- id: J-7403-V1
+  title: Bolts of 12 mm in teak of 42 mm, along the grain
+  kind: hand_calculation
+  source: 't/d = 3.5: P = 7.8·42·12 = 3.93 kN; 15/3.93 needs 4 bolts.'
+  inputs:
+    force: 15 kN
+    diameter: 12 mm
+    main_thickness: 42 mm
+    strength_along: 7.8 MPa
+    strength_across: 2.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.953907204
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_bolt:
+        value: 3.9312
+        unit: kN
+        rel_tol: 1.0e-06
+      load_along:
+        value: 3.9312
+        unit: kN
+        rel_tol: 1.0e-06
+      load_across:
+        value: 2.78586
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_along:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_across:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_factor:
+        value: 3.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_thickness:
+        value: 42.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_in_row:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_distance:
+        value: 84.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_distance:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_net_area:
+        value: 1612.8
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7403-sp33-along
+  title: 'SP 33 example 7: 420 kg per bolt, 3 bolts'
+  kind: published
+  source: SP 33:1986, Appendix K, example 7. The member is 35 mm thick there, below the 40 mm of IS 11096.
+  inputs:
+    force: 11.76798 kN
+    diameter: 10 mm
+    main_thickness: 35 mm
+    strength_along: 11.76798 MPa
+    strength_across: 3.92266 MPa
+    force_type: compression
+  expect:
+    warnings:
+    - thin_main
+    results:
+      load_along:
+        value: 4.118793
+        unit: kN
+        rel_tol: 1.0e-06
+      needed:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7403-sp33-across
+  title: 'SP 33 example 8: 476 kg per bolt, 1904 kg for 4'
+  kind: published
+  source: SP 33:1986, Appendix K, example 8, with 66.2 % where IS 11096 prints 66 %. A larger strength along the
+    grain keeps the limit of 4.4.4.1 away.
+  inputs:
+    force: 9.80665 kN
+    diameter: 10 mm
+    main_thickness: 35 mm
+    strength_along: 19.6133 MPa
+    strength_across: 5.5897905 MPa
+    angle: 90 deg
+    bolts: 4
+  expect:
+    warnings:
+    - thin_main
+    results:
+      load_per_bolt:
+        value: 4.6679654
+        unit: kN
+        rel_tol: 0.005
+- id: J-7403-angle
+  title: Force at 40 degrees, thin side members
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 11096:1984, 4.4, Tables 1
+    and 2, and Appendix A
+  inputs:
+    force: 9 kN
+    diameter: 16 mm
+    main_thickness: 80 mm
+    side_thickness: 30 mm
+    strength_along: 9 MPa
+    strength_across: 3 MPa
+    angle: 40 deg
+    bolts: 3
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.424793279
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_bolt:
+        value: 7.06225863
+        unit: kN
+        rel_tol: 1.0e-06
+      load_along:
+        value: 8.4672
+        unit: kN
+        rel_tol: 1.0e-06
+      load_across:
+        value: 5.71536
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_along:
+        value: 0.98
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_across:
+        value: 0.63
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_factor:
+        value: 3.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_thickness:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_in_row:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 57.5
+        unit: mm
+        rel_tol: 1.0e-06
+      end_distance:
+        value: 112.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_distance:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_net_area:
+        value: 2304.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7403-single
+  title: Single shear
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 11096:1984, 4.4, Tables 1
+    and 2, and Appendix A
+  inputs:
+    force: 5 kN
+    diameter: 14 mm
+    main_thickness: 50 mm
+    side_thickness: 30 mm
+    strength_along: 9 MPa
+    strength_across: 3 MPa
+    shear_planes: 1
+    wood: hard
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.714449017
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_bolt:
+        value: 3.4992
+        unit: kN
+        rel_tol: 1.0e-06
+      load_along:
+        value: 3.4992
+        unit: kN
+        rel_tol: 1.0e-06
+      load_across:
+        value: 2.3634
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_along:
+        value: 0.925714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_across:
+        value: 0.577142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_factor:
+        value: 3.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_thickness:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_in_row:
+        value: 56.0
+        unit: mm
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 35.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_distance:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_distance:
+        value: 21.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_net_area:
+        value: 1344.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7403-multiple
+  title: Four shear planes, across the grain
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 11096:1984, 4.4, Tables 1
+    and 2, and Appendix A
+  inputs:
+    force: 12 kN
+    diameter: 12 mm
+    main_thickness: 50 mm
+    strength_along: 9 MPa
+    strength_across: 2.5 MPa
+    angle: 90 deg
+    shear_planes: 4
+    force_type: compression
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.814111262
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_bolt:
+        value: 7.37
+        unit: kN
+        rel_tol: 1.0e-06
+      load_along:
+        value: 8.064
+        unit: kN
+        rel_tol: 1.0e-06
+      load_across:
+        value: 7.37
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_along:
+        value: 0.373333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_across:
+        value: 0.366666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_factor:
+        value: 3.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_thickness:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_in_row:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_distance:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_distance:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_net_area:
+        value: 1920.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7403-wet
+  title: Always wet, many bolts
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 11096:1984, 4.4, Tables 1
+    and 2, and Appendix A
+  inputs:
+    force: 16 kN
+    diameter: 12 mm
+    main_thickness: 75 mm
+    strength_along: 7.8 MPa
+    strength_across: 2.5 MPa
+    location: wet
+    bolts: 12
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.926504992
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_bolt:
+        value: 1.4391
+        unit: kN
+        rel_tol: 1.0e-06
+      load_along:
+        value: 1.4391
+        unit: kN
+        rel_tol: 1.0e-06
+      load_across:
+        value: 1.1180625
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_along:
+        value: 0.615
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_across:
+        value: 0.445
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_factor:
+        value: 3.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_thickness:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_in_row:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_distance:
+        value: 84.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_distance:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_net_area:
+        value: 8640.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7403-capped
+  title: Across the grain held at the load along it
+  kind: boundary
+  source: 'd = 6 mm: 2.5·5.7·0.46 = 6.6 MPa is above 7.8·0.65 = 5.07 MPa.'
+  inputs:
+    force: 3 kN
+    diameter: 6 mm
+    main_thickness: 40 mm
+    side_thickness: 20 mm
+    strength_along: 4.68 MPa
+    strength_across: 2.5 MPa
+    angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      needed:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.953907204
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_bolt:
+        value: 0.628992
+        unit: kN
+        rel_tol: 1.0e-06
+      load_along:
+        value: 0.628992
+        unit: kN
+        rel_tol: 1.0e-06
+      load_across:
+        value: 0.628992
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_along:
+        value: 0.56
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_across:
+        value: 0.42
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_factor:
+        value: 5.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_thickness:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_in_row:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_distance:
+        value: 42.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_distance:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_net_area:
+        value: 960.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7403-over
+  title: Too few bolts
+  kind: boundary
+  source: 4·3.93 = 15.7 kN.
+  inputs:
+    force: 20 kN
+    diameter: 12 mm
+    main_thickness: 42 mm
+    strength_along: 7.8 MPa
+    strength_across: 2.5 MPa
+    bolts: 4
+  expect:
+    warnings:
+    - overloaded
+    results:
+      needed:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.27187627
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_bolt:
+        value: 3.9312
+        unit: kN
+        rel_tol: 1.0e-06
+      load_along:
+        value: 3.9312
+        unit: kN
+        rel_tol: 1.0e-06
+      load_across:
+        value: 2.78586
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_along:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_across:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_factor:
+        value: 3.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_thickness:
+        value: 42.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_in_row:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_distance:
+        value: 84.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_distance:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_net_area:
+        value: 1612.8
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7403-one
+  title: One bolt
+  kind: boundary
+  source: The code asks for 2.
+  inputs:
+    force: 3 kN
+    diameter: 12 mm
+    main_thickness: 42 mm
+    strength_along: 7.8 MPa
+    strength_across: 2.5 MPa
+    bolts: 1
+  expect:
+    warnings:
+    - too_few
+    results:
+      needed:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.763125763
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_bolt:
+        value: 3.9312
+        unit: kN
+        rel_tol: 1.0e-06
+      load_along:
+        value: 3.9312
+        unit: kN
+        rel_tol: 1.0e-06
+      load_across:
+        value: 2.78586
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_along:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_across:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_factor:
+        value: 3.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_thickness:
+        value: 42.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_in_row:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_distance:
+        value: 84.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_distance:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_net_area:
+        value: 403.2
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7403-thin-side
+  title: Side members of 18 mm
+  kind: boundary
+  source: They should be 20 mm thick.
+  inputs:
+    force: 3 kN
+    diameter: 12 mm
+    main_thickness: 42 mm
+    side_thickness: 18 mm
+    strength_along: 7.8 MPa
+    strength_across: 2.5 MPa
+  expect:
+    warnings:
+    - thin_side
+    results:
+      needed:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.445156695
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_bolt:
+        value: 3.3696
+        unit: kN
+        rel_tol: 1.0e-06
+      load_along:
+        value: 3.3696
+        unit: kN
+        rel_tol: 1.0e-06
+      load_across:
+        value: 2.60496
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_along:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_across:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_factor:
+        value: 3.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_thickness:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_in_row:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_distance:
+        value: 84.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_distance:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_net_area:
+        value: 691.2
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7403-slender
+  title: Bolt too slender
+  kind: reject
+  source: Table 1 ends at t/d = 10.
+  inputs:
+    force: 15 kN
+    diameter: 12 mm
+    main_thickness: 130 mm
+    strength_along: 7.8 MPa
+    strength_across: 2.5 MPa
+  expect_error: out_of_scope
+- id: J-7403-thick
+  title: Bolt of 30 mm
+  kind: reject
+  source: Table 2 ends at 25 mm.
+  inputs:
+    force: 15 kN
+    diameter: 30 mm
+    main_thickness: 42 mm
+    strength_along: 7.8 MPa
+    strength_across: 2.5 MPa
+  expect_error: out_of_scope

@@ -1,0 +1,99 @@
+calculation: mechanical/U-1107
+cases:
+- id: U-1107-V1
+  title: Feed warmed, product cooled and condensed
+  kind: hand_calculation
+  source: 1 kg/s·2·100 = 200 kW; 0.5·(4·60 + 0.2·1000) = 220 kW; reaction 50 kW.
+  inputs:
+    streams:
+    - mass_flow: 3600 kg/h
+      specific_heat: 2 kJ/(kg*K)
+      start: 20 degC
+      end: 120 degC
+    - mass_flow: 1800 kg/h
+      specific_heat: 4 kJ/(kg*K)
+      start: 100 degC
+      end: 40 degC
+      phase_share: 0.2
+      latent_heat: 1000 kJ/kg
+    reaction_heat: 50 kW
+  expect:
+    no_warnings: true
+    results:
+      heating:
+        value: 200.0
+        unit: kW
+        rel_tol: 1.0e-06
+      cooling:
+        value: 220.0
+        unit: kW
+        rel_tol: 1.0e-06
+      net:
+        value: -70.0
+        unit: kW
+        rel_tol: 1.0e-06
+      first_stream:
+        value: 200.0
+        unit: kW
+        rel_tol: 1.0e-06
+      covered_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1107-V2
+  title: Feed that evaporates
+  kind: hand_calculation
+  source: 200 kW + 0.5·400 = 400 kW.
+  inputs:
+    streams:
+    - mass_flow: 3600 kg/h
+      specific_heat: 2 kJ/(kg*K)
+      start: 20 degC
+      end: 120 degC
+      phase_share: 0.5
+      latent_heat: 400 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      heating:
+        value: 400.0
+        unit: kW
+        rel_tol: 1.0e-06
+      net:
+        value: 400.0
+        unit: kW
+        rel_tol: 1.0e-06
+      covered_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-1107-B1
+  title: Evaporation at one temperature
+  kind: boundary
+  source: 'Only the latent heat: 1·500 kW.'
+  inputs:
+    streams:
+    - mass_flow: 3600 kg/h
+      specific_heat: 2 kJ/(kg*K)
+      start: 100 degC
+      end: 100 degC
+      phase_share: 1
+      latent_heat: 500 kJ/kg
+  expect:
+    results:
+      heating:
+        value: 500.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: U-1107-R1
+  title: Latent heat missing
+  kind: reject
+  source: A change of phase needs it.
+  inputs:
+    streams:
+    - mass_flow: 3600 kg/h
+      specific_heat: 2 kJ/(kg*K)
+      start: 20 degC
+      end: 120 degC
+      phase_share: 0.5
+  expect_error: missing_input

@@ -1,0 +1,115 @@
+calculation: mechanical/J-8110
+cases:
+- id: J-8110-V1
+  title: Portal frame 8 m high
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 5.4.4
+  inputs:
+    height: 8 m
+    length: 12 m
+    sway_force: 400 kN
+    axial_force: 180 kN
+  expect:
+    no_warnings: true
+    results:
+      inclination:
+        value: 0.00395284708
+        unit: rad
+        rel_tol: 1.0e-06
+      top_offset:
+        value: 31.6227766
+        unit: mm
+        rel_tol: 1.0e-06
+      bow:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      sway_load:
+        value: 1.58113883
+        unit: kN
+        rel_tol: 1.0e-06
+      bow_load:
+        value: 0.3
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bow_moment:
+        value: 5.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-8110-arch
+  title: Half of a three-pinned arch
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 5.4.4
+  inputs:
+    height: 6.5 m
+    length: 16 m
+    axial_force: 250 kN
+  expect:
+    no_warnings: true
+    results:
+      inclination:
+        value: 0.0043852901
+        unit: rad
+        rel_tol: 1.0e-06
+      top_offset:
+        value: 28.5043856
+        unit: mm
+        rel_tol: 1.0e-06
+      bow:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      sway_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      bow_load:
+        value: 0.3125
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bow_moment:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-8110-limit
+  title: Height of 5 m, shape only
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 5.4.4
+  inputs:
+    height: 5 m
+    length: 6 m
+  expect:
+    no_warnings: true
+    results:
+      inclination:
+        value: 0.005
+        unit: rad
+        rel_tol: 1.0e-06
+      top_offset:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bow:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      sway_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      bow_load:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-06
+      bow_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+- id: J-8110-height
+  title: Height of zero
+  kind: reject
+  source: ''
+  inputs:
+    height: 0 m
+    length: 5 m
+  expect_error: out_of_scope

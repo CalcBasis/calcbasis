@@ -1,0 +1,126 @@
+calculation: mechanical/U-1005
+cases:
+- id: U-1005-V1
+  title: CO, CO2, H2, H2O, CH4
+  kind: hand_calculation
+  source: 'Five species, three elements: shift and methanation, 5 − 3 = 2.'
+  inputs:
+    species:
+    - element_1: 1
+      element_2: 1
+      element_3: 0
+    - element_1: 1
+      element_2: 2
+      element_3: 0
+    - element_1: 0
+      element_2: 0
+      element_3: 2
+    - element_1: 0
+      element_2: 1
+      element_3: 2
+    - element_1: 1
+      element_2: 0
+      element_3: 4
+  expect:
+    no_warnings: true
+    results:
+      independent_reactions:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      species_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rank:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1005-V2
+  title: Isomers and a dependent balance
+  kind: hand_calculation
+  source: 'C2H4, C4H8 and its isomer: the ratio of C to H is always the same, so the rank is 1.'
+  inputs:
+    species:
+    - element_1: 2
+      element_2: 4
+    - element_1: 4
+      element_2: 8
+    - element_1: 4
+      element_2: 8
+  expect:
+    no_warnings: true
+    results:
+      independent_reactions:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rank:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1005-V3
+  title: Ions of carbonic acid in water
+  kind: hand_calculation
+  source: 'CO2, H2O, H+, OH−, HCO3−, CO3 2−: C, O, H and the charge, one balance follows from the others.'
+  inputs:
+    species:
+    - element_1: 1
+      element_2: 2
+    - element_1: 0
+      element_2: 1
+      element_3: 2
+    - element_1: 0
+      element_3: 1
+      charge: 1
+    - element_1: 0
+      element_2: 1
+      element_3: 1
+      charge: -1
+    - element_1: 1
+      element_2: 3
+      element_3: 1
+      charge: -1
+    - element_1: 1
+      element_2: 3
+      charge: -2
+  expect:
+    no_warnings: true
+    results:
+      independent_reactions:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rank:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1005-B1
+  title: No reaction possible
+  kind: boundary
+  source: N2 and O2 alone.
+  inputs:
+    species:
+    - element_1: 2
+      element_2: 0
+    - element_1: 0
+      element_2: 2
+  expect:
+    warnings:
+    - no_reaction
+    results:
+      independent_reactions:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-1005-R1
+  title: Species without atoms
+  kind: reject
+  source: A formula is needed.
+  inputs:
+    species:
+    - element_1: 1
+      element_2: 0
+    - element_1: 0
+      element_2: 0
+  expect_error: invalid_value

@@ -1,0 +1,333 @@
+calculation: mechanical/J-6708
+cases:
+- id: J-6708-V1
+  title: Floor joist of 15 ft at 40 lb/ft
+  kind: hand_calculation
+  source: M = 40·15²/8 = 1125 lb·ft, V = 300 lb. Δ = 5·(40/12)·180⁴/(384·200e6) + (40/12)·180²/6e6 = 0.2278 + 0.018
+    in.
+  inputs:
+    span: 15 ft
+    line_load: 0.583756117488 kN/m
+    live_load: 0.437817088116 kN/m
+    moment_resistance: 3.38954487083 kN*m
+    shear_resistance: 5.33786593831 kN
+    bending_stiffness: 573.96293146 kN*m**2
+    shear_coefficient: 26689.3296916 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 1.52529519
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 3.38954487
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 1.33446648
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 5.33786594
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.2458125
+        unit: in
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 0.184359375
+        unit: in
+        rel_tol: 1.0e-06
+      shear_share:
+        value: 0.0732265446
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 732.265446
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6708-snow
+  title: Roof joist with snow, factor 1.15, reaction governs
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 7.3 and 7.4, and ESR-1336,
+    4.11
+  inputs:
+    span: 16 ft
+    line_load: 1.31345126435 kN/m
+    live_load: 0.875634176232 kN/m
+    moment_resistance: 4.74536281916 kN*m
+    shear_resistance: 6.56112688251 kN
+    reaction_resistance: 4.00339945373 kN
+    bending_stiffness: 1004.43513006 kN*m**2
+    shear_coefficient: 31137.5513068 kN
+    factor: 1.15
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 3.90475569
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 5.45716724
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 3.20271956
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 7.54529591
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.418669714
+        unit: in
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 0.279113143
+        unit: in
+        rel_tol: 1.0e-06
+      shear_share:
+        value: 0.0943396226
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 458.595388
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6708-flange
+  title: Composite flange braced at 2 ft
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 7.3 and 7.4, and ESR-1336,
+    4.11
+  inputs:
+    span: 14 ft
+    line_load: 0.583756117488 kN/m
+    moment_resistance: 4.06745384499 kN*m
+    shear_resistance: 6.56112688251 kN
+    bending_stiffness: 717.453664325 kN*m**2
+    shear_coefficient: 26689.3296916 kN
+    brace_spacing: 2 ft
+    flange_width: 1.75 in
+    flange_strength: 2300 psi
+    flange_modulus: 950000 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.359733098
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 1.32870159
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 3.69357615
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 1.24550205
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 6.56112688
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 0.908080654
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.1539776
+        unit: in
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      shear_share:
+        value: 0.101832994
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1091.06779
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6708-flange-sawn
+  title: Sawn flange braced at 4 ft
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 7.3 and 7.4, and ESR-1336,
+    4.11
+  inputs:
+    span: 12 ft
+    line_load: 0.437817088116 kN/m
+    moment_resistance: 4.06745384499 kN*m
+    shear_resistance: 6.56112688251 kN
+    bending_stiffness: 717.453664325 kN*m**2
+    shear_coefficient: 26689.3296916 kN
+    brace_spacing: 4 ft
+    flange_width: 2.5 in
+    flange_strength: 1650 psi
+    flange_modulus: 620000 psi
+    flange: sawn
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.287065408
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.732141692
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 2.5504351
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 0.800679891
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 6.56112688
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 0.627034799
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.0646272
+        unit: in
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      shear_share:
+        value: 0.13368984
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2228.16399
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6708-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 7.3 and 7.4, and ESR-1336,
+    4.11
+  inputs:
+    span: 20 ft
+    line_load: 1.16751223498 kN/m
+    moment_resistance: 3.38954487083 kN*m
+    shear_resistance: 5.33786593831 kN
+    bending_stiffness: 573.96293146 kN*m**2
+    shear_coefficient: 26689.3296916 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 5.42327179
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 3.38954487
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 3.55857729
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 5.33786594
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.504
+        unit: in
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      shear_share:
+        value: 0.0425531915
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 159.574468
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6708-live
+  title: Live load above the whole load
+  kind: reject
+  source: It is a part.
+  inputs:
+    span: 15 ft
+    line_load: 0.72969514686 kN/m
+    moment_resistance: 3.38954487083 kN*m
+    shear_resistance: 5.33786593831 kN
+    bending_stiffness: 573.96293146 kN*m**2
+    shear_coefficient: 26689.3296916 kN
+    live_load: 2 kN/m
+  expect_error: out_of_scope
+- id: J-6708-no-flange
+  title: Braces without the flange
+  kind: reject
+  source: It is needed.
+  inputs:
+    span: 15 ft
+    line_load: 0.72969514686 kN/m
+    moment_resistance: 3.38954487083 kN*m
+    shear_resistance: 5.33786593831 kN
+    bending_stiffness: 573.96293146 kN*m**2
+    shear_coefficient: 26689.3296916 kN
+    brace_spacing: 2 ft
+  expect_error: missing_input
+- id: J-6708-far-brace
+  title: Flange with l/b above 50
+  kind: reject
+  source: The limit of 3.7.1.
+  inputs:
+    span: 15 ft
+    line_load: 0.72969514686 kN/m
+    moment_resistance: 3.38954487083 kN*m
+    shear_resistance: 5.33786593831 kN
+    bending_stiffness: 573.96293146 kN*m**2
+    shear_coefficient: 26689.3296916 kN
+    brace_spacing: 10 ft
+    flange_width: 1.75 in
+    flange_strength: 2000 psi
+    flange_modulus: 900000 psi
+  expect_error: out_of_scope

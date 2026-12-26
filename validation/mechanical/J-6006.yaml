@@ -1,0 +1,359 @@
+calculation: mechanical/J-6006
+cases:
+- id: J-6006-V1
+  title: Column of 200 by 300 mm, 4 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.4
+  inputs:
+    force: 500 kN
+    width: 200 mm
+    depth: 300 mm
+    effective_length_depth: 4 m
+    effective_length_width: 4 m
+    compressive_strength: 18 MPa
+    modulus: 9500 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.838565653
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_use:
+        value: 0.462962963
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_use:
+        value: 0.838565653
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.552089108
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 11.1625
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 596.256236
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6006-taper
+  title: Pinned column that tapers to one end
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.4
+  inputs:
+    force: 400 kN
+    width: 180 mm
+    depth: 240 mm
+    large_depth: 400 mm
+    ends: pinned_one_taper
+    effective_length_depth: 5 m
+    effective_length_width: 2.5 m
+    compressive_strength: 18 MPa
+    modulus: 9500 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.535852785
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_use:
+        value: 0.514403292
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_use:
+        value: 0.535852785
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.742245847
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 17.2077814
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 16.1082474
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 310.4
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 746.47368
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6006-cantilever
+  title: Fixed at the large foot, k_l = 2.1
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.4
+  inputs:
+    force: 150 kN
+    width: 200 mm
+    depth: 200 mm
+    large_width: 300 mm
+    large_depth: 300 mm
+    ends: fixed_at_large_end
+    effective_length_depth: 8.4 m
+    effective_length_width: 8.4 m
+    compressive_strength: 15 MPa
+    modulus: 8000 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.58899293
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_use:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_use:
+        value: 0.58899293
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.24176764
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 3.74214853
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 31.6981132
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 265.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 265.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 254.671988
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6006-weak
+  title: A weak net section governs
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.4
+  inputs:
+    force: 600 kN
+    width: 240 mm
+    depth: 240 mm
+    effective_length_depth: 1.5 m
+    effective_length_width: 1.5 m
+    compressive_strength: 18 MPa
+    modulus: 9500 MPa
+    net_area: 36000 mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.925925926
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_use:
+        value: 0.925925926
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_use:
+        value: 0.589290282
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.982035037
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 114.304
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 6.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 648.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6006-fifty
+  title: Exactly at l_0/b = 50
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.4
+  inputs:
+    force: 15 kN
+    width: 100 mm
+    depth: 200 mm
+    effective_length_depth: 5 m
+    effective_length_width: 5 m
+    compressive_strength: 18 MPa
+    modulus: 9500 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.424503221
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_use:
+        value: 0.0416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_use:
+        value: 0.424503221
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.0981539471
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 1.786
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 35.3354209
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6006-over
+  title: Support outside the table, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 5.4
+  inputs:
+    force: 900 kN
+    width: 150 mm
+    depth: 300 mm
+    large_width: 210 mm
+    large_depth: 360 mm
+    ends: other
+    effective_length_depth: 4 m
+    effective_length_width: 4 m
+    compressive_strength: 18 MPa
+    modulus: 9500 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.19871824
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_use:
+        value: 1.11111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_use:
+        value: 2.19871824
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.418024298
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 8.06490625
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 23.5294118
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 170.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 409.329392
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6006-slender
+  title: l_0/b above 50
+  kind: reject
+  source: ''
+  inputs:
+    force: 100 kN
+    width: 100 mm
+    depth: 200 mm
+    compressive_strength: 18 MPa
+    modulus: 9500 MPa
+    effective_length_depth: 3 m
+    effective_length_width: 5.1 m
+  expect_error: out_of_scope
+- id: J-6006-swap
+  title: Largest depth below the smallest
+  kind: reject
+  source: ''
+  inputs:
+    force: 100 kN
+    width: 100 mm
+    depth: 200 mm
+    compressive_strength: 18 MPa
+    modulus: 9500 MPa
+    effective_length_depth: 3 m
+    effective_length_width: 3 m
+    large_depth: 150 mm
+  expect_error: invalid_value
+- id: J-6006-net
+  title: Net area above the section
+  kind: reject
+  source: ''
+  inputs:
+    force: 100 kN
+    width: 100 mm
+    depth: 200 mm
+    compressive_strength: 18 MPa
+    modulus: 9500 MPa
+    effective_length_depth: 3 m
+    effective_length_width: 3 m
+    net_area: 30000 mm**2
+  expect_error: invalid_value

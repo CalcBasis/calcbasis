@@ -1,0 +1,123 @@
+calculation: mechanical/U-6105
+cases:
+- id: U-6105-V1
+  title: Square channels, 400 per square inch
+  kind: cross_check
+  source: Friction of the square channel from the series solution of the laminar flow.
+  inputs:
+    cell_density: 62 1/cm**2
+    wall_thickness: 0.17 mm
+    length: 0.15 m
+    velocity: 5 m/s
+    density: 0.55 kg/m**3
+    viscosity: 0.033 mPa*s
+    diffusivity: 0.8 cm**2/s
+  expect:
+    no_warnings: true
+    results:
+      channel_width:
+        value: 1.10000127
+        unit: mm
+        rel_tol: 1.0e-06
+      open_area:
+        value: 0.750201732
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface:
+        value: 2728.00315
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+      channel_velocity:
+        value: 6.66487397
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 122.189497
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 775.811909
+        unit: Pa
+        rel_tol: 0.0001
+      conversion:
+        value: 0.99999998
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6105-V2
+  title: Round channels
+  kind: cross_check
+  source: 32·μ·u·L/d²; transfer from the first eigenvalue of the round channel, computed by scipy.
+  inputs:
+    channel: round
+    cell_density: 4 1/cm**2
+    wall_thickness: 1 mm
+    length: 1 m
+    velocity: 1 m/s
+    density: 1 kg/m**3
+    viscosity: 0.02 mPa*s
+    diffusivity: 0.2 cm**2/s
+  expect:
+    no_warnings: true
+    results:
+      open_area:
+        value: 0.502654825
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 79.5774715
+        unit: Pa
+        rel_tol: 1.0e-06
+      transfer_coefficient:
+        value: 0.0182839673
+        unit: m/s
+        rel_tol: 0.0003
+      transfer_units:
+        value: 9.19104347
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6105-B1
+  title: Short block
+  kind: boundary
+  source: The entrance takes up more than a tenth of the length.
+  inputs:
+    cell_density: 62 1/cm**2
+    wall_thickness: 0.17 mm
+    length: 0.02 m
+    velocity: 15 m/s
+    density: 0.55 kg/m**3
+    viscosity: 0.033 mPa*s
+    diffusivity: 0.8 cm**2/s
+  expect:
+    warnings:
+    - short_channels
+    results:
+      open_area:
+        value: 0.750201732
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6105-R1
+  title: Turbulent
+  kind: reject
+  source: Re above 2300.
+  inputs:
+    cell_density: 62 1/cm**2
+    wall_thickness: 0.17 mm
+    length: 0.15 m
+    velocity: 200 m/s
+    density: 0.55 kg/m**3
+    viscosity: 0.033 mPa*s
+    diffusivity: 0.8 cm**2/s
+  expect_error: out_of_scope
+- id: U-6105-R2
+  title: Walls too thick
+  kind: reject
+  source: No opening is left.
+  inputs:
+    cell_density: 62 1/cm**2
+    wall_thickness: 1.3 mm
+    length: 0.15 m
+    velocity: 5 m/s
+    density: 0.55 kg/m**3
+    viscosity: 0.033 mPa*s
+    diffusivity: 0.8 cm**2/s
+  expect_error: out_of_scope

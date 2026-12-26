@@ -1,0 +1,123 @@
+calculation: mechanical/Z-9106
+cases:
+- id: Z-9106-V1
+  title: Textile belt of 1 m, 12 kg/m
+  kind: cross_check
+  source: Pressure 140.6 Pa; the speed at which lift equals weight is found by trial.
+  inputs:
+    belt_line_mass: 12 kg/m
+    belt_width: 1000 mm
+    wind_speed: 15 m/s
+    lift_coefficient: 0.6
+  expect:
+    no_warnings: true
+    results:
+      wind_pressure:
+        value: 140.625
+        unit: Pa
+        rel_tol: 1.0e-06
+      lift:
+        value: 84.375
+        unit: N/m
+        rel_tol: 1.0e-06
+      holding_weight:
+        value: 117.6798
+        unit: N/m
+        rel_tol: 1.0e-06
+      lift_speed:
+        value: 17.7147622
+        unit: m/s
+        rel_tol: 1.0e-06
+      turn_speed:
+        value: 17.7147622
+        unit: m/s
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.39472356
+        unit: '1'
+        rel_tol: 1.0e-06
+      hold_down:
+        value: 0.0
+        unit: N/m
+        abs_tol: 1.0e-06
+- id: Z-9106-V2
+  title: Storm of 30 m/s, uneven lift, on a slope
+  kind: cross_check
+  source: Moments about the lee edge with the lift 0.2·B towards the wind; a hood of 0.8 m.
+  inputs:
+    belt_line_mass: 12 kg/m
+    belt_width: 1000 mm
+    wind_speed: 30 m/s
+    lift_coefficient: 0.6
+    lift_offset: 0.2
+    slope: 14 deg
+    guard_height: 0.8 m
+    guard_coefficient: 1.3
+  expect:
+    warnings:
+    - belt_turns
+    results:
+      turn_speed:
+        value: 14.7476685
+        unit: m/s
+        rel_tol: 1.0e-06
+      hold_down:
+        value: 179.157896
+        unit: N/m
+        rel_tol: 1.0e-06
+      safety:
+        value: 0.241659697
+        unit: '1'
+        rel_tol: 1.0e-06
+      guard_force:
+        value: 585.0
+        unit: N/m
+        rel_tol: 1.0e-06
+- id: Z-9106-B1
+  title: Wind exactly at the limit
+  kind: boundary
+  source: Holding and driving moment are equal.
+  inputs:
+    belt_line_mass: 12 kg/m
+    belt_width: 1000 mm
+    wind_speed: 17.714762205573 m/s
+    lift_coefficient: 0.6
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hold_down:
+        value: 0.0
+        unit: N/m
+        abs_tol: 1.0e-06
+- id: Z-9106-B2
+  title: Belt parked with load
+  kind: boundary
+  source: '88 kg/m of material: about 2.9 times the critical speed.'
+  inputs:
+    belt_line_mass: 12 kg/m
+    belt_width: 1000 mm
+    wind_speed: 15 m/s
+    lift_coefficient: 0.6
+    load_line_mass: 88 kg/m
+  expect:
+    no_warnings: true
+    results:
+      lift_speed:
+        value: 51.1381136
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-9106-R1
+  title: Guard without coefficient
+  kind: reject
+  source: Its height alone is not enough.
+  inputs:
+    belt_line_mass: 12 kg/m
+    belt_width: 1000 mm
+    wind_speed: 15 m/s
+    lift_coefficient: 0.6
+    guard_height: 1 m
+  expect_error: missing_input

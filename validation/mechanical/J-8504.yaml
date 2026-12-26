@@ -1,0 +1,363 @@
+calculation: mechanical/J-8504
+cases:
+- id: J-8504-V1
+  title: Joists of 60 by 200 mm over 3 m
+  kind: hand_calculation
+  source: w = 2.5·0.4 = 1 kN/m, M = 1.125 kN·m, f = 6·1.125e6/(60·200²) = 2.8125 MPa.
+  inputs:
+    span: 3 m
+    spacing: 400 mm
+    width: 60 mm
+    depth: 200 mm
+    dead_load: 0.5 kN/m**2
+    live_load: 2 kN/m**2
+    bending_strength: 12 MPa
+    shear_strength: 0.64 MPa
+    modulus: 9800 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.387436224
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 2.8125
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.1625
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 3.2286352
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 8.33333333
+        unit: mm
+        rel_tol: 1.0e-06
+      board_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      guide_depth:
+        value: 170.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_rows:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 1.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8504-boards
+  title: Joists with boards of 25 mm on dwarf walls
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 3670:1989, 8.1, and IS 883:2016,
+    7.5
+  inputs:
+    span: 2 m
+    spacing: 450 mm
+    width: 50 mm
+    depth: 150 mm
+    dead_load: 0.4 kN/m**2
+    live_load: 3 kN/m**2
+    bending_strength: 8.5 MPa
+    shear_strength: 0.49 MPa
+    modulus: 5600 MPa
+    board_thickness: 25 mm
+    floor: ground
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.814285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 4.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.2601
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 4.52380952
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 5.55555556
+        unit: mm
+        rel_tol: 1.0e-06
+      board_stress:
+        value: 0.8262
+        unit: MPa
+        rel_tol: 1.0e-06
+      guide_depth:
+        value: 130.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_rows:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      line_load:
+        value: 1.53
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8504-dry
+  title: Without creep, 3.6 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 3670:1989, 8.1, and IS 883:2016,
+    7.5
+  inputs:
+    span: 3.6 m
+    spacing: 300 mm
+    width: 70 mm
+    depth: 225 mm
+    dead_load: 0.6 kN/m**2
+    live_load: 2 kN/m**2
+    bending_strength: 12 MPa
+    shear_strength: 0.64 MPa
+    modulus: 9800 MPa
+    board_thickness: 28 mm
+    creep: 'no'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.261970845
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 2.13942857
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.117
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.61970845
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      board_stress:
+        value: 0.223852041
+        unit: MPa
+        rel_tol: 1.0e-06
+      guide_depth:
+        value: 194.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_rows:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 0.78
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8504-longest
+  title: Largest span of 4 m
+  kind: boundary
+  source: 'Strutting: one row.'
+  inputs:
+    span: 4 m
+    spacing: 350 mm
+    width: 75 mm
+    depth: 250 mm
+    dead_load: 0.5 kN/m**2
+    live_load: 2 kN/m**2
+    bending_strength: 18 MPa
+    shear_strength: 1.05 MPa
+    modulus: 12600 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.256
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 2.24
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.1225
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.84444444
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 11.1111111
+        unit: mm
+        rel_tol: 1.0e-06
+      board_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      guide_depth:
+        value: 210.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_rows:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 0.875
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8504-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 3670:1989, 8.1, and IS 883:2016,
+    7.5
+  inputs:
+    span: 3 m
+    spacing: 400 mm
+    width: 50 mm
+    depth: 150 mm
+    dead_load: 1 kN/m**2
+    live_load: 6 kN/m**2
+    bending_strength: 8.5 MPa
+    shear_strength: 0.49 MPa
+    modulus: 5600 MPa
+  expect:
+    warnings:
+    - overloaded
+    - too_soft
+    results:
+      utilization:
+        value: 5.14285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 16.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.756
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 42.8571429
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 8.33333333
+        unit: mm
+        rel_tol: 1.0e-06
+      board_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      guide_depth:
+        value: 170.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_rows:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 2.8
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8504-unusual
+  title: Long span, wide spacing, thick joist
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 3670:1989, 8.1, and IS 883:2016,
+    7.5
+  inputs:
+    span: 4.5 m
+    spacing: 500 mm
+    width: 100 mm
+    depth: 275 mm
+    dead_load: 0.5 kN/m**2
+    live_load: 1.5 kN/m**2
+    bending_strength: 18 MPa
+    shear_strength: 1.05 MPa
+    modulus: 12600 MPa
+  expect:
+    warnings:
+    - long_span
+    - unusual_spacing
+    - proportions
+    results:
+      utilization:
+        value: 0.244512719
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 2.00826446
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.107727273
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 3.05640898
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 12.5
+        unit: mm
+        rel_tol: 1.0e-06
+      board_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      guide_depth:
+        value: 230.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_rows:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 1.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8504-deep
+  title: Joist deeper than 300 mm
+  kind: reject
+  source: It needs a form factor.
+  inputs:
+    span: 3 m
+    spacing: 400 mm
+    width: 60 mm
+    depth: 320 mm
+    dead_load: 0.5 kN/m**2
+    live_load: 2 kN/m**2
+    bending_strength: 12 MPa
+    shear_strength: 0.64 MPa
+    modulus: 9800 MPa
+  expect_error: out_of_scope
+- id: J-8504-short
+  title: Span below 2 depths
+  kind: reject
+  source: No beam.
+  inputs:
+    span: 0.4 m
+    spacing: 400 mm
+    width: 60 mm
+    depth: 200 mm
+    dead_load: 0.5 kN/m**2
+    live_load: 2 kN/m**2
+    bending_strength: 12 MPa
+    shear_strength: 0.64 MPa
+    modulus: 9800 MPa
+  expect_error: out_of_scope

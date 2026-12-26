@@ -1,0 +1,16 @@
+---
+/** Section of a reinforced masonry member with its forces. Slots: b (width), d (depth), As (bars), z (lever arm). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 272" role="img" aria-label="On the left a masonry section with concrete infill and bars near the bottom. On the right the pressure at the top and the pull of the bars.">
+  <Defs />
+  <rect x="70" y="50" width="130" height="180" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="100" y="180" width="70" height="36" fill="#c9d3d8" stroke="#14232b" stroke-width="2" /><path d="M70 66 H200 M70 82 H200 M70 98 H200 M70 114 H200 M70 130 H200 M70 146 H200 M70 162 H200" fill="none" stroke="#c9a48e" stroke-width="1" /><circle cx="116" cy="200" r="5" fill="#14232b" /><circle cx="135" cy="200" r="5" fill="#14232b" /><circle cx="154" cy="200" r="5" fill="#14232b" />
+  <rect x="280" y="50" width="54" height="44" fill="#b3402a" fill-opacity=".18" stroke="#b3402a" stroke-width="1.5" /><path d="M280 44 V236" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="378" y1="72" x2="338" y2="72" marker-end="url(#ah)" /><line x1="282" y1="200" x2="336" y2="200" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70" y1="30" x2="200" y2="30" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="226" y1="50" x2="226" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="260" y1="72" x2="260" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M70 24 V46 M200 24 V46 M204 50 H232 M160 200 H276 M254 72 H276 M120 206 L100 250" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.b} x={135} y={22} anchor="middle" /><Sym s={l.d} x={220} y={130} anchor="end" /><Sym s={l.z} x={254} y={146} anchor="end" /><Sym s={l.As} x={84} y={262} /></g>
+  <g class="note"></g>
+</svg>

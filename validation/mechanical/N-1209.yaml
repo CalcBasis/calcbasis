@@ -1,0 +1,186 @@
+calculation: mechanical/N-1209
+cases:
+- id: N-1209-V1
+  title: Office with fresh and return air
+  kind: published
+  source: 'Equations 3.8.2-1 to 3.8.2-3 of the standard: the same excess divided by the concentration of the air that the
+    filter sees.'
+  inputs:
+    volume: 300 m**3
+    outdoor_level: 150 ug/m**3
+    limit: 35 ug/m**3
+    source: 2000 ug/h
+    leak_changes: 0.2 1/h
+    penetration: 0.8
+    fresh_changes: 1.0 1/h
+    return_changes: 4.0 1/h
+  expect:
+    no_warnings: true
+    results:
+      excess:
+        value: 41600.0
+        unit: ug/h
+        rel_tol: 1.0e-06
+      return_cadr:
+        value: 1188.57143
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fresh_cadr:
+        value: 277.333333
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply_cadr:
+        value: 717.241379
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      return_efficiency:
+        value: 0.99047619
+        unit: '1'
+        rel_tol: 1.0e-06
+      fresh_efficiency:
+        value: 0.924444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      supply_efficiency:
+        value: 0.47816092
+        unit: '1'
+        rel_tol: 1.0e-06
+      unfiltered_level:
+        value: 150.555556
+        unit: ug/m**3
+        rel_tol: 1.0e-06
+- id: N-1209-V2
+  title: Room without fresh air
+  kind: published
+  source: 'Equation 3.8.2-1: only leaks and an air cleaner.'
+  inputs:
+    volume: 300 m**3
+    outdoor_level: 150 ug/m**3
+    limit: 35 ug/m**3
+    source: 2000 ug/h
+    leak_changes: 0.2 1/h
+    penetration: 0.8
+    fresh_changes: 0 1/h
+    return_changes: 3.0 1/h
+  expect:
+    no_warnings: true
+    results:
+      excess:
+        value: 7100.0
+        unit: ug/h
+        rel_tol: 1.0e-06
+      return_cadr:
+        value: 202.857143
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      return_efficiency:
+        value: 0.225396825
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1209-V3
+  title: Supply air filter of a system with much return air
+  kind: hand_calculation
+  source: The equation of the supply air follows the derivation in the explanation, not the printed equation 3.8.2-4.
+  inputs:
+    volume: 300 m**3
+    outdoor_level: 150 ug/m**3
+    limit: 35 ug/m**3
+    source: 2000 ug/h
+    leak_changes: 0.2 1/h
+    penetration: 0.8
+    fresh_changes: 1.0 1/h
+    return_changes: 8.0 1/h
+  expect:
+    no_warnings: true
+    results:
+      supply_cadr:
+        value: 870.697674
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply_efficiency:
+        value: 0.32248062
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1209-B1
+  title: Clean outdoor air
+  kind: boundary
+  source: Nothing comes from outside, so no filter in the fresh air.
+  inputs:
+    volume: 300 m**3
+    outdoor_level: 0 ug/m**3
+    limit: 35 ug/m**3
+    source: 20000 ug/h
+    leak_changes: 0.2 1/h
+    penetration: 0.8
+    fresh_changes: 1.0 1/h
+    return_changes: 4.0 1/h
+  expect:
+    results:
+      excess:
+        value: 7400.0
+        unit: ug/h
+        rel_tol: 1.0e-06
+      return_cadr:
+        value: 211.428571
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1209-P1
+  title: Already below the limit
+  kind: hand_calculation
+  source: Little source and clean air outside.
+  inputs:
+    volume: 300 m**3
+    outdoor_level: 20 ug/m**3
+    limit: 35 ug/m**3
+    source: 0 ug/h
+    leak_changes: 0.2 1/h
+    penetration: 0.8
+    fresh_changes: 1.0 1/h
+    return_changes: 4.0 1/h
+  expect:
+    warnings:
+    - no_filter_needed
+    results:
+      excess:
+        value: 0.0
+        unit: ug/h
+        abs_tol: 1.0e-09
+      return_cadr:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+- id: N-1209-P2
+  title: No position is enough
+  kind: hand_calculation
+  source: A strong source needs more clean air than the air flows carry.
+  inputs:
+    volume: 300 m**3
+    outdoor_level: 150 ug/m**3
+    limit: 35 ug/m**3
+    source: 2000000 ug/h
+    leak_changes: 0.2 1/h
+    penetration: 0.8
+    fresh_changes: 1.0 1/h
+    return_changes: 4.0 1/h
+  expect:
+    warnings:
+    - one_filter_not_enough
+    results:
+      excess:
+        value: 2039600.0
+        unit: ug/h
+        rel_tol: 1.0e-06
+- id: N-1209-R1
+  title: Sealed room
+  kind: reject
+  source: No leaks and no fresh air.
+  inputs:
+    volume: 300 m**3
+    outdoor_level: 150 ug/m**3
+    limit: 35 ug/m**3
+    source: 2000 ug/h
+    leak_changes: 0 1/h
+    penetration: 0.8
+    fresh_changes: 0 1/h
+    return_changes: 4.0 1/h
+  expect_error: out_of_scope

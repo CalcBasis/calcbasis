@@ -1,0 +1,98 @@
+calculation: mechanical/U-7001
+cases:
+- id: U-7001-V1
+  title: Water and air at 0.05 m/s in 0.5 m
+  kind: hand_calculation
+  source: The correlations of the review put to numbers one by one.
+  inputs:
+    gas_velocity: 0.05 m/s
+    column_diameter: 0.5 m
+    clear_height: 3 m
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+  expect:
+    no_warnings: true
+    results:
+      holdup:
+        value: 0.107401597
+        unit: '1'
+        rel_tol: 1.0e-06
+      holdup_hughmark:
+        value: 0.111168793
+        unit: '1'
+        rel_tol: 1.0e-06
+      holdup_hikita_1974:
+        value: 0.12353991
+        unit: '1'
+        rel_tol: 1.0e-06
+      holdup_hikita_1980:
+        value: 0.10472289
+        unit: '1'
+        rel_tol: 1.0e-06
+      holdup_kumar:
+        value: 0.180454807
+        unit: '1'
+        rel_tol: 1.0e-06
+      holdup_reilly:
+        value: 0.152734764
+        unit: '1'
+        rel_tol: 1.0e-06
+      holdup_schumpe:
+        value: 0.142073727
+        unit: '1'
+        rel_tol: 1.0e-06
+      aerated_height:
+        value: 3.36097397
+        unit: m
+        rel_tol: 1.0e-06
+- id: U-7001-V2
+  title: Electrolyte in a wide column at 0.2 m/s
+  kind: hand_calculation
+  source: Factor 0.25; Kumar left out above 0.10 m/s.
+  inputs:
+    gas_velocity: 0.2 m/s
+    column_diameter: 2 m
+    electrolyte: 'yes'
+    ionic_factor: 1.1
+    liquid_density: 1100 kg/m**3
+    liquid_viscosity: 1.5 mPa*s
+    surface_tension: 75 mN/m
+    gas_density: 6 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      holdup:
+        value: 0.252574569
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7001-B1
+  title: Narrow column
+  kind: boundary
+  source: Reilly is left out below 0.15 m.
+  inputs:
+    gas_velocity: 0.05 m/s
+    column_diameter: 0.1 m
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+  expect:
+    warnings:
+    - narrow_column
+    results:
+      holdup:
+        value: 0.107401597
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7001-R1
+  title: Gas denser than the liquid
+  kind: reject
+  source: No bubbles rise.
+  inputs:
+    gas_velocity: 0.05 m/s
+    column_diameter: 0.5 m
+    gas_density: 1200 kg/m**3
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+  expect_error: out_of_scope

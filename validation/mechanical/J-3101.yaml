@@ -1,0 +1,186 @@
+calculation: mechanical/J-3101
+cases:
+- id: J-3101-V1
+  title: Prefabricated lintel under 1.6 m of masonry
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 5.5.2.3, 6.6.4
+    and 6.7.4
+  inputs:
+    load: 30 kN/m
+    opening: 2 m
+    height: 1.6 m
+    width: 175 mm
+    bar_area: 101 mm**2
+    bar_strength: 435 MPa
+    strength: 2.4 MPa
+    unit_group: group_1
+    shear_strength: 0.12 MPa
+    bearing: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      moment_resistance:
+        value: 48.3285
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment:
+        value: 19.8375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      effective_span:
+        value: 2.3
+        unit: m
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 1100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 1430.0
+        unit: mm
+        rel_tol: 1.0e-06
+      masonry_limit:
+        value: 343.5432
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_height:
+        value: 715.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 30.03
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.999000999
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3101-high
+  title: 'High wall: the lever arm stops at 0.7 of the span'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 5.5.2.3, 6.6.4
+    and 6.7.4
+  inputs:
+    load: 60 kN/m
+    opening: 1.5 m
+    height: 3 m
+    width: 240 mm
+    bar_area: 157 mm**2
+    bar_strength: 435 MPa
+    strength: 1.5 MPa
+    unit_group: other
+  expect:
+    no_warnings: true
+    results:
+      moment_resistance:
+        value: 82.4662125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment:
+        value: 22.3171875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      effective_span:
+        value: 1.725
+        unit: m
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 1207.5
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 1569.75
+        unit: mm
+        rel_tol: 1.0e-06
+      masonry_limit:
+        value: 266.124427
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_height:
+        value: 784.875
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.270622196
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3101-strong
+  title: 'Many bars in weak masonry of half the span: the masonry governs, overloaded, short bearing'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 5.5.2.3, 6.6.4
+    and 6.7.4
+  inputs:
+    load: 120 kN/m
+    opening: 2 m
+    height: 1.15 m
+    width: 115 mm
+    bar_area: 800 mm**2
+    bar_strength: 435 MPa
+    strength: 1.0 MPa
+    unit_group: other
+    bearing: 90 mm
+  expect:
+    warnings:
+    - overloaded
+    - short_bearing
+    results:
+      moment_resistance:
+        value: 49.349352
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment:
+        value: 79.35
+        unit: kN*m
+        rel_tol: 1.0e-06
+      effective_span:
+        value: 2.3
+        unit: m
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 920.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 1196.0
+        unit: mm
+        rel_tol: 1.0e-06
+      masonry_limit:
+        value: 49.349352
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_height:
+        value: 598.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.60792385
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3101-low
+  title: Masonry lower than half the span
+  kind: reject
+  source: ''
+  inputs:
+    load: 30 kN/m
+    opening: 2 m
+    height: 1 m
+    width: 175 mm
+    bar_area: 101 mm**2
+    bar_strength: 435 MPa
+    strength: 2.4 MPa
+    unit_group: group_1
+    shear_strength: 0.12 MPa
+    bearing: 150 mm
+  expect_error: out_of_scope

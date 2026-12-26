@@ -1,0 +1,225 @@
+calculation: mechanical/J-4004
+cases:
+- id: J-4004-V1
+  title: Brick wall, ratio of 4
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), Table
+    7.2.6 and its commentary
+  inputs:
+    masonry: brick
+    shear_strength: 0.14 MPa
+    stress: 0.56 MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 0.1904
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 1.36
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      theory_factor:
+        value: 1.39443338
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4004-exam
+  title: 'Perforated brick with 210 and 70 kN/m on a wall of 240 mm: 0.26 MPa'
+  kind: published
+  source: Class 2 structural engineer examination of China 2012, morning paper, question 31, read 2026-12-26 (m.fwdebook.qq.com/read/1027048584/9)
+  inputs:
+    masonry: brick
+    shear_strength: 0.17 MPa
+    stress: 1.0208333333333333 MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 0.26
+        unit: MPa
+        rel_tol: 0.025
+- id: J-4004-block
+  title: Block wall, ratio of 6
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), Table
+    7.2.6 and its commentary
+  inputs:
+    masonry: block
+    shear_strength: 0.09 MPa
+    stress: 0.54 MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 0.2124
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 2.36
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      theory_factor:
+        value: 2.38
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4004-zero
+  title: No vertical stress
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), Table
+    7.2.6 and its commentary
+  inputs:
+    masonry: brick
+    shear_strength: 0.17 MPa
+    stress: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 0.136
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      theory_factor:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4004-end
+  title: End of the table for blocks
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), Table
+    7.2.6 and its commentary
+  inputs:
+    masonry: block
+    shear_strength: 0.05 MPa
+    stress: 0.8 MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 0.196
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 3.92
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      theory_factor:
+        value: 3.92
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4004-beyond-brick
+  title: Beyond the table for brick
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), Table
+    7.2.6 and its commentary
+  inputs:
+    masonry: brick
+    shear_strength: 0.11 MPa
+    stress: 1.43 MPa
+  expect:
+    warnings:
+    - table_end
+    results:
+      strength:
+        value: 0.2255
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 2.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      theory_factor:
+        value: 2.10818511
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4004-beyond-block
+  title: Beyond the table for blocks
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), Table
+    7.2.6 and its commentary
+  inputs:
+    masonry: block
+    shear_strength: 0.05 MPa
+    stress: 1.0 MPa
+  expect:
+    warnings:
+    - table_end
+    results:
+      strength:
+        value: 0.196
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 3.92
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      theory_factor:
+        value: 3.92
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4004-low-block
+  title: Block with little stress
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), Table
+    7.2.6 and its commentary
+  inputs:
+    masonry: block
+    shear_strength: 0.08 MPa
+    stress: 0.04 MPa
+  expect:
+    warnings:
+    - below_table
+    results:
+      strength:
+        value: 0.0892
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 1.115
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      theory_factor:
+        value: 1.115
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4004-minus
+  title: Tension in the wall
+  kind: reject
+  source: The rule is for walls in compression.
+  inputs:
+    masonry: brick
+    shear_strength: 0.14 MPa
+    stress: -0.1 MPa
+  expect_error: out_of_scope

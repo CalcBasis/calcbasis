@@ -1,0 +1,1068 @@
+calculation: mechanical/J-7505
+cases:
+- id: J-7505-V1
+  title: 4 in split ring at 30 degrees, group B
+  kind: hand_calculation
+  source: 'P = 5260 lb, Q = 3660 lb: N'' = 5260·3660/(5260·0.25 + 3660·0.75) = 4741 lb.'
+  inputs:
+    connector: split_ring_4
+    parallel_value: 23.3976456963 kN
+    cross_value: 16.2804911119 kN
+    species_group: B
+    angle: 30 deg
+    force: 13.3446648458 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.632674687
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_value:
+        value: 21.0924589
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 21.0924589
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 23.3976457
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 16.2804911
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 7.0
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-short-end
+  title: 4 in split ring near the end and the edge
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine, from the printed equations of NDS 2024, 13.2 and 13.3: C
+    = 0.63 + 0.37·(5 - 3.5)/3.5.'
+  inputs:
+    connector: split_ring_4
+    parallel_value: 23.3976456963 kN
+    cross_value: 16.2804911119 kN
+    species_group: B
+    factor: 1.15
+    unloaded_edge: 2.75 in
+    end_distance: 5 in
+    spacing: 9 in
+    connectors: 2
+    force: 26.6893296916 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.628921777
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_value:
+        value: 42.4366443
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 21.2183221
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 21.2183221
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 18.7225648
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 0.788571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 9.0
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-compression
+  title: 2 1/2 in split ring in a compression member
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: split_ring_2_5
+    parallel_value: 12.1436450097 kN
+    cross_value: 8.62954993361 kN
+    species_group: B
+    factor: 1.25
+    unloaded_edge: 1.6 in
+    end_distance: 3 in
+    member: compression
+    spacing: 5 in
+    connectors: 3
+    group_factor: 0.95
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 31.6143451
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 11.0927527
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 11.0927527
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 7.88276196
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 0.730769231
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 0.730769231
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 6.75
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-sloped-row
+  title: Row at an angle, force at 40 degrees
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: split_ring_4
+    parallel_value: 22.9528235347 kN
+    cross_value: 15.9691155988 kN
+    species_group: B
+    angle: 40 deg
+    unloaded_edge: 2.6 in
+    loaded_edge: 3 in
+    end_distance: 6 in
+    spacing: 6 in
+    spacing_angle: 30 deg
+    connectors: 2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 33.2547713
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 16.6273857
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 20.5263822
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 13.0946748
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 0.894285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 0.82
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 6.14486123
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-across
+  title: Force across the grain, small ring
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: split_ring_2_5
+    parallel_value: 10.1864274989 kN
+    cross_value: 7.20611901672 kN
+    species_group: C
+    angle: 90 deg
+    loaded_edge: 2 in
+    end_distance: 4 in
+    spacing: 3.9 in
+    spacing_angle: 90 deg
+    connectors: 2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 11.0493825
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 5.52469125
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 7.80959442
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 5.52469125
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 0.766666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 0.766666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 4.25
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-across-row
+  title: Force across the grain, row along the grain
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: split_ring_2_5
+    parallel_value: 10.1864274989 kN
+    cross_value: 7.20611901672 kN
+    species_group: C
+    angle: 90 deg
+    spacing: 3.5 in
+    connectors: 2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 14.412238
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 7.20611902
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 10.1864275
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 7.20611902
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 3.5
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-plate-steel
+  title: 4 in shear plate with steel sides
+  kind: hand_calculation
+  source: The limit of 4400 lb governs. Worked out in Python apart from the engine, from the printed equations of
+    NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: shear_plate_4_bolt_3_4
+    parallel_value: 19.3942462425 kN
+    cross_value: 13.5225937104 kN
+    species_group: B
+    factor: 1.15
+    side_plate: steel
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 19.5721751
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 19.5721751
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 19.5721751
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 15.5509828
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 9.0
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.11
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-plate-large
+  title: 4 in shear plate, 7/8 in bolt, loaded edge
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: shear_plate_4_bolt_7_8
+    parallel_value: 19.3942462425 kN
+    cross_value: 13.5225937104 kN
+    species_group: B
+    factor: 1.6
+    angle: 60 deg
+    side_plate: steel
+    loaded_edge: 3 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 20.8469676
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 20.8469676
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 26.6893297
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 19.4292626
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 0.898
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 5.0
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.11
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-plate-small
+  title: 2 5/8 in shear plate with lag screws in wood
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: shear_plate_2_625
+    parallel_value: 11.8767517127 kN
+    cross_value: 8.27369220438 kN
+    species_group: B
+    angle: 20 deg
+    penetration: 4
+    loaded_edge: 2 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 9.24967504
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 9.24967504
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 9.89729309
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 6.19147967
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 0.898
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 5.71
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-plate-small-steel
+  title: 2 5/8 in shear plate with lag screws and steel
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: shear_plate_2_625
+    parallel_value: 11.8767517127 kN
+    cross_value: 8.27369220438 kN
+    species_group: C
+    side_plate: steel
+    penetration: 4
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 11.8767517
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 11.8767517
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 11.8767517
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 8.2736922
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 6.75
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-lag-A
+  title: Split ring with a lag screw, group A
+  kind: hand_calculation
+  source: Table 13.2.3 of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: split_ring_4
+    parallel_value: 22.2411080763 kN
+    cross_value: 15.5687756534 kN
+    species_group: A
+    penetration: 5
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 19.4609696
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 19.4609696
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 19.4609696
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 13.6226787
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 9.0
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-lag-B
+  title: Split ring with a lag screw, group B
+  kind: hand_calculation
+  source: Table 13.2.3 of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: split_ring_4
+    parallel_value: 22.2411080763 kN
+    cross_value: 15.5687756534 kN
+    species_group: B
+    penetration: 6
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 19.7698738
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 19.7698738
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 19.7698738
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 13.8389117
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 9.0
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 0.888888889
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-lag-C
+  title: Split ring with a lag screw, group C
+  kind: hand_calculation
+  source: Table 13.2.3 of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: split_ring_4
+    parallel_value: 22.2411080763 kN
+    cross_value: 15.5687756534 kN
+    species_group: C
+    penetration: 7
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 19.4609696
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 19.4609696
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 19.4609696
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 13.6226787
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 9.0
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-lag-D
+  title: Split ring with a lag screw, group D
+  kind: hand_calculation
+  source: Table 13.2.3 of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: split_ring_4
+    parallel_value: 22.2411080763 kN
+    cross_value: 15.5687756534 kN
+    species_group: D
+    penetration: 8
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 19.6748264
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 19.6748264
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 19.6748264
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 13.7723785
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 9.0
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 0.884615385
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-square-end
+  title: 'Square end: 0.6 of Q'''
+  kind: hand_calculation
+  source: 0.6·3660 = 2196 lb in any direction.
+  inputs:
+    connector: split_ring_4
+    parallel_value: 23.3976456963 kN
+    cross_value: 16.2804911119 kN
+    species_group: B
+    cut_angle: 90 deg
+    force: 8.89644323052 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.910746812
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_value:
+        value: 9.76829467
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 9.76829467
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 23.3976457
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 16.2804911
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-sloped-end
+  title: Sloping end, force at an angle
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: split_ring_4
+    parallel_value: 23.3976456963 kN
+    cross_value: 16.2804911119 kN
+    species_group: B
+    factor: 1.15
+    angle: 25 deg
+    cut_angle: 60 deg
+    end_grain_factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 11.7216552
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 11.7216552
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 24.2165633
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 16.8503083
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: split_ring_4
+    parallel_value: 23.3976456963 kN
+    cross_value: 16.2804911119 kN
+    species_group: B
+    force: 31.1375513068 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.33079848
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_value:
+        value: 23.3976457
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 23.3976457
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 23.3976457
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 16.2804911
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 9.0
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-lowest
+  title: Lowest distances
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 13.2 and 13.3
+  inputs:
+    connector: split_ring_4
+    parallel_value: 23.3976456963 kN
+    cross_value: 16.2804911119 kN
+    species_group: B
+    angle: 90 deg
+    unloaded_edge: 2.5 in
+    loaded_edge: 2.5 in
+    end_distance: 3.5 in
+    spacing: 5 in
+    spacing_angle: 90 deg
+    connectors: 2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_value:
+        value: 16.2804911
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_value:
+        value: 8.14024556
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_strength:
+        value: 11.6988228
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_strength:
+        value: 8.14024556
+        unit: kN
+        rel_tol: 1.0e-06
+      parallel_geometry:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_geometry:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 6.0
+        unit: in
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7505-edge
+  title: Edge distance too small
+  kind: reject
+  source: 13.2 and 13.3 set the limits.
+  inputs:
+    connector: split_ring_4
+    parallel_value: 23.3976456963 kN
+    cross_value: 16.2804911119 kN
+    species_group: B
+    unloaded_edge: 2 in
+  expect_error: out_of_scope
+- id: J-7505-end
+  title: End distance too small
+  kind: reject
+  source: 13.2 and 13.3 set the limits.
+  inputs:
+    connector: split_ring_4
+    parallel_value: 23.3976456963 kN
+    cross_value: 16.2804911119 kN
+    species_group: B
+    end_distance: 3 in
+  expect_error: out_of_scope
+- id: J-7505-close
+  title: Spacing too small
+  kind: reject
+  source: 13.2 and 13.3 set the limits.
+  inputs:
+    connector: split_ring_4
+    parallel_value: 23.3976456963 kN
+    cross_value: 16.2804911119 kN
+    species_group: B
+    spacing: 4 in
+  expect_error: out_of_scope
+- id: J-7505-short-lag
+  title: Lag screw too short
+  kind: reject
+  source: 13.2 and 13.3 set the limits.
+  inputs:
+    connector: split_ring_4
+    parallel_value: 23.3976456963 kN
+    cross_value: 16.2804911119 kN
+    species_group: B
+    penetration: 3
+  expect_error: out_of_scope
+- id: J-7505-cut-distance
+  title: Distances for a cut end
+  kind: reject
+  source: 13.2 and 13.3 set the limits.
+  inputs:
+    connector: split_ring_4
+    parallel_value: 23.3976456963 kN
+    cross_value: 16.2804911119 kN
+    species_group: B
+    cut_angle: 90 deg
+    end_distance: 8 in
+  expect_error: out_of_scope
+- id: J-7505-side-factor
+  title: End grain factor for side grain
+  kind: reject
+  source: 13.2 and 13.3 set the limits.
+  inputs:
+    connector: split_ring_4
+    parallel_value: 23.3976456963 kN
+    cross_value: 16.2804911119 kN
+    species_group: B
+    end_grain_factor: 0.8
+  expect_error: out_of_scope

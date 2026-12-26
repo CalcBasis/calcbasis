@@ -1,0 +1,152 @@
+calculation: mechanical/Z-5012
+cases:
+- id: Z-5012-V1
+  title: 1 mm belt on 1 m drums
+  kind: cross_check
+  source: The best thickness is searched numerically.
+  inputs:
+    belt_thickness: 1 mm
+    belt_width: 1000 mm
+    drum_diameter: 1000 mm
+    belt_pull: 40 kN
+    allowed_stress: 350 MPa
+    temperature_rise: 180 K
+    expansion: 0.0000165 1/K
+    centre_distance: 30 m
+    speed: 0.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 219.560659
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_stress:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_stress:
+        value: 259.560659
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 707.968451
+        unit: mm
+        rel_tol: 1.0e-06
+      best_thickness:
+        value: 0.426796658
+        unit: mm
+        rel_tol: 1.0e-05
+      take_up_travel:
+        value: 89.1
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_force:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bends_per_day:
+        value: 1368.28512
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5012-V2
+  title: Narrow strip
+  kind: hand_calculation
+  source: 'Without the stiffness across the width: 200000·0.5/400.5.'
+  inputs:
+    belt_thickness: 0.5 mm
+    belt_width: 100 mm
+    drum_diameter: 400 mm
+    belt_pull: 3 kN
+    poisson: 0
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 249.68789
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_stress:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Z-5012-B1
+  title: Drum just large enough
+  kind: boundary
+  source: The total stress equals the allowed one.
+  inputs:
+    belt_thickness: 1 mm
+    belt_width: 1000 mm
+    drum_diameter: 1000 mm
+    belt_pull: 40 kN
+    allowed_stress: 259.560659121 MPa
+    temperature_rise: 180 K
+    expansion: 0.0000165 1/K
+    centre_distance: 30 m
+    speed: 0.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      least_diameter:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5012-B2
+  title: Drum too small
+  kind: boundary
+  source: 250 MPa are allowed.
+  inputs:
+    belt_thickness: 1 mm
+    belt_width: 1000 mm
+    drum_diameter: 1000 mm
+    belt_pull: 40 kN
+    allowed_stress: 250 MPa
+    temperature_rise: 180 K
+    expansion: 0.0000165 1/K
+    centre_distance: 30 m
+    speed: 0.5 m/s
+  expect:
+    warnings:
+    - drum_too_small
+    results:
+      least_diameter:
+        value: 1045.57248
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5012-B3
+  title: Pull above the allowed stress
+  kind: boundary
+  source: No drum helps.
+  inputs:
+    belt_thickness: 1 mm
+    belt_width: 1000 mm
+    drum_diameter: 1000 mm
+    belt_pull: 40 kN
+    allowed_stress: 30 MPa
+    temperature_rise: 180 K
+    expansion: 0.0000165 1/K
+    centre_distance: 30 m
+    speed: 0.5 m/s
+  expect:
+    warnings:
+    - pull_too_high
+    results:
+      tension_stress:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Z-5012-R1
+  title: Thick plate on a small drum
+  kind: reject
+  source: 150 mm on 1000 mm is no belt.
+  inputs:
+    belt_thickness: 150 mm
+    belt_width: 1000 mm
+    drum_diameter: 1000 mm
+    belt_pull: 40 kN
+    allowed_stress: 350 MPa
+    temperature_rise: 180 K
+    expansion: 0.0000165 1/K
+    centre_distance: 30 m
+    speed: 0.5 m/s
+  expect_error: out_of_scope

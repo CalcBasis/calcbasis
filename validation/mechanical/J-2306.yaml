@@ -1,0 +1,116 @@
+calculation: mechanical/J-2306
+cases:
+- id: J-2306-V1
+  title: Infill wall of 200 mm, 3 m between floors
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.3.2
+  inputs:
+    load: 4 kPa
+    wall_thickness: 200 mm
+    span: 3 m
+    strength: 2 MPa
+    vertical_stress: 0.15 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 8.88888889
+        unit: kPa
+        rel_tol: 1.0e-06
+      thrust:
+        value: 60.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      rise:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2306-thin
+  title: Wall of 100 mm over 2 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.3.2
+  inputs:
+    load: 3 kPa
+    wall_thickness: 100 mm
+    span: 2 m
+    strength: 3.2 MPa
+    vertical_stress: 0.1 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 8.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      thrust:
+        value: 48.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      rise:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2306-long
+  title: Longer than 20 thicknesses with a deflection, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.3.2
+  inputs:
+    load: 5 kPa
+    wall_thickness: 150 mm
+    span: 4 m
+    strength: 2.5 MPa
+    vertical_stress: 0.05 MPa
+    deflection: 20 mm
+  expect:
+    warnings:
+    - outside_conditions
+    - overloaded
+    results:
+      utilization:
+        value: 1.66956522
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2.99479167
+        unit: kPa
+        rel_tol: 1.0e-06
+      thrust:
+        value: 56.25
+        unit: kN/m
+        rel_tol: 1.0e-06
+      rise:
+        value: 115.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 26.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2306-flat
+  title: The deflection uses up the rise
+  kind: reject
+  source: ''
+  inputs:
+    load: 4 kPa
+    wall_thickness: 200 mm
+    span: 3 m
+    strength: 2 MPa
+    vertical_stress: 0.15 MPa
+    deflection: 180 mm
+  expect_error: out_of_scope

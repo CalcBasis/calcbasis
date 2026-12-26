@@ -1,0 +1,167 @@
+calculation: mechanical/N-8006
+cases:
+- id: N-8006-V1
+  title: Eight cylinders for ammonia
+  kind: published
+  source: 'NPTEL lecture 18, question 8: efficiency 0.6885, displacement 0.6235 m³/s, bore 0.162 m with stroke 0.8 of it.'
+  inputs:
+    suction_pressure: 88.45 kPa
+    discharge_pressure: 1167 kPa
+    clearance: 0.05
+    exponent: 1.304
+    bore: 162 mm
+    stroke: 129.6 mm
+    cylinders: 8
+    speed: 1750 rpm
+    wanted_flow: 0.4293 m**3/s
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.6885
+        unit: '1'
+        rel_tol: 0.002
+      needed_displacement:
+        value: 0.6235
+        unit: m**3/s
+        rel_tol: 0.002
+      needed_bore:
+        value: 162.0
+        unit: mm
+        rel_tol: 0.002
+      displacement:
+        value: 0.6235
+        unit: m**3/s
+        rel_tol: 0.002
+      limiting_ratio:
+        value: 52.9875648
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8006-V2
+  title: Spacer that lowers the capacity
+  kind: published
+  source: 'NPTEL lecture 18, question 6: with 0.03 and 0.086 of clearance the efficiencies are as 2.5 to 2.0.'
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 500 kPa
+    clearance: 0.086
+    exponent: 1.116
+  expect:
+    no_warnings: true
+    results:
+      clearance_efficiency:
+        value: 0.722485414
+        unit: '1'
+        rel_tol: 0.0015
+- id: N-8006-V3
+  title: Refrigerator with superheat and leakage
+  kind: published
+  source: 'NPTEL lecture 19, question 3: 0.85·305/320 - 0.04 = 0.77; 1.7693e-4 m³/s need 2.298e-4 m³/s, bore 1.963 cm with
+    stroke 0.8 of it. The clearance is chosen to give 0.85.'
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 400 kPa
+    clearance: 0.05937384297734812
+    exponent: 1.1
+    suction_temperature: 32 degC
+    cylinder_temperature: 47 degC
+    leakage: 0.04
+    bore: 19.63 mm
+    stroke: 15.704 mm
+    speed: 2900 rpm
+    wanted_flow: 0.00017693 m**3/s
+  expect:
+    no_warnings: true
+    results:
+      clearance_efficiency:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.77
+        unit: '1'
+        rel_tol: 0.001
+      needed_displacement:
+        value: 0.0002298
+        unit: m**3/s
+        rel_tol: 0.002
+      needed_bore:
+        value: 19.63
+        unit: mm
+        rel_tol: 0.001
+- id: N-8006-V4
+  title: High pressure ratio
+  kind: hand_calculation
+  source: 'ε = 0.08 at ratio 10 and γ = 1.2: 1 - 0.08·(6.813 - 1) = 0.535; with 0.05 of leakage 0.485.'
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 1000 kPa
+    clearance: 0.08
+    exponent: 1.2
+    leakage: 0.05
+  expect:
+    warnings:
+    - low_efficiency
+    results:
+      efficiency:
+        value: 0.484966345
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8006-B1
+  title: No clearance
+  kind: boundary
+  source: Without clearance and losses the efficiency is 1.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 1000 kPa
+    clearance: 0
+    exponent: 1.2
+  expect:
+    results:
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8006-R1
+  title: Above the limiting ratio
+  kind: reject
+  source: ε = 0.3, γ = 1 gives a limit of 4.33.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 450 kPa
+    clearance: 0.3
+    exponent: 1
+  expect_error: out_of_scope
+- id: N-8006-R2
+  title: No compression
+  kind: reject
+  source: Discharge below suction.
+  inputs:
+    suction_pressure: 88.45 kPa
+    discharge_pressure: 80 kPa
+    clearance: 0.05
+    exponent: 1.304
+  expect_error: out_of_scope
+- id: N-8006-R3
+  title: One temperature only
+  kind: reject
+  source: The cylinder temperature is missing.
+  inputs:
+    suction_pressure: 88.45 kPa
+    discharge_pressure: 1167 kPa
+    clearance: 0.05
+    exponent: 1.304
+    suction_temperature: 20 degC
+  expect_error: missing_input
+- id: N-8006-R4
+  title: Vapour that cools
+  kind: reject
+  source: The cylinder is colder than the flange.
+  inputs:
+    suction_pressure: 88.45 kPa
+    discharge_pressure: 1167 kPa
+    clearance: 0.05
+    exponent: 1.304
+    suction_temperature: 20 degC
+    cylinder_temperature: 10 degC
+  expect_error: out_of_scope

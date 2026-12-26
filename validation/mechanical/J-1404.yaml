@@ -1,0 +1,148 @@
+calculation: mechanical/J-1404
+cases:
+- id: J-1404-V1
+  title: Leaves of 190 and 90 mm with 80 mm between
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 6.4.3 and 6.4.4
+  inputs:
+    inner_leaf: 190 mm
+    outer_leaf: 90 mm
+    cavity: 80 mm
+    effective_height: 3.0 m
+    intensity: '7'
+    support_spacing: 3.0 m
+  expect:
+    no_warnings: true
+    results:
+      effective_thickness:
+        value: 210.23796
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 14.2695448
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 190000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      total_thickness:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1404-brick
+  title: Leaves of 240 and 115 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 6.4.3 and 6.4.4
+  inputs:
+    inner_leaf: 240 mm
+    outer_leaf: 115 mm
+    cavity: 100 mm
+    effective_height: 3.3 m
+  expect:
+    no_warnings: true
+    results:
+      effective_thickness:
+        value: 266.129668
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.3999704
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 240000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 9.0
+        unit: m
+        rel_tol: 1.0e-06
+      total_thickness:
+        value: 455.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1404-limit
+  title: Cavity of 120 mm and supports 3 m apart at intensity 8
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 6.4.3 and 6.4.4
+  inputs:
+    inner_leaf: 190 mm
+    outer_leaf: 90 mm
+    cavity: 120 mm
+    effective_height: 2.8 m
+    intensity: '8'
+    support_spacing: 3.0 m
+  expect:
+    no_warnings: true
+    results:
+      effective_thickness:
+        value: 210.23796
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 13.3182418
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 190000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      total_thickness:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1404-wide
+  title: Wide cavity and far supports
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 6.4.3 and 6.4.4
+  inputs:
+    inner_leaf: 190 mm
+    outer_leaf: 90 mm
+    cavity: 150 mm
+    effective_height: 2.8 m
+    intensity: '9'
+    support_spacing: 3.6 m
+  expect:
+    warnings:
+    - wide_cavity
+    - far_supports
+    results:
+      effective_thickness:
+        value: 210.23796
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 13.3182418
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 190000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      total_thickness:
+        value: 430.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1404-zero
+  title: No outer leaf
+  kind: reject
+  source: ''
+  inputs:
+    inner_leaf: 190 mm
+    outer_leaf: 0 mm
+    cavity: 80 mm
+    effective_height: 3 m
+  expect_error: out_of_scope

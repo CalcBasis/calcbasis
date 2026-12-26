@@ -1,0 +1,338 @@
+calculation: mechanical/J-2004
+cases:
+- id: J-2004-V1
+  title: New wall of 240 mm, bricks MU10
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1, 3.2.3,
+    3.2.4 and D.0.1
+  inputs:
+    force: 40 kN
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 3.0 m
+    member: wall
+    masonry: fired_brick
+    unit_grade: MU10
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 73.5085714
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.544154229
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 0.737
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.415584416
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      permitted_slenderness:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2004-eccentric
+  title: Wall of concrete bricks with an eccentric load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1, 3.2.3,
+    3.2.4 and D.0.1
+  inputs:
+    force: 30 kN
+    eccentricity: 30 mm
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 2.8 m
+    member: wall
+    masonry: concrete_brick
+    unit_grade: MU15
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 58.1292324
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.516091453
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 0.902
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.268520105
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 11.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      permitted_slenderness:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2004-block
+  title: 'Column of blocks: factors 0.7 and A + 0.7'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1, 3.2.3,
+    3.2.4 and D.0.1
+  inputs:
+    force: 30 kN
+    height: 390 mm
+    width: 390 mm
+    effective_height: 3.0 m
+    member: column
+    masonry: aligned_block
+    unit_grade: MU10
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 79.5023485
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.377347343
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 0.85951327
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.608132422
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 7.69230769
+        unit: '1'
+        rel_tol: 1.0e-06
+      permitted_slenderness:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 0.656117
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2004-light
+  title: Wall of light blocks
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1, 3.2.3,
+    3.2.4 and D.0.1
+  inputs:
+    force: 50 kN
+    height: 190 mm
+    width: 1000 mm
+    effective_height: 2.4 m
+    member: wall
+    masonry: light_block
+    unit_grade: MU7.5
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 85.5063829
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.584751668
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 1.232
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.365287008
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.6315789
+        unit: '1'
+        rel_tol: 1.0e-06
+      permitted_slenderness:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2004-slender
+  title: Too slender while fresh
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1, 3.2.3,
+    3.2.4 and D.0.1
+  inputs:
+    force: 10 kN
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 3.6 m
+    member: wall
+    masonry: fired_brick
+    unit_grade: MU10
+  expect:
+    warnings:
+    - too_slender
+    results:
+      capacity:
+        value: 58.4727273
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.1710199
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 0.737
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.330578512
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      permitted_slenderness:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2004-over
+  title: Overloaded column
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1, 3.2.3,
+    3.2.4 and D.0.1
+  inputs:
+    force: 200 kN
+    height: 370 mm
+    width: 490 mm
+    effective_height: 3.0 m
+    member: column
+    masonry: fired_brick
+    unit_grade: MU15
+  expect:
+    warnings:
+    - overloaded
+    results:
+      capacity:
+        value: 90.547055
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.2087963
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 0.7949326
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.628269849
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.10810811
+        unit: '1'
+        rel_tol: 1.0e-06
+      permitted_slenderness:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 0.96943
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2004-limit
+  title: Height to thickness ratio of exactly 14
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1, 3.2.3,
+    3.2.4 and D.0.1
+  inputs:
+    force: 20 kN
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 3.36 m
+    member: wall
+    masonry: fired_brick
+    unit_grade: MU10
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 63.9942113
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.312528268
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 0.737
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.361794501
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      permitted_slenderness:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2004-grade
+  title: Grade that the table does not have
+  kind: reject
+  source: ''
+  inputs:
+    force: 20 kN
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 3 m
+    masonry: fired_brick
+    unit_grade: MU5
+  expect_error: invalid_value
+- id: J-2004-far
+  title: Eccentricity above 0.3 h
+  kind: reject
+  source: ''
+  inputs:
+    force: 20 kN
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 3 m
+    masonry: fired_brick
+    unit_grade: MU10
+    eccentricity: 80 mm
+  expect_error: out_of_scope

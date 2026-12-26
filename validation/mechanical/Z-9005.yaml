@@ -1,0 +1,123 @@
+calculation: mechanical/Z-9005
+cases:
+- id: Z-9005-V1
+  title: Limestone pile of 75 000 t
+  kind: hand_calculation
+  source: 20 t/min on 20 m/min are 1 t/m; 375 t/m make 375 layers.
+  inputs:
+    mass_flow: 1200 t/h
+    travel_speed: 20 m/min
+    pile_section: 250 m**2
+    bulk_density: 1500 kg/m**3
+    pile_length: 200 m
+    wanted_layers: 300
+    input_deviation: 3
+  expect:
+    no_warnings: true
+    results:
+      layer_mass:
+        value: 1000.0
+        unit: kg/m
+        rel_tol: 1.0e-06
+      layer_section:
+        value: 0.666666667
+        unit: m**2
+        rel_tol: 1.0e-06
+      layers:
+        value: 375.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pile_mass:
+        value: 75000.0
+        unit: t
+        rel_tol: 1.0e-06
+      fill_time:
+        value: 62.5
+        unit: h
+        rel_tol: 1.0e-06
+      pass_time:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+      needed_speed:
+        value: 16.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      output_deviation:
+        value: 0.154919334
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-9005-V2
+  title: Slow stacker
+  kind: hand_calculation
+  source: At 10 m/min half as many layers; 400 need 21.33 m/min.
+  inputs:
+    mass_flow: 1200 t/h
+    travel_speed: 10 m/min
+    pile_section: 250 m**2
+    bulk_density: 1500 kg/m**3
+    pile_length: 200 m
+    wanted_layers: 400
+  expect:
+    warnings:
+    - too_few_layers
+    results:
+      layers:
+        value: 187.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_speed:
+        value: 21.3333333
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: Z-9005-B1
+  title: Four layers halve the scatter
+  kind: boundary
+  source: Travel speed chosen for four layers.
+  inputs:
+    mass_flow: 1200 t/h
+    travel_speed: 0.213333333333333 m/min
+    pile_section: 250 m**2
+    bulk_density: 1500 kg/m**3
+    pile_length: 200 m
+    input_deviation: 2
+  expect:
+    no_warnings: true
+    results:
+      layers:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      output_deviation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-9005-B2
+  title: Pile full before one pass
+  kind: boundary
+  source: The stacker creeps at 0.01 m/min.
+  inputs:
+    mass_flow: 1200 t/h
+    travel_speed: 0.01 m/min
+    pile_section: 250 m**2
+    bulk_density: 1500 kg/m**3
+    pile_length: 200 m
+  expect:
+    warnings:
+    - not_one_pass
+    results:
+      layers:
+        value: 0.1875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-9005-R1
+  title: Stacker that stands still
+  kind: reject
+  source: The speed must be above zero.
+  inputs:
+    mass_flow: 1200 t/h
+    travel_speed: 0 m/min
+    pile_section: 250 m**2
+    bulk_density: 1500 kg/m**3
+    pile_length: 200 m
+  expect_error: out_of_scope

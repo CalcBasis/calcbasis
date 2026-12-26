@@ -1,0 +1,139 @@
+calculation: mechanical/N-5113
+cases:
+- id: N-5113-V1
+  title: Unit for 18 000 m³/h
+  kind: hand_calculation
+  source: 2.0 m² are needed; the chosen 1.8 by 1.2 m give 2.16 m² and 2.315 m/s, the coil with 0.75 free gives 3.09 m/s;
+    4.6 m of sections and 0.1 m of casing.
+  inputs:
+    air_flow: 18000 m**3/h
+    face_velocity: 2.5 m/s
+    inner_width: 1.8 m
+    inner_height: 1.2 m
+    sections: &id001
+    - length: 0.6 m
+      free_share: 1.0
+    - length: 0.8 m
+      free_share: 0.8
+    - length: 0.5 m
+      free_share: 1.0
+    - length: 1.2 m
+      free_share: 0.75
+    - length: 0.6 m
+      free_share: 1.0
+    - length: 0.9 m
+      free_share: 1.0
+  expect:
+    no_warnings: true
+    results:
+      needed_area:
+        value: 2.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      needed_height:
+        value: 1.11111111
+        unit: m
+        rel_tol: 1.0e-06
+      velocity:
+        value: 2.31481481
+        unit: m/s
+        rel_tol: 1.0e-06
+      highest_velocity:
+        value: 3.08641975
+        unit: m/s
+        rel_tol: 1.0e-06
+      total_length:
+        value: 4.7
+        unit: m
+        rel_tol: 1.0e-06
+      outer_width:
+        value: 1.9
+        unit: m
+        rel_tol: 1.0e-06
+      outer_height:
+        value: 1.3
+        unit: m
+        rel_tol: 1.0e-06
+      square_side:
+        value: 1.41421356
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-5113-V2
+  title: Section too small for the air
+  kind: hand_calculation
+  source: 'The same unit for 25 000 m³/h: 3.215 m/s are more than the 2.5 m/s of the design.'
+  inputs:
+    air_flow: 25000 m**3/h
+    face_velocity: 2.5 m/s
+    inner_width: 1.8 m
+    inner_height: 1.2 m
+    sections: *id001
+  expect:
+    warnings:
+    - too_fast
+    results:
+      needed_area:
+        value: 2.77777778
+        unit: m**2
+        rel_tol: 1.0e-06
+      velocity:
+        value: 3.21502058
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-5113-V3
+  title: Only the cross-section
+  kind: hand_calculation
+  source: Without the height only the area and the length are found.
+  inputs:
+    air_flow: 9000 m**3/h
+    face_velocity: 2 m/s
+    sections:
+    - length: 2.4 m
+      free_share: 1.0
+    panel: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      needed_area:
+        value: 1.25
+        unit: m**2
+        rel_tol: 1.0e-06
+      total_length:
+        value: 2.45
+        unit: m
+        rel_tol: 1.0e-06
+      square_side:
+        value: 1.11803399
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-5113-B1
+  title: Chosen cross-section exactly as designed
+  kind: boundary
+  source: 2.16 m² at 2.5 m/s is 19 440 m³/h.
+  inputs:
+    air_flow: 19440 m**3/h
+    face_velocity: 2.5 m/s
+    inner_width: 1.8 m
+    inner_height: 1.2 m
+    sections: *id001
+  expect:
+    results:
+      velocity:
+        value: 2.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 2.16
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-5113-R1
+  title: Height without width
+  kind: reject
+  source: Only the height is given.
+  inputs:
+    air_flow: 9000 m**3/h
+    inner_height: 1.0 m
+    sections:
+    - length: 2.0 m
+      free_share: 1.0
+  expect_error: missing_input

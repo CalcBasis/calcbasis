@@ -1,0 +1,134 @@
+calculation: mechanical/Z-5106
+cases:
+- id: Z-5106-P1
+  title: Worked example of the guide
+  kind: published
+  source: 'Forbo Siegling, Transilon calculation methods, ref. no. 304-2, page 17: 9570 N at the drive, 5220 N and
+    13920 N at the end drums, 8640 N at rest'
+  inputs:
+    effective_pull: 4350 N
+    pull_factor: 1.6
+    fitting_elongation: 0.9
+    relaxed_modulus: 8 N/mm
+    belt_width: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      greatest_pull:
+        value: 6960.0
+        unit: N
+        rel_tol: 1.0e-06
+      least_pull:
+        value: 2610.0
+        unit: N
+        rel_tol: 1.0e-06
+      drive_shaft_load:
+        value: 9570.0
+        unit: N
+        rel_tol: 1.0e-06
+      slack_shaft_load:
+        value: 5220.0
+        unit: N
+        rel_tol: 1.0e-06
+      tight_shaft_load:
+        value: 13920.0
+        unit: N
+        rel_tol: 1.0e-06
+      rest_other_load:
+        value: 8640.0
+        unit: N
+        rel_tol: 1.0e-06
+      initial_other_load:
+        value: 12960.0
+        unit: N
+        rel_tol: 1.0e-06
+      design_load:
+        value: 13920.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5106-V1
+  title: Drive with 210 deg and a snub roller with 60 deg
+  kind: cross_check
+  source: Vector sum of the two strands.
+  inputs:
+    effective_pull: 4350 N
+    pull_factor: 1.6
+    fitting_elongation: 0.9
+    relaxed_modulus: 8 N/mm
+    belt_width: 600 mm
+    drive_wrap: 210 deg
+    other_wrap: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      drive_shaft_load:
+        value: 9312.22004
+        unit: N
+        rel_tol: 1.0e-06
+      slack_shaft_load:
+        value: 2610.0
+        unit: N
+        rel_tol: 1.0e-06
+      tight_shaft_load:
+        value: 6960.0
+        unit: N
+        rel_tol: 1.0e-06
+      rest_drive_load:
+        value: 8345.59914
+        unit: N
+        rel_tol: 1.0e-06
+      design_load:
+        value: 12518.3987
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5106-B1
+  title: Tiny wrap
+  kind: boundary
+  source: At 1 deg only the difference of the pulls and a small side load are left.
+  inputs:
+    effective_pull: 4350 N
+    pull_factor: 1.6
+    fitting_elongation: 0.9
+    relaxed_modulus: 8 N/mm
+    belt_width: 600 mm
+    drive_wrap: 1 deg
+  expect:
+    no_warnings: true
+    results:
+      drive_shaft_load:
+        value: 4350.63598
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5106-B2
+  title: Belt fitted too loosely
+  kind: boundary
+  source: At 0.5 % the pull at rest is 2400 N, below the 2610 N that the slack side needs.
+  inputs:
+    effective_pull: 4350 N
+    pull_factor: 1.6
+    fitting_elongation: 0.5
+    relaxed_modulus: 8 N/mm
+    belt_width: 600 mm
+  expect:
+    warnings:
+    - fitted_too_loose
+    results:
+      rest_other_load:
+        value: 4800.0
+        unit: N
+        rel_tol: 1.0e-06
+      slack_shaft_load:
+        value: 5220.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5106-R1
+  title: C1 below one
+  kind: reject
+  source: No slack side pull.
+  inputs:
+    effective_pull: 4350 N
+    pull_factor: 0.8
+    fitting_elongation: 0.9
+    relaxed_modulus: 8 N/mm
+    belt_width: 600 mm
+  expect_error: out_of_scope

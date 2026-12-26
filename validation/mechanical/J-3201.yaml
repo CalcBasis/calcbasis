@@ -1,0 +1,339 @@
+calculation: mechanical/J-3201
+cases:
+- id: J-3201-V1
+  title: Column of 490 mm with mesh, both directions
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.1.2 and D.0.2
+  inputs:
+    force: 600 kN
+    height: 490 mm
+    width: 490 mm
+    effective_height: 4.2 m
+    other_effective_height: 4.2 m
+    strength: 1.69 MPa
+    bar_diameter: 4 mm
+    mesh_a: 50 mm
+    mesh_b: 50 mm
+    mesh_spacing: 195 mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 670.782578
+        unit: kN
+        rel_tol: 1.0e-06
+      mesh_strength:
+        value: 3.33973891
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.836521481
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.836521481
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.00257771705
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.57142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_capacity:
+        value: 670.782578
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.894477614
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3201-exam-strength
+  title: 'Wall of 240 mm with wires of 4 mm every 60 mm: answer 2.8 MPa'
+  kind: published
+  source: 'Registered structural engineer examination (China), question on brick walls with mesh: f_n = 2.8 MPa,
+    ρ = 0.175 %, f_y limited to 320 MPa'
+  inputs:
+    force: 200 kN
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 3.6 m
+    strength: 1.69 MPa
+    bar_diameter: 4 mm
+    mesh_a: 60 mm
+    mesh_b: 60 mm
+    mesh_spacing: 240 mm
+    bar_strength: 430 MPa
+  expect:
+    no_warnings: true
+    results:
+      mesh_strength:
+        value: 2.8
+        unit: MPa
+        rel_tol: 0.01
+      steel_ratio:
+        value: 0.00175
+        unit: '1'
+        rel_tol: 0.005
+- id: J-3201-exam-load
+  title: 'f_n of 3.5 MPa, 0.30 % of steel and a slenderness of 15: answer 510 kN per metre'
+  kind: published
+  source: 'Registered structural engineer examination (China), question on brick walls with mesh: factor 0.61 and
+    510 kN/m'
+  inputs:
+    force: 400 kN
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 3.6 m
+    strength: 1.58 MPa
+    bar_diameter: 4.370193722 mm
+    mesh_a: 50 mm
+    mesh_b: 50 mm
+    mesh_spacing: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 510.0
+        unit: kN
+        rel_tol: 0.006
+      factor:
+        value: 0.61
+        unit: '1'
+        rel_tol: 0.003
+      mesh_strength:
+        value: 3.5
+        unit: MPa
+        rel_tol: 0.0001
+- id: J-3201-table-a
+  title: Factor of the printed table for 0.1 %, slenderness 8, e/h = 0.1
+  kind: published
+  source: GB 50003-2011, Table D.0.2
+  inputs:
+    force: 50 kN
+    eccentricity: 24.0 mm
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 1.92 m
+    strength: 1.69 MPa
+    bar_diameter: 2.523132523 mm
+    mesh_a: 50 mm
+    mesh_b: 50 mm
+    mesh_spacing: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.67
+        unit: '1'
+        rel_tol: 0.009462686567164178
+- id: J-3201-table-b
+  title: Factor of the printed table for 0.5 %, slenderness 12, e/h = 0.15
+  kind: published
+  source: GB 50003-2011, Table D.0.2
+  inputs:
+    force: 50 kN
+    eccentricity: 36.0 mm
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 2.88 m
+    strength: 1.69 MPa
+    bar_diameter: 5.641895838 mm
+    mesh_a: 50 mm
+    mesh_b: 50 mm
+    mesh_spacing: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.39
+        unit: '1'
+        rel_tol: 0.01482051282051282
+- id: J-3201-table-c
+  title: Factor of the printed table for 1 %, slenderness 16, e/h = 0
+  kind: published
+  source: GB 50003-2011, Table D.0.2
+  inputs:
+    force: 50 kN
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 3.84 m
+    strength: 1.69 MPa
+    bar_diameter: 7.978845604 mm
+    mesh_a: 50 mm
+    mesh_b: 50 mm
+    mesh_spacing: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.39
+        unit: '1'
+        rel_tol: 0.01482051282051282
+- id: J-3201-table-d
+  title: Factor of the printed table for 0.7 %, slenderness 4, e/h = 0.17
+  kind: published
+  source: GB 50003-2011, Table D.0.2
+  inputs:
+    force: 50 kN
+    eccentricity: 40.800000000000004 mm
+    height: 240 mm
+    width: 1000 mm
+    effective_height: 0.96 m
+    strength: 1.69 MPa
+    bar_diameter: 6.675581181 mm
+    mesh_a: 50 mm
+    mesh_b: 50 mm
+    mesh_spacing: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.57
+        unit: '1'
+        rel_tol: 0.010771929824561405
+- id: J-3201-eccentric
+  title: Eccentric load on a column of concrete bricks
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.1.2 and D.0.2
+  inputs:
+    force: 300 kN
+    eccentricity: 60 mm
+    height: 490 mm
+    width: 490 mm
+    effective_height: 3.6 m
+    strength: 1.89 MPa
+    masonry: concrete_brick_or_block
+    bar_diameter: 3.5 mm
+    mesh_a: 60 mm
+    mesh_b: 40 mm
+    mesh_spacing: 180 mm
+    bar_strength: 300 MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 366.174483
+        unit: kN
+        rel_tol: 1.0e-06
+      mesh_strength:
+        value: 2.57176924
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.593012598
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.859530605
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.00222711285
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.08163265
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.819281555
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3201-little
+  title: Too little steel, too wide a mesh, overloaded small column
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 8.1.2 and D.0.2
+  inputs:
+    force: 900 kN
+    height: 370 mm
+    width: 490 mm
+    effective_height: 3.3 m
+    strength: 1.69 MPa
+    bar_diameter: 3 mm
+    mesh_a: 150 mm
+    mesh_b: 150 mm
+    mesh_spacing: 420 mm
+  expect:
+    warnings:
+    - little_steel
+    - mesh_size
+    - small_section
+    - overloaded
+    results:
+      capacity:
+        value: 294.880508
+        unit: kN
+        rel_tol: 1.0e-06
+      mesh_strength:
+        value: 1.83361566
+        unit: MPa
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.887033356
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.887033356
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.000224399475
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.91891892
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.05208373
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3201-far
+  title: e/h above 0.17
+  kind: reject
+  source: ''
+  inputs:
+    force: 300 kN
+    height: 490 mm
+    width: 490 mm
+    effective_height: 4.2 m
+    strength: 1.69 MPa
+    bar_diameter: 4 mm
+    mesh_a: 50 mm
+    mesh_b: 50 mm
+    mesh_spacing: 195 mm
+    eccentricity: 100 mm
+  expect_error: out_of_scope
+- id: J-3201-slender
+  title: Slenderness above 16
+  kind: reject
+  source: ''
+  inputs:
+    force: 300 kN
+    height: 490 mm
+    width: 490 mm
+    effective_height: 8 m
+    strength: 1.69 MPa
+    bar_diameter: 4 mm
+    mesh_a: 50 mm
+    mesh_b: 50 mm
+    mesh_spacing: 195 mm
+  expect_error: out_of_scope
+- id: J-3201-steel
+  title: More than 1 % of steel
+  kind: reject
+  source: ''
+  inputs:
+    force: 300 kN
+    height: 490 mm
+    width: 490 mm
+    effective_height: 4.2 m
+    strength: 1.69 MPa
+    bar_diameter: 8 mm
+    mesh_a: 50 mm
+    mesh_b: 50 mm
+    mesh_spacing: 195 mm
+  expect_error: out_of_scope

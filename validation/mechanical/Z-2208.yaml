@@ -1,0 +1,187 @@
+calculation: mechanical/Z-2208
+cases:
+- id: Z-2208-V1
+  title: 800 m belt with three flows
+  kind: hand_calculation
+  source: The lowest flow runs at the least speed of 0.6 m/s.
+  inputs:
+    operation: &id001
+    - flow: 1000 t/h
+      hours: 2000 h
+    - flow: 500 t/h
+      hours: 3000 h
+    - flow: 100 t/h
+      hours: 1000 h
+    full_speed: 3 m/s
+    design_flow: 1000 t/h
+    least_speed: 0.6 m/s
+    length: 800 m
+    lift: 10 m
+    friction: 0.02
+    length_coefficient: 1.1
+    moving_mass: 60 kg/m
+    special_force: 2 kN
+    efficiency_fixed: 0.92
+    efficiency_controlled: 0.9
+  expect:
+    no_warnings: true
+    results:
+      fixed_energy:
+        value: 535.943851
+        unit: MWh
+        rel_tol: 1.0e-06
+      controlled_energy:
+        value: 453.125743
+        unit: MWh
+        rel_tol: 1.0e-06
+      saving:
+        value: 82.8181084
+        unit: MWh
+        rel_tol: 1.0e-06
+      saving_share:
+        value: 0.154527584
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 1.85
+        unit: m/s
+        rel_tol: 1.0e-06
+      mean_filling:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-2208-V2
+  title: Level belt at half flow
+  kind: cross_check
+  source: With equal efficiencies half of the empty running friction is saved, whatever the load.
+  inputs:
+    operation:
+    - flow: 500 t/h
+      hours: 5000 h
+    full_speed: 4 m/s
+    design_flow: 1000 t/h
+    least_speed: 1 m/s
+    length: 1000 m
+    friction: 0.02
+    length_coefficient: 1.09
+    moving_mass: 80 kg/m
+    efficiency_fixed: 0.9
+    efficiency_controlled: 0.9
+  expect:
+    no_warnings: true
+    results:
+      saving:
+        value: 190.031084
+        unit: MWh
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 2.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-2208-B1
+  title: Always full
+  kind: boundary
+  source: Only the loss of the converter is left.
+  inputs:
+    operation:
+    - flow: 1000 t/h
+      hours: 2000 h
+    full_speed: 3 m/s
+    design_flow: 1000 t/h
+    least_speed: 0.6 m/s
+    length: 800 m
+    lift: 10 m
+    friction: 0.02
+    length_coefficient: 1.1
+    moving_mass: 60 kg/m
+    special_force: 2 kN
+    efficiency_fixed: 0.92
+    efficiency_controlled: 0.9
+  expect:
+    warnings:
+    - no_saving
+    results:
+      fixed_energy:
+        value: 244.025617
+        unit: MWh
+        rel_tol: 1.0e-06
+      controlled_energy:
+        value: 249.448409
+        unit: MWh
+        rel_tol: 1.0e-06
+      saving_share:
+        value: -0.0222222222
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-2208-B2
+  title: Empty running only
+  kind: boundary
+  source: The controlled belt runs at the least speed.
+  inputs:
+    operation:
+    - flow: 0 t/h
+      hours: 1000 h
+    full_speed: 3 m/s
+    design_flow: 1000 t/h
+    least_speed: 0.6 m/s
+    length: 800 m
+    lift: 10 m
+    friction: 0.02
+    length_coefficient: 1.1
+    moving_mass: 60 kg/m
+    special_force: 2 kN
+    efficiency_fixed: 0.92
+    efficiency_controlled: 0.9
+  expect:
+    no_warnings: true
+    results:
+      fixed_energy:
+        value: 40.2907252
+        unit: MWh
+        rel_tol: 1.0e-06
+      controlled_energy:
+        value: 8.23721493
+        unit: MWh
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 0.6
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-2208-R1
+  title: Flow above the design flow
+  kind: reject
+  source: The belt would overflow.
+  inputs:
+    operation:
+    - flow: 1200 t/h
+      hours: 1000 h
+    full_speed: 3 m/s
+    design_flow: 1000 t/h
+    least_speed: 0.6 m/s
+    length: 800 m
+    lift: 10 m
+    friction: 0.02
+    length_coefficient: 1.1
+    moving_mass: 60 kg/m
+    special_force: 2 kN
+    efficiency_fixed: 0.92
+    efficiency_controlled: 0.9
+  expect_error: out_of_scope
+- id: Z-2208-R2
+  title: Downhill belt that feeds back
+  kind: reject
+  source: The drive brakes at full load.
+  inputs:
+    operation: *id001
+    full_speed: 3 m/s
+    design_flow: 1000 t/h
+    least_speed: 0.6 m/s
+    length: 800 m
+    lift: -60 m
+    friction: 0.02
+    length_coefficient: 1.1
+    moving_mass: 60 kg/m
+    special_force: 2 kN
+    efficiency_fixed: 0.92
+    efficiency_controlled: 0.9
+  expect_error: out_of_scope

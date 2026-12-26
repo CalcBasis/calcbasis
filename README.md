@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,803** in total: 5,128 open source, 675 closed source in the hosted service |
-| **Verification cases** | **35,197**: 2,448 from published literature, 13,401 hand calculations, 2,798 cross-checks, 7,362 boundary and 9,188 reject cases |
+| **Calculations** | **5,989** in total: 5,314 open source, 675 closed source in the hosted service |
+| **Verification cases** | **36,600**: 2,533 from published literature, 13,898 hand calculations, 2,841 cross-checks, 7,729 boundary and 9,599 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -696,42 +696,45 @@ range. More hydraulics are listed under process vessel sizing.
 </details>
 
 <details>
-<summary><b>⚗️ Chemical reactors</b> · 116 open, more being added</summary>
+<summary><b>⚗️ Chemical reactors</b> · 152 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Stoichiometry of reactors](https://calcbasis.com/calculations/mechanical/reaction-stoichiometry/) | 6 |
-| [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 12 |
-| [Reaction heat and equilibrium](https://calcbasis.com/calculations/mechanical/reaction-heat/) | 11 |
-| [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 17 |
-| [Heat and temperature of reactors](https://calcbasis.com/calculations/mechanical/reactor-heat/) | 14 |
-| [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 8 |
-| [Catalyst particles and beds](https://calcbasis.com/calculations/mechanical/catalyst-particles/) | 11 |
+| [Stoichiometry of reactors](https://calcbasis.com/calculations/mechanical/reaction-stoichiometry/) | 10 |
+| [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 17 |
+| [Reaction heat and equilibrium](https://calcbasis.com/calculations/mechanical/reaction-heat/) | 14 |
+| [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 20 |
+| [Heat and temperature of reactors](https://calcbasis.com/calculations/mechanical/reactor-heat/) | 15 |
+| [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 11 |
+| [Catalyst particles and beds](https://calcbasis.com/calculations/mechanical/catalyst-particles/) | 17 |
 | [Reaction safety](https://calcbasis.com/calculations/mechanical/reaction-safety/) | 11 |
-| [Reactors for waste gas and water](https://calcbasis.com/calculations/mechanical/treatment-reactors/) | 8 |
-| [Gas-solid and slurry reactors](https://calcbasis.com/calculations/mechanical/multiphase-reactors/) | 6 |
+| [Reactors for waste gas and water](https://calcbasis.com/calculations/mechanical/treatment-reactors/) | 13 |
+| [Gas-liquid, gas-solid and slurry reactors](https://calcbasis.com/calculations/mechanical/multiphase-reactors/) | 12 |
 | [Polymerization](https://calcbasis.com/calculations/mechanical/polymer-reactors/) | 7 |
 | [Electrochemical reactors](https://calcbasis.com/calculations/mechanical/electrochemical-reactors/) | 5 |
 
 Stoichiometry: conversion, yield and selectivity, limiting reactant, composition with change of volume, several
-reactions at once, recycle with purge, raw material for a yearly output. Heat and equilibrium: heat of reaction and
-equilibrium constants from the NASA gas data, adiabatic temperature rise, equilibrium conversion, water-gas shift.
-Rates: Arrhenius equation, order from tests with one or several reactants, units of rate constants, half-life,
-adsorption on a catalyst, loss of activity, approach to equilibrium, space velocity. Reactors: batch and its best time,
-semi-batch, stirred tanks alone and in series with their best sizes, start-up, plug flow also for gases that swell,
-laminar flow, recycle, sizes from measured rates, tubes, packed beds with pressure drop, series and parallel reactions.
-Temperature: cooling duty, adiabatic and cooled reactors, several steady states and their stability, beds with cooling
-or cold gas in between, best temperature, dosing limited by the cooling, reflux and loop cooling, scale-up. Real
-reactors: tracer tests with a pulse or a step, residence time distribution, tanks in series, axial dispersion, bypass
-and dead zones. Catalyst particles: effective diffusivity, Thiele modulus and effectiveness factor, apparent activation
-energy, Weisz-Prater and Mears criteria, mass transfer, proportions of a bed, coke burn-off. Solids and slurries:
-shrinking core and shrinking particle, mixed sizes, bubbles in fluidized beds, slurry reactors, hydrogenation. Safety:
-highest temperature after loss of cooling, time to maximum rate, severity grades and hazard classes, critical
-temperature and size by Semenov and Frank-Kamenetskii, phi factor, time left to act, quench and quench tank. Waste gas
-and water: SCR and SNCR against NOx, thermal and catalytic incinerators, explosive limit of waste gas, disinfection
-contact time. Polymers: Carothers equation, gel point, radical polymerization, initiator half-life, copolymer
+reactions at once, recycle with purge, raw material for a yearly output, independent reactions, mixing of feeds. Heat
+and equilibrium: heat of reaction and equilibrium constants from the NASA gas data, adiabatic temperature rise,
+equilibrium conversion, water-gas shift, sulfur dioxide oxidation, carbon formation. Rates: Arrhenius equation, order
+from tests with one or several reactants, Kissinger evaluation of DSC peaks, units of rate constants, half-life, enzyme
+and autocatalytic reactions, adsorption on a catalyst, loss of activity, approach to equilibrium, space velocity.
+Reactors: batch and its best time, semi-batch, stirred tanks alone and in series with their best sizes, start-up, plug
+flow also for gases that swell, laminar flow, recycle, sizes from measured rates, tubes, packed beds with pressure drop,
+series and parallel reactions. Temperature: cooling duty, adiabatic and cooled reactors, several steady states and their
+stability, beds with cooling or cold gas in between, best temperature, dosing limited by the cooling, reflux and loop
+cooling, scale-up. Real reactors: tracer tests with a pulse or a step, residence time distribution, tanks in series,
+axial dispersion, bypass and dead zones, segregation model, mixing time. Catalyst particles: effective diffusivity,
+Thiele modulus and effectiveness factor, apparent activation energy, Weisz-Prater and Mears criteria, mass transfer,
+proportions of a bed, dilution with inert packing, honeycombs, moving beds and risers, coke burn-off. Solids and
+slurries: shrinking core and shrinking particle, mixed sizes, limestone calcination, bubbles and conversion in fluidized
+beds, bubble columns, three-phase beds, slurry reactors, hydrogenation. Safety: highest temperature after loss of
+cooling, time to maximum rate, severity grades and hazard classes, critical temperature and size by Semenov and
+Frank-Kamenetskii, phi factor, time left to act, quench and quench tank. Waste gas and water: SCR and SNCR against NOx,
+thermal and catalytic incinerators, explosive limit of waste gas, disinfection contact time, ultraviolet and
+photochemical reactors. Polymers: Carothers equation, gel point, radical polymerization, initiator half-life, copolymer
 composition, heat. Electrolysis: law of Faraday, limiting current, recirculated tank, cell voltage, size of a plant.
 
 </details>
@@ -809,20 +812,22 @@ length of a field of boreholes for a ground source heat pump; the solar absorpta
 </details>
 
 <details>
-<summary><b>💨 Heating, ventilation and air conditioning</b> · 107 open, more being added</summary>
+<summary><b>💨 Heating, ventilation and air conditioning</b> · 159 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Thermal comfort and heat stress](https://calcbasis.com/calculations/mechanical/thermal-comfort/) | 8 |
+| [Thermal comfort and heat stress](https://calcbasis.com/calculations/mechanical/thermal-comfort/) | 9 |
 | [Heating and cooling loads of buildings](https://calcbasis.com/calculations/mechanical/building-loads/) | 11 |
-| [Ventilation and indoor air](https://calcbasis.com/calculations/mechanical/ventilation/) | 15 |
+| [Ventilation and indoor air](https://calcbasis.com/calculations/mechanical/ventilation/) | 22 |
 | [Room air distribution and ducts](https://calcbasis.com/calculations/mechanical/room-air-distribution/) | 18 |
 | [Smoke control in buildings](https://calcbasis.com/calculations/mechanical/smoke-control/) | 30 |
-| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 11 |
+| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 26 |
 | [Radiators and radiant surfaces](https://calcbasis.com/calculations/mechanical/heating-cooling-terminals/) | 7 |
-| [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 7 |
+| [Chilled and heating water systems](https://calcbasis.com/calculations/mechanical/hydronic-systems/) | 12 |
+| [Refrigeration, heat pumps and thermal storage](https://calcbasis.com/calculations/mechanical/refrigeration-heat-pumps/) | 16 |
+| [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 8 |
 
 Comfort: PMV and PPD, draughts, floors, layers of air and radiant asymmetry after ISO 7730, mean radiant and operative
 temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Loads after
@@ -908,38 +913,42 @@ compression from test data or in small steps with an equation of state, and the 
 </details>
 
 <details>
-<summary><b>🧱 Masonry and timber structures</b> · 148 open, more being added</summary>
+<summary><b>🧱 Masonry and timber structures</b> · 238 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 10 |
-| [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 9 |
-| [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 8 |
-| [Lintels, cantilevers and canopies in masonry](https://calcbasis.com/calculations/mechanical/masonry-lintels/) | 5 |
-| [Composite and reinforced masonry](https://calcbasis.com/calculations/mechanical/masonry-reinforced/) | 4 |
-| [Masonry walls to Eurocode 6](https://calcbasis.com/calculations/mechanical/masonry-eurocode/) | 6 |
+| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 15 |
+| [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 10 |
+| [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 11 |
+| [Lintels, cantilevers and canopies in masonry](https://calcbasis.com/calculations/mechanical/masonry-lintels/) | 10 |
+| [Composite and reinforced masonry](https://calcbasis.com/calculations/mechanical/masonry-reinforced/) | 11 |
+| [Masonry walls to Eurocode 6](https://calcbasis.com/calculations/mechanical/masonry-eurocode/) | 13 |
 | [Masonry walls to IS 1905](https://calcbasis.com/calculations/mechanical/masonry-india/) | 2 |
-| [Timber strengths and factors](https://calcbasis.com/calculations/mechanical/timber-material/) | 9 |
-| [Timber members](https://calcbasis.com/calculations/mechanical/timber-members/) | 20 |
-| [Timber joints to the Chinese code](https://calcbasis.com/calculations/mechanical/timber-joints/) | 13 |
-| [Timber joints to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-joints-en/) | 12 |
-| [Timber floors, walls and bracing to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-systems-en/) | 6 |
-| [Timber in fire](https://calcbasis.com/calculations/mechanical/timber-fire/) | 6 |
+| [Masonry buildings in earthquakes (GB/T 50011)](https://calcbasis.com/calculations/mechanical/masonry-seismic/) | 6 |
+| [Strengthening of masonry (GB 50702)](https://calcbasis.com/calculations/mechanical/masonry-strengthening/) | 11 |
+| [Timber strengths and factors](https://calcbasis.com/calculations/mechanical/timber-material/) | 10 |
+| [Timber members](https://calcbasis.com/calculations/mechanical/timber-members/) | 31 |
+| [Timber joints to the Chinese code](https://calcbasis.com/calculations/mechanical/timber-joints/) | 18 |
+| [Timber joints to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-joints-en/) | 16 |
+| [Timber floors, walls and bracing to Eurocode 5](https://calcbasis.com/calculations/mechanical/timber-systems-en/) | 14 |
+| [Timber in fire](https://calcbasis.com/calculations/mechanical/timber-fire/) | 9 |
 | [Light timber frames and cross-laminated timber](https://calcbasis.com/calculations/mechanical/timber-systems/) | 15 |
-| [Timber to the Indian code IS 883](https://calcbasis.com/calculations/mechanical/timber-india/) | 8 |
-| [Timber to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-nds/) | 6 |
-| [Timber joints to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-joints-nds/) | 5 |
-| [Timber walls and diaphragms to the American SDPWS](https://calcbasis.com/calculations/mechanical/timber-systems-us/) | 4 |
+| [Timber to the Indian code IS 883](https://calcbasis.com/calculations/mechanical/timber-india/) | 15 |
+| [Timber to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-nds/) | 10 |
+| [Timber joints to the American standard NDS](https://calcbasis.com/calculations/mechanical/timber-joints-nds/) | 6 |
+| [Timber walls and diaphragms to the American SDPWS](https://calcbasis.com/calculations/mechanical/timber-systems-us/) | 5 |
 
 Masonry to the Chinese code GB 50003, Eurocode 6 and the Indian code IS 1905: design strengths with their factors, the
 scheme of a building, slenderness, members under central, eccentric and local load, shear and bending, lintels,
-cantilevers and canopies, reinforced blockwork, walls under wind and basement walls. Timber to the Chinese code GB
-50005, Eurocode 5, the Indian code IS 883 and the American standards NDS, SDPWS and FDS: design strengths with load
-duration, moisture and size, beams, ties, columns, purlins, box and spaced columns, notches and deflection, joints
-with steps, nails, screws, bolts, dowels, staples and truss plates, light timber floors, roofs and shear walls,
-cross-laminated timber, vibration, fire and earthquake.
+wall beams, cantilevers and canopies, reinforced brickwork and blockwork, walls under wind, basement walls, masonry
+buildings in earthquakes to GB/T 50011 and the strengthening of old masonry to GB 50702 and JGJ 116. Timber to the Chinese code GB
+50005 and its glulam code GB/T 50708, Eurocode 5, the Indian code IS 883 and the American standards NDS, SDPWS and FDS: design strengths with load
+duration, moisture and size, beams, curved and tapered glulam, I-joists, ties, columns, purlins, box, built-up and
+spaced columns, notches and deflection, joints with steps, nails, screws, bolts, dowels, rings, staples and truss
+plates, frame corners, flitch beams, glued thin-webbed beams and stressed-skin panels, timber-concrete floors, light
+timber floors, roofs and shear walls, cross-laminated timber, vibration, fire and earthquake.
 
 </details>
 
@@ -1005,25 +1014,28 @@ blank sizes, vises, vacuum tables, expansion sleeves, clamp cylinders, chips and
 </details>
 
 <details>
-<summary><b>⛏️ Conveyors</b> · 86 open, more being added</summary>
+<summary><b>⛏️ Conveyors</b> · 150 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Bulk flow and conveyor capacity planning](https://calcbasis.com/calculations/mechanical/bulk-handling-basics/) | 3 |
-| [Belt conveyor capacity, resistance and power](https://calcbasis.com/calculations/mechanical/belt-conveyor-power/) | 9 |
-| [Belt conveyor tensions](https://calcbasis.com/calculations/mechanical/belt-conveyor-tension/) | 1 |
-| [Belt conveyor starting, stopping and vertical curves](https://calcbasis.com/calculations/mechanical/belt-conveyor-motion/) | 9 |
-| [Belt conveyor parts and transfer points](https://calcbasis.com/calculations/mechanical/belt-conveyor-parts/) | 10 |
-| [Screw conveyors](https://calcbasis.com/calculations/mechanical/screw-conveyors/) | 5 |
-| [Flight conveyors, apron conveyors and bucket elevators](https://calcbasis.com/calculations/mechanical/chain-conveyors-elevators/) | 8 |
-| [Roller conveyors](https://calcbasis.com/calculations/mechanical/roller-conveyors/) | 7 |
+| [Bulk flow and conveyor capacity planning](https://calcbasis.com/calculations/mechanical/bulk-handling-basics/) | 6 |
+| [Belt conveyor capacity, resistance and power](https://calcbasis.com/calculations/mechanical/belt-conveyor-power/) | 11 |
+| [Belt conveyor tensions](https://calcbasis.com/calculations/mechanical/belt-conveyor-tension/) | 3 |
+| [Belt conveyor starting, stopping and vertical curves](https://calcbasis.com/calculations/mechanical/belt-conveyor-motion/) | 13 |
+| [Belt conveyor parts and transfer points](https://calcbasis.com/calculations/mechanical/belt-conveyor-parts/) | 21 |
+| [Screw conveyors](https://calcbasis.com/calculations/mechanical/screw-conveyors/) | 8 |
+| [Flight conveyors, apron conveyors and bucket elevators](https://calcbasis.com/calculations/mechanical/chain-conveyors-elevators/) | 15 |
+| [Roller conveyors](https://calcbasis.com/calculations/mechanical/roller-conveyors/) | 8 |
 | [Modular belts and flat top chains](https://calcbasis.com/calculations/mechanical/modular-belts-chains/) | 5 |
-| [Flow and handling of unit loads](https://calcbasis.com/calculations/mechanical/unit-load-flow/) | 9 |
-| [Chutes and stockpiles](https://calcbasis.com/calculations/mechanical/chutes-stockpiles/) | 6 |
-| [Vibrating conveyors and feeders](https://calcbasis.com/calculations/mechanical/vibrating-conveyors-feeders/) | 8 |
-| [Pneumatic conveying](https://calcbasis.com/calculations/mechanical/pneumatic-conveying/) | 6 |
+| [Conveyor supports, galleries and safety](https://calcbasis.com/calculations/mechanical/conveyor-structures/) | 8 |
+| [Light belts for unit goods and bulk goods](https://calcbasis.com/calculations/mechanical/light-belt-conveyors/) | 6 |
+| [Stackers and reclaimers](https://calcbasis.com/calculations/mechanical/stockyard-machines/) | 3 |
+| [Flow and handling of unit loads](https://calcbasis.com/calculations/mechanical/unit-load-flow/) | 12 |
+| [Chutes and stockpiles](https://calcbasis.com/calculations/mechanical/chutes-stockpiles/) | 8 |
+| [Vibrating conveyors and feeders](https://calcbasis.com/calculations/mechanical/vibrating-conveyors-feeders/) | 15 |
+| [Pneumatic conveying](https://calcbasis.com/calculations/mechanical/pneumatic-conveying/) | 8 |
 
 Flow, load per metre and transit time of bulk material, the design flow from the yearly tonnage. Belt conveyors: cross
 section and capacity of flat and troughed belts, belt width for a flow and lump size, highest belt speed, resistance and
@@ -1037,7 +1049,12 @@ accumulation, transfers and stops.
 Chutes, stockpiles and feeders: sliding speed in a chute, corner lines, blocking, size and live capacity of piles, vibrating
 conveyors, rotary valves, belt feeders and the load of a hopper on them. Pneumatic conveying: air flow, saltation speed,
 pressure drop, stepped pipes and blow tanks. Modular plastic belts and flat top chains: pull, strength, shafts, sag and
-curves. Belt parts: idler speed, impact of lumps, pulley face and pressure, splices, belt rolls and belt length.
+curves. Belt parts: idler speed, impact of lumps, pulley face and pressure, splices, belt rolls and belt length. Two drive
+pulleys, start ramps, belt waves, pipe and side wall belts. Stringers, head frames, gallery loads, wind and pull cords.
+Pulley shafts, take-up screws and winches, belt scales, metal detectors and belts that run back.
+Spiral chutes, knife edges, overhead carriers, screw shafts, tube chains, apron pans and drives of vibrating conveyors.
+Curved chutes, pallet rollers, overhead chains and tracks, scraper chains, spiral elevators, table and venturi feeders, and conveyor stands.
+Horizontal curves, impact plates and the end discs of pulleys.
 
 </details>
 
@@ -1174,6 +1191,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 ```
 
 The local server runs the 5,128 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,314 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

@@ -1,0 +1,142 @@
+calculation: mechanical/U-6205
+cases:
+- id: U-6205-V1
+  title: Bed of 1.5 m
+  kind: cross_check
+  source: Balances of cloud and emulsion solved as a linear system.
+  inputs:
+    rate_constant: 5 1/s
+    bubble_velocity: 0.6 m/s
+    bubble_share: 0.15
+    minimum_porosity: 0.5
+    exchange_cloud: 5 1/s
+    exchange_emulsion: 3 1/s
+    bubble_solids: 0.005
+    cloud_solids: 0.2
+    emulsion_solids: 2.5
+    height: 1.5 m
+    bed_diameter: 2 m
+    particle_density: 1500 kg/m**3
+  expect:
+    warnings:
+    - bypass
+    results:
+      overall_factor:
+        value: 0.411130268
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_result:
+        value: 0.994137202
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_slow:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_fast:
+        value: 0.999996499
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_efficiency:
+        value: 0.151989009
+        unit: '1'
+        rel_tol: 1.0e-06
+      catalyst_mass:
+        value: 3004.14797
+        unit: kg
+        rel_tol: 1.0e-06
+- id: U-6205-V2
+  title: Height for 90 %
+  kind: cross_check
+  source: Same system; h = ln 10·u_b/(k·K_R).
+  inputs:
+    rate_constant: 5 1/s
+    bubble_velocity: 0.6 m/s
+    bubble_share: 0.15
+    minimum_porosity: 0.5
+    exchange_cloud: 5 1/s
+    exchange_emulsion: 3 1/s
+    bubble_solids: 0.005
+    cloud_solids: 0.2
+    emulsion_solids: 2.5
+    bed_diameter: 2 m
+    particle_density: 1500 kg/m**3
+    conversion: 0.9
+  expect:
+    warnings:
+    - bypass
+    results:
+      height_result:
+        value: 0.672074601
+        unit: m
+        rel_tol: 1.0e-06
+- id: U-6205-B1
+  title: Very slow reaction
+  kind: boundary
+  source: All solids work.
+  inputs:
+    rate_constant: 1e-6 1/s
+    bubble_velocity: 0.6 m/s
+    bubble_share: 0.15
+    minimum_porosity: 0.5
+    exchange_cloud: 5 1/s
+    exchange_emulsion: 3 1/s
+    bubble_solids: 0.005
+    cloud_solids: 0.2
+    emulsion_solids: 2.5
+    height: 1.5 m
+    bed_diameter: 2 m
+    particle_density: 1500 kg/m**3
+  expect:
+    results:
+      overall_factor:
+        value: 2.705
+        unit: '1'
+        rel_tol: 1.0e-05
+      contact_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: U-6205-B2
+  title: Very fast reaction
+  kind: boundary
+  source: 'Only the exchange counts: K_R = 0.005 + 5/500 and a little less.'
+  inputs:
+    rate_constant: 500 1/s
+    bubble_velocity: 0.6 m/s
+    bubble_share: 0.15
+    minimum_porosity: 0.5
+    exchange_cloud: 5 1/s
+    exchange_emulsion: 3 1/s
+    bubble_solids: 0.005
+    cloud_solids: 0.2
+    emulsion_solids: 2.5
+    height: 1.5 m
+    bed_diameter: 2 m
+    particle_density: 1500 kg/m**3
+  expect:
+    warnings:
+    - bypass
+    results:
+      overall_factor:
+        value: 0.0145370062
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6205-R1
+  title: No solids
+  kind: reject
+  source: Nothing reacts.
+  inputs:
+    rate_constant: 5 1/s
+    bubble_velocity: 0.6 m/s
+    bubble_share: 0.15
+    minimum_porosity: 0.5
+    exchange_cloud: 5 1/s
+    exchange_emulsion: 3 1/s
+    bubble_solids: 0
+    cloud_solids: 0
+    emulsion_solids: 0
+    height: 1.5 m
+    bed_diameter: 2 m
+    particle_density: 1500 kg/m**3
+  expect_error: invalid_value

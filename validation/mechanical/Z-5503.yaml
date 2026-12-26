@@ -1,0 +1,156 @@
+calculation: mechanical/Z-5503
+cases:
+- id: Z-5503-V1
+  title: Track with a rise and a descent
+  kind: cross_check
+  source: The pull is summed in small steps along the track.
+  inputs:
+    route:
+    - length: 20 m
+      rise: 0 m
+      load_share: 1
+      bend_factor: 1.04
+    - length: 8 m
+      rise: 4 m
+      load_share: 1
+      bend_factor: 1.02
+    - length: 30 m
+      rise: 0 m
+      load_share: 0.5
+      bend_factor: 1.04
+    - length: 8 m
+      rise: -4 m
+      load_share: 0
+      bend_factor: 1.02
+    chain_mass: 6 kg/m
+    carrier_mass: 5 kg
+    load_mass: 40 kg
+    spacing: 0.8 m
+    friction: 0.03
+    pretension: 500 N
+    speed: 6 m/min
+    efficiency: 0.7
+  expect:
+    no_warnings: true
+    results:
+      end_pull:
+        value: 3638.3251
+        unit: N
+        rel_tol: 1.0e-07
+      greatest_pull:
+        value: 4022.54238
+        unit: N
+        rel_tol: 1.0e-07
+      least_pull:
+        value: 500.0
+        unit: N
+        rel_tol: 1.0e-07
+      drive_force:
+        value: 3138.3251
+        unit: N
+        rel_tol: 1.0e-07
+      motor_power:
+        value: 0.448332157
+        unit: kW
+        rel_tol: 1.0e-07
+      lifted_mass:
+        value: 20.0
+        unit: kg*m/s
+        rel_tol: 1.0e-06
+      take_up_weight:
+        value: 101.971621
+        unit: kg
+        rel_tol: 1.0e-06
+      track_length:
+        value: 66.0
+        unit: m
+        rel_tol: 1.0e-06
+      carriers:
+        value: 82.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5503-B1
+  title: Level loop without bends
+  kind: boundary
+  source: 'Only friction: 0.03 · 100 m · 62.25 kg/m · g.'
+  inputs:
+    route:
+    - length: 100 m
+      rise: 0 m
+      load_share: 1
+      bend_factor: 1
+    chain_mass: 6 kg/m
+    carrier_mass: 5 kg
+    load_mass: 40 kg
+    spacing: 0.8 m
+    friction: 0.03
+    pretension: 500 N
+    speed: 6 m/min
+    efficiency: 0.7
+    allowed_pull: 2 kN
+  expect:
+    warnings:
+    - chain_overloaded
+    results:
+      drive_force:
+        value: 1831.39189
+        unit: N
+        rel_tol: 1.0e-06
+      greatest_pull:
+        value: 2331.39189
+        unit: N
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.16569594
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5503-B2
+  title: Loads that run down
+  kind: boundary
+  source: The descent drives the chain and leaves it slack.
+  inputs:
+    route:
+    - length: 10 m
+      rise: -6 m
+      load_share: 1
+      bend_factor: 1
+    chain_mass: 6 kg/m
+    carrier_mass: 5 kg
+    load_mass: 40 kg
+    spacing: 0.8 m
+    friction: 0.03
+    pretension: 100 N
+    speed: 6 m/min
+    efficiency: 0.7
+  expect:
+    warnings:
+    - chain_slack
+    - runs_down
+    results:
+      drive_force:
+        value: -3516.27242
+        unit: N
+        rel_tol: 1.0e-07
+      least_pull:
+        value: -3416.27242
+        unit: N
+        rel_tol: 1.0e-07
+- id: Z-5503-R1
+  title: Rise longer than the section
+  kind: reject
+  source: 10 m of rise do not fit into 8 m.
+  inputs:
+    route:
+    - length: 8 m
+      rise: 10 m
+      load_share: 1
+      bend_factor: 1
+    chain_mass: 6 kg/m
+    carrier_mass: 5 kg
+    load_mass: 40 kg
+    spacing: 0.8 m
+    friction: 0.03
+    pretension: 500 N
+    speed: 6 m/min
+    efficiency: 0.7
+  expect_error: invalid_value

@@ -1,0 +1,13 @@
+---
+/** Water passes a pipe, a basin and a second basin with a disinfectant. Slots: CT, LG, LV. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 220" role="img" aria-label="The logs of all steps add up.">
+  <Defs />
+
+  <rect x="20" y="96" width="110" height="26" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="160" y="60" width="100" height="100" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M193 60 V130 M227 90 V160" stroke="#14232b" stroke-width="2" /><rect x="290" y="60" width="90" height="100" fill="#dfeee0" stroke="#14232b" stroke-width="2" /><g stroke="#2f6f8f" stroke-width="2.5" fill="none"><line x1="130" y1="109" x2="156" y2="109" marker-end="url(#ah)" /><line x1="260" y1="109" x2="286" y2="109" marker-end="url(#ah)" /><line x1="380" y1="109" x2="446" y2="109" marker-end="url(#ah)" /><line x1="44" y1="60" x2="44" y2="92" marker-end="url(#ah)" /><line x1="335" y1="24" x2="335" y2="56" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.CT} x={210} y={184} anchor="middle" /><Sym s={l.LG} x={412} y={96} anchor="middle" /><Sym s={l.LV} x={412} y={134} anchor="middle" /></g><g class="note"><text x="44" y="50" text-anchor="middle">chlorine</text><text x="335" y="16" text-anchor="middle">other disinfectant</text><text x="75" y="144" text-anchor="middle">pipe</text></g>
+</svg>
