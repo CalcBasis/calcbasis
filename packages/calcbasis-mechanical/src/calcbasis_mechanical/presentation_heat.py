@@ -253,9 +253,64 @@ HEAT_SYMBOLS = {
     "ε_1m": r"\varepsilon_{1m}",
     "ε_2m": r"\varepsilon_{2m}",
     "Δt_i": r"\Delta t_i",
+    "R_w/R_d": r"R_w / R_d",
+    "ΔU_x": r"\Delta U_x",
+    "ΔU_g": r"\Delta U_g",
+    "ΔU_f": r"\Delta U_f",
+    "ΔU_b": r"\Delta U_b",
+    "ΔU_c": r"\Delta U_c",
+    "ΔU_h": r"\Delta U_h",
+    "ΔU_l": r"\Delta U_l",
+    "ΔU/U_s": r"\Delta U / U_s",
+    "χ": r"\chi",
+    "Δt_1": r"\Delta t_1",
+    "Δt_2": r"\Delta t_2",
+    "Δq": r"\Delta q",
+    "Δt": r"\Delta t",
+    "h_c1": r"h_{c1}",
+    "h_c2": r"h_{c2}",
+    "h_r1": r"h_{r1}",
+    "h_r2": r"h_{r2}",
 }
 
 HEAT = {
+    "mechanical/H-5016": {
+        "group": "insulation-gb50264",
+        "slug": "h-5016-insulation-material-gb",
+        "guidance": (
+            "Use this to choose a product and to find the conductivity for the thickness calculations to GB "
+            "50264, mechanical/H-5001 to mechanical/H-5012. Start with a guess of the outer surface "
+            "temperature and repeat once with the result. If the maker gives the conductivity at the "
+            "reference temperature, enter it. It is part of the hosted service."
+        ),
+    },
+    "mechanical/H-5017": {
+        "group": "insulation-gb50264",
+        "slug": "h-5017-design-climate-gb",
+        "guidance": (
+            "Use this for the air temperature, humidity and wind that the insulation calculations to GB "
+            "50264 ask for. The description of each result says for which design it is meant. For "
+            "condensation pass the dew point on to mechanical/H-5005. It is part of the hosted service."
+        ),
+    },
+    "mechanical/H-5018": {
+        "group": "insulation-gb50264",
+        "slug": "h-5018-permitted-heat-loss-gb",
+        "guidance": (
+            "Use this for the limit that mechanical/H-5003 needs, and to judge a heat loss from "
+            "mechanical/H-5012 or from a measurement on site. The limit is per square metre of the jacket, "
+            "so convert a loss per metre with the outer diameter. It is part of the hosted service."
+        ),
+    },
+    "mechanical/H-7406": {
+        "group": "building-thermal-gb",
+        "slug": "h-7406-cold-store-insulation-gb",
+        "guidance": (
+            "Use this for the insulation of cold stores in China. Choose the heat flux first: a low one "
+            "costs more insulation and less power. For the vapour barrier use mechanical/H-5202, for a "
+            "heated ground floor mechanical/N-8506. It is part of the hosted service."
+        ),
+    },
     "mechanical/H-4009": {
         "group": "thermal-radiation",
         "slug": "h-4009-solar-absorptance-table",
@@ -4008,6 +4063,229 @@ HEAT = {
             r"\Delta L_1 = \alpha_{\mathrm{L1}} L \left( \frac{T_0 + T_s}{2} - T_a \right) \quad \text{(one layer)}",
             r"\Delta L_1 = \alpha_{\mathrm{L1}} L \left( \frac{T_0 + T_1}{2} - T_a \right), \quad \Delta L_2 = \alpha_{\mathrm{L2}} L \left( \frac{T_1 + T_s}{2} - T_a \right)",
             r"\Delta L = \Delta L_0 - \Delta L_1, \quad \Delta L_o = \Delta L_1 - \Delta L_2",
+        ],
+    },
+    "mechanical/H-1009": {
+        "group": "heat-conduction",
+        "slug": "h-1009-porous-two-phase-conductivity",
+        "featured_case": "H-1009-V1",
+        "guidance": (
+            "Use this for filled resins, porous ceramics, foams and packed solids. Trust a model only "
+            "between the isotropic bounds, and measure when the two phases differ by more than ten times. "
+            "For grains with a gas between them use mechanical/H-3305."
+        ),
+        "formulas_latex": [
+            r"\alpha = \frac{k_2}{k_1}",
+            r"k_s = \frac{k_1}{1 + \upsilon_2 (1 / \alpha - 1)}, \quad k_p = k_1 [1 + \upsilon_2 (\alpha - 1)]",
+            r"\begin{gathered} k_a = k_1 \frac{\alpha + 2 + 2 \upsilon_2 (\alpha - 1)}{\alpha + 2 - \upsilon_2 (\alpha - 1)} \\ k_b = k_1 \frac{3 \alpha + 2 \alpha \upsilon_2 (\alpha - 1)}{3 \alpha - \upsilon_2 (\alpha - 1)} \end{gathered}",
+            r"k_M = k_1 \left[ 1 + \frac{3 \upsilon_2}{\frac{\alpha + 2}{\alpha - 1} - \upsilon_2} \right]",
+            r"\begin{gathered} k_B = k_1 \left[ \alpha A_B + \sqrt{\alpha^2 A_B^2 + \alpha / 2} \right] \\ A_B = \frac{1}{4} \left( 3 \upsilon_2 - 1 + \frac{2 - 3 \upsilon_2}{\alpha} \right) \end{gathered}",
+            r"k_{HC} = k_1 \frac{\alpha + (n - 1) - (n - 1)(1 - \alpha) \upsilon_2}{\alpha + (n - 1) + (1 - \alpha) \upsilon_2}, \quad n = \frac{3}{\psi}",
+            r"k_{LN} = k_1 \frac{1 + A B \upsilon_2}{1 - \left( 1 + \upsilon_2 \frac{1 - \upsilon_m}{\upsilon_m^2} \right) B \upsilon_2}, \quad B = \frac{\alpha - 1}{\alpha + A}",
+            r"\begin{gathered} k_L = k_1 \frac{2 k_1 + k_2 - 2 (k_1 - k_2) F}{2 k_1 + k_2 + (k_1 - k_2) F}, \quad G = \frac{(k_1 - k_2)^2}{(k_1 + k_2)^2 + k_1 k_2 / 2} \\ F = \frac{1}{2} \left[ \frac{2}{G} - 1 + 2 \upsilon_2 - \sqrt{\left( \frac{2}{G} - 1 + 2 \upsilon_2 \right)^2 - \frac{8 \upsilon_2}{G}} \right] \end{gathered}",
+        ],
+    },
+    "mechanical/H-3303": {
+        "group": "convection",
+        "slug": "h-3303-rotating-shaft-roll-cooling",
+        "featured_case": "H-3303-V1",
+        "guidance": (
+            "Use this for shafts, rolls and drums in still air or in a bath. When air blows across the "
+            "roll take mechanical/H-3003 and use the larger of the two; add the radiation of hot rolls."
+        ),
+        "formulas_latex": [
+            r"u = \pi D n, \quad Re = \frac{u D}{\nu}, \quad Gr = \frac{g \beta |t_s - t_f| D^3}{\nu^2}",
+            r"Nu = 0.11 \left[ (0.5 Re^2 + Gr) Pr \right]^{0.35} \quad (Re \le 8000)",
+            r"Nu = 0.076 Re^{0.7} \ (Re \le 65400), \quad Nu = 0.073 Re^{0.7} \ (Re \le 433000)",
+            r"Nu = 0.11 Re^{0.68} Pr^{0.4} \quad \text{(liquid)}",
+            r"h = \frac{Nu\, k}{D}, \quad Q = h \pi D L (t_s - t_f)",
+            r"n_c = 1.09 \sqrt{Gr} \frac{\nu}{\pi D^2}",
+        ],
+    },
+    "mechanical/H-3404": {
+        "group": "convection",
+        "slug": "h-3404-thermal-oil-glycol-properties",
+        "featured_case": "H-3404-V1",
+        "guidance": (
+            "Use this to feed the calculations of heat transfer and pressure loss with properties at the "
+            "mean temperature of the fluid. For the coldest day check the freezing point with some "
+            "margin."
+        ),
+        "formulas_latex": [
+            r"y = \sum_i \sum_j a_{ij} (T - T_0)^i (w - w_0)^j, \quad y = \rho,\ c,\ k,\ \ln \mu",
+            r"\begin{gathered} \mu = \exp \left( \frac{b_1}{T + b_2} - b_3 \right) \quad \text{(oil)} \\ p_v = \exp \left( \frac{d_1}{T + d_2} - d_3 \right) \quad \text{(oil)} \end{gathered}",
+            r"t_F = \sum_j f_j (w - w_0)^j - 273.15\ \mathrm{K}",
+            r"\nu = \frac{\mu}{\rho}, \quad Pr = \frac{\mu c}{k}, \quad V = \frac{1}{\rho}",
+        ],
+    },
+    "mechanical/H-4205": {
+        "group": "thermal-radiation",
+        "slug": "h-4205-soot-dust-flame-emissivity",
+        "featured_case": "H-4205-V1",
+        "guidance": (
+            "Use this for flames of oil, coal and tyres and for dusty kiln gas. Find the emissivity of "
+            "the clean gas with mechanical/H-4202 and the heat to the wall with mechanical/H-4203."
+        ),
+        "formulas_latex": [
+            r"\kappa_{\lambda} = \frac{C f_v}{\lambda}, \quad C = \frac{36 \pi n k}{(n^2 - k^2 + 2)^2 + 4 n^2 k^2}",
+            r"\varepsilon_s = 1 - \frac{90}{\pi^4} \sum_{j=0}^{\infty} \frac{1}{(1 + z + j)^4}, \quad z = \frac{C f_v L T}{c_2}",
+            r"\kappa_P = \frac{360 \zeta(5)}{\pi^4} \frac{C f_v T}{c_2}",
+            r"\varepsilon_d = 1 - \exp \left( -\frac{1.5 \varepsilon_p c_d L}{\rho_d d_d} \right)",
+            r"\varepsilon = 1 - (1 - \varepsilon_s)(1 - \varepsilon_d)(1 - \varepsilon_g)",
+            r"q = \varepsilon \sigma T^4, \quad T = t_f + 273.15\ \mathrm{K}",
+            r"f_v = \frac{c_s}{\rho_s}",
+        ],
+    },
+    "mechanical/H-6001": {
+        "group": "heating-supply",
+        "slug": "h-6001-buried-supply-return-pipes",
+        "featured_case": "H-6001-V1",
+        "guidance": (
+            "Use this for district heating lines with a supply and a return pipe, and for a steam pipe "
+            "beside its condensate pipe. For one pipe alone take mechanical/P-812, for the ground beside "
+            "the line mechanical/H-6003."
+        ),
+        "formulas_latex": [
+            r"H'_i = H_i + \frac{k_g}{h}",
+            r"R_i = \frac{\ln (D_i / d_i)}{2 \pi k_i} + \frac{\operatorname{arcosh} (2 H'_i / D_i)}{2 \pi k_g}",
+            r"R_m = \frac{1}{2 \pi k_g} \ln \sqrt{\frac{(H'_1 + H'_2)^2 + s^2}{(H_1 - H_2)^2 + s^2}}",
+            r"\begin{gathered} t_1 - t_g = q_1 R_1 + q_2 R_m \\ t_2 - t_g = q_1 R_m + q_2 R_2 \end{gathered}",
+            r"t_{Ji} = t_i - \frac{q_i \ln (D_i / d_i)}{2 \pi k_i}",
+            r"q = q_1 + q_2, \quad Q = q L, \quad x_n = 1 - \frac{q}{(t_1 - t_g) / R_1 + (t_2 - t_g) / R_2}",
+        ],
+    },
+    "mechanical/H-6003": {
+        "group": "heating-supply",
+        "slug": "h-6003-ground-temperature-buried-pipes",
+        "featured_case": "H-6003-V1",
+        "guidance": (
+            "Use this to find how far a cable, a water main or trees have to be from a hot line. Take the "
+            "heat losses from mechanical/H-6001 or mechanical/P-812."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} r_i = \sqrt{(x - x_i)^2 + (z - H_i)^2} \\ r'_i = \sqrt{(x - x_i)^2 + (z + H_i + 2 k_g / h)^2} \end{gathered}",
+            r"\Delta t_i = \frac{q_i}{2 \pi k_g} \ln \frac{r'_i}{r_i}",
+            r"\Delta t = \sum_i \Delta t_i, \quad t_p = t_g + \Delta t",
+            r"x_m = \frac{|\Delta t_i|_{max}}{\sum_i |\Delta t_i|}, \quad u = \frac{\Delta t}{\Delta t_a}",
+        ],
+    },
+    "mechanical/H-6004": {
+        "group": "heating-supply",
+        "slug": "h-6004-buried-steam-pipe-insulation",
+        "featured_case": "H-6004-V1",
+        "guidance": (
+            "Use this for steam pipes buried without a duct, with one or more inner layers that stand the "
+            "temperature. When the joint gets too hot, add to the inner layers and run it again."
+        ),
+        "formulas_latex": [
+            r"D = D_o + 2 s",
+            r"\begin{gathered} R_i = \sum \frac{\ln (D_i / D_{i-1})}{2 \pi k_i} + \frac{\ln (D / D_o)}{2 \pi k_o} \\ R_g = \frac{\operatorname{arcosh} (2 H' / D)}{2 \pi k_g}, \quad H' = H + \frac{k_g}{h} \end{gathered}",
+            r"q = \frac{t_s - t_g}{R_i + R_g}, \quad t_J = t_g + q R_g",
+            r"s = \min \{ s : t_J \le t_{J,max} \}",
+            r"t_o = t_J + \frac{q \ln (D / D_o)}{2 \pi k_o} \le f\, t_{lim}",
+        ],
+    },
+    "mechanical/H-7304": {
+        "group": "building-thermal",
+        "slug": "h-7304-yearly-condensation-drying",
+        "featured_case": "H-7304-V1",
+        "guidance": (
+            "Use this when mechanical/H-7302 shows condensation, to see if the water dries out in summer. "
+            "Enter twelve months from autumn on. When water gathers, add a vapour barrier on the warm "
+            "side."
+        ),
+        "formulas_latex": [
+            r"\theta_k = t_i - (t_i - t_e) \frac{R_i + \sum_{l \le k} d_l / k_l}{R_0}",
+            r"h_k = \sum_{l \le k} \frac{d_l}{\mu_l}, \quad p_i = \varphi_i p_s(t_i), \quad p_e = \varphi_e p_s(t_e)",
+            r"p_k \le p_s(\theta_k), \quad p_k = p_s(\theta_k) \ \text{if} \ m_k > 0",
+            r"\frac{dm_k}{d\tau} = \frac{p_{k-1} - p_k}{h_k - h_{k-1}} - \frac{p_k - p_{k+1}}{h_{k+1} - h_k}, \quad m_k \ge 0",
+            r"m_{max} = \max \sum_k m_k, \quad u = \frac{m_{max}}{m_a}",
+        ],
+    },
+    "mechanical/H-9103": {
+        "group": "electronics-cooling",
+        "slug": "h-9103-pin-fin-sink-fan",
+        "featured_case": "H-9103-V1",
+        "guidance": (
+            "Use this for heat sinks with round pins in a staggered pattern and a known flow of air. For "
+            "plate fins take mechanical/H-9102, which also gives the pressure loss."
+        ),
+        "formulas_latex": [
+            r"A_{min} = n_T H \min \left\{ S_T - D,\ 2 \left[ \sqrt{S_L^2 + S_T^2 / 4} - D \right] \right\}, \quad Re = \frac{V D}{A_{min} \nu}",
+            r"Nu = 0.76 \left( \frac{H}{D} \right)^{-0.11} \left( \frac{S_L}{D} \right)^{0.16} \left( \frac{S_T}{D} \right)^{0.2} Re^{0.33} Pr^{1/3} \quad (Re \le 1000)",
+            r"Nu = 0.419 \left( \frac{H}{D} \right)^{-0.3} \left( \frac{S_L}{D} \right)^{0.077} \left( \frac{S_T}{D} \right)^{0.2} Re^{0.45} Pr^{1/3} \quad (Re > 1000)",
+            r"\begin{gathered} Nu = 0.9 Re^{0.4} Pr^{0.36} \ (Re \le 100), \quad Nu = 0.51 Re^{0.5} Pr^{0.36} \ (Re \le 1000) \\ Nu = 0.35 (S_T / S_L)^{0.2} Re^{0.6} Pr^{0.36} \ (Re > 1000) \end{gathered}",
+            r"\eta = \frac{\tanh (m H)}{m H}, \quad m = \sqrt{\frac{4 h}{k D}}",
+            r"G = h \left[ \eta n \pi D H + n \left( S_T S_L - \frac{\pi D^2}{4} \right) \right], \quad n = n_T n_L",
+            r"R = \frac{1}{W [1 - \exp (-G / W)]}, \quad t_s = t_a + P R",
+        ],
+    },
+    "mechanical/H-8006": {
+        "group": "furnaces",
+        "slug": "h-8006-refractory-conductivity",
+        "featured_case": "H-8006-V1",
+        "guidance": (
+            "Use this for the conductivity that mechanical/H-8001 and mechanical/H-8003 ask for. Guess "
+            "the two face temperatures of the layer, take the mean conductivity, and repeat once with the "
+            "temperatures that come out. For a product of today enter two points of its data sheet."
+        ),
+        "formulas_latex": [
+            r"k(t) = k_i + (k_j - k_i) \frac{t - t_i}{t_j - t_i}",
+            r"k_m = \frac{1}{t_1 - t_2} \int_{t_2}^{t_1} k(t)\, dt",
+            r"k_c = k\left( \frac{t_1 + t_2}{2} \right)",
+            r"q = \frac{k_m (t_1 - t_2)}{s}",
+        ],
+    },
+    "mechanical/H-5108": {
+        "group": "equipment-insulation",
+        "slug": "h-5108-wet-insulation-boards",
+        "featured_case": "H-5108-V1",
+        "guidance": (
+            "Use this after a moisture survey of a flat roof, to decide which wet boards to replace. If "
+            "you know the conductivity of your own dry board, enter dry_conductance; the ratio of the "
+            "tests is then applied to it. Where water condenses in a wall see mechanical/H-7304."
+        ),
+        "formulas_latex": [
+            r"w = \frac{100\, m_w}{\rho_w s}, \quad \rho_w = 1000\ \mathrm{kg/m^3}",
+            r"r = b_0 + b_1 w + b_2 w^2",
+            r"\begin{gathered} C_w = r\, C_d \quad \text{(own dry value)} \\ C_w = a_0 + a_1 w + a_2 w^2 \quad \text{(tested roof)} \end{gathered}",
+            r"R_d = \frac{1}{C_d}, \quad R_w = \frac{1}{C_w}",
+            r"\begin{gathered} q = \frac{\Delta t}{1 / C + R_o}, \quad C = C_d,\ C_w \\ \Delta q = q_w - q_d \end{gathered}",
+        ],
+    },
+    "mechanical/H-5112": {
+        "group": "equipment-insulation",
+        "slug": "h-5112-reflective-air-spaces",
+        "featured_case": "H-5112-V1",
+        "guidance": (
+            "Give the depth of the air space on each side of the foil and the two surface temperatures. "
+            "For one space only, leave the other gap out. A single gap with another gas, or at other "
+            "temperatures, is in mechanical/H-3204."
+        ),
+        "formulas_latex": [
+            r"E = \frac{1}{\frac{1}{\varepsilon_a} + \frac{1}{\varepsilon_1} - 1}",
+            r"h_r = 4 \sigma E T_m^3",
+            r"(h_c s)_{50} = f(\Delta t\, s^3)",
+            r"\begin{gathered} h_c = (h_c)_{50} \left[ 1 + a (t_m - 10) \right] \\ a = -0.0018 \quad ((h_c s)_{50} > 0.0433) \\ a = +0.0031 \quad ((h_c s)_{50} < 0.0288) \end{gathered}",
+            r"R_1 = \frac{1}{h_{c1} + h_{r1}}, \quad R_2 = \frac{1}{h_{c2} + h_{r2}}",
+            r"\begin{gathered} R = R_1 + R_i + R_2, \quad q = \frac{t_1 - t_2}{R} \\ \Delta t_1 = q R_1, \quad \Delta t_2 = q R_2 \end{gathered}",
+        ],
+    },
+    "mechanical/H-7403": {
+        "group": "building-thermal",
+        "slug": "h-7403-uk-u-value-conventions",
+        "featured_case": "H-7403-V1",
+        "guidance": (
+            "Work out the U-value of the layers first and enter it as base_transmittance. Ask the maker "
+            "for the point loss of the fixings. For China see mechanical/H-7001."
+        ),
+        "formulas_latex": [
+            r"R_u = \frac{A_i}{H_e + 0.33\, n_a V}, \quad H_e = \sum A_e U_e",
+            r"U_s = \frac{1}{1 / U_0 + R_u}",
+            r"\Delta U_g = 0,\ 0.01 \text{ or } 0.04",
+            r"\begin{gathered} \Delta U_f = n \chi + \Delta U_x, \quad \Delta U_b = \frac{L \Psi}{A} \\ \Delta U_c = 0.30 \end{gathered}",
+            r"\begin{gathered} \Delta U_h = 0.015,\ 0.006 \text{ or } 0.003 \\ \Delta U_l = f (2.0 - U_s) \end{gathered}",
+            r"\begin{gathered} \Delta U = \Delta U_g + \Delta U_f + \Delta U_b + \Delta U_c + \Delta U_h + \Delta U_l \\ U = U_s + \Delta U, \quad R = \frac{1}{U} \end{gathered}",
         ],
     },
     "mechanical/H-7001": {

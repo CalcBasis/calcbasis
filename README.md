@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,612** in total: 5,835 open source, 777 closed source in the hosted service |
-| **Verification cases** | **40,020**: 2,674 from published literature, 15,042 hand calculations, 3,373 cross-checks, 8,466 boundary and 10,465 reject cases |
+| **Calculations** | **6,629** in total: 5,848 open source, 781 closed source in the hosted service |
+| **Verification cases** | **40,191**: 2,708 from published literature, 15,093 hand calculations, 3,398 cross-checks, 8,488 boundary and 10,504 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -754,30 +754,30 @@ temperature line, relief over time, chain length distributions, and the CT table
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 216 open, 14 hosted, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 229 open, 18 hosted, more being added</summary>
 
 <br>
 
 | Group | Open | Hosted |
 | --- | ---: | ---: |
-| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 22 | 1 |
+| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 23 | 1 |
 | [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 7 | – |
 | [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 19 | 1 |
 | [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 18 | – |
-| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 23 | 3 |
-| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 27 | – |
-| [Insulation of equipment](https://calcbasis.com/calculations/mechanical/equipment-insulation/) | 16 | – |
-| [Industrial insulation (GB 50264)](https://calcbasis.com/calculations/mechanical/insulation-gb50264/) | 15 | – |
-| [Furnaces and linings](https://calcbasis.com/calculations/mechanical/furnaces/) | 15 | 2 |
+| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 24 | 3 |
+| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 29 | – |
+| [Insulation of equipment](https://calcbasis.com/calculations/mechanical/equipment-insulation/) | 18 | – |
+| [Industrial insulation (GB 50264)](https://calcbasis.com/calculations/mechanical/insulation-gb50264/) | 15 | 3 |
+| [Furnaces and linings](https://calcbasis.com/calculations/mechanical/furnaces/) | 16 | 2 |
 | [Cryogenic insulation](https://calcbasis.com/calculations/mechanical/cryogenic-insulation/) | 9 | 1 |
-| [Electronics cooling](https://calcbasis.com/calculations/mechanical/electronics-cooling/) | 8 | – |
+| [Electronics cooling](https://calcbasis.com/calculations/mechanical/electronics-cooling/) | 9 | – |
 | [Heat pipes](https://calcbasis.com/calculations/mechanical/heat-pipes/) | 4 | 1 |
 | [Temperature measurement](https://calcbasis.com/calculations/mechanical/temperature-measurement/) | 5 | – |
 | [Windows and shading (GB)](https://calcbasis.com/calculations/mechanical/windows-shading-gb/) | 5 | – |
-| [Heating loads, networks and ground loops](https://calcbasis.com/calculations/mechanical/heating-supply/) | 7 | 1 |
-| [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 12 | 4 |
+| [Heating loads, networks and ground loops](https://calcbasis.com/calculations/mechanical/heating-supply/) | 10 | 1 |
+| [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 12 | 5 |
 | [Building insulation (IS 3792)](https://calcbasis.com/calculations/mechanical/building-thermal-india/) | 2 | – |
-| [Windows and walls: general methods](https://calcbasis.com/calculations/mechanical/building-thermal/) | 2 | – |
+| [Windows and walls: general methods](https://calcbasis.com/calculations/mechanical/building-thermal/) | 4 | – |
 
 Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes
 with temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the
@@ -818,13 +818,18 @@ loops. Buildings to GB 50176-2016: resistance and heat transfer coefficient, mix
 inertia, sol-air temperature, least resistance of walls, roofs, floors and basement walls, surface condensation,
 vapour pressure and condensation inside the wall. Industrial insulation to GB 50264: economic thickness, permitted
 loss, two layers, condensation, surface temperature, freezing and cooling along a pipe, spheres, layers and expansion
-joints.
+joints. Porous and filled materials, rotating shafts and rolls, thermal oils and glycol mixtures, flames with soot and
+dust, supply and return pipes in the ground and the soil around them, buried steam pipes, condensation and drying over
+the year, pin fin heat sinks, castables and fused cast bricks at high temperature, roof insulation boards that have
+taken up water, air spaces with reflective foil, and the corrections of U-values to the UK conventions (BR 443).
 
 Hosted: heat flow through a thermal bridge section of any rectangles, unsteady conduction through layers, view factors
 of polygons in any position and with screens in between, the fired chamber as one well stirred gas, linings of
 intermittent furnaces, foam with multilayer insulation of variable density, heat pipes with control gas, and to GB
 50176 the tables of materials and air layers, planted roofs, and the highest inner surface temperature in summer; the
-length of a field of boreholes for a ground source heat pump; the solar absorptance of outer surfaces.
+length of a field of boreholes for a ground source heat pump; the solar absorptance of
+outer surfaces; the insulation materials, the climate of Chinese cities and the permitted heat losses of GB 50264, and
+the insulation of cold stores to GB 50072.
 
 </details>
 
@@ -1223,7 +1228,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,835 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,848 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

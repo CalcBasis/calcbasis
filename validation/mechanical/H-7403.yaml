@@ -1,0 +1,354 @@
+calculation: mechanical/H-7403
+cases:
+- id: H-7403-V1
+  title: Cavity wall with ties and windposts
+  kind: hand_calculation
+  source: 0.25 + 0.01 + 2.5·0.0012 + 6·0.18/50 = 0.2846.
+  inputs:
+    element: wall
+    base_transmittance: 0.25 W/(m**2*K)
+    fixing_number: 2.5 1/m**2
+    fixing_transmittance: 0.0012 W/K
+    bridge_length: 6 m
+    element_area: 50 m**2
+  expect:
+    no_warnings: true
+    results:
+      transmittance:
+        value: 0.2846
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      reported_transmittance:
+        value: 0.28
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      air_gap_correction:
+        value: 0.01
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      fixing_correction:
+        value: 0.003
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      bridge_correction:
+        value: 0.0216
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      total_correction:
+        value: 0.0346
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      correction_share:
+        value: 0.1384
+        unit: '1'
+        rel_tol: 1.0e-06
+      starting_transmittance:
+        value: 0.25
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      resistance:
+        value: 3.51370344
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-7403-V2
+  title: Wall to a garage
+  kind: hand_calculation
+  source: R_u = 40.5/(64.8 + 0.33·3·45); U = 1/(1/0.3 + R_u) + 0.01.
+  inputs:
+    element: wall
+    base_transmittance: 0.3 W/(m**2*K)
+    inner_area: 40.5 m**2
+    outer_loss: 64.8 W/K
+    space_volume: 45 m**3
+  expect:
+    no_warnings: true
+    results:
+      space_resistance:
+        value: 0.37037037
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      starting_transmittance:
+        value: 0.27
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      transmittance:
+        value: 0.28
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      reported_transmittance:
+        value: 0.28
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7403-V3
+  title: Roof with a loft hatch and recessed lights
+  kind: hand_calculation
+  source: 0.16 + 0.006 + 0.01·(2 − 0.16), level 0 for air gaps.
+  inputs:
+    element: roof
+    base_transmittance: 0.16 W/(m**2*K)
+    air_gaps: level_0
+    loft_hatch: insulated_25_mm
+    lights_fraction: 0.01
+  expect:
+    no_warnings: true
+    results:
+      hatch_correction:
+        value: 0.006
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      lights_correction:
+        value: 0.0184
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      air_gap_correction:
+        value: 0.0
+        unit: W/(m**2*K)
+        abs_tol: 1.0e-09
+      transmittance:
+        value: 0.1844
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      reported_transmittance:
+        value: 0.18
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7403-V4
+  title: Rainscreen cladding without a calculation
+  kind: hand_calculation
+  source: 0.22 + 0.01 + 0.30.
+  inputs:
+    element: wall
+    base_transmittance: 0.22 W/(m**2*K)
+    cladding_brackets: default_allowance
+  expect:
+    no_warnings: true
+    results:
+      cladding_correction:
+        value: 0.3
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      transmittance:
+        value: 0.53
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      reported_transmittance:
+        value: 0.53
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7403-V5
+  title: Air moving round the insulation, U above 1
+  kind: hand_calculation
+  source: '1.31 + 0.04 = 1.35, reported as 1.4: a 5 is rounded up.'
+  inputs:
+    element: wall
+    base_transmittance: 1.31 W/(m**2*K)
+    air_gaps: level_2
+  expect:
+    no_warnings: true
+    results:
+      transmittance:
+        value: 1.35
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      reported_transmittance:
+        value: 1.4
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7403-T1
+  title: R_u of a single garage, fully integral, inside the envelope
+  kind: published
+  source: 0.71 m²·K/W in the tables of CONSP:09; areas from its 3 or 6 m by 6 m by 2.5 m, U = 0.3 W/(m²·K), 3 air changes.
+  inputs:
+    element: wall
+    base_transmittance: 0.3 W/(m**2*K)
+    inner_area: 40.5 m**2
+    outer_loss: 12.15 W/K
+    space_volume: 45 m**3
+  expect:
+    no_warnings: true
+    results:
+      space_resistance:
+        value: 0.71
+        unit: m**2*K/W
+        rel_tol: 0.02
+- id: H-7403-T2
+  title: R_u of a single garage, side wall and floor, inside
+  kind: published
+  source: 0.56 m²·K/W in the tables of CONSP:09; areas from its 3 or 6 m by 6 m by 2.5 m, U = 0.3 W/(m²·K), 3 air changes.
+  inputs:
+    element: wall
+    base_transmittance: 0.3 W/(m**2*K)
+    inner_area: 33 m**2
+    outer_loss: 14.4 W/K
+    space_volume: 45 m**3
+  expect:
+    no_warnings: true
+    results:
+      space_resistance:
+        value: 0.56
+        unit: m**2*K/W
+        rel_tol: 0.02
+- id: H-7403-T3
+  title: R_u of a single garage, fully integral, outside
+  kind: published
+  source: 0.37 m²·K/W in the tables of CONSP:09; areas from its 3 or 6 m by 6 m by 2.5 m, U = 1.6 W/(m²·K), 3 air changes.
+  inputs:
+    element: wall
+    base_transmittance: 0.3 W/(m**2*K)
+    inner_area: 40.5 m**2
+    outer_loss: 64.8 W/K
+    space_volume: 45 m**3
+  expect:
+    no_warnings: true
+    results:
+      space_resistance:
+        value: 0.37
+        unit: m**2*K/W
+        rel_tol: 0.02
+- id: H-7403-T4
+  title: R_u of a single garage, side wall and floor, outside
+  kind: published
+  source: 0.27 m²·K/W in the tables of CONSP:09; areas from its 3 or 6 m by 6 m by 2.5 m, U = 1.6 W/(m²·K), 3 air changes.
+  inputs:
+    element: wall
+    base_transmittance: 0.3 W/(m**2*K)
+    inner_area: 33 m**2
+    outer_loss: 76.8 W/K
+    space_volume: 45 m**3
+  expect:
+    no_warnings: true
+    results:
+      space_resistance:
+        value: 0.27
+        unit: m**2*K/W
+        rel_tol: 0.02
+- id: H-7403-T5
+  title: R_u of a double garage, fully integral, inside
+  kind: published
+  source: 0.61 m²·K/W in the tables of CONSP:09; areas from its 3 or 6 m by 6 m by 2.5 m, U = 0.3 W/(m²·K), 3 air changes.
+  inputs:
+    element: wall
+    base_transmittance: 0.3 W/(m**2*K)
+    inner_area: 66 m**2
+    outer_loss: 19.8 W/K
+    space_volume: 90 m**3
+  expect:
+    no_warnings: true
+    results:
+      space_resistance:
+        value: 0.61
+        unit: m**2*K/W
+        rel_tol: 0.02
+- id: H-7403-T6
+  title: R_u of a double garage, fully integral, outside
+  kind: published
+  source: 0.34 m²·K/W in the tables of CONSP:09; areas from its 3 or 6 m by 6 m by 2.5 m, U = 1.6 W/(m²·K), 3 air changes.
+  inputs:
+    element: wall
+    base_transmittance: 0.3 W/(m**2*K)
+    inner_area: 66 m**2
+    outer_loss: 105.6 W/K
+    space_volume: 90 m**3
+  expect:
+    no_warnings: true
+    results:
+      space_resistance:
+        value: 0.34
+        unit: m**2*K/W
+        rel_tol: 0.02
+- id: H-7403-T7
+  title: Uninsulated loft hatch adds typically 9 %
+  kind: published
+  source: 'Section 4.8.7: 9 % at U = 0.16 W/(m²·K).'
+  inputs:
+    element: roof
+    base_transmittance: 0.16 W/(m**2*K)
+    air_gaps: level_0
+    loft_hatch: uninsulated
+  expect:
+    no_warnings: true
+    results:
+      correction_share:
+        value: 0.09
+        unit: '1'
+        rel_tol: 0.05
+- id: H-7403-B1
+  title: Corrections below 3 %
+  kind: boundary
+  source: 0.01/0.5 = 2 %.
+  inputs:
+    element: wall
+    base_transmittance: 0.5 W/(m**2*K)
+  expect:
+    warnings:
+    - below_three_percent
+    results:
+      correction_share:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-06
+      transmittance:
+        value: 0.51
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7403-B2
+  title: 'Floor: no correction for air gaps'
+  kind: boundary
+  source: Heat flows down.
+  inputs:
+    element: floor
+    base_transmittance: 0.18 W/(m**2*K)
+  expect:
+    results:
+      air_gap_correction:
+        value: 0.0
+        unit: W/(m**2*K)
+        abs_tol: 1.0e-09
+      transmittance:
+        value: 0.18
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      reported_transmittance:
+        value: 0.18
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7403-B3
+  title: Rounding just below 1
+  kind: boundary
+  source: 0.996 has two decimals only as 1.0.
+  inputs:
+    element: floor
+    base_transmittance: 0.996 W/(m**2*K)
+  expect:
+    results:
+      reported_transmittance:
+        value: 1.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7403-R1
+  title: Loft hatch in a wall
+  kind: reject
+  source: It belongs to a roof.
+  inputs:
+    element: wall
+    base_transmittance: 0.3 W/(m**2*K)
+    loft_hatch: uninsulated
+  expect_error: invalid_value
+- id: H-7403-R2
+  title: Unheated space half given
+  kind: reject
+  source: Three values go together.
+  inputs:
+    element: wall
+    base_transmittance: 0.3 W/(m**2*K)
+    inner_area: 20 m**2
+  expect_error: missing_input
+- id: H-7403-R3
+  title: Windposts without the area
+  kind: reject
+  source: The area is needed.
+  inputs:
+    element: wall
+    base_transmittance: 0.3 W/(m**2*K)
+    bridge_length: 6 m
+  expect_error: missing_input

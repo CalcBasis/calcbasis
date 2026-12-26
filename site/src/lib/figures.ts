@@ -104,6 +104,9 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'wet-roof-board' | 'foil-spaces' | 'garage-wall'
+  | 'refractory-curve'
+  | 'filled-matrix' | 'spinning-cylinder' | 'fluid-properties' | 'sooty-flame' | 'two-buried-pipes' | 'ground-point' | 'buried-layered-pipe' | 'yearly-moisture' | 'pin-array'
   | 'two-layer-pipe' | 'cold-sphere' | 'line-with-branches' | 'stopped-pipe' | 'layers-and-joints' | 'dew-surface' | 'jacketed-layer' | 'thickness-cost'
   | 'reactive-column' | 'wiped-film' | 'gamma-scan'
   | 'tray-losses' | 'seal-pan' | 'thermosiphon-reboiler'
@@ -11767,6 +11770,71 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'layers-and-joints', title: 'Layers and expansion joints',
     labels: { d: 'δ_r', di: 'δ_i', do: 'δ_o', L: 'L', bj: 'b_j', T0: 'T_0', dL0: 'Δ L_0', dLo: 'Δ L_o', T1: 'T_1', Ts: 'T_s' },
     caption: 'The hot pipe grows more than the insulation, which would crack without joints.',
+  },
+  'mechanical/H-1009': {
+    figure: 'filled-matrix', title: 'Grains in a matrix',
+    labels: { k1: 'k_1', k2: 'k_2', u: 'υ_2', ke: 'k_B' },
+    caption: 'Between the bounds the models differ most when one phase conducts far better.',
+  },
+  'mechanical/H-3303': {
+    figure: 'spinning-cylinder', title: 'A shaft that turns',
+    labels: { D: 'D', n: 'n', u: 'u', ts: 't_s', tf: 't_f', h: 'h', Q: 'Q' },
+    caption: 'At a low speed the warm air rises as if the cylinder stood still.',
+  },
+  'mechanical/H-3404': {
+    figure: 'fluid-properties', title: 'How the properties change',
+    labels: { mu: 'μ', rho: 'ρ', pv: 'p_v', t: 't', tF: 't_F' },
+    caption: 'Take the properties at the mean temperature of the fluid.',
+  },
+  'mechanical/H-4205': {
+    figure: 'sooty-flame', title: 'Soot and dust in a flame',
+    labels: { tf: 't_f', L: 'L', fv: 'f_v', dd: 'd_d', eg: 'ε_g', e: 'ε', q: 'q' },
+    caption: 'A thick flame with much soot radiates like a black body.',
+  },
+  'mechanical/H-6001': {
+    figure: 'two-buried-pipes', title: 'Supply and return in the ground',
+    labels: { H1: 'H_1', H2: 'H_2', s: 's', D1: 'D_1', t1: 't_1', t2: 't_2', tJ1: 't_J1', tJ2: 't_J2', tg: 't_g', h: 'h', kg: 'k_g', k1: 'k_1', q1: 'q_1', q2: 'q_2' },
+    caption: 'Damp ground carries off more heat than dry ground.',
+  },
+  'mechanical/H-6003': {
+    figure: 'ground-point', title: 'Warm ground beside a heating line',
+    labels: { Hi: 'H_i', xi: 'x_i', qi: 'q_i', x: 'x', z: 'z', tp: 't_p', tg: 't_g', h: 'h' },
+    caption: 'A cable in warm ground can carry less current.',
+  },
+  'mechanical/H-6004': {
+    figure: 'buried-layered-pipe', title: 'Layers around a steam pipe',
+    labels: { H: 'H', si: 's_i', so: 's', ts: 't_s', to: 't_o', tJ: 't_J', D: 'D', tg: 't_g', kg: 'k_g', h: 'h', q: 'q' },
+    caption: 'More outer insulation cools the jacket but heats the joint.',
+  },
+  'mechanical/H-7304': {
+    figure: 'yearly-moisture', title: 'Water in the wall over a year',
+    labels: { mmax: 'm_max', jm: 'j_m', ma: 'm_a', mc: 'm_c', md: 'm_d' },
+    caption: 'If some water is left in autumn, the wall gets wetter year by year.',
+  },
+  'mechanical/H-9103': {
+    figure: 'pin-array', title: 'Staggered round pins',
+    labels: { D: 'D', ST: 'S_T', SL: 'S_L', H: 'H', V: 'V', ta: 't_a', ts: 't_s', P: 'P' },
+    caption: 'Pins that stand too close leave the air no way through.',
+  },
+  'mechanical/H-8006': {
+    figure: 'refractory-curve', title: 'Conductivity across a lining',
+    labels: { k1: 'k_1', k2: 'k_2', km: 'k_m', t1: 't_1', t2: 't_2', q: 'q', s: 's' },
+    caption: 'The points are measured. Between them the curve is a straight line.',
+  },
+  'mechanical/H-5108': {
+    figure: 'wet-roof-board', title: 'Roof board, dry and wet',
+    labels: { s: 's', w: 'w', Cd: 'C_d', Cw: 'C_w', Ro: 'R_o', qd: 'q_d', qw: 'q_w' },
+    caption: 'A roof survey finds the wet parts, for they are warmer outside in winter.',
+  },
+  'mechanical/H-5112': {
+    figure: 'foil-spaces', title: 'Air spaces on both sides of a foil',
+    labels: { t1: 't_1', t2: 't_2', s1: 's_1', s2: 's_2', Ri: 'R_i', R1: 'R_1', R2: 'R_2', ea: 'ε_a', e1: 'ε_1', e2: 'ε_2', eb: 'ε_b', q: 'q' },
+    caption: 'Foil works only where it faces an air space. Pressed against a board it does nothing.',
+  },
+  'mechanical/H-7403': {
+    figure: 'garage-wall', title: 'Wall between a house and its garage',
+    labels: { U0: 'U_0', Ru: 'R_u', Ai: 'A_i', He: 'H_e', V: 'V', dU: 'Δ U_b' },
+    caption: 'Corrections for gaps, posts and fixings are added after the garage is counted.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

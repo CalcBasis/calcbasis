@@ -1,0 +1,437 @@
+calculation: mechanical/H-3303
+cases:
+- id: H-3303-V1
+  title: Shaft of 50 mm at 600 1/min
+  kind: hand_calculation
+  source: Reynolds and Grashof numbers with the properties of air from CoolProp.
+  inputs:
+    diameter: 50 mm
+    length: 1 m
+    speed: 600 1/min
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 15.5377334
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      heat_flow:
+        value: 146.439687
+        unit: W
+        rel_tol: 0.01
+      surface_velocity:
+        value: 1.57079633
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 4369.87112
+        unit: '1'
+        rel_tol: 0.01
+      grashof:
+        value: 704588.051
+        unit: '1'
+        rel_tol: 0.02
+      prandtl:
+        value: 0.704385049
+        unit: '1'
+        rel_tol: 0.02
+      nusselt:
+        value: 27.6640831
+        unit: '1'
+        rel_tol: 0.01
+      ruling_speed:
+        value: 125.625197
+        unit: 1/min
+        rel_tol: 0.01
+- id: H-3303-V2
+  title: Motor shaft at 3000 1/min
+  kind: hand_calculation
+  source: Reynolds and Grashof numbers with the properties of air from CoolProp.
+  inputs:
+    diameter: 60 mm
+    length: 0.5 m
+    speed: 3000 1/min
+    surface_temperature: 100 degC
+    fluid_temperature: 30 degC
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 49.1550395
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      heat_flow:
+        value: 324.292733
+        unit: W
+        rel_tol: 0.01
+      surface_velocity:
+        value: 9.42477796
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 29039.1479
+        unit: '1'
+        rel_tol: 0.01
+      grashof:
+        value: 1156341.35
+        unit: '1'
+        rel_tol: 0.02
+      prandtl:
+        value: 0.702917419
+        unit: '1'
+        rel_tol: 0.02
+      nusselt:
+        value: 101.135191
+        unit: '1'
+        rel_tol: 0.01
+      ruling_speed:
+        value: 121.089619
+        unit: 1/min
+        rel_tol: 0.01
+- id: H-3303-V3
+  title: Drying drum of 1.2 m
+  kind: hand_calculation
+  source: Reynolds and Grashof numbers with the properties of air from CoolProp.
+  inputs:
+    diameter: 1200 mm
+    length: 3 m
+    speed: 60 1/min
+    surface_temperature: 130 degC
+    fluid_temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 9.88672885
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      heat_flow:
+        value: 10063.4642
+        unit: W
+        rel_tol: 0.01
+      surface_velocity:
+        value: 3.76991118
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 209980.229
+        unit: '1'
+        rel_tol: 0.01
+      grashof:
+        value: 9174323480.0
+        unit: '1'
+        rel_tol: 0.02
+      prandtl:
+        value: 0.701274537
+        unit: '1'
+        rel_tol: 0.02
+      nusselt:
+        value: 388.014311
+        unit: '1'
+        rel_tol: 0.01
+      ruling_speed:
+        value: 29.8322746
+        unit: 1/min
+        rel_tol: 0.01
+- id: H-3303-V4
+  title: Chilled roll takes up heat
+  kind: hand_calculation
+  source: Reynolds and Grashof numbers with the properties of air from CoolProp.
+  inputs:
+    diameter: 400 mm
+    length: 2 m
+    speed: 60 1/min
+    surface_temperature: 5 degC
+    fluid_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 7.24350161
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      heat_flow:
+        value: -364.098103
+        unit: W
+        rel_tol: 0.01
+      surface_velocity:
+        value: 1.25663706
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 34296.7915
+        unit: '1'
+        rel_tol: 0.01
+      grashof:
+        value: 202805298.0
+        unit: '1'
+        rel_tol: 0.02
+      prandtl:
+        value: 0.708637041
+        unit: '1'
+        rel_tol: 0.02
+      nusselt:
+        value: 113.629485
+        unit: '1'
+        rel_tol: 0.01
+      ruling_speed:
+        value: 27.1558814
+        unit: 1/min
+        rel_tol: 0.01
+- id: H-3303-V5
+  title: Cylinder in water at 40 °C
+  kind: hand_calculation
+  source: The equation of the tests in water, Prandtl number 4.3.
+  inputs:
+    diameter: 50 mm
+    length: 0.3 m
+    speed: 120 1/min
+    surface_temperature: 45 degC
+    fluid_temperature: 35 degC
+    fluid: liquid
+    density: 992 kg/m**3
+    dynamic_viscosity: 0.653 mPa*s
+    specific_heat: 4179 J/(kg*K)
+    conductivity: 0.631 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 2364.19344
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 1114.09991
+        unit: W
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 23862.6333
+        unit: '1'
+        rel_tol: 1.0e-06
+      prandtl:
+        value: 4.32470206
+        unit: '1'
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 187.337039
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_velocity:
+        value: 0.314159265
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: H-3303-B1
+  title: At rest
+  kind: boundary
+  source: 'Only natural convection is left: Nu = 0.11·(Gr·Pr)^0.35.'
+  inputs:
+    diameter: 100 mm
+    length: 1 m
+    speed: 0 1/min
+    surface_temperature: 60 degC
+    fluid_temperature: 20 degC
+  expect:
+    warnings:
+    - natural_rules
+    results:
+      coefficient:
+        value: 5.60189921
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      heat_flow:
+        value: 70.3955416
+        unit: W
+        rel_tol: 0.01
+      surface_velocity:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+      reynolds:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      grashof:
+        value: 4335052.14
+        unit: '1'
+        rel_tol: 0.02
+      prandtl:
+        value: 0.705479331
+        unit: '1'
+        rel_tol: 0.02
+      nusselt:
+        value: 20.4790687
+        unit: '1'
+        rel_tol: 0.01
+      ruling_speed:
+        value: 73.6787079
+        unit: 1/min
+        rel_tol: 0.01
+- id: H-3303-B2
+  title: No temperature difference
+  kind: boundary
+  source: The coefficient of the rotation alone; no heat flows.
+  inputs:
+    diameter: 50 mm
+    length: 1 m
+    speed: 600 1/min
+    surface_temperature: 20 degC
+    fluid_temperature: 20 degC
+  expect:
+    results:
+      coefficient:
+        value: 15.7916302
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      heat_flow:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      surface_velocity:
+        value: 1.57079633
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 5196.57264
+        unit: '1'
+        rel_tol: 0.01
+      grashof:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      prandtl:
+        value: 0.707955978
+        unit: '1'
+        rel_tol: 0.02
+      nusselt:
+        value: 30.5166093
+        unit: '1'
+        rel_tol: 0.01
+      ruling_speed:
+        value: 0.0
+        unit: 1/min
+        abs_tol: 1.0e-09
+- id: H-3303-P1
+  title: Slow roll
+  kind: hand_calculation
+  source: Below the speed at which the rotation rules.
+  inputs:
+    diameter: 500 mm
+    length: 1 m
+    speed: 1 1/min
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+  expect:
+    warnings:
+    - natural_rules
+    results:
+      coefficient:
+        value: 6.83018027
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      heat_flow:
+        value: 643.729325
+        unit: W
+        rel_tol: 0.01
+      surface_velocity:
+        value: 0.0261799388
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 728.311854
+        unit: '1'
+        rel_tol: 0.01
+      grashof:
+        value: 704588051.0
+        unit: '1'
+        rel_tol: 0.02
+      prandtl:
+        value: 0.704385049
+        unit: '1'
+        rel_tol: 0.02
+      nusselt:
+        value: 121.607618
+        unit: '1'
+        rel_tol: 0.01
+      ruling_speed:
+        value: 39.7261754
+        unit: 1/min
+        rel_tol: 0.01
+- id: H-3303-P2
+  title: Prandtl number of cold water
+  kind: hand_calculation
+  source: 9.4 lies outside the tests.
+  inputs:
+    diameter: 50 mm
+    length: 0.3 m
+    speed: 120 1/min
+    surface_temperature: 12 degC
+    fluid_temperature: 8 degC
+    fluid: liquid
+    density: 992 kg/m**3
+    dynamic_viscosity: 1.31 mPa*s
+    specific_heat: 4192 J/(kg*K)
+    conductivity: 0.58 W/(m*K)
+  expect:
+    warnings:
+    - prandtl
+    results:
+      coefficient:
+        value: 1851.83154
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 349.062022
+        unit: W
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 11894.8852
+        unit: '1'
+        rel_tol: 1.0e-06
+      prandtl:
+        value: 9.46813793
+        unit: '1'
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 159.64065
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_velocity:
+        value: 0.314159265
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: H-3303-R1
+  title: Faster than the tests
+  kind: reject
+  source: Reynolds number above 433 000.
+  inputs:
+    diameter: 1000 mm
+    length: 1 m
+    speed: 300 1/min
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+  expect_error: out_of_scope
+- id: H-3303-R2
+  title: Liquid without properties
+  kind: reject
+  source: The four properties are missing.
+  inputs:
+    diameter: 50 mm
+    length: 1 m
+    speed: 120 1/min
+    surface_temperature: 40 degC
+    fluid_temperature: 20 degC
+    fluid: liquid
+  expect_error: missing_input
+- id: H-3303-R3
+  title: Nothing moves
+  kind: reject
+  source: No speed and no temperature difference.
+  inputs:
+    diameter: 50 mm
+    length: 1 m
+    speed: 0 1/min
+    surface_temperature: 20 degC
+    fluid_temperature: 20 degC
+  expect_error: out_of_scope

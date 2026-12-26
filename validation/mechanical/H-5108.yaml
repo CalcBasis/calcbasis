@@ -1,0 +1,371 @@
+calculation: mechanical/H-5108
+cases:
+- id: H-5108-V1
+  title: Wet polyurethane roof
+  kind: hand_calculation
+  source: Table 5 of the report, worked by hand with 1 Btu/(h·ft²·°F) = 5.678263 W/(m²·K).
+  inputs:
+    insulation: polyurethane
+    board: 25_mm
+    water_content: 20 %
+    temperature_difference: 30 delta_degC
+    other_resistance: 0.3 m**2*K/W
+  expect:
+    no_warnings: true
+    results:
+      conductance_ratio:
+        value: 2.345922
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_conductance:
+        value: 0.953948241
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      wet_conductance:
+        value: 2.09646252
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      dry_resistance:
+        value: 1.0482749
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      wet_resistance:
+        value: 0.476993979
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      resistance_left:
+        value: 0.455027567
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_flux:
+        value: 22.2506552
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      wet_flux:
+        value: 38.6103378
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      extra_flux:
+        value: 16.3596826
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-5108-V2
+  title: Own dry value and the mass of the water
+  kind: hand_calculation
+  source: w = 100·5/50 = 10 %; r from table 5.
+  inputs:
+    insulation: polystyrene
+    board: 50_mm
+    water_mass: 5 kg/m**2
+    thickness: 50 mm
+    dry_conductance: 0.7 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      water_content:
+        value: 10.0
+        unit: '%'
+        rel_tol: 1.0e-06
+      conductance_ratio:
+        value: 1.2207333
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_conductance:
+        value: 0.7
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      wet_conductance:
+        value: 0.85451331
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      dry_resistance:
+        value: 1.42857143
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      wet_resistance:
+        value: 1.17025679
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      resistance_left:
+        value: 0.81917975
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5108-V3
+  title: Perlite board of 50 mm
+  kind: hand_calculation
+  source: Table 5 of the report, worked by hand with 1 Btu/(h·ft²·°F) = 5.678263 W/(m²·K).
+  inputs:
+    insulation: perlite
+    board: 50_mm
+    water_content: 30 %
+  expect:
+    no_warnings: true
+    results:
+      conductance_ratio:
+        value: 2.9549827
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_conductance:
+        value: 0.999374348
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      wet_conductance:
+        value: 2.98202488
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      dry_resistance:
+        value: 1.00062604
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      wet_resistance:
+        value: 0.335342607
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      resistance_left:
+        value: 0.3351328
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5108-V4
+  title: Fibreboard of 50 mm
+  kind: hand_calculation
+  source: Table 5 of the report, worked by hand with 1 Btu/(h·ft²·°F) = 5.678263 W/(m²·K).
+  inputs:
+    insulation: fiberboard
+    board: 50_mm
+    water_content: 15 %
+  expect:
+    no_warnings: true
+    results:
+      conductance_ratio:
+        value: 1.5463435
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_conductance:
+        value: 0.982339558
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      wet_conductance:
+        value: 1.54694206
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      dry_resistance:
+        value: 1.01797794
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      wet_resistance:
+        value: 0.646436623
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      resistance_left:
+        value: 0.635020267
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5108-V5
+  title: Glass fibre of 25 mm
+  kind: hand_calculation
+  source: Table 5 of the report, worked by hand with 1 Btu/(h·ft²·°F) = 5.678263 W/(m²·K).
+  inputs:
+    insulation: glass_fiber
+    board: 25_mm
+    water_content: 10 %
+  expect:
+    no_warnings: true
+    results:
+      conductance_ratio:
+        value: 1.5132705
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_conductance:
+        value: 1.45363542
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      wet_conductance:
+        value: 2.20534822
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      dry_resistance:
+        value: 0.687930405
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      wet_resistance:
+        value: 0.45344313
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      resistance_left:
+        value: 0.659140993
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5108-V6
+  title: Fibreboard of 25 mm
+  kind: hand_calculation
+  source: Table 5 of the report, worked by hand with 1 Btu/(h·ft²·°F) = 5.678263 W/(m²·K).
+  inputs:
+    insulation: fiberboard
+    board: 25_mm
+    water_content: 30 %
+  expect:
+    no_warnings: true
+    results:
+      conductance_ratio:
+        value: 2.0084621
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_conductance:
+        value: 1.8738269
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      wet_conductance:
+        value: 3.88154612
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      dry_resistance:
+        value: 0.533667223
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      wet_resistance:
+        value: 0.257629298
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      resistance_left:
+        value: 0.482752709
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5108-T1
+  title: 'Glass fibre at 20 %: ratio about 3'
+  kind: published
+  source: Read off the text of section 5.3.
+  inputs:
+    insulation: glass_fiber
+    board: 25_mm
+    water_content: 20 %
+  expect:
+    no_warnings: true
+    results:
+      conductance_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 0.1
+- id: H-5108-T2
+  title: 'Polyurethane at 40 %: ratio about 4.5'
+  kind: published
+  source: Read off the text of section 5.3.
+  inputs:
+    insulation: polyurethane
+    board: 25_mm
+    water_content: 40 %
+  expect:
+    no_warnings: true
+    results:
+      conductance_ratio:
+        value: 4.5
+        unit: '1'
+        rel_tol: 0.01
+- id: H-5108-T3
+  title: 'Fibreboard at 20 %: lower end of the others, about 1.5 to 2.4'
+  kind: published
+  source: 1.5 is the lower end over all boards; 50 mm polystyrene is the lowest.
+  inputs:
+    insulation: polystyrene
+    board: 50_mm
+    water_content: 20 %
+  expect:
+    no_warnings: true
+    results:
+      conductance_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 0.05
+- id: H-5108-T4
+  title: 'Perlite at 40 %: upper end of the others, about 2.9'
+  kind: published
+  source: Read off the text of section 5.3.
+  inputs:
+    insulation: perlite
+    board: 25_mm
+    water_content: 40 %
+  expect:
+    no_warnings: true
+    results:
+      conductance_ratio:
+        value: 2.9
+        unit: '1'
+        rel_tol: 0.01
+- id: H-5108-B1
+  title: Highest water content of the test
+  kind: boundary
+  source: 5 % is the last point of this board.
+  inputs:
+    insulation: polyurethane
+    board: 50_mm
+    water_content: 5 %
+  expect:
+    results:
+      conductance_ratio:
+        value: 1.0456891
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_conductance:
+        value: 0.451421936
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      wet_conductance:
+        value: 0.472198559
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      dry_resistance:
+        value: 2.21522244
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      wet_resistance:
+        value: 2.11775318
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      resistance_left:
+        value: 0.956000239
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5108-B2
+  title: Hardly any water
+  kind: boundary
+  source: The curve starts below 1 there.
+  inputs:
+    insulation: polyurethane
+    board: 50_mm
+    water_content: 0 %
+  expect:
+    warnings:
+    - nearly_dry
+    results:
+      conductance_ratio:
+        value: 0.918235
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5108-R1
+  title: Wetter than tested
+  kind: reject
+  source: The tests of this board end at 5 %.
+  inputs:
+    insulation: polyurethane
+    board: 50_mm
+    water_content: 8 %
+  expect_error: out_of_scope
+- id: H-5108-R2
+  title: No water given
+  kind: reject
+  source: One of the two ways is needed.
+  inputs:
+    insulation: perlite
+    board: 25_mm
+    water_mass: 3 kg/m**2
+  expect_error: missing_input
+- id: H-5108-R3
+  title: Water given twice
+  kind: reject
+  source: Only one of them.
+  inputs:
+    insulation: perlite
+    board: 25_mm
+    water_content: 5 %
+    water_mass: 3 kg/m**2
+    thickness: 25 mm
+  expect_error: invalid_value

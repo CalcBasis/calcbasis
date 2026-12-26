@@ -38,6 +38,23 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7699` 1.0.1 · change · The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units. Reason: 50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit. Effect on results: Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0. ([#680](https://github.com/CalcBasis/calcbasis/pull/680))
 - `mechanical/G-7700` 1.0.1 · change · The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units. Reason: 50 ksi is 344.7 MPa and is commonly rounded to 345 MPa; back in ksi that is 50.04 ksi, which fell just above the limit. Effect on results: Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0. ([#680](https://github.com/CalcBasis/calcbasis/pull/680))
 - `mechanical/G-8004` 1.1.0 · change · New member type wall_plaster_finish: walls with plaster or stucco finishes, S or W l/360. Reason: The table has this row in its later editions. Effect on results: None for the member types that existed before. ([#680](https://github.com/CalcBasis/calcbasis/pull/680))
+- `mechanical/H-1009` 1.0.0 · added · First release.
+- `mechanical/H-3303` 1.0.0 · added · First release.
+- `mechanical/H-3404` 1.0.0 · added · First release.
+- `mechanical/H-4205` 1.0.0 · added · First release.
+- `mechanical/H-5016` 1.0.0 · added · First release.
+- `mechanical/H-5017` 1.0.0 · added · First release.
+- `mechanical/H-5018` 1.0.0 · added · First release.
+- `mechanical/H-5108` 1.0.0 · added · First release.
+- `mechanical/H-5112` 1.0.0 · added · First release.
+- `mechanical/H-6001` 1.0.0 · added · First release.
+- `mechanical/H-6003` 1.0.0 · added · First release.
+- `mechanical/H-6004` 1.0.0 · added · First release.
+- `mechanical/H-7304` 1.0.0 · added · First release.
+- `mechanical/H-7403` 1.0.0 · added · First release.
+- `mechanical/H-7406` 1.0.0 · added · First release.
+- `mechanical/H-8006` 1.0.0 · added · First release.
+- `mechanical/H-9103` 1.0.0 · added · First release.
 - `mechanical/J-1001` 1.0.0 · added · First release. ([#632](https://github.com/CalcBasis/calcbasis/pull/632))
 - `mechanical/J-1002` 1.0.0 · added · First release. ([#632](https://github.com/CalcBasis/calcbasis/pull/632))
 - `mechanical/J-1003` 1.0.0 · added · First release. ([#632](https://github.com/CalcBasis/calcbasis/pull/632))
