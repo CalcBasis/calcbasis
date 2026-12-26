@@ -758,3 +758,32 @@ esr1336 = _read(
     2023,
     "https://www.icc-es.org/wp-content/uploads/report-directory/ESR-1336.pdf",
 )
+
+
+_IS_SCANS = "https://law.resource.org/pub/in/bis/S03/"
+_BIS = "Bureau of Indian Standards"
+is2366 = _read(
+    "IS 2366:1983, Code of practice for nail-jointed timber construction", _BIS, 1983, _IS_SCANS + "is.2366.1983.pdf"
+)
+is11096 = _read(
+    "IS 11096:1984, Code of practice for design and construction of bolt jointed timber construction",
+    _BIS,
+    1984,
+    _IS_SCANS + "is.11096.1984.pdf",
+)
+is4983 = _read(
+    "IS 4983:1968, Code of practice for design and construction of nailed laminated timber beams",
+    _BIS,
+    1968,
+    _IS_SCANS + "is.4983.1968.pdf",
+)
+is3670 = _read(
+    "IS 3670:1989, Construction of timber floors: Code of practice", _BIS, 1989, _IS_SCANS + "is.3670.1989.pdf"
+)
+sp33 = _read("SP 33:1986, Handbook on timber engineering", _BIS, 1986, _IS_SCANS + "is.sp.33.1986.pdf")
+IS_DURATION = {"normal": 1.0, "two_months": 1.15, "seven_days": 1.25, "wind_earthquake": 1.33, "impact": 2.0}
+
+
+def whole_up(x: float) -> int:
+    """Next whole number, with room for rounding in the last digits."""
+    return math.ceil(x - 1e-9)

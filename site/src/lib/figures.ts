@@ -52,6 +52,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'timber-step' | 'timber-two-steps' | 'timber-dowel' | 'timber-spacing' | 'timber-lag' | 'timber-tie-rod' | 'timber-splice-plate' | 'timber-web-plate'
   | 'timber-slot-plate' | 'timber-steel-side' | 'timber-nail-pull' | 'timber-staple' | 'timber-screw' | 'timber-hanger' | 'timber-block-shear'
   | 'timber-layers' | 'timber-bracing' | 'timber-diaphragm' | 'timber-wall-panels' | 'timber-wall-length' | 'timber-char' | 'timber-floor-point'
+  | 'timber-nail-node' | 'timber-disc' | 'timber-plank-beam' | 'timber-roof-truss' | 'timber-floor-joists'
   | 'timber-curved-beam' | 'timber-i-joist' | 'timber-ring' | 'timber-clt-wall' | 'timber-creep'
   | 'timber-shear-wall'
   | 'timber-sloped-load' | 'timber-bolt-row' | 'timber-tear-out'
@@ -7771,6 +7772,41 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-creep', title: 'Sag at once and after years',
     labels: { L: 'L', i: 'Δ_i', t: 'Δ_T' },
     caption: 'The solid line is the sag at once, the dashed line the one with creep.',
+  },
+  'mechanical/J-7401': {
+    figure: 'timber-nail-node', title: 'Web member on a chord',
+    labels: { F: 'F', b: 'b', D: 'D', e: 'a_l' },
+    caption: 'The nails pass through all members, driven in turn from both faces.',
+  },
+  'mechanical/J-7402': {
+    figure: 'timber-spacing', title: 'Distances of the nails',
+    labels: { e1: 'a_e', s: 's_1', r: 's_2', e2: 'a_b' },
+    caption: 'Along the force the spacing is larger, because nails in one line split the wood.',
+  },
+  'mechanical/J-7403': {
+    figure: 'timber-dowel', title: 'Bolt through three members',
+    labels: { F: 'F', ts: 't_s', tm: 't', d: 'd' },
+    caption: 'The middle member counts with its full thickness if each side member is at least half as thick.',
+  },
+  'mechanical/J-7404': {
+    figure: 'timber-disc', title: 'Disc half in each member',
+    labels: { F: 'F', d: 'd', t: 't' },
+    caption: 'The disc shears through its middle while its rim presses on both members.',
+  },
+  'mechanical/J-6608': {
+    figure: 'timber-plank-beam', title: 'Side view and section',
+    labels: { L: 'L', x: 'x', s: 's_1', b: 'b', D: 'D' },
+    caption: 'Only one plank ends at any place; the others carry the load past the joint.',
+  },
+  'mechanical/J-8113': {
+    figure: 'timber-roof-truss', title: 'Truss with a ridge',
+    labels: { L: 'L', h: 'h', P: 'P', a: 'a', C: 'C', T: 'T', R: 'R' },
+    caption: 'The chord forces are largest beside the supports.',
+  },
+  'mechanical/J-8504': {
+    figure: 'timber-floor-joists', title: 'Boards on joists',
+    labels: { s: 's', b: 'b', D: 'D', t: 't' },
+    caption: 'Crossed struts keep long joists upright and share the load among them.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

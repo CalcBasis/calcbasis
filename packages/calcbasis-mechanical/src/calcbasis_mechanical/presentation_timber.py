@@ -62,8 +62,8 @@ TIMBER_GROUPS = {
         "name": "Timber to the Indian code IS 883",
         "name_zh": "木结构（印度规范 IS 883）",
         "description": (
-            "Permissible stresses, beams, notches, bearing, solid, box and spaced columns and combined "
-            "stresses to IS 883."
+            "Permissible stresses, beams, notches, bearing, solid, box and spaced columns, combined stresses, "
+            "nailed and bolted joints, nailed laminated beams, floor joists and roof trusses to Indian standards."
         ),
     },
     "timber-nds": {
@@ -739,6 +739,29 @@ TIMBER_SYMBOLS = {
     "Q'": r"Q'",
     "h/b_s": r"h/b_s",
     "Δ": r"\Delta",
+    "e_n": r"e_{n}",
+    "n_n": r"n_{n}",
+    "p_d": r"p_{d}",
+    "F_p": r"F_{p}",
+    "F_e": r"F_{e}",
+    "a_b": r"a_{b}",
+    "l_p": r"l_{p}",
+    "λ_1": r"\lambda_{1}",
+    "λ_2": r"\lambda_{2}",
+    "t_e": r"t_{e}",
+    "c_m": r"c_{m}",
+    "P_1": r"P_{1}",
+    "P_s": r"P_{s}",
+    "t_b": r"t_{b}",
+    "n_e": r"n_{e}",
+    "w_d": r"w_{d}",
+    "w_l": r"w_{l}",
+    "f_j": r"f_{j}",
+    "H_j": r"H_{j}",
+    "a_max": r"a_{max}",
+    "h_min": r"h_{min}",
+    "h_max": r"h_{max}",
+    "D_g": r"D_{g}",
 }
 
 TIMBER = {
@@ -2556,6 +2579,132 @@ TIMBER = {
             r"K_{cr} = 1.5:\ \text{dry service}",
             r"K_{cr} = 2:\ \text{wet glulam and lumber, unseasoned lumber, panels, dry CLT}",
             r"U = \frac{\Delta_T}{L/n}",
+        ],
+    },
+    "mechanical/J-6608": {
+        "group": "timber-india",
+        "slug": "j-6608-is4983-nailed-laminated-beam",
+        "featured_case": "J-6608-V1",
+        "guidance": (
+            "A way to make long beams from short planks without glue. Slip of the nails adds to the sag "
+            "with time, so build in the camber of 1/160. Place no joint near midspan and put the lower "
+            "grade of planks inside."
+        ),
+        "formulas_latex": [
+            r"f_{ab} = \frac{6M}{bD^2}, \quad M = \frac{(w_d + w_l)L^2}{8}",
+            r"H = \frac{3V}{2bD}, \quad V = \frac{(w_d + w_l)L}{2}",
+            r"H_j = \frac{3V_x}{2bD}\cdot\frac{n}{n - 1}, \quad V_x = V\left(1 - \frac{2x}{L}\right)",
+            r"\delta = \frac{5(2w_d + w_l)L^4}{384EI}",
+            r"n_n = \left\lceil \frac{V}{p} \right\rceil \ge 4",
+            r"c = \frac{L}{160}",
+        ],
+    },
+    "mechanical/J-7401": {
+        "group": "timber-india",
+        "slug": "j-7401-is2366-nailed-joint-strength",
+        "featured_case": "J-7401-V1",
+        "guidance": (
+            "Use the node value of the table for a web member on a chord and the lengthening value for a "
+            "splice; the node value is often half as large. Teak with nails of 3.55 mm has 1.4 kN and 0.8 "
+            "kN. Check the other load durations as well."
+        ),
+        "formulas_latex": [
+            r"p_d = K_m K_c K_2 p",
+            r"K_m = 1.5 \text{ in multiple shear}, \quad K_c = 1.2 \text{ for clenched points}",
+            r"F_e = (1 + e_n)F",
+            r"n_n = \left\lceil \frac{F_e}{p_d} \right\rceil \ge 2",
+            r"U = \frac{F_e}{n p_d}",
+        ],
+    },
+    "mechanical/J-7402": {
+        "group": "timber-india",
+        "slug": "j-7402-is2366-nail-spacing-layout",
+        "featured_case": "J-7402-V1",
+        "guidance": (
+            "At a node the chord depth decides: each further row needs 5 diameters. Where the force "
+            "changes sign both edges of the chord count as loaded, so a chord should be at least 20 "
+            "diameters deep: 100 mm for nails of 5 mm."
+        ),
+        "formulas_latex": [
+            r"\text{splice in tension: } a_e = 12d, \; s_1 = 10d",
+            r"\text{splice in compression: } a_e = 10d, \; s_1 = 5d",
+            r"a_b = 5d, \quad s_2 = 5d",
+            r"m = 1 + \left\lfloor \frac{b - 10d}{5d} \right\rfloor",
+            r"l_p = 2\left(2a_e + (n_r - 1)s_1\right), \quad n_r = \left\lceil \tfrac{n}{m} \right\rceil",
+            r"\text{node: } a_l = 10d, \text{ other edge } 5d, \text{ or } 10d \text{ with reversal}",
+        ],
+    },
+    "mechanical/J-7403": {
+        "group": "timber-india",
+        "slug": "j-7403-is11096-bolted-joint",
+        "featured_case": "J-7403-V1",
+        "guidance": (
+            "Choose thin bolts and more of them: up to a thickness of 3.5 diameters the wood takes its "
+            "full stress along the grain, at 8 diameters only 40 %. Leave the nut some thread to tighten "
+            "after a year, when the wood has dried."
+        ),
+        "formulas_latex": [
+            r"P = f_{cp} t_e d \lambda_1",
+            r"Q = f_{cn} t_e d \lambda_2 d_f \le P",
+            r"F_1 = \frac{PQ}{P\sin^2\theta + Q\cos^2\theta}",
+            r"\text{double shear: } t_e = t \le 2t_s",
+            r"\text{else: } t_e = 2\min(t, t_s) \text{ and half the load in each plane}",
+            r"s_1 = 4d, \quad A_n = 0.8\,n\,t_e d",
+        ],
+    },
+    "mechanical/J-7404": {
+        "group": "timber-india",
+        "slug": "j-7404-sp33-wooden-disc-dowel",
+        "featured_case": "J-7404-V1",
+        "guidance": (
+            "Make the disc of a dense hardwood such as babul and a little thicker than the balanced "
+            "thickness. A softer member governs the pressure, so give its strength too. For a force at an "
+            "angle take the strength from mechanical/J-5303."
+        ),
+        "formulas_latex": [
+            r"P_s = \frac{\pi d^2 s}{4}",
+            r"P_c = \frac{t c d}{2}",
+            r"P_1 = \min(P_s, P_c)",
+            r"t_b = \frac{\pi d s}{2c}",
+            r"n_e = n \text{ up to } 3, \text{ a third for each more}",
+            r"P = n_s n_e P_1",
+        ],
+    },
+    "mechanical/J-8113": {
+        "group": "timber-india",
+        "slug": "j-8113-timber-roof-truss-proportions",
+        "featured_case": "J-8113-V1",
+        "guidance": (
+            "Fix the panel length first, by the roof sheets or the purlins, then the height. A flat pitch "
+            "makes the chords heavy: at a slope of 15° the top chord carries almost four times the lift. "
+            "Then size the chords as spaced columns and ties."
+        ),
+        "formulas_latex": [
+            r"P = q s a, \quad R = \frac{nP}{2}",
+            r"\text{pitched: } C = \frac{R - P/2}{\sin\alpha}, \quad T = \frac{R - P/2}{\tan\alpha}",
+            r"\text{parallel: } C = T = \frac{nPL}{8h}",
+            r"\text{double pitch: } h = \tfrac{L}{8} \text{ to } \tfrac{7L}{20}",
+            r"\text{mono pitch: } h = \tfrac{L}{4} \text{ to } \tfrac{7L}{10}",
+            r"\text{parallel: } h = \tfrac{L}{10} \text{ to } \tfrac{L}{6}",
+            r"c = \tfrac{L}{200}, \text{ or } \tfrac{L}{100} \text{ for unseasoned wood}",
+        ],
+    },
+    "mechanical/J-8504": {
+        "group": "timber-india",
+        "slug": "j-8504-is3670-timber-floor-joist",
+        "featured_case": "J-8504-V1",
+        "guidance": (
+            "Start with the depth by the rule of thumb: 170 mm for a span of 3 m. Deflection mostly "
+            "governs, since the dead load counts twice. Joists over 2.5 m long need a row of strutting "
+            "every 2 m. Let the joists span the short way of the room."
+        ),
+        "formulas_latex": [
+            r"w = (g + q)s",
+            r"f_{ab} = \frac{6M}{bD^2}, \quad M = \frac{wL^2}{8}",
+            r"H = \frac{3V}{2bD}, \quad V = w\left(\frac{L}{2} - D\right)",
+            r"\delta = \frac{5(2g + q)sL^4}{384EI} \le \frac{L}{360}",
+            r"f_t = \frac{3(g + q)s^2}{4t^2}",
+            r"D_g = 4L + 5, \text{ in cm with } L \text{ in m}",
         ],
     },
 }

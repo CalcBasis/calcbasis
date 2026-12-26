@@ -1,0 +1,196 @@
+calculation: mechanical/J-7404
+cases:
+- id: J-7404-V1
+  title: Disc of 60 mm and 25 mm thick
+  kind: hand_calculation
+  source: P_s = π·60²·2/4 = 5.655 kN, P_c = 25·8.5·60/2 = 6.375 kN.
+  inputs:
+    disc_diameter: 60 mm
+    disc_thickness: 25 mm
+    shear_strength: 2 MPa
+    disc_strength: 8.5 MPa
+    force: 10 kN
+  expect:
+    no_warnings: true
+    results:
+      disc_load:
+        value: 5.65486678
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.884194128
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 11.3097336
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_load:
+        value: 5.65486678
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_load:
+        value: 6.375
+        unit: kN
+        rel_tol: 1.0e-06
+      balanced_thickness:
+        value: 22.1759481
+        unit: mm
+        rel_tol: 1.0e-06
+      counted_discs:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7404-sp33
+  title: 'SP 33 example 9: babul disc of 5 cm needs 1.8 cm'
+  kind: published
+  source: 'SP 33:1986, Appendix K, example 9: 20.6 and 89 kg/cm².'
+  inputs:
+    disc_diameter: 50 mm
+    disc_thickness: 20 mm
+    shear_strength: 2.0201699 MPa
+    disc_strength: 8.7279185 MPa
+  expect:
+    no_warnings: true
+    results:
+      balanced_thickness:
+        value: 18.0
+        unit: mm
+        rel_tol: 0.012
+- id: J-7404-soft-member
+  title: Softer members, one face, two discs
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SP 33:1986, 6.3.4.2
+  inputs:
+    disc_diameter: 75 mm
+    disc_thickness: 25 mm
+    shear_strength: 1.8 MPa
+    disc_strength: 9 MPa
+    member_strength: 5 MPa
+    faces: 1
+    discs: 2
+    force: 8 kN
+  expect:
+    no_warnings: true
+    results:
+      disc_load:
+        value: 4.6875
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.853333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 9.375
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_load:
+        value: 7.9521564
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_load:
+        value: 4.6875
+        unit: kN
+        rel_tol: 1.0e-06
+      balanced_thickness:
+        value: 42.4115008
+        unit: mm
+        rel_tol: 1.0e-06
+      counted_discs:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7404-five
+  title: Five discs on a face
+  kind: boundary
+  source: 3 + 2/3 count.
+  inputs:
+    disc_diameter: 60 mm
+    disc_thickness: 25 mm
+    shear_strength: 2 MPa
+    disc_strength: 8.5 MPa
+    discs: 5
+  expect:
+    no_warnings: true
+    results:
+      disc_load:
+        value: 5.65486678
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      capacity:
+        value: 41.469023
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_load:
+        value: 5.65486678
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_load:
+        value: 6.375
+        unit: kN
+        rel_tol: 1.0e-06
+      balanced_thickness:
+        value: 22.1759481
+        unit: mm
+        rel_tol: 1.0e-06
+      counted_discs:
+        value: 3.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7404-over
+  title: Overloaded
+  kind: boundary
+  source: 2·5.655 = 11.31 kN.
+  inputs:
+    disc_diameter: 60 mm
+    disc_thickness: 25 mm
+    shear_strength: 2 MPa
+    disc_strength: 8.5 MPa
+    force: 12 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      disc_load:
+        value: 5.65486678
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.06103295
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 11.3097336
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_load:
+        value: 5.65486678
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_load:
+        value: 6.375
+        unit: kN
+        rel_tol: 1.0e-06
+      balanced_thickness:
+        value: 22.1759481
+        unit: mm
+        rel_tol: 1.0e-06
+      counted_discs:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7404-zero
+  title: No thickness
+  kind: reject
+  source: The disc must have a thickness.
+  inputs:
+    disc_diameter: 60 mm
+    disc_thickness: 0 mm
+    shear_strength: 2 MPa
+    disc_strength: 8.5 MPa
+  expect_error: out_of_scope

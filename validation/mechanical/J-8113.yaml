@@ -1,0 +1,415 @@
+calculation: mechanical/J-8113
+cases:
+- id: J-8113-V1
+  title: Truss of 12 m with a 5-12-13 slope
+  kind: hand_calculation
+  source: Panels of 6.5/5 = 1.3 m, P = 0.8·3·1.3 = 3.12 kN. Lift 9·3.12/2 = 14.04 kN, so C = 14.04·13/5 = 36.504
+    kN and T = 14.04·12/5 = 33.696 kN.
+  inputs:
+    shape: double_pitched
+    span: 12 m
+    height: 2.5 m
+    panels: 10
+    truss_spacing: 3 m
+    roof_load: 0.8 kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      panel_length:
+        value: 1.3
+        unit: m
+        rel_tol: 1.0e-06
+      panel_load:
+        value: 3.12
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction:
+        value: 15.6
+        unit: kN
+        rel_tol: 1.0e-06
+      top_chord_force:
+        value: 36.504
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_chord_force:
+        value: 33.696
+        unit: kN
+        rel_tol: 1.0e-06
+      slope:
+        value: 22.6198649
+        unit: deg
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 0.208333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_height:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 4.2
+        unit: m
+        rel_tol: 1.0e-06
+      camber:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8113-is2366
+  title: 'IS 2366 truss: 1.34 m, 100 kg and 1000 kg'
+  kind: published
+  source: IS 2366:1983, B-2.1 and Table 4, dead load of 30 kg/m². The example rounds the load to 100 kg.
+  inputs:
+    shape: double_pitched
+    span: 12 m
+    height: 2.991489648320589 m
+    panels: 10
+    truss_spacing: 2.5 m
+    roof_load: 0.2941995 kN/m**2
+    longest_panel: 1.4 m
+  expect:
+    warnings:
+    - unusual_spacing
+    results:
+      panel_length:
+        value: 1.34
+        unit: m
+        rel_tol: 0.002
+      panel_load:
+        value: 0.980665
+        unit: kN
+        rel_tol: 0.008
+      top_chord_force:
+        value: 9.80665
+        unit: kN
+        rel_tol: 0.016
+- id: J-8113-sp33
+  title: 'SP 33 example 4: 5 P and 4.3 P at 30 degrees'
+  kind: published
+  source: SP 33:1986, Appendix K, example 4, with P = 1 kN.
+  inputs:
+    shape: double_pitched
+    span: 12 m
+    height: 3.4641016151377544 m
+    panels: 6
+    truss_spacing: 3 m
+    roof_load: 0.14433756729740646 kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      panel_load:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-06
+      top_chord_force:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_chord_force:
+        value: 4.3
+        unit: kN
+        rel_tol: 0.008
+      reaction:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8113-mono
+  title: One slope, unseasoned wood
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SP 33:1986, 6.1
+  inputs:
+    shape: mono_pitched
+    span: 7 m
+    height: 2.4 m
+    panels: 5
+    truss_spacing: 3.5 m
+    roof_load: 0.9 kN/m**2
+    timber: unseasoned
+  expect:
+    no_warnings: true
+    results:
+      panel_length:
+        value: 1.48
+        unit: m
+        rel_tol: 1.0e-06
+      panel_load:
+        value: 4.662
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction:
+        value: 11.655
+        unit: kN
+        rel_tol: 1.0e-06
+      top_chord_force:
+        value: 28.749
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_chord_force:
+        value: 27.195
+        unit: kN
+        rel_tol: 1.0e-06
+      slope:
+        value: 18.9246444
+        unit: deg
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 0.342857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_height:
+        value: 1.75
+        unit: m
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 4.9
+        unit: m
+        rel_tol: 1.0e-06
+      camber:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8113-flat
+  title: Parallel chords over 22 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SP 33:1986, 6.1
+  inputs:
+    shape: parallel
+    span: 22 m
+    height: 2.75 m
+    panels: 16
+    truss_spacing: 5 m
+    roof_load: 1.1 kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      panel_length:
+        value: 1.375
+        unit: m
+        rel_tol: 1.0e-06
+      panel_load:
+        value: 7.5625
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction:
+        value: 60.5
+        unit: kN
+        rel_tol: 1.0e-06
+      top_chord_force:
+        value: 121.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_chord_force:
+        value: 121.0
+        unit: kN
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-06
+      height_ratio:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_height:
+        value: 2.2
+        unit: m
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 3.66666667
+        unit: m
+        rel_tol: 1.0e-06
+      camber:
+        value: 110.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8113-small
+  title: Span of 5 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SP 33:1986, 6.1
+  inputs:
+    shape: double_pitched
+    span: 5 m
+    height: 1.2 m
+    panels: 4
+    truss_spacing: 1.2 m
+    roof_load: 0.7 kN/m**2
+    longest_panel: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      panel_length:
+        value: 1.38654246
+        unit: m
+        rel_tol: 1.0e-06
+      panel_load:
+        value: 1.16469567
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction:
+        value: 2.32939134
+        unit: kN
+        rel_tol: 1.0e-06
+      top_chord_force:
+        value: 4.03725
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_chord_force:
+        value: 3.63967396
+        unit: kN
+        rel_tol: 1.0e-06
+      slope:
+        value: 25.6410058
+        unit: deg
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 0.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_height:
+        value: 0.625
+        unit: m
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 1.75
+        unit: m
+        rel_tol: 1.0e-06
+      camber:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8113-odd
+  title: Low truss, far apart, long panels
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of SP 33:1986, 6.1
+  inputs:
+    shape: double_pitched
+    span: 12 m
+    height: 1.2 m
+    panels: 8
+    truss_spacing: 6 m
+    roof_load: 0.8 kN/m**2
+    longest_panel: 1.4 m
+  expect:
+    warnings:
+    - long_panel
+    - unusual_height
+    - unusual_spacing
+    results:
+      panel_length:
+        value: 1.52970585
+        unit: m
+        rel_tol: 1.0e-06
+      panel_load:
+        value: 7.3425881
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction:
+        value: 29.3703524
+        unit: kN
+        rel_tol: 1.0e-06
+      top_chord_force:
+        value: 131.04
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_chord_force:
+        value: 128.495292
+        unit: kN
+        rel_tol: 1.0e-06
+      slope:
+        value: 11.3099325
+        unit: deg
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_height:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 4.2
+        unit: m
+        rel_tol: 1.0e-06
+      camber:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8113-lowest
+  title: Lowest usual height
+  kind: boundary
+  source: h = L/8.
+  inputs:
+    shape: double_pitched
+    span: 12 m
+    height: 1.5 m
+    panels: 8
+    truss_spacing: 3 m
+    roof_load: 0.8 kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      panel_length:
+        value: 1.54616461
+        unit: m
+        rel_tol: 1.0e-06
+      panel_load:
+        value: 3.71079506
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction:
+        value: 14.8431803
+        unit: kN
+        rel_tol: 1.0e-06
+      top_chord_force:
+        value: 53.55
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_chord_force:
+        value: 51.9511309
+        unit: kN
+        rel_tol: 1.0e-06
+      slope:
+        value: 14.0362435
+        unit: deg
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_height:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 4.2
+        unit: m
+        rel_tol: 1.0e-06
+      camber:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8113-uneven
+  title: Ridge with 7 panels
+  kind: reject
+  source: The ridge needs a joint.
+  inputs:
+    shape: double_pitched
+    span: 8 m
+    height: 3 m
+    panels: 7
+    truss_spacing: 3 m
+    roof_load: 0.8 kN/m**2
+  expect_error: out_of_scope
+- id: J-8113-shape
+  title: Shape that is not covered
+  kind: reject
+  source: Bow string trusses need an analysis.
+  inputs:
+    shape: bow_string
+    span: 8 m
+    height: 3 m
+    panels: 8
+    truss_spacing: 3 m
+    roof_load: 0.8 kN/m**2
+  expect_error: invalid_value

@@ -472,3 +472,27 @@ def test_nds_connector_strength_is_smooth_at_zero_cut_angle():
     side = _run("J-7505", angle="35 deg", **ring)
     cut = _run("J-7505", angle="35 deg", cut_angle="0.001 deg", **ring)
     assert cut["unit_value"] == pytest.approx(side["unit_value"], rel=1e-6)
+
+
+def test_is_nailed_joint_needs_match_nails_that_fit():
+    joint = _run("J-7401", force="9 kN", nail_strength="1.4 kN")
+    layout = _run("J-7402", diameter="4 mm", joint="node", width="100 mm", chord_depth="120 mm", nails=joint["needed"])
+    assert layout["fit"] >= joint["needed"] == 7
+    assert layout["least_size"] <= 120.0
+
+
+def test_is_floor_joist_equals_beam_check():
+    joist = {"span": "3 m", "width": "60 mm", "depth": "200 mm", "bending_strength": "12 MPa", "modulus": "9800 MPa"}
+    floor = _run(
+        "J-8504", spacing="400 mm", dead_load="0.5 kN/m**2", live_load="2 kN/m**2", shear_strength="0.64 MPa", **joist
+    )
+    beam = _run("J-6601", dead_load="0.6 kN", live_load="2.4 kN", **joist)
+    assert floor["bending_stress"] == pytest.approx(beam["bending_stress"], rel=1e-9)
+    assert floor["deflection"] == pytest.approx(beam["deflection"], rel=1e-9)
+
+
+def test_is_truss_with_level_chords_is_a_beam():
+    truss = _run(
+        "J-8113", shape="parallel", span="12 m", height="1.5 m", panels=8, truss_spacing="3 m", roof_load="1 kN/m**2"
+    )
+    assert truss["top_chord_force"] == pytest.approx(3.0 * 12.0**2 / 8.0 / 1.5, rel=1e-9)

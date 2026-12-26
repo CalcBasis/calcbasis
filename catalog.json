@@ -1160,7 +1160,7 @@
     "timber-india": {
       "name": "Timber to the Indian code IS 883",
       "name_zh": "木结构（印度规范 IS 883）",
-      "description": "Permissible stresses, beams, notches, bearing, solid, box and spaced columns and combined stresses to IS 883."
+      "description": "Permissible stresses, beams, notches, bearing, solid, box and spaced columns, combined stresses, nailed and bolted joints, nailed laminated beams, floor joists and roof trusses to Indian standards."
     },
     "timber-nds": {
       "name": "Timber to the American standard NDS",
@@ -1389,7 +1389,7 @@
     }
   },
   "counts": {
-    "available": 4955,
+    "available": 4962,
     "hosted": 675,
     "planned": 0
   },
@@ -735953,6 +735953,392 @@
       "featured_case": "J-6607-V1"
     },
     {
+      "id": "mechanical/J-6608",
+      "name": "Nailed laminated timber beam (IS 4983)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Beam of upright planks nailed side by side with staggered joints: bending, shear beside a plank joint, deflection, nails and camber.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Effective span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "width",
+          "description": "Width of the beam: all planks together.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the beam, at most 250 mm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "planks",
+          "description": "Planks side by side, each 20 to 30 mm thick.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 7.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "dead_load",
+          "description": "Dead load along the beam with its own weight.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_d",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{d}"
+        },
+        {
+          "name": "live_load",
+          "description": "Live load along the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_l",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{l}"
+        },
+        {
+          "name": "bending_strength",
+          "description": "Permissible bending stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Permissible horizontal shear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_h",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_h"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "nail_strength",
+          "description": "Shear strength of one nail for the species, Table 2 of the code.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "first_joint",
+          "description": "Distance from the support to the first joint in a plank.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "the smallest stagger of the joints",
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "ceiling",
+          "description": "brittle: carries gypsum, slates, tiles or asbestos sheets, limit 1/480. other: 1/360.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "brittle",
+            "other"
+          ],
+          "default": {
+            "value": "other",
+            "reason": "no brittle finish"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress of the whole section.",
+          "unit": "MPa",
+          "symbol": "f_ab",
+          "symbol_latex": "f_{ab}"
+        },
+        {
+          "name": "jointed_stress",
+          "description": "The same with one plank missing.",
+          "unit": "MPa",
+          "symbol": "f_j",
+          "symbol_latex": "f_j"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress at the support.",
+          "unit": "MPa",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "jointed_shear",
+          "description": "Shear stress at the first joint, with one plank missing.",
+          "unit": "MPa",
+          "symbol": "H_j",
+          "symbol_latex": "H_{j}"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection, with twice the dead load.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Limit of the deflection.",
+          "unit": "mm",
+          "symbol": "δ_p",
+          "symbol_latex": "\\delta_p"
+        },
+        {
+          "name": "nails",
+          "description": "Nails within a length equal to the depth, near the support.",
+          "unit": "1",
+          "symbol": "n_n",
+          "symbol_latex": "n_{n}"
+        },
+        {
+          "name": "row_spacing",
+          "description": "Spacing of the upright rows of four nails.",
+          "unit": "mm",
+          "symbol": "s_1",
+          "symbol_latex": "s_{1}"
+        },
+        {
+          "name": "nail_diameter",
+          "description": "Diameter of the nails, Table 1.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "nail_length",
+          "description": "Length of the nails, Table 1.",
+          "unit": "mm",
+          "symbol": "l",
+          "symbol_latex": "l"
+        },
+        {
+          "name": "camber",
+          "description": "Camber to build in.",
+          "unit": "mm",
+          "symbol": "c",
+          "symbol_latex": "c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_ab = 6·M/(b·D²), M = (w_d + w_l)·L²/8",
+          "latex": "f_{ab} = \\frac{6M}{bD^2}, \\quad M = \\frac{(w_d + w_l)L^2}{8}"
+        },
+        {
+          "text": "H = 3·V/(2·b·D), V = (w_d + w_l)·L/2",
+          "latex": "H = \\frac{3V}{2bD}, \\quad V = \\frac{(w_d + w_l)L}{2}"
+        },
+        {
+          "text": "H_j = 3·V_x/(2·b·D)·n/(n - 1), V_x = V·(1 - 2·x/L)",
+          "latex": "H_j = \\frac{3V_x}{2bD}\\cdot\\frac{n}{n - 1}, \\quad V_x = V\\left(1 - \\frac{2x}{L}\\right)"
+        },
+        {
+          "text": "δ = 5·(2·w_d + w_l)·L⁴/(384·E·I)",
+          "latex": "\\delta = \\frac{5(2w_d + w_l)L^4}{384EI}"
+        },
+        {
+          "text": "n_n = V/p, at least 4",
+          "latex": "n_n = \\left\\lceil \\frac{V}{p} \\right\\rceil \\ge 4"
+        },
+        {
+          "text": "c = L/160",
+          "latex": "c = \\frac{L}{160}"
+        }
+      ],
+      "assumptions": [
+        "Two supports and an even load.",
+        "The joints are staggered by 0.3 to 0.6 m, so that only one plank is cut at any place.",
+        "Between the widths of Table 1 the next larger nails count."
+      ],
+      "limitations": [
+        "The standard is from 1968; no later edition was found. The permissible stresses are those of IS 883.",
+        "A code of permissible stresses: forces are working values, without load factors.",
+        "The code checks bending with the whole section. The stress with one plank missing comes as extra information.",
+        "Near the joints of the planks the nail rows go down to 50 mm."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 4983:1968, Code of practice for design and construction of nailed laminated timber beams",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1968,
+          "section": "4, 5, 6, Tables 1 and 2, Appendix A",
+          "url": "https://law.resource.org/pub/in/bis/S03/is.4983.1968.pdf",
+          "note": "Sizes, deflection, nails and a worked example. Read from a public full-text copy."
+        },
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "7.5",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Bending, shear and deflection. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6601",
+        "mechanical/J-6602",
+        "mechanical/J-5201",
+        "mechanical/J-7401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 5
+        },
+        "file": "validation/mechanical/J-6608.yaml"
+      },
+      "name_zh": "印度钉合叠层木梁（IS 4983）",
+      "keywords": [
+        "nailed laminated beam",
+        "nail laminated",
+        "planks",
+        "built-up beam",
+        "camber",
+        "钉合梁",
+        "叠层木梁",
+        "拼合梁",
+        "起拱",
+        "IS 4983",
+        "timber",
+        "India",
+        "Indian standard",
+        "木结构",
+        "印度规范",
+        "IS 4983 nailed laminated beam",
+        "beam made of planks nailed together",
+        "short planks long beam",
+        "短木板钉合木梁 印度"
+      ],
+      "group": "timber-india",
+      "slug": "j-6608-is4983-nailed-laminated-beam",
+      "guidance": "A way to make long beams from short planks without glue. Slip of the nails adds to the sag with time, so build in the camber of 1/160. Place no joint near midspan and put the lower grade of planks inside.",
+      "updated": "2026-12-26T04:38:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6608-V1"
+    },
+    {
       "id": "mechanical/J-6701",
       "name": "Wood beam in bending with lateral stability (NDS)",
       "version": "1.0.0",
@@ -738229,7 +738615,7 @@
       "group": "timber-nds",
       "slug": "j-6706-nds-curved-tapered-glulam",
       "guidance": "Radial tension often governs a curved beam, because plain wood carries very little across the grain. A larger radius or screws across the layers help more than a higher grade. In a tapered beam the worst section lies between the small end and midspan.",
-      "updated": "2026-12-26T04:25:36+00:00",
+      "updated": "2026-12-26T04:27:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -738611,7 +738997,7 @@
       "group": "timber-nds",
       "slug": "j-6707-nds-built-up-columns",
       "guidance": "Sheathing that braces the thin direction makes K_f irrelevant, so a multi-ply stud in a wall is governed by its wide face. A free-standing nailed post loses 40 % of its stability factor in the thin direction; bolts, or one solid piece, do better.",
-      "updated": "2026-12-26T04:25:36+00:00",
+      "updated": "2026-12-26T04:27:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -739011,7 +739397,7 @@
       "group": "timber-nds",
       "slug": "j-6708-nds-wood-i-joist",
       "guidance": "Deflection nearly always governs a floor of I-joists. Stay well under the usual L/360 for live load if the floor should feel stiff. Brace the top flange with the subfloor before you load it; without braces the flange buckles sideways at a small part of its strength.",
-      "updated": "2026-12-26T04:25:36+00:00",
+      "updated": "2026-12-26T04:27:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -746404,6 +746790,1279 @@
       "featured_case": "J-7213-V1"
     },
     {
+      "id": "mechanical/J-7401",
+      "name": "Number of nails in a timber joint (IS 2366)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Nails that a timber joint needs from the permissible load of one nail, with the factors for clenched points, multiple shear and duration of load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Force in the member at this joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "nail_strength",
+          "description": "Permissible load of one nail for the species, from Table 1 or 2 of IS 2366 (nails in double shear, one value for lengthening joints and one for node joints), or from tests.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "joint",
+          "description": "lengthening: splice in line with the member. node: members that meet at an angle.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "lengthening",
+            "node"
+          ],
+          "default": {
+            "value": "node",
+            "reason": "joint of a truss"
+          }
+        },
+        {
+          "name": "shear",
+          "description": "table: as in the table, through three members. multiple: through five members, 1.5 times as much.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "table",
+            "multiple"
+          ],
+          "default": {
+            "value": "table",
+            "reason": "nails in double shear"
+          }
+        },
+        {
+          "name": "points",
+          "description": "flush: cut off at the face. clenched: bent over across the grain, 20 % stronger.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "flush",
+            "clenched"
+          ],
+          "default": {
+            "value": "flush",
+            "reason": "as in the tables"
+          }
+        },
+        {
+          "name": "duration",
+          "description": "Shortest load in the combination. normal: continuous.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normal",
+            "two_months",
+            "seven_days",
+            "wind_earthquake",
+            "impact"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "permanent load"
+          }
+        },
+        {
+          "name": "eccentric_increase",
+          "description": "Rise of the force where its line misses the centre of the nails: 0.25 to 0.30.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "nails centred on the member",
+            "unit": "1"
+          },
+          "symbol_latex": "e_{n}"
+        },
+        {
+          "name": "nails",
+          "description": "Nails in the joint, to check. For a splice: on each side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "needed",
+          "description": "Nails needed, on each side of a splice.",
+          "unit": "1",
+          "symbol": "n_n",
+          "symbol_latex": "n_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "load_per_nail",
+          "description": "Permissible load of one nail with its factors.",
+          "unit": "kN",
+          "symbol": "p_d",
+          "symbol_latex": "p_{d}"
+        },
+        {
+          "name": "capacity",
+          "description": "Permissible force of the joint, with the nails given or needed.",
+          "unit": "kN",
+          "symbol": "F_p",
+          "symbol_latex": "F_p"
+        },
+        {
+          "name": "factor",
+          "description": "All factors on the load of one nail.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "counted_force",
+          "description": "Force with the rise for eccentric nails.",
+          "unit": "kN",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "p_d = K_m·K_c·K_2·p",
+          "latex": "p_d = K_m K_c K_2 p"
+        },
+        {
+          "text": "K_m = 1.5 in multiple shear, K_c = 1.2 for clenched points",
+          "latex": "K_m = 1.5 \\text{ in multiple shear}, \\quad K_c = 1.2 \\text{ for clenched points}"
+        },
+        {
+          "text": "F_e = (1 + e_n)·F",
+          "latex": "F_e = (1 + e_n)F"
+        },
+        {
+          "text": "n_n = F_e/p_d, rounded up; at least 2",
+          "latex": "n_n = \\left\\lceil \\frac{F_e}{p_d} \\right\\rceil \\ge 2"
+        },
+        {
+          "text": "U = F_e/(n·p_d)",
+          "latex": "U = \\frac{F_e}{n p_d}"
+        }
+      ],
+      "assumptions": [
+        "The nails share the force evenly: their centre lies on the axis of the member.",
+        "Spacings and distances are those of mechanical/J-7402.",
+        "A nail through five members carries 1.5 times the table value, as in the example of Appendix B."
+      ],
+      "limitations": [
+        "A code of permissible stresses: forces are working values, without load factors.",
+        "IS 2366 gives no permissible load for withdrawal nor for nails through two members only. For these, enter a value from tests with the choice table.",
+        "Check the members too: mechanical/J-6607 and the column checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 2366:1983, Code of practice for nail-jointed timber construction",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1983,
+          "section": "5.6, Tables 1 and 2, Appendix B",
+          "url": "https://law.resource.org/pub/in/bis/S03/is.2366.1983.pdf",
+          "note": "Strength of nailed joints and an example of a truss. Read from a public full-text copy."
+        },
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "6.4, Table 11",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Factor for the duration of load. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-7402",
+        "mechanical/J-7403",
+        "mechanical/J-5201",
+        "mechanical/J-7506"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 2,
+          "published": 7,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-7401.yaml"
+      },
+      "name_zh": "印度钉连接承载力与钉数（IS 2366）",
+      "keywords": [
+        "nail",
+        "nailed joint",
+        "nails",
+        "lateral strength",
+        "clenched",
+        "truss joint",
+        "钉连接",
+        "钉数",
+        "单钉容许承载力",
+        "IS 2366",
+        "timber",
+        "India",
+        "Indian standard",
+        "木结构",
+        "印度规范",
+        "IS 2366 nail joint",
+        "number of nails timber truss",
+        "lateral strength of wire nails teak",
+        "印度 钉连接 木桁架"
+      ],
+      "group": "timber-india",
+      "slug": "j-7401-is2366-nailed-joint-strength",
+      "guidance": "Use the node value of the table for a web member on a chord and the lengthening value for a splice; the node value is often half as large. Teak with nails of 3.55 mm has 1.4 kN and 0.8 kN. Check the other load durations as well.",
+      "updated": "2026-12-26T04:38:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-7401-V1"
+    },
+    {
+      "id": "mechanical/J-7402",
+      "name": "Spacing and layout of nails in timber joints (IS 2366)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Smallest end, edge and spacing distances of nails in splices and node joints, the nails that fit, and the length of the splice plates.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Shank diameter of the nails.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "joint",
+          "description": "lengthening: splice in line with the member. node: web member on a chord.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "lengthening",
+            "node"
+          ]
+        },
+        {
+          "name": "force_type",
+          "description": "tension, compression, or reversal: both in turn.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "tension",
+            "compression",
+            "reversal"
+          ],
+          "default": {
+            "value": "reversal",
+            "reason": "the largest distances"
+          }
+        },
+        {
+          "name": "width",
+          "description": "Width of the member: of the spliced member, or of the web member at a node.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "chord_depth",
+          "description": "Depth of the chord, for a node.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "nails",
+          "description": "Nails wanted. For a splice: on each side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "end_distance",
+          "description": "Smallest distance to the end of a member. At a node: from the last nail to the end of the web member, 0 in compression.",
+          "unit": "mm",
+          "symbol": "a_e",
+          "symbol_latex": "a_{e}"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Smallest distance to the edge of the member; at a node of the web member.",
+          "unit": "mm",
+          "symbol": "a_b",
+          "symbol_latex": "a_b"
+        },
+        {
+          "name": "loaded_edge",
+          "description": "At a node: distance to the loaded edge of the chord, else 0.",
+          "unit": "mm",
+          "symbol": "a_l",
+          "symbol_latex": "a_l"
+        },
+        {
+          "name": "spacing_along",
+          "description": "Smallest spacing along the force.",
+          "unit": "mm",
+          "symbol": "s_1",
+          "symbol_latex": "s_{1}"
+        },
+        {
+          "name": "spacing_across",
+          "description": "Smallest spacing across the force.",
+          "unit": "mm",
+          "symbol": "s_2",
+          "symbol_latex": "s_{2}"
+        },
+        {
+          "name": "lines",
+          "description": "Nails side by side across the member.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "rows",
+          "description": "Rows one behind the other, needed in a splice or possible at a node.",
+          "unit": "1",
+          "symbol": "n_r",
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "fit",
+          "description": "Nails that fit at a node, or in the rows of the splice.",
+          "unit": "1",
+          "symbol": "n_f",
+          "symbol_latex": "n_f"
+        },
+        {
+          "name": "least_size",
+          "description": "Length of each splice plate, or smallest depth of the chord for these nails.",
+          "unit": "mm",
+          "symbol": "l_p",
+          "symbol_latex": "l_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "splice in tension: a_e = 12·d, s_1 = 10·d",
+          "latex": "\\text{splice in tension: } a_e = 12d, \\; s_1 = 10d"
+        },
+        {
+          "text": "splice in compression: a_e = 10·d, s_1 = 5·d",
+          "latex": "\\text{splice in compression: } a_e = 10d, \\; s_1 = 5d"
+        },
+        {
+          "text": "a_b = 5·d, s_2 = 5·d",
+          "latex": "a_b = 5d, \\quad s_2 = 5d"
+        },
+        {
+          "text": "m = 1 + (b - 10·d)/(5·d), rounded down",
+          "latex": "m = 1 + \\left\\lfloor \\frac{b - 10d}{5d} \\right\\rfloor"
+        },
+        {
+          "text": "l_p = 2·(2·a_e + (n_r - 1)·s_1), n_r = n/m, rounded up",
+          "latex": "l_p = 2\\left(2a_e + (n_r - 1)s_1\\right), \\quad n_r = \\left\\lceil \\tfrac{n}{m} \\right\\rceil"
+        },
+        {
+          "text": "node: a_l = 10·d, other edge 5·d, or 10·d with reversal",
+          "latex": "\\text{node: } a_l = 10d, \\text{ other edge } 5d, \\text{ or } 10d \\text{ with reversal}"
+        }
+      ],
+      "assumptions": [
+        "Forces that change sign in a splice take the larger distances, those for tension.",
+        "The splice plates have the same end distances as the member, on both sides of the joint.",
+        "At a node the distances of a sloping web member are measured across it, as in the figures of the code."
+      ],
+      "limitations": [
+        "Drill the holes first in hard species, about 0.5 to 1.5 mm smaller than the nail; Table 3 of the code gives the sizes.",
+        "The table of nail loads needs nails that pass through all members."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 2366:1983, Code of practice for nail-jointed timber construction",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1983,
+          "section": "5.7.1, 5.7.2, Figures 6 to 9",
+          "url": "https://law.resource.org/pub/in/bis/S03/is.2366.1983.pdf",
+          "note": "End, edge and spacing distances. The distances at nodes are read from the figures. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-7401",
+        "mechanical/J-7403",
+        "mechanical/J-7008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-7402.yaml"
+      },
+      "name_zh": "印度钉连接的钉距与排列（IS 2366）",
+      "keywords": [
+        "nail spacing",
+        "end distance",
+        "edge distance",
+        "splice plate",
+        "node joint",
+        "nail layout",
+        "钉距",
+        "端距",
+        "边距",
+        "钉的排列",
+        "IS 2366",
+        "timber",
+        "India",
+        "Indian standard",
+        "木结构",
+        "印度规范",
+        "IS 2366 nail spacing",
+        "12d end distance nails",
+        "nail pattern timber gusset",
+        "印度 钉距 端距"
+      ],
+      "group": "timber-india",
+      "slug": "j-7402-is2366-nail-spacing-layout",
+      "guidance": "At a node the chord depth decides: each further row needs 5 diameters. Where the force changes sign both edges of the chord count as loaded, so a chord should be at least 20 diameters deep: 100 mm for nails of 5 mm.",
+      "updated": "2026-12-26T04:38:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-7402-V1"
+    },
+    {
+      "id": "mechanical/J-7403",
+      "name": "Bolted timber joint: strength and layout (IS 11096)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Permissible load of bolts in timber along, across and at an angle to the grain in single, double or multiple shear, with the smallest spacings.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Force at the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the bolts, 6 to 25 mm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "main_thickness",
+          "description": "Thickness of the main member, in the middle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "side_thickness",
+          "description": "Thickness of each side member of wood; the thinner one if they differ.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "strength_along",
+          "description": "Permissible compression along the grain with its factors, from mechanical/J-5201.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_cp",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{cp}"
+        },
+        {
+          "name": "strength_across",
+          "description": "Permissible compression across the grain with its factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_cn",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{cn}"
+        },
+        {
+          "name": "angle",
+          "description": "Angle between the force and the grain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "force along the grain",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "shear_planes",
+          "description": "Shear planes: 2 for a member between two others.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2.0,
+            "reason": "three members, double shear",
+            "unit": "1"
+          },
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "location",
+          "description": "dry, or wet: continually wet, a third of the load.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "dry",
+            "wet"
+          ],
+          "default": {
+            "value": "dry",
+            "reason": "most covered structures"
+          }
+        },
+        {
+          "name": "wood",
+          "description": "soft or hard wood, for the end distance in tension.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "soft",
+            "hard"
+          ],
+          "default": {
+            "value": "soft",
+            "reason": "the longer end distance"
+          }
+        },
+        {
+          "name": "force_type",
+          "description": "tension or compression in the member.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "tension",
+            "compression"
+          ],
+          "default": {
+            "value": "tension",
+            "reason": "the longer end distance"
+          }
+        },
+        {
+          "name": "bolts",
+          "description": "Bolts in the joint, to check. For a splice: on each side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "needed",
+          "description": "Bolts needed, on each side of a splice.",
+          "unit": "1",
+          "symbol": "n_n",
+          "symbol_latex": "n_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "load_per_bolt",
+          "description": "Permissible load of one bolt.",
+          "unit": "kN",
+          "symbol": "F_1",
+          "symbol_latex": "F_1"
+        },
+        {
+          "name": "load_along",
+          "description": "The same for a force along the grain.",
+          "unit": "kN",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "load_across",
+          "description": "The same across the grain, at most the load along it.",
+          "unit": "kN",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "factor_along",
+          "description": "Share of the stress along the grain, Table 1.",
+          "unit": "1",
+          "symbol": "λ_1",
+          "symbol_latex": "\\lambda_1"
+        },
+        {
+          "name": "factor_across",
+          "description": "Share of the stress across the grain, Table 1.",
+          "unit": "1",
+          "symbol": "λ_2",
+          "symbol_latex": "\\lambda_2"
+        },
+        {
+          "name": "diameter_factor",
+          "description": "Diameter factor across the grain, Table 2.",
+          "unit": "1",
+          "symbol": "d_f",
+          "symbol_latex": "d_{f}"
+        },
+        {
+          "name": "counted_thickness",
+          "description": "Thickness that counts.",
+          "unit": "mm",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "spacing_in_row",
+          "description": "Smallest spacing in a row.",
+          "unit": "mm",
+          "symbol": "s_1",
+          "symbol_latex": "s_{1}"
+        },
+        {
+          "name": "row_spacing",
+          "description": "Smallest spacing between rows.",
+          "unit": "mm",
+          "symbol": "s_2",
+          "symbol_latex": "s_{2}"
+        },
+        {
+          "name": "end_distance",
+          "description": "Smallest end distance.",
+          "unit": "mm",
+          "symbol": "a_e",
+          "symbol_latex": "a_{e}"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Smallest edge distance, to the loaded edge for a force across the grain.",
+          "unit": "mm",
+          "symbol": "a_b",
+          "symbol_latex": "a_b"
+        },
+        {
+          "name": "least_net_area",
+          "description": "Smallest net area of the main member behind the holes, for a force along the grain.",
+          "unit": "mm**2",
+          "symbol": "A_n",
+          "symbol_latex": "A_n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P = f_cp·t_e·d·λ_1",
+          "latex": "P = f_{cp} t_e d \\lambda_1"
+        },
+        {
+          "text": "Q = f_cn·t_e·d·λ_2·d_f ≤ P",
+          "latex": "Q = f_{cn} t_e d \\lambda_2 d_f \\le P"
+        },
+        {
+          "text": "F_1 = P·Q/(P·sin² θ + Q·cos² θ)",
+          "latex": "F_1 = \\frac{PQ}{P\\sin^2\\theta + Q\\cos^2\\theta}"
+        },
+        {
+          "text": "double shear: t_e = t ≤ 2·t_s",
+          "latex": "\\text{double shear: } t_e = t \\le 2t_s"
+        },
+        {
+          "text": "else: t_e = 2·min(t, t_s) and half the load in each plane",
+          "latex": "\\text{else: } t_e = 2\\min(t, t_s) \\text{ and half the load in each plane}"
+        },
+        {
+          "text": "s_1 = 4·d, A_n = 0.8·n·t_e·d",
+          "latex": "s_1 = 4d, \\quad A_n = 0.8\\,n\\,t_e d"
+        }
+      ],
+      "assumptions": [
+        "Without a side thickness the side members are taken as thick enough: half the main member in double shear, else as thick as it.",
+        "Values between the lines of both tables run on straight lines.",
+        "Any angle to the grain takes the spacings for a force across the grain; the code calls this a guide.",
+        "The bolts are of mild steel, as in the tests behind the code."
+      ],
+      "limitations": [
+        "A code of permissible stresses: forces are working values, without load factors.",
+        "The load across the grain is held at the load along the grain, by 4.4.4.1. The example of SP 33 leaves this limit out.",
+        "Below 2 diameters the row spacing stays at 2.5 diameters, and above 6 diameters at 5."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 11096:1984, Code of practice for design and construction of bolt jointed timber construction",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1984,
+          "section": "4.4, Tables 1 and 2, Appendix A",
+          "url": "https://law.resource.org/pub/in/bis/S03/is.11096.1984.pdf",
+          "note": "Strength of bolted joints and their spacings. Read from a public full-text copy."
+        },
+        {
+          "title": "SP 33:1986, Handbook on timber engineering",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1986,
+          "section": "Tables 28 and 29, Appendix K, examples 7 and 8",
+          "url": "https://law.resource.org/pub/in/bis/S03/is.sp.33.1986.pdf",
+          "note": "Worked examples. Read from a public full-text copy."
+        },
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "6",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Permissible stresses. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-7401",
+        "mechanical/J-5201",
+        "mechanical/J-5303",
+        "mechanical/J-7101",
+        "mechanical/J-7502"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 5,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-7403.yaml"
+      },
+      "name_zh": "印度木结构螺栓连接承载力与排列（IS 11096）",
+      "keywords": [
+        "bolt",
+        "bolted joint",
+        "timber bolt",
+        "bearing",
+        "single shear",
+        "double shear",
+        "bolt spacing",
+        "螺栓连接",
+        "螺栓承载力",
+        "单剪",
+        "双剪",
+        "IS 11096",
+        "timber",
+        "India",
+        "Indian standard",
+        "木结构",
+        "印度规范",
+        "IS 11096 bolted timber joint",
+        "bolt bearing teak",
+        "diameter factor bolt perpendicular to grain",
+        "印度 木结构 螺栓"
+      ],
+      "group": "timber-india",
+      "slug": "j-7403-is11096-bolted-joint",
+      "guidance": "Choose thin bolts and more of them: up to a thickness of 3.5 diameters the wood takes its full stress along the grain, at 8 diameters only 40 %. Leave the nut some thread to tighten after a year, when the wood has dried.",
+      "updated": "2026-12-26T04:38:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-7403-V1"
+    },
+    {
+      "id": "mechanical/J-7404",
+      "name": "Wooden disc dowel in a timber joint (SP 33)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Permissible load of round hardwood discs set half in each member, from shear of the disc and pressure on its rim, and the thickness that balances both.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "disc_diameter",
+          "description": "Diameter of the disc at mid-thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "disc_thickness",
+          "description": "Thickness of the disc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Permissible shear along the grain of the disc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "disc_strength",
+          "description": "Permissible compression along the grain of the disc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "member_strength",
+          "description": "Permissible compression of the members at the angle of the force, if it is below that of the disc.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "c_{m}"
+        },
+        {
+          "name": "faces",
+          "description": "Contact faces: 2 for a member between two others.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2.0,
+            "reason": "a member between two others",
+            "unit": "1"
+          },
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "discs",
+          "description": "Discs on each contact face.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "one disc on each face",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "force",
+          "description": "Force at the joint. Brings the utilization.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "only the strength is wanted",
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "disc_load",
+          "description": "Permissible load of one disc.",
+          "unit": "kN",
+          "symbol": "P_1",
+          "symbol_latex": "P_1"
+        },
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "capacity",
+          "description": "Permissible load of the joint.",
+          "unit": "kN",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "shear_load",
+          "description": "Load of one disc from shear.",
+          "unit": "kN",
+          "symbol": "P_s",
+          "symbol_latex": "P_s"
+        },
+        {
+          "name": "bearing_load",
+          "description": "Load of one disc from pressure on its rim.",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "balanced_thickness",
+          "description": "Thickness at which both are equal.",
+          "unit": "mm",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "counted_discs",
+          "description": "Discs that count on each face.",
+          "unit": "1",
+          "symbol": "n_e",
+          "symbol_latex": "n_{e}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_s = π·d²·s/4",
+          "latex": "P_s = \\frac{\\pi d^2 s}{4}"
+        },
+        {
+          "text": "P_c = t·c·d/2",
+          "latex": "P_c = \\frac{t c d}{2}"
+        },
+        {
+          "text": "P_1 = min(P_s, P_c)",
+          "latex": "P_1 = \\min(P_s, P_c)"
+        },
+        {
+          "text": "t_b = π·d·s/(2·c)",
+          "latex": "t_b = \\frac{\\pi d s}{2c}"
+        },
+        {
+          "text": "n_e = n up to 3, a third for each more",
+          "latex": "n_e = n \\text{ up to } 3, \\text{ a third for each more}"
+        },
+        {
+          "text": "P = n_s·n_e·P_1",
+          "latex": "P = n_s n_e P_1"
+        }
+      ],
+      "assumptions": [
+        "The grain of the disc runs with the force.",
+        "The disc fits tightly, half in each member, and a bolt holds the members together. The bolt adds no strength.",
+        "More than three discs on a face count as SP 33 says for metal connectors: a third of the load for each further one."
+      ],
+      "limitations": [
+        "A code of permissible stresses: forces are working values, without load factors.",
+        "SP 33 has no end or edge distances for discs. Check shear in the member between the disc and its end, and the net section.",
+        "SP 33 notes no Indian standard for metal rings; for split rings see mechanical/J-7505."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SP 33:1986, Handbook on timber engineering",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1986,
+          "section": "6.3.4.2, 6.3.4.3, Appendix K, example 9",
+          "url": "https://law.resource.org/pub/in/bis/S03/is.sp.33.1986.pdf",
+          "note": "Wooden disc dowels, and the rule for several connectors. Read from a public full-text copy."
+        },
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "6",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Permissible stresses. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-7403",
+        "mechanical/J-7505",
+        "mechanical/J-5201",
+        "mechanical/J-5303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-7404.yaml"
+      },
+      "name_zh": "印度木圆盘销连接（SP 33）",
+      "keywords": [
+        "disc dowel",
+        "wooden connector",
+        "shear connector",
+        "hardwood disc",
+        "圆盘销",
+        "木键",
+        "木圆盘连接件",
+        "SP 33",
+        "timber",
+        "India",
+        "Indian standard",
+        "木结构",
+        "印度规范",
+        "wooden disc connector",
+        "SP 33 dowel disc thickness",
+        "babul disc dowel",
+        "木圆盘 连接 印度"
+      ],
+      "group": "timber-india",
+      "slug": "j-7404-sp33-wooden-disc-dowel",
+      "guidance": "Make the disc of a dense hardwood such as babul and a little thicker than the balanced thickness. A softer member governs the pressure, so give its strength too. For a force at an angle take the strength from mechanical/J-5303.",
+      "updated": "2026-12-26T04:38:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-7404-V1"
+    },
+    {
       "id": "mechanical/J-7501",
       "name": "Bolt, screw or nail in shear in wood (NDS yield limit)",
       "version": "1.0.0",
@@ -748310,7 +749969,7 @@
       "group": "timber-joints-nds",
       "slug": "j-7505-nds-split-ring-connectors",
       "guidance": "End distance costs the most: at the lowest value a joint keeps 63 % of its strength, and close spacing halves it. Lengthen the member past the last ring before you add another one.",
-      "updated": "2026-12-26T04:25:36+00:00",
+      "updated": "2026-12-26T04:27:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -751804,6 +753463,330 @@
       "featured_case": "J-8111-V1"
     },
     {
+      "id": "mechanical/J-8113",
+      "name": "Timber roof truss: proportions and chord forces (SP 33)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Usual height and spacing of timber roof trusses, load on each panel point, the largest chord forces, and the camber to build in.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "double_pitched: ridge in the middle. mono_pitched: one slope. parallel: flat, level chords.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "double_pitched",
+            "mono_pitched",
+            "parallel"
+          ]
+        },
+        {
+          "name": "span",
+          "description": "Span of the truss.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "height",
+          "description": "Height of the truss.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "panels",
+          "description": "Equal panels of the whole top chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "truss_spacing",
+          "description": "Distance between trusses.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "roof_load",
+          "description": "Vertical load on each square metre of the sloping roof, with the truss.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kN/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**2"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "longest_panel",
+          "description": "Longest panel that the roof sheets allow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_max",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a_{max}"
+        },
+        {
+          "name": "timber",
+          "description": "seasoned or unseasoned, for the camber.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "seasoned",
+            "unseasoned"
+          ],
+          "default": {
+            "value": "seasoned",
+            "reason": "dry timber"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "panel_length",
+          "description": "Length of a panel of the top chord.",
+          "unit": "m",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "panel_load",
+          "description": "Load on an inner panel point.",
+          "unit": "kN",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "reaction",
+          "description": "Reaction at each support.",
+          "unit": "kN",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "top_chord_force",
+          "description": "Largest compression in the top chord.",
+          "unit": "kN",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "bottom_chord_force",
+          "description": "Largest tension in the bottom chord.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "slope",
+          "description": "Slope of the roof.",
+          "unit": "deg",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "height_ratio",
+          "description": "Height over span.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "least_height",
+          "description": "Smallest usual height.",
+          "unit": "m",
+          "symbol": "h_min",
+          "symbol_latex": "h_{min}"
+        },
+        {
+          "name": "largest_height",
+          "description": "Largest usual height.",
+          "unit": "m",
+          "symbol": "h_max",
+          "symbol_latex": "h_{\\max}"
+        },
+        {
+          "name": "camber",
+          "description": "Camber at the middle of the bottom chord.",
+          "unit": "mm",
+          "symbol": "c",
+          "symbol_latex": "c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P = q·s·a, R = n·P/2",
+          "latex": "P = q s a, \\quad R = \\frac{nP}{2}"
+        },
+        {
+          "text": "pitched: C = (R - P/2)/sin α, T = (R - P/2)/tan α",
+          "latex": "\\text{pitched: } C = \\frac{R - P/2}{\\sin\\alpha}, \\quad T = \\frac{R - P/2}{\\tan\\alpha}"
+        },
+        {
+          "text": "parallel: C = T = n·P·L/(8·h)",
+          "latex": "\\text{parallel: } C = T = \\frac{nPL}{8h}"
+        },
+        {
+          "text": "double pitch: h = L/8 to 7·L/20",
+          "latex": "\\text{double pitch: } h = \\tfrac{L}{8} \\text{ to } \\tfrac{7L}{20}"
+        },
+        {
+          "text": "mono pitch: h = L/4 to 7·L/10",
+          "latex": "\\text{mono pitch: } h = \\tfrac{L}{4} \\text{ to } \\tfrac{7L}{10}"
+        },
+        {
+          "text": "parallel: h = L/10 to L/6",
+          "latex": "\\text{parallel: } h = \\tfrac{L}{10} \\text{ to } \\tfrac{L}{6}"
+        },
+        {
+          "text": "c = L/200, or L/100 for unseasoned wood",
+          "latex": "c = \\tfrac{L}{200}, \\text{ or } \\tfrac{L}{100} \\text{ for unseasoned wood}"
+        }
+      ],
+      "assumptions": [
+        "Pinned joints, loads only at the joints and two supports at the ends of the bottom chord.",
+        "The end points of the top chord carry half a panel load, which goes straight into the support.",
+        "A pitched truss has its largest chord forces beside the support; a parallel one at midspan, exact for an even number of panels."
+      ],
+      "limitations": [
+        "A code of permissible stresses: forces are working values, without load factors.",
+        "Wind can lift a light roof and turn the forces around: take it as a load case of its own with its real direction, not as a vertical load.",
+        "Web forces depend on the layout of the webs and do not come out here.",
+        "The heights and spacings are the usual ones of SP 33, not limits of a code."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SP 33:1986, Handbook on timber engineering",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1986,
+          "section": "6.1.1, 6.1.2, Appendix K, example 4",
+          "url": "https://law.resource.org/pub/in/bis/S03/is.sp.33.1986.pdf",
+          "note": "Proportions, spacing, camber and analysis of trusses. Read from a public full-text copy."
+        },
+        {
+          "title": "IS 2366:1983, Code of practice for nail-jointed timber construction",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1983,
+          "section": "5.8.1, Appendix B",
+          "url": "https://law.resource.org/pub/in/bis/S03/is.2366.1983.pdf",
+          "note": "Camber, and a truss of 12 m as an example. Read from a public full-text copy."
+        },
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "7.9",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Members of trusses, also for forces that change sign. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6604",
+        "mechanical/J-6606",
+        "mechanical/J-7401",
+        "mechanical/J-7403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-8113.yaml"
+      },
+      "name_zh": "印度木屋架选型、节间与弦杆内力（SP 33）",
+      "keywords": [
+        "roof truss",
+        "timber truss",
+        "span to depth",
+        "panel length",
+        "chord force",
+        "camber",
+        "木屋架",
+        "木桁架",
+        "选型",
+        "节间",
+        "高跨比",
+        "起拱",
+        "SP 33",
+        "timber",
+        "India",
+        "Indian standard",
+        "木结构",
+        "印度规范",
+        "timber truss span depth ratio",
+        "fink truss wood India",
+        "roof truss panel length sheeting",
+        "木屋架 高跨比 印度"
+      ],
+      "group": "timber-india",
+      "slug": "j-8113-timber-roof-truss-proportions",
+      "guidance": "Fix the panel length first, by the roof sheets or the purlins, then the height. A flat pitch makes the chords heavy: at a slope of 15° the top chord carries almost four times the lift. Then size the chords as spaced columns and ties.",
+      "updated": "2026-12-26T04:38:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-8113-V1"
+    },
+    {
       "id": "mechanical/J-8201",
       "name": "Timber floor or roof as a diaphragm (Eurocode 5)",
       "version": "1.0.0",
@@ -754710,7 +756693,7 @@
       "group": "timber-systems-us",
       "slug": "j-8208-sdpws-clt-shear-wall",
       "guidance": "The nailed angles set the strength, so add connectors rather than thickness. The tie-down is designed for more than the strength of the angles, so that the nails yield first. Every connector you add therefore raises the tie-down force as well.",
-      "updated": "2026-12-26T04:25:36+00:00",
+      "updated": "2026-12-26T04:27:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -755828,6 +757811,372 @@
         }
       ],
       "featured_case": "J-8501-V1"
+    },
+    {
+      "id": "mechanical/J-8504",
+      "name": "Timber floor joist and boards (IS 3670)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bridging joist of a timber floor: bending, shear and deflection against 1/360 of the span, with the usual proportions, strutting and floor boards.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Effective span of the joists.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "spacing",
+          "description": "Distance between joists.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "width",
+          "description": "Width of the joist.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the joist.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "dead_load",
+          "description": "Dead load of the floor with the joists.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "kN/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m**2"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "live_load",
+          "description": "Live load on the floor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kN/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**2"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "bending_strength",
+          "description": "Permissible bending stress, from mechanical/J-5201.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Permissible horizontal shear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_h",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_h"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "board_thickness",
+          "description": "Thickness of the floor boards, to check them too.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "floor",
+          "description": "ground: spans up to 3 m on dwarf walls. upper: up to 4 m.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ground",
+            "upper"
+          ],
+          "default": {
+            "value": "upper",
+            "reason": "a floor over a room"
+          }
+        },
+        {
+          "name": "creep",
+          "description": "yes: the dead load counts twice in the deflection.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "timber that is dry at first"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress in the joist.",
+          "unit": "MPa",
+          "symbol": "f_ab",
+          "symbol_latex": "f_{ab}"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress in the joist.",
+          "unit": "MPa",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Limit of the deflection, 1/360 of the span.",
+          "unit": "mm",
+          "symbol": "δ_p",
+          "symbol_latex": "\\delta_p"
+        },
+        {
+          "name": "board_stress",
+          "description": "Bending stress in the boards, 0 without boards.",
+          "unit": "MPa",
+          "symbol": "f_t",
+          "symbol_latex": "f_t"
+        },
+        {
+          "name": "guide_depth",
+          "description": "Depth by the rule of thumb of the code.",
+          "unit": "mm",
+          "symbol": "D_g",
+          "symbol_latex": "D_{g}"
+        },
+        {
+          "name": "strut_rows",
+          "description": "Rows of strutting between the joists.",
+          "unit": "1",
+          "symbol": "n_r",
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "line_load",
+          "description": "Load along a joist.",
+          "unit": "kN/m",
+          "symbol": "w",
+          "symbol_latex": "w"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w = (g + q)·s",
+          "latex": "w = (g + q)s"
+        },
+        {
+          "text": "f_ab = 6·M/(b·D²), M = w·L²/8",
+          "latex": "f_{ab} = \\frac{6M}{bD^2}, \\quad M = \\frac{wL^2}{8}"
+        },
+        {
+          "text": "H = 3·V/(2·b·D), V = w·(L/2 - D)",
+          "latex": "H = \\frac{3V}{2bD}, \\quad V = w\\left(\\frac{L}{2} - D\\right)"
+        },
+        {
+          "text": "δ = 5·(2·g + q)·s·L⁴/(384·E·I) ≤ L/360",
+          "latex": "\\delta = \\frac{5(2g + q)sL^4}{384EI} \\le \\frac{L}{360}"
+        },
+        {
+          "text": "f_t = 3·(g + q)·s²/(4·t²)",
+          "latex": "f_t = \\frac{3(g + q)s^2}{4t^2}"
+        },
+        {
+          "text": "D_g = 4·L + 5, in cm with L in m",
+          "latex": "D_g = 4L + 5, \\text{ in cm with } L \\text{ in m}"
+        }
+      ],
+      "assumptions": [
+        "Joists on two supports with an even load.",
+        "Loads within a depth of the support pass straight into it, as in IS 883.",
+        "The boards are of the same strength as the joists and are taken as single spans, on the safe side."
+      ],
+      "limitations": [
+        "A code of permissible stresses: forces are working values, without load factors.",
+        "Vibration under walking is not checked; the code answers it with strutting and the limit of 1/360.",
+        "Check the bearing on the wall plate with mechanical/J-6603."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 3670:1989, Construction of timber floors: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1989,
+          "section": "8.1, 8.1.1, 9.1",
+          "url": "https://law.resource.org/pub/in/bis/S03/is.3670.1989.pdf",
+          "note": "Spans, spacings, proportions, strutting and boards. Read from a public full-text copy."
+        },
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "7.5",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Bending, shear and deflection. Read from a public full-text copy."
+        },
+        {
+          "title": "SP 33:1986, Handbook on timber engineering",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1986,
+          "section": "6.2.2",
+          "url": "https://law.resource.org/pub/in/bis/S03/is.sp.33.1986.pdf",
+          "note": "Notes on timber floors. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6601",
+        "mechanical/J-6602",
+        "mechanical/J-6603",
+        "mechanical/J-8107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-8504.yaml"
+      },
+      "name_zh": "印度木楼盖搁栅与楼板（IS 3670）",
+      "keywords": [
+        "floor joist",
+        "bridging joist",
+        "timber floor",
+        "floor boards",
+        "strutting",
+        "木楼盖",
+        "搁栅",
+        "木地板",
+        "龙骨",
+        "剪刀撑",
+        "IS 3670",
+        "timber",
+        "India",
+        "Indian standard",
+        "木结构",
+        "印度规范",
+        "IS 3670 timber floor",
+        "wooden floor joist size India",
+        "joist spacing 400 mm teak",
+        "印度 木楼板 搁栅"
+      ],
+      "group": "timber-india",
+      "slug": "j-8504-is3670-timber-floor-joist",
+      "guidance": "Start with the depth by the rule of thumb: 170 mm for a span of 3 m. Deflection mostly governs, since the dead load counts twice. Joists over 2.5 m long need a row of strutting every 2 m. Let the joists span the short way of the room.",
+      "updated": "2026-12-26T04:38:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-8504-V1"
     },
     {
       "id": "mechanical/J-9001",
@@ -758323,7 +760672,7 @@
       "group": "timber-systems",
       "slug": "j-9102-timber-seismic-check",
       "guidance": "An earthquake is short and rare, so the resistance may be divided by 0.8 to 0.9. Do not also raise the strength of wood for short loads unless the table asks for it, as it does with 1.25 for nailed walls and floors.",
-      "updated": "2026-12-26T04:23:09+00:00",
+      "updated": "2026-12-26T04:21:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -759321,7 +761670,7 @@
       "group": "timber-nds",
       "slug": "j-9204-nds-long-term-deflection",
       "guidance": "Creep adds half of the dead load deflection in dry lumber and doubles it in green lumber. For a beam under a brittle wall or over a door, check the part that comes after the wall is built, not only the total.",
-      "updated": "2026-12-26T04:25:36+00:00",
+      "updated": "2026-12-26T04:27:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
