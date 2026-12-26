@@ -1,0 +1,22 @@
+---
+/** Two tube holes in a tubesheet with the metal between them. Slots: S, d, dh, B, de. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 240" role="img" aria-label="Two holes in a plate, each with a tube inside and a small gap around it. Between them stays a strip of metal.">
+  <Defs />
+  <rect x="40" y="30" width="340" height="150" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="120" cy="105" r="56" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="300" cy="105" r="56" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="120" cy="105" r="49" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="120" cy="105" r="38" fill="#ffffff" stroke="#14232b" stroke-width="1.4" />
+  <circle cx="300" cy="105" r="49" fill="#a9c8d8" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="300" cy="105" r="38" fill="#ffffff" stroke="#14232b" stroke-width="1.4" />
+  {l.B && <><line x1="177" y1="105" x2="243" y2="105" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.S && <><path d="M120 105 V226 M300 105 V226" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="218" x2="299" y2="218" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="72" y1="105" x2="168" y2="105" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dh && <><path d="M244 105 V10 M356 105 V10" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="245" y1="18" x2="355" y2="18" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.B} x={210} y={98} anchor="middle" /><Sym s={l.S} x={210} y={212} anchor="middle" /><Sym s={l.d} x={120} y={98} anchor="middle" /><Sym s={l.dh} x={362} y={24} /></g>
+</svg>

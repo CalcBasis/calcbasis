@@ -1,0 +1,22 @@
+---
+/** Plan of a building twisted by an earthquake. Slots: B, e, F, d1, d2, x, Le. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 300" role="img" aria-label="A building seen from above. The earthquake force acts beside the centre of stiffness and twists the floor.">
+  <Defs />
+  <rect x="100" y="90" width="240" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M103 78 L343 50 L357 170 L117 198 Z" fill="none" stroke="#b93a0a" stroke-width="1.4" stroke-dasharray="6 4" />
+  <circle cx="196" cy="150" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M240 142 l0 16 M232 150 h16" fill="none" stroke="#14232b" stroke-width="1.8" />
+  {l.e && <><path d="M196 156 V186 M240 162 V186" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="197" y1="178" x2="239" y2="178" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="240" y1="268" x2="240" y2="218" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.d2 && <><path d="M108 74 L84 58" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.d1 && <><path d="M346 48 L370 34" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.B && <><path d="M100 214 V294 M340 214 V294" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="101" y1="286" x2="339" y2="286" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.x && <><path d="M220 94 V118 M332 94 V118" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="221" y1="110" x2="331" y2="110" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.e} x={246} y={184} /><Sym s={l.B} x={160} y={280} anchor="middle" /><Sym s={l.x} x={276} y={104} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={248} y={262} /><Sym s={l.d2} x={80} y={56} anchor="end" /><Sym s={l.d1} x={374} y={34} /></g>
+</svg>

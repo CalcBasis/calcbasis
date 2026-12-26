@@ -1,0 +1,20 @@
+---
+/** Hose between two fixed ends that bows out. Slots: a, h0, h2, Lh. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 200" role="img" aria-label="A hose between two fittings that is a little longer than their distance, so it hangs in a bow. When it stretches the bow gets larger.">
+  <Defs />
+  <rect x="30" y="46" width="44" height="28" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="366" y="46" width="44" height="28" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M74 60 C150 62 160 112 220 112 S290 62 366 60" fill="none" stroke="#14232b" stroke-width="17" />
+  <path d="M74 60 C150 62 160 112 220 112 S290 62 366 60" fill="none" stroke="#4d5b62" stroke-width="13.4" />
+  <path d="M74 66 C140 70 150 150 220 150 S300 70 366 66" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d="M74 60 H366" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  {l.h0 && <><line x1="220" y1="61" x2="220" y2="111" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <><path d="M74 42 V18 M366 42 V18" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="75" y1="26" x2="365" y2="26" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h2 && <></>}
+  <g class="sym halo"><Sym s={l.h0} x={228} y={86} /><Sym s={l.a} x={220} y={20} anchor="middle" /><Sym s={l.Lh} x={140} y={134} anchor="end" /></g>
+</svg>

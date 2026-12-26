@@ -1,0 +1,26 @@
+---
+/** Branch on a pipe with the areas of the pressure area method. Slots: D, es, do, eb, lpl, epl, ls, lb, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Half of a branch on a pipe. The pressure acts on the shaded area; the metal of both pipes near the corner carries it.">
+  <Defs />
+  <path d="M60 250 V46 H124 V156 H270 V250 Z" fill="#f8e3da" stroke="none" stroke-width="0" />
+  <rect x="124" y="30" width="16" height="126" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="140" y="140" width="270" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="140" y="126" width="90" height="14" fill="#f2c9b8" stroke="#14232b" stroke-width="1.6" />
+  <path d="M60 20 V262" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <path d="M40 250 H420" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.p && <></>}
+  {l.ls && <><path d="M270 160 V196" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M140 160 V196" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="141" y1="188" x2="269" y2="188" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.lb && <><path d="M144 46 H186" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="178" y1="47" x2="178" y2="125" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.lp && <><path d="M140 122 V112 M230 122 V100" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="141" y1="108" x2="229" y2="108" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.es && <><line x1="380" y1="114" x2="380" y2="139" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="380" y1="182" x2="380" y2="157" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.eb && <><line x1="104" y1="38" x2="123" y2="38" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="160" y1="38" x2="141" y2="38" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.epl && <><path d="M234 126 H308" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="300" y1="102" x2="300" y2="125" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="300" y1="165" x2="300" y2="141" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.do && <><path d="M140 26 V8" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="14" x2="139" y2="14" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.ls} x={206} y={184} anchor="middle" /><Sym s={l.lb} x={186} y={90} /><Sym s={l.lp} x={240} y={112} /><Sym s={l.es} x={388} y={132} /><Sym s={l.eb} x={98} y={43} anchor="end" /><Sym s={l.epl} x={308} y={116} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={150} y={210} anchor="middle" /></g>
+</svg>

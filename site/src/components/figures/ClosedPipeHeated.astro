@@ -1,0 +1,24 @@
+---
+/** Closed pipe full of liquid that is warmed. Slots: d, e, dT, dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 230" role="img" aria-label="A pipe with closed ends, full of liquid, with heat from outside. The pressure in it rises.">
+  <Defs />
+  <path d="M70 80 H350 A35 35 0 0 1 350 150 H70 A35 35 0 0 1 70 80 Z" fill="#d8e8ee" stroke="#14232b" stroke-width="9" />
+  <path d="M70 80 H350 A35 35 0 0 1 350 150 H70 A35 35 0 0 1 70 80 Z" fill="none" stroke="#c6d0d4" stroke-width="6" />
+  <path d="M130 22 q8 8 0 16 q-8 8 0 16" fill="none" stroke="#b93a0a" stroke-width="1.8" /><line x1="130" y1="54" x2="130" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <path d="M170 22 q8 8 0 16 q-8 8 0 16" fill="none" stroke="#b93a0a" stroke-width="1.8" /><line x1="170" y1="54" x2="170" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <path d="M290 22 q8 8 0 16 q-8 8 0 16" fill="none" stroke="#b93a0a" stroke-width="1.8" /><line x1="290" y1="54" x2="290" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <path d="M330 22 q8 8 0 16 q-8 8 0 16" fill="none" stroke="#b93a0a" stroke-width="1.8" /><line x1="330" y1="54" x2="330" y2="72" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="170" y1="108" x2="170" y2="88" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="170" y1="122" x2="170" y2="142" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="290" y1="108" x2="290" y2="88" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="290" y1="122" x2="290" y2="142" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  {l.d && <><line x1="100" y1="86" x2="100" y2="144" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.e && <><line x1="250" y1="180" x2="250" y2="155" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={106} y={121} /><Sym s={l.e} x={258} y={178} /></g>
+  <g class="sym load halo"><Sym s={l.dT} x={230} y={48} anchor="middle" /><Sym s={l.dp} x={230} y={121} anchor="middle" /></g>
+</svg>

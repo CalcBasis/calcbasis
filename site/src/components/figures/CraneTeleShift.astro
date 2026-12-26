@@ -1,0 +1,24 @@
+---
+/** Telescopic boom that bends and leans in its overlaps. Slots: l1, l2, l3, th, F, N, zc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 300" role="img" aria-label="A telescopic boom of three sections at an angle. A dashed line shows how its head sinks below the straight line.">
+  <Defs />
+  <g transform="rotate(-28 60 240)"><rect x="60" y="226" width="150" height="28" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="204" y="230" width="120" height="20" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><rect x="318" y="233" width="100" height="14" fill="#a9c8d8" stroke="#14232b" stroke-width="2" /></g>
+  <circle cx="60" cy="240" r="6" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <path d="M30 258 H110" fill="none" stroke="#14232b" stroke-width="2" /><rect x="30" y="258" width="80" height="8" fill="url(#hatch)" />
+  <path d="M60 240 H170" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.th && <><path d="M144 240 A84 84 0 0 0 134.2 200.6" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.l1 && <><path d="M51.5 224.1 L39.3 201.2" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M180.6 160 L166.5 133.5" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="43" y1="206" x2="168.4" y2="139.3" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l2 && <><path d="M282.6 109.2 L267.1 80" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="170.2" y1="138.4" x2="269.1" y2="85.8" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l3 && <><path d="M370.9 62.2 L355.4 33.1" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="270.8" y1="84.9" x2="357.4" y2="38.8" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M187.1 172.4 Q291.4 121.5 397.7 112.5" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="7 4" />
+  {l.N && <><line x1="414.9" y1="51.3" x2="381.4" y2="69.1" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.F && <></>}
+  {l.zc && <><path d="M150 258 L146 210.1" fill="none" stroke="#4d5b61" stroke-width="6" /><path d="M150 258 L146 210.1" fill="none" stroke="#c6d0d4" stroke-width="2.5" /></>}
+  <g class="sym halo"><Sym s={l.th} x={150} y={228} /><Sym s={l.l1} x={101} y={163.8} anchor="middle" /><Sym s={l.l2} x={214.9} y={103.3} anchor="middle" /><Sym s={l.l3} x={309.4} y={53} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.N} x={415.4} y={35.2} anchor="middle" /></g>
+</svg>

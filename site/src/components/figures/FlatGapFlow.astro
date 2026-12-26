@@ -1,0 +1,26 @@
+---
+/** Oil flowing through a flat gap. Slots: b, h, L, U, Q, dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 230" role="img" aria-label="Two flat plates one above the other with a thin gap. Oil is pressed through the gap, and the upper plate may move.">
+  <Defs />
+  <path d="M60 80 L110 40 H400 L350 80 Z M350 80 V52 M60 80 V52" fill="none" stroke="#14232b" stroke-width="0.1" />
+  <path d="M60 60 L120 20 H410 L350 60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.7" />
+  <path d="M60 60 H350 V86 H60 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M350 60 L410 20 V46 L350 86 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <path d="M60 86 H350 V104 H60 Z" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M350 86 L410 46 V64 L350 104 Z" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M60 104 H350 V130 H60 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M350 104 L410 64 V90 L350 130 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <line x1="12" y1="95" x2="54" y2="95" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="200" y1="95" x2="250" y2="95" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#ah)" />
+  {l.h && <><line x1="300" y1="72" x2="300" y2="85" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="300" y1="120" x2="300" y2="105" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M60 134 V170 M350 134 V170" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="162" x2="349" y2="162" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M414 92 L428 100 M354 132 L368 141" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="364" y1="138" x2="424" y2="98" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.U && <><line x1="170" y1="40" x2="230" y2="40" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={26} y={84} /><Sym s={l.h} x={308} y={80} /><Sym s={l.L} x={205} y={156} anchor="middle" /><Sym s={l.b} x={404} y={132} /></g>
+  <g class="sym load halo"><Sym s={l.U} x={238} y={45} /><Sym s={l.dp} x={32} y={124} anchor="middle" /></g>
+</svg>

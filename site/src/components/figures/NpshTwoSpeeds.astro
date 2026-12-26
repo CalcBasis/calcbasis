@@ -1,0 +1,21 @@
+---
+/** NPSH that a pump needs over the flow at two speeds. Slots: Q, NP, Q2, NP2, NA. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 260" role="img" aria-label="Two rising curves of the same shape. The higher one belongs to the higher speed.">
+  <Defs />
+  <path d="M60 20 V220 H430" fill="none" stroke="#14232b" stroke-width="1" />
+  <path d="M80 180 Q200 172 270 128" fill="none" stroke="#2f6f8f" stroke-width="2.4" />
+  <path d="M80 150 Q250 136 370 58" fill="none" stroke="#14232b" stroke-width="2.6" />
+  <path d="M218 156 L320 90" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  {l.Q && <><path d="M218 156 V220" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" /></>}
+  {l.NP && <><path d="M60 156 H218" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" /></>}
+  {l.Q2 && <><path d="M320 90 V220" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" /></>}
+  {l.NP2 && <><path d="M60 90 H320" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" /></>}
+  <circle cx="218" cy="156" r="4.5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <circle cx="320" cy="90" r="4.5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <g class="sym halo"><Sym s={l.Q} x={218} y={240} anchor="middle" /><Sym s={l.Q2} x={320} y={240} anchor="middle" /><Sym s={l.NP} x={66} y={173} /><Sym s={l.NP2} x={66} y={84} /></g>
+</svg>

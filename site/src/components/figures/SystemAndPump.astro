@@ -1,0 +1,20 @@
+---
+/** System curve of a pipe and the curve of a pump. Slots: Hs, H, Q, hf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Head over flow. The system curve starts at the static head and rises. The pump curve falls and crosses it.">
+  <Defs />
+  <path d="M60 20 V220 H420" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M60 176 L70 175.9 L80 175.6 L90 175.1 L100 174.4 L110 173.5 L120 172.4 L130 171.1 L140 169.6 L150 167.9 L160 166 L170 163.9 L180 161.6 L190 159.1 L200 156.4 L210 153.5 L220 150.4 L230 147.1 L240 143.6 L250 139.9 L260 136 L270 131.9 L280 127.6 L290 123.1 L300 118.4 L310 113.5 L320 108.4 L330 103.1 L340 97.6 L350 91.9 L360 86 L370 79.9 L380 73.6 L390 67.1" fill="none" stroke="#2f6f8f" stroke-width="2.6" />
+  {l.pump && <></>}
+  <path d="M60 50 L70 50.1 L80 50.3 L90 50.8 L100 51.4 L110 52.1 L120 53.1 L130 54.2 L140 55.4 L150 56.9 L160 58.5 L170 60.3 L180 62.2 L190 64.3 L200 66.6 L210 69.1 L220 71.7 L230 74.5 L240 77.5 L250 80.6 L260 84 L270 87.4 L280 91.1 L290 94.9 L300 98.9 L310 103 L320 107.4 L330 111.9 L340 116.5 L350 121.4 L360 126.4 L370 131.6 L380 136.9 L390 142.4 L400 148.1" fill="none" stroke="#14232b" stroke-width="2.6" />
+  <path d="M60 107.8 H321.1 V220" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <path d="M60 176 H367.1" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <circle cx="321.1" cy="107.8" r="4.5" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  {l.hf && <><line x1="357.1" y1="108.8" x2="357.1" y2="175" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M325.1 107.8 H367.1" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.Hs} x={52} y={182} anchor="end" /><Sym s={l.H} x={52} y={112.8} anchor="end" /><Sym s={l.Q} x={321.1} y={240} anchor="middle" /><Sym s={l.hf} x={363.1} y={147.9} /></g>
+  <g class="note"><text x="52" y="28" text-anchor="end">head</text><text x="110" y="44" text-anchor="middle">pump</text><text x="150" y="140" text-anchor="middle">pipe system</text></g>
+</svg>

@@ -1,0 +1,26 @@
+---
+/** Lying vessel on two saddles with the bending moment below. Slots: L, A, D, H, Q, M1, M2, Ls, h, F, dL, W. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 300" role="img" aria-label="A lying vessel on two saddles. Below, the moment along it.">
+  <Defs />
+  <path d="M80 40 H360 C396 44 404 70 404 90 C404 110 396 136 360 140 H80 C44 136 36 110 36 90 C36 70 44 44 80 40 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M80 40 V140 M360 40 V140" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <path d="M118 132 L162 132 L156 180 L124 180 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <path d="M278 132 L322 132 L316 180 L284 180 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  {l.Q && <><line x1="140" y1="216" x2="140" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="300" y1="216" x2="300" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D && <><line x1="220" y1="41" x2="220" y2="139" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.A && <><path d="M80 36 V10 M140 36 V10" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="18" x2="139" y2="18" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M80 144 V252 M360 144 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="244" x2="359" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><path d="M360 36 V10 M404 86 V10" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="361" y1="18" x2="403" y2="18" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Ls && <><path d="M140 184 V252 M300 184 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="141" y1="244" x2="299" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M408 90 H434 M326 180 H434" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="426" y1="91" x2="426" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="220" y1="90" x2="262" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.dL && <><line x1="326" y1="170" x2="362" y2="170" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.M1 && <><path d="M80 268 L140 256 Q220 312 300 256 L360 268" fill="none" stroke="#b93a0a" stroke-width="2.2" /><path d="M70 268 H372" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.D} x={226} y={82} /><Sym s={l.A} x={148} y={22} /><Sym s={l.L} x={220} y={238} anchor="middle" /><Sym s={l.H} x={382} y={32} anchor="middle" /><Sym s={l.Ls} x={220} y={238} anchor="middle" /><Sym s={l.h} x={420} y={160} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Q} x={150} y={210} /><Sym s={l.F} x={268} y={96} /><Sym s={l.dL} x={344} y={160} anchor="middle" /><Sym s={l.M1} x={126} y={256} anchor="end" /><Sym s={l.M2} x={232} y={292} /></g>
+</svg>

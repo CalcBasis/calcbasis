@@ -1,0 +1,19 @@
+---
+/** Tee with a branch at an angle. Slots: dr, db, Qb, Qr, th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A straight pipe with a slanted branch. One part of the flow goes on straight and the other into the branch.">
+  <Defs />
+  <path d="M40 160 H206 L274 60 M318 90 L270 160 H400 M40 214 H400" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <line x1="50" y1="187" x2="120" y2="187" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="300" y1="187" x2="384" y2="187" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="250" y1="150" x2="292" y2="88" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.dr && <><line x1="150" y1="161" x2="150" y2="213" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.db && <><line x1="275" y1="61" x2="317" y2="89" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.th && <></>}
+  <g class="sym halo"><Sym s={l.dr} x={156} y={192} /><Sym s={l.db} x={312} y={66} /></g>
+  <g class="sym load halo"><Sym s={l.Qr} x={344} y={178} anchor="middle" /><Sym s={l.Qb} x={306} y={140} /></g>
+</svg>

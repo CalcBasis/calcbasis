@@ -1,0 +1,20 @@
+---
+/** Screw thread and its helix angle. Slots: d, d2, P, Ph, psi, vf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="A threaded bar with slanted grooves. A pointed tool moves along it by one lead with each turn. The slant of the grooves is the helix angle.">
+  <Defs />
+  <rect x="20" y="60" width="60" height="120" fill="#8fa0a8" stroke="#14232b" stroke-width="2" />
+  <rect x="80" y="72" width="320" height="96" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M96 168 L112 72" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M120 168 L136 72" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M144 168 L160 72" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M168 168 L184 72" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M192 168 L208 72" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M216 168 L232 72" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M240 168 L256 72" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M264 168 L280 72" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M288 168 L304 72" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M312 168 L328 72" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M336 168 L352 72" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M360 168 L376 72" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <path d="M12 120 H424" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.d && <><path d="M404 72 H440 M404 168 H440" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="432" y1="73" x2="432" y2="167" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.P && <><path d="M160 70 V34 M184 70 V34" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="142" y1="42" x2="160" y2="42" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="202" y1="42" x2="184" y2="42" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M236 172 L248 194 V232 H224 V194 Z" fill="#4d5b61" stroke="#14232b" stroke-width="2" />
+  {l.vf && <><line x1="214" y1="216" x2="172" y2="216" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.psi && <><path d="M288 168 V64" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M288 84 A84 84 0 0 1 301.9 85.2" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={440} y={126} /><Sym s={l.P} x={206} y={40} /><Sym s={l.vf} x={164} y={222} anchor="end" /><Sym s={l.psi} x={296} y={60} /></g>
+</svg>

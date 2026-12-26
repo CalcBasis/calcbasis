@@ -1,0 +1,32 @@
+---
+/** Two pistons on one rod. Slots: D, d, p, F1, F2, v1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 455 220" role="img" aria-label="Two chambers one behind the other, with a piston in each on one common rod.">
+  <Defs />
+  <rect x="50" y="60" width="40" height="80" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><rect x="110" y="60" width="80" height="80" fill="#eef4f7" stroke="#14232b" stroke-width="0.1" /><rect x="36" y="51" width="168" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="36" y="140" width="168" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="36" y="60" width="14" height="80" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="190" y="60" width="14" height="26" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="190" y="114" width="14" height="26" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="110" y="86" width="280" height="28" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" /><rect x="90" y="61" width="20" height="78" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" /><rect x="60" y="39" width="12" height="21" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><rect x="61" y="54" width="10" height="8" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="204" y="60" width="150" height="80" fill="#eef4f7" stroke="#14232b" stroke-width="0.1" />
+  <rect x="204" y="60" width="48" height="80" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="204" y="51" width="164" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="204" y="140" width="164" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="354" y="60" width="14" height="26" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="354" y="114" width="14" height="26" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="110" y="86" width="300" height="28" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <rect x="252" y="61" width="20" height="78" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  <rect x="214" y="39" width="12" height="21" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <rect x="215" y="54" width="10" height="8" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <line x1="62" y1="76" x2="87" y2="76" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="62" y1="124" x2="87" y2="124" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="222" y1="76" x2="249" y2="76" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="222" y1="126" x2="249" y2="126" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="72" y1="14" x2="72" y2="38" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="220" y1="20" x2="220" y2="38" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="412" y1="100" x2="440" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.d && <><line x1="330" y1="87" x2="330" y2="113" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M32 60 H12 M32 140 H12" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="20" y1="61" x2="20" y2="139" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={338} y={106} /><Sym s={l.D} x={14} y={106} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.p} x={84} y={34} /><Sym s={l.p} x={236} y={44} /><Sym s={l.F1} x={416} y={88} /></g>
+</svg>

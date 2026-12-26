@@ -1,0 +1,22 @@
+---
+/** Bow, twist and flatness of a profile. Slots: L, Dm, ph, W, Df. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Above, a profile that is bowed, with its length and its bow. Below left, a twisted flat bar from the end. Below right, a surface with a gap under a straight edge.">
+  <Defs />
+  <path d="M30 40 Q220 84 410 40 L410 54 Q220 98 30 54 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <path d="M30 40 H410" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  {l.Dm && <><line x1="220" y1="41" x2="220" y2="61" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M30 58 V120 M410 58 V120" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="31" y1="112" x2="409" y2="112" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="40" y="190" width="130" height="12" fill="#c6d0d4" stroke="#14232b" stroke-width="1.4" />
+  <g transform="rotate(-14 105 196)"><rect x="40" y="190" width="130" height="12" fill="#d6e2ea" stroke="#14232b" stroke-width="2" /></g>
+  {l.ph && <><path d="M191 196 A86 86 0 0 0 188.4 175.2" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M270 190 Q340 214 410 190 V236 H270 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <path d="M262 188 H418" fill="none" stroke="#14232b" stroke-width="3" />
+  {l.Df && <><line x1="340" y1="224" x2="340" y2="203" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="340" y1="168" x2="340" y2="187" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.W && <><path d="M270 240 V262 M410 240 V262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="271" y1="254" x2="409" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Dm} x={228} y={57} /><Sym s={l.L} x={220} y={106} anchor="middle" /><Sym s={l.ph} x={196} y={190} /><Sym s={l.Df} x={348} y={176} /><Sym s={l.W} x={340} y={250} anchor="middle" /></g>
+</svg>

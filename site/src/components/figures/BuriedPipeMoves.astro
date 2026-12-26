@@ -1,0 +1,26 @@
+---
+/** Buried pipe that expands near its free end. Slots: H, L, F, f, de. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 270" role="img" aria-label="A buried pipe that ends at the right. Friction arrows act along its last part. Below, the axial force grows from zero to a constant value.">
+  <Defs />
+  <rect x="40" y="50" width="340" height="80" fill="#efe6d5" stroke="none" stroke-width="0" />
+  <path d="M40 50 H380" fill="none" stroke="#14232b" stroke-width="2" /><path d="M52 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M70 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M88 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M106 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M124 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M142 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M160 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M178 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M196 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M214 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M232 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M250 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M268 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M286 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M304 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M322 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M340 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M358 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" /><path d="M376 50 l-7 8" fill="none" stroke="#14232b" stroke-width="1" />
+  <rect x="40" y="96" width="350" height="22" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M390 96 H408 V118 H390" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="5 3" />
+  <line x1="240" y1="128" x2="214" y2="128" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="290" y1="128" x2="264" y2="128" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="340" y1="128" x2="314" y2="128" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="384" y1="128" x2="358" y2="128" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  {l.H && <><line x1="90" y1="51" x2="90" y2="95" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.de && <><path d="M390 92 V68 M408 92 V68" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="372" y1="76" x2="389" y2="76" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="426" y1="76" x2="409" y2="76" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M40 230 H420" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M40 170 H190 L390 230" fill="none" stroke="#b93a0a" stroke-width="2.4" />
+  {l.L && <><path d="M190 124 V256 M390 124 V256" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="191" y1="248" x2="389" y2="248" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.f} x={290} y={150} anchor="middle" /><Sym s={l.H} x={96} y={80} /><Sym s={l.de} x={430} y={81} /><Sym s={l.L} x={290} y={242} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={52} y={162} /></g>
+  <g class="note"><text x="112" y="200" text-anchor="middle">held by the soil</text><text x="330" y="190" text-anchor="middle">slides</text></g>
+</svg>

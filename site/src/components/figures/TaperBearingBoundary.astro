@@ -1,0 +1,21 @@
+---
+/** Tapered roller bearing, upper half. Slots: d, D, T, B, C, al, E. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Upper half of a tapered roller bearing with a cup, a cone and a roller between them.">
+  <Defs />
+  <path d="M140 50 H240 V74 L140 98 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M156 190 H290 V96 H274 L270 112 L166 152 L156 150 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M164 96 L258 74 L268 110 L172 147 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M100 262 H420" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.d && <><line x1="200" y1="262" x2="200" y2="191" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M136 50 H92" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="100" y1="262" x2="100" y2="51" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.C && <><path d="M140 46 V26 M240 46 V26" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="141" y1="34" x2="239" y2="34" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.B && <><path d="M156 194 V224 M290 194 V224" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="157" y1="216" x2="289" y2="216" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.T && <><path d="M140 102 V252 M290 194 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="141" y1="246" x2="289" y2="246" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.al && <><path d="M240 74 L372 45 M240 74 H372" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M350 74 A110 110 0 0 0 347.4 50.4" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={208} y={234} /><Sym s={l.D} x={92} y={166} anchor="end" /><Sym s={l.C} x={248} y={38} /><Sym s={l.B} x={260} y={210} anchor="middle" /><Sym s={l.T} x={262} y={240} anchor="middle" /><Sym s={l.al} x={360} y={66} /></g>
+</svg>

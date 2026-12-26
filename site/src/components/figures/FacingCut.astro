@@ -1,0 +1,23 @@
+---
+/** Facing the end of a turning bar. Slots: D1, D2, La, f, n, vc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A bar seen from the side and its end face. The tool moves from the rim toward the axis.">
+  <Defs />
+  <rect x="20" y="46" width="34" height="170" fill="#8fa0a8" stroke="#14232b" stroke-width="2" />
+  <rect x="54" y="66" width="150" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M12 131 H232 M270 131 H440" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <path d="M206 190 L222 196 V244 H206 Z" fill="#4d5b61" stroke="#14232b" stroke-width="2" />
+  {l.f && <><line x1="242" y1="236" x2="242" y2="204" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D1 && <><line x1="80" y1="67" x2="80" y2="195" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <circle cx="356" cy="131" r="65" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="356" cy="131" r="20" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  {l.D2 && <><path d="M336 131 V48 M376 131 V48" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="337" y1="56" x2="375" y2="56" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.La && <><path d="M356 196 H396 M356 218 H396" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="388" y1="178" x2="388" y2="196" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="388" y1="236" x2="388" y2="218" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M346 218 h20 v26 h-20 z" fill="#4d5b61" stroke="#14232b" stroke-width="1.8" />
+  {l.n && <><path d="M317.9 153 A44 44 0 0 1 334 92.9" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.f} x={250} y={226} /><Sym s={l.D1} x={86} y={122} /><Sym s={l.D2} x={356} y={48} anchor="middle" /><Sym s={l.La} x={394} y={212} /><Sym s={l.n} x={300} y={100} anchor="end" /></g>
+</svg>

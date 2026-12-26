@@ -1,0 +1,24 @@
+---
+/** Ring main with a feed and consumers. Slots: Qa, Qb, Qi, p1, xi, xm, d, pmin. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Compressed air enters a closed ring and flows both ways round to the consumers. The two streams meet at one point.">
+  <Defs />
+  <path d="M120 60 H340 Q370 60 370 90 V180 Q370 210 340 210 H120 Q90 210 90 180 V90 Q90 60 120 60 Z" fill="none" stroke="#14232b" stroke-width="14" />
+  <path d="M120 60 H340 Q370 60 370 90 V180 Q370 210 340 210 H120 Q90 210 90 180 V90 Q90 60 120 60 Z" fill="none" stroke="#eaf3f7" stroke-width="10.5" />
+  <path d="M20 135 H84" fill="none" stroke="#14232b" stroke-width="14" />
+  <path d="M20 135 H88" fill="none" stroke="#eaf3f7" stroke-width="10.5" />
+  <line x1="24" y1="135" x2="66" y2="135" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="130" y1="82" x2="180" y2="82" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="130" y1="190" x2="180" y2="190" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="210" y1="52" x2="210" y2="20" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="300" y1="52" x2="300" y2="20" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="230" y1="218" x2="230" y2="250" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="378" y1="120" x2="414" y2="120" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.pmin && <><circle cx="370" cy="165" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" /><path d="M364 165 L340 156" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.Qa} x={156} y={104} anchor="middle" /><Sym s={l.Qb} x={156} y={180} anchor="middle" /><Sym s={l.Qi} x={310} y={30} /></g>
+  <g class="sym load halo"><Sym s={l.p1} x={34} y={118} anchor="middle" /><Sym s={l.pmin} x={334} y={158} anchor="end" /></g>
+</svg>

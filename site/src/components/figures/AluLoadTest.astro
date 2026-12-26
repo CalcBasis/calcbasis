@@ -1,0 +1,26 @@
+---
+/** Load and deflection in a load test. Slots: Pt, del_, delr, dP. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 250" role="img" aria-label="Left, a beam under test loads with its sag. Right, the load over the sag: up in steps and back down, with a small sag that stays.">
+  <Defs />
+  <path d="M40 36 H200" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="40" y1="36" x2="40" y2="74" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="72" y1="36" x2="72" y2="74" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="104" y1="36" x2="104" y2="74" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="136" y1="36" x2="136" y2="74" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="168" y1="36" x2="168" y2="74" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="200" y1="36" x2="200" y2="74" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <rect x="30" y="78" width="180" height="14" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <path d="M40 94 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M200 94 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M40 92 Q120 146 200 92" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="6 4" />
+  <line x1="260" y1="200" x2="450" y2="200" stroke="#14232b" stroke-width="1.6" marker-end="url(#ah)" />
+  <line x1="260" y1="200" x2="260" y2="24" stroke="#14232b" stroke-width="1.6" marker-end="url(#ah)" />
+  <path d="M260 200 L286 164 L312 128 L340 92 L374 56" fill="none" stroke="#b93a0a" stroke-width="2.4" />
+  <circle cx="286" cy="164" r="4" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" /><circle cx="312" cy="128" r="4" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" /><circle cx="340" cy="92" r="4" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" /><circle cx="374" cy="56" r="4" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  <path d="M374 56 L282 200" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  {l.dP && <><path d="M260 128 H308 M260 92 H336" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 4" /><line x1="272" y1="93" x2="272" y2="127" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dd && <><path d="M374 60 V232 M260 204 V232" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="261" y1="224" x2="373" y2="224" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dr && <><line x1="261" y1="210" x2="281" y2="210" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.dP} x={252} y={115} anchor="end" /><Sym s={l.dd} x={326} y={242} anchor="middle" /><Sym s={l.dr} x={288} y={216} /></g>
+  <g class="sym load halo"><Sym s={l.Pt} x={206} y={44} /></g>
+  <g class="note"><text x="268" y="30">load</text></g>
+</svg>

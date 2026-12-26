@@ -1,0 +1,25 @@
+---
+/** Seal ring with two slanted faces between cover and vessel. Slots: A, B, C, g, al, D1, Di, Db, h1, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A section through one side of a closure. A ring with a slanted face above and below sits between the cover and the vessel end.">
+  <Defs />
+  <path d="M60 24 H410 V170 H252 V100 H214 L198 88 H60 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M60 250 V178 H198 L214 166 H236 V250 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M200 96 L218 109 H244 V157 H218 L200 170 Z" fill="#f3c9b8" stroke="#14232b" stroke-width="1.8" />
+  <line x1="296" y1="196" x2="240" y2="196" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="296" y1="226" x2="240" y2="226" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="120" y1="14" x2="120" y2="240" stroke="#14232b" stroke-width="6" />
+  <rect x="108" y="12" width="24" height="12" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.A && <><path d="M196 96 H156 M196 170 H156" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="164" y1="97" x2="164" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.B && <></>}
+  {l.C && <><line x1="228" y1="110" x2="228" y2="156" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.g && <><line x1="286" y1="142" x2="253" y2="142" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Db && <></>}
+  <path d="M420 10 V262" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <g class="sym halo"><Sym s={l.A} x={158} y={138} anchor="end" /><Sym s={l.C} x={234} y={138} /><Sym s={l.g} x={292} y={146} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={304} y={216} /></g>
+</svg>

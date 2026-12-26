@@ -1,0 +1,25 @@
+---
+/** Two upright cylinders in series. Slots: F1, F2, D1, d1, D2, d2, p1, p2, p3, Q, v1, v2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Two cylinders side by side. The oil pushed out of the first one drives the second one.">
+  <Defs />
+  <rect x="90" y="150" width="90" height="90" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><rect x="90" y="86" width="90" height="46" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" /><rect x="81" y="76" width="9" height="176" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="180" y="76" width="9" height="176" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="90" y="240" width="90" height="12" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="90" y="76" width="31" height="12" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="149" y="76" width="31" height="12" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="91" y="132" width="88" height="18" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" /><rect x="121" y="48" width="28" height="84" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <rect x="270" y="150" width="76" height="90" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" /><rect x="270" y="86" width="76" height="46" fill="#eef4f7" stroke="#14232b" stroke-width="0.1" /><rect x="261" y="76" width="9" height="176" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="346" y="76" width="9" height="176" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="270" y="240" width="76" height="12" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="270" y="76" width="24" height="12" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="322" y="76" width="24" height="12" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="271" y="132" width="74" height="18" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" /><rect x="294" y="48" width="28" height="84" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <path d="M189 108 H226 V226 H261" fill="none" stroke="#b93a0a" stroke-width="2.4" />
+  <line x1="226" y1="150" x2="226" y2="186" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="40" y1="226" x2="78" y2="226" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M355 108 H396" fill="none" stroke="#14232b" stroke-width="2" />
+  <line x1="372" y1="108" x2="404" y2="108" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.F1 && <><line x1="135" y1="8" x2="135" y2="45" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.F2 && <><line x1="308" y1="8" x2="308" y2="45" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D1 && <><line x1="91" y1="226" x2="179" y2="226" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D2 && <><line x1="271" y1="226" x2="345" y2="226" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d1 && <><line x1="102" y1="62" x2="120" y2="62" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="168" y1="62" x2="150" y2="62" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d2 && <><line x1="276" y1="62" x2="293" y2="62" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="340" y1="62" x2="323" y2="62" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={46} y={216} /><Sym s={l.D1} x={135} y={220} anchor="middle" /><Sym s={l.D2} x={308} y={220} anchor="middle" /><Sym s={l.d1} x={98} y={68} anchor="end" /><Sym s={l.d2} x={272} y={68} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F1} x={143} y={30} /><Sym s={l.F2} x={316} y={30} /><Sym s={l.p1} x={135} y={190} anchor="middle" /><Sym s={l.p2} x={308} y={178} anchor="middle" /><Sym s={l.p3} x={404} y={98} anchor="middle" /></g>
+</svg>

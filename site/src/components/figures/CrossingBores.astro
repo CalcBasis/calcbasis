@@ -1,0 +1,27 @@
+---
+/** Two bores that cross in a steel block. Slots: d, dc, w, po, sc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A block cut open with two bores that cross at a right angle. The stress is highest at the corner.">
+  <Defs />
+  <path d="M60 40 H190 V96 H60 Z M230 40 H380 V96 H230 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="0.1" />
+  <rect x="60" y="40" width="320" height="150" fill="url(#hatch)" stroke="#14232b" stroke-width="1.9" />
+  <rect x="59" y="96" width="322" height="44" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="190" y="39" width="40" height="60" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M60 96 H190 V40 M230 40 V96 H380 M60 140 H380" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <line x1="110" y1="112" x2="110" y2="99" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="300" y1="112" x2="300" y2="99" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="110" y1="124" x2="110" y2="137" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="300" y1="124" x2="300" y2="137" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <circle cx="190" cy="96" r="6" fill="#b93a0a" stroke="#14232b" stroke-width="1" />
+  <circle cx="230" cy="96" r="6" fill="#b93a0a" stroke="#14232b" stroke-width="1" />
+  {l.sc && <><path d="M234 90 L268 28" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.d && <><path d="M384 96 H416 M384 140 H416" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="408" y1="97" x2="408" y2="139" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dc && <><path d="M190 36 V16 M230 36 V16" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="191" y1="22" x2="229" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.w && <><line x1="90" y1="141" x2="90" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={414} y={124} /><Sym s={l.dc} x={182} y={26} anchor="end" /><Sym s={l.w} x={96} y={170} /></g>
+  <g class="sym load halo"><Sym s={l.po} x={150} y={124} anchor="middle" /><Sym s={l.sc} x={272} y={26} /></g>
+</svg>

@@ -1,0 +1,21 @@
+---
+/** Pipe pulled through a drilled hole under a river. Slots: t1, t2, L, T, T0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A curved hole below a river. A pipe is pulled through it from the left to the right.">
+  <Defs />
+  <path d="M20 70 H150 L176 96 H264 L290 70 H430 V220 H20 Z" fill="#efe6d5" stroke="none" stroke-width="0" />
+  <path d="M154 74 L176 96 H264 L286 74 Z" fill="#d8e8ee" stroke="none" stroke-width="0" />
+  <path d="M20 70 H150 L176 96 H264 L290 70 H430" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M70 70 Q140 180 220 180 T370 70" fill="none" stroke="#c9b48f" stroke-width="14" />
+  <path d="M70 70 Q140 180 220 180 Q262 180 300 150" fill="none" stroke="#14232b" stroke-width="7" />
+  <line x1="376" y1="62" x2="404" y2="22" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.t1 && <><path d="M70 70 H130" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M116 70 A46 46 0 0 1 95.7 108.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.t2 && <><path d="M324 70 A46 46 0 0 0 343 107.2" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.t1} x={122} y={100} /><Sym s={l.t2} x={318} y={102} anchor="end" /><Sym s={l.L} x={220} y={206} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.T} x={378} y={30} anchor="end" /></g>
+  <g class="note"><text x="220" y="88" text-anchor="middle">river</text></g>
+</svg>

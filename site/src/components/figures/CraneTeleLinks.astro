@@ -1,0 +1,24 @@
+---
+/** Telescopic boom with a cylinder inside, straightened out. Slots: l1, l2, l3, N0, C, x1, x2, xc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 240" role="img" aria-label="A telescopic boom drawn lying down. A cylinder inside it carries part of the push between two points.">
+  <Defs />
+  <rect x="40" y="70" width="170" height="44" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="204" y="76" width="120" height="32" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <rect x="318" y="81" width="90" height="22" fill="#a9c8d8" stroke="#14232b" stroke-width="2" />
+  <rect x="80" y="87" width="110" height="10" fill="#4d5b61" stroke="#14232b" stroke-width="1.4" />
+  <rect x="190" y="89" width="70" height="6" fill="#e6ecee" stroke="#14232b" stroke-width="1.4" />
+  <circle cx="80" cy="92" r="4" fill="#ffffff" stroke="#14232b" stroke-width="1.4" />
+  <circle cx="260" cy="92" r="4" fill="#ffffff" stroke="#14232b" stroke-width="1.4" />
+  <circle cx="40" cy="92" r="6" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  {l.N0 && <><line x1="460" y1="92" x2="414" y2="92" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.l1 && <><path d="M40 64 V34 M204 64 V34 M324 70 V34 M408 74 V34" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="42" x2="203" y2="42" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="205" y1="42" x2="323" y2="42" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="325" y1="42" x2="407" y2="42" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.x1 && <><path d="M40 118 V204 M80 100 V164" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="156" x2="79" y2="156" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.x2 && <><path d="M260 100 V204" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="196" x2="259" y2="196" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.l1} x={122} y={36} anchor="middle" /><Sym s={l.l2} x={264} y={36} anchor="middle" /><Sym s={l.l3} x={366} y={36} anchor="middle" /><Sym s={l.x1} x={60} y={150} anchor="middle" /><Sym s={l.x2} x={160} y={190} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.N0} x={440} y={82} anchor="middle" /><Sym s={l.C} x={272} y={97} /></g>
+</svg>

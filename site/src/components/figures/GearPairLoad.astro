@@ -1,0 +1,24 @@
+---
+/** Gear pair from the front and from the side. Slots: d1, d2, b, T, n, z1, z2, a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 290" role="img" aria-label="A pinion drives a wheel. Both are shown from the front and from the side.">
+  <Defs />
+  <circle cx="130" cy="82" r="44" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="130" cy="198" r="72" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M76 82 H184 M130 28 V136" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="9 3 2 3" />
+  <path d="M48 198 H212 M130 116 V280" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="9 3 2 3" />
+  {l.T && <><path d="M77.4 62.8 A56 56 0 0 1 158 33.5" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.n && <><path d="M182.6 62.8 A56 56 0 0 1 172.9 118" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M270 82 H420 M270 198 H420" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <rect x="310" y="38" width="60" height="88" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <rect x="310" y="126" width="60" height="144" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  {l.b && <><path d="M310 34 V12 M370 34 V12" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="311" y1="20" x2="369" y2="20" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d1 && <><path d="M306 38 H270 M306 126 H270" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="278" y1="39" x2="278" y2="125" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d2 && <><path d="M374 126 H412 M374 270 H412" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="404" y1="127" x2="404" y2="269" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.z1} x={140} y={76} /><Sym s={l.z2} x={140} y={190} /><Sym s={l.n} x={192} y={84} /><Sym s={l.b} x={378} y={24} /><Sym s={l.d1} x={270} y={112} anchor="end" /><Sym s={l.d2} x={410} y={180} /></g>
+  <g class="sym load halo"><Sym s={l.T} x={84} y={34} anchor="end" /></g>
+</svg>

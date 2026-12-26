@@ -1,0 +1,18 @@
+---
+/** Part with a chamfer and an oblique side. Slots: L, e, l, da. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A plate with a chamfered corner and one side that may lean a little.">
+  <Defs />
+  <path d="M90 60 H284 L314 90 V190 H90 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M90 60 L78 190" fill="none" stroke="#b93a0a" stroke-width="1.4" stroke-dasharray="6 4" />
+  {l.L && <><path d="M90 194 V226 M314 194 V226" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="91" y1="218" x2="313" y2="218" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.e && <><path d="M318 60 H354 M318 90 H354" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M288 60 H318" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="346" y1="61" x2="346" y2="89" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M86 60 H30 M74 190 H30" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="38" y1="61" x2="38" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.da && <></>}
+  <g class="sym halo"><Sym s={l.L} x={202} y={212} anchor="middle" /><Sym s={l.e} x={352} y={80} /><Sym s={l.l} x={30} y={130} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.da} x={66} y={206} anchor="middle" /></g>
+</svg>

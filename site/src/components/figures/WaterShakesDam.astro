@@ -1,0 +1,24 @@
+---
+/** Water in front of a dam in an earthquake. Slots: h, y, p, V, th, hp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 270" role="img" aria-label="A dam with water in front of it. The earthquake presses the water against the wall.">
+  <Defs />
+  <rect x="40" y="70" width="200" height="170" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M40 70 H240" fill="none" stroke="#2f6f8f" stroke-width="1.6" />
+  <path d="M240 40 H280 L350 240 H240 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <path d="M30 240 H420" fill="none" stroke="#14232b" stroke-width="2" /><rect x="30" y="240" width="390" height="8" fill="url(#hatch)" />
+  <path d="M238 70 C200 80 176 130 170 180 C168 210 168 230 168 240 H238 Z" fill="#fbe3d8" stroke="#b93a0a" stroke-width="1.4" />
+  <line x1="204" y1="92" x2="236" y2="92" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="187" y1="122" x2="236" y2="122" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="177" y1="152" x2="236" y2="152" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="171" y1="182" x2="236" y2="182" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="169" y1="212" x2="236" y2="212" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  {l.h && <><line x1="64" y1="71" x2="64" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.y && <><path d="M100 182 H164" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="110" y1="71" x2="110" y2="181" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={72} y={130} /><Sym s={l.y} x={118} y={140} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={160} y={206} anchor="end" /></g>
+</svg>

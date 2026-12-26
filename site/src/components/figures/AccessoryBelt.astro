@@ -1,0 +1,17 @@
+---
+/** Belt that drives the accessories of an engine. Slots: D, n, T1, T2, th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A belt runs from the crankshaft pulley around two smaller pulleys.">
+  <Defs />
+  <circle cx="130" cy="190" r="56" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><circle cx="130" cy="190" r="5" fill="#14232b" stroke="#14232b" stroke-width="1" /><circle cx="330" cy="170" r="38" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><circle cx="330" cy="170" r="5" fill="#14232b" stroke="#14232b" stroke-width="1" /><circle cx="230" cy="66" r="28" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><circle cx="230" cy="66" r="5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M140.5 245 L337.2 207.3" fill="none" stroke="#14232b" stroke-width="4" /><path d="M355.5 141.8 L248.8 45.2" fill="none" stroke="#14232b" stroke-width="4" /><path d="M211.6 44.9 L93.3 147.7" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M93.3 147.7 A56 56 0 0 0 140.5 245" fill="none" stroke="#14232b" stroke-width="4" /><path d="M337.2 207.3 A38 38 0 0 0 355.5 141.8" fill="none" stroke="#14232b" stroke-width="4" /><path d="M248.8 45.2 A28 28 0 0 0 211.6 44.9" fill="none" stroke="#14232b" stroke-width="4" />
+  {l.D && <><line x1="91" y1="151" x2="169" y2="229" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.n && <><path d="M59.1 202.5 A72 72 0 0 1 74.8 143.7" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={150} y={186} /><Sym s={l.n} x={62} y={150} anchor="end" /><Sym s={l.n2} x={330} y={176} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.T2} x={172} y={112} anchor="end" /><Sym s={l.T1} x={250} y={250} anchor="middle" /></g>
+</svg>

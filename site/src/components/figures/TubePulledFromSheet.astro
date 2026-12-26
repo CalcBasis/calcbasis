@@ -1,0 +1,21 @@
+---
+/** Joint between a tube and the tubesheet. Slots: q, l, d, dt, pt, ps. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A tube expanded into a hole of a tubesheet. A force pulls it out along its axis.">
+  <Defs />
+  <rect x="120" y="30" width="90" height="56" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="120" y="154" width="90" height="56" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="112" y="86" width="250" height="68" fill="#a9c8d8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="112" y="97" width="250" height="46" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M120 86 H210 M120 154 H210" fill="none" stroke="#b93a0a" stroke-width="4" />
+  <line x1="366" y1="120" x2="424" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.l && <><path d="M120 26 V8 M210 26 V8" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="16" x2="209" y2="16" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="290" y1="87" x2="290" y2="153" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dt && <><line x1="330" y1="64" x2="330" y2="85" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="330" y1="120" x2="330" y2="98" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.l} x={218} y={22} /><Sym s={l.d} x={296} y={126} /><Sym s={l.dt} x={338} y={74} /></g>
+  <g class="sym load halo"><Sym s={l.q} x={394} y={110} anchor="middle" /><Sym s={l.pt} x={66} y={124} anchor="middle" /><Sym s={l.ps} x={260} y={60} anchor="middle" /></g>
+</svg>

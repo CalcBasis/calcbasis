@@ -1,0 +1,29 @@
+---
+/** Building on soft bearings in an earthquake. Slots: D, Vs, Vb, hx, F, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A building on soft bearings. The bearings lean and the building above moves almost as one block.">
+  <Defs />
+  <path d="M40 256 H420" fill="none" stroke="#14232b" stroke-width="2" /><rect x="40" y="256" width="380" height="8" fill="url(#hatch)" />
+  <path d="M120 226 H320" fill="none" stroke="#14232b" stroke-width="7" />
+  <path d="M126 252 L144 230 H172 L154 252 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M196 252 L214 230 H242 L224 252 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M266 252 L284 230 H312 L294 252 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="130" y="50" width="180" height="172" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M130 93 H310" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M130 136 H310" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M130 179 H310" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <line x1="76" y1="50" x2="124" y2="50" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="76" y1="93" x2="124" y2="93" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="76" y1="136" x2="124" y2="136" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="76" y1="179" x2="124" y2="179" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  {l.hx && <><path d="M314 50 H366 M326 226 H366" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="358" y1="51" x2="358" y2="225" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Vs && <><line x1="190" y1="204" x2="246" y2="204" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Vb && <><line x1="400" y1="242" x2="340" y2="242" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D && <><path d="M126 252 V282 M144 230 V282" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="106" y1="276" x2="125" y2="276" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="164" y1="276" x2="145" y2="276" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.hx} x={364} y={146} /><Sym s={l.D} x={100} y={281} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={70} y={55} anchor="end" /><Sym s={l.Vs} x={184} y={210} anchor="end" /><Sym s={l.Vb} x={406} y={248} /></g>
+</svg>

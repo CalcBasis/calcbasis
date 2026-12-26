@@ -1,0 +1,25 @@
+---
+/** Eight-sided foundation of a tower or tall vessel. Slots: N, V, M, b, bp, h, hp, d, pmax. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 300" role="img" aria-label="Left, a pedestal on a slab below the ground with load, side load and moment on top. Right, the slab and the pedestal from above, both with eight sides.">
+  <Defs />
+  <path d="M20 90 H92 M184 90 H258" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M40 200 V166 H96 V74 H180 V166 H236 V200 Z" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <line x1="138" y1="18" x2="138" y2="70" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.V && <><line x1="52" y1="68" x2="94" y2="68" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.M && <><path d="M166 37.5 A56 56 0 0 1 192.3 72.5" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.bp && <><line x1="97" y1="130" x2="179" y2="130" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M36 166 H18 M36 200 H18" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="24" y1="167" x2="24" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hp && <><line x1="70" y1="75" x2="70" y2="165" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M92 74 H62" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.d && <><path d="M240 200 H270 M252 90 H270" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="262" y1="91" x2="262" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M40 204 V262 M236 204 V262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="254" x2="235" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M467.6 162.1 L422.1 207.6 L357.9 207.6 L312.4 162.1 L312.4 97.9 L357.9 52.4 L422.1 52.4 L467.6 97.9 Z" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <path d="M425.1 144.5 L404.5 165.1 L375.5 165.1 L354.9 144.5 L354.9 115.5 L375.5 94.9 L404.5 94.9 L425.1 115.5 Z" fill="#c2c8c6" stroke="#14232b" stroke-width="2" />
+  {l.b && <><path d="M312.4 166 V246 M467.6 166 V246" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="313.4" y1="238" x2="466.6" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.bp} x={138} y={124} anchor="middle" /><Sym s={l.h} x={16} y={189} anchor="end" /><Sym s={l.hp} x={64} y={126} anchor="end" /><Sym s={l.d} x={268} y={150} /><Sym s={l.b} x={138} y={248} anchor="middle" /><Sym s={l.b} x={390} y={232} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.N} x={146} y={36} /><Sym s={l.V} x={54} y={60} anchor="middle" /><Sym s={l.M} x={188} y={40} /></g>
+</svg>

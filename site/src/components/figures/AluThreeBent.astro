@@ -1,0 +1,21 @@
+---
+/** A tube, a flat bar and a box in bending. Slots: Rb, t, d, Lb, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 230" role="img" aria-label="Three sections in bending: a round tube, a solid bar standing on edge and a box.">
+  <Defs />
+  <circle cx="80" cy="120" r="46" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <circle cx="80" cy="120" r="37" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  {l.Rb && <><line x1="80" y1="120" x2="106" y2="94" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="20" y1="140" x2="37" y2="140" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="66" y1="140" x2="48" y2="140" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <rect x="200" y="64" width="24" height="112" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  {l.d && <><path d="M230 64 H262 M230 176 H262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="254" y1="65" x2="254" y2="175" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="326" y="72" width="70" height="96" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <rect x="334" y="80" width="54" height="80" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M455 90.6 A34 34 0 0 1 455 149.4" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.Rb} x={84} y={104} anchor="end" /><Sym s={l.t} x={70} y={145} /><Sym s={l.d} x={262} y={124} /></g>
+  <g class="sym load halo"><Sym s={l.M} x={456} y={170} anchor="middle" /></g>
+</svg>

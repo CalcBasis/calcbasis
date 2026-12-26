@@ -1,0 +1,25 @@
+---
+/** Part with zones for its flatness, squareness and run-out. Slots: tf, ts, tr, Ls. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 455 240" role="img" aria-label="Left, a block with narrow bands for its top and its side. Right, a disc on a shaft with a dial gauge.">
+  <Defs />
+  <path d="M60 70 C100 64 130 78 160 70 C180 66 196 70 206 70 L200 196 H60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M50 62 H212 M50 78 H212" fill="none" stroke="#b93a0a" stroke-width="1.2" stroke-dasharray="5 3" />
+  <path d="M198 56 V204 M210 56 V204" fill="none" stroke="#b93a0a" stroke-width="1.2" stroke-dasharray="5 3" />
+  {l.tf && <><line x1="40" y1="44" x2="40" y2="61" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="40" y1="98" x2="40" y2="79" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.ts && <><line x1="180" y1="214" x2="197" y2="214" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="230" y1="214" x2="211" y2="214" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Ls && <></>}
+  <path d="M270 130 H440" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <rect x="280" y="118" width="130" height="24" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <rect x="320" y="74" width="40" height="112" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="340" cy="36" r="18" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M340 36 L350 26" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M340 54 V73" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M443.3 107 A30 30 0 0 1 443.3 153" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  {l.tr && <></>}
+  <g class="sym load halo"><Sym s={l.tf} x={30} y={76} anchor="end" /><Sym s={l.ts} x={236} y={220} /><Sym s={l.tr} x={366} y={42} /></g>
+</svg>

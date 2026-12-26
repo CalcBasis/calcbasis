@@ -1,0 +1,30 @@
+---
+/** Ring-shaped slab under a round wall. Slots: a, b, c, h, W, M, pmax, pmin, g. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 520 280" role="img" aria-label="Left, a slab with a round hole from above and the circle of the wall. Right, the section with the wall loads, the moment and the soil pressure.">
+  <Defs />
+  <circle cx="120" cy="130" r="100" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <circle cx="120" cy="130" r="36" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <circle cx="120" cy="130" r="70" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M120 130 m-70 0 a70 70 0 1 0 140 0 a70 70 0 1 0 -140 0" fill="none" stroke="#8fa0a8" stroke-width="2" />
+  {l.b && <><line x1="120" y1="130" x2="145" y2="155" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.c && <><line x1="120" y1="130" x2="190" y2="130" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.a && <><line x1="120" y1="130" x2="70" y2="43.5" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <rect x="260" y="130" width="78" height="30" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <rect x="402" y="130" width="78" height="30" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <path d="M338 130 H402 M338 160 H402 M370 40 V200" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="286" y="72" width="10" height="58" fill="#d9dcd8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="444" y="72" width="10" height="58" fill="#d9dcd8" stroke="#14232b" stroke-width="1.8" />
+  <line x1="291" y1="24" x2="291" y2="68" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="449" y1="24" x2="449" y2="68" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.M && <><path d="M335.4 76 A40 40 0 0 1 400.6 70.3" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M260 164 V182 L338 192 V164 Z" fill="#f6d9cf" stroke="#b93a0a" stroke-width="1.5" /><line x1="260" y1="182" x2="260" y2="167" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="279.5" y1="184.5" x2="279.5" y2="167" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="299" y1="187" x2="299" y2="167" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="318.5" y1="189.5" x2="318.5" y2="167" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="338" y1="192" x2="338" y2="167" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" />
+  <path d="M402 164 V200 L480 210 V164 Z" fill="#f6d9cf" stroke="#b93a0a" stroke-width="1.5" /><line x1="402" y1="200" x2="402" y2="167" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="421.5" y1="202.5" x2="421.5" y2="167" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="441" y1="205" x2="441" y2="167" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="460.5" y1="207.5" x2="460.5" y2="167" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" /><line x1="480" y1="210" x2="480" y2="167" stroke="#b93a0a" stroke-width="1.4" marker-end="url(#af)" />
+  {l.h && <><path d="M484 130 H506 M484 160 H506" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="498" y1="131" x2="498" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={118} y={152} anchor="middle" /><Sym s={l.c} x={140} y={124} anchor="middle" /><Sym s={l.a} x={104} y={86} /><Sym s={l.h} x={504} y={150} /></g>
+  <g class="sym load halo"><Sym s={l.W} x={300} y={44} /><Sym s={l.M} x={404} y={60} /><Sym s={l.pmin} x={276} y={214} anchor="middle" /><Sym s={l.pmax} x={478} y={232} anchor="end" /></g>
+</svg>

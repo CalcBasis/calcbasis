@@ -1,0 +1,28 @@
+---
+/** Wheel on a stiffened deck plate. Slots: s, l, a, b, t, Pv, Ph. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 500 250" role="img" aria-label="Left, a deck plate from above with upright stiffeners below it and the patch under a wheel. Right, a cut across: the wheel presses the plate between two stiffeners.">
+  <Defs />
+  <rect x="40" y="40" width="200" height="150" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <path d="M65 40 V190 M115 40 V190 M165 40 V190 M215 40 V190" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  <rect x="126" y="92" width="28" height="42" fill="#f3ddd3" stroke="#b93a0a" stroke-width="2" />
+  {l.s && <><path d="M65 194 V222 M115 194 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="66" y1="214" x2="114" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M244 40 H272 M244 190 H272" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="264" y1="41" x2="264" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <><path d="M158 92 H196 M158 134 H196" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="188" y1="93" x2="188" y2="133" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M126 88 V22 M154 88 V22" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="127" y1="30" x2="153" y2="30" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="310" y="130" width="170" height="8" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <rect x="333" y="138" width="5" height="44" fill="#d6e2ea" stroke="#14232b" stroke-width="1.5" />
+  <rect x="393" y="138" width="5" height="44" fill="#d6e2ea" stroke="#14232b" stroke-width="1.5" />
+  <rect x="453" y="138" width="5" height="44" fill="#d6e2ea" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="365" cy="104" r="25" fill="#8fa0a8" stroke="#14232b" stroke-width="2" />
+  <circle cx="365" cy="104" r="9" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  {l.Pv && <><line x1="365" y1="30" x2="365" y2="74" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Ph && <><line x1="308" y1="104" x2="336" y2="104" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.t && <><line x1="470" y1="108" x2="470" y2="129" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="470" y1="160" x2="470" y2="139" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.s} x={90} y={234} anchor="middle" /><Sym s={l.l} x={270} y={120} /><Sym s={l.a} x={194} y={118} /><Sym s={l.b} x={160} y={34} /><Sym s={l.t} x={476} y={118} /></g>
+  <g class="sym load halo"><Sym s={l.Pv} x={373} y={46} /><Sym s={l.Ph} x={312} y={90} anchor="middle" /></g>
+</svg>

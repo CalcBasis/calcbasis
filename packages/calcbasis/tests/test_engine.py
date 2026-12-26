@@ -449,6 +449,16 @@ def test_all_input_problems_are_reported_at_once(reg):
     assert "problems" not in exc.value.details
 
 
+def test_a_choice_in_another_case_is_understood_if_only_one_fits():
+    from calcbasis.runner import _same_choice
+
+    assert _same_choice(" steel ", ("Steel", "Aluminium")) == "Steel"
+    assert _same_choice("m", ("M", "m")) == "m"
+    assert _same_choice("Kn", ("kN", "KN")) == "Kn"  # two fit: refused as before
+    assert _same_choice("brass", ("Steel", "Aluminium")) == "brass"
+    assert _same_choice(3, ("3",)) == 3
+
+
 def test_long_choice_lists_are_shortened_and_suggest_close_names():
     cities = tuple(f"Town {i:03d}" for i in range(300)) + ("North Harbour", "South Harbour")
     calc = dataclasses.replace(

@@ -1,0 +1,18 @@
+---
+/** Raw casting around the finished part. Slots: F, H, am, be, r. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="The finished part is drawn inside the raw casting. The sides of the casting lean outwards.">
+  <Defs />
+  <path d="M96 40 H344 L356 206 H84 Z" fill="#e5e0d4" stroke="#14232b" stroke-width="2.2" />
+  <path d="M116 60 H324 V206 H116 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  {l.F && <><line x1="117" y1="132" x2="323" y2="132" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><path d="M340 40 H410 M360 206 H410" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="402" y1="41" x2="402" y2="205" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.am && <><line x1="220" y1="22" x2="220" y2="39" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="220" y1="80" x2="220" y2="61" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M84 206 V30" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  {l.be && <><path d="M84 56 A150 150 0 0 1 94.7 56.4" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.F} x={220} y={126} anchor="middle" /><Sym s={l.H} x={408} y={128} /><Sym s={l.am} x={228} y={30} /><Sym s={l.be} x={76} y={60} anchor="end" /></g>
+</svg>

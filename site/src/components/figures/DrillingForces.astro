@@ -1,0 +1,22 @@
+---
+/** Drill in a plate with its torque and thrust. Slots: D, d0, f, sg, M, Ff, n, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="A twist drill cuts into a plate. A torque turns it and a force pushes it down. A smaller hole may be there already.">
+  <Defs />
+  <path d="M40 150 H168 V200 L220 236 L272 200 V150 H400 V280 H40 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.d0 && <><rect x="204" y="226" width="32" height="54" fill="#ffffff" stroke="#14232b" stroke-width="1.6" /></>}
+  <path d="M168 60 H272 V200 L220 236 L168 200 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M168 110 Q230 96 272 62 M168 160 Q240 140 272 104 M168 200 Q240 184 272 146 M220 236 Q256 210 272 188" fill="none" stroke="#14232b" stroke-width="1.4" />
+  <rect x="184" y="30" width="72" height="30" fill="#4d5b61" stroke="#14232b" stroke-width="1.8" />
+  {l.M && <><path d="M175 36 A52 52 0 0 1 265 36" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Ff && <><line x1="130" y1="60" x2="130" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D && <><line x1="169" y1="132" x2="271" y2="132" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.sg && <><path d="M192 216.6 A34 34 0 0 1 248 216.6" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.f && <><path d="M276 200 H330 M276 214 H330" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="318" y1="182" x2="318" y2="200" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="318" y1="232" x2="318" y2="214" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={220} y={126} anchor="middle" /><Sym s={l.sg} x={220} y={196} anchor="middle" /><Sym s={l.f} x={326} y={212} /><Sym s={l.d0} x={244} y={270} /></g>
+  <g class="sym load halo"><Sym s={l.M} x={274} y={32} /><Sym s={l.Ff} x={122} y={92} anchor="end" /></g>
+</svg>

@@ -1,0 +1,28 @@
+---
+/** Flapper between two nozzles. Slots: ps, Do, Dn, x0, x, p1, p2, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Oil comes through two fixed orifices to two nozzles that face each other. A flapper between them moves a little to one side.">
+  <Defs />
+  <path d="M30 60 H410 V84 H30 Z" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M30 60 H410 M30 84 H90 M130 84 H310 M350 84 H410" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <rect x="90" y="84" width="40" height="60" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" /><path d="M90 84 V104 L104 110 L90 116 V144 M130 84 V104 L116 110 L130 116 V144" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <rect x="310" y="84" width="40" height="60" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" /><path d="M310 84 V104 L324 110 L310 116 V144 M350 84 V104 L336 110 L350 116 V144" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <rect x="90" y="144" width="70" height="40" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="280" y="144" width="70" height="40" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M90 144 V184 H170 L200 172 V156 L170 144 H130" fill="#f6d9c9" stroke="#14232b" stroke-width="1.8" />
+  <path d="M350 144 V184 H270 L240 172 V156 L270 144 H310" fill="#f6d9c9" stroke="#14232b" stroke-width="1.8" />
+  <rect x="91" y="140" width="38" height="8" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="311" y="140" width="38" height="8" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="217" y="110" width="10" height="120" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  <line x1="38" y1="72" x2="76" y2="72" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.Do && <><path d="M116 110 L60 122" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.Dn && <><path d="M196 164 L176 214" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.x0 && <><path d="M240 176 V214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="256" y1="206" x2="241" y2="206" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="212" y1="206" x2="226" y2="206" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="222" y1="246" x2="196" y2="246" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.Do} x={56} y={128} anchor="end" /><Sym s={l.Dn} x={172} y={226} anchor="middle" /><Sym s={l.x0} x={262} y={212} /></g>
+  <g class="sym load halo"><Sym s={l.ps} x={220} y={78} anchor="middle" /><Sym s={l.p1} x={126} y={170} anchor="middle" /><Sym s={l.p2} x={314} y={170} anchor="middle" /><Sym s={l.F} x={190} y={252} anchor="end" /></g>
+</svg>

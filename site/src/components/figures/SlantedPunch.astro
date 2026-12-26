@@ -1,0 +1,20 @@
+---
+/** Punch with a slanted edge. Slots: H, t, F, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="Left, a punch with a level edge cuts the whole outline at once. Right, a punch with a slanted edge cuts it bit by bit with less force.">
+  <Defs />
+  <path d="M50 30 H190 V120 H50 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M260 30 H400 V90 L260 124 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M20 126 H210 V142 H20 Z M230 126 H430 V142 H230 Z" fill="#e9d48a" stroke="#14232b" stroke-width="1.8" />
+  <path d="M20 146 H48 V220 H20 Z M192 146 H214 V220 H192 Z M230 146 H258 V220 H230 Z M402 146 H430 V220 H402 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="120" y1="44" x2="120" y2="98" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="330" y1="56" x2="330" y2="92" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.H && <><path d="M404 90 H438 M262 124 H438" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="430" y1="91" x2="430" y2="123" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="222" y1="108" x2="222" y2="126" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="222" y1="160" x2="222" y2="142" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.H} x={436} y={112} /><Sym s={l.t} x={222} y={104} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={128} y={80} /><Sym s={l.Fh} x={338} y={78} /></g>
+</svg>

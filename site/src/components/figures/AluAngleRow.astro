@@ -1,0 +1,23 @@
+---
+/** Angle bolted through one leg. Slots: p1, d0, N, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 220" role="img" aria-label="Left, an angle from the side, bolted to a plate through one leg with three bolts in a row and pulled. Right, its section: the pull acts beside the centroid.">
+  <Defs />
+  <rect x="20" y="60" width="110" height="80" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="60" y="76" width="240" height="54" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <path d="M60 118 H300" fill="none" stroke="#14232b" stroke-width="1.2" />
+  <circle cx="72" cy="96" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.6" /><circle cx="94" cy="96" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.6" /><circle cx="116" cy="96" r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  {l.p1 && <><path d="M72 88 V40 M94 88 V40" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="73" y1="48" x2="93" y2="48" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d0 && <><path d="M116 90 L146 52" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <line x1="302" y1="103" x2="352" y2="103" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <rect x="398" y="50" width="10" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M408 70 H418 V126 H458 V136 H408 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="425" cy="113" r="3" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M388 96 H428" fill="none" stroke="#14232b" stroke-width="3" />
+  <g class="sym halo"><Sym s={l.p1} x={98} y={44} /><Sym s={l.d0} x={148} y={50} /></g>
+  <g class="sym load halo"><Sym s={l.N} x={326} y={92} anchor="middle" /></g>
+</svg>

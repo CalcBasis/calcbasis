@@ -1,0 +1,30 @@
+---
+/** Flat panel of a tank wall with the oil pressure. Slots: a, b, t, h0, w, pu, pL. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Left, a wall panel between stiffeners seen from the front. Right, the same panel from the side with the pressure of the oil and its bulge.">
+  <Defs />
+  <rect x="30" y="50" width="200" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M102 115 a28 18 0 1 0 56 0 a28 18 0 1 0 -56 0" fill="none" stroke="#8fa0a8" stroke-width="1" />
+  <path d="M74 115 a56 36 0 1 0 112 0 a56 36 0 1 0 -112 0" fill="none" stroke="#8fa0a8" stroke-width="1" />
+  <path d="M46 115 a84 54 0 1 0 168 0 a84 54 0 1 0 -168 0" fill="none" stroke="#8fa0a8" stroke-width="1" />
+  {l.a && <><path d="M30 184 V218 M230 184 V218" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="31" y1="210" x2="229" y2="210" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M234 50 H270 M234 180 H270" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="262" y1="51" x2="262" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M300 20 H346" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="346" y="40" width="8" height="150" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  <path d="M354 50 Q376 115 354 180" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="6 4" />
+  <line x1="330" y1="60" x2="344" y2="60" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="322" y1="90" x2="344" y2="90" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="314" y1="120" x2="344" y2="120" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="306" y1="150" x2="344" y2="150" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="298" y1="178" x2="344" y2="178" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <path d="M330 60 L298 178" fill="none" stroke="#b93a0a" stroke-width="1.2" />
+  {l.h0 && <><path d="M300 50 H342" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="312" y1="21" x2="312" y2="49" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.w && <><path d="M366 115 L398 90" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.t && <><line x1="330" y1="216" x2="345" y2="216" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="370" y1="216" x2="355" y2="216" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M346 194 V222 M354 194 V222" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.a} x={130} y={204} anchor="middle" /><Sym s={l.b} x={256} y={122} anchor="end" /><Sym s={l.h0} x={306} y={40} anchor="end" /><Sym s={l.w} x={402} y={90} /><Sym s={l.t} x={376} y={222} /></g>
+  <g class="sym load halo"><Sym s={l.pu} x={296} y={204} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,25 @@
+---
+/** Cylinder with pinned ends that bends sideways under its push. Slots: F, L, d, D, Le, L1, L2, L3, di, g. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 210" role="img" aria-label="A long cylinder with a hinge at both ends. The thin rod bends sideways under the push.">
+  <Defs />
+  <path d="M46 100 H226 M46 100" fill="none" stroke="#14232b" stroke-width="0.1" />
+  <path d="M30 100 H424" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <path d="M50 82 L220 60 L224 96 L54 116 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.9" />
+  <path d="M216 70 C290 56 350 76 400 96 L398 106 C350 88 290 70 217 84 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="46" cy="100" r="9" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="406" cy="102" r="8" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <line x1="452" y1="102" x2="418" y2="102" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.L && <><path d="M46 116 V190 M406 114 V190" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="47" y1="182" x2="405" y2="182" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="330" y1="38" x2="330" y2="71" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="330" y1="112" x2="330" y2="84" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.D && <></>}
+  {l.L1 && <><path d="M46 116 V160 M222 100 V160" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="47" y1="152" x2="221" y2="152" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L2 && <><line x1="223" y1="152" x2="405" y2="152" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M406 114 V160" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.D && <><path d="M140 71 L128 30" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.L} x={226} y={176} anchor="middle" /><Sym s={l.d} x={338} y={52} /><Sym s={l.L1} x={134} y={146} anchor="middle" /><Sym s={l.L2} x={314} y={146} anchor="middle" /><Sym s={l.D} x={124} y={26} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={436} y={92} anchor="middle" /></g>
+</svg>

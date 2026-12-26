@@ -1,0 +1,36 @@
+---
+/** Flow control valve with a pressure compensator. Slots: p1, p2, dK, F0, c, x, Am, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A spool with a spring keeps the pressure drop over a metering orifice constant.">
+  <Defs />
+  <rect x="40" y="60" width="150" height="24" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="40" y="156" width="360" height="24" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="230" y="60" width="170" height="24" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="40" y="84" width="14" height="72" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="386" y="84" width="14" height="72" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="190" y="30" width="40" height="54" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M190 30 V60 M230 30 V60" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <rect x="54" y="84" width="332" height="72" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="214" y="85" width="50" height="70" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="100" y="85" width="50" height="70" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="150" y="108" width="64" height="24" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M264 120 L269.1 100 L279.2 140 L289.4 100 L299.6 140 L309.8 100 L319.9 140 L330.1 100 L340.2 140 L350.4 100 L360.6 140 L370.8 100 L380.9 140 L386 120" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <line x1="210" y1="10" x2="210" y2="54" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <rect x="160" y="156" width="30" height="60" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M160 156 V220 H196 M190 156 V190 H196" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <path d="M196 190 L208 198 L220 190 M196 220 L208 212 L220 220" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <path d="M220 190 H400 M220 220 H400" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <rect x="221" y="191" width="180" height="28" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <line x1="330" y1="205" x2="392" y2="205" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M372 190 V158 M160 205 H47 V158" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3" />
+  {l.Am && <><path d="M208 214 V250" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.dK && <><line x1="120" y1="86" x2="120" y2="154" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.F0 && <></>}
+  {l.x && <></>}
+  <g class="sym halo"><Sym s={l.Q} x={412} y={210} /><Sym s={l.Am} x={214} y={256} /><Sym s={l.dK} x={94} y={126} anchor="end" /><Sym s={l.c} x={290} y={98} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.p1} x={240} y={26} /><Sym s={l.p2} x={300} y={211} anchor="middle" /><Sym s={l.F0} x={340} y={98} anchor="middle" /></g>
+</svg>

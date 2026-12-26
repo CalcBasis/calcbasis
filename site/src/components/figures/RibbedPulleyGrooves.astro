@@ -1,0 +1,18 @@
+---
+/** Ribbed belt in the grooves of its pulley. Slots: e, al, f, b, h, de, B. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 270" role="img" aria-label="Section across a ribbed belt. Its ribs sit in the grooves of the pulley.">
+  <Defs />
+  <path d="M80 120 L110 120  L131.3 168 H144.7 L166 120 L187.3 168 H200.7 L222 120 L243.3 168 H256.7 L278 120 L299.3 168 H312.7 L334 120 H364 V230 H80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M110 84 H334 V118 L313.8 158 H298.2 L278 118 L257.8 158 H242.2 L222 118 L201.8 158 H186.2 L166 118 L145.8 158 H130.2 L110 118 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.8" />
+  <path d="M110 96 H334" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="3 5" />
+  {l.b && <><path d="M110 80 V44 M334 80 V44" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="111" y1="52" x2="333" y2="52" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.e && <><path d="M166 126 V194 M222 126 V194" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="167" y1="186" x2="221" y2="186" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M338 84 H400 M320 158 H400" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="392" y1="85" x2="392" y2="157" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.B && <><path d="M80 234 V256 M364 234 V256" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="250" x2="363" y2="250" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={222} y={46} anchor="middle" /><Sym s={l.e} x={194} y={204} anchor="middle" /><Sym s={l.h} x={398} y={126} /><Sym s={l.B} x={222} y={244} anchor="middle" /></g>
+</svg>

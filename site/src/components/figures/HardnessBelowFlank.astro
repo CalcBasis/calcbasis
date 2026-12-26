@@ -1,0 +1,17 @@
+---
+/** Hardness and stress below the flank of a hardened tooth. Slots: p, H, Hc, C, w, y. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Graph over the depth below the flank. The hardness falls from the surface to the core, and the stress has its peak below the surface.">
+  <Defs />
+  <path d="M70 216 H410 M70 216 V30" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <path d="M70 60 C130 62 160 82 200 118 C230 146 270 156 400 158" fill="none" stroke="#2f6f8f" stroke-width="2.4" />
+  <path d="M70 196 C100 120 124 104 150 106 C190 110 250 178 400 196" fill="none" stroke="#b93a0a" stroke-width="2.4" />
+  <path d="M196 114 V216" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  {l.C && <><line x1="71" y1="232" x2="195" y2="232" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M196 216 V240" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.C} x={133} y={252} anchor="middle" /><Sym s={l.H} x={62} y={66} anchor="end" /><Sym s={l.Hc} x={404} y={150} anchor="end" /><Sym s={l.y} x={418} y={222} /></g>
+  <g class="note"><text x="236" y="122">hardness</text><text x="214" y="176">stress</text></g>
+</svg>

@@ -1,0 +1,32 @@
+---
+/** Pressure regulator with setting spring, diaphragm, poppet and seat. Slots: p1, p2, ds, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="A pressure regulator. A spring pushes a diaphragm and a poppet down and opens the seat, and the outlet pressure pushes back from below.">
+  <Defs />
+  <path d="M70 170 H370 V260 H70 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M70 222 H252 V252 H70 Z" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M188 180 H370 V210 H252 V206 H188 Z" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="188" y="166" width="64" height="16" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="200" y="204" width="40" height="20" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M70 222 H200 V206 H188 V170 M70 252 H252 V222 H240 V206 H252 V210 H370 M252 170 V180 H370" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="130" y="136" width="180" height="34" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M130 128 V170 H188 M252 170 H310 V128" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="150" y="22" width="140" height="106" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <rect x="118" y="122" width="204" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="180" y="114" width="80" height="8" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <path d="M196 30 L244 44 L196 58 L244 72 L196 86 L244 100 L196 114" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <rect x="215" y="134" width="10" height="84" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  <path d="M194 212 H246 L236 226 H204 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <line x1="78" y1="237" x2="118" y2="237" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="322" y1="195" x2="364" y2="195" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="166" y1="164" x2="166" y2="140" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="274" y1="164" x2="274" y2="140" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  {l.F && <><line x1="330" y1="40" x2="330" y2="92" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.ds && <><path d="M200 226 V288 M240 226 V288" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="201" y1="280" x2="239" y2="280" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.ds} x={250} y={286} /></g>
+  <g class="sym load halo"><Sym s={l.p1} x={134} y={243} /><Sym s={l.p2} x={296} y={201} anchor="middle" /><Sym s={l.F} x={338} y={70} /></g>
+</svg>

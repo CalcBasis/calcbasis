@@ -1,0 +1,23 @@
+---
+/** Blanks on a strip. Slots: a, b, p, B, th, u. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A strip from above with four L-shaped blanks turned by an angle. Small bridges stay between them and at the edges.">
+  <Defs />
+  <rect x="20" y="60" width="360" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <g transform="translate(0 0)"><path d="M40 140 L82 74 L108 90 L80 134 L112 154 L98 176 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /></g>
+  <g transform="translate(86 0)"><path d="M40 140 L82 74 L108 90 L80 134 L112 154 L98 176 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /></g>
+  <g transform="translate(172 0)"><path d="M40 140 L82 74 L108 90 L80 134 L112 154 L98 176 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /></g>
+  <g transform="translate(258 0)"><path d="M40 140 L82 74 L108 90 L80 134 L112 154 L98 176 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /></g>
+  {l.p && <><path d="M82 70 V30 M168 70 V30" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="83" y1="38" x2="167" y2="38" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.B && <><path d="M384 60 H414 M384 190 H414" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="406" y1="61" x2="406" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <></>}
+  {l.a && <><line x1="354" y1="42" x2="354" y2="60" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="354" y1="92" x2="354" y2="74" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b && <></>}
+  {l.th && <><path d="M40 140 H100" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M80 140 A40 40 0 0 0 61.5 106.3" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b && <></>}
+  <g class="sym halo"><Sym s={l.p} x={125} y={32} anchor="middle" /><Sym s={l.B} x={412} y={130} /><Sym s={l.a} x={362} y={50} /><Sym s={l.th} x={62} y={130} /></g>
+</svg>

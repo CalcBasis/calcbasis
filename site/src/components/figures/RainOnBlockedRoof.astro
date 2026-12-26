@@ -1,0 +1,22 @@
+---
+/** Roof with a blocked drain and a second drain above it. Slots: ds, dh, i, A. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 250" role="img" aria-label="A flat roof with walls around it. The lower drain is blocked, and water stands up to above the second outlet.">
+  <Defs />
+  <path d="M80 210 V60 H100 V170 H340 V60 H360 V210 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <rect x="101" y="116" width="238" height="53" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M101 116 H339" fill="none" stroke="#2f6f8f" stroke-width="1.6" />
+  <rect x="338" y="126" width="24" height="14" fill="#ffffff" stroke="#14232b" stroke-width="0.1" />
+  <path d="M338 126 H362 M338 140 H362" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <line x1="364" y1="133" x2="404" y2="152" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <rect x="200" y="170" width="20" height="40" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <path d="M196 166 H224 V174 H196 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  {l.ds && <><path d="M334 140 H262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="270" y1="141" x2="270" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dh && <><line x1="150" y1="117" x2="150" y2="139" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M142 140 H262" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.i && <><line x1="150" y1="40" x2="150" y2="76" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" /><line x1="190" y1="40" x2="190" y2="76" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" /><line x1="230" y1="40" x2="230" y2="76" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" /><line x1="270" y1="40" x2="270" y2="76" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.ds} x={278} y={160} /><Sym s={l.dh} x={142} y={134} anchor="end" /><Sym s={l.i} x={290} y={62} /></g>
+</svg>

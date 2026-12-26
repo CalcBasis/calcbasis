@@ -1,0 +1,25 @@
+---
+/** Flat blank with holes and the bent part. Slots: l, b, Lb, D, L, W, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 240" role="img" aria-label="Left, a flat blank with four round holes and dashed bending lines. Right, the same sheet with its two sides bent up.">
+  <Defs />
+  <rect x="30" y="50" width="190" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M70 50 V170 M180 50 V170" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  <circle cx="100" cy="84" r="8" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="100" cy="136" r="8" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="150" cy="84" r="8" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="150" cy="136" r="8" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  {l.l && <><path d="M30 174 V208 M220 174 V208" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="31" y1="200" x2="219" y2="200" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M224 50 H252 M224 170 H252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="244" y1="51" x2="244" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lb && <></>}
+  <path d="M340 130 H430 L390 170 H300 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M300 170 V110 L340 70 V130 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M390 170 V110 L430 70 V130 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  {l.D && <><path d="M296 170 H278 M296 110 H278" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="284" y1="111" x2="284" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lb && <><path d="M394 174 L406 186 M434 134 L446 146" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="403" y1="182" x2="442" y2="143" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.l} x={125} y={194} anchor="middle" /><Sym s={l.b} x={250} y={116} /><Sym s={l.D} x={276} y={146} anchor="end" /><Sym s={l.Lb} x={432} y={180} /></g>
+</svg>

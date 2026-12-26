@@ -1,0 +1,20 @@
+---
+/** Conveyor that lifts loose chips into a bin. Slots: h, v, b, Vb, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="Loose chips fall on a belt that runs level and then upward. They drop into a bin at its end.">
+  <Defs />
+  <path d="M20 196 H190 L300 100 H340" fill="none" stroke="#8fa0a8" stroke-width="8" />
+  <path d="M30 190 Q40 172 60 178 Q80 164 100 176 Q120 164 140 176 Q160 166 184 182 L296 88 L330 88 L334 94 L302 94 L190 190 Z" fill="#e9d48a" stroke="#14232b" stroke-width="1.4" />
+  <circle cx="24" cy="206" r="7" fill="#ffffff" stroke="#14232b" stroke-width="1.6" /><circle cx="110" cy="206" r="7" fill="#ffffff" stroke="#14232b" stroke-width="1.6" /><circle cx="196" cy="206" r="7" fill="#ffffff" stroke="#14232b" stroke-width="1.6" /><circle cx="304" cy="112" r="7" fill="#ffffff" stroke="#14232b" stroke-width="1.6" /><circle cx="340" cy="110" r="7" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  {l.Q && <><path d="M60 60 q6 -8 12 0" fill="none" stroke="#8a7a3a" stroke-width="1.6" /><path d="M84 84 q6 -8 12 0" fill="none" stroke="#8a7a3a" stroke-width="1.6" /><path d="M66 108 q6 -8 12 0" fill="none" stroke="#8a7a3a" stroke-width="1.6" /><path d="M92 130 q6 -8 12 0" fill="none" stroke="#8a7a3a" stroke-width="1.6" /><line x1="120" y1="50" x2="120" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.v && <><line x1="228" y1="196" x2="274" y2="156" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.h && <></>}
+  <path d="M336 150 H436 L426 232 H346 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M344 176 Q380 150 428 176 L422 228 H350 Z" fill="#e9d48a" stroke="#14232b" stroke-width="1.2" />
+  <g class="sym halo"><Sym s={l.v} x={262} y={194} /><Sym s={l.Vb} x={386} y={210} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Q} x={128} y={72} /></g>
+</svg>

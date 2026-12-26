@@ -1,0 +1,20 @@
+---
+/** Electrolyte that flows through a narrow gap. Slots: Q, s, b, T1, T2, I, U. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 250" role="img" aria-label="A shaped tool stands close above the work. A liquid flows through the gap between them and carries the current. It gets warm on the way.">
+  <Defs />
+  <path d="M130 20 H320 V110 Q225 134 130 110 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M60 230 V124 H130 Q225 150 320 124 H390 V230 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="56" y1="112" x2="122" y2="116" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="330" y1="116" x2="396" y2="112" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.s && <><path d="M225 122 V122" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="225" y1="96" x2="225" y2="121" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="225" y1="166" x2="225" y2="139" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M225 20 V8 H436 V196 H392" fill="none" stroke="#14232b" stroke-width="1.6" />
+  {l.U && <><circle cx="436" cy="150" r="14" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /></>}
+  {l.I && <><line x1="280" y1="46" x2="280" y2="96" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={72} y={104} /><Sym s={l.T1} x={40} y={118} anchor="end" /><Sym s={l.T2} x={404} y={118} /><Sym s={l.s} x={233} y={164} /><Sym s={l.U} x={436} y={156} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.I} x={288} y={74} /></g>
+</svg>

@@ -1,0 +1,18 @@
+---
+/** Crack size over time. Slots: a1, a2, T1, T, T2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A curve of the crack size over time. It rises slowly at first and then steeply. Two sizes are marked with the time between them.">
+  <Defs />
+  <line x1="70" y1="200" x2="410" y2="200" stroke="#14232b" stroke-width="1.6" marker-end="url(#ah)" />
+  <line x1="70" y1="200" x2="70" y2="20" stroke="#14232b" stroke-width="1.6" marker-end="url(#ah)" />
+  <path d="M80 190 C200 182 280 164 330 110 Q352 82 360 34" fill="none" stroke="#b93a0a" stroke-width="2.6" />
+  <path d="M70 170 H240 M70 60 H354" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <path d="M240 170 V200 M354 60 V200" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 4" />
+  {l.T && <><path d="M240 204 V228 M354 204 V228" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="241" y1="220" x2="353" y2="220" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a1} x={62} y={175} anchor="end" /><Sym s={l.a2} x={62} y={65} anchor="end" /><Sym s={l.T} x={297} y={240} anchor="middle" /></g>
+  <g class="note"><text x="400" y="218" text-anchor="middle">time</text><text x="80" y="24">crack size</text></g>
+</svg>

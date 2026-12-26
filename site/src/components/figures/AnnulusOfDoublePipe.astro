@@ -1,0 +1,23 @@
+---
+/** Two pipes, one inside the other, with a return bend. Slots: D1, D2, L, v. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 240" role="img" aria-label="An inner pipe inside an outer pipe. One fluid flows inside, the other in the ring between them.">
+  <Defs />
+  <rect x="60" y="40" width="250" height="54" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="60" y="56" width="250" height="22" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <rect x="60" y="140" width="250" height="54" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="60" y="156" width="250" height="22" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M310 67 H330 A50 50 0 0 1 330 167 H310" fill="none" stroke="#14232b" stroke-width="22" />
+  <path d="M308 67 H330 A50 50 0 0 1 330 167 H308" fill="none" stroke="#ffffff" stroke-width="18.5" />
+  <rect x="174" y="94" width="22" height="46" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="30" y1="67" x2="54" y2="67" stroke="#b93a0a" stroke-width="2.2" marker-end="url(#af)" />
+  <line x1="280" y1="48" x2="220" y2="48" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  {l.D1 && <><line x1="100" y1="57" x2="100" y2="77" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D2 && <><path d="M56 140 H20 M56 194 H20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="28" y1="141" x2="28" y2="193" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M60 198 V230 M310 198 V230" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="222" x2="309" y2="222" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.v} x={204} y={53} anchor="end" /><Sym s={l.D1} x={106} y={73} /><Sym s={l.D2} x={34} y={172} /><Sym s={l.L} x={185} y={216} anchor="middle" /></g>
+</svg>

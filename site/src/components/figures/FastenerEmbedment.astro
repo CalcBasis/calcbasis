@@ -1,0 +1,26 @@
+---
+/** Fastener pressed into wood. Slots: d, al, t, fh, a1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 240" role="img" aria-label="Left, a round fastener presses on the wood at an angle to the grain. Right, a section: the wood pushes back along the fastener.">
+  <Defs />
+  <rect x="30" y="40" width="180" height="160" fill="#eadcc0" stroke="#14232b" stroke-width="2" />
+  <path d="M30 56 H210" fill="none" stroke="#b79f6d" stroke-width="0.8" /><path d="M30 72 H210" fill="none" stroke="#b79f6d" stroke-width="0.8" /><path d="M30 88 H210" fill="none" stroke="#b79f6d" stroke-width="0.8" /><path d="M30 104 H210" fill="none" stroke="#b79f6d" stroke-width="0.8" /><path d="M30 120 H210" fill="none" stroke="#b79f6d" stroke-width="0.8" /><path d="M30 136 H210" fill="none" stroke="#b79f6d" stroke-width="0.8" /><path d="M30 152 H210" fill="none" stroke="#b79f6d" stroke-width="0.8" /><path d="M30 168 H210" fill="none" stroke="#b79f6d" stroke-width="0.8" /><path d="M30 184 H210" fill="none" stroke="#b79f6d" stroke-width="0.8" />
+  <circle cx="110" cy="120" r="24" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  {l.f && <><line x1="110" y1="120" x2="168" y2="76" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.al && <><path d="M156 120 A46 46 0 0 0 146.7 92.3" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M86 124 V178 M134 124 V178" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="87" y1="170" x2="133" y2="170" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="270" y="70" width="150" height="100" fill="#eadcc0" stroke="#14232b" stroke-width="2" />
+  <rect x="334" y="40" width="22" height="130" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <rect x="322" y="30" width="46" height="12" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <line x1="400" y1="86" x2="360" y2="86" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="400" y1="108" x2="360" y2="108" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="400" y1="130" x2="360" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="400" y1="152" x2="360" y2="152" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.t && <><path d="M266 70 H244 M266 170 H244" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="252" y1="71" x2="252" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.al} x={164} y={112} /><Sym s={l.d} x={142} y={176} /><Sym s={l.t} x={244} y={126} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.f} x={174} y={78} /></g>
+</svg>

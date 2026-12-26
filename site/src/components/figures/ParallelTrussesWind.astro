@@ -1,0 +1,23 @@
+---
+/** Parallel trusses one behind the other in the wind. Slots: b, h, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 210" role="img" aria-label="Several trusses seen from the end, one behind the other. The front one shelters the others.">
+  <Defs />
+  <rect x="126" y="50" width="8" height="110" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /><path d="M126 77 h8 M126 105 h8 M126 132 h8" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="196" y="50" width="8" height="110" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /><path d="M196 77 h8 M196 105 h8 M196 132 h8" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="266" y="50" width="8" height="110" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /><path d="M266 77 h8 M266 105 h8 M266 132 h8" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="336" y="50" width="8" height="110" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /><path d="M336 77 h8 M336 105 h8 M336 132 h8" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="30" y1="70" x2="100" y2="70" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="30" y1="105" x2="100" y2="105" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="30" y1="140" x2="100" y2="140" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  {l.b && <><path d="M130 164 V198 M200 164 V198" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="190" x2="199" y2="190" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M348 50 H392 M348 160 H392" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="384" y1="51" x2="384" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="150" y1="30" x2="230" y2="30" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={206} y={196} /><Sym s={l.h} x={390} y={110} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={238} y={36} /></g>
+  <g class="note"><text x="64" y="56" text-anchor="middle">wind</text></g>
+</svg>

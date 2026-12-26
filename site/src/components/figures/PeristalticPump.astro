@@ -1,0 +1,23 @@
+---
+/** Hose pump with two rollers. Slots: Dt, di, l, N, Q, dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 290" role="img" aria-label="Two rollers on a turning arm squeeze a hose against a round track and push the liquid ahead of them.">
+  <Defs />
+  <path d="M52 276 V150 A118 118 0 0 1 288 150 V276" fill="#dfe4e7" stroke="#14232b" stroke-width="2" />
+  <path d="M78 276 V150 A92 92 0 0 1 262 150 V276" fill="none" stroke="#14232b" stroke-width="30" />
+  <path d="M78 276 V150 A92 92 0 0 1 262 150 V276" fill="none" stroke="#dcebf5" stroke-width="25" />
+  <circle cx="170" cy="150" r="14" fill="#8fa0a8" stroke="#14232b" stroke-width="2" />
+  <path d="M108 88 L232 212" fill="none" stroke="#8fa0a8" stroke-width="12" />
+  <circle cx="103" cy="83" r="20" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <circle cx="235" cy="215" r="20" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <circle cx="170" cy="150" r="8" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  {l.N && <><path d="M147 110.2 A46 46 0 0 1 213.2 134.3" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Dt && <><path d="M78 150 V20 M262 150 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="79" y1="28" x2="261" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.di && <><line x1="40" y1="262" x2="65" y2="262" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="116" y1="262" x2="91" y2="262" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Q && <><line x1="312" y1="230" x2="312" y2="276" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.N} x={196} y={96} anchor="middle" /><Sym s={l.Dt} x={170} y={22} anchor="middle" /><Sym s={l.di} x={36} y={268} anchor="end" /><Sym s={l.Q} x={322} y={256} /></g>
+</svg>

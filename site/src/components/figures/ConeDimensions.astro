@@ -1,0 +1,19 @@
+---
+/** Cone with its two diameters and its angle. Slots: D, d, L, al, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 250" role="img" aria-label="A tapered shaft end with a large and a small diameter.">
+  <Defs />
+  <path d="M110 50 L310 90 V150 L110 190 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M80 120 H430" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <path d="M110 42 L310 82 M110 198 L310 158" fill="none" stroke="#b93a0a" stroke-width="1.2" stroke-dasharray="5 3" />
+  {l.D && <><path d="M106 50 H64 M106 190 H64" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="72" y1="51" x2="72" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M314 90 H360 M314 150 H360" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="352" y1="91" x2="352" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M110 202 V236 M310 162 V236" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="111" y1="228" x2="309" y2="228" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.al && <><path d="M310 90 L460 120 M310 150 L460 120" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3" /><path d="M401.2 108.2 A60 60 0 0 0 401.2 131.8" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={64} y={150} anchor="end" /><Sym s={l.d} x={358} y={142} /><Sym s={l.L} x={210} y={222} anchor="middle" /><Sym s={l.al} x={412} y={112} /></g>
+  <g class="sym load halo"><Sym s={l.T} x={204} y={48} /></g>
+</svg>

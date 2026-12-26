@@ -1,0 +1,24 @@
+---
+/** Axial fan in a duct with its forces. Slots: D, dh, Q, Fa, T, N, dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 280" role="img" aria-label="A rotor with a thick hub turns in a round duct and pushes the air to the right. The air pushes the rotor back.">
+  <Defs />
+  <path d="M30 40 H410 M30 240 H410" fill="none" stroke="#14232b" stroke-width="4" />
+  <rect x="196" y="102" width="60" height="76" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M208 102 L214 46 H232 L244 102 Z M208 178 L214 234 H232 L244 178 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M196 102 Q170 110 168 140 Q170 170 196 178" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <rect x="256" y="130" width="70" height="20" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="326" y="112" width="50" height="56" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  {l.Q && <><line x1="50" y1="80" x2="110" y2="80" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /><line x1="50" y1="200" x2="110" y2="200" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.Fa && <><line x1="166" y1="140" x2="106" y2="140" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D && <><path d="M400 44 V44" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="396" y1="43" x2="396" y2="237" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dh && <><line x1="226" y1="103" x2="226" y2="177" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.N && <></>}
+  {l.T && <><path d="M280 166 A12 30 0 1 1 300 164" fill="none" stroke="#b93a0a" stroke-width="2.5"  marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={80} y={70} anchor="middle" /><Sym s={l.D} x={388} y={92} anchor="end" /><Sym s={l.dh} x={232} y={130} /></g>
+  <g class="sym load halo"><Sym s={l.Fa} x={130} y={130} anchor="middle" /><Sym s={l.T} x={290} y={102} anchor="middle" /></g>
+</svg>

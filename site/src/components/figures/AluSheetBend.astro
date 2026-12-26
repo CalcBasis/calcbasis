@@ -1,0 +1,18 @@
+---
+/** Bent sheet. Slots: r, t, e. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 230" role="img" aria-label="A sheet bent to a right angle around a tool. The inside radius and the thickness are marked, and small cracks show on the outside of the bend.">
+  <Defs />
+  <path d="M80 40 H230 A100 100 0 0 1 330 140 V210 H294 V140 A64 64 0 0 0 230 76 H80 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="2.2" />
+  {l.r && <><line x1="230" y1="140" x2="275" y2="95" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <circle cx="230" cy="140" r="2.5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.t && <><line x1="110" y1="14" x2="110" y2="39" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="110" y1="102" x2="110" y2="77" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M296 62 l-5 8 M304 71 l-7 7 M311 81 l-8 5" fill="none" stroke="#b93a0a" stroke-width="2" />
+  {l.e && <></>}
+  <g class="sym halo"><Sym s={l.r} x={244} y={112} anchor="end" /><Sym s={l.t} x={118} y={28} /></g>
+  <g class="sym load halo"><Sym s={l.e} x={318} y={64} /></g>
+</svg>

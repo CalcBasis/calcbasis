@@ -1,0 +1,21 @@
+---
+/** Vacuum line from a pump to a suction cup. Slots: d, L, pP, pC, Q, dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 210" role="img" aria-label="A line runs from a suction cup to a vacuum pump. The vacuum is weaker at the cup.">
+  <Defs />
+  <path d="M96 130 V70 H340" fill="none" stroke="#14232b" stroke-width="16" />
+  <path d="M96 131 V70 H341" fill="none" stroke="#eaf3f7" stroke-width="12.6" />
+  <path d="M84 130 H108 L116 142 C120 154 128 162 142 168 H50 C64 162 72 154 76 142 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="30" y="168" width="150" height="16" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="366" cy="70" r="26" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <path d="M388 70 L356 54 L356 86 Z" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <line x1="220" y1="70" x2="270" y2="70" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.d && <><line x1="180" y1="40" x2="180" y2="62" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="180" y1="100" x2="180" y2="78" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M96 58 V20 M338 58 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="97" y1="28" x2="337" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={245} y={54} anchor="middle" /><Sym s={l.d} x={186} y={102} /><Sym s={l.L} x={217} y={22} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.pP} x={366} y={120} anchor="middle" /><Sym s={l.pC} x={150} y={152} /><Sym s={l.dp} x={290} y={102} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,19 @@
+---
+/** Tall building with its height and least width. Slots: H, B. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 300" role="img" aria-label="A tall building from the front and its plan.">
+  <Defs />
+  <rect x="120" y="30" width="90" height="220" fill="#e3eaee" stroke="#14232b" stroke-width="2" />
+  <path d="M120 45 H210 M120 60 H210 M120 75 H210 M120 90 H210 M120 105 H210 M120 120 H210 M120 135 H210 M120 150 H210 M120 165 H210 M120 180 H210 M120 195 H210 M120 210 H210 M120 225 H210 M120 240 H210" fill="none" stroke="#8fa0a8" stroke-width="0.8" />
+  <rect x="146" y="16" width="38" height="14" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <path d="M60 250 H270" fill="none" stroke="#14232b" stroke-width="2" /><rect x="60" y="250" width="210" height="8" fill="url(#hatch)" />
+  {l.H && <><path d="M116 30 H70" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="78" y1="31" x2="78" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="300" y="110" width="130" height="72" fill="#e3eaee" stroke="#14232b" stroke-width="2" />
+  <rect x="345" y="130" width="40" height="32" fill="#ffffff" stroke="#14232b" stroke-width="2.4" />
+  {l.B && <><path d="M434 110 H462 M434 182 H462" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="454" y1="111" x2="454" y2="181" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.H} x={70} y={146} anchor="end" /><Sym s={l.B} x={460} y={152} /></g>
+</svg>

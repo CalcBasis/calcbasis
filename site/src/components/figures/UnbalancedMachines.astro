@@ -1,0 +1,27 @@
+---
+/** Rotor with its mass off centre, and a piston machine. Slots: e, m, n, r, l, mr, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 230" role="img" aria-label="Left, a rotor whose centre of mass is not on its axis. Right, a crank, a rod and a piston.">
+  <Defs />
+  <circle cx="100" cy="120" r="58" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="100" cy="120" r="6" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="122" cy="98" r="6" fill="#b93a0a" stroke="#14232b" stroke-width="1" />
+  <path d="M100 120 L122 98" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.e && <></>}
+  {l.F && <><line x1="126" y1="94" x2="166" y2="54" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.n && <><path d="M39.4 155 A70 70 0 0 1 42.7 79.8" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <circle cx="270" cy="140" r="40" fill="#ffffff" stroke="#3a4a52" stroke-width="1.4" />
+  <circle cx="270" cy="140" r="5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M270 140 L298.3 111.7" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M298.3 111.7 L392 140" fill="none" stroke="#14232b" stroke-width="3.4" />
+  <circle cx="298.3" cy="111.7" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M368 122 H440 M368 158 H440" fill="none" stroke="#14232b" stroke-width="2.6" />
+  <rect x="382" y="124" width="34" height="32" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <circle cx="394" cy="140" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <g class="sym halo"><Sym s={l.e} x={120} y={122} /><Sym s={l.n} x={22} y={92} /><Sym s={l.r} x={278} y={118} anchor="end" /><Sym s={l.l} x={346} y={114} anchor="middle" /><Sym s={l.mr} x={399} y={180} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.m} x={112} y={92} anchor="end" /><Sym s={l.F} x={170} y={50} /></g>
+</svg>

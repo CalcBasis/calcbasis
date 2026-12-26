@@ -1,0 +1,34 @@
+---
+/** Pump that waters a field. Slots: A, d, Q, H. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 250" role="img" aria-label="A pump draws water from a canal and feeds a row of sprinklers over a field with plants.">
+  <Defs />
+  <path d="M20 170 L36 214 H90 L106 170" fill="#dcebf5" stroke="#14232b" stroke-width="2" />
+  <path d="M106 170 H440" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M62 200 V146 H128" fill="none" stroke="#14232b" stroke-width="12"  stroke-linejoin="round" /><path d="M62 200 V146 H128" fill="none" stroke="#dcebf5" stroke-width="9"  stroke-linejoin="round" />
+  <path d="M152 126 H424" fill="none" stroke="#14232b" stroke-width="10"  stroke-linejoin="round" /><path d="M152 126 H424" fill="none" stroke="#dcebf5" stroke-width="7"  stroke-linejoin="round" />
+  <circle cx="130" cy="146" r="22" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><path d="M130 124 H166 V140 H149" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><circle cx="130" cy="146" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <path d="M230 122 V84" fill="none" stroke="#14232b" stroke-width="3" /><path d="M230 84 Q208 62 190 104 M230 84 Q252 62 270 104" fill="none" stroke="#2f6f8f" stroke-width="1.4" stroke-dasharray="4 3" />
+  <path d="M310 122 V84" fill="none" stroke="#14232b" stroke-width="3" /><path d="M310 84 Q288 62 270 104 M310 84 Q332 62 350 104" fill="none" stroke="#2f6f8f" stroke-width="1.4" stroke-dasharray="4 3" />
+  <path d="M390 122 V84" fill="none" stroke="#14232b" stroke-width="3" /><path d="M390 84 Q368 62 350 104 M390 84 Q412 62 430 104" fill="none" stroke="#2f6f8f" stroke-width="1.4" stroke-dasharray="4 3" />
+  <rect x="200" y="170" width="230" height="16" fill="#b9d8ea" stroke="#2f6f8f" stroke-width="0.8" />
+  <path d="M212 168 V152 M212 160 L206 152 M212 160 L218 152" fill="none" stroke="#5f8f4a" stroke-width="1.8" />
+  <path d="M236 168 V152 M236 160 L230 152 M236 160 L242 152" fill="none" stroke="#5f8f4a" stroke-width="1.8" />
+  <path d="M260 168 V152 M260 160 L254 152 M260 160 L266 152" fill="none" stroke="#5f8f4a" stroke-width="1.8" />
+  <path d="M284 168 V152 M284 160 L278 152 M284 160 L290 152" fill="none" stroke="#5f8f4a" stroke-width="1.8" />
+  <path d="M308 168 V152 M308 160 L302 152 M308 160 L314 152" fill="none" stroke="#5f8f4a" stroke-width="1.8" />
+  <path d="M332 168 V152 M332 160 L326 152 M332 160 L338 152" fill="none" stroke="#5f8f4a" stroke-width="1.8" />
+  <path d="M356 168 V152 M356 160 L350 152 M356 160 L362 152" fill="none" stroke="#5f8f4a" stroke-width="1.8" />
+  <path d="M380 168 V152 M380 160 L374 152 M380 160 L386 152" fill="none" stroke="#5f8f4a" stroke-width="1.8" />
+  <path d="M404 168 V152 M404 160 L398 152 M404 160 L410 152" fill="none" stroke="#5f8f4a" stroke-width="1.8" />
+  <path d="M428 168 V152 M428 160 L422 152 M428 160 L434 152" fill="none" stroke="#5f8f4a" stroke-width="1.8" />
+  {l.d && <><path d="M434 186 H456" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="448" y1="152" x2="448" y2="170" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="448" y1="204" x2="448" y2="186" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.A && <><path d="M200 190 V222 M430 190 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="201" y1="214" x2="429" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Q && <><line x1="152" y1="104" x2="184" y2="104" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={454} y={182} /><Sym s={l.A} x={315} y={208} anchor="middle" /><Sym s={l.Q} x={168} y={94} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.H} x={104} y={120} /></g>
+</svg>

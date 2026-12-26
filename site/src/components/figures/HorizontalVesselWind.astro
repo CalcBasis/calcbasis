@@ -1,0 +1,23 @@
+---
+/** Horizontal vessel in the wind from two sides. Slots: Do, L, ti, F1, Fl. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 455 230" role="img" aria-label="A horizontal vessel on two supports, from the end and from the side.">
+  <Defs />
+  <path d="M20 200 H440" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="200" width="420" height="8" fill="url(#hatch)" />
+  <circle cx="110" cy="110" r="46" fill="#f3e2c0" stroke="#14232b" stroke-width="1.4" />
+  <circle cx="110" cy="110" r="38" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M84 154 V200 H136 V154" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M220 72 H380 Q404 110 380 148 H220 Q196 110 220 72 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M250 148 V200 H270 V148 M330 148 V200 H350 V148" fill="none" stroke="#14232b" stroke-width="2" />
+  {l.Do && <><line x1="73" y1="110" x2="147" y2="110" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ti && <><path d="M140 82 L158 62" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.F1 && <><line x1="20" y1="110" x2="60" y2="110" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.L && <><path d="M208 90 V34 M392 90 V34" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="209" y1="42" x2="391" y2="42" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Fl && <><line x1="440" y1="110" x2="398" y2="110" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.Do} x={110} y={104} anchor="middle" /><Sym s={l.ti} x={160} y={58} /><Sym s={l.L} x={300} y={36} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F1} x={38} y={100} anchor="middle" /><Sym s={l.Fl} x={424} y={100} anchor="middle" /></g>
+</svg>

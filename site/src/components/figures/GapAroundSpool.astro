@@ -1,0 +1,29 @@
+---
+/** Spool in its bore with a thin gap around it. Slots: D, c, L, dp, Q, e. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 210" role="img" aria-label="Left, a spool in its bore cut along the axis. Right, the spool from the end, not quite in the middle of the bore.">
+  <Defs />
+  <rect x="20" y="30" width="220" height="30" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="20" y="150" width="220" height="30" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="20" y="60" width="220" height="90" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="50" y="68" width="160" height="74" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <line x1="26" y1="64" x2="68" y2="64" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="26" y1="146" x2="68" y2="146" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="204" y1="64" x2="240" y2="64" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="204" y1="146" x2="240" y2="146" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  {l.D && <><line x1="150" y1="69" x2="150" y2="141" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.c && <><path d="M120 64 L136 14" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.L && <><path d="M50 146 V206 M210 146 V206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="51" y1="198" x2="209" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M350 40 a65 65 0 1 0 .1 0 Z M350 52 a53 53 0 1 1 -.1 0 Z" fill="url(#hatch)" stroke="none" />
+  <circle cx="350" cy="105" r="65" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="350" cy="105" r="53" fill="#d6e6ef" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="350" cy="112" r="45" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M330 105 H372 M330 112 H372" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.e && <><line x1="366" y1="88" x2="366" y2="104" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="366" y1="130" x2="366" y2="113" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={246} y={70} /><Sym s={l.D} x={156} y={110} /><Sym s={l.c} x={140} y={16} /><Sym s={l.L} x={130} y={192} anchor="middle" /><Sym s={l.e} x={374} y={102} /></g>
+  <g class="sym load halo"><Sym s={l.dp} x={24} y={110} /></g>
+</svg>

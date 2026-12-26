@@ -1,0 +1,20 @@
+---
+/** Two cylinders that lift a platform unevenly. Slots: s, b, de, D, th, Q, l. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A platform stands on two cylinders. One of them is behind the other, so the platform tilts.">
+  <Defs />
+  <rect x="70" y="130" width="8" height="96" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" /><rect x="122" y="130" width="8" height="96" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" /><rect x="70" y="226" width="60" height="10" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" /><rect x="78" y="164" width="44" height="62" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><rect x="79" y="150" width="42" height="14" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" /><rect x="92" y="56" width="16" height="94" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="300" y="130" width="8" height="96" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" /><rect x="352" y="130" width="8" height="96" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" /><rect x="300" y="226" width="60" height="10" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" /><rect x="308" y="190" width="44" height="36" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><rect x="309" y="176" width="42" height="14" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" /><rect x="322" y="82" width="16" height="94" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <path d="M60 41.5 L370 76.5 L368.500 90 L58.500 55 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M100 46 H400" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  {l.de && <><path d="M334 80 H420" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="404" y1="26" x2="404" y2="45" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="404" y1="100" x2="404" y2="81" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M100 240 V264 M330 240 V264" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="101" y1="258" x2="329" y2="258" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <></>}
+  {l.D && <><line x1="309" y1="206" x2="351" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Q && <><line x1="20" y1="214" x2="62" y2="214" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /><line x1="410" y1="214" x2="368" y2="214" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.de} x={412} y={68} /><Sym s={l.b} x={215} y={252} anchor="middle" /><Sym s={l.D} x={330} y={200} anchor="middle" /><Sym s={l.Q} x={30} y={204} /></g>
+</svg>

@@ -1,0 +1,24 @@
+---
+/** Slide of a rodless cylinder with a load off its middle. Slots: m, X, Z, Y, va, M1, FE. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A slide runs along a cylinder without a rod. Its load sits above and to the side.">
+  <Defs />
+  <rect x="30" y="160" width="380" height="34" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="20" y="152" width="14" height="50" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="406" y="152" width="14" height="50" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="150" y="136" width="110" height="24" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M200 136 V110 H290" fill="none" stroke="#14232b" stroke-width="4" />
+  <rect x="262" y="50" width="70" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="297" cy="80" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <line x1="297" y1="80" x2="297" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.X && <><path d="M205 130 V20 M297 72 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="206" y1="28" x2="296" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Z && <><path d="M302 80 H392 M264 148 H392" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="384" y1="81" x2="384" y2="147" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.va && <><line x1="80" y1="120" x2="130" y2="120" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.M1 && <><path d="M150.6 122.6 A60 60 0 0 1 257 118" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.X} x={251} y={22} anchor="middle" /><Sym s={l.Z} x={390} y={118} /><Sym s={l.va} x={76} y={126} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.m} x={305} y={126} /><Sym s={l.M1} x={152} y={94} anchor="end" /></g>
+</svg>

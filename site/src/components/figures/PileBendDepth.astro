@@ -1,0 +1,28 @@
+---
+/** Pile with a side load and its bending moment along the depth. Slots: H, M, l0, d, h, yM, D0, x0, Mmax, Q, y, Kx. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 330" role="img" aria-label="Left, a pile that stands above the ground and is pushed sideways at its head. Right, its bending moment, largest a short way below the ground.">
+  <Defs />
+  <path d="M20 100 H118" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="100" width="98" height="8" fill="url(#hatch)" /><path d="M152 100 H250" fill="none" stroke="#14232b" stroke-width="2" /><rect x="152" y="100" width="98" height="8" fill="url(#hatch)" />
+  <rect x="124" y="40" width="22" height="260" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <path d="M178 40 C160 90 142 130 137 190 C134 230 135 270 135 300" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 4" />
+  <line x1="70" y1="46" x2="120" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.M && <><path d="M109.3 31.4 A40 40 0 0 1 160.7 31.4" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Q && <></>}
+  {l.l0 && <><path d="M182 40 H222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="214" y1="41" x2="214" y2="99" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M150 300 H222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="214" y1="111" x2="214" y2="299" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M124 304 V322 M146 304 V322" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="104" y1="315" x2="124" y2="315" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="166" y1="315" x2="146" y2="315" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.D0 && <></>}
+  <path d="M320 40 V300" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <path d="M320 40 L344 40 C356 90 392 110 392 150 C392 210 330 230 318 262 C314 280 318 290 320 300 Z" fill="#f6d9cf" stroke="#b93a0a" stroke-width="1.8" />
+  <path d="M300 100 H420" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.Mmax && <><path d="M392 150 H436" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.yM && <><line x1="428" y1="101" x2="428" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.y && <><line x1="302" y1="101" x2="302" y2="210" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M296 211 H384" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.l0} x={220} y={76} /><Sym s={l.h} x={220} y={210} /><Sym s={l.d} x={172} y={320} /><Sym s={l.yM} x={434} y={130} /><Sym s={l.y} x={296} y={166} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.H} x={72} y={38} /><Sym s={l.M} x={166} y={26} /><Sym s={l.Mmax} x={398} y={172} /></g>
+</svg>

@@ -1,0 +1,23 @@
+---
+/** Piles that reach a firm layer in three boreholes. Slots: z0, l, a, zj, qs, qp, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 290" role="img" aria-label="Three boreholes with soil layers that slope. A pile stands at each borehole and reaches into the same firm layer.">
+  <Defs />
+  <path d="M30 60 H410 V120 Q220 100 30 130 Z" fill="#efe9da" stroke="#14232b" stroke-width="0.5" />
+  <path d="M30 130 Q220 100 410 120 V176 Q220 216 30 180 Z" fill="#e4dcc6" stroke="#14232b" stroke-width="0.5" />
+  <path d="M30 180 Q220 216 410 176 V270 H30 Z" fill="#cfc4a4" stroke="#14232b" stroke-width="0.5" />
+  <path d="M30 130 Q220 100 410 120 M30 180 Q220 216 410 176" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <path d="M30 60 H410" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="82" y="70" width="16" height="144" fill="#d9dcd8" stroke="#14232b" stroke-width="1.8" /><rect x="212" y="70" width="16" height="156" fill="#d9dcd8" stroke="#14232b" stroke-width="1.8" /><rect x="342" y="70" width="16" height="140" fill="#d9dcd8" stroke="#14232b" stroke-width="1.8" />
+  {l.z0 && <><path d="M100 70 H150" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.l && <><path d="M80 70 H52 M80 214 H52" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="60" y1="71" x2="60" y2="213" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <><path d="M232 226 H272 M240 197 H272" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="264" y1="198" x2="264" y2="225" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.zj && <><path d="M362 185 H424" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.z0} x={152} y={76} /><Sym s={l.l} x={54} y={152} anchor="end" /><Sym s={l.a} x={270} y={218} /><Sym s={l.zj} x={428} y={190} /></g>
+  <g class="sym load halo"><Sym s={l.qs} x={302} y={158} anchor="middle" /><Sym s={l.qp} x={302} y={256} anchor="middle" /></g>
+  <g class="note"><text x="90" y="54" text-anchor="middle">1</text><text x="220" y="54" text-anchor="middle">2</text><text x="350" y="54" text-anchor="middle">3</text></g>
+</svg>

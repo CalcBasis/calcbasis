@@ -1,0 +1,21 @@
+---
+/** Welded attachment on a pulled member. Slots: a, b, r, S. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A plate that is pulled to and fro carries a welded piece on its edge with a rounded transition at its end. A small crack starts at the weld end.">
+  <Defs />
+  <rect x="60" y="130" width="320" height="54" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <path d="M150 130 Q166 126 170 84 V56 H280 V84 Q284 126 300 130 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M146 130 L154 130 M296 130 H304" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M150 130 L146 150" fill="none" stroke="#b93a0a" stroke-width="2" />
+  <line x1="54" y1="157" x2="14" y2="157" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="386" y1="157" x2="426" y2="157" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.a && <><path d="M150 124 V26 M300 124 V26" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="151" y1="34" x2="299" y2="34" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M284 56 H342" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="334" y1="57" x2="334" y2="129" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.r && <><line x1="118" y1="96" x2="160" y2="114" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={225} y={28} anchor="middle" /><Sym s={l.b} x={340} y={98} /><Sym s={l.r} x={112} y={96} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.S} x={404} y={146} anchor="middle" /></g>
+</svg>

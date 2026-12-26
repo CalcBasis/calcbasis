@@ -1,0 +1,24 @@
+---
+/** Flood water against a wall, with a floating log. Slots: df, dh, V, F, Wd. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Water stands and flows against a wall. A log floats towards it.">
+  <Defs />
+  <rect x="30" y="90" width="190" height="130" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M30 90 H220" fill="none" stroke="#2f6f8f" stroke-width="1.6" />
+  <path d="M20 220 H420" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="220" width="400" height="8" fill="url(#hatch)" />
+  <rect x="220" y="40" width="24" height="180" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  {l.V && <><line x1="50" y1="160" x2="104" y2="160" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  <path d="M136 84 h50 a7 7 0 0 1 0 14 h-50 a7 7 0 0 1 0 -14 Z" fill="#e9cf9f" stroke="#14232b" stroke-width="1.6" />
+  <path d="M218 90 L132 220 H218 Z" fill="#fbe3d8" stroke="#b93a0a" stroke-width="1.4" />
+  <line x1="191.5" y1="130" x2="216" y2="130" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="171.7" y1="160" x2="216" y2="160" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="151.8" y1="190" x2="216" y2="190" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="136" y1="214" x2="216" y2="214" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  {l.df && <><line x1="40" y1="91" x2="40" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.V} x={112} y={166} /><Sym s={l.Wd} x={160} y={74} anchor="middle" /><Sym s={l.df} x={48} y={196} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={138} y={190} anchor="end" /></g>
+</svg>

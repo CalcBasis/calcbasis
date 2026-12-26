@@ -1,0 +1,27 @@
+---
+/** Vapour that condenses on an upright wall and on a stack of tubes. Slots: L, d, Ts, Tw, N, q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Left, a cold wall with a film of condensate that gets thicker downwards. Right, tubes one above the other that drip.">
+  <Defs />
+  <rect x="60" y="30" width="16" height="200" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M76 30 C80 80 86 150 92 230 H76 Z" fill="#d8e8ee" stroke="#2f6f8f" stroke-width="1.4" />
+  <line x1="170" y1="70" x2="106" y2="70" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="170" y1="120" x2="106" y2="120" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="170" y1="170" x2="106" y2="170" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  {l.L && <><path d="M56 30 H14 M56 230 H14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="22" y1="31" x2="22" y2="229" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <circle cx="330" cy="56" r="26" fill="#d8e8ee" stroke="#2f6f8f" stroke-width="1.2" /><circle cx="330" cy="55" r="22" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="330" cy="126" r="26" fill="#d8e8ee" stroke="#2f6f8f" stroke-width="1.2" /><circle cx="330" cy="125" r="22" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="330" cy="196" r="26" fill="#d8e8ee" stroke="#2f6f8f" stroke-width="1.2" /><circle cx="330" cy="195" r="22" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <line x1="330" y1="83" x2="330" y2="98" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="330" y1="153" x2="330" y2="168" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="330" y1="223" x2="330" y2="238" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  {l.d && <><path d="M308 56 V14 M352 56 V14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="309" y1="16" x2="351" y2="16" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <line x1="404" y1="90" x2="364" y2="90" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="404" y1="160" x2="364" y2="160" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.Tw} x={52} y={60} anchor="end" /><Sym s={l.L} x={28} y={150} /><Sym s={l.d} x={360} y={22} /></g>
+  <g class="sym load halo"><Sym s={l.Ts} x={178} y={125} /></g>
+</svg>

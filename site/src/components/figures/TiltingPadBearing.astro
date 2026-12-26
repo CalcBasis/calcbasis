@@ -1,0 +1,22 @@
+---
+/** Shaft on four pads that can tilt. Slots: D, be, h, W, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 298" role="img" aria-label="A shaft turns between four curved pads. Each pad rocks on a pivot.">
+  <Defs />
+  <circle cx="200" cy="140" r="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="200" cy="140" r="106" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <path d="M295.9 160.4 A98 98 0 0 1 220.4 235.9 L216.2 216.3 A78 78 0 0 0 276.3 156.2 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /><path d="M179.6 235.9 A98 98 0 0 1 104.1 160.4 L123.7 156.2 A78 78 0 0 0 183.8 216.3 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /><path d="M104.1 119.6 A98 98 0 0 1 179.6 44.1 L183.8 63.7 A78 78 0 0 0 123.7 123.8 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /><path d="M220.4 44.1 A98 98 0 0 1 295.9 119.6 L276.3 123.8 A78 78 0 0 0 216.2 63.7 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="272.1" cy="212.1" r="5" fill="#14232b" stroke="#14232b" stroke-width="1" /><circle cx="127.9" cy="212.1" r="5" fill="#14232b" stroke="#14232b" stroke-width="1" /><circle cx="127.9" cy="67.9" r="5" fill="#14232b" stroke="#14232b" stroke-width="1" /><circle cx="272.1" cy="67.9" r="5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="200" cy="146" r="68" fill="#eef2f3" stroke="#14232b" stroke-width="2.2" />
+  {l.W && <><line x1="200" y1="146" x2="200" y2="200" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D && <><line x1="141" y1="112" x2="259" y2="180" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.n && <><path d="M175 102.7 A50 50 0 0 1 225 102.7" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.be && <><path d="M200 140 L336.9 169.1 M200 140 L229.1 276.9" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M331.1 167.9 A134 134 0 0 1 227.9 271.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)" /></>}
+  {l.h && <><path d="M246 199 L262 280" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.D} x={232} y={152} /><Sym s={l.n} x={200} y={112} anchor="middle" /><Sym s={l.be} x={306} y={248} /><Sym s={l.h} x={268} y={284} /></g>
+  <g class="sym load halo"><Sym s={l.W} x={208} y={190} /></g>
+</svg>

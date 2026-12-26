@@ -1,0 +1,22 @@
+---
+/** Flat plate in the wind that twists. Slots: b, d, xt, v, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 220" role="img" aria-label="A flat plate seen from the end, with the wind from the left. It twists a little and the wind then twists it further.">
+  <Defs />
+  <line x1="20" y1="90" x2="70" y2="90" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="20" y1="120" x2="70" y2="120" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <rect x="110" y="100" width="250" height="16" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M118 72 L362 136 L358 150 L114 86 Z" fill="none" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" />
+  <circle cx="240" cy="108" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M183.6 87.5 A60 60 0 0 1 278.6 62" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.b && <><path d="M364 100 H410 M364 116 H410" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="402" y1="76" x2="402" y2="99" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="402" y1="140" x2="402" y2="117" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M110 122 V206 M360 122 V206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="111" y1="198" x2="359" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.xt && <><path d="M240 116 V176" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="111" y1="168" x2="239" y2="168" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={408} y={90} /><Sym s={l.d} x={235} y={192} anchor="middle" /><Sym s={l.xt} x={175} y={162} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.M} x={216} y={42} anchor="middle" /></g>
+  <g class="note"><text x="44" y="76" text-anchor="middle">wind</text></g>
+</svg>

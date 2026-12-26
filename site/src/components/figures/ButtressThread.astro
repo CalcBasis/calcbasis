@@ -1,0 +1,20 @@
+---
+/** Buttress thread of a screw and its nut. Slots: P, d, d2, d3, H, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="Section of one side of a screw thread in its nut, above the axis of the screw.">
+  <Defs />
+  <path d="M50 24 V122 H79 L81 70 H113 L152 122 H169 L171 70 H203 L242 122 H259 L261 70 H293 L332 122 H350 V24 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M50 200 V130 L83 130 L85 76 H109 L147 130 L173 130 L175 76 H199 L237 130 L263 130 L265 76 H289 L327 130 H350 V200 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M30 270 H440" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.P && <><path d="M115 80 V180 M205 80 V180" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="116" y1="172" x2="204" y2="172" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M312 76 H428" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="420" y1="270" x2="420" y2="77" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d2 && <><path d="M334 103 H400" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="392" y1="270" x2="392" y2="104" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d3 && <><path d="M334 130 H372" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="364" y1="270" x2="364" y2="131" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="150" y1="226" x2="90" y2="226" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.P} x={160} y={166} anchor="middle" /><Sym s={l.d} x={426} y={150} /><Sym s={l.d2} x={398} y={200} /><Sym s={l.d3} x={370} y={246} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={156} y={232} /></g>
+</svg>

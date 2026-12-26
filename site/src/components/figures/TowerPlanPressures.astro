@@ -1,0 +1,21 @@
+---
+/** Plan of a tall building with the pressure on its faces. Slots: B, D, w, s, l, m. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 260" role="img" aria-label="A rectangular tower seen from above. The wind presses at the front and sucks at the sides and the back.">
+  <Defs />
+  <rect x="150" y="70" width="160" height="110" fill="#dfe5e7" stroke="#14232b" stroke-width="2.4" />
+  <line x1="20" y1="60" x2="70" y2="60" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="104" y1="84" x2="146" y2="84" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="104" y1="125" x2="146" y2="125" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="104" y1="166" x2="146" y2="166" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="314" y1="84" x2="356" y2="84" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="314" y1="125" x2="356" y2="125" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="314" y1="166" x2="356" y2="166" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="170" y1="66" x2="170" y2="36" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="210" y1="66" x2="210" y2="36" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="250" y1="66" x2="250" y2="36" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="290" y1="66" x2="290" y2="36" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="170" y1="184" x2="170" y2="214" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="210" y1="184" x2="210" y2="214" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="250" y1="184" x2="250" y2="214" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="290" y1="184" x2="290" y2="214" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  {l.B && <><line x1="162" y1="71" x2="162" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M150 184 V252 M310 184 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="151" y1="244" x2="309" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.B} x={170} y={146} /><Sym s={l.D} x={230} y={238} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.w} x={98} y={130} anchor="end" /><Sym s={l.s} x={230} y={30} anchor="middle" /><Sym s={l.l} x={362} y={130} /></g>
+  <g class="note"><text x="43" y="48" text-anchor="middle">wind</text></g>
+</svg>

@@ -1,0 +1,22 @@
+---
+/** Speed over time with a ramp, and a mass that swings on two springs. Slots: v, tr, a, t, sR, f. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Above, a mass between two oil springs. Below, the speed rises on a ramp and then swings a little.">
+  <Defs />
+  <path d="M40 20 V76 M400 20 V76" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M40 48 L44.6 38 L53.9 58 L63.2 38 L72.5 58 L81.8 38 L91.1 58 L100.4 38 L109.6 58 L118.9 38 L128.2 58 L137.5 38 L146.8 58 L156.1 38 L165.4 58 L170 48" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <rect x="170" y="24" width="90" height="48" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M260 48 L265 38 L275 58 L285 38 L295 58 L305 38 L315 58 L325 38 L335 58 L345 38 L355 58 L365 38 L375 58 L385 38 L395 58 L400 48" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <path d="M50 250 H410 M60 260 V110" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M60 250 L180 150 Q196 136 210 146 Q224 156 238 149 Q252 144 266 149 H400" fill="none" stroke="#b93a0a" stroke-width="2.2" />
+  <path d="M60 149 H190" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  {l.v && <></>}
+  {l.tr && <><path d="M180 156 V262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="240" x2="179" y2="240" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.f && <></>}
+  <g class="sym halo"><Sym s={l.v} x={52} y={154} anchor="end" /><Sym s={l.tr} x={120} y={234} anchor="middle" /><Sym s={l.f} x={215} y={54} anchor="middle" /></g>
+  <g class="note"><text x="390" y="266" text-anchor="middle">time</text></g>
+</svg>

@@ -1,0 +1,26 @@
+---
+/** Lug with a hole and a pin. Slots: P, w, D, d, t, e. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A lug from the front with a pin in its hole, pulled to the right by the pin, and from the edge.">
+  <Defs />
+  <path d="M30 60 H180 A65 65 0 0 1 180 190 H30" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M30 60 q-10 32 0 65 q10 32 0 65" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="180" cy="125" r="28" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="183" cy="125" r="24" fill="#c6d0d4" stroke="#14232b" stroke-width="1.5" />
+  <path d="M200 105 L238 98 M200 145 L238 152" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M180 62 V97 M180 153 V188" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <line x1="190" y1="125" x2="296" y2="125" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.e && <><path d="M180 160 V232 M245 132 V232" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="181" y1="224" x2="244" y2="224" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.w && <><line x1="60" y1="61" x2="60" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><line x1="120" y1="30" x2="163" y2="101" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="230" y1="28" x2="193" y2="102" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <rect x="360" y="60" width="26" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M360 97 H386 M360 153 H386" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.t && <><path d="M360 196 V224 M386 196 V224" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="340" y1="216" x2="359" y2="216" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="406" y1="216" x2="387" y2="216" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.e} x={212} y={218} anchor="middle" /><Sym s={l.w} x={68} y={130} /><Sym s={l.D} x={116} y={28} anchor="end" /><Sym s={l.d} x={234} y={28} /><Sym s={l.t} x={412} y={221} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={282} y={114} anchor="middle" /></g>
+</svg>

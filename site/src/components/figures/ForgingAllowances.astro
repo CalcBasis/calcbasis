@@ -1,0 +1,18 @@
+---
+/** Finished shaft inside the raw forging. Slots: d, D, l, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 240" role="img" aria-label="The finished part is drawn inside the larger raw forging.">
+  <Defs />
+  <path d="M60 66 C90 60 320 60 350 66 C356 90 356 156 350 178 C320 184 90 184 60 178 C54 156 54 90 60 66 Z" fill="#e5e0d4" stroke="#14232b" stroke-width="2.2" />
+  <rect x="86" y="86" width="238" height="72" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M40 122 H370" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.d && <><line x1="150" y1="87" x2="150" y2="157" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M352 64 H402 M352 180 H402" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="394" y1="65" x2="394" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><line x1="87" y1="146" x2="323" y2="146" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M57 184 V222 M353 184 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="58" y1="214" x2="352" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={158} y={112} /><Sym s={l.D} x={400} y={128} /><Sym s={l.l} x={240} y={140} anchor="middle" /><Sym s={l.L} x={205} y={208} anchor="middle" /></g>
+</svg>

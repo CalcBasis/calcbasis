@@ -1,0 +1,29 @@
+---
+/** Half pipes welded on a vessel wall as a heating channel. Slots: Di, te, rj, tj, P1, P2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A vessel wall with half pipes welded to its outer side. Pressure acts in the vessel and in the half pipes.">
+  <Defs />
+  <rect x="40" y="130" width="360" height="14" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M74 130 A36 36 0 0 1 146 130 H137 A27 27 0 0 0 83 130 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <path d="M184 130 A36 36 0 0 1 256 130 H247 A27 27 0 0 0 193 130 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <path d="M294 130 A36 36 0 0 1 366 130 H357 A27 27 0 0 0 303 130 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <line x1="90" y1="186" x2="90" y2="149" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="150" y1="186" x2="150" y2="149" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="220" y1="186" x2="220" y2="149" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="290" y1="186" x2="290" y2="149" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="350" y1="186" x2="350" y2="149" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="110" y1="112" x2="110" y2="127" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="330" y1="112" x2="330" y2="127" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  {l.P2 && <></>}
+  {l.rj && <><path d="M339 107 L372 70" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.tj && <><path d="M196 104 L172 66" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.te && <><line x1="56" y1="106" x2="56" y2="129" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="56" y1="168" x2="56" y2="145" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M30 236 H420" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.Di && <><line x1="380" y1="235" x2="380" y2="146" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.rj} x={376} y={68} /><Sym s={l.tj} x={166} y={62} anchor="end" /><Sym s={l.te} x={48} y={112} anchor="end" /><Sym s={l.Di} x={386} y={206} /></g>
+  <g class="sym load halo"><Sym s={l.P1} x={234} y={180} /><Sym s={l.P2} x={220} y={122} anchor="middle" /></g>
+</svg>

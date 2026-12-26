@@ -1,0 +1,21 @@
+---
+/** Slender equipment in an earthquake with shear and moment at a section. Slots: G, H0, h, V, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 290" role="img" aria-label="A slender device fixed at its foot. The earthquake force acts at its centre of gravity.">
+  <Defs />
+  <path d="M60 256 H360" fill="none" stroke="#14232b" stroke-width="2" /><rect x="60" y="256" width="300" height="8" fill="url(#hatch)" />
+  <path d="M186 256 L192 60 H228 L234 256 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="210" cy="120" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.G && <><line x1="214" y1="120" x2="276" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.H0 && <><path d="M202 120 H126" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="134" y1="121" x2="134" y2="255" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M170 200 H330" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="7 3 2 3" />
+  {l.h && <><path d="M330 200 H344" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="330" y1="201" x2="330" y2="255" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.V && <><line x1="296" y1="190" x2="244" y2="190" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.M && <><path d="M169 171.3 A50 50 0 0 0 166.7 225" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.H0} x={128} y={192} anchor="end" /><Sym s={l.h} x={336} y={234} /></g>
+  <g class="sym load halo"><Sym s={l.G} x={282} y={126} /><Sym s={l.V} x={300} y={186} /><Sym s={l.M} x={156} y={170} anchor="end" /></g>
+</svg>

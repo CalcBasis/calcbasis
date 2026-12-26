@@ -1,0 +1,31 @@
+---
+/** Spool between a spring and a solenoid. Slots: FM, F0, c, FR, FS, s, m, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 210" role="img" aria-label="A spool in its housing. A solenoid pushes from the left, a spring from the right.">
+  <Defs />
+  <rect x="20" y="50" width="70" height="100" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M30 64 H80" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M30 76 H80" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M30 124 H80" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M30 136 H80" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="90" y="50" width="250" height="24" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="90" y="126" width="250" height="24" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="40" y="92" width="60" height="16" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="100" y="75" width="60" height="50" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="160" y="90" width="70" height="20" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="230" y="75" width="60" height="50" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M290 100 L293.1 82 L299.4 118 L305.6 82 L311.9 118 L318.1 82 L324.4 118 L330.6 82 L336.9 118 L340 100" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <rect x="340" y="50" width="14" height="100" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  {l.FM && <><line x1="106" y1="100" x2="150" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.F0 && <><line x1="344" y1="30" x2="300" y2="30" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.FR && <><line x1="262" y1="166" x2="228" y2="166" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.FS && <><line x1="222" y1="30" x2="178" y2="30" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.s && <><path d="M100 154 V196 M124 154 V196" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="101" y1="188" x2="123" y2="188" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.c} x={368} y={106} /><Sym s={l.s} x={130} y={194} /></g>
+  <g class="sym load halo"><Sym s={l.FM} x={128} y={92} anchor="middle" /><Sym s={l.F0} x={352} y={36} /><Sym s={l.FR} x={270} y={172} /><Sym s={l.FS} x={170} y={36} anchor="end" /></g>
+  <g class="note"><text x="54" y="170" text-anchor="middle">solenoid</text></g>
+</svg>

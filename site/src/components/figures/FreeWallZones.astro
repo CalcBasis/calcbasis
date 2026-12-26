@@ -1,0 +1,22 @@
+---
+/** Free-standing wall with its wind zones. Slots: h, l, lA, lB, lC, lD, cA, cB, cC, cD. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 455 220" role="img" aria-label="A free-standing wall seen from the front. From its free end it is split into zones A, B, C and D.">
+  <Defs />
+  <rect x="40" y="60" width="380" height="100" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <rect x="40" y="60" width="30" height="100" fill="#f3c9b6" stroke="#14232b" stroke-width="1.3" />
+  <rect x="70" y="60" width="100" height="100" fill="#f8ddd1" stroke="#14232b" stroke-width="1.3" />
+  <rect x="170" y="60" width="110" height="100" fill="#fbeee8" stroke="#14232b" stroke-width="1.3" />
+  <path d="M20 160 H440" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="160" width="420" height="8" fill="url(#hatch)" />
+  {l.lA && <><path d="M40 56 V28 M70 56 V28" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="36" x2="69" y2="36" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.lB && <><path d="M170 56 V28" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="71" y1="36" x2="169" y2="36" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.lC && <><path d="M280 56 V28" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="171" y1="36" x2="279" y2="36" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M40 172 V206 M420 172 V206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="198" x2="419" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><line x1="430" y1="61" x2="430" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.lA} x={55} y={28} anchor="middle" /><Sym s={l.lB} x={120} y={30} anchor="middle" /><Sym s={l.lC} x={225} y={30} anchor="middle" /><Sym s={l.l} x={230} y={192} anchor="middle" /><Sym s={l.h} x={436} y={116} /></g>
+  <g class="sym load halo"><Sym s={l.cA} x={55} y={115} anchor="middle" /><Sym s={l.cB} x={120} y={115} anchor="middle" /><Sym s={l.cC} x={225} y={115} anchor="middle" /><Sym s={l.cD} x={350} y={115} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,21 @@
+---
+/** Pipe on a shoe that slides on a beam. Slots: N, h, Da, F, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A pipe on a welded shoe that moves over a plate. The friction acts at the bottom of the shoe against the movement.">
+  <Defs />
+  <rect x="60" y="60" width="320" height="40" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <rect x="160" y="100" width="120" height="44" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <rect x="150" y="144" width="140" height="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="90" y="154" width="270" height="14" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <rect x="200" y="168" width="40" height="40" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <line x1="220" y1="6" x2="220" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="300" y1="40" x2="356" y2="40" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="146" y1="136" x2="94" y2="136" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.h && <><path d="M286 104 H330" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="322" y1="105" x2="322" y2="153" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Da} x={328} y={32} anchor="middle" /><Sym s={l.h} x={328} y={134} /></g>
+  <g class="sym load halo"><Sym s={l.N} x={230} y={24} /><Sym s={l.F} x={118} y={126} anchor="middle" /></g>
+</svg>

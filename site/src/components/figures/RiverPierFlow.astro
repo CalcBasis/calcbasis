@@ -1,0 +1,24 @@
+---
+/** Pier in a river with debris. Slots: h, b, v, F, zF, Fd. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 435 250" role="img" aria-label="A pier stands in flowing water, from the side and from above.">
+  <Defs />
+  <rect x="20" y="80" width="230" height="140" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M20 80 H250" fill="none" stroke="#2f6f8f" stroke-width="1.6" />
+  <path d="M16 220 H260" fill="none" stroke="#14232b" stroke-width="2" /><rect x="16" y="220" width="244" height="8" fill="url(#hatch)" />
+  <rect x="130" y="30" width="50" height="190" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  {l.v && <><line x1="28" y1="110" x2="78" y2="110" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="76" y1="150" x2="126" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.h && <><line x1="214" y1="81" x2="214" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.zF && <><path d="M126 150 V150" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="104" y1="152" x2="104" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="320" y="90" width="50" height="70" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <line x1="276" y1="100" x2="314" y2="100" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="276" y1="150" x2="314" y2="150" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  {l.b && <><path d="M374 90 H410 M374 160 H410" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="402" y1="91" x2="402" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.v} x={52} y={99} anchor="middle" /><Sym s={l.h} x={222} y={166} /><Sym s={l.zF} x={98} y={196} anchor="end" /><Sym s={l.b} x={408} y={130} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={72} y={156} anchor="end" /></g>
+</svg>

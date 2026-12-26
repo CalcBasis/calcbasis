@@ -1,0 +1,22 @@
+---
+/** Pipe or facade fixed at two floors that move differently. Slots: hx, hy, dx, dy, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 290" role="img" aria-label="A building that leans in an earthquake. A pipe is fixed at two of its floors.">
+  <Defs />
+  <path d="M40 250 H420" fill="none" stroke="#14232b" stroke-width="2" /><rect x="40" y="250" width="380" height="8" fill="url(#hatch)" />
+  <path d="M150 250 V60 H290 V250 M150 120 H290 M150 190 H290" fill="none" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" />
+  <path d="M150 250 L186 60 H326 L290 250 M174.6 120 H314.6 M161.4 190 H301.4" fill="none" stroke="#14232b" stroke-width="3.6" />
+  <path d="M230 190 L250 120" fill="none" stroke="#b93a0a" stroke-width="5" />
+  <circle cx="230" cy="190" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="250" cy="120" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.hx && <><path d="M146 120 H70" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="78" y1="121" x2="78" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hy && <><path d="M146 190 H110" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="118" y1="191" x2="118" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dx && <><path d="M290 132 V146 M314.6 132 V146" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="291" y1="140" x2="314" y2="140" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dy && <><path d="M290 202 V218 M301 202 V218" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="272" y1="212" x2="289" y2="212" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="320" y1="212" x2="302" y2="212" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.hx} x={72} y={170} anchor="end" /><Sym s={l.hy} x={124} y={226} /></g>
+  <g class="sym load halo"><Sym s={l.dx} x={320} y={146} /><Sym s={l.dy} x={326} y={218} /></g>
+</svg>

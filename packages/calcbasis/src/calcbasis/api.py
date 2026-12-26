@@ -37,7 +37,7 @@ def _safe(fn: Callable[[], dict[str, Any]]) -> dict[str, Any]:
 
 # Bump when the behaviour of the API changes without any calculation id or version changing, so that
 # the fingerprint below still tells a new build from the one it replaces.
-API_REVISION = 15
+API_REVISION = 16
 
 
 def catalog_fingerprint(registry: Registry | None = None) -> str:
@@ -138,7 +138,7 @@ def describe_calculation(
             "status": "ok",
             **({"edition_notice": notice} if notice else {}),
             **calc.describe(),
-            "available_versions": reg.versions(calculation_id),
+            "available_versions": reg.versions(calc.id),
             "engine_version": ENGINE_VERSION,
             "disclaimer": DISCLAIMER,
         }

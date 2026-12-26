@@ -1,0 +1,25 @@
+---
+/** Cover held by a ring of segments in a groove. Slots: al, d1, h1, Do, Dc, p, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="A cover inside the vessel end is held by a ring of four segments that sits in a groove of the wall. Pressure pushes the cover up against a wedge-shaped gasket.">
+  <Defs />
+  <path d="M50 20 H120 V60 H92 V104 H120 V262 H50 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M390 20 H320 V60 H348 V104 H320 V262 H390 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="94" y="62" width="60" height="40" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="286" y="62" width="60" height="40" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <path d="M122 104 L156 104 L134 150 L122 150 Z" fill="#f3c9b8" stroke="#14232b" stroke-width="1.6" />
+  <path d="M318 104 L284 104 L306 150 L318 150 Z" fill="#f3c9b8" stroke="#14232b" stroke-width="1.6" />
+  <path d="M158 104 L158 60 L282 60 L282 104 L308 158 L308 196 L132 196 L132 158 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <line x1="160" y1="240" x2="160" y2="201" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="220" y1="240" x2="220" y2="201" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="280" y1="240" x2="280" y2="201" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  {l.d1 && <><line x1="220" y1="61" x2="220" y2="195" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h1 && <><path d="M88 62 H20 M88 102 H20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="28" y1="63" x2="28" y2="101" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.al && <><path d="M284 104 V152" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" /><path d="M284 146 A42 42 0 0 0 302.4 141.7" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d1} x={226} y={134} /><Sym s={l.h1} x={24} y={54} anchor="middle" /><Sym s={l.al} x={274} y={162} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.p} x={236} y={232} /></g>
+</svg>

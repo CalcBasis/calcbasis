@@ -1,0 +1,32 @@
+---
+/** Cylinder held together by long tie rods. Slots: D, Da, LB, LS, p, FS. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Two square heads with a tube between them, held together by long rods on the outside.">
+  <Defs />
+  <rect x="70" y="40" width="34" height="150" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="330" y="40" width="34" height="150" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="104" y="72" width="226" height="86" fill="#fbeee7" stroke="#14232b" stroke-width="0.1" />
+  <rect x="104" y="62" width="226" height="10" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="104" y="158" width="226" height="10" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <line x1="56" y1="50" x2="380" y2="50" stroke="#14232b" stroke-width="7" />
+  <line x1="56" y1="180" x2="380" y2="180" stroke="#14232b" stroke-width="7" />
+  <rect x="58" y="40" width="12" height="20" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="58" y="170" width="12" height="20" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="364" y="40" width="12" height="20" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="364" y="170" width="12" height="20" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <line x1="150" y1="92" x2="108" y2="92" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="150" y1="138" x2="108" y2="138" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="286" y1="92" x2="327" y2="92" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="286" y1="138" x2="327" y2="138" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  {l.D && <><line x1="190" y1="73" x2="190" y2="157" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Da && <></>}
+  {l.LB && <><path d="M104 172 V226 M330 172 V226" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="105" y1="218" x2="329" y2="218" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.LS && <><path d="M58 38 V10 M376 38 V10" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="59" y1="18" x2="375" y2="18" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.FS && <><line x1="384" y1="50" x2="420" y2="50" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="50" y1="50" x2="14" y2="50" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={196} y={140} /><Sym s={l.LB} x={217} y={212} anchor="middle" /><Sym s={l.LS} x={217} y={34} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.p} x={217} y={106} anchor="middle" /><Sym s={l.FS} x={402} y={40} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,17 @@
+---
+/** Metal with an oxide film of uneven thickness, cut across. Slots: sa, sl. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 210" role="img" aria-label="A cut through the surface of a metal part. The film on it is a little uneven; its mean and its smallest thickness are marked.">
+  <Defs />
+  <path d="M40 110 H400 V190 H40 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="1.8" />
+  <path d="M40 110 V74 Q80 64 120 74 Q160 88 190 86 Q250 60 300 72 Q350 80 400 70 V110 H40 Z" fill="#e9cf9f" stroke="#14232b" stroke-width="1.8" />
+  <path d="M30 76 H410" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  {l.sa && <><line x1="350" y1="77" x2="350" y2="108" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.sl && <><line x1="188" y1="58" x2="188" y2="85" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="188" y1="140" x2="188" y2="111" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.sa} x={358} y={98} /><Sym s={l.sl} x={196} y={56} /></g>
+  <g class="note"><text x="80" y="160" text-anchor="middle">metal</text><text x="80" y="96" text-anchor="middle">film</text></g>
+</svg>

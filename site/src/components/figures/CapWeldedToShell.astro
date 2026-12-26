@@ -1,0 +1,22 @@
+---
+/** Shallow dome welded to a cylinder without a knuckle. Slots: Di, Ri, dr, dh, p, Lm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A shallow dome sits on a cylinder. The wall near the corner is made thicker.">
+  <Defs />
+  <path d="M110 226 V112 Q220 40 330 112 V226 H318 V121 Q220 56 122 121 V226 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M102 176 V108 L146 84 L152 98 L122 118 V176 Z M338 176 V108 L294 84 L288 98 L318 118 V176 Z" fill="#f3c9b8" stroke="#14232b" stroke-width="1.6" />
+  <line x1="180" y1="150" x2="180" y2="100" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="220" y1="150" x2="220" y2="94" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="260" y1="150" x2="260" y2="100" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  {l.Di && <><path d="M122 230 V262 M318 230 V262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="123" y1="254" x2="317" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Ri && <><path d="M252 96 L276 34" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.dr && <><line x1="76" y1="150" x2="101" y2="150" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="148" y1="150" x2="123" y2="150" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Lm && <><path d="M342 112 H378 M342 176 H378" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="370" y1="113" x2="370" y2="175" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dh && <><path d="M204 82 L180 36" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.Di} x={220} y={248} anchor="middle" /><Sym s={l.Ri} x={280} y={34} /><Sym s={l.dr} x={70} y={154} anchor="end" /><Sym s={l.Lm} x={378} y={150} /><Sym s={l.dh} x={174} y={34} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.p} x={220} y={170} anchor="middle" /></g>
+</svg>

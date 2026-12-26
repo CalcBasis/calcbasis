@@ -1,0 +1,21 @@
+---
+/** Open canopy roof on posts in the wind. Slots: b, d, a, Fd, Fu, cx. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A canopy with a sloped roof on posts and without walls. The wind can push the roof down or lift it.">
+  <Defs />
+  <path d="M30 210 H420" fill="none" stroke="#14232b" stroke-width="2" /><rect x="30" y="210" width="390" height="8" fill="url(#hatch)" />
+  <path d="M90 78 L350 118 L348 130 L88 90 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M130 98 V210 M310 126 V210" fill="none" stroke="#14232b" stroke-width="5" />
+  <line x1="14" y1="140" x2="58" y2="140" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.Fd && <><line x1="190" y1="30" x2="190" y2="86" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Fu && <><line x1="230" y1="162" x2="230" y2="116" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.a && <><path d="M348 130 H264" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M276 130 A72 72 0 0 1 276.8 119.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M90 214 V242 M350 214 V242" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="91" y1="236" x2="349" y2="236" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={258} y={134} anchor="end" /><Sym s={l.d} x={220} y={230} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Fd} x={198} y={46} /><Sym s={l.Fu} x={238} y={154} /></g>
+  <g class="note"><text x="34" y="128" text-anchor="middle">wind</text></g>
+</svg>

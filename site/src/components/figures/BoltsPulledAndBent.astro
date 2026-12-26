@@ -1,0 +1,28 @@
+---
+/** Stiff plate held by bolts under pull and bending. Slots: F, M, Fmax, Fmin. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A stiff plate from the side with four bolts. A force pulls it upwards and a moment tilts it, so the bolt forces grow from left to right.">
+  <Defs />
+  <rect x="60" y="176" width="320" height="30" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="80" y="146" width="280" height="26" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="104" y="136" width="12" height="60" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <rect x="174" y="136" width="12" height="60" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <rect x="254" y="136" width="12" height="60" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <rect x="324" y="136" width="12" height="60" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <rect x="97" y="128" width="26" height="9" fill="#ffffff" stroke="#14232b" stroke-width="1.3" />
+  <rect x="167" y="128" width="26" height="9" fill="#ffffff" stroke="#14232b" stroke-width="1.3" />
+  <rect x="247" y="128" width="26" height="9" fill="#ffffff" stroke="#14232b" stroke-width="1.3" />
+  <rect x="317" y="128" width="26" height="9" fill="#ffffff" stroke="#14232b" stroke-width="1.3" />
+  <line x1="220" y1="142" x2="220" y2="84" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M272 59.9 A104 104 0 0 0 168 59.9" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="110" y1="124" x2="110" y2="102" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="180" y1="124" x2="180" y2="88" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="260" y1="124" x2="260" y2="70" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="330" y1="124" x2="330" y2="56" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.Fmin} x={104} y={96} anchor="middle" /><Sym s={l.Fmax} x={336} y={48} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={210} y={96} anchor="end" /><Sym s={l.M} x={160} y={58} anchor="end" /></g>
+</svg>

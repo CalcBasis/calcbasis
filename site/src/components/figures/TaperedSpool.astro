@@ -1,0 +1,24 @@
+---
+/** Tapered spool lying to one side in its bore. Slots: d, l, ch, cn, dp, Fr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 210" role="img" aria-label="A spool in its bore. The spool is a little thicker at the high pressure end, and it is pushed to one side.">
+  <Defs />
+  <rect x="40" y="20" width="340" height="30" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="40" y="150" width="340" height="30" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="40" y="50" width="340" height="100" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M90 54 L320 72 L320 136 L90 146 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M60 100 H400" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <line x1="46" y1="76" x2="84" y2="76" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="46" y1="124" x2="84" y2="124" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  {l.Fr && <><line x1="205" y1="120" x2="205" y2="80" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.ch && <><line x1="110" y1="14" x2="110" y2="49" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="110" y1="80" x2="110" y2="56" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.cn && <><path d="M320 72 H352" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="344" y1="51" x2="344" y2="71" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M90 150 V206 M320 140 V206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="91" y1="198" x2="319" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="270" y1="69" x2="270" y2="138" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.ch} x={118} y={16} /><Sym s={l.cn} x={352} y={68} /><Sym s={l.l} x={205} y={192} anchor="middle" /><Sym s={l.d} x={276} y={122} /></g>
+  <g class="sym load halo"><Sym s={l.dp} x={58} y={106} anchor="middle" /><Sym s={l.Fr} x={214} y={92} /></g>
+</svg>

@@ -1,0 +1,20 @@
+---
+/** Oil line with bends and the flow in it. Slots: Q, d, L, SK, dp, v, dL. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 210" role="img" aria-label="An oil line with a bend, an elbow and the flow through it.">
+  <Defs />
+  <path d="M30 150 H190 Q214 150 214 126 V80 Q214 56 238 56 H410" fill="none" stroke="#14232b" stroke-width="34" />
+  <path d="M28 150 H190 Q214 150 214 126 V80 Q214 56 238 56 H412" fill="none" stroke="#d6e6ef" stroke-width="30" />
+  <line x1="40" y1="150" x2="96" y2="150" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="340" y1="56" x2="396" y2="56" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.d && <><line x1="140" y1="136" x2="140" y2="164" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.SK && <><path d="M206 144 L168 104" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.v && <></>}
+  {l.L && <><path d="M30 170 V202 M410 74 V202" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="31" y1="194" x2="409" y2="194" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={64} y={122} anchor="middle" /><Sym s={l.d} x={146} y={156} /><Sym s={l.SK} x={164} y={100} anchor="end" /><Sym s={l.v} x={366} y={32} anchor="middle" /><Sym s={l.L} x={290} y={188} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.dp} x={300} y={92} /></g>
+</svg>

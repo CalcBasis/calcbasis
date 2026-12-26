@@ -1,0 +1,43 @@
+---
+/** Three-way valve that feeds the piston side while the rod side always has the supply pressure. Slots: pS, pT, pC, D, d, F, v. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 270" role="img" aria-label="A cylinder whose rod side is joined to the supply all the time. A valve lets oil into or out of the piston side.">
+  <Defs />
+  <rect x="110" y="30" width="220" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="110" y="86" width="220" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="110" y="46" width="220" height="40" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="226" y="46" width="104" height="40" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="80" y="58" width="270" height="16" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="150" y="47" width="30" height="38" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <rect x="196" y="47" width="30" height="38" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <path d="M212 102 H238 V130 H110 V160 H88 V116 H212 Z" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M212 102 V116 H88 V160 M238 102 V130 H110 V160" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <rect x="213" y="84" width="24" height="20" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M212 86 V102 M238 86 V102" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <rect x="290" y="8" width="24" height="40" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M290 8 V46 M314 8 V46" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <line x1="302" y1="6" x2="302" y2="38" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <rect x="122" y="8" width="24" height="40" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M122 8 V46 M146 8 V46" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <line x1="134" y1="40" x2="134" y2="10" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M314 24 H420 V146 H328 V160" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="60" y="160" width="300" height="10" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="60" y="234" width="300" height="10" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="60" y="170" width="12" height="64" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="348" y="170" width="12" height="24" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="348" y="210" width="12" height="24" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="72" y="170" width="120" height="64" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="212" y="170" width="136" height="64" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="88" y="158" width="22" height="14" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="212" y="194" width="190" height="16" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="192" y="171" width="20" height="62" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  {l.F && <><line x1="436" y1="202" x2="406" y2="202" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D && <><line x1="116" y1="171" x2="116" y2="233" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M250 202 L268 256" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.D} x={110} y={220} anchor="end" /><Sym s={l.d} x={272} y={262} /></g>
+  <g class="sym load halo"><Sym s={l.pS} x={284} y={20} anchor="end" /><Sym s={l.pT} x={114} y={22} anchor="end" /><Sym s={l.pC} x={156} y={208} anchor="middle" /><Sym s={l.F} x={420} y={192} anchor="middle" /></g>
+</svg>

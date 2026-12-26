@@ -1,0 +1,22 @@
+---
+/** Flat roof with tilted solar panels and snow. Slots: wp, th, hg, wg, Sp, Sm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 240" role="img" aria-label="Rows of tilted solar panels on a flat roof. Snow lies on the panels and is piled up between the rows.">
+  <Defs />
+  <path d="M20 222 V170 H430 V222" fill="#dfe5e7" stroke="#14232b" stroke-width="2.4" />
+  <path d="M152 169 C170 128 210 120 262 146 L262 169 Z" fill="#eaf3f7" stroke="#14232b" stroke-width="1.3" />
+  <path d="M352 169 C370 128 400 124 429 132 V169 Z" fill="#eaf3f7" stroke="#14232b" stroke-width="1.3" />
+  <path d="M66 140 l86.6025 -50 l3 5 l-86.6025 50 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.6" /><path d="M76 140 V170 M148 98 V170" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M266 140 l86.6025 -50 l3 5 l-86.6025 50 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.6" /><path d="M276 140 V170 M348 98 V170" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M66 138 L150 90 L146 74 L60 124 Z" fill="#eaf3f7" stroke="#14232b" stroke-width="1.3" />
+  <path d="M266 138 L350 90 L346 74 L260 124 Z" fill="#eaf3f7" stroke="#14232b" stroke-width="1.3" />
+  {l.th && <><path d="M266 140 H340" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M318 140 A52 52 0 0 0 311 114" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.wg && <><path d="M155 86 V28 M266 136 V28" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="156" y1="36" x2="265" y2="36" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hg && <><line x1="66" y1="143" x2="66" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.th} x={324} y={128} /><Sym s={l.wg} x={210} y={30} anchor="middle" /><Sym s={l.hg} x={58} y={162} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Sp} x={90} y={88} anchor="end" /><Sym s={l.Sm} x={208} y={150} anchor="middle" /></g>
+</svg>

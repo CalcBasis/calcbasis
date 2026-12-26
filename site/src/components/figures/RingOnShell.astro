@@ -1,0 +1,26 @@
+---
+/** Stiffening rings on a shell, in section. Slots: h, b, t, Le, Ls, yb, Do, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 240" role="img" aria-label="A cut along the wall of a shell with three flat rings on its outer side.">
+  <Defs />
+  <rect x="30" y="130" width="390" height="14" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="63" y="70" width="14" height="60" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="213" y="70" width="14" height="60" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="363" y="70" width="14" height="60" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="180" y="130" width="80" height="14" fill="#f3c9b8" stroke="#14232b" stroke-width="1.8" />
+  {l.p && <><line x1="110" y1="100" x2="110" y2="126" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="140" y1="100" x2="140" y2="126" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="300" y1="100" x2="300" y2="126" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="330" y1="100" x2="330" y2="126" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /></>}
+  <path d="M170 118 H262" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.h && <><line x1="200" y1="71" x2="200" y2="129" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><line x1="190" y1="54" x2="212" y2="54" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="250" y1="54" x2="228" y2="54" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Le && <><path d="M180 148 V176 M260 148 V176" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="181" y1="168" x2="259" y2="168" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Ls && <><path d="M220 66 V20 M370 66 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="221" y1="28" x2="369" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="400" y1="106" x2="400" y2="129" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="400" y1="168" x2="400" y2="145" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M30 214 H420" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.Do && <><line x1="54" y1="212" x2="54" y2="132" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={194} y={98} anchor="end" /><Sym s={l.b} x={256} y={58} /><Sym s={l.Le} x={220} y={190} anchor="middle" /><Sym s={l.Ls} x={295} y={22} anchor="middle" /><Sym s={l.t} x={408} y={118} /><Sym s={l.Do} x={60} y={186} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={125} y={90} anchor="middle" /></g>
+</svg>

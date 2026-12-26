@@ -1,0 +1,21 @@
+---
+/** Girder with posts and no diagonals. Slots: a, h, P, q, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="A girder made of two chords and upright posts. Under a load each opening is pushed out of square.">
+  <Defs />
+  <path d="M40 70 H400 M40 150 H400" fill="none" stroke="#14232b" stroke-width="7" />
+  <path d="M40 70 V150 M100 70 V150 M160 70 V150 M220 70 V150 M280 70 V150 M340 70 V150 M400 70 V150" fill="none" stroke="#14232b" stroke-width="6" />
+  <path d="M40 156 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M400 156 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <line x1="220" y1="14" x2="220" y2="64" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.q && <><path d="M46 40 H394" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="46" y1="40" x2="46" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="75" y1="40" x2="75" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="104" y1="40" x2="104" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="133" y1="40" x2="133" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="162" y1="40" x2="162" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="191" y1="40" x2="191" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="220" y1="40" x2="220" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="249" y1="40" x2="249" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="278" y1="40" x2="278" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="307" y1="40" x2="307" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="336" y1="40" x2="336" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="365" y1="40" x2="365" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="394" y1="40" x2="394" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /></>}
+  <path d="M40 70 Q220 104 400 70 M40 150 Q220 184 400 150" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  {l.a && <><path d="M40 176 V206 M100 160 V206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="198" x2="99" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M408 70 H434 M408 150 H434" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="426" y1="71" x2="426" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={70} y={192} anchor="middle" /><Sym s={l.h} x={432} y={114} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={228} y={30} /><Sym s={l.q} x={412} y={46} /></g>
+</svg>

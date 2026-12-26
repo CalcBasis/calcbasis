@@ -1,0 +1,27 @@
+---
+/** Retaining wall with counterforts. Slots: Hs, t, hb, Lt, Lh, lc, bc, be, q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 500 300" role="img" aria-label="Left, a wall in section with a triangle of concrete behind it. Right, the wall from above with counterforts at equal distances.">
+  <Defs />
+  <path d="M112 60 H132 V210 H250 V234 H60 V210 H112 Z" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <path d="M132 60 L250 210 H132 Z" fill="#c2c8c6" stroke="#14232b" stroke-width="1.6" />
+  <path d="M132 60 L300 34" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M20 194 H112" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M132 60 H220" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.be && <><path d="M210 60 A78 78 0 0 0 209.1 48.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.q && <></>}
+  {l.Hs && <><path d="M108 60 H78" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="86" y1="61" x2="86" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M112 56 V34 M132 56 V34" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="94" y1="42" x2="112" y2="42" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="150" y1="42" x2="132" y2="42" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.hb && <><path d="M254 210 H284 M254 234 H284" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="276" y1="211" x2="276" y2="233" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lt && <><path d="M60 238 V272 M112 238 V272" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="264" x2="111" y2="264" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lh && <><path d="M132 238 V272 M250 238 V272" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="133" y1="264" x2="249" y2="264" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="330" y="60" width="16" height="190" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <rect x="346" y="78" width="90" height="14" fill="#c2c8c6" stroke="#14232b" stroke-width="1.8" /><rect x="346" y="148" width="90" height="14" fill="#c2c8c6" stroke="#14232b" stroke-width="1.8" /><rect x="346" y="218" width="90" height="14" fill="#c2c8c6" stroke="#14232b" stroke-width="1.8" />
+  {l.lc && <><path d="M440 85 H468 M440 155 H468" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="460" y1="86" x2="460" y2="154" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.bc && <><path d="M440 218 H468 M440 232 H468" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="460" y1="200" x2="460" y2="218" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="460" y1="250" x2="460" y2="232" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.be} x={222} y={56} /><Sym s={l.Hs} x={80} y={136} anchor="end" /><Sym s={l.t} x={90} y={40} anchor="end" /><Sym s={l.hb} x={282} y={228} /><Sym s={l.Lt} x={86} y={258} anchor="middle" /><Sym s={l.Lh} x={191} y={258} anchor="middle" /><Sym s={l.lc} x={466} y={126} /><Sym s={l.bc} x={470} y={230} /></g>
+</svg>

@@ -1,0 +1,23 @@
+---
+/** A chip that slides up a tool. Slots: h, b, ga, Fc, vc, hc, Ff, Ts, Tc, T0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A tool takes a layer off the work. The layer is sheared and slides up the face of the tool as a thicker chip. Beside it, the width of the edge.">
+  <Defs />
+  <path d="M20 226 V120 H168 L206 162 H330 V226 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M168 120 L206 162 L232 74 Q236 58 224 50 L176 44 Q186 60 182 76 Z" fill="#e9d48a" stroke="#14232b" stroke-width="1.8" />
+  <path d="M206 162 L238 56 H318 V150 Z" fill="#4d5b61" stroke="#14232b" stroke-width="2" />
+  <path d="M206 162 V40" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  {l.ga && <><path d="M206 50 A112 112 0 0 1 238.2 54.7" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.h && <><line x1="60" y1="121" x2="60" y2="161" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M50 162 H206" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.vc && <><line x1="64" y1="196" x2="116" y2="196" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.Fc && <><line x1="276" y1="166" x2="216" y2="166" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.b && <><path d="" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.b && <><rect x="368" y="96" width="24" height="90" fill="#e9d48a" stroke="#14232b" stroke-width="1.6" /><rect x="392" y="76" width="30" height="110" fill="#4d5b61" stroke="#14232b" stroke-width="1.8" /><path d="M364 96 H346 M364 186 H346" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="354" y1="97" x2="354" y2="185" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Ff && <></>}
+  <g class="sym halo"><Sym s={l.ga} x={214} y={36} /><Sym s={l.h} x={66} y={146} /><Sym s={l.vc} x={124} y={202} /><Sym s={l.b} x={348} y={146} anchor="end" /><Sym s={l.T0} x={24} y={214} /></g>
+  <g class="sym load halo"><Sym s={l.Fc} x={282} y={182} /><Sym s={l.Ts} x={150} y={112} anchor="end" /><Sym s={l.Tc} x={172} y={60} anchor="end" /></g>
+</svg>

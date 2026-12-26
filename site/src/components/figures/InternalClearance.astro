@@ -1,0 +1,17 @@
+---
+/** Ball between two rings with a gap above it. Slots: G, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 250" role="img" aria-label="Upper half of a ball bearing. The ball lies on the inner ring and there is a gap to the outer ring.">
+  <Defs />
+  <path d="M130 30 H290 V70 H240 A46 46 0 0 0 180 70 H130 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M130 200 H290 V160 H240 A46 46 0 0 1 180 160 H130 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="210" cy="122" r="47" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  {l.G && <><path d="M210 58 H354 M210 75 H354" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="346" y1="40" x2="346" y2="57" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="346" y1="94" x2="346" y2="76" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M100 236 H330" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.d && <><line x1="150" y1="236" x2="150" y2="201" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.G} x={354} y={72} /><Sym s={l.d} x={158} y={226} /></g>
+</svg>

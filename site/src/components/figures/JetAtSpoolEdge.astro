@@ -1,0 +1,30 @@
+---
+/** Oil jet at the edge of a spool. Slots: x, th, F, Q, dp, v, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 220" role="img" aria-label="A spool cut along its axis. The oil leaves at the edge as a slanted jet.">
+  <Defs />
+  <path d="M30 30 H190 V64 H30 Z M224 30 H410 V64 H224 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="30" y="150" width="380" height="30" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="100" y="66" width="310" height="84" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="190" y="18" width="34" height="46" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M190 18 V30 M224 18 V30" fill="none" stroke="#14232b" stroke-width="1.8" />
+  
+  <rect x="204" y="67" width="120" height="82" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="100" y="96" width="104" height="24" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="30" y="67" width="70" height="82" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="324" y="96" width="86" height="24" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  
+  <path d="M206 26 C202 50 196 62 172 90" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <line x1="196" y1="66" x2="162" y2="96" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  
+  {l.th && <><path d="M196 68 H150" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" /><path d="M162 67 A34 34 0 0 0 170.3 89.3" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.x && <><path d="M190 68 V194 M204 152 V194" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="172" y1="188" x2="189" y2="188" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="222" y1="188" x2="205" y2="188" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="290" y1="108" x2="236" y2="108" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Q && <></>}
+  <g class="sym halo"><Sym s={l.th} x={150} y={84} anchor="end" /><Sym s={l.x} x={228} y={194} /><Sym s={l.Q} x={232} y={24} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={264} y={98} anchor="middle" /><Sym s={l.dp} x={150} y={142} anchor="middle" /></g>
+</svg>

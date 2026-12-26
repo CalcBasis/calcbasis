@@ -1,0 +1,21 @@
+---
+/** Snow drifts beside a box on a roof. Slots: h, l0, xd, S0, S. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A box stands on a flat roof. Snow is piled up on both sides of it.">
+  <Defs />
+  <path d="M30 210 V160 H410 V210" fill="#dfe5e7" stroke="#14232b" stroke-width="2.4" />
+  <rect x="170" y="80" width="100" height="80" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <path d="M31 159 V144 H80 L169 100 V159 Z" fill="#eaf3f7" stroke="#14232b" stroke-width="1.3" />
+  <path d="M409 159 V144 H360 L271 100 V159 Z" fill="#eaf3f7" stroke="#14232b" stroke-width="1.3" />
+  {l.l0 && <><path d="M170 74 V34 M270 74 V34" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="171" y1="42" x2="269" y2="42" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><line x1="220" y1="81" x2="220" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.xd && <><path d="M80 138 V52 M170 74 V52" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="60" x2="169" y2="60" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.S0 && <><path d="M276 112 L300 82" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.S && <><path d="M390 150 L396 122" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.l0} x={220} y={36} anchor="middle" /><Sym s={l.h} x={228} y={126} /><Sym s={l.xd} x={125} y={54} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.S0} x={304} y={82} /><Sym s={l.S} x={392} y={116} /></g>
+</svg>

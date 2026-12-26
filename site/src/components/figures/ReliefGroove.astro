@@ -1,0 +1,19 @@
+---
+/** Relief groove in the corner of a shaft shoulder. Slots: d1, r, t1, f, t2, g. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 270" role="img" aria-label="Corner of a shaft shoulder with a groove cut into the cylinder and into the plane face.">
+  <Defs />
+  <path d="M40 240 V140 H200 L222 156 H240 A20 20 0 0 0 268 150 C290 150 292 128 288 116 L274 84 V30 H400 V240 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <path d="M200 140 H274 V84" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3" />
+  {l.f && <><path d="M200 136 V104" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="201" y1="112" x2="273" y2="112" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t1 && <><path d="M150 158 H236" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="166" y1="120" x2="166" y2="139" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="166" y1="180" x2="166" y2="159" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.t2 && <><path d="M290 124 V64" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="256" y1="72" x2="273" y2="72" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="308" y1="72" x2="291" y2="72" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.r && <><path d="M262 154 L280 196" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.g && <><path d="M278 84 H356 M278 140 H356" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="348" y1="85" x2="348" y2="139" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d1 && <><line x1="70" y1="240" x2="70" y2="141" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.f} x={236} y={106} anchor="middle" /><Sym s={l.t1} x={158} y={180} anchor="end" /><Sym s={l.t2} x={314} y={76} /><Sym s={l.r} x={282} y={210} /><Sym s={l.g} x={354} y={118} /><Sym s={l.d1} x={78} y={204} /></g>
+</svg>

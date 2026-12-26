@@ -1,0 +1,22 @@
+---
+/** Three poppets lifted from their seats: a cone, a ball and a flat disc. Slots: d, h, al, db, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 240" role="img" aria-label="Three seat valves side by side, each a little open. Oil flows up through the bore and out at the edge.">
+  <Defs />
+  <path d="M12 130 H54 V210 H12 Z M102 130 H144 V210 H102 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="55" y="130" width="46" height="80" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><line x1="78" y1="226" x2="78" y2="172" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M154 130 H196 V210 H154 Z M244 130 H286 V210 H244 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="197" y="130" width="46" height="80" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><line x1="220" y1="226" x2="220" y2="172" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M296 130 H338 V210 H296 Z M386 130 H428 V210 H386 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="339" y="130" width="46" height="80" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><line x1="362" y1="226" x2="362" y2="172" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M48 60 L108 60 L108 82 L78 142 L48 82 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="220" cy="92" r="34" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="324" y="84" width="76" height="20" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="352" y="50" width="20" height="34" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  {l.al && <><path d="M57.4 100.9 A46 46 0 0 1 98.6 100.9" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)" /></>}
+  {l.db && <><line x1="187" y1="92" x2="253" y2="92" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="339" y1="152" x2="385" y2="152" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M400 104 H434" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="420" y1="105" x2="420" y2="129" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.al} x={78} y={90} anchor="middle" /><Sym s={l.db} x={220} y={86} anchor="middle" /><Sym s={l.d} x={362} y={146} anchor="middle" /><Sym s={l.h} x={426} y={122} /><Sym s={l.Q} x={86} y={192} /></g>
+</svg>

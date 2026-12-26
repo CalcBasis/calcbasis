@@ -1,0 +1,22 @@
+---
+/** Hose with two straight parts and a bend. Slots: l1, l2, R, th, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A hose with fittings at both ends, two straight parts and a bend between them.">
+  <Defs />
+  <path d="M80 40 V150 A70 70 0 0 0 220 150 V70" fill="none" stroke="#14232b" stroke-width="19" />
+  <path d="M80 40 V150 A70 70 0 0 0 220 150 V70" fill="none" stroke="#4d5b62" stroke-width="15.4" />
+  <rect x="66" y="20" width="28" height="32" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="206" y="50" width="28" height="32" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M66 150 H236" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <circle cx="150" cy="150" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.R && <><line x1="150" y1="150" x2="199" y2="199" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.l1 && <><path d="M62 20 H32 M62 150 H32" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="40" y1="21" x2="40" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l2 && <><path d="M238 50 H284 M238 150 H284" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="276" y1="51" x2="276" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.th && <></>}
+  {l.T && <><line x1="340" y1="120" x2="340" y2="60" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /><line x1="340" y1="120" x2="340" y2="180" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.R} x={184} y={176} /><Sym s={l.l1} x={34} y={92} anchor="end" /><Sym s={l.l2} x={282} y={106} /><Sym s={l.T} x={348} y={126} /></g>
+</svg>

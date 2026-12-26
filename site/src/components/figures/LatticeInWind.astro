@@ -1,0 +1,22 @@
+---
+/** Lattice tower in the wind. Slots: d, l, bi, F, H. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 410 290" role="img" aria-label="A lattice tower seen from the side, with the wind on its bars.">
+  <Defs />
+  <path d="M30 256 H400" fill="none" stroke="#14232b" stroke-width="2" /><rect x="30" y="256" width="370" height="8" fill="url(#hatch)" />
+  <path d="M180 30 V256 M250 30 V256" fill="none" stroke="#14232b" stroke-width="3" /><path d="M180 30 H250 M250 30 L180 67.7" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M180 67.7 H250 M180 67.7 L250 105.3" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M180 105.3 H250 M250 105.3 L180 143" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M180 143 H250 M180 143 L250 180.7" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M180 180.7 H250 M250 180.7 L180 218.3" fill="none" stroke="#14232b" stroke-width="1.6" /><path d="M180 218.3 H250 M180 218.3 L250 256" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <line x1="90" y1="60" x2="146" y2="60" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="90" y1="130" x2="146" y2="130" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="90" y1="200" x2="146" y2="200" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  {l.F && <><line x1="256" y1="142" x2="316" y2="142" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.d && <><path d="M180 26 V8 M250 26 V8" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="181" y1="16" x2="249" y2="16" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M254 30 H372 M256 255 H372" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="364" y1="31" x2="364" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M178 170 L156 162" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.d} x={256} y={21} /><Sym s={l.l} x={370} y={150} /><Sym s={l.b} x={150} y={166} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={288} y={130} anchor="middle" /></g>
+  <g class="note"><text x="116" y="46" text-anchor="middle">wind</text></g>
+</svg>
