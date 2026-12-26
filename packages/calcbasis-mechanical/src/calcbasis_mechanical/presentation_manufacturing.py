@@ -157,7 +157,7 @@ MANUFACTURING_SYMBOLS = {
     "v_co": r"v_{co}",
     "K_ch": r"K_{ch}",
     "ΔU": r"\Delta U",
-    "Δh_max": r"\Delta h_{\max}",
+    "Δh_r": r"\Delta h_{r}",
 }
 
 MANUFACTURING = {
