@@ -1,0 +1,129 @@
+calculation: mechanical/X-6205
+cases:
+- id: X-6205-V1
+  title: Dryer at 70 bar and 38 °C
+  kind: cross_check
+  source: Vapour pressure from IAPWS-95 (iapws library). Stages N from A⁰ + A¹ + … + A^N = (y_1 − y_e)/(y_2 − y_e) of a
+    cascade, the sum taken as an integral for broken N and solved with scipy.
+  inputs:
+    gas_flow: 4200 kmol/h
+    glycol_flow: 2775 kg/h
+    lean_fraction: 0.99
+    temperature: 38 degC
+    pressure: 7000 kPa
+    activity_coefficient: 0.55
+    outlet_water: 110 mg/m**3
+  expect:
+    no_warnings: true
+    results:
+      saturated_water:
+        value: 967.442153
+        unit: mg/m**3
+        rel_tol: 0.0003
+      equilibrium_water:
+        value: 41.3230041
+        unit: mg/m**3
+        rel_tol: 0.0003
+      absorption_factor:
+        value: 6.75080702
+        unit: '1'
+        rel_tol: 0.0003
+      ideal_stages:
+        value: 1.28508557
+        unit: '1'
+        rel_tol: 0.001
+      real_trays:
+        value: 5.14034226
+        unit: '1'
+        rel_tol: 0.001
+      least_glycol:
+        value: 380.579385
+        unit: kg/h
+        rel_tol: 0.0003
+- id: X-6205-V2
+  title: Gas that is not saturated
+  kind: cross_check
+  source: Vapour pressure from IAPWS-95 (iapws library). Stages N from A⁰ + A¹ + … + A^N = (y_1 − y_e)/(y_2 − y_e) of a
+    cascade, the sum taken as an integral for broken N and solved with scipy.
+  inputs:
+    gas_flow: 4200 kmol/h
+    glycol_flow: 3500 kg/h
+    lean_fraction: 0.995
+    temperature: 45 degC
+    pressure: 6000 kPa
+    activity_coefficient: 0.5
+    outlet_water: 90 mg/m**3
+    inlet_water: 900 mg/m**3
+  expect:
+    no_warnings: true
+    results:
+      saturated_water:
+        value: 1542.4804
+        unit: mg/m**3
+        rel_tol: 0.0003
+      equilibrium_water:
+        value: 31.0073185
+        unit: mg/m**3
+        rel_tol: 0.0003
+      absorption_factor:
+        value: 5.67359629
+        unit: '1'
+        rel_tol: 0.0003
+      ideal_stages:
+        value: 1.4462579
+        unit: '1'
+        rel_tol: 0.001
+      real_trays:
+        value: 5.7850316
+        unit: '1'
+        rel_tol: 0.001
+      least_glycol:
+        value: 575.014126
+        unit: kg/h
+        rel_tol: 0.0003
+- id: X-6205-B1
+  title: Trays that work like ideal ones
+  kind: boundary
+  source: Real and ideal trays are the same.
+  inputs:
+    gas_flow: 4200 kmol/h
+    glycol_flow: 2775 kg/h
+    lean_fraction: 0.99
+    temperature: 38 degC
+    pressure: 7000 kPa
+    activity_coefficient: 0.55
+    outlet_water: 110 mg/m**3
+    tray_efficiency: 1
+  expect:
+    results:
+      real_trays:
+        value: 1.28508557
+        unit: '1'
+        rel_tol: 0.001
+- id: X-6205-R1
+  title: Glycol too weak
+  kind: reject
+  source: Over 93 % glycol the gas keeps more water.
+  inputs:
+    gas_flow: 4200 kmol/h
+    glycol_flow: 2775 kg/h
+    lean_fraction: 0.93
+    temperature: 38 degC
+    pressure: 7000 kPa
+    activity_coefficient: 0.55
+    outlet_water: 110 mg/m**3
+  expect_error: out_of_scope
+- id: X-6205-R2
+  title: More water than the gas can hold
+  kind: reject
+  source: The gas is saturated with less.
+  inputs:
+    gas_flow: 4200 kmol/h
+    glycol_flow: 2775 kg/h
+    lean_fraction: 0.99
+    temperature: 38 degC
+    pressure: 7000 kPa
+    activity_coefficient: 0.55
+    outlet_water: 110 mg/m**3
+    inlet_water: 3000 mg/m**3
+  expect_error: invalid_value
