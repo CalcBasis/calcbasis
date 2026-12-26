@@ -1,0 +1,23 @@
+---
+/** Jacket closed around a nozzle that passes through it. Slots: Rp, tj, tc, r, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A nozzle passes through a jacket. A curved closing piece joins the jacket to the nozzle.">
+  <Defs />
+  <rect x="40" y="190" width="360" height="14" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="196" y="40" width="12" height="150" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <rect x="262" y="40" width="12" height="150" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <path d="M40 100 H140 Q176 100 176 136 V170 H196 V190 H164 V138 Q164 112 140 112 H40 Z M400 100 H330 Q294 100 294 136 V170 H274 V190 H306 V138 Q306 112 330 112 H400 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <path d="M235 26 V226" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <line x1="80" y1="150" x2="80" y2="117" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" /><line x1="80" y1="150" x2="80" y2="186" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  <line x1="380" y1="150" x2="380" y2="117" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" /><line x1="380" y1="150" x2="380" y2="186" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" />
+  {l.tj && <><line x1="70" y1="76" x2="70" y2="99" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tc && <><path d="M172 122 L186 84" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.r && <><path d="M150 124 L140 150" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.Rp && <><path d="M294 132 V48" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="236" y1="56" x2="293" y2="56" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.tj} x={78} y={88} /><Sym s={l.tc} x={184} y={76} anchor="middle" /><Sym s={l.r} x={137} y={164} anchor="middle" /><Sym s={l.Rp} x={300} y={60} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={100} y={142} anchor="middle" /></g>
+</svg>

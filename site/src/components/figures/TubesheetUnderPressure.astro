@@ -1,0 +1,27 @@
+---
+/** Tubesheet with tubes under pressure from both sides. Slots: ps, pt, de, S, d, DG, l, Di, b, sr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A thick plate with tubes on its right side. Pressure acts on both faces.">
+  <Defs />
+  <rect x="150" y="40" width="34" height="200" fill="url(#hatch)" stroke="#14232b" stroke-width="2" />
+  <rect x="150" y="72" width="240" height="14" fill="#a9c8d8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="150" y="104" width="240" height="14" fill="#a9c8d8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="150" y="136" width="240" height="14" fill="#a9c8d8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="150" y="168" width="240" height="14" fill="#a9c8d8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="150" y="200" width="240" height="14" fill="#a9c8d8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="150" y="40" width="34" height="200" fill="none" stroke="#14232b" stroke-width="2" />
+  {l.pt && <><line x1="100" y1="92" x2="146" y2="92" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="100" y1="122" x2="146" y2="122" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="100" y1="152" x2="146" y2="152" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="100" y1="182" x2="146" y2="182" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /></>}
+  {l.ps && <><line x1="236" y1="62" x2="188" y2="62" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="236" y1="95" x2="188" y2="95" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="236" y1="127" x2="188" y2="127" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="236" y1="159" x2="188" y2="159" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="236" y1="191" x2="188" y2="191" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="236" y1="224" x2="188" y2="224" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /></>}
+  {l.de && <><path d="M150 34 V10 M184 34 V10" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="126" y1="18" x2="149" y2="18" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="208" y1="18" x2="185" y2="18" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.S && <><path d="M394 79 H424 M394 111 H424" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="416" y1="80" x2="416" y2="110" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="340" y1="154" x2="340" y2="167" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="340" y1="196" x2="340" y2="183" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.DG && <><rect x="142" y="48" width="8" height="12" fill="#5f6f76" stroke="#14232b" stroke-width="1" /><rect x="142" y="220" width="8" height="12" fill="#5f6f76" stroke="#14232b" stroke-width="1" /><path d="M138 54 H20 M138 226 H20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="28" y1="55" x2="28" y2="225" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Di && <><path d="M144 40 H20 M144 240 H20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="28" y1="41" x2="28" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M150 244 V276 M184 244 V276" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="126" y1="268" x2="149" y2="268" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="208" y1="268" x2="185" y2="268" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.de} x={214} y={24} /><Sym s={l.S} x={410} y={100} anchor="end" /><Sym s={l.d} x={348} y={163} /><Sym s={l.DG} x={34} y={146} /><Sym s={l.Di} x={34} y={146} /><Sym s={l.l} x={214} y={274} /></g>
+  <g class="sym load halo"><Sym s={l.pt} x={84} y={130} anchor="end" /><Sym s={l.ps} x={246} y={232} /></g>
+</svg>

@@ -1,0 +1,19 @@
+---
+/** Openings in a shell plate, from above. Slots: d1, d2, S, th, S3, S1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Openings in a plate. Two of them lie close together.">
+  <Defs />
+  <rect x="30" y="30" width="380" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="130" cy="105" r="40" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="300" cy="105" r="30" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M80 105 H350" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.d1 && <><line x1="91" y1="105" x2="169" y2="105" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d2 && <><line x1="271" y1="105" x2="329" y2="105" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.S && <><path d="M130 150 V222 M300 140 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="212" x2="299" y2="212" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M172 105 H268" fill="none" stroke="#b93a0a" stroke-width="3" />
+  <g class="sym halo"><Sym s={l.d1} x={130} y={98} anchor="middle" /><Sym s={l.d2} x={300} y={98} anchor="middle" /><Sym s={l.S} x={215} y={206} anchor="middle" /></g>
+</svg>

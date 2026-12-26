@@ -1,0 +1,23 @@
+---
+/** Upper end of a jacket on a vessel wall. Slots: Rs, j, ts, tj, tc, r, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 282" role="img" aria-label="One side of a vessel with a jacket around it. A closing piece joins the jacket to the vessel wall at the top.">
+  <Defs />
+  <rect x="150" y="20" width="16" height="230" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M94 250 V130 Q94 104 120 92 L150 78 V98 L128 108 Q110 116 110 134 V250 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M400 20 V256" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <line x1="126" y1="150" x2="114" y2="150" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="134" y1="150" x2="146" y2="150" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="126" y1="180" x2="114" y2="180" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" /><line x1="134" y1="180" x2="146" y2="180" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  {l.ts && <><line x1="192" y1="44" x2="167" y2="44" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="124" y1="44" x2="149" y2="44" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tj && <><line x1="68" y1="226" x2="93" y2="226" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tc && <><path d="M122 98 L98 74" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.Rs && <><line x1="399" y1="150" x2="152" y2="150" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.j && <><path d="M110 244 V268 M150 254 V268" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="111" y1="262" x2="149" y2="262" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.r && <><path d="M100 114 L70 130" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.ts} x={198} y={48} /><Sym s={l.tj} x={62} y={230} anchor="end" /><Sym s={l.tc} x={94} y={72} anchor="end" /><Sym s={l.Rs} x={290} y={143} anchor="middle" /><Sym s={l.j} x={158} y={266} /><Sym s={l.r} x={64} y={136} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={130} y={214} anchor="middle" /></g>
+</svg>

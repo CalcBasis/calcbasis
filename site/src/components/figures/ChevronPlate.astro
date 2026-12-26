@@ -1,0 +1,32 @@
+---
+/** Corrugated plate of a plate exchanger. Slots: w, L, be, la, b, Dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Left, a plate with four ports and a herringbone pattern. Right, a cut across two corrugated plates.">
+  <Defs />
+  <rect x="40" y="20" width="150" height="256" rx="14" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="70" cy="48" r="15" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="70" cy="248" r="15" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="160" cy="48" r="15" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="160" cy="248" r="15" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <path d="M56 114 L115 80 L174 114" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <path d="M56 128 L115 94 L174 128" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <path d="M56 142 L115 108 L174 142" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <path d="M56 156 L115 122 L174 156" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <path d="M56 170 L115 136 L174 170" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <path d="M56 184 L115 150 L174 184" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <path d="M56 198 L115 164 L174 198" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <path d="M56 212 L115 178 L174 212" fill="none" stroke="#14232b" stroke-width="1.5" />
+  {l.w && <><path d="M56 226 V296 M174 226 V296" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="57" y1="290" x2="173" y2="290" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M176 48 H226 M176 248 H226" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="218" y1="49" x2="218" y2="247" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Dp && <><path d="M55 44 V8 M85 44 V8" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="56" y1="12" x2="84" y2="12" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.be && <><path d="M115 80 V204" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" /><path d="M144.4 139 A34 34 0 0 1 115 156" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M262 120 Q276 90 290 120 T318 120 T346 120 T374 120 T402 120 T430 120" fill="none" stroke="#14232b" stroke-width="2.6" />
+  <path d="M262 160 Q276 130 290 160 T318 160 T346 160 T374 160 T402 160 T430 160" fill="none" stroke="#14232b" stroke-width="2.6" />
+  {l.la && <><path d="M276 100 V62 M332 100 V62" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="277" y1="70" x2="331" y2="70" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><line x1="360" y1="136" x2="360" y2="174" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.w} x={182} y={296} /><Sym s={l.L} x={224} y={154} /><Sym s={l.Dp} x={92} y={18} /><Sym s={l.be} x={134} y={172} /><Sym s={l.la} x={304} y={64} anchor="middle" /><Sym s={l.b} x={368} y={157} /></g>
+</svg>

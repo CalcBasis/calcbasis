@@ -1,0 +1,17 @@
+---
+/** Flat plate and the head pressed from it. Slots: D, s, f. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Above a flat round plate. Below the dished head pressed from it, thinner at the bend.">
+  <Defs />
+  <rect x="70" y="30" width="300" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  {l.s && <><line x1="110" y1="8" x2="110" y2="29" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="110" y1="66" x2="110" y2="45" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <line x1="220" y1="56" x2="220" y2="82" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M80 210 V166 C80 118 130 104 220 104 C310 104 360 118 360 166 V210 H348 V168 C346 130 306 117 220 117 C134 117 94 130 92 168 V210 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  {l.f && <><path d="M100 138 L64 118" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.D && <><path d="M80 214 V236 M360 214 V236" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="230" x2="359" y2="230" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.s} x={118} y={22} /><Sym s={l.f} x={58} y={122} anchor="end" /><Sym s={l.D} x={220} y={224} anchor="middle" /></g>
+</svg>

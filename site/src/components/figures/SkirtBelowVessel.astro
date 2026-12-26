@@ -1,0 +1,23 @@
+---
+/** Vessel on a skirt with its base ring. Slots: Do, t, W, M, m. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="The lower end of an upright vessel that stands on a cylindrical skirt.">
+  <Defs />
+  <path d="M130 20 V70 Q130 118 220 118 Q310 118 310 70 V20" fill="#ffffff" stroke="#14232b" stroke-width="5" />
+  <rect x="124" y="72" width="8" height="168" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <rect x="308" y="72" width="8" height="168" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <rect x="104" y="240" width="232" height="12" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M70 252 H370" fill="none" stroke="#14232b" stroke-width="2" /><rect x="70" y="252" width="300" height="8" fill="url(#hatch)" />
+  {l.W && <><line x1="220" y1="40" x2="220" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.M && <><path d="M178.7 45 A44 44 0 0 1 261.3 45" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <path d="M220 126 V240" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.Do && <><line x1="60" y1="180" x2="123" y2="180" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="380" y1="180" x2="317" y2="180" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M128 150 L92 134" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.st && <></>}
+  <g class="sym halo"><Sym s={l.Do} x={388} y={185} /><Sym s={l.t} x={86} y={136} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.W} x={228} y={70} /><Sym s={l.M} x={272} y={36} /><Sym s={l.st} x={328} y={228} /></g>
+</svg>

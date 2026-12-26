@@ -1,0 +1,25 @@
+---
+/** Skirt that widens downwards. Slots: D, t, al, W, M, H. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A cone-shaped skirt below a vessel. Weight and moment act at its upper edge.">
+  <Defs />
+  <path d="M150 20 V60 M290 20 V60" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M150 60 L90 220 M290 60 L350 220" fill="none" stroke="#14232b" stroke-width="7" />
+  <path d="M150 60 L90 220 M290 60 L350 220" fill="none" stroke="#dfe5e7" stroke-width="4" />
+  <rect x="66" y="220" width="44" height="12" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="330" y="220" width="44" height="12" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <path d="M50 232 H390" fill="none" stroke="#14232b" stroke-width="2" /><rect x="50" y="232" width="340" height="8" fill="url(#hatch)" />
+  <path d="M220 14 V232" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  {l.W && <><line x1="220" y1="30" x2="220" y2="76" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.M && <><path d="M178.3 40.6 A46 46 0 0 1 261.7 40.6" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D && <><line x1="127" y1="130" x2="313" y2="130" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.al && <><path d="M290 64 V172" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" /><path d="M290 162 A102 102 0 0 0 325.9 155.5" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M104 184 L70 166" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.H && <><line x1="146" y1="60" x2="112" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="294" y1="60" x2="328" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={236} y={124} /><Sym s={l.al} x={300} y={184} /><Sym s={l.t} x={64} y={168} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.W} x={228} y={62} /><Sym s={l.M} x={302} y={28} /><Sym s={l.H} x={334} y={65} /></g>
+</svg>

@@ -1,0 +1,22 @@
+---
+/** Cone and the flat piece of plate it is rolled from. Slots: D1, D2, H, al, s, R1, R2, th, c. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 260" role="img" aria-label="Left, a cone with its mean diameters. Right, the flat sector that is cut from a plate.">
+  <Defs />
+  <path d="M30 200 L170 200 L130 80 L70 80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.D1 && <><path d="M30 204 V232 M170 204 V232" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="31" y1="224" x2="169" y2="224" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D2 && <><path d="M70 76 V50 M130 76 V50" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="71" y1="58" x2="129" y2="58" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><line x1="100" y1="81" x2="100" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <><line x1="178" y1="196" x2="139" y2="79" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M221 175.6 A190 190 0 0 0 439 175.6 L378.8 89.6 A85 85 0 0 1 281.2 89.6 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M330 20 L281.2 89.6 M330 20 L378.8 89.6" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <circle cx="330" cy="20" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.R1 && <><line x1="330" y1="20" x2="297.2" y2="206.1" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.R2 && <><line x1="330" y1="20" x2="347.5" y2="102.2" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.th && <><path d="M310.5 47.9 A34 34 0 0 0 349.5 47.9" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.D1} x={100} y={218} anchor="middle" /><Sym s={l.D2} x={100} y={52} anchor="middle" /><Sym s={l.H} x={106} y={150} /><Sym s={l.s} x={172} y={136} /><Sym s={l.R1} x={306} y={168} anchor="end" /><Sym s={l.R2} x={352} y={92} /><Sym s={l.th} x={322} y={72} anchor="end" /></g>
+</svg>

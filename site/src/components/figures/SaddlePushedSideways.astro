@@ -1,0 +1,30 @@
+---
+/** Vessel on a saddle pushed from the side, and seen from the side with a push along it. Slots: h, b, F, Fl, E1, E2, L, R1, W. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 270" role="img" aria-label="Left, a vessel on its saddle seen from the end with a force from the side. Right, the vessel from the side with a force along it.">
+  <Defs />
+  <circle cx="100" cy="90" r="58" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M46 120 L154 120 L146 190 L54 190 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="100" cy="90" r="58" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M20 200 H184" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="200" width="164" height="8" fill="url(#hatch)" />
+  <rect x="40" y="190" width="120" height="10" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <line x1="4" y1="90" x2="38" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.W && <><line x1="100" y1="90" x2="100" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <circle cx="100" cy="90" r="3.2" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.b && <><path d="M40 214 V252 M160 214 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="244" x2="159" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M162 90 H196 M162 200 H196" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="188" y1="91" x2="188" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M250 60 H400 Q424 60 424 90 Q424 120 400 120 H250 Q226 120 226 90 Q226 60 250 60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M256 118 L286 118 L282 190 L260 190 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <path d="M364 118 L394 118 L390 190 L368 190 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <path d="M216 200 H436" fill="none" stroke="#14232b" stroke-width="2" /><rect x="216" y="200" width="220" height="8" fill="url(#hatch)" />
+  <rect x="254" y="190" width="34" height="10" fill="#c6d0d4" stroke="#14232b" stroke-width="1.4" />
+  <rect x="362" y="190" width="34" height="10" fill="#c6d0d4" stroke="#14232b" stroke-width="1.4" />
+  {l.Fl && <><line x1="300" y1="90" x2="346" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.L && <><path d="M271 214 V252 M379 214 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="272" y1="244" x2="378" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={100} y={238} anchor="middle" /><Sym s={l.h} x={194} y={136} /><Sym s={l.L} x={325} y={238} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={20} y={80} anchor="middle" /><Sym s={l.W} x={108} y={126} /><Sym s={l.Fl} x={322} y={80} anchor="middle" /></g>
+</svg>

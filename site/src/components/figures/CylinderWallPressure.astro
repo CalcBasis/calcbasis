@@ -1,0 +1,26 @@
+---
+/** Cylindrical shell cut along its axis. Slots: D, Do, t, P, W, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A cylinder cut along its axis. Pressure pushes on the wall from inside.">
+  <Defs />
+  <rect x="60" y="50" width="300" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="60" y="184" width="300" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M40 125 H400" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <line x1="170" y1="112" x2="170" y2="70" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="220" y1="112" x2="220" y2="70" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="270" y1="112" x2="270" y2="70" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="170" y1="138" x2="170" y2="180" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="220" y1="138" x2="220" y2="180" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="270" y1="138" x2="270" y2="180" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  {l.D && <><line x1="110" y1="67" x2="110" y2="183" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Do && <><path d="M56 50 H18 M56 200 H18" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="26" y1="51" x2="26" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M364 50 H392 M364 66 H392" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="384" y1="26" x2="384" y2="49" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="384" y1="92" x2="384" y2="67" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.W && <><line x1="364" y1="125" x2="420" y2="125" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.M && <><path d="M373 85.2 A46 46 0 0 1 373 164.8" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={116} y={118} /><Sym s={l.Do} x={32} y={118} /><Sym s={l.t} x={392} y={40} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={290} y={130} /><Sym s={l.W} x={404} y={114} anchor="middle" /><Sym s={l.M} x={386} y={182} /></g>
+</svg>

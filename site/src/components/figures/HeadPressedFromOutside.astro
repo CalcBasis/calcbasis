@@ -1,0 +1,23 @@
+---
+/** Dished head under pressure from outside. Slots: Do, ho, t, p, Ro. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A dished head seen in section with pressure on its outer face.">
+  <Defs />
+  <path d="M90 210 V170 C90 110 150 80 220 80 C290 80 350 110 350 170 V210 H338 V172 C336 120 286 92 220 92 C154 92 104 120 102 172 V210 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <line x1="220" y1="36" x2="220" y2="75" stroke="#b93a0a" stroke-width="1.9" marker-end="url(#af)" />
+  <line x1="160" y1="48" x2="170" y2="85" stroke="#b93a0a" stroke-width="1.9" marker-end="url(#af)" />
+  <line x1="280" y1="48" x2="270" y2="85" stroke="#b93a0a" stroke-width="1.9" marker-end="url(#af)" />
+  <line x1="104" y1="78" x2="124" y2="108" stroke="#b93a0a" stroke-width="1.9" marker-end="url(#af)" />
+  <line x1="336" y1="78" x2="316" y2="108" stroke="#b93a0a" stroke-width="1.9" marker-end="url(#af)" />
+  <line x1="50" y1="160" x2="86" y2="160" stroke="#b93a0a" stroke-width="1.9" marker-end="url(#af)" />
+  <line x1="390" y1="160" x2="354" y2="160" stroke="#b93a0a" stroke-width="1.9" marker-end="url(#af)" />
+  {l.Do && <><path d="M90 214 V242 M350 214 V242" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="91" y1="234" x2="349" y2="234" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ho && <><path d="M108 170 H230" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="200" y1="82" x2="200" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M300 112 L262 142" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.Do} x={220} y={228} anchor="middle" /><Sym s={l.ho} x={206} y={140} /><Sym s={l.t} x={248} y={156} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={232} y={48} /></g>
+</svg>

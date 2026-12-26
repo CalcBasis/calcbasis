@@ -1,0 +1,22 @@
+---
+/** Cylinder before and after it grows under pressure. Slots: P, R, t, L, de, dL, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A cylinder with closed ends. Dashed: the larger outline under pressure.">
+  <Defs />
+  <rect x="80" y="60" width="250" height="110" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M60 115 H400" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <rect x="70" y="48" width="274" height="134" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <line x1="130" y1="100" x2="130" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="190" y1="100" x2="190" y2="66" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  {l.R && <><line x1="280" y1="61" x2="280" y2="114" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.de && <><path d="M334 60 H396 M348 48 H396" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="388" y1="26" x2="388" y2="47" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="388" y1="82" x2="388" y2="61" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M80 186 V222 M330 186 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="214" x2="329" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <></>}
+  {l.dL && <></>}
+  <g class="sym halo"><Sym s={l.R} x={274} y={96} anchor="end" /><Sym s={l.de} x={398} y={58} /><Sym s={l.L} x={205} y={208} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={160} y={104} anchor="middle" /></g>
+</svg>

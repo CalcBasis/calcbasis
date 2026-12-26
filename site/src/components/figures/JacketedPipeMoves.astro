@@ -1,0 +1,26 @@
+---
+/** Pipe inside a jacket pipe, both joined at their ends. Slots: Di, ti, Do, to, L, F, Ti, To. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="An inner pipe inside a jacket pipe. Both are welded together at the two ends.">
+  <Defs />
+  <rect x="70" y="50" width="280" height="9" fill="#dfe5e7" stroke="#14232b" stroke-width="1.7" />
+  <rect x="70" y="161" width="280" height="9" fill="#dfe5e7" stroke="#14232b" stroke-width="1.7" />
+  <rect x="30" y="84" width="360" height="9" fill="#f3c9b8" stroke="#14232b" stroke-width="1.7" />
+  <rect x="30" y="127" width="360" height="9" fill="#f3c9b8" stroke="#14232b" stroke-width="1.7" />
+  <rect x="62" y="50" width="10" height="34" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="348" y="50" width="10" height="34" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="62" y="136" width="10" height="34" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <rect x="348" y="136" width="10" height="34" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <path d="M20 110 H410" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <line x1="140" y1="40" x2="96" y2="40" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="280" y1="40" x2="324" y2="40" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.Di && <><path d="M394 84 H436 M394 136 H436" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="428" y1="85" x2="428" y2="135" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Do && <><path d="M58 50 H10 M58 170 H10" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="18" y1="51" x2="18" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M70 174 V214 M350 174 V214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="71" y1="206" x2="349" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.To} x={210} y={78} anchor="middle" /><Sym s={l.Ti} x={210} y={116} anchor="middle" /><Sym s={l.Di} x={420} y={78} anchor="end" /><Sym s={l.Do} x={24} y={72} /><Sym s={l.L} x={210} y={200} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={210} y={38} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,24 @@
+---
+/** Exchanger with an inlet and an outlet nozzle. Slots: di, do, pi, po. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A shell with a nozzle on top at the left and one at the bottom at the right.">
+  <Defs />
+  <rect x="60" y="80" width="320" height="70" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <rect x="48" y="72" width="12" height="86" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <rect x="380" y="72" width="12" height="86" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <rect x="100" y="34" width="36" height="46" fill="#ffffff" stroke="none" stroke-width="0" />
+  <path d="M100 34 V80 M136 34 V80 M300 150 V198 M336 150 V198" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="101" y="78" width="34" height="5" fill="#ffffff" stroke="none" stroke-width="0" />
+  <rect x="301" y="147" width="34" height="5" fill="#ffffff" stroke="none" stroke-width="0" />
+  <line x1="118" y1="36" x2="118" y2="76" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="318" y1="156" x2="318" y2="200" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M118 92 C124 116 160 116 220 115 C280 114 314 114 318 138" fill="none" stroke="#2f6f8f" stroke-width="1.8" stroke-dasharray="6 4" />
+  {l.di && <><path d="M100 30 V8 M136 30 V8" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="101" y1="16" x2="135" y2="16" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.do && <><path d="M300 202 V224 M336 202 V224" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="301" y1="217" x2="335" y2="217" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.di} x={144} y={22} /><Sym s={l.do} x={344} y={223} /></g>
+  <g class="sym load halo"><Sym s={l.pi} x={150} y={62} /><Sym s={l.po} x={290} y={182} anchor="end" /></g>
+</svg>

@@ -1,0 +1,24 @@
+---
+/** Cone between two cylinders under pressure from outside. Slots: DL, Ds, Lx, al, t, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A cone that joins a wide and a narrow cylinder, with pressure from outside.">
+  <Defs />
+  <path d="M40 40 H120 L300 90 H400 M40 220 H120 L300 170 H400" fill="none" stroke="#14232b" stroke-width="7" />
+  <path d="M40 40 H120 L300 90 H400 M40 220 H120 L300 170 H400" fill="none" stroke="#dfe5e7" stroke-width="4" />
+  <path d="M20 130 H420" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <line x1="214" y1="32" x2="204" y2="58" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="174" y1="20" x2="164" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="214" y1="228" x2="204" y2="202" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="164" y1="240" x2="154" y2="214" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.DL && <><line x1="70" y1="44" x2="70" y2="216" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Ds && <><line x1="360" y1="94" x2="360" y2="166" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lx && <><path d="M120 226 V256 M300 176 V256" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="248" x2="299" y2="248" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.al && <><path d="M160 51 H280" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" /><path d="M240 40 A120 120 0 0 1 235.6 72.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M190 198 L176 180" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.DL} x={76} y={120} /><Sym s={l.Ds} x={366} y={122} /><Sym s={l.Lx} x={240} y={242} anchor="middle" /><Sym s={l.al} x={248} y={66} /><Sym s={l.t} x={168} y={178} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.p} x={224} y={32} /></g>
+</svg>

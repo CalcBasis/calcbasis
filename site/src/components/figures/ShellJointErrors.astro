@@ -1,0 +1,23 @@
+---
+/** Errors of shape of a rolled shell. Slots: b, E, ds, dc, Di, e. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 220" role="img" aria-label="Left, two plates that do not meet at the same height. Middle, a peak at the weld. Right, a shell that is not round.">
+  <Defs />
+  <rect x="20" y="70" width="52" height="20" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <rect x="84" y="80" width="52" height="20" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <path d="M72 70 L84 80 L84 100 L72 90 Z" fill="#5f6f76" stroke="#14232b" stroke-width="1.2" />
+  {l.b && <><path d="M74 70 H152 M138 80 H152" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="146" y1="48" x2="146" y2="69" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="146" y1="102" x2="146" y2="81" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.ds && <><line x1="36" y1="48" x2="36" y2="69" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="36" y1="112" x2="36" y2="91" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M176 130 Q206 96 232 84 Q258 96 288 130" fill="none" stroke="#14232b" stroke-width="16" />
+  <path d="M176 130 Q206 96 232 84 Q258 96 288 130" fill="none" stroke="#dfe5e7" stroke-width="12.5" />
+  <path d="M170 128 Q232 90 294 128" fill="none" stroke="#b93a0a" stroke-width="1.4" stroke-dasharray="5 3" />
+  {l.E && <><path d="M236 76 H300 M240 109 H300" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="294" y1="54" x2="294" y2="75" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="294" y1="132" x2="294" y2="110" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <ellipse cx="376" cy="110" rx="48" ry="40" fill="none" stroke="#14232b" stroke-width="5" />
+  {l.e && <><line x1="331" y1="110" x2="421" y2="110" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="376" y1="73" x2="376" y2="147" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={154} y={64} /><Sym s={l.ds} x={44} y={58} /><Sym s={l.E} x={302} y={70} /></g>
+  <g class="note"><text x="376" y="176" text-anchor="middle">not round</text><text x="78" y="130" text-anchor="middle">offset</text><text x="232" y="156" text-anchor="middle">peak</text></g>
+</svg>

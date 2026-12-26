@@ -1,0 +1,33 @@
+---
+/** Dished cover with a bolted flange. Slots: Do, Di, Db, Ri, dh, df, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 270" role="img" aria-label="A dome joined to a flange ring that is bolted over a gasket. Pressure pushes from below.">
+  <Defs />
+  <path d="M118 130 A130 130 0 0 1 322 130 L313 137 A118.5 118.5 0 0 0 127 137 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="60" y="126" width="70" height="32" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="310" y="126" width="70" height="32" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="60" y="166" width="70" height="28" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <rect x="310" y="166" width="70" height="28" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <rect x="118" y="194" width="12" height="40" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <rect x="310" y="194" width="12" height="40" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <rect x="108" y="158" width="18" height="8" fill="#5f6f76" stroke="#14232b" stroke-width="1" />
+  <rect x="314" y="158" width="18" height="8" fill="#5f6f76" stroke="#14232b" stroke-width="1" />
+  <line x1="82" y1="112" x2="82" y2="208" stroke="#14232b" stroke-width="5" />
+  <line x1="358" y1="112" x2="358" y2="208" stroke="#14232b" stroke-width="5" />
+  <rect x="74" y="114" width="16" height="12" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <rect x="350" y="114" width="16" height="12" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <line x1="180" y1="166" x2="180" y2="122" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="220" y1="166" x2="220" y2="122" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="260" y1="166" x2="260" y2="122" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  {l.Ri && <><path d="M268 96 L300 58" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.dh && <><path d="M172 98 L148 62" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.df && <><path d="M384 126 H420 M384 158 H420" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="412" y1="127" x2="412" y2="157" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Do && <><path d="M60 122 V10 M380 122 V10" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="18" x2="379" y2="18" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Di && <><path d="M130 238 V264 M310 238 V264" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="257" x2="309" y2="257" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Ri} x={304} y={58} /><Sym s={l.dh} x={142} y={60} anchor="end" /><Sym s={l.df} x={420} y={148} /><Sym s={l.Do} x={220} y={36} anchor="middle" /><Sym s={l.Di} x={220} y={250} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.p} x={220} y={186} anchor="middle" /></g>
+</svg>

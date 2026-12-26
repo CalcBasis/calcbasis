@@ -1,0 +1,30 @@
+---
+/** Helical strakes on the upper part of a column. Slots: D, H, h, p, Lc, t, be. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="A column with three thin plates that wind around its upper part like a screw.">
+  <Defs />
+  <rect x="170" y="20" width="60" height="240" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M80 260 H360" fill="none" stroke="#14232b" stroke-width="2" /><rect x="80" y="260" width="280" height="8" fill="url(#hatch)" />
+  <path d="M170 66 C180 58 220 36 230 28" fill="none" stroke="#8fa0a8" stroke-width="4" />
+  <path d="M170 98 C180 90 220 68 230 60" fill="none" stroke="#8fa0a8" stroke-width="4" />
+  <path d="M170 130 C180 122 220 100 230 92" fill="none" stroke="#8fa0a8" stroke-width="4" />
+  <path d="M170 162 C180 154 220 132 230 124" fill="none" stroke="#8fa0a8" stroke-width="4" />
+  <path d="M170 60 L158 63 L158 69 L170 72 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <path d="M170 92 L158 95 L158 101 L170 104 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <path d="M170 124 L158 127 L158 133 L170 136 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <path d="M170 156 L158 159 L158 165 L170 168 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <path d="M230 22 L242 25 L242 31 L230 34 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <path d="M230 54 L242 57 L242 63 L230 66 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <path d="M230 86 L242 89 L242 95 L230 98 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <path d="M230 118 L242 121 L242 127 L230 130 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  {l.D && <><path d="M170 232 V232" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="171" y1="226" x2="229" y2="226" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><path d="M234 20 H372" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="364" y1="21" x2="364" y2="259" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lc && <><path d="M246 168 H320" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="312" y1="21" x2="312" y2="167" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.p && <><path d="M154 66 H112 M154 162 H112" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="120" y1="67" x2="120" y2="161" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M230 188 V204 M242 128 V204" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="212" y1="196" x2="229" y2="196" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="262" y1="196" x2="243" y2="196" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={200} y={220} anchor="middle" /><Sym s={l.H} x={370} y={150} /><Sym s={l.Lc} x={318} y={106} /><Sym s={l.p} x={114} y={120} anchor="end" /><Sym s={l.h} x={266} y={200} /></g>
+</svg>

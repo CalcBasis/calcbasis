@@ -1,0 +1,19 @@
+---
+/** Dished head with its heights. Slots: Da, s, h1, h2, h3, H. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A dished head cut through its middle with a short straight edge at the bottom.">
+  <Defs />
+  <path d="M90 210 V164 C90 104 160 72 230 72 C300 72 370 104 370 164 V210 H356 V166 C354 116 300 86 230 86 C160 86 106 116 104 166 V210 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  {l.Da && <><path d="M90 214 V240 M370 214 V240" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="91" y1="232" x2="369" y2="232" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h1 && <><path d="M108 164 H164" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="156" y1="165" x2="156" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h2 && <><path d="M150 164 H250" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="230" y1="87" x2="230" y2="163" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h3 && <><path d="M236 86 H286" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="280" y1="87" x2="280" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M108 210 H352" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  {l.H && <><path d="M234 72 H412 M374 210 H412" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="404" y1="73" x2="404" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <><line x1="200" y1="50" x2="204" y2="73" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Da} x={230} y={226} anchor="middle" /><Sym s={l.h1} x={162} y={192} /><Sym s={l.h2} x={236} y={130} /><Sym s={l.h3} x={286} y={154} /><Sym s={l.H} x={398} y={146} anchor="end" /><Sym s={l.s} x={190} y={48} /></g>
+</svg>
