@@ -1,0 +1,150 @@
+calculation: mechanical/N-4101
+cases:
+- id: N-4101-V1
+  title: Three-storey space
+  kind: published
+  source: 'Worked example of the explanation to clause 4.6.11: storeys of 5 m, fire 1 m above the floor: 10 + 1.6 + 0.5
+    and Z = 11.1 m; the layer is 2.9 m deep as in the explanation to clause 4.6.15.'
+  inputs:
+    room_height: 15 m
+    storey_height: 5 m
+    storey_floor: 10 m
+    fuel_height: 1 m
+  expect:
+    no_warnings: true
+    results:
+      clear_height:
+        value: 2.1
+        unit: m
+        rel_tol: 1.0e-06
+      layer_bottom:
+        value: 12.1
+        unit: m
+        rel_tol: 1.0e-06
+      plume_height:
+        value: 11.1
+        unit: m
+        rel_tol: 1.0e-06
+      maximum_depth:
+        value: 2.9
+        unit: m
+        rel_tol: 1.0e-06
+      minimum_depth:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4101-V2
+  title: Office of 4 m with vents
+  kind: hand_calculation
+  source: 1.6 + 0.4 = 2.0 m; 20 % of 4 m.
+  inputs:
+    room_height: 4 m
+    exhaust: natural
+    layer_depth: 1.2 m
+  expect:
+    no_warnings: true
+    results:
+      clear_height:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      minimum_depth:
+        value: 0.8
+        unit: m
+        rel_tol: 1.0e-06
+      maximum_depth:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      plume_height:
+        value: 2.8
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4101-V3
+  title: Low corridor
+  kind: hand_calculation
+  source: Half of 2.6 m; the layer is at least 0.5 m deep.
+  inputs:
+    room_height: 2.6 m
+  expect:
+    no_warnings: true
+    results:
+      clear_height:
+        value: 1.3
+        unit: m
+        rel_tol: 1.0e-06
+      minimum_depth:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      maximum_depth:
+        value: 1.3
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4101-B1
+  title: Height of 3 m
+  kind: boundary
+  source: Up to 3 m half of the height.
+  inputs:
+    room_height: 3 m
+  expect:
+    results:
+      clear_height:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4101-P1
+  title: Screen too deep
+  kind: hand_calculation
+  source: 1.6 + 0.32 = 1.92 m leave 1.28 m for smoke.
+  inputs:
+    room_height: 3.2 m
+    layer_depth: 1.5 m
+  expect:
+    warnings:
+    - clear_height_missed
+    results:
+      clear_height:
+        value: 1.92
+        unit: m
+        rel_tol: 1.0e-06
+      maximum_depth:
+        value: 1.28
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4101-P2
+  title: Screen too short
+  kind: hand_calculation
+  source: 10 % of 9 m.
+  inputs:
+    room_height: 9 m
+    layer_depth: 0.6 m
+  expect:
+    warnings:
+    - layer_too_thin
+    results:
+      minimum_depth:
+        value: 0.9
+        unit: m
+        rel_tol: 1.0e-06
+      plume_height:
+        value: 8.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4101-R1
+  title: No room for smoke
+  kind: reject
+  source: The escape storey reaches the ceiling.
+  inputs:
+    room_height: 10 m
+    storey_height: 4 m
+    storey_floor: 8 m
+  expect_error: out_of_scope
+- id: N-4101-R2
+  title: Storey height left out
+  kind: reject
+  source: Only its floor is given.
+  inputs:
+    room_height: 10 m
+    storey_floor: 5 m
+  expect_error: missing_input

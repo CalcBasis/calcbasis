@@ -1,0 +1,100 @@
+calculation: mechanical/N-4107
+cases:
+- id: N-4107-V1
+  title: Doors of a shop
+  kind: hand_calculation
+  source: '30000 m³/h at 3 m/s: 2.78 m².'
+  inputs:
+    exhaust_flow: 60000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      makeup_flow:
+        value: 30000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      speed_limit:
+        value: 3.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      minimum_area:
+        value: 2.77777778
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4107-V2
+  title: Fan in a cinema
+  kind: hand_calculation
+  source: 45000·0.6 = 27000 m³/h through 2 m².
+  inputs:
+    exhaust_flow: 45000 m**3/h
+    supply: fan_crowded
+    share: 0.6
+    opening_area: 2 m**2
+  expect:
+    no_warnings: true
+    results:
+      makeup_flow:
+        value: 27000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_area:
+        value: 1.5
+        unit: m**2
+        rel_tol: 1.0e-06
+      speed:
+        value: 3.75
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-4107-V3
+  title: Fan in a store room
+  kind: hand_calculation
+  source: 18000 m³/h at 10 m/s.
+  inputs:
+    exhaust_flow: 36000 m**3/h
+    supply: fan
+  expect:
+    no_warnings: true
+    results:
+      minimum_area:
+        value: 0.5
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4107-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: 0.5 m² at 10 m/s.
+  inputs:
+    exhaust_flow: 36000 m**3/h
+    supply: fan
+    opening_area: 0.5 m**2
+  expect:
+    results:
+      speed:
+        value: 10.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-4107-P1
+  title: Too little and too fast
+  kind: hand_calculation
+  source: 40 % through 1 m².
+  inputs:
+    exhaust_flow: 36000 m**3/h
+    share: 0.4
+    opening_area: 1 m**2
+  expect:
+    warnings:
+    - too_little_air
+    - too_fast
+    results:
+      speed:
+        value: 4.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-4107-R1
+  title: Share of 0
+  kind: reject
+  source: Without make-up air no smoke leaves.
+  inputs:
+    exhaust_flow: 36000 m**3/h
+    share: 0
+  expect_error: out_of_scope

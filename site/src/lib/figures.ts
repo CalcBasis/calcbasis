@@ -50,6 +50,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'smoke-layer-room' | 'atrium-spill-plume' | 'fire-growth-curve' | 'smoke-inlet-depth' | 'smoke-zones-system' | 'pressurised-stair' | 'door-against-pressure'
   | 'summer-day' | 'degree-day-year' | 'room-loads' | 'tall-house-gaps' | 'loads-by-hour'
   | 'ventilated-room' | 'workshop-balance' | 'stack-hall' | 'cross-ventilation' | 'refrigerant-room' | 'garage-ventilation' | 'kitchen-hood' | 'clean-room' | 'leakage-curve'
   | 'heat-recovery-unit' | 'evaporative-stages' | 'filter-stages' | 'condensate-trap' | 'sectional-radiator' | 'radiant-room' | 'floor-loop'
@@ -3692,6 +3693,66 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'leakage-curve', title: 'Points of the test and their curves',
     labels: { p: 'p_j', L: 'L_j', L50: 'L_50', px: 'p_x', Lx: 'L_x' },
     caption: 'Red: overpressure, blue: underpressure. The mean of both counts.',
+  },
+  'mechanical/N-4001': {
+    figure: 'fire-growth-curve', title: 'Heat release of the design fire over time',
+    labels: { Q: 'Q', Qg: 'Q_g', t: 't_g', td: 't_d', a: 'α_g' },
+    caption: 'From the design value on the fire burns steadily.',
+  },
+  'mechanical/N-4002': {
+    figure: 'smoke-layer-room', title: 'Fire, plume and smoke layer',
+    labels: { Q: 'Q', Z: 'Z', M: 'M', V: 'V', ts: 't_s', t0: 't_0' },
+    caption: 'The higher the layer, the more air the plume takes in: more smoke, but cooler.',
+  },
+  'mechanical/N-4003': {
+    figure: 'atrium-spill-plume', title: 'Smoke that turns around the edge of a balcony',
+    labels: { Q: 'Q', b: 'b', H1: 'H_1', Zb: 'Z_b', M: 'M', ts: 't_s' },
+    caption: 'The width of the plume is that of the opening and the depth of the balcony together.',
+  },
+  'mechanical/N-4004': {
+    figure: 'atrium-spill-plume', title: 'Smoke and flames from a window',
+    labels: { Q: 'Q', Aw: 'A_w', Hw: 'H_w', Zw: 'Z_w', M: 'M', ts: 't_s' },
+    caption: 'The fire gets its air through the lower part of the same opening.',
+  },
+  'mechanical/N-4101': {
+    figure: 'smoke-layer-room', title: 'Clear height and smoke layer',
+    labels: { Z: 'Z', d: 'd_1', Hq: 'H_q', H: 'H_n', hf: 'h_f' },
+    caption: 'The layer must be deep enough for the exhaust and leave the clear height below.',
+  },
+  'mechanical/N-4102': {
+    figure: 'smoke-layer-room', title: 'Exhaust of a smoke zone',
+    labels: { Q: 'Q', Z: 'Z', M: 'M', V: 'V', H: 'H_n', Af: 'A_f' },
+    caption: 'Up to 6 m the floor area decides, above it the plume of the fire.',
+  },
+  'mechanical/N-4104': {
+    figure: 'smoke-inlet-depth', title: 'Inlet in the ceiling',
+    labels: { d: 'd_b', a: 'a', V: 'V_1', lw: 'l_w', t0: 't_0' },
+    caption: 'With too much flow the inlet draws clean air through the smoke: the broken blue line.',
+  },
+  'mechanical/N-4105': {
+    figure: 'smoke-layer-room', title: 'Smoke vents in the roof and air inlets below',
+    labels: { Q: 'Q', M: 'M', d: 'd_b', Av: 'A_v', A0: 'A_0', t0: 't_0' },
+    caption: 'The warm smoke pushes itself out, as long as enough air can enter below.',
+  },
+  'mechanical/N-4107': {
+    figure: 'smoke-layer-room', title: 'Smoke out, air in',
+    labels: { V: 'V', A0: 'V_b' },
+    caption: 'The air enters below the smoke layer.',
+  },
+  'mechanical/N-4108': {
+    figure: 'smoke-zones-system', title: 'System for two storeys',
+    labels: { V1: 'V_j', H: 'H_j', Vf: 'V_f', Vs: 'V_s', Ad: 'A_d', k: 'k_j' },
+    caption: 'The smoke of the zone on fire can reach one neighbour.',
+  },
+  'mechanical/N-4201': {
+    figure: 'pressurised-stair', title: 'Stair with supply air, one storey on fire',
+    labels: { L: 'L', L1: 'L_1', L2: 'L_2', Hs: 'H_s' },
+    caption: 'The open doors take most of the air.',
+  },
+  'mechanical/N-4203': {
+    figure: 'door-against-pressure', title: 'Door seen from above',
+    labels: { W: 'W_m', d: 'd_m', F: 'F_p', p: 'p_d', Mc: 'M_c' },
+    caption: 'The push acts at the handle, the pressure in the middle of the leaf.',
   },
   'mechanical/N-5001': {
     figure: 'supply-line', title: 'From supply air to room air',

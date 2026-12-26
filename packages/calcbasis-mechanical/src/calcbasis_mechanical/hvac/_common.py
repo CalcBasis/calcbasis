@@ -241,6 +241,33 @@ NPTEL_LOADS = Source(
 )
 
 
+GB_51251 = _chinese(
+    "GB 51251-2017 Technical standard for smoke management systems in buildings (建筑防烟排烟系统技术标准)",
+    2017,
+    "Clauses 3.3.3, 3.4.2 to 3.4.9, 4.3.5, 4.4.12, 4.5 and 4.6 with their explanations",
+    "jianzhu/90dda13c.html",
+    "Read there and in a scan of the printed standard, which has the worked examples used as verification cases. "
+    "Tables 3.4.2, 4.6.3 and annexes A and B are not included.",
+)
+GB_55036 = _chinese(
+    "GB 55036-2022 General code for fire protection facilities (消防设施通用规范)",
+    2022,
+    "Clauses 11.1.4, 11.2.5 and 11.3.6",
+    "jianzhu/db8a8c70d8.html",
+    "Mandatory since 2023-03-01. Read for the fan flow of at least 1.2 times the calculated flow, the pressures of "
+    "stairs and lobbies and the make-up air, for which it replaces the mandatory clauses of GB 51251-2017.",
+)
+NISTIR_5516 = Source(
+    title="NISTIR 5516, Method of predicting smoke movement in atria with application to smoke management",
+    publisher="US National Institute of Standards and Technology",
+    year=1994,
+    license_status="public_domain",
+    section="Design fires, table 2",
+    url="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5516.pdf",
+    note="Read for fires that grow with the square of time and their growth time.",
+)
+
+
 def _tower(lecture: int, section: str, note: str) -> Source:
     return Source(
         title=f"NPTEL course 103103035, Mass Transfer Operation 1, module 6, lecture {lecture}: cooling towers",

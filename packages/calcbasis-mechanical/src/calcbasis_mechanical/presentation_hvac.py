@@ -32,6 +32,15 @@ HVAC_GROUPS = {
             "rooms, garages, kitchens, clean rooms and air tightness tests."
         ),
     },
+    "smoke-control": {
+        "name": "Smoke control in buildings",
+        "name_zh": "建筑防烟与排烟",
+        "description": (
+            "Design fires, the smoke of plumes in rooms and atria, clear height, exhaust flow of zones "
+            "and systems, inlets, natural vents, make-up air, supply air of escape stairs and lobbies, "
+            "and the pressure at their doors."
+        ),
+    },
     "air-conditioning-processes": {
         "name": "Air conditioning processes",
         "name_zh": "空气处理过程",
@@ -89,7 +98,6 @@ HVAC_SYMBOLS = {
     "t_L3": r"t_{L3}",
     "t_U3": r"t_{U3}",
     "Δt_v": r"\Delta t_v",
-    "Δt_ls": r"\Delta t_{ls}",
     "T_u": r"T_u",
     "DR_a": r"DR_a",
     "DR": r"DR",
@@ -189,6 +197,29 @@ HVAC_SYMBOLS = {
     "N_x": r"N_x",
     "A_L": r"A_L",
     "u_N": r"u_N",
+    "H_n": r"H_n",
+    "χ_c": r"\chi_c",
+    "Z_1": r"Z_1",
+    "Z_b": r"Z_b",
+    "H_w": r"H_w",
+    "Z_w": r"Z_w",
+    "H_s": r"H_s",
+    "H_q": r"H_q",
+    "z_b": r"z_b",
+    "d_1": r"d_1",
+    "d_2": r"d_2",
+    "V_m": r"V_m",
+    "a": r"a",
+    "V_1": r"V_1",
+    "n_i": r"n_i",
+    "v_i": r"v_i",
+    "C_v": r"C_v",
+    "v_v": r"v_v",
+    "B_d": r"B_d",
+    "A_l": r"A_l",
+    "W_m": r"W_m",
+    "H_m": r"H_m",
+    "p_m": r"p_m",
     "t_sg": r"t_{sg}",
     "RSHF": r"RSHF",
     "t_ADP": r"t_{ADP}",
@@ -200,7 +231,6 @@ HVAC_SYMBOLS = {
     "t_cg": r"t_{cg}",
     "Q_cs": r"Q_{cs}",
     "Q_cl": r"Q_{cl}",
-    "W_m": r"W_m",
     "ε_i": r"\varepsilon_i",
     "t_wb": r"t_{wb}",
     "t_3": r"t_3",
@@ -243,7 +273,6 @@ HVAC_SYMBOLS = {
     "G_g": r"G_g",
     "G_m": r"G_m",
     "k_a": r"k_a",
-    "V_1": r"V_1",
     "h_La": r"h_{La}",
     "Z_f": r"Z_f",
     "R_g": r"R_g",
@@ -862,6 +891,211 @@ HVAC = {
             r"L_x = \frac{L_o(p_x) + L_u(p_x)}{2}, \quad N_x = \frac{L_x}{V_r}",
             r"A_L = \frac{L_x}{3600} \sqrt{\frac{\rho}{2 p_x}}",
             r"u_N = \frac{N_{50}}{N_l}",
+        ],
+    },
+    "mechanical/N-4001": {
+        "group": "smoke-control",
+        "slug": "n-4001-fire-heat-release",
+        "featured_case": "N-4001-V1",
+        "guidance": (
+            "Use this first in every smoke calculation. Take the kind of building for the least value of "
+            "the standard, or the time until the sprinklers hold the fire. Give both to get the larger "
+            "one."
+        ),
+        "formulas_latex": [
+            r"Q_g = \alpha_g t_g^2",
+            r"Q = \max (Q_g, \ Q_m)",
+            r"Q_c = \chi_c Q",
+            r"t_d = \sqrt{\frac{Q}{\alpha_g}}",
+            r"t_1 = \sqrt{\frac{1055}{\alpha_g}}",
+        ],
+    },
+    "mechanical/N-4002": {
+        "group": "smoke-control",
+        "slug": "n-4002-axisymmetric-plume",
+        "featured_case": "N-4002-V1",
+        "guidance": (
+            "Use this for a fire in the middle of a room or atrium. Take the height of the plume from "
+            "mechanical/N-4101. The result is the smoke that fans or vents have to remove."
+        ),
+        "formulas_latex": [
+            r"Q_c = \chi_c Q",
+            r"Z_1 = 0.166 \, Q_c^{2/5}",
+            r"\begin{gathered} M = 0.071 \, Q_c^{1/3} Z^{5/3} + 0.0018 \, Q_c, \quad Z > Z_1 \\ M = 0.032 \, Q_c^{3/5} Z, \quad Z \le Z_1 \end{gathered}",
+            r"\Delta t_s = \frac{K Q_c}{M c_p}, \quad K = 1 \ \text{(fans) or } 0.5 \ \text{(vents)}, \ c_p = 1.01 \ \text{kJ/(kg·K)}",
+            r"t_s = t_0 + \Delta t_s",
+            r"V = \frac{3600 \, M (t_s + 273.15)}{\rho_0 (t_0 + 273.15)}, \quad \rho_0 (t_0 + 273.15) = 1.2 \cdot 293.15",
+        ],
+    },
+    "mechanical/N-4003": {
+        "group": "smoke-control",
+        "slug": "n-4003-balcony-plume",
+        "featured_case": "N-4003-V1",
+        "guidance": (
+            "Use this for a shop or room that opens to an atrium below a gallery. The smoke is far more "
+            "than from a free plume of the same fire. Screens under the gallery can make the plume "
+            "narrower."
+        ),
+        "formulas_latex": [
+            r"W = w + b",
+            r"M = 0.36 \, (Q W^2)^{1/3} (Z_b + 0.25 \, H_1)",
+            r"Q_c = \chi_c Q",
+            r"\Delta t_s = \frac{K Q_c}{M c_p}, \quad K = 1 \ \text{(fans) or } 0.5 \ \text{(vents)}, \ c_p = 1.01 \ \text{kJ/(kg·K)}",
+            r"t_s = t_0 + \Delta t_s",
+            r"V = \frac{3600 \, M (t_s + 273.15)}{\rho_0 (t_0 + 273.15)}, \quad \rho_0 (t_0 + 273.15) = 1.2 \cdot 293.15",
+        ],
+    },
+    "mechanical/N-4004": {
+        "group": "smoke-control",
+        "slug": "n-4004-window-plume",
+        "featured_case": "N-4004-V1",
+        "guidance": (
+            "Use this for a room in full fire whose only window or door opens to a larger space. The size "
+            "of the opening sets the smoke, the heat release only its temperature."
+        ),
+        "formulas_latex": [
+            r"\alpha_w = 2.4 \, A_w^{2/5} H_w^{1/5} - 2.1 \, H_w",
+            r"M = 0.68 \left( A_w \sqrt{H_w} \right)^{1/3} (Z_w + \alpha_w)^{5/3} + 1.59 \, A_w \sqrt{H_w}",
+            r"Q_c = \chi_c Q",
+            r"\Delta t_s = \frac{K Q_c}{M c_p}, \quad K = 1 \ \text{(fans) or } 0.5 \ \text{(vents)}, \ c_p = 1.01 \ \text{kJ/(kg·K)}",
+            r"t_s = t_0 + \Delta t_s",
+            r"V = \frac{3600 \, M (t_s + 273.15)}{\rho_0 (t_0 + 273.15)}, \quad \rho_0 (t_0 + 273.15) = 1.2 \cdot 293.15",
+        ],
+    },
+    "mechanical/N-4101": {
+        "group": "smoke-control",
+        "slug": "n-4101-clear-height",
+        "featured_case": "N-4101-V1",
+        "guidance": (
+            "Use this to place the smoke curtains and the exhaust inlets. For a space over several "
+            "storeys give the floor and the height of the highest storey that people use to escape. The "
+            "plume height goes into mechanical/N-4002."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} H_q = 0.5 \, H', \quad H' \le 3 \ \text{m} \\ H_q = 1.6 + 0.1 \, H', \quad H' > 3 \ \text{m} \\ H' = H_n \ \text{(one storey) or} \ H_s \end{gathered}",
+            r"z_b = h_s + H_q",
+            r"d_1 = \max (x H_n, \ 0.5 \ \text{m}), \quad x = 0.1 \ \text{(fans) or} \ 0.2 \ \text{(vents)}",
+            r"d_2 = H_n - z_b",
+            r"Z = H_n - d - h_f, \quad d = d_p \ \text{or else} \ d_2",
+        ],
+    },
+    "mechanical/N-4102": {
+        "group": "smoke-control",
+        "slug": "n-4102-zone-exhaust",
+        "featured_case": "N-4102-V1",
+        "guidance": (
+            "Use this for the exhaust of each smoke zone. Up to 6 m the floor area is enough. Above 6 m "
+            "give the fire, the plume height and the least value of table 4.6.3. Then combine the zones "
+            "with mechanical/N-4108."
+        ),
+        "formulas_latex": [
+            r"V = \max (V_m, \ V_p)",
+            r"\begin{gathered} V_m = \max (60 A_f, \ 15000) \ \text{(rooms up to 6 m)} \\ V_m = V_t \ \text{(rooms above 6 m)} \\ V_m = \max (60 A_f, \ 13000) \ \text{or} \ 13000 \ \text{(corridors)} \\ V_m = \max (2 V_n, \ 107000) \ \text{(atria)} \\ V_m = 40000 \ \text{(atria with a gallery)} \end{gathered}",
+            r"V_p = \frac{3600 \, M (T_0 + \Delta t_s)}{\rho_0 T_0}",
+            r"\begin{gathered} M = 0.071 \, Q_c^{1/3} Z^{5/3} + 0.0018 \, Q_c \\ M = 0.032 \, Q_c^{3/5} Z \ \text{(in the flames)} \\ Q_c = \chi_c Q \end{gathered}",
+            r"\Delta t_s = \frac{K Q_c}{1.01 \, M}",
+            r"\begin{gathered} A_v = 0.02 \, A_f \ \text{(up to 6 m)} \\ A_v = \frac{V}{3600 \, v}, \quad v = v_w, \ 0.5 \ \text{or} \ 0.4 \ \text{m/s} \end{gathered}",
+        ],
+    },
+    "mechanical/N-4104": {
+        "group": "smoke-control",
+        "slug": "n-4104-exhaust-inlets",
+        "featured_case": "N-4104-V1",
+        "guidance": (
+            "Use this after the exhaust flow and the depth of the smoke layer are known. Many small "
+            "inlets work better than a few large ones. In a wall or near one an inlet takes only half."
+        ),
+        "formulas_latex": [
+            r"V_1 = 3600 \cdot 4.16 \, \gamma d_b^{5/2} \left( \frac{\Delta t_s}{T_0} \right)^{1/2}",
+            r"D_e = \frac{2ab}{a + b}",
+            r"\begin{gathered} \gamma = 1, \quad l_w \ge 2 D_e \\ \gamma = 0.5 \ \text{nearer to a wall or in it} \end{gathered}",
+            r"n_i = \left\lceil \frac{V}{V_1} \right\rceil",
+            r"V_i = \frac{V}{n_i}",
+            r"v_i = \frac{V_i}{3600 \, a b}",
+        ],
+    },
+    "mechanical/N-4105": {
+        "group": "smoke-control",
+        "slug": "n-4105-natural-vent-area",
+        "featured_case": "N-4105-V1",
+        "guidance": (
+            "Use this for smoke vents in a roof or high in a wall. Give the doors and windows that let "
+            "air in, or the ratio you aim for. The equation needs no trial here, even with given inlets."
+        ),
+        "formulas_latex": [
+            r"\Delta t_u = \Delta t_s \ \text{or} \ \frac{0.5 \, \chi_c Q}{1.01 \, M}",
+            r"A_e = A_v C_v = \frac{M}{\rho_0} \left[ \frac{T^2 + r_v^2 T T_0}{2 g d_b \Delta t_u T_0} \right]^{1/2}",
+            r"\begin{gathered} r_v = \frac{A_v C_v}{A_0 C_0} \\ A_e^2 = \frac{(M / \rho_0)^2 T^2}{2 g d_b \Delta t_u T_0 - (M / \rho_0)^2 T T_0 / (A_0 C_0)^2} \ \text{(given inlets)} \end{gathered}",
+            r"A_i = \frac{A_e}{r_v C_0}",
+            r"V = \frac{3600 \, M T}{\rho_0 T_0}",
+            r"v_v = \frac{V}{3600 \, A_v}",
+            r"v_0 = \frac{M}{\rho_0 A_i}",
+        ],
+    },
+    "mechanical/N-4107": {
+        "group": "smoke-control",
+        "slug": "n-4107-makeup-air",
+        "featured_case": "N-4107-V1",
+        "guidance": (
+            "Use this for doors, windows or fans that replace the smoke. Without enough air the exhaust "
+            "does not reach its flow and doors are hard to open."
+        ),
+        "formulas_latex": [
+            r"V_b = x_m V",
+            r"v_m = 10 \ \text{m/s (fan)}, \ 5 \ \text{m/s (crowded places)}, \ 3 \ \text{m/s (natural)}",
+            r"A_m = \frac{V_b}{3600 \, v_m}",
+            r"v_o = \frac{V_b}{3600 \, A_o}",
+        ],
+    },
+    "mechanical/N-4108": {
+        "group": "smoke-control",
+        "slug": "n-4108-combined-exhaust",
+        "featured_case": "N-4108-V1",
+        "guidance": (
+            "Use this for a fan and shaft that serve several zones. List the zones storey by storey in "
+            "the order in which they lie next to each other. For each section of the duct enter only the "
+            "zones behind it."
+        ),
+        "formulas_latex": [
+            r"V_h = \max V_j \ \text{for} \ H_j > 6 \ \text{m}",
+            r"V_l = \max (V_j + V_{j+1}) \ \text{for} \ H_j \le 6 \ \text{m}, \ k_j = k_{j+1}",
+            r"V_s = \max (V_h, \ V_l)",
+            r"V_f = k_f V_s",
+            r"A_d = \frac{V_f}{3600 \, v_d}",
+        ],
+    },
+    "mechanical/N-4201": {
+        "group": "smoke-control",
+        "slug": "n-4201-stair-pressurisation",
+        "featured_case": "N-4201-V1",
+        "guidance": (
+            "Use this for the supply air of an escape stair, a lobby or a fire lift lobby, each with its "
+            "own system. Above 24 m compare with table 3.4.2 of the standard and enter its value."
+        ),
+        "formulas_latex": [
+            r"L = \max (L_1 + L_2, \ V_t), \ \times 1.2 \ \text{with direct supply}",
+            r"L_1 = 3600 \, n_d B_d H_d v N_1",
+            r"\begin{gathered} L_2 = 3600 \cdot 0.827 \, A_s \Delta p^{1/2} \cdot 1.25 \, n_d N_2 \ \text{(stairs)} \\ L_2 = 3600 \cdot 0.083 \, A_f N_2 \ \text{(lobbies)} \end{gathered}",
+            r"\begin{gathered} v = 0.7 \ \text{m/s with stair and lobby supplied} \\ v = 1.0 \ \text{m/s for a stair alone or a fire lift lobby} \\ v = 0.6 \left( \frac{A_l}{A_g} + 1 \right) \ \text{for a lobby alone} \end{gathered}",
+            r"N_1 = 3; \ \text{stairs: 2 below 24 m, 1 below ground}",
+            r"N_2 = n_f - N_1",
+            r"A_s = \delta_g (2 B_d + 2 H_d), \ + \delta_g H_d \ \text{for two leaves}",
+            r"L_f = 1.2 \, L",
+        ],
+    },
+    "mechanical/N-4203": {
+        "group": "smoke-control",
+        "slug": "n-4203-door-pressure",
+        "featured_case": "N-4203-V1",
+        "guidance": (
+            "Use this to check that people can still open the doors of a pressurised stair or lobby. If "
+            "they cannot, take a weaker closer or a relief damper."
+        ),
+        "formulas_latex": [
+            r"F_c = \frac{M_c}{W_m - d_m}",
+            r"p_m = \frac{2 (F_p - F_c)(W_m - d_m)}{W_m A_m}, \quad A_m = W_m H_m",
+            r"F_n = F_c + \frac{p_d W_m A_m}{2 (W_m - d_m)}",
+            r"M_m = F_p (W_m - d_m) - \frac{p_d W_m A_m}{2}",
         ],
     },
     "mechanical/N-5001": {
