@@ -1,0 +1,114 @@
+calculation: mechanical/N-1104
+cases:
+- id: N-1104-V1
+  title: Steps of ISO 7730
+  kind: hand_calculation
+  source: 0.6·20 + 0.4·25 = 22 °C.
+  inputs:
+    air_temperature: 20 degC
+    radiant_temperature: 25 degC
+    air_velocity: 0.3 m/s
+  expect:
+    no_warnings: true
+    results:
+      operative_temperature:
+        value: 22.0
+        unit: degC
+        rel_tol: 1.0e-06
+      air_weight:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      difference:
+        value: 2.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-1104-V2
+  title: Still air
+  kind: hand_calculation
+  source: The mean of the two.
+  inputs:
+    air_temperature: 20 degC
+    radiant_temperature: 25 degC
+    air_velocity: 0.1 m/s
+  expect:
+    no_warnings: true
+    results:
+      operative_temperature:
+        value: 22.5
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1104-V3
+  title: Root of the velocity
+  kind: hand_calculation
+  source: At 0.4 m/s the weight is 2/3.
+  inputs:
+    air_temperature: 20 degC
+    radiant_temperature: 25 degC
+    air_velocity: 0.4 m/s
+    method: root
+  expect:
+    no_warnings: true
+    results:
+      operative_temperature:
+        value: 21.6666667
+        unit: degC
+        rel_tol: 1.0e-06
+      air_weight:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1104-V4
+  title: Coefficients
+  kind: hand_calculation
+  source: 3.0/(3.0 + 4.7).
+  inputs:
+    air_temperature: 20 degC
+    radiant_temperature: 25 degC
+    method: coefficients
+    convection_coefficient: 3 W/(m**2*K)
+    radiation_coefficient: 4.7 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      operative_temperature:
+        value: 23.0519481
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1104-B1
+  title: At a step
+  kind: boundary
+  source: At 0.6 m/s the weight is 0.7.
+  inputs:
+    air_temperature: 20 degC
+    radiant_temperature: 25 degC
+    air_velocity: 0.6 m/s
+  expect:
+    results:
+      operative_temperature:
+        value: 21.5
+        unit: degC
+        rel_tol: 1.0e-06
+      air_weight:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1104-R1
+  title: Velocity left out
+  kind: reject
+  source: The steps need it.
+  inputs:
+    air_temperature: 20 degC
+    radiant_temperature: 25 degC
+  expect_error: missing_input
+- id: N-1104-R2
+  title: One coefficient
+  kind: reject
+  source: Both are needed.
+  inputs:
+    air_temperature: 20 degC
+    radiant_temperature: 25 degC
+    air_velocity: 0.3 m/s
+    method: coefficients
+    convection_coefficient: 3 W/(m**2*K)
+  expect_error: missing_input

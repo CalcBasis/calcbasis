@@ -19,6 +19,7 @@ from .presentation_cranes import CRANE_GROUPS, CRANE_SYMBOLS, CRANES
 from .presentation_fluidpower import FLUID_POWER, FLUID_POWER_GROUPS, FLUID_POWER_SYMBOLS
 from .presentation_foundations import FOUNDATION_GROUPS, FOUNDATION_SYMBOLS, FOUNDATIONS
 from .presentation_heat import HEAT, HEAT_GROUPS, HEAT_SYMBOLS
+from .presentation_hvac import HVAC, HVAC_GROUPS, HVAC_SYMBOLS
 from .presentation_loads import LOAD_GROUPS, LOAD_SYMBOLS, LOADS
 from .presentation_machine import MACHINE, MACHINE_GROUPS, MACHINE_SYMBOLS
 from .presentation_manufacturing import MANUFACTURING, MANUFACTURING_GROUPS, MANUFACTURING_SYMBOLS
@@ -6425,6 +6426,9 @@ SYMBOLS.update({k: v for k, v in REACTOR_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(HEAT)
 GROUPS.update(HEAT_GROUPS)
 SYMBOLS.update({k: v for k, v in HEAT_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(HVAC)
+GROUPS.update(HVAC_GROUPS)
+SYMBOLS.update({k: v for k, v in HVAC_SYMBOLS.items() if k not in SYMBOLS})
 
 for _entry in CALCULATIONS.values():
     _entry["symbols_latex"] = SYMBOLS
