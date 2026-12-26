@@ -1,0 +1,118 @@
+calculation: mechanical/U-2205
+cases:
+- id: U-2205-V1
+  title: Gas bed
+  kind: hand_calculation
+  source: '20 000 m³/h normal through 2 m³: 10 000 per hour; actual flow by the gas law.'
+  inputs:
+    bed_volume: 2 m**3
+    standard_flow: 20000 m**3/h
+    temperature: 400 degC
+    pressure: 26 bar
+    voidage: 0.4
+    bulk_density: 1100 kg/m**3
+    mass_flow: 11000 kg/h
+  expect:
+    no_warnings: true
+    results:
+      space_velocity_result:
+        value: 10000.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      actual_flow_result:
+        value: 1920.80778
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      space_time:
+        value: 3.74842297
+        unit: s
+        rel_tol: 1.0e-06
+      void_time:
+        value: 1.49936919
+        unit: s
+        rel_tol: 1.0e-06
+      catalyst_mass:
+        value: 2200.0
+        unit: kg
+        rel_tol: 1.0e-06
+      mass_space_velocity:
+        value: 5.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: U-2205-V2
+  title: Volume for a space velocity
+  kind: hand_calculation
+  source: 15 °C as standard temperature.
+  inputs:
+    space_velocity: 5000 1/h
+    actual_flow: 1000 m**3/h
+    temperature: 300 degC
+    pressure: 500 kPa
+    standard_temperature: 15 degC
+  expect:
+    no_warnings: true
+    results:
+      standard_flow_result:
+        value: 2480.86835
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      bed_volume_result:
+        value: 0.496173671
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-2205-V3
+  title: Liquid
+  kind: hand_calculation
+  source: '30 m³/h through 15 m³: 2 per hour, half an hour.'
+  inputs:
+    phase: liquid
+    bed_volume: 15 m**3
+    actual_flow: 30 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      space_velocity_result:
+        value: 2.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      space_time:
+        value: 1800.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: U-2205-B1
+  title: Gas at standard conditions
+  kind: boundary
+  source: Actual and standard flow agree.
+  inputs:
+    bed_volume: 1 m**3
+    standard_flow: 100 m**3/h
+    temperature: 0 degC
+    pressure: 101.325 kPa
+  expect:
+    results:
+      actual_flow_result:
+        value: 100.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      space_time:
+        value: 36.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: U-2205-R1
+  title: Actual gas flow without its state
+  kind: reject
+  source: Pressure missing.
+  inputs:
+    bed_volume: 1 m**3
+    actual_flow: 100 m**3/h
+    temperature: 0 degC
+  expect_error: missing_input
+- id: U-2205-R2
+  title: Standard flow for a liquid
+  kind: reject
+  source: Has no meaning.
+  inputs:
+    phase: liquid
+    bed_volume: 1 m**3
+    standard_flow: 100 m**3/h
+  expect_error: invalid_value

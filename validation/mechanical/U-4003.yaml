@@ -1,0 +1,151 @@
+calculation: mechanical/U-4003
+cases:
+- id: U-4003-V1
+  title: Stirred tank after three space times
+  kind: hand_calculation
+  source: '5 % is left: e^(−3).'
+  inputs:
+    reactor: stirred_tank
+    space_time: 10 min
+    time: 30 min
+  expect:
+    no_warnings: true
+    results:
+      share_left:
+        value: 0.950212932
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_inside:
+        value: 0.0497870684
+        unit: '1'
+        rel_tol: 1.0e-06
+      density:
+        value: 0.00497870684
+        unit: 1/min
+        rel_tol: 1.0e-06
+      time_10:
+        value: 1.05360516
+        unit: min
+        rel_tol: 1.0e-06
+      time_50:
+        value: 6.93147181
+        unit: min
+        rel_tol: 1.0e-06
+      time_90:
+        value: 23.0258509
+        unit: min
+        rel_tol: 1.0e-06
+      deviation:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-4003-V2
+  title: Four tanks
+  kind: cross_check
+  source: Gamma distribution of scipy with shape 4.
+  inputs:
+    reactor: tanks_in_series
+    space_time: 12 min
+    time: 9 min
+    tanks: 4
+  expect:
+    no_warnings: true
+    results:
+      share_left:
+        value: 0.352768111
+        unit: '1'
+        rel_tol: 1.0e-06
+      density:
+        value: 0.0746806026
+        unit: 1/min
+        rel_tol: 1.0e-06
+      deviation:
+        value: 6.0
+        unit: min
+        rel_tol: 1.0e-06
+      time_10:
+        value: 5.23430869
+        unit: min
+        rel_tol: 1.0e-06
+      time_90:
+        value: 20.0423492
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-4003-V3
+  title: Laminar tube
+  kind: hand_calculation
+  source: F = 1 − τ²/(4·t²) at t = τ is 0.75, E = 1/(2·τ).
+  inputs:
+    reactor: laminar_tube
+    space_time: 10 min
+    time: 10 min
+  expect:
+    no_warnings: true
+    results:
+      share_left:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      density:
+        value: 0.05
+        unit: 1/min
+        rel_tol: 1.0e-06
+      first_time:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      time_50:
+        value: 7.07106781
+        unit: min
+        rel_tol: 1.0e-06
+      time_90:
+        value: 15.8113883
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-4003-V4
+  title: 150 tanks
+  kind: cross_check
+  source: Gamma distribution of scipy.
+  inputs:
+    reactor: tanks_in_series
+    space_time: 10 min
+    time: 10.5 min
+    tanks: 150
+  expect:
+    no_warnings: true
+    results:
+      share_left:
+        value: 0.735509813
+        unit: '1'
+        rel_tol: 1.0e-06
+      density:
+        value: 0.387892487
+        unit: 1/min
+        rel_tol: 1.0e-06
+- id: U-4003-B1
+  title: Laminar tube before the first fluid arrives
+  kind: boundary
+  source: Nothing leaves before half the space time.
+  inputs:
+    reactor: laminar_tube
+    space_time: 10 min
+    time: 4.9 min
+  expect:
+    results:
+      share_left:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      density:
+        value: 0.0
+        unit: 1/min
+        abs_tol: 1.0e-09
+- id: U-4003-R1
+  title: Row of tanks without their number
+  kind: reject
+  source: Needed.
+  inputs:
+    reactor: tanks_in_series
+    space_time: 10 min
+    time: 5 min
+  expect_error: missing_input

@@ -1,0 +1,139 @@
+calculation: mechanical/U-3203
+cases:
+- id: U-3203-V1
+  title: Adiabatic rate with a maximum
+  kind: cross_check
+  source: scipy.integrate.simpson for every split; the tank goes to the conversion beside the highest rate.
+  inputs:
+    molar_flow: 50 mol/min
+    rates:
+    - conversion: 0
+      rate: 0.1 mol/(L*min)
+    - conversion: 0.1
+      rate: 0.14 mol/(L*min)
+    - conversion: 0.2
+      rate: 0.2 mol/(L*min)
+    - conversion: 0.3
+      rate: 0.26 mol/(L*min)
+    - conversion: 0.4
+      rate: 0.3 mol/(L*min)
+    - conversion: 0.5
+      rate: 0.29 mol/(L*min)
+    - conversion: 0.6
+      rate: 0.24 mol/(L*min)
+    - conversion: 0.7
+      rate: 0.17 mol/(L*min)
+    - conversion: 0.8
+      rate: 0.1 mol/(L*min)
+  expect:
+    no_warnings: true
+    results:
+      plug_flow_volume:
+        value: 210.464265
+        unit: L
+        rel_tol: 1.0e-06
+      stirred_tank_volume:
+        value: 400.0
+        unit: L
+        rel_tol: 1.0e-06
+      combined_volume:
+        value: 164.98197
+        unit: L
+        rel_tol: 1.0e-06
+      split_conversion:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      combined_tank_volume:
+        value: 66.6666667
+        unit: L
+        rel_tol: 1.0e-06
+      plug_flow_lines:
+        value: 214.098199
+        unit: L
+        rel_tol: 1.0e-06
+- id: U-3203-V2
+  title: 'Falling rate: the tube wins'
+  kind: hand_calculation
+  source: 'Simpson by hand: 100·(0.3/3)·(5 + 4/0.14 + 12.5).'
+  inputs:
+    molar_flow: 100 mol/min
+    rates:
+    - conversion: 0
+      rate: 0.2 mol/(L*min)
+    - conversion: 0.3
+      rate: 0.14 mol/(L*min)
+    - conversion: 0.6
+      rate: 0.08 mol/(L*min)
+  expect:
+    no_warnings: true
+    results:
+      plug_flow_volume:
+        value: 460.714286
+        unit: L
+        rel_tol: 1.0e-06
+      stirred_tank_volume:
+        value: 750.0
+        unit: L
+        rel_tol: 1.0e-06
+      combined_tank_volume:
+        value: 0.0
+        unit: L
+        abs_tol: 1.0e-09
+      split_conversion:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-3203-B1
+  title: Constant rate
+  kind: boundary
+  source: Both the same.
+  inputs:
+    molar_flow: 10 mol/min
+    rates:
+    - conversion: 0
+      rate: 0.1 mol/(L*min)
+    - conversion: 0.5
+      rate: 0.1 mol/(L*min)
+  expect:
+    results:
+      plug_flow_volume:
+        value: 50.0
+        unit: L
+        rel_tol: 1.0e-06
+      stirred_tank_volume:
+        value: 50.0
+        unit: L
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3203-R1
+  title: Parabola that does not fit
+  kind: reject
+  source: Points far apart with a jump give a negative area.
+  inputs:
+    molar_flow: 10 mol/min
+    rates:
+    - conversion: 0
+      rate: 0.001 mol/(L*min)
+    - conversion: 0.01
+      rate: 1 mol/(L*min)
+    - conversion: 0.9
+      rate: 1 mol/(L*min)
+  expect_error: out_of_scope
+- id: U-3203-R2
+  title: Same conversion twice
+  kind: reject
+  source: Rows have to rise.
+  inputs:
+    molar_flow: 10 mol/min
+    rates:
+    - conversion: 0
+      rate: 0.1 mol/(L*min)
+    - conversion: 0.5
+      rate: 0.1 mol/(L*min)
+    - conversion: 0.5
+      rate: 0.1 mol/(L*min)
+  expect_error: invalid_value
