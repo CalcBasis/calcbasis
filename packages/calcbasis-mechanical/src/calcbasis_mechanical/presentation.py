@@ -29,6 +29,7 @@ from .presentation_reactors import REACTOR_GROUPS, REACTOR_SYMBOLS, REACTORS
 from .presentation_rotating import ROTATING, ROTATING_GROUPS, ROTATING_SYMBOLS
 from .presentation_steel import STEEL, STEEL_GROUPS, STEEL_SYMBOLS
 from .presentation_tanks import TANK_GROUPS, TANK_SYMBOLS, TANKS
+from .presentation_timber import TIMBER, TIMBER_GROUPS, TIMBER_SYMBOLS
 from .presentation_unitops import UNITOPS, UNITOPS_GROUPS, UNITOPS_SYMBOLS
 from .presentation_vessels import VESSEL_GROUPS, VESSEL_SYMBOLS, VESSELS
 
@@ -6421,6 +6422,9 @@ SYMBOLS.update({k: v for k, v in CONVEYING_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(MANUFACTURING)
 GROUPS.update(MANUFACTURING_GROUPS)
 SYMBOLS.update({k: v for k, v in MANUFACTURING_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(TIMBER)
+GROUPS.update(TIMBER_GROUPS)
+SYMBOLS.update({k: v for k, v in TIMBER_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(UNITOPS)
 GROUPS.update(UNITOPS_GROUPS)
 SYMBOLS.update({k: v for k, v in UNITOPS_SYMBOLS.items() if k not in SYMBOLS})

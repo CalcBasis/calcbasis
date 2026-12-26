@@ -1,0 +1,271 @@
+calculation: mechanical/J-7009
+cases:
+- id: J-7009-V1
+  title: M16 along the grain, loaded end
+  kind: hand_calculation
+  source: 7·16, 1.5·16, 4·16, 2·16; the end distance of 120 mm governs.
+  inputs:
+    diameter: 16 mm
+    load: along
+    length_ratio: 5
+    loaded_end: 'yes'
+    end_distance: 120 mm
+    edge_distance: 40 mm
+    spacing: 80 mm
+    row_spacing: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      min_end_distance:
+        value: 112.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_edge_distance:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_spacing:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_row_spacing:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.933333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7009-V2
+  title: M12 across the grain, m = 4
+  kind: hand_calculation
+  source: r = (5·4 + 10)·12/8 = 45 mm, loaded edge 48 mm.
+  inputs:
+    diameter: 12 mm
+    load: across
+    length_ratio: 4
+    loaded_edge: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      min_end_distance:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_edge_distance:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_spacing:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_row_spacing:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7009-V3
+  title: Slender bolts in two rows 60 mm apart
+  kind: hand_calculation
+  source: 'm = 10: the edge needs 30 mm.'
+  inputs:
+    diameter: 12 mm
+    load: along
+    length_ratio: 10
+    row_spacing: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      min_end_distance:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_edge_distance:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_spacing:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_row_spacing:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7009-V4
+  title: Nails of 4 mm without holes
+  kind: hand_calculation
+  source: Twice the distances.
+  inputs:
+    diameter: 4 mm
+    load: along
+    length_ratio: 5
+    nail_without_hole: 'yes'
+    loaded_end: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      min_end_distance:
+        value: 56.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_edge_distance:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_spacing:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_row_spacing:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7009-V5
+  title: Lag screw of 10 mm in withdrawal
+  kind: hand_calculation
+  source: 4, 1.5, 4 and 4 diameters.
+  inputs:
+    diameter: 10 mm
+    load: withdrawal
+    length_ratio: 8
+  expect:
+    no_warnings: true
+    results:
+      min_end_distance:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_edge_distance:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_spacing:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_row_spacing:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7009-B1
+  title: Across the grain, m = 2
+  kind: boundary
+  source: r = 2.5·d.
+  inputs:
+    diameter: 16 mm
+    load: across
+    length_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      min_end_distance:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_edge_distance:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_spacing:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_row_spacing:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7009-B2
+  title: Across the grain, m = 6
+  kind: boundary
+  source: r = 5·d.
+  inputs:
+    diameter: 16 mm
+    load: across
+    length_ratio: 6
+  expect:
+    no_warnings: true
+    results:
+      min_end_distance:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_edge_distance:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_spacing:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_row_spacing:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7009-B3
+  title: End distance too short
+  kind: boundary
+  source: 100 mm for 112 mm.
+  inputs:
+    diameter: 16 mm
+    load: along
+    length_ratio: 5
+    loaded_end: 'yes'
+    end_distance: 100 mm
+  expect:
+    warnings:
+    - too_close
+    results:
+      min_end_distance:
+        value: 112.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_edge_distance:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_spacing:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-06
+      min_row_spacing:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.12
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7009-R1
+  title: Diameter of zero
+  kind: reject
+  source: It must be positive.
+  inputs:
+    diameter: 0 mm
+    load: along
+    length_ratio: 5
+  expect_error: out_of_scope

@@ -1,0 +1,244 @@
+calculation: mechanical/J-6202
+cases:
+- id: J-6202-V1
+  title: Post in an outer wall
+  kind: hand_calculation
+  source: e_0 = 7.5 mm; all three checks by hand.
+  inputs:
+    wood: other_sawn
+    force: 40 kN
+    moment: 2 kN*m
+    width: 150 mm
+    depth: 150 mm
+    effective_length_depth: 3 m
+    effective_length_width: 3 m
+    compressive_strength: 10 MPa
+    bending_strength: 13 MPa
+  expect:
+    no_warnings: true
+    results:
+      strength_utilization:
+        value: 0.492307692
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.644048937
+        unit: '1'
+        rel_tol: 1.0e-06
+      lateral_utilization:
+        value: 0.478247039
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_depth:
+        value: 0.468677444
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_width:
+        value: 0.468677444
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.588958308
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.644048937
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6202-V2
+  title: Column with an eccentric load
+  kind: hand_calculation
+  source: e_0 = 40 mm and no other moment.
+  inputs:
+    wood: other_sawn
+    force: 40 kN
+    moment: 0 kN*m
+    width: 150 mm
+    depth: 150 mm
+    effective_length_depth: 3 m
+    effective_length_width: 3 m
+    compressive_strength: 10 MPa
+    bending_strength: 13 MPa
+    eccentricity: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      strength_utilization:
+        value: 0.396581197
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.626257496
+        unit: '1'
+        rel_tol: 1.0e-06
+      lateral_utilization:
+        value: 0.427192908
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_depth:
+        value: 0.468677444
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_width:
+        value: 0.468677444
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.60569011
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.626257496
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6202-V3
+  title: Stud held by its sheathing
+  kind: hand_calculation
+  source: 40 by 140 mm of dimension lumber, held every 0.3 m; E_k/f_ck = 6000/18.
+  inputs:
+    wood: dimension
+    force: 6 kN
+    moment: 0.5 kN*m
+    width: 40 mm
+    depth: 140 mm
+    effective_length_depth: 2.7 m
+    effective_length_width: 0.3 m
+    compressive_strength: 11.5 MPa
+    bending_strength: 12 MPa
+    compressive_strength_k: 18 MPa
+    modulus_k: 6000 MPa
+    eccentricity: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      strength_utilization:
+        value: 0.412045253
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.25121393
+        unit: '1'
+        rel_tol: 1.0e-06
+      lateral_utilization:
+        value: 0.202456722
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_depth:
+        value: 0.649427505
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_width:
+        value: 0.924522788
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.571072159
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.412045253
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6202-V4
+  title: Deep member that can tip
+  kind: hand_calculation
+  source: φ_l = 0.6.
+  inputs:
+    wood: other_sawn
+    force: 40 kN
+    moment: 4 kN*m
+    width: 60 mm
+    depth: 300 mm
+    effective_length_depth: 3 m
+    effective_length_width: 1 m
+    compressive_strength: 10 MPa
+    bending_strength: 13 MPa
+    lateral_factor: 0.6
+  expect:
+    no_warnings: true
+    results:
+      strength_utilization:
+        value: 0.615384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.550291454
+        unit: '1'
+        rel_tol: 1.0e-06
+      lateral_utilization:
+        value: 0.826549939
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_depth:
+        value: 0.77917065
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_width:
+        value: 0.559513685
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.518277235
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.826549939
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6202-B1
+  title: Moment beyond the section
+  kind: boundary
+  source: 'No room is left for the force: k is above 1.'
+  inputs:
+    wood: other_sawn
+    force: 40 kN
+    moment: 20 kN*m
+    width: 150 mm
+    depth: 150 mm
+    effective_length_depth: 3 m
+    effective_length_width: 3 m
+    compressive_strength: 10 MPa
+    bending_strength: 13 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      bending_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      strength_utilization:
+        value: 2.95384615
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6202-R1
+  title: Dimension lumber without its modulus
+  kind: reject
+  source: E_k and f_ck are needed.
+  inputs:
+    wood: dimension
+    force: 40 kN
+    moment: 2 kN*m
+    width: 150 mm
+    depth: 150 mm
+    effective_length_depth: 3 m
+    effective_length_width: 3 m
+    compressive_strength: 10 MPa
+    bending_strength: 13 MPa
+  expect_error: missing_input

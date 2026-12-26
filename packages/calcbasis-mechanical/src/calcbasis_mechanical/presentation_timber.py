@@ -1,0 +1,1109 @@
+"""Catalog presentation of timber structures (IDs J-5xxx to J-9xxx).
+
+Kept apart from presentation.py, which merges it in, so that the batches of this domain do not collide with
+edits to the other domains.
+"""
+
+TIMBER_GROUPS = {
+    "timber-material": {
+        "name": "Timber strengths and factors",
+        "name_zh": "木材强度与调整系数",
+        "description": (
+            "Design strengths of timber and wood-based boards with the factors for load duration, "
+            "moisture, size and shared load, and stiffness after creep."
+        ),
+    },
+    "timber-members": {
+        "name": "Timber members",
+        "name_zh": "木构件",
+        "description": (
+            "Timber beams, ties and columns: axial force, bearing across the grain, bending, shear, "
+            "torsion, buckling, notches and deflection."
+        ),
+    },
+    "timber-joints": {
+        "name": "Timber joints to the Chinese code",
+        "name_zh": "木结构连接（国标）",
+        "description": (
+            "Notched joints of roof trusses, bolts, dowels, nails and lag screws, washers and tie rods, "
+            "and punched metal plates to GB 50005."
+        ),
+    },
+    "timber-joints-en": {
+        "name": "Timber joints to Eurocode 5",
+        "name_zh": "木结构连接（欧标）",
+        "description": (
+            "Nails, staples, bolts, dowels and screws in timber to EN 1995-1-1: yield modes, embedment, "
+            "withdrawal, rows, spacing, splitting, block shear and slip."
+        ),
+    },
+}
+
+TIMBER_SYMBOLS = {
+    "k_mod": r"k_{mod}",
+    "γ_M": r"\gamma_{M}",
+    "γ_M,u": r"\gamma_{M,u}",
+    "k_h": r"k_{h}",
+    "k_sys": r"k_{sys}",
+    "ρ_k": r"\rho_{k}",
+    "E_mean": r"E_{mean}",
+    "E_fin": r"E_{fin}",
+    "k_def": r"k_{def}",
+    "r_E": r"r_{E}",
+    "ψ_2": r"\psi_{2}",
+    "A_h": r"A_{h}",
+    "l_1": r"l_{1}",
+    "σ_d": r"\sigma_{d}",
+    "F_Rd": r"F_{Rd}",
+    "A_ef": r"A_{ef}",
+    "k_c,90": r"k_{c,90}",
+    "l_ef": r"l_{ef}",
+    "f_m,y,d": r"f_{m,y,d}",
+    "f_m,z,d": r"f_{m,z,d}",
+    "σ_m,y,d": r"\sigma_{m,y,d}",
+    "σ_m,z,d": r"\sigma_{m,z,d}",
+    "M_Rd": r"M_{Rd}",
+    "k_m": r"k_{m}",
+    "f_v,d": r"f_{v,d}",
+    "k_cr": r"k_{cr}",
+    "τ_d": r"\tau_{d}",
+    "τ_tor,d": r"\tau_{tor,d}",
+    "k_shape": r"k_{shape}",
+    "V_Rd": r"V_{Rd}",
+    "f_0,d": r"f_{0,d}",
+    "σ_0,d": r"\sigma_{0,d}",
+    "U_N": r"U_{N}",
+    "l_y": r"l_{y}",
+    "l_z": r"l_{z}",
+    "f_c,0,d": r"f_{c,0,d}",
+    "f_c,0,k": r"f_{c,0,k}",
+    "E_0,05": r"E_{0,05}",
+    "N_Rd": r"N_{Rd}",
+    "k_c,y": r"k_{c,y}",
+    "k_c,z": r"k_{c,z}",
+    "λ_y": r"\lambda_{y}",
+    "λ_z": r"\lambda_{z}",
+    "λ_rel,y": r"\lambda_{rel,y}",
+    "λ_rel,z": r"\lambda_{rel,z}",
+    "σ_c,0,d": r"\sigma_{c,0,d}",
+    "f_m,k": r"f_{m,k}",
+    "G_0,05": r"G_{0,05}",
+    "U_c": r"U_{c}",
+    "k_crit": r"k_{crit}",
+    "λ_rel,m": r"\lambda_{rel,m}",
+    "σ_m,crit": r"\sigma_{m,crit}",
+    "σ_m,d": r"\sigma_{m,d}",
+    "h_ef": r"h_{ef}",
+    "k_v": r"k_{v}",
+    "G_mean": r"G_{mean}",
+    "w_c": r"w_{c}",
+    "n_inst": r"n_{inst}",
+    "n_net": r"n_{net}",
+    "n_fin": r"n_{fin}",
+    "w_inst": r"w_{inst}",
+    "w_fin": r"w_{fin}",
+    "w_net,fin": r"w_{net,fin}",
+    "w_g": r"w_{g}",
+    "w_q": r"w_{q}",
+    "M_y": r"M_{y}",
+    "M_z": r"M_{z}",
+    "f_ck": r"f_{ck}",
+    "E_k": r"E_{k}",
+    "f_mk": r"f_{mk}",
+    "f_c,90": r"f_{c,90}",
+    "f_cα": r"f_{c\alpha}",
+    "f_c,90,w": r"f_{c,90,w}",
+    "f_c,90,l": r"f_{c,90,l}",
+    "f_c,90,b": r"f_{c,90,b}",
+    "f_m,neg": r"f_{m,neg}",
+    "l_u": r"l_{u}",
+    "l_e": r"l_{e}",
+    "λ_B": r"\lambda_{B}",
+    "λ_m": r"\lambda_{m}",
+    "φ_l": r"\varphi_{l}",
+    "φ_m": r"\varphi_{m}",
+    "φ_x": r"\varphi_{x}",
+    "φ_y": r"\varphi_{y}",
+    "l_x": r"l_{x}",
+    "k_l": r"k_{l}",
+    "λ_lim": r"\lambda_{lim}",
+    "A_n": r"A_{n}",
+    "A_0": r"A_{0}",
+    "W_n": r"W_{n}",
+    "h_n": r"h_{n}",
+    "K_B": r"K_{B}",
+    "K_Zcp": r"K_{Zcp}",
+    "N_c": r"N_{c}",
+    "l_b": r"l_{b}",
+    "M_x": r"M_{x}",
+    "f_mx": r"f_{mx}",
+    "f_my": r"f_{my}",
+    "w_x": r"w_{x}",
+    "w_y": r"w_{y}",
+    "w_lim": r"w_{lim}",
+    "e_0": r"e_{0}",
+    "M_0": r"M_{0}",
+    "N_u": r"N_{u}",
+    "V_u": r"V_{u}",
+    "M_u": r"M_{u}",
+    "q_k": r"q_{k}",
+    "k_b": r"k_{b}",
+    "k_c": r"k_{c}",
+    "k_t": r"k_{t}",
+    "k_90": r"k_{90}",
+    "k_E": r"k_{E}",
+    "σ_c": r"\sigma_{c}",
+    "σ_m": r"\sigma_{m}",
+    "τ_v": r"\tau_{v}",
+    "U_s": r"U_{s}",
+    "U_b": r"U_{b}",
+    "U_y": r"U_{y}",
+    "d_m": r"d_{m}",
+    "h_c": r"h_{c}",
+    "h_c1": r"h_{c1}",
+    "l_v": r"l_{v}",
+    "b_v": r"b_{v}",
+    "A_c": r"A_{c}",
+    "ψ_v": r"\psi_{v}",
+    "V_s": r"V_{s}",
+    "N_b": r"N_{b}",
+    "A_e": r"A_{e}",
+    "f_tb": r"f_{tb}",
+    "N_t": r"N_{t}",
+    "f_es": r"f_{es}",
+    "f_em": r"f_{em}",
+    "f_yk": r"f_{yk}",
+    "k_ep": r"k_{ep}",
+    "t_s": r"t_{s}",
+    "t_m": r"t_{m}",
+    "k_1": r"k_{1}",
+    "k_2": r"k_{2}",
+    "k_3": r"k_{3}",
+    "k_4": r"k_{4}",
+    "k_min": r"k_{min}",
+    "Z_d": r"Z_{d}",
+    "Z_r": r"Z_{r}",
+    "R_e": r"R_{e}",
+    "R_t": r"R_{t}",
+    "f_cu": r"f_{cu}",
+    "f_cb": r"f_{cb}",
+    "f_e": r"f_{e}",
+    "f_e,0": r"f_{e,0}",
+    "f_e,90": r"f_{e,90}",
+    "W_d": r"W_{d}",
+    "W_r": r"W_{r}",
+    "C_eg": r"C_{eg}",
+    "h_d": r"h_{d}",
+    "Z_dα": r"Z_{d\alpha}",
+    "e_1": r"e_{1}",
+    "e_2": r"e_{2}",
+    "e_1u": r"e_{1u}",
+    "e_2u": r"e_{2u}",
+    "l_m": r"l_{m}",
+    "l_s": r"l_{s}",
+    "A_w": r"A_{w}",
+    "t_w": r"t_{w}",
+    "f_s": r"f_{s}",
+    "n_r": r"n_{r}",
+    "N_r": r"N_{r}",
+    "n_s": r"n_{s}",
+    "N_s": r"N_{s}",
+    "N_k": r"N_{k}",
+    "b_t": r"b_{t}",
+    "T_r": r"T_{r}",
+    "T_f": r"T_{f}",
+    "t_r": r"t_{r}",
+    "C_r": r"C_{r}",
+    "V_r1": r"V_{r1}",
+    "V_r2": r"V_{r2}",
+    "T_r1": r"T_{r1}",
+    "T_r2": r"T_{r2}",
+    "C_r1": r"C_{r1}",
+    "C_r2": r"C_{r2}",
+    "l_2": r"l_{2}",
+    "M_r": r"M_{r}",
+    "M_f": r"M_{f}",
+    "w_b": r"w_{b}",
+    "U_v": r"U_{v}",
+    "U_t": r"U_{t}",
+    "k_g": r"k_{g}",
+    "C_m": r"C_{m}",
+    "C_n": r"C_{n}",
+    "C_t": r"C_{t}",
+    "t_1": r"t_{1}",
+    "t_2": r"t_{2}",
+    "f_h": r"f_{h}",
+    "f_h,1": r"f_{h,1}",
+    "f_h,2": r"f_{h,2}",
+    "f_h,0": r"f_{h,0}",
+    "F_ax": r"F_{ax}",
+    "F_v,k": r"F_{v,k}",
+    "F_v,d": r"F_{v,d}",
+    "F_ax,k": r"F_{ax,k}",
+    "F_ax,d": r"F_{ax,d}",
+    "F_v,E": r"F_{v,E}",
+    "F_ax,E": r"F_{ax,E}",
+    "F_J": r"F_{J}",
+    "n_ef": r"n_{ef}",
+    "k_ef": r"k_{ef}",
+    "a_1": r"a_{1}",
+    "a_2": r"a_{2}",
+    "a_3t": r"a_{3t}",
+    "a_3c": r"a_{3c}",
+    "a_4t": r"a_{4t}",
+    "a_4c": r"a_{4c}",
+    "ρ_a": r"\rho_{a}",
+    "ρ_m": r"\rho_{m}",
+    "ρ_m1": r"\rho_{m1}",
+    "ρ_m2": r"\rho_{m2}",
+    "f_u": r"f_{u}",
+    "t_pen": r"t_{pen}",
+    "t_min": r"t_{min}",
+    "d_h": r"d_{h}",
+    "d_1": r"d_{1}",
+    "d_ef": r"d_{ef}",
+    "d_w": r"d_{w}",
+    "f_ax": r"f_{ax}",
+    "f_head": r"f_{head}",
+    "f_tens": r"f_{tens}",
+    "F_90,k": r"F_{90,k}",
+    "F_90,d": r"F_{90,d}",
+    "h_e": r"h_{e}",
+    "w_pl": r"w_{pl}",
+    "L_t": r"L_{t}",
+    "L_v": r"L_{v}",
+    "F_bs,k": r"F_{bs,k}",
+    "F_bs,d": r"F_{bs,d}",
+    "K_ser": r"K_{ser}",
+    "K_u": r"K_{u}",
+    "K_fin": r"K_{fin}",
+    "u_inst": r"u_{inst}",
+    "u_fin": r"u_{fin}",
+    "t_ef": r"t_{ef}",
+    "t_p": r"t_{p}",
+    "f_t0": r"f_{t0}",
+    "b_1": r"b_{1}",
+    "b_2": r"b_{2}",
+    "F_t": r"F_{t}",
+}
+
+TIMBER = {
+    "mechanical/J-5101": {
+        "group": "timber-material",
+        "slug": "j-5101-eurocode-timber-design-strength",
+        "featured_case": "J-5101-V1",
+        "guidance": (
+            "Take the characteristic strength from the strength class of the timber, for example 24 MPa "
+            "in bending for C24. Timber is weaker under a load that stays, so run the calculation once "
+            "with all loads and once with the permanent ones only. Then use the design strength in the "
+            "checks for bending, shear or columns."
+        ),
+        "formulas_latex": [
+            r"f_d = k_{mod} \frac{k f_k}{\gamma_M}",
+            r"k_{mod} \text{ from Table 3.1}, \quad \gamma_M \text{ from Table 2.3}",
+        ],
+    },
+    "mechanical/J-5102": {
+        "group": "timber-material",
+        "slug": "j-5102-timber-size-system-factor",
+        "featured_case": "J-5102-V1",
+        "guidance": (
+            "Use the result for bending or tension only; compression and shear get no size factor. Floor "
+            "joists under a common deck often qualify for the system factor, a single beam does not."
+        ),
+        "formulas_latex": [
+            r"\text{solid:} \quad k_h = \min\left(\left(\frac{150}{h}\right)^{0.2}, 1.3\right) \text{ for } h < 150\,\mathrm{mm}",
+            r"\text{glulam:} \quad k_h = \min\left(\left(\frac{600}{h}\right)^{0.1}, 1.1\right) \text{ for } h < 600\,\mathrm{mm}",
+            r"\text{LVL:} \quad k_h = \min\left(\left(\frac{300}{h}\right)^s, 1.2\right) \text{ in bending}, \; \min\left(\left(\frac{3000}{l}\right)^{s/2}, 1.1\right) \text{ in tension}",
+            r"k = k_h k_{sys}, \quad k_{sys} = 1.1 \text{ with load sharing}",
+        ],
+    },
+    "mechanical/J-5103": {
+        "group": "timber-material",
+        "slug": "j-5103-eurocode-timber-creep-stiffness",
+        "featured_case": "J-5103-V1",
+        "guidance": (
+            "Needed where parts with different creep work together, such as timber with OSB or concrete: "
+            "the part that creeps more sheds load to the other. Check the structure at the start with the "
+            "mean values and at the end with the final ones."
+        ),
+        "formulas_latex": [
+            r"\text{service:} \quad E_{fin} = \frac{E_{mean}}{1 + k_{def}}",
+            r"\text{ultimate:} \quad E_{fin} = \frac{E_{mean}}{1 + \psi_2 k_{def}}",
+            r"k_{def} \text{ from Table 3.2}, \; +1.0 \text{ if wet timber dries under load, doubled for a joint}",
+        ],
+    },
+    "mechanical/J-6401": {
+        "group": "timber-members",
+        "slug": "j-6401-timber-tension-compression-bearing",
+        "featured_case": "J-6401-V1",
+        "guidance": (
+            "Bearing across the grain often decides the support of a timber beam, since the strength "
+            "there is only a tenth of that along the grain. Give the distance to the next load: closer "
+            "than twice the beam depth, the increase is lost. If it does not work, make the support "
+            "longer or put a steel plate on the beam."
+        ),
+        "formulas_latex": [
+            r"\text{along the grain:} \quad \sigma_d = \frac{F}{b h - A_h} \le f_d",
+            r"\text{across the grain:} \quad \sigma_d = \frac{F}{b l_{ef}} \le k_{c,90} f_d",
+            r"l_{ef} = l + \min(30, a, l) + \min(30, l, l_1/2) \quad (\mathrm{mm})",
+            r"k_{c,90} = 1.25, \; 1.5 \text{ (sill: solid, glulam)}, \; 1.5, \; 1.75 \text{ (separate supports) for softwood with } l_1 \ge 2h, \text{ else } 1",
+        ],
+    },
+    "mechanical/J-6403": {
+        "group": "timber-members",
+        "slug": "j-6403-eurocode-timber-bending",
+        "featured_case": "J-6403-V1",
+        "guidance": (
+            "Start the design of a beam here, but expect deflection to decide long beams: check "
+            "mechanical/J-6411 early. A purlin on a sloping roof bends about both axes, so split the load "
+            "into its two parts. Turning the section upright is the cheapest gain, since the capacity "
+            "grows with the square of the depth."
+        ),
+        "formulas_latex": [
+            r"\sigma_{m,y,d} = \frac{6 M_y}{b h^2}, \quad \sigma_{m,z,d} = \frac{6 M_z}{h b^2}",
+            r"\frac{\sigma_{m,y,d}}{f_{m,y,d}} + k_m \frac{\sigma_{m,z,d}}{f_{m,z,d}} \le 1",
+            r"k_m \frac{\sigma_{m,y,d}}{f_{m,y,d}} + \frac{\sigma_{m,z,d}}{f_{m,z,d}} \le 1",
+            r"k_m = 0.7 \text{ for timber}, \; 1.0 \text{ for boards}",
+        ],
+    },
+    "mechanical/J-6404": {
+        "group": "timber-members",
+        "slug": "j-6404-eurocode-timber-shear-torsion",
+        "featured_case": "J-6404-V1",
+        "guidance": (
+            "Shear governs short beams with heavy loads. Drying cracks near the supports are why the code "
+            "counts only two thirds of the width. Torsion comes in where loads hang on one side of a "
+            "beam; better remove it with a changed detail than carry it."
+        ),
+        "formulas_latex": [
+            r"\text{rectangle:} \quad \tau_d = \frac{1.5 V}{k_{cr} b h}, \quad \text{circle:} \quad \tau_d = \frac{4 V}{3 k_{cr} A}",
+            r"\tau_{tor,d} = \frac{T}{\alpha h b^2} \text{ (rectangle, by theory)}, \quad \frac{16 T}{\pi b^3} \text{ (circle)}",
+            r"k_{shape} = \min\left(1 + 0.15\frac{h}{b}, 2\right) \text{ (rectangle)}, \; 1.2 \text{ (circle)}",
+            r"U = \max\left(\frac{\tau_d}{f_{v,d}}, \frac{\tau_{tor,d}}{k_{shape} f_{v,d}}\right)",
+        ],
+    },
+    "mechanical/J-6405": {
+        "group": "timber-members",
+        "slug": "j-6405-timber-bending-axial-section",
+        "featured_case": "J-6405-V1",
+        "guidance": (
+            "Typical for the bottom chord of a truss that carries a ceiling, or a rafter with a tie. For "
+            "tension this check is complete. For compression it covers only the most stressed section, so "
+            "follow with mechanical/J-6406."
+        ),
+        "formulas_latex": [
+            r"\text{tension:} \quad U_N = \frac{\sigma_{0,d}}{f_{0,d}}",
+            r"\text{compression:} \quad U_N = \left(\frac{\sigma_{0,d}}{f_{0,d}}\right)^2",
+            r"U = U_N + \max\left(\frac{\sigma_{m,y,d}}{f_{m,y,d}} + k_m \frac{\sigma_{m,z,d}}{f_{m,z,d}}, \; k_m \frac{\sigma_{m,y,d}}{f_{m,y,d}} + \frac{\sigma_{m,z,d}}{f_{m,z,d}}\right)",
+        ],
+    },
+    "mechanical/J-6406": {
+        "group": "timber-members",
+        "slug": "j-6406-eurocode-timber-column-buckling",
+        "featured_case": "J-6406-V1",
+        "guidance": (
+            "The weak axis nearly always decides, so hold the column in that direction with rails or "
+            "sheathing and give the shorter buckling length. Use a strength and a modulus of the same "
+            "class: 21 MPa and 7400 MPa for C24. The strength for the slenderness is the characteristic "
+            "one, the check itself uses the design value."
+        ),
+        "formulas_latex": [
+            r"\lambda = \frac{l \sqrt{12}}{h}, \quad \lambda_{rel} = \frac{\lambda}{\pi}\sqrt{\frac{f_{c,0,k}}{E_{0,05}}}",
+            r"k = 0.5\left(1 + \beta_c (\lambda_{rel} - 0.3) + \lambda_{rel}^2\right), \quad k_c = \frac{1}{k + \sqrt{k^2 - \lambda_{rel}^2}}",
+            r"\frac{\sigma_{c,0,d}}{k_{c,y} f_{c,0,d}} + \frac{\sigma_{m,y,d}}{f_{m,y,d}} + k_m \frac{\sigma_{m,z,d}}{f_{m,z,d}} \le 1",
+            r"\frac{\sigma_{c,0,d}}{k_{c,z} f_{c,0,d}} + k_m \frac{\sigma_{m,y,d}}{f_{m,y,d}} + \frac{\sigma_{m,z,d}}{f_{m,z,d}} \le 1",
+            r"\text{both } \lambda_{rel} \le 0.3: \; \left(\frac{\sigma_{c,0,d}}{f_{c,0,d}}\right)^2 \text{ in place of the first term}; \quad \beta_c = 0.2 \text{ (solid)}, \; 0.1 \text{ (glulam, LVL)}; \quad k_m = 0.7",
+        ],
+    },
+    "mechanical/J-6407": {
+        "group": "timber-members",
+        "slug": "j-6407-timber-beam-lateral-buckling",
+        "featured_case": "J-6407-V1",
+        "guidance": (
+            "Deep and narrow glulam beams buckle during erection before the roof holds them, so check "
+            "that stage with the full span. In service take the distance between purlins or bracing "
+            "points as the span. Width helps far more than depth here: the critical stress grows with its "
+            "square."
+        ),
+        "formulas_latex": [
+            r"\sigma_{m,d} \le k_{crit} f_{m,y,d}, \quad \lambda_{rel,m} = \sqrt{\frac{f_{m,k}}{\sigma_{m,crit}}}",
+            r"\text{softwood:} \quad \sigma_{m,crit} = \frac{0.78 b^2 E_{0,05}}{h l_{ef}}",
+            r"\text{general:} \quad \sigma_{m,crit} = \frac{\pi \sqrt{E_{0,05} I_z G_{0,05} I_{tor}}}{l_{ef} W_y}",
+            r"k_{crit} = 1 \;(\lambda_{rel,m} \le 0.75), \quad 1.56 - 0.75\lambda_{rel,m} \;(\le 1.4), \quad \frac{1}{\lambda_{rel,m}^2} \text{ (above)}",
+            r"l_{ef} = r l + 2h \text{ (load on the compression edge)}, \; -0.5h \text{ (tension edge)}; \quad r \text{ from Table 6.1}",
+            r"\text{with compression:} \quad \left(\frac{\sigma_{m,d}}{k_{crit} f_{m,y,d}}\right)^2 + U_c \le 1",
+        ],
+    },
+    "mechanical/J-6410": {
+        "group": "timber-members",
+        "slug": "j-6410-eurocode-timber-notched-beam",
+        "featured_case": "J-6410-V1",
+        "guidance": (
+            "A square notch at the bottom opens a crack along the grain and can halve the strength of the "
+            "beam or worse. Keep the support close to the corner, taper the notch, or move it to the top. "
+            "If the beam still fails, hang it in a joist hanger rather than notching it."
+        ),
+        "formulas_latex": [
+            r"\tau_d = \frac{1.5 V}{k_{cr} b h_{ef}} \le k_v f_{v,d}",
+            r"k_v = \min\left(1, \; \frac{k_n\left(1 + \frac{1.1 i^{1.5}}{\sqrt{h}}\right)}{\sqrt{h}\left(\sqrt{\alpha(1 - \alpha)} + 0.8\frac{x}{h}\sqrt{\frac{1}{\alpha} - \alpha^2}\right)}\right)",
+            r"\alpha = \frac{h_{ef}}{h}, \quad k_n = 5 \text{ (solid)}, \; 6.5 \text{ (glulam)}, \; 4.5 \text{ (LVL)}; \quad \text{notch on the opposite side:} \; k_v = 1",
+        ],
+    },
+    "mechanical/J-6411": {
+        "group": "timber-members",
+        "slug": "j-6411-timber-beam-final-deflection",
+        "featured_case": "J-6411-V1",
+        "guidance": (
+            "Deflection decides most floor joists and long roof beams, so begin with it. Under a lasting "
+            "load the sag grows by 60 % in a heated room and triples in the open. A precamber hides the "
+            "sag from permanent load but does not make a floor feel stiffer."
+        ),
+        "formulas_latex": [
+            r"\text{simple:} \quad w = \frac{5 p l^4}{384 E_{mean} I} + \frac{1.2 p l^2}{8 G_{mean} A}",
+            r"\text{cantilever:} \quad w = \frac{p l^4}{8 E_{mean} I} + \frac{1.2 p l^2}{2 G_{mean} A}",
+            r"w_{inst} = w_g + w_q",
+            r"w_{fin} = w_g (1 + k_{def}) + w_q (1 + \psi_2 k_{def}), \quad w_{net,fin} = w_{fin} - w_c",
+            r"\text{limits } \frac{l}{300}, \frac{l}{250}, \frac{l}{150} \text{ (cantilever } \frac{l}{150}, \frac{l}{125}, \frac{l}{75}\text{) unless given}",
+        ],
+    },
+    "mechanical/J-5001": {
+        "group": "timber-material",
+        "slug": "j-5001-gb-sawn-timber-strength",
+        "featured_case": "J-5001-V1",
+        "guidance": (
+            "These are design values: the partial factor is already inside, so do not divide again. They "
+            "hold for 50 years, dry use and normal loads. For logs, wet timber, use in the open or "
+            "permanent load alone, take the factors from mechanical/J-5002."
+        ),
+        "formulas_latex": [
+            r"f = k f_{\text{table}} \quad \text{(Table 4.3.1-3)}",
+        ],
+    },
+    "mechanical/J-5002": {
+        "group": "timber-material",
+        "slug": "j-5002-gb-timber-strength-adjustment",
+        "featured_case": "J-5002-V1",
+        "guidance": (
+            "Run it once for the full load and once with permanent load alone if that load dominates; the "
+            "second check has a factor of 0.8. Multiply each table strength with its own factor. Timber "
+            "of the TC and TB grades has no factor for snow or wind, while dimension lumber and glulam "
+            "have."
+        ),
+        "formulas_latex": [
+            r"\text{each factor is the product of the ones that apply}",
+            r"\text{strength: open air } 0.9, \text{ heat } 0.8, \text{ permanent load } 0.8, \text{ structure } 0.9, \text{ short situation } 1.2",
+            r"\text{modulus: open air } 0.85, \text{ heat } 0.8, \text{ permanent load } 0.8",
+            r"\text{life: } 1.1, \; 1.05, \; 1.0, \; 0.9 \text{ for } 5, 25, 50, 100 \text{ years}",
+            r"k_d = 0.83 + 0.17\rho \le 1; \quad \text{snow } 0.83, \text{ wind } 0.91 \text{ (dimension lumber, engineered timber)}",
+        ],
+    },
+    "mechanical/J-5003": {
+        "group": "timber-material",
+        "slug": "j-5003-bearing-angle-to-grain",
+        "featured_case": "J-5003-V1",
+        "guidance": (
+            "Used for the notched joint between the rafter and the tie of a truss, where the angle is the "
+            "slope of the rafter. The strength falls fast between 20° and 60°, so a steep rafter needs a "
+            "deeper notch."
+        ),
+        "formulas_latex": [
+            r"\alpha \le 10^\circ: \quad f_{c\alpha} = f_c",
+            r"\alpha > 10^\circ: \quad f_{c\alpha} = \frac{f_c}{1 + \left(\frac{f_c}{f_{c,90}} - 1\right)\frac{\alpha - 10^\circ}{80^\circ}\sin\alpha}",
+        ],
+    },
+    "mechanical/J-5004": {
+        "group": "timber-material",
+        "slug": "j-5004-chinese-dimension-lumber-strength",
+        "featured_case": "J-5004-V1",
+        "guidance": (
+            "For joists, studs and rafters of light timber frames from Chinese mills. The strengths in "
+            "the table are for a depth of 285 mm, so smaller sections gain up to half in bending and "
+            "tension. Larch is stiffer than fir, but its lower grades are weak in tension."
+        ),
+        "formulas_latex": [
+            r"f = k_{size} f_{\text{table}} \quad \text{(Tables 4.3.4 and 4.3.9-3)}",
+        ],
+    },
+    "mechanical/J-5005": {
+        "group": "timber-material",
+        "slug": "j-5005-gb-glulam-design-strength",
+        "featured_case": "J-5005-V1",
+        "guidance": (
+            "Beams usually take a symmetric layup with strong outer layers, columns and ties one with "
+            "equal layers. An asymmetric beam is weaker upside down, so mark its top and check any moment "
+            "over a support with the lower value."
+        ),
+        "formulas_latex": [
+            r"\text{strengths from Tables 4.3.6-1 to 4.3.6-5}",
+            r"\text{load on the narrow edges of TCYD and TCYF:} \quad 0.7 f_m, \; 0.9 E",
+        ],
+    },
+    "mechanical/J-6001": {
+        "group": "timber-members",
+        "slug": "j-6001-gb-timber-tension-member",
+        "featured_case": "J-6001-V1",
+        "guidance": (
+            "Holes that are staggered along the grain still count together if they lie within 150 mm, "
+            "since the crack jumps from one to the next. In a truss, check the tie at the notched joint "
+            "of the support, where the notch and the safety bolt both take from the section."
+        ),
+        "formulas_latex": [
+            r"\frac{N}{A_n} \le f_t",
+            r"A_n = b (h - d)",
+        ],
+    },
+    "mechanical/J-6002": {
+        "group": "timber-members",
+        "slug": "j-6002-gb-timber-column",
+        "featured_case": "J-6002-V1",
+        "guidance": (
+            "The stability factor depends only on the slenderness and the group of the timber, so for "
+            "sawn timber and logs no characteristic strength is needed. For a log, take the diameter at "
+            "mid-height: it grows by about 9 mm per metre from the thin end."
+        ),
+        "formulas_latex": [
+            r"\frac{N}{A_n} \le f_c, \quad \frac{N}{\varphi A_0} \le f_c",
+            r"\lambda = \frac{l_0}{i}, \quad \lambda_c = c_c\sqrt{\frac{\beta E_k}{f_{ck}}}",
+            r"\lambda > \lambda_c: \quad \varphi = \frac{a_c \pi^2 \beta E_k}{\lambda^2 f_{ck}}",
+            r"\lambda \le \lambda_c: \quad \varphi = \frac{1}{1 + \frac{\lambda^2 f_{ck}}{b_c \pi^2 \beta E_k}}",
+            r"A_0 = A, \; 0.9A \text{ (notch inside)}, \; A_n \text{ (notches on both edges)}",
+        ],
+    },
+    "mechanical/J-6003": {
+        "group": "timber-members",
+        "slug": "j-6003-timber-column-slenderness",
+        "featured_case": "J-6003-V1",
+        "guidance": (
+            "Most timber columns count as pinned at both ends. The factors are a little above the ones of "
+            "theory, since no real end is fully fixed. Run it for both directions and carry the two "
+            "effective lengths to mechanical/J-6002."
+        ),
+        "formulas_latex": [
+            r"l_0 = k_l l, \quad \lambda = \frac{l_0}{i} \le \lambda_{lim}",
+            r"k_l = 0.65, \; 0.8, \; 1.0, \; 1.2, \; 2.1, \; 2.4 \text{ in the order of the choices}",
+            r"i = \frac{h}{\sqrt{12}} \text{ (rectangle)}, \; \frac{h}{4} \text{ (circle)}",
+            r"\lambda_{lim} = 120 \text{ (main)}, \; 150 \text{ (other)}, \; 200 \text{ (bracing)}",
+        ],
+    },
+    "mechanical/J-6007": {
+        "group": "timber-members",
+        "slug": "j-6007-gb-timber-bearing",
+        "featured_case": "J-6007-V1",
+        "guidance": (
+            "Beams on narrow supports often fail this check first, since timber is weak across the grain. "
+            "A longer support helps directly; a steel plate helps only if it is stiff enough to spread "
+            "the load."
+        ),
+        "formulas_latex": [
+            r"\frac{N_c}{b l_b K_B K_{Zcp}} \le f_{c,90} \text{ (across the grain)}",
+            r"\frac{N_c}{b l_b} \le f_{c\alpha} \text{ (at an angle)}",
+            r"f_{c\alpha} = \frac{f_c}{1 + \left(\frac{f_c}{f_{c,90}} - 1\right)\frac{\alpha - 10^\circ}{80^\circ}\sin\alpha}, \quad f_c \text{ up to } 10^\circ",
+            r"K_B \text{ from Table 5.2.8-1}, \quad K_{Zcp} = 1 + 0.15(r - 1), \; 1 \text{ to } 1.15",
+        ],
+    },
+    "mechanical/J-6101": {
+        "group": "timber-members",
+        "slug": "j-6101-gb-timber-beam-bending",
+        "featured_case": "J-6101-V1",
+        "guidance": (
+            "Beams up to four times as deep as wide need no check for lateral stability. For deeper ones, "
+            "purlins and decks do double duty: they raise the allowed ratio and shorten the free length. "
+            "In practice deflection often sets the depth, so see mechanical/J-6104 as well."
+        ),
+        "formulas_latex": [
+            r"\frac{M}{W_n} \le f_m, \quad \frac{M}{\varphi_l W_n} \le f_m",
+            r"\lambda_B = \sqrt{\frac{l_e h}{b^2}} \le 50, \quad \lambda_m = 0.9\sqrt{\frac{\beta E_k}{f_{mk}}}",
+            r"\lambda_B > \lambda_m: \quad \varphi_l = \frac{0.7 \beta E_k}{\lambda_B^2 f_{mk}}",
+            r"\lambda_B \le \lambda_m: \quad \varphi_l = \frac{1}{1 + \frac{\lambda_B^2 f_{mk}}{4.9 \beta E_k}}",
+            r"\varphi_l = 1 \text{ for } \frac{h}{b} \text{ up to } 4 \text{ (none)}, \; 5 \text{ (purlins)}, \; 6.5 \text{ (decked)}, \; 7.5 \text{ (decked and blocked)}, \; 9 \text{ (both edges)}",
+        ],
+    },
+    "mechanical/J-6102": {
+        "group": "timber-members",
+        "slug": "j-6102-gb-timber-beam-shear",
+        "featured_case": "J-6102-V1",
+        "guidance": (
+            "Shear seldom governs a long beam, so the standard asks for it mainly on short spans and with "
+            "large loads near the supports. The load next to the support runs into it directly through "
+            "the timber, which is why it does not count."
+        ),
+        "formulas_latex": [
+            r"\frac{V S}{I b} \le f_v: \quad \tau_v = \frac{1.5 V_d}{b h} \text{ (rectangle)}, \; \frac{16 V_d}{3 \pi b^2} \text{ (circle)}",
+            r"V_d = V + q\left(\frac{l}{2} - h\right), \text{ load on the top face}",
+        ],
+    },
+    "mechanical/J-6103": {
+        "group": "timber-members",
+        "slug": "j-6103-gb-notched-timber-beam",
+        "featured_case": "J-6103-V1",
+        "guidance": (
+            "The capacity falls with the cube of the net depth: a notch of a quarter leaves only 42 % of "
+            "the shear capacity. Use the full shear force here, also from load close to the support."
+        ),
+        "formulas_latex": [
+            r"\frac{3 V}{2 b h_n}\left(\frac{h}{h_n}\right)^2 \le f_v",
+            r"\frac{h - h_n}{h} \le \frac{1}{4} \text{ (sawn)}, \; \frac{1}{10} \text{ (glulam)}",
+        ],
+    },
+    "mechanical/J-6104": {
+        "group": "timber-members",
+        "slug": "j-6104-gb-timber-beam-deflection",
+        "featured_case": "J-6104-V1",
+        "guidance": (
+            "Use the characteristic loads here, not the design loads. For long floor beams and purlins "
+            "this check decides the depth. The stiffness grows with the cube of the depth, so a little "
+            "more depth helps a lot."
+        ),
+        "formulas_latex": [
+            r"w = \frac{5 q_k l^4}{384 E I} + \frac{P l^3}{48 E I} \le w_{lim}",
+            r"\text{log:} \quad I = \frac{\pi d_m^4}{64}, \quad d_m = b + 9\,\mathrm{mm/m} \cdot \frac{l}{2}",
+            r"w_{lim} = \frac{l}{n}; \quad n = 200, 250 \text{ (purlin up to 3.3 m, above)}, \; 150 \text{ (rafter)}, \; 250 \text{ (ceiling, floor)}, \; 360, 250 \text{ (stud)}, \; 120, 180, 240 \text{ (roof beam)}",
+        ],
+    },
+    "mechanical/J-6105": {
+        "group": "timber-members",
+        "slug": "j-6105-gb-timber-purlin-biaxial",
+        "featured_case": "J-6105-V1",
+        "guidance": (
+            "On a steep roof the weak axis takes a growing share, so a square section can beat a tall "
+            "one. Sag rods or a stiff deck cut the bending along the roof. Snow and tiles are vertical "
+            "loads; give them per metre of purlin, after the slope has been taken into account."
+        ),
+        "formulas_latex": [
+            r"M_x = \frac{q l^2 \cos\alpha}{8}, \quad M_y = \frac{q l^2 \sin\alpha}{8}",
+            r"\frac{M_x}{W_{nx} f_{mx}} + \frac{M_y}{W_{ny} f_{my}} \le 1",
+            r"w = \sqrt{w_x^2 + w_y^2} \le \frac{l}{200} \text{ up to 3.3 m}, \; \frac{l}{250} \text{ above}",
+        ],
+    },
+    "mechanical/J-6201": {
+        "group": "timber-members",
+        "slug": "j-6201-gb-timber-tension-bending",
+        "featured_case": "J-6201-V1",
+        "guidance": (
+            "The usual case is a bottom chord with a ceiling hung between the joints. A notch at the "
+            "joint also shifts the centre of the net section by half its depth: enter that as the "
+            "eccentricity, or place the support so that the forces meet on the net axis."
+        ),
+        "formulas_latex": [
+            r"\frac{N}{A_n f_t} + \frac{M}{W_n f_m} \le 1",
+            r"A_n = b (h - d), \quad W_n = \frac{b (h - d)^2}{6} \text{ (cut from one edge)}",
+        ],
+    },
+    "mechanical/J-6202": {
+        "group": "timber-members",
+        "slug": "j-6202-gb-timber-beam-column",
+        "featured_case": "J-6202-V1",
+        "guidance": (
+            "Use it for posts in outer walls with wind, top chords with purlins between the joints, and "
+            "columns with a load off centre. Sheathing that holds a wall stud in the plane of the wall "
+            "allows a short effective length there. If the buckling check fails by a little, more depth "
+            "helps most."
+        ),
+        "formulas_latex": [
+            r"\frac{N}{A f_c} + \frac{M_0 + N e_0}{W f_m} \le 1",
+            r"\frac{N}{\varphi_x \varphi_m A} \le f_c, \quad \varphi_m = (1 - k)^2 (1 - k_0)",
+            r"k = \frac{N e_0 + M_0}{W f_m\left(1 + \sqrt{\frac{N}{A f_c}}\right)}, \quad k_0 = \frac{N e_0}{W f_m\left(1 + \sqrt{\frac{N}{A f_c}}\right)}",
+            r"\frac{N}{\varphi_y A f_c} + \left(\frac{M_0 + N e_0}{\varphi_l W f_m}\right)^2 \le 1",
+        ],
+    },
+    "mechanical/J-7001": {
+        "group": "timber-joints",
+        "slug": "j-7001-single-step-joint",
+        "featured_case": "J-7001-V1",
+        "guidance": (
+            "Shear at the end of the chord fails suddenly, so it deserves more reserve than bearing. A "
+            "length beyond 8 times the notch does not count. If one step is not enough, go to two steps "
+            "before you cut deeper than a third of the chord."
+        ),
+        "formulas_latex": [
+            r"\frac{N}{A_c} \le f_{c\alpha}, \quad A_c = \frac{b_v h_c}{\cos\alpha}",
+            r"\frac{N\cos\alpha}{l_v b_v} \le \psi_v f_v, \quad l_v \le 8 h_c",
+            r"\psi_v = 0.95,\; 0.89,\; 0.77,\; 0.70,\; 0.64 \text{ for } l_v/h_c = 4.5,\; 5,\; 6,\; 7,\; 8",
+        ],
+    },
+    "mechanical/J-7002": {
+        "group": "timber-joints",
+        "slug": "j-7002-double-step-joint",
+        "featured_case": "J-7002-V1",
+        "guidance": (
+            "Two steps share the bearing and give a longer shear plane, so the joint carries far more "
+            "than one step of the same depth. The gain only comes true if both faces fit tightly, so it "
+            "asks for careful work."
+        ),
+        "formulas_latex": [
+            r"\frac{N}{A_c} \le f_{c\alpha}, \quad A_c = \frac{b_v (h_{c1} + h_c)}{\cos\alpha}",
+            r"\frac{N\cos\alpha}{l_v b_v} \le \psi_v f_v, \quad l_v \le 10 h_c",
+            r"\psi_v = 1.0,\; 0.93,\; 0.85,\; 0.71 \text{ for } l_v/h_c = 6,\; 7,\; 8,\; 10",
+        ],
+    },
+    "mechanical/J-7003": {
+        "group": "timber-joints",
+        "slug": "j-7003-step-joint-safety-bolt",
+        "featured_case": "J-7003-V1",
+        "guidance": (
+            "The flatter the strut, the larger the pull: at 20° it is 0.84 of the force in the strut, at "
+            "30° it is 0.58. Size the washer below the nut with mechanical/J-7013."
+        ),
+        "formulas_latex": [
+            r"N_b = N\tan(60^\circ - \alpha)",
+            r"N_b \le 1.25 f_{tb}\, n A_e",
+        ],
+    },
+    "mechanical/J-7004": {
+        "group": "timber-joints",
+        "slug": "j-7004-gb-dowel-type-fastener",
+        "featured_case": "J-7004-V1",
+        "guidance": (
+            "Mode IV, with two hinges in the fastener, gives a tough joint; aim for it with thick members "
+            "and slender fasteners. Modes I and II mean that the timber is too thin for the diameter, so "
+            "more thin bolts do better than a few thick ones."
+        ),
+        "formulas_latex": [
+            r"Z_d = C_m C_n C_t k_g\, k_{min} t_s d f_{es}",
+            r"R_e = \frac{f_{em}}{f_{es}}, \quad R_t = \frac{t_m}{t_s}",
+            r"k_1 = \frac{\min(R_e R_t, 1)}{\gamma_1} \text{ (single)}, \quad \frac{\min(R_e R_t, 2)}{2\gamma_1} \text{ (double)}",
+            r"k_2 = \frac{\sqrt{R_e + 2R_e^2(1 + R_t + R_t^2) + R_t^2 R_e^3} - R_e(1 + R_t)}{\gamma_2 (1 + R_e)} \text{ (single)}",
+            r"k_{3m} = \frac{R_t R_e}{\gamma_3 (1 + 2R_e)}\left[\sqrt{2(1 + R_e) + \frac{1.647(1 + 2R_e)k_{ep}f_{yk}d^2}{3R_e R_t^2 f_{es}t_s^2}} - 1\right] \text{ (single)}",
+            r"k_{3s} = \frac{R_e}{\gamma_3 (2 + R_e)}\left[\sqrt{\frac{2(1 + R_e)}{R_e} + \frac{1.647\,c\,k_{ep}f_{yk}d^2}{3R_e f_{es}t_s^2}} - 1\right], \quad c = \min(1 + 2R_e,\; 2 + R_e)",
+            r"k_4 = \frac{d}{\gamma_4 t_s}\sqrt{\frac{1.647 R_e k_{ep} f_{yk}}{3(1 + R_e)f_{es}}}",
+        ],
+    },
+    "mechanical/J-7005": {
+        "group": "timber-joints",
+        "slug": "j-7005-gb-embedment-strength",
+        "featured_case": "J-7005-V1",
+        "guidance": (
+            "Run it once for each member of the joint. Across the grain a thick bolt gets much less "
+            "strength than a thin one, while along the grain the diameter does not matter."
+        ),
+        "formulas_latex": [
+            r"d \ge 6 \text{ mm}: \quad f_{e,0} = 77G, \quad f_{e,90} = \frac{212 G^{1.45}}{\sqrt{d}}",
+            r"f_e = \frac{f_{e,0} f_{e,90}}{f_{e,0}\sin^2\alpha + f_{e,90}\cos^2\alpha}",
+            r"d < 6 \text{ mm}: \quad f_e = 115 G^{1.84}",
+            r"\text{steel: } f_e = 1.1 f_{cb}; \quad \text{concrete: } f_e = 1.57 f_{cu}",
+        ],
+    },
+    "mechanical/J-7008": {
+        "group": "timber-joints",
+        "slug": "j-7008-lag-screw-withdrawal",
+        "featured_case": "J-7008-V1",
+        "guidance": (
+            "The capacity grows in step with the length of the thread, so a longer screw helps more than "
+            "a thicker one. Avoid screws in end grain for lasting pull: the standard allows only three "
+            "quarters."
+        ),
+        "formulas_latex": [
+            r"W_r = 43.2 G^{3/2} d^{3/4}",
+            r"W_d = C_m C_t k_g C_{eg} W_r, \quad C_{eg} = 0.75 \text{ along the grain}",
+            r"Z_{d\alpha} = \frac{W_d h_d Z_d}{W_d h_d\cos^2\alpha + Z_d\sin^2\alpha}",
+        ],
+    },
+    "mechanical/J-7009": {
+        "group": "timber-joints",
+        "slug": "j-7009-gb-timber-fastener-spacing",
+        "featured_case": "J-7009-V1",
+        "guidance": (
+            "The end distance of 7 diameters on the loaded side is the one that is most often missed: "
+            "with a 16 mm bolt it is 112 mm. Nails that are driven without a hole split the timber more "
+            "easily and need twice the space."
+        ),
+        "formulas_latex": [
+            r"\text{along: } e_1 = 7d \text{ (loaded) or } 4d, \; e_2 = 1.5d, \text{ for } m > 6 \text{ also } r/2, \; s = 4d, \; r = 2d",
+            r"\text{across: } e_1 = 4d, \; e_2 = 4d \text{ (loaded) or } 1.5d, \; s = 4d, \; r = 2.5d \; (m \le 2), \; \tfrac{(5m + 10)d}{8}, \; 5d \; (m \ge 6)",
+            r"\text{withdrawal: } e_1 = 4d, \; e_2 = 1.5d, \; s = r = 4d",
+        ],
+    },
+    "mechanical/J-7013": {
+        "group": "timber-joints",
+        "slug": "j-7013-timber-tie-rod-washer",
+        "featured_case": "J-7013-V1",
+        "guidance": (
+            "Timber is weak across the grain, so the washer is often much larger than one for steelwork. "
+            "The thickness depends only on the force, not on the side: round both up to a plate you can "
+            "buy."
+        ),
+        "formulas_latex": [
+            r"N \le k\, n A_e f_t, \quad k = 1 \text{ (one rod)}, \; 0.85 \text{ (two rods)}",
+            r"A_w = \frac{N}{n f_{c\alpha}}, \quad b = \sqrt{A_w + \frac{\pi d^2}{4}}",
+            r"t_w = \sqrt{\frac{N}{2 n f_s}}",
+        ],
+    },
+    "mechanical/J-7101": {
+        "group": "timber-joints",
+        "slug": "j-7101-truss-plate-teeth",
+        "featured_case": "J-7101-V1",
+        "guidance": (
+            "Check each member of a joint with its own area and force. Where chords in compression are "
+            "spliced, the teeth on each side must still carry 65 % of the force (6.3.13). Afterwards "
+            "check the steel with mechanical/J-7102 and J-7103 and the slip with J-7104."
+        ),
+        "formulas_latex": [
+            r"N_r = n_r k_h A",
+            r"\text{heel: } k_h = 0.85 - 0.05(12\tan\alpha - 2), \; 0.65 \le k_h \le 0.85; \quad \text{else } k_h = 1",
+        ],
+    },
+    "mechanical/J-7102": {
+        "group": "timber-joints",
+        "slug": "j-7102-truss-plate-tension",
+        "featured_case": "J-7102-V1",
+        "guidance": (
+            "A plate wider than the chord gains little without a filler: only 13 mm count. Place the "
+            "splice at a joint, where a web acts as filler, if the chord needs a wide plate."
+        ),
+        "formulas_latex": [
+            r"T_r = k t_r b_t",
+            r"w \le h: \quad b_t = w, \; k = 1",
+            r"w > h: \quad b_t = h + x, \; x = \min(w - h,\; 13 \text{ mm or with filler } 89 \text{ mm})",
+            r"\text{filler and } x > 25 \text{ mm}: \quad k = k_1 + k_2\frac{x}{h}",
+        ],
+    },
+    "mechanical/J-7103": {
+        "group": "timber-joints",
+        "slug": "j-7103-truss-plate-shear",
+        "featured_case": "J-7103-V1",
+        "guidance": (
+            "For shear along the heel joint or a chord leave the angle at 0 and give one line. For a web "
+            "in tension at the chord give both lines around its corner. The shear strength changes with "
+            "the direction of the slots, so read the table of the maker for each line."
+        ),
+        "formulas_latex": [
+            r"C_r = C_{r1} l_1 + C_{r2} l_2",
+            r"C_{r1} = V_{r1} + \frac{\theta}{90^\circ}(T_{r1} - V_{r1})",
+            r"C_{r2} = T_{r2} + \frac{\theta}{90^\circ}(V_{r2} - T_{r2})",
+            r"\text{pure shear: } V_r = V_{r1} l_1",
+        ],
+    },
+    "mechanical/J-7104": {
+        "group": "timber-joints",
+        "slug": "j-7104-truss-plate-slip",
+        "featured_case": "J-7104-V1",
+        "guidance": (
+            "Use the characteristic loads here and the design loads for mechanical/J-7101. The factor for "
+            "the heel joint does not apply to slip."
+        ),
+        "formulas_latex": [
+            r"N_s = n_s A \ge N_k",
+        ],
+    },
+    "mechanical/J-7105": {
+        "group": "timber-joints",
+        "slug": "j-7105-truss-plate-bending",
+        "featured_case": "J-7105-V1",
+        "guidance": (
+            "Splices belong near the points of zero moment, about a quarter of the panel length from a "
+            "joint. If the neutral axis leaves the plate, a wider plate brings it back faster than a "
+            "thicker one."
+        ),
+        "formulas_latex": [
+            r"M_r = 0.27 t_r (0.5 w_b + y)^2 + 0.18 b f_c (0.5h - y)^2 - T_f y",
+            r"y = \frac{0.25 b h f_c + 1.85 T_f - 0.5 w_b t_r}{t_r + 0.5 b f_c}",
+            r"w_b = k b_t, \quad M_r \ge M_f, \quad t_r w_b \ge T_f",
+        ],
+    },
+    "mechanical/J-7201": {
+        "group": "timber-joints-en",
+        "slug": "j-7201-timber-timber-dowel-joint",
+        "featured_case": "J-7201-V1",
+        "guidance": (
+            "Aim for mode (f) or (k): two hinges per plane give a tough joint. If a mode with crushing "
+            "governs, use thinner fasteners or thicker members. The force along a row of fasteners counts "
+            "only with the effective number, not the full one."
+        ),
+        "formulas_latex": [
+            r"\beta = \frac{f_{h,2}}{f_{h,1}}",
+            r"\text{single: (a) } f_{h,1} t_1 d, \quad \text{(b) } f_{h,2} t_2 d",
+            r"\text{(c) } \frac{f_{h,1}t_1 d}{1+\beta}\left[\sqrt{\beta + 2\beta^2\left(1 + \frac{t_2}{t_1} + \frac{t_2^2}{t_1^2}\right) + \beta^3\frac{t_2^2}{t_1^2}} - \beta\left(1 + \frac{t_2}{t_1}\right)\right] + \frac{F_{ax}}{4}",
+            r"\text{(d), (j) } 1.05\frac{f_{h,1}t_1 d}{2+\beta}\left[\sqrt{2\beta(1+\beta) + \frac{4\beta(2+\beta)M_y}{f_{h,1}d t_1^2}} - \beta\right] + \frac{F_{ax}}{4}",
+            r"\text{(e) } 1.05\frac{f_{h,1}t_2 d}{1+2\beta}\left[\sqrt{2\beta^2(1+\beta) + \frac{4\beta(1+2\beta)M_y}{f_{h,1}d t_2^2}} - \beta\right] + \frac{F_{ax}}{4}",
+            r"\text{(f), (k) } 1.15\sqrt{\frac{2\beta}{1+\beta}}\sqrt{2M_y f_{h,1}d} + \frac{F_{ax}}{4}",
+            r"\text{double: (g) } f_{h,1}t_1 d, \quad \text{(h) } 0.5 f_{h,2}t_2 d",
+        ],
+    },
+    "mechanical/J-7202": {
+        "group": "timber-joints-en",
+        "slug": "j-7202-steel-timber-dowel-joint",
+        "featured_case": "J-7202-V1",
+        "guidance": (
+            "A plate slotted into the timber with dowels is the usual strong joint: it has two shear "
+            "planes per dowel and hides the steel from fire. A thick plate holds the head of the fastener "
+            "and can bring up to 40 % more than a thin one."
+        ),
+        "formulas_latex": [
+            r"\text{thin plate } (t_p \le 0.5d): \text{ (a) } 0.4 f_h t_1 d, \quad \text{(b) } 1.15\sqrt{2M_y f_h d} + \frac{F_{ax}}{4}",
+            r"\text{thick plate } (t_p \ge d) \text{ or inner plate: (c), (f) } f_h t_1 d",
+            r"\text{(d), (g) } f_h t_1 d\left[\sqrt{2 + \frac{4M_y}{f_h d t_1^2}} - 1\right] + \frac{F_{ax}}{4}",
+            r"\text{(e), (h) } 2.3\sqrt{M_y f_h d} + \frac{F_{ax}}{4}",
+            r"\text{outer plates: (j), (l) } 0.5 f_h t_1 d, \quad \text{(k) thin } 1.15\sqrt{2M_y f_h d} + \frac{F_{ax}}{4}, \quad \text{(m) thick } 2.3\sqrt{M_y f_h d} + \frac{F_{ax}}{4}",
+            r"0.5d < t_p < d: \text{ straight line between thin and thick}",
+        ],
+    },
+    "mechanical/J-7203": {
+        "group": "timber-joints-en",
+        "slug": "j-7203-nail-embedment-yield-moment",
+        "featured_case": "J-7203-V1",
+        "guidance": (
+            "Take embedment and yield moment into mechanical/J-7201 or J-7202. The row counts only for a "
+            "force along the grain; if you stagger neighbouring nails by one diameter, every nail counts "
+            "in full."
+        ),
+        "formulas_latex": [
+            r"\text{timber: } f_h = 0.082\rho_k d^{-0.3}, \text{ predrilled } 0.082(1 - 0.01d)\rho_k",
+            r"\text{plywood } 0.11\rho_k d^{-0.3}, \quad \text{hardboard } 30 d^{-0.3}t^{0.6}, \quad \text{particleboard } 65 d^{-0.7}t^{0.1}",
+            r"M_y = 0.3 f_u d^{2.6} \text{ (round)}, \; 0.45 f_u d^{2.6} \text{ (square)}",
+            r"n_{ef} = n^{k_{ef}}, \quad k_{ef} = 0.5,\; 0.7,\; 0.85,\; 1 \text{ for } a_1 = 4d,\; 7d,\; 10d,\; 14d",
+            r"t_{min} = \max\left(7d,\; (13d - 30)\frac{\rho_k}{400}\right)",
+        ],
+    },
+    "mechanical/J-7204": {
+        "group": "timber-joints-en",
+        "slug": "j-7204-nail-withdrawal-combined-load",
+        "featured_case": "J-7204-V1",
+        "guidance": (
+            "Smooth nails lose their grip as the timber dries, so use ring nails or screws wherever a "
+            "pull lasts. The characteristic capacity also gives the rope effect in mechanical/J-7201: "
+            "enter it there as axial_capacity."
+        ),
+        "formulas_latex": [
+            r"\text{threaded: } F_{ax,k} = \min(f_{ax} d t_{pen},\; f_{head}d_h^2)",
+            r"\text{smooth: } F_{ax,k} = \min(f_{ax} d t_{pen},\; f_{ax} d t + f_{head}d_h^2)",
+            r"\text{smooth: } f_{ax} = 20 \cdot 10^{-6}\rho_k^2, \quad f_{head} = 70 \cdot 10^{-6}\rho_k^2",
+            r"\text{short: smooth below } 12d \text{ times } \frac{t_{pen}}{4d} - 2, \text{ threaded below } 8d \text{ times } \frac{t_{pen}}{2d} - 3",
+            r"\text{smooth: } \frac{F_{ax,E}}{F_{ax,d}} + \frac{F_{v,E}}{F_{v,d}} \le 1; \quad \text{threaded: the sum of the squares}",
+        ],
+    },
+    "mechanical/J-7205": {
+        "group": "timber-joints-en",
+        "slug": "j-7205-staples-in-timber",
+        "featured_case": "J-7205-V1",
+        "guidance": (
+            "Take one leg into mechanical/J-7201 as a round nail and multiply the result by the number of "
+            "legs from here. Set the crown across the grain or at a steep angle to it, otherwise a staple "
+            "loses 30 %."
+        ),
+        "formulas_latex": [
+            r"d = \sqrt{b_1 b_2}",
+            r"M_y = 240 d^{2.6}, \quad f_h = 0.082\rho_k d^{-0.3}",
+            r"k = 2 \text{ for } \theta > 30^\circ, \; 1.4 \text{ for } \theta \le 30^\circ",
+            r"a_1 = (10 + 5\cos\alpha)d \text{ for } \theta \ge 30^\circ, \; (15 + 5\cos\alpha)d \text{ below}",
+            r"a_2 = 15d, \; a_{3t} = (15 + 5\cos\alpha)d, \; a_{4t} = (15 + 5\sin\alpha)d, \text{ unloaded end } 15d, \text{ unloaded edge } 10d",
+        ],
+    },
+    "mechanical/J-7206": {
+        "group": "timber-joints-en",
+        "slug": "j-7206-bolt-embedment-effective-number",
+        "featured_case": "J-7206-V1",
+        "guidance": (
+            "Take the results into mechanical/J-7201 or J-7202. Bolts in a long row share the force "
+            "badly: ten bolts at a spacing of 5 diameters work like about six. More rows with fewer bolts "
+            "help more than longer rows."
+        ),
+        "formulas_latex": [
+            r"f_{h,0} = 0.082(1 - 0.01d)\rho_k",
+            r"f_h = \frac{f_{h,0}}{k_{90}\sin^2\alpha + \cos^2\alpha}",
+            r"k_{90} = 1.35,\; 1.30,\; 0.90 + 0.015d \text{ (softwood, LVL, hardwood)}",
+            r"M_y = 0.3 f_u d^{2.6}",
+            r"n_{ef} = \min\left(n,\; n^{0.9}\sqrt[4]{\frac{a_1}{13d}}\right) \text{ along the grain, } n \text{ across it}",
+            r"F_{ax,k} = \min(3 f_{c,90}A_w,\; \text{tension capacity})",
+        ],
+    },
+    "mechanical/J-7207": {
+        "group": "timber-joints-en",
+        "slug": "j-7207-dowelled-timber-joint",
+        "featured_case": "J-7207-V1",
+        "guidance": (
+            "Dowels of 8 to 16 mm in timber sides of at least 4 to 5 diameters reach mode (h) with two "
+            "hinges, the strongest and toughest one. Keep a few bolts in the group so that the members "
+            "cannot spread."
+        ),
+        "formulas_latex": [
+            r"F_{v,d} = 2 r n_{ef}\frac{k_{mod} F_{v,k}}{\gamma_M}",
+            r"\text{plate: } F_{v,k} = \min\left(f_h t_1 d,\; f_h t_1 d\left[\sqrt{2 + \frac{4M_y}{f_h d t_1^2}} - 1\right],\; 2.3\sqrt{M_y f_h d}\right)",
+            r"\text{timber: } F_{v,k} = \min\left(f_h t_1 d,\; 0.5 f_h t_2 d,\; 0.35 f_h t_1 d\left[\sqrt{4 + \frac{12M_y}{f_h d t_1^2}} - 1\right],\; 1.15\sqrt{2M_y f_h d}\right)",
+            r"M_y = 0.3 f_u d^{2.6}, \quad n_{ef} = \min\left(n,\; n^{0.9}\sqrt[4]{\frac{a_1}{13d}}\right) \text{ along the grain}",
+        ],
+    },
+    "mechanical/J-7208": {
+        "group": "timber-joints-en",
+        "slug": "j-7208-timber-screw-withdrawal",
+        "featured_case": "J-7208-V1",
+        "guidance": (
+            "For shear use the effective diameter from here in mechanical/J-7201 or J-7202: up to 6 mm "
+            "with the rules for nails, above it with those for bolts. The characteristic withdrawal "
+            "capacity of one screw is the axial_capacity for the rope effect, which screws may use in "
+            "full."
+        ),
+        "formulas_latex": [
+            r"f = 0.52 d^{-0.5} l_{ef}^{-0.1}\rho_k^{0.8}, \quad k_d = \min\left(\frac{d}{8},\; 1\right)",
+            r"F_{ax,k} = \frac{n_{ef} f d l_{ef} k_d}{1.2\cos^2\alpha + \sin^2\alpha}, \quad n_{ef} = n^{0.9}",
+            r"\text{product: } F_{ax,k} = \frac{n_{ef} f_{ax} d l_{ef}}{1.2\cos^2\alpha + \sin^2\alpha}\left(\frac{\rho_k}{\rho_a}\right)^{0.8}",
+            r"\text{head: } n_{ef} f_{head} d_h^2\left(\frac{\rho_k}{\rho_a}\right)^{0.8}, \quad \text{steel: } n_{ef} f_{tens}",
+            r"\left(\frac{F_{ax,E}}{F_{ax,d}}\right)^2 + \left(\frac{F_{v,E}}{F_{v,d}}\right)^2 \le 1, \quad d_{ef} = 1.1 d_1",
+        ],
+    },
+    "mechanical/J-7210": {
+        "group": "timber-joints-en",
+        "slug": "j-7210-timber-joint-splitting",
+        "featured_case": "J-7210-V1",
+        "guidance": (
+            "Hang loads from the upper part of the beam: the capacity rises steeply as the farthest "
+            "fastener nears the unloaded edge. If the check fails, hold the crack shut with fully "
+            "threaded screws across the grain."
+        ),
+        "formulas_latex": [
+            r"F_{90,k} = 14 b w\sqrt{\frac{h_e}{1 - \frac{h_e}{h}}}",
+            r"w = \max\left(\left(\frac{w_{pl}}{100}\right)^{0.35},\; 1\right) \text{ for punched metal plates, else } 1",
+            r"\max(V_1, V_2) \le F_{90,d} = \frac{k_{mod}F_{90,k}}{\gamma_M}",
+        ],
+    },
+    "mechanical/J-7211": {
+        "group": "timber-joints-en",
+        "slug": "j-7211-timber-block-plug-shear",
+        "featured_case": "J-7211-V1",
+        "guidance": (
+            "Tear-out matters for compact groups with many small fasteners near a loaded end. Spread the "
+            "group, lengthen the end distance or use fewer rows with wider spacing. For an inner plate "
+            "check one timber part with half of the force."
+        ),
+        "formulas_latex": [
+            r"F_{bs,k} = \max(1.5 L_t t_1 f_{t0},\; 0.7 A_v f_v)",
+            r"\text{modes c, f, j to m: } A_v = L_v t_1",
+            r"\text{other modes: } A_v = \frac{L_v}{2}(L_t + 2t_{ef})",
+            r"t_{ef}: \text{ (a) } 0.4t_1, \text{ (b) } 1.4\sqrt{\frac{M_y}{f_h d}}, \text{ (e), (h) } 2\sqrt{\frac{M_y}{f_h d}}, \text{ (d), (g) } t_1\left[\sqrt{2 + \frac{M_y}{f_h d t_1^2}} - 1\right]",
+        ],
+    },
+    "mechanical/J-7212": {
+        "group": "timber-joints-en",
+        "slug": "j-7212-timber-fastener-spacing",
+        "featured_case": "J-7212-V1",
+        "guidance": (
+            "The end distance under load is the one that sets the size of most joints: 80 mm at least, or "
+            "7 diameters, for bolts and dowels. A wider spacing along the grain also raises the effective "
+            "number of fasteners."
+        ),
+        "formulas_latex": [
+            r"\text{nails, } \rho_k \le 420: a_1 = (5 + 5\cos\alpha)d, \text{ from 5 mm } (5 + 7\cos\alpha)d, \; a_2 = 5d, \; a_{3t} = (10 + 5\cos\alpha)d, \; a_{3c} = 10d, \; a_{4t} = (5 + 2\sin\alpha)d, \text{ from 5 mm } (5 + 5\sin\alpha)d, \; a_{4c} = 5d",
+            r"\text{nails, } \rho_k > 420: \; 7 + 8\cos\alpha,\; 7,\; 15 + 5\cos\alpha,\; 15,\; 7 + 2\sin\alpha \text{ or } 7 + 5\sin\alpha,\; 7",
+            r"\text{nails, predrilled: } 4 + \cos\alpha,\; 3 + \sin\alpha,\; 7 + 5\cos\alpha,\; 7,\; 3 + 2\sin\alpha \text{ or } 3 + 4\sin\alpha,\; 3",
+            r"\text{bolts: } 4 + \cos\alpha,\; 4,\; \max(7d, 80 \text{ mm}),\; \max(4, 1 + 6\sin\alpha),\; \max(3, 2 + 2\sin\alpha),\; 3",
+            r"\text{dowels: } 3 + 2\cos\alpha,\; 3,\; \max(7d, 80 \text{ mm}),\; \max(a_{3t}\sin\alpha, 3d),\; \max(3, 2 + 2\sin\alpha),\; 3",
+            r"\text{screws under pull: } 7,\; 5,\; \text{end } 10,\; \text{edge } 4",
+        ],
+    },
+    "mechanical/J-7213": {
+        "group": "timber-joints-en",
+        "slug": "j-7213-timber-joint-slip-modulus",
+        "featured_case": "J-7213-V1",
+        "guidance": (
+            "Bolts slip into contact first, so a truss with bolted joints can sag by some millimetres "
+            "more than its members explain. Use dowels or screws where the stiffness matters."
+        ),
+        "formulas_latex": [
+            r"\text{dowels, bolts, screws, predrilled nails: } K_{ser} = \frac{\rho_m^{1.5}d}{23}",
+            r"\text{nails: } \frac{\rho_m^{1.5}d^{0.8}}{30}, \quad \text{staples: } \frac{\rho_m^{1.5}d^{0.8}}{80}",
+            r"\text{rings, shear plates, C10, C11: } \frac{\rho_m d}{2}, \quad \text{C1 to C9: } \frac{1.5\rho_m d}{4}",
+            r"\rho_m = \sqrt{\rho_{m1}\rho_{m2}}, \quad \text{steel or concrete: } 2K_{ser}",
+            r"K_u = \tfrac{2}{3}K_{ser}, \quad u_{inst} = c + \frac{F_J}{n K_{ser}}, \quad u_{fin} = c + \frac{F_J(1 + k_{def})}{n K_{ser}}",
+        ],
+    },
+}

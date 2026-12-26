@@ -1,0 +1,114 @@
+calculation: mechanical/J-6201
+cases:
+- id: J-6201-V1
+  title: Bottom chord with a ceiling
+  kind: hand_calculation
+  source: A = 18000 mm², W = 450000 mm³.
+  inputs:
+    force: 40 kN
+    moment: 2 kN*m
+    width: 120 mm
+    depth: 150 mm
+    tensile_strength: 8 MPa
+    bending_strength: 13 MPa
+  expect:
+    no_warnings: true
+    results:
+      tension_part:
+        value: 0.277777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.341880342
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.61965812
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_area:
+        value: 18000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      net_modulus:
+        value: 450000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: J-6201-V2
+  title: Notch of 30 mm
+  kind: hand_calculation
+  source: The net axis moves by 15 mm.
+  inputs:
+    force: 40 kN
+    moment: 0 kN*m
+    width: 120 mm
+    depth: 150 mm
+    tensile_strength: 8 MPa
+    bending_strength: 13 MPa
+    hole_width: 30 mm
+    eccentricity: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      tension_part:
+        value: 0.347222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.16025641
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_modulus:
+        value: 288000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: J-6201-B1
+  title: Pure tension at the limit
+  kind: boundary
+  source: 144 kN.
+  inputs:
+    force: 144 kN
+    moment: 0 kN*m
+    width: 120 mm
+    depth: 150 mm
+    tensile_strength: 8 MPa
+    bending_strength: 13 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6201-B2
+  title: Overloaded
+  kind: boundary
+  source: Three times both.
+  inputs:
+    force: 120 kN
+    moment: 6 kN*m
+    width: 120 mm
+    depth: 150 mm
+    tensile_strength: 8 MPa
+    bending_strength: 13 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.85897436
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6201-R1
+  title: Nothing left
+  kind: reject
+  source: 150 mm cut away.
+  inputs:
+    force: 40 kN
+    moment: 2 kN*m
+    width: 120 mm
+    depth: 150 mm
+    tensile_strength: 8 MPa
+    bending_strength: 13 MPa
+    hole_width: 150 mm
+  expect_error: out_of_scope

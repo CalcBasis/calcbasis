@@ -1,0 +1,15 @@
+---
+/** Purlin on a sloping roof. Slots: q (vertical load), b (side along the roof), h (side at right angles), a (slope). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="A purlin of rectangular section stands at right angles to a rafter that slopes; the load acts straight down.">
+  <Defs />
+  <path d="M60 210 L380 90 L387 108 L67 228 Z" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M60 210 H200" stroke="#6b7f88" stroke-width="1" stroke-dasharray="6 4" /><path d="M140 210 A80 80 0 0 0 135 182" fill="none" stroke="#14232b" stroke-width="1" />
+  <g transform="rotate(-20.556 220 150)"><rect x="196" y="60" width="48" height="90" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="196" y1="46" x2="244" y2="46" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="270" y1="60" x2="270" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M196 56 V40 M244 56 V40 M248 60 H276" stroke-width="1" /></g></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="130" y1="40" x2="130" y2="100" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.q} x={120} y={66} anchor="end" /><Sym s={l.b} x={194} y={34} /><Sym s={l.h} x={268} y={86} /><Sym s={l.a} x={206} y={206} /></g>
+  <g class="note"></g>
+</svg>

@@ -1,0 +1,483 @@
+"""Tables, rules and sources that the timber calculations share (IDs J-5xxx to J-9xxx).
+
+Forces are in kN, moments in kN·m, sections in mm and strengths in MPa.
+"""
+
+from __future__ import annotations
+
+import math
+
+from calcbasis import Param
+
+from ..foundations._gb import _read, not_negative, positive  # noqa: F401
+from ..masonry._common import _CEN, between, missing, scope_error  # noqa: F401
+
+en1995 = _read(
+    "EN 1995-1-1:2004+A1:2008, Design of timber structures, Part 1-1: General, common rules and rules for buildings",
+    _CEN,
+    2008,
+    "https://www.phd.eng.br/wp-content/uploads/2015/12/en.1995.1.1.2004.pdf",
+)
+EC5_SCOPE = (
+    "Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The "
+    "National Annex of your country can set others, and later amendments and a second generation exist."
+)
+_K_LIKE_TIMBER = {
+    1: (0.60, 0.70, 0.80, 0.90, 1.10),
+    2: (0.60, 0.70, 0.80, 0.90, 1.10),
+    3: (0.50, 0.55, 0.65, 0.70, 0.90),
+}
+_K_FAIR = (0.40, 0.50, 0.70, 0.90, 1.10)
+_K_LOW = (0.30, 0.45, 0.65, 0.85, 1.10)
+_K_FAIR_WET = (0.30, 0.40, 0.55, 0.70, 0.90)
+_K_LOW_WET = (0.20, 0.30, 0.45, 0.60, 0.80)
+_K_FIBRE = (0.20, 0.40, 0.60, 0.80, 1.10)
+_K_FIBRE_WET = (None, None, None, 0.45, 0.80)
+DURATIONS = ("permanent", "long", "medium", "short", "instantaneous")
+# Material: k_mod by service class and load duration (Table 3.1), k_def by service class (Table 3.2), γ_M (Table 2.3)
+MATERIALS = {
+    "solid_timber": (_K_LIKE_TIMBER, {1: 0.60, 2: 0.80, 3: 2.00}, 1.3),
+    "glulam": (_K_LIKE_TIMBER, {1: 0.60, 2: 0.80, 3: 2.00}, 1.25),
+    "lvl": (_K_LIKE_TIMBER, {1: 0.60, 2: 0.80, 3: 2.00}, 1.2),
+    "plywood_636_1": ({1: _K_LIKE_TIMBER[1]}, {1: 0.80}, 1.2),
+    "plywood_636_2": ({1: _K_LIKE_TIMBER[1], 2: _K_LIKE_TIMBER[2]}, {1: 0.80, 2: 1.00}, 1.2),
+    "plywood_636_3": (_K_LIKE_TIMBER, {1: 0.80, 2: 1.00, 3: 2.50}, 1.2),
+    "osb_2": ({1: _K_LOW}, {1: 2.25}, 1.2),
+    "osb_3_4": ({1: _K_FAIR, 2: _K_FAIR_WET}, {1: 1.50, 2: 2.25}, 1.2),
+    "particleboard_p4": ({1: _K_LOW}, {1: 2.25}, 1.3),
+    "particleboard_p5": ({1: _K_LOW, 2: _K_LOW_WET}, {1: 2.25, 2: 3.00}, 1.3),
+    "particleboard_p6": ({1: _K_FAIR}, {1: 1.50}, 1.3),
+    "particleboard_p7": ({1: _K_FAIR, 2: _K_FAIR_WET}, {1: 1.50, 2: 2.25}, 1.3),
+    "hardboard_la": ({1: _K_LOW}, {1: 2.25}, 1.3),
+    "hardboard_hla": ({1: _K_LOW, 2: _K_LOW_WET}, {1: 2.25, 2: 3.00}, 1.3),
+    "medium_board_la": ({1: _K_FIBRE}, {1: 3.00}, 1.3),
+    "medium_board_hls": ({1: _K_FIBRE, 2: _K_FIBRE_WET}, {1: 3.00, 2: 4.00}, 1.3),
+    "mdf_la": ({1: _K_FIBRE}, {1: 2.25}, 1.3),
+    "mdf_hls": ({1: _K_FIBRE, 2: _K_FIBRE_WET}, {1: 2.25, 2: 3.00}, 1.3),
+}
+MATERIAL = Param(
+    "material",
+    "Timber or board. plywood_636_1 to _3: types of EN 636. osb_2, osb_3_4: EN 300. particleboard_p4 to _p7: EN 312. "
+    "la is the board for dry rooms and hla or hls the one for humid rooms.",
+    kind="choice",
+    choices=tuple(MATERIALS),
+)
+SERVICE_CLASS = Param(
+    "service_class",
+    "1: heated rooms, timber mostly below 12 % moisture. 2: under a roof but not heated, below 20 %. 3: wetter, as "
+    "in the open.",
+    kind="choice",
+    choices=("1", "2", "3"),
+)
+DURATION = Param(
+    "load_duration",
+    "Class of the shortest load in the combination. permanent: self-weight; long: storage; medium: floor load; "
+    "short: snow or wind; instantaneous: accidents. National Annexes sort snow and wind their own way.",
+    kind="choice",
+    choices=DURATIONS,
+)
+TIMBER = Param(
+    "timber",
+    "solid (sawn timber), glulam (glued laminated timber) or lvl (laminated veneer lumber).",
+    kind="choice",
+    choices=("solid", "glulam", "lvl"),
+)
+WIDTH = positive("width", "Width of the section, across the bending direction.", "mm", "b")
+DEPTH = positive("depth", "Depth of the section, in the bending direction.", "mm", "h")
+F_CD = positive("compressive_strength", "Design compressive strength along the grain.", "MPa", "f_c,0,d")
+F_VD = positive("shear_strength", "Design shear strength.", "MPa", "f_v,d")
+F_MD = positive(
+    "bending_strength", "Design bending strength for the strong axis, from mechanical/J-5101.", "MPa", "f_m,y,d"
+)
+F_MZD = positive(
+    "bending_strength_weak",
+    "Design bending strength for the weak axis, if its size factor differs. Without it the strong axis counts.",
+    "MPa",
+    "f_m,z,d",
+    required=False,
+)
+E_05 = positive("modulus_5", "Modulus of elasticity along the grain, 5 % value.", "MPa", "E_0,05")
+MOMENT_Y = not_negative(
+    "moment", "Design moment about the strong axis.", "kN*m", "M_y", required=False, default=0.0, default_reason="none"
+)
+MOMENT_Z = not_negative(
+    "moment_weak",
+    "Design moment about the weak axis.",
+    "kN*m",
+    "M_z",
+    required=False,
+    default=0.0,
+    default_reason="none",
+)
+
+
+def board(calc_id: str, material: str, service_class: str):
+    """k_mod row, k_def and γ_M of a material in a service class."""
+    durations, creep, factor = MATERIALS[material]
+    row = int(service_class)
+    if row not in durations:
+        raise scope_error(
+            calc_id, "this material may not be used in this service class.", "Choose a moisture-proof one."
+        )
+    return durations[row], creep[row], factor
+
+
+def bending_stresses(v) -> tuple[float, float]:
+    """Stress in MPa from the moments about the strong and the weak axis of a rectangle."""
+    width, depth = v["width"], v["depth"]
+    return 6e6 * v["moment"] / (width * depth**2), 6e6 * v["moment_weak"] / (depth * width**2)
+
+
+def two_axes(axial: float, strong: float, weak: float, k_m: float) -> float:
+    """Larger of the two interaction sums for bending about both axes with an axial part."""
+    return axial + max(strong + k_m * weak, k_m * strong + weak)
+
+
+def column_factor(relative: float, timber: str) -> float:
+    """Factor k_c for buckling, equations 6.25 to 6.29."""
+    if relative <= 0.3:
+        return 1.0
+    k = 0.5 * (1.0 + (0.2 if timber == "solid" else 0.1) * (relative - 0.3) + relative**2)
+    return 1.0 / (k + math.sqrt(k**2 - relative**2))
+
+
+def torsion_inertia(ratio: float) -> float:
+    """Coefficient β of the torsion constant β·long·short³ of a rectangle with this ratio of the sides (Saint-Venant)."""
+    series = sum(math.tanh(n * math.pi * ratio / 2.0) / n**5 for n in range(1, 60, 2))
+    return (1.0 - 192.0 / (math.pi**5 * ratio) * series) / 3.0
+
+
+def torsion_modulus(long: float, short: float) -> float:
+    """Coefficient α of the torsion modulus α·long·short² of a rectangle (Saint-Venant)."""
+    ratio, edge = long / short, 0.0
+    for n in range(1, 60, 2):
+        x = n * math.pi * ratio / 2.0
+        edge += 1.0 / (math.cosh(x) * n**2) if x < 300.0 else 0.0
+    return torsion_inertia(ratio) / (1.0 - 8.0 / math.pi**2 * edge)
+
+
+# ---- GB 50005 (China) ----
+_LIBRARY = "https://www.yuanlin8.com/guifan/jiegou/"
+_MOHURD = "Ministry of Housing and Urban-Rural Development of the PRC"
+gb50005 = _read("GB 50005-2017, Standard for design of timber structures", _MOHURD, 2017, _LIBRARY + "92f4ec9de3.html")
+GB_SCOPE = (
+    "Follows GB 50005-2017. GB 55005-2021 has applied on top since 2022 and replaced some clauses, among them the "
+    "ones that make the strength tables mandatory; it gives principles and no other values."
+)
+# Grade: bending, compression, tension, shear, bearing across the grain (whole face, part of a face, washer), E
+GB_GRADES = {  # Table 4.3.1-3
+    "TC17A": (17.0, 16.0, 10.0, 1.7, 2.3, 3.5, 4.6, 10000.0),
+    "TC17B": (17.0, 15.0, 9.5, 1.6, 2.3, 3.5, 4.6, 10000.0),
+    "TC15A": (15.0, 13.0, 9.0, 1.6, 2.1, 3.1, 4.2, 10000.0),
+    "TC15B": (15.0, 12.0, 9.0, 1.5, 2.1, 3.1, 4.2, 10000.0),
+    "TC13A": (13.0, 12.0, 8.5, 1.5, 1.9, 2.9, 3.8, 10000.0),
+    "TC13B": (13.0, 10.0, 8.0, 1.4, 1.9, 2.9, 3.8, 9000.0),
+    "TC11A": (11.0, 10.0, 7.5, 1.4, 1.8, 2.7, 3.6, 9000.0),
+    "TC11B": (11.0, 10.0, 7.0, 1.2, 1.8, 2.7, 3.6, 9000.0),
+    "TB20": (20.0, 18.0, 12.0, 2.8, 4.2, 6.3, 8.4, 12000.0),
+    "TB17": (17.0, 16.0, 11.0, 2.4, 3.8, 5.7, 7.6, 11000.0),
+    "TB15": (15.0, 14.0, 10.0, 2.0, 3.1, 4.7, 6.2, 10000.0),
+    "TB13": (13.0, 12.0, 9.0, 1.4, 2.4, 3.6, 4.8, 8000.0),
+    "TB11": (11.0, 10.0, 8.0, 1.3, 2.1, 3.2, 4.1, 7000.0),
+}
+GB_WOOD = Param(
+    "wood",
+    "strong: sawn timber or logs of TC15, TC17 and TB20. other_sawn: TC11, TC13, TB11, TB13, TB15 and TB17. "
+    "dimension: dimension lumber, imported sawn and structural timber. glulam: graded glued laminated timber.",
+    kind="choice",
+    choices=("strong", "other_sawn", "dimension", "glulam"),
+)
+GB_E_K = positive(
+    "modulus_k",
+    "Characteristic modulus of elasticity from Annex E. Needed for dimension lumber and glulam.",
+    "MPa",
+    "E_k",
+    required=False,
+)
+# Table 5.1.4: a_c, b_c, c_c, β and E_k/f_ck
+GB_COLUMN = {
+    "strong": (0.92, 1.96, 4.13, 1.00, 330.0),
+    "other_sawn": (0.95, 1.43, 5.28, 1.00, 300.0),
+    "dimension": (0.88, 2.44, 3.68, 1.03, None),
+    "glulam": (0.91, 3.69, 3.45, 1.05, None),
+}
+# Table 4.3.9-3: largest depth in mm; bending at 40 and 65 mm width and at 90 mm; compression; tension
+GB_SIZE = (
+    (90.0, 1.5, 1.5, 1.15, 1.5),
+    (115.0, 1.4, 1.4, 1.1, 1.4),
+    (140.0, 1.3, 1.3, 1.1, 1.3),
+    (185.0, 1.2, 1.2, 1.05, 1.2),
+    (235.0, 1.1, 1.2, 1.0, 1.1),
+    (285.0, 1.0, 1.1, 1.0, 1.0),
+)
+
+
+def gb_size_factors(calc_id: str, width: float, depth: float) -> tuple[float, float, float]:
+    """Size factors of dimension lumber for bending, compression and tension; between two sizes the larger counts."""
+    if depth > 285.0 or width > 90.0:
+        raise scope_error(calc_id, "Table 4.3.9-3 ends at 90 mm by 285 mm.", "Use a grade for larger sections.")
+    row = next(r for r in GB_SIZE if depth <= r[0])
+    return (row[1] if width <= 65.0 else row[2]), row[3], row[4]
+
+
+def gb_ratio(calc_id: str, v, strength: str, sawn: float | None) -> float:
+    """E_k over the characteristic strength, fixed for sawn timber and logs."""
+    if sawn is not None:
+        return sawn
+    if v["modulus_k"] is None or v[strength] is None:
+        raise missing(calc_id, f"this timber needs modulus_k and {strength}.", "Take both from Annex E of GB 50005.")
+    return v["modulus_k"] / v[strength]
+
+
+def gb_column_factor(calc_id: str, v, slenderness: float) -> float:
+    """Stability factor φ of a column, equations 5.1.4-1 to 5.1.4-4."""
+    a, b, c, beta, sawn = GB_COLUMN[v["wood"]]
+    stiffness = beta * gb_ratio(calc_id, v, "compressive_strength_k", sawn)
+    if slenderness > c * math.sqrt(stiffness):
+        return a * math.pi**2 * stiffness / slenderness**2
+    return 1.0 / (1.0 + slenderness**2 / (b * math.pi**2 * stiffness))
+
+
+# Tables 6.1.2 and 6.1.3: shear length over notch depth, factor ψ_v
+GB_STEP_SINGLE = ((4.5, 5.0, 6.0, 7.0, 8.0), (0.95, 0.89, 0.77, 0.70, 0.64))
+GB_STEP_DOUBLE = ((6.0, 7.0, 8.0, 10.0), (1.00, 0.93, 0.85, 0.71))
+STEP_FORCE = positive("force", "Design compressive force in the strut or rafter.", "kN", "N")
+STEP_ANGLE = Param(
+    "angle",
+    "Angle between the strut and the chord.",
+    unit="deg",
+    symbol="α",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+    hard_max=59.0,
+)
+STEP_PRODUCT = Param(
+    "product",
+    "sawn: chord of sawn timber. log: chord made from a log, with flat faces at the joint.",
+    kind="choice",
+    choices=("sawn", "log"),
+    required=False,
+    default="sawn",
+    default_reason="a sawn chord",
+)
+STEP_FC90 = positive(
+    "bearing_strength",
+    "Design bearing strength across the grain for notched joints, the value for a part of the face.",
+    "MPa",
+    "f_c,90",
+)
+FACTORS = {"no": 1.0, "yes": 0.8}  # Table 6.2.5, for moisture above 15 % and for heat
+MOIST = Param(
+    "moist",
+    "yes: the timber has more than 15 % moisture in use.",
+    kind="choice",
+    choices=("no", "yes"),
+    required=False,
+    default="no",
+    default_reason="dry timber",
+)
+HOT = Param(
+    "hot",
+    "yes: production heats the surface of the timber to 40 to 50 °C for long periods.",
+    kind="choice",
+    choices=("no", "yes"),
+    required=False,
+    default="no",
+    default_reason="normal temperature",
+)
+GROUP_FACTOR = Param(
+    "group_factor",
+    "Factor for several fasteners in a row along the force, from Annex K.",
+    symbol="k_g",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+    hard_max=1.0,
+    required=False,
+    default=1.0,
+    default_reason="one fastener in a row",
+)
+RELATIVE_DENSITY = Param(
+    "relative_density",
+    "Relative density of the oven-dry timber from Table L.0.1, for example 0.55 for larch from the north-east of "
+    "China, 0.42 for Korean pine and spruce-pine-fir, 0.34 for Chinese fir.",
+    symbol="G",
+    hard_min=0.2,
+    hard_max=1.0,
+)
+PLATE_FORCE = positive("force", "Design force that the plates pass on.", "kN", "T")
+PLATE_T = positive(
+    "tensile_strength",
+    "Design tensile strength of the plates per width, for both plates together and for the direction of the force.",
+    "N/mm",
+    "t_r",
+)
+PLATE_WIDTH = positive("plate_width", "Size of the plate at right angles to the chord.", "mm", "w")
+CHORD_DEPTH = positive("chord_depth", "Depth of the chord.", "mm", "h")
+PLATE_FILLER = Param(
+    "filler",
+    "yes: a wooden filler as wide as the chord lies below the part of the plate that stands out, for example a web.",
+    kind="choice",
+    choices=("no", "yes"),
+    required=False,
+    default="no",
+    default_reason="no filler",
+)
+
+
+def on_line(x: float, xs: tuple[float, ...], ys: tuple[float, ...]) -> float:
+    """Value on straight lines between the points of a table; outside the table the end values hold."""
+    if x <= xs[0]:
+        return ys[0]
+    for low, high, first, second in zip(xs, xs[1:], ys, ys[1:], strict=False):
+        if x <= high:
+            return between(first, second, (x - low) / (high - low))
+    return ys[-1]
+
+
+def gb_inclined_strength(calc_id: str, along: float, across: float, angle: float) -> float:
+    """Bearing strength at an angle to the grain in degrees, equations 4.3.3-1 and 4.3.3-2."""
+    if across > along:
+        raise scope_error(
+            calc_id, "the strength across the grain is above the one along it.", "Check that the two are not swapped."
+        )
+    if angle <= 10.0:
+        return along
+    return along / (1.0 + (along / across - 1.0) * (angle - 10.0) / 80.0 * math.sin(math.radians(angle)))
+
+
+def gb_step_depth_ok(ctx, v, notch: float) -> None:
+    """Limits of 6.1.1 for the depth of a notch at the support of a truss."""
+    least = 20.0 if v["product"] == "sawn" else 30.0
+    if notch < least or notch > v["depth"] / 3.0 * (1.0 + 1e-9):
+        ctx.warn("notch_depth", f"The notch must be at least {least:.0f} mm and at most a third of the chord deep.")
+
+
+def gb_splice_width(calc_id: str, v) -> tuple[float, float]:
+    """Counted width b_t in mm and factor k of the plates at a chord splice, clause 6.3.7."""
+    width, chord = v["plate_width"], v["chord_depth"]
+    if width <= chord:
+        return width, 1.0
+    filled = v["filler"] == "yes"
+    extra = min(width - chord, 89.0 if filled else 13.0)
+    if not filled or extra <= 25.0:
+        return chord + extra, 1.0
+    if not 65.0 <= chord <= 285.0:
+        raise scope_error(calc_id, "Table 6.3.7 covers chords of 65 to 285 mm.", "Use a plate no wider than the chord.")
+    depths = (65.0, 90.0, 185.0, 285.0)
+    first = on_line(chord, depths, (0.96, 0.962, 0.962, 0.97))
+    second = on_line(chord, depths, (-0.228, -0.288, -0.288, -0.079))
+    return chord + extra, first + extra / chord * second
+
+
+# Largest rope effect as a share of the yield part, 8.2.2(2)
+ROPE = {"round_nail": 0.15, "square_nail": 0.25, "other_nail": 0.50, "screw": 1.0, "bolt": 0.25, "dowel": 0.0}
+FASTENER = Param(
+    "fastener",
+    "round_nail: smooth round nail. square_nail: square or grooved nail. other_nail: for example a ring nail. "
+    "screw, bolt or dowel. It sets how much of the rope effect counts.",
+    kind="choice",
+    choices=tuple(ROPE),
+)
+FASTENER_D = positive("diameter", "Diameter of the fastener, for screws the effective one.", "mm", "d")
+YIELD_MOMENT = positive(
+    "yield_moment",
+    "Characteristic yield moment of the fastener, from mechanical/J-7203 for nails and J-7206 for bolts.",
+    "N*mm",
+    "M_y",
+)
+AXIAL_K = not_negative(
+    "axial_capacity",
+    "Characteristic withdrawal capacity of one fastener, for the rope effect. 0 leaves it out.",
+    "kN",
+    "F_ax",
+    required=False,
+    default=0.0,
+    default_reason="no rope effect",
+)
+K_MOD = Param(
+    "modification_factor",
+    "Factor for load duration and moisture from mechanical/J-5101. For two materials the root of their product.",
+    symbol="k_mod",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+    hard_max=1.1,
+)
+GAMMA_JOINT = Param(
+    "material_factor",
+    "Partial factor for connections.",
+    symbol="γ_M",
+    hard_min=1.0,
+    required=False,
+    default=1.3,
+    default_reason="recommended for connections",
+)
+EFFECTIVE_NUMBER = positive(
+    "effective_number",
+    "Effective number of fasteners in the joint: rows times n_ef of a row.",
+    "1",
+    "n_ef",
+    required=False,
+    default=1.0,
+    default_reason="one fastener",
+)
+RHO_K = positive("density", "Characteristic density of the timber, for example 350 kg/m³ for C24.", "kg/m**3", "ρ_k")
+
+
+def yield_plus_rope(modes, fastener: str, axial: float) -> tuple[int, float, float]:
+    """Governing mode, its capacity with the rope effect and the rope part in N.
+
+    modes holds (number, yield part in N, whether the rope effect belongs to it).
+    """
+    totals = []
+    for number, part, with_rope in modes:
+        rope = min(axial / 4.0, ROPE[fastener] * part) if with_rope else 0.0
+        totals.append((part + rope, number, rope))
+    total, number, rope = min(totals)
+    return number, total, rope
+
+
+def yield_part(embedment: float, thick: float, diameter: float, moment: float, ratio: float) -> float:
+    """Yield part in N of the mode with one hinge outside the member that turns, equations 8.6 (d) and 8.7 (j)."""
+    root = math.sqrt(
+        2.0 * ratio * (1.0 + ratio) + 4.0 * ratio * (2.0 + ratio) * moment / (embedment * diameter * thick**2)
+    )
+    return 1.05 * embedment * thick * diameter / (2.0 + ratio) * (root - ratio)
+
+
+def ec5_embedment(density: float, diameter: float, angle: float, wood: str) -> tuple[float, float, float]:
+    """Embedment strength for bolts along the grain, factor k_90 and strength at the angle, 8.31 to 8.33."""
+    along = 0.082 * (1.0 - 0.01 * diameter) * density
+    k_90 = {"softwood": 1.35, "lvl": 1.30, "hardwood": 0.90}[wood] + 0.015 * diameter
+    turn = math.radians(angle)
+    return along, k_90, along / (k_90 * math.sin(turn) ** 2 + math.cos(turn) ** 2)
+
+
+def bolts_in_row(count: float, spacing: float | None, diameter: float, angle: float) -> float:
+    """Effective number of bolts or dowels in a row along the grain, 8.34 and 8.35."""
+    if count == 1 or spacing is None:
+        return count
+    along = min(count, count**0.9 * (spacing / (13.0 * diameter)) ** 0.25)
+    return along + (count - along) * angle / 90.0
+
+
+BOLT_WOOD = Param(
+    "wood",
+    "softwood, lvl (laminated veneer lumber) or hardwood.",
+    kind="choice",
+    choices=("softwood", "lvl", "hardwood"),
+    required=False,
+    default="softwood",
+    default_reason="sawn softwood or glulam",
+)
+GRAIN_ANGLE = Param(
+    "angle",
+    "Angle between the force and the grain.",
+    unit="deg",
+    symbol="α",
+    hard_min=0.0,
+    hard_max=90.0,
+    required=False,
+    default=0.0,
+    default_reason="force along the grain",
+)
+TENSILE_K = positive("tensile_strength", "Characteristic tensile strength of the fastener steel.", "MPa", "f_u")

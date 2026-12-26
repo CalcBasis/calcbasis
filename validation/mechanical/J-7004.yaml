@@ -1,0 +1,494 @@
+calculation: mechanical/J-7004
+cases:
+- id: J-7004-V1
+  title: M16 through three members of 60, 120 and 60 mm
+  kind: hand_calculation
+  source: '77·0.42 = 32.34 MPa, Q235: four modes from the yield moment 1.647·f_yk·d³/12.'
+  inputs:
+    joint: double
+    diameter: 16 mm
+    side_thickness: 60 mm
+    main_thickness: 120 mm
+    side_embedment: 32.34 MPa
+    main_embedment: 32.34 MPa
+    yield_strength: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      plane_capacity:
+        value: 5.60565425
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 11.2113085
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.180557303
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_1:
+        value: 0.228310502
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_3:
+        value: 0.180557303
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_4:
+        value: 0.200329995
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference:
+        value: 5.60565425
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7004-V2
+  title: M12 in single shear, 40 on 90 mm
+  kind: hand_calculation
+  source: Six modes.
+  inputs:
+    joint: single
+    diameter: 12 mm
+    side_thickness: 40 mm
+    main_thickness: 90 mm
+    side_embedment: 30 MPa
+    main_embedment: 30 MPa
+    yield_strength: 235 MPa
+    fasteners: 4
+    force: 8 kN
+  expect:
+    no_warnings: true
+    results:
+      plane_capacity:
+        value: 2.74986628
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 10.9994651
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.727308094
+        unit: '1'
+        rel_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.190962936
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_1:
+        value: 0.228310502
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_3:
+        value: 0.190962936
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_4:
+        value: 0.233995704
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference:
+        value: 2.74986628
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7004-V3
+  title: Nails of 3.8 mm in wet timber
+  kind: hand_calculation
+  source: 115·0.42^1.84 = 23.31 MPa, C_m = 0.8, 25 years 1.05.
+  inputs:
+    joint: single
+    diameter: 3.8 mm
+    side_thickness: 38 mm
+    main_thickness: 50 mm
+    side_embedment: 23.31 MPa
+    main_embedment: 23.31 MPa
+    yield_strength: 235 MPa
+    fastener: nail
+    moist: 'yes'
+    design_life: '25'
+  expect:
+    no_warnings: true
+    results:
+      plane_capacity:
+        value: 0.250187077
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 0.250187077
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      mode:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.0884863171
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_1:
+        value: 0.292397661
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_3:
+        value: 0.156319602
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_4:
+        value: 0.0884863171
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference:
+        value: 0.297841758
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7004-V4
+  title: Main member across the grain
+  kind: hand_calculation
+  source: 'R_e = 0.6: the printed factor 1 + 2·R_e is the smaller one.'
+  inputs:
+    joint: double
+    diameter: 20 mm
+    side_thickness: 80 mm
+    main_thickness: 100 mm
+    side_embedment: 32 MPa
+    main_embedment: 19.2 MPa
+    yield_strength: 235 MPa
+    group_factor: 0.9
+    hot: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      plane_capacity:
+        value: 3.15616438
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 6.31232877
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.0856164384
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_1:
+        value: 0.0856164384
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_3:
+        value: 0.156076232
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_4:
+        value: 0.163509469
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference:
+        value: 4.38356164
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7004-V5
+  title: Side members across the grain
+  kind: hand_calculation
+  source: 'R_e = 1.6: here 2 + R_e is the smaller one.'
+  inputs:
+    joint: double
+    diameter: 16 mm
+    side_thickness: 70 mm
+    main_thickness: 120 mm
+    side_embedment: 20 MPa
+    main_embedment: 32 MPa
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      plane_capacity:
+        value: 4.91744371
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 9.83488742
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.219528737
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_1:
+        value: 0.228310502
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_3:
+        value: 0.219528737
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_4:
+        value: 0.297730113
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference:
+        value: 4.91744371
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7004-X1
+  title: Mode III and IV against the shape of EN 1995-1-1
+  kind: cross_check
+  source: Equations 8.7 (j) and (k) without the factors 1.05 and 1.15 and without the rope effect, with the same
+    yield moment, divided by 2.22 and 1.88.
+  inputs:
+    joint: double
+    diameter: 16 mm
+    side_thickness: 60 mm
+    main_thickness: 120 mm
+    side_embedment: 32.34 MPa
+    main_embedment: 32.34 MPa
+    yield_strength: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      k_3:
+        value: 0.180557303
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_4:
+        value: 0.200329995
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7004-X2
+  title: Mode II against equation 8.6 (c) of EN 1995-1-1
+  kind: cross_check
+  source: 'A thick bolt in thin members: mode II with 3.63.'
+  inputs:
+    joint: single
+    diameter: 20 mm
+    side_thickness: 30 mm
+    main_thickness: 35 mm
+    side_embedment: 30 MPa
+    main_embedment: 30 MPa
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.124241337
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7004-B1
+  title: Thin middle member
+  kind: boundary
+  source: 'R_e·R_t = 0.5: mode I in the middle.'
+  inputs:
+    joint: double
+    diameter: 20 mm
+    side_thickness: 60 mm
+    main_thickness: 30 mm
+    side_embedment: 30 MPa
+    main_embedment: 30 MPa
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      plane_capacity:
+        value: 2.05479452
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 4.10958904
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.0570776256
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_1:
+        value: 0.0570776256
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_3:
+        value: 0.222679052
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_4:
+        value: 0.319555002
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference:
+        value: 2.05479452
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7004-B2
+  title: Slender nail
+  kind: boundary
+  source: Mode IV.
+  inputs:
+    joint: single
+    diameter: 3 mm
+    side_thickness: 60 mm
+    main_thickness: 90 mm
+    side_embedment: 25 MPa
+    main_embedment: 25 MPa
+    yield_strength: 235 MPa
+    fastener: nail
+  expect:
+    no_warnings: true
+    results:
+      plane_capacity:
+        value: 0.192247088
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 0.192247088
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      mode:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.0427215751
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_1:
+        value: 0.292397661
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_3:
+        value: 0.151599524
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_4:
+        value: 0.0427215751
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference:
+        value: 0.192247088
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7004-B3
+  title: Too much force
+  kind: boundary
+  source: 20 kN on one bolt.
+  inputs:
+    joint: double
+    diameter: 16 mm
+    side_thickness: 60 mm
+    main_thickness: 120 mm
+    side_embedment: 32.34 MPa
+    main_embedment: 32.34 MPa
+    yield_strength: 235 MPa
+    force: 20 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      plane_capacity:
+        value: 5.60565425
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 11.2113085
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.78391309
+        unit: '1'
+        rel_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.180557303
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_1:
+        value: 0.228310502
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_3:
+        value: 0.180557303
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_4:
+        value: 0.200329995
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference:
+        value: 5.60565425
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7004-R1
+  title: Bolt of 30 mm
+  kind: reject
+  source: The embedment rules end at 25 mm.
+  inputs:
+    joint: double
+    diameter: 30 mm
+    side_thickness: 60 mm
+    main_thickness: 120 mm
+    side_embedment: 32.34 MPa
+    main_embedment: 32.34 MPa
+    yield_strength: 235 MPa
+  expect_error: out_of_scope
+- id: J-7004-R2
+  title: Half a fastener
+  kind: reject
+  source: Whole numbers only.
+  inputs:
+    joint: double
+    diameter: 16 mm
+    side_thickness: 60 mm
+    main_thickness: 120 mm
+    side_embedment: 32.34 MPa
+    main_embedment: 32.34 MPa
+    yield_strength: 235 MPa
+    fasteners: 1.5
+  expect_error: out_of_scope

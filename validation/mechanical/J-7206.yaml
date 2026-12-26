@@ -1,0 +1,395 @@
+calculation: mechanical/J-7206
+cases:
+- id: J-7206-V1
+  title: M16 4.6 in C24 along the grain
+  kind: hand_calculation
+  source: 0.082·0.84·350 = 24.1 MPa.
+  inputs:
+    diameter: 16 mm
+    tensile_strength: 400 MPa
+    density: 350 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      embedment_along:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      angle_factor:
+        value: 1.59
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 162141.132
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-7206-V2
+  title: 'Swedish Wood, Design of timber structures, volume 3 (2022), Example 4.1: 8 mm at 45 degrees in glulam'
+  kind: published
+  source: The book prints 29.42 and 23.82 MPa, 1.47 and 2.74·10^4 N·mm.
+  inputs:
+    diameter: 8 mm
+    tensile_strength: 410 MPa
+    density: 390 kg/m**3
+    angle: 45 deg
+  expect:
+    no_warnings: true
+    results:
+      embedment_along:
+        value: 29.42
+        unit: MPa
+        rel_tol: 0.001
+      embedment_strength:
+        value: 23.82
+        unit: MPa
+        rel_tol: 0.001
+      angle_factor:
+        value: 1.47
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 27400.0
+        unit: N*mm
+        rel_tol: 0.002
+- id: J-7206-V3
+  title: Row of four at 5 diameters
+  kind: hand_calculation
+  source: 4^0.9·(5/13)^0.25.
+  inputs:
+    diameter: 16 mm
+    tensile_strength: 400 MPa
+    density: 350 kg/m**3
+    bolts_in_row: 4
+    spacing: 80 mm
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      embedment_along:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      angle_factor:
+        value: 1.59
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 162141.132
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 2.74227279
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-7206-V4
+  title: Row under a force at 60 degrees
+  kind: hand_calculation
+  source: Two thirds of the way to 4.
+  inputs:
+    diameter: 16 mm
+    tensile_strength: 400 MPa
+    density: 350 kg/m**3
+    bolts_in_row: 4
+    spacing: 80 mm
+    angle: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 16.7126516
+        unit: MPa
+        rel_tol: 1.0e-06
+      embedment_along:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      angle_factor:
+        value: 1.59
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 162141.132
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 3.5807576
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-7206-V5
+  title: Hardwood across the grain
+  kind: hand_calculation
+  source: 0.90 + 0.015·20.
+  inputs:
+    diameter: 20 mm
+    tensile_strength: 800 MPa
+    density: 530 kg/m**3
+    angle: 90 deg
+    wood: hardwood
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 28.9733333
+        unit: MPa
+        rel_tol: 1.0e-06
+      embedment_along:
+        value: 34.768
+        unit: MPa
+        rel_tol: 1.0e-06
+      angle_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 579280.928
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-7206-V6
+  title: LVL with a washer
+  kind: hand_calculation
+  source: 3·2.5·π/4·(68² - 17²).
+  inputs:
+    diameter: 16 mm
+    tensile_strength: 400 MPa
+    density: 350 kg/m**3
+    wood: lvl
+    angle: 90 deg
+    washer_diameter: 68 mm
+    bearing_strength: 2.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 15.6545455
+        unit: MPa
+        rel_tol: 1.0e-06
+      embedment_along:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      angle_factor:
+        value: 1.54
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 162141.132
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 25.5352578
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7206-V7
+  title: Steel plate of 8 mm
+  kind: hand_calculation
+  source: An equal washer of 4·16 = 64 mm.
+  inputs:
+    diameter: 16 mm
+    tensile_strength: 400 MPa
+    density: 350 kg/m**3
+    plate_thickness: 8 mm
+    bearing_strength: 2.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      embedment_along:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      angle_factor:
+        value: 1.59
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 162141.132
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 22.4250811
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7206-V8
+  title: The steel governs
+  kind: hand_calculation
+  source: 5 kN.
+  inputs:
+    diameter: 16 mm
+    tensile_strength: 400 MPa
+    density: 350 kg/m**3
+    plate_thickness: 8 mm
+    bearing_strength: 2.5 MPa
+    tension_capacity: 5 kN
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      embedment_along:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      angle_factor:
+        value: 1.59
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 162141.132
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7206-V9
+  title: Long spacing
+  kind: hand_calculation
+  source: At 13 diameters n^0.9 remains.
+  inputs:
+    diameter: 16 mm
+    tensile_strength: 400 MPa
+    density: 350 kg/m**3
+    bolts_in_row: 2
+    spacing: 208 mm
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      embedment_along:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      angle_factor:
+        value: 1.59
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 162141.132
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.86606598
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-7206-B1
+  title: Small washer
+  kind: boundary
+  source: 40 mm for a bolt of 16 mm.
+  inputs:
+    diameter: 16 mm
+    tensile_strength: 400 MPa
+    density: 350 kg/m**3
+    washer_diameter: 40 mm
+    bearing_strength: 2.5 MPa
+  expect:
+    warnings:
+    - small_washer
+    results:
+      embedment_strength:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      embedment_along:
+        value: 24.108
+        unit: MPa
+        rel_tol: 1.0e-06
+      angle_factor:
+        value: 1.59
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 162141.132
+        unit: N*mm
+        rel_tol: 1.0e-06
+      effective_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 7.72242744
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7206-R1
+  title: Bolt above 30 mm
+  kind: reject
+  source: Outside the formula.
+  inputs:
+    diameter: 36 mm
+    tensile_strength: 400 MPa
+    density: 350 kg/m**3
+  expect_error: out_of_scope
+- id: J-7206-R2
+  title: Row without a spacing
+  kind: reject
+  source: It sets the effective number.
+  inputs:
+    diameter: 16 mm
+    tensile_strength: 400 MPa
+    density: 350 kg/m**3
+    bolts_in_row: 4
+  expect_error: missing_input
+- id: J-7206-R3
+  title: Washer without the strength of the timber
+  kind: reject
+  source: Needed for the axial capacity.
+  inputs:
+    diameter: 16 mm
+    tensile_strength: 400 MPa
+    density: 350 kg/m**3
+    washer_diameter: 60 mm
+  expect_error: missing_input

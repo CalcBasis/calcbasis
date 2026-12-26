@@ -1,0 +1,197 @@
+calculation: mechanical/J-6101
+cases:
+- id: J-6101-V1
+  title: Floor beam, depth twice the width
+  kind: hand_calculation
+  source: W = 1.152e6 mm³ and φ_l = 1.
+  inputs:
+    wood: other_sawn
+    moment: 8 kN*m
+    width: 120 mm
+    depth: 240 mm
+    bending_strength: 13 MPa
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 6.94444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.534188034
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 14.976
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-6101-V2
+  title: Slender beam under uniform load
+  kind: hand_calculation
+  source: l_e = 0.95·4 m, λ_B = 17.8 above 0.9·√220 = 13.3.
+  inputs:
+    wood: strong
+    moment: 10 kN*m
+    width: 60 mm
+    depth: 300 mm
+    bending_strength: 15 MPa
+    unbraced_length: 4 m
+  expect:
+    warnings:
+    - overloaded
+    results:
+      slenderness:
+        value: 17.7951304
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 3.8
+        unit: m
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.486315789
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.52316819
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6101-V3
+  title: Point load hung below, held at 2 m
+  kind: hand_calculation
+  source: 'l_e = 0.70·2 m: the second formula.'
+  inputs:
+    wood: strong
+    moment: 10 kN*m
+    width: 60 mm
+    depth: 300 mm
+    bending_strength: 15 MPa
+    unbraced_length: 2 m
+    loading: simple_point
+    load_level: bottom
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 10.8012345
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.90234375
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 12.1816406
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-6101-V4
+  title: Glulam cantilever with a load at the tip
+  kind: hand_calculation
+  source: l_e = 1.7·2 m, E_k/f_mk = 9000/28.
+  inputs:
+    wood: glulam
+    moment: 5 kN*m
+    width: 60 mm
+    depth: 300 mm
+    bending_strength: 19.5 MPa
+    unbraced_length: 2 m
+    loading: cantilever_point
+    bending_strength_k: 28 MPa
+    modulus_k: 9000 MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 16.8325082
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.833823529
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6101-V5
+  title: Net section
+  kind: hand_calculation
+  source: W_n is given.
+  inputs:
+    wood: other_sawn
+    moment: 8 kN*m
+    width: 120 mm
+    depth: 240 mm
+    bending_strength: 13 MPa
+    net_modulus: 1e6 mm**3
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 8.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.615384615
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6101-B1
+  title: Depth five times the width with purlins
+  kind: boundary
+  source: φ_l = 1.
+  inputs:
+    wood: strong
+    moment: 10 kN*m
+    width: 60 mm
+    depth: 300 mm
+    bending_strength: 15 MPa
+    restraint: purlins
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.740740741
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6101-B2
+  title: Beyond the limit of slenderness
+  kind: boundary
+  source: 45 by 600 mm over 10 m.
+  inputs:
+    wood: strong
+    moment: 1 kN*m
+    width: 45 mm
+    depth: 600 mm
+    bending_strength: 15 MPa
+    unbraced_length: 10 m
+  expect:
+    warnings:
+    - too_slender
+    results:
+      slenderness:
+        value: 53.0548284
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.0547105263
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6101-R1
+  title: Slender beam without a free length
+  kind: reject
+  source: h/b = 5 with the ends held only.
+  inputs:
+    wood: strong
+    moment: 10 kN*m
+    width: 60 mm
+    depth: 300 mm
+    bending_strength: 15 MPa
+  expect_error: missing_input

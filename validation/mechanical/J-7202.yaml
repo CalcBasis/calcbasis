@@ -1,0 +1,521 @@
+calculation: mechanical/J-7202
+cases:
+- id: J-7202-V1
+  title: 'Swedish Wood, Design of timber structures, volume 3 (2022), Example 4.1: screws of 8 mm on a steel plate
+    of 8 mm'
+  kind: published
+  source: The book prints 4.83 kN per screw and 2.42 kN and 29.0 kN as design values of one and of twelve.
+  inputs:
+    layout: single
+    fastener: screw
+    diameter: 8 mm
+    plate_thickness: 8 mm
+    timber_thickness: 52 mm
+    embedment: 23.82 MPa
+    yield_moment: 27400 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.65
+    effective_number: 12
+    force: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 4.83
+        unit: kN
+        rel_tol: 0.003
+      design_capacity:
+        value: 29.0
+        unit: kN
+        rel_tol: 0.003
+      mode:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7202-V2
+  title: The same with a thin plate
+  kind: hand_calculation
+  source: '4 mm is half of the diameter: 1.15·√(2·M_y·f_h·d) with the rope effect.'
+  inputs:
+    layout: single
+    fastener: screw
+    diameter: 8 mm
+    plate_thickness: 4 mm
+    timber_thickness: 80 mm
+    embedment: 23.82 MPa
+    yield_moment: 27400 N*mm
+    axial_capacity: 3 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 4.46624204
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 2.74845664
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.75
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7202-V3
+  title: Plate between thin and thick
+  kind: hand_calculation
+  source: '6 mm for a diameter of 8 mm: halfway.'
+  inputs:
+    layout: single
+    fastener: screw
+    diameter: 8 mm
+    plate_thickness: 6 mm
+    timber_thickness: 80 mm
+    embedment: 23.82 MPa
+    yield_moment: 27400 N*mm
+    axial_capacity: 3 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 5.23590096
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 3.2220929
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.75
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7202-V4
+  title: Slotted-in plate with dowels of 12 mm
+  kind: hand_calculation
+  source: Mode (h).
+  inputs:
+    layout: inner
+    fastener: dowel
+    diameter: 12 mm
+    plate_thickness: 8 mm
+    timber_thickness: 80 mm
+    embedment: 24.5 MPa
+    yield_moment: 69000 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 6
+    force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 10.3591959
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 76.4986775
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.784327284
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7202-V5
+  title: Slotted-in plate in thin timber
+  kind: hand_calculation
+  source: Mode (g).
+  inputs:
+    layout: inner
+    fastener: bolt
+    diameter: 16 mm
+    plate_thickness: 8 mm
+    timber_thickness: 50 mm
+    embedment: 23.6 MPa
+    yield_moment: 162000 N*mm
+    axial_capacity: 12 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 15.0650093
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 18.5415499
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7202-V6
+  title: Slotted-in plate in very thin timber
+  kind: hand_calculation
+  source: Mode (f).
+  inputs:
+    layout: inner
+    fastener: dowel
+    diameter: 20 mm
+    plate_thickness: 8 mm
+    timber_thickness: 20 mm
+    embedment: 23.6 MPa
+    yield_moment: 290000 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 9.44
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 11.6184615
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7202-V7
+  title: Thin plates on both sides
+  kind: hand_calculation
+  source: Mode (k).
+  inputs:
+    layout: outer
+    fastener: bolt
+    diameter: 16 mm
+    plate_thickness: 6 mm
+    timber_thickness: 120 mm
+    embedment: 23.6 MPa
+    yield_moment: 162000 N*mm
+    axial_capacity: 12 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 15.7199774
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 19.3476644
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7202-V8
+  title: Thick plates on both sides
+  kind: hand_calculation
+  source: Mode (m).
+  inputs:
+    layout: outer
+    fastener: bolt
+    diameter: 16 mm
+    plate_thickness: 16 mm
+    timber_thickness: 140 mm
+    embedment: 23.6 MPa
+    yield_moment: 162000 N*mm
+    axial_capacity: 12 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 20.9887645
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 25.8323255
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7202-V9
+  title: Plates on both sides of thin timber
+  kind: hand_calculation
+  source: Mode (j) or (l).
+  inputs:
+    layout: outer
+    fastener: bolt
+    diameter: 16 mm
+    plate_thickness: 16 mm
+    timber_thickness: 45 mm
+    embedment: 23.6 MPa
+    yield_moment: 162000 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 8.496
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 10.4566154
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7202-V10
+  title: Short nails in a thin plate
+  kind: hand_calculation
+  source: Mode (a).
+  inputs:
+    layout: single
+    fastener: other_nail
+    diameter: 4 mm
+    plate_thickness: 1.5 mm
+    timber_thickness: 24 mm
+    embedment: 21 MPa
+    yield_moment: 9900 N*mm
+    axial_capacity: 1 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 0.8064
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 0.496246154
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7202-V11
+  title: Thick plate and thin timber
+  kind: hand_calculation
+  source: Mode (c).
+  inputs:
+    layout: single
+    fastener: dowel
+    diameter: 20 mm
+    plate_thickness: 20 mm
+    timber_thickness: 20 mm
+    embedment: 23.6 MPa
+    yield_moment: 290000 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 9.44
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 5.80923077
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7202-B1
+  title: Too much force
+  kind: boundary
+  source: 4 kN.
+  inputs:
+    layout: single
+    fastener: screw
+    diameter: 8 mm
+    plate_thickness: 8 mm
+    timber_thickness: 52 mm
+    embedment: 23.82 MPa
+    yield_moment: 27400 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 4 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      characteristic_capacity:
+        value: 4.83084928
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 2.97283033
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 1.34551911
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7202-V12
+  title: Long nail in a thick plate
+  kind: hand_calculation
+  source: Mode (e).
+  inputs:
+    layout: single
+    fastener: other_nail
+    diameter: 4 mm
+    plate_thickness: 4 mm
+    timber_thickness: 60 mm
+    embedment: 21 MPa
+    yield_moment: 9900 N*mm
+    axial_capacity: 1 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 2.34741841
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 1.44456518
+        unit: kN
+        rel_tol: 1.0e-06
+      mode:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_part:
+        value: 0.25
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7202-R1
+  title: Safety factor below 1
+  kind: reject
+  source: The factor may not raise the capacity.
+  inputs:
+    layout: single
+    fastener: screw
+    diameter: 8 mm
+    plate_thickness: 8 mm
+    timber_thickness: 52 mm
+    embedment: 23.82 MPa
+    yield_moment: 27400 N*mm
+    axial_capacity: 0 kN
+    modification_factor: 0.8
+    effective_number: 1
+    force: 0 kN
+    material_factor: 0.9
+  expect_error: out_of_scope

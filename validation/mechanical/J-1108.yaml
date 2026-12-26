@@ -1,0 +1,214 @@
+calculation: mechanical/J-1108
+cases:
+- id: J-1108-V1
+  title: Stocky wall in the middle
+  kind: hand_calculation
+  source: 'Table 8: 0.96 MPa.'
+  inputs:
+    mortar: M1
+    unit_strength: 10 MPa
+    slenderness: 6
+  expect:
+    no_warnings: true
+    results:
+      permissible_stress:
+        value: 0.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      basic_stress:
+        value: 0.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1108-V2
+  title: SP 20, Example 4
+  kind: published
+  source: Slenderness 19.8, 0.114 m², modular bricks of 7.5 MPa in M1. The handbook finds k_s = 0.665 (rounded),
+    k_a = 0.87 and k_p = 1.1.
+  inputs:
+    mortar: M1
+    unit_strength: 7.5 MPa
+    slenderness: 19.8
+    area: 0.114 m**2
+    unit_shape: 1.0
+  expect:
+    no_warnings: true
+    results:
+      area_factor:
+        value: 0.87
+        unit: '1'
+        rel_tol: 0.002
+      shape_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_stress:
+        value: 0.74
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_reduction_factor:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1108-V3
+  title: SP 20, Example 6
+  kind: published
+  source: 'Slenderness 13.4 and eccentricity t/12: the handbook finds k_s = 0.76.'
+  inputs:
+    mortar: M1
+    unit_strength: 7.5 MPa
+    slenderness: 13.4
+    eccentricity_ratio: 0.08333333333333333
+    unit_shape: 1.0
+  expect:
+    no_warnings: true
+    results:
+      stress_reduction_factor:
+        value: 0.76
+        unit: '1'
+        rel_tol: 0.002
+- id: J-1108-V4
+  title: Between lines and columns
+  kind: hand_calculation
+  source: 'Units of 11 MPa in H1: 1.00 + 0.4·0.16. Slenderness 15, e = t/8: mean of 0.71 and 0.665.'
+  inputs:
+    mortar: H1
+    unit_strength: 11 MPa
+    slenderness: 15
+    eccentricity_ratio: 0.125
+  expect:
+    no_warnings: true
+    results:
+      basic_stress:
+        value: 1.064
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_reduction_factor:
+        value: 0.6875
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 0.7315
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1108-V5
+  title: Random rubble in weak mortar
+  kind: hand_calculation
+  source: 0.75 of 0.53 MPa.
+  inputs:
+    mortar: L2
+    unit_strength: 10 MPa
+    slenderness: 6
+    random_rubble: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      basic_stress:
+        value: 0.3975
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1108-V6
+  title: Tall blocks of 6.25 MPa
+  kind: hand_calculation
+  source: 'Height 1.75 widths: midway between 1.65 and 1.4.'
+  inputs:
+    mortar: M2
+    unit_strength: 6.25 MPa
+    slenderness: 5
+    unit_shape: 1.75
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.525
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_stress:
+        value: 0.515
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1108-B1
+  title: Upper end of the table
+  kind: boundary
+  source: Slenderness 27 and e = t/6; units of 50 MPa count as 40, without a shape factor.
+  inputs:
+    mortar: H2
+    unit_strength: 50 MPa
+    slenderness: 27
+    eccentricity_ratio: 0.16666666666666666
+    unit_shape: 2.0
+  expect:
+    no_warnings: true
+    results:
+      basic_stress:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_reduction_factor:
+        value: 0.22
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1108-B2
+  title: Last factor for t/4
+  kind: boundary
+  source: 'Slenderness 24: 0.24.'
+  inputs:
+    mortar: M1
+    unit_strength: 10 MPa
+    slenderness: 24
+    eccentricity_ratio: 0.25
+  expect:
+    no_warnings: true
+    results:
+      stress_reduction_factor:
+        value: 0.24
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1108-R1
+  title: No factor in the table
+  kind: reject
+  source: Slenderness 25 with e = t/4.
+  inputs:
+    mortar: M1
+    unit_strength: 10 MPa
+    slenderness: 25
+    eccentricity_ratio: 0.25
+  expect_error: out_of_scope
+- id: J-1108-R2
+  title: Weak bricks
+  kind: reject
+  source: 3 MPa is below the table.
+  inputs:
+    mortar: M1
+    unit_strength: 3 MPa
+    slenderness: 6
+  expect_error: out_of_scope
+- id: J-1108-R3
+  title: Load too far off centre
+  kind: reject
+  source: e = 0.4 t.
+  inputs:
+    mortar: M1
+    unit_strength: 10 MPa
+    slenderness: 6
+    eccentricity_ratio: 0.4
+  expect_error: out_of_scope

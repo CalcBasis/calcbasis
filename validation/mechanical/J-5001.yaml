@@ -1,0 +1,156 @@
+calculation: mechanical/J-5001
+cases:
+- id: J-5001-V1
+  title: TC13B, for example Korean pine
+  kind: hand_calculation
+  source: Row of Table 4.3.1-3.
+  inputs:
+    grade: TC13B
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 13.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 8.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 1.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_whole:
+        value: 1.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_local:
+        value: 2.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_washer:
+        value: 3.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 9000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5001-V2
+  title: TC17A
+  kind: hand_calculation
+  source: Row of Table 4.3.1-3.
+  inputs:
+    grade: TC17A
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 17.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 16.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 1.7
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_local:
+        value: 3.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 10000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5001-V3
+  title: Oak of TB17 in the open
+  kind: hand_calculation
+  source: 0.9 on the strengths; the modulus stays as printed.
+  inputs:
+    grade: TB17
+    factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 15.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 14.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 2.16
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 11000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5001-B1
+  title: Weakest softwood
+  kind: boundary
+  source: TC11B.
+  inputs:
+    grade: TC11B
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 11.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 7.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 1.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_whole:
+        value: 1.8
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5001-B2
+  title: Weakest hardwood
+  kind: boundary
+  source: TB11.
+  inputs:
+    grade: TB11
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 8.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_washer:
+        value: 4.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 7000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5001-R1
+  title: Factor of zero
+  kind: reject
+  source: It must be positive.
+  inputs:
+    grade: TB11
+    factor: 0
+  expect_error: out_of_scope

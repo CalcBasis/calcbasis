@@ -1,0 +1,114 @@
+calculation: mechanical/J-7003
+cases:
+- id: J-7003-V1
+  title: One M16 at 26.5°
+  kind: hand_calculation
+  source: 35·tan 33.5° = 23.17 kN against 1.25·170·157 N.
+  inputs:
+    force: 35 kN
+    angle: 26.5 deg
+    thread_area: 157 mm**2
+    bolt_strength: 170 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.694372264
+        unit: '1'
+        rel_tol: 1.0e-06
+      bolt_force:
+        value: 23.1659946
+        unit: kN
+        rel_tol: 1.0e-06
+      required_area:
+        value: 109.016445
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 33.3625
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7003-V2
+  title: Two M16 at a double step
+  kind: hand_calculation
+  source: 60 kN in the strut.
+  inputs:
+    force: 60 kN
+    angle: 26.5 deg
+    thread_area: 157 mm**2
+    bolt_strength: 170 MPa
+    bolts: '2'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.595176226
+        unit: '1'
+        rel_tol: 1.0e-06
+      bolt_force:
+        value: 39.7131337
+        unit: kN
+        rel_tol: 1.0e-06
+      required_area:
+        value: 93.4426675
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 66.725
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7003-B1
+  title: Strut at 30°
+  kind: boundary
+  source: tan 30°.
+  inputs:
+    force: 45 kN
+    angle: 30 deg
+    thread_area: 157 mm**2
+    bolt_strength: 170 MPa
+  expect:
+    no_warnings: true
+    results:
+      bolt_force:
+        value: 25.9807621
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7003-B2
+  title: M12 is too small
+  kind: boundary
+  source: 84.3 mm².
+  inputs:
+    force: 35 kN
+    angle: 26.5 deg
+    thread_area: 84.3 mm**2
+    bolt_strength: 170 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.29319627
+        unit: '1'
+        rel_tol: 1.0e-06
+      bolt_force:
+        value: 23.1659946
+        unit: kN
+        rel_tol: 1.0e-06
+      required_area:
+        value: 109.016445
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 17.91375
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7003-R1
+  title: Strut at 60°
+  kind: reject
+  source: The formula gives no pull there.
+  inputs:
+    force: 35 kN
+    angle: 60 deg
+    thread_area: 157 mm**2
+    bolt_strength: 170 MPa
+  expect_error: out_of_scope
