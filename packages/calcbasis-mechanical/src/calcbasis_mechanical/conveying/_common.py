@@ -9,7 +9,7 @@ import math
 
 from calcbasis import CalcError, Param, Source
 
-from ..unitops._common import G, one_of, scope_error  # noqa: F401
+from ..unitops._common import G, bisect, one_of, scope_error  # noqa: F401
 
 BIS = "https://law.resource.org/pub/in/bis/S08/"
 
@@ -405,3 +405,55 @@ ROLLERS = {
     "76_light": (100.0, 76.0, 1000.0, (150, 200, 250)),
     "76": (160.0, 76.0, 1000.0, (200, 250)),
 }
+
+
+# --- chutes, stockpiles, vibrating conveyors and feeders ------------------------------------------------------
+
+
+REPOSE = _own("Geometry of a pile", "All free surfaces lie at one angle, the angle of repose of the material.")
+CHUTE = _own(
+    "Sliding of a layer on a chute",
+    "Weight along the slope against friction on the bottom and, by the side pressure, on both side walls.",
+)
+VALLEY = _own("Line in which two planes meet", "Squares of the cotangents add up if the planes face at right angles.")
+SHAKER = _own(
+    "Point on a shaken plane",
+    "The plane moves harmonically on a straight line. The point leaves it when its normal acceleration exceeds that of "
+    "gravity, flies freely, lands without rebound and is carried along until it leaves again.",
+)
+LEAF_SPRING = _own("Leaf fixed at both ends", "Bending of a leaf whose ends stay parallel.")
+UNBALANCE = _own("Forced vibration of one mass", "Rotating unbalance on springs with viscous damping.")
+CELLS = _own("Volume swept by the cells of a rotor", "Ring between hub and housing less the vanes, once per turn.")
+
+
+def least_throw() -> float:
+    """Throw number at which the flight lasts exactly one cycle."""
+    return math.sqrt(1.0 + math.pi**2)
+
+
+def flight(calc_id: str, throw: float) -> tuple[float, float]:
+    """Phase of take-off and length of the flight in radians, for a throw number between 1 and one cycle of flight."""
+    if throw <= 1.0:
+        return math.pi / 2.0, 0.0
+    if throw > least_throw() * (1.0 + 1e-12):
+        raise scope_error(
+            calc_id, "above a throw number of 3.297 the material skips whole cycles.", "Reduce stroke or speed."
+        )
+    start = math.asin(1.0 / throw)
+    lift = math.sqrt(throw**2 - 1.0)
+
+    def height(d: float) -> float:
+        # height over the plane, divided by the amplitude normal to it, times the throw number over d²
+        half = math.sin(d / 2.0) / d
+        rest = (d - math.sin(d)) / d**2 if d > 1e-2 else d / 6.0 - d**3 / 120.0
+        return lift * rest - 0.5 + 2.0 * half**2
+
+    low, high = 1e-9, 2.0 * math.pi
+    if height(high) >= 0.0:
+        return start, high
+    for _ in range(200):
+        middle = 0.5 * (low + high)
+        if middle in (low, high):
+            break
+        low, high = (middle, high) if height(middle) > 0.0 else (low, middle)
+    return start, 0.5 * (low + high)

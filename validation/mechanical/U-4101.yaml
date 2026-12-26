@@ -1,0 +1,93 @@
+calculation: mechanical/U-4101
+cases:
+- id: U-4101-V1
+  title: Example 14-2 of the source
+  kind: published
+  source: n = 4.35, X = 67.7 %, ideal tube 72.5 %, one tank 56.3 %. The source rounds k·τ to 1.29.
+  inputs: &id001
+    mean_time: 5.15 min
+    variance: 6.1 min**2
+    rate_constant: 0.25 1/min
+  expect:
+    no_warnings: true
+    results:
+      tanks_result:
+        value: 4.35
+        unit: '1'
+        rel_tol: 0.002
+      conversion:
+        value: 0.677
+        unit: '1'
+        rel_tol: 0.002
+      conversion_plug_flow:
+        value: 0.725
+        unit: '1'
+        rel_tol: 0.002
+      conversion_stirred_tank:
+        value: 0.563
+        unit: '1'
+        rel_tol: 0.001
+- id: U-4101-V2
+  title: The same by the residence times
+  kind: cross_check
+  source: 'Every element reacts as a small batch: integral over the gamma distribution.'
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.676235484
+        unit: '1'
+        rel_tol: 1.0e-08
+      volume_factor:
+        value: 1.14166504
+        unit: '1'
+        rel_tol: 1.0e-07
+      damkohler:
+        value: 1.2875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4101-P1
+  title: Wider than a stirred tank
+  kind: hand_calculation
+  source: 'N = 0.5: 1 − 1/√3 at Da = 1.'
+  inputs:
+    mean_time: 10 min
+    tanks: 0.5
+    rate_constant: 0.1 1/min
+  expect:
+    warnings:
+    - below_one_tank
+    results:
+      conversion:
+        value: 0.422649731
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4101-B1
+  title: One tank
+  kind: boundary
+  source: The ideal stirred tank.
+  inputs:
+    mean_time: 10 min
+    tanks: 1
+    rate_constant: 0.1 1/min
+  expect:
+    results:
+      conversion:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_stirred_tank:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4101-R1
+  title: Variance and tanks
+  kind: reject
+  source: One of them.
+  inputs:
+    mean_time: 5.15 min
+    variance: 6.1 min**2
+    rate_constant: 0.25 1/min
+    tanks: 3
+  expect_error: invalid_value

@@ -46,6 +46,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'conveyor-section' | 'conveyor-line' | 'belt-loading' | 'conveyor-pulley' | 'drive-tensions' | 'conveyor-discharge'
   | 'screw-conveyor' | 'screw-blank' | 'apron-section' | 'bucket-elevator' | 'bucket-pole'
   | 'roller-pitch' | 'bend-guard' | 'taper-roller' | 'load-incline' | 'gap-pull' | 'roller-section'
+  | 'pile-section' | 'windrow' | 'chute-flow' | 'shaker-trough' | 'rotary-feeder' | 'belt-feeder'
   | 'belt-concave' | 'belt-convex' | 'belt-transition' | 'belt-take-up' | 'idler-load' | 'belt-grip'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
@@ -53,6 +54,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'reactor-balance' | 'limiting-bars' | 'mole-change' | 'reactor-loop' | 'yield-chain' | 'arrhenius-hill' | 'arrhenius-plot' | 'decay-halves' | 'two-way-rates' | 'catalyst-hours' | 'batch-reactor' | 'semi-batch-dosing' | 'series-reaction' | 'stirred-flow' | 'stirred-row' | 'plug-flow-tube' | 'swelling-flow' | 'inverse-rate' | 'rate-table' | 'tube-bundle-reactor' | 'pressure-bed' | 'tracer-pulse' | 'tracer-step' | 'ideal-ages' | 'tank-model' | 'axial-spread' | 'taylor-tube'
   | 'seated-person' | 'globe-thermometer' | 'draught-desk' | 'comfort-band' | 'supply-line' | 'coil-bypass' | 'air-handling-unit' | 'cooling-tower' | 'enthalpy-lines'
   | 'pipes-in-box' | 'thaw-zone' | 'board-above-pipe' | 'loop-against-frost'
   | 'tilted-gap' | 'wall-in-wind' | 'pool-fire' | 'sun-path' | 'frost-layer' | 'borehole-tubes' | 'soil-grains' | 'glazing-panes' | 'powder-vacuum'
@@ -6763,6 +6765,151 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', hw: 'h_w', t1: 't_1', t2: 't_2', tw: 't_w', c1: 'c_1', c2: 'c_2' },
     caption: 'The red strips show what rust has taken from the flanges.',
   },
+  'mechanical/U-1001': {
+    figure: 'reactor-balance', title: 'What the feed turns into',
+    labels: { in: 'n_A0', X: 'X', S: 'S', p: 'n_f', u: 'n_U', r: 'n_A' },
+    caption: 'The yield counts on the whole feed, the selectivity only on what reacted.',
+  },
+  'mechanical/U-1002': {
+    figure: 'limiting-bars', title: 'Which reactant runs out',
+    labels: { xm: 'ξ_m', e: 'e_2' },
+    caption: 'Compare the amounts only after division by the coefficients.',
+  },
+  'mechanical/U-1003': {
+    figure: 'mole-change', title: 'Feed and product gas',
+    labels: { c0: 'C_A0', ca: 'C_A', cc: 'C_C', X: 'X', R: 'R_v', e: 'ε' },
+    caption: 'In a liquid the volume stays the same and only the reaction counts.',
+  },
+  'mechanical/U-1004': {
+    figure: 'reactor-balance', title: 'Several reactions in one reactor',
+    labels: { in: 'n_t0', X: 'ξ_1', S: 'X_1', p: 'n_4', u: 'n_5', r: 'n_1' },
+    caption: 'Each extent moves all species of its reaction at once.',
+  },
+  'mechanical/U-1006': {
+    figure: 'reactor-loop', title: 'Loop with purge',
+    labels: { F: 'F', y: 'y_F', Fr: 'F_r', yr: 'y_R', X: 'X_s', R: 'R_f', P: 'P_g', yp: 'y_P' },
+    caption: 'A small purge gives a high conversion but much inert gas in the loop.',
+  },
+  'mechanical/U-1007': {
+    figure: 'yield-chain', title: 'Back from the product to the feed',
+    labels: { F: 'F_A0', mr: 'm_r', X: 'X', S: 'S', eta: 'η_r', m: 'm_h' },
+    caption: 'Conversion, selectivity and recovery multiply.',
+  },
+  'mechanical/U-2001': {
+    figure: 'arrhenius-hill', title: 'Barrier and rate constant',
+    labels: { E: 'E_a', ka: 'k_a', kb: 'k_b', ta: 't_a', tb: 't_b' },
+    caption: 'The higher the barrier, the more a few degrees matter.',
+  },
+  'mechanical/U-2002': {
+    figure: 'arrhenius-plot', title: 'Line through the tests',
+    labels: { E: 'E_a', A: 'A', r2: 'r_2', kx: 'k_x' },
+    caption: 'A bend in the points shows a change of the mechanism or a limit by diffusion.',
+  },
+  'mechanical/U-2004': {
+    figure: 'decay-halves', title: 'Half-lives of a first order reaction',
+    labels: { c0: 'C_A0', t1: 't_1', t2: 't_2', tx: 't_g', c: 'C_A' },
+    caption: 'At second order every half-life is twice as long as the one before.',
+  },
+  'mechanical/U-2005': {
+    figure: 'two-way-rates', title: 'On the way to equilibrium',
+    labels: { rf: 'r_f', rr: 'r_r', r: 'r' },
+    caption: 'The net rate is the gap between the two curves.',
+  },
+  'mechanical/U-2205': {
+    figure: 'catalyst-hours', title: 'Gas through a catalyst bed',
+    labels: { q: 'q_n', V: 'V', S: 'S_v', tau: 'τ', e: 'ε_b', W: 'W_c', qr: 'q_r' },
+    caption: 'The space velocity uses the flow at standard conditions, the space time the flow in the bed.',
+  },
+  'mechanical/U-3001': {
+    figure: 'batch-reactor', title: 'Batch reactor',
+    labels: { c0: 'C_A0', c: 'C_A', t: 't', X: 'X', Xm: 'X_m' },
+    caption: 'The last percent of conversion takes the most time.',
+  },
+  'mechanical/U-3002': {
+    figure: 'rate-table', title: 'Area below the measured points',
+    labels: { t: 't', X: 'Δ X' },
+    caption: 'Take more points where the rate changes fast.',
+  },
+  'mechanical/U-3005': {
+    figure: 'semi-batch-dosing', title: 'Dosing into a stirred vessel',
+    labels: { q: 'q_f', cf: 'C_Bf', V0: 'V_0', r: 'r', xm: 'x_m', td: 't_d' },
+    caption: 'Slower dosing or a faster reaction lowers the accumulation.',
+  },
+  'mechanical/U-3007': {
+    figure: 'series-reaction', title: 'A turns into B, B into C',
+    labels: { to: 't_o', Y: 'Y_o', k1: 'k_1', k2: 'k_2' },
+    caption: 'A low conversion with recycle protects a product that reacts on.',
+  },
+  'mechanical/U-3101': {
+    figure: 'stirred-flow', title: 'Continuous stirred tank',
+    labels: { q: 'q', c0: 'C_A0', V: 'V', tau: 'τ', r: 'r_e', c: 'C_A', X: 'X' },
+    caption: 'The feed is diluted at once to the outlet concentration.',
+  },
+  'mechanical/U-3102': {
+    figure: 'stirred-row', title: 'Stirred tanks in series',
+    labels: { q: 'q', c0: 'C_A0', V1: 'V_i', X1: 'X_1', X2: 'X_2', X: 'X', N: 'N' },
+    caption: 'With many tanks the row behaves like a plug flow reactor.',
+  },
+  'mechanical/U-3201': {
+    figure: 'plug-flow-tube', title: 'Plug flow reactor',
+    labels: { q: 'q', c0: 'C_A0', V: 'V', X: 'X', tau: 'τ', c: 'C_A' },
+    caption: 'Each slice reacts like a small batch on its way.',
+  },
+  'mechanical/U-3202': {
+    figure: 'swelling-flow', title: 'Gas that changes its volume',
+    labels: { q: 'q', c0: 'C_A0', qe: 'q_e', c: 'C_A', V: 'V', e: 'ε', tau: 't_r', X: 'X' },
+    caption: 'The true residence time differs from volume over feed flow.',
+  },
+  'mechanical/U-3203': {
+    figure: 'inverse-rate', title: 'Volumes in the diagram of the reciprocal rate',
+    labels: { Vt: 'V_ct', Vp: 'V_c', Xs: 'X_s' },
+    caption: 'The best split puts a stirred tank before the highest rate and a tube behind it.',
+  },
+  'mechanical/U-3204': {
+    figure: 'tube-bundle-reactor', title: 'Parallel reactor tubes',
+    labels: { q: 'q', u: 'u', L: 'L', d: 'd', N: 'N_t', dp: 'Δ p' },
+    caption: 'The volume is fixed by the reaction, the diameter by speed and pressure drop.',
+  },
+  'mechanical/U-3206': {
+    figure: 'pressure-bed', title: 'Packed bed with pressure drop',
+    labels: { F: 'F_A0', W: 'W', X: 'X', p: 'π_p', r: 'r_0' },
+    caption: 'Larger particles lower the pressure drop.',
+  },
+  'mechanical/U-4001': {
+    figure: 'tracer-pulse', title: 'Pulse of tracer',
+    labels: { m: 'm_T', V: 'V', q: 'q', tm: 't_m', tp: 't_p', A: 'A_C', sg: 'σ' },
+    caption: 'An early peak points to a short cut, a long tail to dead corners.',
+  },
+  'mechanical/U-4002': {
+    figure: 'tracer-step', title: 'Step of tracer',
+    labels: { c0: 'C_0', tm: 't_m', t10: 't_10', t50: 't_50', t90: 't_90' },
+    caption: 'The ratio of the 90 % and 10 % times shows the spread.',
+  },
+  'mechanical/U-4003': {
+    figure: 'ideal-ages', title: 'Residence times of ideal reactors',
+    labels: { tau: 'τ', sg: 'σ' },
+    caption: 'Compare a measured curve with these shapes.',
+  },
+  'mechanical/U-4101': {
+    figure: 'tank-model', title: 'Tanks in series as a model',
+    labels: { tm: 't_m', sg: 'σ_2', N: 'N', k: 'k_1', X: 'X' },
+    caption: 'The number of tanks need not be whole.',
+  },
+  'mechanical/U-4102': {
+    figure: 'axial-spread', title: 'Spreading of tracer along a tube',
+    labels: { u: 'u', Da: 'D_a', L: 'L', Pe: 'Pe', tau: 'τ' },
+    caption: 'A narrow curve means a large Peclet number.',
+  },
+  'mechanical/U-4103': {
+    figure: 'axial-spread', title: 'Tube with mixing along the axis',
+    labels: { Pe: 'Pe', tau: 'τ', X: 'X', u: 'k_1' },
+    caption: 'Mixing along the axis costs conversion, most at high conversion.',
+  },
+  'mechanical/U-4104': {
+    figure: 'taylor-tube', title: 'Laminar flow and diffusion',
+    labels: { u: 'u', d: 'd', Dm: 'D_m', Da: 'D_a', L: 'L' },
+    caption: 'Slow diffusion makes the spread larger, not smaller.',
+  },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',
     labels: { h: 'h', Ptop: 'P_top', Pc: 'P_c' },
@@ -12802,5 +12949,50 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'roller-section', title: 'Tube, bearings and fixed axle',
     labels: { F: 'F', b: 'b', L: 'L', c: 'c', D: 'D', d: 'd' },
     caption: 'The tube bends between the bearings and the axle between its supports in the frame.',
+  },
+  'mechanical/Z-9001': {
+    figure: 'pile-section', title: 'Pile in section',
+    labels: { H: 'H_p', D: 'D_p', a: 'α' },
+    caption: 'All around the pile the surface lies at the angle of repose.',
+  },
+  'mechanical/Z-9003': {
+    figure: 'pile-section', title: 'Crater above an opening in the middle',
+    labels: { H: 'H', a: 'α', b: 'β', Dc: 'D_c' },
+    caption: 'To scale for 37 and 60 deg. Only the material inside the dashed line flows out by itself.',
+  },
+  'mechanical/Z-9002': {
+    figure: 'windrow', title: 'Pile from above and in section',
+    labels: { L: 'L_r', B: 'B', H: 'H_p', a: 'α' },
+    caption: 'Between the tips the section is a triangle; both ends together make one cone.',
+  },
+  'mechanical/Z-4404': {
+    figure: 'chute-flow', title: 'Layer on the chute',
+    labels: { t: 'θ', L: 'L', h0: 'h_0', he: 'h_e', v0: 'v_0', ve: 'v_e' },
+    caption: 'As the material speeds up its layer gets thinner, since the same flow passes everywhere.',
+  },
+  'mechanical/Z-7001': {
+    figure: 'shaker-trough', title: 'Trough on leaf springs',
+    labels: { b: 'β', a: 'a' },
+    caption: 'The trough swings along a slanted line. The amplitude is half of the way from end to end.',
+  },
+  'mechanical/Z-7002': {
+    figure: 'shaker-trough', title: 'Material thrown forward',
+    labels: { b: 'β', a: 'a', v: 'v' },
+    caption: 'In each upward stroke the material is thrown forward and lands further along the trough.',
+  },
+  'mechanical/Z-7005': {
+    figure: 'shaker-trough', title: 'Trough on leaf springs',
+    labels: { a: 'a', L: 'L', m: 'm_1' },
+    caption: 'The leaves stand at right angles to the motion and are clamped at both ends.',
+  },
+  'mechanical/Z-7105': {
+    figure: 'rotary-feeder', title: 'Rotor in its housing',
+    labels: { D: 'D', d: 'd', n: 'n_r' },
+    caption: 'The cells fill from above and empty below; the empty cells carry gas back up.',
+  },
+  'mechanical/Z-7106': {
+    figure: 'belt-feeder', title: 'Opening that rises towards the gate',
+    labels: { h0: 'h_0', hg: 'h_g', L: 'L', v: 'v_b', e: 'ε' },
+    caption: 'As the opening rises along the outlet, the belt can take in new material everywhere.',
   },
 };

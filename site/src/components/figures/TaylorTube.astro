@@ -1,0 +1,14 @@
+---
+/** Laminar flow in a narrow tube stretches a slice of tracer and diffusion across evens it out. Slots: d, u, Dm, Da, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="The fast middle draws the slice out, diffusion to the wall holds it together.">
+  <Defs />
+
+  <rect x="50" y="50" width="350" height="90" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M73.1 51.0 L84.7 55.0 L95.2 59.0 L104.6 63.0 L112.9 67.0 L120.1 71.0 L126.2 75.0 L131.2 79.0 L135.0 83.0 L137.8 87.0 L139.4 91.0 L140.0 95.0 L139.4 99.0 L137.8 103.0 L135.0 107.0 L131.2 111.0 L126.2 115.0 L120.1 119.0 L112.9 123.0 L104.6 127.0 L95.2 131.0 L84.7 135.0 L73.1 139.0" stroke="#2f6f8f" stroke-width="2" fill="none" /><path d="M70 50 V140" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" fill="none" /><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="70" y1="95" x2="136" y2="95" marker-end="url(#ah)" /><line x1="70" y1="72" x2="120" y2="72" marker-end="url(#ah)" /><line x1="70" y1="118" x2="120" y2="118" marker-end="url(#ah)" /></g><path d="M224.0 51.0 L238.9 55.0 L252.4 59.0 L264.5 63.0 L275.2 67.0 L284.4 71.0 L292.2 75.0 L298.6 79.0 L303.6 83.0 L307.2 87.0 L309.3 91.0 L310.0 95.0 L309.3 99.0 L307.2 103.0 L303.6 107.0 L298.6 111.0 L292.2 115.0 L284.4 119.0 L275.2 123.0 L264.5 127.0 L252.4 131.0 L238.9 135.0 L224.0 139.0 L220 139 V51 Z" fill="#eaa58c" opacity="0.75" /><g stroke="#d9822b" stroke-width="1.8" fill="none"><line x1="296" y1="95" x2="284" y2="60" marker-end="url(#af)" /><line x1="296" y1="95" x2="284" y2="130" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="404" y1="50" x2="434" y2="50"  /><line x1="404" y1="140" x2="434" y2="140"  /><line x1="424" y1="52" x2="424" y2="138" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="50" y1="144" x2="50" y2="196"  /><line x1="400" y1="144" x2="400" y2="196"  /><line x1="52" y1="188" x2="398" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.u} x={150} y={99} /><Sym s={l.d} x={434} y={100} /><Sym s={l.Dm} x={308} y={76} /><Sym s={l.Da} x={250} y={162} anchor="middle" /><Sym s={l.L} x={225} y={208} anchor="middle" /></g>
+</svg>

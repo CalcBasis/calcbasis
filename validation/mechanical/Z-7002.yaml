@@ -1,0 +1,115 @@
+calculation: mechanical/Z-7002
+cases:
+- id: Z-7002-V1
+  title: 5 mm at 900 rpm under 30 deg
+  kind: cross_check
+  source: Way of the point less way of the trough during the flight, followed in time.
+  inputs:
+    amplitude: 5 mm
+    frequency: 900 rpm
+    throw_angle: 30 deg
+    speed_factor: 0.8
+    width: 600 mm
+    depth: 80 mm
+    bulk_density: 1500 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      theoretical_speed:
+        value: 0.368690555
+        unit: m/s
+        rel_tol: 1.0e-06
+      conveying_speed:
+        value: 0.294952444
+        unit: m/s
+        rel_tol: 1.0e-06
+      step:
+        value: 24.5793703
+        unit: mm
+        rel_tol: 1.0e-06
+      throw_number:
+        value: 2.26444402
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 0.90342114
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 76.4516735
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-7002-V2
+  title: Trough that falls 8 deg
+  kind: cross_check
+  source: Gravity helps during the flight.
+  inputs:
+    amplitude: 1.5 mm
+    frequency: 1500 rpm
+    throw_angle: 35 deg
+    incline: 8 deg
+  expect:
+    no_warnings: true
+    results:
+      theoretical_speed:
+        value: 0.189524422
+        unit: m/s
+        rel_tol: 1.0e-06
+      step:
+        value: 7.58097688
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-7002-V3
+  title: Trough that rises 5 deg
+  kind: cross_check
+  source: Gravity now works against the flow.
+  inputs:
+    amplitude: 4 mm
+    frequency: 1000 rpm
+    throw_angle: 30 deg
+    incline: -5 deg
+  expect:
+    no_warnings: true
+    results:
+      theoretical_speed:
+        value: 0.310418614
+        unit: m/s
+        rel_tol: 1.0e-06
+      throw_number:
+        value: 2.24503094
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7002-B1
+  title: Flight of one whole cycle
+  kind: boundary
+  source: Then the trough is back at its place and the way is 2·π·a·cos β·cos φ_1.
+  inputs:
+    amplitude: 4 mm
+    frequency: 1214.14388403624 rpm
+    throw_angle: 30 deg
+  expect:
+    no_warnings: true
+    results:
+      step:
+        value: 20.7402265
+        unit: mm
+        rel_tol: 1.0e-05
+- id: Z-7002-R1
+  title: Throw number below 1
+  kind: reject
+  source: The material does not leave the trough.
+  inputs:
+    amplitude: 5 mm
+    frequency: 500 rpm
+    throw_angle: 30 deg
+  expect_error: out_of_scope
+- id: Z-7002-R2
+  title: Upright throw
+  kind: reject
+  source: It hops on the spot.
+  inputs:
+    amplitude: 5 mm
+    frequency: 600 rpm
+    throw_angle: 90 deg
+    incline: -1 deg
+  expect_error: out_of_scope

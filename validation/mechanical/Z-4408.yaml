@@ -1,0 +1,125 @@
+calculation: mechanical/Z-4408
+cases:
+- id: Z-4408-V1
+  title: 720 t/h at 2.5 m/s
+  kind: hand_calculation
+  source: 200 kg/s over 4000 kg/m²s are 0.05 m² of 0.4 m².
+  inputs:
+    flow: 720 t/h
+    bulk_density: 1600 kg/m**3
+    speed: 2.5 m/s
+    width: 800 mm
+    depth: 500 mm
+    allowed_filling: 0.3
+    lump_size: 150 mm
+    lump_factor: 3
+  expect:
+    no_warnings: true
+    results:
+      stream_section:
+        value: 0.05
+        unit: m**2
+        rel_tol: 1.0e-06
+      filling:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      chute_section:
+        value: 0.4
+        unit: m**2
+        rel_tol: 1.0e-06
+      needed_section:
+        value: 0.166666667
+        unit: m**2
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 208.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      blocking_flow:
+        value: 5760.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      least_side:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4408-V2
+  title: Lumps too large
+  kind: cross_check
+  source: The blocking flow is density times speed times section.
+  inputs:
+    flow: 720 t/h
+    bulk_density: 1600 kg/m**3
+    speed: 2.5 m/s
+    width: 800 mm
+    depth: 500 mm
+    allowed_filling: 0.3
+    lump_size: 200 mm
+    lump_factor: 3
+  expect:
+    warnings:
+    - lumps_jam
+    results:
+      blocking_flow:
+        value: 5760.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      least_side:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4408-B1
+  title: Exactly the allowed filling
+  kind: boundary
+  source: 0.125 is allowed and reached.
+  inputs:
+    flow: 720 t/h
+    bulk_density: 1600 kg/m**3
+    speed: 2.5 m/s
+    width: 800 mm
+    depth: 500 mm
+    allowed_filling: 0.125
+  expect:
+    no_warnings: true
+    results:
+      filling:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4408-B2
+  title: Chute that fills up
+  kind: boundary
+  source: A small pipe of 0.05 m² is just full.
+  inputs:
+    flow: 720 t/h
+    bulk_density: 1600 kg/m**3
+    speed: 2.5 m/s
+    width: 250 mm
+    depth: 200 mm
+    allowed_filling: 0.5
+  expect:
+    warnings:
+    - blocked
+    results:
+      filling:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4408-R1
+  title: Lumps without a factor
+  kind: reject
+  source: Both are needed.
+  inputs:
+    flow: 720 t/h
+    bulk_density: 1600 kg/m**3
+    speed: 2.5 m/s
+    width: 800 mm
+    depth: 500 mm
+    allowed_filling: 0.3
+    lump_size: 150 mm
+  expect_error: missing_input

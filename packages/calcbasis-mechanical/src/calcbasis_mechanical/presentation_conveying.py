@@ -74,6 +74,21 @@ CONVEYING_GROUPS = {
             "transfer cycles, grip and tipping on a belt, and the force on a stop."
         ),
     },
+    "chutes-stockpiles": {
+        "name": "Chutes and stockpiles",
+        "name_zh": "溜槽与料堆",
+        "description": (
+            "Slope, section and flow speed of chutes, and volume, mass, footprint and live capacity of stockpiles."
+        ),
+    },
+    "vibrating-conveyors-feeders": {
+        "name": "Vibrating conveyors and feeders",
+        "name_zh": "振动输送机与给料机",
+        "description": (
+            "Throw number, conveying speed and capacity of vibrating conveyors, their leaf springs, "
+            "unbalance drives and forces on the foundation, and the flow of rotary and belt feeders."
+        ),
+    },
 }
 
 CONVEYING_SYMBOLS = {
@@ -457,6 +472,50 @@ CONVEYING = {
             r"x = r \sin\theta + V \cos\theta\, t_f, \quad r \cos\theta + h = V \sin\theta\, t_f + \frac{g\, t_f^2}{2}",
             r"V_h^2 = V^2 + 2 g (r \cos\theta + h), \quad \cos\gamma = \frac{V \cos\theta}{V_h}",
             r"r_u = r + H_1, \quad V_u = V\, \frac{r_u}{r}",
+        ],
+    },
+    "mechanical/Z-4404": {
+        "group": "chutes-stockpiles",
+        "slug": "z-4404-chute-flow-speed",
+        "featured_case": "Z-4404-V1",
+        "guidance": (
+            "Use this for straight open chutes below belts, feeders and screens. Compare the speed at the "
+            "end with the speed of the next belt. If the material slows down, take a steeper slope or a "
+            "smoother lining."
+        ),
+        "formulas_latex": [
+            r"h = \frac{Q}{\rho\, b\, v}",
+            r"v\, \frac{dv}{ds} = g \left( \sin\theta - \mu \cos\theta \left( 1 + \frac{K h}{b} \right) \right)",
+            r"M = Q\, t, \quad P_f = Q \left( g L \sin\theta - \frac{v_e^2 - v_0^2}{2} \right)",
+        ],
+    },
+    "mechanical/Z-4406": {
+        "group": "chutes-stockpiles",
+        "slug": "z-4406-chute-valley-angle",
+        "featured_case": "Z-4406-V1",
+        "guidance": (
+            "Use this for chutes, square hoppers and boots. The corner is always flatter than the walls: "
+            "two walls of 60 deg meet in a line of 50.8 deg. Round or fill the corner if it is too flat."
+        ),
+        "formulas_latex": [
+            r"\alpha_{min} = \varphi_w + \Delta\varphi",
+            r"\cot^2 \beta = \cot^2 \alpha_1 + \cot^2 \alpha_2",
+            r"\tan \alpha_e = \sqrt{2}\, \tan \alpha_{min}",
+            r"\delta = 180^\circ - \arccos(\cos\alpha_1 \cos\alpha_2)",
+        ],
+    },
+    "mechanical/Z-4408": {
+        "group": "chutes-stockpiles",
+        "slug": "z-4408-chute-section-blocking",
+        "featured_case": "Z-4408-V1",
+        "guidance": (
+            "Use this for transfer chutes and down pipes. The slowest place decides, mostly just below "
+            "the impact. Bends, flaps and samplers need their own check."
+        ),
+        "formulas_latex": [
+            r"A_s = \frac{Q}{\rho\, v}, \quad \varphi = \frac{A_s}{b\, d}",
+            r"A_n = \frac{A_s}{\varphi_a}, \quad d_n = \frac{A_n}{b}",
+            r"Q_b = \frac{Q}{\varphi}, \quad b_{min} = k\, a",
         ],
     },
     "mechanical/Z-5111": {
@@ -851,6 +910,143 @@ CONVEYING = {
             r"V_b = \frac{\pi D n_h}{60}, \quad l_p = \frac{g}{\omega^2} = \frac{g D^2}{4 V_b^2}",
             r"k_d = 1 \;\text{for}\; l_p \le \tfrac{D}{2}, \quad 3 \;\text{for}\; l_p > \tfrac{D}{2} + p, \quad \text{else } 2",
             r"r_c = \frac{D + p}{2\, l_p}, \quad n_c = \frac{n_h}{\sqrt{r_c}}, \quad V_c = \frac{V_b}{\sqrt{r_c}}",
+        ],
+    },
+    "mechanical/Z-7001": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7001-vibrating-conveyor-throw-number",
+        "featured_case": "Z-7001-V1",
+        "guidance": (
+            "Use this for vibrating conveyors, feeders and screens. Check whether amplitude or stroke is "
+            "given: the stroke from end to end is twice the amplitude. For the conveying speed use "
+            "mechanical/Z-7002."
+        ),
+        "formulas_latex": [
+            r"\omega = \frac{\pi n}{30}, \quad K = \frac{a\, \omega^2}{g}",
+            r"\Gamma = \frac{K \sin\beta}{\cos\alpha}, \quad \sin\varphi_1 = \frac{1}{\Gamma}",
+            r"\delta = 2\pi\tau: \quad \sqrt{\Gamma^2 - 1}\, (\delta - \sin\delta) = \frac{\delta^2}{2} - 1 + \cos\delta",
+            r"n_w = n \sqrt{\frac{\Gamma_w}{\Gamma}}",
+        ],
+    },
+    "mechanical/Z-7002": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7002-vibrating-conveyor-speed",
+        "featured_case": "Z-7002-V1",
+        "guidance": (
+            "Use this for throw conveyors and vibrating feeders. The theoretical speed is an upper guide "
+            "for shallow, coarse material. For reciprocating conveyors that only slide the material this "
+            "page does not apply."
+        ),
+        "formulas_latex": [
+            r"\Gamma = \frac{a\, \omega^2 \sin\beta}{g \cos\alpha}, \quad \sin\varphi_1 = \frac{1}{\Gamma}, \quad \omega = \frac{\pi n}{30}",
+            r"s = a \cos\beta \left( \delta \cos\varphi_1 + \sin\varphi_1 - \sin(\varphi_1 + \delta) \right) + \frac{g \sin\alpha\, \delta^2}{2\, \omega^2}",
+            r"v_t = \frac{s\, n}{60}, \quad v = \eta\, v_t, \quad Q = \rho\, b\, h\, v",
+        ],
+    },
+    "mechanical/Z-7005": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7005-vibrating-conveyor-leaf-springs",
+        "featured_case": "Z-7005-V1",
+        "guidance": (
+            "Use this for conveyors and feeders that run close to resonance on leaf springs, for example "
+            "with a magnet or crank drive. If the base stands on soft mounts give its mass as the counter "
+            "mass."
+        ),
+        "formulas_latex": [
+            r"k = \frac{z\, E\, w\, t^3}{L^3}",
+            r"m = \frac{m_1 m_2}{m_1 + m_2}, \quad n_0 = \frac{30}{\pi} \sqrt{\frac{k}{m}}, \quad r = \frac{n}{n_0}",
+            r"\sigma = \frac{3\, E\, t\, a}{L^2}, \quad F = k\, a, \quad z_w = z \left( \frac{r}{r_w} \right)^2",
+        ],
+    },
+    "mechanical/Z-7007": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7007-vibrating-conveyor-unbalance-drive",
+        "featured_case": "Z-7007-V1",
+        "guidance": (
+            "Use this for vibrating conveyors, feeders and screens with vibrator motors on coil or rubber "
+            "springs. Well above resonance the amplitude is the unbalance over the mass and hardly "
+            "depends on the springs."
+        ),
+        "formulas_latex": [
+            r"\omega = \frac{\pi n}{30}, \quad n_0 = \frac{30}{\pi} \sqrt{\frac{k}{m}}, \quad r = \frac{n}{n_0}, \quad F_0 = U \omega^2",
+            r"a = \frac{U}{m} \cdot \frac{r^2}{\sqrt{(1 - r^2)^2 + (2 \zeta r)^2}}",
+            r"F_t = k\, a \sqrt{1 + (2 \zeta r)^2}, \quad T = \frac{F_t}{F_0}, \quad K = \frac{a\, \omega^2}{g}, \quad s_0 = \frac{m g}{k}",
+        ],
+    },
+    "mechanical/Z-7105": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7105-rotary-feeder-capacity",
+        "featured_case": "Z-7105-V1",
+        "guidance": (
+            "Use this for star feeders below bins and filters and for rotary valves that feed a pneumatic "
+            "line. Size for the wanted flow with a cautious filling, then check the tip speed with the "
+            "maker."
+        ),
+        "formulas_latex": [
+            r"V_1 = L \left( \frac{\pi}{4} (D^2 - d^2) - z\, t\, \frac{D - d}{2} \right)",
+            r"Q_V = 60\, \varphi\, V_1\, n_r, \quad Q_m = \rho\, Q_V, \quad Q_g = 60\, V_1\, n_r",
+            r"u = \frac{\pi D n_r}{60}, \quad f = \frac{z\, n_r}{60}",
+        ],
+    },
+    "mechanical/Z-7106": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7106-belt-feeder-gate-height",
+        "featured_case": "Z-7106-V1",
+        "guidance": (
+            "Use this for belt and apron feeders below bins and in reclaim tunnels. Choose the gate for "
+            "the lumps first, then the speed for the flow. Keep the skirts opening slightly in the "
+            "direction of travel too."
+        ),
+        "formulas_latex": [
+            r"Q_m = 3.6\, \rho\, \eta\, b\, h_g\, v_b, \quad m_G = \rho\, \eta\, b\, h_g",
+            r"\tan\varepsilon = \frac{h_g - h_0}{L}",
+            r"v_s = \eta\, v_b\, \frac{h_g - h_0}{L}",
+        ],
+    },
+    "mechanical/Z-9001": {
+        "group": "chutes-stockpiles",
+        "slug": "z-9001-conical-stockpile",
+        "featured_case": "Z-9001-V1",
+        "guidance": (
+            "Use this for piles below a fixed belt end or a truck dump, and to turn a survey height into "
+            "tonnes. For a long pile use mechanical/Z-9002, for what flows out by itself "
+            "mechanical/Z-9003."
+        ),
+        "formulas_latex": [
+            r"H = \frac{D}{2} \tan\alpha, \quad V = \frac{\pi D^2 H}{12}",
+            r"M = \rho V, \quad A_g = \frac{\pi D^2}{4}, \quad A_s = \frac{A_g}{\cos\alpha}",
+            r"p = \rho\, g\, H",
+        ],
+    },
+    "mechanical/Z-9002": {
+        "group": "chutes-stockpiles",
+        "slug": "z-9002-windrow-radial-stockpile",
+        "featured_case": "Z-9002-V1",
+        "guidance": (
+            "Use this for windrows below a tripper or travelling stacker and for the curved piles of "
+            "radial stackers. With a ridge of length 0 the result is a cone. For a pile that surrounds a "
+            "slewing stacker use 360 deg."
+        ),
+        "formulas_latex": [
+            r"B = \frac{2 H}{\tan\alpha}, \quad L_r = L \;\text{or}\; r\,\psi",
+            r"V = \frac{B H}{2} L_r + \frac{\pi B^2 H}{12}",
+            r"A_g = B L_r + \frac{\pi B^2}{4}, \quad M = \rho V",
+            r"\psi = 360^\circ: \quad V = \pi\, r\, B H, \quad A_g = 2 \pi r B",
+        ],
+    },
+    "mechanical/Z-9003": {
+        "group": "chutes-stockpiles",
+        "slug": "z-9003-stockpile-live-capacity",
+        "featured_case": "Z-9003-V1",
+        "guidance": (
+            "Use this for surge piles in front of mills and plants with a reclaim tunnel. With equal "
+            "angles one opening in the middle draws only a quarter of the pile. More openings help up to "
+            "a point; try number and spacing."
+        ),
+        "formulas_latex": [
+            r"V_l = \int \max\left( 0,\; H - \rho_0 \tan\alpha - \tan\beta\, \min_i \rho_i \right) dA",
+            r"n = 1: \quad \lambda = \left( \frac{\tan\alpha}{\tan\alpha + \tan\beta} \right)^2",
+            r"D_c = \frac{2 H}{\tan\alpha + \tan\beta}, \quad M = \rho\, \frac{\pi H^3}{3 \tan^2\alpha}",
         ],
     },
 }

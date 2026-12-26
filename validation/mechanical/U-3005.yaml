@@ -1,0 +1,148 @@
+calculation: mechanical/U-3005
+cases:
+- id: U-3005-V1
+  title: End of the feed
+  kind: cross_check
+  source: The balance solved with the Radau method of scipy.
+  inputs:
+    initial_volume: 1000 L
+    concentration: 3 mol/L
+    feed_concentration: 10 mol/L
+    equivalents: 1.05
+    dosing_time: 180 min
+    rate_constant_second: 0.02 L/(mol*min)
+  expect:
+    warnings:
+    - high_accumulation
+    results:
+      conversion_a:
+        value: 0.752260597
+        unit: '1'
+        rel_tol: 2.0e-05
+      volume:
+        value: 1315.0
+        unit: L
+        rel_tol: 1.0e-06
+      concentration_b:
+        value: 0.679253391
+        unit: mol/L
+        rel_tol: 0.0001
+      accumulation_max:
+        value: 0.283561336
+        unit: '1'
+        rel_tol: 2.0e-05
+      accumulation_end:
+        value: 0.283561336
+        unit: '1'
+        rel_tol: 0.0001
+      feed_flow:
+        value: 1.75
+        unit: L/min
+        rel_tol: 1.0e-06
+      reaction_rate:
+        value: 0.00767807589
+        unit: mol/(L*min)
+        rel_tol: 0.0002
+- id: U-3005-V2
+  title: Two hours after a fast reaction with equal amounts
+  kind: cross_check
+  source: Radau method; the largest accumulation is at the end of the feed.
+  inputs:
+    initial_volume: 1000 L
+    concentration: 3 mol/L
+    feed_concentration: 10 mol/L
+    equivalents: 1
+    dosing_time: 180 min
+    rate_constant_second: 0.2 L/(mol*min)
+    time: 300 min
+  expect:
+    no_warnings: true
+    results:
+      conversion_a:
+        value: 0.985049116
+        unit: '1'
+        rel_tol: 2.0e-05
+      conversion_b:
+        value: 0.985049116
+        unit: '1'
+        rel_tol: 2.0e-05
+      concentration_c:
+        value: 2.27319027
+        unit: mol/L
+        rel_tol: 2.0e-05
+      accumulation_max:
+        value: 0.0869484862
+        unit: '1'
+        rel_tol: 0.0001
+      accumulation_time:
+        value: 180.0
+        unit: min
+        rel_tol: 0.005
+- id: U-3005-V3
+  title: Dosing time for 8 % accumulation
+  kind: cross_check
+  source: Root of the Radau solution over the dosing time.
+  inputs:
+    initial_volume: 1000 L
+    concentration: 3 mol/L
+    feed_concentration: 10 mol/L
+    equivalents: 0.95
+    dosing_time: 180 min
+    rate_constant_second: 0.05 L/(mol*min)
+    accumulation_limit: 0.08
+  expect:
+    no_warnings: true
+    results:
+      dosing_time_needed:
+        value: 604.548304
+        unit: min
+        rel_tol: 0.001
+      accumulation_max:
+        value: 0.158561531
+        unit: '1'
+        rel_tol: 0.0001
+- id: U-3005-B1
+  title: Start
+  kind: boundary
+  source: Nothing is fed yet.
+  inputs:
+    initial_volume: 1000 L
+    concentration: 3 mol/L
+    feed_concentration: 10 mol/L
+    equivalents: 1.05
+    dosing_time: 180 min
+    rate_constant_second: 0.02 L/(mol*min)
+    time: 0 min
+  expect:
+    warnings:
+    - high_accumulation
+    results:
+      conversion_a:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      volume:
+        value: 1000.0
+        unit: L
+        rel_tol: 1.0e-06
+      concentration_a:
+        value: 3.0
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_b:
+        value: 0.0
+        unit: mol/L
+        abs_tol: 1.0e-09
+- id: U-3005-R1
+  title: Limit below the surplus of B
+  kind: reject
+  source: With 1.25 equivalents a fifth stays.
+  inputs:
+    initial_volume: 1000 L
+    concentration: 3 mol/L
+    feed_concentration: 10 mol/L
+    equivalents: 1.25
+    dosing_time: 180 min
+    rate_constant_second: 0.02 L/(mol*min)
+    accumulation_limit: 0.15
+  expect_error: out_of_scope
