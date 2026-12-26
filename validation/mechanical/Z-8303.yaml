@@ -1,0 +1,109 @@
+calculation: mechanical/Z-8303
+cases:
+- id: Z-8303-V1
+  title: Pellets into a line with 25 mbar
+  kind: cross_check
+  source: The throat speed is searched until the diffuser gives the back pressure and the start of the solids.
+  inputs:
+    air_flow: 600 m**3/h
+    solids_flow: 500 kg/h
+    pipe_diameter: 100 mm
+    back_pressure: 25 mbar
+    diffuser_efficiency: 0.6
+    blower_efficiency: 0.65
+  expect:
+    no_warnings: true
+    results:
+      throat_speed:
+        value: 88.9716827
+        unit: m/s
+        rel_tol: 1.0e-06
+      throat_diameter:
+        value: 48.8375121
+        unit: mm
+        rel_tol: 1.0e-06
+      supply_pressure:
+        value: 49.9955389
+        unit: mbar
+        rel_tol: 1.0e-06
+      pipe_speed:
+        value: 21.2206591
+        unit: m/s
+        rel_tol: 1.0e-06
+      start_pressure:
+        value: 1.87631822
+        unit: mbar
+        rel_tol: 1.0e-06
+      loading:
+        value: 0.694444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_share:
+        value: 0.500044615
+        unit: '1'
+        rel_tol: 1.0e-06
+      blower_power:
+        value: 1.28193689
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Z-8303-B1
+  title: Neither solids nor back pressure
+  kind: boundary
+  source: The throat is the pipe itself.
+  inputs:
+    air_flow: 600 m**3/h
+    solids_flow: 0 kg/h
+    pipe_diameter: 100 mm
+    back_pressure: 0 mbar
+    diffuser_efficiency: 0.6
+    blower_efficiency: 0.65
+  expect:
+    no_warnings: true
+    results:
+      throat_speed:
+        value: 21.2206591
+        unit: m/s
+        rel_tol: 1.0e-06
+      throat_diameter:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      start_pressure:
+        value: 0.0
+        unit: mbar
+        abs_tol: 1.0e-06
+      pressure_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Z-8303-B2
+  title: Back pressure of 50 mbar
+  kind: boundary
+  source: The throat speed passes 100 m/s.
+  inputs:
+    air_flow: 600 m**3/h
+    solids_flow: 500 kg/h
+    pipe_diameter: 100 mm
+    back_pressure: 50 mbar
+    diffuser_efficiency: 0.6
+    blower_efficiency: 0.65
+  expect:
+    warnings:
+    - fast_throat
+    results:
+      throat_speed:
+        value: 121.90326
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-8303-R1
+  title: Back pressure of 200 mbar
+  kind: reject
+  source: The throat would need gas dynamics.
+  inputs:
+    air_flow: 600 m**3/h
+    solids_flow: 500 kg/h
+    pipe_diameter: 100 mm
+    back_pressure: 200 mbar
+    diffuser_efficiency: 0.6
+    blower_efficiency: 0.65
+  expect_error: out_of_scope

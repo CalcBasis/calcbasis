@@ -1,0 +1,167 @@
+calculation: mechanical/Z-6304
+cases:
+- id: Z-6304-V1
+  title: 40 m at 12° with two strands
+  kind: cross_check
+  source: The pull is summed in small steps, material and chain apart.
+  inputs:
+    length: 40 m
+    slope: 12 deg
+    material_mass: 90 kg/m
+    chain_mass: 38 kg/m
+    material_friction: 0.55
+    chain_friction: 0.33
+    pretension: 3 kN
+    strands: 2
+    speed: 0.8 m/s
+    efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      empty_force:
+        value: 1712.36923
+        unit: N
+        rel_tol: 1.0e-07
+      loaded_force:
+        value: 34243.6346
+        unit: N
+        rel_tol: 1.0e-07
+      mixed_friction:
+        value: 0.4846875
+        unit: '1'
+        rel_tol: 1.0e-06
+      tail_pull:
+        value: 4947.98769
+        unit: N
+        rel_tol: 1.0e-07
+      greatest_pull:
+        value: 39191.6223
+        unit: N
+        rel_tol: 1.0e-07
+      least_pull:
+        value: 3000.0
+        unit: N
+        rel_tol: 1.0e-07
+      strand_pull:
+        value: 23514.9734
+        unit: N
+        rel_tol: 1.0e-07
+      drive_force:
+        value: 36191.6223
+        unit: N
+        rel_tol: 1.0e-07
+      motor_power:
+        value: 34.0627034
+        unit: kW
+        rel_tol: 1.0e-07
+      mass_flow:
+        value: 259.2
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-6304-V2
+  title: Scraper reclaimer on a pile of 38°
+  kind: cross_check
+  source: A digging force of 20 kN acts in the loaded run.
+  inputs:
+    length: 30 m
+    slope: 38 deg
+    material_mass: 150 kg/m
+    chain_mass: 60 kg/m
+    material_friction: 0.6
+    chain_friction: 0.2
+    digging_force: 20 kN
+    pretension: 10 kN
+    speed: 0.5 m/s
+    efficiency: 0.88
+  expect:
+    no_warnings: true
+    results:
+      greatest_pull:
+        value: 83693.7024
+        unit: N
+        rel_tol: 1.0e-07
+      least_pull:
+        value: 1914.35054
+        unit: N
+        rel_tol: 1.0e-07
+      strand_pull:
+        value: 83693.7024
+        unit: N
+        rel_tol: 1.0e-07
+      motor_power:
+        value: 41.8714218
+        unit: kW
+        rel_tol: 1.0e-07
+- id: Z-6304-B1
+  title: One friction factor on the level
+  kind: boundary
+  source: 'With 0.35 for both runs and no loss: 0.35·g·L·(q_M + 2·q_K).'
+  inputs:
+    length: 40 m
+    slope: 0 deg
+    material_mass: 90 kg/m
+    chain_mass: 38 kg/m
+    material_friction: 0.35
+    chain_friction: 0.35
+    pretension: 3 kN
+    strands: 1
+    speed: 0.8 m/s
+    efficiency: 0.85
+    wheel_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      mixed_friction:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      drive_force:
+        value: 22790.6546
+        unit: N
+        rel_tol: 1.0e-06
+      strand_pull:
+        value: 25790.6546
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-6304-B2
+  title: Load that runs down
+  kind: boundary
+  source: At 35° downhill the load slides by itself.
+  inputs:
+    length: 40 m
+    slope: -35 deg
+    material_mass: 90 kg/m
+    chain_mass: 38 kg/m
+    material_friction: 0.55
+    chain_friction: 0.33
+    pretension: 3 kN
+    strands: 2
+    speed: 0.8 m/s
+    efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      drive_force:
+        value: 4493.90808
+        unit: N
+        rel_tol: 1.0e-07
+      greatest_pull:
+        value: 16358.1747
+        unit: N
+        rel_tol: 1.0e-07
+- id: Z-6304-R1
+  title: Seven strands
+  kind: reject
+  source: More than the range covers.
+  inputs:
+    length: 40 m
+    slope: 12 deg
+    material_mass: 90 kg/m
+    chain_mass: 38 kg/m
+    material_friction: 0.55
+    chain_friction: 0.33
+    pretension: 3 kN
+    strands: 7
+    speed: 0.8 m/s
+    efficiency: 0.85
+  expect_error: out_of_scope

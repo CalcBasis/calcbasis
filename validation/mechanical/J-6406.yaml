@@ -1,0 +1,204 @@
+calculation: mechanical/J-6406
+cases:
+- id: J-6406-V1
+  title: Slender glulam strut
+  kind: hand_calculation
+  source: 190 by 180 mm in GL30c with a length that gives λ_rel = 1.695 for the weak axis.
+  inputs:
+    timber: glulam
+    axial_force: 69 kN
+    width: 180 mm
+    depth: 190 mm
+    buckling_length_strong: 5.809387 m
+    buckling_length_weak: 5.809387 m
+    compressive_strength: 17.6 MPa
+    compressive_strength_k: 24.5 MPa
+    modulus_5: 10800 MPa
+  expect:
+    no_warnings: true
+    results:
+      relative_weak:
+        value: 1.695
+        unit: '1'
+        rel_tol: 1.0e-05
+      factor_weak:
+        value: 0.324716964
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_capacity:
+        value: 195.453635
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.3530249
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: J-6406-V2
+  title: C24 post, 3 m
+  kind: hand_calculation
+  source: λ_z = 103.9 and λ_y = 69.3.
+  inputs:
+    timber: solid
+    axial_force: 50 kN
+    width: 100 mm
+    depth: 150 mm
+    buckling_length_strong: 3 m
+    buckling_length_weak: 3 m
+    compressive_strength: 12.9 MPa
+    compressive_strength_k: 21 MPa
+    modulus_5: 7400 MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness_weak:
+        value: 103.923048
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_strong:
+        value: 69.2820323
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_weak:
+        value: 0.284566491
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_strong:
+        value: 0.561938164
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 55.0636161
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.908040619
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressive_stress:
+        value: 3.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6406-V3
+  title: The same post with wind
+  kind: hand_calculation
+  source: 2 kN·m about the strong axis.
+  inputs:
+    timber: solid
+    axial_force: 50 kN
+    width: 100 mm
+    depth: 150 mm
+    buckling_length_strong: 3 m
+    buckling_length_weak: 3 m
+    compressive_strength: 12.9 MPa
+    compressive_strength_k: 21 MPa
+    modulus_5: 7400 MPa
+    moment: 2 kN*m
+    bending_strength: 16.6 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.13294022
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6406-V4
+  title: Stud held by sheathing
+  kind: hand_calculation
+  source: The weak axis is held every 600 mm, so the strong one governs.
+  inputs:
+    timber: solid
+    axial_force: 50 kN
+    width: 100 mm
+    depth: 150 mm
+    buckling_length_strong: 3 m
+    buckling_length_weak: 0.6 m
+    compressive_strength: 12.9 MPa
+    compressive_strength_k: 21 MPa
+    modulus_5: 7400 MPa
+    moment: 2 kN*m
+    bending_strength: 16.6 MPa
+  expect:
+    no_warnings: true
+    results:
+      factor_weak:
+        value: 0.988185639
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.781118534
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6406-B1
+  title: Stocky column
+  kind: boundary
+  source: 'Both λ_rel are below 0.3: (N/A/f)² + bending.'
+  inputs:
+    timber: solid
+    axial_force: 50 kN
+    width: 100 mm
+    depth: 150 mm
+    buckling_length_strong: 0.4 m
+    buckling_length_weak: 0.4 m
+    compressive_strength: 12.9 MPa
+    compressive_strength_k: 21 MPa
+    modulus_5: 7400 MPa
+    moment: 2 kN*m
+    bending_strength: 16.6 MPa
+  expect:
+    no_warnings: true
+    results:
+      factor_strong:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_weak:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.388054632
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 193.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6406-B2
+  title: Overloaded
+  kind: boundary
+  source: Twice the capacity.
+  inputs:
+    timber: solid
+    axial_force: 110.127232151 kN
+    width: 100 mm
+    depth: 150 mm
+    buckling_length_strong: 3 m
+    buckling_length_weak: 3 m
+    compressive_strength: 12.9 MPa
+    compressive_strength_k: 21 MPa
+    modulus_5: 7400 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6406-R1
+  title: Moment without a strength
+  kind: reject
+  source: The bending strength is needed.
+  inputs:
+    timber: solid
+    axial_force: 50 kN
+    width: 100 mm
+    depth: 150 mm
+    buckling_length_strong: 3 m
+    buckling_length_weak: 3 m
+    compressive_strength: 12.9 MPa
+    compressive_strength_k: 21 MPa
+    modulus_5: 7400 MPa
+    moment: 2 kN*m
+  expect_error: missing_input

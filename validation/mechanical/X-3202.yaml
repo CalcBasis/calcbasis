@@ -1,0 +1,97 @@
+calculation: mechanical/X-3202
+cases:
+- id: X-3202-V1
+  title: Ethanol out of carbon dioxide with water
+  kind: hand_calculation
+  source: Φ = 0.57·18·0.8/62.18 = 0.132, log Φ = −0.8794, log E = 1.597 + 0.1750 − 0.0693 = 1.7027, E = 50.4 %.
+  inputs:
+    equilibrium_constant: 0.57
+    molar_mass: 18 g/mol
+    liquid_viscosity: 0.8 mPa*s
+    liquid_density: 996 kg/m**3
+    ideal_stages: 4.5
+  expect:
+    no_warnings: true
+    results:
+      group:
+        value: 0.132007578
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.504323253
+        unit: '1'
+        rel_tol: 1.0e-06
+      actual_trays:
+        value: 8.92284854
+        unit: '1'
+        rel_tol: 1.0e-06
+      whole_trays:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3202-V2
+  title: Heavy oil and a gas that dissolves poorly
+  kind: hand_calculation
+  source: Φ = 2·250·3/53.06 = 28.27; the logarithms are 1.4513 and 1.1195.
+  inputs:
+    equilibrium_constant: 2
+    molar_mass: 250 g/mol
+    liquid_viscosity: 3 mPa*s
+    liquid_density: 850 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      group:
+        value: 28.2678765
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.131665649
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3202-B1
+  title: Group of exactly 1
+  kind: boundary
+  source: 'All logarithms vanish: E = 10^1.597 = 39.54 %.'
+  inputs:
+    equilibrium_constant: 1
+    molar_mass: 50 g/mol
+    liquid_viscosity: 1 mPa*s
+    liquid_density: 800.9231686980071 kg/m**3
+  expect:
+    results:
+      group:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.39536662
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3202-B2
+  title: Below the top of the fit
+  kind: boundary
+  source: Φ = 0.0289 gives a warning, as the fit falls again there.
+  inputs:
+    equilibrium_constant: 0.05
+    molar_mass: 18 g/mol
+    liquid_viscosity: 2 mPa*s
+    liquid_density: 1000 kg/m**3
+  expect:
+    warnings:
+    - flat_end
+    results:
+      group:
+        value: 0.0288332341
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3202-R1
+  title: Gas that hardly dissolves in thick oil
+  kind: reject
+  source: The efficiency would be below the poorest test.
+  inputs:
+    equilibrium_constant: 5000
+    molar_mass: 400 g/mol
+    liquid_viscosity: 50 mPa*s
+    liquid_density: 900 kg/m**3
+  expect_error: out_of_scope

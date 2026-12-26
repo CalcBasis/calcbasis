@@ -1,0 +1,162 @@
+calculation: mechanical/J-5005
+cases:
+- id: J-5005-V1
+  title: TCYD32 of SZ2
+  kind: hand_calculation
+  source: Rows of the tables.
+  inputs:
+    grade: TCYD32
+    species_group: SZ2
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 22.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_negative:
+        value: 22.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 17.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 13.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_middle:
+        value: 6.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_end:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_whole:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 11000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5005-V2
+  title: Asymmetric TCYF27
+  kind: hand_calculation
+  source: Weaker upside down.
+  inputs:
+    grade: TCYF27
+    species_group: SZ1
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 18.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_negative:
+        value: 13.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 14.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 2.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_middle:
+        value: 7.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5005-V3
+  title: TCYD28 with the load on the narrow edges
+  kind: hand_calculation
+  source: 0.7·19.5 and 0.9·9500.
+  inputs:
+    grade: TCYD28
+    species_group: SZ3
+    load_direction: narrow
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 13.65
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 8550.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5005-V4
+  title: Equal layers do not mind the direction
+  kind: hand_calculation
+  source: TCT24.
+  inputs:
+    grade: TCT24
+    species_group: SZ4
+    load_direction: narrow
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 16.7
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 14.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 10.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 6500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 1.8
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5005-B1
+  title: Highest grade
+  kind: boundary
+  source: TCT40 of SZ1.
+  inputs:
+    grade: TCT40
+    species_group: SZ1
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 27.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_strength:
+        value: 23.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 17.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 12500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5005-R1
+  title: Grade name of the glulam code
+  kind: reject
+  source: TCT30 is not a grade here.
+  inputs:
+    grade: TCT30
+    species_group: SZ1
+  expect_error: invalid_value

@@ -1,0 +1,96 @@
+calculation: mechanical/X-4011
+cases:
+- id: X-4011-V1
+  title: Limited by the distributor at the bottom
+  kind: hand_calculation
+  source: 1.2/2.0 = 0.6, 0.8/0.6 = 1.3333, 5/12 = 0.4167 but the distributor stops at 0.5.
+  inputs:
+    gas_velocity: 1.2 m/s
+    flooding_velocity: 2.0 m/s
+    liquid_load: 12 m/h
+    least_liquid_load: 5 m/h
+    highest_flooding: 0.8
+    distributor_low: 0.5
+  expect:
+    no_warnings: true
+    results:
+      flooding_share:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_load:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_load:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      turndown:
+        value: 2.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_reflux_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-4011-V2
+  title: Wetting decides, more liquid needed
+  kind: hand_calculation
+  source: 5/12 over the 0.3 of the distributor asks for 1.389 times the liquid.
+  inputs:
+    gas_velocity: 1.2 m/s
+    flooding_velocity: 2.0 m/s
+    liquid_load: 12 m/h
+    least_liquid_load: 5 m/h
+    highest_flooding: 0.8
+    distributor_low: 0.3
+    distributor_high: 1.2
+  expect:
+    no_warnings: true
+    results:
+      highest_load:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_load:
+        value: 0.416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      turndown:
+        value: 2.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_reflux_factor:
+        value: 1.38888889
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-4011-B1
+  title: Design above its limit
+  kind: boundary
+  source: 1.7/2 = 0.85 is above 0.8.
+  inputs:
+    gas_velocity: 1.7 m/s
+    flooding_velocity: 2.0 m/s
+    liquid_load: 12 m/h
+    least_liquid_load: 5 m/h
+    highest_flooding: 0.8
+  expect:
+    warnings:
+    - above_limit
+    results:
+      highest_load:
+        value: 0.941176471
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-4011-R1
+  title: No range left
+  kind: reject
+  source: The packing would be dry before the load is low enough for flooding.
+  inputs:
+    gas_velocity: 1.9 m/s
+    flooding_velocity: 2.0 m/s
+    liquid_load: 12 m/h
+    least_liquid_load: 11 m/h
+    highest_flooding: 0.8
+  expect_error: out_of_scope

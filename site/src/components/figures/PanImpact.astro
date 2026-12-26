@@ -1,0 +1,14 @@
+---
+/** Pan between two chains with a layer of material and a falling lump. Slots: L (span), hm (layer), hf (fall), mS (lump), q (load), y (deflection). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 242" role="img" aria-label="A plate rests on a chain at each side, carries a layer of material, and a stone falls on its middle.">
+  <Defs />
+  <path d="M70 150 Q80 104 130 104 H330 Q380 104 390 150 Z" fill="#e3d3b4" stroke="none" /><path d="M70 150 H390 V160 H70 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="80.0" cy="178.0" r="17" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="80.0" cy="178.0" r="3" fill="#14232b" /><circle cx="380.0" cy="178.0" r="17" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="380.0" cy="178.0" r="3" fill="#14232b" /><path d="M206 46 L222 28 L246 30 L256 48 L244 66 L218 64 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="231" y1="68" x2="231" y2="100" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="80" y1="216" x2="380" y2="216" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="300" y1="106" x2="300" y2="148" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="178" y1="48" x2="178" y2="148" marker-start="url(#ah)" marker-end="url(#ah)" /></g><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M172 48 H206 M80 196 V222 M380 196 V222" /><path d="M80 160 Q230 204 380 160" /></g>
+  <g class="sym"><Sym s={l.L} x={230} y={234} anchor="middle" /><Sym s={l.hm} x={308} y={132} /><Sym s={l.hf} x={170} y={84} anchor="end" /><Sym s={l.mS} x={264} y={52} /><Sym s={l.y} x={236} y={178} /></g>
+  <g class="note"></g>
+</svg>

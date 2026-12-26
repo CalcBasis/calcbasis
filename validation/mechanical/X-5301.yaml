@@ -1,0 +1,162 @@
+calculation: mechanical/X-5301
+cases:
+- id: X-5301-V1
+  title: Ammonia-like gas in water, three stages
+  kind: cross_check
+  source: Computed stage by stage from the lean end for whole stages, which gives the entering gas; the least amount as
+    a maximum with scipy. Every stage has the temperature of its liquid.
+  inputs:
+    gas_in: 0.036484565857853014
+    gas_out: 0.002
+    slope: 0.8
+    liquid_temperature: 20 degC
+    heat_of_absorption: 35 kJ/mol
+    heat_capacity: 75.4 J/(mol*K)
+    liquid_ratio: 2.2
+  expect:
+    no_warnings: true
+    results:
+      temperature_out:
+        value: 27.5667531
+        unit: degC
+        rel_tol: 1.0e-08
+      temperature_rise:
+        value: 7.5667531
+        unit: K
+        rel_tol: 1.0e-08
+      slope_out:
+        value: 1.14818185
+        unit: '1'
+        rel_tol: 1.0e-08
+      minimum_ratio:
+        value: 1.36150127
+        unit: '1'
+        rel_tol: 1.0e-07
+      isothermal_minimum:
+        value: 0.750488745
+        unit: '1'
+        rel_tol: 1.0e-07
+      stages:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      isothermal_stages:
+        value: 2.35970808
+        unit: '1'
+        rel_tol: 1.0e-07
+      cooling:
+        value: 1.255173
+        unit: kJ/mol
+        rel_tol: 1.0e-08
+- id: X-5301-V2
+  title: Strong heat, four stages
+  kind: cross_check
+  source: Computed stage by stage from the lean end for whole stages, which gives the entering gas; the least amount as
+    a maximum with scipy. Every stage has the temperature of its liquid.
+  inputs:
+    gas_in: 0.03896784593104236
+    gas_out: 0.0004
+    slope: 0.5
+    liquid_temperature: 25 degC
+    heat_of_absorption: 60 kJ/mol
+    heat_capacity: 75.4 J/(mol*K)
+    liquid_ratio: 2.4
+  expect:
+    no_warnings: true
+    results:
+      temperature_out:
+        value: 38.3115884
+        unit: degC
+        rel_tol: 1.0e-08
+      temperature_rise:
+        value: 13.3115884
+        unit: K
+        rel_tol: 1.0e-08
+      slope_out:
+        value: 1.40677292
+        unit: '1'
+        rel_tol: 1.0e-08
+      minimum_ratio:
+        value: 1.87104768
+        unit: '1'
+        rel_tol: 1.0e-07
+      isothermal_minimum:
+        value: 0.480196079
+        unit: '1'
+        rel_tol: 1.0e-07
+      stages:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      isothermal_stages:
+        value: 2.64370255
+        unit: '1'
+        rel_tol: 1.0e-07
+      cooling:
+        value: 2.40886504
+        unit: kJ/mol
+        rel_tol: 1.0e-08
+- id: X-5301-B1
+  title: No heat stays in the liquid
+  kind: boundary
+  source: The tower is isothermal.
+  inputs:
+    gas_in: 0.05
+    gas_out: 0.0025
+    slope: 0.8
+    liquid_temperature: 20 degC
+    heat_of_absorption: 35 kJ/mol
+    heat_capacity: 75.4 J/(mol*K)
+    liquid_share: 0
+    liquid_ratio: 1.2
+  expect:
+    results:
+      temperature_rise:
+        value: 0.0
+        unit: K
+        abs_tol: 1.0e-09
+      slope_out:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      cooling:
+        value: 0.0
+        unit: kJ/mol
+        abs_tol: 1.0e-09
+- id: X-5301-B2
+  title: Rich gas
+  kind: boundary
+  source: 'The liquid warms by H_A·ΔX/c_L = 40.6 K: warned.'
+  inputs:
+    gas_in: 0.2
+    gas_out: 0.01
+    slope: 0.1
+    liquid_temperature: 20 degC
+    heat_of_absorption: 38 kJ/mol
+    heat_capacity: 75.4 J/(mol*K)
+    liquid_ratio: 3
+  expect:
+    warnings:
+    - large_rise
+    results:
+      temperature_rise:
+        value: 40.3013334
+        unit: K
+        rel_tol: 1.0e-06
+      liquid_out:
+        value: 0.0740452065
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5301-R1
+  title: Enough only when cooled
+  kind: reject
+  source: At constant temperature a ratio of 0.75 would do; the warm liquid needs about 1.55.
+  inputs:
+    gas_in: 0.05
+    removal: 0.95
+    slope: 0.8
+    liquid_temperature: 20 degC
+    heat_of_absorption: 35 kJ/mol
+    heat_capacity: 75.4 J/(mol*K)
+    liquid_ratio: 1.2
+  expect_error: out_of_scope

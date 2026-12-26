@@ -1,0 +1,206 @@
+calculation: mechanical/J-8005
+cases:
+- id: J-8005-V1
+  title: 10 kN on a pier of 2.7 m x 2.4 m
+  kind: hand_calculation
+  source: 'M = 27 kN·m, N = 27/2.4 = 11.25 kN, less 8/2: 7.25 kN of uplift.'
+  inputs:
+    force: 10 kN
+    height: 2.7 m
+    end_distance: 2.4 m
+    upper_moment: 0 kN*m
+    weight: 8 kN
+    vertical_load: 20 kN
+    anchor_capacity: 15 kN
+  expect:
+    no_warnings: true
+    results:
+      end_force:
+        value: 11.25
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift:
+        value: 7.25
+        unit: kN
+        rel_tol: 1.0e-06
+      compression:
+        value: 21.25
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 27.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      overturning_ratio:
+        value: 2.8125
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchor_utilization:
+        value: 0.483333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8005-lower-storey
+  title: Lower storey with a moment from above
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.5 and statics
+  inputs:
+    force: 18 kN
+    height: 2.7 m
+    end_distance: 3.5 m
+    upper_moment: 27 kN*m
+    weight: 24 kN
+    vertical_load: 60 kN
+    anchor_capacity: 25 kN
+  expect:
+    no_warnings: true
+    results:
+      end_force:
+        value: 21.6
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift:
+        value: 9.6
+        unit: kN
+        rel_tol: 1.0e-06
+      compression:
+        value: 51.6
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 75.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      overturning_ratio:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchor_utilization:
+        value: 0.384
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8005-held
+  title: 'Heavy load: no uplift'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.5 and statics
+  inputs:
+    force: 5 kN
+    height: 2.7 m
+    end_distance: 3.6 m
+    upper_moment: 0 kN*m
+    weight: 30 kN
+    vertical_load: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      end_force:
+        value: 3.75
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      compression:
+        value: 23.75
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 13.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      overturning_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchor_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-8005-no-anchor
+  title: Uplift without a hold-down
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.5 and statics
+  inputs:
+    force: 10 kN
+    height: 2.7 m
+    end_distance: 1.2 m
+    upper_moment: 0 kN*m
+    weight: 0 kN
+    vertical_load: 0 kN
+  expect:
+    warnings:
+    - hold_down
+    results:
+      end_force:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-06
+      compression:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 27.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      overturning_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      anchor_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-8005-weak-anchor
+  title: Hold-down that is too weak
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.5 and statics
+  inputs:
+    force: 10 kN
+    height: 2.7 m
+    end_distance: 1.2 m
+    upper_moment: 0 kN*m
+    weight: 0 kN
+    vertical_load: 0 kN
+    anchor_capacity: 20 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      end_force:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-06
+      compression:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 27.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      overturning_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      anchor_utilization:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8005-zero
+  title: No distance between the ends
+  kind: reject
+  source: The moment needs an arm.
+  inputs:
+    force: 10 kN
+    height: 2.7 m
+    end_distance: 0 m
+  expect_error: out_of_scope

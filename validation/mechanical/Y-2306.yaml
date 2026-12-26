@@ -1,0 +1,110 @@
+calculation: mechanical/Y-2306
+cases:
+- id: Y-2306-V1
+  title: Tr40 × 7
+  kind: hand_calculation
+  source: 'Pitch diameter 36.5 mm: 3.49°.'
+  inputs:
+    diameter: 40 mm
+    pitch: 7 mm
+    pitch_diameter: 36.5 mm
+    cutting_speed: 60 m/min
+    side_clearance: 5 deg
+    tilt: 3 deg
+  expect:
+    no_warnings: true
+    results:
+      helix_angle:
+        value: 3.49332769
+        unit: deg
+        rel_tol: 1.0e-06
+      lead:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spindle_speed:
+        value: 477.464829
+        unit: rpm
+        rel_tol: 1.0e-06
+      feed_rate:
+        value: 3342.2538
+        unit: mm/min
+        rel_tol: 1.0e-06
+      leading_clearance:
+        value: 4.50667231
+        unit: deg
+        rel_tol: 1.0e-06
+      trailing_clearance:
+        value: 5.49332769
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-2306-V2
+  title: Three starts, limited by the axis
+  kind: hand_calculation
+  source: 'M20 with 2.5 mm pitch: 5000/7.5 = 667 rpm; the leading flank rubs.'
+  inputs:
+    diameter: 20 mm
+    pitch: 2.5 mm
+    starts: '3'
+    cutting_speed: 100 m/min
+    highest_feed: 5000 mm/min
+    side_clearance: 5 deg
+    acceleration: 2 m/s**2
+  expect:
+    warnings:
+    - feed_limited
+    - flank_rubs
+    results:
+      helix_angle:
+        value: 7.40206098
+        unit: deg
+        rel_tol: 1.0e-06
+      lead:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      spindle_speed:
+        value: 666.666667
+        unit: rpm
+        rel_tol: 1.0e-06
+      used_speed:
+        value: 41.887902
+        unit: m/min
+        rel_tol: 1.0e-06
+      leading_clearance:
+        value: -2.40206098
+        unit: deg
+        rel_tol: 1.0e-06
+      run_in:
+        value: 1.73611111
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2306-B1
+  title: Feed exactly at the limit
+  kind: boundary
+  source: The axis just follows.
+  inputs:
+    diameter: 100 mm
+    pitch: 2 mm
+    cutting_speed: 314.1592653589793 m/min
+    highest_feed: 2000 mm/min
+  expect:
+    no_warnings: true
+    results:
+      spindle_speed:
+        value: 1000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      feed_rate:
+        value: 2000.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: Y-2306-R1
+  title: Pitch as large as the diameter
+  kind: reject
+  source: '2 mm with 4 mm pitch: no core.'
+  inputs:
+    diameter: 2 mm
+    pitch: 4 mm
+    cutting_speed: 20 m/min
+  expect_error: out_of_scope

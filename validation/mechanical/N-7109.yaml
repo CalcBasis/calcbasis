@@ -1,0 +1,142 @@
+calculation: mechanical/N-7109
+cases:
+- id: N-7109-V1
+  title: Coil with 40 kPa
+  kind: hand_calculation
+  source: 'Half of the pressure for the valve: Kv = 316·8/√40000 = 12.64; Kvs 16 takes 24.96 kPa.'
+  inputs:
+    flow: 8 m**3/h
+    circuit_loss: 40 kPa
+    full_coefficient: 16
+  expect:
+    no_warnings: true
+    results:
+      needed_coefficient:
+        value: 12.64
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_loss:
+        value: 40.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      valve_loss:
+        value: 24.964
+        unit: kPa
+        rel_tol: 1.0e-06
+      authority:
+        value: 0.384274367
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 64.964
+        unit: kPa
+        rel_tol: 1.0e-06
+      part_flow:
+        value: 28.695903
+        unit: percent
+        rel_tol: 1.0e-06
+- id: N-7109-V2
+  title: Authority of 0.3
+  kind: hand_calculation
+  source: 40·0.3/0.7 = 17.14 kPa.
+  inputs:
+    flow: 8 m**3/h
+    circuit_loss: 40 kPa
+    target_authority: 0.3
+  expect:
+    no_warnings: true
+    results:
+      needed_loss:
+        value: 17.1428571
+        unit: kPa
+        rel_tol: 1.0e-06
+      needed_coefficient:
+        value: 19.3079189
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7109-V3
+  title: Valve of the pipe size
+  kind: hand_calculation
+  source: 'Kvs 40 takes 4 kPa: half open it still passes most of the flow.'
+  inputs:
+    flow: 8 m**3/h
+    circuit_loss: 40 kPa
+    full_coefficient: 40
+    characteristic: linear
+  expect:
+    warnings:
+    - low_authority
+    results:
+      authority:
+        value: 0.0907900671
+        unit: '1'
+        rel_tol: 1.0e-06
+      part_flow:
+        value: 88.652963
+        unit: percent
+        rel_tol: 1.0e-06
+- id: N-7109-V4
+  title: Valve too small
+  kind: hand_calculation
+  source: Kvs 6.3 takes 161 kPa.
+  inputs:
+    flow: 8 m**3/h
+    circuit_loss: 40 kPa
+    full_coefficient: 6.3
+  expect:
+    warnings:
+    - high_authority
+    results:
+      authority:
+        value: 0.801012335
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7109-B1
+  title: Fully open
+  kind: boundary
+  source: The design flow.
+  inputs:
+    flow: 8 m**3/h
+    circuit_loss: 40 kPa
+    full_coefficient: 16
+    opening: 100 percent
+  expect:
+    results:
+      part_flow:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: N-7109-B2
+  title: Linear valve shut
+  kind: boundary
+  source: No flow.
+  inputs:
+    flow: 8 m**3/h
+    circuit_loss: 40 kPa
+    full_coefficient: 16
+    characteristic: linear
+    opening: 0 percent
+  expect:
+    results:
+      part_flow:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: N-7109-R1
+  title: Far too small
+  kind: reject
+  source: Kvs 1.
+  inputs:
+    flow: 8 m**3/h
+    circuit_loss: 40 kPa
+    full_coefficient: 1
+  expect_error: out_of_scope
+- id: N-7109-R2
+  title: Authority of 1
+  kind: reject
+  source: No circuit would be left.
+  inputs:
+    flow: 8 m**3/h
+    circuit_loss: 40 kPa
+    target_authority: 1
+  expect_error: out_of_scope

@@ -1,0 +1,13 @@
+---
+/** Cooling load over the day, chiller and ice store. Slots: qc, qi, qp, Qs, n1, n2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="The chiller makes ice at night. By day the store takes the peak.">
+  <Defs />
+
+  <path d="M40 240 H440 M40 240 V30" stroke="#14232b" stroke-width="2" /><rect x="172" y="172" width="16" height="68" fill="#cfe0e8" stroke="#14232b" stroke-width="1" /><rect x="188" y="138" width="16" height="102" fill="#cfe0e8" stroke="#14232b" stroke-width="1" /><rect x="204" y="104" width="16" height="136" fill="#cfe0e8" stroke="#14232b" stroke-width="1" /><rect x="220" y="87" width="16" height="153" fill="#cfe0e8" stroke="#14232b" stroke-width="1" /><rect x="236" y="70" width="16" height="170" fill="#cfe0e8" stroke="#14232b" stroke-width="1" /><rect x="252" y="70" width="16" height="170" fill="#cfe0e8" stroke="#14232b" stroke-width="1" /><rect x="268" y="87" width="16" height="153" fill="#cfe0e8" stroke="#14232b" stroke-width="1" /><rect x="284" y="104" width="16" height="136" fill="#cfe0e8" stroke="#14232b" stroke-width="1" /><rect x="300" y="138" width="16" height="102" fill="#cfe0e8" stroke="#14232b" stroke-width="1" /><rect x="316" y="172" width="16" height="68" fill="#cfe0e8" stroke="#14232b" stroke-width="1" /><rect x="44" y="185" width="112" height="55" fill="#7fa9bd" stroke="#14232b" stroke-width="1" /><path d="M172 156 H332" stroke="#c4572b" stroke-width="4" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="46" y1="262" x2="154" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="174" y1="262" x2="330" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Qs} x={100} y={218} anchor="middle" /><Sym s={l.qi} x={176} y={146} anchor="middle" /><Sym s={l.qc} x={340} y={152} /><Sym s={l.qp} x={252} y={58} anchor="middle" /><Sym s={l.n1} x={100} y={282} anchor="middle" /><Sym s={l.n2} x={252} y={282} anchor="middle" /></g>
+</svg>

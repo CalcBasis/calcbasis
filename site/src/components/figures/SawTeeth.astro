@@ -1,0 +1,14 @@
+---
+/** Teeth of a band saw in the stock. Slots: b (width), p (pitch), h (chip), vc (band speed), vf (feed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 235" role="img" aria-label="Teeth of a band move through the stock. Each one takes a thin chip into the gap before it.">
+  <Defs />
+  <rect x="100" y="96" width="260" height="100" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M430 24 H20 V60 L36 60 L50 96 Q58 58 92 60 L92 60 L106 96 Q114 58 148 60 L148 60 L162 96 Q170 58 204 60 L204 60 L218 96 Q226 58 260 60 L260 60 L274 96 Q282 58 316 60 L316 60 L330 96 Q338 58 372 60 L372 60 L386 96 Q394 58 428 60 H430 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="300" y1="40" x2="380" y2="40" marker-end="url(#af)" /><line x1="60" y1="120" x2="60" y2="170" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M162 100 V124 M218 100 V124" /><line x1="163" y1="117" x2="217" y2="117" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M100 200 V226 M360 200 V226" /><line x1="102" y1="218" x2="358" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.vc} x={290} y={45} anchor="end" /><Sym s={l.vf} x={50} y={150} anchor="end" /><Sym s={l.p} x={190} y={136} anchor="middle" /><Sym s={l.b} x={368} y={223} /></g>
+  <g class="note"><text x="120" y="46" text-anchor="middle">band</text><text x="230" y="176" text-anchor="middle">stock</text></g>
+</svg>

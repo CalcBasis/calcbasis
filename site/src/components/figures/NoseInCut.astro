@@ -1,0 +1,15 @@
+---
+/** A round tool nose in the work, seen from above. Slots: r (nose radius), ap (depth), f (feed), k (edge angle), hx (largest chip). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="The rounded nose and the straight edge cut a chip that gets thinner towards the tip.">
+  <Defs />
+  <rect x="30" y="30" width="400" height="170" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M189.4 135.0 L111.4 30.0" fill="none" stroke="none" />
+  <path d="M130.0 12.0 L169.4 165.0 L171.3 168.1 L173.4 171.1 L175.6 174.1 L178.0 176.8 L180.5 179.5 L183.2 182.0 L185.9 184.4 L188.9 186.6 L191.9 188.7 L195.0 190.6 L198.2 192.4 L201.5 193.9 L204.9 195.4 L208.4 196.6 L211.9 197.6 L215.4 198.5 L219.0 199.1 L222.7 199.6 L226.3 199.9 L230.0 200.0 L233.7 199.9 L237.3 199.6 L241.0 199.1 L244.6 198.5 L248.1 197.6 L251.6 196.6 L255.1 195.4 L258.5 193.9 L261.8 192.4 L265.0 190.6 L330.0 150.0 L330.0 12.0 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M139.4 165.0 L141.1 167.8 L142.9 170.5 L144.8 173.1 L146.9 175.6 L149.1 178.0 L151.4 180.4 L153.8 182.6 L156.3 184.7 L158.9 186.6 L161.5 188.5 L164.3 190.2 L167.1 191.8 L170.0 193.3 L173.0 194.6 L176.1 195.8 L179.1 196.8 L182.3 197.7 L185.4 198.5 L188.6 199.1 L191.9 199.5 L195.1 199.8 L198.4 200.0 L201.6 200.0 L204.9 199.8 L208.1 199.5 L211.4 199.1 L214.6 198.5 L217.7 197.7 L220.9 196.8 L223.9 195.8" fill="none" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" /><path d="M139.4 165.0 L100 12" fill="none" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M230 130 L206.1 195.8" marker-end="url(#ah)" /><path d="M260 200 H440" /><line x1="400" y1="31" x2="400" y2="199" marker-start="url(#ah)" marker-end="url(#ah)" />{l.f && <g><path d="M200 206 V240 M230 206 V240" /><line x1="201" y1="233" x2="229" y2="233" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="320" y1="226" x2="270" y2="226" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.r} x={236} y={166} /><Sym s={l.ap} x={392} y={120} anchor="end" /><Sym s={l.f} x={192} y={238} anchor="end" /></g>
+  <g class="note"><text x="270" y="100" text-anchor="middle">tool</text><text x="56" y="186">work</text><text x="326" y="230">feed</text></g>
+</svg>

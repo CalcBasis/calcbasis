@@ -1,0 +1,184 @@
+calculation: mechanical/X-5001
+cases:
+- id: X-5001-V1
+  title: Three stages, straight equilibrium
+  kind: cross_check
+  source: Computed stage by stage from the lean end for whole stages, which gives the entering gas; the least amount as
+    a maximum with scipy.
+  inputs:
+    gas_in: 0.13354221066151348
+    gas_out: 0.02
+    liquid_in: 0.001
+    slope: 0.7
+    liquid_ratio: 1.0
+    gas_flow: 100 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      minimum_ratio:
+        value: 0.569614199
+        unit: '1'
+        rel_tol: 1.0e-07
+      used_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_out:
+        value: 0.118723111
+        unit: '1'
+        rel_tol: 1.0e-07
+      stages:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      carrier:
+        value: 86.6457789
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      solvent:
+        value: 86.6457789
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      absorbed:
+        value: 11.5859399
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      gas_out_flow:
+        value: 88.4140601
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-5001-V2
+  title: Hardly soluble, five stages
+  kind: cross_check
+  source: Computed stage by stage from the lean end for whole stages, which gives the entering gas; the least amount as
+    a maximum with scipy.
+  inputs:
+    gas_in: 0.10589477073422957
+    gas_out: 0.01
+    liquid_in: 0
+    slope: 2.0
+    liquid_ratio: 2.6
+    gas_flow: 100 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      minimum_ratio:
+        value: 1.93776311
+        unit: '1'
+        rel_tol: 1.0e-07
+      used_ratio:
+        value: 2.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_out:
+        value: 0.0400007948
+        unit: '1'
+        rel_tol: 1.0e-07
+      stages:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      carrier:
+        value: 89.4105229
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      solvent:
+        value: 232.46736
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      absorbed:
+        value: 9.68634048
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      gas_out_flow:
+        value: 90.3136595
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-5001-V3
+  title: Measured equilibrium, four stages
+  kind: cross_check
+  source: The same with numpy.interp between the points in mole ratios; the least amount touches at a point of the table
+    or at the end.
+  inputs:
+    gas_in: 0.15294658847271336
+    gas_out: 0.015
+    equilibrium:
+    - liquid: 0.02
+      gas: 0.03
+    - liquid: 0.05
+      gas: 0.09
+    - liquid: 0.1
+      gas: 0.21
+    - liquid: 0.15
+      gas: 0.36
+    liquid_ratio: 2.6
+  expect:
+    no_warnings: true
+    results:
+      minimum_ratio:
+        value: 2.03511029
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_out:
+        value: 0.0597883047
+        unit: '1'
+        rel_tol: 1.0e-07
+      stages:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5001-B1
+  title: Dilute gas
+  kind: boundary
+  source: 'For a very dilute gas the known formula of Kremser holds: 1 % of a gas of 0.01 % left at A = 1.4.'
+  inputs:
+    gas_in: 1.0e-06
+    removal: 0.95
+    slope: 1
+    liquid_ratio: 1.4
+  expect:
+    results:
+      minimum_ratio:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      stages:
+        value: 5.53018091
+        unit: '1'
+        rel_tol: 0.02
+- id: X-5001-R1
+  title: Too little liquid
+  kind: reject
+  source: The operating line would cross the equilibrium.
+  inputs:
+    gas_in: 0.3
+    removal: 0.95
+    slope: 0.8
+    liquid_ratio: 0.6
+  expect_error: out_of_scope
+- id: X-5001-R2
+  title: Loaded solvent
+  kind: reject
+  source: The entering liquid gives off more than the gas may keep.
+  inputs:
+    gas_in: 0.1
+    gas_out: 0.01
+    liquid_in: 0.02
+    slope: 1
+    liquid_ratio: 2
+  expect_error: out_of_scope
+- id: X-5001-R3
+  title: Slope and table
+  kind: reject
+  source: Only one equilibrium can hold.
+  inputs:
+    gas_in: 0.1
+    gas_out: 0.01
+    slope: 1
+    equilibrium:
+    - liquid: 0.1
+      gas: 0.1
+    - liquid: 0.2
+      gas: 0.3
+    liquid_ratio: 2
+  expect_error: invalid_value

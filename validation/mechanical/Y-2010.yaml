@@ -1,0 +1,87 @@
+calculation: mechanical/Y-2010
+cases:
+- id: Y-2010-V1
+  title: 10 kg, 20 mm off centre, 300 rpm
+  kind: hand_calculation
+  source: 0.2·(10π)² = 197.4 N.
+  inputs:
+    mass: 10 kg
+    eccentricity: 20 mm
+    spindle_speed: 300 rpm
+    weight_radius: 150 mm
+    allowed_force: 100 N
+  expect:
+    warnings:
+    - above_weight
+    results:
+      force:
+        value: 197.392088
+        unit: N
+        rel_tol: 1.0e-06
+      unbalance:
+        value: 200.0
+        unit: kg*mm
+        rel_tol: 1.0e-06
+      counterweight:
+        value: 1.33333333
+        unit: kg
+        rel_tol: 1.0e-06
+      allowed_speed:
+        value: 213.528763
+        unit: rpm
+        rel_tol: 1.0e-06
+      eccentric_speed:
+        value: 628.318531
+        unit: mm/s
+        rel_tol: 1.0e-06
+      weight_ratio:
+        value: 2.01283912
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2010-V2
+  title: Slow faceplate
+  kind: hand_calculation
+  source: '50 kg, 30 mm, 60 rpm: 1.5·(2π)².'
+  inputs:
+    mass: 50 kg
+    eccentricity: 30 mm
+    spindle_speed: 60 rpm
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 59.2176264
+        unit: N
+        rel_tol: 1.0e-06
+      unbalance:
+        value: 1500.0
+        unit: kg*mm
+        rel_tol: 1.0e-06
+- id: Y-2010-B1
+  title: Force equal to the weight
+  kind: boundary
+  source: ω²·e = g, just below.
+  inputs:
+    mass: 8 kg
+    eccentricity: 10 mm
+    spindle_speed: 299.04167689822106 rpm
+  expect:
+    no_warnings: true
+    results:
+      weight_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      force:
+        value: 78.4532
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-2010-R1
+  title: No eccentricity
+  kind: reject
+  source: Zero.
+  inputs:
+    mass: 10 kg
+    eccentricity: 0 mm
+    spindle_speed: 300 rpm
+  expect_error: out_of_scope

@@ -1,0 +1,177 @@
+calculation: mechanical/J-6404
+cases:
+- id: J-6404-V1
+  title: Swedish Wood, Design of timber structures, volume 3 (2022), Example 3.4
+  kind: published
+  source: 'Effective width 77 mm: 1.5·15.8/(77·630). The book finds the shear capacity sufficient.'
+  inputs:
+    width: 115 mm
+    depth: 630 mm
+    shear_force: 15.8 kN
+    shear_strength: 2.24 MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 0.48855906
+        unit: MPa
+        rel_tol: 0.002
+      shear_capacity:
+        value: 72.4416
+        unit: kN
+        rel_tol: 0.002
+      utilization:
+        value: 0.218106723
+        unit: '1'
+        rel_tol: 0.002
+- id: J-6404-V2
+  title: Square bar in torsion
+  kind: hand_calculation
+  source: T/(0.2082·b³) and k_shape = 1.15.
+  inputs:
+    width: 100 mm
+    depth: 100 mm
+    torque: 0.2 kN*m
+    shear_strength: 2 MPa
+  expect:
+    no_warnings: true
+    results:
+      torsion_stress:
+        value: 0.960614793
+        unit: MPa
+        rel_tol: 0.0005
+      shape_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.417658606
+        unit: '1'
+        rel_tol: 0.0005
+- id: J-6404-V3
+  title: Round pole
+  kind: hand_calculation
+  source: τ = 4V/(3·0.67·A) and 16T/(π·d³).
+  inputs:
+    section: circle
+    width: 200 mm
+    shear_force: 20 kN
+    torque: 1 kN*m
+    shear_strength: 2 MPa
+  expect:
+    warnings:
+    - no_rule_for_both
+    results:
+      shear_stress:
+        value: 1.26690502
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_stress:
+        value: 0.636619772
+        unit: MPa
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.63345251
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6404-V4
+  title: LVL without cracks
+  kind: hand_calculation
+  source: 'k_cr = 1: 1.5·20000/(45·300).'
+  inputs:
+    width: 45 mm
+    depth: 300 mm
+    shear_force: 20 kN
+    shear_strength: 3 MPa
+    crack_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 2.22222222
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 27.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6404-V5
+  title: Beam lying flat in torsion
+  kind: hand_calculation
+  source: 'Sides 200 and 100 mm: coefficient 0.2459, k_shape = 1.3.'
+  inputs:
+    width: 200 mm
+    depth: 100 mm
+    torque: 0.5 kN*m
+    shear_strength: 2 MPa
+  expect:
+    no_warnings: true
+    results:
+      torsion_stress:
+        value: 1.01667344
+        unit: MPa
+        rel_tol: 0.0005
+      shape_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6404-B1
+  title: Very deep beam in torsion
+  kind: boundary
+  source: k_shape is cut to 2 above h/b = 6.67.
+  inputs:
+    width: 50 mm
+    depth: 500 mm
+    torque: 0.5 kN*m
+    shear_strength: 2 MPa
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_stress:
+        value: 1.2807172
+        unit: MPa
+        rel_tol: 0.002
+- id: J-6404-B2
+  title: Too much shear
+  kind: boundary
+  source: Twice the capacity of 27 kN.
+  inputs:
+    width: 45 mm
+    depth: 300 mm
+    shear_force: 54 kN
+    shear_strength: 3 MPa
+    crack_factor: 1.0
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6404-R1
+  title: Rectangle without a depth
+  kind: reject
+  source: The depth is needed.
+  inputs:
+    width: 45 mm
+    shear_force: 5 kN
+    shear_strength: 3 MPa
+  expect_error: missing_input
+- id: J-6404-R2
+  title: No action
+  kind: reject
+  source: Both are zero.
+  inputs:
+    width: 45 mm
+    depth: 100 mm
+    shear_strength: 3 MPa
+  expect_error: missing_input

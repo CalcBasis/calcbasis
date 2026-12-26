@@ -1,0 +1,99 @@
+calculation: mechanical/Y-4206
+cases:
+- id: Y-4206-V1
+  title: 600 cm² at 80 kPa
+  kind: hand_calculation
+  source: 4800 N and 5 kg against 400 N along and 100 N up.
+  inputs:
+    sealed_area: 600 cm**2
+    vacuum: 80 kPa
+    friction: '0.2'
+    mass: 5 kg
+    side_force: 400 N
+    lift_force: 100 N
+    force_height: 30 mm
+    tipping_arm: 100 mm
+    wanted_safety: '2'
+  expect:
+    no_warnings: true
+    results:
+      holding_force:
+        value: 4800.0
+        unit: N
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 2.37451663
+        unit: '1'
+        rel_tol: 1.0e-06
+      lift_safety:
+        value: 48.4903325
+        unit: '1'
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 39.5752771
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 506.370844
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: Y-4206-V2
+  title: Small part
+  kind: hand_calculation
+  source: '50 cm²: slips.'
+  inputs:
+    sealed_area: 50 cm**2
+    vacuum: 70 kPa
+    friction: '0.15'
+    side_force: 100 N
+    wanted_safety: '1.5'
+  expect:
+    warnings:
+    - weak_hold
+    results:
+      holding_force:
+        value: 350.0
+        unit: N
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 0.525
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 142.857143
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: Y-4206-B1
+  title: Only lift, exactly twice
+  kind: boundary
+  source: 100 N against 50 N.
+  inputs:
+    sealed_area: 10 cm**2
+    vacuum: 100 kPa
+    friction: '0.2'
+    side_force: 0 N
+    lift_force: 50 N
+    wanted_safety: '2'
+  expect:
+    no_warnings: true
+    results:
+      lift_safety:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 10.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: Y-4206-R1
+  title: Lifted off
+  kind: reject
+  source: 200 N against 100 N.
+  inputs:
+    sealed_area: 10 cm**2
+    vacuum: 100 kPa
+    friction: '0.2'
+    side_force: 10 N
+    lift_force: 200 N
+    wanted_safety: '2'
+  expect_error: out_of_scope

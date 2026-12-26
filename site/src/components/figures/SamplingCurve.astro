@@ -1,0 +1,13 @@
+---
+/** Chance of acceptance over the share of defectives. Slots: Pa, p (a point), p95, p10 (good and poor quality). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 266" role="img" aria-label="Lots with few defectives are nearly always accepted, lots with many hardly ever.">
+  <Defs />
+  <path d="M50 24 V220 H435" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 40 H430" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><path d="M50.0 40.0 L57.6 40.0 L65.2 40.1 L72.8 40.2 L80.4 40.7 L88.0 41.5 L95.6 42.7 L103.2 44.4 L110.8 46.8 L118.4 49.7 L126.0 53.2 L133.6 57.2 L141.2 61.8 L148.8 66.9 L156.4 72.4 L164.0 78.2 L171.6 84.3 L179.2 90.6 L186.8 97.1 L194.4 103.6 L202.0 110.2 L209.6 116.7 L217.2 123.2 L224.8 129.5 L232.4 135.7 L240.0 141.6 L247.6 147.4 L255.2 152.9 L262.8 158.1 L270.4 163.1 L278.0 167.8 L285.6 172.2 L293.2 176.3 L300.8 180.2 L308.4 183.8 L316.0 187.2 L323.6 190.3 L331.2 193.1 L338.8 195.8 L346.4 198.2 L354.0 200.4 L361.6 202.4 L369.2 204.3 L376.8 205.9 L384.4 207.4 L392.0 208.8 L399.6 210.0 L407.2 211.2 L414.8 212.2 L422.4 213.1 L430.0 213.9" fill="none" stroke="#2f6f8f" stroke-width="2.5" /><path d="M50 108 H200 V220" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><circle cx="200" cy="108" r="4" fill="#2f6f8f" />{l.p95 && <g><path d="M116 49 V220" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /></g>}{l.p10 && <g><path d="M358 202 V220" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /></g>}
+  <g class="sym"><Sym s={l.Pa} x={42} y={112} anchor="end" /><Sym s={l.p} x={200} y={240} anchor="middle" /><Sym s={l.p95} x={116} y={240} anchor="middle" /><Sym s={l.p10} x={358} y={240} anchor="middle" /></g>
+  <g class="note"><text x="430" y="260" text-anchor="end">share of defectives</text><text x="58" y="32">accepted</text></g>
+</svg>

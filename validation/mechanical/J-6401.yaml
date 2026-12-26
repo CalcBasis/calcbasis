@@ -1,0 +1,244 @@
+calculation: mechanical/J-6401
+cases:
+- id: J-6401-V1
+  title: Tie with a bolt hole
+  kind: hand_calculation
+  source: 7500 - 13·50 = 6850 mm².
+  inputs:
+    stress: tension
+    force: 50 kN
+    strength: 8 MPa
+    width: 50 mm
+    depth: 150 mm
+    hole_area: 650 mm**2
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 6850.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stress_value:
+        value: 7.29927007
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.912408759
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 54.8
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6401-V2
+  title: Short post
+  kind: hand_calculation
+  source: Compression on the full section.
+  inputs:
+    stress: compression
+    force: 50 kN
+    strength: 13 MPa
+    width: 50 mm
+    depth: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      stress_value:
+        value: 6.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 97.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6401-V3
+  title: Joist at its end support
+  kind: hand_calculation
+  source: 'Spread of 30 mm on the inner side only: 45·96 mm².'
+  inputs:
+    stress: bearing
+    force: 5 kN
+    strength: 1.5 MPa
+    width: 45 mm
+    depth: 220 mm
+    contact_length: 66 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 4320.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stress_value:
+        value: 1.15740741
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 6.48
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6401-V4
+  title: The same joist of softwood
+  kind: hand_calculation
+  source: k_c,90 = 1.5.
+  inputs:
+    stress: bearing
+    force: 5 kN
+    strength: 1.5 MPa
+    width: 45 mm
+    depth: 220 mm
+    contact_length: 66 mm
+    wood: softwood_solid
+  expect:
+    no_warnings: true
+    results:
+      bearing_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 9.72
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6401-V5
+  title: Stud on a sill
+  kind: hand_calculation
+  source: '45 mm stud, 600 mm spacing: l_ef = 45 + 60, k_c,90 = 1.25.'
+  inputs:
+    stress: bearing
+    force: 20 kN
+    strength: 1.5 MPa
+    width: 120 mm
+    depth: 45 mm
+    contact_length: 45 mm
+    end_distance: 500 mm
+    clear_distance: 555 mm
+    support: continuous
+    wood: softwood_solid
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 12600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 23.625
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6401-V6
+  title: Loads close together
+  kind: hand_calculation
+  source: 'l_1 = 40 mm: spread of 20 mm, no increase.'
+  inputs:
+    stress: bearing
+    force: 5 kN
+    strength: 1.5 MPa
+    width: 45 mm
+    depth: 220 mm
+    contact_length: 66 mm
+    end_distance: 10 mm
+    clear_distance: 40 mm
+    wood: softwood_solid
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 4320.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6401-B1
+  title: Glulam on 400 mm
+  kind: boundary
+  source: 1.75 still holds.
+  inputs:
+    stress: bearing
+    force: 50 kN
+    strength: 1.5 MPa
+    width: 115 mm
+    depth: 630 mm
+    contact_length: 400 mm
+    wood: softwood_glulam
+  expect:
+    no_warnings: true
+    results:
+      bearing_factor:
+        value: 1.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 129.80625
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6401-B2
+  title: Glulam on 401 mm
+  kind: boundary
+  source: No increase.
+  inputs:
+    stress: bearing
+    force: 50 kN
+    strength: 1.5 MPa
+    width: 115 mm
+    depth: 630 mm
+    contact_length: 401 mm
+    wood: softwood_glulam
+  expect:
+    no_warnings: true
+    results:
+      bearing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6401-B3
+  title: Twice the capacity
+  kind: boundary
+  source: 120 kN on 7500 mm² at 8 MPa.
+  inputs:
+    stress: tension
+    force: 120 kN
+    strength: 8 MPa
+    width: 50 mm
+    depth: 150 mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6401-R1
+  title: Bearing without a length
+  kind: reject
+  source: The contact length is needed.
+  inputs:
+    stress: bearing
+    force: 5 kN
+    strength: 1.5 MPa
+    width: 45 mm
+    depth: 220 mm
+  expect_error: missing_input
+- id: J-6401-R2
+  title: Holes larger than the section
+  kind: reject
+  source: Nothing is left.
+  inputs:
+    stress: tension
+    force: 50 kN
+    strength: 8 MPa
+    width: 50 mm
+    depth: 150 mm
+    hole_area: 8000 mm**2
+  expect_error: out_of_scope

@@ -1,0 +1,139 @@
+calculation: mechanical/J-7005
+cases:
+- id: J-7005-V1
+  title: Larch along the grain, 16 mm
+  kind: hand_calculation
+  source: 77·0.55 = 42.35 MPa.
+  inputs:
+    diameter: 16 mm
+    relative_density: 0.55
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 42.35
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-7005-V2
+  title: Larch at 45°
+  kind: hand_calculation
+  source: 42.35 and 22.27 MPa in the formula for angles.
+  inputs:
+    diameter: 16 mm
+    relative_density: 0.55
+    angle: 45 deg
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 29.1937657
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-7005-V3
+  title: Nail in Korean pine
+  kind: hand_calculation
+  source: 115·0.42^1.84.
+  inputs:
+    diameter: 4 mm
+    relative_density: 0.42
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 23.3064718
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-7005-V4
+  title: Steel plate of Q235
+  kind: hand_calculation
+  source: 1.1·305 MPa.
+  inputs:
+    member: steel
+    steel_bearing_strength: 305 MPa
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 335.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-7005-V5
+  title: Concrete C30
+  kind: hand_calculation
+  source: 1.57·30 MPa.
+  inputs:
+    member: concrete
+    cube_strength: 30 MPa
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 47.1
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-7005-B1
+  title: Across the grain
+  kind: boundary
+  source: 212·0.55^1.45/4.
+  inputs:
+    diameter: 16 mm
+    relative_density: 0.55
+    angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 22.2741823
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-7005-B2
+  title: In end grain
+  kind: boundary
+  source: Same as across the grain.
+  inputs:
+    diameter: 16 mm
+    relative_density: 0.55
+    end_grain: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 22.2741823
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-7005-B3
+  title: Exactly 6 mm
+  kind: boundary
+  source: The rule for bolts begins.
+  inputs:
+    diameter: 6 mm
+    relative_density: 0.5
+  expect:
+    no_warnings: true
+    results:
+      embedment_strength:
+        value: 38.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-7005-R1
+  title: 30 mm
+  kind: reject
+  source: Above 25 mm.
+  inputs:
+    diameter: 30 mm
+    relative_density: 0.5
+  expect_error: out_of_scope
+- id: J-7005-R2
+  title: Steel without its strength
+  kind: reject
+  source: It is needed.
+  inputs:
+    member: steel
+  expect_error: missing_input
+- id: J-7005-R3
+  title: Timber without a density
+  kind: reject
+  source: It is needed.
+  inputs:
+    diameter: 16 mm
+  expect_error: missing_input

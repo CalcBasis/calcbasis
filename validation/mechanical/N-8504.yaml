@@ -1,0 +1,168 @@
+calculation: mechanical/N-8504
+cases:
+- id: N-8504-V1
+  title: Freezing 10 t of meat
+  kind: hand_calculation
+  source: 115.2 + 210.14 + 23.8 = 349.1 kJ/kg; 969.8 kWh in 20 h.
+  inputs:
+    mass: 10000 kg
+    cooling_time: 20 h
+    start_temperature: 35 degC
+    end_temperature: -15 degC
+    heat_above: 3.2 kJ/(kg*K)
+    heat_below: 1.7 kJ/(kg*K)
+    water_share: 0.7
+    frozen_share: 0.9
+  expect:
+    no_warnings: true
+    results:
+      unit_heat:
+        value: 349.1365
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      sensible_above:
+        value: 115.2
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      latent:
+        value: 210.1365
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      sensible_below:
+        value: 23.8
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      heat:
+        value: 969.823611
+        unit: kWh
+        rel_tol: 1.0e-06
+      capacity:
+        value: 48.4911806
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8504-V2
+  title: Cooling fruit in crates
+  kind: hand_calculation
+  source: 3.8·23 = 87.4 kJ/kg; crates 500·2·23; respiration 40 W/t for 24 h.
+  inputs:
+    mass: 5000 kg
+    cooling_time: 24 h
+    start_temperature: 25 degC
+    end_temperature: 2 degC
+    heat_above: 3.8 kJ/(kg*K)
+    packing_mass: 500 kg
+    respiration: 40 W/t
+  expect:
+    no_warnings: true
+    results:
+      unit_heat:
+        value: 87.4
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      packing:
+        value: 6.38888889
+        unit: kWh
+        rel_tol: 1.0e-06
+      respiration_heat:
+        value: 4.8
+        unit: kWh
+        rel_tol: 1.0e-06
+      heat:
+        value: 132.577778
+        unit: kWh
+        rel_tol: 1.0e-06
+      latent:
+        value: 0.0
+        unit: kJ/kg
+        abs_tol: 1.0e-09
+- id: N-8504-V3
+  title: Frozen goods with respiration given
+  kind: hand_calculation
+  source: The respiration is not counted.
+  inputs:
+    mass: 10000 kg
+    cooling_time: 20 h
+    start_temperature: 35 degC
+    end_temperature: -15 degC
+    heat_above: 3.2 kJ/(kg*K)
+    heat_below: 1.7 kJ/(kg*K)
+    water_share: 0.7
+    frozen_share: 0.9
+    respiration: 30 W/t
+  expect:
+    warnings:
+    - no_respiration
+    results:
+      respiration_heat:
+        value: 0.0
+        unit: kWh
+        abs_tol: 1.0e-09
+      heat:
+        value: 969.823611
+        unit: kWh
+        rel_tol: 1.0e-06
+- id: N-8504-B1
+  title: Down to the freezing point
+  kind: boundary
+  source: At -1 °C nothing is frozen yet.
+  inputs:
+    mass: 1000 kg
+    cooling_time: 10 h
+    start_temperature: 9 degC
+    end_temperature: -1 degC
+    heat_above: 3.6 kJ/(kg*K)
+  expect:
+    results:
+      unit_heat:
+        value: 36.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      latent:
+        value: 0.0
+        unit: kJ/kg
+        abs_tol: 1.0e-09
+      capacity:
+        value: 1.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8504-R1
+  title: Goods get warmer
+  kind: reject
+  source: The end is above the start.
+  inputs:
+    mass: 10000 kg
+    cooling_time: 20 h
+    start_temperature: 35 degC
+    end_temperature: 40 degC
+    heat_above: 3.2 kJ/(kg*K)
+    heat_below: 1.7 kJ/(kg*K)
+    water_share: 0.7
+    frozen_share: 0.9
+  expect_error: out_of_scope
+- id: N-8504-R2
+  title: Freezing without data
+  kind: reject
+  source: heat_below is missing.
+  inputs:
+    mass: 10000 kg
+    cooling_time: 20 h
+    start_temperature: 35 degC
+    end_temperature: -15 degC
+    heat_above: 3.2 kJ/(kg*K)
+    water_share: 0.7
+    frozen_share: 0.9
+  expect_error: missing_input
+- id: N-8504-R3
+  title: Frozen at the start
+  kind: reject
+  source: From -5 to -15 °C.
+  inputs:
+    mass: 10000 kg
+    cooling_time: 20 h
+    start_temperature: -5 degC
+    end_temperature: -15 degC
+    heat_above: 3.2 kJ/(kg*K)
+    heat_below: 1.7 kJ/(kg*K)
+    water_share: 0.7
+    frozen_share: 0.9
+  expect_error: out_of_scope

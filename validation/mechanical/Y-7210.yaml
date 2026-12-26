@@ -1,0 +1,113 @@
+calculation: mechanical/Y-7210
+cases:
+- id: Y-7210-V1
+  title: Plate of 30 mm over 160 mm
+  kind: cross_check
+  source: Virtual work with the bending moment along the span.
+  inputs:
+    span: 160 mm
+    plate_width: 400 mm
+    thickness: 30 mm
+    loaded_length: 100 mm
+    projected_area: 200 cm**2
+    pressure: 40 MPa
+    allowed_deflection: 0.5 mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.301675485
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 366.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      load:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection_use:
+        value: 0.60335097
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 25.3499978
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7210-V2
+  title: Wide gap
+  kind: cross_check
+  source: 300 mm.
+  inputs:
+    span: 300 mm
+    plate_width: 400 mm
+    thickness: 30 mm
+    loaded_length: 100 mm
+    projected_area: 200 cm**2
+    pressure: 40 MPa
+    allowed_deflection: 0.2 mm
+  expect:
+    warnings:
+    - bends_too_much
+    results:
+      deflection:
+        value: 2.25970018
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7210-B1
+  title: Load over the whole gap
+  kind: boundary
+  source: 5·F·L³/(384·E·I) and F·L/8.
+  inputs:
+    span: 160 mm
+    plate_width: 400 mm
+    thickness: 30 mm
+    loaded_length: 160 mm
+    projected_area: 200 cm**2
+    pressure: 40 MPa
+    allowed_deflection: 0.5 mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.225749559
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 266.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-7210-V3
+  title: Stubby plate
+  kind: cross_check
+  source: 50 mm over 160 mm.
+  inputs:
+    span: 160 mm
+    plate_width: 400 mm
+    thickness: 50 mm
+    loaded_length: 100 mm
+    projected_area: 200 cm**2
+    pressure: 40 MPa
+    allowed_deflection: 0.2 mm
+  expect:
+    warnings:
+    - short_beam
+    results:
+      deflection:
+        value: 0.0651619048
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7210-R1
+  title: Cavity wider than the gap
+  kind: reject
+  source: 200 mm over 160 mm.
+  inputs:
+    span: 160 mm
+    plate_width: 400 mm
+    thickness: 30 mm
+    loaded_length: 200 mm
+    projected_area: 200 cm**2
+    pressure: 40 MPa
+    allowed_deflection: 0.2 mm
+  expect_error: out_of_scope

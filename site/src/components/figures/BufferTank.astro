@@ -1,0 +1,14 @@
+---
+/** A chiller or heat pump, a buffer tank and the load. Slots: Q, Ql, V, Vs, dt, tau. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="The water in the tank takes the surplus of the machine, so it runs long enough.">
+  <Defs />
+
+  <path d="M100 80 H330 M400 80 H330" stroke="#2f6f8f" stroke-width="4" fill="none" /><path d="M100 196 H330 M400 196 H330" stroke="#c4572b" stroke-width="4" fill="none" /><rect x="24" y="66" width="80" height="144" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><circle cx="64" cy="138" r="24" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M48 128 L84 118 M48 148 L84 158" stroke="#14232b" stroke-width="2" /><rect x="176" y="40" width="90" height="196" rx="16" fill="#dcebf2" stroke="#14232b" stroke-width="2" /><path d="M176 138 H266" stroke-dasharray="4 4" stroke="#14232b" /><rect x="350" y="66" width="80" height="144" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><circle cx="306" cy="80" r="12" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M299 71 L318 80 L299 89" stroke="#14232b" stroke-width="2" fill="none" />
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="116" y1="66" x2="160" y2="66" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="160" y1="212" x2="116" y2="212" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.Q} x={64} y={102} anchor="middle" /><Sym s={l.Ql} x={390} y={142} anchor="middle" /><Sym s={l.V} x={221} y={108} anchor="middle" /><Sym s={l.Vs} x={306} y={142} anchor="middle" /><Sym s={l.dt} x={221} y={176} anchor="middle" /><Sym s={l.tau} x={64} y={192} anchor="middle" /></g>
+</svg>

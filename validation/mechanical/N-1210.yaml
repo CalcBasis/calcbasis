@@ -1,0 +1,178 @@
+calculation: mechanical/N-1210
+cases:
+- id: N-1210-V1
+  title: Dwelling of 90 m² for three
+  kind: hand_calculation
+  source: 30 m² per person gives 0.50 1/h; 90·2.7·0.50 = 121.5 m³/h, which is more than the rooms need, so the air changes
+    rule.
+  inputs:
+    floor_area: 90 m**2
+    height: 2.7 m
+    persons: 3
+    bedrooms: &id001
+    - area: 16 m**2
+      sleepers: 2
+    - area: 12 m**2
+      sleepers: 1
+    living_area: 24 m**2
+  expect:
+    no_warnings: true
+    results:
+      air_changes:
+        value: 0.5
+        unit: 1/h
+        rel_tol: 1.0e-06
+      area_per_person:
+        value: 30.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      minimum_flow:
+        value: 121.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest_bedroom_flow:
+        value: 48.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      living_flow:
+        value: 32.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      rooms_flow:
+        value: 104.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_flow:
+        value: 121.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1210-V2
+  title: Four persons in 60 m², carbon dioxide rules a bedroom
+  kind: hand_calculation
+  source: 15 m² per person gives 0.60 1/h; a bedroom with two sleepers needs 2·14.4/(1000·0.0006) = 48 m³/h, more than 10·2.6·0.60
+    = 15.6 m³/h.
+  inputs:
+    floor_area: 60 m**2
+    height: 2.6 m
+    persons: 4
+    bedrooms:
+    - area: 14 m**2
+      sleepers: 2
+    - area: 10 m**2
+      sleepers: 2
+    living_area: 20 m**2
+  expect:
+    no_warnings: true
+    results:
+      air_changes:
+        value: 0.6
+        unit: 1/h
+        rel_tol: 1.0e-06
+      largest_bedroom_flow:
+        value: 48.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      rooms_flow:
+        value: 127.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      minimum_flow:
+        value: 93.6
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_flow:
+        value: 127.2
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1210-V3
+  title: Filter for fine dust
+  kind: hand_calculation
+  source: 1 − 35/150 = 0.7667.
+  inputs:
+    floor_area: 90 m**2
+    height: 2.7 m
+    persons: 3
+    bedrooms: *id001
+    living_area: 24 m**2
+    indoor_dust: 35 ug/m**3
+    outdoor_dust: 150 ug/m**3
+  expect:
+    no_warnings: true
+    results:
+      filter_efficiency:
+        value: 0.766666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1210-B1
+  title: Air that is already clean enough
+  kind: boundary
+  source: 'Less outdoors than allowed inside: no efficiency is needed.'
+  inputs:
+    floor_area: 90 m**2
+    height: 2.7 m
+    persons: 3
+    bedrooms: *id001
+    living_area: 24 m**2
+    indoor_dust: 75 ug/m**3
+    outdoor_dust: 50 ug/m**3
+  expect:
+    results:
+      filter_efficiency:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-1210-B2
+  title: Smallest area per person
+  kind: boundary
+  source: 9 m² per person gives 0.70 1/h.
+  inputs:
+    floor_area: 90 m**2
+    height: 2.7 m
+    persons: 10
+    bedrooms: *id001
+    living_area: 24 m**2
+  expect:
+    results:
+      air_changes:
+        value: 0.7
+        unit: 1/h
+        rel_tol: 1.0e-06
+      area_per_person:
+        value: 9.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-1210-R1
+  title: Rooms larger than the dwelling
+  kind: reject
+  source: Two bedrooms and a living room of 100 m² in 90 m².
+  inputs:
+    floor_area: 90 m**2
+    height: 2.7 m
+    persons: 3
+    bedrooms: *id001
+    living_area: 80 m**2
+  expect_error: out_of_scope
+- id: N-1210-R2
+  title: Only one dust concentration
+  kind: reject
+  source: The outdoor one is missing.
+  inputs:
+    floor_area: 90 m**2
+    height: 2.7 m
+    persons: 3
+    bedrooms: *id001
+    living_area: 24 m**2
+    indoor_dust: 35 ug/m**3
+  expect_error: missing_input
+- id: N-1210-R3
+  title: Carbon dioxide outside above the limit
+  kind: reject
+  source: 0.04 % allowed inside.
+  inputs:
+    floor_area: 90 m**2
+    height: 2.7 m
+    persons: 3
+    bedrooms: *id001
+    living_area: 24 m**2
+    indoor_co2: 0.0004
+  expect_error: out_of_scope

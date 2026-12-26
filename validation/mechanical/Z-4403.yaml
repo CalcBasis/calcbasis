@@ -1,0 +1,196 @@
+calculation: mechanical/Z-4403
+cases:
+- id: Z-4403-P1
+  title: Table 1 of the paper, 2 m/s and a radius of 0.4 m
+  kind: published
+  source: Place of the hit on the plate, 0.5 m in front of the pulley.
+  inputs:
+    belt_speed: 2 m/s
+    pulley_radius: 0.4 m
+    plate_distance: 0.9 m
+    drop_height: 4 m
+    restitution: 0.5
+  expect:
+    no_warnings: true
+    results:
+      flight_length:
+        value: 0.9
+        unit: m
+        rel_tol: 0.001
+      impact_drop:
+        value: 0.993
+        unit: m
+        rel_tol: 0.004
+- id: Z-4403-P2
+  title: Table 1 of the paper, 2 m/s and a radius of 0.5 m
+  kind: published
+  source: Place of the hit on the plate, 0.5 m in front of the pulley.
+  inputs:
+    belt_speed: 2 m/s
+    pulley_radius: 0.5 m
+    plate_distance: 1.0 m
+    drop_height: 4 m
+    restitution: 0.5
+  expect:
+    no_warnings: true
+    results:
+      flight_length:
+        value: 0.711
+        unit: m
+        rel_tol: 0.001
+      impact_drop:
+        value: 1.435
+        unit: m
+        rel_tol: 0.004
+- id: Z-4403-P3
+  title: Table 1 of the paper, 4 m/s and a radius of 0.2 m
+  kind: published
+  source: Place of the hit on the plate, 0.5 m in front of the pulley.
+  inputs:
+    belt_speed: 4 m/s
+    pulley_radius: 0.2 m
+    plate_distance: 0.7 m
+    drop_height: 4 m
+    restitution: 0.5
+  expect:
+    warnings:
+    - lands_below_pulley
+    results:
+      flight_length:
+        value: 0.7
+        unit: m
+        rel_tol: 0.001
+      impact_drop:
+        value: 0.15
+        unit: m
+        rel_tol: 0.004
+- id: Z-4403-V1
+  title: Slow belt, the grain leaves behind the top
+  kind: cross_check
+  source: Both flights are integrated over time.
+  inputs:
+    belt_speed: 1.6 m/s
+    pulley_radius: 0.42 m
+    plate_distance: 1 m
+    drop_height: 4.5 m
+    restitution: 0.3
+    next_speed: 2 m/s
+    mass_flow: 600 t/h
+  expect:
+    no_warnings: true
+    results:
+      leaving_angle:
+        value: 51.5712233
+        unit: deg
+        rel_tol: 1.0e-06
+      impact_drop:
+        value: 3.07787509
+        unit: m
+        rel_tol: 1.0e-07
+      impact_height:
+        value: 1.26317226
+        unit: m
+        rel_tol: 1.0e-07
+      impact_speed:
+        value: 7.93267215
+        unit: m/s
+        rel_tol: 1.0e-07
+      impact_angle:
+        value: 7.20173738
+        unit: deg
+        rel_tol: 1.0e-07
+      rebound_speed:
+        value: 7.87574322
+        unit: m/s
+        rel_tol: 1.0e-07
+      landing_distance:
+        value: 0.0438659833
+        unit: m
+        rel_tol: 1.0e-07
+      landing_speed:
+        value: 9.31677561
+        unit: m/s
+        rel_tol: 1.0e-07
+      fall_speed:
+        value: 9.3119977
+        unit: m/s
+        rel_tol: 1.0e-07
+      plate_force:
+        value: 215.467654
+        unit: N
+        rel_tol: 1.0e-07
+      speed_up_power:
+        value: 0.766113276
+        unit: kW
+        rel_tol: 1.0e-07
+- id: Z-4403-B1
+  title: No rebound
+  kind: boundary
+  source: The material falls straight down along the plate.
+  inputs:
+    belt_speed: 1.6 m/s
+    pulley_radius: 0.42 m
+    plate_distance: 1 m
+    drop_height: 4.5 m
+    restitution: 0
+    next_speed: 2 m/s
+    mass_flow: 600 t/h
+  expect:
+    no_warnings: true
+    results:
+      landing_distance:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      rebound_speed:
+        value: 7.87009051
+        unit: m/s
+        rel_tol: 1.0e-07
+- id: Z-4403-B2
+  title: Perfect rebound of a fast stream
+  kind: boundary
+  source: No energy is lost, and the grain flies back below the pulley.
+  inputs:
+    belt_speed: 4 m/s
+    pulley_radius: 0.3 m
+    plate_distance: 0.6 m
+    drop_height: 4 m
+    restitution: 1
+  expect:
+    warnings:
+    - lands_below_pulley
+    results:
+      landing_speed:
+        value: 9.71870362
+        unit: m/s
+        rel_tol: 1.0e-06
+      landing_distance:
+        value: 3.01280605
+        unit: m
+        rel_tol: 1.0e-07
+- id: Z-4403-R1
+  title: Plate too far away
+  kind: reject
+  source: The grain lands before it reaches the plate.
+  inputs:
+    belt_speed: 1.6 m/s
+    pulley_radius: 0.42 m
+    plate_distance: 5 m
+    drop_height: 4.5 m
+    restitution: 0.3
+    next_speed: 2 m/s
+    mass_flow: 600 t/h
+  expect_error: out_of_scope
+- id: Z-4403-R2
+  title: Plate inside the pulley
+  kind: reject
+  source: 0.3 m is less than the radius.
+  inputs:
+    belt_speed: 1.6 m/s
+    pulley_radius: 0.42 m
+    plate_distance: 0.3 m
+    drop_height: 4.5 m
+    restitution: 0.3
+    next_speed: 2 m/s
+    mass_flow: 600 t/h
+  expect_error: invalid_value

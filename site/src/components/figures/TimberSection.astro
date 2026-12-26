@@ -1,0 +1,15 @@
+---
+/** Rectangular timber section with moments about both axes. Slots: b (width), h (depth), My (moment about the strong axis), Mz (moment about the weak axis). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 278" role="img" aria-label="An upright rectangle with a horizontal axis for the strong bending direction and a vertical one for the weak.">
+  <Defs />
+  <rect x="180" y="40" width="90" height="170" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M110 125 H340 M225 14 V236" stroke="#6b7f88" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M322 108 a18 18 0 1 1 -2 34" /><line x1="326" y1="140" x2="319" y2="143" marker-end="url(#ah)" /><path d="M208 26 a18 9 0 1 0 34 0" /><line x1="240" y1="30" x2="243" y2="24" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="180" y1="250" x2="270" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="150" y1="40" x2="150" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M180 214 V256 M270 214 V256 M144 40 H176 M144 210 H176" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.b} x={225} y={268} anchor="middle" /><Sym s={l.h} x={142} y={96} anchor="end" /><Sym s={l.My} x={350} y={130} /><Sym s={l.Mz} x={252} y={30} /></g>
+  <g class="note"></g>
+</svg>

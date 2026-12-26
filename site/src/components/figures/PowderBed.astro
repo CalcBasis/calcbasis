@@ -1,0 +1,14 @@
+---
+/** Parts in a powder bed. Slots: H (build height), t (layer), A (bed area), mp (parts). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 265" role="img" aria-label="Parts with supports stand in a bed of powder that is built up layer by layer.">
+  <Defs />
+  <path d="M60 50 H76 V236 H384 V50 H400 V252 H60 Z" fill="#dde3e6" /><path d="M76 50 H60 V252 H400 V50 H384" fill="none" stroke="#14232b" stroke-width="2" /><path d="M76 50 V236 H384 V50" fill="none" stroke="#14232b" stroke-width="2" /><rect x="76" y="64" width="308" height="172" fill="#f6efe2" stroke="#9aa7ac" /><path d="M76 76 H384" stroke="#d9cfba" /><path d="M76 88 H384" stroke="#d9cfba" /><path d="M76 100 H384" stroke="#d9cfba" /><path d="M76 112 H384" stroke="#d9cfba" /><path d="M76 124 H384" stroke="#d9cfba" /><path d="M76 136 H384" stroke="#d9cfba" /><path d="M76 148 H384" stroke="#d9cfba" /><path d="M76 160 H384" stroke="#d9cfba" /><path d="M76 172 H384" stroke="#d9cfba" /><path d="M76 184 H384" stroke="#d9cfba" /><path d="M76 196 H384" stroke="#d9cfba" /><path d="M76 208 H384" stroke="#d9cfba" /><path d="M76 220 H384" stroke="#d9cfba" /><path d="M76 232 H384" stroke="#d9cfba" /><path d="M120 110 H200 V200 H120 Z M250 64 H330 V110 H290 V200 H250 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M126 200 V236" stroke="#14232b" /><path d="M138 200 V236" stroke="#14232b" /><path d="M150 200 V236" stroke="#14232b" /><path d="M162 200 V236" stroke="#14232b" /><path d="M174 200 V236" stroke="#14232b" /><path d="M186 200 V236" stroke="#14232b" /><path d="M198 200 V236" stroke="#14232b" /><path d="M256 200 V236" stroke="#14232b" /><path d="M268 200 V236" stroke="#14232b" /><path d="M280 200 V236" stroke="#14232b" /><path d="M300 110 V236" stroke="#14232b" /><path d="M310 110 V236" stroke="#14232b" /><path d="M320 110 V236" stroke="#14232b" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M404 64 H446 M404 236 H446" /><line x1="434" y1="66" x2="434" y2="234" marker-start="url(#ah)" marker-end="url(#ah)" />{l.t && <line x1="46" y1="40" x2="46" y2="62" marker-end="url(#ah)" />}{l.t && <line x1="46" y1="100" x2="46" y2="78" marker-end="url(#ah)" />}{l.t && <path d="M38 64 H74 M38 76 H74" />}{l.A && <line x1="78" y1="34" x2="382" y2="34" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.H} x={426} y={154} anchor="end" /><Sym s={l.t} x={36} y={54} anchor="end" /><Sym s={l.A} x={230} y={26} anchor="middle" /><Sym s={l.mp} x={160} y={158} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

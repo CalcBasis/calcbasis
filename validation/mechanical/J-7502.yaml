@@ -1,0 +1,380 @@
+calculation: mechanical/J-7502
+cases:
+- id: J-7502-V1
+  title: Lag screw of 1/2 in, 3 in of thread in Douglas fir
+  kind: hand_calculation
+  source: 1800 · 0.35355 · 0.59460 = 378.4 lb/in, times 3 in and 1.6 for wind.
+  inputs:
+    fastener: lag_screw
+    gravity: 0.5
+    diameter: 0.5 in
+    penetration: 3 in
+    factor: 1.6
+    force: 5.33786593831 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.660670619
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 8.0794662
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal_per_length:
+        value: 378.403387
+        unit: lbf/in
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 8.0794662
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_through:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-7502-table-lag
+  title: 'Table 12.2A: 378 lb/in'
+  kind: published
+  source: NDS 2024, Table 12.2A, G = 0.50, rounded to 1 lb/in.
+  inputs:
+    fastener: lag_screw
+    gravity: 0.5
+    diameter: 0.5 in
+    penetration: 1 in
+  expect:
+    no_warnings: true
+    results:
+      withdrawal_per_length:
+        value: 378.0
+        unit: lbf/in
+        rel_tol: 0.006
+- id: J-7502-table-lag-pine
+  title: 'Table 12.2A: 592 lb/in'
+  kind: published
+  source: NDS 2024, Table 12.2A, G = 0.55, rounded to 1 lb/in.
+  inputs:
+    fastener: lag_screw
+    gravity: 0.55
+    diameter: 0.75 in
+    penetration: 1 in
+  expect:
+    no_warnings: true
+    results:
+      withdrawal_per_length:
+        value: 592.0
+        unit: lbf/in
+        rel_tol: 0.006
+- id: J-7502-table-screw
+  title: 'Table 12.2B: 135 lb/in'
+  kind: published
+  source: NDS 2024, Table 12.2B, screw number 10, G = 0.50, rounded to 1 lb/in.
+  inputs:
+    fastener: wood_screw
+    gravity: 0.5
+    diameter: 0.19 in
+    penetration: 1 in
+  expect:
+    no_warnings: true
+    results:
+      withdrawal_per_length:
+        value: 135.0
+        unit: lbf/in
+        rel_tol: 0.006
+- id: J-7502-table-screw-light
+  title: 'Table 12.2B: 95 lb/in'
+  kind: published
+  source: NDS 2024, Table 12.2B, screw number 10, G = 0.42, rounded to 1 lb/in.
+  inputs:
+    fastener: wood_screw
+    gravity: 0.42
+    diameter: 0.19 in
+    penetration: 1 in
+  expect:
+    no_warnings: true
+    results:
+      withdrawal_per_length:
+        value: 95.0
+        unit: lbf/in
+        rel_tol: 0.006
+- id: J-7502-nail
+  title: Eight common nails
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 12.2
+  inputs:
+    fastener: nail
+    gravity: 0.42
+    diameter: 0.162 in
+    penetration: 1.75 in
+    count: 8
+    factor: 1.6
+    force: 1.11205540382 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.436691424
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 2.54654738
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal_per_length:
+        value: 25.5574386
+        unit: lbf/in
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 0.318318423
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_through:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-7502-stainless
+  title: Stainless nail
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 12.2
+  inputs:
+    fastener: stainless_nail
+    gravity: 0.5
+    diameter: 0.148 in
+    penetration: 1.5 in
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_load:
+        value: 0.162348152
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal_per_length:
+        value: 24.3315443
+        unit: lbf/in
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 0.162348152
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_through:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-7502-sheathing
+  title: 'Ring shank nail through 7/16 in panels: the head governs'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 12.2
+  inputs:
+    fastener: ring_shank_nail
+    gravity: 0.5
+    diameter: 0.131 in
+    penetration: 1.5 in
+    head_diameter: 0.281 in
+    side_thickness: 0.4375 in
+    factor: 1.6
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_load:
+        value: 0.474165278
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal_per_length:
+        value: 58.95
+        unit: lbf/in
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 0.629334394
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_through:
+        value: 0.474165278
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7502-uncoated
+  title: Uncoated ring shank nail, thick side member
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 12.2
+  inputs:
+    fastener: ring_shank_uncoated
+    gravity: 0.55
+    diameter: 0.135 in
+    penetration: 1.5 in
+    head_diameter: 0.281 in
+    side_thickness: 1.5 in
+    side_gravity: 0.42
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_load:
+        value: 0.335765916
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal_per_length:
+        value: 91.884375
+        unit: lbf/in
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 0.613083094
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_through:
+        value: 0.335765916
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-7502-end-grain
+  title: Lag screw in end grain
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 12.2
+  inputs:
+    fastener: lag_screw
+    gravity: 0.43
+    diameter: 0.625 in
+    penetration: 4 in
+    end_grain: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_load:
+        value: 4.7609418
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal_per_length:
+        value: 356.767431
+        unit: lbf/in
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 4.7609418
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_through:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-7502-toe
+  title: Toe-nail
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 12.2
+  inputs:
+    fastener: nail
+    gravity: 0.5
+    diameter: 0.131 in
+    penetration: 1.2 in
+    toe_nail: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_load:
+        value: 0.114292533
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal_per_length:
+        value: 31.957691
+        unit: lbf/in
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 0.114292533
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_through:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-7502-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 12.2
+  inputs:
+    fastener: wood_screw
+    gravity: 0.5
+    diameter: 0.19 in
+    penetration: 1 in
+    force: 0.889644323052 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.47737765
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 0.602178001
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal_per_length:
+        value: 135.375
+        unit: lbf/in
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 0.602178001
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_through:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-7502-nail-end
+  title: Nail in end grain
+  kind: reject
+  source: 12.2.3.3 rules it out.
+  inputs:
+    fastener: nail
+    gravity: 0.5
+    diameter: 0.131 in
+    penetration: 1.2 in
+    end_grain: 'yes'
+  expect_error: out_of_scope
+- id: J-7502-thick
+  title: Nail of 1/2 in
+  kind: reject
+  source: The table stops earlier.
+  inputs:
+    fastener: nail
+    gravity: 0.5
+    diameter: 0.5 in
+    penetration: 1.2 in
+  expect_error: out_of_scope
+- id: J-7502-toe-screw
+  title: Toe-nailed screw
+  kind: reject
+  source: The factor is for nails.
+  inputs:
+    fastener: wood_screw
+    gravity: 0.5
+    diameter: 0.19 in
+    penetration: 1.2 in
+    toe_nail: 'yes'
+  expect_error: out_of_scope
+- id: J-7502-no-thickness
+  title: Head without the side member
+  kind: reject
+  source: The thickness is needed.
+  inputs:
+    fastener: nail
+    gravity: 0.5
+    diameter: 0.131 in
+    penetration: 1.2 in
+    head_diameter: 0.28 in
+  expect_error: missing_input

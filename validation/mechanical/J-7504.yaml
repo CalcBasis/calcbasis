@@ -1,0 +1,547 @@
+calculation: mechanical/J-7504
+cases:
+- id: J-7504-V1
+  title: One bolt of 3/4 in, 4 in from the end
+  kind: hand_calculation
+  source: C_Δ = 4/5.25 = 0.7619, Z' = 1200 · 0.7619 = 914.3 lb.
+  inputs:
+    reference_value: 5.33786593831 kN
+    diameter: 0.75 in
+    in_row: 1
+    end_distance: 4 in
+    loading: tension
+    force: 3.11375513068 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.765625
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 4.06694548
+        unit: kN
+        rel_tol: 1.0e-06
+      adjusted_value:
+        value: 4.06694548
+        unit: kN
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometry_factor:
+        value: 0.761904762
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_end_distance:
+        value: 5.25
+        unit: in
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 3.0
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-7504-row
+  title: Two rows of four bolts
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 11.3.6 and 12.5 The
+    group action factor is checked by solving for the load of each bolt.
+  inputs:
+    reference_value: 5.33786593831 kN
+    diameter: 0.75 in
+    in_row: 4
+    rows: 2
+    spacing: 3 in
+    end_distance: 5.25 in
+    loading: tension
+    main_modulus: 1400000.0 psi
+    side_modulus: 1400000.0 psi
+    main_area: 19.25 in**2
+    side_area: 16.5 in**2
+    factor: 1.15
+    force: 40.0339945373 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.831618271
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 48.1398689
+        unit: kN
+        rel_tol: 1.0e-06
+      adjusted_value:
+        value: 6.01748361
+        unit: kN
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 0.980278356
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometry_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_end_distance:
+        value: 5.25
+        unit: in
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 3.0
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-7504-table-5
+  title: 'Table 11.3.6A: 5 bolts, 0.75'
+  kind: published
+  source: 'NDS 2024, Table 11.3.6A: D = 1 in, s = 4 in, A_s = 5 in², A_s/A_m = 0.5. Printed to two decimals.'
+  inputs:
+    reference_value: 4.44822161526 kN
+    diameter: 1 in
+    in_row: 5
+    spacing: 4 in
+    end_distance: 7 in
+    loading: tension
+    main_modulus: 1400000.0 psi
+    side_modulus: 1400000.0 psi
+    main_area: 10 in**2
+    side_area: 5 in**2
+  expect:
+    no_warnings: true
+    results:
+      group_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 0.014
+- id: J-7504-table-12
+  title: 'Table 11.3.6A: 12 bolts, 0.38'
+  kind: published
+  source: 'NDS 2024, Table 11.3.6A: D = 1 in, s = 4 in, A_s = 5 in², A_s/A_m = 0.5. Printed to two decimals.'
+  inputs:
+    reference_value: 4.44822161526 kN
+    diameter: 1 in
+    in_row: 12
+    spacing: 4 in
+    end_distance: 7 in
+    loading: tension
+    main_modulus: 1400000.0 psi
+    side_modulus: 1400000.0 psi
+    main_area: 10 in**2
+    side_area: 5 in**2
+  expect:
+    no_warnings: true
+    results:
+      group_factor:
+        value: 0.38
+        unit: '1'
+        rel_tol: 0.014
+- id: J-7504-table-equal
+  title: 'Table 11.3.6A: 6 bolts, 0.88'
+  kind: published
+  source: 'NDS 2024, Table 11.3.6A: D = 1 in, s = 4 in, A_s = 12 in², A_s/A_m = 1. Printed to two decimals.'
+  inputs:
+    reference_value: 4.44822161526 kN
+    diameter: 1 in
+    in_row: 6
+    spacing: 4 in
+    end_distance: 7 in
+    loading: tension
+    main_modulus: 1400000.0 psi
+    side_modulus: 1400000.0 psi
+    main_area: 12 in**2
+    side_area: 12 in**2
+  expect:
+    no_warnings: true
+    results:
+      group_factor:
+        value: 0.88
+        unit: '1'
+        rel_tol: 0.014
+- id: J-7504-table-steel
+  title: 'Table 11.3.6C: steel plates, 7 bolts, 0.87'
+  kind: published
+  source: 'NDS 2024, Table 11.3.6C: A_m = 40 in², A_m/A_s = 12. Printed to two decimals.'
+  inputs:
+    reference_value: 4.44822161526 kN
+    diameter: 1 in
+    in_row: 7
+    spacing: 4 in
+    end_distance: 7 in
+    loading: tension
+    side_material: metal
+    main_modulus: 1400000.0 psi
+    side_modulus: 30000000.0 psi
+    main_area: 40 in**2
+    side_area: 3.3333333333333335 in**2
+  expect:
+    no_warnings: true
+    results:
+      group_factor:
+        value: 0.87
+        unit: '1'
+        rel_tol: 0.008
+- id: J-7504-table-steel-12
+  title: 'Table 11.3.6C: steel plates, 12 bolts, 0.69'
+  kind: published
+  source: 'NDS 2024, Table 11.3.6C: A_m = 40 in², A_m/A_s = 12. Printed to two decimals.'
+  inputs:
+    reference_value: 4.44822161526 kN
+    diameter: 1 in
+    in_row: 12
+    spacing: 4 in
+    end_distance: 7 in
+    loading: tension
+    side_material: metal
+    main_modulus: 1400000.0 psi
+    side_modulus: 30000000.0 psi
+    main_area: 40 in**2
+    side_area: 3.3333333333333335 in**2
+  expect:
+    no_warnings: true
+    results:
+      group_factor:
+        value: 0.69
+        unit: '1'
+        rel_tol: 0.008
+- id: J-7504-hardwood
+  title: Hardwood in tension, short distances
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 11.3.6 and 12.5 The
+    group action factor is checked by solving for the load of each bolt.
+  inputs:
+    reference_value: 4.00339945373 kN
+    diameter: 0.5 in
+    in_row: 3
+    spacing: 1.75 in
+    end_distance: 2 in
+    loading: tension
+    wood: hardwood
+    main_modulus: 1400000.0 psi
+    side_modulus: 1400000.0 psi
+    main_area: 10 in**2
+    side_area: 6 in**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_load:
+        value: 9.50079574
+        unit: kN
+        rel_tol: 1.0e-06
+      adjusted_value:
+        value: 3.16693191
+        unit: kN
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 0.988825856
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometry_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_end_distance:
+        value: 2.5
+        unit: in
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 2.0
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-7504-across
+  title: Across the grain with steel plates
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 11.3.6 and 12.5 The
+    group action factor is checked by solving for the load of each bolt.
+  inputs:
+    reference_value: 2.66893296916 kN
+    diameter: 0.625 in
+    in_row: 3
+    spacing: 2 in
+    end_distance: 2 in
+    loading: perpendicular
+    side_material: metal
+    main_modulus: 1600000.0 psi
+    side_modulus: 29000000.0 psi
+    main_area: 12 in**2
+    side_area: 1.5 in**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_load:
+        value: 6.31244356
+        unit: kN
+        rel_tol: 1.0e-06
+      adjusted_value:
+        value: 2.10414785
+        unit: kN
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 0.985481781
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometry_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_end_distance:
+        value: 2.5
+        unit: in
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 1.875
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-7504-end-grain
+  title: Lag screw in end grain, away from the end
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 11.3.6 and 12.5
+  inputs:
+    reference_value: 1.7792886461 kN
+    diameter: 0.375 in
+    in_row: 1
+    end_distance: 1.5 in
+    loading: compression
+    end_grain: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_load:
+        value: 1.19212339
+        unit: kN
+        rel_tol: 1.0e-06
+      adjusted_value:
+        value: 1.19212339
+        unit: kN
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometry_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_end_distance:
+        value: 1.5
+        unit: in
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 1.5
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-7504-toe
+  title: Four toe-nails
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 11.3.6 and 12.5
+  inputs:
+    reference_value: 0.444822161526 kN
+    diameter: 0.131 in
+    in_row: 4
+    loading: perpendicular
+    toe_nail: 'yes'
+    factor: 1.6
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_load:
+        value: 2.36289532
+        unit: kN
+        rel_tol: 1.0e-06
+      adjusted_value:
+        value: 0.590723831
+        unit: kN
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometry_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_end_distance:
+        value: 0.524
+        unit: in
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 0.524
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-7504-half
+  title: End distance of just half
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 11.3.6 and 12.5
+  inputs:
+    reference_value: 5.33786593831 kN
+    diameter: 0.75 in
+    in_row: 1
+    end_distance: 2.625 in
+    loading: tension
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_load:
+        value: 2.66893297
+        unit: kN
+        rel_tol: 1.0e-06
+      adjusted_value:
+        value: 2.66893297
+        unit: kN
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometry_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_end_distance:
+        value: 5.25
+        unit: in
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 3.0
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-7504-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 11.3.6 and 12.5
+  inputs:
+    reference_value: 5.33786593831 kN
+    diameter: 0.75 in
+    in_row: 1
+    end_distance: 4 in
+    loading: tension
+    force: 4.44822161526 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.09375
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 4.06694548
+        unit: kN
+        rel_tol: 1.0e-06
+      adjusted_value:
+        value: 4.06694548
+        unit: kN
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometry_factor:
+        value: 0.761904762
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_end_distance:
+        value: 5.25
+        unit: in
+        rel_tol: 1.0e-06
+      full_spacing:
+        value: 3.0
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-7504-short-end
+  title: End distance below 3.5 D
+  kind: reject
+  source: The joint is not allowed.
+  inputs:
+    reference_value: 5.33786593831 kN
+    diameter: 0.75 in
+    in_row: 4
+    spacing: 3 in
+    end_distance: 2.5 in
+    loading: tension
+    main_modulus: 1400000.0 psi
+    side_modulus: 1400000.0 psi
+    main_area: 19.25 in**2
+    side_area: 16.5 in**2
+  expect_error: out_of_scope
+- id: J-7504-tight
+  title: Spacing below 3 D
+  kind: reject
+  source: The joint is not allowed.
+  inputs:
+    reference_value: 5.33786593831 kN
+    diameter: 0.75 in
+    in_row: 4
+    spacing: 2 in
+    end_distance: 5.25 in
+    loading: tension
+    main_modulus: 1400000.0 psi
+    side_modulus: 1400000.0 psi
+    main_area: 19.25 in**2
+    side_area: 16.5 in**2
+  expect_error: out_of_scope
+- id: J-7504-no-area
+  title: Row without the areas
+  kind: reject
+  source: The group action factor needs them.
+  inputs:
+    reference_value: 5.33786593831 kN
+    diameter: 0.75 in
+    in_row: 4
+    spacing: 3 in
+    end_distance: 5.25 in
+    loading: tension
+    main_modulus: 1400000.0 psi
+    side_modulus: 1400000.0 psi
+    side_area: 16.5 in**2
+  expect_error: missing_input
+- id: J-7504-no-spacing
+  title: Row without spacing
+  kind: reject
+  source: It is needed.
+  inputs:
+    reference_value: 5.33786593831 kN
+    diameter: 0.75 in
+    in_row: 4
+    end_distance: 5.25 in
+    loading: tension
+    main_modulus: 1400000.0 psi
+    side_modulus: 1400000.0 psi
+    main_area: 19.25 in**2
+    side_area: 16.5 in**2
+  expect_error: missing_input
+- id: J-7504-no-end
+  title: Bolt without its end distance
+  kind: reject
+  source: It is needed.
+  inputs:
+    reference_value: 5.33786593831 kN
+    diameter: 0.75 in
+    in_row: 4
+    spacing: 3 in
+    loading: tension
+    main_modulus: 1400000.0 psi
+    side_modulus: 1400000.0 psi
+    main_area: 19.25 in**2
+    side_area: 16.5 in**2
+  expect_error: missing_input

@@ -1,0 +1,13 @@
+---
+/** Temperature of goods over the heat taken out. Slots: t1, tf, t2, q1, qf, q2, tau, m. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Most heat goes when the water freezes, at nearly one temperature.">
+  <Defs />
+
+  <path d="M60 30 V230 M56 230 H440" stroke="#14232b" stroke-width="2" /><path d="M64 50 L150 130 H340 L410 200" stroke="#2f6f8f" stroke-width="4" fill="none" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="150" y1="136" x2="150" y2="240" stroke-dasharray="4 4" /><line x1="340" y1="136" x2="340" y2="240" stroke-dasharray="4 4" /><line x1="410" y1="204" x2="410" y2="240" stroke-dasharray="4 4" /><line x1="64" y1="246" x2="148" y2="246" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="152" y1="246" x2="338" y2="246" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="342" y1="246" x2="408" y2="246" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.t1} x={74} y={46} /><Sym s={l.tf} x={245} y={120} anchor="middle" /><Sym s={l.t2} x={418} y={196} /><Sym s={l.q1} x={106} y={268} anchor="middle" /><Sym s={l.qf} x={245} y={268} anchor="middle" /><Sym s={l.q2} x={375} y={268} anchor="middle" /><Sym s={l.m} x={245} y={70} anchor="middle" /><Sym s={l.tau} x={245} y={94} anchor="middle" /></g>
+</svg>

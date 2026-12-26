@@ -1,0 +1,114 @@
+calculation: mechanical/Z-8309
+cases:
+- id: Z-8309-V1
+  title: 120 m of pipe at 0.8 bar overpressure
+  kind: cross_check
+  source: The travel time is integrated along the pipe.
+  inputs:
+    length: 120 m
+    pipe_diameter: 100 mm
+    first_speed: 16 m/s
+    first_pressure: 1.8 bar
+    solids_speed_ratio: 0.7
+    solids_flow: 6000 kg/h
+    valve_time: 5 s
+    changes: 4 1/h
+  expect:
+    no_warnings: true
+    results:
+      mean_air_speed:
+        value: 19.955698
+        unit: m/s
+        rel_tol: 1.0e-06
+      travel_time:
+        value: 8.59045729
+        unit: s
+        rel_tol: 1.0e-06
+      held_mass:
+        value: 14.3174288
+        unit: kg
+        rel_tol: 1.0e-06
+      purge_time:
+        value: 17.1809146
+        unit: s
+        rel_tol: 1.0e-06
+      purge_air:
+        value: 3.83635866
+        unit: m**3
+        rel_tol: 1.0e-06
+      lost_time:
+        value: 1.47872764
+        unit: min/h
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 5852.12724
+        unit: kg/h
+        rel_tol: 1.0e-06
+      hourly_air:
+        value: 15.3454346
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Z-8309-B1
+  title: No pressure drop
+  kind: boundary
+  source: Length over speed.
+  inputs:
+    length: 70 m
+    pipe_diameter: 80 mm
+    first_speed: 20 m/s
+    first_pressure: 1.013 bar
+    solids_speed_ratio: 0.7
+    solids_flow: 1800 kg/h
+    time_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      travel_time:
+        value: 5.0
+        unit: s
+        rel_tol: 1.0e-06
+      held_mass:
+        value: 2.5
+        unit: kg
+        rel_tol: 1.0e-06
+      purge_time:
+        value: 5.0
+        unit: s
+        rel_tol: 1.0e-06
+      mean_air_speed:
+        value: 20.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      purge_air:
+        value: 0.502654825
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: Z-8309-R1
+  title: Pressure that rises
+  kind: reject
+  source: The end cannot have more pressure than the start.
+  inputs:
+    length: 120 m
+    pipe_diameter: 100 mm
+    first_speed: 16 m/s
+    first_pressure: 1.8 bar
+    solids_speed_ratio: 0.7
+    solids_flow: 6000 kg/h
+    valve_time: 5 s
+    changes: 4 1/h
+    last_pressure: 2.5 bar
+  expect_error: invalid_value
+- id: Z-8309-R2
+  title: Changes all the time
+  kind: reject
+  source: 200 changes per hour leave no running time.
+  inputs:
+    length: 120 m
+    pipe_diameter: 100 mm
+    first_speed: 16 m/s
+    first_pressure: 1.8 bar
+    solids_speed_ratio: 0.7
+    solids_flow: 6000 kg/h
+    valve_time: 5 s
+    changes: 200 1/h
+  expect_error: out_of_scope

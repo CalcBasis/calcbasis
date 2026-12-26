@@ -1,0 +1,114 @@
+calculation: mechanical/Y-8010
+cases:
+- id: Y-8010-V1
+  title: 200 kg of steel in oil
+  kind: hand_calculation
+  source: 97.5 MJ; 25 K need 2.241 m³.
+  inputs:
+    load_mass: 200 kg
+    load_heat: 650 J/(kg*K)
+    start_temperature: 850 degC
+    end_temperature: 100 degC
+    bath_temperature: 50 degC
+    bath_density: 870 kg/m**3
+    bath_heat: 2000 J/(kg*K)
+    allowed_rise: 25 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      load_energy:
+        value: 97.5
+        unit: MJ
+        rel_tol: 1.0e-06
+      volume:
+        value: 2.24137931
+        unit: m**3
+        rel_tol: 1.0e-06
+      final_bath:
+        value: 75.0
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 11.2068966
+        unit: L/kg
+        rel_tol: 1.0e-06
+- id: Y-8010-V2
+  title: Given tank with basket and cooler
+  kind: hand_calculation
+  source: '50 kg basket: 97.5 + 18.75 MJ in 3 m³; one load every 30 min, 5 kW lost.'
+  inputs:
+    load_mass: 200 kg
+    load_heat: 650 J/(kg*K)
+    start_temperature: 850 degC
+    end_temperature: 100 degC
+    bath_temperature: 50 degC
+    bath_density: 870 kg/m**3
+    bath_heat: 2000 J/(kg*K)
+    fixture_mass: 50 kg
+    fixture_heat: 500 J/(kg*K)
+    bath_volume: 3 m**3
+    load_interval: 30 min
+    other_losses: 5 kW
+  expect:
+    no_warnings: true
+    results:
+      load_energy:
+        value: 116.25
+        unit: MJ
+        rel_tol: 1.0e-06
+      rise:
+        value: 22.2701149
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      cooler_power:
+        value: 59.5833333
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-8010-B1
+  title: Bath ends at the temperature of the load
+  kind: boundary
+  source: Rise of exactly 50 K.
+  inputs:
+    load_mass: 200 kg
+    load_heat: 650 J/(kg*K)
+    start_temperature: 850 degC
+    end_temperature: 100 degC
+    bath_temperature: 50 degC
+    bath_density: 870 kg/m**3
+    bath_heat: 2000 J/(kg*K)
+    allowed_rise: 50 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      final_bath:
+        value: 100.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8010-R1
+  title: Bath too small
+  kind: reject
+  source: 0.5 m³ would end above the parts.
+  inputs:
+    load_mass: 200 kg
+    load_heat: 650 J/(kg*K)
+    start_temperature: 850 degC
+    end_temperature: 100 degC
+    bath_temperature: 50 degC
+    bath_density: 870 kg/m**3
+    bath_heat: 2000 J/(kg*K)
+    bath_volume: 0.5 m**3
+  expect_error: out_of_scope
+- id: Y-8010-R2
+  title: Load gets hotter
+  kind: reject
+  source: Temperatures exchanged.
+  inputs:
+    load_mass: 200 kg
+    load_heat: 650 J/(kg*K)
+    start_temperature: 50 degC
+    end_temperature: 100 degC
+    bath_temperature: 50 degC
+    bath_density: 870 kg/m**3
+    bath_heat: 2000 J/(kg*K)
+    allowed_rise: 20 delta_degC
+  expect_error: out_of_scope

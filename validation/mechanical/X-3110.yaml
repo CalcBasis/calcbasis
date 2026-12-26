@@ -1,0 +1,140 @@
+calculation: mechanical/X-3110
+cases:
+- id: X-3110-V1
+  title: Demister, trays, draw tray, trays
+  kind: hand_calculation
+  source: 0.2 + 8.4 + 0.3 + 15.3 = 24.2 kPa.
+  inputs:
+    sections: &id001
+    - elements: 1
+      loss: 200 Pa
+    - elements: 12
+      loss: 700 Pa
+    - elements: 1
+      loss: 300 Pa
+    - elements: 18
+      loss: 850 Pa
+    top_pressure: 110 kPa
+  expect:
+    warnings:
+    - large_share
+    results:
+      total_loss:
+        value: 24.2
+        unit: kPa
+        rel_tol: 1.0e-06
+      upper_pressure:
+        value: 110.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      lower_pressure:
+        value: 134.2
+        unit: kPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 122.1
+        unit: kPa
+        rel_tol: 1.0e-06
+      relative_loss:
+        value: 0.180327869
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_1:
+        value: 110.2
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_2:
+        value: 118.6
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_3:
+        value: 118.9
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_4:
+        value: 134.2
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: X-3110-V2
+  title: Packed absorber from the bottom pressure
+  kind: hand_calculation
+  source: '6 m at 250 Pa/m and two parts of 100 Pa: 1.7 kPa; 10 000 m³/h need 4.72 kW.'
+  inputs:
+    sections:
+    - elements: 1
+      loss: 100 Pa
+    - elements: 6
+      loss: 250 Pa
+    - elements: 1
+      loss: 100 Pa
+    bottom_pressure: 103 kPa
+    gas_flow: 10000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 1.7
+        unit: kPa
+        rel_tol: 1.0e-06
+      upper_pressure:
+        value: 101.3
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_2:
+        value: 102.9
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_3:
+        value: 103.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      flow_power:
+        value: 4.72222222
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-3110-B1
+  title: Sections without loss
+  kind: boundary
+  source: The pressure stays.
+  inputs:
+    sections:
+    - elements: 10
+      loss: 0 Pa
+    top_pressure: 10 kPa
+  expect:
+    results:
+      total_loss:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      lower_pressure:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_1:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      relative_loss:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: X-3110-R1
+  title: More loss than pressure
+  kind: reject
+  source: 5 kPa at the bottom cannot carry 7 kPa of loss.
+  inputs:
+    sections:
+    - elements: 10
+      loss: 700 Pa
+    bottom_pressure: 5 kPa
+  expect_error: out_of_scope
+- id: X-3110-R2
+  title: Pressure at both ends
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    sections: *id001
+    top_pressure: 110 kPa
+    bottom_pressure: 130 kPa
+  expect_error: invalid_value

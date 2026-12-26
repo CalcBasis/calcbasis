@@ -1,0 +1,181 @@
+calculation: mechanical/Z-5105
+cases:
+- id: Z-5105-P1
+  title: Worked example of the guide
+  kind: published
+  source: 'Forbo Siegling, Transilon calculation methods, ref. no. 304-2, pages 16 and 18: elongation 0.9 %, take-up
+    range 883 mm (the guide goes on with the rounded 0.9 %)'
+  inputs:
+    drive_position: return_side
+    effective_pull: 4350 N
+    pull_factor: 1.6
+    belt_width: 600 mm
+    relaxed_modulus: 8 N/mm
+    belt_length: 105000 mm
+    length_tolerance: 0.2
+    margin: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      elongation:
+        value: 0.9
+        unit: '1'
+        rel_tol: 0.015
+      take_up_range:
+        value: 883.0
+        unit: mm
+        rel_tol: 0.01
+      least_pull:
+        value: 2610.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5105-V1
+  title: Drive at the head
+  kind: cross_check
+  source: 'From the form of page 8: (F_U/2 + 2·F_2)/(2·k1·b).'
+  inputs:
+    drive_position: head
+    effective_pull: 4350 N
+    pull_factor: 1.6
+    belt_width: 600 mm
+    relaxed_modulus: 8 N/mm
+    belt_length: 105000 mm
+    length_tolerance: 0.2
+    margin: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      elongation:
+        value: 0.7703125
+        unit: '1'
+        rel_tol: 1.0e-06
+      fitting_pull:
+        value: 3697.5
+        unit: N
+        rel_tol: 1.0e-06
+      belt_stretch:
+        value: 808.828125
+        unit: mm
+        rel_tol: 1.0e-06
+      take_up_range:
+        value: 814.414062
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5105-V2
+  title: Drive at the tail with gravity take-up
+  kind: cross_check
+  source: From the form of page 9; the weight carries two strands that open by 60 deg.
+  inputs:
+    drive_position: tail
+    effective_pull: 4350 N
+    pull_factor: 1.6
+    belt_width: 600 mm
+    relaxed_modulus: 8 N/mm
+    belt_length: 105000 mm
+    length_tolerance: 0.2
+    margin: 200 mm
+    drum_weight: 500 N
+    opening_angle: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      elongation:
+        value: 1.2234375
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_weight:
+        value: 4020.65261
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5105-B1
+  title: Below the least elongation of the belt
+  kind: boundary
+  source: The drive needs 0.80 %, the belt at least 1 %.
+  inputs:
+    drive_position: head
+    effective_pull: 4350 N
+    pull_factor: 1.6
+    belt_width: 600 mm
+    relaxed_modulus: 8 N/mm
+    belt_length: 105000 mm
+    length_tolerance: 0.2
+    margin: 200 mm
+    least_elongation: 1
+  expect:
+    warnings:
+    - raised_to_least
+    results:
+      elongation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fitting_pull:
+        value: 4800.0
+        unit: N
+        rel_tol: 1.0e-06
+      take_up_range:
+        value: 935.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5105-B2
+  title: Above the greatest elongation
+  kind: boundary
+  source: A tail drive needs 1.22 %, allowed is 1 %.
+  inputs:
+    drive_position: tail
+    effective_pull: 4350 N
+    pull_factor: 1.6
+    belt_width: 600 mm
+    relaxed_modulus: 8 N/mm
+    belt_length: 105000 mm
+    length_tolerance: 0.2
+    margin: 200 mm
+    greatest_elongation: 1
+  expect:
+    warnings:
+    - above_greatest
+    results:
+      elongation:
+        value: 1.2234375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5105-B3
+  title: Heavy tensioning drum
+  kind: boundary
+  source: 6 kN of drum on 5220 N of pull.
+  inputs:
+    drive_position: return_side
+    effective_pull: 4350 N
+    pull_factor: 1.6
+    belt_width: 600 mm
+    relaxed_modulus: 8 N/mm
+    belt_length: 105000 mm
+    length_tolerance: 0.2
+    margin: 200 mm
+    drum_weight: 6000 N
+  expect:
+    warnings:
+    - drum_heavy_enough
+    results:
+      tension_weight:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      least_pull:
+        value: 2610.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5105-R1
+  title: C1 of one
+  kind: reject
+  source: No pull is left on the slack side.
+  inputs:
+    drive_position: return_side
+    effective_pull: 4350 N
+    pull_factor: 1
+    belt_width: 600 mm
+    relaxed_modulus: 8 N/mm
+    belt_length: 105000 mm
+    length_tolerance: 0.2
+    margin: 200 mm
+  expect_error: out_of_scope

@@ -1,0 +1,130 @@
+calculation: mechanical/N-5101
+cases:
+- id: N-5101-V1
+  title: Coil of a unit, wet
+  kind: cross_check
+  source: The same balance integrated in 4000 steps along the coil, with the saturation line of PsychroLib.
+  inputs:
+    inlet_temperature: 27 degC
+    inlet_relative_humidity: 0.6
+    air_flow: 5 kg/s
+    water_inlet: 7 degC
+    water_flow: 4 kg/s
+    air_conductance: 12 kW/K
+    water_conductance: 20 kW/K
+  expect:
+    no_warnings: true
+    results:
+      total_load:
+        value: 103.555844
+        unit: kW
+        rel_tol: 0.0002
+      water_outlet:
+        value: 13.1831768
+        unit: degC
+        rel_tol: 0.0002
+- id: N-5101-V2
+  title: Dry coil
+  kind: hand_calculation
+  source: With dry air of 20 % and water of 18 °C nothing condenses, and the effectiveness is that of a counterflow exchanger.
+  inputs:
+    inlet_temperature: 27 degC
+    inlet_relative_humidity: 0.2
+    air_flow: 5 kg/s
+    water_inlet: 18 degC
+    water_flow: 4 kg/s
+    air_conductance: 12 kW/K
+    water_conductance: 20 kW/K
+  expect:
+    warnings:
+    - dry_coil
+    results:
+      total_load:
+        value: 32.91907
+        unit: kW
+        rel_tol: 1.0e-09
+      effectiveness:
+        value: 0.721290193
+        unit: '1'
+        rel_tol: 1.0e-06
+      latent_load:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      sensible_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      condensate:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+- id: N-5101-V3
+  title: Fresh air coil
+  kind: cross_check
+  source: Hot humid outdoor air; integrated the same way.
+  inputs:
+    inlet_temperature: 32 degC
+    inlet_relative_humidity: 0.55
+    air_flow: 8 kg/s
+    water_inlet: 6 degC
+    water_flow: 6 kg/s
+    air_conductance: 18 kW/K
+    water_conductance: 30 kW/K
+    wanted_load: 250 kW
+  expect:
+    warnings:
+    - coil_too_small
+    results:
+      total_load:
+        value: 218.228687
+        unit: kW
+        rel_tol: 0.0002
+      utilization:
+        value: 1.14558724
+        unit: '1'
+        rel_tol: 0.0002
+- id: N-5101-B1
+  title: Water as cold as the dew point
+  kind: boundary
+  source: 'Saturated air: the coil is wet from the start.'
+  inputs:
+    inlet_temperature: 27 degC
+    inlet_relative_humidity: 1.0
+    air_flow: 5 kg/s
+    water_inlet: 20 degC
+    water_flow: 4 kg/s
+    air_conductance: 12 kW/K
+    water_conductance: 20 kW/K
+  expect:
+    results:
+      total_load:
+        value: 57.6999911
+        unit: kW
+        rel_tol: 0.0003
+- id: N-5101-R1
+  title: Water warmer than the air
+  kind: reject
+  source: 30 °C of water for air of 27 °C.
+  inputs:
+    inlet_temperature: 27 degC
+    inlet_relative_humidity: 0.6
+    air_flow: 5 kg/s
+    water_inlet: 30 degC
+    water_flow: 4 kg/s
+    air_conductance: 12 kW/K
+    water_conductance: 20 kW/K
+  expect_error: out_of_scope
+- id: N-5101-R2
+  title: Air and water the same
+  kind: reject
+  source: 27 °C on both sides.
+  inputs:
+    inlet_temperature: 27 degC
+    inlet_relative_humidity: 0.6
+    air_flow: 5 kg/s
+    water_inlet: 27 degC
+    water_flow: 4 kg/s
+    air_conductance: 12 kW/K
+    water_conductance: 20 kW/K
+  expect_error: out_of_scope

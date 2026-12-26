@@ -1,0 +1,338 @@
+calculation: mechanical/J-7204
+cases:
+- id: J-7204-V1
+  title: Smooth nail in C24
+  kind: hand_calculation
+  source: 2.45·4·60 N and 2.45·4·28 + 8.575·64 N.
+  inputs:
+    nail: smooth
+    diameter: 4 mm
+    head_diameter: 8 mm
+    penetration: 60 mm
+    head_side_thickness: 28 mm
+    density: 350 kg/m**3
+    modification_factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 0.588
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 0.407076923
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 0.588
+        unit: kN
+        rel_tol: 1.0e-06
+      head:
+        value: 0.8232
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7204-V2
+  title: Short smooth nail
+  kind: hand_calculation
+  source: '10 diameters: half of the strength.'
+  inputs:
+    nail: smooth
+    diameter: 4 mm
+    head_diameter: 8 mm
+    penetration: 40 mm
+    head_side_thickness: 28 mm
+    density: 350 kg/m**3
+    modification_factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 0.196
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 0.135692308
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 0.196
+        unit: kN
+        rel_tol: 1.0e-06
+      head:
+        value: 0.8232
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7204-V3
+  title: Pull and shear on a smooth nail
+  kind: hand_calculation
+  source: A straight sum.
+  inputs:
+    nail: smooth
+    diameter: 4 mm
+    head_diameter: 8 mm
+    penetration: 60 mm
+    head_side_thickness: 28 mm
+    density: 350 kg/m**3
+    modification_factor: 0.9
+    axial_force: 0.1 kN
+    lateral_force: 0.3 kN
+    lateral_capacity: 0.6 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 0.588
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 0.407076923
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 0.588
+        unit: kN
+        rel_tol: 1.0e-06
+      head:
+        value: 0.8232
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.745653817
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7204-V4
+  title: Ring nail
+  kind: hand_calculation
+  source: 'The head governs: 12·64 N.'
+  inputs:
+    nail: threaded
+    diameter: 4 mm
+    head_diameter: 8 mm
+    penetration: 50 mm
+    head_side_thickness: 28 mm
+    density: 350 kg/m**3
+    modification_factor: 0.9
+    withdrawal_strength: 6 MPa
+    head_strength: 12 MPa
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 0.768
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 0.531692308
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 1.2
+        unit: kN
+        rel_tol: 1.0e-06
+      head:
+        value: 0.768
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7204-V5
+  title: Pull and shear on a ring nail
+  kind: hand_calculation
+  source: A sum of squares.
+  inputs:
+    nail: threaded
+    diameter: 4 mm
+    head_diameter: 8 mm
+    penetration: 50 mm
+    head_side_thickness: 28 mm
+    density: 350 kg/m**3
+    modification_factor: 0.9
+    withdrawal_strength: 6 MPa
+    head_strength: 12 MPa
+    axial_force: 0.3 kN
+    lateral_force: 0.3 kN
+    lateral_capacity: 0.6 kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 0.768
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 0.531692308
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 1.2
+        unit: kN
+        rel_tol: 1.0e-06
+      head:
+        value: 0.768
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.568362389
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7204-V6
+  title: Short ring nail
+  kind: hand_calculation
+  source: '7 diameters: half.'
+  inputs:
+    nail: threaded
+    diameter: 4 mm
+    head_diameter: 8 mm
+    penetration: 28 mm
+    head_side_thickness: 28 mm
+    density: 350 kg/m**3
+    modification_factor: 0.9
+    withdrawal_strength: 6 MPa
+    head_strength: 12 MPa
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 0.336
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 0.232615385
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 0.336
+        unit: kN
+        rel_tol: 1.0e-06
+      head:
+        value: 0.768
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7204-V7
+  title: Wet timber
+  kind: hand_calculation
+  source: Two thirds.
+  inputs:
+    nail: smooth
+    diameter: 4 mm
+    head_diameter: 8 mm
+    penetration: 60 mm
+    head_side_thickness: 28 mm
+    density: 350 kg/m**3
+    modification_factor: 0.9
+    drying: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      characteristic_capacity:
+        value: 0.392
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 0.271384615
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 0.392
+        unit: kN
+        rel_tol: 1.0e-06
+      head:
+        value: 0.5488
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-7204-B1
+  title: Too much pull
+  kind: boundary
+  source: 0.5 kN.
+  inputs:
+    nail: smooth
+    diameter: 4 mm
+    head_diameter: 8 mm
+    penetration: 60 mm
+    head_side_thickness: 28 mm
+    density: 350 kg/m**3
+    modification_factor: 0.9
+    axial_force: 0.5 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      characteristic_capacity:
+        value: 0.588
+        unit: kN
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 0.407076923
+        unit: kN
+        rel_tol: 1.0e-06
+      withdrawal:
+        value: 0.588
+        unit: kN
+        rel_tol: 1.0e-06
+      head:
+        value: 0.8232
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.22826909
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7204-R1
+  title: Nail that is too short
+  kind: reject
+  source: 8 diameters give no pull.
+  inputs:
+    nail: smooth
+    diameter: 4 mm
+    head_diameter: 8 mm
+    penetration: 32 mm
+    head_side_thickness: 28 mm
+    density: 350 kg/m**3
+    modification_factor: 0.9
+  expect_error: out_of_scope
+- id: J-7204-R2
+  title: Ring nail without product values
+  kind: reject
+  source: They come from tests.
+  inputs:
+    nail: threaded
+    diameter: 4 mm
+    head_diameter: 8 mm
+    penetration: 50 mm
+    head_side_thickness: 28 mm
+    density: 350 kg/m**3
+    modification_factor: 0.9
+    head_strength: 12 MPa
+  expect_error: missing_input
+- id: J-7204-R3
+  title: Shear force without a capacity
+  kind: reject
+  source: Needed for the sum.
+  inputs:
+    nail: smooth
+    diameter: 4 mm
+    head_diameter: 8 mm
+    penetration: 60 mm
+    head_side_thickness: 28 mm
+    density: 350 kg/m**3
+    modification_factor: 0.9
+    lateral_force: 0.2 kN
+  expect_error: missing_input

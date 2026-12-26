@@ -1,0 +1,179 @@
+calculation: mechanical/Z-6405
+cases:
+- id: Z-6405-V1
+  title: 150 kg from 0.5 m
+  kind: cross_check
+  source: The greatest deflection comes from the energy balance, solved by iteration.
+  inputs:
+    span: 1200 mm
+    pan_pitch: 250 mm
+    pan_mass: 45 kg
+    layer_height: 0.8 m
+    bulk_density: 1700 kg/m**3
+    moment_of_inertia: 180 cm**4
+    section_modulus: 60 cm**3
+    lump_mass: 150 kg
+    drop_height: 0.5 m
+    allowed_stress: 235 MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      line_load:
+        value: 3.70201037
+        unit: kN/m
+        rel_tol: 1.0e-06
+      static_moment:
+        value: 0.666361867
+        unit: kN*m
+        rel_tol: 1.0e-06
+      static_stress:
+        value: 11.1060311
+        unit: MPa
+        rel_tol: 1.0e-06
+      static_deflection:
+        value: 0.269563862
+        unit: mm
+        rel_tol: 1.0e-06
+      impact_force:
+        value: 124.570299
+        unit: kN
+        rel_tol: 1.0e-06
+      impact_factor:
+        value: 84.6842358
+        unit: '1'
+        rel_tol: 1.0e-06
+      impact_stress:
+        value: 622.851496
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_stress:
+        value: 633.957527
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_deflection:
+        value: 12.3637677
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.69769161
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-6405-V2
+  title: Three pans share the lump
+  kind: cross_check
+  source: The energy goes into three pans.
+  inputs:
+    span: 1200 mm
+    pan_pitch: 250 mm
+    pan_mass: 45 kg
+    layer_height: 0.8 m
+    bulk_density: 1700 kg/m**3
+    moment_of_inertia: 180 cm**4
+    section_modulus: 60 cm**3
+    lump_mass: 150 kg
+    drop_height: 0.5 m
+    allowed_stress: 1000 MPa
+    sharing_pans: 3
+  expect:
+    no_warnings: true
+    results:
+      impact_force:
+        value: 71.5583645
+        unit: kN
+        rel_tol: 1.0e-06
+      impact_stress:
+        value: 357.791823
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Z-6405-B1
+  title: Lump let go at once
+  kind: boundary
+  source: Without any fall the force is twice the weight.
+  inputs:
+    span: 1200 mm
+    pan_pitch: 250 mm
+    pan_mass: 45 kg
+    layer_height: 0.8 m
+    bulk_density: 1700 kg/m**3
+    moment_of_inertia: 180 cm**4
+    section_modulus: 60 cm**3
+    lump_mass: 150 kg
+    drop_height: 0 m
+    allowed_stress: 1000 MPa
+  expect:
+    no_warnings: true
+    results:
+      impact_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      impact_force:
+        value: 2.941995
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-6405-B2
+  title: No lumps
+  kind: boundary
+  source: Only the layer and the weight of the pan.
+  inputs:
+    span: 1200 mm
+    pan_pitch: 250 mm
+    pan_mass: 45 kg
+    layer_height: 0.8 m
+    bulk_density: 1700 kg/m**3
+    moment_of_inertia: 180 cm**4
+    section_modulus: 60 cm**3
+    lump_mass: 0 kg
+    drop_height: 0.5 m
+    allowed_stress: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      total_stress:
+        value: 11.1060311
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_deflection:
+        value: 0.269563862
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6405-B3
+  title: High fall
+  kind: boundary
+  source: 2 m overload the pan.
+  inputs:
+    span: 1200 mm
+    pan_pitch: 250 mm
+    pan_mass: 45 kg
+    layer_height: 0.8 m
+    bulk_density: 1700 kg/m**3
+    moment_of_inertia: 180 cm**4
+    section_modulus: 60 cm**3
+    lump_mass: 150 kg
+    drop_height: 2 m
+    allowed_stress: 235 MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      impact_force:
+        value: 247.656417
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-6405-R1
+  title: Pan without a section
+  kind: reject
+  source: Its stiffness is missing.
+  inputs:
+    span: 1200 mm
+    pan_pitch: 250 mm
+    pan_mass: 45 kg
+    layer_height: 0.8 m
+    bulk_density: 1700 kg/m**3
+    moment_of_inertia: 0 cm**4
+    section_modulus: 60 cm**3
+    lump_mass: 150 kg
+    drop_height: 0.5 m
+    allowed_stress: 235 MPa
+  expect_error: out_of_scope

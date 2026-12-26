@@ -1,0 +1,14 @@
+---
+/** Two drive pulleys in series. Slots: T1 (tight side), Tm (between), T2 (slack side), F1, F2 (forces), a1, a2 (wraps). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 222" role="img" aria-label="The belt runs over the upper pulley, back to the lower pulley, around it and off to the left.">
+  <Defs />
+  <path d="M30 34 H300 A36 36 0 0 1 300 106 H180 A36 36 0 0 0 180 178 H400" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" /><circle cx="300.0" cy="70.0" r="33" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="180.0" cy="142.0" r="33" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="300.0" cy="70.0" r="3" fill="#14232b" /><circle cx="180.0" cy="142.0" r="3" fill="#14232b" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="90" y1="22" x2="40" y2="22" marker-end="url(#ah)" /><line x1="370" y1="192" x2="420" y2="192" marker-end="url(#ah)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M318 56 A22 22 0 0 1 318 84" marker-end="url(#ah)" /><path d="M162 128 A22 22 0 0 0 162 156" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.T1} x={66} y={16} anchor="middle" /><Sym s={l.Tm} x={240} y={98} anchor="middle" /><Sym s={l.T2} x={396} y={212} anchor="middle" /><Sym s={l.F1} x={350} y={74} /><Sym s={l.F2} x={134} y={146} anchor="end" /><Sym s={l.a1} x={296} y={64} anchor="end" /><Sym s={l.a2} x={186} y={136} /></g>
+  <g class="note"></g>
+</svg>

@@ -1,0 +1,164 @@
+calculation: mechanical/Y-7204
+cases:
+- id: Y-7204-V1
+  title: Runner of 6 mm
+  kind: cross_check
+  source: The velocity profile is integrated.
+  inputs:
+    flow: 50 cm**3/s
+    viscosity: 200 Pa*s
+    reference_rate: 1000 1/s
+    flow_exponent: 0.35
+    channel: round
+    size: 6 mm
+    length: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      pressure_drop:
+        value: 20.5725677
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_rate:
+        value: 3452.56755
+        unit: 1/s
+        rel_tol: 1.0e-06
+      wall_viscosity:
+        value: 89.379429
+        unit: Pa*s
+        rel_tol: 1.0e-06
+      wall_stress:
+        value: 308.588516
+        unit: kPa
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 1768.38826
+        unit: mm/s
+        rel_tol: 1.0e-06
+      passage_time:
+        value: 0.0565486678
+        unit: s
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 16.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7204-V2
+  title: Wall of 2 mm
+  kind: cross_check
+  source: 100 mm wide.
+  inputs:
+    flow: 50 cm**3/s
+    viscosity: 200 Pa*s
+    reference_rate: 1000 1/s
+    flow_exponent: 0.35
+    channel: slot
+    size: 2 mm
+    width: 100 mm
+    length: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      pressure_drop:
+        value: 32.1095016
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_rate:
+        value: 1214.28571
+        unit: 1/s
+        rel_tol: 1.0e-06
+      wall_viscosity:
+        value: 176.28746
+        unit: Pa*s
+        rel_tol: 1.0e-06
+      wall_stress:
+        value: 214.063344
+        unit: kPa
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 75.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7204-B1
+  title: Newtonian melt
+  kind: boundary
+  source: 'Hagen and Poiseuille: Δp = 128·η·L·Q/(π·d⁴).'
+  inputs:
+    flow: 50 cm**3/s
+    viscosity: 200 Pa*s
+    reference_rate: 1000 1/s
+    flow_exponent: 1
+    channel: round
+    size: 6 mm
+    length: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      pressure_drop:
+        value: 31.4380135
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_viscosity:
+        value: 200.0
+        unit: Pa*s
+        rel_tol: 1.0e-06
+- id: Y-7204-V3
+  title: Narrow slot
+  kind: cross_check
+  source: 4 mm wide and 2 mm thick.
+  inputs:
+    flow: 50 cm**3/s
+    viscosity: 200 Pa*s
+    reference_rate: 1000 1/s
+    flow_exponent: 0.35
+    channel: slot
+    size: 2 mm
+    width: 4 mm
+    length: 10 mm
+  expect:
+    warnings:
+    - narrow_slot
+    results:
+      pressure_drop:
+        value: 6.6042166
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_rate:
+        value: 30357.1429
+        unit: 1/s
+        rel_tol: 1.0e-06
+      wall_viscosity:
+        value: 21.7550665
+        unit: Pa*s
+        rel_tol: 1.0e-06
+      wall_stress:
+        value: 660.42166
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Y-7204-R1
+  title: Slot thicker than wide
+  kind: reject
+  source: Sizes exchanged.
+  inputs:
+    flow: 50 cm**3/s
+    viscosity: 200 Pa*s
+    reference_rate: 1000 1/s
+    flow_exponent: 0.35
+    channel: slot
+    size: 20 mm
+    width: 2 mm
+    length: 10 mm
+  expect_error: out_of_scope
+- id: Y-7204-R2
+  title: Slot without width
+  kind: reject
+  source: The width is missing.
+  inputs:
+    flow: 50 cm**3/s
+    viscosity: 200 Pa*s
+    reference_rate: 1000 1/s
+    flow_exponent: 0.35
+    channel: slot
+    size: 2 mm
+    length: 10 mm
+  expect_error: missing_input

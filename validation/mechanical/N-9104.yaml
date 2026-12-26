@@ -1,0 +1,142 @@
+calculation: mechanical/N-9104
+cases:
+- id: N-9104-V1
+  title: 1000 m³/h with 10 K
+  kind: hand_calculation
+  source: 'k = 0.00145: 14.5 m³/h evaporate; 14.5/4 = 3.625 leave with the salts, 0.5 of it as drift; make-up 18.125 m³/h.'
+  inputs:
+    circulating_flow: 1000 m**3/h
+    range: 10 delta_degC
+    air_temperature: 25 degC
+    cycles: 5
+    drift_share: 0.0005
+    running_hours: 8000 h
+  expect:
+    no_warnings: true
+    results:
+      evaporation_factor:
+        value: 0.00145
+        unit: 1/K
+        rel_tol: 1.0e-06
+      evaporation:
+        value: 14.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      blowdown:
+        value: 3.125
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      drift:
+        value: 0.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      makeup:
+        value: 18.125
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      makeup_share:
+        value: 0.018125
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_makeup:
+        value: 145000.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-9104-V2
+  title: Few cycles in winter
+  kind: hand_calculation
+  source: k = 0.0009 at -5 °C; N = 2.
+  inputs:
+    circulating_flow: 1000 m**3/h
+    range: 10 delta_degC
+    air_temperature: -5 degC
+    cycles: 2
+    drift_share: 0.0005
+  expect:
+    warnings:
+    - few_cycles
+    results:
+      evaporation:
+        value: 9.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      makeup:
+        value: 18.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-9104-V3
+  title: Much drift
+  kind: hand_calculation
+  source: 0.5 % of drift, 5 m³/h, is more than 14.5/9.
+  inputs:
+    circulating_flow: 1000 m**3/h
+    range: 10 delta_degC
+    air_temperature: 25 degC
+    cycles: 10
+    drift_share: 0.005
+  expect:
+    warnings:
+    - drift_is_enough
+    results:
+      blowdown:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      makeup:
+        value: 19.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-9104-B1
+  title: Hottest air of the table
+  kind: boundary
+  source: k = 0.0016 at 40 °C.
+  inputs:
+    circulating_flow: 1000 m**3/h
+    range: 10 delta_degC
+    air_temperature: 40 degC
+    cycles: 5
+    drift_share: 0.0005
+  expect:
+    results:
+      evaporation_factor:
+        value: 0.0016
+        unit: 1/K
+        rel_tol: 1.0e-06
+- id: N-9104-B2
+  title: Coldest air of the table
+  kind: boundary
+  source: k = 0.0008 at -10 °C.
+  inputs:
+    circulating_flow: 1000 m**3/h
+    range: 10 delta_degC
+    air_temperature: -10 degC
+    cycles: 5
+    drift_share: 0.0005
+  expect:
+    results:
+      evaporation_factor:
+        value: 0.0008
+        unit: 1/K
+        rel_tol: 1.0e-06
+- id: N-9104-R1
+  title: Almost no cycles
+  kind: reject
+  source: N = 1.01.
+  inputs:
+    circulating_flow: 1000 m**3/h
+    range: 10 delta_degC
+    air_temperature: 25 degC
+    cycles: 1.01
+    drift_share: 0.0005
+  expect_error: out_of_scope
+- id: N-9104-R2
+  title: Too hot
+  kind: reject
+  source: 45 °C is outside the table.
+  inputs:
+    circulating_flow: 1000 m**3/h
+    range: 10 delta_degC
+    air_temperature: 45 degC
+    cycles: 5
+    drift_share: 0.0005
+  expect_error: out_of_scope

@@ -1,0 +1,123 @@
+calculation: mechanical/Z-3201
+cases:
+- id: Z-3201-V1
+  title: Steel cord belt of 1500 m
+  kind: hand_calculation
+  source: E·B = 30 MN; 192.5 kg/m move in the upper strand and 32 kg/m in the lower one.
+  inputs:
+    modulus: 30000 kN/m
+    belt_width: 1000 mm
+    belt_line_mass: 25 kg/m
+    load_line_mass: 150 kg/m
+    carry_roller_mass: 17.5 kg/m
+    return_roller_mass: 7 kg/m
+    length: 1500 m
+  expect:
+    no_warnings: true
+    results:
+      carry_speed:
+        value: 394.771017
+        unit: m/s
+        rel_tol: 1.0e-06
+      return_speed:
+        value: 968.245837
+        unit: m/s
+        rel_tol: 1.0e-06
+      carry_time:
+        value: 3.79967104
+        unit: s
+        rel_tol: 1.0e-06
+      return_time:
+        value: 1.54919334
+        unit: s
+        rel_tol: 1.0e-06
+      loop_time:
+        value: 5.34886438
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-3201-V2
+  title: Jump of 0.5 m/s
+  kind: cross_check
+  source: Stretch at the front is Δv/c, so the tension jumps by E·B·Δv/c.
+  inputs:
+    modulus: 30000 kN/m
+    belt_width: 1000 mm
+    belt_line_mass: 25 kg/m
+    load_line_mass: 150 kg/m
+    carry_roller_mass: 17.5 kg/m
+    return_roller_mass: 7 kg/m
+    length: 1500 m
+    speed_step: 0.5 m/s
+    ramp_time: 60 s
+  expect:
+    no_warnings: true
+    results:
+      carry_step:
+        value: 37.9967104
+        unit: kN
+        rel_tol: 1.0e-06
+      return_step:
+        value: 15.4919334
+        unit: kN
+        rel_tol: 1.0e-06
+      ramp_ratio:
+        value: 11.2173343
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3201-B1
+  title: Ramp shorter than one loop
+  kind: boundary
+  source: 3 s against 5.35 s.
+  inputs:
+    modulus: 30000 kN/m
+    belt_width: 1000 mm
+    belt_line_mass: 25 kg/m
+    load_line_mass: 150 kg/m
+    carry_roller_mass: 17.5 kg/m
+    return_roller_mass: 7 kg/m
+    length: 1500 m
+    ramp_time: 3 s
+  expect:
+    warnings:
+    - short_ramp
+    results:
+      ramp_ratio:
+        value: 0.560866716
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3201-B2
+  title: Equal strands
+  kind: boundary
+  source: 'Empty belt with equal rollers: both waves are equally fast.'
+  inputs:
+    modulus: 30000 kN/m
+    belt_width: 1000 mm
+    belt_line_mass: 25 kg/m
+    load_line_mass: 0 kg/m
+    carry_roller_mass: 7 kg/m
+    return_roller_mass: 7 kg/m
+    length: 1500 m
+  expect:
+    no_warnings: true
+    results:
+      carry_speed:
+        value: 968.245837
+        unit: m/s
+        rel_tol: 1.0e-06
+      return_speed:
+        value: 968.245837
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-3201-R1
+  title: Belt without stiffness
+  kind: reject
+  source: The modulus must be above zero.
+  inputs:
+    modulus: 0 kN/m
+    belt_width: 1000 mm
+    belt_line_mass: 25 kg/m
+    load_line_mass: 150 kg/m
+    carry_roller_mass: 17.5 kg/m
+    return_roller_mass: 7 kg/m
+    length: 1500 m
+  expect_error: out_of_scope

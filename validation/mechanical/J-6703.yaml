@@ -1,0 +1,364 @@
+calculation: mechanical/J-6703
+cases:
+- id: J-6703-V1
+  title: Post 5.5 in x 5.5 in, 10 ft, 15000 lb
+  kind: hand_calculation
+  source: l_e/d = 21.818, F_cE = 0.822 · 470000/476.03 = 811.6 psi.
+  inputs:
+    depth: 5.5 in
+    length_strong: 10 ft
+    compressive_strength: 1000 psi
+    modulus_min: 470000 psi
+    force: 66.7233242289 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.806226985
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 82.7599739
+        unit: kN
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 615.047348
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.615047348
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 495.867769
+        unit: psi
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 21.8181818
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 811.582292
+        unit: psi
+        rel_tol: 1.0e-06
+      net_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-6703-dlubal
+  title: Alaska cedar column 8x8, 10 ft, 30 kips
+  kind: published
+  source: 'Dlubal knowledge base article 001674, a hand calculation to NDS 2018, whose clauses 3.7.1 are the same:
+    F_cE = 1342.17 psi, C_P = 0.866, F_c'' = 583.6 psi, f_c = 533.33 psi, 0.913.'
+  inputs:
+    depth: 7.5 in
+    length_strong: 10 ft
+    compressive_strength: 673.4 psi
+    modulus_min: 418000 psi
+    force: 133.44664846 kN
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 1342.17
+        unit: psi
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.866
+        unit: '1'
+        rel_tol: 0.001
+      design_strength:
+        value: 583.602
+        unit: psi
+        rel_tol: 0.001
+      stress:
+        value: 533.33
+        unit: psi
+        rel_tol: 0.0001
+      utilization:
+        value: 0.913
+        unit: '1'
+        rel_tol: 0.002
+- id: J-6703-stud
+  title: Sheathed stud 1.5 in x 5.5 in, 9 ft
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.6.3, 3.7 and Table
+    G1
+  inputs:
+    depth: 5.5 in
+    width: 1.5 in
+    length_strong: 9 ft
+    length_weak: 0 ft
+    compressive_strength: 1485 psi
+    modulus_min: 580000 psi
+    force: 13.3446648458 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.391995819
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 34.0428755
+        unit: kN
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 927.65368
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.624682613
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 363.636364
+        unit: psi
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 19.6363636
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 1236.45319
+        unit: psi
+        rel_tol: 1.0e-06
+      net_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-6703-braced
+  title: Glulam braced at mid-height the weak way
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.6.3, 3.7 and Table
+    G1
+  inputs:
+    depth: 10.5 in
+    width: 6.75 in
+    length_strong: 20 ft
+    length_weak: 10 ft
+    compressive_strength: 1950 psi
+    modulus_min: 950000 psi
+    modulus_min_weak: 840000 psi
+    material: glulam
+    force: 266.893296916 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.670434063
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 398.0903
+        unit: kN
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 1262.7056
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.647541334
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 846.560847
+        unit: psi
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 22.8571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 1494.69141
+        unit: psi
+        rel_tol: 1.0e-06
+      net_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-6703-pole
+  title: Round pole fixed at its foot
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.6.3, 3.7 and Table
+    G1
+  inputs:
+    shape: circle
+    depth: 10 in
+    length_strong: 8 ft
+    ends: cantilever
+    compressive_strength: 900 psi
+    modulus_min: 570000 psi
+    material: round_pole
+    force: 66.7233242289 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.29351298
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 227.326656
+        unit: kN
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 650.689899
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.722988777
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 190.985932
+        unit: psi
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 22.748124
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 905.43129
+        unit: psi
+        rel_tol: 1.0e-06
+      net_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-6703-holes
+  title: Net area governs a short column
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.6.3, 3.7 and Table
+    G1
+  inputs:
+    depth: 5.5 in
+    length_strong: 2 ft
+    ends: fixed_fixed
+    compressive_strength: 1000 psi
+    modulus_min: 470000 psi
+    force: 88.9644323052 kN
+    net_area: 22 in**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 97.8608755
+        unit: kN
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 995.782903
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.995782903
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 661.157025
+        unit: psi
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 2.83636364
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 48022.6208
+        unit: psi
+        rel_tol: 1.0e-06
+      net_utilization:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6703-slender-ok
+  title: l_e/d of 50, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.6.3, 3.7 and Table
+    G1
+  inputs:
+    depth: 3.5 in
+    length_strong: 14.583333333333334 ft
+    compressive_strength: 1000 psi
+    modulus_min: 470000 psi
+    force: 13.3446648458 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.64035382
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 8.13523563
+        unit: kN
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 149.295814
+        unit: psi
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.149295814
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 244.897959
+        unit: psi
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 154.536
+        unit: psi
+        rel_tol: 1.0e-06
+      net_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-6703-slender
+  title: l_e/d above 50
+  kind: reject
+  source: 3.7.1.4 stops at 50.
+  inputs:
+    depth: 5.5 in
+    width: 3.5 in
+    length_strong: 15 ft
+    compressive_strength: 1000 psi
+    modulus_min: 470000 psi
+    force: 88.9644323052 kN
+  expect_error: out_of_scope
+- id: J-6703-order
+  title: Sides in the wrong order
+  kind: reject
+  source: The larger side is the depth.
+  inputs:
+    depth: 5.5 in
+    width: 7.25 in
+    length_strong: 10 ft
+    compressive_strength: 1000 psi
+    modulus_min: 470000 psi
+    force: 88.9644323052 kN
+  expect_error: out_of_scope
+- id: J-6703-net
+  title: Net area above the full one
+  kind: reject
+  source: It cannot be larger.
+  inputs:
+    depth: 5.5 in
+    width: 3.5 in
+    length_strong: 10 ft
+    compressive_strength: 1000 psi
+    modulus_min: 470000 psi
+    force: 88.9644323052 kN
+    net_area: 40 in**2
+  expect_error: out_of_scope

@@ -1,0 +1,15 @@
+---
+/** Shear wall that moves. Slots: V (force), M (moment from above), H (height), L (length), D (movement), a (lift of the anchor). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 276" role="img" aria-label="A sheathed wall pushed at the top leans over and lifts from its anchor at one end; the first shape is drawn with dashes.">
+  <Defs />
+  <path d="M140 50 H290 V200 H140 Z" fill="none" stroke="#6b635e" stroke-width="1.5" stroke-dasharray="5 4" /><path d="M172 44 L322 52 L290 200 L140 190 Z" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><path d="M240 48 L215 195" stroke="#c39a5b" stroke-width="4" /><rect x="120" y="202" width="200" height="26" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="116" y1="46" x2="166" y2="46" marker-end="url(#ah)" /><path d="M214 28 Q247 -6 280 26" /><line x1="276" y1="20" x2="283" y2="32" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="140" y1="250" x2="290" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="360" y1="50" x2="360" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="290" y1="32" x2="322" y2="32" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M140 206 V256 M290 206 V256 M326 50 H366 M324 200 H366 M290 26 V48 M322 26 V48 M108 190 H138 M108 202 H138" stroke-width="1" /><line x1="114" y1="172" x2="114" y2="188" marker-end="url(#ah)" /><line x1="114" y1="220" x2="114" y2="204" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.V} x={126} y={36} anchor="middle" /><Sym s={l.M} x={208} y={24} anchor="end" /><Sym s={l.H} x={368} y={130} /><Sym s={l.L} x={215} y={270} anchor="middle" /><Sym s={l.D} x={330} y={37} /><Sym s={l.a} x={102} y={200} anchor="end" /></g>
+  <g class="note"></g>
+</svg>

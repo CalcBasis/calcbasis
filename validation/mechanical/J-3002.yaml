@@ -1,0 +1,143 @@
+calculation: mechanical/J-3002
+cases:
+- id: J-3002-V1
+  title: Reinforced brick lintel of 1.5 m
+  kind: hand_calculation
+  source: 'h = 500 mm, h_0 = 480 mm; three bars of 6 mm, 84.8 mm²: 0.85·480·270·84.8.'
+  inputs:
+    lintel: reinforced
+    clear_span: 1.5 m
+    wall_height: 1.5 m
+    moment: 2 kN*m
+    shear_force: 5 kN
+    wall_thickness: 240 mm
+    shear_strength: 0.11 MPa
+    bar_area: 84.8 mm**2
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 9.341568
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 8.8
+        unit: kN
+        rel_tol: 1.0e-06
+      section_height:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.568181818
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3002-V2
+  title: Flat arch of 1.2 m
+  kind: hand_calculation
+  source: 'h = 400 mm: 0.23·240·400²/6 = 1.472 kN·m.'
+  inputs:
+    lintel: flat_arch
+    clear_span: 1.2 m
+    wall_height: 1 m
+    moment: 0.9 kN*m
+    shear_force: 2.4 kN
+    wall_thickness: 240 mm
+    shear_strength: 0.11 MPa
+    bending_strength: 0.23 MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 1.472
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 0.611413043
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 7.04
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3002-V3
+  title: Floor load above the lintel, overloaded
+  kind: hand_calculation
+  source: The whole 0.8 m counts as section.
+  inputs:
+    lintel: reinforced
+    clear_span: 1.5 m
+    wall_height: 0.8 m
+    moment: 6 kN*m
+    shear_force: 16 kN
+    wall_thickness: 240 mm
+    shear_strength: 0.11 MPa
+    bar_area: 100 mm**2
+    floor_load: 'yes'
+  expect:
+    warnings:
+    - overloaded
+    results:
+      section_height:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 17.901
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.13636364
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3002-B1
+  title: Low wall
+  kind: boundary
+  source: 'Less masonry than a third of the span: all of it counts.'
+  inputs:
+    lintel: flat_arch
+    clear_span: 1.2 m
+    wall_height: 0.3 m
+    moment: 0.5 kN*m
+    shear_force: 1 kN
+    wall_thickness: 240 mm
+    shear_strength: 0.11 MPa
+    bending_strength: 0.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      section_height:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 0.72
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-3002-R1
+  title: Flat arch too wide
+  kind: reject
+  source: 1.5 m is above 1.2 m.
+  inputs:
+    lintel: flat_arch
+    clear_span: 1.5 m
+    wall_height: 1 m
+    moment: 0.5 kN*m
+    shear_force: 1 kN
+    wall_thickness: 240 mm
+    shear_strength: 0.11 MPa
+    bending_strength: 0.2 MPa
+  expect_error: out_of_scope
+- id: J-3002-R2
+  title: Bars missing
+  kind: reject
+  source: A reinforced lintel needs its bars.
+  inputs:
+    lintel: reinforced
+    clear_span: 1.5 m
+    wall_height: 1 m
+    moment: 0.5 kN*m
+    shear_force: 1 kN
+    wall_thickness: 240 mm
+    shear_strength: 0.11 MPa
+  expect_error: missing_input

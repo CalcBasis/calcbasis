@@ -1,0 +1,125 @@
+calculation: mechanical/Y-7103
+cases:
+- id: Y-7103-V1
+  title: Two cavities
+  kind: hand_calculation
+  source: '220 cm² at 40 MPa: 880 kN, with 20 % reserve 1056 kN.'
+  inputs:
+    cavity_area: 100 cm**2
+    cavities: 2
+    runner_area: 20 cm**2
+    pressure: 40 MPa
+    reserve: 1.2
+    machine_force: 1500 kN
+  expect:
+    no_warnings: true
+    results:
+      opening_force:
+        value: 880.0
+        unit: kN
+        rel_tol: 1.0e-06
+      clamping_force:
+        value: 1056.0
+        unit: kN
+        rel_tol: 1.0e-06
+      clamping_tons:
+        value: 107.682032
+        unit: tonne_force
+        rel_tol: 1.0e-06
+      machine_use:
+        value: 0.704
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_pressure:
+        value: 68.1818182
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-7103-V2
+  title: With a slide
+  kind: hand_calculation
+  source: 30 cm² push the wedge of 20° with 120 kN·tan 20°.
+  inputs:
+    cavity_area: 100 cm**2
+    cavities: 2
+    runner_area: 20 cm**2
+    pressure: 40 MPa
+    reserve: 1.2
+    slide_area: 30 cm**2
+    lock_angle: 20 deg
+  expect:
+    no_warnings: true
+    results:
+      slide_force:
+        value: 43.6764281
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_force:
+        value: 923.676428
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-7103-B1
+  title: Machine of exactly the force needed
+  kind: boundary
+  source: Use 1, no remark.
+  inputs:
+    cavity_area: 100 cm**2
+    pressure: 50 MPa
+    reserve: 1
+    machine_force: 500 kN
+  expect:
+    no_warnings: true
+    results:
+      opening_force:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      machine_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_pressure:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-7103-V3
+  title: Machine too small
+  kind: hand_calculation
+  source: 1056 kN on 1000 kN.
+  inputs:
+    cavity_area: 100 cm**2
+    cavities: 2
+    runner_area: 20 cm**2
+    pressure: 40 MPa
+    reserve: 1.2
+    machine_force: 1000 kN
+  expect:
+    warnings:
+    - machine_too_small
+    results:
+      machine_use:
+        value: 1.056
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7103-R1
+  title: Slide without its angle
+  kind: reject
+  source: The wedge angle is missing.
+  inputs:
+    cavity_area: 100 cm**2
+    cavities: 2
+    runner_area: 20 cm**2
+    pressure: 40 MPa
+    reserve: 1.2
+    slide_area: 30 cm**2
+  expect_error: missing_input
+- id: Y-7103-R2
+  title: Reserve below 1
+  kind: reject
+  source: 0.9.
+  inputs:
+    cavity_area: 100 cm**2
+    cavities: 2
+    runner_area: 20 cm**2
+    pressure: 40 MPa
+    reserve: 0.9
+  expect_error: out_of_scope

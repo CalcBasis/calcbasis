@@ -1,0 +1,15 @@
+---
+/** Beam with a tapered notch at its support. Slots: V (support reaction), h (depth), hef (remaining depth), x (distance to the corner). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 232" role="img" aria-label="The end of a timber beam is cut from below and rests on a support; the cut ends in a slope.">
+  <Defs />
+  <path d="M60 50 H420 V170 H260 L190 120 H60 Z" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M64 64 H416 M64 78 H416 M64 92 H416 M64 106 H416 M196 120 H416 M216 134 H416 M236 148 H416 M256 162 H416" stroke="#c39a5b" stroke-width="1" />
+  <rect x="80" y="120" width="40" height="14" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="100" y1="190" x2="100" y2="138" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="438" y1="50" x2="438" y2="170" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="40" y1="50" x2="40" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="100" y1="204" x2="190" y2="204" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M424 50 H444 M424 170 H444 M34 50 H56 M34 120 H56 M100 194 V210 M190 126 V210" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.V} x={90} y={176} anchor="end" /><Sym s={l.h} x={446} y={115} /><Sym s={l.hef} x={32} y={90} anchor="end" /><Sym s={l.x} x={145} y={222} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

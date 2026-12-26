@@ -1,0 +1,283 @@
+calculation: mechanical/J-1309
+cases:
+- id: J-1309-V1
+  title: SP 20, Example 3
+  kind: published
+  source: '3.12 m between concrete slabs and 4 m between cross walls, 190 mm: h = 2.34 m and SR = 12.3.'
+  inputs:
+    height: 3.12 m
+    thickness: 190 mm
+    supports: full
+    ends: both_supported
+    length: 4 m
+  expect:
+    no_warnings: true
+    results:
+      effective_height:
+        value: 2.34
+        unit: m
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.3
+        unit: '1'
+        rel_tol: 0.002
+      slenderness_limit:
+        value: 27.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1309-V2
+  title: Short wall between cross walls
+  kind: hand_calculation
+  source: 0.8·2.5 m over 190 mm is less than 4 m over 190 mm.
+  inputs:
+    height: 4 m
+    thickness: 190 mm
+    supports: partial
+    ends: both_continuous
+    length: 2.5 m
+  expect:
+    no_warnings: true
+    results:
+      effective_height:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.5263158
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1309-V3
+  title: Wall with piers
+  kind: hand_calculation
+  source: 'Spacing 7 widths and 1.5 times the wall: mean of 1.2 and 1.15.'
+  inputs:
+    height: 4 m
+    thickness: 200 mm
+    supports: full_partial
+    wall_type: piers
+    pier_spacing: 2800 mm
+    pier_width: 400 mm
+    pier_thickness: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      stiffening_factor:
+        value: 1.175
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_thickness:
+        value: 235.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 3.4
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 14.4680851
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1309-V4
+  title: Cross walls as piers
+  kind: hand_calculation
+  source: 'Cross walls of 200 mm every 2.5 m count like piers 3 times as thick: midway between 1.4 and 1.2.'
+  inputs:
+    height: 3 m
+    thickness: 200 mm
+    supports: full
+    wall_type: piers
+    pier_spacing: 2500 mm
+    pier_width: 200 mm
+    pier_thickness: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      stiffening_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.65384615
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1309-V5
+  title: Cavity wall in lime mortar
+  kind: hand_calculation
+  source: 'Two leaves of 105 mm: 140 mm. The limit is 13 above two storeys.'
+  inputs:
+    height: 3 m
+    thickness: 105 mm
+    second_leaf: 105 mm
+    supports: partial
+    wall_type: cavity
+    mortar_type: lime
+  expect:
+    warnings:
+    - too_slender
+    results:
+      effective_thickness:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 21.4285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.64835165
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1309-V6
+  title: Column held one way
+  kind: hand_calculation
+  source: '3 m high, 390 by 290 mm: 3000/290 against 6000/390.'
+  inputs:
+    member: column
+    height: 3 m
+    thickness: 290 mm
+    width: 390 mm
+    column_held: thickness
+  expect:
+    warnings:
+    - too_slender
+    results:
+      slenderness:
+        value: 15.3846154
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      effective_thickness:
+        value: 390.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1309-V7
+  title: Column held both ways
+  kind: hand_calculation
+  source: 3000/290 is below 12.
+  inputs:
+    member: column
+    height: 3 m
+    thickness: 290 mm
+    width: 390 mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 10.3448276
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.862068966
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1309-B1
+  title: Parapet at the limit
+  kind: boundary
+  source: 1.5·3.6 m over 200 mm is 27.
+  inputs:
+    height: 3.6 m
+    thickness: 200 mm
+    supports: free_top
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 27.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1309-B2
+  title: Piers far apart
+  kind: boundary
+  source: 'Spacing 25 widths: no gain.'
+  inputs:
+    height: 3 m
+    thickness: 200 mm
+    supports: full
+    wall_type: piers
+    pier_spacing: 5000 mm
+    pier_width: 200 mm
+    pier_thickness: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      stiffening_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 11.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1309-B3
+  title: Lime mortar in a low house
+  kind: boundary
+  source: The limit is 20.
+  inputs:
+    height: 3 m
+    thickness: 200 mm
+    mortar_type: lime
+    storeys: up_to_2
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1309-R1
+  title: Length missing
+  kind: reject
+  source: Ends need a length.
+  inputs:
+    height: 3 m
+    thickness: 200 mm
+    ends: both_supported
+  expect_error: missing_input
+- id: J-1309-R2
+  title: Pier thinner than the wall
+  kind: reject
+  source: The thickness includes the wall.
+  inputs:
+    height: 3 m
+    thickness: 200 mm
+    wall_type: piers
+    pier_spacing: 2800 mm
+    pier_width: 400 mm
+    pier_thickness: 150 mm
+  expect_error: out_of_scope
+- id: J-1309-R3
+  title: Side of a column missing
+  kind: reject
+  source: A column needs both sides.
+  inputs:
+    member: column
+    height: 3 m
+    thickness: 290 mm
+  expect_error: missing_input

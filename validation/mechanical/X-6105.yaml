@@ -1,0 +1,109 @@
+calculation: mechanical/X-6105
+cases:
+- id: X-6105-V1
+  title: More liquid
+  kind: hand_calculation
+  source: N_0 = ln 10 = 2.3026, times 1.4^0.8 = 1.3089.
+  inputs:
+    test_removal: 0.9
+    test_ratio: 10 L/m**3
+    ratio_exponent: 0.8
+    new_ratio: 14 L/m**3
+  expect:
+    no_warnings: true
+    results:
+      test_units:
+        value: 2.30258509
+        unit: '1'
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_units:
+        value: 3.0138256
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_removal:
+        value: 0.950896531
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6105-V2
+  title: Exponent from two tests, liquid for 96 %
+  kind: cross_check
+  source: Ratio found with scipy's brentq from the removal.
+  inputs:
+    test_removal: 0.9
+    test_ratio: 10 L/m**3
+    second_removal: 0.95
+    second_ratio: 15 L/m**3
+    wanted_removal: 0.96
+    velocity_ratio: 1.1
+    velocity_exponent: -0.3
+  expect:
+    no_warnings: true
+    results:
+      exponent:
+        value: 0.649023183
+        unit: '1'
+        rel_tol: 1.0e-06
+      wanted_units:
+        value: 3.21887582
+        unit: '1'
+        rel_tol: 1.0e-06
+      wanted_ratio:
+        value: 17.5104964
+        unit: L/m**3
+        rel_tol: 1.0e-07
+- id: X-6105-B1
+  title: Same ratio as in the test
+  kind: boundary
+  source: The removal is the one of the test.
+  inputs:
+    test_removal: 0.9
+    test_ratio: 10 L/m**3
+    ratio_exponent: 0.8
+    new_ratio: 10 L/m**3
+  expect:
+    results:
+      new_removal:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6105-B2
+  title: Far outside the test
+  kind: boundary
+  source: Three times the liquid gives a warning.
+  inputs:
+    test_removal: 0.9
+    test_ratio: 10 L/m**3
+    ratio_exponent: 0.8
+    new_ratio: 30 L/m**3
+  expect:
+    warnings:
+    - extrapolated
+    results:
+      new_units:
+        value: 5.54514226
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6105-R1
+  title: Neither exponent nor second test
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    test_removal: 0.9
+    test_ratio: 10 L/m**3
+    new_ratio: 14 L/m**3
+  expect_error: missing_input
+- id: X-6105-R2
+  title: Second test with less removal at more liquid
+  kind: reject
+  source: The exponent would be negative.
+  inputs:
+    test_removal: 0.9
+    test_ratio: 10 L/m**3
+    second_removal: 0.85
+    second_ratio: 15 L/m**3
+    new_ratio: 12 L/m**3
+  expect_error: out_of_scope

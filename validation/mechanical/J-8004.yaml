@@ -1,0 +1,330 @@
+calculation: mechanical/J-8004
+cases:
+- id: J-8004-V1
+  title: Two piers of 2.4 m, 9.5 mm panels, wind
+  kind: hand_calculation
+  source: 3.9 · 0.8 · 1.25 = 3.9 kN/m, times 4.8 m = 18.72 kN.
+  inputs:
+    piers:
+    - length: 2.4 m
+      count: 2
+    height: 2.7 m
+    shear_strength: 3.9 kN/m
+    frame_wood: spruce_fir
+    force: 15 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_capacity:
+        value: 18.72
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.801282051
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_strength:
+        value: 3.9
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_length:
+        value: 4.8
+        unit: m
+        rel_tol: 1.0e-06
+      blocking_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8004-both-sides
+  title: Panels on both sides
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.4
+  inputs:
+    piers:
+    - length: 1.2 m
+      count: 3
+    - length: 3.6 m
+      count: 1
+    height: 2.7 m
+    shear_strength: 5.7 kN/m
+    second_strength: 3.9 kN/m
+    frame_wood: larch_pine
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_capacity:
+        value: 86.4
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      adjusted_strength:
+        value: 12.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_length:
+        value: 7.2
+        unit: m
+        rel_tol: 1.0e-06
+      blocking_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8004-unblocked
+  title: Horizontal panels without blocking, studs at 400 mm
+  kind: hand_calculation
+  source: 'Table 9.3.4: k_3 = 0.6.'
+  inputs:
+    piers:
+    - length: 3.6 m
+      count: 1
+    height: 2.44 m
+    shear_strength: 3.9 kN/m
+    frame_wood: spruce_fir
+    force: 0 kN
+    unblocked: 'yes'
+    stud_spacing: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_capacity:
+        value: 8.424
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      adjusted_strength:
+        value: 2.34
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_length:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+      blocking_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8004-unblocked-150
+  title: The same with inner nails at 150 mm, studs at 450 mm
+  kind: hand_calculation
+  source: 'Between 0.8 and 0.6: k_3 = 0.7.'
+  inputs:
+    piers:
+    - length: 3.6 m
+      count: 1
+    height: 2.44 m
+    shear_strength: 3.9 kN/m
+    frame_wood: spruce_fir
+    force: 0 kN
+    unblocked: 'yes'
+    stud_spacing: 450 mm
+    inner_nails: '150'
+  expect:
+    no_warnings: true
+    results:
+      shear_capacity:
+        value: 9.828
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      adjusted_strength:
+        value: 2.73
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_length:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+      blocking_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8004-limit
+  title: Pier exactly 3.5 times as high as long
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.4
+  inputs:
+    piers:
+    - length: 0.8 m
+      count: 1
+    height: 2.8 m
+    shear_strength: 7.3 kN/m
+    frame_wood: hemlock_fir
+    force: 0 kN
+    damp_panels: 'yes'
+    wind_or_earthquake: 'no'
+  expect:
+    no_warnings: true
+    results:
+      shear_capacity:
+        value: 4.2048
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      adjusted_strength:
+        value: 5.256
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_length:
+        value: 0.8
+        unit: m
+        rel_tol: 1.0e-06
+      blocking_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8004-slender
+  title: One pier is too slender
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.4
+  inputs:
+    piers:
+    - length: 0.6 m
+      count: 2
+    - length: 3 m
+      count: 1
+    height: 2.7 m
+    shear_strength: 3.9 kN/m
+    frame_wood: spruce_fir
+    force: 10 kN
+  expect:
+    warnings:
+    - slender_pier
+    results:
+      shear_capacity:
+        value: 11.7
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.854700855
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_strength:
+        value: 3.9
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      blocking_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8004-overloaded
+  title: Wall that is too weak
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.4
+  inputs:
+    piers:
+    - length: 2.4 m
+      count: 1
+    height: 2.7 m
+    shear_strength: 3.9 kN/m
+    frame_wood: spruce_fir
+    force: 15 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      shear_capacity:
+        value: 9.36
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.6025641
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_strength:
+        value: 3.9
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      blocking_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8004-none
+  title: Only slender piers
+  kind: reject
+  source: No pier counts.
+  inputs:
+    piers:
+    - length: 0.6 m
+    height: 2.7 m
+    shear_strength: 3.9 kN/m
+    frame_wood: spruce_fir
+    force: 0 kN
+  expect_error: out_of_scope
+- id: J-8004-high
+  title: Unblocked wall of 2.7 m
+  kind: reject
+  source: 9.3.4 allows 2.44 m.
+  inputs:
+    piers:
+    - length: 3 m
+      count: 1
+    height: 2.7 m
+    shear_strength: 3.9 kN/m
+    frame_wood: spruce_fir
+    force: 0 kN
+    unblocked: 'yes'
+    stud_spacing: 400 mm
+  expect_error: out_of_scope
+- id: J-8004-no-studs
+  title: Unblocked wall without stud spacing
+  kind: reject
+  source: Table 9.3.4 needs it.
+  inputs:
+    piers:
+    - length: 3 m
+      count: 1
+    height: 2.4 m
+    shear_strength: 3.9 kN/m
+    frame_wood: spruce_fir
+    force: 0 kN
+    unblocked: 'yes'
+  expect_error: missing_input

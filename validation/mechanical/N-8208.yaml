@@ -1,0 +1,112 @@
+calculation: mechanical/N-8208
+cases:
+- id: N-8208-V1
+  title: Ground water in winter
+  kind: hand_calculation
+  source: 500 - 125 = 375 kW; 375/(1.163·5) = 64.49 m³/h; 12 - 5 = 7 °C.
+  inputs:
+    capacity: 500 kW
+    cop: 4
+    water_change: 5 delta_degC
+    intake_temperature: 12 degC
+    available_flow: 80 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      water_flow:
+        value: 64.4883921
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      source_heat:
+        value: 375.0
+        unit: kW
+        rel_tol: 1.0e-06
+      power:
+        value: 125.0
+        unit: kW
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 7.0
+        unit: degC
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.806104901
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_capacity:
+        value: 620.266667
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8208-V2
+  title: The same water in summer
+  kind: hand_calculation
+  source: 500 + 100 = 600 kW; 600/(1.163·10) = 51.6 m³/h.
+  inputs:
+    mode: cooling
+    capacity: 500 kW
+    cop: 5
+    water_change: 10 delta_degC
+    intake_temperature: 18 degC
+    available_flow: 40 m**3/h
+  expect:
+    warnings:
+    - not_enough_water
+    results:
+      water_flow:
+        value: 51.5907137
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 28.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-8208-V3
+  title: Cold river
+  kind: hand_calculation
+  source: 6 - 4 = 2 °C is below 3 °C.
+  inputs:
+    capacity: 500 kW
+    cop: 4
+    water_change: 4 delta_degC
+    intake_temperature: 6 degC
+  expect:
+    warnings:
+    - near_freezing
+    results:
+      water_flow:
+        value: 80.6104901
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 2.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-8208-B1
+  title: Very good machine
+  kind: boundary
+  source: With COP 30 nearly all heat comes from the water.
+  inputs:
+    capacity: 30 kW
+    cop: 30
+    water_change: 5 delta_degC
+  expect:
+    results:
+      source_heat:
+        value: 29.0
+        unit: kW
+        rel_tol: 1.0e-06
+      power:
+        value: 1.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8208-R1
+  title: Water would freeze
+  kind: reject
+  source: 4 °C less 5 K.
+  inputs:
+    capacity: 500 kW
+    cop: 4
+    water_change: 5 delta_degC
+    intake_temperature: 4 degC
+    available_flow: 80 m**3/h
+  expect_error: out_of_scope

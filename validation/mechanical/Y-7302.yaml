@@ -1,0 +1,148 @@
+calculation: mechanical/Y-7302
+cases:
+- id: Y-7302-V1
+  title: Box 200 x 100 x 50 mm
+  kind: hand_calculation
+  source: '200 cm² opening, 300 cm² of walls: ratio 2.5.'
+  inputs:
+    shape: box
+    length: 200 mm
+    width: 100 mm
+    depth: 50 mm
+    sheet_thickness: 2 mm
+    wanted_wall: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      areal_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_wall:
+        value: 0.8
+        unit: mm
+        rel_tol: 1.0e-06
+      surface:
+        value: 500.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      needed_sheet:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+      linear_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      thinning:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-7302-V2
+  title: Tapered cup
+  kind: cross_check
+  source: The side is turned about the axis and integrated.
+  inputs:
+    shape: cup
+    rim_diameter: 80 mm
+    base_diameter: 60 mm
+    depth: 80 mm
+    sheet_thickness: 1.5 mm
+  expect:
+    no_warnings: true
+    results:
+      surface:
+        value: 205.572642
+        unit: cm**2
+        rel_tol: 1.0e-06
+      areal_ratio:
+        value: 4.08973776
+        unit: '1'
+        rel_tol: 1.0e-06
+      linear_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7302-V3
+  title: Dome of 30 mm on 100 mm
+  kind: cross_check
+  source: Part of a ball, integrated over its angle.
+  inputs:
+    shape: dome
+    rim_diameter: 100 mm
+    depth: 30 mm
+    sheet_thickness: 3 mm
+  expect:
+    no_warnings: true
+    results:
+      surface:
+        value: 106.81415
+        unit: cm**2
+        rel_tol: 1.0e-06
+      areal_ratio:
+        value: 1.36
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7302-B1
+  title: Half a ball
+  kind: boundary
+  source: The surface doubles and the wall is halved.
+  inputs:
+    shape: dome
+    rim_diameter: 100 mm
+    depth: 50 mm
+    sheet_thickness: 3 mm
+  expect:
+    no_warnings: true
+    results:
+      areal_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_wall:
+        value: 1.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7302-V4
+  title: Deep box
+  kind: hand_calculation
+  source: 150 mm deep, 100 mm wide.
+  inputs:
+    shape: box
+    length: 100 mm
+    width: 100 mm
+    depth: 150 mm
+    sheet_thickness: 7 mm
+  expect:
+    warnings:
+    - deep_part
+    results:
+      areal_ratio:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_wall:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7302-R1
+  title: Undercut cup
+  kind: reject
+  source: The bottom is wider than the opening.
+  inputs:
+    shape: cup
+    rim_diameter: 60 mm
+    base_diameter: 80 mm
+    depth: 80 mm
+    sheet_thickness: 1.5 mm
+  expect_error: out_of_scope
+- id: Y-7302-R2
+  title: Box without width
+  kind: reject
+  source: The width is missing.
+  inputs:
+    shape: box
+    length: 100 mm
+    depth: 50 mm
+    sheet_thickness: 2 mm
+  expect_error: missing_input

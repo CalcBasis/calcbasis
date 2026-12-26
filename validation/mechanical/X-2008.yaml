@@ -1,0 +1,152 @@
+calculation: mechanical/X-2008
+cases:
+- id: X-2008-V1
+  title: Column with 20 trays, efficiency 70 %
+  kind: cross_check
+  source: Balances of all trays with the Murphree relation solved at once with scipy for a column of whole trays; its products
+    are the input here, so the count must come out whole.
+  inputs:
+    relative_volatility: 2.5
+    feed_fraction: 0.5
+    top_fraction: 0.9820257435579166
+    bottom_fraction: 0.01797425644208159
+    reflux_ratio: 2.0
+    efficiency: 0.7
+  expect:
+    no_warnings: true
+    results:
+      trays:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      feed_tray:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 1.24945347
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: X-2008-V2
+  title: Efficiencies that differ above and below the feed
+  kind: cross_check
+  source: Balances of all trays with the Murphree relation solved at once with scipy for a column of whole trays; its products
+    are the input here, so the count must come out whole.
+  inputs:
+    relative_volatility: 2.2
+    feed_fraction: 0.42
+    top_fraction: 0.9791219699421133
+    bottom_fraction: 0.04725202003859088
+    reflux_ratio: 2.6
+    efficiency: 0.75
+    stripping_efficiency: 0.55
+  expect:
+    no_warnings: true
+    results:
+      trays:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      feed_tray:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 1.87670855
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: X-2008-V3
+  title: Ideal trays
+  kind: cross_check
+  source: Balances of all trays with the Murphree relation solved at once with scipy for a column of whole trays; its products
+    are the input here, so the count must come out whole.
+  inputs:
+    relative_volatility: 3.0
+    feed_fraction: 0.45
+    top_fraction: 0.8967271381822296
+    bottom_fraction: 0.00327286181777041
+    reflux_ratio: 2.0
+    efficiency: 1.0
+  expect:
+    no_warnings: true
+    results:
+      trays:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      feed_tray:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 0.714710227
+        unit: '1'
+        rel_tol: 1.0e-09
+      ideal_trays:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      overall_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2008-B1
+  title: Least reflux at a boiling feed
+  kind: boundary
+  source: R_m = [x_D/z − α·(1 − x_D)/(1 − z)]/(α − 1) = 1.1.
+  inputs:
+    relative_volatility: 2.5
+    feed_fraction: 0.5
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+    reflux_ratio: 1.11
+    efficiency: 0.7
+  expect:
+    results:
+      minimum_reflux:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: X-2008-B2
+  title: Efficiency above 1
+  kind: boundary
+  source: Possible with a wide tray and liquid that is hardly mixed; gives a warning.
+  inputs:
+    relative_volatility: 2.5
+    feed_fraction: 0.5
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+    reflux_ratio: 2
+    efficiency: 1.1
+  expect:
+    warnings:
+    - above_one
+    results:
+      minimum_reflux:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: X-2008-R1
+  title: Reflux below the least one
+  kind: reject
+  source: No number of trays is enough.
+  inputs:
+    relative_volatility: 2.5
+    feed_fraction: 0.5
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+    reflux_ratio: 1.0
+    efficiency: 0.7
+  expect_error: out_of_scope
+- id: X-2008-R2
+  title: Feed richer than the distillate
+  kind: reject
+  source: The feed must lie between the products.
+  inputs:
+    relative_volatility: 2.5
+    feed_fraction: 0.97
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+    reflux_ratio: 2
+    efficiency: 0.7
+  expect_error: invalid_value

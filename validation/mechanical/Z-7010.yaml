@@ -1,0 +1,166 @@
+calculation: mechanical/Z-7010
+cases:
+- id: Z-7010-V1
+  title: Half waves on 50 Hz
+  kind: cross_check
+  source: Both masses and a force pair between them solved as a matrix.
+  inputs:
+    trough_mass: 60 kg
+    counter_mass: 90 kg
+    mains_frequency: 50 Hz
+    supply: half_wave
+    trough_amplitude: 0.9 mm
+    wanted_ratio: 0.9
+    damping: 0.03
+    clearance: 0.4 mm
+    flux_density: 1 T
+  expect:
+    no_warnings: true
+    results:
+      exciting_frequency:
+        value: 50.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 4386.49084
+        unit: N/mm
+        rel_tol: 1.0e-06
+      gap_amplitude:
+        value: 1.5
+        unit: mm
+        rel_tol: 1.0e-06
+      force_amplitude:
+        value: 1299.66031
+        unit: N
+        rel_tol: 1.0e-06
+      peak_force:
+        value: 2599.32063
+        unit: N
+        rel_tol: 1.0e-06
+      static_offset:
+        value: 0.296287023
+        unit: mm
+        rel_tol: 1.0e-06
+      least_gap:
+        value: 2.19628702
+        unit: mm
+        rel_tol: 1.0e-06
+      pole_area:
+        value: 65.3280527
+        unit: cm**2
+        rel_tol: 1.0e-06
+      machine_number:
+        value: 9.05777606
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7010-V2
+  title: Alternating current on 50 Hz
+  kind: cross_check
+  source: The magnet pulls 100 times per second, so the springs are four times as stiff.
+  inputs:
+    trough_mass: 60 kg
+    counter_mass: 90 kg
+    mains_frequency: 50 Hz
+    supply: alternating_current
+    trough_amplitude: 0.9 mm
+    wanted_ratio: 0.9
+    damping: 0.03
+    clearance: 0.4 mm
+    flux_density: 1 T
+  expect:
+    no_warnings: true
+    results:
+      exciting_frequency:
+        value: 100.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 17545.9634
+        unit: N/mm
+        rel_tol: 1.0e-06
+      gap_amplitude:
+        value: 1.5
+        unit: mm
+        rel_tol: 1.0e-06
+      force_amplitude:
+        value: 5198.64126
+        unit: N
+        rel_tol: 1.0e-06
+      peak_force:
+        value: 10397.2825
+        unit: N
+        rel_tol: 1.0e-06
+      static_offset:
+        value: 0.296287023
+        unit: mm
+        rel_tol: 1.0e-06
+      least_gap:
+        value: 2.19628702
+        unit: mm
+        rel_tol: 1.0e-06
+      pole_area:
+        value: 261.312211
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: Z-7010-B1
+  title: Exactly at resonance
+  kind: boundary
+  source: 'The magnet only covers the damping: 2·ζ·k·a_r.'
+  inputs:
+    trough_mass: 60 kg
+    counter_mass: 90 kg
+    mains_frequency: 50 Hz
+    supply: half_wave
+    trough_amplitude: 0.9 mm
+    wanted_ratio: 1
+    damping: 0.03
+    clearance: 0.4 mm
+    flux_density: 1 T
+  expect:
+    warnings:
+    - above_resonance
+    results:
+      force_amplitude:
+        value: 319.775183
+        unit: N
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 3553.05758
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: Z-7010-B2
+  title: Heavy counter body
+  kind: boundary
+  source: The whole stroke is that of the trough.
+  inputs:
+    trough_mass: 60 kg
+    counter_mass: 6e9 kg
+    mains_frequency: 50 Hz
+    supply: half_wave
+    trough_amplitude: 0.9 mm
+    wanted_ratio: 0.9
+    damping: 0.03
+    clearance: 0.4 mm
+    flux_density: 1 T
+  expect:
+    no_warnings: true
+    results:
+      gap_amplitude:
+        value: 0.9
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-7010-R1
+  title: No damping given as zero
+  kind: reject
+  source: The magnet would need no force at resonance.
+  inputs:
+    trough_mass: 60 kg
+    counter_mass: 90 kg
+    mains_frequency: 50 Hz
+    supply: half_wave
+    trough_amplitude: 0.9 mm
+    wanted_ratio: 0.9
+    damping: 0
+    clearance: 0.4 mm
+    flux_density: 1 T
+  expect_error: out_of_scope

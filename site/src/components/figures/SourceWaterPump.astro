@@ -1,0 +1,14 @@
+---
+/** Heat pump that takes heat from well water. Slots: G, t1, t2, dt, Qw, P, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The water gives its heat to the machine and flows back.">
+  <Defs />
+
+  <path d="M20 170 H440" stroke="#14232b" stroke-width="2" /><rect x="22" y="230" width="416" height="36" fill="#dcebf2" /><rect x="150" y="70" width="110" height="80" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M60 262 V100 H150" stroke="#c4572b" stroke-width="4" fill="none" /><path d="M150 130 H110 V250" stroke="#2f6f8f" stroke-width="4" fill="none" /><path d="M260 92 H312" stroke="#c4572b" stroke-width="4" fill="none" /><path d="M260 130 H312" stroke="#2f6f8f" stroke-width="4" fill="none" /><path d="M306 80 L376 20 L446 80 V180 H306 Z" fill="#f7dcc8" stroke="#14232b" stroke-width="3" /><circle cx="60" cy="212" r="12" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M53 203 L72 212 L53 221" stroke="#14232b" stroke-width="2" fill="none" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="80" y1="86" x2="120" y2="86" marker-end="url(#af)" /><line x1="268" y1="78" x2="298" y2="78" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.G} x={100} y={74} anchor="middle" /><Sym s={l.t1} x={48} y={140} anchor="end" /><Sym s={l.t2} x={122} y={206} /><Sym s={l.dt} x={210} y={206} /><Sym s={l.Qw} x={205} y={98} anchor="middle" /><Sym s={l.P} x={205} y={126} anchor="middle" /><Sym s={l.Q} x={376} y={112} anchor="middle" /></g>
+</svg>

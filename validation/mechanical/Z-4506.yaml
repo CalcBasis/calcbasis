@@ -1,0 +1,145 @@
+calculation: mechanical/Z-4506
+cases:
+- id: Z-4506-V1
+  title: Two weighed idlers half a millimetre high
+  kind: cross_check
+  source: The belt is taken as a string over all idlers.
+  inputs:
+    mass_flow: 800 t/h
+    speed: 2 m/s
+    weigh_idlers: 2
+    idler_spacing: 1200 mm
+    belt_tension: 20 kN
+    misalignment: 0.5 mm
+    slope: 10 deg
+    speed_error: 0.2
+    slope_error: 0.1 deg
+    count_step: 10 kg
+    allowed_error: 0.5
+    belt_length: 240 m
+  expect:
+    warnings:
+    - error_too_large
+    results:
+      weigh_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      line_load:
+        value: 111.111111
+        unit: kg/m
+        rel_tol: 1.0e-06
+      material_load:
+        value: 2575.37732
+        unit: N
+        rel_tol: 1.0e-06
+      alignment_force:
+        value: 16.6666667
+        unit: N
+        rel_tol: 1.0e-06
+      alignment_error:
+        value: 0.647154362
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope_effect:
+        value: 0.0306225394
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_error:
+        value: 0.678046096
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_misalignment:
+        value: 0.386306598
+        unit: mm
+        rel_tol: 1.0e-06
+      test_mass:
+        value: 26.6666667
+        unit: t
+        rel_tol: 1.0e-06
+      test_time:
+        value: 2.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Z-4506-V2
+  title: Four idlers at low tension
+  kind: cross_check
+  source: Level belt with 400 t/h at 1 m/s.
+  inputs:
+    mass_flow: 400 t/h
+    speed: 1 m/s
+    weigh_idlers: 4
+    idler_spacing: 1000 mm
+    belt_tension: 8 kN
+    misalignment: 0.3 mm
+    count_step: 50 kg
+    allowed_error: 0.5
+  expect:
+    no_warnings: true
+    results:
+      material_load:
+        value: 4358.51111
+        unit: N
+        rel_tol: 1.0e-06
+      alignment_error:
+        value: 0.110129351
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_mass:
+        value: 100.0
+        unit: t
+        rel_tol: 1.0e-06
+      test_time:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Z-4506-B1
+  title: Idlers in line
+  kind: boundary
+  source: Only the error of speed is left.
+  inputs:
+    mass_flow: 800 t/h
+    speed: 2 m/s
+    weigh_idlers: 2
+    idler_spacing: 1200 mm
+    belt_tension: 20 kN
+    misalignment: 0 mm
+    slope: 10 deg
+    speed_error: 0.2
+    slope_error: 0 deg
+    count_step: 10 kg
+    allowed_error: 0.5
+    belt_length: 240 m
+  expect:
+    no_warnings: true
+    results:
+      alignment_error:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      slope_effect:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      total_error:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4506-R1
+  title: One and a half idlers
+  kind: reject
+  source: The number must be whole.
+  inputs:
+    mass_flow: 800 t/h
+    speed: 2 m/s
+    weigh_idlers: 1.5
+    idler_spacing: 1200 mm
+    belt_tension: 20 kN
+    misalignment: 0.5 mm
+    slope: 10 deg
+    speed_error: 0.2
+    slope_error: 0.1 deg
+    count_step: 10 kg
+    allowed_error: 0.5
+    belt_length: 240 m
+  expect_error: out_of_scope

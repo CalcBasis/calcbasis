@@ -1,0 +1,110 @@
+calculation: mechanical/Y-2506
+cases:
+- id: Y-2506-V1
+  title: Module 3, 40 teeth, 25 mm wide
+  kind: hand_calculation
+  source: '30 m/min over 2 · 30 mm: 500 strokes.'
+  inputs:
+    module: 3 mm
+    teeth: '40'
+    face_width: 25 mm
+    overrun: 5 mm
+    cutting_speed: 30 m/min
+    rotary_feed: 0.3 mm
+    infeed: 0.03 mm
+    tooth_depth: 6.75 mm
+  expect:
+    no_warnings: true
+    results:
+      strokes:
+        value: 500.0
+        unit: 1/min
+        rel_tol: 1.0e-06
+      infeed_time:
+        value: 0.45
+        unit: min
+        rel_tol: 1.0e-06
+      turn_time:
+        value: 2.51327412
+        unit: min
+        rel_tol: 1.0e-06
+      time:
+        value: 2.96327412
+        unit: min
+        rel_tol: 1.0e-06
+      time_per_gear:
+        value: 2.96327412
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2506-V2
+  title: Two gears, two turns
+  kind: hand_calculation
+  source: Module 2, 30 teeth, 2 · 15 mm.
+  inputs:
+    module: 2 mm
+    teeth: '30'
+    face_width: 30 mm
+    overrun: 10 mm
+    cutting_speed: 40 m/min
+    rotary_feed: 0.2 mm
+    infeed: 0.02 mm
+    tooth_depth: 4.5 mm
+    turns: '2'
+    blanks: '2'
+  expect:
+    no_warnings: true
+    results:
+      strokes:
+        value: 500.0
+        unit: 1/min
+        rel_tol: 1.0e-06
+      time:
+        value: 4.21991118
+        unit: min
+        rel_tol: 1.0e-06
+      time_per_gear:
+        value: 2.10995559
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2506-B1
+  title: No overrun
+  kind: boundary
+  source: '50 mm at 10 m/min: 100 strokes.'
+  inputs:
+    module: 1 mm
+    teeth: '20'
+    face_width: 50 mm
+    overrun: 0 mm
+    cutting_speed: 10 m/min
+    rotary_feed: 0.1 mm
+    infeed: 0.01 mm
+    tooth_depth: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      strokes:
+        value: 100.0
+        unit: 1/min
+        rel_tol: 1.0e-06
+      infeed_time:
+        value: 2.0
+        unit: min
+        rel_tol: 1.0e-06
+      turn_time:
+        value: 6.28318531
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2506-R1
+  title: Half a tooth
+  kind: reject
+  source: 20.5 teeth.
+  inputs:
+    module: 1 mm
+    teeth: '20.5'
+    face_width: 50 mm
+    overrun: 0 mm
+    cutting_speed: 10 m/min
+    rotary_feed: 0.1 mm
+    infeed: 0.01 mm
+    tooth_depth: 2 mm
+  expect_error: out_of_scope

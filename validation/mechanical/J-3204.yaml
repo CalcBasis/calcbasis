@@ -1,0 +1,241 @@
+calculation: mechanical/J-3204
+cases:
+- id: J-3204-V1
+  title: Tie columns of 240 by 240 mm at 2 m
+  kind: hand_calculation
+  source: β = 2400/240 = 10; ρ = 0.0942 %, between 0.87 and 0.90 of the table; η = [1/(8.333 − 3)]^¼.
+  inputs:
+    force: 700 kN
+    spacing: 2 m
+    column_width: 240 mm
+    wall_thickness: 240 mm
+    effective_height: 2.4 m
+    strength: 1.69 MPa
+    concrete: C20
+    bar_area: 452.4 mm**2
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1047.60982
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.668187702
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.8841375
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.658037006
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_area:
+        value: 0.4224
+        unit: m**2
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0009425
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_share:
+        value: 0.602463671
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3204-V2
+  title: Slenderness between two rows, with a door
+  kind: hand_calculation
+  source: β = 13.5; HPB300 bars; a door of 0.9 m.
+  inputs:
+    force: 1200 kN
+    spacing: 3 m
+    column_width: 240 mm
+    wall_thickness: 240 mm
+    effective_height: 3.24 m
+    strength: 1.5 MPa
+    concrete: C25
+    bar_area: 804 mm**2
+    bar_strength: 270 MPa
+    opening_length: 0.9 m
+  expect:
+    warnings:
+    - overloaded
+    results:
+      capacity:
+        value: 946.051723
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.26842959
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.79925
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.569598843
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_area:
+        value: 0.4464
+        unit: m**2
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00111666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_share:
+        value: 0.565696132
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3204-P1
+  title: Value of the table
+  kind: published
+  source: GB 50003-2011, Table 8.2.3 prints 0.78 for a ratio of 16 and 0.4 % of bars.
+  inputs:
+    force: 300 kN
+    spacing: 1 m
+    column_width: 240 mm
+    wall_thickness: 240 mm
+    effective_height: 3.84 m
+    strength: 1.5 MPa
+    concrete: C20
+    bar_area: 960 mm**2
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 887.788474
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.337918332
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.78
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.962195458
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_area:
+        value: 0.1824
+        unit: m**2
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.004
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_share:
+        value: 0.240381584
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3204-B1
+  title: Tie columns close together, stocky wall, many bars
+  kind: boundary
+  source: l/b_c is raised to 4, so η = 1; the first row and the last column of the table give 1.00.
+  inputs:
+    force: 500 kN
+    spacing: 0.8 m
+    column_width: 240 mm
+    wall_thickness: 240 mm
+    effective_height: 1.2 m
+    strength: 1.5 MPa
+    concrete: C20
+    bar_area: 2000 mm**2
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1474.56
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.339084201
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_area:
+        value: 0.1344
+        unit: m**2
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0104166667
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_share:
+        value: 0.13671875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3204-B2
+  title: End of the table, wide spacing, thin wall
+  kind: boundary
+  source: β = 28 and nearly no bars.
+  inputs:
+    force: 100 kN
+    spacing: 4.5 m
+    column_width: 180 mm
+    wall_thickness: 180 mm
+    effective_height: 5.04 m
+    strength: 1.5 MPa
+    concrete: C20
+    bar_area: 1620 mm**2
+  expect:
+    warnings:
+    - wide_spacing
+    - small_column
+    results:
+      capacity:
+        value: 758.065615
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.131914702
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.461736631
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_area:
+        value: 0.7776
+        unit: m**2
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_share:
+        value: 0.738553482
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3204-R1
+  title: Too slender
+  kind: reject
+  source: β = 30.
+  inputs:
+    force: 100 kN
+    spacing: 3 m
+    column_width: 240 mm
+    wall_thickness: 240 mm
+    effective_height: 7.2 m
+    strength: 1.5 MPa
+    concrete: C20
+    bar_area: 452 mm**2
+  expect_error: out_of_scope

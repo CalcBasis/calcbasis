@@ -1,0 +1,16 @@
+---
+/** Beam on a wall. Slots: N (load), a1 (distance to the end), lb (bearing), hc (height below the load), lm (length at half height), t, bb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="A beam presses on a wall near its end. The load spreads at 60 degrees down to half height. On the right the section.">
+  <Defs />
+  <rect x="50" y="60" width="260" height="180" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M50 76 H310 M50 92 H310 M50 108 H310 M50 124 H310 M50 140 H310 M50 156 H310 M50 172 H310 M50 188 H310 M50 204 H310 M50 220 H310 M50 236 H310" fill="none" stroke="#c9a48e" stroke-width="1" /><path d="M130 60 H180 L232 150 H78 Z" fill="#e9b8a8" fill-opacity=".7" stroke="#b3402a" stroke-width="1.5" /><rect x="130" y="44" width="50" height="16" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <rect x="380" y="60" width="40" height="180" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M380 76 H420 M380 92 H420 M380 108 H420 M380 124 H420 M380 140 H420 M380 156 H420 M380 172 H420 M380 188 H420 M380 204 H420 M380 220 H420 M380 236 H420" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="388" y="44" width="24" height="16" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="155" y1="8" x2="155" y2="42" marker-end="url(#ah)" /><line x1="400" y1="8" x2="400" y2="42" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="50" y1="30" x2="130" y2="30" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="130" y1="76" x2="180" y2="76" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="330" y1="60" x2="330" y2="240" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="78" y1="168" x2="232" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="380" y1="262" x2="420" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M50 24 V58 M130 24 V42 M312 60 H336 M312 240 H336 M78 150 V174 M232 150 V174 M380 242 V268 M420 242 V268" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.N} x={163} y={20} /><Sym s={l.a1} x={90} y={24} anchor="middle" /><Sym s={l.lb} x={155} y={92} anchor="middle" /><Sym s={l.hc} x={338} y={155} /><Sym s={l.lm} x={155} y={186} anchor="middle" /><Sym s={l.t} x={400} y={282} anchor="middle" /><Sym s={l.bb} x={420} y={40} /></g>
+  <g class="note"><text x="212" y="104">60°</text></g>
+</svg>

@@ -1,0 +1,136 @@
+calculation: mechanical/X-6103
+cases:
+- id: X-6103-V1
+  title: EPA cost manual, 500 MW with 2 lb of sulfur dioxide per million Btu
+  kind: published
+  source: 'EPA cost manual, section 5, chapter 1, equation 1.9: 17.52·500·2/2000 = 8.76 short tons per hour of limestone;
+    equation 1.11: 1.811·8.76 = 15.86 of waste. 500 MW at 10,000 Btu/kWh bring 10,000 lb/h of SO2.'
+  inputs:
+    sulfur_dioxide: 4535.9237 kg/h
+    removal: 0.98
+  expect:
+    warnings:
+    - no_evaporation
+    results:
+      limestone:
+        value: 7946.93832
+        unit: kg/h
+        rel_tol: 0.002
+      byproduct:
+        value: 14391.9053
+        unit: kg/h
+        rel_tol: 0.002
+- id: X-6103-V2
+  title: With purge for chloride
+  kind: hand_calculation
+  source: Balance with molar masses built from atomic weights.
+  inputs:
+    sulfur_dioxide: 1000 kg/h
+    removal: 0.95
+    calcium_ratio: 1.05
+    purity: 0.93
+    evaporation: 25000 kg/h
+    chloride: 12 kg/h
+    chloride_limit: 20 g/kg
+    excess_air: 2.5
+  expect:
+    no_warnings: true
+    results:
+      removed:
+        value: 950.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      limestone:
+        value: 1675.82982
+        unit: kg/h
+        rel_tol: 0.0001
+      gypsum:
+        value: 2553.2455
+        unit: kg/h
+        rel_tol: 0.0001
+      residue:
+        value: 191.523408
+        unit: kg/h
+        rel_tol: 0.0001
+      byproduct:
+        value: 3049.74323
+        unit: kg/h
+        rel_tol: 0.0001
+      gypsum_purity:
+        value: 0.930222392
+        unit: '1'
+        rel_tol: 0.0001
+      carbon_dioxide:
+        value: 652.667114
+        unit: kg/h
+        rel_tol: 0.0001
+      oxidation_air:
+        value: 2563.41973
+        unit: kg/h
+        rel_tol: 0.0001
+      purge:
+        value: 295.025677
+        unit: kg/h
+        rel_tol: 0.0001
+      makeup_water:
+        value: 26134.3361
+        unit: kg/h
+        rel_tol: 0.0001
+- id: X-6103-B1
+  title: Pure limestone, exactly the calcium that reacts
+  kind: boundary
+  source: 'No residue is left: 100.09 kg of limestone per 64.06 kg of SO2.'
+  inputs:
+    sulfur_dioxide: 64.058 kg/h
+    removal: 1
+    calcium_ratio: 1
+    purity: 1
+    moisture: 0
+    evaporation: 1000 kg/h
+  expect:
+    results:
+      limestone:
+        value: 100.086
+        unit: kg/h
+        rel_tol: 0.0001
+      gypsum:
+        value: 172.164
+        unit: kg/h
+        rel_tol: 0.0001
+      residue:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      gypsum_purity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      carbon_dioxide:
+        value: 44.009
+        unit: kg/h
+        rel_tol: 0.0001
+- id: X-6103-B2
+  title: 'Little chloride: the gypsum carries it out'
+  kind: boundary
+  source: No purge is needed.
+  inputs:
+    sulfur_dioxide: 1000 kg/h
+    removal: 0.95
+    evaporation: 25000 kg/h
+    chloride: 1 kg/h
+    chloride_limit: 20 g/kg
+  expect:
+    results:
+      purge:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+- id: X-6103-R1
+  title: Chloride without a limit
+  kind: reject
+  source: The purge needs both.
+  inputs:
+    sulfur_dioxide: 4535.9237 kg/h
+    removal: 0.98
+    chloride: 12 kg/h
+  expect_error: missing_input

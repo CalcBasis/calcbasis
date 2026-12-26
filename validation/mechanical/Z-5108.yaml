@@ -1,0 +1,130 @@
+calculation: mechanical/Z-5108
+cases:
+- id: Z-5108-V1
+  title: 100 m³/h of grain over 50 m
+  kind: hand_calculation
+  source: 20.83 kg/m; C4 = 1.9 for 50 m.
+  inputs:
+    volume_flow: 100 m**3/h
+    bulk_density: 750 kg/m**3
+    length: 50 m
+    speed: 1 m/s
+    belt_line_mass: 3 kg/m
+    roller_mass: 150 kg
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 20.8333333
+        unit: kg/m
+        rel_tol: 1.0e-06
+      goods_mass:
+        value: 1041.66667
+        unit: kg
+        rel_tol: 1.0e-06
+      factor_used:
+        value: 1.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_pull:
+        value: 694.842014
+        unit: N
+        rel_tol: 1.0e-06
+      drum_power:
+        value: 0.694842014
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Z-5108-V2
+  title: 30 m uphill on plain bearings, own C4
+  kind: cross_check
+  source: The roller spacing is found by trial from the sag of a stretched belt.
+  inputs:
+    volume_flow: 100 m**3/h
+    bulk_density: 750 kg/m**3
+    length: 30 m
+    speed: 1 m/s
+    belt_line_mass: 3 kg/m
+    roller_mass: 90 kg
+    slope: 8 deg
+    bearing: plain
+    length_factor: 2
+    sag_pull: 1500 N
+  expect:
+    no_warnings: true
+    results:
+      goods_mass:
+        value: 625.0
+        unit: kg
+        rel_tol: 1.0e-06
+      effective_pull:
+        value: 1730.70886
+        unit: N
+        rel_tol: 1.0e-06
+      sag_spacing:
+        value: 513.423548
+        unit: mm
+        rel_tol: 1.0e-06
+      roller_spacing:
+        value: 513.423548
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5108-B1
+  title: 125 m, spacing limited by the width
+  kind: boundary
+  source: C4 lies midway between 1.7 and 1.5; twice the width of 200 mm is below the spacing by sag.
+  inputs:
+    volume_flow: 100 m**3/h
+    bulk_density: 750 kg/m**3
+    length: 125 m
+    speed: 1 m/s
+    belt_line_mass: 3 kg/m
+    roller_mass: 400 kg
+    sag_pull: 1500 N
+    belt_width: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      factor_used:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_pull:
+        value: 1472.63194
+        unit: N
+        rel_tol: 1.0e-06
+      roller_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5108-B2
+  title: Steep downhill
+  kind: boundary
+  source: The goods drive the belt.
+  inputs:
+    volume_flow: 100 m**3/h
+    bulk_density: 750 kg/m**3
+    length: 50 m
+    speed: 1 m/s
+    belt_line_mass: 3 kg/m
+    roller_mass: 150 kg
+    slope: -12 deg
+  expect:
+    warnings:
+    - goods_drive
+    results:
+      effective_pull:
+        value: -1429.03005
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5108-R1
+  title: 10 m without a factor
+  kind: reject
+  source: The table of the guide starts at 25 m.
+  inputs:
+    volume_flow: 100 m**3/h
+    bulk_density: 750 kg/m**3
+    length: 10 m
+    speed: 1 m/s
+    belt_line_mass: 3 kg/m
+    roller_mass: 150 kg
+  expect_error: out_of_scope

@@ -1,0 +1,14 @@
+---
+/** A column with its sections and the pressure beside it. Slots: P1, P2, dp, p1, p2, p3. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 320" role="img" aria-label="The pressure rises from the top to the bottom, in steps that depend on the internals.">
+  <Defs />
+
+  <rect x="70" y="40" width="90" height="240" rx="26" fill="#fff" stroke="#14232b" stroke-width="2" /><rect x="71" y="70" width="88" height="10" fill="#d7dee2" stroke="#14232b" /><line x1="72" y1="104" x2="158" y2="104" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><line x1="72" y1="122" x2="158" y2="122" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><line x1="72" y1="140" x2="158" y2="140" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><line x1="72" y1="158" x2="158" y2="158" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><rect x="71" y="186" width="88" height="60" fill="#e7dcc0" /><path d="M71 186 L159 196 M159 186 L71 196" stroke="#8a6a1c" stroke-width="0.8" /><path d="M71 196 L159 206 M159 196 L71 206" stroke="#8a6a1c" stroke-width="0.8" /><path d="M71 206 L159 216 M159 206 L71 216" stroke="#8a6a1c" stroke-width="0.8" /><path d="M71 216 L159 226 M159 216 L71 226" stroke="#8a6a1c" stroke-width="0.8" /><path d="M71 226 L159 236 M159 226 L71 236" stroke="#8a6a1c" stroke-width="0.8" /><path d="M71 236 L159 246 M159 236 L71 246" stroke="#8a6a1c" stroke-width="0.8" /><path d="M240 30 V290 H440" stroke="#14232b" stroke-width="1.5" fill="none" />
+  <path d="M270 60 V70 L282 80 V96 L332 166 V186 L390 246 V270" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" fill="none"><line x1="160" y1="80" x2="282" y2="80"  /><line x1="160" y1="166" x2="332" y2="166"  /><line x1="160" y1="246" x2="390" y2="246"  /><line x1="270" y1="60" x2="270" y2="290"  /><line x1="390" y1="270" x2="390" y2="290"  /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="115" y1="30" x2="115" y2="8" marker-end="url(#af)" /><line x1="40" y1="262" x2="68" y2="262" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="272" y1="282" x2="388" y2="282" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.P1} x={270} y={308} anchor="middle" /><Sym s={l.P2} x={390} y={308} anchor="middle" /><Sym s={l.dp} x={330} y={278} anchor="middle" /><Sym s={l.p1} x={290} y={84} /><Sym s={l.p2} x={340} y={170} /><Sym s={l.p3} x={398} y={242} /></g><g class="note"><text x="166" y="70">demister</text><text x="166" y="130">trays</text><text x="166" y="214">packing</text><text x="356" y="308" text-anchor="end">pressure</text></g>
+</svg>

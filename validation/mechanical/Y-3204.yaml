@@ -1,0 +1,91 @@
+calculation: mechanical/Y-3204
+cases:
+- id: Y-3204-V1
+  title: 20 mm deep, 10 % wear
+  kind: cross_check
+  source: 'Each electrode followed in a loop: 2, 0.2, 0.02 mm.'
+  inputs:
+    depth: 20 mm
+    relative_wear: 10 percent
+    allowed_error: 0.05 mm
+    front_area: 5 cm**2
+    removal_rate: 50 mm**3/min
+  expect:
+    no_warnings: true
+    results:
+      electrodes:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      remaining_error:
+        value: 20.0
+        unit: um
+        rel_tol: 1.0e-06
+      first_error:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      worn_length:
+        value: 2.22
+        unit: mm
+        rel_tol: 1.0e-06
+      worn_volume:
+        value: 1.11
+        unit: cm**3
+        rel_tol: 1.0e-06
+      time:
+        value: 199.8
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-3204-V2
+  title: 40 % wear
+  kind: cross_check
+  source: The loop needs six electrodes.
+  inputs:
+    depth: 10 mm
+    relative_wear: 40 percent
+    allowed_error: 0.05 mm
+  expect:
+    warnings:
+    - many_electrodes
+    results:
+      electrodes:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      remaining_error:
+        value: 40.96
+        unit: um
+        rel_tol: 1.0e-06
+      worn_length:
+        value: 6.63936
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3204-B1
+  title: Error met exactly
+  kind: boundary
+  source: '1 % of 10 mm is 0.1 mm: one electrode.'
+  inputs:
+    depth: 10 mm
+    relative_wear: 1 percent
+    allowed_error: 0.1 mm
+  expect:
+    no_warnings: true
+    results:
+      electrodes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      remaining_error:
+        value: 100.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-3204-R1
+  title: Error as large as the depth
+  kind: reject
+  source: 5 mm of 5 mm.
+  inputs:
+    depth: 5 mm
+    relative_wear: 10 percent
+    allowed_error: 5 mm
+  expect_error: out_of_scope

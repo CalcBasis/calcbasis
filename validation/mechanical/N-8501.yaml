@@ -1,0 +1,161 @@
+calculation: mechanical/N-8501
+cases:
+- id: N-8501-V1
+  title: Two frozen stores
+  kind: hand_calculation
+  source: 30 + 25 = 55 kW for the coolers; (0.9·22 + 0.6·15 + 0.5·11 + 0.5·7)·1.07 = 40.446 kW.
+  inputs:
+    rooms:
+    - envelope: 12 kW
+      goods: 8 kW
+      ventilation: 0 kW
+      motors: 6 kW
+      operation: 4 kW
+      goods_factor: 1
+    - envelope: 10 kW
+      goods: 7 kW
+      ventilation: 0 kW
+      motors: 5 kW
+      operation: 3 kW
+      goods_factor: 1
+    envelope_factor: 0.9
+    goods_share: 0.6
+    motor_share: 0.5
+    operation_share: 0.5
+  expect:
+    no_warnings: true
+    results:
+      compressor_load:
+        value: 40.446
+        unit: kW
+        rel_tol: 1.0e-06
+      equipment_load:
+        value: 55.0
+        unit: kW
+        rel_tol: 1.0e-06
+      largest_room:
+        value: 30.0
+        unit: kW
+        rel_tol: 1.0e-06
+      loss_factor:
+        value: 1.07
+        unit: '1'
+        rel_tol: 1.0e-06
+      envelope_sum:
+        value: 22.0
+        unit: kW
+        rel_tol: 1.0e-06
+      goods_sum:
+        value: 15.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8501-V2
+  title: Freezing room with brine
+  kind: hand_calculation
+  source: 5 + 1.3·60 + 12 = 95 kW; (5 + 60 + 12)·1.12 = 86.24 kW.
+  inputs:
+    rooms:
+    - envelope: 5 kW
+      goods: 60 kW
+      ventilation: 0 kW
+      motors: 12 kW
+      operation: 0 kW
+      goods_factor: 1.3
+    envelope_factor: 1
+    goods_share: 1
+    system: indirect
+  expect:
+    no_warnings: true
+    results:
+      equipment_load:
+        value: 95.0
+        unit: kW
+        rel_tol: 1.0e-06
+      compressor_load:
+        value: 86.24
+        unit: kW
+        rel_tol: 1.0e-06
+      loss_factor:
+        value: 1.12
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8501-V3
+  title: Fruit store with ventilation
+  kind: hand_calculation
+  source: (0.8·10 + 0.5·12 + 0.5·6 + 4 + 3)·1.07.
+  inputs:
+    rooms:
+    - envelope: 10 kW
+      goods: 12 kW
+      ventilation: 6 kW
+      motors: 4 kW
+      operation: 3 kW
+      goods_factor: 1
+    envelope_factor: 0.8
+    goods_share: 0.5
+    ventilation_share: 0.5
+  expect:
+    no_warnings: true
+    results:
+      compressor_load:
+        value: 25.68
+        unit: kW
+        rel_tol: 1.0e-06
+      equipment_load:
+        value: 35.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8501-B1
+  title: Envelope only
+  kind: boundary
+  source: An empty store.
+  inputs:
+    rooms:
+    - envelope: 10 kW
+      goods: 0 kW
+      ventilation: 0 kW
+      motors: 0 kW
+      operation: 0 kW
+      goods_factor: 1
+    envelope_factor: 1
+    goods_share: 0.5
+  expect:
+    results:
+      equipment_load:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+      compressor_load:
+        value: 10.7
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8501-R1
+  title: No heat
+  kind: reject
+  source: All zero.
+  inputs:
+    rooms:
+    - envelope: 0 kW
+      goods: 0 kW
+      ventilation: 0 kW
+      motors: 0 kW
+      operation: 0 kW
+      goods_factor: 1
+    envelope_factor: 1
+    goods_share: 0.5
+  expect_error: out_of_scope
+- id: N-8501-R2
+  title: Factor out of range
+  kind: reject
+  source: goods_factor 2.
+  inputs:
+    rooms:
+    - envelope: 1 kW
+      goods: 1 kW
+      ventilation: 1 kW
+      motors: 1 kW
+      operation: 1 kW
+      goods_factor: 2
+    envelope_factor: 1
+    goods_share: 0.5
+  expect_error: out_of_scope

@@ -1,0 +1,159 @@
+calculation: mechanical/Z-6513
+cases:
+- id: Z-6513-V1
+  title: Clinker with buckets of 610 mm by 455 mm
+  kind: hand_calculation
+  source: 116 L, 58 kg, spacing 609.6 mm and boot wheel 986.36 mm from table 2; the flow is counted in buckets per
+    second.
+  inputs:
+    bucket: 610x455
+    filling: 0.75
+    bulk_density: 1400 kg/m**3
+    lift: 35 m
+    chain_mass: 90 kg/m
+    take_up_mass: 1500 kg
+    service_factor: 1.4
+    efficiency: 0.88
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 438.767717
+        unit: t/h
+        rel_tol: 1.0e-06
+      chain_pull:
+        value: 177802.627
+        unit: N
+        rel_tol: 1.0e-06
+      design_load:
+        value: 124461.839
+        unit: N
+        rel_tol: 1.0e-06
+      chain_part:
+        value: 30890.9475
+        unit: N
+        rel_tol: 1.0e-06
+      bucket_part:
+        value: 32656.6593
+        unit: N
+        rel_tol: 1.0e-06
+      material_part:
+        value: 91438.646
+        unit: N
+        rel_tol: 1.0e-06
+      pick_up_part:
+        value: 15461.3868
+        unit: N
+        rel_tol: 1.0e-06
+      lift_power:
+        value: 48.906765
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 55.5758693
+        unit: kW
+        rel_tol: 1.0e-06
+      allowed_lump:
+        value: 115.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bucket_volume:
+        value: 116.0
+        unit: L
+        rel_tol: 1.0e-06
+      bucket_mass:
+        value: 58.0
+        unit: kg
+        rel_tol: 1.0e-06
+      bucket_spacing:
+        value: 609.6
+        unit: mm
+        rel_tol: 1.0e-06
+      boot_wheel:
+        value: 986.36
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6513-V2
+  title: Smallest bucket
+  kind: hand_calculation
+  source: '405 mm by 325 mm: 42 L, 28 kg, spacing 457.2 mm.'
+  inputs:
+    bucket: 405x325
+    filling: 0.6
+    bulk_density: 800 kg/m**3
+    lift: 20 m
+    chain_mass: 60 kg/m
+    take_up_mass: 0 kg
+    service_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 96.8314961
+        unit: t/h
+        rel_tol: 1.0e-06
+      chain_pull:
+        value: 42012.898
+        unit: N
+        rel_tol: 1.0e-06
+      design_load:
+        value: 21006.449
+        unit: N
+        rel_tol: 1.0e-06
+      allowed_lump:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6513-B1
+  title: Fast chain and large lumps
+  kind: boundary
+  source: 0.9 m/s is far above 0.61 m/s, and 150 mm above 115 mm.
+  inputs:
+    bucket: 610x455
+    filling: 0.75
+    bulk_density: 1400 kg/m**3
+    lift: 35 m
+    chain_mass: 90 kg/m
+    take_up_mass: 1500 kg
+    service_factor: 1.4
+    efficiency: 0.88
+    speed: 0.9 m/s
+    largest_lump: 150 mm
+  expect:
+    warnings:
+    - speed_unusual
+    - lump_too_large
+    results:
+      capacity:
+        value: 647.362205
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-6513-R1
+  title: Filling of 0.9
+  kind: reject
+  source: The code stops at 0.75.
+  inputs:
+    bucket: 610x455
+    filling: 0.9
+    bulk_density: 1400 kg/m**3
+    lift: 35 m
+    chain_mass: 90 kg/m
+    take_up_mass: 1500 kg
+    service_factor: 1.4
+    efficiency: 0.88
+  expect_error: out_of_scope
+- id: Z-6513-R2
+  title: Impact factor of 0.3
+  kind: reject
+  source: The code asks for 0.5 at least.
+  inputs:
+    bucket: 610x455
+    filling: 0.75
+    bulk_density: 1400 kg/m**3
+    lift: 35 m
+    chain_mass: 90 kg/m
+    take_up_mass: 1500 kg
+    service_factor: 1.4
+    efficiency: 0.88
+    impact_factor: 0.3
+  expect_error: out_of_scope

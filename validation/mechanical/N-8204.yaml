@@ -1,0 +1,148 @@
+calculation: mechanical/N-8204
+cases:
+- id: N-8204-V1
+  title: Water units at -5 °C
+  kind: hand_calculation
+  source: 130·0.72·0.9 = 84.24 kW; 320/84.24 = 3.8, so 4 units with 336.96 kW; COP 84.24/36 = 2.34.
+  inputs:
+    rated_capacity: 130 kW
+    temperature_factor: 0.72
+    heat_load: 320 kW
+    power: 36 kW
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 84.24
+        unit: kW
+        rel_tol: 1.0e-06
+      units:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_capacity:
+        value: 336.96
+        unit: kW
+        rel_tol: 1.0e-06
+      reserve:
+        value: 1.053
+        unit: '1'
+        rel_tol: 1.0e-06
+      cop:
+        value: 2.34
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_cop:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      defrost_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8204-V2
+  title: Two defrosts per hour
+  kind: hand_calculation
+  source: 130·0.72·0.8 = 74.88 kW, 5 units; COP 74.88/38.4 = 1.95 is below 2.
+  inputs:
+    rated_capacity: 130 kW
+    temperature_factor: 0.72
+    heat_load: 320 kW
+    power: 38.4 kW
+    defrosting: twice_per_hour
+  expect:
+    warnings:
+    - cop_below_limit
+    results:
+      capacity:
+        value: 74.88
+        unit: kW
+        rel_tol: 1.0e-06
+      units:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cop:
+        value: 1.95
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8204-V3
+  title: Direct unit with a factor of the maker
+  kind: hand_calculation
+  source: 10·0.8·0.93 = 7.44 kW; the limit is 1.8.
+  inputs:
+    rated_capacity: 10 kW
+    temperature_factor: 0.8
+    defrosting: factor
+    defrost_factor: 0.93
+    unit_kind: direct
+    power: 4 kW
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 7.44
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 1.86
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_cop:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8204-B1
+  title: Rated point without frost
+  kind: boundary
+  source: All factors are 1.
+  inputs:
+    rated_capacity: 100 kW
+    temperature_factor: 1
+    defrosting: none
+    heat_load: 100 kW
+  expect:
+    results:
+      capacity:
+        value: 100.0
+        unit: kW
+        rel_tol: 1.0e-06
+      units:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reserve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8204-R1
+  title: Factor missing
+  kind: reject
+  source: defrosting = factor without a number.
+  inputs:
+    rated_capacity: 130 kW
+    temperature_factor: 0.72
+    heat_load: 320 kW
+    power: 36 kW
+    defrosting: factor
+  expect_error: missing_input
+- id: N-8204-R2
+  title: Power in the wrong unit
+  kind: reject
+  source: 36 W.
+  inputs:
+    rated_capacity: 130 kW
+    temperature_factor: 0.72
+    heat_load: 320 kW
+    power: 36 W
+  expect_error: out_of_scope
+- id: N-8204-R3
+  title: Load in the wrong unit
+  kind: reject
+  source: 320 MW.
+  inputs:
+    rated_capacity: 130 kW
+    temperature_factor: 0.72
+    heat_load: 320 MW
+    power: 36 kW
+  expect_error: out_of_scope

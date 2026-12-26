@@ -1,0 +1,165 @@
+calculation: mechanical/X-7205
+cases:
+- id: X-7205-V1
+  title: Tray at 95 °C and 106 kPa
+  kind: cross_check
+  source: Benzene and toluene; bubble points searched with scipy, coefficients as differences.
+  inputs:
+    antoine_a_1: 6.90565
+    antoine_b_1: 1211.033
+    antoine_c_1: 220.79
+    antoine_a_2: 6.95464
+    antoine_b_2: 1344.8
+    antoine_c_2: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    measured_temperature: 95 degC
+    measured_pressure: 106 kPa
+    reference_pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      liquid_fraction:
+        value: 0.454580774
+        unit: '1'
+        rel_tol: 1.0e-08
+      vapor_fraction:
+        value: 0.672863296
+        unit: '1'
+        rel_tol: 1.0e-08
+      compensated_temperature:
+        value: 93.4552049
+        unit: degC
+        rel_tol: 1.0e-08
+      linear_temperature:
+        value: 93.4821904
+        unit: degC
+        rel_tol: 1.0e-06
+      pressure_coefficient:
+        value: 0.324665158
+        unit: K/kPa
+        rel_tol: 1.0e-06
+      composition_coefficient:
+        value: -30.298352
+        unit: K
+        rel_tol: 1.0e-05
+      apparent_fraction:
+        value: 0.404485322
+        unit: '1'
+        rel_tol: 1.0e-08
+- id: X-7205-V2
+  title: Pressure fallen to 92 kPa
+  kind: cross_check
+  source: Benzene and toluene; bubble points searched with scipy, coefficients as differences.
+  inputs:
+    antoine_a_1: 6.90565
+    antoine_b_1: 1211.033
+    antoine_c_1: 220.79
+    antoine_a_2: 6.95464
+    antoine_b_2: 1344.8
+    antoine_c_2: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    measured_temperature: 90 degC
+    measured_pressure: 92 kPa
+    reference_pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      liquid_fraction:
+        value: 0.461240861
+        unit: '1'
+        rel_tol: 1.0e-08
+      vapor_fraction:
+        value: 0.682440953
+        unit: '1'
+        rel_tol: 1.0e-08
+      compensated_temperature:
+        value: 93.2548952
+        unit: degC
+        rel_tol: 1.0e-08
+      linear_temperature:
+        value: 93.3822011
+        unit: degC
+        rel_tol: 1.0e-06
+      pressure_coefficient:
+        value: 0.362702532
+        unit: K/kPa
+        rel_tol: 1.0e-06
+      composition_coefficient:
+        value: -29.7030669
+        unit: K
+        rel_tol: 1.0e-05
+      apparent_fraction:
+        value: 0.575107928
+        unit: '1'
+        rel_tol: 1.0e-08
+- id: X-7205-B1
+  title: At the reference pressure
+  kind: boundary
+  source: Nothing to correct.
+  inputs:
+    antoine_a_1: 6.90565
+    antoine_b_1: 1211.033
+    antoine_c_1: 220.79
+    antoine_a_2: 6.95464
+    antoine_b_2: 1344.8
+    antoine_c_2: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    measured_temperature: 95 degC
+    measured_pressure: 101.325 kPa
+    reference_pressure: 101.325 kPa
+  expect:
+    results:
+      compensated_temperature:
+        value: 95.0
+        unit: degC
+        rel_tol: 1.0e-09
+      linear_temperature:
+        value: 95.0
+        unit: degC
+        rel_tol: 1.0e-06
+      apparent_fraction:
+        value: 0.404485322
+        unit: '1'
+        rel_tol: 1.0e-08
+- id: X-7205-R1
+  title: Colder than pure benzene boils
+  kind: reject
+  source: Such a tray cannot exist at 101 kPa.
+  inputs:
+    antoine_a_1: 6.90565
+    antoine_b_1: 1211.033
+    antoine_c_1: 220.79
+    antoine_a_2: 6.95464
+    antoine_b_2: 1344.8
+    antoine_c_2: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    measured_temperature: 75 degC
+    measured_pressure: 101 kPa
+    reference_pressure: 101.325 kPa
+  expect_error: out_of_scope
+- id: X-7205-R2
+  title: Components exchanged
+  kind: reject
+  source: Component 1 is the light one.
+  inputs:
+    antoine_a_1: 6.95464
+    antoine_b_1: 1344.8
+    antoine_c_1: 219.482
+    antoine_a_2: 6.90565
+    antoine_b_2: 1211.033
+    antoine_c_2: 220.79
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    measured_temperature: 95 degC
+    measured_pressure: 106 kPa
+    reference_pressure: 101.325 kPa
+  expect_error: invalid_value

@@ -1,0 +1,111 @@
+calculation: mechanical/Y-3011
+cases:
+- id: Y-3011-V1
+  title: 300 mm regulating wheel at 30 rpm, 3°
+  kind: hand_calculation
+  source: 28.27 m/min · sin 3° = 1.480 m/min.
+  inputs:
+    regulating_diameter: 300 mm
+    regulating_speed: 30 rpm
+    tilt_angle: 3 deg
+    work_diameter: 20 mm
+    work_length: 50 mm
+    wheel_width: 200 mm
+    passes: '2'
+  expect:
+    no_warnings: true
+    results:
+      feed_rate:
+        value: 1479.7643
+        unit: mm/min
+        rel_tol: 1.0e-06
+      work_speed:
+        value: 28.2355849
+        unit: m/min
+        rel_tol: 1.0e-06
+      work_rpm:
+        value: 449.383291
+        unit: rpm
+        rel_tol: 1.0e-06
+      part_time:
+        value: 2.0273499
+        unit: s
+        rel_tol: 1.0e-06
+      single_time:
+        value: 10.1367495
+        unit: s
+        rel_tol: 1.0e-06
+      parts_per_hour:
+        value: 887.858581
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      turns_in_wheel:
+        value: 60.7371445
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3011-V2
+  title: Tilt for 2 m/min with 2 % slip
+  kind: hand_calculation
+  source: asin(2000/(0.98·v_r)).
+  inputs:
+    regulating_diameter: 350 mm
+    regulating_speed: 40 rpm
+    wanted_feed: 2000 mm/min
+    feed_efficiency: '0.98'
+    work_diameter: 10 mm
+    work_length: 100 mm
+    wheel_width: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      tilt:
+        value: 2.65952826
+        unit: deg
+        rel_tol: 1.0e-06
+      feed_rate:
+        value: 2000.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+      part_time:
+        value: 3.0
+        unit: s
+        rel_tol: 1.0e-06
+      single_time:
+        value: 7.5
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-3011-B1
+  title: Tilt of 45°
+  kind: boundary
+  source: As much along as around.
+  inputs:
+    regulating_diameter: 100 mm
+    regulating_speed: 10 rpm
+    tilt_angle: 45 deg
+    work_diameter: 10 mm
+    work_length: 100 mm
+    wheel_width: 100 mm
+  expect:
+    warnings:
+    - large_tilt
+    results:
+      feed_rate:
+        value: 2221.44147
+        unit: mm/min
+        rel_tol: 1.0e-06
+      turns_in_wheel:
+        value: 3.18309886
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3011-R1
+  title: Feed faster than the wheel
+  kind: reject
+  source: 40 m/min from a wheel at 9.4 m/min.
+  inputs:
+    regulating_diameter: 300 mm
+    regulating_speed: 10 rpm
+    wanted_feed: 40000 mm/min
+    work_diameter: 10 mm
+    work_length: 100 mm
+    wheel_width: 150 mm
+  expect_error: out_of_scope

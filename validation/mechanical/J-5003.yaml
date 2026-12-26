@@ -1,0 +1,75 @@
+calculation: mechanical/J-5003
+cases:
+- id: J-5003-V1
+  title: Rafter at 30°, TC13A
+  kind: hand_calculation
+  source: 1 + 3.1379·0.25·0.5 = 1.3922.
+  inputs:
+    compressive_strength: 12 MPa
+    bearing_strength: 2.9 MPa
+    angle: 30 deg
+  expect:
+    no_warnings: true
+    results:
+      inclined_strength:
+        value: 8.61919505
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.718266254
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-5003-V2
+  title: At 60°, TC17B
+  kind: hand_calculation
+  source: 15 against 3.5 MPa.
+  inputs:
+    compressive_strength: 15 MPa
+    bearing_strength: 3.5 MPa
+    angle: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      inclined_strength:
+        value: 5.39870318
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5003-B1
+  title: At 10°
+  kind: boundary
+  source: The strength along the grain.
+  inputs:
+    compressive_strength: 12 MPa
+    bearing_strength: 2.9 MPa
+    angle: 10 deg
+  expect:
+    no_warnings: true
+    results:
+      inclined_strength:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5003-B2
+  title: At 90°
+  kind: boundary
+  source: The strength across the grain.
+  inputs:
+    compressive_strength: 12 MPa
+    bearing_strength: 2.9 MPa
+    angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      inclined_strength:
+        value: 2.9
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5003-R1
+  title: Strengths swapped
+  kind: reject
+  source: Across is above along.
+  inputs:
+    compressive_strength: 12 MPa
+    bearing_strength: 13 MPa
+    angle: 30 deg
+  expect_error: out_of_scope

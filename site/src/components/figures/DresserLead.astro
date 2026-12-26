@@ -1,0 +1,15 @@
+---
+/** A diamond leaves ridges on a wheel. Slots: fd (lead), bd (width in the cut), ad (depth), rd (tip radius), Rd (ridge). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 252" role="img" aria-label="A round diamond moves along the turning wheel. Its paths overlap and leave low ridges.">
+  <Defs />
+  <path d="M30.0 240.0 L30.0 182.0 L30.0 182.0 L34.0 184.1 L38.0 185.8 L42.0 187.2 L46.0 188.3 L50.0 189.2 L54.0 189.7 L58.0 190.0 L62.0 190.0 L66.0 189.7 L70.0 189.2 L74.0 188.3 L78.0 187.2 L82.0 185.8 L86.0 184.1 L90.0 184.1 L94.0 185.8 L98.0 187.2 L102.0 188.3 L106.0 189.2 L110.0 189.7 L114.0 190.0 L118.0 190.0 L122.0 189.7 L126.0 189.2 L130.0 188.3 L134.0 187.2 L138.0 185.8 L142.0 184.1 L146.0 184.1 L150.0 185.8 L154.0 187.2 L158.0 188.3 L162.0 189.2 L166.0 189.7 L170.0 190.0 L174.0 190.0 L178.0 189.7 L182.0 189.2 L186.0 188.3 L190.0 187.2 L194.0 185.8 L198.0 184.1 L202.0 184.1 L206.0 185.8 L210.0 187.2 L214.0 188.3 L218.0 189.2 L222.0 189.7 L226.0 190.0 L230.0 190.0 L234.0 189.7 L238.0 189.2 L242.0 188.3 L246.0 187.2 L250.0 185.8 L254.0 184.1 L258.0 184.1 L262.0 185.8 L266.0 187.2 L270.0 188.3 L274.0 189.2 L278.0 189.7 L282.0 190.0 L320 185 L336 166 H430 V240 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><circle cx="284" cy="130" r="60" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="284" y1="48" x2="344" y2="48" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M284 130 L232 100" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="410" y1="167" x2="410" y2="189" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M340 190 H430" stroke-dasharray="4 4" />{l.fd && <g><path d="M116 186 V96 M172 186 V96" /><line x1="118" y1="104" x2="170" y2="104" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.rd} x={266} y={112} /><Sym s={l.ad} x={402} y={184} anchor="end" /><Sym s={l.fd} x={144} y={96} anchor="middle" /><Sym s={l.vd} x={352} y={53} /></g>
+  <g class="note"><text x="370" y="226" text-anchor="middle">wheel</text></g>
+</svg>

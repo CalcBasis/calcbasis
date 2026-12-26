@@ -1,0 +1,358 @@
+calculation: mechanical/J-9002
+cases:
+- id: J-9002-V1
+  title: Glulam beam with 108.8 x 354.4 mm left, 40 kN·m
+  kind: hand_calculation
+  source: 'W = 2.2776e6 mm³, σ = 17.56 MPa against 1.36 · 28 = 38.08 MPa: 0.461.'
+  inputs:
+    grading: glulam
+    residual_width: 108.8 mm
+    residual_depth: 354.4 mm
+    moment: 40 kN*m
+    bending_strength_k: 28 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.46120922
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 0.46120922
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      mean_bending:
+        value: 38.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_compression:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      mean_tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9002-column
+  title: Glulam column after half an hour
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 10.1.2 to 10.1.5
+    and 5.3
+  inputs:
+    grading: glulam
+    residual_width: 148 mm
+    residual_depth: 148 mm
+    compression: 60 kN
+    bending_strength_k: 28 MPa
+    compressive_strength_k: 24 MPa
+    wood: glulam
+    effective_length_depth: 3 m
+    effective_length_width: 3 m
+    modulus_k: 7900 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.140222239
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 0.105502391
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.140222239
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_bending:
+        value: 38.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_compression:
+        value: 32.64
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      stability_factor:
+        value: 0.629572807
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9002-beam-column
+  title: Column with moment, no buckling sideways
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 10.1.2 to 10.1.5
+    and 5.3
+  inputs:
+    grading: visual
+    residual_width: 120 mm
+    residual_depth: 200 mm
+    compression: 30 kN
+    moment: 4 kN*m
+    bending_strength_k: 16 MPa
+    compressive_strength_k: 18 MPa
+    wood: dimension
+    effective_length_depth: 3 m
+    eccentricity: 0 mm
+    modulus_k: 5700 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.179022264
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 0.179022264
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.0788712882
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_bending:
+        value: 37.76
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_compression:
+        value: 26.82
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      stability_factor:
+        value: 0.744189593
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9002-tie
+  title: Tie with bending, machine graded
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 10.1.2 to 10.1.5
+    and 5.3
+  inputs:
+    grading: machine
+    residual_width: 80 mm
+    residual_depth: 140 mm
+    tension: 40 kN
+    moment: 1.5 kN*m
+    bending_strength_k: 30 MPa
+    tensile_strength_k: 18 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.261569952
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 0.261569952
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      mean_bending:
+        value: 44.7
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_compression:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      mean_tension:
+        value: 26.82
+        unit: MPa
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9002-slender-beam
+  title: Beam that can tip over
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 10.1.2 to 10.1.5
+    and 5.3
+  inputs:
+    grading: visual
+    residual_width: 60 mm
+    residual_depth: 240 mm
+    moment: 5 kN*m
+    bending_strength_k: 20 MPa
+    lateral_factor: 0.8
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.229887594
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 0.229887594
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      mean_bending:
+        value: 47.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_compression:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      mean_tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9002-short-post
+  title: Short post without buckling
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 10.1.2 to 10.1.5
+    and 5.3
+  inputs:
+    grading: glulam
+    residual_width: 148 mm
+    residual_depth: 148 mm
+    compression: 60 kN
+    bending_strength_k: 28 MPa
+    compressive_strength_k: 24 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.105502391
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 0.105502391
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.0882801087
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_bending:
+        value: 38.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_compression:
+        value: 32.64
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9002-weak
+  title: Beam that fails
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 10.1.2 to 10.1.5
+    and 5.3
+  inputs:
+    grading: glulam
+    residual_width: 80 mm
+    residual_depth: 250 mm
+    moment: 60 kN*m
+    bending_strength_k: 28 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.8907563
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 1.8907563
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      mean_bending:
+        value: 38.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_compression:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      mean_tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9002-no-load
+  title: No load
+  kind: reject
+  source: A load is needed.
+  inputs:
+    grading: glulam
+    residual_width: 80 mm
+    residual_depth: 250 mm
+    bending_strength_k: 28 MPa
+  expect_error: missing_input
+- id: J-9002-both
+  title: Compression and tension at once
+  kind: reject
+  source: Only one of them can act.
+  inputs:
+    grading: glulam
+    residual_width: 80 mm
+    residual_depth: 250 mm
+    compression: 5 kN
+    tension: 5 kN
+    bending_strength_k: 28 MPa
+    compressive_strength_k: 24 MPa
+    tensile_strength_k: 20 MPa
+  expect_error: invalid_value
+- id: J-9002-no-strength
+  title: Tie without its strength
+  kind: reject
+  source: The tensile strength is needed.
+  inputs:
+    grading: glulam
+    residual_width: 80 mm
+    residual_depth: 250 mm
+    tension: 5 kN
+  expect_error: missing_input
+- id: J-9002-no-wood
+  title: Column without the kind of timber
+  kind: reject
+  source: Table 5.1.4 needs it.
+  inputs:
+    grading: glulam
+    residual_width: 148 mm
+    residual_depth: 148 mm
+    compression: 60 kN
+    bending_strength_k: 28 MPa
+    compressive_strength_k: 24 MPa
+    effective_length_depth: 3 m
+  expect_error: missing_input

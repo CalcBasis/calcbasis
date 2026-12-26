@@ -1,0 +1,151 @@
+calculation: mechanical/N-5112
+cases:
+- id: N-5112-V1
+  title: Filter of a unit, pressure loss rising in a straight line
+  kind: hand_calculation
+  source: Mean 130 Pa; 3.61 kW·h per 1000 m³/h and year → 3611 kW·h, 433.3 of energy and 270 of filters per year.
+  inputs:
+    air_flow: 10000 m**3/h
+    initial_loss: 60 Pa
+    final_loss: 200 Pa
+    service_time: 4000 h
+    fan_efficiency: 0.6
+    yearly_hours: 6000 h
+    energy_price: 0.12 1/(kW*h)
+    change_cost: 180.0
+  expect:
+    no_warnings: true
+    results:
+      mean_loss:
+        value: 130.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      yearly_energy:
+        value: 3611.11111
+        unit: kW*h
+        rel_tol: 1.0e-06
+      yearly_energy_cost:
+        value: 433.333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_change_cost:
+        value: 270.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_cost:
+        value: 703.333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_time:
+        value: 4302.82299
+        unit: h
+        rel_tol: 1.0e-06
+      best_final_loss:
+        value: 210.598805
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5112-V2
+  title: Pressure loss that rises faster in the end
+  kind: hand_calculation
+  source: With an exponent of 2 the mean is 80 + 170/3 = 136.7 Pa.
+  inputs:
+    air_flow: 8000 m**3/h
+    initial_loss: 80 Pa
+    final_loss: 250 Pa
+    service_time: 3000 h
+    exponent: 2.0
+    fan_efficiency: 0.55
+    yearly_hours: 8000 h
+    energy_price: 0.15 1/(kW*h)
+    change_cost: 250.0
+  expect:
+    no_warnings: true
+    results:
+      mean_loss:
+        value: 136.666667
+        unit: Pa
+        rel_tol: 1.0e-06
+      best_time:
+        value: 3199.65338
+        unit: h
+        rel_tol: 1.0e-06
+      best_final_loss:
+        value: 273.380322
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5112-V3
+  title: Cheap filter, expensive electricity
+  kind: hand_calculation
+  source: 'A cheap filter is better changed early: the best time is well below the time of service.'
+  inputs:
+    air_flow: 10000 m**3/h
+    initial_loss: 60 Pa
+    final_loss: 200 Pa
+    service_time: 4000 h
+    fan_efficiency: 0.6
+    yearly_hours: 6000 h
+    energy_price: 0.12 1/(kW*h)
+    change_cost: 20.0
+  expect:
+    no_warnings: true
+    results:
+      best_time:
+        value: 1434.27433
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-5112-B1
+  title: Filter that does not clog
+  kind: boundary
+  source: Without a rise there is no best time.
+  inputs:
+    air_flow: 10000 m**3/h
+    initial_loss: 60 Pa
+    final_loss: 60 Pa
+    service_time: 4000 h
+    fan_efficiency: 0.6
+    yearly_hours: 6000 h
+    energy_price: 0.12 1/(kW*h)
+    change_cost: 180.0
+  expect:
+    results:
+      mean_loss:
+        value: 60.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      yearly_energy:
+        value: 1666.66667
+        unit: kW*h
+        rel_tol: 1.0e-06
+- id: N-5112-B2
+  title: Filter that is free
+  kind: boundary
+  source: Without a cost of change the best time is beyond the range and is left out.
+  inputs:
+    air_flow: 10000 m**3/h
+    initial_loss: 60 Pa
+    final_loss: 200 Pa
+    service_time: 4000 h
+    fan_efficiency: 0.6
+    yearly_hours: 6000 h
+    energy_price: 0.12 1/(kW*h)
+    change_cost: 0.0
+  expect:
+    results:
+      yearly_change_cost:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-5112-R1
+  title: Final loss below the initial one
+  kind: reject
+  source: 200 Pa clean, 60 Pa dirty.
+  inputs:
+    air_flow: 10000 m**3/h
+    initial_loss: 200 Pa
+    final_loss: 60 Pa
+    service_time: 4000 h
+    fan_efficiency: 0.6
+    yearly_hours: 6000 h
+    energy_price: 0.12 1/(kW*h)
+    change_cost: 180.0
+  expect_error: out_of_scope

@@ -1,0 +1,161 @@
+calculation: mechanical/J-6403
+cases:
+- id: J-6403-V1
+  title: Floor joist
+  kind: hand_calculation
+  source: 6·4e6/(45·220²).
+  inputs:
+    moment: 4 kN*m
+    width: 45 mm
+    depth: 220 mm
+    bending_strength: 14.77 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_strong:
+        value: 11.0192837
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.74605848
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 5.36151
+        unit: kN*m
+        rel_tol: 1.0e-06
+      stress_weak:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      redistribution_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6403-V2
+  title: Purlin on a slope
+  kind: hand_calculation
+  source: '4.5 and 3 MPa: 0.3 + 0.7·0.2.'
+  inputs:
+    moment: 3 kN*m
+    moment_weak: 1 kN*m
+    width: 100 mm
+    depth: 200 mm
+    bending_strength: 15 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_strong:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_weak:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.44
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6403-V3
+  title: Weak axis governs
+  kind: hand_calculation
+  source: 0.7·0.1 + 0.6.
+  inputs:
+    moment: 1 kN*m
+    moment_weak: 3 kN*m
+    width: 100 mm
+    depth: 200 mm
+    bending_strength: 15 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.67
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6403-V4
+  title: Board product
+  kind: hand_calculation
+  source: k_m = 1.
+  inputs:
+    moment: 3 kN*m
+    moment_weak: 1 kN*m
+    width: 100 mm
+    depth: 200 mm
+    bending_strength: 15 MPa
+    product: board
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      redistribution_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6403-V5
+  title: Higher strength for the small side
+  kind: hand_calculation
+  source: 3/18 for the weak axis.
+  inputs:
+    moment: 3 kN*m
+    moment_weak: 1 kN*m
+    width: 100 mm
+    depth: 200 mm
+    bending_strength: 15 MPa
+    bending_strength_weak: 18 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6403-B1
+  title: At the limit
+  kind: boundary
+  source: 10 kN·m on 100 by 200 mm is 15 MPa.
+  inputs:
+    moment: 10 kN*m
+    moment_weak: 0 kN*m
+    width: 100 mm
+    depth: 200 mm
+    bending_strength: 15 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6403-B2
+  title: Above the limit
+  kind: boundary
+  source: 12 kN·m.
+  inputs:
+    moment: 12 kN*m
+    moment_weak: 0 kN*m
+    width: 100 mm
+    depth: 200 mm
+    bending_strength: 15 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6403-R1
+  title: No depth
+  kind: reject
+  source: The depth must be positive.
+  inputs:
+    moment: 4 kN*m
+    width: 45 mm
+    depth: 0 mm
+    bending_strength: 14.77 MPa
+  expect_error: out_of_scope

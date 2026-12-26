@@ -1,0 +1,100 @@
+calculation: mechanical/Y-8101
+cases:
+- id: Y-8101-V1
+  title: Ten hours at 940 °C
+  kind: cross_check
+  source: Fick's law solved with 4000 points in depth and small time steps.
+  inputs:
+    surface_carbon: 1.0 percent
+    core_carbon: 0.2 percent
+    temperature: 940 degC
+    time: 10 hour
+    depth: 0.5 mm
+    wanted_carbon: 0.35 percent
+  expect:
+    no_warnings: true
+    results:
+      carbon_at_depth:
+        value: 0.734533568
+        unit: percent
+        rel_tol: 0.001
+      depth_of_carbon:
+        value: 1.53734369
+        unit: mm
+        rel_tol: 0.001
+      diffusion_length:
+        value: 0.824778029
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-8101-V2
+  title: Own diffusion data
+  kind: hand_calculation
+  source: 927 °C, 10 h, D₀ = 0.7·10⁻⁴ m²/s, 157 kJ/mol; at x = 2·√(D·t) the carbon is C₀ + (C_s − C₀)·erfc(1).
+  inputs:
+    surface_carbon: 1.2 percent
+    core_carbon: 0.2 percent
+    temperature: 927 degC
+    time: 10 hour
+    diffusion_constant: 0.7e-4 m**2/s
+    activation_energy: 157 kJ/mol
+    depth: 1.2167686596527931 mm
+  expect:
+    no_warnings: true
+    results:
+      carbon_at_depth:
+        value: 0.357299207
+        unit: percent
+        rel_tol: 1.0e-06
+      diffusion_length:
+        value: 0.60838433
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-8101-B1
+  title: At the surface
+  kind: boundary
+  source: Depth 0 and the surface carbon as the wanted one.
+  inputs:
+    surface_carbon: 1.0 percent
+    core_carbon: 0.2 percent
+    temperature: 940 degC
+    time: 10 hour
+    depth: 0 mm
+    wanted_carbon: 1.0 percent
+  expect:
+    no_warnings: true
+    results:
+      carbon_at_depth:
+        value: 1.0
+        unit: percent
+        rel_tol: 1.0e-06
+      depth_of_carbon:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-8101-V3
+  title: Carbon beyond the solubility
+  kind: hand_calculation
+  source: '1.4 %: a warning.'
+  inputs:
+    surface_carbon: 1.4 percent
+    core_carbon: 0.2 percent
+    temperature: 940 degC
+    time: 10 hour
+  expect:
+    warnings:
+    - carbide_network
+    results:
+      diffusion_coefficient:
+        value: 1.88960777e-05
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: Y-8101-R1
+  title: Surface poorer than the core
+  kind: reject
+  source: 0.1 % on 0.2 %.
+  inputs:
+    surface_carbon: 0.1 percent
+    core_carbon: 0.2 percent
+    temperature: 940 degC
+    time: 10 hour
+  expect_error: out_of_scope

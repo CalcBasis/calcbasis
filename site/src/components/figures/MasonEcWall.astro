@@ -1,0 +1,16 @@
+---
+/** Wall under load off centre. Slots: Ni, Mi (load and moment at the end), Nm, Mm (at mid height), hef (effective height), t (thickness), ei, em (eccentricities). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 330" role="img" aria-label="A wall with the floor load off centre at the top. It bends out at mid height.">
+  <Defs />
+  <rect x="170" y="60" width="60" height="200" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M170 76 H230 M170 92 H230 M170 108 H230 M170 124 H230 M170 140 H230 M170 156 H230 M170 172 H230 M170 188 H230 M170 204 H230 M170 220 H230 M170 236 H230 M170 252 H230" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="170" y="44" width="170" height="16" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="170" y="260" width="170" height="16" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <path d="M212 60 Q240 160 200 260" fill="none" stroke="#2f6f8f" stroke-width="2" stroke-dasharray="6 4" /><path d="M200 40 V280" stroke="#6b7f88" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="212" y1="12" x2="212" y2="58" marker-end="url(#ah)" /><line x1="222" y1="112" x2="222" y2="156" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="110" y1="60" x2="110" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="170" y1="300" x2="230" y2="300" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M104 60 H168 M104 260 H168 M170 280 V306 M230 280 V306" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.Ni} x={220} y={24} /><Sym s={l.Mi} x={290} y={30} /><Sym s={l.Nm} x={244} y={140} /><Sym s={l.Mm} x={244} y={160} /><Sym s={l.em} x={244} y={180} /><Sym s={l.ei} x={244} y={80} /><Sym s={l.hef} x={100} y={164} anchor="end" /><Sym s={l.t} x={200} y={320} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

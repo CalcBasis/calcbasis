@@ -61,16 +61,17 @@ PROCESS_GROUPS = {
         "name": "Tray columns",
         "name_zh": "板式塔",
         "description": (
-            "Diameter from flooding, pressure loss, downcomers and weeping of sieve trays, tray "
-            "efficiency and the height of the column."
+            "Diameter from flooding, pressure loss, downcomers and weeping of sieve trays, point, tray "
+            "and overall efficiency for distillation and absorption, and the height of the column."
         ),
     },
     "packed-columns": {
         "name": "Packed columns",
         "name_zh": "填料塔",
         "description": (
-            "Pressure loss and flooding of packed columns and scrubbers, their diameter, and the liquid "
-            "needed to wet the packing."
+            "Pressure loss, loading and flooding of packed columns and scrubbers, their diameter and "
+            "operating range, liquid hold-up, the height of a transfer unit, and the liquid needed to wet "
+            "the packing."
         ),
     },
     "distillation-absorption": {

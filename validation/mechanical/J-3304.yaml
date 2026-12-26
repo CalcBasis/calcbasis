@@ -1,0 +1,196 @@
+calculation: mechanical/J-3304
+cases:
+- id: J-3304-V1
+  title: Wall of 4 m with two bars of 8 mm every 400 mm
+  kind: hand_calculation
+  source: λ = 2400/(400·3.7) = 1.62; f_vg = 0.2·5.66^0.55 = 0.519 MPa.
+  inputs:
+    wall_length: 4000 mm
+    wall_thickness: 190 mm
+    strength: 5.66 MPa
+    bar_spacing: 400 mm
+    shear_force: 400 kN
+    moment: 2400 kN*m
+    axial_force: 1000 kN
+    horizontal_bars: 100.5 mm**2
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 603.323277
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 302.124777
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 301.1985
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 994.745
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 1.62162162
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.662994476
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3304-V2
+  title: Wall in tension with flanges
+  kind: hand_calculation
+  source: The tension takes strength away, over a web of 70 % of the section.
+  inputs:
+    wall_length: 4000 mm
+    wall_thickness: 190 mm
+    strength: 5.66 MPa
+    bar_spacing: 400 mm
+    shear_force: 150 kN
+    moment: 600 kN*m
+    axial_force: 300 kN
+    axial: tension
+    horizontal_bars: 100.5 mm**2
+    web_share: 0.7
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 473.868183
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 172.669683
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 301.1985
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 994.745
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.316543726
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3304-V3
+  title: Section limit governs
+  kind: hand_calculation
+  source: Many bars, but V may not exceed 0.25·f_g·b·h_0.
+  inputs:
+    wall_length: 4000 mm
+    wall_thickness: 190 mm
+    strength: 5.66 MPa
+    bar_spacing: 400 mm
+    shear_force: 1100 kN
+    moment: 3000 kN*m
+    axial_force: 1000 kN
+    horizontal_bars: 402 mm**2
+  expect:
+    warnings:
+    - overloaded
+    results:
+      capacity:
+        value: 1543.66368
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 338.869683
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 1204.794
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 994.745
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.10581104
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3304-B1
+  title: Both limits of the axial force and the span ratio
+  kind: boundary
+  source: λ is cut to 2.2 and the axial force to 0.25·f_g·b·h.
+  inputs:
+    wall_length: 4000 mm
+    wall_thickness: 190 mm
+    strength: 5.66 MPa
+    bar_spacing: 400 mm
+    shear_force: 200 kN
+    moment: 3000 kN*m
+    axial_force: 2000 kN
+    horizontal_bars: 0 mm**2
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 204.65746
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 204.65746
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      section_limit:
+        value: 994.745
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 1075.4
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.977242655
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3304-R1
+  title: Tension without horizontal bars
+  kind: reject
+  source: 1.2 MN of tension leaves nothing.
+  inputs:
+    wall_length: 4000 mm
+    wall_thickness: 190 mm
+    strength: 5.66 MPa
+    bar_spacing: 400 mm
+    shear_force: 200 kN
+    moment: 300 kN*m
+    axial_force: 1200 kN
+    axial: tension
+    horizontal_bars: 0 mm**2
+  expect_error: invalid_value

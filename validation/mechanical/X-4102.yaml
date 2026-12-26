@@ -1,0 +1,208 @@
+calculation: mechanical/X-4102
+cases:
+- id: X-4102-V1
+  title: Ethanol absorber with ceramic rings of 25 mm
+  kind: cross_check
+  source: Coefficients k_G and k_L solved from the equations of the source by hand, then H = u/(k·a_P).
+  inputs:
+    gas_flow: 7940 kg/h
+    liquid_flow: 2772 kg/h
+    gas_density: 1.92 kg/m**3
+    gas_viscosity: 0.0145 mPa*s
+    liquid_density: 986 kg/m**3
+    liquid_viscosity: 0.631 mPa*s
+    surface_tension: 70 mN/m
+    gas_diffusivity: 7.82e-06 m**2/s
+    liquid_diffusivity: 1.82e-09 m**2/s
+    stripping_factor: 0.65
+    column_diameter: 1100 mm
+    packing_area: 190 1/m
+    void_share: 0.68
+    holdup_constant: 0.577
+    gas_constant: 0.412
+    liquid_constant: 1.361
+    transfer_units: 7.5
+  expect:
+    no_warnings: true
+    results:
+      holdup:
+        value: 0.0115301646
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 0.158312965
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_area:
+        value: 30.0794633
+        unit: 1/m
+        rel_tol: 1.0e-06
+      gas_unit:
+        value: 0.572723531
+        unit: m
+        rel_tol: 1.0e-06
+      liquid_unit:
+        value: 0.139369339
+        unit: m
+        rel_tol: 1.0e-06
+      overall_unit:
+        value: 0.663313601
+        unit: m
+        rel_tol: 1.0e-06
+      liquid_share:
+        value: 0.136572008
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_coefficient:
+        value: 2.11055413
+        unit: 1/s
+        rel_tol: 1.0e-06
+      liquid_coefficient:
+        value: 0.00589618794
+        unit: 1/s
+        rel_tol: 1.0e-06
+      bed_height:
+        value: 4.97485201
+        unit: m
+        rel_tol: 1.0e-06
+- id: X-4102-V2
+  title: Stripping of a poorly soluble substance
+  kind: cross_check
+  source: Coefficients k_G and k_L solved from the equations of the source by hand, then H = u/(k·a_P).
+  inputs:
+    gas_flow: 2500 kg/h
+    liquid_flow: 50000 kg/h
+    gas_density: 1.2 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+    gas_diffusivity: 9e-06 m**2/s
+    liquid_diffusivity: 1e-09 m**2/s
+    stripping_factor: 3.0
+    column_diameter: 1500 mm
+    packing_area: 92.3 1/m
+    void_share: 0.977
+    holdup_constant: 0.876
+    gas_constant: 0.408
+    liquid_constant: 1.168
+  expect:
+    no_warnings: true
+    results:
+      holdup:
+        value: 0.045617092
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 1.04250798
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_area:
+        value: 96.223487
+        unit: 1/m
+        rel_tol: 1.0e-06
+      gas_unit:
+        value: 0.267899589
+        unit: m
+        rel_tol: 1.0e-06
+      liquid_unit:
+        value: 0.725245482
+        unit: m
+        rel_tol: 1.0e-06
+      overall_unit:
+        value: 2.44363603
+        unit: m
+        rel_tol: 1.0e-06
+      liquid_share:
+        value: 0.890368457
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_coefficient:
+        value: 1.2223957
+        unit: 1/s
+        rel_tol: 1.0e-06
+      liquid_coefficient:
+        value: 0.0108587424
+        unit: 1/s
+        rel_tol: 1.0e-06
+- id: X-4102-B1
+  title: 'Gas side only: a very soluble substance'
+  kind: boundary
+  source: Coefficients k_G and k_L solved from the equations of the source by hand, then H = u/(k·a_P).
+  inputs:
+    gas_flow: 2500 kg/h
+    liquid_flow: 10000 kg/h
+    gas_density: 1.2 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+    gas_diffusivity: 2.3e-05 m**2/s
+    liquid_diffusivity: 2e-09 m**2/s
+    stripping_factor: 1.0e-09
+    column_diameter: 1000 mm
+    packing_area: 190 1/m
+    void_share: 0.68
+    holdup_constant: 0.577
+    gas_constant: 0.412
+    liquid_constant: 1.361
+  expect:
+    results:
+      holdup:
+        value: 0.0313537436
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 0.306986778
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_area:
+        value: 58.3274877
+        unit: 1/m
+        rel_tol: 1.0e-06
+      gas_unit:
+        value: 0.166682722
+        unit: m
+        rel_tol: 1.0e-06
+      liquid_unit:
+        value: 0.234790735
+        unit: m
+        rel_tol: 1.0e-06
+      overall_unit:
+        value: 0.166682723
+        unit: m
+        rel_tol: 1.0e-06
+      liquid_share:
+        value: 1.40860871e-09
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_coefficient:
+        value: 4.42054479
+        unit: 1/s
+        rel_tol: 1.0e-06
+      liquid_coefficient:
+        value: 0.0150937141
+        unit: 1/s
+        rel_tol: 1.0e-06
+- id: X-4102-R1
+  title: Liquid load far beyond the method
+  kind: reject
+  source: The packing would be full of liquid.
+  inputs:
+    gas_flow: 100 kg/h
+    liquid_flow: 400000 kg/h
+    gas_density: 1.2 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    surface_tension: 72 mN/m
+    gas_diffusivity: 1e-5 m**2/s
+    liquid_diffusivity: 1e-9 m**2/s
+    stripping_factor: 1
+    column_diameter: 500 mm
+    packing_area: 190 1/m
+    void_share: 0.68
+    holdup_constant: 0.577
+    gas_constant: 0.412
+    liquid_constant: 1.361
+  expect_error: out_of_scope
