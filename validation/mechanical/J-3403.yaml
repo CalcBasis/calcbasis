@@ -1,0 +1,389 @@
+calculation: mechanical/J-3403
+cases:
+- id: J-3403-V1
+  title: Beam with Annex J and upright links
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.7.2, 6.7.3
+    and Annex J
+  inputs:
+    member: beam
+    shear_force: 40 kN
+    width: 300 mm
+    depth: 450 mm
+    strength: 4 MPa
+    main_bars: 500 mm**2
+    material_factor: '2'
+    shear_span: 1125 mm
+    link_area: 101 mm**2
+    link_strength: 435 MPa
+    link_spacing: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.357742555
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 111.81225
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 52.5
+        unit: kN
+        rel_tol: 1.0e-06
+      link_part:
+        value: 59.31225
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 135.0
+        unit: kN
+        rel_tol: 1.0e-06
+      used_strength:
+        value: 0.388888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_links:
+        value: 67.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3403-wall
+  title: Wall with horizontal bars
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.7.2, 6.7.3
+    and Annex J
+  inputs:
+    member: wall
+    shear_force: 150 kN
+    width: 190 mm
+    depth: 2500 mm
+    strength: 3 MPa
+    shear_strength: 0.15 MPa
+    link_area: 400 mm**2
+    link_strength: 435 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.658327847
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 227.85
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 71.25
+        unit: kN
+        rel_tol: 1.0e-06
+      link_part:
+        value: 156.6
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 950.0
+        unit: kN
+        rel_tol: 1.0e-06
+      used_strength:
+        value: 0.15
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_links:
+        value: 237.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3403-near
+  title: Section close to the support, links at 45 degrees
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.7.2, 6.7.3
+    and Annex J
+  inputs:
+    member: beam
+    shear_force: 45 kN
+    width: 240 mm
+    depth: 400 mm
+    strength: 3 MPa
+    shear_strength: 0.12 MPa
+    support_distance: 400 mm
+    link_area: 57 mm**2
+    link_strength: 435 MPa
+    link_spacing: 250 mm
+    link_angle: 45 deg
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 72.0
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 23.04
+        unit: kN
+        rel_tol: 1.0e-06
+      link_part:
+        value: 50.4942124
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 72.0
+        unit: kN
+        rel_tol: 1.0e-06
+      used_strength:
+        value: 0.24
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_links:
+        value: 48.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3403-pocket
+  title: 'Pocket-type retaining wall: 63.18 kN for each pocket'
+  kind: published
+  source: 'Eurocodes: Background and Applications, JRC workshop on EN 1996, https://eurocodes.jrc.ec.europa.eu,
+    Watt, retaining wall: ρ = 0.0040, a_v/d = 5.01, χ = 1.248, V_Rd1 = 63.18 kN for 900 mm (strength rounded to
+    0.26 MPa)'
+  inputs:
+    member: beam
+    shear_force: 60 kN
+    width: 900 mm
+    depth: 270 mm
+    strength: 5.82 MPa
+    main_bars: 982 mm**2
+    material_factor: '2'
+    shear_span: 1352.7 mm
+  expect:
+    no_warnings: true
+    results:
+      masonry_part:
+        value: 63.18
+        unit: kN
+        rel_tol: 0.012
+      used_strength:
+        value: 0.26
+        unit: MPa
+        rel_tol: 0.012
+- id: J-3403-brickbeam
+  title: 'Brick beam: 70.36 kN without links, upper limit 227.76 kN'
+  kind: published
+  source: 'Eurocodes: Background and Applications, JRC workshop on EN 1996, https://eurocodes.jrc.ec.europa.eu,
+    Watt, reinforced beam: a_v = 1.052 m, V_Rd1 = 70.36 kN with strengths rounded to two digits, limit 227.76 kN'
+  inputs:
+    member: beam
+    shear_force: 60 kN
+    width: 440 mm
+    depth: 410 mm
+    strength: 5.05 MPa
+    main_bars: 628 mm**2
+    material_factor: '2'
+    shear_span: 1052 mm
+  expect:
+    no_warnings: true
+    results:
+      masonry_part:
+        value: 70.36
+        unit: kN
+        rel_tol: 0.025
+      upper_limit:
+        value: 227.76
+        unit: kN
+        rel_tol: 0.001
+- id: J-3403-caps
+  title: 'Many main bars and a short shear span: both limits of Annex J'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.7.2, 6.7.3
+    and Annex J
+  inputs:
+    member: beam
+    shear_force: 30 kN
+    width: 200 mm
+    depth: 300 mm
+    strength: 4 MPa
+    main_bars: 1500 mm**2
+    material_factor: '2'
+    shear_span: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.571619111
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 52.4825
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 52.4825
+        unit: kN
+        rel_tol: 1.0e-06
+      link_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      upper_limit:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      used_strength:
+        value: 0.874708333
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_links:
+        value: 30.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3403-weak
+  title: Links below the least area do not count, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.7.2, 6.7.3
+    and Annex J
+  inputs:
+    member: beam
+    shear_force: 60 kN
+    width: 300 mm
+    depth: 450 mm
+    strength: 4 MPa
+    main_bars: 500 mm**2
+    material_factor: '2'
+    shear_span: 1125 mm
+    link_area: 60 mm**2
+    link_strength: 435 MPa
+    link_spacing: 300 mm
+  expect:
+    warnings:
+    - few_links
+    - overloaded
+    results:
+      utilization:
+        value: 1.14285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 52.5
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 52.5
+        unit: kN
+        rel_tol: 1.0e-06
+      link_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      upper_limit:
+        value: 135.0
+        unit: kN
+        rel_tol: 1.0e-06
+      used_strength:
+        value: 0.388888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_links:
+        value: 67.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3403-crush
+  title: 'Strong links: the masonry between them governs'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.7.2, 6.7.3
+    and Annex J
+  inputs:
+    member: beam
+    shear_force: 60 kN
+    width: 300 mm
+    depth: 450 mm
+    strength: 2 MPa
+    main_bars: 500 mm**2
+    material_factor: '2'
+    shear_span: 1125 mm
+    link_area: 101 mm**2
+    link_strength: 435 MPa
+    link_spacing: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.888888889
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 67.5
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 52.5
+        unit: kN
+        rel_tol: 1.0e-06
+      link_part:
+        value: 177.93675
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 67.5
+        unit: kN
+        rel_tol: 1.0e-06
+      used_strength:
+        value: 0.388888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_links:
+        value: 67.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3403-open
+  title: No strength and no main bars
+  kind: reject
+  source: ''
+  inputs:
+    member: beam
+    shear_force: 40 kN
+    width: 300 mm
+    depth: 450 mm
+    strength: 4 MPa
+    material_factor: '2'
+    shear_span: 1125 mm
+    link_area: 101 mm**2
+    link_strength: 435 MPa
+    link_spacing: 300 mm
+  expect_error: missing_input
+- id: J-3403-two
+  title: Strength and main bars together
+  kind: reject
+  source: ''
+  inputs:
+    member: beam
+    shear_force: 40 kN
+    width: 300 mm
+    depth: 450 mm
+    strength: 4 MPa
+    main_bars: 500 mm**2
+    material_factor: '2'
+    shear_span: 1125 mm
+    link_area: 101 mm**2
+    link_strength: 435 MPa
+    link_spacing: 300 mm
+    shear_strength: 0.2 MPa
+  expect_error: invalid_value
+- id: J-3403-flat
+  title: Links at 30 degrees
+  kind: reject
+  source: ''
+  inputs:
+    member: beam
+    shear_force: 40 kN
+    width: 300 mm
+    depth: 450 mm
+    strength: 4 MPa
+    main_bars: 500 mm**2
+    material_factor: '2'
+    shear_span: 1125 mm
+    link_area: 101 mm**2
+    link_strength: 435 MPa
+    link_spacing: 300 mm
+    link_angle: 30 deg
+  expect_error: invalid_value

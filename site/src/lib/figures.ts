@@ -33,6 +33,9 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'riser-on-plate' | 'sprue-gating' | 'cope-lift' | 'core-in-mould' | 'pattern-allowance' | 'centrifugal-mould' | 'mold-clamp' | 'shot-sleeve' | 'mould-cooling' | 'injection-unit' | 'melt-channel' | 'runner-branches' | 'sleeve-on-core' | 'support-plate' | 'sheet-heater' | 'thermoformed-part' | 'extruder-screw' | 'parison-blow' | 'squeeze-disc' | 'laminate-section' | 'resin-front' | 'laser-hatch' | 'printed-bead' | 'powder-bed'
   | 'jominy-bar' | 'quenched-bar' | 'quench-tank' | 'transformation-curve' | 'carbon-profile' | 'boost-diffuse' | 'furnace-cycle' | 'scan-hardening' | 'electrolyte-bath' | 'oxide-layer' | 'coated-sheet' | 'wet-dry-film' | 'spray-tracks' | 'piece-time-bar' | 'line-balance' | 'equipment-time-bars' | 'learning-curve' | 'break-even-lines' | 'stock-sawtooth' | 'stations-in-line' | 'machine-queue' | 'control-chart' | 'ewma-chart' | 'sampling-curve' | 'gauge-spread' | 'warm-part-length' | 'sine-bar' | 'taper-over-pins' | 'arc-chord-height'
   | 'arc-tool-path' | 'move-speed-profile' | 'nose-in-cut' | 'eccentric-work' | 'ramp-moves' | 'plunge-steps' | 'thread-mill-orbit' | 'peck-cycle' | 'centre-hole' | 'rolled-profile' | 'saw-teeth' | 'long-drill' | 'wheel-life' | 'centreless-wheels' | 'dresser-lead' | 'honing-cross' | 'lap-plate' | 'wire-offset' | 'electrode-wear' | 'common-cut-grid' | 'runout-teeth' | 'stability-pockets' | 'bushing-tilt' | 'allowance-layers' | 'vise-jaws' | 'vacuum-plate' | 'pressed-sleeve' | 'lever-clamp' | 'coolant-jet'
+  | 'facing-disc' | 'rake-planes' | 'flank-wear-curve' | 'parting-blade' | 'shaper-stroke' | 'grit-chip-room' | 'grinding-heat' | 'peen-dents' | 'almen-curve' | 'spark-circuit' | 'grain-dent' | 'ultrasonic-slurry' | 'water-intensifier' | 'plasma-bevel' | 'lathe-centres-forces' | 'die-stations-plan' | 'bottoming-die' | 'brake-bending' | 'ironing-pass' | 'stroke-work-area' | 'shear-spin-cone' | 'tube-in-square-die' | 'tube-seal-plunger' | 'stretch-over-block' | 'shell-flat-ends' | 'section-three-rolls' | 'press-force-curve' | 'roll-crown-sag' | 'tube-plug-die' | 'oil-in-pores'
+  | 'oblique-edge' | 'broach-tooth' | 'centreless-contacts' | 'three-pads' | 'magnetic-chuck' | 'box-blank' | 'sheet-dome' | 'hill-locus' | 'tube-springback' | 'roll-forming-flower' | 'sheet-leveller' | 'can-extrusion' | 'heckel-line' | 'thin-wall-fill' | 'temper-softening' | 'layer-growth' | 'regular-marks'
+  | 'deep-hole-drill' | 'thread-roll-dies' | 'hob-chip-comma' | 'beam-focus' | 'hollow-shank-seat' | 'fine-blanking' | 'sheared-edge' | 'hot-stress-curves' | 'sticking-roll-hill' | 'rod-extrusion-die' | 'probe-carbon-curve'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
@@ -49,12 +52,20 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
+  | 'mason-unit-mortar' | 'mason-grout-wall' | 'mason-cavity-wall' | 'mason-biaxial' | 'mason-round-tank' | 'mason-wall-beam' | 'mason-wall-arch' | 'mason-wall-beam-shear' | 'mason-wall-beam-flange' | 'mason-mesh' | 'mason-composite-brick' | 'mason-tie-eccentric'
+  | 'mason-shear-simple' | 'mason-wall-size' | 'mason-unit-press' | 'mason-movement' | 'mason-floor-joint' | 'mason-thrust-arch' | 'mason-load-wind' | 'mason-house-plan' | 'mason-tie-wind' | 'mason-deep-lintel' | 'mason-rc-bending' | 'mason-rc-links' | 'mason-confined'
+  | 'mason-overlay-section' | 'mason-overlay-wall' | 'mason-steel-cage' | 'mason-struts' | 'mason-fibre-wall' | 'mason-rope-wall' | 'mason-added-pilaster' | 'mason-storey-layers' | 'mason-outer-columns'
+  | 'mason-storeys' | 'mason-pier' | 'mason-pier-share' | 'mason-step-crack' | 'mason-seismic-wall' | 'mason-block-cores' | 'mason-bricks'
   | 'mason-is-height' | 'mason-is-load' | 'mason-free-wall'
   | 'timber-bearing' | 'timber-section' | 'timber-column' | 'timber-tipping' | 'timber-notch' | 'timber-sag'
   | 'timber-purlin' | 'timber-angle' | 'timber-end-notch' | 'timber-span' | 'timber-tie'
   | 'timber-step' | 'timber-two-steps' | 'timber-dowel' | 'timber-spacing' | 'timber-lag' | 'timber-tie-rod' | 'timber-splice-plate' | 'timber-web-plate'
   | 'timber-slot-plate' | 'timber-steel-side' | 'timber-nail-pull' | 'timber-staple' | 'timber-screw' | 'timber-hanger' | 'timber-block-shear'
   | 'timber-layers' | 'timber-bracing' | 'timber-diaphragm' | 'timber-wall-panels' | 'timber-wall-length' | 'timber-char' | 'timber-floor-point'
+  | 'timber-nail-node' | 'timber-disc' | 'timber-plank-beam' | 'timber-roof-truss' | 'timber-floor-joists'
+  | 'timber-laminated' | 'timber-taper-column' | 'timber-built-up' | 'timber-mono-slope' | 'timber-stagger' | 'timber-many-members' | 'timber-bolt-group' | 'timber-shear-plate' | 'timber-net-holes'
+  | 'timber-tapered' | 'timber-apex' | 'timber-thin-web' | 'timber-skin-panel' | 'timber-many-plates' | 'timber-moment-joint' | 'timber-truss-plate' | 'timber-connector' | 'timber-lean' | 'timber-concrete-slab' | 'timber-flitch' | 'timber-sheathing-nail'
+  | 'timber-curved-beam' | 'timber-i-joist' | 'timber-ring' | 'timber-clt-wall' | 'timber-creep'
   | 'timber-shear-wall'
   | 'timber-sloped-load' | 'timber-bolt-row' | 'timber-tear-out'
   | 'timber-grain-slope' | 'timber-grain-angle' | 'timber-beam-shapes' | 'timber-top-notch' | 'timber-box-column' | 'timber-spaced-column'
@@ -82,6 +93,10 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
   | 'runaway-vent' | 'gassy-vent' | 'heated-vessel-vent' | 'package-cooling' | 'trickle-bed' | 'wetted-particles' | 'three-phase-steps' | 'axial-mixing' | 'airlift-loop' | 'foaming-column' | 'solids-over-height' | 'hot-spot-limit' | 'regenerative-oxidizer'
+  | 'two-pass-tray' | 'draining-tray' | 'extractive-column' | 'consistency-areas' | 'profile-shift'
+  | 'valve-rows' | 'holed-inlet-pipe' | 'vacuum-tower' | 'gravity-reflux' | 'paired-columns' | 'side-reboiler'
+  | 'decanter-columns' | 'chimney-tray' | 'packed-beds' | 'parallel-flow' | 'two-towers' | 'uneven-liquid'
+  | 'ammonia-share' | 'stepped-column' | 'glycol-contactor' | 'tray-stripper'
   | 'element-grid' | 'mixed-feed' | 'hess-triangle' | 'heater-reactor-cooler' | 'falling-equilibrium' | 'carbon-deposit' | 'saturation-curve' | 'rate-hump' | 'peak-shift' | 'rising-temperature' | 'run-length' | 'temperature-history' | 'parallel-tanks' | 'slurry-overflow' | 'tracer-dose-peak' | 'segregated-portions' | 'feed-plume' | 'diluted-bed' | 'reversible-pellet' | 'honeycomb-channels' | 'moving-bed' | 'riser-pipe' | 'bubble-phases' | 'three-limits' | 'lime-pressure' | 'aerated-column' | 'two-regimes' | 'bubble-swarm' | 'bubble-film-profile' | 'three-phase-bed' | 'reacting-drop' | 'layer-renewal' | 'disinfection-steps' | 'credited-dose' | 'lamp-pipe' | 'light-through-layer'
   | 'refrigeration-cycle' | 'heat-levels' | 'refrigerant-piston' | 'condenser-heat' | 'refrigerant-line' | 'air-source-heat-pump' | 'balance-point' | 'source-water-pump' | 'part-load-bars' | 'chiller-plant' | 'efficiency-scale' | 'ice-storage-day' | 'storage-tank-layers' | 'cold-room-heat' | 'freezing-curve' | 'cold-room-door' | 'clean-room-particles' | 'room-pressure' | 'open-cooling-system'
   | 'zone-fresh-air' | 'air-unit-pressure' | 'condensate-drain' | 'vav-box' | 'water-pipe' | 'water-loop' | 'gravity-heating' | 'parallel-loops' | 'valve-circuit' | 'make-up-water' | 'buffer-tank'
@@ -7929,6 +7944,456 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b_f', h: 'd_f', M: 'M', N: 'P' },
     caption: 'The char and the hot wood behind it carry nothing.',
   },
+  'mechanical/J-6706': {
+    figure: 'timber-curved-beam', title: 'Double-tapered curved beam',
+    labels: { w: 'w', dc: 'd_c', de: 'd_e', R: 'R', T: 'φ_T', L: 'L' },
+    caption: 'The load tries to straighten the curve and pulls the layers apart near midspan.',
+  },
+  'mechanical/J-6707': {
+    figure: 'timber-spaced-column', title: 'Two members with blocks between them',
+    labels: { N: 'P', S: 'l_t', d: 't', b: 'd' },
+    caption: 'In a built-up column the layers touch and nails or bolts join them.',
+  },
+  'mechanical/J-6708': {
+    figure: 'timber-i-joist', title: 'I-joist and its section',
+    labels: { w: 'w', L: 'L', V: 'V', b: 'b_f', D: 'Δ' },
+    caption: 'The flanges carry the moment and the thin web the shear.',
+  },
+  'mechanical/J-7505': {
+    figure: 'timber-ring', title: 'Two ring connectors in side grain',
+    labels: { N: 'N', a: 'θ', s: 's', e: 'a_e', u: 'a_u' },
+    caption: 'The ring sits in a groove, half in each member, and the bolt holds the joint together.',
+  },
+  'mechanical/J-8208': {
+    figure: 'timber-clt-wall', title: 'Wall of two panels',
+    labels: { V: 'V', h: 'h', b: 'b_s', T: 'T', n: 'n' },
+    caption: 'Nailed angles join the panels to the floors, plates join them to each other.',
+  },
+  'mechanical/J-9204': {
+    figure: 'timber-creep', title: 'Sag at once and after years',
+    labels: { L: 'L', i: 'Δ_i', t: 'Δ_T' },
+    caption: 'The solid line is the sag at once, the dashed line the one with creep.',
+  },
+  'mechanical/J-7401': {
+    figure: 'timber-nail-node', title: 'Web member on a chord',
+    labels: { F: 'F', n: 'n' },
+    caption: 'The nails pass through all members, driven in turn from both faces.',
+  },
+  'mechanical/J-7402': {
+    figure: 'timber-spacing', title: 'Distances of the nails',
+    labels: { e1: 'a_e', s: 's_1', r: 's_2', e2: 'a_b' },
+    caption: 'Along the force the spacing is larger, because nails in one line split the wood.',
+  },
+  'mechanical/J-7403': {
+    figure: 'timber-dowel', title: 'Bolt through three members',
+    labels: { F: 'F', ts: 't_s', tm: 't', d: 'd' },
+    caption: 'The middle member counts with its full thickness if each side member is at least half as thick.',
+  },
+  'mechanical/J-7404': {
+    figure: 'timber-disc', title: 'Disc half in each member',
+    labels: { F: 'F', d: 'd', t: 't' },
+    caption: 'The disc shears through its middle while its rim presses on both members.',
+  },
+  'mechanical/J-6608': {
+    figure: 'timber-plank-beam', title: 'Side view and section',
+    labels: { L: 'L', x: 'x', s: 's_1', b: 'b', D: 'D' },
+    caption: 'Only one plank ends at any place; the others carry the load past the joint.',
+  },
+  'mechanical/J-8113': {
+    figure: 'timber-roof-truss', title: 'Truss with a ridge',
+    labels: { L: 'L', h: 'h', P: 'P', a: 'a', C: 'C', T: 'T', R: 'R' },
+    caption: 'The chord forces are largest beside the supports.',
+  },
+  'mechanical/J-8504': {
+    figure: 'timber-floor-joists', title: 'Boards on joists',
+    labels: { s: 's', b: 'b', D: 'D', t: 't' },
+    caption: 'Crossed struts keep long joists upright and share the load among them.',
+  },
+  'mechanical/J-1205': {
+    figure: 'mason-bricks', title: 'Bricks and joints in a wall',
+    labels: { l: 'l', h: 'h', j: 'j', t: 't' },
+    caption: 'Each brick takes the space of its length and height with one joint each.',
+  },
+  'mechanical/J-4001': {
+    figure: 'mason-storeys', title: 'Size of a masonry building',
+    labels: { H: 'H', B: 'B', s: 's' },
+    caption: 'The cross walls carry the earthquake force across the building.',
+  },
+  'mechanical/J-4002': {
+    figure: 'mason-pier', title: 'Wall of one storey under a sideways push',
+    labels: { h: 'h', b: 'b' },
+    caption: 'A small opening makes the wall a little softer.',
+  },
+  'mechanical/J-4003': {
+    figure: 'mason-pier-share', title: 'Walls that share the force of a storey',
+    labels: { V: 'V', Vj: 'V_j', h: 'h_i', b: 'b_i' },
+    caption: 'Under a stiff floor all walls move alike, so long walls take more.',
+  },
+  'mechanical/J-4004': {
+    figure: 'mason-step-crack', title: 'Stepped crack along the joints',
+    labels: { s: 'σ_0', f: 'f_vE' },
+    caption: 'Vertical load presses the joints together and raises the strength.',
+  },
+  'mechanical/J-4005': {
+    figure: 'mason-seismic-wall', title: 'Brick wall with tie columns and bars in the joints',
+    labels: { V: 'V', L: 'L', h: 'h', bc: 'b_c', As: 'A_sh' },
+    caption: 'Only the columns in the middle part count in the resistance.',
+  },
+  'mechanical/J-4006': {
+    figure: 'mason-block-cores', title: 'Block wall from above',
+    labels: { L: 'L', t: 't', Ac1: 'A_c1', Ac2: 'A_c2' },
+    caption: 'The dark cores are filled with grout and hold a bar.',
+  },
+  'mechanical/J-4401': {
+    figure: 'mason-overlay-section', title: 'Old masonry with new concrete layers',
+    labels: { N: 'N', b: 'b', hm: 'h_m', tc: 't_c', a: 'a' },
+    caption: 'The new concrete with its bars takes load that is added later.',
+  },
+  'mechanical/J-4402': {
+    figure: 'mason-overlay-wall', title: 'Wall with a concrete layer',
+    labels: { V: 'V', h: 'h', b: 'b', As: 'A_s', s: 's' },
+    caption: 'For layers on both faces, b is the sum of both thicknesses.',
+  },
+  'mechanical/J-4403': {
+    figure: 'mason-overlay-section', title: 'Old masonry with new mortar layers',
+    labels: { N: 'N', b: 'b', hm: 'h_m', tc: 't_c', a: 'a' },
+    caption: 'The mortar layer is 35 to 50 mm thick and holds a steel mesh.',
+  },
+  'mechanical/J-4404': {
+    figure: 'mason-overlay-wall', title: 'Wall with a layer of mortar and mesh',
+    labels: { V: 'V', h: 'h', b: 'b', As: 'A_s', s: 's' },
+    caption: 'For layers on both faces, b is the sum of both thicknesses.',
+  },
+  'mechanical/J-4405': {
+    figure: 'mason-steel-cage', title: 'Brick column in a steel frame',
+    labels: { Nm: 'N_m', Na: 'N_a', a: 'a', h: 'h', b: 'b' },
+    caption: 'Masonry and steel share the load by their stiffness.',
+  },
+  'mechanical/J-4406': {
+    figure: 'mason-struts', title: 'Prestressed struts beside a brick column',
+    labels: { N: 'N', dH: 'w', L: 'L' },
+    caption: 'Pulling the bent struts straight presses them against floor and ceiling.',
+  },
+  'mechanical/J-4407': {
+    figure: 'mason-fibre-wall', title: 'Fibre strips across a stepped crack',
+    labels: { V: 'V', Af: 'A_f', al: 'α' },
+    caption: 'Only strips that cross the crack count.',
+  },
+  'mechanical/J-4408': {
+    figure: 'mason-rope-wall', title: 'Wire ropes across a stepped crack',
+    labels: { V: 'V', Ar: 'A_rw' },
+    caption: 'Only level ropes that cross the crack count.',
+  },
+  'mechanical/J-4409': {
+    figure: 'mason-added-pilaster', title: 'Plan of the wall with a new pilaster',
+    labels: { bf: 'b_f', tw: 't_w', bp: 'b_p', dp: 'd_p' },
+    caption: 'Ties join the new pilaster to the old wall.',
+  },
+  'mechanical/J-4411': {
+    figure: 'mason-storey-layers', title: 'Storey with layers on some walls',
+    labels: { As: 'A_s', tw: 't_w0' },
+    caption: 'Only walls in the direction of the earthquake count.',
+  },
+  'mechanical/J-4412': {
+    figure: 'mason-outer-columns', title: 'Storey with new outside columns',
+    labels: { A1: 'A_1', A4: 'A_4' },
+    caption: 'Rods or ring beams join the columns across the building.',
+  },
+  'mechanical/J-1007': {
+    figure: 'mason-unit-mortar', title: 'Units and mortar make the masonry',
+    labels: { f1: 'f_1', f2: 'f_2', fm: 'f_m' },
+    caption: 'The masonry is weaker than its units and often stronger than its mortar.',
+  },
+  'mechanical/J-1206': {
+    figure: 'mason-grout-wall', title: 'Hollow block wall from above',
+    labels: { t: 't', d: 'δ', r: 'ρ' },
+    caption: 'Here one hole in three is filled with grout.',
+  },
+  'mechanical/J-1404': {
+    figure: 'mason-cavity-wall', title: 'Cavity wall in section',
+    labels: { h1: 'h_1', h2: 'h_2', c: 'c', H0: 'H_0' },
+    caption: 'Ties join the leaves; a shelf at the floor carries the outer one.',
+  },
+  'mechanical/J-2002': {
+    figure: 'mason-biaxial', title: 'Force off both axes',
+    labels: { b: 'b', h: 'h', eb: 'e_b', eh: 'e_h', N: 'N' },
+    caption: 'Section from above.',
+  },
+  'mechanical/J-2004': {
+    figure: 'mason-eccentric', title: 'Load on fresh masonry',
+    labels: { N: 'N', e: 'e', H0: 'H_0', h: 'h', b: 'b' },
+    caption: 'Slender masonry bends sideways most while the mortar is soft.',
+  },
+  'mechanical/J-2201': {
+    figure: 'mason-round-tank', title: 'Round tank and half of its ring',
+    labels: { H: 'H', D: 'D', h: 'h', Nt: 'N_t' },
+    caption: 'The water pushes the ring outward; the wall holds it by tension.',
+  },
+  'mechanical/J-3004': {
+    figure: 'mason-wall-beam', title: 'Wall on a supporting beam',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', hw: 'h_w', hb: 'h_b', l0: 'l_0', bh: 'b_h', hh: 'h_h', a: 'a' },
+    caption: 'The wall of the first storey works together with the beam.',
+  },
+  'mechanical/J-3005': {
+    figure: 'mason-wall-arch', title: 'Arch in the wall, tie in the beam',
+    labels: { Q2: 'Q_2', Nb: 'N_bt', H0: 'H_0', l0: 'l_0', hw: 'h_w', hb: 'h_b' },
+    caption: 'The beam ties the ends of the arch together.',
+  },
+  'mechanical/J-3006': {
+    figure: 'mason-wall-beam-shear', title: 'Shear at the supports',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', Vb: 'V_b', ln: 'l_n' },
+    caption: 'The shear is taken at the edges of the supports.',
+  },
+  'mechanical/J-3007': {
+    figure: 'mason-wall-beam-flange', title: 'Wall with its ring beam and cross wall',
+    labels: { Q2: 'Q_2', hw: 'h_w', ht: 'h_t', h: 'h', bf: 'b_f' },
+    caption: 'On the right the end of the wall from above.',
+  },
+  'mechanical/J-3201': {
+    figure: 'mason-mesh', title: 'Mesh in the bed joints',
+    labels: { N: 'N', h: 'h', sn: 's_n', a: 'a', bn: 'b_n' },
+    caption: 'On the right one mesh from above.',
+  },
+  'mechanical/J-3202': {
+    figure: 'mason-composite-brick', title: 'Brick section with reinforced faces',
+    labels: { b: 'b', h: 'h', bc: 'b_c', tc: 't_c', As: 'A_s\'' },
+    caption: 'A_s\' is the area of all bars together.',
+  },
+  'mechanical/J-3203': {
+    figure: 'mason-composite-brick', title: 'Brick section with reinforced faces',
+    labels: { b: 'b', h: 'h', bc: 'b_c', tc: 't_c', As: 'A_s\'' },
+    caption: 'A_s\' stands at the face near the force.',
+  },
+  'mechanical/J-3205': {
+    figure: 'mason-tie-eccentric', title: 'Tie column and eccentric load',
+    labels: { l: 'l', bc: 'b_c', h: 'h', e: 'e', N: 'N', As: 'A_s' },
+    caption: 'On the right the wall in section.',
+  },
+  'mechanical/J-6402': {
+    figure: 'timber-grain-angle', title: 'Force at an angle to the grain',
+    labels: { s: 'F_d', a: 'α' },
+    caption: 'The grain slopes away from the force; at 90° only the low strength across the grain is left.',
+  },
+  'mechanical/J-6408': {
+    figure: 'timber-tapered', title: 'Beam with two slopes',
+    labels: { q: 'q_d', hs: 'h_s', h1: 'h_1', l: 'l' },
+    caption: 'The bending stress is largest between the support and midspan, not at the deepest section.',
+  },
+  'mechanical/J-6409': {
+    figure: 'timber-apex', title: 'Apex of a pitched cambered beam',
+    labels: { M: 'M_ap', h: 'h_ap', r: 'r_in', al: 'α_ap', ph: 'φ' },
+    caption: 'The moment opens the curve and pulls the layers apart.',
+  },
+  'mechanical/J-6501': {
+    figure: 'timber-thin-web', title: 'I beam and box beam',
+    labels: { b: 'b', hf: 'h_f', bw: 'b_w', hw: 'h_w' },
+    caption: 'In an I beam b is the sum of both flange halves.',
+  },
+  'mechanical/J-6502': {
+    figure: 'timber-skin-panel', title: 'Ribs with glued sheets',
+    labels: { bf: 'b_f', bw: 'b_w', hw: 'h_w', hc: 'h_f,c', ht: 'h_f,t' },
+    caption: 'The sheets work as flanges only near the ribs.',
+  },
+  'mechanical/J-6504': {
+    figure: 'timber-layers', title: 'Column of three parts, held by fasteners',
+    labels: { b1: 'b_1', b2: 'b_2', b3: 'b_1', h1: 'h_1', h2: 'h_2', h3: 'h_1', s1: 's' },
+    caption: 'The column buckles up or down in this drawing, so the joints slip.',
+  },
+  'mechanical/J-7209': {
+    figure: 'timber-many-plates', title: 'Dowels through two steel plates',
+    labels: { F: 'F_d', t1: 't_1', t2: 't_2', d: 'd' },
+    caption: 'Each plate gives two shear planes: four here, of which two are outer planes.',
+  },
+  'mechanical/J-7216': {
+    figure: 'timber-moment-joint', title: 'Frame corner with two rings',
+    labels: { M: 'M_d', V: 'V_d', N: 'N_d', r1: 'r_1', r2: 'r_2', h: 'h' },
+    caption: 'The moment turns the group; the outer ring carries most.',
+  },
+  'mechanical/J-7301': {
+    figure: 'timber-truss-plate', title: 'Toothed plate over a joint',
+    labels: { F: 'F_Ed', al: 'α', l: 'l' },
+    caption: 'The red line is the joint. Here the plate lies along the lower member, so the joint line is parallel to it.',
+  },
+  'mechanical/J-7302': {
+    figure: 'timber-connector', title: 'Ring between two members',
+    labels: { F: 'F_d', d: 'd_c', he: 'h_e', t1: 't_1', a: 'a_3,t' },
+    caption: 'The force pushes the ring toward the end of the upper member.',
+  },
+  'mechanical/J-8109': {
+    figure: 'timber-truss-member', title: 'Bay of the top chord',
+    labels: { a: 'N', b: 'N', l: 'l_b' },
+    caption: 'The chord runs through over the node and carries its load by bending.',
+  },
+  'mechanical/J-8110': {
+    figure: 'timber-lean', title: 'Leaning frame and bowed member',
+    labels: { h: 'h', f: 'φ', P: 'P_d', l: 'l', e: 'e', N: 'N_d' },
+    caption: 'Drawn much larger than real: the lean is at most 1 in 200, the bow 1 in 400.',
+  },
+  'mechanical/J-8401': {
+    figure: 'timber-concrete-slab', title: 'Section and side view',
+    labels: { e: 'e', b: 'b_2', h1: 'h_1', t: 't', h2: 'h_2', s: 's' },
+    caption: 'The concrete is pressed, the timber is pulled and bent, and the screws carry the shear between them.',
+  },
+  'mechanical/J-8407': {
+    figure: 'timber-flitch', title: 'Steel plate between two planks',
+    labels: { q: 'q', l: 'l', b: 'b', h: 'h', hs: 'h_s', ts: 't_s', s: 's' },
+    caption: 'b is the width of both planks without the plate.',
+  },
+  'mechanical/J-9007': {
+    figure: 'timber-column', title: 'Column without its bracing',
+    labels: { N: 'N_fi', l: 'L', b: 'b_fi', h: 'h_fi' },
+    caption: 'The section is what the fire has left.',
+  },
+  'mechanical/J-9008': {
+    figure: 'timber-slot-plate', title: 'Steel plate in a slot with dowels',
+    labels: { F: 'F_d,fi', t1: 't_1', d: 'd' },
+    caption: 'The outer timber shields the dowels and the plate from the heat.',
+  },
+  'mechanical/J-9105': {
+    figure: 'timber-sheathing-nail', title: 'Nail between sheathing and stud',
+    labels: { t: 't', d: 'd' },
+    caption: 'A slender nail bends back and forth and absorbs energy. A thick one splits the wood.',
+  },
+  'mechanical/J-1102': {
+    figure: 'mason-unit-press', title: 'Unit in the press',
+    labels: { fc: 'f_c' },
+    caption: 'A low, wide unit fails later than a tall one, so its test value is corrected.',
+  },
+  'mechanical/J-1106': {
+    figure: 'mason-movement', title: 'Wall that changes its length',
+    labels: { L: 'L', uL: 'u_L', s: 'σ' },
+    caption: 'Moisture and warmth make a clay wall longer; load and creep make it shorter.',
+  },
+  'mechanical/J-1307': {
+    figure: 'mason-floor-joint', title: 'Joint of a wall and a floor',
+    labels: { N: 'N_Ed', w3: 'w_3', h2: 'h_2', h1: 'h_1', l3: 'l_3', t: 't', t3: 't_3', M: 'M_1' },
+    caption: 'The end moment of the floor goes into the walls by their stiffness.',
+  },
+  'mechanical/J-2306': {
+    figure: 'mason-thrust-arch', title: 'Arch inside the wall',
+    labels: { W: 'W_Ed', Nad: 'N_ad', la: 'l_a', t: 't', r: 'r' },
+    caption: 'Seen from above; the arch can also stand between two floors.',
+  },
+  'mechanical/J-2406': {
+    figure: 'mason-load-wind', title: 'Load from above and wind',
+    labels: { N: 'N_md', W: 'W_Ed', h: 'h', t: 't', e: 'e_mk' },
+    caption: 'The wind moves the load off the axis at mid height.',
+  },
+  'mechanical/J-2408': {
+    figure: 'mason-house-plan', title: 'House in section and shear walls in plan',
+    labels: { htot: 'h_tot', lf: 'l_f', lby: 'l_by', lw: 'l_w', tw: 't_w', w: 'w_Ek' },
+    caption: 'The webs along the wind stiffen the house.',
+  },
+  'mechanical/J-2409': {
+    figure: 'mason-shear-simple', title: 'Shear wall with its load off centre',
+    labels: { N: 'N_Ed', V: 'V_Ed', l: 'l', e: 'e_Ed' },
+    caption: 'The farther the load stands off centre, the shorter the part in compression.',
+  },
+  'mechanical/J-2411': {
+    figure: 'mason-wall-size', title: 'Wall held at its edges',
+    labels: { h: 'h', l: 'l', t: 't' },
+    caption: 'Here all four edges are held.',
+  },
+  'mechanical/J-2410': {
+    figure: 'mason-tie-wind', title: 'Ties in a cavity wall',
+    labels: { W: 'W_Ed', F: 'F_Ed', sv: 's_v' },
+    caption: 'The ties pass the wind on to the inner leaf.',
+  },
+  'mechanical/J-3101': {
+    figure: 'mason-deep-lintel', title: 'Lintel with the masonry above it',
+    labels: { q: 'q_Ed', lcl: 'l_cl', h: 'h', z: 'z', ab: 'a_b', As: 'A_s' },
+    caption: 'The masonry works as an arch and the bars as its tie.',
+  },
+  'mechanical/J-3401': {
+    figure: 'mason-rc-bending', title: 'Reinforced section and its forces',
+    labels: { b: 'b', d: 'd', z: 'z', As: 'A_s' },
+    caption: 'The masonry presses at the top, and the bars pull at the bottom.',
+  },
+  'mechanical/J-3403': {
+    figure: 'mason-rc-links', title: 'Beam with links',
+    labels: { V: 'V_Ed', d: 'd', s: 's', ax: 'a_x', Asw: 'A_sw', As: 'A_s' },
+    caption: 'Links cross the slanting crack near the support.',
+  },
+  'mechanical/J-3407': {
+    figure: 'mason-confined', title: 'Wall between tie columns',
+    labels: { N: 'N_Ed', V: 'V_Ed', L: 'L', lc: 'l_c', As: 'A_s', y: 'y' },
+    caption: 'The bars at one end pull while the other end is pressed.',
+  },
+  'mechanical/J-5007': {
+    figure: 'timber-laminated', title: 'Beam of glued layers',
+    labels: { L: 'L', b: 'b', h: 'h' },
+    caption: 'A longer, wider or deeper beam holds more weak spots, so its bending strength is lower.',
+  },
+  'mechanical/J-6004': {
+    figure: 'timber-taper-column', title: 'Column that grows toward its foot',
+    labels: { bmin: 'b_min', bmax: 'b_max', l: 'l' },
+    caption: 'The check uses one width between the two; where the column is fixed decides how close it is to the large end.',
+  },
+  'mechanical/J-6005': {
+    figure: 'timber-built-up', title: 'Planks nailed into one column',
+    labels: { N: 'N', l: 'l_x', t: 't', h: 'h' },
+    caption: 'The pieces slip a little on each other, so the column carries less than a solid one of the same size.',
+  },
+  'mechanical/J-6006': {
+    figure: 'timber-column', title: 'Glulam column between two held points',
+    labels: { N: 'N', l: 'l_y', b: 'b', h: 'h' },
+    caption: 'The dashed line shows how it would buckle across its width.',
+  },
+  'mechanical/J-6203': {
+    figure: 'timber-section', title: 'Moments about both axes',
+    labels: { b: 'b', h: 'h', My: 'M_x', Mz: 'M_y' },
+    caption: 'The force along the member makes both moments larger.',
+  },
+  'mechanical/J-6301': {
+    figure: 'timber-tapered', title: 'Beam with two slopes',
+    labels: { q: 'q', hs: 'h_a', h1: 'h_b', l: 'l' },
+    caption: 'The bending stress is largest between the support and midspan, not at the deepest section.',
+  },
+  'mechanical/J-6302': {
+    figure: 'timber-mono-slope', title: 'Beam with one slope',
+    labels: { P: 'P_k', c: 'c', ha: 'h_a', hb: 'h_b', l: 'l' },
+    caption: 'The rule replaces it with a beam of even depth that sags as much.',
+  },
+  'mechanical/J-6303': {
+    figure: 'timber-curved-beam', title: 'Pitched beam with a curve below',
+    labels: { w: 'q_k', dc: 'h_b', de: 'h_a', R: 'R', T: 'θ_T', L: 'l' },
+    caption: 'The moment opens the curve and pulls the layers apart near midspan.',
+  },
+  'mechanical/J-6305': {
+    figure: 'timber-top-notch', title: 'Notch on the pressed side at a support',
+    labels: { V: 'V', D: 'h', D2: 'h_c', e: 'y_n' },
+    caption: 'A notch on the stretched side, cut from below, is far worse because the wood can split at its corner.',
+  },
+  'mechanical/J-7006': {
+    figure: 'timber-stagger', title: 'Two staggered rows',
+    labels: { a: 'a', s: 's_b', d: 'd' },
+    caption: 'When the stagger is less than four times the distance of the rows, both rows count as one.',
+  },
+  'mechanical/J-7007': {
+    figure: 'timber-many-members', title: 'One bolt through four members',
+    labels: { F: 'F', t: 't', d: 'd' },
+    caption: 'Four members make three shear planes. Each plane is checked, and the weakest one counts for all.',
+  },
+  'mechanical/J-7011': {
+    figure: 'timber-bolt-group', title: 'Bolts in a row',
+    labels: { F: 'F', Am: 'A_m', As: 'A_s' },
+    caption: 'The first and the last bolt of a row carry the most.',
+  },
+  'mechanical/J-7012': {
+    figure: 'timber-shear-plate', title: 'Shear plate in the face of a member',
+    labels: { a: 'θ', t: 't' },
+    caption: 'The dashed line follows the grain. The plate is weakest when the force acts across it.',
+  },
+  'mechanical/J-7014': {
+    figure: 'timber-net-holes', title: 'Staggered holes in a tension member',
+    labels: { b: 'b', x: 'x', y: 'y', d: 'd_0' },
+    caption: 'Holes that stand close together along the member count as if they lay in one section.',
+  },
+  'mechanical/J-9003': {
+    figure: 'timber-fire-member', title: 'Section that is left after the fire',
+    labels: { b: 'b_t', h: 'h_t', N: 'N', M: 'M' },
+    caption: 'The char keeps the inside cool, so the wood in the middle keeps its strength.',
+  },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',
     labels: { V: 'V', M: 'M', a: 'a', b: 'b', c: 'c', Rv: 'R_v', Rh: 'R_h', Z: 'Z' },
@@ -14764,6 +15229,211 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { ug: 'Q_G', B: 'Q_W', Z2: 'c_1' },
     caption: 'What the water loses leaves with the air at the top.',
   },
+  'mechanical/X-1507': {
+    figure: 'ammonia-share', title: 'Free ammonia over the pH',
+    labels: { f: 'f' },
+    caption: 'Below pH 7 almost all of it is ammonium, above pH 11 almost all is free. Warm water shifts the curve to a lower pH.',
+  },
+  'mechanical/X-3004': {
+    figure: 'stepped-column', title: 'Column with two diameters',
+    labels: { D: 'D', Ds: 'D_s', h1: 'h', h2: 'h' },
+    caption: 'The section with the most vapour decides the diameter of a straight shell.',
+  },
+  'mechanical/X-4009': {
+    figure: 'packing-loads', title: 'Where the methods differ',
+    labels: { uF: 'u_1' },
+    caption: 'Each method puts the flooding point at another velocity, and the pressure loss with it.',
+  },
+  'mechanical/X-4101': {
+    figure: 'packed-tower', title: 'Transfer in a random packing',
+    labels: { D: 'D', ug: 'm_V', B: 'm_L' },
+    caption: 'Only the wetted part of the surface takes part in the transfer.',
+  },
+  'mechanical/X-6111': {
+    figure: 'packed-tower', title: 'Exhaust air washed with a liquid',
+    labels: { ug: 'G', B: 'L', Z1: 'y_1' },
+    caption: 'The less the vapour likes the liquid, the more liquid must be pumped.',
+  },
+  'mechanical/X-6203': {
+    figure: 'glycol-contactor', title: 'Glycol against dew point',
+    labels: { w1: 'w', W2: 't_r' },
+    caption: 'The gas leaves in contact with the lean glycol, so its strength sets the dew point.',
+  },
+  'mechanical/X-6204': {
+    figure: 'glycol-contactor', title: 'Dryer with triethylene glycol',
+    labels: { W1: 'W_1', W2: 'W_2', w1: 'w_1', w2: 'w_2' },
+    caption: 'The water that the gas loses thins the glycol.',
+  },
+  'mechanical/X-6205': {
+    figure: 'glycol-contactor', title: 'Trays of a glycol contactor',
+    labels: { W1: 'W_1', W2: 'W_2', w1: 'w' },
+    caption: 'More trays save glycol, but the lean strength limits the dryness.',
+  },
+  'mechanical/X-6301': {
+    figure: 'packed-tower', title: 'Water stripped with air',
+    labels: { D: 'D', H: 'Z', ug: 'Q_G', B: 'Q_W' },
+    caption: 'Water and air flow against each other; the height is that of a transfer unit times their number.',
+  },
+  'mechanical/X-6302': {
+    figure: 'tray-stripper', title: 'Low stripper with sieve trays',
+    labels: { c1: 'c_1', c2: 'c_2', QG: 'Q_G', pt: 'p_t' },
+    caption: 'The blower must overcome the water on all trays.',
+  },
+  'mechanical/X-6304': {
+    figure: 'packed-tower', title: 'Ammonia stripped with air',
+    labels: { ug: 'Q_G', B: 'Q_W' },
+    caption: 'Only free ammonia passes into the air, so the pH must be high all the way down.',
+  },
+  'mechanical/X-1409': {
+    figure: 'steam-still', title: 'Oil boiling with water',
+    labels: { ts: 't_3', P: 'P' },
+    caption: 'Water and hydrocarbon press together against the total pressure, so both boil below the boiling point of each.',
+  },
+  'mechanical/X-2003': {
+    figure: 'tray-column', title: 'Stages from one formula',
+    labels: { F: 'x_F', Dd: 'x_D', R: 'R', N: 'N' },
+    caption: 'Above and below the feed the stages are counted without drawing the steps.',
+  },
+  'mechanical/X-2203': {
+    figure: 'batch-still', title: 'Still without a column',
+    labels: { W0: 'z_i', xW: 'x_1', xD: 'y_1' },
+    caption: 'The light components leave first, so the still grows heavier.',
+  },
+  'mechanical/X-2302': {
+    figure: 'decanter-columns', title: 'Two columns and a decanter',
+    labels: { F: 'F', V1: 'V_1', V2: 'V_2', L1: 'L_1', L2: 'L_2', B1: 'B_1', B2: 'B_2', x1: 'x_1', x2: 'x_2' },
+    caption: 'The decanter crosses the azeotrope, and each column boils out one pure product. Drawn with the feed to the decanter.',
+  },
+  'mechanical/X-2408': {
+    figure: 'short-path', title: 'Free evaporation of two substances',
+    labels: { p: 'p_1' },
+    caption: 'Light molecules leave the film faster than heavy ones at the same pressure.',
+  },
+  'mechanical/X-4010': {
+    figure: 'packed-beds', title: 'Pressure from bed to bed',
+    labels: { P0: 'P_0', h: 'h_i', p1: 'p_1', p2: 'p_2', Pn: 'P_n', dp: 'Δ p_t' },
+    caption: 'In a vacuum column the thin gas at the top causes most of the loss.',
+  },
+  'mechanical/X-4109': {
+    figure: 'uneven-liquid', title: 'Two parts side by side',
+    labels: { a: 'a', r1: 'r_1', r2: 'r_2', f1: 'φ_1', f2: 'φ_2' },
+    caption: 'The gas from the poor part leaves with more solute, and the rich part cannot make up for it.',
+  },
+  'mechanical/X-4205': {
+    figure: 'chimney-tray', title: 'Collector with risers',
+    labels: { D: 'D', d: 'd_r', hr: 'h_r', hL: 'h_L', ug: 'u_r', QL: 'Q_L' },
+    caption: 'The liquid must stay below the top of the risers.',
+  },
+  'mechanical/X-5004': {
+    figure: 'parallel-flow', title: 'Gas and liquid run the same way',
+    labels: { G: 'G', L: 'L', y1: 'y_1', x1: 'x_1', y2: 'y_a', x2: 'x_2', N: 'N' },
+    caption: 'Both contents run towards equilibrium, so a taller bed soon brings nothing more.',
+  },
+  'mechanical/X-5006': {
+    figure: 'two-towers', title: 'Two towers in series',
+    labels: { G: 'G', N1: 'N_1', N2: 'N_2', f1: 'φ_m', f2: 'φ_s', L1: 's_1' },
+    caption: 'Fresh liquid to each tower needs no transfer pump, but leaves more solute than counterflow.',
+  },
+  'mechanical/X-5103': {
+    figure: 'two-films', title: 'Coefficient of the liquid side',
+    labels: { kl: 'k_L', d: 'δ' },
+    caption: 'Three pictures of the surface give the same coefficient with a film thickness, a contact time or a rate of renewal.',
+  },
+  'mechanical/X-2013': {
+    figure: 'tray-column', title: 'Trays against heat',
+    labels: { F: 'x_F', Dd: 'x_D', R: 'R_b', N: 'N' },
+    caption: 'More reflux saves trays but costs heat; the sum has a flat lowest point a little above the least reflux.',
+  },
+  'mechanical/X-2210': {
+    figure: 'batch-still', title: 'One batch after the other',
+    labels: { W0: 'W_0', R: 'R', V: 'V', tau: 't_D' },
+    caption: 'The time of distillation follows from the vapour that the product and its reflux need.',
+  },
+  'mechanical/X-3303': {
+    figure: 'valve-rows', title: 'Valves in shifted rows',
+    labels: { t: 't', tr: 't_r', tn: 't_n', d0: 'd_0', Aa: 'A_a' },
+    caption: 'Each valve takes an area of pitch times distance between the rows.',
+  },
+  'mechanical/X-4203': {
+    figure: 'holed-inlet-pipe', title: 'Closed pipe with holes',
+    labels: { up: 'u_p', uh: 'u_h', Dp: 'D_p', dpb: 'Δ p_b' },
+    caption: 'The velocity turns into pressure towards the closed end, so the last holes give the most gas.',
+  },
+  'mechanical/X-6009': {
+    figure: 'flash-chain', title: 'Rich solvent in flash stages',
+    labels: { m0: 'L', V1: 'G_1', V2: 'G_2', V3: 'G_3', me: 'x_L' },
+    caption: 'At each lower pressure more gas leaves the solvent; the last pressure decides how lean it gets.',
+  },
+  'mechanical/X-6109': {
+    figure: 'scrubber-loop', title: 'Scrubber with a soluble alkali',
+    labels: { G: 'm_1', A: 'm_R', W: 'm_B' },
+    caption: 'The salts leave with the bleed, which sets the strength of the solution.',
+  },
+  'mechanical/X-6306': {
+    figure: 'vacuum-tower', title: 'Two stages under vacuum',
+    labels: { QW: 'Q_W', p1: 'c_1', p2: 'c_2', Q1: 'Q_1', Q2: 'Q_2', cE: 'c_E' },
+    caption: 'The first pump takes most of the gas at a higher pressure, so the second one stays small.',
+  },
+  'mechanical/X-7005': {
+    figure: 'gravity-reflux', title: 'Reflux without a pump',
+    labels: { mR: 'm_R', h: 'h', d: 'd', dpc: 'Δ p_C' },
+    caption: 'The height makes up for the pressure loss of condenser, pipe and valve.',
+  },
+  'mechanical/X-7104': {
+    figure: 'paired-columns', title: 'Vapour of one column heats the other',
+    labels: { P1: 'P_1', P2: 'P_2', tC1: 't_C1', tR1: 't_R1', tC2: 't_C2', tR2: 't_R2', Q: 'Q' },
+    caption: 'The heat is used twice: steam goes only to the column at high pressure.',
+  },
+  'mechanical/X-7106': {
+    figure: 'side-reboiler', title: 'Heat at two levels',
+    labels: { F: 'x_F', xI: 'x_I', sQ: 's_Q', tI: 't_I', tE: 't_E' },
+    caption: 'The side reboiler takes cheaper heat; the section below it runs with less vapour. Drawn for a reboiler.',
+  },
+  'mechanical/X-7206': {
+    figure: 'tray-column', title: 'Products of a running column',
+    labels: { F: 'z_F', Dd: 'x_1' },
+    caption: 'Drawing more distillate moves both contents, and the separation factor ties them together.',
+  },
+  'mechanical/X-7302': {
+    figure: 'tray-column', title: 'Streams of a column test',
+    labels: { F: 'F', Dd: 'D' },
+    caption: 'Feed and products must fit both balances; the measured values are moved as little as possible.',
+  },
+  'mechanical/X-1210': {
+    figure: 'consistency-areas', title: 'Areas that must cancel out',
+    labels: { ap: 'A_p', an: 'A_n', g0: 'g_0', g1: 'g_1', xi: 'x_i' },
+    caption: 'The area above the axis and the one below it are equal when the data obey the equation of Gibbs and Duhem.',
+  },
+  'mechanical/X-2207': {
+    figure: 'batch-still', title: 'Total reflux with a full drum',
+    labels: { W0: 'W_0', V: 'V', D: 'H', xD: 'x_1', R: 'V' },
+    caption: 'The drum is emptied only when the column has become steady.',
+  },
+  'mechanical/X-2306': {
+    figure: 'extractive-column', title: 'Solvent enters above the feed',
+    labels: { S: 'S', F: 'F', D: 'D', R: 'R', B: 'B', NU: 'N_U', NL: 'N_L' },
+    caption: 'The solvent runs down the whole column and leaves with the heavy component.',
+  },
+  'mechanical/X-3304': {
+    figure: 'two-pass-tray', title: 'Tray with two passes, from above',
+    labels: { D: 'D', bs: 'b_s', bc: 'b_c', ls: 'l_s', lc: 'l_c', lF: 'l_F' },
+    caption: 'The liquid runs from the centre to both sides, and on the next tray back to the centre.',
+  },
+  'mechanical/X-3305': {
+    figure: 'draining-tray', title: 'Liquid runs out after a shutdown',
+    labels: { h0: 'h_0', h1: 'h_1', dh: 'd_h', A: 'A' },
+    caption: 'The speed falls with the root of the depth, so the last millimetres take long.',
+  },
+  'mechanical/X-5206': {
+    figure: 'packed-tower', title: 'Bed with caustic soda',
+    labels: { H: 'Z', B: 'u_L', ug: 'G', Z1: 'y_1', Z2: 'y_2' },
+    caption: 'The caustic soda enters at the top and is weakest where the gas is richest.',
+  },
+  'mechanical/X-7204': {
+    figure: 'profile-shift', title: 'Profiles at three draws',
+    labels: { nC: 'n_C', a: 't_M', b: 't_L', tC: 't_C' },
+    caption: 'Where the profile is steep, a small change of the draw moves the temperature most.',
+  },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',
     labels: { D: 'D', Ht: 'H_t', v: 'u_n' },
@@ -16408,5 +17078,320 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'pulley-disc-bending', title: 'Pulley with two flat end discs',
     labels: { F2: 'F', a: 'a', b: 'b', d: 'd', Dh: 'D_h', Di: 'D_i', t: 't' },
     caption: 'Each disc brings half of F to the shaft. The dashed line is the bent shaft, drawn much too deep. It tilts the hubs and bends the discs.',
+  },
+  'mechanical/Y-1004': {
+    figure: 'facing-disc', title: 'Facing towards the centre',
+    labels: { D1: 'D_1', Dg: 'D_g', D2: 'D_2', n: 'n_1', f: 'f' },
+    caption: 'Outside the shaded core the cutting speed is held; inside it the spindle is at its limit and the speed drops.',
+  },
+  'mechanical/Y-1105': {
+    figure: 'rake-planes', title: 'One face, four slopes',
+    labels: { k: 'κ', gx: 'γ_x', gy: 'γ_y', go: 'γ_o', la: 'λ' },
+    caption: 'All four angles describe the same flat face; two of them fix the others.',
+  },
+  'mechanical/Y-1307': {
+    figure: 'flank-wear-curve', title: 'Wear over time',
+    labels: { Vx: 'V_x', T: 'T' },
+    caption: 'The tool life is read where the line between two readings crosses the limit.',
+  },
+  'mechanical/Y-2009': {
+    figure: 'parting-blade', title: 'Blade in the bar',
+    labels: { w: 'w', f: 'f', D: 'D', n: 'n' },
+    caption: 'The blade cuts over its full width; near the centre the cutting speed falls to nothing.',
+  },
+  'mechanical/Y-2402': {
+    figure: 'broach-teeth', title: 'Teeth in the cut',
+    labels: { l: 'L', p: 'p' },
+    caption: 'All chip of a tooth has to stay in the gullet until the tooth leaves the work.',
+  },
+  'mechanical/Y-2404': {
+    figure: 'shaper-stroke', title: 'One double stroke',
+    labels: { Lw: 'L_w', le: 'l_e', Ls: 'L_s', vc: 'v_c', vr: 'v_r' },
+    caption: 'Only the way forward cuts; the faster the way back, the less time is lost.',
+  },
+  'mechanical/Y-3006': {
+    figure: 'grit-chip-room', title: 'Room between the grits',
+    labels: { sg: 's_g', hg: 'h_g', vs: 'v_s', vw: 'v_w' },
+    caption: 'If the chips do not fit between the grits, the wheel loads up and burns the work.',
+  },
+  'mechanical/Y-3008': {
+    figure: 'grinding-heat', title: 'Heat in the contact',
+    labels: { q: 'q', lc: 'l_c', ae: 'a_e', vw: 'v_w', Tm: 'T_m' },
+    caption: 'The heat is taken as a triangle over the contact that moves along the work.',
+  },
+  'mechanical/Y-3103': {
+    figure: 'peen-dents', title: 'Dents after one and after many passes',
+    labels: { C1: 'C_1', CN: 'C_N' },
+    caption: 'Each pass covers the same share of what is still free, so full coverage is never quite reached.',
+  },
+  'mechanical/Y-3104': {
+    figure: 'almen-curve', title: 'Arc height of the strips',
+    labels: { ts: 't_s', Is: 'I_s', he: 'h_e' },
+    caption: 'Saturation is the time after which twice the time adds a tenth to the arc height.',
+  },
+  'mechanical/Y-3202': {
+    figure: 'spark-circuit', title: 'Circuit and voltage of the capacitor',
+    labels: { U0: 'U_0', Rc: 'R_c', C: 'C', Uc: 'U_c', Ud: 'U_d', tc: 't_c' },
+    caption: 'The energy of the capacitor goes into one spark; then it is charged again.',
+  },
+  'mechanical/Y-3206': {
+    figure: 'ecm-gap', title: 'Tool and work',
+    labels: { vf: 'f', s: 'h_1', U: 'U' },
+    caption: 'A wide gap dissolves slowly and closes, a narrow one dissolves fast and opens, until both meet at the steady gap.',
+  },
+  'mechanical/Y-3301': {
+    figure: 'grain-dent', title: 'Dent of one grain',
+    labels: { dg: 'd_g', de: 'δ', v: 'v' },
+    caption: 'The energy of the grain is used up by the dent; brittle work breaks out further than the dent.',
+  },
+  'mechanical/Y-3302': {
+    figure: 'ultrasonic-slurry', title: 'Tool, slurry and work',
+    labels: { F: 'F', a0: 'a_0', dg: 'd_g' },
+    caption: 'The force splits over the grains; a hard work and a soft tool take different dents.',
+  },
+  'mechanical/Y-3304': {
+    figure: 'water-intensifier', title: 'Double-acting intensifier',
+    labels: { po: 'p_o', pw: 'p_w', D: 'D', d: 'd', s: 's' },
+    caption: 'The pressure grows by the ratio of the ring around the plunger to the plunger itself.',
+  },
+  'mechanical/Y-3403': {
+    figure: 'plasma-bevel', title: 'Bevel cut',
+    labels: { s: 's', b: 'b', be: 'β' },
+    caption: 'For a bevel the length of the cut face counts, not the thickness of the plate.',
+  },
+  'mechanical/Y-4007': {
+    figure: 'lathe-centres-forces', title: 'Forces on a shaft between centres',
+    labels: { Fc: 'F_c', Fa: 'F_a', Vh: 'V_h', Vt: 'V_t', x: 'x', L: 'L', K: 'K', D: 'D' },
+    caption: 'The closer the tool is to the tailstock, the more of the cut the tailstock carries.',
+  },
+  'mechanical/Y-5015': {
+    figure: 'die-stations-plan', title: 'Stations under the slide',
+    labels: { Fi: 'F_i', xi: 'x_i', F: 'F', xc: 'x_c', a: 'a', b: 'b' },
+    caption: 'The sum of the forces acts at the load centre; the die should be shifted until this point lies under the middle of the press.',
+  },
+  'mechanical/Y-5103': {
+    figure: 'bottoming-die', title: 'Bend at the bottom of the stroke',
+    labels: { Fc: 'F_c', w: 'w', p: 'p' },
+    caption: 'The width counts as seen along the stroke, not along the slope.',
+  },
+  'mechanical/Y-5111': {
+    figure: 'brake-bending', title: 'Ram and bed under load',
+    labels: { b: 'b', Lr: 'L_r', Lb: 'L_b', dr: 'δ_r', db: 'δ_b' },
+    caption: 'Only the bend between the middle and the ends of the part has to be made up by crowning.',
+  },
+  'mechanical/Y-5208': {
+    figure: 'ironing-pass', title: 'Wall in the ironing die',
+    labels: { t0: 't_0', t1: 't_1', al: 'α', Fp: 'F_p' },
+    caption: 'The punch rubs along with the wall and carries part of the load through the die.',
+  },
+  'mechanical/Y-5210': {
+    figure: 'stroke-work-area', title: 'Work of a stroke',
+    labels: { Fm: 'F_m', Wf: 'W_f' },
+    caption: 'The rectangle with the mean force has the same area as the curve.',
+  },
+  'mechanical/Y-5304': {
+    figure: 'shear-spin-cone', title: 'Blank and cone',
+    labels: { t0: 't_0', t1: 't_1', al: 'α' },
+    caption: 'Every ring keeps its distance from the axis; a steeper cone gets a thinner wall.',
+  },
+  'mechanical/Y-5306': {
+    figure: 'tube-in-square-die', title: 'Tube in the die',
+    labels: { p: 'p_c', rc: 'r_c' },
+    caption: 'The flat sides lie against the die early; the corner needs by far the highest pressure.',
+  },
+  'mechanical/Y-5308': {
+    figure: 'tube-seal-plunger', title: 'End of the tube',
+    labels: { Fa: 'F_a', p: 'p', lg: 'l_g', Fc: 'F_c' },
+    caption: 'The plunger works against the pressure, the friction in the guide and the wall itself.',
+  },
+  'mechanical/Y-5309': {
+    figure: 'stretch-over-block', title: 'Sheet over a block',
+    labels: { R: 'R', ph: 'φ', Fg: 'F_g', F0: 'F_0' },
+    caption: 'Friction on the block leaves the crown with the smallest pull and the least stretch.',
+  },
+  'mechanical/Y-5504': {
+    figure: 'shell-flat-ends', title: 'Shell with flat ends',
+    labels: { Di: 'D_i', lf: 'l_f', ep: 'e_p' },
+    caption: 'The dashed circle is the wanted shape; the flat ends leave a peak at the seam.',
+  },
+  'mechanical/Y-5509': {
+    figure: 'section-three-rolls', title: 'Bar between three rolls',
+    labels: { F: 'F', Fo: 'F_o', L: 'L' },
+    caption: 'Under load the bar must be bent tighter than wanted because it springs back.',
+  },
+  'mechanical/Y-6010': {
+    figure: 'press-force-curve', title: 'Allowed force over the stroke',
+    labels: { Fn: 'F_n', Fa: 'F_a', F: 'F', s: 's', sn: 's_n' },
+    caption: 'The point of the job must lie below the curve.',
+  },
+  'mechanical/Y-6108': {
+    figure: 'roll-crown-sag', title: 'Rolls bend apart',
+    labels: { b: 'b', L: 'L', D: 'D' },
+    caption: 'A crown ground on the rolls makes up for the bend at one force only.',
+  },
+  'mechanical/Y-6205': {
+    figure: 'extrusion-container', title: 'Billet, container and die',
+    labels: { F: 'F', D0: 'D_b', L: 'L_b', A1: 'A' },
+    caption: 'The last piece of the billet, the butt, stays in the container and is cut off.',
+  },
+  'mechanical/Y-6209': {
+    figure: 'tube-plug-die', title: 'Tube between die and plug',
+    labels: { t0: 't_0', t1: 't_1', al: 'α', F: 'F' },
+    caption: 'Friction at a plug that stands still adds to the pull; a mandrel that moves along takes some of it away.',
+  },
+  'mechanical/Y-6306': {
+    figure: 'oil-in-pores', title: 'Oil between the grains',
+    labels: { Po: 'P_o', Pc: 'P_c' },
+    caption: 'Weighing tells how much of the pore space the oil can reach.',
+  },
+  'mechanical/Y-1108': {
+    figure: 'oblique-edge', title: 'Inclined edge from above',
+    labels: { b: 'b', i: 'i', h: 'η', Fc: 'F_c', Fr: 'F_r' },
+    caption: 'The edge is turned from the square to the cutting motion, so the chip pushes the tool sideways.',
+  },
+  'mechanical/Y-2403': {
+    figure: 'broach-tooth', title: 'Tooth of a broach',
+    labels: { h: 'h', t: 't', q: 'q', fz: 'f_z', s: 'σ' },
+    caption: 'The force at the edge bends the tooth; the stress is largest at the root.',
+  },
+  'mechanical/Y-3012': {
+    figure: 'centreless-contacts', title: 'Three contacts of the work',
+    labels: { h: 'h', dw: 'd_w', ds: 'd_s', dr: 'd_r', g: 'γ' },
+    caption: 'Work above the line of the wheel centres turns an error into one of another shape, which rounds it off.',
+  },
+  'mechanical/Y-4104': {
+    figure: 'three-pads', title: 'Pads from above',
+    labels: { N1: 'N_1', N2: 'N_2', N3: 'N_3', F: 'F', xc: 'x_c', yc: 'y_c' },
+    caption: 'As long as the sum of the forces falls inside the triangle, every pad carries load.',
+  },
+  'mechanical/Y-4207': {
+    figure: 'magnetic-chuck', title: 'Flux through the work',
+    labels: { t: 't', wp: 'w_p', B: 'B', Fs: 'F_s', Fm: 'F_m' },
+    caption: 'The flux must pass sideways through the work; a thin part is saturated and holds less.',
+  },
+  'mechanical/Y-5202': {
+    figure: 'box-blank', title: 'Box and blank from above',
+    labels: { A: 'A', B: 'B', a: 'a', b: 'b', R: 'R', rc: 'r_c' },
+    caption: 'Walls are folded out straight; each corner gets an arc with the area of a quarter cup.',
+  },
+  'mechanical/Y-5302': {
+    figure: 'hole-flange', title: 'Hole with a collar',
+    labels: { d0: 'd_0', D: 'd_1', t: 't' },
+    caption: 'All the metal between the pilot hole and the collar is stretched to the size of the collar.',
+  },
+  'mechanical/Y-5303': {
+    figure: 'sheet-dome', title: 'Dome from a clamped sheet',
+    labels: { a: 'a', h: 'h', t: 't', t0: 't_0', p: 'p', R: 'R' },
+    caption: 'No sheet flows in from the rim, so the dome is paid for by its thickness.',
+  },
+  'mechanical/Y-5305': {
+    figure: 'shear-spin-cone', title: 'Blank and cone',
+    labels: { t0: 't_0', t1: 't', al: 'α' },
+    caption: 'The work of the shear in each ring comes from the drive of the spindle.',
+  },
+  'mechanical/Y-5405': {
+    figure: 'hill-locus', title: 'Yield loci',
+    labels: { sx: 'σ_x', sy: 'σ_y', s0: 'σ_0', sb: 'σ_b' },
+    caption: 'A large r value pushes the locus out where both stresses pull.',
+  },
+  'mechanical/Y-5507': {
+    figure: 'tube-springback', title: 'In the tool and after release',
+    labels: { R: 'R', D: 'D', dth: 'Δθ' },
+    caption: 'Released, the tube opens and its radius grows.',
+  },
+  'mechanical/Y-5510': {
+    figure: 'roll-forming-flower', title: 'Leg folded over five stands',
+    labels: { a: 'a', H: 'H', L: 'L', d: 'd' },
+    caption: 'The edge runs a longer way than the bend line and is stretched by the difference.',
+  },
+  'mechanical/Y-5511': {
+    figure: 'sheet-leveller', title: 'Sheet between the rolls',
+    labels: { T: 'T', dl: 'δ', F: 'F' },
+    caption: 'Each roll bends the sheet the other way, past its yield point.',
+  },
+  'mechanical/Y-6204': {
+    figure: 'can-extrusion', title: 'Can, punch and die',
+    labels: { D: 'D', d: 'd', H: 'H', s: 's', F: 'F' },
+    caption: 'The metal under the punch can only escape upwards and becomes the wall.',
+  },
+  'mechanical/Y-6302': {
+    figure: 'heckel-line', title: 'Samples on a straight line',
+    labels: { p: 'p', A: 'A_H', k: 'k_H' },
+    caption: 'At low pressure the grains only slide together, and the points lie off the line.',
+  },
+  'mechanical/Y-7102': {
+    figure: 'thin-wall-fill', title: 'Metal in a thin wall',
+    labels: { s: 's', l: 'l', v: 'v', Td: 'T_d', Tm: 'T_m' },
+    caption: 'Both faces take heat while the metal runs; it must reach the end before it freezes.',
+  },
+  'mechanical/Y-8007': {
+    figure: 'temper-softening', title: 'Softening of martensite',
+    labels: { HV: 'HV', HVq: 'HV_q', T: 'T' },
+    caption: 'The curve ends at 400 °C, where other processes take over.',
+  },
+  'mechanical/Y-8105': {
+    figure: 'layer-growth', title: 'Depth over time',
+    labels: { x1: 'x_1', t1: 't_1', x: 'x', t: 't' },
+    caption: 'Twice the depth takes four times as long; a hotter job grows faster.',
+  },
+  'mechanical/Y-9407': {
+    figure: 'regular-marks', title: 'Regular marks of the same height',
+    labels: { Rt: 'R_t' },
+    caption: 'The same height gives a different Ra for each shape.',
+  },
+  'mechanical/Y-2208': {
+    figure: 'deep-hole-drill', title: 'Way of the coolant',
+    labels: { d: 'd', L: 'L', Q: 'Q', vf: 'v_f' },
+    caption: 'The narrow duct takes the pressure; the flute needs enough speed to carry the chips.',
+  },
+  'mechanical/Y-2309': {
+    figure: 'thread-roll-dies', title: 'Blank between two dies',
+    labels: { dk: 'd_k', P: 'P_x', T: 'T_x', v: 'v' },
+    caption: 'Every half turn the other die meets the ridge and presses it a little deeper.',
+  },
+  'mechanical/Y-2503': {
+    figure: 'hob-chip-comma', title: 'Chip between two passes of the tooth',
+    labels: { fa: 'f_a', T: 'T', hx: 'h_x' },
+    caption: 'Each turn of the gear moves the hob on by the feed; the chip lies between the two arcs.',
+  },
+  'mechanical/Y-3402': {
+    figure: 'beam-focus', title: 'Lens and focus',
+    labels: { D: 'D', f: 'f', d0: 'd_f', z: 'z', d: 'd' },
+    caption: 'A wide beam at the lens gives a small focus with little depth.',
+  },
+  'mechanical/Y-4008': {
+    figure: 'hollow-shank-seat', title: 'Shank in the spindle',
+    labels: { d: 'd', di: 'd_i', D: 'D', L: 'L', F: 'F_d' },
+    caption: 'At speed the wide spindle grows more than the thin shank, and the seat loses its interference.',
+  },
+  'mechanical/Y-5013': {
+    figure: 'fine-blanking', title: 'Three forces on the sheet',
+    labels: { Fs: 'F_s', Fr: 'F_r', Fc: 'F_c', t: 't' },
+    caption: 'The ring and the counter punch keep the sheet under pressure, so it shears without a crack.',
+  },
+  'mechanical/Y-5014': {
+    figure: 'sheared-edge', title: 'Zones of the cut edge',
+    labels: { t: 't', hr: 'h_r', hb: 'h_b', hf: 'h_f', hg: 'h_g', th: 'θ_f' },
+    caption: 'The smooth band is sheared; below it the sheet has cracked.',
+  },
+  'mechanical/Y-6011': {
+    figure: 'hot-stress-curves', title: 'Flow stress of steel 43CrNi',
+    labels: { s: 'σ', T: 'T' },
+    caption: 'Drawn with the constants of the source: a hotter and slower pass needs less force.',
+  },
+  'mechanical/Y-6103': {
+    figure: 'sticking-roll-hill', title: 'Pressure on the arc of contact',
+    labels: { h1: 'h_1', h2: 'h_2', hn: 'h_n', pm: 'p_m', l: 'l' },
+    caption: 'Drawn for strip from 10 to 7 mm. Friction points to the neutral point from both sides.',
+  },
+  'mechanical/Y-6203': {
+    figure: 'rod-extrusion-die', title: 'Punch, billet and die',
+    labels: { F: 'F', D: 'D', d: 'd', a: 'α', L: 'L' },
+    caption: 'A steep cone shears the metal, a slim one rubs on a long wall; the best angle lies between.',
+  },
+  'mechanical/Y-8104': {
+    figure: 'probe-carbon-curve', title: 'Voltage and carbon',
+    labels: { E: 'E', Cp: 'C_p' },
+    caption: 'A few millivolts more mean much more carbon.',
   },
 };

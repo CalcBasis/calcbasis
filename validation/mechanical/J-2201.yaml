@@ -1,0 +1,163 @@
+calculation: mechanical/J-2201
+cases:
+- id: J-2201-V1
+  title: Tank of 4 m with 1.5 m of water
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 5.3.1 and the
+    ring equation
+  inputs:
+    depth: 1.5 m
+    diameter: 4 m
+    thickness: 370 mm
+    strength: 0.19 MPa
+  expect:
+    no_warnings: true
+    results:
+      tension:
+        value: 45.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      resistance:
+        value: 70.3
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.640113798
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 236.842105
+        unit: mm
+        rel_tol: 1.0e-06
+      permitted_depth:
+        value: 2.34333333
+        unit: m
+        rel_tol: 1.0e-06
+      pressure:
+        value: 22.5
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: J-2201-brine
+  title: Heavier liquid and another load factor
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 5.3.1 and the
+    ring equation
+  inputs:
+    depth: 1.2 m
+    diameter: 3 m
+    thickness: 240 mm
+    strength: 0.16 MPa
+    liquid_weight: 11.5 kN/m**3
+    load_factor: 1.3
+  expect:
+    no_warnings: true
+    results:
+      tension:
+        value: 26.91
+        unit: kN/m
+        rel_tol: 1.0e-06
+      resistance:
+        value: 38.4
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.70078125
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 168.1875
+        unit: mm
+        rel_tol: 1.0e-06
+      permitted_depth:
+        value: 1.71237458
+        unit: m
+        rel_tol: 1.0e-06
+      pressure:
+        value: 17.94
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: J-2201-limit
+  title: Depth right at the resistance
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 5.3.1 and the
+    ring equation
+  inputs:
+    depth: 2.3433333333333333 m
+    diameter: 4 m
+    thickness: 370 mm
+    strength: 0.19 MPa
+  expect:
+    no_warnings: true
+    results:
+      tension:
+        value: 70.3
+        unit: kN/m
+        rel_tol: 1.0e-06
+      resistance:
+        value: 70.3
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 370.0
+        unit: mm
+        rel_tol: 1.0e-06
+      permitted_depth:
+        value: 2.34333333
+        unit: m
+        rel_tol: 1.0e-06
+      pressure:
+        value: 35.15
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: J-2201-over
+  title: Too much water
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 5.3.1 and the
+    ring equation
+  inputs:
+    depth: 3 m
+    diameter: 6 m
+    thickness: 370 mm
+    strength: 0.16 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      tension:
+        value: 135.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      resistance:
+        value: 59.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.28040541
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 843.75
+        unit: mm
+        rel_tol: 1.0e-06
+      permitted_depth:
+        value: 1.31555556
+        unit: m
+        rel_tol: 1.0e-06
+      pressure:
+        value: 45.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: J-2201-zero
+  title: No thickness
+  kind: reject
+  source: ''
+  inputs:
+    depth: 1 m
+    diameter: 3 m
+    thickness: 0 mm
+    strength: 0.19 MPa
+  expect_error: out_of_scope

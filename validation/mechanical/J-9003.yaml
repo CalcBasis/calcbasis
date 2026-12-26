@@ -1,0 +1,359 @@
+calculation: mechanical/J-9003
+cases:
+- id: J-9003-V1
+  title: Beam of 250 by 600 mm, one hour, held by the floor
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 7.1
+  inputs:
+    time: 1 h
+    width: 250 mm
+    depth: 600 mm
+    exposure: three
+    moment: 120 kN*m
+    bending_strength_k: 28 MPa
+    volume_factor: 0.92
+  expect:
+    no_warnings: true
+    results:
+      effective_rate:
+        value: 45.6
+        unit: mm/h
+        rel_tol: 1.0e-06
+      char_depth:
+        value: 45.6
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 158.8
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 554.4
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 8134777.73
+        unit: mm**3
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 14.7514787
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_limit:
+        value: 35.0336
+        unit: MPa
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.421066595
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9003-manual
+  title: Beam of 200 by 400 mm for one hour, fire on four sides
+  kind: published
+  source: 'Glulam design guide with Canadian timber (FPInnovations and Canada Wood, March 2025, in Chinese), chapter
+    4: 108.8 by 308.8 mm, stress 36.1 MPa from 62.5 kN·m'
+  inputs:
+    time: 1 h
+    width: 200 mm
+    depth: 400 mm
+    exposure: four
+    moment: 62.5 kN*m
+    bending_strength_k: 28 MPa
+    volume_factor: 0.956
+  expect:
+    no_warnings: true
+    results:
+      effective_rate:
+        value: 45.6
+        unit: mm/h
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 108.8
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 308.8
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 1730000.0
+        unit: mm**3
+        rel_tol: 0.002
+      bending_stress:
+        value: 36.1
+        unit: MPa
+        rel_tol: 0.002
+- id: J-9003-tipping
+  title: Beam that can tip, half an hour
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 7.1
+  inputs:
+    time: 0.5 h
+    width: 200 mm
+    depth: 500 mm
+    exposure: three
+    moment: 70 kN*m
+    bending_strength_k: 28 MPa
+    modulus: 9500 MPa
+    volume_factor: 0.95
+    lateral_length: 6 m
+  expect:
+    no_warnings: true
+    results:
+      effective_rate:
+        value: 51.9107677
+        unit: mm/h
+        rel_tol: 1.0e-06
+      char_depth:
+        value: 25.9553839
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 148.089232
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 474.044616
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 5546393.37
+        unit: mm**3
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 12.6208142
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_limit:
+        value: 35.7282078
+        unit: MPa
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 0.93824075
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.353245095
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9003-column
+  title: Column, one hour on four sides
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 7.1
+  inputs:
+    time: 1 h
+    width: 300 mm
+    depth: 300 mm
+    exposure: four
+    force: 250 kN
+    compressive_strength_k: 22 MPa
+    modulus: 8000 MPa
+    effective_length_depth: 3.5 m
+    effective_length_width: 3.5 m
+  expect:
+    no_warnings: true
+    results:
+      effective_rate:
+        value: 45.6
+        unit: mm/h
+        rel_tol: 1.0e-06
+      char_depth:
+        value: 45.6
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 208.8
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 208.8
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 1517190.91
+        unit: mm**3
+        rel_tol: 1.0e-06
+      compression_stress:
+        value: 5.73428165
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 15.4818993
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.517443157
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.370386188
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9003-both
+  title: Column with a moment
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 7.1
+  inputs:
+    time: 1 h
+    width: 350 mm
+    depth: 400 mm
+    exposure: four
+    moment: 40 kN*m
+    force: 200 kN
+    bending_strength_k: 28 MPa
+    compressive_strength_k: 22 MPa
+    modulus: 8000 MPa
+    volume_factor: 0.95
+    lateral_length: 5 m
+    effective_length_depth: 3.5 m
+    effective_length_width: 3.5 m
+  expect:
+    no_warnings: true
+    results:
+      effective_rate:
+        value: 45.6
+        unit: mm/h
+        rel_tol: 1.0e-06
+      char_depth:
+        value: 45.6
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 258.8
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 308.8
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 4113084.25
+        unit: mm**3
+        rel_tol: 1.0e-06
+      compression_stress:
+        value: 2.50258267
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 21.1906724
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.7082444
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 9.72506217
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_limit:
+        value: 36.176
+        unit: MPa
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 0.992783434
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.302000298
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9003-two
+  title: Two hours, the longest time, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 7.1
+  inputs:
+    time: 2 h
+    width: 300 mm
+    depth: 600 mm
+    exposure: three
+    moment: 250 kN*m
+    bending_strength_k: 28 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      effective_rate:
+        value: 40.0564294
+        unit: mm/h
+        rel_tol: 1.0e-06
+      char_depth:
+        value: 80.1128587
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 139.774283
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 519.887141
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_modulus:
+        value: 6296427.01
+        unit: mm**3
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 39.7050581
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_limit:
+        value: 38.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.04267484
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9003-gone
+  title: The fire leaves nothing
+  kind: reject
+  source: ''
+  inputs:
+    time: 1 h
+    width: 90 mm
+    depth: 400 mm
+    moment: 5 kN*m
+    bending_strength_k: 28 MPa
+  expect_error: out_of_scope
+- id: J-9003-long
+  title: Three hours
+  kind: reject
+  source: ''
+  inputs:
+    time: 3 h
+    width: 200 mm
+    depth: 400 mm
+    moment: 5 kN*m
+    bending_strength_k: 28 MPa
+  expect_error: out_of_scope
+- id: J-9003-strength
+  title: Moment without a strength
+  kind: reject
+  source: ''
+  inputs:
+    time: 1 h
+    width: 200 mm
+    depth: 400 mm
+    moment: 5 kN*m
+  expect_error: missing_input
+- id: J-9003-stiffness
+  title: Column without a modulus
+  kind: reject
+  source: ''
+  inputs:
+    time: 1 h
+    width: 200 mm
+    depth: 400 mm
+    force: 50 kN
+    compressive_strength_k: 22 MPa
+    effective_length_width: 3 m
+  expect_error: missing_input

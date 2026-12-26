@@ -1,0 +1,102 @@
+calculation: mechanical/Y-2403
+cases:
+- id: Y-2403-V1
+  title: 0.05 mm rise
+  kind: hand_calculation
+  source: 200 N/mm; 6·200·4/16 = 300 MPa.
+  inputs:
+    rise: 0.05 mm
+    specific_force: 4000 MPa
+    tooth_height: 4 mm
+    root_thickness: 4 mm
+    allowable_stress: 450 MPa
+  expect:
+    no_warnings: true
+    results:
+      line_force:
+        value: 200.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      root_stress:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_rise:
+        value: 0.075
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2403-V2
+  title: Notch and tall tooth
+  kind: cross_check
+  source: Bending stress from the moment over the section modulus of 1 mm of tooth.
+  inputs:
+    rise: 0.05 mm
+    specific_force: 4000 MPa
+    tooth_height: 7 mm
+    root_thickness: 4 mm
+    stress_factor: 1.4
+  expect:
+    no_warnings: true
+    results:
+      root_stress:
+        value: 735.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-2403-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: A safety of 1.
+  inputs:
+    rise: 0.05 mm
+    specific_force: 4000 MPa
+    tooth_height: 4 mm
+    root_thickness: 4 mm
+    allowable_stress: 300 MPa
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_rise:
+        value: 0.05
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2403-B2
+  title: Short tooth, too weak
+  kind: boundary
+  source: Lower than its root is thick.
+  inputs:
+    rise: 0.05 mm
+    specific_force: 4000 MPa
+    tooth_height: 3 mm
+    root_thickness: 4 mm
+    allowable_stress: 200 MPa
+  expect:
+    warnings:
+    - short_tooth
+    - tooth_too_weak
+    results:
+      root_stress:
+        value: 225.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety:
+        value: 0.888888889
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2403-R1
+  title: No rise
+  kind: reject
+  source: Nothing is cut.
+  inputs:
+    rise: 0 mm
+    specific_force: 4000 MPa
+    tooth_height: 4 mm
+    root_thickness: 4 mm
+  expect_error: out_of_scope

@@ -1,0 +1,14 @@
+---
+/** A drill with an inner duct in a deep hole. Slots: d (duct), L (length), Q (flow), vf (speed in the flute). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 252" role="img" aria-label="Coolant runs through the duct of a drill to its tip and flushes the chips back along the flute.">
+  <Defs />
+  <rect x="200" y="40" width="220" height="150" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M200 78 H384 L396 115 L384 152 H200 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M40 96 H372 L390 115 L372 134 H40 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="40" y="108" width="336" height="14" fill="#cfe3ee" stroke="#2f6f8f" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="48" y1="115" x2="130" y2="115" marker-end="url(#ah)" /><line x1="200" y1="115" x2="300" y2="115" marker-end="url(#ah)" /><line x1="360" y1="87" x2="250" y2="87" marker-end="url(#ah)" /><line x1="360" y1="143" x2="250" y2="143" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M40 138 V226 M376 124 V226" /><line x1="42" y1="218" x2="374" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 78 V106" marker-end="url(#ah)" /><path d="M150 152 V124" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.d} x={142} y={86} anchor="end" /><Sym s={l.L} x={208} y={238} anchor="middle" /><Sym s={l.Q} x={50} y={88} /><Sym s={l.vf} x={306} y={72} anchor="middle" /></g>
+  <g class="note"><text x="410" y="180" text-anchor="end">work</text></g>
+</svg>

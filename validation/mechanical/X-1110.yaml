@@ -1,0 +1,102 @@
+calculation: mechanical/X-1110
+cases:
+- id: X-1110-V1
+  title: Vapour in air at 80 °C
+  kind: hand_calculation
+  source: (353.15/298.15)^1.75 = 1.34483; Sc = 2e-5/(1·D).
+  inputs:
+    phase: gas
+    diffusivity: 2e-5 m**2/s
+    known_temperature: 25 degC
+    temperature: 80 degC
+    viscosity: 0.02 mPa*s
+    density: 1 kg/m**3
+    layer: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 1.34483095
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffusivity_wanted:
+        value: 2.68966189e-05
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      schmidt_number:
+        value: 0.743587885
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffusion_time:
+        value: 3.71793943
+        unit: s
+        rel_tol: 1.0e-06
+- id: X-1110-V2
+  title: Solute in warm water
+  kind: hand_calculation
+  source: D·μ/T is the same at 20 °C and 60 °C.
+  inputs:
+    phase: liquid
+    diffusivity: 1.1e-9 m**2/s
+    known_temperature: 20 degC
+    temperature: 60 degC
+    known_viscosity: 1.002 mPa*s
+    viscosity: 0.466 mPa*s
+    density: 983 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 2.44360904
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffusivity_wanted:
+        value: 2.68796995e-09
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      schmidt_number:
+        value: 176.363208
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffusion_time:
+        value: 372.027969
+        unit: s
+        rel_tol: 1.0e-06
+- id: X-1110-B1
+  title: Same temperature, double pressure
+  kind: boundary
+  source: The coefficient of a gas halves.
+  inputs:
+    phase: gas
+    diffusivity: 1e-5 m**2/s
+    known_temperature: 25 degC
+    temperature: 25 degC
+    pressure: 202.65 kPa
+    viscosity: 0.02 mPa*s
+    density: 2 kg/m**3
+  expect:
+    results:
+      ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffusivity_wanted:
+        value: 5.0e-06
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      schmidt_number:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1110-R1
+  title: Liquid without the first viscosity
+  kind: reject
+  source: The coefficient of a liquid follows the viscosity.
+  inputs:
+    phase: liquid
+    diffusivity: 1e-9 m**2/s
+    known_temperature: 20 degC
+    temperature: 60 degC
+    viscosity: 0.466 mPa*s
+    density: 983 kg/m**3
+  expect_error: missing_input

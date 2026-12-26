@@ -1,0 +1,97 @@
+calculation: mechanical/Y-2404
+cases:
+- id: Y-2404-V1
+  title: Example of the lesson
+  kind: published
+  source: 200 strokes per minute and 1.6 min.
+  inputs:
+    work_length: 100 mm
+    work_width: 60 mm
+    end_travel: 10 mm
+    side_travel: 4 mm
+    feed: 0.2 mm
+    return_ratio: 0.6666666666666666
+    cutting_speed: 40 m/min
+  expect:
+    no_warnings: true
+    results:
+      strokes_per_minute:
+        value: 200.0
+        unit: 1/min
+        rel_tol: 0.1
+      strokes_per_pass:
+        value: 320.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time:
+        value: 1.6
+        unit: min
+        rel_tol: 0.1
+      stroke:
+        value: 110.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2404-V2
+  title: Slow planer from its stroke rate
+  kind: hand_calculation
+  source: '2.4 m stroke, 5 per minute, return twice as fast: 18 m/min.'
+  inputs:
+    work_length: 2200 mm
+    work_width: 500 mm
+    end_travel: 200 mm
+    feed: 1 mm
+    return_ratio: 0.5
+    stroke_rate: 5 1/min
+    passes: 2
+  expect:
+    no_warnings: true
+    results:
+      mean_cutting_speed:
+        value: 18.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      return_speed:
+        value: 36.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      time:
+        value: 200.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2404-B1
+  title: Same speed both ways
+  kind: boundary
+  source: '0.5 m stroke at 20 m/min: 20 double strokes per minute.'
+  inputs:
+    work_length: 500 mm
+    work_width: 100 mm
+    end_travel: 0 mm
+    feed: 0.5 mm
+    cutting_speed: 20 m/min
+  expect:
+    no_warnings: true
+    results:
+      strokes_per_minute:
+        value: 20.0
+        unit: 1/min
+        rel_tol: 1.0e-06
+      return_speed:
+        value: 20.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      time:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2404-R1
+  title: Speed and stroke rate given
+  kind: reject
+  source: One fixes the other.
+  inputs:
+    work_length: 500 mm
+    work_width: 100 mm
+    end_travel: 0 mm
+    feed: 0.5 mm
+    cutting_speed: 20 m/min
+    stroke_rate: 20 1/min
+  expect_error: invalid_value

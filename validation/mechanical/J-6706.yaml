@@ -1,0 +1,820 @@
+calculation: mechanical/J-6706
+cases:
+- id: J-6706-V1
+  title: Curved southern pine beam of 40 ft
+  kind: hand_calculation
+  source: M = 500·40²/8 = 100000 lb·ft, f_r = 3·1.2e6/(2·310.5·8.75·21) = 31.55 psi, C_c = 1 - 2000·(1.5/300)² =
+    0.95.
+  inputs:
+    shape: curved
+    width: 8.75 in
+    depth: 21 in
+    span: 40 ft
+    line_load: 7.2969514686 kN/m
+    bending_strength: 2760 psi
+    shear_strength: 300 psi
+    modulus: 1800000.0 psi
+    volume_factor: 0.95
+    radius: 300 in
+    lamination: 1.5 in
+    species: southern_pine_or_hardwood
+    radial_strength: 72 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.749082345
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1865.88921
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_bending:
+        value: 2490.9
+        unit: psi
+        rel_tol: 1.0e-06
+      critical_position:
+        value: 240.0
+        unit: in
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      radial_stress:
+        value: 31.5488514
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_radial:
+        value: 72.0
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 81.6326531
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 216.0
+        unit: psi
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.36938313
+        unit: in
+        rel_tol: 1.0e-06
+      end_movement:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+- id: J-6706-dlubal
+  title: 'Dlubal example 001508: 35.4 psi and C_c = 0.94'
+  kind: published
+  source: 'Dlubal knowledge base 001508: M = 103.2 kip·ft, 8.75 in by 21 in, radius 285.4 in to the centre. The
+    load here gives the same moment.'
+  inputs:
+    shape: curved
+    width: 8.75 in
+    depth: 21 in
+    span: 40 ft
+    line_load: 7.5304539156 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 300 psi
+    modulus: 1800000.0 psi
+    radius: 274.9 in
+    lamination: 1.5 in
+    radial_strength: 60 psi
+  expect:
+    no_warnings: true
+    results:
+      radial_stress:
+        value: 35.4
+        unit: psi
+        rel_tol: 0.003
+      curvature_factor:
+        value: 0.94
+        unit: '1'
+        rel_tol: 0.002
+- id: J-6706-ridge
+  title: Double-tapered curved beam
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 5.3.8, 5.3.9, 5.4
+    The leg is searched in small steps.
+  inputs:
+    shape: double_tapered_curved
+    width: 6.75 in
+    depth: 20 in
+    large_depth: 42 in
+    span: 50 ft
+    line_load: 3.6484757343 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    volume_factor: 0.9
+    radius: 480 in
+    lamination: 0.75 in
+    radial_strength: 60 psi
+    reinforced: 'yes'
+    roof_angle: 16 deg
+    soffit_angle: 8 deg
+    curved_length: 14 ft
+    cross_strength: 650 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.677390378
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 838.157852
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_bending:
+        value: 2149.45312
+        unit: psi
+        rel_tol: 1.0e-06
+      critical_position:
+        value: 300.0
+        unit: in
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 0.995117188
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 0.492039941
+        unit: '1'
+        rel_tol: 1.0e-06
+      radial_stress:
+        value: 43.082028
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_radial:
+        value: 63.6
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 69.4444444
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 190.8
+        unit: psi
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.760312731
+        unit: in
+        rel_tol: 1.0e-06
+      end_movement:
+        value: 0.190138034
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-6706-ridge-plain
+  title: The same without reinforcement, radial tension governs
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 5.3.8, 5.3.9, 5.4
+  inputs:
+    shape: double_tapered_curved
+    width: 6.75 in
+    depth: 20 in
+    large_depth: 42 in
+    span: 50 ft
+    line_load: 7.2969514686 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    radius: 480 in
+    lamination: 0.75 in
+    radial_strength: 15 psi
+    roof_angle: 16 deg
+    soffit_angle: 8 deg
+    curved_length: 14 ft
+    cross_strength: 650 psi
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 5.7442704
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1676.3157
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_bending:
+        value: 2388.28125
+        unit: psi
+        rel_tol: 1.0e-06
+      critical_position:
+        value: 300.0
+        unit: in
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 0.995117188
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 0.492039941
+        unit: '1'
+        rel_tol: 1.0e-06
+      radial_stress:
+        value: 86.1640561
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_radial:
+        value: 15.0
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 138.888889
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 190.8
+        unit: psi
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.52062546
+        unit: in
+        rel_tol: 1.0e-06
+      end_movement:
+        value: 0.380276068
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-6706-ridge-leg
+  title: Shallow ends, the tapered leg governs
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 5.3.8, 5.3.9, 5.4
+  inputs:
+    shape: double_tapered_curved
+    width: 8.75 in
+    depth: 12 in
+    large_depth: 48 in
+    span: 50 ft
+    line_load: 3.6484757343 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    radius: 600 in
+    lamination: 1.5 in
+    radial_strength: 60 psi
+    reinforced: 'yes'
+    roof_angle: 14 deg
+    soffit_angle: 5 deg
+    curved_length: 10 ft
+    cross_strength: 650 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.467954477
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 500.524116
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_bending:
+        value: 1075.71766
+        unit: psi
+        rel_tol: 1.0e-06
+      critical_position:
+        value: 60.4886407
+        unit: in
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 0.9875
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 0.44821569
+        unit: '1'
+        rel_tol: 1.0e-06
+      radial_stress:
+        value: 23.0861732
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_radial:
+        value: 63.6
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 89.2857143
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 190.8
+        unit: psi
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.620786736
+        unit: in
+        rel_tol: 1.0e-06
+      end_movement:
+        value: 0.117532313
+        unit: in
+        rel_tol: 1.0e-06
+- id: J-6706-double-taper
+  title: Straight beam with two slopes
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 5.3.8, 5.3.9, 5.4
+    x = L·d_e/(2·d_c) = 150 in.
+  inputs:
+    shape: double_tapered
+    width: 6.75 in
+    depth: 18 in
+    large_depth: 36 in
+    span: 50 ft
+    line_load: 6.56725632174 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    volume_factor: 0.88
+    cross_strength: 650 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.805623961
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1543.20988
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_bending:
+        value: 1915.54615
+        unit: psi
+        rel_tol: 1.0e-06
+      critical_position:
+        value: 150.0
+        unit: in
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 0.798144229
+        unit: '1'
+        rel_tol: 1.0e-06
+      radial_stress:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      allowed_radial:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      shear_stress:
+        value: 138.888889
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 190.8
+        unit: psi
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.34281631
+        unit: in
+        rel_tol: 1.0e-06
+      end_movement:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+- id: J-6706-double-steep
+  title: Two slopes, C_y above 1
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 5.3.8, 5.3.9, 5.4
+  inputs:
+    shape: double_tapered
+    width: 6.75 in
+    depth: 14 in
+    large_depth: 36 in
+    span: 40 ft
+    line_load: 5.83756117488 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    beam_factor: 0.9
+    cross_strength: 650 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.742728481
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1050.90312
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_bending:
+        value: 1414.92234
+        unit: psi
+        rel_tol: 1.0e-06
+      critical_position:
+        value: 93.3333606
+        unit: in
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 0.655056639
+        unit: '1'
+        rel_tol: 1.0e-06
+      radial_stress:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      allowed_radial:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      shear_stress:
+        value: 126.984127
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 190.8
+        unit: psi
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.07763907
+        unit: in
+        rel_tol: 1.0e-06
+      end_movement:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+- id: J-6706-single-taper
+  title: One slope
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 5.3.8, 5.3.9, 5.4
+    x = L·d_e/(d_e + d_c).
+  inputs:
+    shape: single_tapered
+    width: 5.125 in
+    depth: 15 in
+    large_depth: 24 in
+    span: 30 ft
+    line_load: 5.10786602802 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    cross_strength: 560 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.671156316
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1536.58537
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_bending:
+        value: 2289.45974
+        unit: psi
+        rel_tol: 1.0e-06
+      critical_position:
+        value: 138.461581
+        unit: in
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 0.953941559
+        unit: '1'
+        rel_tol: 1.0e-06
+      radial_stress:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      allowed_radial:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      shear_stress:
+        value: 102.439024
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 190.8
+        unit: psi
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.18338116
+        unit: in
+        rel_tol: 1.0e-06
+      end_movement:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+- id: J-6706-single-steep
+  title: One slope, C_y above 1.1
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 5.3.8, 5.3.9, 5.4
+  inputs:
+    shape: single_tapered
+    width: 5.125 in
+    depth: 10 in
+    large_depth: 24 in
+    span: 24 ft
+    line_load: 4.37817088116 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    cross_strength: 560 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.617534366
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1264.39024
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_bending:
+        value: 2047.48159
+        unit: psi
+        rel_tol: 1.0e-06
+      critical_position:
+        value: 84.7058407
+        unit: in
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 0.853117328
+        unit: '1'
+        rel_tol: 1.0e-06
+      radial_stress:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      allowed_radial:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      shear_stress:
+        value: 105.365854
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 190.8
+        unit: psi
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.708559093
+        unit: in
+        rel_tol: 1.0e-06
+      end_movement:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+- id: J-6706-tension-cut
+  title: Taper on the tension face
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 5.3.8, 5.3.9, 5.4
+  inputs:
+    shape: single_tapered
+    width: 5.125 in
+    depth: 15 in
+    large_depth: 21 in
+    span: 30 ft
+    line_load: 3.6484757343 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    volume_factor: 0.95
+    beam_factor: 0.8
+    radial_strength: 40 psi
+    taper_face: tension
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.653310105
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1254.3554
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_bending:
+        value: 1920.0
+        unit: psi
+        rel_tol: 1.0e-06
+      critical_position:
+        value: 149.999941
+        unit: in
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 0.978593411
+        unit: '1'
+        rel_tol: 1.0e-06
+      radial_stress:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      allowed_radial:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      shear_stress:
+        value: 73.1707317
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 190.8
+        unit: psi
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.05801916
+        unit: in
+        rel_tol: 1.0e-06
+      end_movement:
+        value: 0.0
+        unit: in
+        abs_tol: 1.0e-06
+- id: J-6706-tight
+  title: Radius too small
+  kind: reject
+  source: t/R = 1/100 needs hardwood or southern pine.
+  inputs:
+    shape: curved
+    width: 8.75 in
+    depth: 21 in
+    span: 40 ft
+    line_load: 4.37817088116 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    radius: 150 in
+    lamination: 1.5 in
+    radial_strength: 60 psi
+  expect_error: out_of_scope
+- id: J-6706-no-radial
+  title: Plain curved beam without F_rt'
+  kind: reject
+  source: It is needed.
+  inputs:
+    shape: curved
+    width: 8.75 in
+    depth: 21 in
+    span: 40 ft
+    line_load: 4.37817088116 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    radius: 300 in
+    lamination: 1.5 in
+  expect_error: missing_input
+- id: J-6706-no-radius
+  title: Curved beam without a radius
+  kind: reject
+  source: It is needed.
+  inputs:
+    shape: curved
+    width: 8.75 in
+    depth: 21 in
+    span: 40 ft
+    line_load: 4.37817088116 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    lamination: 1.5 in
+    radial_strength: 60 psi
+  expect_error: missing_input
+- id: J-6706-flat-roof
+  title: Top flatter than the soffit
+  kind: reject
+  source: The beam would not grow.
+  inputs:
+    shape: double_tapered_curved
+    width: 6.75 in
+    depth: 20 in
+    large_depth: 42 in
+    span: 50 ft
+    line_load: 5.83756117488 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    radius: 480 in
+    lamination: 0.75 in
+    radial_strength: 60 psi
+    roof_angle: 16 deg
+    soffit_angle: 17 deg
+    curved_length: 14 ft
+    cross_strength: 650 psi
+  expect_error: out_of_scope
+- id: J-6706-long-curve
+  title: Curve as long as the span
+  kind: reject
+  source: It cannot be.
+  inputs:
+    shape: double_tapered_curved
+    width: 6.75 in
+    depth: 20 in
+    large_depth: 42 in
+    span: 50 ft
+    line_load: 5.83756117488 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    radius: 480 in
+    lamination: 0.75 in
+    radial_strength: 60 psi
+    roof_angle: 16 deg
+    soffit_angle: 8 deg
+    curved_length: 50 ft
+    cross_strength: 650 psi
+  expect_error: out_of_scope
+- id: J-6706-deep-ridge
+  title: d_c/R_m above 0.3
+  kind: reject
+  source: The formula for C_rs ends there.
+  inputs:
+    shape: double_tapered_curved
+    width: 6.75 in
+    depth: 20 in
+    large_depth: 42 in
+    span: 50 ft
+    line_load: 5.83756117488 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    radius: 115 in
+    lamination: 0.75 in
+    radial_strength: 60 psi
+    roof_angle: 16 deg
+    soffit_angle: 8 deg
+    curved_length: 14 ft
+    cross_strength: 650 psi
+  expect_error: out_of_scope
+- id: J-6706-no-cross
+  title: Taper without F_c⊥'
+  kind: reject
+  source: It is needed.
+  inputs:
+    shape: double_tapered
+    width: 6.75 in
+    depth: 18 in
+    large_depth: 36 in
+    span: 50 ft
+    line_load: 5.83756117488 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+  expect_error: missing_input
+- id: J-6706-too-steep
+  title: C_y above 3
+  kind: reject
+  source: Equation 5.4-6 ends there.
+  inputs:
+    shape: double_tapered
+    width: 6.75 in
+    depth: 8 in
+    large_depth: 36 in
+    span: 50 ft
+    line_load: 5.83756117488 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    cross_strength: 650 psi
+  expect_error: out_of_scope
+- id: J-6706-no-taper
+  title: Both depths alike
+  kind: reject
+  source: Use J-6701.
+  inputs:
+    shape: double_tapered
+    width: 6.75 in
+    depth: 36 in
+    large_depth: 36 in
+    span: 50 ft
+    line_load: 5.83756117488 kN/m
+    bending_strength: 2400 psi
+    shear_strength: 265 psi
+    modulus: 1800000.0 psi
+    cross_strength: 650 psi
+  expect_error: out_of_scope

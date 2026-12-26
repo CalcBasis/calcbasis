@@ -1,0 +1,135 @@
+calculation: mechanical/X-2207
+cases:
+- id: X-2207-V1
+  title: Three cycles
+  kind: cross_check
+  source: Vapour and liquid stepped from stage to stage at total reflux; still content with scipy.
+  inputs:
+    relative_volatility: 2.5
+    stages: 8
+    charge: 100 kmol
+    charge_fraction: 0.2
+    drum: 5 kmol
+    cycles: 3
+    boil_up: 20 kmol/h
+    settling_time: 1.5 h
+  expect:
+    no_warnings: true
+    results:
+      first_product:
+        value: 0.996521694
+        unit: '1'
+        rel_tol: 1.0e-06
+      last_product:
+        value: 0.989824895
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_product:
+        value: 0.993718748
+        unit: '1'
+        rel_tol: 1.0e-06
+      still_fraction:
+        value: 0.0599319857
+        unit: '1'
+        rel_tol: 1.0e-06
+      product:
+        value: 15.0
+        unit: kmol
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.745289061
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_time:
+        value: 5.25
+        unit: h
+        rel_tol: 1.0e-06
+- id: X-2207-V2
+  title: Too many cycles
+  kind: cross_check
+  source: Vapour and liquid stepped from stage to stage at total reflux; still content with scipy.
+  inputs:
+    relative_volatility: 1.8
+    stages: 10
+    charge: 50 kmol
+    charge_fraction: 0.1
+    drum: 2 kmol
+    cycles: 4
+    boil_up: 8 kmol/h
+    settling_time: 2 h
+  expect:
+    warnings:
+    - falling
+    results:
+      first_product:
+        value: 0.960736394
+        unit: '1'
+        rel_tol: 1.0e-06
+      last_product:
+        value: 0.0716133806
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_product:
+        value: 0.623866019
+        unit: '1'
+        rel_tol: 1.0e-06
+      still_fraction:
+        value: 0.000215996362
+        unit: '1'
+        rel_tol: 1.0e-06
+      product:
+        value: 8.0
+        unit: kmol
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.998185631
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_time:
+        value: 9.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: X-2207-B1
+  title: One cycle, one stage
+  kind: boundary
+  source: 'α = 4, x_H = 0.8 with x_S = 0.5: 10·0.6 = 10/3·0.8 + 20/3·0.5.'
+  inputs:
+    relative_volatility: 4
+    stages: 1
+    charge: 10 kmol
+    charge_fraction: 0.6
+    drum: 3.3333333333333335 kmol
+    cycles: 1
+    boil_up: 10 kmol/h
+    settling_time: 0 h
+  expect:
+    results:
+      first_product:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      still_fraction:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.444444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_time:
+        value: 0.333333333
+        unit: h
+        rel_tol: 1.0e-06
+- id: X-2207-R1
+  title: More product than charge
+  kind: reject
+  source: Five drums of 5 kmol are more than 20 kmol.
+  inputs:
+    relative_volatility: 4
+    stages: 3
+    charge: 20 kmol
+    charge_fraction: 0.6
+    drum: 5 kmol
+    cycles: 5
+    boil_up: 10 kmol/h
+  expect_error: out_of_scope

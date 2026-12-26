@@ -1,0 +1,175 @@
+calculation: mechanical/X-2203
+cases:
+- id: X-2203-V1
+  title: Three solvents, 40 % boiled off
+  kind: cross_check
+  source: Differential balance dn_i = −y_i·dW integrated with scipy's DOP853.
+  inputs:
+    components:
+    - fraction: 0.3
+      volatility: 4
+    - fraction: 0.4
+      volatility: 2
+    - fraction: 0.3
+      volatility: 1
+    distilled_share: 0.4
+  expect:
+    no_warnings: true
+    results:
+      residue_1:
+        value: 0.192496241
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_1:
+        value: 0.461255639
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_1:
+        value: 0.615007519
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_2:
+        value: 0.413651749
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_2:
+        value: 0.379522376
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_2:
+        value: 0.379522376
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_3:
+        value: 0.39385201
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_3:
+        value: 0.159221985
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_3:
+        value: 0.21229598
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2203-V2
+  title: Five components, 75 % boiled off
+  kind: cross_check
+  source: Differential balance dn_i = −y_i·dW integrated with scipy's DOP853.
+  inputs:
+    components:
+    - fraction: 0.1
+      volatility: 8
+    - fraction: 0.15
+      volatility: 3
+    - fraction: 0.25
+      volatility: 1.5
+    - fraction: 0.3
+      volatility: 1
+    - fraction: 0.2
+      volatility: 0.4
+    distilled_share: 0.75
+  expect:
+    no_warnings: true
+    results:
+      residue_1:
+        value: 1.87942351e-05
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_1:
+        value: 0.133327069
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_1:
+        value: 0.999953014
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_2:
+        value: 0.0142934807
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_2:
+        value: 0.195235506
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_2:
+        value: 0.976177532
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_3:
+        value: 0.154345288
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_3:
+        value: 0.281884904
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_3:
+        value: 0.845654712
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_4:
+        value: 0.345284298
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_4:
+        value: 0.284905234
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_4:
+        value: 0.712263085
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_5:
+        value: 0.486058139
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_5:
+        value: 0.104647287
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_5:
+        value: 0.392427326
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2203-B1
+  title: Equal volatilities
+  kind: boundary
+  source: Nothing separates; τ = 0.7.
+  inputs:
+    components:
+    - fraction: 0.4
+      volatility: 1
+    - fraction: 0.6
+      volatility: 1
+    distilled_share: 0.3
+  expect:
+    results:
+      reference_left:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_1:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_2:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_1:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2203-R1
+  title: Fractions add up to 0.8
+  kind: reject
+  source: A component is missing.
+  inputs:
+    components:
+    - fraction: 0.4
+      volatility: 2
+    - fraction: 0.4
+      volatility: 1
+    distilled_share: 0.3
+  expect_error: invalid_value

@@ -1,0 +1,176 @@
+calculation: mechanical/J-3006
+cases:
+- id: J-3006-V1
+  title: Simple beam from its line loads
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.8
+  inputs:
+    own_load: 35.5 kN/m
+    top_load: 173.9 kN/m
+    clear_span: 5.7 m
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 398.544
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      own_part:
+        value: 101.175
+        unit: kN
+        rel_tol: 1.0e-06
+      top_part:
+        value: 495.615
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3006-door
+  title: Simple beam with a door
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.8
+  inputs:
+    opening: 'yes'
+    own_load: 31 kN/m
+    top_load: 139.4 kN/m
+    clear_span: 5.4 m
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 347.166
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      own_part:
+        value: 83.7
+        unit: kN
+        rel_tol: 1.0e-06
+      top_part:
+        value: 376.38
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3006-middle
+  title: Middle support of a continuous beam
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.8
+  inputs:
+    support: middle
+    own_shear: 120 kN
+    top_shear: 520 kN
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 484.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      own_part:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      top_part:
+        value: 520.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3006-middle-door
+  title: Middle support with an opening
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.8
+  inputs:
+    support: middle
+    opening: 'yes'
+    own_shear: 120 kN
+    top_shear: 520 kN
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 536.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      own_part:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      top_part:
+        value: 520.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3006-alone
+  title: Own wall only
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.8
+  inputs:
+    self_bearing: 'yes'
+    own_load: 0 kN/m
+    top_load: 21.6 kN/m
+    clear_span: 8.4 m
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 40.824
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      own_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      top_part:
+        value: 90.72
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3006-alone-door
+  title: Own wall only with an opening; no load on the beam
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.8
+  inputs:
+    self_bearing: 'yes'
+    opening: 'yes'
+    own_shear: 0 kN
+    top_shear: 90 kN
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      own_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      top_part:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3006-missing
+  title: No clear span
+  kind: reject
+  source: ''
+  inputs:
+    own_load: 30 kN/m
+    top_load: 150 kN/m
+  expect_error: missing_input

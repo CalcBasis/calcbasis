@@ -1,0 +1,179 @@
+calculation: mechanical/J-2409
+cases:
+- id: J-2409-V1
+  title: 'Small moment: the whole wall is compressed'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-3:2006, 4.4.2
+  inputs:
+    shear_force: 60 kN
+    vertical_force: 300 kN
+    moment: 90 kN*m
+    wall_length: 3 m
+    wall_thickness: 175 mm
+    initial_strength: 0.2 MPa
+    unit_strength: 12 MPa
+    strength: 2.4 MPa
+    material_factor: '2'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 112.5
+        unit: kN
+        rel_tol: 1.0e-06
+      sliding:
+        value: 112.5
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 204.75
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      vertical_ratio:
+        value: 0.476190476
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2409-open
+  title: Larger moment and open upright joints
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-3:2006, 4.4.2
+  inputs:
+    shear_force: 40 kN
+    vertical_force: 300 kN
+    moment: 240 kN*m
+    wall_length: 3 m
+    wall_thickness: 175 mm
+    initial_strength: 0.2 MPa
+    unit_strength: 12 MPa
+    strength: 2.4 MPa
+    material_factor: '2'
+    perpend_joints: unfilled
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.510366826
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 78.375
+        unit: kN
+        rel_tol: 1.0e-06
+      sliding:
+        value: 78.375
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 99.225
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.8
+        unit: m
+        rel_tol: 1.0e-06
+      vertical_ratio:
+        value: 0.476190476
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2409-same
+  title: The same as the general check on the compressed length
+  kind: cross_check
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.2, with
+    f_vk from 3.6.2 on the length 3·(l/2 − e)
+  inputs:
+    shear_force: 60 kN
+    vertical_force: 300 kN
+    moment: 240 kN*m
+    wall_length: 3 m
+    wall_thickness: 175 mm
+    initial_strength: 0.2 MPa
+    unit_strength: 12 MPa
+    strength: 2.4 MPa
+    material_factor: '2'
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 96.75
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2409-weak
+  title: 'Weak units: the upper limit governs, overloaded'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-3:2006, 4.4.2
+  inputs:
+    shear_force: 70 kN
+    vertical_force: 300 kN
+    moment: 0 kN*m
+    wall_length: 3 m
+    wall_thickness: 175 mm
+    initial_strength: 0.2 MPa
+    unit_strength: 2 MPa
+    strength: 2.4 MPa
+    material_factor: '2'
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.05128205
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 34.125
+        unit: kN
+        rel_tol: 1.0e-06
+      sliding:
+        value: 112.5
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 34.125
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      vertical_ratio:
+        value: 0.476190476
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2409-heavy
+  title: Vertical force above half of l·t·f_d
+  kind: reject
+  source: ''
+  inputs:
+    shear_force: 60 kN
+    vertical_force: 700 kN
+    moment: 90 kN*m
+    wall_length: 3 m
+    wall_thickness: 175 mm
+    initial_strength: 0.2 MPa
+    unit_strength: 12 MPa
+    strength: 2.4 MPa
+    material_factor: '2'
+  expect_error: out_of_scope
+- id: J-2409-tips
+  title: The load leaves the wall
+  kind: reject
+  source: ''
+  inputs:
+    shear_force: 60 kN
+    vertical_force: 300 kN
+    moment: 450 kN*m
+    wall_length: 3 m
+    wall_thickness: 175 mm
+    initial_strength: 0.2 MPa
+    unit_strength: 12 MPa
+    strength: 2.4 MPa
+    material_factor: '2'
+  expect_error: out_of_scope

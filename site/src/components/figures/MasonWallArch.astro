@@ -1,0 +1,15 @@
+---
+/** Wall beam as an arch with a tie. Slots: Q2 (load), Nb (tension in the beam), H0 (depth between the forces), l0 (span), hw (wall), hb (beam). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 292" role="img" aria-label="A wall on a beam works as an arch. The arch presses down at the supports, and the beam ties its ends together.">
+  <Defs />
+  <rect x="90" y="56" width="260" height="130" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M90 72 H350 M90 88 H350 M90 104 H350 M90 120 H350 M90 136 H350 M90 152 H350 M90 168 H350 M90 184 H350" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="76" y="186" width="288" height="26" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="76" y="212" width="28" height="30" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="336" y="212" width="28" height="30" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M92 186 Q110 74 220 70 Q330 74 348 186" fill="none" stroke="#b3402a" stroke-width="9" stroke-opacity=".45" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="100.0" y1="22" x2="100.0" y2="52" marker-end="url(#ah)" /><line x1="130.0" y1="22" x2="130.0" y2="52" marker-end="url(#ah)" /><line x1="160.0" y1="22" x2="160.0" y2="52" marker-end="url(#ah)" /><line x1="190.0" y1="22" x2="190.0" y2="52" marker-end="url(#ah)" /><line x1="220.0" y1="22" x2="220.0" y2="52" marker-end="url(#ah)" /><line x1="250.0" y1="22" x2="250.0" y2="52" marker-end="url(#ah)" /><line x1="280.0" y1="22" x2="280.0" y2="52" marker-end="url(#ah)" /><line x1="310.0" y1="22" x2="310.0" y2="52" marker-end="url(#ah)" /><line x1="340.0" y1="22" x2="340.0" y2="52" marker-end="url(#ah)" /><path d="M100 22 H340" /><line x1="200" y1="199" x2="150" y2="199" marker-end="url(#ah)" /><line x1="240" y1="199" x2="290" y2="199" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="90" y1="264" x2="350" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="384" y1="56" x2="384" y2="186" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="384" y1="186" x2="384" y2="212" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="60" y1="56" x2="60" y2="199" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M90 246 V270 M350 246 V270 M354 56 H390 M368 186 H390 M368 212 H390 M54 56 H84 M54 199 H72" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.Q2} x={350} y={30} /><Sym s={l.Nb} x={220} y={204} anchor="middle" /><Sym s={l.H0} x={52} y={130} anchor="end" /><Sym s={l.l0} x={220} y={282} anchor="middle" /><Sym s={l.hw} x={392} y={125} /><Sym s={l.hb} x={392} y={204} /></g>
+  <g class="note"></g>
+</svg>

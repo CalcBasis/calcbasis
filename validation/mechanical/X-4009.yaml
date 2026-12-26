@@ -1,0 +1,210 @@
+calculation: mechanical/X-4009
+cases:
+- id: X-4009-V1
+  title: Water and air, made-up packing
+  kind: cross_check
+  source: Stichlmair_wet, Stichlmair_flood and Robbins of the fluids library, and the general correlation written out.
+  inputs:
+    gas_flow: 3600 m**3/h
+    liquid_flow: 15 m**3/h
+    column_diameter: 1000.0 mm
+    gas_density: 1.2 kg/m**3
+    liquid_density: 998 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    liquid_viscosity: 1.0 mPa*s
+    packing_factor: 79 1/m
+    dry_packing_factor: 66 1/m
+    void_fraction: 0.95
+    packing_area: 105 1/m
+    constant_1: 1
+    constant_2: 1
+    constant_3: 3.0
+  expect:
+    no_warnings: true
+    results:
+      gas_velocity:
+        value: 1.27323954
+        unit: m/s
+        rel_tol: 1.0e-06
+      flooding_velocity_general:
+        value: 3.51316665
+        unit: m/s
+        rel_tol: 0.0001
+      flooding_velocity_stichlmair:
+        value: 3.56443629
+        unit: m/s
+        rel_tol: 0.0001
+      approach_general:
+        value: 0.362419342
+        unit: '1'
+        rel_tol: 0.0001
+      approach_stichlmair:
+        value: 0.357206425
+        unit: '1'
+        rel_tol: 0.0001
+      gradient_stichlmair:
+        value: 180.584242
+        unit: Pa/m
+        rel_tol: 0.001
+      gradient_robbins:
+        value: 98.6853765
+        unit: Pa/m
+        rel_tol: 0.001
+      flooding_spread:
+        value: 1.01459357
+        unit: '1'
+        rel_tol: 0.001
+      gradient_spread:
+        value: 1.8298987
+        unit: '1'
+        rel_tol: 0.002
+      safe_approach:
+        value: 0.362419342
+        unit: '1'
+        rel_tol: 0.001
+- id: X-4009-V2
+  title: Higher load
+  kind: cross_check
+  source: Stichlmair_wet, Stichlmair_flood and Robbins of the fluids library, and the general correlation written out.
+  inputs:
+    gas_flow: 6000 m**3/h
+    liquid_flow: 30 m**3/h
+    column_diameter: 1200.0 mm
+    gas_density: 1.2 kg/m**3
+    liquid_density: 998 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    liquid_viscosity: 1.0 mPa*s
+    packing_factor: 120 1/m
+    dry_packing_factor: 110 1/m
+    void_fraction: 0.93
+    packing_area: 150 1/m
+    constant_1: 10
+    constant_2: 3
+    constant_3: 1.2
+  expect:
+    warnings:
+    - spread
+    results:
+      gas_velocity:
+        value: 1.47365688
+        unit: m/s
+        rel_tol: 1.0e-06
+      flooding_velocity_general:
+        value: 2.70816954
+        unit: m/s
+        rel_tol: 0.0001
+      flooding_velocity_stichlmair:
+        value: 3.85475384
+        unit: m/s
+        rel_tol: 0.0001
+      approach_general:
+        value: 0.544152372
+        unit: '1'
+        rel_tol: 0.0001
+      approach_stichlmair:
+        value: 0.382295976
+        unit: '1'
+        rel_tol: 0.0001
+      gradient_stichlmair:
+        value: 193.944233
+        unit: Pa/m
+        rel_tol: 0.001
+      gradient_robbins:
+        value: 270.528381
+        unit: Pa/m
+        rel_tol: 0.001
+      flooding_spread:
+        value: 1.4233798
+        unit: '1'
+        rel_tol: 0.001
+      gradient_spread:
+        value: 1.39487716
+        unit: '1'
+        rel_tol: 0.002
+      safe_approach:
+        value: 0.544152372
+        unit: '1'
+        rel_tol: 0.001
+- id: X-4009-B1
+  title: Low load
+  kind: boundary
+  source: Far below flooding all methods give a small loss.
+  inputs:
+    gas_flow: 600 m**3/h
+    liquid_flow: 3 m**3/h
+    column_diameter: 1000.0 mm
+    gas_density: 1.2 kg/m**3
+    liquid_density: 998 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    liquid_viscosity: 1.0 mPa*s
+    packing_factor: 79 1/m
+    dry_packing_factor: 66 1/m
+    void_fraction: 0.95
+    packing_area: 105 1/m
+    constant_1: 1
+    constant_2: 1
+    constant_3: 3.0
+  expect:
+    warnings:
+    - spread
+    results:
+      gas_velocity:
+        value: 0.212206591
+        unit: m/s
+        rel_tol: 1.0e-06
+      flooding_velocity_general:
+        value: 3.33774326
+        unit: m/s
+        rel_tol: 0.0001
+      flooding_velocity_stichlmair:
+        value: 5.37746733
+        unit: m/s
+        rel_tol: 0.0001
+      approach_general:
+        value: 0.0635778652
+        unit: '1'
+        rel_tol: 0.0001
+      approach_stichlmair:
+        value: 0.0394621813
+        unit: '1'
+        rel_tol: 0.0001
+      gradient_stichlmair:
+        value: 3.59679686
+        unit: Pa/m
+        rel_tol: 0.001
+      gradient_robbins:
+        value: 2.2541863
+        unit: Pa/m
+        rel_tol: 0.001
+      flooding_spread:
+        value: 1.61110874
+        unit: '1'
+        rel_tol: 0.001
+      gradient_spread:
+        value: 1.59560763
+        unit: '1'
+        rel_tol: 0.002
+      safe_approach:
+        value: 0.0635778652
+        unit: '1'
+        rel_tol: 0.001
+- id: X-4009-R1
+  title: Far beyond flooding
+  kind: reject
+  source: Stichlmair's method gives no result above flooding.
+  inputs:
+    gas_flow: 30000 m**3/h
+    liquid_flow: 15 m**3/h
+    column_diameter: 1000.0 mm
+    gas_density: 1.2 kg/m**3
+    liquid_density: 998 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    liquid_viscosity: 1.0 mPa*s
+    packing_factor: 79 1/m
+    dry_packing_factor: 66 1/m
+    void_fraction: 0.95
+    packing_area: 105 1/m
+    constant_1: 1
+    constant_2: 1
+    constant_3: 3.0
+  expect_error: out_of_scope

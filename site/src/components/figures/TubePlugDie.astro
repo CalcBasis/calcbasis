@@ -1,0 +1,14 @@
+---
+/** A tube drawn through a die over a plug, one side. Slots: D0, D1 (outside), t0, t1 (wall), al (die), be (plug), F (force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 214" role="img" aria-label="The die presses from outside, the plug holds from inside, and the pull is carried by the drawn tube.">
+  <Defs />
+  <path d="M150 20 H300 V88 H270 L150 40 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M20 40 H150 L270 88 H430 V112 H270 L150 80 H20 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M100 81 H150 L270 113 H310 V200 H100 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M10 200 H444" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="400" y1="100" x2="446" y2="100" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="50" y1="41" x2="50" y2="79" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="350" y1="89" x2="350" y2="111" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M272 88 H200" stroke-dasharray="4 4" /></g>
+  <g class="sym"><Sym s={l.t0} x={58} y={66} /><Sym s={l.t1} x={358} y={106} /><Sym s={l.al} x={192} y={82} /><Sym s={l.F} x={424} y={80} anchor="middle" /></g>
+  <g class="note"><text x="240" y="40" text-anchor="middle">die</text><text x="200" y="170" text-anchor="middle">plug</text><text x="24" y="194">axis</text></g>
+</svg>

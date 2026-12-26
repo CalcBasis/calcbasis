@@ -1,0 +1,116 @@
+calculation: mechanical/Y-6011
+cases:
+- id: Y-6011-V1
+  title: Steel 43CrNi at 1000 °C and 1 1/s
+  kind: cross_check
+  source: Constants of the source. The law ε̇ = A·sinh(α·σ)^n·exp(−Q/(R·T)) solved for σ by a root search, slopes
+    by differences.
+  inputs:
+    temperature: 1000 degC
+    strain_rate: 1 1/s
+    activation_energy: 368.1 kJ/mol
+    rate_constant: 2.619e15 1/s
+    stress_factor: 0.006598 1/MPa
+    stress_exponent: 5.4
+  expect:
+    no_warnings: true
+    results:
+      flow_stress:
+        value: 119.634909
+        unit: MPa
+        rel_tol: 1.0e-06
+      log_z:
+        value: 34.7737925
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_sensitivity:
+        value: 0.154379331
+        unit: '1'
+        rel_tol: 1.0e-05
+      temperature_slope:
+        value: -0.504451667
+        unit: MPa/K
+        rel_tol: 1.0e-05
+- id: Y-6011-V2
+  title: 850 °C and 10 1/s
+  kind: cross_check
+  source: The same, colder and faster.
+  inputs:
+    temperature: 850 degC
+    strain_rate: 10 1/s
+    activation_energy: 368.1 kJ/mol
+    rate_constant: 2.619e15 1/s
+    stress_factor: 0.006598 1/MPa
+    stress_exponent: 5.4
+  expect:
+    no_warnings: true
+    results:
+      flow_stress:
+        value: 283.252385
+        unit: MPa
+        rel_tol: 1.0e-06
+      log_z:
+        value: 41.7205203
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_sensitivity:
+        value: 0.0944796815
+        unit: '1'
+        rel_tol: 1.0e-05
+      temperature_slope:
+        value: -0.939221674
+        unit: MPa/K
+        rel_tol: 1.0e-05
+- id: Y-6011-B1
+  title: Z equals A
+  kind: boundary
+  source: σ = arsinh(1)/α and m = tanh(arsinh 1)/(n·arsinh 1).
+  inputs:
+    temperature: 973.900628703 degC
+    strain_rate: 1 1/s
+    activation_energy: 368.1 kJ/mol
+    rate_constant: 2.619e15 1/s
+    stress_factor: 0.006598 1/MPa
+    stress_exponent: 5.4
+  expect:
+    no_warnings: true
+    results:
+      flow_stress:
+        value: 133.581932
+        unit: MPa
+        rel_tol: 1.0e-06
+      rate_sensitivity:
+        value: 0.14857003
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6011-B2
+  title: Too cold for the law
+  kind: boundary
+  source: 500 °C.
+  inputs:
+    temperature: 500 degC
+    strain_rate: 1 1/s
+    activation_energy: 368.1 kJ/mol
+    rate_constant: 2.619e15 1/s
+    stress_factor: 0.006598 1/MPa
+    stress_exponent: 5.4
+  expect:
+    warnings:
+    - not_hot
+    results:
+      flow_stress:
+        value: 715.818254
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-6011-R1
+  title: Constant in the wrong unit
+  kind: reject
+  source: Q in J/mol entered as kJ/mol.
+  inputs:
+    temperature: 1000 degC
+    strain_rate: 1 1/s
+    activation_energy: 368100 kJ/mol
+    rate_constant: 2.619e15 1/s
+    stress_factor: 0.006598 1/MPa
+    stress_exponent: 5.4
+  expect_error: out_of_scope

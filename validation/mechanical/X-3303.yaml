@@ -1,0 +1,111 @@
+calculation: mechanical/X-3303
+cases:
+- id: X-3303-V1
+  title: Rows 80 mm apart
+  kind: hand_calculation
+  source: 1.2/(0.075·0.080) = 200 valves; one hole of 39 mm has 1.19459e-3 m².
+  inputs:
+    active_area: 1.2 m**2
+    column_area: 2.0 m**2
+    row_distance: 80 mm
+    vapor_flow: 7200 m**3/h
+    vapor_density: 2.25 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      valve_count:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_distance_used:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nearest_distance:
+        value: 88.3529852
+        unit: mm
+        rel_tol: 1.0e-06
+      active_open_share:
+        value: 0.199098434
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_open_share:
+        value: 0.119459061
+        unit: '1'
+        rel_tol: 1.0e-06
+      hole_velocity:
+        value: 8.37106867
+        unit: m/s
+        rel_tol: 1.0e-06
+      hole_factor:
+        value: 12.556603
+        unit: Pa**0.5
+        rel_tol: 1.0e-06
+- id: X-3303-V2
+  title: 150 valves wanted
+  kind: hand_calculation
+  source: 0.9/(150·0.075) = 0.08 m between the rows.
+  inputs:
+    active_area: 0.9 m**2
+    valves: 150
+  expect:
+    no_warnings: true
+    results:
+      valve_count:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_distance_used:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      active_open_share:
+        value: 0.199098434
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3303-V3
+  title: Close pitch
+  kind: hand_calculation
+  source: 'Rows 45 mm apart, pitch 75 mm: the next valve stands √(37.5² + 45²) = 58.58 mm away, and 1.5·39 = 58.5 mm; at
+    44 mm it is 57.81 mm.'
+  inputs:
+    active_area: 1 m**2
+    row_distance: 44 mm
+  expect:
+    warnings:
+    - tight
+    results:
+      nearest_distance:
+        value: 57.8121959
+        unit: mm
+        rel_tol: 1.0e-06
+      valve_count:
+        value: 303.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3303-B1
+  title: Even triangle
+  kind: boundary
+  source: With the rows √3/2 of the pitch apart all neighbours have the same distance, and the open share nears π·d²/(2√3·t²).
+  inputs:
+    active_area: 100 m**2
+    row_distance: 64.9519052838329 mm
+  expect:
+    results:
+      nearest_distance:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      active_open_share:
+        value: 0.245225674
+        unit: '1'
+        rel_tol: 0.001
+- id: X-3303-R1
+  title: Holes would touch
+  kind: reject
+  source: The holes of 39 mm need more than 39 mm.
+  inputs:
+    active_area: 1 m**2
+    pitch: 30 mm
+    row_distance: 80 mm
+  expect_error: out_of_scope

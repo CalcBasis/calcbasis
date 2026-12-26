@@ -1,0 +1,131 @@
+calculation: mechanical/Y-6302
+cases:
+- id: Y-6302-V1
+  title: Exact samples
+  kind: hand_calculation
+  source: Made with 2 per GPa and 1.0; 500 MPa leaves e⁻² of pores.
+  inputs:
+    samples:
+    - pressure: 300 MPa
+      density: 6.26511233374 g/cm**3
+    - pressure: 400 MPa
+      density: 6.55240372746 g/cm**3
+    - pressure: 600 MPa
+      density: 6.98019520686 g/cm**3
+    solid_density: 7.85 g/cm**3
+    pressure: 500 MPa
+    wanted_density: 6.6758863391 g/cm**3
+  expect:
+    no_warnings: true
+    results:
+      slope:
+        value: 2.0
+        unit: 1/GPa
+        rel_tol: 1.0e-06
+      intercept:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_pressure:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      correlation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      density_at_pressure:
+        value: 6.78761803
+        unit: g/cm**3
+        rel_tol: 1.0e-06
+      porosity_at_pressure:
+        value: 13.5335283
+        unit: percent
+        rel_tol: 1.0e-06
+      pressure_for_density:
+        value: 450.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-6302-V2
+  title: Scattered samples
+  kind: cross_check
+  source: Straight line fitted by a numerical library.
+  inputs:
+    samples:
+    - pressure: 200 MPa
+      density: 5.72 g/cm**3
+    - pressure: 400 MPa
+      density: 6.61 g/cm**3
+    - pressure: 600 MPa
+      density: 7.02 g/cm**3
+    - pressure: 800 MPa
+      density: 7.22 g/cm**3
+    solid_density: 7.85 g/cm**3
+    pressure: 500 MPa
+  expect:
+    no_warnings: true
+    results:
+      slope:
+        value: 2.02795664
+        unit: 1/GPa
+        rel_tol: 1.0e-06
+      intercept:
+        value: 0.965818132
+        unit: '1'
+        rel_tol: 1.0e-06
+      correlation:
+        value: 0.979043406
+        unit: '1'
+        rel_tol: 1.0e-06
+      density_at_pressure:
+        value: 6.76593585
+        unit: g/cm**3
+        rel_tol: 1.0e-06
+- id: Y-6302-B1
+  title: Two samples, value beyond them
+  kind: boundary
+  source: The line passes both; 900 MPa lies outside.
+  inputs:
+    samples:
+    - pressure: 300 MPa
+      density: 6.26511233374 g/cm**3
+    - pressure: 600 MPa
+      density: 6.98019520686 g/cm**3
+    solid_density: 7.85 g/cm**3
+    pressure: 900 MPa
+  expect:
+    warnings:
+    - outside_samples
+    results:
+      density_at_pressure:
+        value: 7.37264101
+        unit: g/cm**3
+        rel_tol: 1.0e-06
+      correlation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6302-R1
+  title: Sample without pores
+  kind: reject
+  source: As dense as the metal.
+  inputs:
+    samples:
+    - pressure: 300 MPa
+      density: 6.5 g/cm**3
+    - pressure: 600 MPa
+      density: 7.85 g/cm**3
+    solid_density: 7.85 g/cm**3
+  expect_error: out_of_scope
+- id: Y-6302-R2
+  title: One pressure twice
+  kind: reject
+  source: No slope.
+  inputs:
+    samples:
+    - pressure: 300 MPa
+      density: 6.5 g/cm**3
+    - pressure: 300 MPa
+      density: 6.6 g/cm**3
+    solid_density: 7.85 g/cm**3
+  expect_error: out_of_scope

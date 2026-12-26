@@ -1,0 +1,106 @@
+calculation: mechanical/J-2410
+cases:
+- id: J-2410-V1
+  title: 'Strong wind: the load governs'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.5 and 8.5.2
+  inputs:
+    load: 1.5 kPa
+    tie_strength: 1.2 kN
+    tie_factor: '2.5'
+    area: 42 m**2
+    row_spacing: 450 mm
+  expect:
+    no_warnings: true
+    results:
+      ties:
+        value: 3.125
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      total:
+        value: 132.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      for_load:
+        value: 3.125
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 0.48
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_resistance:
+        value: 0.48
+        unit: kN
+        rel_tol: 1.0e-06
+      row_distance:
+        value: 711.111111
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2410-least
+  title: 'Light wind: two ties per square metre'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.5 and 8.5.2
+  inputs:
+    load: 0.6 kPa
+    tie_strength: 1.5 kN
+    tie_factor: '2'
+  expect:
+    no_warnings: true
+    results:
+      ties:
+        value: 2.0
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      total:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      for_load:
+        value: 0.8
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 0.3
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_resistance:
+        value: 0.75
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2410-national
+  title: Own least number of 4
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1996-1-1:2005, 6.5 and 8.5.2
+  inputs:
+    load: 2 kPa
+    tie_strength: 1.5 kN
+    tie_factor: '2'
+    least_ties: 4 1/m**2
+    area: 10.1 m**2
+  expect:
+    no_warnings: true
+    results:
+      ties:
+        value: 4.0
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      total:
+        value: 41.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 0.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2410-nostrength
+  title: Tie without strength
+  kind: reject
+  source: ''
+  inputs:
+    load: 1.5 kPa
+    tie_strength: 0 kN
+    tie_factor: '2.5'
+    area: 42 m**2
+    row_spacing: 450 mm
+  expect_error: out_of_scope

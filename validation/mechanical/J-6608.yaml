@@ -1,0 +1,609 @@
+calculation: mechanical/J-6608
+cases:
+- id: J-6608-V1
+  title: Four planks of 25 mm over 4 m
+  kind: hand_calculation
+  source: M = 1.0·4²/8 = 2 kN·m, f = 6·2e6/(100·200²) = 3 MPa, V = 2 kN, H = 0.15 MPa.
+  inputs:
+    span: 4 m
+    width: 100 mm
+    depth: 200 mm
+    planks: 4
+    dead_load: 0.3 kN/m
+    live_load: 0.7 kN/m
+    bending_strength: 12 MPa
+    shear_strength: 0.64 MPa
+    modulus: 9800 MPa
+    nail_strength: 2 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.596938776
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_stress:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.15
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_shear:
+        value: 0.17
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 6.63265306
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 11.1111111
+        unit: mm
+        rel_tol: 1.0e-06
+      nails:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_diameter:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_length:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+      camber:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6608-is4983
+  title: 'IS 4983 example: kokko beam of 100 by 155 mm over 4 m'
+  kind: published
+  source: 'IS 4983:1968, A-4: 1.08 cm, 41.93, 1.63 and 1.73 kg/cm², camber 25 mm, rows at 75 mm.'
+  inputs:
+    span: 4 m
+    width: 100 mm
+    depth: 155 mm
+    planks: 4
+    dead_load: 0.2745862 kN/m
+    live_load: 0.5491724 kN/m
+    bending_strength: 15.7887065 MPa
+    shear_strength: 1.0787315 MPa
+    modulus: 10983.448 MPa
+    nail_strength: 1.96133 kN
+    first_joint: 0.4 m
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 10.8
+        unit: mm
+        rel_tol: 0.008
+      bending_stress:
+        value: 4.11192834
+        unit: MPa
+        rel_tol: 0.002
+      shear_stress:
+        value: 0.159848395
+        unit: MPa
+        rel_tol: 0.004
+      jointed_shear:
+        value: 0.169655045
+        unit: MPa
+        rel_tol: 0.004
+      camber:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_diameter:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_length:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6608-ceiling
+  title: Three planks over a brittle ceiling
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 4983:1968, 5, 6 and Table
+    1
+  inputs:
+    span: 3 m
+    width: 75 mm
+    depth: 200 mm
+    planks: 3
+    dead_load: 0.3 kN/m
+    live_load: 0.8 kN/m
+    bending_strength: 10 MPa
+    shear_strength: 0.6 MPa
+    modulus: 9000 MPa
+    nail_strength: 1.1 kN
+    ceiling: brittle
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.525
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 2.475
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_stress:
+        value: 3.7125
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.165
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_shear:
+        value: 0.198
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 3.28125
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 6.25
+        unit: mm
+        rel_tol: 1.0e-06
+      nails:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_diameter:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      camber:
+        value: 18.75
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6608-many-nails
+  title: Heavy load with 8 nails near the support
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 4983:1968, 5, 6 and Table
+    1
+  inputs:
+    span: 2.5 m
+    width: 150 mm
+    depth: 250 mm
+    planks: 5
+    dead_load: 1 kN/m
+    live_load: 7 kN/m
+    bending_strength: 14 MPa
+    shear_strength: 0.9 MPa
+    modulus: 11000 MPa
+    nail_strength: 1.4 kN
+    first_joint: 0.45 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.444444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_stress:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_shear:
+        value: 0.32
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.13068182
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 6.94444444
+        unit: mm
+        rel_tol: 1.0e-06
+      nails:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_diameter:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_length:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      camber:
+        value: 15.625
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6608-thin
+  title: Beam of 60 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 4983:1968, 5, 6 and Table
+    1
+  inputs:
+    span: 2.4 m
+    width: 60 mm
+    depth: 150 mm
+    planks: 3
+    dead_load: 0.2 kN/m
+    live_load: 0.6 kN/m
+    bending_strength: 12 MPa
+    shear_strength: 0.64 MPa
+    modulus: 9800 MPa
+    nail_strength: 1 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.391836735
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 2.56
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_stress:
+        value: 3.84
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.16
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_shear:
+        value: 0.18
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.6122449
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 6.66666667
+        unit: mm
+        rel_tol: 1.0e-06
+      nails:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_diameter:
+        value: 3.75
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_length:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      camber:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6608-joint-mid
+  title: A joint at midspan would be too much
+  kind: boundary
+  source: 9 MPa in the whole beam, 18 MPa in one plank.
+  inputs:
+    span: 3 m
+    width: 60 mm
+    depth: 150 mm
+    planks: 2
+    dead_load: 0.2 kN/m
+    live_load: 1.6 kN/m
+    bending_strength: 12 MPa
+    shear_strength: 0.8 MPa
+    modulus: 12600 MPa
+    nail_strength: 1 kN
+  expect:
+    warnings:
+    - joint_at_midspan
+    - too_soft
+    results:
+      utilization:
+        value: 1.19047619
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 9.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_stress:
+        value: 18.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.45
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_shear:
+        value: 0.72
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 9.92063492
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 8.33333333
+        unit: mm
+        rel_tol: 1.0e-06
+      nails:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_diameter:
+        value: 3.75
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_length:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      camber:
+        value: 18.75
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6608-over
+  title: Overloaded, joint too near
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 4983:1968, 5, 6 and Table
+    1
+  inputs:
+    span: 4 m
+    width: 100 mm
+    depth: 150 mm
+    planks: 4
+    dead_load: 0.5 kN/m
+    live_load: 4 kN/m
+    bending_strength: 12 MPa
+    shear_strength: 0.64 MPa
+    modulus: 9800 MPa
+    nail_strength: 2 kN
+    first_joint: 0.2 m
+  expect:
+    warnings:
+    - early_joint
+    - overloaded
+    - too_soft
+    results:
+      utilization:
+        value: 5.44217687
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 24.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_stress:
+        value: 32.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_shear:
+        value: 1.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 60.4686319
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 11.1111111
+        unit: mm
+        rel_tol: 1.0e-06
+      nails:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_diameter:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_length:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+      camber:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6608-narrow
+  title: Narrower than 1/50 of the span
+  kind: boundary
+  source: 80 mm is needed.
+  inputs:
+    span: 4 m
+    width: 75 mm
+    depth: 200 mm
+    planks: 3
+    dead_load: 0.1 kN/m
+    live_load: 0.2 kN/m
+    bending_strength: 12 MPa
+    shear_strength: 0.64 MPa
+    modulus: 9800 MPa
+    nail_strength: 2 kN
+  expect:
+    warnings:
+    - narrow
+    results:
+      utilization:
+        value: 0.244897959
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_stress:
+        value: 1.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.06
+        unit: MPa
+        rel_tol: 1.0e-06
+      jointed_shear:
+        value: 0.0765
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.72108844
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 11.1111111
+        unit: mm
+        rel_tol: 1.0e-06
+      nails:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      row_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_diameter:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      nail_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      camber:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6608-planks
+  title: Planks of 50 mm
+  kind: reject
+  source: IS 4983 limits the planks, or the shape of the beam does.
+  inputs:
+    span: 4 m
+    width: 100 mm
+    depth: 200 mm
+    planks: 2
+    dead_load: 0.3 kN/m
+    live_load: 0.7 kN/m
+    bending_strength: 12 MPa
+    shear_strength: 0.64 MPa
+    modulus: 9800 MPa
+    nail_strength: 2 kN
+  expect_error: out_of_scope
+- id: J-6608-deep
+  title: Too deep
+  kind: reject
+  source: IS 4983 limits the planks, or the shape of the beam does.
+  inputs:
+    span: 4 m
+    width: 100 mm
+    depth: 300 mm
+    planks: 4
+    dead_load: 0.3 kN/m
+    live_load: 0.7 kN/m
+    bending_strength: 12 MPa
+    shear_strength: 0.64 MPa
+    modulus: 9800 MPa
+    nail_strength: 2 kN
+  expect_error: out_of_scope
+- id: J-6608-wide
+  title: Too wide
+  kind: reject
+  source: IS 4983 limits the planks, or the shape of the beam does.
+  inputs:
+    span: 4 m
+    width: 175 mm
+    depth: 200 mm
+    planks: 7
+    dead_load: 0.3 kN/m
+    live_load: 0.7 kN/m
+    bending_strength: 12 MPa
+    shear_strength: 0.64 MPa
+    modulus: 9800 MPa
+    nail_strength: 2 kN
+  expect_error: out_of_scope
+- id: J-6608-shallow
+  title: Too shallow for 5 mm nails
+  kind: reject
+  source: IS 4983 limits the planks, or the shape of the beam does.
+  inputs:
+    span: 4 m
+    width: 100 mm
+    depth: 110 mm
+    planks: 4
+    dead_load: 0.3 kN/m
+    live_load: 0.7 kN/m
+    bending_strength: 12 MPa
+    shear_strength: 0.64 MPa
+    modulus: 9800 MPa
+    nail_strength: 2 kN
+  expect_error: out_of_scope
+- id: J-6608-joint
+  title: Joint past midspan
+  kind: reject
+  source: IS 4983 limits the planks, or the shape of the beam does.
+  inputs:
+    span: 4 m
+    width: 100 mm
+    depth: 200 mm
+    planks: 4
+    dead_load: 0.3 kN/m
+    live_load: 0.7 kN/m
+    bending_strength: 12 MPa
+    shear_strength: 0.64 MPa
+    modulus: 9800 MPa
+    nail_strength: 2 kN
+    first_joint: 2.2 m
+  expect_error: out_of_scope

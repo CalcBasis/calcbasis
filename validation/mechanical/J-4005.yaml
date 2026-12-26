@@ -1,0 +1,633 @@
+calculation: mechanical/J-4005
+cases:
+- id: J-4005-V1
+  title: Cross wall with tie columns at its ends
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.7;
+    GB 55002-2021, Table 4.3.1
+  inputs:
+    force: 180 kN
+    seismic_strength: 0.19 MPa
+    length: 5640 mm
+    thickness: 240 mm
+    height: 2.8 m
+    duty: tied
+  expect:
+    no_warnings: true
+    results:
+      masonry_resistance:
+        value: 285.76
+        unit: kN
+        rel_tol: 1.0e-06
+      with_bars:
+        value: 285.76
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      bar_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.629899216
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 285.76
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4005-bars
+  title: Bars in the joints, 0.10 %
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.7;
+    GB 55002-2021, Table 4.3.1
+  inputs:
+    force: 190 kN
+    seismic_strength: 0.19 MPa
+    length: 3500 mm
+    thickness: 240 mm
+    height: 2.8 m
+    duty: tied
+    bar_area: 672 mm**2
+    bar_strength: 270 MPa
+  expect:
+    no_warnings: true
+    results:
+      masonry_resistance:
+        value: 177.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      with_bars:
+        value: 205.557333
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.14
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.92431633
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 205.557333
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4005-columns
+  title: Two columns in the middle, 2.8 m apart
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.7;
+    GB 55002-2021, Table 4.3.1
+  inputs:
+    force: 330 kN
+    seismic_strength: 0.18 MPa
+    length: 8640 mm
+    thickness: 240 mm
+    height: 3.0 m
+    duty: tied
+    columns: 2
+    column_width: 240 mm
+    column_spacing: 2.8 m
+    tensile_strength: 1.1 MPa
+    column_bars: 452 mm**2
+    column_bar_strength: 270 MPa
+  expect:
+    no_warnings: true
+    results:
+      masonry_resistance:
+        value: 414.72
+        unit: kN
+        rel_tol: 1.0e-06
+      with_bars:
+        value: 414.72
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      bar_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      with_columns:
+        value: 508.864
+        unit: kN
+        rel_tol: 1.0e-06
+      column_area:
+        value: 115200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      column_steel:
+        value: 904.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.648503333
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 508.864
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4005-one-column
+  title: One column and bars, 3.6 m apart
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.7;
+    GB 55002-2021, Table 4.3.1
+  inputs:
+    force: 380 kN
+    seismic_strength: 0.2 MPa
+    length: 7440 mm
+    thickness: 240 mm
+    height: 3.0 m
+    duty: tied
+    bar_area: 720 mm**2
+    bar_strength: 270 MPa
+    columns: 1
+    column_width: 240 mm
+    column_spacing: 3.6 m
+    tensile_strength: 1.1 MPa
+    column_bars: 615 mm**2
+    column_bar_strength: 300 MPa
+  expect:
+    no_warnings: true
+    results:
+      masonry_resistance:
+        value: 396.8
+        unit: kN
+        rel_tol: 1.0e-06
+      with_bars:
+        value: 418.469677
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.100322581
+        unit: '1'
+        rel_tol: 1.0e-06
+      with_columns:
+        value: 457.269677
+        unit: kN
+        rel_tol: 1.0e-06
+      column_area:
+        value: 57600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      column_steel:
+        value: 615.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.831019459
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 457.269677
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4005-self
+  title: Wall that carries only itself
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.7;
+    GB 55002-2021, Table 4.3.1
+  inputs:
+    force: 60 kN
+    seismic_strength: 0.12 MPa
+    length: 3600 mm
+    thickness: 240 mm
+    height: 2.8 m
+    duty: self_bearing
+  expect:
+    no_warnings: true
+    results:
+      masonry_resistance:
+        value: 138.24
+        unit: kN
+        rel_tol: 1.0e-06
+      with_bars:
+        value: 138.24
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      bar_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.434027778
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 138.24
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4005-outer
+  title: 'Outer wall with many columns: a quarter of the section'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.7;
+    GB 55002-2021, Table 4.3.1
+  inputs:
+    force: 150 kN
+    seismic_strength: 0.17 MPa
+    length: 3000 mm
+    thickness: 240 mm
+    height: 3.0 m
+    duty: tied
+    columns: 4
+    column_width: 240 mm
+    column_spacing: 1.0 m
+    tensile_strength: 1.1 MPa
+    column_bars: 452 mm**2
+    column_bar_strength: 270 MPa
+    outer_long_wall: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      masonry_resistance:
+        value: 136.0
+        unit: kN
+        rel_tol: 1.0e-06
+      with_bars:
+        value: 136.0
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      bar_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      with_columns:
+        value: 234.1
+        unit: kN
+        rel_tol: 1.0e-06
+      column_area:
+        value: 180000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      column_steel:
+        value: 1412.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.640751815
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 234.1
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4005-cap
+  title: Columns capped at 0.15 of the section and 1.4 % of bars
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.7;
+    GB 55002-2021, Table 4.3.1
+  inputs:
+    force: 150 kN
+    seismic_strength: 0.17 MPa
+    length: 3000 mm
+    thickness: 240 mm
+    height: 3.0 m
+    duty: tied
+    columns: 3
+    column_width: 240 mm
+    column_spacing: 1.0 m
+    tensile_strength: 1.1 MPa
+    column_bars: 1017 mm**2
+    column_bar_strength: 270 MPa
+  expect:
+    no_warnings: true
+    results:
+      masonry_resistance:
+        value: 136.0
+        unit: kN
+        rel_tol: 1.0e-06
+      with_bars:
+        value: 136.0
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      bar_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      with_columns:
+        value: 216.248
+        unit: kN
+        rel_tol: 1.0e-06
+      column_area:
+        value: 108000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      column_steel:
+        value: 1512.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.693648034
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 216.248
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4005-few-bars
+  title: Bars below 0.07 % do not count
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.7;
+    GB 55002-2021, Table 4.3.1
+  inputs:
+    force: 100 kN
+    seismic_strength: 0.19 MPa
+    length: 3500 mm
+    thickness: 240 mm
+    height: 2.8 m
+    duty: bearing
+    bar_area: 300 mm**2
+    bar_strength: 270 MPa
+  expect:
+    warnings:
+    - few_bars
+    results:
+      masonry_resistance:
+        value: 159.6
+        unit: kN
+        rel_tol: 1.0e-06
+      with_bars:
+        value: 159.6
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.000446428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.626566416
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 159.6
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4005-many-bars
+  title: Bars above 0.17 % count up to it
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.7;
+    GB 55002-2021, Table 4.3.1
+  inputs:
+    force: 100 kN
+    seismic_strength: 0.19 MPa
+    length: 2800 mm
+    thickness: 240 mm
+    height: 2.8 m
+    duty: bearing
+    bar_area: 1500 mm**2
+    bar_strength: 270 MPa
+  expect:
+    warnings:
+    - many_bars
+    results:
+      masonry_resistance:
+        value: 127.68
+        unit: kN
+        rel_tol: 1.0e-06
+      with_bars:
+        value: 173.9472
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00223214286
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.574887092
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 173.9472
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4005-long
+  title: Long wall outside the table for bars
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.7;
+    GB 55002-2021, Table 4.3.1
+  inputs:
+    force: 100 kN
+    seismic_strength: 0.19 MPa
+    length: 10000 mm
+    thickness: 240 mm
+    height: 3.0 m
+    duty: tied
+    bar_area: 720 mm**2
+    bar_strength: 270 MPa
+  expect:
+    warnings:
+    - bar_factor
+    results:
+      masonry_resistance:
+        value: 506.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      with_bars:
+        value: 521.786667
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.07
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.191649205
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 521.786667
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4005-over
+  title: Shear beyond the resistance
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50011-2010 (2024), 7.2.7;
+    GB 55002-2021, Table 4.3.1
+  inputs:
+    force: 300 kN
+    seismic_strength: 0.19 MPa
+    length: 5640 mm
+    thickness: 240 mm
+    height: 2.8 m
+    duty: tied
+  expect:
+    warnings:
+    - overloaded
+    results:
+      masonry_resistance:
+        value: 285.76
+        unit: kN
+        rel_tol: 1.0e-06
+      with_bars:
+        value: 285.76
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      bar_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 1.04983203
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 285.76
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4005-no-data
+  title: Columns without their data
+  kind: reject
+  source: ''
+  inputs:
+    force: 330 kN
+    seismic_strength: 0.18 MPa
+    length: 8640 mm
+    thickness: 240 mm
+    height: 3.0 m
+    duty: tied
+    columns: 2
+    column_width: 240 mm
+    column_spacing: 2.8 m
+    column_bars: 452 mm**2
+    column_bar_strength: 270 MPa
+  expect_error: missing_input
+- id: J-4005-wide
+  title: Columns 4.5 m apart
+  kind: reject
+  source: GB/T 50011, 7.2.7.
+  inputs:
+    force: 330 kN
+    seismic_strength: 0.18 MPa
+    length: 8640 mm
+    thickness: 240 mm
+    height: 3.0 m
+    duty: tied
+    columns: 2
+    column_width: 240 mm
+    column_spacing: 4.5 m
+    tensile_strength: 1.1 MPa
+    column_bars: 452 mm**2
+    column_bar_strength: 270 MPa
+  expect_error: out_of_scope
+- id: J-4005-thin-column
+  title: Column of 180 mm
+  kind: reject
+  source: GB/T 50011, 7.2.7.
+  inputs:
+    force: 330 kN
+    seismic_strength: 0.18 MPa
+    length: 8640 mm
+    thickness: 240 mm
+    height: 3.0 m
+    duty: tied
+    columns: 2
+    column_width: 180 mm
+    column_spacing: 2.8 m
+    tensile_strength: 1.1 MPa
+    column_bars: 452 mm**2
+    column_bar_strength: 270 MPa
+  expect_error: out_of_scope
+- id: J-4005-light-column
+  title: Columns with 0.5 % of bars
+  kind: reject
+  source: GB/T 50011, 7.2.7.
+  inputs:
+    force: 330 kN
+    seismic_strength: 0.18 MPa
+    length: 8640 mm
+    thickness: 240 mm
+    height: 3.0 m
+    duty: tied
+    columns: 2
+    column_width: 240 mm
+    column_spacing: 2.8 m
+    tensile_strength: 1.1 MPa
+    column_bars: 288 mm**2
+    column_bar_strength: 270 MPa
+  expect_error: out_of_scope

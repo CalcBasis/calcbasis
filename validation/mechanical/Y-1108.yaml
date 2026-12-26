@@ -1,0 +1,157 @@
+calculation: mechanical/Y-1108
+cases:
+- id: Y-1108-V1
+  title: Inclination of 20°, Stabler's rule
+  kind: cross_check
+  source: Normal and friction force as vectors in space; their part in the shear plane is 500 MPa times its area.
+  inputs:
+    width: 3 mm
+    uncut_thickness: 0.2 mm
+    shear_strength: 500 MPa
+    shear_angle: 28 deg
+    normal_rake: 6 deg
+    inclination: 20 deg
+    friction_coefficient: 0.6
+  expect:
+    no_warnings: true
+    results:
+      cutting_force:
+        value: 967.913084
+        unit: N
+        rel_tol: 1.0e-06
+      thrust_force:
+        value: 416.522418
+        unit: N
+        rel_tol: 1.0e-06
+      side_force:
+        value: 152.902331
+        unit: N
+        rel_tol: 1.0e-06
+      resultant:
+        value: 1064.7656
+        unit: N
+        rel_tol: 1.0e-06
+      shear_area:
+        value: 1.36005397
+        unit: mm**2
+        rel_tol: 1.0e-06
+      used_flow_angle:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-1108-V2
+  title: Chip flow of 32°, inclination of −25°
+  kind: cross_check
+  source: The same vectors with another flow.
+  inputs:
+    width: 3 mm
+    uncut_thickness: 0.2 mm
+    shear_strength: 500 MPa
+    shear_angle: 28 deg
+    normal_rake: -5 deg
+    inclination: -25 deg
+    friction_coefficient: 0.6
+    chip_flow_angle: 32 deg
+  expect:
+    no_warnings: true
+    results:
+      cutting_force:
+        value: 795.748531
+        unit: N
+        rel_tol: 1.0e-06
+      thrust_force:
+        value: 649.068598
+        unit: N
+        rel_tol: 1.0e-06
+      side_force:
+        value: -754.377075
+        unit: N
+        rel_tol: 1.0e-06
+      resultant:
+        value: 1274.20192
+        unit: N
+        rel_tol: 1.0e-06
+      shear_area:
+        value: 1.41015304
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: Y-1108-B1
+  title: No inclination
+  kind: boundary
+  source: 'Merchant''s circle: F_c = R·cos(β − α), no side force.'
+  inputs:
+    width: 3 mm
+    uncut_thickness: 0.2 mm
+    shear_strength: 500 MPa
+    shear_angle: 28 deg
+    normal_rake: 6 deg
+    inclination: 0 deg
+    friction_coefficient: 0.6
+  expect:
+    no_warnings: true
+    results:
+      cutting_force:
+        value: 961.80786
+        unit: N
+        rel_tol: 1.0e-06
+      thrust_force:
+        value: 447.757886
+        unit: N
+        rel_tol: 1.0e-06
+      side_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      specific_force:
+        value: 1603.0131
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-1108-B2
+  title: Large rake, little friction
+  kind: boundary
+  source: The tool is pulled in.
+  inputs:
+    width: 3 mm
+    uncut_thickness: 0.2 mm
+    shear_strength: 500 MPa
+    shear_angle: 28 deg
+    normal_rake: 35 deg
+    inclination: 20 deg
+    friction_coefficient: 0.3
+  expect:
+    warnings:
+    - pulls_in
+    results:
+      cutting_force:
+        value: 630.457747
+        unit: N
+        rel_tol: 1.0e-06
+      thrust_force:
+        value: -225.783438
+        unit: N
+        rel_tol: 1.0e-06
+      side_force:
+        value: 157.51847
+        unit: N
+        rel_tol: 1.0e-06
+      resultant:
+        value: 687.944184
+        unit: N
+        rel_tol: 1.0e-06
+      shear_area:
+        value: 1.36005397
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: Y-1108-R1
+  title: Shear angle that does not fit
+  kind: reject
+  source: '75° with a friction of 0.6: the force leaves the shear plane.'
+  inputs:
+    width: 3 mm
+    uncut_thickness: 0.2 mm
+    shear_strength: 500 MPa
+    shear_angle: 75 deg
+    normal_rake: 6 deg
+    inclination: 20 deg
+    friction_coefficient: 0.6
+  expect_error: out_of_scope

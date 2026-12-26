@@ -1,0 +1,14 @@
+---
+/** Glulam beam of glued layers and its section. Slots: L (distance between the points of zero moment), b (width), h (depth). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 210" role="img" aria-label="A deep beam of glued layers on two supports beside its upright section.">
+  <Defs />
+  <rect x="40" y="50" width="250" height="84" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M44 64 H286 M44 78 H286 M44 92 H286 M44 106 H286 M44 120 H286" fill="none" stroke="#c39a5b" stroke-width="1" /><path d="M50 134 l-10.0 18 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M280 134 l-10.0 18 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><rect x="350" y="50" width="40" height="84" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M354 64 H386 M354 78 H386 M354 92 H386 M354 106 H386 M354 120 H386" fill="none" stroke="#c39a5b" stroke-width="1" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="50" y1="176" x2="280" y2="176" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="350" y1="156" x2="390" y2="156" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="412" y1="50" x2="412" y2="134" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M50 156 V182 M280 156 V182 M350 138 V162 M390 138 V162 M394 50 H418 M394 134 H418" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.L} x={165} y={196} anchor="middle" /><Sym s={l.b} x={370} y={176} anchor="middle" /><Sym s={l.h} x={420} y={97} /></g>
+  <g class="note"></g>
+</svg>

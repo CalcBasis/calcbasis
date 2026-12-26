@@ -1,0 +1,14 @@
+---
+/** Cold extrusion of a rod. Slots: F (punch force), D (billet), d (rod), a (half angle), L (length in the container). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 276" role="img" aria-label="A punch pushes a billet through a cone-shaped die, and a thinner rod comes out in front.">
+  <Defs />
+  <path d="M80 60 H300 L350 104 H400 V40 H80 Z M80 200 H300 L350 156 H400 V220 H80 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M150 60 H300 L350 104 H440 V156 H350 L300 200 H150 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="30" y="62" width="118" height="136" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M20 130 H452" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" />
+  <g stroke="#b93a0a" stroke-width="2" fill="none"><line x1="0" y1="130" x2="28" y2="130" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="200" y1="62" x2="200" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="424" y1="105" x2="424" y2="155" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 204 V256 M300 204 V256" /><line x1="152" y1="248" x2="298" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M300 200 H372" stroke-dasharray="4 4" /><path d="M356.0 200.0 L356.0 198.7 L355.9 197.3 L355.9 196.0 L355.7 194.6 L355.6 193.3 L355.4 192.0 L355.2 190.6 L355.0 189.3 L354.7 188.0 L354.4 186.7 L354.1 185.4 L353.7 184.1 L353.3 182.8 L352.9 181.5 L352.4 180.3 L351.9 179.0 L351.4 177.8 L350.8 176.5 L350.3 175.3 L349.7 174.1 L349.0 172.9 L348.4 171.8 L347.7 170.6 L346.9 169.5 L346.2 168.3 L345.4 167.2 L344.6 166.2 L343.8 165.1 L342.9 164.1 L342.1 163.0" /></g>
+  <g class="sym"><Sym s={l.F} x={12} y={120} anchor="middle" /><Sym s={l.D} x={208} y={122} /><Sym s={l.d} x={416} y={124} anchor="end" /><Sym s={l.a} x={362} y={190} /><Sym s={l.L} x={225} y={268} anchor="middle" /></g>
+  <g class="note"><text x="90" y="114" text-anchor="middle">punch</text><text x="250" y="100" text-anchor="middle">billet</text></g>
+</svg>

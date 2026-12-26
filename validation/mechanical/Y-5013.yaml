@@ -1,0 +1,106 @@
+calculation: mechanical/Y-5013
+cases:
+- id: Y-5013-V1
+  title: 4 mm sheet, 200 mm of cut
+  kind: hand_calculation
+  source: 280 kN; 84 kN each for ring and counter punch.
+  inputs:
+    perimeter: 200 mm
+    thickness: 4 mm
+    shear_strength: 350 MPa
+    part_area: 2000 mm**2
+    press_capacity: 640 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_force:
+        value: 280.0
+        unit: kN
+        rel_tol: 1.0e-06
+      ring_force:
+        value: 84.0
+        unit: kN
+        rel_tol: 1.0e-06
+      counter_force:
+        value: 84.0
+        unit: kN
+        rel_tol: 1.0e-06
+      total_force:
+        value: 448.0
+        unit: kN
+        rel_tol: 1.0e-06
+      counter_pressure:
+        value: 42.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      press_use:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5013-V2
+  title: Other shares, press too small
+  kind: hand_calculation
+  source: 50 % and 20 %.
+  inputs:
+    perimeter: 200 mm
+    thickness: 4 mm
+    shear_strength: 350 MPa
+    ring_share: 0.5
+    counter_share: 0.2
+    press_capacity: 400 kN
+  expect:
+    warnings:
+    - press_too_small
+    results:
+      ring_force:
+        value: 140.0
+        unit: kN
+        rel_tol: 1.0e-06
+      counter_force:
+        value: 56.0
+        unit: kN
+        rel_tol: 1.0e-06
+      total_force:
+        value: 476.0
+        unit: kN
+        rel_tol: 1.0e-06
+      press_use:
+        value: 1.19
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5013-B1
+  title: Round blank without ring
+  kind: boundary
+  source: 'A disc has the shortest outline: A = L²/(4π).'
+  inputs:
+    perimeter: 200 mm
+    thickness: 4 mm
+    shear_strength: 350 MPa
+    ring_share: 0
+    counter_share: 0.1
+    part_area: 3183.098861838 mm**2
+  expect:
+    no_warnings: true
+    results:
+      ring_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      total_force:
+        value: 308.0
+        unit: kN
+        rel_tol: 1.0e-06
+      counter_pressure:
+        value: 8.79645943
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-5013-R1
+  title: Outline too short for the area
+  kind: reject
+  source: A disc of 4000 mm² has 224 mm.
+  inputs:
+    perimeter: 200 mm
+    thickness: 4 mm
+    shear_strength: 350 MPa
+    part_area: 4000 mm**2
+  expect_error: out_of_scope

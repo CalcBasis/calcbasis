@@ -1,0 +1,168 @@
+calculation: mechanical/X-6306
+cases:
+- id: X-6306-V1
+  title: Two stages at 20 °C
+  kind: cross_check
+  source: Henry law and balances solved with scipy; vapour pressure of water from IAPWS-95 (iapws package).
+  inputs:
+    water_flow: 100 m**3/h
+    temperature: 20 degC
+    oxygen: 9.1 mg/L
+    nitrogen: 14.9 mg/L
+    oxygen_constant: 1.4e-05 mol/(m**3*Pa)
+    nitrogen_constant: 6.9e-06 mol/(m**3*Pa)
+    stages:
+    - pressure: 6 kPa
+    - pressure: 3 kPa
+  expect:
+    no_warnings: true
+    results:
+      water_vapor_pressure:
+        value: 2.33931818
+        unit: kPa
+        rel_tol: 0.0003
+      oxygen_1:
+        value: 0.559606163
+        unit: mg/L
+        rel_tol: 0.002
+      suction_1:
+        value: 52.0771884
+        unit: m**3/h
+        rel_tol: 0.002
+      suction_mass_1:
+        value: 3.19785013
+        unit: kg/h
+        rel_tol: 0.002
+      oxygen_2:
+        value: 0.141516629
+        unit: mg/L
+        rel_tol: 0.002
+      suction_2:
+        value: 10.0812396
+        unit: m**3/h
+        rel_tol: 0.002
+      suction_mass_2:
+        value: 0.256064114
+        unit: kg/h
+        rel_tol: 0.002
+      oxygen_left:
+        value: 0.141516629
+        unit: mg/L
+        rel_tol: 0.002
+      nitrogen_left:
+        value: 0.0666441714
+        unit: mg/L
+        rel_tol: 0.002
+- id: X-6306-V2
+  title: Three stages with warm water
+  kind: cross_check
+  source: Henry law and balances solved with scipy; vapour pressure of water from IAPWS-95 (iapws package).
+  inputs:
+    water_flow: 500 m**3/h
+    temperature: 35 degC
+    oxygen: 6.9 mg/L
+    nitrogen: 11.8 mg/L
+    oxygen_constant: 1.1e-05 mol/(m**3*Pa)
+    nitrogen_constant: 5.7e-06 mol/(m**3*Pa)
+    stages:
+    - pressure: 12 kPa
+    - pressure: 8 kPa
+    - pressure: 6.5 kPa
+  expect:
+    no_warnings: true
+    results:
+      water_vapor_pressure:
+        value: 5.62901611
+        unit: kPa
+        rel_tol: 0.0003
+      oxygen_1:
+        value: 0.733125882
+        unit: mg/L
+        rel_tol: 0.002
+      suction_1:
+        value: 118.53472
+        unit: m**3/h
+        rel_tol: 0.002
+      suction_mass_1:
+        value: 13.3326208
+        unit: kg/h
+        rel_tol: 0.002
+      oxygen_2:
+        value: 0.349859912
+        unit: mg/L
+        rel_tol: 0.002
+      suction_2:
+        value: 15.4370789
+        unit: m**3/h
+        rel_tol: 0.002
+      suction_mass_2:
+        value: 1.03504757
+        unit: kg/h
+        rel_tol: 0.002
+      oxygen_3:
+        value: 0.159655422
+        unit: mg/L
+        rel_tol: 0.002
+      suction_3:
+        value: 16.7878909
+        unit: m**3/h
+        rel_tol: 0.002
+      suction_mass_3:
+        value: 0.836174093
+        unit: kg/h
+        rel_tol: 0.002
+      oxygen_left:
+        value: 0.159655422
+        unit: mg/L
+        rel_tol: 0.002
+      nitrogen_left:
+        value: 0.0666485927
+        unit: mg/L
+        rel_tol: 0.002
+- id: X-6306-B1
+  title: Hardly any vacuum
+  kind: boundary
+  source: Both gases together ask for only 41 kPa above the vapour pressure, so at 100 kPa nothing comes out.
+  inputs:
+    water_flow: 10 m**3/h
+    temperature: 20 degC
+    oxygen: 5 mg/L
+    nitrogen: 8 mg/L
+    oxygen_constant: 1.4e-5 mol/(m**3*Pa)
+    nitrogen_constant: 6.9e-6 mol/(m**3*Pa)
+    stages:
+    - pressure: 100 kPa
+  expect:
+    warnings:
+    - no_gas
+    results:
+      oxygen_left:
+        value: 5.0
+        unit: mg/L
+        rel_tol: 1.0e-06
+      nitrogen_left:
+        value: 8.0
+        unit: mg/L
+        rel_tol: 1.0e-06
+      suction_1:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      suction_mass_1:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+- id: X-6306-R1
+  title: Water would boil
+  kind: reject
+  source: The vapour pressure at 40 °C is 7.38 kPa.
+  inputs:
+    water_flow: 10 m**3/h
+    temperature: 40 degC
+    oxygen: 5 mg/L
+    nitrogen: 8 mg/L
+    oxygen_constant: 1e-5 mol/(m**3*Pa)
+    nitrogen_constant: 5e-6 mol/(m**3*Pa)
+    stages:
+    - pressure: 5 kPa
+  expect_error: out_of_scope

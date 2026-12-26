@@ -1,0 +1,146 @@
+calculation: mechanical/X-1007
+cases:
+- id: X-1007-V1
+  title: Water around 180 °C
+  kind: cross_check
+  source: Vapour pressures of IAPWS-95; the result agrees with the acentric factor of water, 0.344. Definition with chemicals,
+    Lee-Kesler solved for the factor with scipy.
+  inputs:
+    critical_temperature: 647.096 K
+    critical_pressure: 22064 kPa
+    temperature_a: 170 degC
+    pressure_a: 792.187 kPa
+    temperature_b: 190 degC
+    pressure_b: 1255.2362 kPa
+  expect:
+    no_warnings: true
+    results:
+      acentric_factor:
+        value: 0.344528932
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_temperature:
+        value: 179.8172
+        unit: degC
+        rel_tol: 1.0e-06
+      reference_pressure:
+        value: 998.056936
+        unit: kPa
+        rel_tol: 1.0e-06
+      acentric_lk_a:
+        value: 0.341492448
+        unit: '1'
+        rel_tol: 1.0e-06
+      acentric_lk_b:
+        value: 0.347165638
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1007-V2
+  title: Isopropylbenzene from the normal boiling point
+  kind: cross_check
+  source: Library chemicals 1.5.2, function LK_omega, with the example of its documentation (0.32544) for the first point;
+    the second point is made up.
+  inputs:
+    critical_temperature: 631.1 K
+    critical_pressure: 3210 kPa
+    temperature_a: 152.45 degC
+    pressure_a: 101.325 kPa
+    temperature_b: 180 degC
+    pressure_b: 200 kPa
+  expect:
+    no_warnings: true
+    results:
+      acentric_factor:
+        value: 0.322994334
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_temperature:
+        value: 168.62
+        unit: degC
+        rel_tol: 1.0e-06
+      reference_pressure:
+        value: 152.584598
+        unit: kPa
+        rel_tol: 1.0e-06
+      acentric_lk_a:
+        value: 0.325442499
+        unit: '1'
+        rel_tol: 1.0e-06
+      acentric_lk_b:
+        value: 0.319382419
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1007-V3
+  title: Both points far below 0.7
+  kind: cross_check
+  source: Straight line with numpy; Library chemicals 1.5.2, function omega_definition.
+  inputs:
+    critical_temperature: 562.05 K
+    critical_pressure: 4895 kPa
+    temperature_a: 20 degC
+    pressure_a: 10.03 kPa
+    temperature_b: 40 degC
+    pressure_b: 24.4 kPa
+  expect:
+    warnings:
+    - extrapolated
+    - spread
+    results:
+      acentric_factor:
+        value: 0.147557936
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_temperature:
+        value: 120.285
+        unit: degC
+        rel_tol: 1.0e-06
+      reference_pressure:
+        value: 348.493563
+        unit: kPa
+        rel_tol: 1.0e-06
+      acentric_lk_a:
+        value: 0.210174831
+        unit: '1'
+        rel_tol: 1.0e-06
+      acentric_lk_b:
+        value: 0.208555969
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1007-B1
+  title: Simple fluid
+  kind: boundary
+  source: A vapour pressure of a tenth of the critical one at 0.7 of the critical temperature means an acentric factor of
+    0.
+  inputs:
+    critical_temperature: 500 K
+    critical_pressure: 4000 kPa
+    temperature_a: 76.85 degC
+    pressure_a: 400 kPa
+    temperature_b: 96.85 degC
+    pressure_b: 650 kPa
+  expect:
+    results:
+      acentric_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      reference_temperature:
+        value: 76.85
+        unit: degC
+        rel_tol: 1.0e-06
+      reference_pressure:
+        value: 400.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: X-1007-R1
+  title: Pressure falls with temperature
+  kind: reject
+  source: Not a vapour pressure curve.
+  inputs:
+    critical_temperature: 500 K
+    critical_pressure: 4000 kPa
+    temperature_a: 76.85 degC
+    pressure_a: 400 kPa
+    temperature_b: 96.85 degC
+    pressure_b: 300 kPa
+  expect_error: invalid_value

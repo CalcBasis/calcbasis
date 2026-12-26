@@ -1,0 +1,122 @@
+calculation: mechanical/X-5004
+cases:
+- id: X-5004-V1
+  title: Fresh liquid, two transfer units
+  kind: cross_check
+  source: Rate and balance integrated along the packing with scipy; counterflow with the matrix exponential.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 200 kmol/h
+    slope: 0.5
+    inlet_gas: 0.02
+    inlet_liquid: 0.0
+    transfer_units: 2
+  expect:
+    no_warnings: true
+    results:
+      outlet_gas_content:
+        value: 0.00531335998
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_liquid_content:
+        value: 0.00734332001
+        unit: '1'
+        rel_tol: 1.0e-06
+      removal:
+        value: 0.734332001
+        unit: '1'
+        rel_tol: 1.0e-06
+      equilibrium_gas:
+        value: 0.004
+        unit: '1'
+        rel_tol: 1.0e-06
+      counterflow_gas:
+        value: 0.00354468387
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5004-V2
+  title: Loaded liquid, steep equilibrium
+  kind: cross_check
+  source: Rate and balance integrated along the packing with scipy; counterflow with the matrix exponential.
+  inputs:
+    gas_flow: 80 kmol/h
+    liquid_flow: 150 kmol/h
+    slope: 1.6
+    inlet_gas: 0.05
+    inlet_liquid: 0.004
+    transfer_units: 1.2
+  expect:
+    no_warnings: true
+    results:
+      outlet_gas_content:
+        value: 0.0290196692
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_liquid_content:
+        value: 0.0151895098
+        unit: '1'
+        rel_tol: 1.0e-06
+      removal:
+        value: 0.419606616
+        unit: '1'
+        rel_tol: 1.0e-06
+      equilibrium_gas:
+        value: 0.0264748201
+        unit: '1'
+        rel_tol: 1.0e-06
+      counterflow_gas:
+        value: 0.025257498
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5004-V3
+  title: Units for a wanted outlet
+  kind: hand_calculation
+  source: S = 0.25; y_e = 0.25·0.02/1.25 = 0.004; the outlet was made with three units.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 200 kmol/h
+    slope: 0.5
+    inlet_gas: 0.02
+    outlet_gas: 0.0043762839336961455
+  expect:
+    no_warnings: true
+    results:
+      transfer_units_used:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equilibrium_gas:
+        value: 0.004
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5004-B1
+  title: Hardly any back pressure
+  kind: boundary
+  source: With m close to zero both directions leave exp(−N).
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 200 kmol/h
+    slope: 1.0e-09
+    inlet_gas: 0.02
+    transfer_units: 3
+  expect:
+    results:
+      outlet_gas_content:
+        value: 0.000995741367
+        unit: '1'
+        rel_tol: 1.0e-06
+      counterflow_gas:
+        value: 0.000995741367
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5004-R1
+  title: Below the equilibrium of parallel flow
+  kind: reject
+  source: Not even endless packing gets below 0.004.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 200 kmol/h
+    slope: 0.5
+    inlet_gas: 0.02
+    outlet_gas: 0.003
+  expect_error: out_of_scope

@@ -1,0 +1,15 @@
+---
+/** A wall that gets longer. Slots: L (length), uL (change in length), s (stress). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="Brick wall on a foundation. A dashed line beside its free end shows how much longer it gets. Load acts on its top.">
+  <Defs />
+  <rect x="70" y="70" width="270" height="110" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M70 86 H340 M70 102 H340 M70 118 H340 M70 134 H340 M70 150 H340 M70 166 H340" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="50" y="180" width="350" height="14" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><path d="M340 70 H366 V180 H340" fill="none" stroke="#b3402a" stroke-width="2" stroke-dasharray="6 4" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="90.0" y1="34" x2="90.0" y2="66" marker-end="url(#ah)" /><line x1="128.33333333333334" y1="34" x2="128.33333333333334" y2="66" marker-end="url(#ah)" /><line x1="166.66666666666669" y1="34" x2="166.66666666666669" y2="66" marker-end="url(#ah)" /><line x1="205.0" y1="34" x2="205.0" y2="66" marker-end="url(#ah)" /><line x1="243.33333333333334" y1="34" x2="243.33333333333334" y2="66" marker-end="url(#ah)" /><line x1="281.66666666666663" y1="34" x2="281.66666666666663" y2="66" marker-end="url(#ah)" /><line x1="320.0" y1="34" x2="320.0" y2="66" marker-end="url(#ah)" /><path d="M90 34 H320" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70" y1="224" x2="340" y2="224" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="340" y1="52" x2="366" y2="52" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M70 198 V230 M340 198 V230 M340 46 V66 M366 46 V66" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.L} x={205} y={242} anchor="middle" /><Sym s={l.uL} x={374} y={57} /><Sym s={l.s} x={205} y={26} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

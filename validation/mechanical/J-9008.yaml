@@ -1,0 +1,390 @@
+calculation: mechanical/J-9008
+cases:
+- id: J-9008-V1
+  title: Dowels wood to wood for 30 minutes
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, 6.2.1 and
+    6.2.2
+  inputs:
+    fastener: dowel
+    diameter: 16 mm
+    side_thickness: 60 mm
+    required_time: 30 min
+    capacity: 120 kN
+    force: 38 kN
+  expect:
+    no_warnings: true
+    results:
+      simple_time:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+      decay:
+        value: 0.04
+        unit: 1/min
+        rel_tol: 1.0e-06
+      load_time:
+        value: 32.2416881
+        unit: min
+        rel_tol: 1.0e-06
+      time_limit:
+        value: 40.0
+        unit: min
+        rel_tol: 1.0e-06
+      fire_resistance:
+        value: 32.2416881
+        unit: min
+        rel_tol: 1.0e-06
+      conversion_factor:
+        value: 0.301194212
+        unit: '1'
+        rel_tol: 1.0e-06
+      fire_capacity:
+        value: 41.5648012
+        unit: kN
+        rel_tol: 1.0e-06
+      least_side:
+        value: 55.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_timber:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      cover_panel:
+        value: 13.8791559
+        unit: min
+        rel_tol: 1.0e-06
+      cover_gypsum_f:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+- id: J-9008-bolts
+  title: Bolts with steel plates outside for 15 minutes
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, 6.2.1 and
+    6.2.2
+  inputs:
+    fastener: bolt
+    side: steel
+    plates: steel
+    diameter: 16 mm
+    side_thickness: 80 mm
+    required_time: 15 min
+    capacity: 90 kN
+    force: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      simple_time:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      decay:
+        value: 0.085
+        unit: 1/min
+        rel_tol: 1.0e-06
+      load_time:
+        value: 18.2690301
+        unit: min
+        rel_tol: 1.0e-06
+      time_limit:
+        value: 30.0
+        unit: min
+        rel_tol: 1.0e-06
+      fire_resistance:
+        value: 18.2690301
+        unit: min
+        rel_tol: 1.0e-06
+      conversion_factor:
+        value: 0.279430968
+        unit: '1'
+        rel_tol: 1.0e-06
+      fire_capacity:
+        value: 26.4062265
+        unit: kN
+        rel_tol: 1.0e-06
+      least_side:
+        value: 55.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_timber:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      cover_panel:
+        value: 5.86548494
+        unit: min
+        rel_tol: 1.0e-06
+      cover_gypsum_f:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+- id: J-9008-nails
+  title: 'Nails that miss 30 minutes: extra timber'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, 6.2.1 and
+    6.2.2
+  inputs:
+    fastener: nail
+    diameter: 4 mm
+    side_thickness: 45 mm
+    required_time: 30 min
+    capacity: 30 kN
+    force: 10 kN
+    charring_rate: 0.7 mm/min
+  expect:
+    warnings:
+    - overloaded
+    results:
+      simple_time:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+      decay:
+        value: 0.08
+        unit: 1/min
+        rel_tol: 1.0e-06
+      load_time:
+        value: 15.4796779
+        unit: min
+        rel_tol: 1.0e-06
+      time_limit:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+      fire_resistance:
+        value: 15.4796779
+        unit: min
+        rel_tol: 1.0e-06
+      conversion_factor:
+        value: 0.0907179533
+        unit: '1'
+        rel_tol: 1.0e-06
+      fire_capacity:
+        value: 3.12976939
+        unit: kN
+        rel_tol: 1.0e-06
+      least_side:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      extra_timber:
+        value: 15.2463382
+        unit: mm
+        rel_tol: 1.0e-06
+      cover_panel:
+        value: 22.2601611
+        unit: min
+        rel_tol: 1.0e-06
+      cover_gypsum_f:
+        value: 11.4243865
+        unit: min
+        rel_tol: 1.0e-06
+- id: J-9008-thin
+  title: Outer timber of 45 mm with bolts of 20 mm
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, 6.2.1 and
+    6.2.2
+  inputs:
+    fastener: bolt
+    diameter: 20 mm
+    side_thickness: 45 mm
+    required_time: 15 min
+    capacity: 60 kN
+    force: 20 kN
+  expect:
+    warnings:
+    - thin_side
+    results:
+      simple_time:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+      decay:
+        value: 0.065
+        unit: 1/min
+        rel_tol: 1.0e-06
+      load_time:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      time_limit:
+        value: 30.0
+        unit: min
+        rel_tol: 1.0e-06
+      fire_resistance:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+      conversion_factor:
+        value: 0.377192354
+        unit: '1'
+        rel_tol: 1.0e-06
+      fire_capacity:
+        value: 26.0262724
+        unit: kN
+        rel_tol: 1.0e-06
+      least_side:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_timber:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      cover_panel:
+        value: 7.5
+        unit: min
+        rel_tol: 1.0e-06
+      cover_gypsum_f:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+- id: J-9008-hour
+  title: Dowels for 60 minutes
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, 6.2.1 and
+    6.2.2
+  inputs:
+    fastener: dowel
+    diameter: 12 mm
+    side_thickness: 70 mm
+    required_time: 60 min
+    capacity: 100 kN
+    force: 30 kN
+  expect:
+    warnings:
+    - overloaded
+    - long_time
+    - above_30
+    results:
+      simple_time:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+      decay:
+        value: 0.04
+        unit: 1/min
+        rel_tol: 1.0e-06
+      load_time:
+        value: 33.5933687
+        unit: min
+        rel_tol: 1.0e-06
+      time_limit:
+        value: 40.0
+        unit: min
+        rel_tol: 1.0e-06
+      fire_resistance:
+        value: 33.5933687
+        unit: min
+        rel_tol: 1.0e-06
+      conversion_factor:
+        value: 0.0907179533
+        unit: '1'
+        rel_tol: 1.0e-06
+      fire_capacity:
+        value: 10.4325646
+        unit: kN
+        rel_tol: 1.0e-06
+      least_side:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_timber:
+        value: 31.6879576
+        unit: mm
+        rel_tol: 1.0e-06
+      cover_panel:
+        value: 43.2033157
+        unit: min
+        rel_tol: 1.0e-06
+      cover_gypsum_f:
+        value: 19.6879576
+        unit: min
+        rel_tol: 1.0e-06
+- id: J-9008-ring
+  title: Rings with a force that the cold joint cannot take
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, 6.2.1 and
+    6.2.2
+  inputs:
+    fastener: connector
+    diameter: 95 mm
+    side_thickness: 60 mm
+    required_time: 15 min
+    capacity: 40 kN
+    force: 60 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      simple_time:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+      decay:
+        value: 0.065
+        unit: 1/min
+        rel_tol: 1.0e-06
+      load_time:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      time_limit:
+        value: 30.0
+        unit: min
+        rel_tol: 1.0e-06
+      fire_resistance:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-06
+      conversion_factor:
+        value: 0.377192354
+        unit: '1'
+        rel_tol: 1.0e-06
+      fire_capacity:
+        value: 17.3508483
+        unit: kN
+        rel_tol: 1.0e-06
+      least_side:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      extra_timber:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cover_panel:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+      cover_gypsum_f:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: J-9008-side
+  title: Steel outside but no steel plates
+  kind: reject
+  source: ''
+  inputs:
+    diameter: 16 mm
+    side_thickness: 80 mm
+    required_time: 30 min
+    capacity: 50 kN
+    force: 10 kN
+    fastener: bolt
+    side: steel
+  expect_error: invalid_value
+- id: J-9008-small
+  title: Bolt of 10 mm
+  kind: reject
+  source: ''
+  inputs:
+    diameter: 10 mm
+    side_thickness: 80 mm
+    required_time: 30 min
+    capacity: 50 kN
+    force: 10 kN
+    fastener: bolt
+  expect_error: out_of_scope

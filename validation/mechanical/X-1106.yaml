@@ -1,0 +1,155 @@
+calculation: mechanical/X-1106
+cases:
+- id: X-1106-V1
+  title: Nitrogen and carbon dioxide at 25 °C
+  kind: cross_check
+  source: Kinetic theory with the reduced mass and the Boltzmann constant; collision integral from chemicals 1.5.2. The
+    usual form with the factor 0.0018583 gives the same within 0.1 %.
+  inputs:
+    molar_mass_1: 28.01 g/mol
+    molar_mass_2: 44.01 g/mol
+    temperature: 25 degC
+    diameter_1: 0.3798 nm
+    energy_1: 71.4 K
+    diameter_2: 0.3941 nm
+    energy_2: 195.2 K
+  expect:
+    no_warnings: true
+    results:
+      diffusivity:
+        value: 1.54882828e-05
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      mean_diameter:
+        value: 0.38695
+        unit: nm
+        rel_tol: 1.0e-06
+      mean_energy:
+        value: 118.056258
+        unit: K
+        rel_tol: 1.0e-06
+      reduced_temperature:
+        value: 2.52549086
+        unit: '1'
+        rel_tol: 1.0e-06
+      collision_integral:
+        value: 0.997375431
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1106-V2
+  title: Benzene in nitrogen, benzene from its critical point
+  kind: cross_check
+  source: Kinetic theory with the reduced mass and the Boltzmann constant; collision integral from chemicals 1.5.2.
+  inputs:
+    molar_mass_1: 78.11 g/mol
+    molar_mass_2: 28.01 g/mol
+    temperature: 80 degC
+    pressure: 200 kPa
+    critical_temperature_1: 562.05 K
+    critical_pressure_1: 4895 kPa
+    diameter_2: 0.3798 nm
+    energy_2: 71.4 K
+  expect:
+    warnings:
+    - estimated
+    results:
+      diffusivity:
+        value: 5.89452353e-06
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      mean_diameter:
+        value: 0.466343333
+        unit: nm
+        rel_tol: 1.0e-06
+      mean_energy:
+        value: 175.785053
+        unit: K
+        rel_tol: 1.0e-06
+      reduced_temperature:
+        value: 2.00898765
+        unit: '1'
+        rel_tol: 1.0e-06
+      collision_integral:
+        value: 1.07369029
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1106-V3
+  title: At 20 bar
+  kind: cross_check
+  source: Kinetic theory with the reduced mass and the Boltzmann constant; collision integral from chemicals 1.5.2.
+  inputs:
+    molar_mass_1: 28.01 g/mol
+    molar_mass_2: 44.01 g/mol
+    temperature: 100 degC
+    pressure: 2000 kPa
+    diameter_1: 0.3798 nm
+    energy_1: 71.4 K
+    diameter_2: 0.3941 nm
+    energy_2: 195.2 K
+  expect:
+    warnings:
+    - high_pressure
+    results:
+      diffusivity:
+        value: 1.16937825e-06
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      mean_diameter:
+        value: 0.38695
+        unit: nm
+        rel_tol: 1.0e-06
+      mean_energy:
+        value: 118.056258
+        unit: K
+        rel_tol: 1.0e-06
+      reduced_temperature:
+        value: 3.1607812
+        unit: '1'
+        rel_tol: 1.0e-06
+      collision_integral:
+        value: 0.937058031
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1106-B1
+  title: Gases exchanged, double pressure
+  kind: boundary
+  source: The order of the gases does not matter, and the coefficient is halved.
+  inputs:
+    molar_mass_1: 44.01 g/mol
+    molar_mass_2: 28.01 g/mol
+    temperature: 25 degC
+    pressure: 202.65 kPa
+    diameter_1: 0.3941 nm
+    energy_1: 195.2 K
+    diameter_2: 0.3798 nm
+    energy_2: 71.4 K
+  expect:
+    results:
+      diffusivity:
+        value: 7.74414139e-06
+        unit: m**2/s
+        rel_tol: 1.0e-06
+- id: X-1106-R1
+  title: No data for the second gas
+  kind: reject
+  source: Molecular data or the critical point are needed.
+  inputs:
+    molar_mass_1: 28 g/mol
+    molar_mass_2: 44 g/mol
+    diameter_1: 0.38 nm
+    energy_1: 71 K
+    temperature: 25 degC
+  expect_error: missing_input
+- id: X-1106-R2
+  title: Far too cold
+  kind: reject
+  source: Outside the collision integral.
+  inputs:
+    molar_mass_1: 28.01 g/mol
+    molar_mass_2: 44.01 g/mol
+    temperature: 25 degC
+    diameter_1: 0.38 nm
+    energy_1: 3000 K
+    diameter_2: 0.4 nm
+    energy_2: 3000 K
+  expect_error: out_of_scope

@@ -1,0 +1,259 @@
+calculation: mechanical/X-1210
+cases:
+- id: X-1210-V1
+  title: Consistent data from a Margules equation
+  kind: cross_check
+  source: Data made from a known curve of ln(γ_1/γ_2); areas with numpy on two million points.
+  inputs:
+    points:
+    - x: 0.05
+      y: 0.14758148839147292
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.1
+      y: 0.26009348398977034
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.2
+      y: 0.4181061945322195
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.35
+      y: 0.5616109619097867
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.5
+      y: 0.651069094637069
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.65
+      y: 0.720265923606802
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.8
+      y: 0.7960904359224612
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.9
+      y: 0.8709029867045959
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.95
+      y: 0.9251992237119513
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+  expect:
+    no_warnings: true
+    results:
+      positive_area:
+        value: 0.226075253
+        unit: '1'
+        rel_tol: 1.0e-06
+      negative_area:
+        value: 0.228975253
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_area:
+        value: -0.0029
+        unit: '1'
+        rel_tol: 1.0e-05
+      difference:
+        value: 0.637291898
+        unit: '%'
+        rel_tol: 1.0e-05
+      start_value:
+        value: 0.706
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_value:
+        value: -1.094
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1210-V2
+  title: Same data with a shift
+  kind: cross_check
+  source: Data made from a known curve of ln(γ_1/γ_2); areas with numpy on two million points.
+  inputs:
+    points:
+    - x: 0.05
+      y: 0.18187475725421154
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.1
+      y: 0.31099263539233685
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.2
+      y: 0.4798727541184774
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.35
+      y: 0.6219192915272665
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.5
+      y: 0.705523701990115
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.65
+      y: 0.7677734069590261
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.8
+      y: 0.8336938955309384
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.9
+      y: 0.8965036878864827
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+    - x: 0.95
+      y: 0.9407650020916454
+      vapor_pressure_1: 101.3 kPa
+      vapor_pressure_2: 60 kPa
+  expect:
+    warnings:
+    - not_consistent
+    results:
+      positive_area:
+        value: 0.379375214
+        unit: '1'
+        rel_tol: 1.0e-06
+      negative_area:
+        value: 0.132275214
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_area:
+        value: 0.2471
+        unit: '1'
+        rel_tol: 1.0e-05
+      difference:
+        value: 48.2946924
+        unit: '%'
+        rel_tol: 1.0e-05
+      start_value:
+        value: 0.956
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_value:
+        value: -0.844
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1210-V3
+  title: Few points in the middle
+  kind: cross_check
+  source: Data made from a known curve of ln(γ_1/γ_2); areas with numpy on two million points.
+  inputs:
+    points:
+    - x: 0.2
+      y: 0.2188194280015392
+      vapor_pressure_1: 80 kPa
+      vapor_pressure_2: 120 kPa
+    - x: 0.4
+      y: 0.33151736778377866
+      vapor_pressure_1: 80 kPa
+      vapor_pressure_2: 120 kPa
+    - x: 0.6
+      y: 0.4826070206311135
+      vapor_pressure_1: 80 kPa
+      vapor_pressure_2: 120 kPa
+    - x: 0.8
+      y: 0.6228421352470432
+      vapor_pressure_1: 80 kPa
+      vapor_pressure_2: 120 kPa
+    limit: 15 %
+  expect:
+    warnings:
+    - ends
+    results:
+      positive_area:
+        value: 0.214383214
+        unit: '1'
+        rel_tol: 1.0e-06
+      negative_area:
+        value: 0.194383214
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_area:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-05
+      difference:
+        value: 4.89276971
+        unit: '%'
+        rel_tol: 1.0e-05
+      start_value:
+        value: 0.9288
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_value:
+        value: -0.8888
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1210-B1
+  title: Straight line through the middle
+  kind: boundary
+  source: 'g = 0.8·(1 − 2·x): two triangles of 0.8·0.5/2 = 0.2.'
+  inputs:
+    points:
+    - x: 0.1
+      y: 0.296488165147306
+      vapor_pressure_1: 100 kPa
+      vapor_pressure_2: 50 kPa
+    - x: 0.3
+      y: 0.5413675521701528
+      vapor_pressure_1: 100 kPa
+      vapor_pressure_2: 50 kPa
+    - x: 0.7
+      y: 0.7721418588839228
+      vapor_pressure_1: 100 kPa
+      vapor_pressure_2: 50 kPa
+    - x: 0.9
+      y: 0.9046825973492856
+      vapor_pressure_1: 100 kPa
+      vapor_pressure_2: 50 kPa
+  expect:
+    results:
+      positive_area:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      negative_area:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      difference:
+        value: 0.0
+        unit: '%'
+        abs_tol: 1.0e-09
+      start_value:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_value:
+        value: -0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1210-R1
+  title: Same liquid twice
+  kind: reject
+  source: Two points at x = 0.3.
+  inputs:
+    points:
+    - x: 0.1
+      y: 0.296488165147306
+      vapor_pressure_1: 100 kPa
+      vapor_pressure_2: 50 kPa
+    - x: 0.3
+      y: 0.5413675521701528
+      vapor_pressure_1: 100 kPa
+      vapor_pressure_2: 50 kPa
+    - x: 0.3
+      y: 0.5413675521701528
+      vapor_pressure_1: 100 kPa
+      vapor_pressure_2: 50 kPa
+    - x: 0.9
+      y: 0.9046825973492856
+      vapor_pressure_1: 100 kPa
+      vapor_pressure_2: 50 kPa
+  expect_error: invalid_value

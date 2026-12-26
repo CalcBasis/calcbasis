@@ -1,0 +1,175 @@
+calculation: mechanical/Y-5507
+cases:
+- id: Y-5507-V1
+  title: Tube 25 × 1.5 to 90°
+  kind: cross_check
+  source: Stress times lever integrated over the ring.
+  inputs:
+    outer_diameter: 25 mm
+    wall: 1.5 mm
+    bend_radius: 75 mm
+    bend_angle: 90 deg
+    yield_strength: 350 MPa
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 290.319317
+        unit: N*m
+        rel_tol: 1.0e-06
+      curvature_lost:
+        value: 1.37704908
+        unit: percent
+        rel_tol: 1.0e-06
+      tool_angle:
+        value: 91.2566488
+        unit: deg
+        rel_tol: 1.0e-06
+      springback:
+        value: 1.25664884
+        unit: deg
+        rel_tol: 1.0e-06
+      released_radius:
+        value: 76.0472074
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_strain:
+        value: 16.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5507-V2
+  title: Stainless tube with hardening
+  kind: cross_check
+  source: The same integral with a slope of 2000 MPa and 195 GPa.
+  inputs:
+    outer_diameter: 25 mm
+    wall: 1.5 mm
+    bend_radius: 150 mm
+    bend_angle: 45 deg
+    yield_strength: 600 MPa
+    hardening_modulus: 2000 MPa
+    elastic_modulus: 195 GPa
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 594.812127
+        unit: N*m
+        rel_tol: 1.0e-06
+      curvature_lost:
+        value: 5.96095584
+        unit: percent
+        rel_tol: 1.0e-06
+      tool_angle:
+        value: 47.8524643
+        unit: deg
+        rel_tol: 1.0e-06
+      springback:
+        value: 2.85246426
+        unit: deg
+        rel_tol: 1.0e-06
+      released_radius:
+        value: 159.508214
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_strain:
+        value: 8.33333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5507-B1
+  title: Solid bar
+  kind: boundary
+  source: Wall of half the diameter; almost the full plastic moment 4/3·σ·r³.
+  inputs:
+    outer_diameter: 25 mm
+    wall: 12.5 mm
+    bend_radius: 75 mm
+    bend_angle: 90 deg
+    yield_strength: 350 MPa
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 911.458333
+        unit: N*m
+        rel_tol: 0.001
+      curvature_lost:
+        value: 1.73052693
+        unit: percent
+        rel_tol: 1.0e-06
+      tool_angle:
+        value: 91.5849014
+        unit: deg
+        rel_tol: 1.0e-06
+      springback:
+        value: 1.58490139
+        unit: deg
+        rel_tol: 1.0e-06
+      released_radius:
+        value: 76.3207512
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_strain:
+        value: 16.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5507-B2
+  title: Wide bend
+  kind: boundary
+  source: A large part of the section stays elastic.
+  inputs:
+    outer_diameter: 25 mm
+    wall: 1.5 mm
+    bend_radius: 1500 mm
+    bend_angle: 90 deg
+    yield_strength: 350 MPa
+  expect:
+    warnings:
+    - large_springback
+    results:
+      moment:
+        value: 288.035337
+        unit: N*m
+        rel_tol: 1.0e-06
+      curvature_lost:
+        value: 27.324313
+        unit: percent
+        rel_tol: 1.0e-06
+      tool_angle:
+        value: 123.837839
+        unit: deg
+        rel_tol: 1.0e-06
+      springback:
+        value: 33.8378387
+        unit: deg
+        rel_tol: 1.0e-06
+      released_radius:
+        value: 2063.96398
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_strain:
+        value: 0.833333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5507-R1
+  title: Never bent past yield
+  kind: reject
+  source: A radius of 100 m springs back fully.
+  inputs:
+    outer_diameter: 25 mm
+    wall: 1.5 mm
+    bend_radius: 100000 mm
+    bend_angle: 90 deg
+    yield_strength: 350 MPa
+  expect_error: out_of_scope
+- id: Y-5507-R2
+  title: Radius inside the tube
+  kind: reject
+  source: 10 mm for a tube of 25 mm.
+  inputs:
+    outer_diameter: 25 mm
+    wall: 1.5 mm
+    bend_radius: 10 mm
+    bend_angle: 90 deg
+    yield_strength: 350 MPa
+  expect_error: out_of_scope

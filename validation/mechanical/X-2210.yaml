@@ -1,0 +1,124 @@
+calculation: mechanical/X-2210
+cases:
+- id: X-2210-V1
+  title: Solvent batch, 40 % taken off
+  kind: hand_calculation
+  source: Vapour 0.4·50·(3 + 1) = 80 kmol; 80/10 = 8 h; with 4 h aside 12 h; 6000/12 = 500 batches of 20 kmol.
+  inputs:
+    charge: 50 kmol
+    distillate_share: 0.4
+    mean_reflux: 3
+    boil_up: 10 kmol/h
+    side_time: 4 h
+    hours: 6000 h
+    wanted_product: 12000 kmol
+  expect:
+    no_warnings: true
+    results:
+      distilling_time:
+        value: 8.0
+        unit: h
+        rel_tol: 1.0e-06
+      batch_time:
+        value: 12.0
+        unit: h
+        rel_tol: 1.0e-06
+      batches:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      product:
+        value: 10000.0
+        unit: kmol
+        rel_tol: 1.0e-06
+      used_share:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_product:
+        value: 30000.0
+        unit: kmol
+        rel_tol: 1.0e-06
+      needed_batches:
+        value: 600.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_boil_up:
+        value: 13.3333333
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-2210-V2
+  title: Long side times
+  kind: hand_calculation
+  source: Vapour 0.6·20·3 = 36 kmol; 36/12 = 3 h plus 5 h; 8000/8 = 1000 batches of 12 kmol.
+  inputs:
+    charge: 20 kmol
+    distillate_share: 0.6
+    mean_reflux: 2
+    boil_up: 12 kmol/h
+    side_time: 5 h
+  expect:
+    warnings:
+    - side_time
+    results:
+      distilling_time:
+        value: 3.0
+        unit: h
+        rel_tol: 1.0e-06
+      batch_time:
+        value: 8.0
+        unit: h
+        rel_tol: 1.0e-06
+      batches:
+        value: 1000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      product:
+        value: 12000.0
+        unit: kmol
+        rel_tol: 1.0e-06
+      used_share:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_product:
+        value: 19200.0
+        unit: kmol
+        rel_tol: 1.0e-06
+- id: X-2210-B1
+  title: No side time
+  kind: boundary
+  source: 'The column always distils: 1000 h/8 h = 125 batches.'
+  inputs:
+    charge: 50 kmol
+    distillate_share: 0.4
+    mean_reflux: 3
+    boil_up: 10 kmol/h
+    side_time: 0 h
+    hours: 1000 h
+  expect:
+    results:
+      batches:
+        value: 125.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      product:
+        value: 2500.0
+        unit: kmol
+        rel_tol: 1.0e-06
+- id: X-2210-R1
+  title: Too little time for one batch
+  kind: reject
+  source: One batch takes 12 h.
+  inputs:
+    charge: 50 kmol
+    distillate_share: 0.4
+    mean_reflux: 3
+    boil_up: 10 kmol/h
+    side_time: 4 h
+    hours: 10 h
+  expect_error: out_of_scope

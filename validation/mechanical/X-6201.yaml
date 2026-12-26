@@ -1,0 +1,137 @@
+calculation: mechanical/X-6201
+cases:
+- id: X-6201-P1
+  title: Gas at 1000 psia and 120 °F
+  kind: published
+  source: 'Chart of McKetta and Wehe as read in the lecture of Seoul National University: about 104 lb per million cubic
+    feet. The correlation gives 104.1.'
+  inputs:
+    pressure: 1000 psi
+    temperature: 120 degF
+  expect:
+    no_warnings: true
+    results:
+      saturated_content:
+        value: 1665.92019
+        unit: mg/m**3
+        rel_tol: 0.03
+- id: X-6201-P2
+  title: Gas at 1000 psia and 80 °F
+  kind: published
+  source: 'Chart of McKetta and Wehe as read in the lecture of Seoul National University: about 34 lb per million cubic
+    feet. The correlation gives 33.6.'
+  inputs:
+    pressure: 1000 psi
+    temperature: 80 degF
+  expect:
+    no_warnings: true
+    results:
+      saturated_content:
+        value: 544.627755
+        unit: mg/m**3
+        rel_tol: 0.03
+- id: X-6201-P3
+  title: Gas at 3000 psia and 150 °F
+  kind: published
+  source: 'Chart of McKetta and Wehe as read in the lecture of Seoul National University: 104 lb per million cubic feet.
+    The correlation gives 102.2.'
+  inputs:
+    pressure: 3000 psi
+    temperature: 150 degF
+  expect:
+    no_warnings: true
+    results:
+      saturated_content:
+        value: 1665.92019
+        unit: mg/m**3
+        rel_tol: 0.03
+- id: X-6201-V1
+  title: Gas flow at 70 bar and 40 °C
+  kind: cross_check
+  source: Vapour pressure from IAPWS-95 (iapws library).
+  inputs:
+    pressure: 7000 kPa
+    temperature: 40 degC
+    gas_flow: 100000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      saturated_content:
+        value: 1069.98003
+        unit: mg/m**3
+        rel_tol: 0.0002
+      vapor_pressure:
+        value: 7.38493807
+        unit: kPa
+        rel_tol: 0.0003
+      water_fraction:
+        value: 0.00140671955
+        unit: '1'
+        rel_tol: 0.0002
+      ideal_ratio:
+        value: 1.33339464
+        unit: '1'
+        rel_tol: 0.0002
+      water_flow:
+        value: 106.998003
+        unit: kg/h
+        rel_tol: 0.0002
+      dew_point:
+        value: 40.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: X-6201-V2
+  title: Dew point of a gas with 800 mg/m³
+  kind: cross_check
+  source: Vapour pressure from IAPWS-95 (iapws library). Solved with scipy's brentq.
+  inputs:
+    pressure: 5000 kPa
+    water_content: 800 mg/m**3
+  expect:
+    no_warnings: true
+    results:
+      dew_point:
+        value: 29.4875529
+        unit: degC
+        rel_tol: 0.0001
+      saturated_content:
+        value: 800.0
+        unit: mg/m**3
+        rel_tol: 1.0e-06
+- id: X-6201-B1
+  title: Lowest temperature of the range
+  kind: boundary
+  source: 60 °F belongs to it.
+  inputs:
+    pressure: 5000 kPa
+    temperature: 60 degF
+  expect:
+    results:
+      saturated_content:
+        value: 360.975148
+        unit: mg/m**3
+        rel_tol: 0.0003
+- id: X-6201-R1
+  title: Cold gas
+  kind: reject
+  source: The correlation ends at 15.6 °C.
+  inputs:
+    pressure: 5000 kPa
+    temperature: 5 degC
+  expect_error: out_of_scope
+- id: X-6201-R2
+  title: Dew point below the range
+  kind: reject
+  source: 20 mg/m³ belong to a gas far below 15.6 °C.
+  inputs:
+    pressure: 5000 kPa
+    water_content: 20 mg/m**3
+  expect_error: out_of_scope
+- id: X-6201-R3
+  title: Steam rather than gas
+  kind: reject
+  source: At 200 °C and 20 bar more than half would be steam.
+  inputs:
+    pressure: 2000 kPa
+    temperature: 200 degC
+  expect_error: out_of_scope

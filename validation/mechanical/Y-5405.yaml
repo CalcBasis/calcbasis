@@ -1,0 +1,149 @@
+calculation: mechanical/Y-5405
+cases:
+- id: Y-5405-V1
+  title: Deep drawing steel
+  kind: cross_check
+  source: Coefficients solved from three r values with the flow rule.
+  inputs:
+    yield_stress: 160 MPa
+    r_0: 1.8
+    r_45: 1.4
+    r_90: 2.2
+    direction: 30 deg
+    stress_x: 120 MPa
+    stress_y: 60 MPa
+    shear_stress: 30 MPa
+  expect:
+    no_warnings: true
+    results:
+      coefficient_f:
+        value: 0.292207792
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient_g:
+        value: 0.357142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient_h:
+        value: 0.642857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient_n:
+        value: 1.23376623
+        unit: '1'
+        rel_tol: 1.0e-06
+      directional_yield:
+        value: 174.311749
+        unit: MPa
+        rel_tol: 1.0e-06
+      directional_r:
+        value: 1.47142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      biaxial_yield:
+        value: 198.554778
+        unit: MPa
+        rel_tol: 1.0e-06
+      plane_strain_yield:
+        value: 214.184967
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 103.585086
+        unit: MPa
+        rel_tol: 1.0e-06
+      use:
+        value: 64.740679
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5405-V2
+  title: Across the rolling direction
+  kind: cross_check
+  source: The strip at 90° must show r_90.
+  inputs:
+    yield_stress: 160 MPa
+    r_0: 1.8
+    r_45: 1.4
+    r_90: 2.2
+    direction: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      directional_r:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      directional_yield:
+        value: 165.462315
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-5405-B1
+  title: Same in all directions
+  kind: boundary
+  source: 'All r values 1: von Mises, 2/√3 in plane strain.'
+  inputs:
+    yield_stress: 200 MPa
+    r_0: 1
+    r_45: 1
+    r_90: 1
+    direction: 45 deg
+    shear_stress: 115.470053838 MPa
+  expect:
+    no_warnings: true
+    results:
+      coefficient_f:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient_n:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      directional_yield:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      directional_r:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      biaxial_yield:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      plane_strain_yield:
+        value: 230.940108
+        unit: MPa
+        rel_tol: 1.0e-06
+      use:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5405-B2
+  title: Stress outside the locus
+  kind: boundary
+  source: Pure tension of 170 MPa.
+  inputs:
+    yield_stress: 160 MPa
+    r_0: 1.8
+    r_45: 1.4
+    r_90: 2.2
+    stress_x: 170 MPa
+  expect:
+    warnings:
+    - sheet_yields
+    results:
+      use:
+        value: 106.25
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5405-R1
+  title: r value of zero
+  kind: reject
+  source: The sheet would not get narrower at all.
+  inputs:
+    yield_stress: 160 MPa
+    r_0: 1.8
+    r_45: 1.4
+    r_90: 0
+  expect_error: out_of_scope

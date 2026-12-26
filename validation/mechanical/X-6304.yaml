@@ -1,0 +1,119 @@
+calculation: mechanical/X-6304
+cases:
+- id: X-6304-V1
+  title: Tower at 20 °C and pH 11
+  kind: cross_check
+  source: Equilibrium as in X-1507; transfer units integrated along the tower, stages from the sum of powers.
+  inputs:
+    water_flow: 50 m**3/h
+    temperature: 20 degC
+    ph: 11
+    inlet_nitrogen: 50 mg/L
+    outlet_nitrogen: 5 mg/L
+  expect:
+    no_warnings: true
+    results:
+      free_share:
+        value: 0.975443871
+        unit: '1'
+        rel_tol: 1.0e-06
+      volatility:
+        value: 0.000533432469
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 1687.18639
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_ratio_used:
+        value: 2530.77958
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 126538.979
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      stripping_factor:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 4.6438951
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_stages:
+        value: 4.01184399
+        unit: '1'
+        rel_tol: 1.0e-06
+      ammonia_removed:
+        value: 2.73575712
+        unit: kg/h
+        rel_tol: 0.0001
+      exhaust_ammonia:
+        value: 21.6198767
+        unit: mg/m**3
+        rel_tol: 0.0001
+- id: X-6304-V2
+  title: Warm water with a chosen air flow
+  kind: cross_check
+  source: As V1.
+  inputs:
+    water_flow: 50 m**3/h
+    temperature: 40 degC
+    ph: 11.5
+    inlet_nitrogen: 50 mg/L
+    outlet_nitrogen: 2.5 mg/L
+    air_ratio: 1500
+  expect:
+    no_warnings: true
+    results:
+      stripping_factor:
+        value: 1.91346877
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 4.83798287
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_stages:
+        value: 3.55915604
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 744.720805
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6304-B1
+  title: pH too low
+  kind: boundary
+  source: At pH 9 about a third is free and nearly three times the air is needed.
+  inputs:
+    water_flow: 50 m**3/h
+    temperature: 20 degC
+    ph: 9
+    inlet_nitrogen: 50 mg/L
+    outlet_nitrogen: 5 mg/L
+  expect:
+    warnings:
+    - low_ph
+    results:
+      free_share:
+        value: 0.284298375
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 5788.83231
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-6304-R1
+  title: Too little air
+  kind: reject
+  source: 500 volumes of air cannot take 90 % of the ammonia at 20 °C.
+  inputs:
+    water_flow: 50 m**3/h
+    temperature: 20 degC
+    ph: 11
+    inlet_nitrogen: 50 mg/L
+    outlet_nitrogen: 5 mg/L
+    air_ratio: 500
+  expect_error: out_of_scope

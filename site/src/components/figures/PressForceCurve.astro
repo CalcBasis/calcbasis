@@ -1,0 +1,13 @@
+---
+/** Force that a crank press may give over the height. Slots: Fn (rated), sn (rated distance), s (working height), Fa (allowed), F (needed), Fh (half way up). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 248" role="img" aria-label="The rated force holds only close to the bottom of the stroke. Higher up the torque of the crank limits the force.">
+  <Defs />
+  <path d="M50 24 V200 H435" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50.0 50.0 L80.0 50.0 L80.0 50.0 L85.0 60.0 L90.0 67.9 L95.0 74.3 L100.0 79.7 L105.0 84.3 L110.0 88.2 L115.0 91.6 L120.0 94.5 L125.0 97.1 L130.0 99.4 L135.0 101.4 L140.0 103.2 L145.0 104.8 L150.0 106.2 L155.0 107.4 L160.0 108.5 L165.0 109.5 L170.0 110.4 L175.0 111.1 L180.0 111.7 L185.0 112.3 L190.0 112.7 L195.0 113.1 L200.0 113.4 L205.0 113.6 L210.0 113.7 L215.0 113.8 L220.0 113.7 L225.0 113.6 L230.0 113.4 L235.0 113.1 L240.0 112.7 L245.0 112.3 L250.0 111.7 L255.0 111.1 L260.0 110.4 L265.0 109.5 L270.0 108.5 L275.0 107.4 L280.0 106.2 L285.0 104.8 L290.0 103.2 L295.0 101.4 L300.0 99.4 L305.0 97.1 L310.0 94.5 L315.0 91.6 L320.0 88.2 L325.0 84.3 L330.0 79.7 L335.0 74.3 L340.0 67.9 L345.0 60.0 L350.0 50.0" fill="none" stroke="#2f6f8f" stroke-width="2.5" /><path d="M80 50 V200" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><path d="M140 200 V103 H50" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 4" /><circle cx="140" cy="150" r="4" fill="#b93a0a" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="52" y1="220" x2="138" y2="220" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Fn} x={42} y={54} anchor="end" /><Sym s={l.Fa} x={42} y={108} anchor="end" /><Sym s={l.F} x={148} y={154} /><Sym s={l.s} x={95} y={238} anchor="middle" /><Sym s={l.sn} x={85} y={192} /></g>
+  <g class="note"><text x="430" y="218" text-anchor="end">height above the bottom</text><text x="58" y="34">force</text></g>
+</svg>

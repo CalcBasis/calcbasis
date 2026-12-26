@@ -1,0 +1,145 @@
+calculation: mechanical/Y-5015
+cases:
+- id: Y-5015-V1
+  title: Three stations
+  kind: cross_check
+  source: Slide on four equal springs, solved with matrices.
+  inputs:
+    stations:
+    - force: 300 kN
+      x: -200 mm
+      y: 0 mm
+    - force: 100 kN
+      x: 0 mm
+      y: 50 mm
+    - force: 50 kN
+      x: 250 mm
+      y: -20 mm
+    guide_length: 1200 mm
+    guide_width: 800 mm
+  expect:
+    no_warnings: true
+    results:
+      total_force:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-06
+      centre_x:
+        value: -105.555556
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_y:
+        value: 8.88888889
+        unit: mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 47.6681235
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_corner:
+        value: 134.791667
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_corner:
+        value: 90.2083333
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5015-V2
+  title: Moment against the limit
+  kind: hand_calculation
+  source: 60 kN·m of 40 allowed.
+  inputs:
+    stations:
+    - force: 200 kN
+      x: 300 mm
+    moment_limit: 40 kN*m
+  expect:
+    warnings:
+    - moment_too_high
+    results:
+      moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_use:
+        value: 150.0
+        unit: percent
+        rel_tol: 1.0e-06
+      centre_x:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5015-B1
+  title: One corner without load
+  kind: boundary
+  source: A quarter of the distance off centre in both directions together.
+  inputs:
+    stations:
+    - force: 400 kN
+      x: 150 mm
+      y: 100 mm
+    guide_length: 600 mm
+    guide_width: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      largest_corner:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_corner:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: Y-5015-B2
+  title: One corner pulled
+  kind: boundary
+  source: Farther out.
+  inputs:
+    stations:
+    - force: 400 kN
+      x: 300 mm
+    guide_length: 600 mm
+    guide_width: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      largest_corner:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_corner:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: Y-5015-B3
+  title: Load outside the guides
+  kind: boundary
+  source: 'x_c = 400 of 600 mm: 1/4 ± 1/3.'
+  inputs:
+    stations:
+    - force: 600 kN
+      x: 400 mm
+    guide_length: 600 mm
+    guide_width: 400 mm
+  expect:
+    warnings:
+    - corner_lifts
+    results:
+      largest_corner:
+        value: 350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_corner:
+        value: -50.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5015-R1
+  title: No force at all
+  kind: reject
+  source: Nothing to balance.
+  inputs:
+    stations:
+    - force: 0 kN
+      x: 10 mm
+  expect_error: out_of_scope

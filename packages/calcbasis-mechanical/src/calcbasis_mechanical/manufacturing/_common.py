@@ -10,6 +10,7 @@ import math
 
 from calcbasis import CalcError, Param, Source
 
+from ..fluidpower._air import NPL_HUMIDITY, dew_point_water, vapour_pressure_water  # noqa: F401
 from ..unitops._common import bisect, one_of, positive, scope_error  # noqa: F401
 
 NPTEL_TITLE = "NPTEL course 112105127, Manufacturing Processes II"
@@ -998,3 +999,358 @@ SLEEVE = _own(
 )
 CLAMP_LEVER = _own("Lever and piston", "Moments about the pivot and pressure times area, with a given efficiency.")
 NOZZLE = _own("Free jet from a nozzle", "Bernoulli's equation with a given discharge factor.")
+
+
+NPTEL_ANGLES = _nptel(
+    4,
+    "conversion of tool angles from one system to another",
+    "Equations 4.1 to 4.24, problems 1 and 2",
+    "Read for the conversion of rake and clearance angles; problem 1 is used as a verification case.",
+)
+NPTEL_HEAT = _nptel(
+    11,
+    "cutting temperature: causes, effects, assessment and control",
+    "Equations 2.7.1 to 2.7.4, problem 1",
+    "Read for the mean temperature of the shear zone and the usual shares of heat. The answer printed for problem 1, "
+    "643 °C, is met within 0.5 %.",
+)
+NPTEL_SHAPING = _nptel(
+    25,
+    "estimation of machining time",
+    "Equations 4.9.10 to 4.9.12 and the shaping example",
+    "Read for stroke rate and time of shaping; the example is used as a verification case.",
+)
+NPTEL_WHEEL = _nptel(
+    27,
+    "basic principle, purpose and application of grinding",
+    "Section 27.8, chip accommodation",
+    "Read for the three conditions on spacing and protrusion of the grits: volume, thickness and length of the chip.",
+)
+NPTEL_ABRASIVE = _nptel(
+    35,
+    "abrasive jet machining",
+    "Section vii, modelling of material removal, problem 1",
+    "Read for the model. The lesson rounds the factor 4/6^0.75 = 1.043 for brittle work to 1; it is kept here.",
+)
+NPTEL_ULTRASONIC = _nptel(
+    36,
+    "ultrasonic machining",
+    "Section 2, mechanism and model, problems 1 to 3",
+    "Read for the model, which was derived again here from the impulse of the grains.",
+)
+NPTEL_LATHE = _nptel(
+    24,
+    "forces developing and acting in machine tools",
+    "Equations 4.8.1, 4.8.4 and 4.8.8",
+    "Read for the forces on the centres and of the saddle on the bed; checked here by the balance of forces.",
+)
+BME_KIENZLE = Source(
+    title="Specific cutting force of micro milling, Periodica Polytechnica Mechanical Engineering",
+    publisher="Budapest University of Technology and Economics",
+    license_status="method_cited",
+    section="Equations 8 to 13",
+    url="https://pp.bme.hu/me/article/download/7516/6620",
+    note="Read as extracted text for the power law with chip thickness and cutting speed and its linear form in "
+    "logarithms. The least squares fit was derived here.",
+)
+BROACH_THESIS = Source(
+    title="Optimal design of broaching tools, thesis by U. Köktürk",
+    publisher="Sabancı University",
+    year=2004,
+    license_status="method_cited",
+    section="Chip to gullet ratio and number of teeth in the cut",
+    url="https://research.sabanciuniv.edu/id/eprint/8226/1/kokturkutku.pdf",
+    note="Read as extracted text for the limit of 0.35 on the volume of the chip over that of the gullet and for the "
+    "rule of at least two teeth in the cut. The counts of teeth follow from geometry.",
+)
+GRIND_HEAT = Source(
+    title="Grinding temperature with a moving heat source, Metals 10 (2020) 524",
+    publisher="MDPI",
+    year=2020,
+    license_status="method_cited",
+    section="Equation 11",
+    url="https://www.mdpi.com/2075-4701/10/4/524",
+    note="Read for the largest surface temperature with the factor 1.064. The factor was found again here as the "
+    "largest rise under a triangle of heat that passes over a thick body.",
+)
+KIRK = Source(
+    title="Peening coverage, The Shot Peener, by D. Kirk",
+    publisher="Electronics Inc.",
+    year=2008,
+    license_status="method_cited",
+    section="Equations 2 to 4 and table 1",
+    url="https://www.shotpeener.com/library/pdf/2008021.pdf",
+    note="Read as extracted text for the coverage over the number of passes; the worked example with 58 % is used as a "
+    "verification case.",
+)
+NASA_PEEN = Source(
+    title="PRC-5003, Process specification for shot peening",
+    publisher="NASA Johnson Space Center",
+    license_status="method_cited",
+    section="3.1.3, intensity",
+    url="https://www.nasa.gov/wp-content/uploads/2023/03/prc-5003-current.pdf",
+    note="Read on the page: at saturation twice the exposure raises the arc height by not more than 10 %; at least four "
+    "points, one of them at twice the saturation time or more.",
+)
+ALMEN_CURVE = _own("Exponential saturation curve", "Least squares fit; the 10 % rule gives the time ln(10)/b exactly.")
+PLASMA_REPORT = Source(
+    title="Plasma cutting in shipyards, report ADA445607",
+    publisher="Defense Technical Information Center",
+    year=1976,
+    license_status="method_cited",
+    section="Section 3, applications",
+    url="https://apps.dtic.mil/sti/pdfs/ADA445607.pdf",
+    note="Read as extracted text for the rule S = 40/T in inches per minute and inches, 25 % more for aluminium and "
+    "the width of the face for bevels. An old rule for a first estimate only.",
+)
+INTENSIFIER = _own(
+    "Balance of a double-acting intensifier", "Oil on the ring around the plunger rod, water on the plunger."
+)
+LATHE_STATICS = _own("Statics of work and saddle", "Moments about the centres and about the guides.")
+CORNER_LOADS = _own(
+    "Rigid slide on four points", "The loads of the corners vary in a straight line in both directions."
+)
+BEND_PRESSURE = _own("Pressure on the bend", "Force is unit pressure times the area seen along the stroke.")
+CROWNING = _own("Depth and angle of an air bend", "The angle follows from the depth of the punch and the die opening.")
+STROKE_WORK = _own("Work of a stroke", "Area under the force over the depth.")
+SINE_LAW = _own("Sine law of shear spinning", "Rings keep their radius and their thickness along the axis.")
+TUBE_PRESSURE = _own(
+    "Thin tube and corner under internal pressure",
+    "Hoop balance of a thin tube; a corner as part of a thick cylinder that flows in plane strain.",
+)
+HYDROFORM_FORCES = _own("Forces on tube and die", "Pressure times area, friction in the guide and push on the wall.")
+STRETCH_BEND = _own(
+    "Stretch bending of a strip", "Stress from the flow curve in each layer; elastic unloading of the moment."
+)
+FLAT_ENDS = _own("Geometry of a shell with flat ends", "The flat ends are tangents to the circle.")
+SECTION_BEND = _own("Plastic bending of a section on three rolls", "Fully plastic moment and elastic unloading.")
+CRANK_PRESS = _own(
+    "Slider and crank with a torque limit", "Torque is force times the travel of the slide per crank angle."
+)
+ROLL_CROWN = _own(
+    "Crown of a pair of rolls",
+    "Bending and shear of a round beam (shear factor 6·(1 + ν)/(7 + 6·ν)) and growth of the roll with heat.",
+)
+PORE_VOLUME = _own("Volumes of pores and oil", "Weighing dry, soaked and in water gives all volumes.")
+
+
+def part_load_sag(line: float, width: float, span: float, bending: float, shear: float) -> float:
+    """Deflection between the middle and the end of an even load of given width in the middle of a span.
+
+    bending is E·I and shear is G·A over the shape factor.
+    """
+    return line * width**3 * (12.0 * span - 7.0 * width) / (384.0 * bending) + line * width**2 / (8.0 * shear)
+
+
+def taper_pull(ratio: float, friction: float) -> float:
+    """Pull over flow stress in a converging gap: (1 + B)/B·(1 − ratioᴮ), also for small B."""
+    strain = -math.log(ratio)
+    if abs(friction) * strain < 1e-12:
+        return (1.0 + friction) * strain
+    return -(1.0 + friction) / friction * math.expm1(-friction * strain)
+
+
+# --- oblique cutting, rounding, pads, magnets, flanging, levelling, cans, cast iron, tempering ------------
+
+OBLIQUE = _own(
+    "Forces on an inclined edge",
+    "Friction and normal force on the rake face are split into the cutting directions; their part in the shear plane "
+    "is the shear strength times its area.",
+)
+TOOTH_BEAM = _own("Bending of a tooth", "Beam that is held at the root with the force at its edge.")
+ROUNDING = _own(
+    "Rounding by three contacts",
+    "Errors at blade and regulating wheel move the centre of the work; the real part of what comes back sets growth.",
+)
+CENTRELESS = Source(
+    title="Study on roundness generation in centreless grinding, Processes 13 (4), 1103",
+    publisher="MDPI",
+    year=2025,
+    license_status="method_cited",
+    section="Equations 1 to 8 and conclusions",
+    url="https://www.mdpi.com/2227-9717/13/4/1103",
+    note="Read for the feedback of errors at both supports and for its rule of the lobes that are hard to remove.",
+)
+BURNING = _own("Burning of iron", "Mass balance of iron and oxygen for FeO and Fe₃O₄, ideal gas at 0 °C and 1.013 bar.")
+PAD_STATICS = _own("Balance of forces and moments", "Three pads carry forces that act square to their plane.")
+MAGNET = _own("Pull of a magnetic field", "Energy of the field in the gap; the flux of a pole turns to both sides.")
+FLANGE_WORK = _own("Work of widening a hole", "Hoop tension of all rings, with a hardening curve K·εⁿ.")
+MEMBRANE = _own("Balance of a round membrane", "The top moves square to its surface; the sheet keeps its volume.")
+SPIN_WORK = _own("Work of shear spinning", "Shear strain of the cone times the volume formed per turn.")
+HILL_LOCUS = _own(
+    "Hill's yield function of 1948 in plane stress",
+    "The coefficients and the r value in any direction follow from the flow rule and the definition of r.",
+)
+TUBE_RELEASE = _own("Elastic release of a bent tube", "Moment over a ring section with an elastic core.")
+EDGE_PATH = _own("Path of the edge of a strip", "The edge turns about the bend line while the strip moves on.")
+LEVELLER = _own(
+    "Sheet between staggered rolls", "Beam with zero slope at each roll and a moment that changes sign between them."
+)
+CAN_WORK = _own("Work of backward extrusion", "Strain of the reduction times the volume that flows into the wall.")
+HECKEL = _own("Fit of the line of Heckel", "Least squares through the logarithm of the open share over the pressure.")
+POWDER_REVIEW = Source(
+    title="Review of compaction equations, Powders 3 (1), article 8",
+    publisher="MDPI",
+    year=2024,
+    license_status="method_cited",
+    section="Equations 5 and 6",
+    url="https://www.mdpi.com/2674-0516/3/1/8",
+    note="Read for the form of the equation. Its tables of constants are pictures and were not used.",
+)
+IRON_CE = Source(
+    title="Influence of elements on the primary crystal temperature and carbon equivalent of cast iron, "
+    "Materials Transactions 60 (9), 1983-1988",
+    publisher="Japan Institute of Metals and Materials, T. Kanno, Y. Iwami, I. Kang",
+    year=2019,
+    license_status="method_cited",
+    section="Abstract and introduction",
+    url="https://doi.org/10.2320/matertrans.F-M2019829",
+    note="Read for all three equations; it cites Heller and Jungbluth (1955) for the degree of saturation.",
+)
+WALL_HEAT = _own("Heat loss of a thin wall", "Even temperature over the wall and a constant heat transfer coefficient.")
+TRZASKA = Source(
+    title="Calculation of critical temperatures by empirical formulae, Archives of Metallurgy and Materials 61 (2)",
+    publisher="Polish Academy of Sciences, J. Trzaska",
+    year=2016,
+    license_status="method_cited",
+    section="Tables 1, 4 and 5",
+    url="https://journals.pan.pl/dlibra/publication/106773/edition/92470/content",
+    note="Read as extracted text for the coefficients of Ac1, its range and its standard error (15.6 °C, 500 steels). "
+    "Its equation for Ac3 is not used, because a footnote to the carbon term is damaged in the text.",
+)
+AC3_TABLE = Source(
+    title="Ac3 and Ms equations of steels, ISIJ International 57 (12), ISIJINT-2017-212",
+    publisher="Iron and Steel Institute of Japan",
+    year=2017,
+    license_status="method_cited",
+    section="Table 1, equations of Andrews (1965) and Hougardy (1984)",
+    url="https://www.jstage.jst.go.jp/article/isijinternational/57/12/57_ISIJINT-2017-212/_article",
+    note="Read for the equations as this paper prints them; the first papers were not seen.",
+)
+TEMPER_JP = Source(
+    title="Hardness of tempered martensite and the diffusion of carbon, ISIJ International 64 (10), ISIJINT-2024-140",
+    publisher="Iron and Steel Institute of Japan",
+    year=2024,
+    license_status="method_cited",
+    section="Equations 4, 9, 10 and 11 and the conclusions",
+    url="https://www.jstage.jst.go.jp/article/isijinternational/64/10/64_ISIJINT-2024-140/_article/-char/en",
+    note="Read for the hardness before tempering, the softening curve and the activation energies of three kinds of steel.",
+)
+PARABOLA = _own("Growth of a layer by diffusion", "Square root of time, with a constant that follows Arrhenius' law.")
+PROFILES = _own("Means of regular profiles", "Integrals of the distance from the mean line over one mark.")
+
+
+# --- hobbing chips, thread rolling, gun drills, beams, tapers, fine blanking, hot rolling, carbon potential, handling ---
+
+HOBBING_EQ = Source(
+    title="Knowledge-based process design of gear hobbing with radial infeed, Gear Technology, September/October 2021",
+    publisher="American Gear Manufacturers Association, authors from WZL, RWTH Aachen University",
+    year=2021,
+    license_status="method_cited",
+    section="Equation 1 (B. Hoffmeister, dissertation, RWTH Aachen 1970) and figure 5",
+    url="https://ik.imagekit.io/agmamedia/gt/issues/0921x/radial-infeed.pdf",
+    note="Read on the page itself. The dissertation was not seen. The article names a gear and a hob for which a feed "
+    "of 1.95 mm gives 0.2 mm; its cutting depth is not printed, and 7.5 to 8 mm reproduces the value.",
+)
+THREAD_ROLLING = Source(
+    title="The rolling pressure of the flat die type thread rolling machine, Bulletin of JSME 2 (7), 495-499",
+    publisher="Japan Society of Mechanical Engineers, I. Yoshimoto",
+    year=1959,
+    license_status="method_cited",
+    section="Equations 2 to 18, figures 8 and 9",
+    url="https://www.jstage.jst.go.jp/article/jsme1958/2/7/2_7_495/_article",
+    note="Read on the page itself. The example, a thread of 1 1/4 inch, is used as a verification case. The author calls "
+    "the result a first approximation: near the peak it lies about a third above the test.",
+)
+COOLANT = _own(
+    "Coolant for a deep hole drill",
+    "Speed in the flute times its section; friction and entry loss in the duct; heat of the cut carried off.",
+)
+GAUSSIAN = _own(
+    "Focus of a Gaussian beam", "Paraxial beam with the beam quality M²; edge of the beam at 1/e² of the peak."
+)
+TAPER_SEAT = _own(
+    "Growth of two rotating rings",
+    "Thin rings of the same material in plane stress; the difference of their growth eats up the interference.",
+)
+FINE_RATIOS = Source(
+    title="Optimization of mold for fineblanking forming of sector gear for recliner",
+    publisher="Journal of the Korean Society of Power Mechanical Engineering 15 (6), 53-58",
+    year=2011,
+    license_status="method_cited",
+    section="Table 2, test plan",
+    url="https://www.koreascience.or.kr/article/JAKO201111436233039.pdf",
+    note="Read as extracted text only for the standard share of 30 % for both the holder and the counter punch.",
+)
+SHEAR_LOAD = _own("Shearing force", "Shear strength times perimeter times thickness.")
+CUT_EDGE = _own("Shape of a sheared edge", "Triangle between the punch edge, the die edge and the crack.")
+ZENER = Source(
+    title="Modelling of flow stress and prediction of workability by processing map for hot compression of 43CrNi steel, "
+    "ISIJ International 57 (3)",
+    publisher="Iron and Steel Institute of Japan",
+    year=2017,
+    license_status="method_cited",
+    section="Equations 12 to 15 and 17",
+    url="https://www.jstage.jst.go.jp/article/isijinternational/57/3/57_ISIJINT-2016-306/_html",
+    note="Read for the law with the hyperbolic sine and for its constants of one steel, used in a verification case.",
+)
+STICKING_ROLL = _own(
+    "Hot rolling with sticking friction (assumptions of R. B. Sims)",
+    "Balance of a slice with small angles; the pressure rises from both ends to the neutral point. Integrated here.",
+)
+DURHAM = Source(
+    title="Rolling mill roll design, thesis",
+    publisher="Durham University, Limei Jing",
+    year=2001,
+    license_status="method_cited",
+    section="Chapter 3 and the worked example",
+    url="https://etheses.durham.ac.uk/id/eprint/3959/",
+    note="Read as extracted text for the form of the result: P = w·l·Q·S and M = 2·R·R'·w·Q_g·S. Its geometry factors "
+    "are read from charts and were not used: for its example it reads 1.1, where the integral used here gives 0.93.",
+)
+FORWARD_WORK = _own(
+    "Work balance of forward extrusion",
+    "Ideal strain, friction on the cone, shear at both ends of the cone (after E. Siebel) and friction in the container.",
+)
+WPI_CARBON = Source(
+    title="Fundamentals of mass transfer in gas carburizing, doctoral thesis",
+    publisher="Worcester Polytechnic Institute, O. Karabelchtchikova",
+    year=2007,
+    license_status="method_cited",
+    section="Equations 7 and 9, free energies of H₂O and CO₂, table 2",
+    url="https://digital.wpi.edu/downloads/vq27zn50f",
+    note="Read as extracted text for the carbon activity of both reactions; the activity of 0.27 that it gives for an "
+    "endothermic gas at 925 °C is used as a verification case.",
+)
+PROBE_PATENT = Source(
+    title="Systems and methods for controlling the activity of carbon in heat treating atmospheres, US patent 6591215",
+    publisher="United States Patent and Trademark Office",
+    year=2003,
+    license_status="method_cited",
+    section="Equations 1 and 23",
+    url="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6591215",
+    note="Read as extracted text for the voltage of the probe over carbon, carbon monoxide and temperature. Compared "
+    "with the free energies of the thesis above: both agree within about 10 % in the carbon activity.",
+)
+MIT_HANDLING = Source(
+    title="2.810 Manufacturing Processes and Systems, homework 4 solutions: sheet metal forming",
+    publisher="Massachusetts Institute of Technology",
+    year=2015,
+    license_status="method_cited",
+    section="Problem 2, part c, with equation 9.22 of Boothroyd",
+    url="https://web.mit.edu/2.810/www/files/homeworks/2015_homeworks/sol/hw4-sheet-forming-solutions-2015.pdf",
+    note="Read on the page itself. The equation is for centimetres, as the cost equations around it; the solution puts "
+    "4 and 1 INCHES into it, so its 4.35 s belong to a part of 4 by 1 cm.",
+)
+POLGAR = Source(
+    title="Simplified time estimation booklet for basic machining operations",
+    publisher="Massachusetts Institute of Technology, K. C. Polgar, T. G. Gutowski, G. W. Wentworth",
+    year=1996,
+    license_status="method_cited",
+    section="Tables of part fixturing time, pages 5 to 22",
+    url="https://web.mit.edu/course/2/2.810/www/files/readings/Polgar_TimeEstimation.pdf",
+    note="Read on the scanned pages. The tables are for small parts in a model shop; weights in pounds, times in minutes.",
+)
+PRESS_CYCLE = _own(
+    "Time of a bent part", "Handling once, one stroke for each bend, turns between the bends, shared set-up."
+)

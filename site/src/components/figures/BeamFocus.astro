@@ -1,0 +1,15 @@
+---
+/** A beam focused by a lens. Slots: D (beam at the lens), f (focal length), d0 (focus), z (distance to the surface), d (spot). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 276" role="img" aria-label="A lens narrows a beam to its focus, behind which it widens again; the surface may lie a little behind the focus.">
+  <Defs />
+  <path d="M30 86 H80 M30 194 H80" fill="none" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" /><path d="M80 86 L250 127.5 L250 127.5 L255 128.1 L260 128.6 L265 129.2 L270 129.6 L275 130.0 L280 130.4 L285 130.6 L290 130.8 L295 131.0 L300 131.0 L305 131.0 L310 130.8 L315 130.6 L320 130.4 L325 130.0 L330 129.6 L335 129.2 L340 128.6 L345 128.1 L350 127.5 L355 126.9 L360 126.3 L365 125.6 L370 124.9 L375 124.2 L380 123.5 V156.5 L380 156.5 L375 155.8 L370 155.1 L365 154.4 L360 153.7 L355 153.1 L350 152.5 L345 151.9 L340 151.4 L335 150.8 L330 150.4 L325 150.0 L320 149.6 L315 149.4 L310 149.2 L305 149.0 L300 149.0 L295 149.0 L290 149.2 L285 149.4 L280 149.6 L275 150.0 L270 150.4 L265 150.8 L260 151.4 L255 151.9 L250 152.5 L80 194 Z" fill="#fde7dc" stroke="#b93a0a" stroke-width="1.5" />
+  <path d="M80 70 C94 110 94 170 80 210 C66 170 66 110 80 70 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="380" y="60" width="44" height="160" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M20 140 H440" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="48" y1="88" x2="48" y2="192" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M80 214 V256 M300 154 V256" /><line x1="82" y1="248" x2="298" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M300 126 V40 M380 58 V40" /><line x1="302" y1="46" x2="378" y2="46" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M300 96 V128" marker-end="url(#ah)" /><path d="M300 184 V152" marker-end="url(#ah)" /></g><path d="M380 123.5 V156.5" stroke="#b93a0a" stroke-width="4" />
+  <g class="sym"><Sym s={l.D} x={42} y={126} anchor="end" /><Sym s={l.f} x={190} y={268} anchor="middle" /><Sym s={l.d0} x={292} y={180} anchor="end" /><Sym s={l.z} x={340} y={38} anchor="middle" /><Sym s={l.d} x={390} y={146} /></g>
+  <g class="note"><text x="402" y="238" text-anchor="middle">work</text><text x="80" y="62" text-anchor="middle">lens</text></g>
+</svg>

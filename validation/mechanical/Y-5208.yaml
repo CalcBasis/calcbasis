@@ -1,0 +1,136 @@
+calculation: mechanical/Y-5208
+cases:
+- id: Y-5208-V1
+  title: Can wall from 0.3 to 0.2 mm
+  kind: cross_check
+  source: Balance of slices integrated step by step, with the friction on the punch.
+  inputs:
+    start_thickness: 0.3 mm
+    end_thickness: 0.2 mm
+    punch_diameter: 66 mm
+    die_angle: 8 deg
+    die_friction: 0.05
+    punch_friction: 0.1
+    flow_stress: 350 MPa
+    end_strength: 420 MPa
+    speed: 60 m/min
+  expect:
+    no_warnings: true
+    results:
+      reduction:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      wall_stress:
+        value: 113.562045
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_use:
+        value: 27.0385821
+        unit: percent
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 4.72357768
+        unit: kN
+        rel_tol: 1.0e-06
+      punch_force:
+        value: 9.92488499
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_reduction:
+        value: 72.0531935
+        unit: percent
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 1.50226586
+        unit: '1'
+        rel_tol: 1.0e-06
+      power:
+        value: 9.92488499
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-5208-V2
+  title: Equal friction on both sides
+  kind: hand_calculation
+  source: 'The friction cancels in the wall: σ'' = 346 MPa times ln 1.25.'
+  inputs:
+    start_thickness: 1 mm
+    end_thickness: 0.8 mm
+    punch_diameter: 100 mm
+    die_angle: 8 deg
+    die_friction: 0.08
+    punch_friction: 0.08
+    flow_stress: 300 MPa
+    end_strength: 400 MPa
+  expect:
+    no_warnings: true
+    results:
+      wall_stress:
+        value: 77.2991937
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 19.5828256
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_reduction:
+        value: 68.4848101
+        unit: percent
+        rel_tol: 1.0e-06
+      punch_force:
+        value: 30.6414799
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5208-B1
+  title: Too much in one pass
+  kind: boundary
+  source: '45 % with a smooth punch: the wall tears.'
+  inputs:
+    start_thickness: 1 mm
+    end_thickness: 0.55 mm
+    punch_diameter: 66 mm
+    die_angle: 5 deg
+    die_friction: 0.1
+    punch_friction: 0
+    flow_stress: 300 MPa
+    end_strength: 310 MPa
+  expect:
+    warnings:
+    - wall_tears
+    results:
+      wall_stress:
+        value: 321.536429
+        unit: MPa
+        rel_tol: 1.0e-06
+      punch_force:
+        value: 36.9735207
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5208-R1
+  title: Wall gets thicker
+  kind: reject
+  source: 0.3 to 0.35 mm.
+  inputs:
+    start_thickness: 0.3 mm
+    end_thickness: 0.35 mm
+    punch_diameter: 66 mm
+    die_angle: 8 deg
+    die_friction: 0.05
+    punch_friction: 0.1
+    flow_stress: 350 MPa
+    end_strength: 420 MPa
+  expect_error: out_of_scope
+- id: Y-5208-R2
+  title: Punch grips too well
+  kind: reject
+  source: Friction 0.4 at a flat die angle.
+  inputs:
+    start_thickness: 0.3 mm
+    end_thickness: 0.2 mm
+    punch_diameter: 66 mm
+    die_angle: 3 deg
+    die_friction: 0.05
+    punch_friction: 0.4
+    flow_stress: 350 MPa
+    end_strength: 420 MPa
+  expect_error: out_of_scope

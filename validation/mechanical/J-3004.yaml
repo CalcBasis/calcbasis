@@ -1,0 +1,452 @@
+calculation: mechanical/J-3004
+cases:
+- id: J-3004-V1
+  title: Wall of four storeys over a shop, 6 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.2 to 7.3.4
+  inputs:
+    self_bearing: 'no'
+    clear_span: 5.7 m
+    support_distance: 6.0 m
+    beam_depth: 650 mm
+    wall_height: 2.9 m
+    total_height: 11.6 m
+    beam_weight: 5.5 kN/m
+    wall_weight: 6.8 kN/m**2
+    floor_load: 30 kN/m
+    upper_load: 95 kN/m
+    site_load: 18 kN/m
+  expect:
+    no_warnings: true
+    results:
+      span:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      own_load:
+        value: 35.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      top_load:
+        value: 173.88
+        unit: kN/m
+        rel_tol: 1.0e-06
+      construction_load:
+        value: 37.1
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_height:
+        value: 2.9
+        unit: m
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 3.225
+        unit: m
+        rel_tol: 1.0e-06
+      wall_ratio:
+        value: 0.483333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_ratio:
+        value: 0.108333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      failed_limits:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-3004-door
+  title: With a door and point loads, short bearings
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.2 to 7.3.4
+  inputs:
+    self_bearing: 'no'
+    clear_span: 5.4 m
+    support_distance: 6.2 m
+    beam_depth: 700 mm
+    wall_height: 2.9 m
+    total_height: 8.7 m
+    beam_weight: 6 kN/m
+    wall_weight: 6.8 kN/m**2
+    floor_load: 25 kN/m
+    upper_load: 60 kN/m
+    point_loads: 120 kN
+    site_load: 15 kN/m
+    opening_width: 1.2 m
+    opening_height: 2.1 m
+    opening_distance: 1.2 m
+  expect:
+    no_warnings: true
+    results:
+      span:
+        value: 5.94
+        unit: m
+        rel_tol: 1.0e-06
+      own_load:
+        value: 31.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      top_load:
+        value: 139.36202
+        unit: kN/m
+        rel_tol: 1.0e-06
+      construction_load:
+        value: 34.464
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_height:
+        value: 2.9
+        unit: m
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 3.25
+        unit: m
+        rel_tol: 1.0e-06
+      wall_ratio:
+        value: 0.488215488
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_ratio:
+        value: 0.117845118
+        unit: '1'
+        rel_tol: 1.0e-06
+      failed_limits:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      opening_ratio:
+        value: 0.202020202
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3004-fence
+  title: Self-bearing wall over a long span
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.2 to 7.3.4
+  inputs:
+    self_bearing: 'yes'
+    clear_span: 8.4 m
+    support_distance: 8.8 m
+    beam_depth: 600 mm
+    wall_height: 3.2 m
+    total_height: 3.2 m
+    beam_weight: 5 kN/m
+    wall_weight: 5.2 kN/m**2
+    opening_width: 2.4 m
+    opening_height: 2.4 m
+    opening_distance: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      span:
+        value: 8.8
+        unit: m
+        rel_tol: 1.0e-06
+      own_load:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-06
+      top_load:
+        value: 21.64
+        unit: kN/m
+        rel_tol: 1.0e-06
+      construction_load:
+        value: 20.2533333
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_height:
+        value: 3.2
+        unit: m
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 3.5
+        unit: m
+        rel_tol: 1.0e-06
+      wall_ratio:
+        value: 0.363636364
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_ratio:
+        value: 0.0681818182
+        unit: '1'
+        rel_tol: 1.0e-06
+      failed_limits:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      opening_ratio:
+        value: 0.272727273
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3004-frame
+  title: On a frame, opening next to the middle column
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.2 to 7.3.4
+  inputs:
+    self_bearing: 'no'
+    clear_span: 6.0 m
+    support_distance: 6.6 m
+    support: frame
+    beam_depth: 750 mm
+    wall_height: 3.0 m
+    total_height: 14 m
+    beam_weight: 7 kN/m
+    wall_weight: 6.8 kN/m**2
+    floor_load: 28 kN/m
+    upper_load: 110 kN/m
+    opening_width: 1.5 m
+    opening_height: 2.2 m
+    opening_distance: 0.6 m
+    nearest_support: middle
+  expect:
+    no_warnings: true
+    results:
+      span:
+        value: 6.6
+        unit: m
+        rel_tol: 1.0e-06
+      own_load:
+        value: 35.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      top_load:
+        value: 205.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+      construction_load:
+        value: 21.96
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 3.375
+        unit: m
+        rel_tol: 1.0e-06
+      wall_ratio:
+        value: 0.454545455
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_ratio:
+        value: 0.113636364
+        unit: '1'
+        rel_tol: 1.0e-06
+      failed_limits:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      opening_ratio:
+        value: 0.227272727
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3004-high
+  title: 'Wall higher than the span: only the span counts; ratios at their limits'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.2 to 7.3.4
+  inputs:
+    self_bearing: 'no'
+    clear_span: 3.6 m
+    support_distance: 4.0 m
+    beam_depth: 396 mm
+    wall_height: 4.5 m
+    total_height: 18 m
+    beam_weight: 3 kN/m
+    wall_weight: 5 kN/m**2
+    upper_load: 40 kN/m
+  expect:
+    no_warnings: true
+    results:
+      span:
+        value: 3.96
+        unit: m
+        rel_tol: 1.0e-06
+      own_load:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      top_load:
+        value: 130.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      construction_load:
+        value: 9.6
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_height:
+        value: 3.96
+        unit: m
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 4.158
+        unit: m
+        rel_tol: 1.0e-06
+      wall_ratio:
+        value: 1.13636364
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      failed_limits:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-3004-bad
+  title: Shape that breaks every limit
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.2 to 7.3.4
+  inputs:
+    self_bearing: 'no'
+    clear_span: 9.5 m
+    support_distance: 10 m
+    beam_depth: 800 mm
+    wall_height: 2.8 m
+    total_height: 20 m
+    beam_weight: 9 kN/m
+    wall_weight: 6.8 kN/m**2
+    floor_load: 30 kN/m
+    upper_load: 95 kN/m
+    opening_width: 3.5 m
+    opening_height: 2.6 m
+    opening_distance: 1.0 m
+  expect:
+    warnings:
+    - tall_wall
+    - long_span
+    - low_wall
+    - shallow_beam
+    - wide_opening
+    - tall_opening
+    - opening_at_support
+    results:
+      span:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      own_load:
+        value: 39.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      top_load:
+        value: 231.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      construction_load:
+        value: 31.6666667
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_height:
+        value: 2.8
+        unit: m
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 3.2
+        unit: m
+        rel_tol: 1.0e-06
+      wall_ratio:
+        value: 0.28
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_ratio:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      failed_limits:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3004-deep
+  title: Very deep beam
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 7.3.2 to 7.3.4
+  inputs:
+    self_bearing: 'no'
+    clear_span: 5.7 m
+    support_distance: 6.0 m
+    beam_depth: 1000 mm
+    wall_height: 2.9 m
+    total_height: 8.7 m
+    beam_weight: 7 kN/m
+    wall_weight: 6.8 kN/m**2
+    upper_load: 60 kN/m
+  expect:
+    warnings:
+    - deep_beam
+    results:
+      span:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      own_load:
+        value: 7.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      top_load:
+        value: 119.16
+        unit: kN/m
+        rel_tol: 1.0e-06
+      construction_load:
+        value: 20.6
+        unit: kN/m
+        rel_tol: 1.0e-06
+      counted_height:
+        value: 2.9
+        unit: m
+        rel_tol: 1.0e-06
+      section_depth:
+        value: 3.4
+        unit: m
+        rel_tol: 1.0e-06
+      wall_ratio:
+        value: 0.483333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_ratio:
+        value: 0.166666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      failed_limits:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-3004-floors
+  title: Self-bearing with floors on it
+  kind: reject
+  source: ''
+  inputs:
+    self_bearing: 'yes'
+    clear_span: 5.7 m
+    support_distance: 6.0 m
+    beam_depth: 650 mm
+    wall_height: 2.9 m
+    total_height: 11.6 m
+    beam_weight: 5.5 kN/m
+    wall_weight: 6.8 kN/m**2
+    floor_load: 30 kN/m
+    upper_load: 95 kN/m
+    site_load: 18 kN/m
+  expect_error: invalid_value
+- id: J-3004-opening
+  title: Opening without its height
+  kind: reject
+  source: ''
+  inputs:
+    self_bearing: 'no'
+    clear_span: 5.7 m
+    support_distance: 6.0 m
+    beam_depth: 650 mm
+    wall_height: 2.9 m
+    total_height: 11.6 m
+    beam_weight: 5.5 kN/m
+    wall_weight: 6.8 kN/m**2
+    floor_load: 30 kN/m
+    upper_load: 95 kN/m
+    site_load: 18 kN/m
+    opening_width: 1 m
+  expect_error: missing_input

@@ -1,0 +1,163 @@
+calculation: mechanical/X-2306
+cases:
+- id: X-2306-V1
+  title: Benzene with a polar solvent
+  kind: cross_check
+  source: Feed and bottoms made by stepping down whole trays, which the calculation must count again; balances by hand.
+  inputs:
+    relative_volatility: 2.2
+    feed: 100 kmol/h
+    feed_fraction: 0.48140806535096803
+    distillate_fraction: 0.99
+    bottoms_fraction: 0.032584354071477806
+    reflux_ratio: 3.0
+    solvent_fraction: 0.6
+  expect:
+    no_warnings: true
+    results:
+      solvent:
+        value: 210.95401
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      solvent_ratio:
+        value: 2.1095401
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_solvent_fraction:
+        value: 0.467136124
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate:
+        value: 46.878669
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms:
+        value: 264.075341
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms_solvent:
+        value: 0.798840245
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 1.67837071
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_stages:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_stages:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2306-V2
+  title: Acetone and methanol with water
+  kind: cross_check
+  source: Feed and bottoms made by stepping down whole trays, which the calculation must count again; balances by hand.
+  inputs:
+    relative_volatility: 1.7
+    feed: 250 kmol/h
+    feed_fraction: 0.5365451531088407
+    distillate_fraction: 0.97
+    bottoms_fraction: 0.021260643522475735
+    reflux_ratio: 4.0
+    solvent_fraction: 0.5
+  expect:
+    no_warnings: true
+    results:
+      solvent:
+        value: 543.125471
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      solvent_ratio:
+        value: 2.17250188
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_solvent_fraction:
+        value: 0.406454696
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate:
+        value: 135.781368
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms:
+        value: 657.344103
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms_solvent:
+        value: 0.82624225
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 2.42545668
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_stages:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_stages:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2306-B1
+  title: Half solvent, reflux of 2
+  kind: boundary
+  source: D = 50 kmol/h, reflux 100 kmol/h, so 100 kmol/h of solvent keep 0.5 in the liquid; below the feed 100/300.
+  inputs:
+    relative_volatility: 3
+    feed: 100 kmol/h
+    feed_fraction: 0.5
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    reflux_ratio: 2
+    solvent_fraction: 0.5
+  expect:
+    results:
+      distillate:
+        value: 50.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      solvent:
+        value: 100.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      solvent_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_solvent_fraction:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottoms:
+        value: 150.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms_solvent:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2306-R1
+  title: Reflux below the least one
+  kind: reject
+  source: The least reflux ratio is 0.8.
+  inputs:
+    relative_volatility: 3
+    feed: 100 kmol/h
+    feed_fraction: 0.5
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    reflux_ratio: 0.5
+    solvent_fraction: 0.5
+  expect_error: out_of_scope
