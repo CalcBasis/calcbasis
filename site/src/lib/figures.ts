@@ -60,6 +60,12 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'free-air-jet' | 'bent-air-jet' | 'ceiling-air-jet' | 'diffuser-pair' | 'vertical-air-jet' | 'draft-chart' | 'return-opening' | 'displacement-room' | 'raised-floor' | 'cold-glass-flow' | 'warm-object-plume' | 'duct-shapes'
+  | 'flame-plume' | 'smoke-vent-test' | 'smoke-inlet-pair' | 'hot-layer-plume' | 'smoke-backflow' | 'leaky-room' | 'gaps-in-series' | 'stack-effect-shaft' | 'fire-room-pressure' | 'smoke-zone-vent' | 'smoke-purge-curve' | 'elevator-piston'
+  | 'smoke-layer-room' | 'atrium-spill-plume' | 'fire-growth-curve' | 'smoke-inlet-depth' | 'smoke-zones-system' | 'pressurised-stair' | 'door-against-pressure'
+  | 'summer-day' | 'degree-day-year' | 'room-loads' | 'tall-house-gaps' | 'loads-by-hour'
+  | 'ventilated-room' | 'workshop-balance' | 'stack-hall' | 'cross-ventilation' | 'refrigerant-room' | 'garage-ventilation' | 'kitchen-hood' | 'clean-room' | 'leakage-curve'
+  | 'heat-recovery-unit' | 'evaporative-stages' | 'filter-stages' | 'condensate-trap' | 'sectional-radiator' | 'radiant-room' | 'floor-loop'
   | 'equilibrium-drum' | 'feed-lines' | 'column-flows' | 'batch-still' | 'short-path' | 'downcomer-gap' | 'tray-samples' | 'recycle-absorber' | 'vent-cooler' | 'lean-rich-profile' | 'quench-tower' | 'heat-pump-column'
   | 'vapor-curve' | 'azeotrope-lens' | 'boiling-lens' | 'gas-over-water' | 'live-steam-column' | 'pressure-swing' | 'solvent-swap' | 'steam-still' | 'sieve-pattern' | 'tray-plan' | 'nozzle-cones' | 'absorber-stripper' | 'two-films' | 'separation-work'
   | 'reactor-balance' | 'limiting-bars' | 'mole-change' | 'reactor-loop' | 'yield-chain' | 'arrhenius-hill' | 'arrhenius-plot' | 'decay-halves' | 'two-way-rates' | 'catalyst-hours' | 'batch-reactor' | 'semi-batch-dosing' | 'series-reaction' | 'stirred-flow' | 'stirred-row' | 'plug-flow-tube' | 'swelling-flow' | 'inverse-rate' | 'rate-table' | 'tube-bundle-reactor' | 'pressure-bed' | 'tracer-pulse' | 'tracer-step' | 'ideal-ages' | 'tank-model' | 'axial-spread' | 'taylor-tube'
@@ -3573,6 +3579,376 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { tg: 't_g', ta: 't_a', tnw: 't_nw', W: 'WBGT' },
     caption: 'The wet thermometer counts most, because sweat has to evaporate.',
   },
+  'mechanical/N-1201': {
+    figure: 'ventilated-room', title: 'Fresh air for a room',
+    labels: { fresh: 'L_f', ex: 'L_e', lout: 'L_z', n: 'n_p', V: 'V_r' },
+    caption: 'The fresh air has to serve the persons and to replace the exhaust air.',
+  },
+  'mechanical/N-1203': {
+    figure: 'ventilated-room', title: 'Carbon dioxide in a room',
+    labels: { fresh: 'L_f', out: 'c_o', C: 'c_t', V: 'V_r', src: 'g_c', n: 'n_p' },
+    caption: 'The level rises until the fresh air carries off as much as the persons breathe out.',
+  },
+  'mechanical/N-1204': {
+    figure: 'ventilated-room', title: 'Sources, filters and air cleaner',
+    labels: { out: 'C_o', C: 'C_t', V: 'V_r', src: 'G', leak: 'a_l', clean: 'Q_c', fresh: 'a_o', eta: 'η_o' },
+    caption: 'Fresh air and leaks bring some of the pollutant in; filters and the air cleaner take it out.',
+  },
+  'mechanical/N-1001': {
+    figure: 'summer-day', title: 'Course of the design day',
+    labels: { t: 't_sh', tm: 't_wp', r: 'Δ t_r', hi: 't_max', lo: 't_min', tx: 'τ_h' },
+    caption: 'The hours are those of table 4.1.11 of the code.',
+  },
+  'mechanical/N-1007': {
+    figure: 'degree-day-year', title: 'Temperature of the days over a year',
+    labels: { th: 't_h', tc: 't_c', tb: 't_b', Dh: 'D_h', Dc: 'D_c', tm: 't_m' },
+    caption: 'Below the balance point the building needs heat; between it and the base line its own gains are enough.',
+  },
+  'mechanical/N-2001': {
+    figure: 'room-loads', title: 'Room in winter',
+    labels: { loss: 'Q_b', tn: 't_n', tw: 't_wn', H: 'H_r', A: 'A_f' },
+    caption: 'Every part that borders on a colder space loses heat.',
+  },
+  'mechanical/N-2003': {
+    figure: 'tall-house-gaps', title: 'Tall building in winter',
+    labels: { v: 'v_0', h: 'h', hz: 'H_b', ts: 't_s', tn: 't_n', tw: 't_wn', L: 'L' },
+    caption: 'At half the height the warm air presses neither in nor out.',
+  },
+  'mechanical/N-2101': {
+    figure: 'room-loads', title: 'Room in summer',
+    labels: { sun: 'Q_s', tr: 'Q_t', roof: 't_wl', tn: 't_n', A: 'A_f' },
+    caption: 'The sun through the window is often the largest part.',
+  },
+  'mechanical/N-2104': {
+    figure: 'room-loads', title: 'Heat that arises in the room',
+    labels: { person: 'Q_p', light: 'Q_z', mach: 'Q_m', wet: 'G_w', A: 'A_f' },
+    caption: 'Persons give off heat and moisture, lamps and most machines only heat.',
+  },
+  'mechanical/N-2106': {
+    figure: 'room-loads', title: 'Heavy outer wall and a room next door',
+    labels: { jp: 'J_p', tr: 'Q_o', nb: 'Q_i', tls: 'Δ t_ls', tn: 't_n', tw: 't_wp' },
+    caption: 'A heavy wall evens out the day, so the mean of the day counts.',
+  },
+  'mechanical/N-2109': {
+    figure: 'loads-by-hour', title: 'Two rooms and their sum',
+    labels: { q: 'Q_j', Qm: 'Q_m', tm: 'τ_m' },
+    caption: 'Blue: room to the east, yellow: room to the west, red: both together.',
+  },
+  'mechanical/N-2110': {
+    figure: 'air-coil', title: 'Fresh air brought to the state of the room',
+    labels: { t1: 't_o', W1: 'W_o', t2: 't_i', W2: 'W_i', qc: 'Q_f', mw: 'G_w' },
+    caption: 'In summer heat and water have to be taken out, in winter both have to be added.',
+  },
+  'mechanical/N-2206': {
+    figure: 'room-loads', title: 'Outdoor air through leaks',
+    labels: { leak: 'L_i', tn: 't_i', tw: 't_o', V: 'V_r' },
+    caption: 'The air that enters has to be brought to the state of the room.',
+  },
+  'mechanical/N-2207': {
+    figure: 'air-handling-unit', title: 'Room, fresh air and coil',
+    labels: { to: 't_o', mo: 'L_f', Qc: 'Q_c', ti: 't_i' },
+    caption: 'The coil has to take the heat of the room and of the fresh air.',
+  },
+  'mechanical/N-3001': {
+    figure: 'workshop-balance', title: 'Heat, moisture and fumes in a workshop',
+    labels: { Gp: 'G_n', tj: 't_j', tn: 't_p', Qf: 'Q', V: 'V_r' },
+    caption: 'The largest need decides on the air flow.',
+  },
+  'mechanical/N-3003': {
+    figure: 'workshop-balance', title: 'Air in and out of a workshop',
+    labels: { Gp: 'G_p', Gj: 'G_j', tj: 't_j', Gz: 'G_zj', tn: 't_n', tw: 't_w', Qh: 'Q_h', Qf: 'Q_f', Gx: 'G_x', tx: 't_x' },
+    caption: 'When the fans blow in less than the hood takes out, cold air enters through gaps.',
+  },
+  'mechanical/N-3004': {
+    figure: 'stack-hall', title: 'Warm hall with openings low and high',
+    labels: { A1: 'A_1', A2: 'A_2', H: 'H', hn: 'h_n', tn: 't_n', tw: 't_w', p1: 'p_1', p2: 'p_2', Q: 'Q', L: 'L_w' },
+    caption: 'Below the neutral level air is drawn in, above it air is pressed out.',
+  },
+  'mechanical/N-3005': {
+    figure: 'cross-ventilation', title: 'Wind through a room',
+    labels: { V: 'V_w', A1: 'A_1', A2: 'A_2', v1: 'v_1', L: 'L_w', c1: 'C_p1', c2: 'C_p2', Vr: 'V_r' },
+    caption: 'With unequal openings the air is faster in the smaller one.',
+  },
+  'mechanical/N-3006': {
+    figure: 'stack-hall', title: 'Wind and warm air together',
+    labels: { A1: 'A_1', A2: 'A_2', H: 'H', tn: 't_n', tw: 't_w', L: 'L_w', Vw: 'V_w', c1: 'C_p1', c2: 'C_p2' },
+    caption: 'Wind on the low openings helps; wind on the high ones acts against the warm air.',
+  },
+  'mechanical/N-3113': {
+    figure: 'refrigerant-room', title: 'Room with a possible leak',
+    labels: { A: 'A_f', H: 'H_r', G: 'M', L: 'L_s', n: 'V_c' },
+    caption: 'The exhaust starts when gas is detected, from inside or outside the room.',
+  },
+  'mechanical/N-3201': {
+    figure: 'refrigerant-room', title: 'Machine room of a chiller',
+    labels: { A: 'A_f', H: 'H_r', G: 'G', Q: 'Q', L: 'L_s', Lj: 'L_z', F: 'F_o' },
+    caption: 'The same room needs a small flow every day and a large one after a leak.',
+  },
+  'mechanical/N-3202': {
+    figure: 'refrigerant-room', title: 'Room with equipment that gives off heat',
+    labels: { Q: 'Q', L: 'L_p', Lj: 'L_j', tj: 't_j', tp: 't_p', F: 'F_o', n: 'V_r' },
+    caption: 'Cool air enters low, warm air leaves high.',
+  },
+  'mechanical/N-3203': {
+    figure: 'garage-ventilation', title: 'Closed garage',
+    labels: { Lp: 'L_p', Lj: 'L_j', H: 'H_r', A: 'A_f', n: 'n_k', m: 'm_g', y: 'y_a' },
+    caption: 'Supply air is a little less than the exhaust, so that no gas gets into the building.',
+  },
+  'mechanical/N-3204': {
+    figure: 'kitchen-hood', title: 'Hood over a stove at a wall',
+    labels: { L1: 'L_1', l: 'l_h', H: 'H', vf: 'v_f', Lj: 'L_j', Lz: 'L_z', vo: 'v_o', Q: 'Q', tp: 't_p' },
+    caption: 'The lower the hood hangs, the less air it needs.',
+  },
+  'mechanical/N-3302': {
+    figure: 'clean-room', title: 'Clean room with mixed flow',
+    labels: { Ls: 'L_s', Lf: 'L_f', eta: 'η_h', etav: 'η_v', Na: 'N_a', Ns: 'N_s', H: 'H_r', A: 'A_f', No: 'N_o' },
+    caption: 'Most of the air goes round through the filters again.',
+  },
+  'mechanical/N-3401': {
+    figure: 'leakage-curve', title: 'Points of the test and their curves',
+    labels: { p: 'p_j', L: 'L_j', L50: 'L_50', px: 'p_x', Lx: 'L_x' },
+    caption: 'Red: overpressure, blue: underpressure. The mean of both counts.',
+  },
+  'mechanical/N-4001': {
+    figure: 'fire-growth-curve', title: 'Heat release of the design fire over time',
+    labels: { Q: 'Q', Qg: 'Q_g', t: 't_g', td: 't_d', a: 'α_g' },
+    caption: 'From the design value on the fire burns steadily.',
+  },
+  'mechanical/N-4002': {
+    figure: 'smoke-layer-room', title: 'Fire, plume and smoke layer',
+    labels: { Q: 'Q', Z: 'Z', M: 'M', V: 'V', ts: 't_s', t0: 't_0' },
+    caption: 'The higher the layer, the more air the plume takes in: more smoke, but cooler.',
+  },
+  'mechanical/N-4003': {
+    figure: 'atrium-spill-plume', title: 'Smoke that turns around the edge of a balcony',
+    labels: { Q: 'Q', b: 'b', H1: 'H_1', Zb: 'Z_b', M: 'M', ts: 't_s' },
+    caption: 'The width of the plume is that of the opening and the depth of the balcony together.',
+  },
+  'mechanical/N-4004': {
+    figure: 'atrium-spill-plume', title: 'Smoke and flames from a window',
+    labels: { Q: 'Q', Aw: 'A_w', Hw: 'H_w', Zw: 'Z_w', M: 'M', ts: 't_s' },
+    caption: 'The fire gets its air through the lower part of the same opening.',
+  },
+  'mechanical/N-4101': {
+    figure: 'smoke-layer-room', title: 'Clear height and smoke layer',
+    labels: { Z: 'Z', d: 'd_1', Hq: 'H_q', H: 'H_n', hf: 'h_f' },
+    caption: 'The layer must be deep enough for the exhaust and leave the clear height below.',
+  },
+  'mechanical/N-4102': {
+    figure: 'smoke-layer-room', title: 'Exhaust of a smoke zone',
+    labels: { Q: 'Q', Z: 'Z', M: 'M', V: 'V', H: 'H_n', Af: 'A_f' },
+    caption: 'Up to 6 m the floor area decides, above it the plume of the fire.',
+  },
+  'mechanical/N-4104': {
+    figure: 'smoke-inlet-depth', title: 'Inlet in the ceiling',
+    labels: { d: 'd_b', a: 'a', V: 'V_1', lw: 'l_w', t0: 't_0' },
+    caption: 'With too much flow the inlet draws clean air through the smoke: the broken blue line.',
+  },
+  'mechanical/N-4105': {
+    figure: 'smoke-layer-room', title: 'Smoke vents in the roof and air inlets below',
+    labels: { Q: 'Q', M: 'M', d: 'd_b', Av: 'A_v', A0: 'A_0', t0: 't_0' },
+    caption: 'The warm smoke pushes itself out, as long as enough air can enter below.',
+  },
+  'mechanical/N-4107': {
+    figure: 'smoke-layer-room', title: 'Smoke out, air in',
+    labels: { V: 'V', A0: 'V_b' },
+    caption: 'The air enters below the smoke layer.',
+  },
+  'mechanical/N-4108': {
+    figure: 'smoke-zones-system', title: 'System for two storeys',
+    labels: { V1: 'V_j', H: 'H_j', Vf: 'V_f', Vs: 'V_s', Ad: 'A_d', k: 'k_j' },
+    caption: 'The smoke of the zone on fire can reach one neighbour.',
+  },
+  'mechanical/N-4201': {
+    figure: 'pressurised-stair', title: 'Stair with supply air, one storey on fire',
+    labels: { L: 'L', L1: 'L_1', L2: 'L_2', Hs: 'H_s' },
+    caption: 'The open doors take most of the air.',
+  },
+  'mechanical/N-4203': {
+    figure: 'door-against-pressure', title: 'Door seen from above',
+    labels: { W: 'W_m', d: 'd_m', F: 'F_p', p: 'p_d', Mc: 'M_c' },
+    caption: 'The push acts at the handle, the pressure in the middle of the leaf.',
+  },
+  'mechanical/N-4006': {
+    figure: 'flame-plume', title: 'Flames of a fire and the virtual origin of its plume',
+    labels: { Q: 'Q', D: 'D', zf: 'z_f', z0: 'z_0' },
+    caption: 'The virtual origin lies below the fire for wide fires and above its base for small, intense ones.',
+  },
+  'mechanical/N-4007': {
+    figure: 'flame-plume', title: 'State of the plume at one height',
+    labels: { Q: 'Q', z: 'z', z0: 'z_0', Dp: 'D_p', tc: 't_c', M: 'M' },
+    caption: 'The axis is warmer than the mean of the plume.',
+  },
+  'mechanical/N-4106': {
+    figure: 'smoke-vent-test', title: 'Test of a smoke vent',
+    labels: { M: 'M_i', Av: 'A_v', dp: 'Δ p_i', rho: 'ρ_0' },
+    caption: 'The fan sets the pressure, and the flow through the open vent is measured.',
+  },
+  'mechanical/N-4109': {
+    figure: 'smoke-inlet-pair', title: 'Two inlets of one smoke zone',
+    labels: { S: 'S_m', Vi: 'V_i', V: 'V' },
+    caption: 'The distance is measured from edge to edge.',
+  },
+  'mechanical/N-4110': {
+    figure: 'smoke-layer-room', title: 'A high space that fills with smoke',
+    labels: { Q: 'Q', Hq: 'z', H: 'H', Af: 'A' },
+    caption: 'Without an exhaust the layer grows down towards the floor.',
+  },
+  'mechanical/N-4111': {
+    figure: 'smoke-layer-room', title: 'Exhaust that holds the smoke layer at one height',
+    labels: { Q: 'Q', Z: 'z', M: 'M', V: 'V', ts: 't_p', t0: 't_0' },
+    caption: 'In steady state the fans remove as much smoke as the plume brings.',
+  },
+  'mechanical/N-4112': {
+    figure: 'hot-layer-plume', title: 'A plume that stops below hot air',
+    labels: { Q: 'Q', th: 't_h', zh: 'z_h', tp: 't_p', t0: 't_0', Hb: 'H_b' },
+    caption: 'The broken red line is the beam of a smoke detector below the hot air.',
+  },
+  'mechanical/N-4113': {
+    figure: 'smoke-backflow', title: 'Air against smoke in an opening',
+    labels: { Q: 'Q', v: 'v', H: 'H', tf: 't_f', t0: 't_0' },
+    caption: 'If the air is too slow, smoke creeps out along the ceiling.',
+  },
+  'mechanical/N-4114': {
+    figure: 'smoke-layer-room', title: 'Smoke zone of a garage',
+    labels: { V: 'V_z', H: 'H_n', Af: 'A_f' },
+    caption: 'A zone may have at most 2000 m².',
+  },
+  'mechanical/N-4204': {
+    figure: 'door-against-pressure', title: 'Door seen from above',
+    labels: { W: 'W', d: 'd', F: 'F', p: 'Δ p', Mc: 'F_c' },
+    caption: 'The push acts at the knob, the pressure in the middle of the leaf.',
+  },
+  'mechanical/N-4205': {
+    figure: 'leaky-room', title: 'A room under pressure and its leaks',
+    labels: { Ls: 'L_s', dp: 'Δ p', L: 'L', A: 'A_j', v: 'v', r: 'r_j' },
+    caption: 'Doors leak along their edges, walls through many fine gaps.',
+  },
+  'mechanical/N-4206': {
+    figure: 'gaps-in-series', title: 'Three barriers with their gaps',
+    labels: { L: 'L', dp: 'Δ p', A1: 'A_j' },
+    caption: 'The barrier with the smallest area takes the largest share of the pressure.',
+  },
+  'mechanical/N-4207': {
+    figure: 'stack-effect-shaft', title: 'Pressure of a warm shaft in winter',
+    labels: { H: 'H', Hn: 'H_n', dpa: 'Δ p_a', dpb: 'Δ p_b', to: 't_o', ts: 't_s', Aa: 'A_a', Ab: 'A_b' },
+    caption: 'In summer, with a cool shaft, all flows turn around.',
+  },
+  'mechanical/N-4208': {
+    figure: 'fire-room-pressure', title: 'A room on fire and its neutral plane',
+    labels: { tf: 't_f', t0: 't_0', h: 'h', dpb: 'Δ p_b', Vs: 'V_s', Vi: 'V_i' },
+    caption: 'The gas that leaves has a much larger volume than the air that enters.',
+  },
+  'mechanical/N-4209': {
+    figure: 'pressurised-stair', title: 'A stair with supply air',
+    labels: { L: 'L', Hs: 'H', A: 'A_sb' },
+    caption: 'This calculation holds for closed doors. Open doors take far more air: see mechanical/N-4201.',
+  },
+  'mechanical/N-4210': {
+    figure: 'smoke-zone-vent', title: 'The storey on fire is vented',
+    labels: { dpo: 'Δ p_bo', dpf: 'Δ p_bf', Av: 'A_v', Ae: 'A_e', L: 'L_v' },
+    caption: 'Air flows from the other storeys into the one on fire and keeps the smoke there.',
+  },
+  'mechanical/N-4211': {
+    figure: 'smoke-purge-curve', title: 'Smoke that is left over time',
+    labels: { c0: 'c_0', c: 'c', t: 't', n: 'n' },
+    caption: 'The curve holds when the smoke is well mixed with the air of the room.',
+  },
+  'mechanical/N-4212': {
+    figure: 'elevator-piston', title: 'A car that moves up, away from the floor on fire',
+    labels: { v: 'v', As: 'A_s', Aa: 'A_a', Ars: 'A_rs', Air: 'A_ir', Aio: 'A_io', dpr: 'Δ p_ri', dps: 'Δ p_so' },
+    caption: 'Without a lobby the shaft door is the only barrier between shaft and building.',
+  },
+  'mechanical/N-6001': {
+    figure: 'free-air-jet', title: 'Free jet from a round outlet',
+    labels: { V: 'V', v0: 'v_0', A: 'A_0', vx: 'v_x', vr: 'v_r', r: 'r', x: 'x', X: 'X', L: 'L', n: 'V_x' },
+    caption: 'The throw is measured to the point where the axis has the end velocity.',
+  },
+  'mechanical/N-6002': {
+    figure: 'free-air-jet', title: 'Free jet from a long slot, in section',
+    labels: { V: 'q', v0: 'v_0', A: 'b', vx: 'v_x', vr: 'v_y', r: 'y', x: 'x', X: 'X', L: 'L', n: 'q_x' },
+    caption: 'A flat jet slows down less than a round one.',
+  },
+  'mechanical/N-6003': {
+    figure: 'bent-air-jet', title: 'Cold jet from a nozzle',
+    labels: { v0: 'v_0', A: 'A_0', al: 'α_0', ts: 't_s', h0: 'h_0', hz: 'h_z', x: 'x', z: 'z', vx: 'v_x', tx: 't_x', tr: 't_r', xz: 'x_z' },
+    caption: 'A warm jet bends upwards in the same way.',
+  },
+  'mechanical/N-6004': {
+    figure: 'ceiling-air-jet', title: 'Cold jet along the ceiling',
+    labels: { v0: 'v_0', A: 'A_0', ts: 't_s', tr: 't_r', xs: 'x_s', L: 'L' },
+    caption: 'The attached length ends where the jet leaves the ceiling.',
+  },
+  'mechanical/N-6005': {
+    figure: 'ceiling-air-jet', title: 'Side wall grille and the occupied zone',
+    labels: { V: 'V', n: 'n', v0: 'v_0', A: 'A_0', X: 'X', L: 'L', vL: 'v_L', vz: 'v_z' },
+    caption: 'The air returns along the floor, through the zone where people are.',
+  },
+  'mechanical/N-6006': {
+    figure: 'diffuser-pair', title: 'Ceiling diffusers side by side',
+    labels: { V: 'V', v0: 'v_0', l: 'l', H: 'H', hz: 'h_z', vz: 'v_z', xz: 'x_z', Af: 'A_f', n: 'n' },
+    caption: 'The way of the jet runs along the ceiling and down to the occupied zone.',
+  },
+  'mechanical/N-6009': {
+    figure: 'vertical-air-jet', title: 'Warm air blown down',
+    labels: { v0: 'v_0', A: 'A_0', ts: 't_s', tr: 't_r', y: 'y', vy: 'v_y', ty: 't_y', ym: 'y_m', Kn: 'K_n' },
+    caption: 'Cold air blown down is drawn on by its weight instead and does not turn back.',
+  },
+  'mechanical/N-6101': {
+    figure: 'draft-chart', title: 'Comfortable field of the draft temperature',
+    labels: { dt: 't_x', v: 'v_x', th: 'θ' },
+    caption: 'To the left the air is cooler than the room, to the right warmer.',
+  },
+  'mechanical/N-6102': {
+    figure: 'draft-chart', title: 'Measured points and the comfortable field',
+    labels: { dt: 't_x', v: 'v_x', th: 'ADPI' },
+    caption: 'The index is the share of all points that lie in the green field.',
+  },
+  'mechanical/N-6103': {
+    figure: 'ventilated-room', title: 'Air that enters, reaches people and leaves',
+    labels: { fresh: 'c_0', C: 'c_z', V: 'V', ex: 'c_R', n: 'N' },
+    caption: 'If the exhaust is cleaner than the air around people, supply air is lost.',
+  },
+  'mechanical/N-6104': {
+    figure: 'ventilated-room', title: 'Supply air that carries the heat away',
+    labels: { fresh: 't_s', C: 't_n', V: 'V', n: 'N', src: 'Q_s' },
+    caption: 'A larger temperature difference needs less air.',
+  },
+  'mechanical/N-6105': {
+    figure: 'return-opening', title: 'Air in front of a return grille',
+    labels: { V: 'V', A: 'A_g', vg: 'v_g', x: 'x', vx: 'v_x' },
+    caption: 'The velocity falls with the square of the distance.',
+  },
+  'mechanical/N-6107': {
+    figure: 'displacement-room', title: 'Room with displacement ventilation',
+    labels: { V: 'V', ts: 't_s', te: 't_e', hs: 'h_s', H: 'H', F: 'Φ_j', Af: 'A_f', dtv: 'Δ t_v' },
+    caption: 'The border of the two layers lies where the plumes carry as much air as is supplied.',
+  },
+  'mechanical/N-6108': {
+    figure: 'raised-floor', title: 'Air supply through a raised floor',
+    labels: { V: 'V', tp: 't_p', to: 't_o', tn: 't_n', th: 't_h', l: 'l_p', Qz: 'Q_z', Qf: 'Q_f' },
+    caption: 'The green line is the top of the occupied zone.',
+  },
+  'mechanical/N-6110': {
+    figure: 'cold-glass-flow', title: 'Cold air in front of a glass wall',
+    labels: { H: 'H', tw: 't_w', tr: 't_r', x: 'x', vx: 'v_x', tx: 't_x' },
+    caption: 'Beyond 2 m the velocity hardly falls any more.',
+  },
+  'mechanical/N-6111': {
+    figure: 'warm-object-plume', title: 'Plume above a warm object',
+    labels: { Q: 'Φ_k', y: 'y', y0: 'y_v', V: 'V_y', yt: 'y_t', ym: 'y_m', dt: 'Δ t_m', d: 'd' },
+    caption: 'The plume grows as if it came from the virtual origin below the object.',
+  },
+  'mechanical/N-6201': {
+    figure: 'duct-shapes', title: 'Free section of a duct',
+    labels: { V: 'V', a: 'a', b: 'b', D: 'D', v: 'v' },
+    caption: 'A flat duct needs more sheet metal and loses more pressure than a square one.',
+  },
+  'mechanical/N-6202': {
+    figure: 'duct-shapes', title: 'Air that leaks from ducts',
+    labels: { p: 'p_w', Q: 'Q_a', A: 'A_d', V: 'V' },
+    caption: 'Ducts leak at their seams and joints.',
+  },
   'mechanical/N-5001': {
     figure: 'supply-line', title: 'From supply air to room air',
     labels: { ti: 't_i', ts: 't_s', tadp: 't_ADP', Wi: 'W_i', Ws: 'W_s', eps: 'ε_h', phi: 'φ_i' },
@@ -3587,6 +3963,76 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'air-handling-unit', title: 'Air handling unit in summer',
     labels: { to: 't_o', mo: 'm_o', xo: 'x_o', tm: 't_m', Qc: 'Q_c', tc: 't_cg', Qh: 'Q_h', ts: 't_s', ms: 'm_s', ti: 't_i' },
     caption: 'Reheat adds its heat to the coil load a second time.',
+  },
+  'mechanical/N-5007': {
+    figure: 'air-handling-unit', title: 'Air handling unit in winter',
+    labels: { to: 't_o', xo: 'x_o', tm: 't_m', Qh: 'Q_h', ts: 't_s', ms: 'm_s', ti: 't_i' },
+    caption: 'The cooling coil rests; the heating coil and the humidifier work.',
+  },
+  'mechanical/N-5108': {
+    figure: 'evaporative-stages', title: 'Indirect and direct stage',
+    labels: { t1: 't_1', W1: 'W_1', tw2: 't_w2', ei: 'ε_i', t2: 't_2', ed: 'ε_d', t3: 't_3', W3: 'W_3', md: 'm_d' },
+    caption: 'Water evaporates in the second air, on the other side of the wall.',
+  },
+  'mechanical/N-5110': {
+    figure: 'filter-stages', title: 'Two filters in the duct',
+    labels: { Co: 'C_o', Cc: 'C_c', P: 'P', Q: 'Q_d', D: 'D_1' },
+    caption: 'Behind the last filter only the product of all penetrations is left.',
+  },
+  'mechanical/N-5117': {
+    figure: 'condensate-trap', title: 'Trap on the suction side',
+    labels: { p: 'p_g', Ha: 'H_a', Hb: 'H_b', hp: 'h_p' },
+    caption: 'The sketch shows running operation: the water stands higher in the leg towards the unit.',
+  },
+  'mechanical/N-5201': {
+    figure: 'heat-recovery-unit', title: 'Three measured states',
+    labels: { t1: 't_1', W1: 'W_1', t2: 't_2', W2: 'W_2', t3: 't_3', W3: 'W_3', mf: 'm_f', Q: 'Q_f' },
+    caption: 'The efficiency compares the change of the fresh air with the largest possible one.',
+  },
+  'mechanical/N-5202': {
+    figure: 'heat-recovery-unit', title: 'Fresh air and exhaust air',
+    labels: { t1: 't_1', W1: 'W_1', t2: 't_2', W2: 'W_2', t3: 't_3', W3: 'W_3', t4: 't_4', W4: 'W_4', mf: 'm_f', me: 'm_e', Q: 'Q_f' },
+    caption: 'In summer the heat flows the other way, from the fresh air to the exhaust air.',
+  },
+  'mechanical/N-5207': {
+    figure: 'coil-bypass', title: 'Drying the fresh air',
+    labels: { t1: 't_o', W1: 'φ_o', t2: 't_c', W2: 'W_s', tD: 't_dp', dh: 'm_k' },
+    caption: 'The coil has to cool the air to the dew point that the room needs.',
+  },
+  'mechanical/N-7001': {
+    figure: 'sectional-radiator', title: 'Radiator with sections',
+    labels: { tp: 't_p', tn: 't_n', Q: 'Q', n: 'n', f1: 'f_1' },
+    caption: 'The last section is left out when less than the allowed share is missing.',
+  },
+  'mechanical/N-7002': {
+    figure: 'sectional-radiator', title: 'Radiator at other temperatures',
+    labels: { tf: 't_f', tr: 't_r', tn: 't_n', Q: 'Q' },
+    caption: 'Half the excess temperature gives only about 40 % of the heat.',
+  },
+  'mechanical/N-7003': {
+    figure: 'sectional-radiator', title: 'Water through a radiator',
+    labels: { tf: 't_f', tr: 't_r', tn: 't_n', Q: 'Q', G: 'G_w' },
+    caption: 'Less water leaves colder, so the heat falls more slowly than the flow.',
+  },
+  'mechanical/N-7004': {
+    figure: 'radiant-room', title: 'Radiation and convection',
+    labels: { tpj: 't_pj', tn: 't_n', tfj: 't_fj', qr: 'q_f', qc: 'q_d' },
+    caption: 'A warm floor stirs the air; a warm ceiling hardly does.',
+  },
+  'mechanical/N-7006': {
+    figure: 'radiant-room', title: 'Heat from the floor',
+    labels: { tpj: 't_pj', tn: 't_n', q: 'q_1', Fr: 'F_r' },
+    caption: 'The same heat from a smaller area needs a warmer floor.',
+  },
+  'mechanical/N-7008': {
+    figure: 'floor-loop', title: 'Loop in the floor',
+    labels: { sp: 's_p', la: 'l_a', l1: 'l_1', Fr: 'F_r', G: 'G', dt: 'Δ t', n: 'n_l' },
+    caption: 'Every loop starts and ends at the manifold.',
+  },
+  'mechanical/N-7011': {
+    figure: 'radiant-room', title: 'Cold water in floor or ceiling',
+    labels: { tpj: 't_s', tn: 't_i', tdp: 't_dp', tw: 't_wg', R: 'R_w' },
+    caption: 'The surface must stay warmer than the dew point of the air.',
   },
   'mechanical/N-9001': {
     figure: 'cooling-tower', title: 'Water and air in the tower',

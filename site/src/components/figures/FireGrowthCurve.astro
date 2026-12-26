@@ -1,0 +1,13 @@
+---
+/** Heat release over time: growth with the square of time, then steady. Slots: Q, Qg, Qm, t, td, a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="The fire grows with the square of time up to its design value.">
+  <Defs />
+
+  <path d="M64 24 V240 H440" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M64 240 L74 240 L84 238 L94 237 L104 234 L114 231 L124 226 L134 222 L144 216 L154 210 L164 202 L174 195 L184 186 L194 177 L204 166 L214 156 L224 144 L234 132 L244 118 L254 105 L264 90 H430" stroke="#b93a0a" stroke-width="3" fill="none" /><path d="M264 90 L274 75 L284 58 L294 42 L304 24" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="4 4" fill="none" /><path d="M386 236 Q380 218 393 209 Q395 218 398 216 Q395 198 405 187 Q404 205 413 211 Q420 223 413 236 Z" fill="#e8743b" stroke="#b93a0a" stroke-width="1.5" /><path d="M104 238 Q101 230 107 226 Q108 230 109 229 Q108 221 112 216 Q112 224 116 227 Q119 232 116 238 Z" fill="#e8743b" stroke="#b93a0a" stroke-width="1.5" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="64" y1="90" x2="264" y2="90" stroke-dasharray="4 4" /><line x1="264" y1="90" x2="264" y2="240" stroke-dasharray="4 4" />{l.Qg && <g><line x1="64" y1="166" x2="204" y2="166" stroke-dasharray="4 4" /><line x1="204" y1="166" x2="204" y2="240" stroke-dasharray="4 4" /></g>}</g>{l.Qg && <circle cx="204" cy="166" r="5" fill="#14232b" />}
+  <g class="sym"><Sym s={l.Q} x={56} y={94} anchor="end" /><Sym s={l.Qg} x={56} y={170.5} anchor="end" /><Sym s={l.t} x={204} y={262} anchor="middle" /><Sym s={l.td} x={264} y={262} anchor="middle" /><Sym s={l.a} x={178} y={130} anchor="end" /><Sym s={l.Qm} x={360} y={80} anchor="middle" /></g>
+</svg>

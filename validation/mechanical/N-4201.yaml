@@ -1,0 +1,230 @@
+calculation: mechanical/N-4201
+cases:
+- id: N-4201-V1
+  title: Stair of 13 floors, lobby not supplied
+  kind: published
+  source: 'Worked example of the explanation to clause 3.4.5 to 3.4.8: 9.60 + 1.32 = 10.92 m³/s = 39312 m³/h, fan 47174.4
+    m³/h.'
+  inputs:
+    door_width: 1.6 m
+    door_height: 2 m
+    leaves: two
+    system: stair_alone
+    floors: 13
+    stair_height: 48.1 m
+  expect:
+    warnings: &id001
+    - compare_with_table
+    results:
+      gap_area:
+        value: 0.0368
+        unit: m**2
+        rel_tol: 1.0e-06
+      door_flow:
+        value: 34560.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      leakage_flow:
+        value: 4744.08
+        unit: m**3/h
+        rel_tol: 0.0001
+      supply_flow:
+        value: 39312.0
+        unit: m**3/h
+        rel_tol: 0.0003
+      fan_flow:
+        value: 47174.4
+        unit: m**3/h
+        rel_tol: 0.0003
+      open_floors:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      leaking_floors:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-4201-V2
+  title: Stair of 16 floors, lobby supplied
+  kind: published
+  source: 'Worked example of the explanation to clause 3.4.5 to 3.4.8: 6.72 + 1.21 m³/s, 28548 m³/h.'
+  inputs:
+    door_width: 1.6 m
+    door_height: 2 m
+    leaves: two
+    floors: 16
+    stair_height: 48 m
+  expect:
+    warnings: *id001
+    results:
+      door_flow:
+        value: 24192.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 28548.0
+        unit: m**3/h
+        rel_tol: 0.001
+- id: N-4201-V3
+  title: Lobby of the same building
+  kind: published
+  source: 'Worked example of the explanation to clause 3.4.5 to 3.4.8: 6.72 + 0.97 m³/s = 27684 m³/h, fan 33220.8 m³/h.'
+  inputs:
+    door_width: 1.6 m
+    door_height: 2 m
+    leaves: two
+    system: lobby_and_stair
+    floors: 16
+    damper_area: 0.9 m**2
+  expect:
+    no_warnings: true
+    results:
+      supply_flow:
+        value: 27684.0
+        unit: m**3/h
+        rel_tol: 0.001
+      fan_flow:
+        value: 33220.8
+        unit: m**3/h
+        rel_tol: 0.001
+      leaking_floors:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-4201-V4
+  title: Lobby alone, stair with windows
+  kind: hand_calculation
+  source: v = 0.6·(1.89/2.52 + 1) = 1.05 m/s.
+  inputs:
+    system: lobby_alone
+    door_width: 0.9 m
+    door_height: 2.1 m
+    floors: 10
+    damper_area: 0.5 m**2
+    stair_door_area: 1.89 m**2
+    lobby_door_area: 2.52 m**2
+  expect:
+    no_warnings: true
+    results:
+      door_speed:
+        value: 1.05
+        unit: m/s
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 22478.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4201-V5
+  title: Low stair with direct supply
+  kind: hand_calculation
+  source: Two doors on each of 5 floors, below 24 m two floors open, 20 % more.
+  inputs:
+    door_width: 1 m
+    door_height: 2.1 m
+    doors_per_floor: 2
+    floors: 5
+    stair_height: 18 m
+    direct_supply: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      open_floors:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gap_area:
+        value: 0.0248
+        unit: m**2
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 27029.313
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4201-V6
+  title: Table value governs
+  kind: hand_calculation
+  source: The larger flow counts.
+  inputs:
+    door_width: 1.6 m
+    door_height: 2 m
+    leaves: two
+    floors: 16
+    stair_height: 48 m
+    table_flow: 40000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      supply_flow:
+        value: 40000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fan_flow:
+        value: 48000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4201-B1
+  title: One floor below ground
+  kind: boundary
+  source: One open door and no closed one.
+  inputs:
+    door_width: 1.6 m
+    door_height: 2 m
+    leaves: two
+    floors: 1
+    underground: 'yes'
+  expect:
+    results:
+      supply_flow:
+        value: 8064.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      leakage_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      open_floors:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-4201-P1
+  title: Very tall stair
+  kind: hand_calculation
+  source: Three floors open; to be divided.
+  inputs:
+    door_width: 1.6 m
+    door_height: 2 m
+    leaves: two
+    floors: 40
+    stair_height: 120 m
+  expect:
+    warnings:
+    - compare_with_table
+    - divide_stair
+    results:
+      door_flow:
+        value: 24192.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4201-R1
+  title: Height left out
+  kind: reject
+  source: It sets how many doors stand open.
+  inputs:
+    door_width: 1.6 m
+    door_height: 2 m
+    leaves: two
+    floors: 10
+  expect_error: missing_input
+- id: N-4201-R2
+  title: Direct supply of a lobby
+  kind: reject
+  source: The rule is for stairs.
+  inputs:
+    door_width: 1.6 m
+    door_height: 2 m
+    leaves: two
+    system: fire_lift_lobby
+    floors: 10
+    damper_area: 0.5 m**2
+    direct_supply: 'yes'
+  expect_error: out_of_scope

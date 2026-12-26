@@ -1,0 +1,164 @@
+calculation: mechanical/N-4206
+cases:
+- id: N-4206-V1
+  title: Two equal gaps in series
+  kind: published
+  source: 'NISTIR 4551, example 3.2: 0.707·A.'
+  inputs:
+    gaps:
+    - barrier: 1
+      area: 0.02 m**2
+      count: 1
+    - barrier: 2
+      area: 0.02 m**2
+      count: 1
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 0.01414
+        unit: m**2
+        rel_tol: 0.002
+      tightest_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      barriers:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-4206-V2
+  title: Two unequal gaps in series
+  kind: published
+  source: 'NISTIR 4551, example 3.3: 0.00924 m².'
+  inputs:
+    gaps:
+    - barrier: 1
+      area: 0.00929 m**2
+      count: 1
+    - barrier: 2
+      area: 0.0929 m**2
+      count: 1
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 0.00924
+        unit: m**2
+        rel_tol: 0.001
+- id: N-4206-V3
+  title: Four gaps in series
+  kind: published
+  source: 'NISTIR 4551, example 3.4: 0.00654 m².'
+  inputs:
+    gaps:
+    - barrier: 1
+      area: 0.00929 m**2
+      count: 1
+    - barrier: 2
+      area: 0.00929 m**2
+      count: 1
+    - barrier: 3
+      area: 0.0929 m**2
+      count: 1
+    - barrier: 4
+      area: 0.0929 m**2
+      count: 1
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 0.00654
+        unit: m**2
+        rel_tol: 0.001
+- id: N-4206-V4
+  title: Parallel and series
+  kind: published
+  source: 'NBS Handbook 141, example 2.3: 0.04 m², 0.03 m² and 0.02 m² in series; the handbook rounds to 0.015 m², NISTIR
+    4551 to 0.016 m².'
+  inputs:
+    gaps:
+    - barrier: 1
+      area: 0.02 m**2
+      count: 1
+    - barrier: 2
+      area: 0.02 m**2
+      count: 2
+    - barrier: 3
+      area: 0.01 m**2
+      count: 3
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 0.0155
+        unit: m**2
+        rel_tol: 0.015
+      tightest_area:
+        value: 0.02
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-4206-V5
+  title: Flow at 50 Pa
+  kind: hand_calculation
+  source: '0.02 and 0.08 m²: x_t = 1/(1 + 1/16) = 0.9412.'
+  inputs:
+    gaps:
+    - barrier: 1
+      area: 0.02 m**2
+      count: 1
+    - barrier: 2
+      area: 0.04 m**2
+      count: 2
+    pressure: 50 Pa
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 0.01940285
+        unit: m**2
+        rel_tol: 1.0e-06
+      tightest_share:
+        value: 0.941176471
+        unit: '1'
+        rel_tol: 1.0e-06
+      tightest_pressure:
+        value: 47.0588235
+        unit: Pa
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 414.467766
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4206-B1
+  title: One barrier
+  kind: boundary
+  source: 'NBS Handbook 141, section 2.6.1: 0.10 + 2·0.05 = 0.20 m².'
+  inputs:
+    gaps:
+    - barrier: 1
+      area: 0.1 m**2
+      count: 1
+    - barrier: 1
+      area: 0.05 m**2
+      count: 2
+  expect:
+    results:
+      effective_area:
+        value: 0.2
+        unit: m**2
+        rel_tol: 1.0e-06
+      tightest_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-4206-R1
+  title: Barrier number 0
+  kind: reject
+  source: Numbers begin at 1.
+  inputs:
+    gaps:
+    - barrier: 0
+      area: 0.1 m**2
+      count: 1
+  expect_error: out_of_scope

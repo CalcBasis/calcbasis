@@ -1,0 +1,230 @@
+calculation: mechanical/N-4207
+cases:
+- id: N-4207-V1
+  title: Tall building, neutral plane in the middle
+  kind: published
+  source: 'NISTIR 4551, example 3.7: 600 ft tall, 164 Pa at the top.'
+  inputs:
+    shaft_height: 600 ft
+    outdoor_temperature: 0 degF
+    shaft_temperature: 70 degF
+    leakage: given
+    neutral_height: 300 ft
+  expect:
+    no_warnings: true
+    results:
+      top_pressure:
+        value: 164.0
+        unit: Pa
+        rel_tol: 0.007
+- id: N-4207-V2
+  title: Building of 60 m
+  kind: published
+  source: 'NBS Handbook 141, section 2.1.1: 55 Pa at the top.'
+  inputs:
+    shaft_height: 60 m
+    outdoor_temperature: -18 degC
+    leakage: given
+    neutral_height: 30 m
+  expect:
+    no_warnings: true
+    results:
+      top_pressure:
+        value: 55.0
+        unit: Pa
+        rel_tol: 0.02
+      bottom_pressure:
+        value: -55.0
+        unit: Pa
+        rel_tol: 0.02
+- id: N-4207-V3
+  title: Even gaps
+  kind: published
+  source: 'NISTIR 4551, example 3.14: 14.9 m of 30.5 m.'
+  inputs:
+    shaft_height: 30.5 m
+    outdoor_temperature: -18 degC
+    shaft_temperature: 22 degC
+  expect:
+    no_warnings: true
+    results:
+      neutral_plane:
+        value: 14.9
+        unit: m
+        rel_tol: 0.003
+- id: N-4207-V4
+  title: Two equal openings
+  kind: published
+  source: 'NISTIR 4551, example 3.15: 46.4 ft of 100 ft; the report converts to 14.1 m.'
+  inputs:
+    shaft_height: 100 ft
+    outdoor_temperature: 0 degF
+    shaft_temperature: 72 degF
+    leakage: two_openings
+    lower_area: 1 m**2
+    upper_area: 1 m**2
+  expect:
+    no_warnings: true
+    results:
+      neutral_plane:
+        value: 14.14272
+        unit: m
+        rel_tol: 0.002
+- id: N-4207-V5
+  title: Large opening at the top
+  kind: published
+  source: 'NISTIR 4551, example 3.16: 93.3 ft (28.4 m).'
+  inputs:
+    shaft_height: 100 ft
+    outdoor_temperature: 0 degF
+    shaft_temperature: 72 degF
+    leakage: two_openings
+    lower_area: 1 ft**2
+    upper_area: 4 ft**2
+  expect:
+    no_warnings: true
+    results:
+      neutral_plane:
+        value: 28.4
+        unit: m
+        rel_tol: 0.002
+- id: N-4207-V6
+  title: Vent near the top
+  kind: cross_check
+  source: Independent root of the balance of mass.
+  inputs:
+    shaft_height: 30 m
+    outdoor_temperature: -18 degC
+    leakage: vented
+    gap_area: 0.5 m**2
+    vent_area: 0.2 m**2
+    vent_height: 28 m
+  expect:
+    no_warnings: true
+    results:
+      neutral_plane:
+        value: 19.1039393
+        unit: m
+        rel_tol: 1.0e-06
+      gradient:
+        value: 1.79910112
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      top_pressure:
+        value: 19.603115
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-4207-V7
+  title: Vent at the bottom
+  kind: cross_check
+  source: The vent counts among the gaps below the neutral plane.
+  inputs:
+    shaft_height: 30 m
+    outdoor_temperature: -18 degC
+    leakage: vented
+    gap_area: 0.5 m**2
+    vent_area: 0.2 m**2
+    vent_height: 1 m
+    height: 10 m
+  expect:
+    no_warnings: true
+    results:
+      neutral_plane:
+        value: 9.83424979
+        unit: m
+        rel_tol: 1.0e-06
+      pressure:
+        value: 0.298201388
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-4207-V8
+  title: Summer, reverse stack effect
+  kind: hand_calculation
+  source: 'Outdoors 38 °C, shaft 24 °C: pressure at the top negative; rooms with r_a = 2 take a fifth.'
+  inputs:
+    shaft_height: 40 m
+    outdoor_temperature: 38 degC
+    shaft_temperature: 24 degC
+    area_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      neutral_plane:
+        value: 19.8465428
+        unit: m
+        rel_tol: 1.0e-06
+      top_pressure:
+        value: -10.5654365
+        unit: Pa
+        rel_tol: 1.0e-06
+      room_pressure:
+        value: -2.1130873
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-4207-B1
+  title: At the neutral plane
+  kind: boundary
+  source: No pressure.
+  inputs:
+    shaft_height: 60 m
+    outdoor_temperature: -18 degC
+    leakage: given
+    neutral_height: 30 m
+    height: 30 m
+  expect:
+    results:
+      pressure:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-09
+      gradient:
+        value: 1.79910112
+        unit: Pa/m
+        rel_tol: 1.0e-06
+- id: N-4207-P1
+  title: Neutral plane above the shaft
+  kind: hand_calculation
+  source: Warm shaft below the main leak.
+  inputs:
+    shaft_height: 20 m
+    outdoor_temperature: -18 degC
+    leakage: given
+    neutral_height: 30 m
+  expect:
+    warnings:
+    - neutral_plane_above
+    results:
+      top_pressure:
+        value: -17.9910112
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-4207-R1
+  title: Same temperature
+  kind: reject
+  source: No stack effect.
+  inputs:
+    shaft_height: 20 m
+    outdoor_temperature: 21 degC
+  expect_error: out_of_scope
+- id: N-4207-R2
+  title: Openings left out
+  kind: reject
+  source: Both areas are needed.
+  inputs:
+    shaft_height: 20 m
+    outdoor_temperature: 0 degC
+    leakage: two_openings
+    lower_area: 1 m**2
+  expect_error: missing_input
+- id: N-4207-R3
+  title: Vent above the shaft
+  kind: reject
+  source: 25 m on 20 m.
+  inputs:
+    shaft_height: 20 m
+    outdoor_temperature: 0 degC
+    leakage: vented
+    gap_area: 1 m**2
+    vent_area: 1 m**2
+    vent_height: 25 m
+  expect_error: out_of_scope

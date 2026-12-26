@@ -1,0 +1,149 @@
+calculation: mechanical/N-6104
+cases:
+- id: N-6104-V1
+  title: Office with outlets at 3 m
+  kind: hand_calculation
+  source: 'Up to 10 °C: 3600·12/(1.2·1.01·10) = 3564 m³/h.'
+  inputs:
+    sensible_load: 12 kW
+    room_temperature: 26 degC
+    outlet_height: 3 m
+    volume: 400 m**3
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 3564.35644
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply_temperature:
+        value: 16.0
+        unit: degC
+        rel_tol: 1.0e-06
+      difference:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      least_difference:
+        value: 5.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_difference:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 8.91089109
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-6104-V2
+  title: Hall with outlets at 8 m
+  kind: published
+  source: 'GB 50736, table 7.4.10-1: 10 to 15 °C above 5 m.'
+  inputs:
+    sensible_load: 12 kW
+    room_temperature: 26 degC
+    outlet_height: 8 m
+    volume: 400 m**3
+  expect:
+    no_warnings: true
+    results:
+      least_difference:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_difference:
+        value: 15.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      flow:
+        value: 2376.23762
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-6104-V3
+  title: Laboratory held to ±0.5 °C
+  kind: published
+  source: 'GB 50736, table 7.4.10-2: 3 to 6 °C.'
+  inputs:
+    sensible_load: 12 kW
+    room_temperature: 26 degC
+    volume: 400 m**3
+    purpose: process_0_5
+    temperature_difference: 4 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      least_difference:
+        value: 3.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_difference:
+        value: 6.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      flow:
+        value: 8910.89109
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supply_temperature:
+        value: 22.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-6104-V4
+  title: Difference too large
+  kind: hand_calculation
+  source: 12 °C at 3 m.
+  inputs:
+    sensible_load: 12 kW
+    room_temperature: 26 degC
+    outlet_height: 3 m
+    volume: 400 m**3
+    temperature_difference: 12 delta_degC
+  expect:
+    warnings:
+    - large_difference
+    results:
+      flow:
+        value: 2970.29703
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-6104-V5
+  title: Process with a wide swing
+  kind: published
+  source: 'GB 50736, table 7.4.10-2: up to 15 °C.'
+  inputs:
+    sensible_load: 12 kW
+    room_temperature: 26 degC
+    volume: 400 m**3
+    purpose: process_above_1
+  expect:
+    no_warnings: true
+    results:
+      largest_difference:
+        value: 15.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-6104-B1
+  title: Outlets at 5 m
+  kind: boundary
+  source: The lower range still holds.
+  inputs:
+    sensible_load: 12 kW
+    room_temperature: 26 degC
+    outlet_height: 5 m
+    volume: 400 m**3
+  expect:
+    results:
+      largest_difference:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-6104-R1
+  title: Height left out
+  kind: reject
+  source: Comfort needs it.
+  inputs:
+    sensible_load: 12 kW
+    room_temperature: 26 degC
+    volume: 400 m**3
+  expect_error: missing_input

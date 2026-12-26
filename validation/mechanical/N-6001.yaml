@@ -1,0 +1,140 @@
+calculation: mechanical/N-6001
+cases:
+- id: N-6001-V1
+  title: Round opening with 0.12 m³/s
+  kind: published
+  source: 'NPTEL lecture 39, question 11: 1 m/s at 4.446 m, 1.08 m³/s in the jet.'
+  inputs:
+    flow: 0.12 m**3/s
+    outlet_area: 0.04 m**2
+    distance: 4.446 m
+    end_velocity: 1 m/s
+  expect:
+    no_warnings: true
+    results:
+      outlet_velocity:
+        value: 3.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      axis_velocity:
+        value: 1.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      throw:
+        value: 4.446
+        unit: m
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 9.0
+        unit: '1'
+        rel_tol: 0.001
+      jet_flow:
+        value: 3888.0
+        unit: m**3/h
+        rel_tol: 0.001
+- id: N-6001-V2
+  title: Flow from the profile
+  kind: hand_calculation
+  source: 'Sum of the velocities over the whole section at 6 m: 0.3 m outlet side, 5 m/s.'
+  inputs:
+    supply_velocity: 5 m/s
+    outlet_area: 0.09 m**2
+    distance: 6 m
+    radius: 0.5 m
+  expect:
+    no_warnings: true
+    results:
+      jet_flow:
+        value: 13117.324
+        unit: m**3/h
+        rel_tol: 0.001
+      velocity:
+        value: 0.946091411
+        unit: m/s
+        rel_tol: 1.0e-06
+      throw:
+        value: 44.46
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-6001-V3
+  title: Nozzle by its diameter
+  kind: hand_calculation
+  source: '200 mm, 6 m/s: A = 0.0314 m², √A = 0.17725 m.'
+  inputs:
+    supply_velocity: 6 m/s
+    diameter: 200 mm
+    distance: 10 m
+    wall_distance: 50 m
+  expect:
+    no_warnings: true
+    results:
+      axis_velocity:
+        value: 0.788032982
+        unit: m/s
+        rel_tol: 1.0e-06
+      throw:
+        value: 31.5213193
+        unit: m
+        rel_tol: 1.0e-06
+      throw_share:
+        value: 0.630426386
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6001-V4
+  title: Throw too long
+  kind: hand_calculation
+  source: In a 12 m room the same jet hits the wall.
+  inputs:
+    supply_velocity: 6 m/s
+    diameter: 200 mm
+    distance: 10 m
+    wall_distance: 12 m
+  expect:
+    warnings:
+    - long_throw
+    results:
+      throw_share:
+        value: 2.62677661
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-6001-B1
+  title: End of the core
+  kind: boundary
+  source: At 7.41·√A the axis still has the velocity of the outlet.
+  inputs:
+    supply_velocity: 3 m/s
+    outlet_area: 0.04 m**2
+    distance: 1.482 m
+  expect:
+    results:
+      axis_velocity:
+        value: 3.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-6001-R1
+  title: In the core
+  kind: reject
+  source: 0.5 m from a 0.2 m outlet.
+  inputs:
+    supply_velocity: 3 m/s
+    outlet_area: 0.04 m**2
+    distance: 0.5 m
+  expect_error: out_of_scope
+- id: N-6001-R2
+  title: No air given
+  kind: reject
+  source: Flow or velocity.
+  inputs:
+    outlet_area: 0.04 m**2
+    distance: 5 m
+  expect_error: missing_input
+- id: N-6001-R3
+  title: Size given twice
+  kind: reject
+  source: Diameter and area.
+  inputs:
+    supply_velocity: 3 m/s
+    outlet_area: 0.04 m**2
+    diameter: 0.2 m
+    distance: 5 m
+  expect_error: out_of_scope

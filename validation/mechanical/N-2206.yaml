@@ -1,0 +1,159 @@
+calculation: mechanical/N-2206
+cases:
+- id: N-2206-V1
+  title: Published room
+  kind: published
+  source: 'Question 10 of NPTEL lecture 35: 0.5 air changes of 54 m³ bring 151 W of sensible and 16.4 W of latent heat.
+    The lecture takes 2501 kJ/kg, here the vapour is counted at 25 °C, 1.9 % more.'
+  inputs:
+    volume: 54 m**3
+    air_changes: 0.5 1/h
+    room_temperature: 25 degC
+    room_humidity_ratio: 0.0099
+    outdoor_temperature: 43 degC
+    outdoor_humidity_ratio: 0.0107
+    absolute_pressure: 101 kPa
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 27.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      sensible:
+        value: 151.0
+        unit: W
+        rel_tol: 0.006
+      latent:
+        value: 16.4
+        unit: W
+        rel_tol: 0.025
+      resulting_changes:
+        value: 0.5
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-2206-V2
+  title: House in winter by pressure
+  kind: cross_check
+  source: 4 + 2.5 − 1.5 = 5 Pa, a tenth of the test pressure; enthalpies from PsychroLib.
+  inputs:
+    volume: 600 m**3
+    test_flow: 1800 m**3/h
+    wind_pressure: 4 Pa
+    stack_pressure: 2.5 Pa
+    fan_pressure: -1.5 Pa
+    room_temperature: 20 degC
+    room_relative_humidity: 0.4
+    outdoor_temperature: -5 degC
+    outdoor_relative_humidity: 0.8
+  expect:
+    no_warnings: true
+    results:
+      pressure_difference:
+        value: 5.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      flow:
+        value: 402.969805
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      resulting_changes:
+        value: 0.671616342
+        unit: 1/h
+        rel_tol: 1.0e-06
+      sensible:
+        value: -3707.72777
+        unit: W
+        rel_tol: 1.0e-06
+      total:
+        value: -5130.70938
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2206-V3
+  title: Round holes
+  kind: cross_check
+  source: 'Exponent 0.5: √0.1 of the test flow.'
+  inputs:
+    volume: 600 m**3
+    test_flow: 1800 m**3/h
+    wind_pressure: 4 Pa
+    stack_pressure: 2.5 Pa
+    fan_pressure: -1.5 Pa
+    room_temperature: 20 degC
+    room_relative_humidity: 0.4
+    outdoor_temperature: -5 degC
+    outdoor_relative_humidity: 0.8
+    exponent: 0.5
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 569.209979
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-2206-B1
+  title: At the pressure of the test
+  kind: boundary
+  source: The leakage of the test.
+  inputs:
+    volume: 600 m**3
+    test_flow: 1800 m**3/h
+    wind_pressure: 49 Pa
+    stack_pressure: 2.5 Pa
+    fan_pressure: -1.5 Pa
+    room_temperature: 20 degC
+    room_relative_humidity: 0.4
+    outdoor_temperature: -5 degC
+    outdoor_relative_humidity: 0.8
+  expect:
+    results:
+      pressure_difference:
+        value: 50.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      flow:
+        value: 1800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-2206-P1
+  title: Building under pressure
+  kind: hand_calculation
+  source: The ventilation keeps the air out.
+  inputs:
+    volume: 600 m**3
+    test_flow: 1800 m**3/h
+    wind_pressure: 4 Pa
+    stack_pressure: 2.5 Pa
+    fan_pressure: -10 Pa
+    room_temperature: 20 degC
+    room_relative_humidity: 0.4
+    outdoor_temperature: -5 degC
+    outdoor_relative_humidity: 0.8
+  expect:
+    warnings:
+    - no_inflow
+    results:
+      flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      total:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+- id: N-2206-R1
+  title: Two methods at once
+  kind: reject
+  source: Air changes and a test.
+  inputs:
+    volume: 600 m**3
+    test_flow: 1800 m**3/h
+    wind_pressure: 4 Pa
+    stack_pressure: 2.5 Pa
+    fan_pressure: -1.5 Pa
+    room_temperature: 20 degC
+    room_relative_humidity: 0.4
+    outdoor_temperature: -5 degC
+    outdoor_relative_humidity: 0.8
+    air_changes: 0.5 1/h
+  expect_error: missing_input

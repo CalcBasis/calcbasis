@@ -1,0 +1,202 @@
+calculation: mechanical/N-4212
+cases:
+- id: N-4212-V1
+  title: Single car at floor 18 of 20
+  kind: published
+  source: 'NISTIR 4551, example 3.12: 75 Pa and 45 Pa; the effective area is 0.0302 m² (misprinted as 0.302).'
+  inputs:
+    car_speed: 3.05 m/s
+    shaft_area: 5.61 m**2
+    free_area: 1.80 m**2
+    building_gap_area: 0.039 m**2
+    outer_gap_area: 0.050 m**2
+    lobby_gap_area: 0.149 m**2
+    floors_above: 2
+    floors_below: 17
+  expect:
+    no_warnings: true
+    results:
+      shaft_pressure:
+        value: 75.0
+        unit: Pa
+        rel_tol: 0.02
+      building_pressure:
+        value: 45.0
+        unit: Pa
+        rel_tol: 0.025
+      effective_area:
+        value: 0.0302
+        unit: m**2
+        rel_tol: 0.004
+- id: N-4212-V2
+  title: Upper limit, single car
+  kind: published
+  source: 'NISTIR 4551, example 3.13: 47 Pa.'
+  inputs:
+    car_speed: 3.05 m/s
+    shaft_area: 5.61 m**2
+    free_area: 1.80 m**2
+    building_gap_area: 0.039 m**2
+    outer_gap_area: 0.050 m**2
+    lobby_gap_area: 0.149 m**2
+  expect:
+    no_warnings: true
+    results:
+      critical_pressure:
+        value: 47.0
+        unit: Pa
+        rel_tol: 0.015
+- id: N-4212-V3
+  title: Shaft with two cars
+  kind: published
+  source: 'NISTIR 4551, example 3.13: 0.035 in of water, 9.0 Pa.'
+  inputs:
+    car_speed: 3.05 m/s
+    shaft_area: 11.22 m**2
+    free_area: 7.41 m**2
+    building_gap_area: 0.039 m**2
+    outer_gap_area: 0.050 m**2
+    lobby_gap_area: 0.149 m**2
+    shaft: multiple
+  expect:
+    no_warnings: true
+    results:
+      critical_pressure:
+        value: 8.72
+        unit: Pa
+        rel_tol: 0.02
+- id: N-4212-V4
+  title: Pressurised shaft without a lobby
+  kind: published
+  source: 'NISTIR 4551, example 8.1: 0.117 m² and 6.9 Pa, less than the 12.4 Pa of the system.'
+  inputs:
+    car_speed: 2.54 m/s
+    shaft_area: 11.2 m**2
+    free_area: 7.43 m**2
+    shaft: multiple
+    building_gap_area: 0.141 m**2
+    outer_gap_area: 0.210 m**2
+    pressurisation: 12.4 Pa
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 0.117
+        unit: m**2
+        rel_tol: 0.005
+      critical_pressure:
+        value: 6.9
+        unit: Pa
+        rel_tol: 0.02
+- id: N-4212-V5
+  title: Lift for escape, two cars
+  kind: published
+  source: 'NISTIR 4551, example 8.2: 6.0 Pa.'
+  inputs:
+    car_speed: 2.54 m/s
+    shaft_area: 11.2 m**2
+    free_area: 7.43 m**2
+    building_gap_area: 0.039 m**2
+    outer_gap_area: 0.0502 m**2
+    lobby_gap_area: 0.149 m**2
+    shaft: multiple
+  expect:
+    no_warnings: true
+    results:
+      critical_pressure:
+        value: 6.0
+        unit: Pa
+        rel_tol: 0.02
+- id: N-4212-P1
+  title: Lift for escape, single car
+  kind: published
+  source: 'NISTIR 4551, example 8.2: 33 Pa against 12.4 Pa: smoke can enter.'
+  inputs:
+    car_speed: 2.54 m/s
+    shaft_area: 5.61 m**2
+    free_area: 1.80 m**2
+    building_gap_area: 0.039 m**2
+    outer_gap_area: 0.0502 m**2
+    lobby_gap_area: 0.149 m**2
+    pressurisation: 12.4 Pa
+  expect:
+    warnings:
+    - smoke_can_enter
+    results:
+      critical_pressure:
+        value: 33.0
+        unit: Pa
+        rel_tol: 0.015
+- id: N-4212-V6
+  title: Equal gaps
+  kind: hand_calculation
+  source: A_e = 0.05/√2; A_s/(A_a·C_c) = 5/(2·0.83); v_m from 2·30/1.2 = 50.
+  inputs:
+    car_speed: 2 m/s
+    shaft_area: 5 m**2
+    free_area: 2 m**2
+    building_gap_area: 0.05 m**2
+    outer_gap_area: 0.05 m**2
+    pressurisation: 30 Pa
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 0.0353553391
+        unit: m**2
+        rel_tol: 1.0e-06
+      critical_pressure:
+        value: 10.8869212
+        unit: Pa
+        rel_tol: 1.0e-06
+      largest_speed:
+        value: 3.32
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-4212-B1
+  title: Car at the top
+  kind: boundary
+  source: 'N_a = 0: only the gap around the car.'
+  inputs:
+    car_speed: 2 m/s
+    shaft_area: 5 m**2
+    free_area: 2 m**2
+    building_gap_area: 0.05 m**2
+    outer_gap_area: 0.05 m**2
+    floors_above: 0
+    floors_below: 10
+  expect:
+    results:
+      shaft_pressure:
+        value: 21.7738424
+        unit: Pa
+        rel_tol: 1.0e-06
+      building_pressure:
+        value: 10.8869212
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-4212-R1
+  title: No car
+  kind: reject
+  source: Free section as large as the shaft.
+  inputs:
+    car_speed: 3.05 m/s
+    shaft_area: 5.61 m**2
+    free_area: 5.61 m**2
+    building_gap_area: 0.039 m**2
+    outer_gap_area: 0.050 m**2
+    lobby_gap_area: 0.149 m**2
+  expect_error: out_of_scope
+- id: N-4212-R2
+  title: Half of the place
+  kind: reject
+  source: Floors below missing.
+  inputs:
+    car_speed: 3.05 m/s
+    shaft_area: 5.61 m**2
+    free_area: 1.80 m**2
+    building_gap_area: 0.039 m**2
+    outer_gap_area: 0.050 m**2
+    lobby_gap_area: 0.149 m**2
+    floors_above: 2
+  expect_error: missing_input

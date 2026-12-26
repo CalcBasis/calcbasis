@@ -1,0 +1,16 @@
+---
+/** A shaft in a cold climate, the neutral plane and the pressure along the height. Slots: H, Hn, dpa, dpb, to, ts, Aa, Ab. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 340" role="img" aria-label="Below the neutral plane cold air enters the warm shaft, above it warm air leaves.">
+  <Defs />
+
+  <rect x="110" y="40" width="80" height="250" fill="#f7fafb" /><path d="M20 290 H440" stroke="#14232b" stroke-width="2" /><path d="M110 40 H190 V64 M110 40 V64 M110 82 V248 M110 266 V290 M190 82 V248 M190 266 V290" stroke="#14232b" stroke-width="2" fill="none" /><path d="M60 170 H396" stroke="#6b7c85" stroke-width="1.5" stroke-dasharray="7 4" />
+  <path d="M340 40 V290" stroke="#14232b" stroke-width="2" /><path d="M340 170 L396 40 H340 Z" fill="#f4c4a8" /><path d="M340 170 L288 290 H340 Z" fill="#cfe5ef" /><path d="M396 40 L288 290" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="180" y1="73" x2="238" y2="73" marker-end="url(#af)" /><line x1="120" y1="73" x2="62" y2="73" marker-end="url(#af)" /><line x1="150" y1="220" x2="150" y2="120" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="238" y1="257" x2="180" y2="257" marker-end="url(#ah)" /><line x1="62" y1="257" x2="120" y2="257" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.H && <g><line x1="24" y1="40" x2="106" y2="40"  /><line x1="34" y1="42" x2="34" y2="288" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Hn && <g><line x1="260" y1="172" x2="260" y2="288" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.H} x={28} y={164} anchor="end" /><Sym s={l.Hn} x={252} y={216} anchor="end" /><Sym s={l.dpa} x={368} y={30} anchor="middle" /><Sym s={l.dpb} x={314} y={308} anchor="middle" /><Sym s={l.to} x={78} y={206} anchor="middle" /><Sym s={l.ts} x={150} y={108} anchor="middle" /><Sym s={l.Aa} x={214} y={62} anchor="middle" /><Sym s={l.Ab} x={214} y={280} anchor="middle" /></g>
+</svg>

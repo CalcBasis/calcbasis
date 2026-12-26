@@ -1,0 +1,14 @@
+---
+/** Three storeys: the middle one is on fire and vented through its outer wall. Slots: dpo, dpf, Av, Ae, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 310" role="img" aria-label="The storeys above and below keep their pressure, the vent lowers that of the storey on fire.">
+  <Defs />
+
+  <rect x="110" y="30" width="260" height="80" fill="#e4f0f5" /><rect x="110" y="110" width="260" height="80" fill="#b9bfc3" /><rect x="110" y="190" width="260" height="80" fill="#e4f0f5" /><path d="M110 30 H370 V126 M370 162 V270 M110 30 V270 M20 270 H440 M110 110 H180 M192 110 H290 M302 110 H370 M110 190 H180 M192 190 H290 M302 190 H370" stroke="#14232b" stroke-width="2" fill="none" /><path d="M370 126 L394 116 M370 162 L394 152" stroke="#14232b" stroke-width="2" /><path d="M222 189 Q216 167 231 156 Q233 167 238 165 Q233 143 247 130 Q244 152 255 158 Q264 174 255 189 Z" fill="#e8743b" stroke="#b93a0a" stroke-width="1.5" />
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="186" y1="84" x2="186" y2="132" marker-end="url(#ah)" /><line x1="296" y1="84" x2="296" y2="132" marker-end="url(#ah)" /><line x1="186" y1="218" x2="186" y2="168" marker-end="url(#ah)" /><line x1="296" y1="218" x2="296" y2="168" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="334" y1="144" x2="430" y2="144" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.dpo} x={146} y={64} anchor="middle" /><Sym s={l.dpf} x={146} y={154} anchor="middle" /><Sym s={l.Av} x={400} y={180} /><Sym s={l.Ae} x={240} y={94} anchor="middle" /><Sym s={l.L} x={410} y={132} anchor="middle" /><Sym s={l.Lx} x={410} y={132} anchor="middle" /></g>
+</svg>

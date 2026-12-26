@@ -1,0 +1,120 @@
+calculation: mechanical/N-4205
+cases:
+- id: N-4205-V1
+  title: Closed door at 2.5 Pa
+  kind: published
+  source: 'NBS Handbook 141, section 2.3.2: gap of 0.01 m²: 0.013 m³/s.'
+  inputs:
+    gaps:
+    - area: 0.01 m**2
+      ratio: 1
+      count: 1
+    pressure: 2.5 Pa
+  expect:
+    no_warnings: true
+    results:
+      leakage:
+        value: 46.8
+        unit: m**3/h
+        rel_tol: 0.025
+- id: N-4205-V2
+  title: The same door at 75 Pa
+  kind: published
+  source: 'NBS Handbook 141, section 2.3.2: 0.073 m³/s.'
+  inputs:
+    gaps:
+    - area: 0.01 m**2
+      ratio: 1
+      count: 1
+    pressure: 75 Pa
+  expect:
+    no_warnings: true
+    results:
+      leakage:
+        value: 262.8
+        unit: m**3/h
+        rel_tol: 0.007
+- id: N-4205-V3
+  title: Stair on one floor
+  kind: published
+  source: 'NBS Handbook 141, section 4.5.2: door gap 0.024 m² and 52 m² of wall with 0.00011: 0.030 m².'
+  inputs:
+    gaps:
+    - area: 0.024 m**2
+      ratio: 1
+      count: 1
+    - area: 52 m**2
+      ratio: 0.00011
+      count: 1
+    pressure: 50 Pa
+  expect:
+    no_warnings: true
+    results:
+      leakage_area:
+        value: 0.03
+        unit: m**2
+        rel_tol: 0.015
+- id: N-4205-V4
+  title: Pressure from the supply
+  kind: hand_calculation
+  source: 0.6·(1/(0.65·0.2))² = 35.5 Pa; 5 m/s.
+  inputs:
+    gaps:
+    - area: 0.02 m**2
+      ratio: 1
+      count: 10
+    supply_flow: 3600 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      held_pressure:
+        value: 35.5029586
+        unit: Pa
+        rel_tol: 1.0e-06
+      leakage:
+        value: 3600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_speed:
+        value: 5.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-4205-B1
+  title: No pressure
+  kind: boundary
+  source: No leakage.
+  inputs:
+    gaps:
+    - area: 0.02 m**2
+      ratio: 1
+      count: 1
+    pressure: 0 Pa
+  expect:
+    results:
+      leakage:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+- id: N-4205-R1
+  title: Both given
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    gaps:
+    - area: 0.02 m**2
+      ratio: 1
+      count: 1
+    pressure: 10 Pa
+    supply_flow: 100 m**3/h
+  expect_error: missing_input
+- id: N-4205-R2
+  title: Supply far too large
+  kind: reject
+  source: More than 1000 Pa.
+  inputs:
+    gaps:
+    - area: 0.01 m**2
+      ratio: 1
+      count: 1
+    supply_flow: 3600 m**3/h
+  expect_error: out_of_scope

@@ -1,0 +1,13 @@
+---
+/** Temperature outdoors over 24 hours. Slots: t, tm (mean), r (range), hi, lo, tx (the hour). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="It is coolest at 5 and warmest at 14 o’clock.">
+  <Defs />
+
+  <path d="M60 30 V240 H444" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M75 198 L91 203 L106 209 L122 214 L137 218 L152 208 L168 186 L183 158 L199 133 L214 111 L229 89 L245 70 L260 56 L276 50 L291 51 L306 65 L322 72 L337 90 L353 114 L368 138 L383 155 L399 167 L414 177 L430 182" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="138" x2="436" y2="138" stroke-dasharray="4 4" /><line x1="276" y1="50" x2="430" y2="50"  /><line x1="137" y1="218" x2="430" y2="218"  /><line x1="422" y1="52" x2="422" y2="216" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="306" y1="65" x2="306" y2="240" stroke-dasharray="4 4" /></g><circle cx="306" cy="65" r="4.5" fill="#b93a0a" /><g class="sm" font-size="12" fill="#14232b"><text x="152" y="256" text-anchor="middle">6</text><text x="245" y="256" text-anchor="middle">12</text><text x="337" y="256" text-anchor="middle">18</text><text x="430" y="256" text-anchor="middle">24</text></g>
+  <g class="sym"><Sym s={l.t} x={322} y={70} /><Sym s={l.tm} x={52} y={143} anchor="end" /><Sym s={l.r} x={414} y={122} anchor="end" /><Sym s={l.hi} x={269.6} y={41.599999999999994} anchor="end" /><Sym s={l.lo} x={111} y={200} anchor="middle" /><Sym s={l.tx} x={306.4} y={274} anchor="middle" /></g>
+</svg>

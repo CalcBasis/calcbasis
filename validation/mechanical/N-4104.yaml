@@ -1,0 +1,132 @@
+calculation: mechanical/N-4104
+cases:
+- id: N-4104-V1
+  title: Two inlets for 25000 m³/h
+  kind: hand_calculation
+  source: 'D_e = 0.75 m, 2 m from the wall: γ = 1; 4.16·1.5^2.5·√(50/293.15) = 4.734 m³/s.'
+  inputs:
+    layer_depth: 1.5 m
+    temperature_rise: 50 delta_degC
+    inlet_width: 1 m
+    inlet_height: 0.6 m
+    wall_distance: 2 m
+    exhaust_flow: 25000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+      position_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      inlet_flow:
+        value: 17043.7059
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      inlets:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_per_inlet:
+        value: 12500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      speed:
+        value: 5.78703704
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-4104-V2
+  title: In a wall
+  kind: hand_calculation
+  source: Half as much.
+  inputs:
+    layer_depth: 1.5 m
+    temperature_rise: 50 delta_degC
+    inlet_width: 1 m
+    inlet_height: 0.6 m
+    position: wall
+  expect:
+    no_warnings: true
+    results:
+      position_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      inlet_flow:
+        value: 8521.85296
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4104-V3
+  title: Near a wall
+  kind: hand_calculation
+  source: 1.4 m is less than 2·0.75 m.
+  inputs:
+    layer_depth: 1.5 m
+    temperature_rise: 50 delta_degC
+    inlet_width: 1 m
+    inlet_height: 0.6 m
+    wall_distance: 1.4 m
+  expect:
+    no_warnings: true
+    results:
+      inlet_flow:
+        value: 8521.85296
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4104-B1
+  title: At two diameters
+  kind: boundary
+  source: The full flow from 1.5 m on.
+  inputs:
+    layer_depth: 1.5 m
+    temperature_rise: 50 delta_degC
+    inlet_width: 1 m
+    inlet_height: 0.6 m
+    wall_distance: 1.5 m
+  expect:
+    results:
+      position_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      inlet_flow:
+        value: 17043.7059
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4104-P1
+  title: Small inlet, cold smoke
+  kind: hand_calculation
+  source: 0.25 m by 0.25 m; 14 K.
+  inputs:
+    layer_depth: 1.5 m
+    temperature_rise: 14 delta_degC
+    inlet_width: 0.25 m
+    inlet_height: 0.25 m
+    wall_distance: 2 m
+    exhaust_flow: 5000 m**3/h
+  expect:
+    warnings:
+    - cold_smoke
+    - inlet_speed
+    results:
+      inlets:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed:
+        value: 22.2222222
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-4104-R1
+  title: Distance left out
+  kind: reject
+  source: The place decides the factor.
+  inputs:
+    layer_depth: 1.5 m
+    temperature_rise: 50 delta_degC
+    inlet_width: 1 m
+    inlet_height: 0.6 m
+  expect_error: missing_input
