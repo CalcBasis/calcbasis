@@ -1,0 +1,126 @@
+calculation: mechanical/U-2002
+cases:
+- id: U-2002-V1
+  title: Four temperatures
+  kind: cross_check
+  source: scipy.stats.linregress on ln k over 1/T.
+  inputs:
+    measurements:
+    - temperature: 40 degC
+      rate_constant: 0.0011
+    - temperature: 50 degC
+      rate_constant: 0.0025
+    - temperature: 60 degC
+      rate_constant: 0.0053
+    - temperature: 70 degC
+      rate_constant: 0.0112
+    target_temperature: 55 degC
+  expect:
+    no_warnings: true
+    results:
+      activation_energy:
+        value: 68.9154054
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      log_pre_exponential:
+        value: 19.6540527
+        unit: '1'
+        rel_tol: 1.0e-06
+      pre_exponential:
+        value: 343278528.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      r_squared:
+        value: 0.999897271
+        unit: '1'
+        rel_tol: 1.0e-06
+      standard_error:
+        value: 0.493934285
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      worst_deviation:
+        value: 0.0144575894
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_constant_target:
+        value: 0.00368099116
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2002-V2
+  title: Two temperatures
+  kind: hand_calculation
+  source: E = R·ln 4/(1/300 − 1/330).
+  inputs:
+    measurements:
+    - temperature: 300 K
+      rate_constant: 1
+    - temperature: 330 K
+      rate_constant: 4
+  expect:
+    no_warnings: true
+    results:
+      activation_energy:
+        value: 38.0367657
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      r_squared:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2002-P1
+  title: Rate that falls
+  kind: hand_calculation
+  source: 'Two points, k halves: negative slope; target outside the tests.'
+  inputs:
+    measurements:
+    - temperature: 300 K
+      rate_constant: 4
+    - temperature: 330 K
+      rate_constant: 1
+    target_temperature: 360 K
+  expect:
+    warnings:
+    - rate_falls
+    - extrapolation
+    results:
+      activation_energy:
+        value: -38.0367657
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      rate_constant_target:
+        value: 0.314980262
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2002-B1
+  title: Rate that does not change
+  kind: boundary
+  source: No activation energy.
+  inputs:
+    measurements:
+    - temperature: 300 K
+      rate_constant: 2
+    - temperature: 330 K
+      rate_constant: 2
+  expect:
+    warnings:
+    - rate_falls
+    results:
+      activation_energy:
+        value: 0.0
+        unit: kJ/mol
+        abs_tol: 1.0e-09
+      pre_exponential:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2002-R1
+  title: One temperature only
+  kind: reject
+  source: No line through points above each other.
+  inputs:
+    measurements:
+    - temperature: 300 K
+      rate_constant: 2
+    - temperature: 300 K
+      rate_constant: 2.1
+  expect_error: invalid_value

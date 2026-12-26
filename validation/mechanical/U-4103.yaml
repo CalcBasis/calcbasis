@@ -1,0 +1,101 @@
+calculation: mechanical/U-4103
+cases:
+- id: U-4103-V1
+  title: Example 14-2 of the source
+  kind: published
+  source: 'Pe = 7.5, k·τ = 1.29: q = 1.30, X = 68 %; plug flow 72.5 %.'
+  inputs:
+    peclet: 7.5
+    rate_constant: 0.25 1/min
+    space_time: 5.15 min
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.68
+        unit: '1'
+        rel_tol: 0.005
+      q_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 0.003
+      conversion_plug_flow:
+        value: 0.725
+        unit: '1'
+        rel_tol: 0.002
+- id: U-4103-V2
+  title: Boundary value problem
+  kind: cross_check
+  source: Exponents and constants from the conditions at both ends.
+  inputs:
+    peclet: 7.5
+    rate_constant: 0.25 1/min
+    space_time: 5.15 min
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.679290657
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: U-4103-V3
+  title: Space time for 95 %
+  kind: cross_check
+  source: Root of the same solution.
+  inputs:
+    peclet: 20
+    rate_constant: 0.1 1/min
+    conversion: 0.95
+  expect:
+    no_warnings: true
+    results:
+      space_time_result:
+        value: 34.2244304
+        unit: min
+        rel_tol: 1.0e-06
+      volume_factor:
+        value: 1.14243955
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4103-B1
+  title: No mixing along the axis
+  kind: boundary
+  source: Pe = 1e8 is plug flow.
+  inputs:
+    peclet: 100000000.0
+    rate_constant: 0.1 1/min
+    space_time: 20 min
+  expect:
+    results:
+      conversion_result:
+        value: 0.864664717
+        unit: '1'
+        rel_tol: 1.0e-07
+      volume_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4103-B2
+  title: Full mixing
+  kind: boundary
+  source: Pe = 1e-6 is one stirred tank.
+  inputs:
+    peclet: 1.0e-06
+    rate_constant: 0.1 1/min
+    space_time: 20 min
+  expect:
+    results:
+      conversion_result:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: U-4103-R1
+  title: Space time and conversion
+  kind: reject
+  source: One of them.
+  inputs:
+    peclet: 5
+    rate_constant: 0.1 1/min
+    space_time: 20 min
+    conversion: 0.5
+  expect_error: invalid_value

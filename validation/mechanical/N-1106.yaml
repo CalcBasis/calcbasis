@@ -1,0 +1,172 @@
+calculation: mechanical/N-1106
+cases:
+- id: N-1106-V1
+  title: Warm spell, ASHRAE 55
+  kind: hand_calculation
+  source: 0.31·24 + 17.8 = 25.24 °C.
+  inputs:
+    running_mean: 24 degC
+    operative_temperature: 27 degC
+  expect:
+    no_warnings: true
+    results:
+      comfort_temperature:
+        value: 25.24
+        unit: degC
+        rel_tol: 1.0e-06
+      lower_narrow:
+        value: 22.74
+        unit: degC
+        rel_tol: 1.0e-06
+      upper_narrow:
+        value: 27.74
+        unit: degC
+        rel_tol: 1.0e-06
+      lower_medium:
+        value: 21.74
+        unit: degC
+        rel_tol: 1.0e-06
+      upper_medium:
+        value: 28.74
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_effect:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      deviation:
+        value: 1.76
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-1106-V2
+  title: A week of daily means, EN 16798-1
+  kind: hand_calculation
+  source: Running mean with 0.8, then 0.33·t + 18.8.
+  inputs:
+    method: en_16798
+    daily_means:
+    - temperature: 24 degC
+    - temperature: 22 degC
+    - temperature: 20 degC
+    - temperature: 21 degC
+    - temperature: 19 degC
+    - temperature: 18 degC
+    - temperature: 23 degC
+  expect:
+    no_warnings: true
+    results:
+      running_mean_result:
+        value: 21.4762961
+        unit: degC
+        rel_tol: 1.0e-06
+      comfort_temperature:
+        value: 25.8871777
+        unit: degC
+        rel_tol: 1.0e-06
+      lower_narrow:
+        value: 22.8871777
+        unit: degC
+        rel_tol: 1.0e-06
+      upper_narrow:
+        value: 27.8871777
+        unit: degC
+        rel_tol: 1.0e-06
+      upper_medium:
+        value: 28.8871777
+        unit: degC
+        rel_tol: 1.0e-06
+      lower_wide:
+        value: 20.8871777
+        unit: degC
+        rel_tol: 1.0e-06
+      upper_wide:
+        value: 29.8871777
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1106-V3
+  title: Fan at 0.9 m/s
+  kind: hand_calculation
+  source: From 25 °C on, 1.8 K are added at the top.
+  inputs:
+    running_mean: 24 degC
+    operative_temperature: 29 degC
+    air_velocity: 0.9 m/s
+  expect:
+    no_warnings: true
+    results:
+      upper_narrow:
+        value: 29.54
+        unit: degC
+        rel_tol: 1.0e-06
+      lower_narrow:
+        value: 22.74
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_effect:
+        value: 1.8
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-1106-V4
+  title: Relation of Humphreys
+  kind: hand_calculation
+  source: 0.534·30 + 12.9 = 28.92 °C.
+  inputs:
+    method: humphreys
+    running_mean: 30 degC
+  expect:
+    no_warnings: true
+    results:
+      comfort_temperature:
+        value: 28.92
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1106-B1
+  title: Lowest running mean
+  kind: boundary
+  source: 10 °C is still covered.
+  inputs:
+    running_mean: 10 degC
+  expect:
+    results:
+      comfort_temperature:
+        value: 20.9
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1106-P1
+  title: Overheated room
+  kind: hand_calculation
+  source: Warning above the widest limit.
+  inputs:
+    running_mean: 20 degC
+    operative_temperature: 30 degC
+  expect:
+    warnings:
+    - outside_limits
+    results:
+      deviation:
+        value: 6.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-1106-R1
+  title: Cold weather
+  kind: reject
+  source: Below 10 °C the building is heated.
+  inputs:
+    running_mean: 5 degC
+  expect_error: out_of_scope
+- id: N-1106-R2
+  title: No weather
+  kind: reject
+  source: Running mean or daily means are needed.
+  inputs:
+    operative_temperature: 25 degC
+  expect_error: missing_input
+- id: N-1106-R3
+  title: Both given
+  kind: reject
+  source: Only one of the two.
+  inputs:
+    running_mean: 20 degC
+    daily_means:
+    - temperature: 20 degC
+  expect_error: invalid_value
