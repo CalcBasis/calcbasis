@@ -1,0 +1,312 @@
+calculation: mechanical/N-8303
+cases:
+- id: N-8303-V1
+  title: Single stage heat pump of 3 tons in region IV
+  kind: hand_calculation
+  source: SEER2 is 0.9 · 12.5 = 11.25, and the eighteen bins of region IV give the heating figure with the load line (55
+    − t)/(55 − 5) · 1.15 · 10500 W.
+  inputs:
+    cooling_capacity: 10500 W
+    capacity_47: 10200 W
+    power_47: 2900 W
+    capacity_35: 9300 W
+    power_35: 2950 W
+    capacity_17: 6100 W
+    power_17: 2600 W
+    cooling_eer: 12.5
+  expect:
+    no_warnings: true
+    results:
+      hspf2:
+        value: 7.41716146
+        unit: '1'
+        rel_tol: 1.0e-06
+      hspf2_si:
+        value: 2.17375545
+        unit: '1'
+        rel_tol: 1.0e-06
+      seasonal_cop:
+        value: 2.17375545
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_demand:
+        value: 6191038.7
+        unit: W*h
+        rel_tol: 1.0e-06
+      compressor_energy:
+        value: 2049735.61
+        unit: W*h
+        rel_tol: 1.0e-06
+      resistance_energy:
+        value: 798348.663
+        unit: W*h
+        rel_tol: 1.0e-06
+      resistance_share:
+        value: 0.128952297
+        unit: '1'
+        rel_tol: 1.0e-06
+      balance_point:
+        value: 22.0
+        unit: degF
+        rel_tol: 1.0e-06
+      defrost_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 12075.0
+        unit: W
+        rel_tol: 1.0e-06
+      cooling_plf:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      seer2:
+        value: 11.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8303-V2
+  title: The same unit judged in the mild region II
+  kind: cross_check
+  source: Region II has a design temperature of 27 °F and a slope of 1.06, so hardly any resistance heat is needed.
+  inputs:
+    cooling_capacity: 10500 W
+    capacity_47: 10200 W
+    power_47: 2900 W
+    capacity_35: 9300 W
+    power_35: 2950 W
+    capacity_17: 6100 W
+    power_17: 2600 W
+    region: II
+  expect:
+    no_warnings: true
+    results:
+      hspf2:
+        value: 9.13165041
+        unit: '1'
+        rel_tol: 1.0e-06
+      hspf2_si:
+        value: 2.67622256
+        unit: '1'
+        rel_tol: 1.0e-06
+      seasonal_cop:
+        value: 2.67622256
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_demand:
+        value: 2596037.25
+        unit: W*h
+        rel_tol: 1.0e-06
+      compressor_energy:
+        value: 822660.541
+        unit: W*h
+        rel_tol: 1.0e-06
+      resistance_energy:
+        value: 147377.338
+        unit: W*h
+        rel_tol: 1.0e-06
+      resistance_share:
+        value: 0.0567701166
+        unit: '1'
+        rel_tol: 1.0e-06
+      balance_point:
+        value: 32.0
+        unit: degF
+        rel_tol: 1.0e-06
+      defrost_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 11130.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-8303-V3
+  title: Cold region V with the compressor locked out
+  kind: cross_check
+  source: Below 10 °F the compressor stops, and between 10 and 15 °F it runs half the hours of the bin.
+  inputs:
+    cooling_capacity: 10500 W
+    capacity_47: 10200 W
+    power_47: 2900 W
+    capacity_35: 9300 W
+    power_35: 2950 W
+    capacity_17: 6100 W
+    power_17: 2600 W
+    region: V
+    cut_out: -12.2 degC
+    cut_in: -9.4 degC
+  expect:
+    warnings:
+    - much_resistance_heat
+    results:
+      hspf2:
+        value: 5.63627779
+        unit: '1'
+        rel_tol: 1.0e-06
+      hspf2_si:
+        value: 1.65182996
+        unit: '1'
+        rel_tol: 1.0e-06
+      seasonal_cop:
+        value: 1.65182996
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_demand:
+        value: 8490088.11
+        unit: W*h
+        rel_tol: 1.0e-06
+      compressor_energy:
+        value: 2152325.64
+        unit: W*h
+        rel_tol: 1.0e-06
+      resistance_energy:
+        value: 2987481.91
+        unit: W*h
+        rel_tol: 1.0e-06
+      resistance_share:
+        value: 0.351878788
+        unit: '1'
+        rel_tol: 1.0e-06
+      balance_point:
+        value: 17.0
+        unit: degF
+        rel_tol: 1.0e-06
+      defrost_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 12180.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-8303-V4
+  title: Unit with a demand defrost control
+  kind: published
+  source: Clause 11.2.2.1 gives F_def = 1 + 0.03 · (1 − (120 − 90)/(600 − 90)) = 1.0282.
+  inputs:
+    cooling_capacity: 10500 W
+    capacity_47: 10200 W
+    power_47: 2900 W
+    capacity_35: 9300 W
+    power_35: 2950 W
+    capacity_17: 6100 W
+    power_17: 2600 W
+    defrost: demand
+    defrost_interval: 120 min
+    defrost_maximum: 600 min
+  expect:
+    no_warnings: true
+    results:
+      hspf2:
+        value: 7.6265872
+        unit: '1'
+        rel_tol: 1.0e-06
+      hspf2_si:
+        value: 2.23513207
+        unit: '1'
+        rel_tol: 1.0e-06
+      seasonal_cop:
+        value: 2.23513207
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_demand:
+        value: 6191038.7
+        unit: W*h
+        rel_tol: 1.0e-06
+      compressor_energy:
+        value: 2049735.61
+        unit: W*h
+        rel_tol: 1.0e-06
+      resistance_energy:
+        value: 798348.663
+        unit: W*h
+        rel_tol: 1.0e-06
+      resistance_share:
+        value: 0.128952297
+        unit: '1'
+        rel_tol: 1.0e-06
+      balance_point:
+        value: 22.0
+        unit: degF
+        rel_tol: 1.0e-06
+      defrost_factor:
+        value: 1.02823529
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 12075.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-8303-B1
+  title: Heat pump far too small for the building
+  kind: boundary
+  source: More than 30 % of the heat over the season comes from the resistance heater.
+  inputs:
+    cooling_capacity: 17600 W
+    capacity_47: 8000 W
+    power_47: 2600 W
+    capacity_35: 7200 W
+    power_35: 2650 W
+    capacity_17: 4700 W
+    power_17: 2400 W
+    region: V
+  expect:
+    warnings:
+    - much_resistance_heat
+    results:
+      hspf2:
+        value: 4.86049421
+        unit: '1'
+        rel_tol: 1.0e-06
+      hspf2_si:
+        value: 1.42447024
+        unit: '1'
+        rel_tol: 1.0e-06
+      seasonal_cop:
+        value: 1.42447024
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_demand:
+        value: 14231004.8
+        unit: W*h
+        rel_tol: 1.0e-06
+      compressor_energy:
+        value: 3399452.87
+        unit: W*h
+        rel_tol: 1.0e-06
+      resistance_energy:
+        value: 6590931.24
+        unit: W*h
+        rel_tol: 1.0e-06
+      resistance_share:
+        value: 0.463138852
+        unit: '1'
+        rel_tol: 1.0e-06
+      balance_point:
+        value: 32.0
+        unit: degF
+        rel_tol: 1.0e-06
+      defrost_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 20416.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-8303-R1
+  title: Compressor that starts below the temperature it stopped at
+  kind: reject
+  source: The cut in temperature cannot be below the cut out temperature.
+  inputs:
+    cooling_capacity: 10500 W
+    capacity_47: 10200 W
+    power_47: 2900 W
+    capacity_35: 9300 W
+    power_35: 2950 W
+    capacity_17: 6100 W
+    power_17: 2600 W
+    cut_out: -10 degC
+    cut_in: -20 degC
+  expect_error: out_of_scope

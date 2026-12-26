@@ -1,0 +1,257 @@
+calculation: mechanical/N-5204
+cases:
+- id: N-5204-V1
+  title: Wheel of 1.5 m with its purge sector
+  kind: hand_calculation
+  source: The matrix holds 0.318 m³, which at 20 rev/min is 382 m³/h; 175° of it goes to the supply and the purge takes
+    90 % of that back.
+  inputs:
+    diameter: 1.5 m
+    supply_flow: 6000 m**3/h
+    exhaust_flow: 6000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      carry_over:
+        value: 185.550316
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      purge_flow:
+        value: 172.296722
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      transfer:
+        value: 18.5550316
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      transfer_ratio:
+        value: 0.00309250527
+        unit: '1'
+        rel_tol: 1.0e-06
+      correction_factor:
+        value: 1.0319073
+        unit: '1'
+        rel_tol: 1.0e-06
+      fresh_supply:
+        value: 5981.44497
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      intake_flow:
+        value: 6172.29672
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      matrix_volume:
+        value: 0.318086256
+        unit: m**3
+        rel_tol: 1.0e-06
+      face_velocity:
+        value: 1.88628081
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-5204-V2
+  title: Larger wheel turning more slowly
+  kind: hand_calculation
+  source: A deeper matrix but 15 rev/min, so the carry over is 834 m³/h.
+  inputs:
+    diameter: 2 m
+    supply_flow: 12000 m**3/h
+    exhaust_flow: 12000 m**3/h
+    depth: 0.25 m
+    speed: 15 1/min
+  expect:
+    no_warnings: true
+    results:
+      carry_over:
+        value: 309.250527
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      purge_flow:
+        value: 287.161203
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      transfer:
+        value: 30.9250527
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      transfer_ratio:
+        value: 0.00257708772
+        unit: '1'
+        rel_tol: 1.0e-06
+      correction_factor:
+        value: 1.02657568
+        unit: '1'
+        rel_tol: 1.0e-06
+      fresh_supply:
+        value: 11969.0749
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      intake_flow:
+        value: 12287.1612
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      matrix_volume:
+        value: 0.706858347
+        unit: m**3
+        rel_tol: 1.0e-06
+      face_velocity:
+        value: 2.12206591
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-5204-B1
+  title: Wheel with no purge sector at all
+  kind: boundary
+  source: Everything the pores hold goes to the supply, and the transfer is above 5 %.
+  inputs:
+    diameter: 1.2 m
+    supply_flow: 4000 m**3/h
+    exhaust_flow: 4000 m**3/h
+    purge_angle: 0 deg
+    purge_effectiveness: 0.0
+  expect:
+    warnings:
+    - no_purge
+    results:
+      carry_over:
+        value: 122.145122
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      purge_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      transfer:
+        value: 122.145122
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      transfer_ratio:
+        value: 0.0305362806
+        unit: '1'
+        rel_tol: 1.0e-06
+      correction_factor:
+        value: 1.03149812
+        unit: '1'
+        rel_tol: 1.0e-06
+      fresh_supply:
+        value: 3877.85488
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      intake_flow:
+        value: 4000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      matrix_volume:
+        value: 0.203575204
+        unit: m**3
+        rel_tol: 1.0e-06
+      face_velocity:
+        value: 1.96487584
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-5204-V3
+  title: Seals that were measured at 300 m³/h
+  kind: cross_check
+  source: The leakage past the seals is added to what the pores carry over.
+  inputs:
+    diameter: 1.5 m
+    supply_flow: 6000 m**3/h
+    exhaust_flow: 6000 m**3/h
+    seal_leakage: 300 m**3/h
+  expect:
+    warnings:
+    - large_transfer
+    results:
+      carry_over:
+        value: 185.550316
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      purge_flow:
+        value: 172.296722
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      transfer:
+        value: 318.555032
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      transfer_ratio:
+        value: 0.0530925053
+        unit: '1'
+        rel_tol: 1.0e-06
+      correction_factor:
+        value: 1.08639558
+        unit: '1'
+        rel_tol: 1.0e-06
+      fresh_supply:
+        value: 5681.44497
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      intake_flow:
+        value: 6172.29672
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      matrix_volume:
+        value: 0.318086256
+        unit: m**3
+        rel_tol: 1.0e-06
+      face_velocity:
+        value: 1.88628081
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-5204-B2
+  title: Wheel sized too small for its air
+  kind: boundary
+  source: The face velocity comes to 6.4 m/s, well above the 4 m/s a wheel is sized for.
+  inputs:
+    diameter: 1 m
+    supply_flow: 9000 m**3/h
+    exhaust_flow: 9000 m**3/h
+  expect:
+    warnings:
+    - fast_face
+    results:
+      carry_over:
+        value: 82.4668072
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      purge_flow:
+        value: 76.5763209
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      transfer:
+        value: 8.24668072
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      transfer_ratio:
+        value: 0.000916297857
+        unit: '1'
+        rel_tol: 1.0e-06
+      correction_factor:
+        value: 1.00943342
+        unit: '1'
+        rel_tol: 1.0e-06
+      fresh_supply:
+        value: 8991.75332
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      intake_flow:
+        value: 9076.57632
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      matrix_volume:
+        value: 0.141371669
+        unit: m**3
+        rel_tol: 1.0e-06
+      face_velocity:
+        value: 6.36619772
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-5204-R1
+  title: Wheel that carries over more than the whole supply
+  kind: reject
+  source: Nothing fresh would be left in the supply.
+  inputs:
+    diameter: 3 m
+    supply_flow: 200 m**3/h
+    exhaust_flow: 200 m**3/h
+    speed: 60 1/min
+    purge_effectiveness: 0.0
+  expect_error: out_of_scope

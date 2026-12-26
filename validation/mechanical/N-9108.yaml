@@ -1,0 +1,248 @@
+calculation: mechanical/N-9108
+cases:
+- id: N-9108-V1
+  title: Packaged tower of 600 m³/h
+  kind: hand_calculation
+  source: 3 m³ drains back into a basin of 12 m², which raises the water by 250 mm, so the basin needs 0.6 m of depth.
+  inputs:
+    tower_flow: 600 m**3/h
+    basin_area: 12 m**2
+    riser_volume: 1.8 m**3
+    fill_holdup: 1.2 m**3
+    system_volume: 15 m**3
+  expect:
+    warnings:
+    - basin_too_shallow
+    - fast_turnover
+    results:
+      drain_volume:
+        value: 3.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      retention_volume:
+        value: 10.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      working_volume:
+        value: 3.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_volume:
+        value: 7.2
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_depth:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+      rise:
+        value: 0.25
+        unit: m
+        rel_tol: 1.0e-06
+      drain_share:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_volume:
+        value: 21.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      turnover:
+        value: 2.1
+        unit: min
+        rel_tol: 1.0e-06
+- id: N-9108-V2
+  title: Larger tower with a deeper basin
+  kind: hand_calculation
+  source: A basin of 30 m² holds 10.5 m³ while the plant runs, against the 25 m³ the pump moves in a minute.
+  inputs:
+    tower_flow: 1500 m**3/h
+    basin_area: 30 m**2
+    riser_volume: 4.5 m**3
+    fill_holdup: 3 m**3
+    operating_depth: 0.35 m
+    system_volume: 40 m**3
+  expect:
+    warnings:
+    - basin_too_shallow
+    - fast_turnover
+    results:
+      drain_volume:
+        value: 7.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      retention_volume:
+        value: 25.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      working_volume:
+        value: 10.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_volume:
+        value: 21.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_depth:
+        value: 0.7
+        unit: m
+        rel_tol: 1.0e-06
+      rise:
+        value: 0.25
+        unit: m
+        rel_tol: 1.0e-06
+      drain_share:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_volume:
+        value: 58.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      turnover:
+        value: 2.32
+        unit: min
+        rel_tol: 1.0e-06
+- id: N-9108-V3
+  title: A minute and a half of retention asked for
+  kind: cross_check
+  source: 22.5 m³ has to stay in the basin, which 20 m² at 250 mm does not hold.
+  inputs:
+    tower_flow: 900 m**3/h
+    basin_area: 20 m**2
+    riser_volume: 2.5 m**3
+    fill_holdup: 2 m**3
+    retention_time: 1.5 min
+    freeboard: 0.15 m
+  expect:
+    warnings:
+    - basin_too_shallow
+    results:
+      drain_volume:
+        value: 4.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      retention_volume:
+        value: 22.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      working_volume:
+        value: 5.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_volume:
+        value: 12.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_depth:
+        value: 0.625
+        unit: m
+        rel_tol: 1.0e-06
+      rise:
+        value: 0.225
+        unit: m
+        rel_tol: 1.0e-06
+      drain_share:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9108-B1
+  title: System the pumps turn over in under three minutes
+  kind: boundary
+  source: The whole water comes round in 1.5 min, which is quick for the chemicals to mix.
+  inputs:
+    tower_flow: 1200 m**3/h
+    basin_area: 8 m**2
+    riser_volume: 3 m**3
+    fill_holdup: 2.5 m**3
+    system_volume: 5 m**3
+  expect:
+    warnings:
+    - basin_too_shallow
+    - fast_turnover
+    results:
+      drain_volume:
+        value: 5.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      retention_volume:
+        value: 20.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      working_volume:
+        value: 2.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_volume:
+        value: 8.3
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_depth:
+        value: 1.0375
+        unit: m
+        rel_tol: 1.0e-06
+      rise:
+        value: 0.6875
+        unit: m
+        rel_tol: 1.0e-06
+      drain_share:
+        value: 0.275
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_volume:
+        value: 12.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      turnover:
+        value: 0.625
+        unit: min
+        rel_tol: 1.0e-06
+- id: N-9108-B2
+  title: Basin wide enough to swallow the drain down
+  kind: boundary
+  source: 3 m³ over 40 m² raises the water by only 75 mm.
+  inputs:
+    tower_flow: 600 m**3/h
+    basin_area: 40 m**2
+    riser_volume: 1.8 m**3
+    fill_holdup: 1.2 m**3
+  expect:
+    results:
+      drain_volume:
+        value: 3.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      retention_volume:
+        value: 10.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      working_volume:
+        value: 10.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_volume:
+        value: 17.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      required_depth:
+        value: 0.425
+        unit: m
+        rel_tol: 1.0e-06
+      rise:
+        value: 0.075
+        unit: m
+        rel_tol: 1.0e-06
+      drain_share:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9108-R1
+  title: Basin with no area
+  kind: reject
+  source: The rise of the water needs an area.
+  inputs:
+    tower_flow: 600 m**3/h
+    basin_area: 0 m**2
+    riser_volume: 1.8 m**3
+    fill_holdup: 1.2 m**3
+  expect_error: out_of_scope

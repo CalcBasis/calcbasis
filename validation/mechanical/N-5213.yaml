@@ -1,0 +1,321 @@
+calculation: mechanical/N-5213
+cases:
+- id: N-5213-V1
+  title: Ducted heat recovery unit with local demand control
+  kind: hand_calculation
+  source: The fans take 8760 · 1.3 · 1.1 · 0.65² · 0.00025 = 1.32 kWh/m² of electricity and the recovery saves 25.9 kWh/m²
+    of heat.
+  inputs:
+    specific_power: 0.25 W/(m**3/h)
+    heat_recovery: 0.8
+    control: local_demand
+  expect:
+    no_warnings: true
+    results:
+      sec:
+        value: -41.1048134
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      sec_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      electricity:
+        value: 1.77392085
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      heating_saved:
+        value: 44.8634491
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      defrost_energy:
+        value: 0.4507776
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      control_factor:
+        value: 0.4225
+        unit: '1'
+        rel_tol: 1.0e-06
+      dwelling_electricity:
+        value: 177.392085
+        unit: kW*h
+        rel_tol: 1.0e-06
+      dwelling_saving:
+        value: 4486.34491
+        unit: kW*h
+        rel_tol: 1.0e-06
+      meets_2018:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: 21.1048134
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+- id: N-5213-V2
+  title: Extract fan with no heat recovery
+  kind: published
+  source: With no recovery the formula leaves only the electricity and the heat of the air that is thrown out, which puts
+    the unit in class G.
+  inputs:
+    specific_power: 0.35 W/(m**3/h)
+    exchanger: none
+  expect:
+    no_warnings: true
+    results:
+      sec:
+        value: -6.19055976
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      sec_class:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      electricity:
+        value: 4.38438
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      heating_saved:
+        value: 17.1515098
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      defrost_energy:
+        value: 0.0
+        unit: kW*h/m**2
+        abs_tol: 1.0e-09
+      control_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dwelling_electricity:
+        value: 438.438
+        unit: kW*h
+        rel_tol: 1.0e-06
+      dwelling_saving:
+        value: 1715.15098
+        unit: kW*h
+        rel_tol: 1.0e-06
+      meets_2018:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      margin:
+        value: -13.8094402
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+- id: N-5213-V3
+  title: The same unit judged in the cold climate
+  kind: cross_check
+  source: The cold climate asks for 6552 h at 14.5 K and charges 5.82 kWh/m² for defrosting.
+  inputs:
+    specific_power: 0.3 W/(m**3/h)
+    heat_recovery: 0.85
+    climate: cold
+    control: central_demand
+    drive: three_speed
+  expect:
+    no_warnings: true
+    results:
+      sec:
+        value: -74.7269102
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      sec_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      electricity:
+        value: 8.77607123
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      heating_saved:
+        value: 87.9205271
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      defrost_energy:
+        value: 5.8310408
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      control_factor:
+        value: 0.783661279
+        unit: '1'
+        rel_tol: 1.0e-06
+      dwelling_electricity:
+        value: 877.607123
+        unit: kW*h
+        rel_tol: 1.0e-06
+      dwelling_saving:
+        value: 8792.05271
+        unit: kW*h
+        rel_tol: 1.0e-06
+      meets_2018:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: 54.7269102
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+- id: N-5213-V4
+  title: Non ducted unit in the warm climate
+  kind: cross_check
+  source: The warm climate has no defrosting at all and only 4392 h of heating.
+  inputs:
+    specific_power: 0.2 W/(m**3/h)
+    heat_recovery: 0.9
+    climate: warm
+    typology: non_ducted
+    control: clock
+  expect:
+    no_warnings: true
+    results:
+      sec:
+        value: -14.4359565
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      sec_class:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      electricity:
+        value: 2.48719614
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      heating_saved:
+        value: 20.6539469
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      defrost_energy:
+        value: 0.0
+        unit: kW*h/m**2
+        abs_tol: 1.0e-09
+      control_factor:
+        value: 0.9025
+        unit: '1'
+        rel_tol: 1.0e-06
+      dwelling_electricity:
+        value: 248.719614
+        unit: kW*h
+        rel_tol: 1.0e-06
+      dwelling_saving:
+        value: 2065.39469
+        unit: kW*h
+        rel_tol: 1.0e-06
+      meets_2018:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      margin:
+        value: -5.56404349
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+- id: N-5213-B1
+  title: Unit that may no longer be placed on the market
+  kind: boundary
+  source: The specific energy consumption comes out at or above zero, which the limit of 2016 already ruled out.
+  inputs:
+    specific_power: 0.5 W/(m**3/h)
+    heat_recovery: 0.5
+    drive: single_speed
+  expect:
+    results:
+      sec:
+        value: -16.9686341
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      sec_class:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      electricity:
+        value: 6.7141776
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      heating_saved:
+        value: 33.0779117
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      defrost_energy:
+        value: 0.4507776
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      control_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dwelling_electricity:
+        value: 671.41776
+        unit: kW*h
+        rel_tol: 1.0e-06
+      dwelling_saving:
+        value: 3307.79117
+        unit: kW*h
+        rel_tol: 1.0e-06
+      meets_2018:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      margin:
+        value: -3.03136592
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+- id: N-5213-B2
+  title: Efficiency given although the unit has no exchanger
+  kind: boundary
+  source: The two inputs disagree, so the warning says so.
+  inputs:
+    specific_power: 0.25 W/(m**3/h)
+    heat_recovery: 0.7
+    exchanger: none
+  expect:
+    warnings:
+    - recovery_without_exchanger
+    results:
+      sec:
+        value: -31.6192224
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      sec_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      electricity:
+        value: 3.1317
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      heating_saved:
+        value: 39.4484724
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      defrost_energy:
+        value: 0.0
+        unit: kW*h/m**2
+        abs_tol: 1.0e-09
+      control_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dwelling_electricity:
+        value: 313.17
+        unit: kW*h
+        rel_tol: 1.0e-06
+      dwelling_saving:
+        value: 3944.84724
+        unit: kW*h
+        rel_tol: 1.0e-06
+      meets_2018:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: 11.6192224
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+- id: N-5213-R1
+  title: Specific power above what the regulation covers
+  kind: reject
+  source: The specific power input is limited to 2 W for every m³/h.
+  inputs:
+    specific_power: 3 W/(m**3/h)
+    heat_recovery: 0.8
+  expect_error: out_of_scope

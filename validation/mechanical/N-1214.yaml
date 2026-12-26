@@ -1,0 +1,188 @@
+calculation: mechanical/N-1214
+cases:
+- id: N-1214-V1
+  title: Balanced heat recovery unit in a leaky house
+  kind: hand_calculation
+  source: 'A balanced flow adds straight: 0.2 + √(0 + 0.25²) = 0.45 air changes, of which 0.25 is infiltration.'
+  inputs:
+    balanced_flow: 0.2 1/h
+    infiltration: 0.25 1/h
+    volume: 400 m**3
+  expect:
+    no_warnings: true
+    results:
+      total_flow:
+        value: 0.45
+        unit: 1/h
+        rel_tol: 1.0e-06
+      effective_flow:
+        value: 0.425
+        unit: 1/h
+        rel_tol: 1.0e-06
+      mechanical_flow:
+        value: 0.2
+        unit: 1/h
+        rel_tol: 1.0e-06
+      infiltration_share:
+        value: 0.555555556
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_rate:
+        value: 180.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      effective_rate:
+        value: 170.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1214-V2
+  title: Single exhaust fan, added in quadrature
+  kind: published
+  source: 'Equation 11 of LBNL-1419E: 0.3 and 0.25 add to √(0.09 + 0.0625) = 0.390 air changes.'
+  inputs:
+    unbalanced_flow: 0.3 1/h
+    infiltration: 0.25 1/h
+    required_flow: 0.35 1/h
+  expect:
+    no_warnings: true
+    results:
+      total_flow:
+        value: 0.390512484
+        unit: 1/h
+        rel_tol: 1.0e-06
+      effective_flow:
+        value: 0.375
+        unit: 1/h
+        rel_tol: 1.0e-06
+      mechanical_flow:
+        value: 0.3
+        unit: 1/h
+        rel_tol: 1.0e-06
+      infiltration_share:
+        value: 0.23177872
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.025
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-1214-V3
+  title: Both kinds of fan, with a monthly efficiency
+  kind: cross_check
+  source: Equation 12 with ε_I = 0.6, the lower end of the monthly values of table 2.
+  inputs:
+    balanced_flow: 0.15 1/h
+    unbalanced_flow: 0.2 1/h
+    infiltration: 0.3 1/h
+    infiltration_efficiency: 0.6
+  expect:
+    no_warnings: true
+    results:
+      total_flow:
+        value: 0.510555128
+        unit: 1/h
+        rel_tol: 1.0e-06
+      effective_flow:
+        value: 0.419072481
+        unit: 1/h
+        rel_tol: 1.0e-06
+      mechanical_flow:
+        value: 0.35
+        unit: 1/h
+        rel_tol: 1.0e-06
+      infiltration_share:
+        value: 0.314471678
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1214-V4
+  title: No fan at all
+  kind: cross_check
+  source: With no fan the house is left with its infiltration, and the effective flow is 0.9 of it.
+  inputs:
+    infiltration: 0.35 1/h
+  expect:
+    warnings:
+    - no_mechanical_air
+    results:
+      total_flow:
+        value: 0.35
+        unit: 1/h
+        rel_tol: 1.0e-06
+      effective_flow:
+        value: 0.315
+        unit: 1/h
+        rel_tol: 1.0e-06
+      mechanical_flow:
+        value: 0.0
+        unit: 1/h
+        abs_tol: 1.0e-09
+      infiltration_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1214-B1
+  title: Infiltration that counts in full
+  kind: boundary
+  source: At an efficiency of 1 the effective flow is the whole flow.
+  inputs:
+    balanced_flow: 0.3 1/h
+    infiltration: 0.2 1/h
+    infiltration_efficiency: 1.0
+  expect:
+    results:
+      total_flow:
+        value: 0.5
+        unit: 1/h
+        rel_tol: 1.0e-06
+      effective_flow:
+        value: 0.5
+        unit: 1/h
+        rel_tol: 1.0e-06
+      mechanical_flow:
+        value: 0.3
+        unit: 1/h
+        rel_tol: 1.0e-06
+      infiltration_share:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1214-B2
+  title: Fan larger than the requirement asks for
+  kind: boundary
+  source: The quadrature gives 0.427, so the margin against 0.5 is below zero even though the fan alone is 0.4.
+  inputs:
+    unbalanced_flow: 0.4 1/h
+    infiltration: 0.15 1/h
+    required_flow: 0.5 1/h
+  expect:
+    warnings:
+    - short_of_air
+    results:
+      total_flow:
+        value: 0.427200187
+        unit: 1/h
+        rel_tol: 1.0e-06
+      effective_flow:
+        value: 0.422167029
+        unit: 1/h
+        rel_tol: 1.0e-06
+      mechanical_flow:
+        value: 0.4
+        unit: 1/h
+        rel_tol: 1.0e-06
+      infiltration_share:
+        value: 0.0636708224
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: -0.0778329714
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-1214-R1
+  title: Efficiency above one
+  kind: reject
+  source: An efficiency is a share and cannot be above 1.
+  inputs:
+    infiltration: 0.3 1/h
+    infiltration_efficiency: 1.2
+  expect_error: out_of_scope

@@ -1,0 +1,256 @@
+calculation: mechanical/N-6204
+cases:
+- id: N-6204-V1
+  title: Fabric duct over a workshop aisle
+  kind: hand_calculation
+  source: 120 Pa and a discharge of 0.65 give 9.19 m/s out of the holes, so 0.181 m² of holes is needed, which is 3605 holes
+    of 8 mm.
+  inputs:
+    flow: 6000 m**3/h
+    length: 30 m
+    diameter: 0.5 m
+  expect:
+    no_warnings: true
+    results:
+      hole_velocity:
+        value: 9.19238816
+        unit: m/s
+        rel_tol: 1.0e-06
+      free_area:
+        value: 0.181309431
+        unit: m**2
+        rel_tol: 1.0e-06
+      holes:
+        value: 3607.03652
+        unit: '1'
+        rel_tol: 1.0e-06
+      pitch:
+        value: 16.6341537
+        unit: mm
+        rel_tol: 1.0e-06
+      duct_velocity:
+        value: 8.48826363
+        unit: m/s
+        rel_tol: 1.0e-06
+      throw:
+        value: 0.808136956
+        unit: m
+        rel_tol: 1.0e-06
+      end_excess:
+        value: 1.16629889
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_pressure:
+        value: 163.230372
+        unit: Pa
+        rel_tol: 1.0e-06
+      flow_per_length:
+        value: 200.0
+        unit: m**3/(h*m)
+        rel_tol: 1.0e-06
+- id: N-6204-V2
+  title: Higher pressure and larger holes
+  kind: hand_calculation
+  source: At 200 Pa the holes blow at 11.87 m/s, and 10 mm holes need only 893 of them.
+  inputs:
+    flow: 3000 m**3/h
+    length: 20 m
+    diameter: 0.4 m
+    static_pressure: 200 Pa
+    hole_diameter: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      hole_velocity:
+        value: 11.8673221
+        unit: m/s
+        rel_tol: 1.0e-06
+      free_area:
+        value: 0.0702208407
+        unit: m**2
+        rel_tol: 1.0e-06
+      holes:
+        value: 894.079513
+        unit: '1'
+        rel_tol: 1.0e-06
+      pitch:
+        value: 44.7387502
+        unit: mm
+        rel_tol: 1.0e-06
+      duct_velocity:
+        value: 6.63145596
+        unit: m/s
+        rel_tol: 1.0e-06
+      throw:
+        value: 1.3041254
+        unit: m
+        rel_tol: 1.0e-06
+      end_excess:
+        value: 1.06392134
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_pressure:
+        value: 226.385725
+        unit: Pa
+        rel_tol: 1.0e-06
+      flow_per_length:
+        value: 150.0
+        unit: m**3/(h*m)
+        rel_tol: 1.0e-06
+- id: N-6204-V3
+  title: Four rows of holes on a duct carrying more air
+  kind: cross_check
+  source: The duct runs at 15.7 m/s, so the velocity pressure at the dead end adds 148 Pa to the static pressure.
+  inputs:
+    flow: 9000 m**3/h
+    length: 25 m
+    diameter: 0.45 m
+    rows: 4
+  expect:
+    warnings:
+    - fast_duct
+    results:
+      hole_velocity:
+        value: 9.19238816
+        unit: m/s
+        rel_tol: 1.0e-06
+      free_area:
+        value: 0.271964147
+        unit: m**2
+        rel_tol: 1.0e-06
+      holes:
+        value: 5410.55478
+        unit: '1'
+        rel_tol: 1.0e-06
+      pitch:
+        value: 18.482393
+        unit: mm
+        rel_tol: 1.0e-06
+      duct_velocity:
+        value: 15.7190067
+        unit: m/s
+        rel_tol: 1.0e-06
+      throw:
+        value: 0.808136956
+        unit: m
+        rel_tol: 1.0e-06
+      end_excess:
+        value: 1.49513741
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_pressure:
+        value: 268.252303
+        unit: Pa
+        rel_tol: 1.0e-06
+      flow_per_length:
+        value: 360.0
+        unit: m**3/(h*m)
+        rel_tol: 1.0e-06
+- id: N-6204-B1
+  title: Duct run far too fast for its size
+  kind: boundary
+  source: At 19.7 m/s in the duct the far holes give far more air than the near ones.
+  inputs:
+    flow: 20000 m**3/h
+    length: 40 m
+    diameter: 0.6 m
+  expect:
+    warnings:
+    - fast_duct
+    - holes_touch
+    results:
+      hole_velocity:
+        value: 9.19238816
+        unit: m/s
+        rel_tol: 1.0e-06
+      free_area:
+        value: 0.60436477
+        unit: m**2
+        rel_tol: 1.0e-06
+      holes:
+        value: 12023.4551
+        unit: '1'
+        rel_tol: 1.0e-06
+      pitch:
+        value: 6.65366149
+        unit: mm
+        rel_tol: 1.0e-06
+      duct_velocity:
+        value: 19.6487584
+        unit: m/s
+        rel_tol: 1.0e-06
+      throw:
+        value: 0.808136956
+        unit: m
+        rel_tol: 1.0e-06
+      end_excess:
+        value: 1.71183192
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_pressure:
+        value: 351.644224
+        unit: Pa
+        rel_tol: 1.0e-06
+      flow_per_length:
+        value: 500.0
+        unit: m**3/(h*m)
+        rel_tol: 1.0e-06
+- id: N-6204-B2
+  title: Holes crowded into a short duct
+  kind: boundary
+  source: The pitch falls below twice the hole diameter, so the holes run into each other.
+  inputs:
+    flow: 8000 m**3/h
+    length: 8 m
+    diameter: 0.5 m
+    hole_diameter: 6 mm
+  expect:
+    warnings:
+    - fast_duct
+    - holes_touch
+    results:
+      hole_velocity:
+        value: 9.19238816
+        unit: m/s
+        rel_tol: 1.0e-06
+      free_area:
+        value: 0.241745908
+        unit: m**2
+        rel_tol: 1.0e-06
+      holes:
+        value: 8550.0125
+        unit: '1'
+        rel_tol: 1.0e-06
+      pitch:
+        value: 1.87134229
+        unit: mm
+        rel_tol: 1.0e-06
+      duct_velocity:
+        value: 11.3176848
+        unit: m/s
+        rel_tol: 1.0e-06
+      throw:
+        value: 0.606102717
+        unit: m
+        rel_tol: 1.0e-06
+      end_excess:
+        value: 1.28080051
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_pressure:
+        value: 196.853994
+        unit: Pa
+        rel_tol: 1.0e-06
+      flow_per_length:
+        value: 1000.0
+        unit: m**3/(h*m)
+        rel_tol: 1.0e-06
+- id: N-6204-R1
+  title: Duct of no diameter
+  kind: reject
+  source: The duct has to have a section.
+  inputs:
+    flow: 6000 m**3/h
+    length: 30 m
+    diameter: 0 m
+  expect_error: out_of_scope
