@@ -1,0 +1,20 @@
+---
+/** Two buildings that sway towards each other. Slots: s, da, db. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 270" role="img" aria-label="Two buildings side by side with a gap. Dashed lines show how each one sways towards the other.">
+  <Defs />
+  <path d="M40 240 H420" fill="none" stroke="#14232b" stroke-width="2" /><rect x="40" y="240" width="380" height="8" fill="url(#hatch)" />
+  <rect x="80" y="60" width="120" height="180" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <rect x="256" y="90" width="120" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M80 240 C84 180 92 110 104 60 H224 C212 110 204 180 200 240" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <path d="M256 240 C252 190 246 130 236 90 H356 C366 130 372 190 376 240" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  {l.da && <><path d="M200 56 V28 M224 56 V28" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="201" y1="36" x2="223" y2="36" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.db && <><path d="M236 86 V60 M256 86 V60" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="237" y1="68" x2="255" y2="68" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <><path d="M200 246 V268 M256 246 V268" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="201" y1="262" x2="255" y2="262" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.s} x={262} y={268} /></g>
+  <g class="sym load halo"><Sym s={l.da} x={194} y={34} anchor="end" /><Sym s={l.db} x={262} y={74} /></g>
+</svg>

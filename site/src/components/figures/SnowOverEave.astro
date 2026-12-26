@@ -1,0 +1,18 @@
+---
+/** Snow that hangs over the edge of a roof. Slots: s, d, se. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 220" role="img" aria-label="Snow lies on a roof and hangs over the edge.">
+  <Defs />
+  <path d="M20 100 L300 150 L296 170 L20 121 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M240 160 V210 M262 164 V210" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M20 46 L300 96 C340 104 352 140 332 168 C326 176 316 172 318 160 C320 152 310 152 301 149 L20 99 Z" fill="#eaf3f7" stroke="#14232b" stroke-width="1.6" />
+  {l.d && <><line x1="180" y1="75.5" x2="180" y2="127" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.se && <><line x1="326" y1="176" x2="326" y2="214" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.s && <><line x1="90" y1="14" x2="90" y2="54" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="120" y1="20" x2="120" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="60" y1="9" x2="60" y2="49" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={188} y={108} /></g>
+  <g class="sym load halo"><Sym s={l.se} x={334} y={204} /><Sym s={l.s} x={130} y={30} /></g>
+</svg>

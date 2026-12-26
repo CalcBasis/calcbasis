@@ -1,0 +1,21 @@
+---
+/** Flush rivet through two plates, in section. Slots: D, t, c, e, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 220" role="img" aria-label="Two overlapping plates joined by a rivet whose head is sunk into the upper plate.">
+  <Defs />
+  <rect x="60" y="70" width="240" height="40" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <rect x="170" y="110" width="240" height="30" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M214 70 H286 L264 92 V140 H270 V152 Q250 162 230 152 V140 H236 V92 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="2" />
+  {l.D && <><path d="M236 156 V190 M264 156 V190" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="237" y1="182" x2="263" y2="182" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M56 70 H22 M56 110 H22" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="30" y1="71" x2="30" y2="109" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.c && <><path d="M168 92 H232" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="176" y1="71" x2="176" y2="91" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.e && <><path d="M250 66 V34 M300 66 V34" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="251" y1="42" x2="299" y2="42" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <line x1="130" y1="90" x2="84" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="340" y1="125" x2="392" y2="125" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.D} x={272} y={188} /><Sym s={l.t} x={24} y={95} anchor="end" /><Sym s={l.c} x={170} y={86} anchor="end" /><Sym s={l.e} x={275} y={36} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P} x={366} y={104} anchor="middle" /></g>
+</svg>

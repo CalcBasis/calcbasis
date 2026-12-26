@@ -1,0 +1,25 @@
+---
+/** Snow drift on a lower roof beside a taller building. Slots: h, b1, b2, ls, s2, sb, hd. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 310" role="img" aria-label="A low roof beside a taller building. The wind blows snow over the edge and piles it up at the wall in a drift that gets lower with the distance.">
+  <Defs />
+  <path d="M40 260 V96 H200 V260" fill="#dfe5e7" stroke="#14232b" stroke-width="2.4" />
+  <path d="M200 260 V200 H400 V260" fill="#dfe5e7" stroke="#14232b" stroke-width="2.4" />
+  <path d="M24 260 H416" fill="none" stroke="#14232b" stroke-width="2" /><rect x="24" y="260" width="392" height="8" fill="url(#hatch)" />
+  <path d="M41 95 V84 H199 V95 Z" fill="#eaf3f7" stroke="#14232b" stroke-width="1.3" />
+  <path d="M201 199 V120 L330 178 H400 V199 Z" fill="#eaf3f7" stroke="#14232b" stroke-width="1.3" />
+  <line x1="60" y1="60" x2="108" y2="60" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.s2 && <><path d="M206 134 L236 112" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.sb && <><path d="M372 188 L384 158" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.ls && <><path d="M330 172 V60" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M200 90 V60" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="201" y1="68" x2="329" y2="68" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M404 200 H436 M204 96 H436" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="428" y1="97" x2="428" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b1 && <><path d="M40 272 V304 M200 272 V304" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="296" x2="199" y2="296" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b2 && <><path d="M200 272 V304 M400 272 V304" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="201" y1="296" x2="399" y2="296" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.ls} x={265} y={62} anchor="middle" /><Sym s={l.h} x={434} y={150} /><Sym s={l.b1} x={120} y={290} anchor="middle" /><Sym s={l.b2} x={300} y={290} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.s2} x={240} y={112} /><Sym s={l.sb} x={382} y={152} anchor="middle" /></g>
+  <g class="note"><text x="84" y="48" text-anchor="middle">wind</text></g>
+</svg>

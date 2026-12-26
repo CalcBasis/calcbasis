@@ -1,0 +1,20 @@
+---
+/** Eight-sided section in the wind. Slots: b, r, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 380 220" role="img" aria-label="An eight-sided section inside a circle that touches its corners.">
+  <Defs />
+  <line x1="20" y1="64" x2="70" y2="64" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="20" y1="110" x2="70" y2="110" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="20" y1="156" x2="70" y2="156" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <path d="M270.2 139.1 L229.1 180.2 L170.9 180.2 L129.8 139.1 L129.8 80.9 L170.9 39.8 L229.1 39.8 L270.2 80.9 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="200" cy="110" r="76" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3" />
+  {l.b && <><path d="M129.8 80.9 L270.2 139.1" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.F && <><line x1="284" y1="110" x2="330" y2="110" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={206} y={102} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={306} y={98} anchor="middle" /></g>
+  <g class="note"><text x="44" y="50" text-anchor="middle">wind</text></g>
+</svg>

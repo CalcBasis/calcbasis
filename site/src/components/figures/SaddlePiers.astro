@@ -1,0 +1,31 @@
+---
+/** Horizontal vessel on two piers with footings. Slots: L, hc, hp, ap, b, Wx, Wy, bp, l, Go, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 500 310" role="img" aria-label="Left, a lying vessel on two saddles, piers and footings from the side. Right, one pier with its footing from the end.">
+  <Defs />
+  <path d="M56 56 H264 A34 34 0 0 1 264 124 H56 A34 34 0 0 1 56 56 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M20 90 H300" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <path d="M74 134 L68 118 H112 L106 134 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" /><rect x="76" y="134" width="28" height="92" fill="#d9dcd8" stroke="#14232b" stroke-width="2" /><rect x="58" y="226" width="64" height="22" fill="#d9dcd8" stroke="#14232b" stroke-width="2" /><path d="M214 134 L208 118 H252 L246 134 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" /><rect x="216" y="134" width="28" height="92" fill="#d9dcd8" stroke="#14232b" stroke-width="2" /><rect x="198" y="226" width="64" height="22" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <path d="M20 190 H74 M106 190 H214 M246 190 H300" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="160" y1="72" x2="160" y2="116" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.Wx && <><line x1="336" y1="90" x2="302" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.L && <><line x1="91" y1="150" x2="229" y2="150" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hc && <><line x1="36" y1="91" x2="36" y2="133" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M72 134 H28" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.hp && <><line x1="134" y1="135" x2="134" y2="225" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M108 134 H140 M126 226 H140" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.ap && <><path d="M216 210 H216" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="217" y1="180" x2="243" y2="180" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M58 252 V282 M122 252 V282" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="59" y1="274" x2="121" y2="274" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <circle cx="410" cy="90" r="34" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M384 134 L382 110 Q410 138 438 110 L436 134 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="374" y="134" width="72" height="92" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <rect x="350" y="226" width="120" height="22" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <path d="M340 190 H372 M448 190 H480" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.Wy && <><line x1="484" y1="90" x2="446" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.bp && <><line x1="375" y1="166" x2="445" y2="166" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M350 252 V282 M470 252 V282" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="351" y1="274" x2="469" y2="274" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={160} y={144} anchor="middle" /><Sym s={l.hc} x={26} y={116} anchor="end" /><Sym s={l.hp} x={140} y={186} /><Sym s={l.ap} x={250} y={176} /><Sym s={l.b} x={90} y={294} anchor="middle" /><Sym s={l.bp} x={410} y={160} anchor="middle" /><Sym s={l.l} x={410} y={294} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Go} x={168} y={86} /><Sym s={l.Wx} x={322} y={74} anchor="middle" /><Sym s={l.Wy} x={466} y={74} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,22 @@
+---
+/** Rigid block that can move and turn in six directions. Slots: Kx, Ky, Kz, Krx, Kry, Krz, Fz, x, m. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 300" role="img" aria-label="A block seen at an angle with three axes through its centre of gravity. Along each axis it can move, and around each axis it can turn.">
+  <Defs />
+  <path d="M120 130 L270 130 L330 90 L180 90 Z" fill="#e8ebe9" stroke="#14232b" stroke-width="2" />
+  <path d="M120 130 H270 V210 H120 Z" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <path d="M270 130 L330 90 V170 L270 210 Z" fill="#c2c8c6" stroke="#14232b" stroke-width="2" />
+  <circle cx="225" cy="150" r="5" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <line x1="230" y1="150" x2="404" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="225" y1="145" x2="225" y2="34" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="221" y1="153" x2="92" y2="240" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M366 132 A9 20 0 1 1 362 166" fill="none" stroke="#2f6f8f" stroke-width="2"  marker-end="url(#ah)"/>
+  <path d="M208 60 A20 8 0 1 0 240 58" fill="none" stroke="#2f6f8f" stroke-width="2"  marker-end="url(#ah)"/>
+  <path d="M112 208 A16 16 0 1 0 136 222" fill="none" stroke="#2f6f8f" stroke-width="2"  marker-end="url(#ah)"/>
+  <g class="sym halo"><Sym s={l.Krx} x={360} y={192} anchor="middle" /><Sym s={l.Krz} x={258} y={70} /><Sym s={l.Kry} x={88} y={206} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Kx} x={412} y={146} /><Sym s={l.Kz} x={234} y={32} /><Sym s={l.Ky} x={100} y={262} /><Sym s={l.m} x={150} y={180} /></g>
+</svg>

@@ -1,0 +1,29 @@
+---
+/** Boom with a superlift mast behind it. Slots: L, Lm, th, thm, xb, Q, P, T1, N0, G0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 310" role="img" aria-label="A crane with a long boom to the right and a mast that leans to the left. Ropes join their heads, and a hanging counterweight pulls on the mast.">
+  <Defs />
+  <rect x="120" y="226" width="110" height="30" fill="#8fa0a8" stroke="#14232b" stroke-width="2" />
+  <rect x="110" y="258" width="130" height="16" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" />
+  <path d="M40 276 H420" fill="none" stroke="#14232b" stroke-width="2" /><rect x="40" y="276" width="380" height="8" fill="url(#hatch)" />
+  <path d="M214 224 L372 60" fill="none" stroke="#14232b" stroke-width="7" /><path d="M214 224 L372 60" fill="none" stroke="#dfe5e7" stroke-width="4" />
+  <path d="M214 224 L110 84" fill="none" stroke="#14232b" stroke-width="7" /><path d="M214 224 L110 84" fill="none" stroke="#dfe5e7" stroke-width="4" />
+  <path d="M110 84 L372 60" fill="none" stroke="#2f6f8f" stroke-width="2.2" />
+  <path d="M110 84 L128 226" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <path d="M372 60 V120" fill="none" stroke="#14232b" stroke-width="1.4" />
+  <rect x="356" y="120" width="32" height="26" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <line x1="372" y1="148" x2="372" y2="190" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M110 84 V178" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <rect x="92" y="178" width="20" height="34" fill="#4d5b61" stroke="#14232b" stroke-width="1.8" />
+  {l.P && <><line x1="82" y1="150" x2="82" y2="196" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <circle cx="214" cy="224" r="5" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <path d="M214 224 H300" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.th && <><path d="M268 224 A54 54 0 0 0 251.5 185.2" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.thm && <><path d="M168 224 A46 46 0 0 1 186.6 187.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.th} x={272} y={204} /><Sym s={l.thm} x={164} y={206} anchor="end" /><Sym s={l.L} x={280} y={142} anchor="end" /><Sym s={l.Lm} x={176} y={142} /></g>
+  <g class="sym load halo"><Sym s={l.Q} x={380} y={184} /><Sym s={l.P} x={76} y={168} anchor="end" /><Sym s={l.T1} x={240} y={64} anchor="middle" /></g>
+</svg>

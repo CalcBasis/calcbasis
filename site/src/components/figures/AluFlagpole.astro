@@ -1,0 +1,26 @@
+---
+/** Tapered pole with a flag in the wind. Slots: L, Lt, Db, Dt, b, l, MT, WT, tb, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 310" role="img" aria-label="A pole that gets thinner towards its top carries a flag that streams in the wind. At its foot act a moment and a side force.">
+  <Defs />
+  <path d="M90 280 H250" fill="none" stroke="#14232b" stroke-width="2" /><rect x="90" y="280" width="160" height="8" fill="url(#hatch)" />
+  <path d="M162 280 V130 L167 24 H175 L180 130 V280 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <circle cx="171" cy="20" r="5" fill="#d6e2ea" stroke="#14232b" stroke-width="1.8" />
+  <path d="M176 32 Q214 20 240 34 T300 34 V94 Q270 106 240 94 T177 92 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.8" />
+  {l.L && <><path d="M162 26 H52 M88 280 H52" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="60" y1="27" x2="60" y2="279" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lt && <><path d="M158 130 H104" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="112" y1="27" x2="112" y2="129" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Db && <><line x1="140" y1="240" x2="161" y2="240" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="202" y1="240" x2="181" y2="240" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Dt && <><line x1="150" y1="46" x2="165" y2="46" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M304 34 H334 M304 94 H334" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="326" y1="35" x2="326" y2="93" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M300 98 V126 M180 98 V126" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="181" y1="118" x2="299" y2="118" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <line x1="12" y1="60" x2="48" y2="60" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="12" y1="90" x2="48" y2="90" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  {l.MT && <><path d="M223.2 210 A78 78 0 0 1 248.2 257.1" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.WT && <><line x1="100" y1="262" x2="156" y2="262" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={54} y={170} anchor="end" /><Sym s={l.Lt} x={106} y={86} anchor="end" /><Sym s={l.Db} x={206} y={245} /><Sym s={l.Dt} x={146} y={51} anchor="end" /><Sym s={l.b} x={332} y={69} /><Sym s={l.l} x={240} y={136} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.MT} x={250} y={228} /><Sym s={l.WT} x={96} y={258} anchor="end" /></g>
+</svg>

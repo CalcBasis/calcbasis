@@ -1,0 +1,19 @@
+---
+/** Thread pressed into a hole. Slots: D, P, dh, Df, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A hole cut open. In its upper part a tool has pressed grooves into the wall, and metal has moved inwards between them. A dashed line shows the hole before.">
+  <Defs />
+  <path d="M60 40 H150 L128 52 L164 64 L128 76 L164 88 L128 100 L164 112 L128 124 L164 136 L128 148 L164 160 L128 172 L164 184 L150 190 V236 H60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M380 40 H290 L312 52 L276 64 L312 76 L276 88 L312 100 L276 112 L312 124 L276 136 L312 148 L276 160 L312 172 L276 184 L290 190 V236 H380 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M150 40 V190 M290 40 V190" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  <path d="M220 24 V250" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.dh && <><line x1="151" y1="218" x2="289" y2="218" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Df && <><line x1="165" y1="136" x2="275" y2="136" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M128 52 V14 M312 52 V14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="129" y1="22" x2="311" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.P && <><path d="M312 100 H346 M312 124 H346" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="338" y1="101" x2="338" y2="123" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.dh} x={220} y={212} anchor="middle" /><Sym s={l.Df} x={220} y={130} anchor="middle" /><Sym s={l.D} x={236} y={38} /><Sym s={l.P} x={344} y={118} /></g>
+</svg>

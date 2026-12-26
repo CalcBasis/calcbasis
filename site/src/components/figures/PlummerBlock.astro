@@ -1,0 +1,24 @@
+---
+/** Bearing housing on its feet with two bolts. Slots: H, J, A, L, H1, F, be, Da. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 455 270" role="img" aria-label="A bearing housing seen along the shaft. Two bolts hold its feet to the base.">
+  <Defs />
+  <path d="M50 210 V184 H116 C128 90 160 46 220 46 C280 46 312 90 324 184 H390 V210 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="220" cy="124" r="46" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <circle cx="220" cy="124" r="24" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M86 172 V224 M354 172 V224" fill="none" stroke="#14232b" stroke-width="3" />
+  <rect x="74" y="170" width="24" height="12" fill="#4d5b61" stroke="#14232b" stroke-width="1" />
+  <rect x="342" y="170" width="24" height="12" fill="#4d5b61" stroke="#14232b" stroke-width="1" />
+  <path d="M30 210 H410" fill="none" stroke="#14232b" stroke-width="2" /><rect x="30" y="210" width="380" height="8" fill="url(#hatch)" />
+  {l.H && <><line x1="150" y1="210" x2="150" y2="125" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M142 124 H220" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.J && <><path d="M86 226 V256 M354 226 V256" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="87" y1="248" x2="353" y2="248" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H1 && <><path d="M394 184 H424" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="416" y1="185" x2="416" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="220" y1="124" x2="284" y2="40" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.be && <><path d="M220 124 V26" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M220 40 A84 84 0 0 1 270.6 56.9" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.H} x={158} y={192} /><Sym s={l.J} x={220} y={242} anchor="middle" /><Sym s={l.H1} x={422} y={202} /><Sym s={l.be} x={242} y={30} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={292} y={46} /></g>
+</svg>

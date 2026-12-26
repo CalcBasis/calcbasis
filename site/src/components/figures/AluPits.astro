@@ -1,0 +1,21 @@
+---
+/** Pits in a metal wall now and later. Slots: s, d1, d, t1, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="A cut through a metal wall with a pit that has grown deeper. Beside it the depth of the pit over time: it rises fast and then slower.">
+  <Defs />
+  <path d="M30 50 H86 Q92 92 104 92 Q116 92 122 50 H190 V160 H30 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <path d="M80 50 Q90 126 104 126 Q118 126 128 50" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  {l.s && <><path d="M194 50 H222 M194 160 H222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="214" y1="51" x2="214" y2="159" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d1 && <><path d="M104 92 H56" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="64" y1="51" x2="64" y2="91" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M104 126 H150" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="142" y1="51" x2="142" y2="125" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <line x1="280" y1="190" x2="440" y2="190" stroke="#14232b" stroke-width="1.6" marker-end="url(#ah)" />
+  <line x1="280" y1="190" x2="280" y2="30" stroke="#14232b" stroke-width="1.6" marker-end="url(#ah)" />
+  <path d="M280 190 C282 130 320 96 430 62" fill="none" stroke="#b93a0a" stroke-width="2.4" />
+  <path d="M316 118 V190 M396 73 V190" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 4" />
+  <g class="sym halo"><Sym s={l.s} x={220} y={112} /><Sym s={l.d1} x={58} y={78} anchor="end" /><Sym s={l.d} x={149} y={96} /><Sym s={l.t1} x={316} y={210} anchor="middle" /><Sym s={l.t} x={396} y={210} anchor="middle" /></g>
+  <g class="note"><text x="290" y="40">depth</text></g>
+</svg>

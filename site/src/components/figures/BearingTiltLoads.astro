@@ -1,0 +1,24 @@
+---
+/** Ball bearing with its loads and a tilted inner ring. Slots: Fr, Fa, M, th, al, dm, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 455 280" role="img" aria-label="Section of a ball bearing. The inner ring with its shaft is tilted a little, and radial and axial loads act on it.">
+  <Defs />
+  <rect x="190" y="24" width="70" height="16" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="190" y="236" width="70" height="16" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="225" cy="62" r="22" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="225" cy="214" r="22" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <g transform="rotate(4 225 138)"><rect x="190" y="84" width="70" height="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="190" y="172" width="70" height="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="70" y="104" width="300" height="68" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><path d="M40 138 H410" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" /></g>
+  <path d="M225 138 H440" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3" />
+  {l.th && <><path d="M421 138 A196 196 0 0 1 420.5 151.7" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Fr && <><line x1="120" y1="34" x2="120" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Fa && <><line x1="10" y1="124" x2="64" y2="127" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.M && <><path d="M350.3 102.5 A48 48 0 0 1 363.9 179.9" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.dm && <><path d="M225 62 H296 M225 214 H296" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="288" y1="63" x2="288" y2="213" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M210 46 L170 60" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.th} x={430} y={160} /><Sym s={l.dm} x={282} y={132} anchor="end" /><Sym s={l.D} x={166} y={66} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Fr} x={112} y={60} anchor="end" /><Sym s={l.Fa} x={30} y={114} anchor="middle" /><Sym s={l.M} x={384} y={192} /></g>
+</svg>

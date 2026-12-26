@@ -1,0 +1,28 @@
+---
+/** Radial impeller from the front and in section. Slots: D1, D2, Dh, b2, s, be, u2, u1, N, c1, Q, eps. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 510 290" role="img" aria-label="Left, an impeller with bent blades from the front. Right, its section: the flow enters along the shaft and leaves at the rim.">
+  <Defs />
+  <circle cx="140" cy="140" r="104" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="140" cy="140" r="40" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <path d="M180 140 Q208.7 118.3 206.8 60.3" fill="none" stroke="#14232b" stroke-width="2.4" /><path d="M164.9 171.3 Q199.7 180.2 244 142.6" fill="none" stroke="#14232b" stroke-width="2.4" /><path d="M131.1 179 Q145.8 211.8 202.8 222.9" fill="none" stroke="#14232b" stroke-width="2.4" /><path d="M104 157.4 Q87.5 189.3 114.3 240.8" fill="none" stroke="#14232b" stroke-width="2.4" /><path d="M104 122.6 Q68.7 129.7 45.2 182.8" fill="none" stroke="#14232b" stroke-width="2.4" /><path d="M131.1 101 Q103.6 77.9 47.5 92.6" fill="none" stroke="#14232b" stroke-width="2.4" /><path d="M164.9 108.7 Q165.9 72.8 119.4 38.1" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <circle cx="140" cy="140" r="12" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  {l.N && <><path d="M117.5 127 A26 26 0 0 1 164.4 131.1" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.u2 && <><line x1="140" y1="28" x2="196" y2="28" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.be && <></>}
+  <path d="M330 36 H340 V116 H400 V164 H340 V244 H330 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M362 36 Q364 84 400 92 L404 84 Q372 74 370 36 Z M362 244 Q364 196 400 188 L404 196 Q372 206 370 244 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M340 36 H362 Q364 84 400 92 V116 H340 Z M340 244 H362 Q364 196 400 188 V164 H340 Z" fill="#eef3f5" stroke="#14232b" stroke-width="1.2" />
+  <path d="M316 140 H440" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.b2 && <><path d="M340 32 V8 M362 32 V8" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="322" y1="16" x2="340" y2="16" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="380" y1="16" x2="362" y2="16" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.D2 && <><path d="M326 36 H300 M326 244 H300" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="308" y1="37" x2="308" y2="243" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D1 && <><path d="M404 92 H470 M404 188 H470" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="462" y1="93" x2="462" y2="187" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Dh && <><path d="M404 116 H440 M404 164 H440" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="430" y1="117" x2="430" y2="163" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.c1 && <><line x1="456" y1="104" x2="412" y2="104" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.Q && <><line x1="456" y1="104" x2="412" y2="104" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.N} x={140} y={108} anchor="middle" /><Sym s={l.u2} x={204} y={34} /><Sym s={l.be} x={232} y={72} /><Sym s={l.s} x={104} y={182} /><Sym s={l.b2} x={384} y={20} /><Sym s={l.D2} x={300} y={146} anchor="end" /><Sym s={l.D1} x={470} y={146} /><Sym s={l.Dh} x={436} y={134} /><Sym s={l.c1} x={434} y={84} anchor="middle" /><Sym s={l.Q} x={434} y={84} anchor="middle" /></g>
+</svg>

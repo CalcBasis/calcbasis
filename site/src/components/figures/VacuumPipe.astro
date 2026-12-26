@@ -1,0 +1,37 @@
+---
+/** Pipe between two rooms of low pressure. Slots: d, L, p1, p2, q, C. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="Two vessels at low pressure joined by a pipe. The gas thins out along the way, and at low pressure molecules fly from wall to wall.">
+  <Defs />
+  <rect x="20" y="40" width="100" height="150" fill="#dfe4e7" stroke="#14232b" stroke-width="2" />
+  <rect x="340" y="40" width="100" height="150" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <rect x="118" y="90" width="224" height="50" fill="#f3f6f7" stroke="#14232b" stroke-width="2" />
+  <rect x="116" y="92" width="6" height="46" fill="#e9edef" stroke="none" stroke-width="0" />
+  <rect x="338" y="92" width="6" height="46" fill="#fafbfb" stroke="none" stroke-width="0" />
+  <circle cx="40" cy="60" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="60" cy="90" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="90" cy="70" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="50" cy="130" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="80" cy="150" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="104" cy="120" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="36" cy="170" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="100" cy="176" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="140" cy="104" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="160" cy="126" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="196" cy="110" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="240" cy="128" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="290" cy="104" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="370" cy="80" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="410" cy="140" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <circle cx="380" cy="164" r="2.4" fill="#2f6f8f" stroke="#2f6f8f" stroke-width="1" />
+  <path d="M150 138 L186 92 L228 138 L258 92 L300 138" fill="none" stroke="#2f6f8f" stroke-width="1.4" stroke-dasharray="5 3" />
+  {l.d && <><path d="M326 90 V90" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="320" y1="91" x2="320" y2="139" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M120 194 V216 M340 194 V216" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="208" x2="339" y2="208" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.q && <><line x1="190" y1="66" x2="250" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.p1} x={60} y={116} anchor="middle" /><Sym s={l.p2} x={392} y={116} anchor="middle" /><Sym s={l.d} x={314} y={122} anchor="end" /><Sym s={l.L} x={230} y={202} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.q} x={220} y={58} anchor="middle" /></g>
+</svg>

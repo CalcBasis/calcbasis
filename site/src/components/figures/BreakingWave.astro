@@ -1,0 +1,19 @@
+---
+/** Wave that breaks against a wall and a pile. Slots: ds, Hb, F, b, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 260" role="img" aria-label="A wave breaks against an upright wall.">
+  <Defs />
+  <path d="M30 150 C80 150 110 140 140 108 C160 88 192 80 212 96 C196 100 192 112 206 122 C214 130 226 132 236 132 V222 H30 Z" fill="#d6e6ef" stroke="#2f6f8f" stroke-width="1.8" />
+  <path d="M20 222 H420" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="222" width="400" height="8" fill="url(#hatch)" />
+  <rect x="240" y="30" width="26" height="192" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <path d="M30 146 H130" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  {l.ds && <><line x1="60" y1="151" x2="60" y2="221" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="276" y1="150" x2="340" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.P && <><line x1="180" y1="146" x2="234" y2="146" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.ds} x={68} y={192} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={346} y={156} /><Sym s={l.P} x={176} y={152} anchor="end" /></g>
+</svg>

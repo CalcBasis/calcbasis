@@ -1,0 +1,28 @@
+---
+/** Jib on the head of a boom with strut and stays. Slots: L, l, th, be, ga, s, F, S, Z1, Z2, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 310" role="img" aria-label="A long boom with a shorter jib at its head. A strut stands on the head. One stay runs from it to the end of the jib, the other back to the boom.">
+  <Defs />
+  <path d="M50 270 L230 110" fill="none" stroke="#14232b" stroke-width="7" /><path d="M50 270 L230 110" fill="none" stroke="#dfe5e7" stroke-width="4" />
+  <path d="M230 110 L370 60" fill="none" stroke="#14232b" stroke-width="7" /><path d="M230 110 L370 60" fill="none" stroke="#dfe5e7" stroke-width="4" />
+  <path d="M230 110 L204 34" fill="none" stroke="#14232b" stroke-width="6" /><path d="M230 110 L204 34" fill="none" stroke="#dfe5e7" stroke-width="3" />
+  <path d="M204 34 L370 60" fill="none" stroke="#2f6f8f" stroke-width="2.2" />
+  <path d="M204 34 L50 262" fill="none" stroke="#2f6f8f" stroke-width="2.2" />
+  <circle cx="50" cy="270" r="6" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <circle cx="230" cy="110" r="5" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <path d="M20 280 H120" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="280" width="100" height="8" fill="url(#hatch)" />
+  <path d="M56 270 H150" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.th && <><path d="M120 270 A70 70 0 0 0 102.3 223.5" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M230 110 L320 30" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  {l.be && <><path d="M285.3 60.9 A74 74 0 0 1 299.7 85.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.ga && <><path d="M259.9 83.4 A40 40 0 0 0 217 72.2" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M370 60 V130" fill="none" stroke="#14232b" stroke-width="1.4" />
+  <line x1="370" y1="130" x2="370" y2="176" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.D && <></>}
+  <g class="sym halo"><Sym s={l.th} x={126} y={248} /><Sym s={l.be} x={304} y={76} /><Sym s={l.ga} x={238} y={64} /><Sym s={l.L} x={152} y={204} /><Sym s={l.l} x={312} y={104} anchor="middle" /><Sym s={l.s} x={206} y={82} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={378} y={166} /><Sym s={l.Z1} x={274} y={36} anchor="middle" /><Sym s={l.Z2} x={118} y={150} anchor="end" /></g>
+</svg>

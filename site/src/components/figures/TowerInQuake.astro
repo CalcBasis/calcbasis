@@ -1,0 +1,19 @@
+---
+/** Tower on a skirt with the earthquake force. Slots: h, D, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 390 290" role="img" aria-label="A tall tower on its foundation shakes in an earthquake.">
+  <Defs />
+  <path d="M60 256 H360" fill="none" stroke="#14232b" stroke-width="2" /><rect x="60" y="256" width="300" height="8" fill="url(#hatch)" />
+  <rect x="150" y="236" width="100" height="20" fill="#e5e0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M178 236 V60 Q200 38 222 60 V236 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M178 236 C184 180 196 110 214 60 Q238 40 258 66 C240 120 228 180 222 236" fill="none" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" />
+  {l.F && <><line x1="120" y1="120" x2="172" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D && <><line x1="179" y1="200" x2="221" y2="200" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M206 48 H328 M256 236 H328" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="320" y1="49" x2="320" y2="235" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={200} y={194} anchor="middle" /><Sym s={l.h} x={326} y={146} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={146} y={110} anchor="middle" /></g>
+</svg>

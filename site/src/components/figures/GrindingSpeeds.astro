@@ -1,0 +1,20 @@
+---
+/** Grinding wheel and round work. Slots: ds, dw, vs, vw, ns, nw, ae. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 270" role="img" aria-label="A large grinding wheel turns against a smaller round work piece.">
+  <Defs />
+  <circle cx="140" cy="135" r="100" fill="#d8d2c4" stroke="#14232b" stroke-width="2" />
+  <circle cx="140" cy="135" r="22" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="298" cy="135" r="56" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="298" cy="135" r="4" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.ns && <><path d="M72.5 96 A78 78 0 0 1 179 67.5" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.nw && <><path d="M265.1 116 A38 38 0 0 1 327.1 110.6" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.ds && <><path d="M40 135 V262 M240 135 V262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="254" x2="239" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dw && <><path d="M242 135 V262 M354 135 V262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="243" y1="254" x2="353" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.vs && <><line x1="250" y1="34" x2="250" y2="86" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.ns} x={134} y={84} anchor="middle" /><Sym s={l.nw} x={298} y={118} anchor="middle" /><Sym s={l.ds} x={140} y={248} anchor="middle" /><Sym s={l.dw} x={298} y={248} anchor="middle" /><Sym s={l.vs} x={258} y={50} /></g>
+</svg>

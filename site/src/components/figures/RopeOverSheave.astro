@@ -1,0 +1,20 @@
+---
+/** Rope that runs over a sheave. Slots: D, d, S, l. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 270" role="img" aria-label="A rope runs over a grooved wheel and is pulled at both ends.">
+  <Defs />
+  <circle cx="200" cy="110" r="62" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="200" cy="110" r="8" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M130 230 V110 A70 70 0 0 1 270 110 V230" fill="none" stroke="#4d5b61" stroke-width="12" />
+  <path d="M130 228 V110 A70 70 0 0 1 270 110 V228" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="4 5" />
+  <line x1="130" y1="234" x2="130" y2="266" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="270" y1="234" x2="270" y2="266" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.D && <><line x1="139" y1="110" x2="261" y2="110" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M124 180 V196 M136 180 V196" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="100" y1="188" x2="123" y2="188" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="160" y1="188" x2="137" y2="188" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={222} y={104} /><Sym s={l.d} x={94} y={192} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.S} x={120} y={256} anchor="end" /><Sym s={l.S} x={282} y={256} /></g>
+</svg>

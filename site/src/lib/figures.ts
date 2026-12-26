@@ -10,7 +10,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'air-line-fittings' | 'air-tube-straight' | 'vacuum-line-to-cup' | 'air-ring-main' | 'air-pressure-regulator' | 'pilot-line' | 'booster-and-tank' | 'suction-cup-pattern' | 'bernoulli-gripper' | 'air-cylinder' | 'spring-return-cylinder' | 'rodless-cylinder-load' | 'air-with-oil-brake' | 'air-muscle' | 'heater-in-oil' | 'pipe-flow-profile' | 'pump-suction-line' | 'bent-hydraulic-tube' | 'tube-between-clamps' | 'hose-with-bend' | 'hose-bows-out' | 'hose-end-fittings' | 'burst-hose' | 'oil-tank-level' | 'oil-tank-wall' | 'oil-line-wave' | 'axis-stops-beside' | 'closed-circuit-cylinder' | 'load-pulls-ahead' | 'ramp-and-swing' | 'press-prefill' | 'pump-to-cylinder' | 'load-cycle' | 'two-pistons-pascal' | 'pipe-that-stretches' | 'line-with-accumulator' | 'gas-suspension' | 'accumulator-outflow' | 'swash-plate-pump' | 'piston-on-swash-plate' | 'slipper-oil-film' | 'bent-axis-pump' | 'radial-piston-pump' | 'eccentric-screw-pump' | 'winch-drum' | 'hand-pump-lifts' | 'case-drain' | 'shaft-side-load' | 'sound-of-several-pumps' | 'gear-pump' | 'vane-pump' | 'servo-valve-cylinder' | 'three-way-valve-cylinder' | 'open-centre-valve' | 'nozzle-flapper' | 'cartridge-valve' | 'manifold-passages' | 'crossing-bores' | 'direct-relief-valve' | 'pilot-relief-valve' | 'flow-control-valve' | 'cylinders-run-apart' | 'jet-at-spool-edge' | 'spool-with-solenoid' | 'narrow-bore-flow' | 'short-hole-flow' | 'flat-gap-flow' | 'gap-around-spool' | 'oil-between-round-plates' | 'tapered-spool' | 'spool-opening' | 'spool-notches' | 'poppet-openings' | 'cylinder-pin-loads' | 'cushion-with-orifice' | 'cushion-with-gap' | 'cylinder-on-arm' | 'scissor-lift' | 'lifting-arm-pivots' | 'cylinders-in-series' | 'rod-with-thread' | 'piston-on-rod' | 'trunnion-mount' | 'rod-side-load' | 'cylinder-ports' | 'cylinder-buckles' | 'rod-pushed-off-centre' | 'stop-tube' | 'barrel-wall-stress' | 'barrel-grows' | 'head-with-flange' | 'tie-rod-cylinder' | 'head-screwed-in' | 'head-held-by-ring' | 'head-held-by-wire' | 'plunger-and-double-rod' | 'tandem-cylinder' | 'pressure-booster' | 'cylinder-friction' | 'cylinder-sinks' | 'cylinder-volumes' | 'liquid-sloshes' | 'vessel-raised' | 'vessel-lifted-level' | 'weld-offset-and-peak' | 'stress-in-shells' | 'clad-plate' | 'vessel-on-two-saddles' | 'saddle-pushed-sideways' | 'skirt-below-vessel' | 'base-ring-and-bolts' | 'cone-skirt' | 'vessel-on-legs' | 'column-in-wind' | 'vortices-behind-column' | 'strakes-on-column' | 'tray-on-beam' | 'jacket-closed-at-end' | 'jacket-around-nozzle' | 'half-pipe-on-shell' | 'jacketed-pipe-moves' | 'ribbon-wound-shell' | 'double-cone-ring' | 'threaded-end-cover' | 'split-ring-closure' | 'neighbour-openings' | 'holes-in-slanted-rows' | 'nozzle-with-reinforcement' | 'box-vessel-ribs' | 'head-and-shell-joint' | 'shell-grows' | 'cap-welded-to-shell' | 'dome-bolted-cover' | 'slanted-cone' | 'cone-cut-from-plate' | 'forged-neck-closure' | 'flange-turned-inward' | 'flat-cover-with-nozzle' | 'oval-cover' | 'plate-held-at-edges' | 'cover-with-ribs' | 'box-vessel-section' | 'stays-in-plate' | 'cylinder-wall-pressure' | 'vessel-side-view' | 'thickness-made-up' | 'head-pressed-from-plate' | 'dished-head-heights' | 'vessel-centre-of-gravity' | 'shell-joint-errors' | 'plate-is-rolled' | 'sphere-pressed-from-outside' | 'head-pressed-from-outside' | 'cylinder-pressed' | 'cone-pressed-from-outside' | 'ring-on-shell' | 'taper-between-plates' | 'floating-head-cover' | 'split-backing-ring' | 'tube-pulled-from-sheet' | 'fouled-tube-wall' | 'tube-that-vibrates' | 'sound-in-tube-bank' | 'finned-tube-bank' | 'flow-across-tubes' | 'segmental-baffle-face' | 'shell-side-streams' | 'exchanger-nozzle-losses' | 'film-on-cold-surface' | 'boiling-tube-bundle' | 'air-cooled-bundle' | 'chevron-plate' | 'offset-strip-fins' | 'plate-fin-passage' | 'annulus-of-double-pipe' | 'stirred-heated-vessel' | 'warm-tank-losses' | 'immersion-heater-legs' | 'tube-in-baffles' | 'shell-with-fixed-tubes' | 'tubesheet-under-pressure' | 'tubesheet-allowances' | 'tube-bundle-circle' | 'tube-hole-ligament' | 'baffle-gaps' | 'tie-rod-with-spacers' | 'partition-in-channel' | 'nozzle-with-impingement' | 'channel-cover-bends' | 'miter-bend-cut' | 'branch-with-pad' | 'branch-pressure-area' | 'closed-pipe-heated' | 'corroded-wall-profile' | 'wall-loss-over-years' | 'column-starts-to-flow' | 'surge-tank' | 'relief-outlet-pipe' | 'flare-heat' | 'bellows-pushes-anchors' | 'machine-nozzle-loads' | 'wind-on-pipe' | 'letdown-noise' | 'pipe-support-share' | 'pipe-shoe-slides' | 'guides-beside-bellows' | 'riser-on-supports' | 'pipe-on-saddle-angle' | 'bend-thrust-block' | 'restrained-bend-length' | 'pipe-in-soil' | 'buried-pipe-moves' | 'pipe-lifts-out' | 'pipe-pulled-underground' | 'control-valve-reducers' | 'orifice-plate-flow' | 'venturi-meter-flow' | 'gas-pipeline-pack' | 'two-phase-pipe' | 'two-phase-slope' | 'slug-hits-bend' | 'buried-warm-pipe' | 'bare-parts-of-line' | 'pipe-tee-flows' | 'system-and-pump' | 'system-curve-only' | 'equal-pumps-together' | 'duct-and-annulus' | 'tank-drains-by-pipe' | 'coiled-pipe' | 'leak-through-hole' | 'affinity-of-pump' | 'impeller-kinds' | 'pump-intake-depth' | 'bolt-head-punching' | 'long-bolted-joint' | 'bolts-pulled-and-bent' | 'clevis-pin' | 'lug-with-pin' | 'hub-flange-section' | 'column-base-moment' | 'double-fillet-tee' | 'fillets-along-and-across' | 'butt-weld-shrinks' | 'nozzle-weld-areas' | 'rounded-stress-strain' | 'tube-in-torsion' | 'bolt-holes-along-force' | 'tube-under-point-load' | 'fire-curves' | 'fire-protected-section' | 'hot-bar-elongation' | 'hot-member' | 'hot-composite-beam' | 'hot-steel-factors' | 'fire-room' | 'bowed-beam-column' | 'moment-line-shapes' | 'beam-column-forces' | 'stress-at-a-point' | 'tube-end-moments' | 'thin-web-beam-column' | 'truss-joint-moment' | 'tee-brace-end' | 'notional-loads-frame' | 'pitched-portal-sway' | 'plane-frame-nodes' | 'torsional-brace' | 'bracing-truss-from-above' | 'splice-kink-force' | 'hinge-side-support' | 'sheeting-holds-beam' | 'bracing-panel-forces' | 'girder-pair-buckling' | 'deck-overhang-bracket' | 'girder-pressed-web' | 'flange-size-change' | 'fly-brace' | 'tapered-pressed-member' | 'filled-tube-column' | 'encased-column' | 'column-load-entry' | 'girder-over-pier' | 'girder-stages' | 'curved-stud-girder' | 'deck-cast-stages' | 'deck-bars-over-pier' | 'plate-filled-wall' | 'coupling-beam-walls' | 'coupled-walls' | 'wall-element-forces' | 'missile-on-wall' | 'composite-beam-plates' | 'composite-beam-hogging' | 'composite-floor-width' | 'slab-shear-planes' | 'stud-in-rib' | 'studs-along-beam' | 'stud-row-pitch' | 'composite-force-pair' | 'composite-deck-beam' | 'wet-concrete-beam' | 'deck-slab-section' | 'deck-slab-test' | 'slab-local-load' | 'composite-beam-opening' | 'crane-stepped-column' | 'tie-with-holes' | 'tie-length' | 'part-joined-section' | 'threaded-rod' | 'sagging-rod' | 'tie-plates-member' | 'one-leg-angle-strut' | 'slender-round-column' | 'double-angle-strut' | 'short-pressed-column' | 'twisting-column' | 'effective-h-column' | 'truss-member-lengths' | 'crossed-diagonals' | 'laced-column' | 'laced-column-section' | 'battened-column' | 'lattice-beam-column' | 'leaning-columns' | 'self-loaded-column' | 'mid-braced-column' | 'driven-h-pile' | 'blast-side-column' | 'cable-strand' | 'hanging-cable' | 'stay-cable' | 'channel-section-dims' | 'i-and-channel-dims' | 'angle-section-dims' | 'tee-section-dims' | 'plate-built-section' | 'principal-axes' | 'thin-wall-torsion' | 'warping-shapes' | 'shear-centre-axes' | 'unequal-i-section' | 'cover-plated-i' | 'tapered-i-member' | 'section-kern-force' | 'bar-grating-parts' | 'painted-outline' | 'plate-parts' | 'long-beam-on-soil' | 'simple-beam-results' | 'continuous-beam-results' | 'wheels-on-span' | 'influence-line' | 'stepped-beam' | 'shear-deflection' | 'semi-rigid-beam' | 'arc-beam' | 'beam-collapse' | 'portal-collapse' | 'hinge-segment' | 'beam-seat-plate' | 'sloped-purlin' | 'box-with-overhangs' | 'tub-shear-flow' | 'flange-net-holes' | 'king-post' | 'blast-beam' | 'inclined-blast' | 'beam-chord-rotation' | 'brick-lintel' | 'runway-wheel-forces' | 'runway-girder-section' | 'surge-girder' | 'trolley-on-flange' | 'rail-clips' | 'beam-between-braces' | 'strength-over-length' | 'flange-ripple' | 'weak-axis-bending' | 'tee-in-bending' | 'bar-in-bending' | 'unsymmetrical-bending' | 'moment-quarter-points' | 'section-stress-blocks' | 'moment-with-shear' | 'two-way-bending' | 'web-shear-flow' | 'bottom-flange-support' | 'beam-brace-plan' | 'cantilever-sideways' | 'fork-beam' | 'fork-beam-tapered' | 'haunch-restraint' | 'leg-in-shear' | 'tube-in-shear' | 'i-section-shear-torsion' | 'twisted-beam' | 'flange-into-web' | 'open-stiffener-twist' | 'girder-proportions' | 'girder-cover-plate' | 'tub-stiffened-flange' | 'beam-web-opening' | 'cellular-beam' | 'corrugated-web-girder' | 'tub-pier-diaphragm' | 'tub-distortion' | 'orthotropic-deck-ribs' | 'curved-flange-cutting' | 'growing-crack' | 'blast-door-plate' | 'door-plate-stiffener' | 'fragment-on-plate' | 'gate-skin-plate' | 'wall-panel-pressure' | 'girder-local-load' | 'rail-wheel-local-load' | 'beam-opposed-forces' | 'web-sidesway' | 'beam-end-bearing' | 'flange-pulled' | 'bearing-stiffeners' | 'rigid-end-post' | 'compressed-plate-panel' | 'girder-web-panel' | 'girder-web-tension' | 'girder-web-stiffened' | 'tapered-web-panel' | 'effective-i-section' | 'hybrid-girder' | 'shear-lag-flange' | 'deck-diaphragm' | 'deck-diaphragm-perforated' | 'deck-diaphragm-cellular' | 'deck-diaphragm-fill' | 'deck-cover-plate' | 'double-skin-panel' | 'deck-edge-load' | 'stressed-skin-roof' | 'floor-diaphragm' | 'sheeting-spans' | 'purlin-overlaps' | 'sag-rods' | 'roof-purlin' | 'wall-girt' | 'purlin-under-sheet' | 'purlin-roof-anchor' | 'stud-wall-wind' | 'veneer-stud-wall' | 'box-header' | 'l-header' | 'sheathed-shear-wall' | 'shear-wall-openings' | 'strap-braced-wall' | 'strap-wall-column' | 'strap-end-connection' | 'strap-wall-anchor' | 'joist-floor-comfort' | 'sway-frame-load' | 'bolted-moment-frame' | 'truss-web-eccentric' | 'thin-gusset-plate' | 'coped-heel' | 'effective-lipped-channel' | 'thin-column' | 'thin-beam-sideways' | 'web-crippling' | 'web-crippling-hole' | 'thin-web-shear' | 'sheet-screw' | 'sheet-to-wood' | 'sheet-over-insulation' | 'sheet-bolt-pattern' | 'staggered-tear' | 'arc-spot-weld' | 'deck-side-lap' | 'thin-sheet-welds' | 'bent-corner' | 'flange-curling' | 'thin-tube' | 'stud-in-track' | 'joist-bearing-stiffener' | 'built-up-i' | 'brace-forces' | 'lipped-channel-section' | 'distortional-buckling' | 'thin-section-modes' | 'holed-member-modes' | 'effective-width-inner' | 'effective-width-gradient' | 'effective-width-outer' | 'effective-width-hole' | 'flange-lip-spring' | 'intermediate-stiffener' | 'stiffened-flange' | 'stiffened-lipped-flange' | 'trapezoidal-flange' | 'eyebar' | 'chord-gusset-splice' | 'gusset-shear-plane' | 'elastomeric-bearing' | 'pot-bearing' | 'spherical-bearing' | 'disc-bearing' | 'bearing-anchor-rods' | 'bridge-bolted-joint' | 'flange-web-weld' | 'crack-splice-plates' | 'connection-angle-bend' | 'double-nut-base' | 'lost-column-joint' | 'double-tee-joint' | 'slotted-web-joint' | 'cast-bracket-joint' | 'flange-holes-hinge' | 'semi-rigid-joint' | 'flange-angle-joint' | 'hole-fatigue' | 'gusset-fold' | 'strut-splice' | 'beam-splice' | 'column-splice-storey' | 'partial-weld-splice' | 'seated-beam' | 'base-shear' | 'shear-lug' | 'base-rotation' | 'embedded-base' | 'roller-bearing' | 'cube-stresses' | 'plate-net-bending' | 'ribbed-tube-flange' | 'tube-end-plate' | 'plate-on-hss' | 'tube-k-joint' | 'tube-t-joint' | 'moment-rotation' | 'joint-springs' | 'panel-zone' | 'column-flange-force' | 'flange-couple' | 'bolted-flange-plates' | 'welded-moment-joint' | 'extended-end-plate' | 'dog-bone' | 'frame-end-plate' | 'haunched-joint' | 'uniform-force' | 'whitmore-section' | 'truss-gusset' | 'shear-lag' | 'floor-frame-steel' | 'floor-bay-beams' | 'beam-lateral-braces' | 'truss-sag' | 'masonry-triangle' | 'silo-wall-pressure' | 'pipe-rack-loads' | 'stepped-bent-crane' | 'tapered-frame' | 'tapered-member' | 'frame-member-tolerances' | 'tower-sway-accel' | 'falsework-overturning' | 'joint-restrainers' | 'column-steel-jacket' | 'ductile-end-frame' | 'crack-stop-hole' | 'buried-steel-pipe' | 'high-mast' | 'tunnel-rib' | 'blast-frame' | 'open-web-joist' | 'building-ties' | 'guide-rail' | 'utility-pole' | 'miter-gate' | 'cantilever-column' | 'bridge-wind-section' | 'girder-bridge-section' | 'truck-on-span' | 'bridge-wind' | 'curved-girders-plan' | 'truck-in-curve' | 'curved-single-girder' | 'tub-girder-lateral' | 'cross-frame' | 'curved-girder-lift' | 'bearing-movement' | 'deck-joint' | 'skewed-support' | 'damaged-member' | 'vee-heat' | 'jacked-column' | 'flange-jacking' | 'falsework-beam' | 'steel-post-section' | 'chevron-beam' | 'ebf-link' | 'steel-plate-wall' | 'truss-moment-frame' | 'buckling-restrained-brace' | 'beam-end-hinges' | 'strong-column-joint' | 'lead-rubber-bearing' | 'friction-pendulum' | 'temperature-block' | 'beam-deflection-parts' | 'gable-drift' | 'ponding-roof' | 'truss-panels' | 'brace-eccentricity' | 'vierendeel-girder' | 'space-grid' | 'portal-moments' | 'substitute-frame' | 'portal-method' | 'linked-columns' | 'storey-racking' | 'floor-plate-panel' | 'industrial-stairs' | 'fixed-ladder' | 'steel-platform' | 'lifting-spreader' | 'pinned-plate' | 'two-leg-sling' | 'lift-points-plan' | 'beam-two-slings' | 'steel-stack' | 'lattice-tower-panel' | 'vortex-shedding' | 'equipment-legs' | 'sign-on-post' | 'solar-table' | 'scaffold-upright' | 'pallet-rack-sway' | 'suspension-cable' | 'section-tolerances' | 'bent-member' | 'guyed-column' | 'transport-size' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'braced-column' | 'fire-section' | 'fire-slab' | 'deep-beam-opening' | 'factory-bent' | 'silo-opening' | 'slab-with-hole' | 'tall-building-size' | 'fastener-embedment' | 'shear-and-torsion' | 'aac-panel' | 'buried-tank' | 'valve-behind-pump' | 'pump-bypass' | 'pump-above-water' | 'npsh-two-speeds' | 'pumps-in-series' | 'pump-gauges' | 'radial-impeller' | 'screw-rotors' | 'cone-valve' | 'peristaltic-pump' | 'deep-well-jet' | 'radial-turbine' | 'axial-fan' | 'recycle-valve-loop' | 'irrigation-pump' | 'vacuum-pipe' | 'blanking-forces' | 'slanted-punch' | 'nested-blanks' | 'punch-column' | 'cavity-shrink' | 'flash-land' | 'billet-to-forging' | 'saw-cuts' | 'hobbing' | 'hob-feed-marks' | 'gear-shaping' | 'milled-helix' | 'grinding-speeds' | 'surface-grinding' | 'wheel-burst' | 'part-size-chain' | 'chip-conveyor' | 'blank-and-bends' | 'ecm-gap-flow' | 'beam-cut' | 'roll-passes' | 'simple-shapes' | 'casting-shapes' | 'turning-passes' | 'facing-cut' | 'orthogonal-cut' | 'mill-engagement' | 'mill-travel' | 'slab-milling' | 'drilling-forces' | 'form-tap' | 'tap-chamfer' | 'thread-turning' | 'change-gears' | 'pad-design' | 'biaxial-zero-line' | 'polygon-base' | 'soft-edge-slab' | 'octagon-tower' | 'saddle-piers' | 'sphere-ring-base' | 'm-shell-base' | 'ring-slab' | 'pile-bend-depth' | 'piles-to-layers' | 'cap-design' | 'block-six-ways' | 'open-pit' | 'counterfort-wall' | 'slip-circle' | 'crane-bridge-box' | 'crane-fly-jib' | 'crane-superlift' | 'crane-tele-shift' | 'crane-tele-links' | 'guy-rope-sag' | 'crane-box-distort' | 'crane-four-trusses' | 'crane-vierendeel' | 'crane-trolley-grid' | 'crane-bridge-grid' | 'crane-leg-shapes' | 'crane-jack-frame' | 'crane-turntable' | 'crane-crossed-portal' | 'crane-portal-sway' | 'crane-ball-raceway' | 'crane-climb-cage' | 'alu-angle-row' | 'alu-weak-section' | 'alu-thin-open' | 'alu-u-section' | 'alu-torsion-strut' | 'alu-three-sheets' | 'alu-perforated' | 'alu-effective-section' | 'alu-haz-plate' | 'alu-stiff-shell' | 'alu-round-gusset' | 'alu-oxide-film' | 'alu-pits' | 'alu-sheet-bend' | 'alu-bow-twist' | 'alu-for-steel' | 'alu-plate-shear' | 'alu-countersunk' | 'alu-stage-coupling' | 'alu-flagpole' | 'alu-bonded-plate' | 'alu-helideck' | 'alu-crack-time' | 'alu-attachment' | 'alu-load-test' | 'alu-notch-angle' | 'alu-outside-column' | 'alu-hall-fire' | 'alu-span-section' | 'alu-two-span-box' | 'alu-three-bent' | 'alu-bending-sides' | 'alu-cut-m-v' | 'span-load-sag' | 'alu-three-span-collapse' | 'alu-moment-rotation' | 'alu-column-unequal' | 'alu-stress-sum' | 'alu-sway-bow' | 'bearing-boundary' | 'internal-clearance' | 'taper-bearing-boundary' | 'adapter-sleeve' | 'plummer-block' | 'ring-corner' | 'bearing-tilt-loads' | 'slewing-ring' | 'rope-over-sheave' | 'rope-section' | 'rope-sling' | 'rope-thimble' | 'lip-seal-seat' | 'rod-seal-groove' | 'relief-groove' | 'stepped-shaft-notch' | 'crank-throw' | 'gear-shaft-check' | 'propeller-shaft' | 'key-seat' | 'spline-hub-section' | 'spiral-pin' | 'e-clip' | 'wire-coil-tension' | 'spring-lean' | 'plain-part-tolerances' | 'shape-tolerances' | 'casting-allowances' | 'vector-loop' | 'forging-allowances' | 'cone-dimensions' | 'thread-ends' | 'press-fit-bending' | 'screw-travel' | 'trapezoidal-thread' | 'buttress-thread' | 'stress-element-plane' | 'notched-bar' | 'notch-stress-depth' | 'tilting-pad-bearing' | 'sector-pads' | 'tilting-sector-pads' | 'bush-oil-groove' | 'hydrostatic-journal' | 'wrapped-bush' | 'flanged-bush' | 'half-shell' | 'bevel-gear-width' | 'accessory-belt' | 'ribbed-pulley-grooves' | 'conveyor-chain' | 'diaphragm-coupling' | 'globoid-cam' | 'face-gear' | 'globoid-worm' | 'basic-rack' | 'gear-axes-parallel' | 'elliptical-gears' | 'contact-marking' | 'gear-pair-load' | 'pinion-off-centre' | 'shared-tooth-force' | 'hardness-below-flank' | 'truck-hits-column' | 'floor-ties' | 'blast-on-building' | 'casting-loads' | 'formwork-pressure' | 'flood-on-wall' | 'breaking-wave' | 'river-pier-flow' | 'layered-floor' | 'slab-load-to-beams' | 'machine-on-slab' | 'earth-behind-wall' | 'strip-load-behind-wall' | 'rain-on-blocked-roof' | 'water-shakes-dam' | 'bar-held-when-heated' | 'unbalanced-machines' | 'storey-with-gravity' | 'quake-storey-forces' | 'quake-off-centre' | 'element-from-centre' | 'plan-irregular' | 'gap-between-buildings' | 'equipment-in-building' | 'equipment-anchors-quake' | 'equipment-on-foot-quake' | 'component-over-two-floors' | 'wall-anchored-to-floor' | 'building-on-isolators' | 'building-rocks-on-soil' | 'building-on-hill-quake' | 'tower-in-quake' | 'open-canopy' | 'wind-friction' | 'sharp-section-in-wind' | 'sphere-in-wind' | 'lattice-in-wind' | 'parallel-trusses-wind' | 'flag-in-wind' | 'tall-building-across-wind' | 'tower-plan-pressures' | 'mode-shape' | 'scaffold-wind' | 'pipe-rack-end-wind' | 'vertical-vessel-wind' | 'horizontal-vessel-wind' | 'air-cooler-wind' | 'pipe-rack-thermal' | 'low-building-zones' | 'cladding-zones' | 'cladding-tributary-area' | 'board-in-wind' | 'free-wall-zones' | 'round-stack-wind' | 'cylinders-in-a-row' | 'two-stacks-in-line' | 'round-bar-in-wind' | 'box-bar-in-wind' | 'plate-in-wind-twists' | 'polygon-bar-in-wind' | 'wind-on-flat-building' | 'wind-on-gable-building' | 'tall-building-in-wind' | 'wind-over-hill' | 'ground-upwind' | 'building-behind-lower-ones' | 'wall-in-strips' | 'wall-zones-plan' | 'roof-zones-plan' | 'duopitch-zones-plan' | 'hipped-zones-plan' | 'wind-on-arched-roof' | 'wind-on-dome' | 'wind-on-parapets' | 'parapet-cladding' | 'wind-off-centre' | 'wind-storey-forces' | 'snow-on-gable' | 'snow-on-gable-uneven' | 'snow-on-arch' | 'snow-arch-one-side' | 'snow-drift-at-step' | 'snow-slides-on-lower-roof' | 'snow-drift-at-projection' | 'snow-in-valley' | 'snow-part-of-beam' | 'snow-half-of-truss' | 'snow-over-eave' | 'snow-guard' | 'snow-in-deep-valley' | 'ice-on-round-member' | 'ice-on-mast' | 'snow-with-solar-panels' | 'air-line-fittings' | 'air-tube-straight' | 'vacuum-line-to-cup' | 'air-ring-main' | 'air-pressure-regulator' | 'pilot-line' | 'booster-and-tank' | 'suction-cup-pattern' | 'bernoulli-gripper' | 'air-cylinder' | 'spring-return-cylinder' | 'rodless-cylinder-load' | 'air-with-oil-brake' | 'air-muscle' | 'heater-in-oil' | 'pipe-flow-profile' | 'pump-suction-line' | 'bent-hydraulic-tube' | 'tube-between-clamps' | 'hose-with-bend' | 'hose-bows-out' | 'hose-end-fittings' | 'burst-hose' | 'oil-tank-level' | 'oil-tank-wall' | 'oil-line-wave' | 'axis-stops-beside' | 'closed-circuit-cylinder' | 'load-pulls-ahead' | 'ramp-and-swing' | 'press-prefill' | 'pump-to-cylinder' | 'load-cycle' | 'two-pistons-pascal' | 'pipe-that-stretches' | 'line-with-accumulator' | 'gas-suspension' | 'accumulator-outflow' | 'swash-plate-pump' | 'piston-on-swash-plate' | 'slipper-oil-film' | 'bent-axis-pump' | 'radial-piston-pump' | 'eccentric-screw-pump' | 'winch-drum' | 'hand-pump-lifts' | 'case-drain' | 'shaft-side-load' | 'sound-of-several-pumps' | 'gear-pump' | 'vane-pump' | 'servo-valve-cylinder' | 'three-way-valve-cylinder' | 'open-centre-valve' | 'nozzle-flapper' | 'cartridge-valve' | 'manifold-passages' | 'crossing-bores' | 'direct-relief-valve' | 'pilot-relief-valve' | 'flow-control-valve' | 'cylinders-run-apart' | 'jet-at-spool-edge' | 'spool-with-solenoid' | 'narrow-bore-flow' | 'short-hole-flow' | 'flat-gap-flow' | 'gap-around-spool' | 'oil-between-round-plates' | 'tapered-spool' | 'spool-opening' | 'spool-notches' | 'poppet-openings' | 'cylinder-pin-loads' | 'cushion-with-orifice' | 'cushion-with-gap' | 'cylinder-on-arm' | 'scissor-lift' | 'lifting-arm-pivots' | 'cylinders-in-series' | 'rod-with-thread' | 'piston-on-rod' | 'trunnion-mount' | 'rod-side-load' | 'cylinder-ports' | 'cylinder-buckles' | 'rod-pushed-off-centre' | 'stop-tube' | 'barrel-wall-stress' | 'barrel-grows' | 'head-with-flange' | 'tie-rod-cylinder' | 'head-screwed-in' | 'head-held-by-ring' | 'head-held-by-wire' | 'plunger-and-double-rod' | 'tandem-cylinder' | 'pressure-booster' | 'cylinder-friction' | 'cylinder-sinks' | 'cylinder-volumes' | 'liquid-sloshes' | 'vessel-raised' | 'vessel-lifted-level' | 'weld-offset-and-peak' | 'stress-in-shells' | 'clad-plate' | 'vessel-on-two-saddles' | 'saddle-pushed-sideways' | 'skirt-below-vessel' | 'base-ring-and-bolts' | 'cone-skirt' | 'vessel-on-legs' | 'column-in-wind' | 'vortices-behind-column' | 'strakes-on-column' | 'tray-on-beam' | 'jacket-closed-at-end' | 'jacket-around-nozzle' | 'half-pipe-on-shell' | 'jacketed-pipe-moves' | 'ribbon-wound-shell' | 'double-cone-ring' | 'threaded-end-cover' | 'split-ring-closure' | 'neighbour-openings' | 'holes-in-slanted-rows' | 'nozzle-with-reinforcement' | 'box-vessel-ribs' | 'head-and-shell-joint' | 'shell-grows' | 'cap-welded-to-shell' | 'dome-bolted-cover' | 'slanted-cone' | 'cone-cut-from-plate' | 'forged-neck-closure' | 'flange-turned-inward' | 'flat-cover-with-nozzle' | 'oval-cover' | 'plate-held-at-edges' | 'cover-with-ribs' | 'box-vessel-section' | 'stays-in-plate' | 'cylinder-wall-pressure' | 'vessel-side-view' | 'thickness-made-up' | 'head-pressed-from-plate' | 'dished-head-heights' | 'vessel-centre-of-gravity' | 'shell-joint-errors' | 'plate-is-rolled' | 'sphere-pressed-from-outside' | 'head-pressed-from-outside' | 'cylinder-pressed' | 'cone-pressed-from-outside' | 'ring-on-shell' | 'taper-between-plates' | 'floating-head-cover' | 'split-backing-ring' | 'tube-pulled-from-sheet' | 'fouled-tube-wall' | 'tube-that-vibrates' | 'sound-in-tube-bank' | 'finned-tube-bank' | 'flow-across-tubes' | 'segmental-baffle-face' | 'shell-side-streams' | 'exchanger-nozzle-losses' | 'film-on-cold-surface' | 'boiling-tube-bundle' | 'air-cooled-bundle' | 'chevron-plate' | 'offset-strip-fins' | 'plate-fin-passage' | 'annulus-of-double-pipe' | 'stirred-heated-vessel' | 'warm-tank-losses' | 'immersion-heater-legs' | 'tube-in-baffles' | 'shell-with-fixed-tubes' | 'tubesheet-under-pressure' | 'tubesheet-allowances' | 'tube-bundle-circle' | 'tube-hole-ligament' | 'baffle-gaps' | 'tie-rod-with-spacers' | 'partition-in-channel' | 'nozzle-with-impingement' | 'channel-cover-bends' | 'miter-bend-cut' | 'branch-with-pad' | 'branch-pressure-area' | 'closed-pipe-heated' | 'corroded-wall-profile' | 'wall-loss-over-years' | 'column-starts-to-flow' | 'surge-tank' | 'relief-outlet-pipe' | 'flare-heat' | 'bellows-pushes-anchors' | 'machine-nozzle-loads' | 'wind-on-pipe' | 'letdown-noise' | 'pipe-support-share' | 'pipe-shoe-slides' | 'guides-beside-bellows' | 'riser-on-supports' | 'pipe-on-saddle-angle' | 'bend-thrust-block' | 'restrained-bend-length' | 'pipe-in-soil' | 'buried-pipe-moves' | 'pipe-lifts-out' | 'pipe-pulled-underground' | 'control-valve-reducers' | 'orifice-plate-flow' | 'venturi-meter-flow' | 'gas-pipeline-pack' | 'two-phase-pipe' | 'two-phase-slope' | 'slug-hits-bend' | 'buried-warm-pipe' | 'bare-parts-of-line' | 'pipe-tee-flows' | 'system-and-pump' | 'system-curve-only' | 'equal-pumps-together' | 'duct-and-annulus' | 'tank-drains-by-pipe' | 'coiled-pipe' | 'leak-through-hole' | 'affinity-of-pump' | 'impeller-kinds' | 'pump-intake-depth' | 'bolt-head-punching' | 'long-bolted-joint' | 'bolts-pulled-and-bent' | 'clevis-pin' | 'lug-with-pin' | 'hub-flange-section' | 'column-base-moment' | 'double-fillet-tee' | 'fillets-along-and-across' | 'butt-weld-shrinks' | 'nozzle-weld-areas' | 'rounded-stress-strain' | 'tube-in-torsion' | 'bolt-holes-along-force' | 'tube-under-point-load' | 'fire-curves' | 'fire-protected-section' | 'hot-bar-elongation' | 'hot-member' | 'hot-composite-beam' | 'hot-steel-factors' | 'fire-room' | 'bowed-beam-column' | 'moment-line-shapes' | 'beam-column-forces' | 'stress-at-a-point' | 'tube-end-moments' | 'thin-web-beam-column' | 'truss-joint-moment' | 'tee-brace-end' | 'notional-loads-frame' | 'pitched-portal-sway' | 'plane-frame-nodes' | 'torsional-brace' | 'bracing-truss-from-above' | 'splice-kink-force' | 'hinge-side-support' | 'sheeting-holds-beam' | 'bracing-panel-forces' | 'girder-pair-buckling' | 'deck-overhang-bracket' | 'girder-pressed-web' | 'flange-size-change' | 'fly-brace' | 'tapered-pressed-member' | 'filled-tube-column' | 'encased-column' | 'column-load-entry' | 'girder-over-pier' | 'girder-stages' | 'curved-stud-girder' | 'deck-cast-stages' | 'deck-bars-over-pier' | 'plate-filled-wall' | 'coupling-beam-walls' | 'coupled-walls' | 'wall-element-forces' | 'missile-on-wall' | 'composite-beam-plates' | 'composite-beam-hogging' | 'composite-floor-width' | 'slab-shear-planes' | 'stud-in-rib' | 'studs-along-beam' | 'stud-row-pitch' | 'composite-force-pair' | 'composite-deck-beam' | 'wet-concrete-beam' | 'deck-slab-section' | 'deck-slab-test' | 'slab-local-load' | 'composite-beam-opening' | 'crane-stepped-column' | 'tie-with-holes' | 'tie-length' | 'part-joined-section' | 'threaded-rod' | 'sagging-rod' | 'tie-plates-member' | 'one-leg-angle-strut' | 'slender-round-column' | 'double-angle-strut' | 'short-pressed-column' | 'twisting-column' | 'effective-h-column' | 'truss-member-lengths' | 'crossed-diagonals' | 'laced-column' | 'laced-column-section' | 'battened-column' | 'lattice-beam-column' | 'leaning-columns' | 'self-loaded-column' | 'mid-braced-column' | 'driven-h-pile' | 'blast-side-column' | 'cable-strand' | 'hanging-cable' | 'stay-cable' | 'channel-section-dims' | 'i-and-channel-dims' | 'angle-section-dims' | 'tee-section-dims' | 'plate-built-section' | 'principal-axes' | 'thin-wall-torsion' | 'warping-shapes' | 'shear-centre-axes' | 'unequal-i-section' | 'cover-plated-i' | 'tapered-i-member' | 'section-kern-force' | 'bar-grating-parts' | 'painted-outline' | 'plate-parts' | 'long-beam-on-soil' | 'simple-beam-results' | 'continuous-beam-results' | 'wheels-on-span' | 'influence-line' | 'stepped-beam' | 'shear-deflection' | 'semi-rigid-beam' | 'arc-beam' | 'beam-collapse' | 'portal-collapse' | 'hinge-segment' | 'beam-seat-plate' | 'sloped-purlin' | 'box-with-overhangs' | 'tub-shear-flow' | 'flange-net-holes' | 'king-post' | 'blast-beam' | 'inclined-blast' | 'beam-chord-rotation' | 'brick-lintel' | 'runway-wheel-forces' | 'runway-girder-section' | 'surge-girder' | 'trolley-on-flange' | 'rail-clips' | 'beam-between-braces' | 'strength-over-length' | 'flange-ripple' | 'weak-axis-bending' | 'tee-in-bending' | 'bar-in-bending' | 'unsymmetrical-bending' | 'moment-quarter-points' | 'section-stress-blocks' | 'moment-with-shear' | 'two-way-bending' | 'web-shear-flow' | 'bottom-flange-support' | 'beam-brace-plan' | 'cantilever-sideways' | 'fork-beam' | 'fork-beam-tapered' | 'haunch-restraint' | 'leg-in-shear' | 'tube-in-shear' | 'i-section-shear-torsion' | 'twisted-beam' | 'flange-into-web' | 'open-stiffener-twist' | 'girder-proportions' | 'girder-cover-plate' | 'tub-stiffened-flange' | 'beam-web-opening' | 'cellular-beam' | 'corrugated-web-girder' | 'tub-pier-diaphragm' | 'tub-distortion' | 'orthotropic-deck-ribs' | 'curved-flange-cutting' | 'growing-crack' | 'blast-door-plate' | 'door-plate-stiffener' | 'fragment-on-plate' | 'gate-skin-plate' | 'wall-panel-pressure' | 'girder-local-load' | 'rail-wheel-local-load' | 'beam-opposed-forces' | 'web-sidesway' | 'beam-end-bearing' | 'flange-pulled' | 'bearing-stiffeners' | 'rigid-end-post' | 'compressed-plate-panel' | 'girder-web-panel' | 'girder-web-tension' | 'girder-web-stiffened' | 'tapered-web-panel' | 'effective-i-section' | 'hybrid-girder' | 'shear-lag-flange' | 'deck-diaphragm' | 'deck-diaphragm-perforated' | 'deck-diaphragm-cellular' | 'deck-diaphragm-fill' | 'deck-cover-plate' | 'double-skin-panel' | 'deck-edge-load' | 'stressed-skin-roof' | 'floor-diaphragm' | 'sheeting-spans' | 'purlin-overlaps' | 'sag-rods' | 'roof-purlin' | 'wall-girt' | 'purlin-under-sheet' | 'purlin-roof-anchor' | 'stud-wall-wind' | 'veneer-stud-wall' | 'box-header' | 'l-header' | 'sheathed-shear-wall' | 'shear-wall-openings' | 'strap-braced-wall' | 'strap-wall-column' | 'strap-end-connection' | 'strap-wall-anchor' | 'joist-floor-comfort' | 'sway-frame-load' | 'bolted-moment-frame' | 'truss-web-eccentric' | 'thin-gusset-plate' | 'coped-heel' | 'effective-lipped-channel' | 'thin-column' | 'thin-beam-sideways' | 'web-crippling' | 'web-crippling-hole' | 'thin-web-shear' | 'sheet-screw' | 'sheet-to-wood' | 'sheet-over-insulation' | 'sheet-bolt-pattern' | 'staggered-tear' | 'arc-spot-weld' | 'deck-side-lap' | 'thin-sheet-welds' | 'bent-corner' | 'flange-curling' | 'thin-tube' | 'stud-in-track' | 'joist-bearing-stiffener' | 'built-up-i' | 'brace-forces' | 'lipped-channel-section' | 'distortional-buckling' | 'thin-section-modes' | 'holed-member-modes' | 'effective-width-inner' | 'effective-width-gradient' | 'effective-width-outer' | 'effective-width-hole' | 'flange-lip-spring' | 'intermediate-stiffener' | 'stiffened-flange' | 'stiffened-lipped-flange' | 'trapezoidal-flange' | 'eyebar' | 'chord-gusset-splice' | 'gusset-shear-plane' | 'elastomeric-bearing' | 'pot-bearing' | 'spherical-bearing' | 'disc-bearing' | 'bearing-anchor-rods' | 'bridge-bolted-joint' | 'flange-web-weld' | 'crack-splice-plates' | 'connection-angle-bend' | 'double-nut-base' | 'lost-column-joint' | 'double-tee-joint' | 'slotted-web-joint' | 'cast-bracket-joint' | 'flange-holes-hinge' | 'semi-rigid-joint' | 'flange-angle-joint' | 'hole-fatigue' | 'gusset-fold' | 'strut-splice' | 'beam-splice' | 'column-splice-storey' | 'partial-weld-splice' | 'seated-beam' | 'base-shear' | 'shear-lug' | 'base-rotation' | 'embedded-base' | 'roller-bearing' | 'cube-stresses' | 'plate-net-bending' | 'ribbed-tube-flange' | 'tube-end-plate' | 'plate-on-hss' | 'tube-k-joint' | 'tube-t-joint' | 'moment-rotation' | 'joint-springs' | 'panel-zone' | 'column-flange-force' | 'flange-couple' | 'bolted-flange-plates' | 'welded-moment-joint' | 'extended-end-plate' | 'dog-bone' | 'frame-end-plate' | 'haunched-joint' | 'uniform-force' | 'whitmore-section' | 'truss-gusset' | 'shear-lag' | 'floor-frame-steel' | 'floor-bay-beams' | 'beam-lateral-braces' | 'truss-sag' | 'masonry-triangle' | 'silo-wall-pressure' | 'pipe-rack-loads' | 'stepped-bent-crane' | 'tapered-frame' | 'tapered-member' | 'frame-member-tolerances' | 'tower-sway-accel' | 'falsework-overturning' | 'joint-restrainers' | 'column-steel-jacket' | 'ductile-end-frame' | 'crack-stop-hole' | 'buried-steel-pipe' | 'high-mast' | 'tunnel-rib' | 'blast-frame' | 'open-web-joist' | 'building-ties' | 'guide-rail' | 'utility-pole' | 'miter-gate' | 'cantilever-column' | 'bridge-wind-section' | 'girder-bridge-section' | 'truck-on-span' | 'bridge-wind' | 'curved-girders-plan' | 'truck-in-curve' | 'curved-single-girder' | 'tub-girder-lateral' | 'cross-frame' | 'curved-girder-lift' | 'bearing-movement' | 'deck-joint' | 'skewed-support' | 'damaged-member' | 'vee-heat' | 'jacked-column' | 'flange-jacking' | 'falsework-beam' | 'steel-post-section' | 'chevron-beam' | 'ebf-link' | 'steel-plate-wall' | 'truss-moment-frame' | 'buckling-restrained-brace' | 'beam-end-hinges' | 'strong-column-joint' | 'lead-rubber-bearing' | 'friction-pendulum' | 'temperature-block' | 'beam-deflection-parts' | 'gable-drift' | 'ponding-roof' | 'truss-panels' | 'brace-eccentricity' | 'vierendeel-girder' | 'space-grid' | 'portal-moments' | 'substitute-frame' | 'portal-method' | 'linked-columns' | 'storey-racking' | 'floor-plate-panel' | 'industrial-stairs' | 'fixed-ladder' | 'steel-platform' | 'lifting-spreader' | 'pinned-plate' | 'two-leg-sling' | 'lift-points-plan' | 'beam-two-slings' | 'steel-stack' | 'lattice-tower-panel' | 'vortex-shedding' | 'equipment-legs' | 'sign-on-post' | 'solar-table' | 'scaffold-upright' | 'pallet-rack-sway' | 'suspension-cable' | 'section-tolerances' | 'bent-member' | 'guyed-column' | 'transport-size' | 'frame-end-column' | 'holed-flange' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
   | 'con-storey-shortening' | 'con-span-bars' | 'con-equivalent-column' | 'con-chord-floor' | 'con-boundary-wall' | 'con-joint-pull' | 'con-standard-hooks' | 'con-tension-area' | 'con-weak-floor' | 'con-fibre-crack' | 'con-fibre-cube' | 'con-load-test' | 'con-old-storey' | 'con-shear-keys' | 'con-sleeve-row' | 'con-tendon-column' | 'con-tendon-joint' | 'con-rocking-joint' | 'con-tower-section' | 'con-warm-wall' | 'con-pipe-rack' | 'con-dome-load' | 'con-external-tee' | 'con-mesh-lap' | 'con-flat-moments' | 'con-flat-frame' | 'con-load-width' | 'con-stud-rings' | 'con-twist-strip' | 'con-long-building' | 'con-prestress-end' | 'con-cut-bars' | 'con-headed-bar' | 'con-age-steps' | 'con-facade-panel' | 'con-box-frame' | 'con-core-batch' | 'con-void-slab' | 'con-tube-panel' | 'con-tube-bending' | 'con-void-panel' | 'con-shaped-column' | 'con-shaped-shear' | 'con-shaped-kinds' | 'con-shaped-joint' | 'con-silo-wall' | 'con-cone-hopper' | 'con-silo' | 'con-dome' | 'con-ribbed-shell' | 'con-ring-columns' | 'con-lost-column' | 'con-removed-column' | 'con-wall-brace' | 'con-jacketed-beam' | 'con-angle-column' | 'con-glued-bar' | 'con-external-tendon' | 'con-wrapped-column' | 'con-top-sway' | 'con-performance' | 'con-tower-tips' | 'con-shored-floors' | 'con-storey-frame' | 'con-frame-drift' | 'con-yield-fan' | 'con-hillerborg-strips' | 'con-stepped-bent' | 'con-hollow-core' | 'con-ribbed-slab' | 'con-fire-zones' | 'con-fire-moments' | 'con-near-load' | 'con-beam-cross' | 'con-crack-points' | 'con-bar-ends' | 'con-fatigue-curve' | 'con-head-punching' | 'con-braced-building' | 'con-half-joint' | 'con-strut-tie-beam' | 'con-staggered-laps' | 'con-bar-bend' | 'con-bearing-length' | 'con-tee-fatigue' | 'con-stair-beams' | 'con-folded-stair' | 'con-slab-opening' | 'con-floor-shares' | 'con-i-column' | 'con-lap-bundle' | 'con-bent-anchors' | 'con-batch-tension' | 'con-curved-tendon' | 'con-least-steel' | 'con-web-stress' | 'con-transfer-floor' | 'con-floor-beam' | 'con-transfer-column' | 'con-short-legs' | 'con-coupled-walls' | 'con-flat-slab-walls' | 'con-core-frame' | 'con-transfer-beam' | 'con-transfer-ratio' | 'con-flat-beam-joint' | 'con-hidden-beam' | 'con-cantilever-bars' | 'con-bar-cut-off' | 'con-deep-mesh' | 'con-deep-hangers' | 'con-flat-beam' | 'con-canopy-beam' | 'con-edge-top-bars' | 'con-web-bars' | 'con-two-way-shear' | 'con-wall-bending' | 'con-lowered-moments' | 'con-diagonal-bars' | 'con-wall-hole' | 'con-falling-curve' | 'con-confined-core' | 'con-strain-parts' | 'con-held-shrinkage' | 'con-outer-cover' | 'con-chloride-depth' | 'con-floor-shortens' | 'con-ring-section' | 'con-bent-up-bars' | 'con-kinked-beam' | 'con-box-torsion' | 'con-workshop-bent' | 'con-prestress-tee' | 'con-prestress-tee-height' | 'con-fire-column' | 'con-hot-factors' | 'con-hot-heat' | 'con-isotherm' | 'con-tank-crack' | 'con-restrained-wall' | 'con-mix-parts' | 'con-mix-aggregate' | 'con-cube-results' | 'con-enlarged-beam' | 'con-jacketed-column' | 'con-glued-plate' | 'con-fibre-beam' | 'con-fibre-strips' | 'con-round-tank' | 'con-flat-tank-wall' | 'con-formwork-ties' | 'con-shoring-post' | 'con-drift-limit' | 'con-tall-weight' | 'con-soft-storey' | 'con-weak-storey' | 'con-tower-twist' | 'con-tower-base' | 'con-topped-beam' | 'con-topping-joint' | 'con-mould-lift' | 'con-lift-points' | 'con-handling-stress' | 'con-slab-bar-spacing' | 'con-two-way-slab' | 'con-flat-slab-strips' | 'con-punching-perimeter-en' | 'con-punching-links' | 'con-integrity-bars' | 'con-grid-beams' | 'con-stair-slab' | 'con-cantilever-slab' | 'con-prestress-bending' | 'con-unbonded-beam' | 'con-prestress-shear' | 'con-anchor-spiral' | 'con-end-splitting' | 'con-net-stress' | 'con-prestress-crack' | 'con-camber' | 'con-tendon-count' | 'con-tendon-jack' | 'con-slip-line' | 'con-duct-friction' | 'con-loss-time' | 'con-shortening' | 'con-loss-stack' | 'con-tendon-stretch' | 'con-tendon-profile' | 'con-transfer' | 'con-secondary-moment' | 'con-prestress-section' | 'con-lifting' | 'con-span-moments' | 'con-flat-strips' | 'con-mean-curve' | 'con-design-curves' | 'con-strength-age' | 'con-creep' | 'con-shrinkage' | 'con-floor-ties' | 'con-lean-column' | 'con-biaxial' | 'con-flange-shear' | 'con-tension-shift' | 'con-cracked-section' | 'con-span-depth' | 'con-corbel-strut' | 'con-node-kinds' | 'con-bottle-strut' | 'con-bond-length' | 'con-interface' | 'con-joint' | 'con-joint-plan' | 'con-joint-ties' | 'con-joint-bars' | 'con-corbel' | 'con-lap-zone' | 'con-bar-row' | 'con-bar-swap' | 'con-wall-section' | 'con-wall-shear' | 'con-wall-joint' | 'con-wall-buckle' | 'con-wall-zone' | 'con-wall-ends' | 'con-wall-bars' | 'con-coupling-beam' | 'con-wall-openings' | 'con-dual-system' | 'con-wall-plan' | 'con-tied-column' | 'con-spiral-column' | 'con-column-length' | 'con-column-area' | 'con-column-bow' | 'con-storey-sway' | 'con-eccentric' | 'con-force-moment' | 'con-tension-member' | 'con-column-shear' | 'con-frame-joint' | 'con-quake-column' | 'con-dense-ties' | 'con-stress-curve' | 'con-redistribution' | 'con-deep-beam' | 'con-floor-swing' | 'con-quake-beam' | 'con-dense-stirrups' | 'con-slab-ways' | 'con-slab-bars' | 'con-yield-lines' | 'con-slab-share' | 'con-column-head' | 'con-punching' | 'con-punch-moment'
   | 'con-tee-slab' | 'con-tee-stress' | 'con-strains' | 'con-bar-gaps' | 'con-side-bars' | 'con-web-crush' | 'con-stirrups' | 'con-hanger' | 'con-torsion-parts' | 'con-torsion-cage' | 'con-torsion-bars' | 'con-crack-width' | 'con-stiffness' | 'con-deflection'
   | 'alu-screw-chase' | 'alu-angle-beam' | 'alu-beam-brace'
@@ -7175,6 +7175,2886 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'bernoulli-gripper', title: 'Gripper that holds without touching',
     labels: { D: 'D', d: 'd', h: 'h', Q: 'Q_N', F: 'F', m: 'm' },
     caption: 'The air rushes out through the thin gap and its pressure falls there. The air below pushes the part up, but the stream keeps it from touching.',
+  },
+  'mechanical/L-5104': {
+    figure: 'snow-on-gable', title: 'Snow on a gable roof',
+    labels: { a1: 'α_1', a2: 'α_2', p1: 's_1', p2: 's_2' },
+    caption: 'The steeper the slope, the less snow stays on it. In a second case only half of the load lies on one of the two slopes.',
+  },
+  'mechanical/L-5002': {
+    figure: 'snow-on-gable', title: 'Snow on a roof',
+    labels: { a1: 'θ', W: 'W', pt: 'p_f' },
+    caption: 'The load is given per area of the plan, not along the slope. On a low slope it may not fall below a minimum.',
+  },
+  'mechanical/L-5008': {
+    figure: 'snow-on-gable-uneven', title: 'Snow blown over the ridge',
+    labels: { a1: 'θ', p1: 'p_wind', p2: 'p_lee', W: 'W' },
+    caption: 'The wind takes snow from one slope and drops it behind the ridge. So the leeward slope carries more.',
+  },
+  'mechanical/L-5202': {
+    figure: 'snow-on-gable', title: 'Snow on a roof',
+    labels: { a1: 'α', pt: 's_k' },
+    caption: 'The snow on the roof is the snow of the site times a coefficient for the shape of the roof.',
+  },
+  'mechanical/L-5203': {
+    figure: 'snow-on-gable-uneven', title: 'Uneven snow on a roof',
+    labels: { a1: 'α', p1: 'μ_r,min', p2: 'μ_r,max' },
+    caption: 'The coefficient depends on the slope. In the uneven case one side of the roof carries more than the other.',
+  },
+  'mechanical/L-5018': {
+    figure: 'snow-on-gable-uneven', title: 'Snow blown over the ridge',
+    labels: { a1: 'θ', p1: 'p_wind', p2: 'p_lee', W: 'W' },
+    caption: 'One of the cases for the upper roof: the wind takes snow from one slope and drops it behind the ridge.',
+  },
+  'mechanical/L-5106': {
+    figure: 'snow-on-arch', title: 'Snow on an arched roof',
+    labels: { h: 'h', b: 'b', p2: 'μ_3' },
+    caption: 'The wind sweeps the crown free and drops the snow on the sides. The side away from the wind gets twice as much.',
+  },
+  'mechanical/L-5213': {
+    figure: 'snow-on-arch', title: 'Snow on an arched roof',
+    labels: { h: 'h', b: 'b', p2: 'S_max' },
+    caption: 'The wind sweeps the crown free and drops the snow on the side away from it, where the load can be much higher than on a flat roof.',
+  },
+  'mechanical/L-5009': {
+    figure: 'snow-arch-one-side', title: 'Snow on a curved roof',
+    labels: { pc: 'p_c', p30: 'p_30', pe: 'p_e', te: 'θ_e' },
+    caption: 'The wind drops the snow behind the crown. The load is highest where the roof gets steep, and smaller again below, because there the snow slides off.',
+  },
+  'mechanical/L-5010': {
+    figure: 'snow-drift-at-step', title: 'Snow drift at a step in the roof',
+    labels: { h: 'h', b1: 'l_u', b2: 'l_l', ls: 'w', s2: 'p_max', sb: 'p_b' },
+    caption: 'The wind blows snow off the upper roof and drops it behind the step. The longer the upper roof, the more snow it can give.',
+  },
+  'mechanical/L-5107': {
+    figure: 'snow-drift-at-step', title: 'Snow drift at a taller roof',
+    labels: { h: 'h', b1: 'b_1', b2: 'b_2', ls: 'l_s', s2: 's_2' },
+    caption: 'The wind drops snow behind the step, and more slides down from the roof above. Both add up at the wall.',
+  },
+  'mechanical/L-5205': {
+    figure: 'snow-drift-at-step', title: 'Snow drift at a step in the roof',
+    labels: { h: 'h_r', b1: 'w_b1', b2: 'w_b2', ls: 'w_e', s2: 'S_max' },
+    caption: 'Light portal frames are sensitive to snow. The drift at the step can weigh several times the even snow.',
+  },
+  'mechanical/L-5013': {
+    figure: 'snow-slides-on-lower-roof', title: 'Sliding snow',
+    labels: { W: 'W', th: 'θ', bl: 'b_l', bs: 'b_s', psl: 'p_sl', pb: 'p_b' },
+    caption: 'Snow that slides off the upper roof lands on the lower one. It adds to the snow that already lies there.',
+  },
+  'mechanical/L-5215': {
+    figure: 'snow-slides-on-lower-roof', title: 'Sliding snow',
+    labels: { W: 'l_u', th: 'α_u', bs: 'x_d', psl: 'p_0' },
+    caption: 'Snow that slides off the upper roof lands on the lower one. It adds to the snow and the drift that already lie there.',
+  },
+  'mechanical/L-5212': {
+    figure: 'snow-drift-at-projection', title: 'Snow drift beside a box on the roof',
+    labels: { h: 'h', l0: 'l_0', xd: 'x_d', S0: 'S_0', S: 'S' },
+    caption: 'The wind slows down beside the box and drops its snow there. The load is highest at the face and falls back to the even load.',
+  },
+  'mechanical/L-5105': {
+    figure: 'snow-in-valley', title: 'Snow in the valley between two roofs',
+    labels: { a1: 'α_1', a2: 'α_2', s2: 's_2' },
+    caption: 'Snow slides and drifts from both slopes into the valley. The load there is higher than on the slopes.',
+  },
+  'mechanical/L-5214': {
+    figure: 'snow-in-valley', title: 'Snow in the valley between two roofs',
+    labels: { a1: 'α', half: 'b/2', s2: 'S_3' },
+    caption: 'Snow slides and drifts from both slopes into the valley. The load there is higher than on the slopes.',
+  },
+  'mechanical/L-5007': {
+    figure: 'snow-part-of-beam', title: 'Beam with uneven snow',
+    labels: { ps: 'w_s', L: 'L', al: 'a_l', ar: 'a_r' },
+    caption: 'Snow can be blown or shovelled away from a part of the roof. Full load on one span and half on the next can bend the beam more than full load everywhere.',
+  },
+  'mechanical/L-5204': {
+    figure: 'snow-half-of-truss', title: 'Roof truss with snow on one half',
+    labels: { s: 's_half', L: 'L', R: 'R_half', V: 'V_mid' },
+    caption: 'Full snow gives the largest support force. Snow on only one half gives the web members near midspan a force they do not have under full snow.',
+  },
+  'mechanical/L-5109': {
+    figure: 'snow-over-eave', title: 'Snow over the edge of a roof',
+    labels: { s: 's', d: 'd', se: 's_e' },
+    caption: 'Snow can grow out over the eaves and hang there. Its weight pulls on the outermost edge of the roof.',
+  },
+  'mechanical/L-5110': {
+    figure: 'snow-guard', title: 'Snow guard',
+    labels: { a: 'α', b: 'b', s: 's', Fs: 'F_s' },
+    caption: 'The guard holds back all the snow between itself and the ridge or the next guard. The steeper the roof, the harder the snow pushes.',
+  },
+  'mechanical/L-5111': {
+    figure: 'snow-in-deep-valley', title: 'Snow that fills a valley',
+    labels: { h: 'h', b1: 'b_1', b2: 'b_2', a: 'α', sd: 's_d' },
+    caption: 'In a rare storm the snow of several roofs is blown into one valley. The load there can be far above the normal drift.',
+  },
+  'mechanical/L-5302': {
+    figure: 'ice-on-round-member', title: 'Member with ice',
+    labels: { td: 't_d', D: 'D_c', L: 'L', bi: 'b_i', wi: 'w_i' },
+    caption: 'The ice adds weight and makes the member wider, so the wind also gets more to push on.',
+  },
+  'mechanical/L-5303': {
+    figure: 'ice-on-round-member', title: 'Cable or tube with ice',
+    labels: { td: 't', D: 'd', bi: 'd_i', wi: 'q_l' },
+    caption: 'The ice adds weight and makes the member thicker, so the wind also gets more to push on.',
+  },
+  'mechanical/L-5301': {
+    figure: 'ice-on-mast', title: 'Ice on a member at height z',
+    labels: { td: 't_d', z: 'z' },
+    caption: 'Freezing rain driven by the wind builds up ice on every part. The wind is stronger higher up, so the ice gets thicker.',
+  },
+  'mechanical/L-5216': {
+    figure: 'snow-with-solar-panels', title: 'Snow between solar panels',
+    labels: { th: 'θ', hg: 'h_g', wg: 'w_g', Sp: 'S_p', Sm: 'S_max' },
+    caption: 'Snow slides off the panels and is blown between the rows. There the roof carries more than without panels.',
+  },
+  'mechanical/L-5207': {
+    figure: 'snow-drift-at-step', title: 'Snow drift on a lower roof',
+    labels: { h: 'h', s2: 'S_0', ls: 'x_d' },
+    caption: 'The wind blows snow off the higher roof and drops it behind the step. The drift is highest at the wall and gets lower with the distance.',
+  },
+  'mechanical/L-2101': {
+    figure: 'wind-on-flat-building', title: 'Wind on a flat-roofed building',
+    labels: { h: 'h', d: 'L', pw: 'p_w', pl: 'p_l', pr: 'p_r' },
+    caption: 'The wind presses on the front wall. The wall behind and the roof are pulled outwards by suction.',
+  },
+  'mechanical/L-4301': {
+    figure: 'wind-on-flat-building', title: 'Wind on a building',
+    labels: { h: 'H', d: 'D', pw: 'p_w', pl: 'p_l', pr: 'p_r' },
+    caption: 'The wind presses on the front wall. The wall behind and the roof are pulled outwards by suction.',
+  },
+  'mechanical/L-3111': {
+    figure: 'wind-on-flat-building', title: 'Front and back wall in the wind',
+    labels: { h: 'h', d: 'd', pw: 'c_pe,D', pl: 'c_pe,E' },
+    caption: 'The gusts do not reach both walls at the same moment. For a low and deep building the two pressures together are therefore reduced.',
+  },
+  'mechanical/L-4310': {
+    figure: 'wind-on-flat-building', title: 'Building in the wind',
+    labels: { h: 'h', d: 'd' },
+    caption: 'Three codes give the pressure on the front wall and the suction on the back wall together, for the same building.',
+  },
+  'mechanical/L-2109': {
+    figure: 'wind-on-gable-building', title: 'Wind on a gable building',
+    labels: { W: 'W', a: 'θ', pw: 'p_w', pl: 'p_l', p2: 'p_r3', U: 'U' },
+    caption: 'All pressures on the walls and the roof together give the horizontal force, the moment and the uplift of the whole building.',
+  },
+  'mechanical/L-3112': {
+    figure: 'wind-on-gable-building', title: 'Wind on a gable building',
+    labels: { W: 's', a: 'α', pw: 'w_D', pl: 'w_E', p2: 'w_roof', U: 'F_up' },
+    caption: 'All pressures on the walls and the roof together give the horizontal force, the moment and the uplift of the whole building.',
+  },
+  'mechanical/L-2110': {
+    figure: 'wind-on-gable-building', title: 'Low building with a gable roof',
+    labels: { h: 'h_e', W: 'W', a: 'θ', U: 'U' },
+    caption: 'The pressures on walls and roof add up to a push along the wind and a pull upwards on the roof.',
+  },
+  'mechanical/L-2008': {
+    figure: 'tall-building-in-wind', title: 'Building in gusty wind',
+    labels: { h: 'h', B: 'B' },
+    caption: 'A gust is only so large and seldom strikes the whole front at once. The bigger the front, the smaller the mean effect of the gusts.',
+  },
+  'mechanical/L-2009': {
+    figure: 'tall-building-in-wind', title: 'Flexible building in gusty wind',
+    labels: { h: 'h', B: 'B', L: 'L' },
+    caption: 'A tall slender building swings in the gusts. This swing adds to the pressure of the wind itself.',
+  },
+  'mechanical/L-2404': {
+    figure: 'tall-building-in-wind', title: 'Tall building that sways in the wind',
+    labels: { h: 'h', B: 'B', L: 'L', X: 'X_max' },
+    caption: 'The top moves with the wind and swings back and forth. People inside feel the acceleration, not the distance.',
+  },
+  'mechanical/L-2004': {
+    figure: 'wind-over-hill', title: 'Building on a hill',
+    labels: { H: 'H', Lh: 'L_h', x: 'x', z: 'z' },
+    caption: 'The air is squeezed over the crest and gets faster there. L_h reaches from the crest to the point where the ground is half as high.',
+  },
+  'mechanical/L-3003': {
+    figure: 'wind-over-hill', title: 'Building on a hill',
+    labels: { H: 'H', Lu: 'L_u', Ld: 'L_d', x: 'x', z: 'z' },
+    caption: 'The air is squeezed over the crest and gets faster there. The effect fades with the distance from the crest and with the height.',
+  },
+  'mechanical/L-2003': {
+    figure: 'ground-upwind', title: 'Ground on the windward side',
+    labels: { x1: 'x_1', x2: 'x_2', h: 'h' },
+    caption: 'Houses and trees slow the wind near the ground. What counts is how far this rough ground reaches on the windward side.',
+  },
+  'mechanical/L-3006': {
+    figure: 'ground-upwind', title: 'Change of the ground on the windward side',
+    labels: { x1: 'x' },
+    caption: 'Behind a change from open to rough ground the wind needs some distance to slow down. Close to the change the open ground still counts.',
+  },
+  'mechanical/L-3007': {
+    figure: 'building-behind-lower-ones', title: 'Building behind lower ones',
+    labels: { h: 'h', ha: 'h_ave', hd: 'h_dis', x: 'x' },
+    caption: 'Dense buildings lift the wind, as if the ground were higher by h_dis. For the building behind them the height is counted from there.',
+  },
+  'mechanical/L-3009': {
+    figure: 'wall-in-strips', title: 'Pressure on a tall wall',
+    labels: { h: 'h', b: 'b', ze: 'z_e', hs: 'h_strip' },
+    caption: 'On a tall wall the pressure may be taken in steps. Each part gets the pressure at its own upper edge, z_e above the ground.',
+  },
+  'mechanical/L-3101': {
+    figure: 'wall-zones-plan', title: 'Wind zones of the walls',
+    labels: { b: 'b', d: 'd', cA: 'c_A', cB: 'c_B', cC: 'c_C', cD: 'c_D', cE: 'c_E', lA: 'l_A', lB: 'l_B', lC: 'l_C' },
+    caption: 'The wind presses on the front wall D and sucks at all others. The suction is strongest at the front corners of the side walls, in zone A.',
+  },
+  'mechanical/L-3103': {
+    figure: 'roof-zones-plan', title: 'Wind zones of a flat roof',
+    labels: { b: 'b', d: 'd', F1: 'c_F', F2: 'c_F', G: 'c_G', H: 'c_H', I: 'c_I,s', e10: 'e/10', e4: 'e/4', lH: 'l_H', lI: 'l_I' },
+    caption: 'The wind lifts the roof most at the corners and the edge it meets first. Farther back the suction gets weaker.',
+  },
+  'mechanical/L-3104': {
+    figure: 'roof-zones-plan', title: 'Wind zones of a monopitch roof',
+    labels: { b: 'b', d: 'd', F1: 'c_F,s', F2: 'c_F,s', G: 'c_G,s', H: 'c_H,s', e10: 'e/10', e4: 'e/4' },
+    caption: 'The wind lifts the roof most at the corners and the edge it meets first. Behind this strip the whole roof is one zone.',
+  },
+  'mechanical/L-3105': {
+    figure: 'duopitch-zones-plan', title: 'Wind zones of a duopitch roof',
+    labels: { b: 'b', d: 'd', a: 'α', F1: 'c_F,s', F2: 'c_F,s', G: 'c_G,s', H: 'c_H,s', J: 'c_J,s', I: 'c_I,s', e10: 'e/10', e4: 'e/4' },
+    caption: 'The wind lifts the roof most at the windward corners and edge. Behind the ridge is another strip with stronger suction.',
+  },
+  'mechanical/L-3106': {
+    figure: 'hipped-zones-plan', title: 'Wind zones of a hipped roof',
+    labels: { b: 'b', d: 'd', F1: 'c_F,s', F2: 'c_F,s', G: 'c_G,s', H: 'c_H,s', I: 'c_I,s', e10: 'e/10', e4: 'e/4' },
+    caption: 'The wind lifts the roof most along the eaves it meets first. The hips and the ridge have strips of their own, which are left out here.',
+  },
+  'mechanical/L-2102': {
+    figure: 'wind-on-arched-roof', title: 'Wind on an arched roof',
+    labels: { f: 'f', d: 'L', pa: 'p_w', pb: 'p_c', pc: 'p_l' },
+    caption: 'The front quarter can be pressed or sucked, depending on how high the arch is. The crown is always lifted.',
+  },
+  'mechanical/L-3108': {
+    figure: 'wind-on-arched-roof', title: 'Wind on a vaulted roof',
+    labels: { f: 'f', d: 'd', h: 'h', pa: 'c_A', pb: 'c_B', pc: 'c_C' },
+    caption: 'The front part can be pressed or sucked, depending on how high the arch is. The crown is always lifted.',
+  },
+  'mechanical/L-2205': {
+    figure: 'wind-on-dome', title: 'Dome in the wind',
+    labels: { D: 'D', f: 'f', hD: 'h_D', th: 'θ' },
+    caption: 'The suction on the cladding depends on where it sits. The angle θ tells the position, from the base on the windward side to the top.',
+  },
+  'mechanical/L-2104': {
+    figure: 'wind-on-parapets', title: 'Parapets in the wind',
+    labels: { hp: 'h_p', pw: 'p_p,w', pl: 'p_p,l' },
+    caption: 'The wind pushes on the front parapet and also on the inner face of the back parapet. Both forces act in the same direction.',
+  },
+  'mechanical/L-2208': {
+    figure: 'parapet-cladding', title: 'Cladding of a parapet',
+    labels: { hp: 'h_p', po: 'p_+', pi: 'p_r' },
+    caption: 'The front face is pressed and the face towards the roof is sucked. Both act in the same direction, so a parapet gets more than a wall.',
+  },
+  'mechanical/L-2105': {
+    figure: 'wind-off-centre', title: 'Wind force beside the centre',
+    labels: { Bx: 'B_x', By: 'B_y', ex: 'e_x', P: 'F_2x', M: 'M_2x' },
+    caption: 'Gusts are uneven, so the resultant can act beside the centre. In case 2 this force is smaller, but it also twists the building.',
+  },
+  'mechanical/L-2111': {
+    figure: 'wind-storey-forces', title: 'Wind forces at the floors',
+    labels: { hi: 'h_i', F: 'F_n', V: 'V_n' },
+    caption: 'Each floor collects the wind on half a storey above and below it. The shear in a storey is the sum of all forces above it.',
+  },
+  'mechanical/L-2106': {
+    figure: 'low-building-zones', title: 'Zones of a low building',
+    labels: { L: 'L_r', W: 'W', a: 'θ', p1: 'p_1', p2: 'p_2', p1E: 'p_1E', p2E: 'p_2E', z: '2a' },
+    caption: 'The wind pulls harder at the ends of the building than in the middle. So the end strips, marked with E, get their own pressures.',
+  },
+  'mechanical/L-4311': {
+    figure: 'low-building-zones', title: 'Zones of a low building',
+    labels: { L: 'L', W: 'B', h: 'H', a: 'α', p1: 'p_A,1', p2: 'p_A,2', p1E: 'p_A,1E', p2E: 'p_A,2E' },
+    caption: 'The wind pulls harder at the ends of the building than in the middle. So the end strips, marked with E, get their own pressures.',
+  },
+  'mechanical/L-4110': {
+    figure: 'low-building-zones', title: 'Zones of a portal frame building',
+    labels: { a: 'θ', p1: 'w_1', p2: 'w_2', p1E: 'w_1E', p2E: 'w_2E', z: 'b_E' },
+    caption: 'The wind pulls harder at the ends of the building than in the middle. So the end strips, marked with E, get their own pressures.',
+  },
+  'mechanical/L-2202': {
+    figure: 'cladding-zones', title: 'Zones of the wall cladding',
+    labels: { p4: 'p_4,-', p5: 'p_5,-', a: 'a', B: 'b', h: 'h' },
+    caption: 'The wind pulls hardest at the corners and edges. Cladding and its screws in these strips get a higher suction than in the middle.',
+  },
+  'mechanical/L-2203': {
+    figure: 'cladding-zones', title: 'Zones of the roof cladding',
+    labels: { p1: 'p_1,-', p2: 'p_2,-', p3: 'p_3,-', a: 'a', B: 'b', h: 'h' },
+    caption: 'The wind pulls hardest at the corners and edges. Cladding and its screws in these strips get a higher suction than in the middle.',
+  },
+  'mechanical/L-2206': {
+    figure: 'cladding-zones', title: 'Zones of the cladding',
+    labels: { p1: 'p_1,-', p2: 'p_2,-', p3: 'p_3,-', p4: 'p_4,-', p5: 'p_5,-', a: 'a', B: 'b', h: 'h' },
+    caption: 'The wind pulls hardest at the corners and edges. Cladding and its screws in these strips get a higher suction than in the middle.',
+  },
+  'mechanical/L-2204': {
+    figure: 'cladding-zones', title: 'Zones of the roof cladding',
+    labels: { p1: 'p_1,-', p2: 'p_2,-', p3: 'p_3,-', a: 'a', B: 'b', h: 'h' },
+    caption: 'The wind pulls hardest at the corners and edges. Cladding and its screws in these strips get a higher suction than in the middle. The drawing shows a plain flat roof.',
+  },
+  'mechanical/L-2212': {
+    figure: 'cladding-zones', title: 'Width of the edge zones',
+    labels: { a: 'a', L: 'L', B: 'B', h: 'h' },
+    caption: 'The wind pulls hardest at the corners and edges. Cladding and its screws in these strips get a higher suction than in the middle.',
+  },
+  'mechanical/L-2213': {
+    figure: 'cladding-zones', title: 'Zones of the cladding',
+    labels: { a: 'a', L: 'L_r', B: 'W', h: 'h_e' },
+    caption: 'The wind pulls hardest at the corners and edges. Cladding and its screws in these strips get a higher suction than in the middle.',
+  },
+  'mechanical/L-4312': {
+    figure: 'cladding-zones', title: 'Zones of the cladding',
+    labels: { a: 'z', L: 'L', B: 'W', h: 'H' },
+    caption: 'The wind pulls hardest at the corners and edges. Cladding and its screws in these strips get a higher suction than in the middle.',
+  },
+  'mechanical/L-4111': {
+    figure: 'cladding-zones', title: 'Zones of the cladding',
+    labels: { a: 'a', B: 'B', h: 'h' },
+    caption: 'The wind pulls hardest at the corners and edges. Cladding and its screws in these strips get a higher suction than in the middle.',
+  },
+  'mechanical/L-2201': {
+    figure: 'cladding-tributary-area', title: 'Area that loads a stud and a screw',
+    labels: { L: 'L', s: 's', At: 'A_t' },
+    caption: 'A stud collects the wind over its span and half the distance to each neighbour. A small area gets a higher pressure, because a gust can cover all of it.',
+  },
+  'mechanical/L-3203': {
+    figure: 'board-in-wind', title: 'Signboard in the wind',
+    labels: { b: 'b', h: 'h', zg: 'z_g', F: 'F_w', e: 'e' },
+    caption: 'The wind blows into the page. Its force can act beside the middle, so the board also turns about its post.',
+  },
+  'mechanical/L-2301': {
+    figure: 'board-in-wind', title: 'Sign in the wind',
+    labels: { b: 'B', h: 's', zg: 'h_c', F: 'F', e: 'e' },
+    caption: 'The wind blows into the page. Its force can act beside the middle, so the board also turns about its post.',
+  },
+  'mechanical/L-3202': {
+    figure: 'free-wall-zones', title: 'Free-standing wall in the wind',
+    labels: { h: 'h', l: 'l', lA: 'l_A', lB: 'l_B', lC: 'l_C', cA: 'c_A', cB: 'c_B', cC: 'c_C', cD: 'c_D' },
+    caption: 'At the free end the wind flows around the edge and pushes much harder. Farther along the wall the pressure gets smaller.',
+  },
+  'mechanical/L-2302': {
+    figure: 'round-stack-wind', title: 'Chimney or tank in the wind',
+    labels: { d: 'D', H: 'h', F: 'F' },
+    caption: 'The wind pushes along its direction. The force follows from the area the wind sees and the shape of the outline.',
+  },
+  'mechanical/L-3306': {
+    figure: 'round-stack-wind', title: 'Vortices behind a stack',
+    labels: { d: 'b', H: 'l' },
+    caption: 'Behind a round stack vortices leave in turn on the left and on the right. If their rhythm meets the natural frequency, the stack swings across the wind.',
+  },
+  'mechanical/L-3307': {
+    figure: 'round-stack-wind', title: 'Stack that swings across the wind',
+    labels: { d: 'b', H: 'h', y: 'y_max' },
+    caption: 'Behind a round stack vortices leave in turn on the left and on the right. If their rhythm meets the natural frequency, the stack swings across the wind.',
+  },
+  'mechanical/L-4205': {
+    figure: 'round-stack-wind', title: 'Stack that swings across the wind',
+    labels: { d: 'D', H: 'H', y: 'w_Lk' },
+    caption: 'Behind a round stack vortices leave in turn on the left and on the right. If their rhythm meets the natural frequency, the stack swings across the wind.',
+  },
+  'mechanical/L-4409': {
+    figure: 'round-stack-wind', title: 'Chimney in the wind',
+    labels: { d: 'd', H: 'H', F: 'q_k' },
+    caption: 'The wind pushes the chimney over and bends its rings. At one wind speed the vortices behind it can also make it swing.',
+  },
+  'mechanical/L-3305': {
+    figure: 'round-stack-wind', title: 'Chimney and its natural frequency',
+    labels: { d: 'b', H: 'h' },
+    caption: 'A tall and slender structure swings slowly. A thicker wall and a wider top make it swing faster.',
+  },
+  'mechanical/L-4204': {
+    figure: 'round-stack-wind', title: 'Chimney and its natural period',
+    labels: { d: 'd', H: 'H' },
+    caption: 'The higher and thinner the structure, the longer it takes for one swing.',
+  },
+  'mechanical/L-3209': {
+    figure: 'cylinders-in-a-row', title: 'Cylinders in a row',
+    labels: { b: 'b', a: 'a', F: 'f_w' },
+    caption: 'Between close cylinders the wind has to squeeze through. The force on each one gets larger than on a single cylinder.',
+  },
+  'mechanical/L-3310': {
+    figure: 'two-stacks-in-line', title: 'Two cylinders close together',
+    labels: { b: 'b', a: 'a' },
+    caption: 'The rear cylinder stands in the disturbed air of the front one. Above a certain wind speed the two can drive each other into a swing.',
+  },
+  'mechanical/L-3312': {
+    figure: 'two-stacks-in-line', title: 'Tower behind another tower',
+    labels: { b: 'b_u', a: 'a', d: 'd' },
+    caption: 'The front tower throws whirls against the rear one and shakes it. Far enough apart, this no longer matters.',
+  },
+  'mechanical/L-3208': {
+    figure: 'round-bar-in-wind', title: 'Round cylinder in the wind',
+    labels: { b: 'b', l: 'l', f: 'f_w' },
+    caption: 'The faster the wind, the closer it hugs the cylinder. A smooth surface lets it pass more easily than a rough one.',
+  },
+  'mechanical/L-4408': {
+    figure: 'round-bar-in-wind', title: 'Member in the wind',
+    labels: { b: 'b', l: 'l', f: 'f' },
+    caption: 'The wind pushes on the area it sees: the width of the member times its length.',
+  },
+  'mechanical/L-3213': {
+    figure: 'round-bar-in-wind', title: 'Member of finite length in the wind',
+    labels: { b: 'b', l: 'l' },
+    caption: 'At the free ends the wind flows around the tips. So a short member gets less wind force per metre than a very long one.',
+  },
+  'mechanical/L-4104': {
+    figure: 'round-bar-in-wind', title: 'Round tube in the wind',
+    labels: { b: 'd', f: 'F_w' },
+    caption: 'The wind presses at the front and sucks at the sides and the back. All of it together gives the force along the wind.',
+  },
+  'mechanical/L-3205': {
+    figure: 'box-bar-in-wind', title: 'Rectangular section in the wind',
+    labels: { b: 'b', d: 'd', r: 'r', F: 'f_w' },
+    caption: 'The wind breaks away at the front corners. Rounded corners guide it around the section, and the force gets smaller.',
+  },
+  'mechanical/L-3309': {
+    figure: 'box-bar-in-wind', title: 'Section that can gallop',
+    labels: { b: 'b', d: 'd' },
+    caption: 'Once such a section moves across the wind, the wind can push it further in the same direction. Above a critical speed the swing keeps growing.',
+  },
+  'mechanical/L-3311': {
+    figure: 'plate-in-wind-twists', title: 'Plate that twists in the wind',
+    labels: { b: 'b', d: 'd', M: 'c_M\'' },
+    caption: 'When the front edge lifts, the wind turns the plate further. Above a critical speed the plate can no longer turn back.',
+  },
+  'mechanical/L-3207': {
+    figure: 'polygon-bar-in-wind', title: 'Many-sided pole in the wind',
+    labels: { b: 'b', F: 'f_w' },
+    caption: 'The more sides a pole has, the closer the wind follows it, like around a circle. b is the circle through the corners.',
+  },
+  'mechanical/L-3201': {
+    figure: 'open-canopy', title: 'Open canopy in the wind',
+    labels: { a: 'α', d: 'd', Fd: 'F_d', Fu: 'F_u' },
+    caption: 'Wind flows over and under the roof. It can press the canopy down or lift it, and both must be checked.',
+  },
+  'mechanical/L-4101': {
+    figure: 'open-canopy', title: 'Open roof in the wind',
+    labels: { a: 'α' },
+    caption: 'Wind flows over and under a roof without walls. It can press the roof down or lift it, and both must be checked.',
+  },
+  'mechanical/L-3204': {
+    figure: 'wind-friction', title: 'Wind that rubs along a long building',
+    labels: { h: 'h', b: 'b', d: 'd', x: 'x_fr', F: 'F_fr' },
+    caption: 'The air rubs along walls and roof and drags at them. This counts only behind the first stretch, at the distance x_fr from the front.',
+  },
+  'mechanical/L-3206': {
+    figure: 'sharp-section-in-wind', title: 'Section with sharp edges in the wind',
+    labels: { b: 'b', d: 'd', fx: 'f_w,x', fy: 'f_w,y' },
+    caption: 'The wind breaks away at the sharp edges. It pushes along its own direction and can also push sideways.',
+  },
+  'mechanical/L-3210': {
+    figure: 'sphere-in-wind', title: 'Sphere in the wind',
+    labels: { b: 'b', zg: 'z_g', Fx: 'F_w,x', Fz: 'F_w,z' },
+    caption: 'The wind pushes the sphere along. Close to the ground the air below is held back, and the sphere is also lifted.',
+  },
+  'mechanical/L-4406': {
+    figure: 'sphere-in-wind', title: 'Spherical tank in the wind',
+    labels: { b: 'D_o', h0: 'h_0', Fx: 'F' },
+    caption: 'The wind acts on the round outline of the tank. Its force times the height gives the moment on the columns.',
+  },
+  'mechanical/L-3211': {
+    figure: 'lattice-in-wind', title: 'Lattice in the wind',
+    labels: { d: 'd', l: 'l', b: 'b_i', F: 'F_w' },
+    caption: 'The wind passes between the bars and pushes only on them. The denser the lattice, the more the front bars shelter the ones behind.',
+  },
+  'mechanical/L-4210': {
+    figure: 'lattice-in-wind', title: 'Mast in the wind',
+    labels: { l: 'H', b: 'd', F: 'F' },
+    caption: 'The wind passes between the bars and pushes only on them. Round bars get less force than angles of the same width.',
+  },
+  'mechanical/L-4105': {
+    figure: 'parallel-trusses-wind', title: 'Parallel trusses in the wind',
+    labels: { b: 'b', h: 'h', F: 'F_w' },
+    caption: 'The front truss takes the most wind and shelters the ones behind it. The farther apart they stand, the less it helps.',
+  },
+  'mechanical/L-3212': {
+    figure: 'flag-in-wind', title: 'Flag in the wind',
+    labels: { h: 'h', l: 'l', F: 'F_w' },
+    caption: 'A fluttering flag drags at its mast much more than a still sheet along the wind would.',
+  },
+  'mechanical/L-3301': {
+    figure: 'wind-on-flat-building', title: 'Building in the wind',
+    labels: { h: 'h', d: 'd' },
+    caption: 'For a low, stiff building the gusts and the swing cancel out roughly, so the factor may be taken as 1.',
+  },
+  'mechanical/L-3302': {
+    figure: 'tall-building-in-wind', title: 'Building in gusty wind',
+    labels: { h: 'h', B: 'b' },
+    caption: 'The gusts do not strike the whole front at once, which helps. But a slender structure swings in them, which adds load.',
+  },
+  'mechanical/L-3303': {
+    figure: 'tall-building-in-wind', title: 'Building in gusty wind',
+    labels: { h: 'h', B: 'b' },
+    caption: 'The gusts do not strike the whole front at once, which helps. But a slender structure swings in them, which adds load.',
+  },
+  'mechanical/L-3304': {
+    figure: 'tall-building-in-wind', title: 'Building that sways in the wind',
+    labels: { h: 'h', B: 'b', X: 'a_max' },
+    caption: 'The top swings back and forth along the wind. People inside feel the acceleration, not the distance.',
+  },
+  'mechanical/L-4209': {
+    figure: 'tall-building-in-wind', title: 'Building that sways in the wind',
+    labels: { h: 'H', B: 'B', X: 'a_D,z' },
+    caption: 'The top swings along the wind and across it. People inside feel the acceleration, not the distance.',
+  },
+  'mechanical/L-4307': {
+    figure: 'tall-building-in-wind', title: 'Building in the wind',
+    labels: { h: 'H', B: 'B', L: 'D' },
+    caption: 'The gusts push the wide front, and a slender building also swings in them. Both together give the load along the wind.',
+  },
+  'mechanical/L-4206': {
+    figure: 'tall-building-across-wind', title: 'Tall building pushed across the wind',
+    labels: { h: 'H', B: 'B', L: 'D', w: 'w_Lk' },
+    caption: 'Vortices leave the building in turn on both sides and push it across the wind. For slender towers this can be the largest load.',
+  },
+  'mechanical/L-4207': {
+    figure: 'tall-building-across-wind', title: 'Tall building twisted by the wind',
+    labels: { h: 'H', B: 'B', L: 'D', T: 'w_Tk' },
+    caption: 'The pressure on the faces is uneven and changes all the time. This twists the tower about its upright axis.',
+  },
+  'mechanical/L-4103': {
+    figure: 'tower-plan-pressures', title: 'Faces of a tall building',
+    labels: { B: 'B', D: 'D', w: 'μ_s,w', s: 'μ_s,s', l: 'μ_s,l' },
+    caption: 'The wind presses on the front face and pulls at all others. The coefficient for the whole building adds up the front and the back.',
+  },
+  'mechanical/L-4202': {
+    figure: 'mode-shape', title: 'Shapes in which a tower swings',
+    labels: { H: 'H', z: 'z' },
+    caption: 'The mode shape tells how far each point moves, compared with the top. In the first mode the tower leans, in the second its middle swings the other way.',
+  },
+  'mechanical/L-4410': {
+    figure: 'scaffold-wind', title: 'Scaffold with a net in the wind',
+    labels: { la: 'l_a', h: 'h_w', w: 'w_k' },
+    caption: 'The net catches much more wind than bare tubes. Each upright collects the wind of the panels beside it.',
+  },
+  'mechanical/L-4402': {
+    figure: 'pipe-rack-end-wind', title: 'Pipe rack in the wind',
+    labels: { Dm: 'D_max', ti: 't_i', Lb: 'L_b', F: 'F_p' },
+    caption: 'The largest pipe catches the wind and shelters the smaller ones in part. Insulation makes every pipe thicker.',
+  },
+  'mechanical/L-4403': {
+    figure: 'pipe-rack-end-wind', title: 'Cable tray on a pipe rack in the wind',
+    labels: { ht: 'h_t', Lb: 'L_b', F: 'F_t' },
+    caption: 'The side of the tray catches the wind. Trays that stand behind each other shelter each other only in part.',
+  },
+  'mechanical/L-4404': {
+    figure: 'vertical-vessel-wind', title: 'Vertical vessel in the wind',
+    labels: { Do: 'D_o', ti: 't_i', H: 'H', F: 'F', hs: 'h_s' },
+    caption: 'Insulation, platforms, ladders and pipes all make the vessel catch more wind than its bare shell.',
+  },
+  'mechanical/L-4405': {
+    figure: 'horizontal-vessel-wind', title: 'Horizontal vessel in the wind',
+    labels: { Do: 'D_o', L: 'L', ti: 't_i', F1: 'F_1', Fl: 'F_l' },
+    caption: 'Across its axis the vessel shows the wind its long side. Along its axis only the round end counts.',
+  },
+  'mechanical/L-4407': {
+    figure: 'air-cooler-wind', title: 'Air coolers in the wind',
+    labels: { FL: 'F_L', h: 'h', L: 'L', G: 'F_vk' },
+    caption: 'The wind pushes on the side of the coolers high above the ground. The fans add their weight and their shaking.',
+  },
+  'mechanical/L-5406': {
+    figure: 'pipe-rack-thermal', title: 'Hot pipe on a pipe rack',
+    labels: { G: 'G_1', d: 'Δ', F: 'F_k', H: 'H' },
+    caption: 'The hot pipe grows and drags the support along by friction. A flexible rack bends with it, and then the push is smaller.',
+  },
+  'mechanical/L-1208': {
+    figure: 'snow-on-gable', title: 'Live load on a roof',
+    labels: { a1: 'θ', pt: 'L_r' },
+    caption: 'The load stands for people and material during repairs. It may be reduced for a steep roof and for a large loaded area.',
+  },
+  'mechanical/L-1213': {
+    figure: 'alu-railing', title: 'Railing with a load at its top',
+    labels: { a: 's', h: 'h', q: 'q_h' },
+    caption: 'People lean on the rail. Each post takes the load of one spacing, and its foot gets the moment.',
+  },
+  'mechanical/L-1304': {
+    figure: 'silo-wall-pressure', title: 'Silo filled with bulk solid',
+    labels: { D: 'd_c', z: 'z', ph: 'p_he', pv: 'p_vf', pw: 'p_we' },
+    caption: 'The solid presses against the wall and hangs on it by friction. So the pressure stops growing with the depth.',
+  },
+  'mechanical/L-6109': {
+    figure: 'storey-racking', title: 'Drift of a storey',
+    labels: { h: 'h_sx', d: 'Δ' },
+    caption: 'The drift is how much farther the upper floor moves than the lower one. Too much of it breaks walls and windows.',
+  },
+  'mechanical/L-7111': {
+    figure: 'storey-racking', title: 'Drift of a storey',
+    labels: { h: 'h', d: 'd_r' },
+    caption: 'The drift is how much farther the upper floor moves than the lower one. Too much of it breaks walls and windows.',
+  },
+  'mechanical/L-8109': {
+    figure: 'storey-racking', title: 'Drift of a storey',
+    labels: { h: 'h', d: 'Δ u_e' },
+    caption: 'The drift is how much farther the upper floor moves than the lower one. Too much of it breaks walls and windows.',
+  },
+  'mechanical/L-6110': {
+    figure: 'storey-with-gravity', title: 'Weight on a leaning storey',
+    labels: { P: 'P_x', V: 'V_x', h: 'h_sx', d: 'Δ' },
+    caption: 'When the storey leans, the weight above acts beside its foot and pushes it farther over. A heavy, soft storey can lose its balance this way.',
+  },
+  'mechanical/L-7110': {
+    figure: 'storey-with-gravity', title: 'Weight on a leaning storey',
+    labels: { P: 'P_tot', V: 'V_tot', h: 'h', d: 'd_r' },
+    caption: 'When the storey leans, the weight above acts beside its foot and pushes it farther over. A heavy, soft storey can lose its balance this way.',
+  },
+  'mechanical/L-8111': {
+    figure: 'storey-with-gravity', title: 'Weight on a leaning storey',
+    labels: { P: 'ΣG_i', V: 'V_i', h: 'h_i', d: 'Δ u_i' },
+    caption: 'When the storey leans, the weight above acts beside its foot and pushes it farther over. A heavy, soft storey can lose its balance this way.',
+  },
+  'mechanical/L-8305': {
+    figure: 'quake-storey-forces', title: 'Earthquake forces on a building',
+    labels: { H: 'h', F: 'Q_i', V: 'V_B', L: 'd' },
+    caption: 'The ground shakes and the mass of each floor resists. The upper floors move more, so their forces are larger.',
+  },
+  'mechanical/L-8306': {
+    figure: 'quake-storey-forces', title: 'Earthquake forces on a building',
+    labels: { H: 'h', F: 'P_i', V: 'Q_1' },
+    caption: 'The ground shakes and the mass of each floor resists. The upper floors move more, so their forces are larger.',
+  },
+  'mechanical/L-7103': {
+    figure: 'quake-storey-forces', title: 'Building that sways',
+    labels: { H: 'H', d: 'd' },
+    caption: 'A tall, soft building swings slowly. The period can be estimated from its height, or from how far its own weight would push it sideways.',
+  },
+  'mechanical/L-6108': {
+    figure: 'quake-off-centre', title: 'Earthquake force beside the centre of stiffness',
+    labels: { B: 'B', e: 'e', F: 'F_x', d1: 'δ_max', d2: 'δ_min' },
+    caption: 'The force acts at the centre of mass, and the walls resist at the centre of stiffness. The floor turns, and one side moves farther.',
+  },
+  'mechanical/L-7106': {
+    figure: 'element-from-centre', title: 'Wall away from the centre of the building',
+    labels: { Le: 'L_e', x: 'x', F: 'F_i', E: 'E' },
+    caption: 'The mass is never exactly where it is planned. The building turns a little, and walls far from the centre get more force.',
+  },
+  'mechanical/L-6204': {
+    figure: 'plan-irregular', title: 'Building with an irregular plan',
+    labels: { cx: 'c_x', cy: 'c_y' },
+    caption: 'Missing corners, large openings and twisting make the forces flow around corners. Such buildings need stricter rules.',
+  },
+  'mechanical/L-7101': {
+    figure: 'plan-irregular', title: 'Building with an irregular plan',
+    labels: { L1: 'L_1', L2: 'L_2' },
+    caption: 'A compact plan with evenly placed walls behaves predictably. Setbacks, long plans and walls on one side make a building irregular.',
+  },
+  'mechanical/L-6212': {
+    figure: 'gap-between-buildings', title: 'Gap between two buildings',
+    labels: { s: 's', da: 'δ_a', db: 'δ_b' },
+    caption: 'In an earthquake the two buildings can sway towards each other. The gap must be wide enough that they do not hit.',
+  },
+  'mechanical/L-7112': {
+    figure: 'gap-between-buildings', title: 'Gap between two buildings',
+    labels: { s: 'w', da: 'd_s', db: 'd_s2' },
+    caption: 'In an earthquake the two buildings can sway towards each other. The gap must be wide enough that they do not hit.',
+  },
+  'mechanical/L-6301': {
+    figure: 'equipment-in-building', title: 'Equipment in a building',
+    labels: { z: 'z', H: 'h', F: 'F_p', W: 'W_p' },
+    caption: 'The building shakes more at the top than at the ground. So the same machine gets a larger force on an upper floor.',
+  },
+  'mechanical/L-8309': {
+    figure: 'equipment-in-building', title: 'Equipment in a building',
+    labels: { z: 'h_x', H: 'h_n', F: 'V_p', W: 'W_p' },
+    caption: 'The building shakes more at the top than at the ground. So the same machine gets a larger force on an upper floor.',
+  },
+  'mechanical/L-7115': {
+    figure: 'equipment-in-building', title: 'Equipment in a building',
+    labels: { z: 'z', H: 'H', F: 'F_a', W: 'W_a' },
+    caption: 'The building shakes more at the top than at the ground. So the same machine gets a larger force on an upper floor.',
+  },
+  'mechanical/L-8201': {
+    figure: 'equipment-in-building', title: 'Equipment in a building',
+    labels: { z: 'z', H: 'H', F: 'F', W: 'G' },
+    caption: 'The building shakes more at the top than at the ground. So the same machine gets a larger force on an upper floor.',
+  },
+  'mechanical/L-6308': {
+    figure: 'equipment-anchors-quake', title: 'Anchors of equipment',
+    labels: { F: 'F_p', W: 'W_p', hg: 'h_g', N: 'N_t', V: 'V_a' },
+    caption: 'The force at the centre of gravity slides and tips the equipment. The anchors on one side are pulled, those on the other side are not.',
+  },
+  'mechanical/L-8206': {
+    figure: 'equipment-on-foot-quake', title: 'Electrical equipment in an earthquake',
+    labels: { G: 'G_eq', H0: 'H_0', h: 'h', V: 'V', M: 'M' },
+    caption: 'The weight shakes at the height of the centre of gravity. The section near the foot must carry the shear and the bending moment.',
+  },
+  'mechanical/L-6311': {
+    figure: 'component-over-two-floors', title: 'Pipe fixed at two floors',
+    labels: { hx: 'h_x', hy: 'h_y', dx: 'δ_x', dy: 'δ_y' },
+    caption: 'The upper floor moves farther than the lower one. A pipe or a facade fixed at both must follow this difference without breaking.',
+  },
+  'mechanical/L-6211': {
+    figure: 'wall-anchored-to-floor', title: 'Heavy wall tied to a floor',
+    labels: { ht: 'h_t', s: 's', F: 'F_a', gw: 'g_w' },
+    caption: 'In an earthquake a heavy wall wants to fall away from the floor. Each anchor holds the strip of wall between the dashed lines, s wide.',
+  },
+  'mechanical/L-6216': {
+    figure: 'building-on-isolators', title: 'Building on soft bearings',
+    labels: { D: 'D_D', Vs: 'V_s', Vb: 'V_b', hx: 'h_x', F: 'F_n' },
+    caption: 'The soft bearings take the movement of the ground. The building above moves slowly and almost as one block, so its forces are small.',
+  },
+  'mechanical/L-6217': {
+    figure: 'building-rocks-on-soil', title: 'Building on soft ground',
+    labels: { hn: 'h_n', Lo: 'L_o', V: 'V_r', Kt: 'K_θ' },
+    caption: 'On soft ground the foundation slides and turns. The building swings more slowly and loses energy in the soil, so its forces get smaller.',
+  },
+  'mechanical/L-8009': {
+    figure: 'building-on-hill-quake', title: 'Building at the edge of a slope',
+    labels: { H: 'H', L: 'L', L1: 'L_1' },
+    caption: 'The top of a hill shakes harder than flat ground. The higher and steeper the slope and the closer to its edge, the more.',
+  },
+  'mechanical/L-8203': {
+    figure: 'tower-in-quake', title: 'Tower in an earthquake',
+    labels: { h: 'h', D: 'D_0', F: 'F_Ek' },
+    caption: 'The ground shakes the foot, and the tower swings above it. A slender tower swings slowly and gets less force for its weight.',
+  },
+  'mechanical/L-9101': {
+    figure: 'truck-hits-column', title: 'Vehicle that hits a column',
+    labels: { m: 'm', v: 'v', Fx: 'F_dx', hl: 'h_low' },
+    caption: 'The bumper of a vehicle hits the column a little above the road. The codes give a static force that stands for this blow.',
+  },
+  'mechanical/L-9106': {
+    figure: 'truck-hits-column', title: 'Moving object that hits a column',
+    labels: { m: 'm', v: 'v_r', Fx: 'F_dyn', d: 'd' },
+    caption: 'The stiffer the object and the column, the shorter the blow and the larger the force. Braking on the way takes speed away.',
+  },
+  'mechanical/L-9107': {
+    figure: 'floor-ties', title: 'Ties in a floor',
+    labels: { s: 's', L: 'L', Ti: 'T_i', Tp: 'T_p' },
+    caption: 'If one column is lost, the ties hold the floor like a net. Ties run inside the floor and all around its edge.',
+  },
+  'mechanical/L-9108': {
+    figure: 'blast-on-building', title: 'Blast on a building',
+    labels: { W: 'W', R: 'R_G', H: 'H', D: 'D', Pr: 'P_r', PR: 'P_R', Pb: 'P_b' },
+    caption: 'The wave hits the front wall and is thrown back there, which raises the pressure. Then it runs over the roof and around to the back.',
+  },
+  'mechanical/L-9201': {
+    figure: 'casting-loads', title: 'Loads while a slab is cast',
+    labels: { h: 'h', qi: 'q_in', qo: 'q_out', L: 'L_w' },
+    caption: 'Workers and heaped concrete load a small area more than the rest. The formwork must carry this area at any place.',
+  },
+  'mechanical/L-9202': {
+    figure: 'formwork-pressure', title: 'Fresh concrete against formwork',
+    labels: { H: 'H', h: 'h', F: 'F', V: 'V' },
+    caption: 'Fresh concrete pushes like a heavy liquid. The lower layers have begun to set, so the pressure stops growing below a certain depth.',
+  },
+  'mechanical/L-9203': {
+    figure: 'flood-on-wall', title: 'Flood against a wall',
+    labels: { df: 'd_f', V: 'V', F: 'F_s', Wd: 'W_d' },
+    caption: 'Standing water pushes harder the deeper it is. Flowing water adds its speed, and floating debris hits the wall like a ram.',
+  },
+  'mechanical/L-9204': {
+    figure: 'breaking-wave', title: 'Wave that breaks against a wall',
+    labels: { ds: 'd_s', F: 'F_t', P: 'P_max' },
+    caption: 'A breaking wave strikes near the still water level. The blow is short but several times larger than the push of still water.',
+  },
+  'mechanical/L-9205': {
+    figure: 'river-pier-flow', title: 'Pier in flowing water',
+    labels: { h: 'h', b: 'b', v: 'v_wa', F: 'F_wa', zF: 'z_F' },
+    caption: 'The water slows down in front of the pier and pushes on it. Branches that pile up in front make the pier wider.',
+  },
+  'mechanical/L-1102': {
+    figure: 'layered-floor', title: 'Floor made of layers',
+    labels: { t: 't', g: 'g' },
+    caption: 'Each layer weighs its thickness times its unit weight. The sum of all layers is the dead load of the floor.',
+  },
+  'mechanical/L-1107': {
+    figure: 'slab-load-to-beams', title: 'Slab load on its beams',
+    labels: { lx: 'l_x', ly: 'l_y', q: 'q', p: 'p' },
+    caption: 'Lines at 45 degrees from the corners divide the slab. The long beams get a trapezoid of the load, the short beams a triangle.',
+  },
+  'mechanical/L-1204': {
+    figure: 'machine-on-slab', title: 'Machine on a slab',
+    labels: { F: 'F', l: 'l', b: 'b_tx', h: 'h', s: 's', qo: 'q_o' },
+    caption: 'The weight spreads at 45 degrees down to the middle of the slab. An even load that bends the slab as much replaces the machine.',
+  },
+  'mechanical/L-1301': {
+    figure: 'earth-behind-wall', title: 'Earth against a retaining wall',
+    labels: { H: 'h', be: 'β', q: 'q', E: 'E_a', al: 'α', ga: 'γ' },
+    caption: 'The wall gives way a little and a wedge of earth slides down behind it. Sloped ground or a load on top makes the push larger.',
+  },
+  'mechanical/L-1309': {
+    figure: 'earth-behind-wall', title: 'Earth against a wall in an earthquake',
+    labels: { H: 'H', be: 'β', E: 'P_AE', ga: 'γ' },
+    caption: 'The earthquake shakes the wedge of earth behind the wall. The push grows, and its resultant moves up.',
+  },
+  'mechanical/L-1302': {
+    figure: 'strip-load-behind-wall', title: 'Load on the ground behind a wall',
+    labels: { H: 'H', a: 'a', b: 'b', q: 'q', P: 'P_q', zP: 'z_P' },
+    caption: 'A load on the ground also pushes sideways on the wall. The farther away it lies, the deeper and weaker it acts.',
+  },
+  'mechanical/L-1305': {
+    figure: 'rain-on-blocked-roof', title: 'Rain on a roof with a blocked drain',
+    labels: { ds: 'd_s', dh: 'd_h', i: 'i' },
+    caption: 'If the first drain is blocked, water rises to the second one and a little above it, until it flows off as fast as it rains.',
+  },
+  'mechanical/L-1310': {
+    figure: 'water-shakes-dam', title: 'Water in front of a dam in an earthquake',
+    labels: { h: 'h', y: 'y', p: 'p' },
+    caption: 'When the dam shakes, the water cannot follow at once and presses against it. This comes on top of the push of still water.',
+  },
+  'mechanical/L-5405': {
+    figure: 'bar-held-when-heated', title: 'Heated bar between two supports',
+    labels: { L: 'L', dT: 'Δ T', g: 'g', k: 'k_r', d0: 'δ_0' },
+    caption: 'A free bar would simply grow. If a support holds it back, the part it cannot grow turns into a force.',
+  },
+  'mechanical/L-9011': {
+    figure: 'unbalanced-machines', title: 'Unbalanced rotor and piston machine',
+    labels: { e: 'e', m: 'm_r', n: 'n', r: 'r', l: 'l', mr: 'm_rec', F: 'F_dyn' },
+    caption: 'A mass off the axis pulls outwards and turns with the shaft. A piston pushes back and forth, once and twice in each turn.',
+  },
+  'mechanical/M-6008': {
+    figure: 'belt-drive', title: 'Open belt drive',
+    labels: { d: 'd', D: 'D', C: 'C_u', beta: 'θ' },
+    caption: 'A flat belt pulls by friction only. The plies share the pull, and a small pulley bends them hard, so it sets the smallest diameter.',
+  },
+  'mechanical/M-6102': {
+    figure: 'belt-drive', title: 'Open belt drive',
+    labels: { d: 'd', D: 'D', C: 'C', beta: 'β' },
+    caption: 'One belt carries more on a large pulley and at a good speed. Too fast, and the belt lifts off by its own weight.',
+  },
+  'mechanical/M-6106': {
+    figure: 'belt-drive', title: 'Open belt drive',
+    labels: { d: 'd', D: 'D', C: 'C', beta: 'β' },
+    caption: 'The belt wraps the small pulley less than the large one. A longer centre distance gives it more grip.',
+  },
+  'mechanical/M-6110': {
+    figure: 'accessory-belt', title: 'Belt drive of the accessories',
+    labels: { D: 'D_1', n: 'n_1', T1: 'T_1', T2: 'T_2' },
+    caption: 'The crankshaft pulls the belt around the alternator and the pumps. The pull drops from pulley to pulley. The span that runs back to the crankshaft carries the most.',
+  },
+  'mechanical/M-6111': {
+    figure: 'ribbed-pulley-grooves', title: 'Ribbed belt and pulley',
+    labels: { e: 'e', b: 'b', h: 'h', B: 'B_min' },
+    caption: 'The ribs wedge into the grooves, while the flat back holds the cords. One pitch for belt and pulley makes all ribs carry.',
+  },
+  'mechanical/M-6112': {
+    figure: 'cone-discs', title: 'Driver pulley at both ends of the range',
+    labels: { Da: 'd_s', Db: 'd_l', phi: 'α', x: 'x' },
+    caption: 'One disc moves along the shaft. The belt climbs or sinks in the groove, and the speed ratio changes without steps.',
+  },
+  'mechanical/M-6315': {
+    figure: 'conveyor-chain', title: 'Conveyor chain',
+    labels: { p: 'p', h: 'h_2', dr: 'd_r', b1: 'b_1', d2: 'd_2', F: 'F', b4: 'b_4' },
+    caption: 'The rollers run on a track and carry the goods. The plates pull, and the pins join them.',
+  },
+  'mechanical/M-6318': {
+    figure: 'conveyor-chain', title: 'Agricultural roller chain',
+    labels: { p: 'p', h: 'h_2', dr: 'd_1', b1: 'b_1', d2: 'd_2', F: 'F', b4: 'b_4' },
+    caption: 'The plates carry the pull and the pins join them. The rollers sit in the gaps of the sprocket.',
+  },
+  'mechanical/M-7007': {
+    figure: 'diaphragm-coupling', title: 'Diaphragm of a coupling',
+    labels: { di: 'd_i', do: 'd_o', ti: 't_i', to: 't_o', T: 'T', de: 'δ' },
+    caption: 'The thin disc carries the torque in shear and bends to take up small offsets. It gets thinner outwards, so the shear stress stays about even.',
+  },
+  'mechanical/M-8012': {
+    figure: 'globoid-cam', title: 'Indexing cam with its turret',
+    labels: { C: 'C', Rt: 'R_t', rr: 'r_r', n: 'n' },
+    caption: 'The rib of the turning cam pushes one roller after the other. The turret steps on by one place and then stands still.',
+  },
+  'mechanical/M-4023': {
+    figure: 'face-gear', title: 'Face gear and pinion',
+    labels: { R1: 'R_1', R2: 'R_2', bu: 'b_u', z1: 'z_s', z2: 'z_2', S: 'Σ' },
+    caption: 'Too far inside, the pinion cuts into the foot of the teeth. Too far outside, the teeth run to a point. The usable width lies between.',
+  },
+  'mechanical/M-4502': {
+    figure: 'bevel-pair', title: 'Pitch cones of a spiral bevel pair',
+    labels: { d1: 'γ_1', d2: 'γ_2', de2: 'D_2', dae1: 'd_a1' },
+    caption: 'The two pitch cones roll on each other. Their teeth are cut as circular arcs by the face of a round cutter.',
+  },
+  'mechanical/M-4506': {
+    figure: 'bevel-gear-width', title: 'Bevel pinion and wheel, in section',
+    labels: { b: 'b', de2: 'd_e2', z1: 'z_1', z2: 'z_2', T: 'T_1' },
+    caption: 'The teeth press against each other on a narrow band. A load that lies unevenly over the width raises the pressure.',
+  },
+  'mechanical/M-4507': {
+    figure: 'bevel-gear-width', title: 'Bevel pinion and wheel, in section',
+    labels: { b: 'b', de2: 'd_e2', z1: 'z_1', z2: 'z_2', T: 'T_1' },
+    caption: 'The tooth force bends the teeth at their foot. The check compares the stress there with the strength of the steel.',
+  },
+  'mechanical/M-4509': {
+    figure: 'bevel-gear-width', title: 'Bevel pinion and wheel, in section',
+    labels: { b: 'b', de2: 'd_e2', z1: 'z_1', z2: 'z_2', T: 'T_1' },
+    caption: 'The flanks slide as they roll. The heat of the sliding can break the oil film and weld the flanks for a moment.',
+  },
+  'mechanical/M-4607': {
+    figure: 'worm-mesh', title: 'Worm and wheel',
+    labels: { n: 'n_W', T: 'T', b: 'F' },
+    caption: 'The worm slides along the bronze teeth of the wheel. The slow wear and the heat of this sliding limit the torque.',
+  },
+  'mechanical/M-4612': {
+    figure: 'worm-mesh', title: 'Worm and plastic wheel',
+    labels: { n: 'n_1', T: 'T_2', b: 'b_2' },
+    caption: 'The plastic teeth of the wheel are the weak part. They can shear off at the foot or wear at the flank.',
+  },
+  'mechanical/M-4609': {
+    figure: 'globoid-worm', title: 'Worm that wraps around its wheel',
+    labels: { a: 'a', d1: 'd_1', de: 'd_e1', d2: 'd_2' },
+    caption: 'The waist of the worm follows the wheel. More teeth share the load than with a straight worm, but both parts must sit exactly in place.',
+  },
+  'mechanical/M-4611': {
+    figure: 'crossed-gears', title: 'Crossed helical gears seen from above',
+    labels: { z1: 'z_1', z2: 'z_2', S: 'Σ_g', n1: 'n_1', d1: 'd_1', d2: 'd_2' },
+    caption: 'The teeth touch only at a small spot and slide along each other. So the pressure is high even at a small torque.',
+  },
+  'mechanical/M-4001': {
+    figure: 'basic-rack', title: 'Basic rack of the gear teeth',
+    labels: { p: 'p_P', s: 's_P', ha: 'h_aP', hf: 'h_fP', h: 'h_P', rf: 'ρ_fP' },
+    caption: 'All gears of one module fit this straight rack. The tooth and the gap are equally wide on the datum line.',
+  },
+  'mechanical/M-4015': {
+    figure: 'gear-axes-parallel', title: 'Two gears and their axes',
+    labels: { a: 'a', b: 'b', L: 'L', fx: 'f_x', fy: 'f_y' },
+    caption: 'The two axes must lie at the right distance and parallel. If one leans, the teeth carry only at one end.',
+  },
+  'mechanical/M-4022': {
+    figure: 'elliptical-gears', title: 'Two elliptical gears',
+    labels: { a: 'a', r1: 'r_1', r2: 'r_2', n: 'n_1' },
+    caption: 'The touching point moves to and fro between the axes. So the driven gear runs fast and slow within each turn, while the driver runs evenly.',
+  },
+  'mechanical/M-4106': {
+    figure: 'flank-bands', title: 'Limits of the measured tooth flank',
+    labels: { d: 'd', FaT: 'F_f', FbT: 'F_β', b: 'b' },
+    caption: 'A finer quality leaves narrower bands for the measured flank. Pitch and run-out have limits of their own.',
+  },
+  'mechanical/M-4107': {
+    figure: 'contact-marking', title: 'Contact pattern on a tooth',
+    labels: { be: 'b_e', hw: 'h_w', bc: 'b_c', lc: 'l_c' },
+    caption: 'Paint on the teeth shows where they really touch. A patch that is long and lies in the middle is good.',
+  },
+  'mechanical/M-4109': {
+    figure: 'backlash-gap', title: 'Two gears with play between their teeth',
+    labels: { j: 'j_t,min', a: 'A_a' },
+    caption: 'The teeth are made a little thinner than the gap. This leaves room for oil, heat and small errors.',
+  },
+  'mechanical/M-4208': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'Small errors of the teeth shake the gears as they run. Near a resonance speed this adds a lot to the tooth force.',
+  },
+  'mechanical/M-4211': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2' },
+    caption: 'The teeth bend a little under load, like stiff springs. The more teeth mesh at once, the stiffer the pair.',
+  },
+  'mechanical/M-4212': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'The curved flanks press on each other in a narrow band. If the pressure is too high for too long, small pits break out.',
+  },
+  'mechanical/M-4213': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1' },
+    caption: 'The tooth force bends each tooth at its foot. The check compares the stress there with the strength of the steel.',
+  },
+  'mechanical/M-4401': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'The flanks slide on each other and flash hot for a moment. If the oil film breaks, the flanks weld and tear.',
+  },
+  'mechanical/M-4402': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'The mean heat over the path of contact tells if the oil film holds. If it breaks, the flanks weld and tear.',
+  },
+  'mechanical/M-4403': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'When the oil film is thinner than the roughness, the tips of the surface touch. Tiny pits then make the flank look grey.',
+  },
+  'mechanical/M-4406': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'At slow speed the oil film is thin and the flanks rub. They lose a little thickness with every contact.',
+  },
+  'mechanical/M-4801': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1', n: 'n_1' },
+    caption: 'Plastic teeth heat up as they slide, and the heat leaves slowly. A hot tooth is a weak tooth.',
+  },
+  'mechanical/M-4802': {
+    figure: 'gear-pair-load', title: 'Gear pair',
+    labels: { d1: 'd_a1', d2: 'd_a2', b: 'b', z1: 'z_1', z2: 'z_2', T: 'T_1' },
+    caption: 'Plastic teeth can break at the foot, pit, wear thin or bend too far. All four are checked here.',
+  },
+  'mechanical/M-4312': {
+    figure: 'gear-pair-load', title: 'High-speed gear pair',
+    labels: { b: 'F', n: 'n_P', z1: 'z_P', z2: 'z_G' },
+    caption: 'Fast gear units get larger service factors than slow ones. The weaker of pinion and wheel sets the power.',
+  },
+  'mechanical/M-4209': {
+    figure: 'pinion-off-centre', title: 'Pinion on its shaft',
+    labels: { l: 'l', s: 's', dsh: 'd_sh', b: 'b', F: 'F_t', d: 'd_1' },
+    caption: 'The shaft bends and twists, so the teeth do not touch evenly. The load gathers at one end of the tooth width.',
+  },
+  'mechanical/M-4210': {
+    figure: 'shared-tooth-force', title: 'Force on one tooth in the mesh',
+    labels: { F: 'F_t', e: 'ε_α' },
+    caption: 'Two pairs of teeth should share the load evenly. If one pair sits a little ahead, it carries more than its share (dashed).',
+  },
+  'mechanical/M-4214': {
+    figure: 'tooth-root', title: 'Tooth as a cantilever',
+    labels: { s: 's_F1', h: 'h_F1' },
+    caption: 'The force acts at the tip and bends the tooth like a short beam. A thick foot with a large fillet is stronger.',
+  },
+  'mechanical/M-4215': {
+    figure: 'thin-rim-gear', title: 'Gear with a thin rim',
+    labels: { t: 's_R', F: 'b_R' },
+    caption: 'If the rim below the teeth is thin, it bends as well. A crack can then run through the rim instead of through the tooth.',
+  },
+  'mechanical/M-4218': {
+    figure: 'hardness-below-flank', title: 'Hardness and stress below the flank',
+    labels: { H: 'HV_s', Hc: 'HV_c', C: 'CHD', y: 'y' },
+    caption: 'The highest stress lies below the surface. Where the hard layer ends, the steel may be too soft for it, and a crack starts inside.',
+  },
+  'mechanical/M-4409': {
+    figure: 'gearbox-heat', title: 'Heat balance of a gearbox',
+    labels: { P1: 'P', A: 'A_ca', T0: 'θ_amb' },
+    caption: 'The losses heat the oil until the housing gives off as much heat as comes in. A fan or an oil cooler raises the limit.',
+  },
+  'mechanical/M-4708': {
+    figure: 'planetary-set', title: 'Planetary gear set',
+    labels: { zs: 'z_s', zr: 'z_r', zp: 'z_p' },
+    caption: 'Each planet meshes with the sun and the ring at the same time. Its teeth are bent both ways in each turn.',
+  },
+  'mechanical/M-1004': {
+    figure: 'fit-zones', title: 'Tolerance zones of hole and shaft',
+    labels: { D: 'D', ES: 'ES', EI: 'EI', es: 'es', ei: 'ei', Smax: 'c_max', Smin: 'c_min' },
+    caption: 'The gap between the zones decides how the parts fit. A preferred fit uses tools and gauges that most shops already have.',
+  },
+  'mechanical/M-1005': {
+    figure: 'fit-zones', title: 'Tolerance zones of hole and shaft',
+    labels: { D: 'D', Smax: 'c_max', Smin: 'c_min' },
+    caption: 'The hole and the shaft may each lie anywhere in their zone. The far edges give the loosest fit, the near edges the tightest.',
+  },
+  'mechanical/M-1006': {
+    figure: 'fit-zones', title: 'Tolerance zones of hole and shaft',
+    labels: { D: 'D', Smax: 'c_max', Smin: 'c_min' },
+    caption: 'The hole and the shaft may each lie anywhere in their zone. The far edges give the loosest fit, the near edges the tightest.',
+  },
+  'mechanical/M-1019': {
+    figure: 'fit-zones', title: 'Tolerance zones of hole and shaft',
+    labels: { D: 'D', ES: 'ES', EI: 'EI', es: 'es', ei: 'ei', Smax: 'C_max', Smin: 'C_min' },
+    caption: 'On very large parts the temperature matters as much as the tolerance. A few degrees can close the whole gap.',
+  },
+  'mechanical/M-1007': {
+    figure: 'plain-part-tolerances', title: 'Part without tolerances on the drawing',
+    labels: { L: 'L', e: 'e', l: 'l', da: 'δ' },
+    caption: 'Sizes without a tolerance on the drawing are not free. The class in the title block gives the permitted deviation of each length, edge and angle.',
+  },
+  'mechanical/M-1008': {
+    figure: 'shape-tolerances', title: 'Zones for the shape of a part',
+    labels: { tf: 't_f', ts: 't_s', tr: 't_r' },
+    caption: 'The real surface may wave and lean, but only inside a narrow band. The gauge shows the run-out while the shaft turns once.',
+  },
+  'mechanical/M-1009': {
+    figure: 'casting-allowances', title: 'Raw casting and the finished part',
+    labels: { F: 'F', H: 'H', am: 'a_m', be: 'β' },
+    caption: 'The casting is a little larger, so there is metal to machine off. Its sides lean so that the pattern comes out of the sand.',
+  },
+  'mechanical/M-1012': {
+    figure: 'vector-loop', title: 'Loop of dimensions around a gap',
+    labels: { L: 'L_i', th: 'θ_i', G: 'G' },
+    caption: 'Each dimension is an arrow with a length and a direction. What is missing to close the loop is the gap.',
+  },
+  'mechanical/M-1020': {
+    figure: 'forging-allowances', title: 'Finished part inside the forging',
+    labels: { d: 'd', D: 'D', l: 'l', L: 'L' },
+    caption: 'A hammered part is rough and never exact. The allowance leaves enough steel all around to turn it clean.',
+  },
+  'mechanical/M-1021': {
+    figure: 'cone-dimensions', title: 'Cone of a shaft end',
+    labels: { D: 'D_u', d: 'd_u', L: 'L', al: 'α', T: 'T_D' },
+    caption: 'A cone holds by itself when its angle is small. Both cones must have the same angle, or they touch only at one end.',
+  },
+  'mechanical/M-2512': {
+    figure: 'thread-ends', title: 'Ends of outside and inside threads',
+    labels: { d: 'd', dg: 'd_g', g: 'g_1', b: 'b_u', t: 't' },
+    caption: 'A die or a tap cannot cut full threads right up to a shoulder or a bottom. The groove or the extra depth gives it room to run out.',
+  },
+  'mechanical/M-2410': {
+    figure: 'press-fit-bending', title: 'Press fit with a bending moment',
+    labels: { D: 'D', Dh: 'D_h', l: 'l', M: 'M_h', p: 'p_max' },
+    caption: 'The moment presses one edge harder and lifts the other. If the pressure at an edge drops to zero, the joint opens and starts to fret.',
+  },
+  'mechanical/M-3508': {
+    figure: 'screw-travel', title: 'Travel error of a ball screw',
+    labels: { lu: 'l_u', e: 'e_p', v: 'v_up' },
+    caption: 'The nut never moves by exactly one lead per turn. The class limits both the drift of the mean line and the waves around it.',
+  },
+  'mechanical/M-3509': {
+    figure: 'trapezoidal-thread', title: 'Trapezoidal thread, one side of the screw',
+    labels: { P: 'P_u', d: 'd', d2: 'd_2', d3: 'd_3' },
+    caption: 'The flanks carry the load and slide on each other. There is play at the tips, so only the flanks touch.',
+  },
+  'mechanical/M-3510': {
+    figure: 'buttress-thread', title: 'Buttress thread, one side of the screw',
+    labels: { P: 'P_u', d: 'd', d2: 'd_2', d3: 'd_3', F: 'F' },
+    caption: 'The steep flank carries a force in one direction only. It hardly pushes the nut apart, which suits presses and jacks.',
+  },
+  'mechanical/M-1310': {
+    figure: 'stress-element-plane', title: 'Stresses on a small square of the surface',
+    labels: { sx: 'σ_xa', sy: 'σ_ya', t: 'τ_a', th: 'θ' },
+    caption: 'The three stresses peak at different times. The method turns a plane through the point until it finds the worst one.',
+  },
+  'mechanical/M-1312': {
+    figure: 'notched-bar', title: 'Bar with a notch',
+    labels: { S: 'S_a', r: 'r', t: 't', d: 'd' },
+    caption: 'The stress crowds at the notch and cracks start there. A sharp notch is worse, but a very small one hurts less than its peak stress suggests.',
+  },
+  'mechanical/M-1313': {
+    figure: 'notch-stress-depth', title: 'Stress below the root of a notch',
+    labels: { so: 'σ_o', si: 'σ_i', s: 'Δ s' },
+    caption: 'The elastic stress at the notch is compared with the strength of the material. A steep fall below the surface helps, because little material is highly stressed.',
+  },
+  'mechanical/M-3304': {
+    figure: 'journal-bearing', title: 'Shaft in a plain bearing',
+    labels: { D: 'D', F: 'F', n: 'n' },
+    caption: 'The turning shaft drags oil into the narrow gap and floats on it. Friction heats the oil and makes it thinner.',
+  },
+  'mechanical/M-3305': {
+    figure: 'journal-bearing', title: 'Shaft in a plain bearing',
+    labels: { D: 'D_J', h: 'h_min' },
+    caption: 'The film must be thicker than all that disturbs it: roughness, waves, tilt and the bending of the shaft.',
+  },
+  'mechanical/M-3309': {
+    figure: 'journal-bearing', title: 'Shaft in a plain bearing',
+    labels: { D: 'D', h: 'h_min', phi: 'φ', F: 'W', n: 'n' },
+    caption: 'The film acts as a spring and a damper that also pushes sideways. At high speed this push can make the shaft whirl.',
+  },
+  'mechanical/M-3310': {
+    figure: 'tilting-pad-bearing', title: 'Shaft on tilting pads',
+    labels: { D: 'D', be: 'β', h: 'h_min', W: 'W', n: 'n' },
+    caption: 'Each pad tilts by itself until its oil wedge carries its share. This keeps the shaft from whirling at high speed.',
+  },
+  'mechanical/M-3311': {
+    figure: 'sector-pads', title: 'Thrust bearing with fixed pads',
+    labels: { Do: 'D_o', Di: 'D_i', be: 'β', F: 'F', h: 'h_min', n: 'n' },
+    caption: 'The runner drags oil into the gap, which narrows along each pad. The pressure of the wedge lifts the shaft.',
+  },
+  'mechanical/M-3312': {
+    figure: 'tilting-sector-pads', title: 'Thrust bearing with tilting pads',
+    labels: { Do: 'D_o', Di: 'D_i', be: 'β', F: 'F', h: 'h_min', n: 'n' },
+    caption: 'Each pad rocks on its pivot and finds the best slope by itself. So it carries well at many loads and speeds.',
+  },
+  'mechanical/M-3315': {
+    figure: 'bush-oil-groove', title: 'Bush with an oil hole and a pocket',
+    labels: { d1: 'd_1', s: 's', b: 'b', d2: 'd_2' },
+    caption: 'The hole lets the oil in and the groove spreads it. The groove must not reach the ends, or the oil runs out at the side.',
+  },
+  'mechanical/M-3402': {
+    figure: 'hydrostatic-journal', title: 'Shaft that floats on pumped oil',
+    labels: { D: 'D', B: 'B', lax: 'l_ax', W: 'W', h: 'h_min', ps: 'p_s' },
+    caption: 'A pump presses oil into the pockets. When the shaft sinks, the gap below closes, the pressure there rises and pushes it back.',
+  },
+  'mechanical/M-3408': {
+    figure: 'wrapped-bush', title: 'Wrapped bush in its housing',
+    labels: { DH: 'D_H', d: 'd', s: 's', B: 'B', g: 'g_s' },
+    caption: 'The bush is rolled from strip and closes only when it is pressed into the hole. So the housing sets its final bore.',
+  },
+  'mechanical/M-3411': {
+    figure: 'flanged-bush', title: 'Bush with a flange',
+    labels: { d: 'd', D: 'D_u', L: 'L', D1: 'D_1', e: 'e' },
+    caption: 'The bush is pressed into the housing and its bore shrinks a little. The flange takes a small push along the shaft.',
+  },
+  'mechanical/M-3412': {
+    figure: 'half-shell', title: 'Half shell in its housing',
+    labels: { DL: 'D_L', e: 'e_u', a: 'a' },
+    caption: 'The shell stands a little proud of the joint. When the cap is bolted down, this excess presses the shell firmly into its seat.',
+  },
+  'mechanical/M-3009': {
+    figure: 'bearing-boundary', title: 'Ball bearing in section',
+    labels: { d: 'd', D: 'D', B: 'B' },
+    caption: 'Bore, outside diameter and width each have a tolerance. A finer class also limits the run-out while the bearing turns.',
+  },
+  'mechanical/M-3211': {
+    figure: 'bearing-boundary', title: 'Bearing between shaft and housing',
+    labels: { d: 'd', D: 'D' },
+    caption: 'The ring that turns against the load needs a tight fit, or it creeps on its seat. A tight fit takes away some of the clearance.',
+  },
+  'mechanical/M-3008': {
+    figure: 'internal-clearance', title: 'Gap inside a bearing',
+    labels: { G: 'G_m', d: 'd' },
+    caption: 'One ring can move a little against the other before the balls touch. Tight fits and heat make this gap smaller.',
+  },
+  'mechanical/M-3012': {
+    figure: 'taper-bearing-boundary', title: 'Tapered roller bearing, upper half',
+    labels: { d: 'd', D: 'D', T: 'T', B: 'B', C: 'C', al: 'α' },
+    caption: 'The cup lifts off the cone, and their widths overlap only in part. The steeper the contact angle, the larger the axial load it can take.',
+  },
+  'mechanical/M-3014': {
+    figure: 'adapter-sleeve', title: 'Bearing on a tapered sleeve, upper half',
+    labels: { d1: 'd_1', l: 'l', D: 'D', C: 'C', s: 's' },
+    caption: 'The nut pushes the bearing up the taper. The inner ring grows and grips the plain shaft without a shoulder.',
+  },
+  'mechanical/M-3015': {
+    figure: 'plummer-block', title: 'Plummer block housing',
+    labels: { H: 'H', J: 'J', H1: 'H_1', F: 'F', be: 'β' },
+    caption: 'A force down goes straight into the base. A force to the side or upwards must be held by the bolts.',
+  },
+  'mechanical/M-3016': {
+    figure: 'ring-corner', title: 'Corner of the ring at the shoulder',
+    labels: { ra: 'r_a', rs: 'r_s', h: 'h', B: 'B', d: 'd' },
+    caption: 'The fillet of the shaft must be smaller than the chamfer of the ring. Otherwise the ring rides on the fillet and does not reach the shoulder.',
+  },
+  'mechanical/M-3213': {
+    figure: 'ring-corner', title: 'Corner of the ring at the shoulder',
+    labels: { ra: 'r_a', rs: 'r_s', h: 'h', B: 'B', d: 'd' },
+    caption: 'The fillet of the shaft must be smaller than the chamfer of the ring. The shoulder must still reach high enough to hold the ring.',
+  },
+  'mechanical/M-3112': {
+    figure: 'bearing-tilt-loads', title: 'Loads and tilt of a bearing',
+    labels: { Fr: 'F_r', Fa: 'F_a', th: 'θ', dm: 'd_m', D: 'D' },
+    caption: 'Clearance and tilt press the load onto fewer balls. The method finds the load of each ball and from it the real life.',
+  },
+  'mechanical/M-3115': {
+    figure: 'bearing-tilt-loads', title: 'Loads and tilt of a bearing',
+    labels: { Fr: 'F_x', Fa: 'F_z', M: 'M_y', th: 'θ_y', dm: 'd_m', D: 'D' },
+    caption: 'The inner ring can move in three directions and tilt about two axes. Each movement answers to all loads, so the stiffness is a table.',
+  },
+  'mechanical/M-3120': {
+    figure: 'slewing-ring', title: 'Slewing ring under a crane platform',
+    labels: { dm: 'd_m', D: 'D', Fa: 'F_a', Fr: 'F_r', M: 'M' },
+    caption: 'The tilting moment lifts one side of the ring and presses the other. The most loaded ball, the bolts and the depth of the hard layer are checked.',
+  },
+  'mechanical/M-6408': {
+    figure: 'rope-over-sheave', title: 'Rope over a sheave',
+    labels: { D: 'D', d: 'd', S: 'S' },
+    caption: 'The rope is bent and straightened each time it runs over the sheave. A small sheave and a high pull break its wires sooner.',
+  },
+  'mechanical/M-6409': {
+    figure: 'rope-section', title: 'Wire rope and its section',
+    labels: { d: 'd', F: 'F', L: 'L' },
+    caption: 'Strands of thin wires lie around a core. The steel area and the grade of the wire set the breaking force.',
+  },
+  'mechanical/M-6413': {
+    figure: 'rope-sling', title: 'Rope sling with two legs',
+    labels: { al: 'α', Q: 'Q', L: 'L', FL: 'F_L' },
+    caption: 'The wider the angle between the legs, the harder each leg pulls. So a flat sling lifts much less.',
+  },
+  'mechanical/M-6415': {
+    figure: 'rope-thimble', title: 'Thimble in a rope eye',
+    labels: { A: 'A', D: 'D', dp: 'd_p', F: 'F' },
+    caption: 'The thimble keeps the rope from being bent too sharply and from wearing on the pin. Its groove holds the rope in place.',
+  },
+  'mechanical/M-8206': {
+    figure: 'lip-seal-seat', title: 'Lip seal between housing and shaft, upper half',
+    labels: { d1: 'd_1', D: 'D', b: 'b', t: 't', d2: 'd_2' },
+    caption: 'The seal is pressed into the housing and its lip rubs on the shaft. Chamfers on both parts keep the lip from being cut.',
+  },
+  'mechanical/M-8213': {
+    figure: 'rod-seal-groove', title: 'Groove of a hydraulic rod seal, upper half',
+    labels: { ds: 'd_s', Dg: 'D_g', L1: 'L_1', s: 's', p: 'p' },
+    caption: 'The O-ring presses the slide ring onto the rod. The oil pressure pushes both against the far side, and a wide gap there would let the seal creep out.',
+  },
+  'mechanical/M-1207': {
+    figure: 'relief-groove', title: 'Relief groove at a shoulder',
+    labels: { d1: 'd_1', r: 'r', t1: 't_1', f: 'f', t2: 't_2', g: 'g' },
+    caption: 'The grinding wheel can run out in the groove, so both faces are clean right into the corner. The groove takes a little strength away.',
+  },
+  'mechanical/M-2012': {
+    figure: 'stepped-shaft-notch', title: 'Shaft with a step',
+    labels: { D: 'D', d: 'd', r: 'r', di: 'd_i', M: 'M_ba' },
+    caption: 'The stress crowds in the fillet where the shaft steps down. The shaft turns under the load, so every point is pulled and pressed in turn.',
+  },
+  'mechanical/M-2013': {
+    figure: 'stepped-shaft-notch', title: 'Shaft with a step',
+    labels: { D: 'D', d: 'd', r: 'r', di: 'd_i', M: 'M_b,max' },
+    caption: 'The largest load may come only once, but it must not bend the shaft for good. A hard surface layer must not crack either.',
+  },
+  'mechanical/M-2020': {
+    figure: 'crank-throw', title: 'One throw of a crankshaft',
+    labels: { D: 'D', DG: 'D_G', E: 'E', W: 'W', RH: 'R_H', RG: 'R_G' },
+    caption: 'The gas force bends the pin while the torque twists it. Cracks start in the fillets between pin and web or at the oil hole.',
+  },
+  'mechanical/M-2021': {
+    figure: 'gear-shaft-check', title: 'Shaft with a gear and a coupling',
+    labels: { l: 'l', xg: 'x_g', xc: 'x_c', T: 'T', Fc: 'F_c', dw: 'd_w' },
+    caption: 'The tooth force and the torque load the shaft, both bearings and the key at the same time. One set of loads checks them all.',
+  },
+  'mechanical/M-2022': {
+    figure: 'propeller-shaft', title: 'End of a propeller shaft',
+    labels: { D: 'D_u', l: 'l', L1: 'L_1', D2: 'D_2' },
+    caption: 'The hub is pulled up the taper and grips by friction, with a key as a safeguard. The nut holds it in place.',
+  },
+  'mechanical/M-2201': {
+    figure: 'key-seat', title: 'Parallel key in shaft and hub',
+    labels: { d: 'd', b: 'b', h: 'h', t1: 't_1', t2: 't_2' },
+    caption: 'The key sits partly in the shaft and partly in the hub. Its sides carry the torque, and there is a little room above it.',
+  },
+  'mechanical/M-2202': {
+    figure: 'key-seat', title: 'Key and its seats',
+    labels: { d: 'D', b: 'W', S: 'S', Th: 'T_h' },
+    caption: 'The seats are measured from the far side of the shaft and of the bore. This is easier to check than the depth itself.',
+  },
+  'mechanical/M-2207': {
+    figure: 'keyed-joint', title: 'Parallel key between shaft and hub',
+    labels: { T: 'M_n', d: 'd', b: 'b', h: 'h', l: 'l' },
+    caption: 'The sides of the key press on the shaft and on the hub. The load is uneven along the key, highest where the torque enters.',
+  },
+  'mechanical/M-2302': {
+    figure: 'spline-teeth-30', title: 'Teeth of a splined shaft and its hub',
+    labels: { d3: 'd_3', s: 's_0' },
+    caption: 'The teeth touch at their curved flanks and center the hub by themselves. Shaft and hub leave room at the tips.',
+  },
+  'mechanical/M-2310': {
+    figure: 'spline-hub-section', title: 'Splined shaft in its hub',
+    labels: { Dh: 'D_h', Dri: 'D_ri', Doi: 'D_oi', T: 'T' },
+    caption: 'All teeth share the torque. They press on their sides and shear at the foot, while the shaft twists and the hub is stretched.',
+  },
+  'mechanical/M-2313': {
+    figure: 'gear-coupling', title: 'Crowned hub tilted in its sleeve',
+    labels: { th: 'γ', d: 'd', Rc: 'ρ_c' },
+    caption: 'When the axes tilt, only a few teeth carry at a time. The crowned flanks keep the contact away from the sharp ends.',
+  },
+  'mechanical/M-2502': {
+    figure: 'spiral-pin', title: 'Spiral spring pin',
+    labels: { d1: 'd_1', s: 's', d: 'd', F: 'F' },
+    caption: 'The rolled pin is a little thicker than its hole. It springs together when driven in, holds itself and takes shocks well.',
+  },
+  'mechanical/M-2505': {
+    figure: 'ring-groove', title: 'Ring in its groove, upper half',
+    labels: { F: 'F', g: 'g_a', n: 'n_a', s: 's', d1: 'd_1', d2: 'd_2' },
+    caption: 'The ring takes the push of the part beside it and leans on the wall of the groove. The collar next to the groove must not shear off.',
+  },
+  'mechanical/M-2509': {
+    figure: 'e-clip', title: 'E-shaped ring on a shaft',
+    labels: { d2: 'd_2', d3: 'd_3', a: 'a', d1: 'd_1', n: 'n_a', F: 'F' },
+    caption: 'The ring is pushed on from the side and snaps into the groove. Three tabs hold it, so it carries less than a full ring.',
+  },
+  'mechanical/M-5003': {
+    figure: 'wire-coil-tension', title: 'Spring wire and its strength',
+    labels: { d: 'd', Dr: 'D_r', Rm: 'R_m,min' },
+    caption: 'Wire gets stronger each time it is drawn thinner. So the strength in the standard falls as the diameter grows.',
+  },
+  'mechanical/M-5006': {
+    figure: 'coil-spring', title: 'Compression spring',
+    labels: { d: 'd', D: 'D', F: 'F' },
+    caption: 'The force twists the wire. The permissible stress is a share of the strength of the wire and depends on the type of spring.',
+  },
+  'mechanical/M-5008': {
+    figure: 'coil-spring', title: 'Compression spring',
+    labels: { d: 'd', D: 'D', F: 'F' },
+    caption: 'A hot spring slowly loses force although its length stays the same. High stress and high temperature make the loss larger.',
+  },
+  'mechanical/M-5106': {
+    figure: 'coil-spring', title: 'Compression spring',
+    labels: { d: 'd', D: 'D', F: 'F_2' },
+    caption: 'The force swings between a low and a high value. The wire cracks at the inside of the coil, where the stress is highest.',
+  },
+  'mechanical/M-5117': {
+    figure: 'coil-spring', title: 'Compression spring',
+    labels: { d: 'd', D: 'D', F: 'F_2', s: 's_2', L0: 'L_0', L: 'L_2' },
+    caption: 'One set of inputs checks everything: stress, solid length, buckling, life and vibration.',
+  },
+  'mechanical/M-5111': {
+    figure: 'spring-lean', title: 'Free spring on a plate',
+    labels: { e1: 'e_1', L0: 'L_0', D: 'D', d: 'd' },
+    caption: 'No spring is wound exactly. The grade limits how far its diameter, its load, its length and its lean may differ.',
+  },
+  'mechanical/M-5205': {
+    figure: 'extension-spring', title: 'Extension spring',
+    labels: { F: 'F', d: 'd', D: 'D', L0: 'L_0' },
+    caption: 'No spring is wound exactly. The grade limits the diameter, the load, the free length and the angle between the hooks.',
+  },
+  'mechanical/M-5304': {
+    figure: 'torsion-spring', title: 'Torsion spring seen along its axis',
+    labels: { phi: 'φ', M: 'M', d: 'd', D: 'D', l1: 'L' },
+    caption: 'The arms close by an angle and the spring answers with a torque. The grade limits the spread of the torque and of the sizes.',
+  },
+  'mechanical/M-5402': {
+    figure: 'disc-spring', title: 'Section of one disc',
+    labels: { De: 'D_e', Di: 'D_i', h0: 'h_0', F: 'F' },
+    caption: 'A flat cone gives a large force on a short travel. The standard series give sizes, loads and stresses that fit together.',
+  },
+  'mechanical/M-5406': {
+    figure: 'disc-spring', title: 'Section of one disc',
+    labels: { De: 'D_e', Di: 'D_i', h0: 'h_0', F: 'F_2' },
+    caption: 'The disc moves between two positions. Cracks start on its lower side, where the pull swings the most.',
+  },
+  'mechanical/A-3005': {
+    figure: 'alu-span-section', title: 'Beam on two supports and its section',
+    labels: { L: 'L', W: 'W_d', w: 'w', h: 'h', b: 'b', tf: 't_f', tw: 't_w' },
+    caption: 'The beam bends down in the middle. Strength in bending and shear, tilting to the side and the sag are all checked. The I-section stands for any shape you choose.',
+  },
+  'mechanical/A-3107': {
+    figure: 'alu-span-section', title: 'Beam on two supports and its section',
+    labels: { L: 'L', W: 'W_d', w: 'w', h: 'h', b: 'b', tf: 't_f', tw: 't_w' },
+    caption: 'The beam bends down in the middle. Strength in bending and shear, tilting to the side and the sag are all checked. The I-section stands for any shape you choose.',
+  },
+  'mechanical/A-3209': {
+    figure: 'alu-span-section', title: 'Beam on two supports and its section',
+    labels: { L: 'L', W: 'W', h: 'h', b: 'b', tf: 't_f', tw: 't_w' },
+    caption: 'The beam bends down in the middle. Strength in bending and shear, tilting to the side and the sag are all checked. The I-section stands for any shape you choose.',
+  },
+  'mechanical/A-9705': {
+    figure: 'alu-span-section', title: 'One beam, four codes',
+    labels: { L: 'L', h: 'h', b: 'b', tf: 't_f', tw: 't_w' },
+    caption: 'The same beam with the same loads is checked by each code. The sag under the variable load often decides for aluminium.',
+  },
+  'mechanical/A-4204': {
+    figure: 'alu-span-section', title: 'Beam that is pressed along its axis',
+    labels: { L: 'L', W: 'W', N: 'P', h: 'h', b: 'b', tf: 't_f', tw: 't_w' },
+    caption: 'The load bends the member and the end force presses it. The force acts on the bent shape and makes the bending larger.',
+  },
+  'mechanical/A-1613': {
+    figure: 'alu-two-span-box', title: 'Box beam over two spans',
+    labels: { L1: 'L_1', L2: 'L_2', F: 'F_Ed', M1: 'M_1', M2: 'M_2' },
+    caption: 'Thick walls strain past the proof strength before they buckle. Moment then moves from the middle support to the spans.',
+  },
+  'mechanical/A-3203': {
+    figure: 'alu-three-bent', title: 'Tube, bar and box in bending',
+    labels: { Rb: 'R_b', t: 't', d: 'd', M: 'M' },
+    caption: 'A thin tube can buckle in its pressed side. A deep bar or box tilts to the side between its braces.',
+  },
+  'mechanical/A-3301': {
+    figure: 'alu-bending-sides', title: 'Stress over the depth of the beam',
+    labels: { yt: 'y_t', yc: 'y_c', D: 'D', d: 'd', t: 't', fbc: 'f_bc', fbt: 'f_bt', V: 'V' },
+    caption: 'Bending presses one edge and pulls the other. Holes count only on the pulled side, and the web carries the shear.',
+  },
+  'mechanical/A-3403': {
+    figure: 'alu-cut-m-v', title: 'Moment and shear in one section',
+    labels: { M: 'M_Ed', V: 'V_Ed', h: 'h', b: 'b_f', tf: 't_f', tw: 't_w' },
+    caption: 'The flanges carry most of the moment and the web the shear. A large shear force leaves less of the web for the moment.',
+  },
+  'mechanical/A-3704': {
+    figure: 'span-load-sag', title: 'Sag of the beam',
+    labels: { L: 'L', q: 'q', P: 'P', d: 'δ' },
+    caption: 'Aluminium gives three times as much as steel under the same stress. The sag, not the strength, often sets the size.',
+  },
+  'mechanical/A-1002': {
+    figure: 'span-load-sag', title: 'Deflection over the span',
+    labels: { L: 'l', d: 'v' },
+    caption: 'The sag is compared with a part of the span. A camber built into the beam is taken off first.',
+  },
+  'mechanical/A-9503': {
+    figure: 'span-load-sag', title: 'Deflection of the formwork',
+    labels: { L: 'L', d: 'v' },
+    caption: 'Every part of the form gives a little under the fresh concrete. The sum shows on the finished face.',
+  },
+  'mechanical/A-1010': {
+    figure: 'span-load-sag', title: 'Deflection over the length',
+    labels: { L: 'L', d: 'Δ' },
+    caption: 'Beams are limited in their sag, struts in their slenderness. Thin members would shake or be damaged on site.',
+  },
+  'mechanical/A-4502': {
+    figure: 'alu-three-span-collapse', title: 'Continuous beam with plastic hinges',
+    labels: { L1: 'L_1', L2: 'L_2', L3: 'L_3', q1: 'q_1', P1: 'P_1' },
+    caption: 'The beam yields first over a support, and the moment moves into the span. It fails when hinges turn a span into a chain of links.',
+  },
+  'mechanical/A-4503': {
+    figure: 'alu-moment-rotation', title: 'Moment over the rotation of a beam',
+    labels: { Mm: 'M_max', tm: 'θ_m', tu: 'θ_u', h: 'H', b: 'b_f', tf: 't_f', tw: 't_w' },
+    caption: 'The metal hardens, so the moment climbs past the plastic value. Then the pressed flange buckles and the moment falls.',
+  },
+  'mechanical/A-4105': {
+    figure: 'alu-column-unequal', title: 'Column with a larger moment at one end',
+    labels: { M1: 'M_1', M2: 'M_2', N: 'N_Ed', lc: 'l_c', x: 'x' },
+    caption: 'Bowing is worst near the middle, the moment is worst at the end. The section that decides lies between the two.',
+  },
+  'mechanical/A-4201': {
+    figure: 'alu-stress-sum', title: 'Stress from the force and from the moment',
+    labels: { fa: 'f_a', fb: 'f_b' },
+    caption: 'Each stress takes a share of what is allowed. The force also acts on the bent member and makes the bending part grow.',
+  },
+  'mechanical/A-4403': {
+    figure: 'alu-sway-bow', title: 'Lean of the frame and bow of a member',
+    labels: { ph: 'φ', h: 'h', H: 'H_φ', V: 'V_Ed', e0: 'e_0', L: 'L', q0: 'q_0', H0: 'H_0', N: 'N_Ed' },
+    caption: 'No frame stands quite upright and no member is quite straight. Small sideways forces stand for these faults.',
+  },
+  'mechanical/A-4401': {
+    figure: 'sway-frame-load', title: 'Sway of one storey',
+    labels: { D: 'Δ u', H: 'h' },
+    caption: 'The load above moves sideways with the storey. It then pushes the frame further, and the moments grow.',
+  },
+  'mechanical/A-4402': {
+    figure: 'column-buckling', title: 'Column of a frame',
+    labels: { L: 'h', Le: 'l_0' },
+    caption: 'The picture shows the simplest case. In a frame the beams hold the ends, and the buckling length is shorter or longer than the column.',
+  },
+  'mechanical/A-4405': {
+    figure: 'bracing-truss-from-above', title: 'Bracing that holds bowed members',
+    labels: { d: 'δ_q', L: 'L', q: 'q_0' },
+    caption: 'The pressed members are never quite straight. They lean on the bracing, and the bracing gives a little.',
+  },
+  'mechanical/A-4005': {
+    figure: 'beam-column-forces', title: 'Pressed and bent member',
+    labels: { N: 'N_d', M: 'M_y', My: 'M_z', h: 'h', b: 'b', tf: 't_f', tw: 't_w' },
+    caption: 'The force presses the member and the moments bend it both ways. It may bow in one plane, or bow and twist out of it.',
+  },
+  'mechanical/A-4106': {
+    figure: 'beam-column-forces', title: 'Pressed and bent member',
+    labels: { N: 'N_d', M: 'M_y', My: 'M_z', h: 'h', b: 'b', tf: 't_f', tw: 't_w' },
+    caption: 'The force presses the member and the moments bend it both ways. It may bow in one plane, or bow and twist out of it.',
+  },
+  'mechanical/A-8208': {
+    figure: 'beam-column-forces', title: 'Pressed and bent member',
+    labels: { N: 'N_d', M: 'M_y', My: 'M_z', h: 'h', b: 'b', tf: 't_f', tw: 't_w' },
+    caption: 'The same checks as in the cold, with the strength and stiffness left at the high temperature.',
+  },
+  'mechanical/A-8206': {
+    figure: 'beam-column-forces', title: 'Pressed and bent member in a fire',
+    labels: { N: 'N_d', M: 'M_y', My: 'M_z', h: 'h', b: 'b', tf: 't_f', tw: 't_w' },
+    caption: 'Aluminium loses strength early in a fire. The check finds how hot this member may get and when that happens.',
+  },
+  'mechanical/A-9506': {
+    figure: 'alu-stage-coupling', title: 'Truss joint and one coupler cut open',
+    labels: { h: 'h', M: 'M', d: 'd', Ds: 'D_s', Dr: 'D_r', t: 't' },
+    caption: 'Bending pulls one chord pair and presses the other. The pull goes from the spigot through the pin into the wall of the receiver.',
+  },
+  'mechanical/A-9607': {
+    figure: 'alu-flagpole', title: 'Pole with a flag in the wind',
+    labels: { L: 'L', Lt: 'L_t', Db: 'D_b', Dt: 'D_t', b: 'b', l: 'l', MT: 'M_T', WT: 'W_T' },
+    caption: 'The wind pushes the pole and drags on the flag. The moment is largest at the foot.',
+  },
+  'mechanical/A-9608': {
+    figure: 'composite-deck-beam', title: 'Aluminium beam under a concrete slab',
+    labels: { be: 'b_e', hc: 'h_c', h: 'h_a', bf: 'b_f', tf: 't_f', tw: 't_w' },
+    caption: 'The slab takes the pressure and the beam the pull. Connectors keep the two from sliding.',
+  },
+  'mechanical/A-9609': {
+    figure: 'alu-bonded-plate', title: 'Beam with a plate glued below',
+    labels: { L: 'L', a: 'a', q: 'q', yb: 'y_b', yt: 'y_t', bp: 'b_p', tp: 't_p', tg: 't_g' },
+    caption: 'The plate takes part of the pull. The glue is loaded most at the end of the plate, where it can peel off.',
+  },
+  'mechanical/A-9610': {
+    figure: 'alu-helideck', title: 'Wheel on the deck plate',
+    labels: { s: 's', l: 'l', a: 'a', b: 'b', t: 't', Pv: 'P_v', Ph: 'P_h' },
+    caption: 'The wheel bends the plate between two stiffeners. The stiffeners carry the load to the beams at their ends.',
+  },
+  'mechanical/A-9408': {
+    figure: 'alu-plate-pressure', title: 'Panel field in the wind',
+    labels: { a: 'b', b: 'a', p: 'w_k', w: 'd_f' },
+    caption: 'The ribs divide the panel into fields. Each field bends between its ribs, and the ribs bend between their supports.',
+  },
+  'mechanical/A-9411': {
+    figure: 'alu-plate-pressure', title: 'Panel field in the wind',
+    labels: { a: 'b', b: 'a', p: 'w_k', w: 'd_f' },
+    caption: 'Two thin skins on a light core bend like an I-beam. The field spans between its edges and ribs.',
+  },
+  'mechanical/A-9410': {
+    figure: 'alu-mullion', title: 'Mullion hanging at the floors',
+    labels: { l: 'l', a: 'a_2', q: 'w_k', N: 'N' },
+    caption: 'Wind bends the profile between two floors. If it hangs from above, its weight pulls on it. If it stands, the weight presses it.',
+  },
+  'mechanical/A-7015': {
+    figure: 'alu-crack-time', title: 'Growth of the crack over time',
+    labels: { a1: 'l_d', a2: 'l_e', T: 'T_f' },
+    caption: 'Below the lower size an inspection can miss the crack. At least one look must fall into the time before it grows too long.',
+  },
+  'mechanical/A-7016': {
+    figure: 'alu-crack-time', title: 'Growth of the crack over time',
+    labels: { a1: 'a_1', a2: 'a_2', T: 't' },
+    caption: 'The larger the crack, the faster it grows. Most of the life is spent while it is small.',
+  },
+  'mechanical/A-7101': {
+    figure: 'alu-attachment', title: 'Welded piece on a pulled member',
+    labels: { a: 'a', b: 'b', r: 'r', S: 'S_ra' },
+    caption: 'This is one of the details in the tables. A long piece with a square end is worst, because the stress jumps at its end.',
+  },
+  'mechanical/A-7106': {
+    figure: 'weld-offset-and-peak', title: 'Plates that meet with an offset',
+    labels: { e: 'e', t: 't' },
+    caption: 'The pull goes round the step at the joint and bends the plates. The offset raises the stress beside the weld.',
+  },
+  'mechanical/A-7108': {
+    figure: 'alu-load-test', title: 'Load test of a structure',
+    labels: { Pt: 'P_t', dP: 'Δ P', dd: 'δ', dr: 'δ_r' },
+    caption: 'The load goes up in steps, stays and comes off. Most of the sag must spring back.',
+  },
+  'mechanical/A-7109': {
+    figure: 'alu-notch-angle', title: 'Notches at both edges of a sheet',
+    labels: { w: 'w', a: 'a', rho: 'ρ', om: 'ω', S: 'S' },
+    caption: 'The stress peaks at the root of the notch. A very sharp notch harms less than the elastic peak would suggest.',
+  },
+  'mechanical/A-8105': {
+    figure: 'alu-outside-column', title: 'Room on fire and a column outside',
+    labels: { W1: 'W_1', W2: 'W_2', a: 'a', s: 's', d1: 'd_1', h: 'h', H: 'H' },
+    caption: 'Flames come out of the windows and rise beside the column. It is heated by the openings and by the flames.',
+  },
+  'mechanical/A-8106': {
+    figure: 'alu-hall-fire', title: 'Fire in a large hall',
+    labels: { z: 'z', x: 'x', r: 'r', a: 'a', Tg: 'T_g', Q: 'Q' },
+    caption: 'Hot gas rises, spreads below the roof and heats the member there. Close to the fire the flame also shines on it.',
+  },
+  'mechanical/A-8303': {
+    figure: 'alu-oxide-film', title: 'Oxide film on the metal',
+    labels: { sa: 's_a', sl: 's_l' },
+    caption: 'The film is never quite even. The code sets one limit for the mean and a lower one for the thinnest place.',
+  },
+  'mechanical/A-8305': {
+    figure: 'alu-pits', title: 'A pit in the wall and its depth over time',
+    labels: { s: 's', d1: 'd_1', d: 'd', t1: 't_1', t: 't' },
+    caption: 'A pit grows fast at first and then more and more slowly. A thicker wall lasts much longer than in proportion.',
+  },
+  'mechanical/A-9702': {
+    figure: 'alu-sheet-bend', title: 'Bent sheet',
+    labels: { r: 'r', t: 't', e: 'ε' },
+    caption: 'The outside of the bend is stretched. If the radius is too small for the alloy and temper, it cracks there.',
+  },
+  'mechanical/A-9703': {
+    figure: 'alu-bow-twist', title: 'Bow, twist and flatness of a profile',
+    labels: { L: 'L', Dm: 'D_m', ph: 'φ_m', W: 'W', Df: 'D_f' },
+    caption: 'Extruded profiles are never perfectly straight. The table limits bow, twist and hollow faces.',
+  },
+  'mechanical/A-9706': {
+    figure: 'alu-for-steel', title: 'Steel section and its aluminium counterpart',
+    labels: { hs: 'h_s', ts: 't_s', ha: 'h_a', ta: 't_a' },
+    caption: 'Aluminium is three times softer, so the section must be larger for the same sag. It is still lighter.',
+  },
+  'mechanical/A-5003': {
+    figure: 'alu-plate-shear', title: 'Plate in shear',
+    labels: { a: 'a', b: 'b', t: 't', V: 'V_Ed' },
+    caption: 'A thick plate yields. A thin one folds along slanted lines before that.',
+  },
+  'mechanical/A-5002': {
+    figure: 'plate-net-bending', title: 'Plate bent in its own plane',
+    labels: { d: 'b', t: 't', M: 'M_Ed' },
+    caption: 'The edges are stressed most. Holes near them cost more strength than holes in the middle.',
+  },
+  'mechanical/A-5202': {
+    figure: 'girder-web-stiffened', title: 'Girder with a stiffener along its web',
+    labels: { a: 'a', h: 'b_w', tw: 't_w', h1: 'b_2', bf: 'b_f1' },
+    caption: 'The stiffener divides the web into a narrow and a wide field. The narrow field on the pressed side can then carry more.',
+  },
+  'mechanical/A-5303': {
+    figure: 'girder-web-stiffened', title: 'Girder with a stiffener along its web',
+    labels: { a: 's', h: 'h', tw: 't', h1: 'h_s' },
+    caption: 'The stiffener holds the pressed part of the web. It must be stiff enough not to buckle with it.',
+  },
+  'mechanical/A-6002': {
+    figure: 'bolt-head-punching', title: 'Bolt head that punches the plate',
+    labels: { F: 'N_t', t: 't_p', dm: 'd_w' },
+    caption: 'Aluminium is weak in shear. A larger washer makes the ring longer and the joint stronger.',
+  },
+  'mechanical/A-6006': {
+    figure: 'long-bolted-joint', title: 'Force on each bolt of a long joint',
+    labels: { Lj: 'l_1', F: 'N' },
+    caption: 'In a long joint the end bolts take more than the middle ones. The code then counts each bolt with less.',
+  },
+  'mechanical/A-6111': {
+    figure: 'extended-end-plate', title: 'End plate at a column',
+    labels: { M: 'M_Ed', V: 'V_Ed', h: 'h', tf: 't_f', bp: 'b_p', tp: 't_p', g: 'w', pfi: 'a_1', pfo: 'a_x', de: 'e_x', pb: 'p' },
+    caption: 'Each pulled row bends the plate around it like a small tee. The weakest part of each row sets its share.',
+  },
+  'mechanical/A-6201': {
+    figure: 'alu-countersunk', title: 'Flush rivet in two plates',
+    labels: { D: 'D', t: 't', c: 'c', e: 'e', P: 'P' },
+    caption: 'The sunk part of the head bears less well on the plate than the shank. Only half of its depth is counted.',
+  },
+  'mechanical/A-6204': {
+    figure: 'block-shear', title: 'Block of plate that tears out',
+    labels: { Ant: 'A_nt', Anv: 'A_nv', N: 'P' },
+    caption: 'The bolts can shear, the holes can stretch, or the whole block can tear out of the plate. The weakest of the three decides.',
+  },
+  'mechanical/A-6207': {
+    figure: 'alu-screw-chase', title: 'Screw in a groove of the profile',
+    labels: { D: 'D', Le: 'L', T: 'T' },
+    caption: 'The screw cuts its thread into the two walls of the groove. Under pull the thread shears off.',
+  },
+  'mechanical/A-6303': {
+    figure: 'lap-shear', title: 'Lap joint with one fastener',
+    labels: { d: 'd', t: 't', F: 'N' },
+    caption: 'The fastener is sheared between the plates and presses on the walls of its holes. The weaker of the two decides.',
+  },
+  'mechanical/A-6408': {
+    figure: 'fillet-section', title: 'Fillet weld between two plates',
+    labels: { leg: 'a', throat: 'h_e' },
+    caption: 'The force passes through the throat. The metal beside the weld is softened, so the leg along the plate is checked too.',
+  },
+  'mechanical/A-6411': {
+    figure: 'butt-weld', title: 'Butt weld between two plates',
+    labels: { t: 'k_f', L: 'l', N: 'N', V: 'Q' },
+    caption: 'The weld is as strong as its thickness and length allow. The metal beside it is softer than the plate.',
+  },
+  'mechanical/A-6505': {
+    figure: 'tube-k-joint', title: 'K-joint of hollow sections',
+    labels: { bw: 'b_0', t: 't_0', d1: 'b_1', d2: 'b_2', g: 'g', th1: 'θ', N1: 'N' },
+    caption: 'The branches push and pull on the face of the chord and bend it. The weld also softens the wall around them.',
+  },
+  'mechanical/A-2007': {
+    figure: 'alu-angle-row', title: 'Angle bolted through one leg',
+    labels: { p1: 'p_1', d0: 'd_0', N: 'N_Ed' },
+    caption: 'The bolts hold only one leg, so the pull acts beside the centroid and bends the angle. Part of the other leg does not help.',
+  },
+  'mechanical/A-2202': {
+    figure: 'column-buckling', title: 'Member between its supports',
+    labels: { L: 'L', Le: 'L_cr' },
+    caption: 'The picture shows hinged ends. Ends that cannot turn make the buckling length shorter.',
+  },
+  'mechanical/A-9305': {
+    figure: 'column-buckling', title: 'Member between two joints',
+    labels: { L: 'l', Le: 'l_0x' },
+    caption: 'The joints of a space frame hold the member partly. The buckling length differs in the surface and out of it.',
+  },
+  'mechanical/A-2205': {
+    figure: 'alu-weak-section', title: 'Weld or holes across a column',
+    labels: { L: 'l_c', xs: 'x_s' },
+    caption: 'Close to a hinged end the weak place costs little. In the middle, where the bowed member bends most, it costs most.',
+  },
+  'mechanical/A-2305': {
+    figure: 'alu-weak-section', title: 'Column with a weld away from its ends',
+    labels: { L: 'L', Lh: 'L_h' },
+    caption: 'The metal within an inch of a weld is softer. It matters most where the column bends when it bows.',
+  },
+  'mechanical/A-2405': {
+    figure: 'alu-weak-section', title: 'Welded strut',
+    labels: { L: 'l', N: 'P' },
+    caption: 'The metal beside the weld is softer. The less slender the strut, the more this costs.',
+  },
+  'mechanical/A-2207': {
+    figure: 'alu-thin-open', title: 'Thin open sections',
+    labels: { b: 'b', h: 'h', t: 't', c: 'c' },
+    caption: 'Such sections resist twisting badly. Under pressure they can twist before they bow. Lips and thick roots help.',
+  },
+  'mechanical/A-2403': {
+    figure: 'alu-thin-open', title: 'Thin open sections',
+    labels: { h: 'a', b: 'b', t: 't', R: 'R' },
+    caption: 'Such sections resist twisting badly. Under pressure they can twist before they bow. Fillets, bulbs and lips help.',
+  },
+  'mechanical/A-2406': {
+    figure: 'alu-u-section', title: 'U-section',
+    labels: { b: 'b', h: 'h', t: 't' },
+    caption: 'A U-section can bend and twist at once out of its plane of symmetry. Closed and double symmetric shapes only bow.',
+  },
+  'mechanical/A-2404': {
+    figure: 'double-angle-strut', title: 'Strut of two angles',
+    labels: { N: 'P', a: 's', l: 'L' },
+    caption: 'Between two packing plates each angle can buckle alone. A single strut held by one leg is loaded beside its centroid.',
+  },
+  'mechanical/A-2204': {
+    figure: 'alu-torsion-strut', title: 'Strut that twists',
+    labels: { N: 'N_Ed', L: 'L_T', ys: 'y_s' },
+    caption: 'A thin open member can twist instead of bowing. If the shear centre lies beside the centroid, it does both.',
+  },
+  'mechanical/A-9007': {
+    figure: 'alu-panel', title: 'One pitch of the panel',
+    labels: { B: 'B', h: 'h', theta: 'θ', t: 't' },
+    caption: 'Snow presses the panel down and wind lifts it. Bending, crushing at the supports and the clips are all checked.',
+  },
+  'mechanical/A-9108': {
+    figure: 'alu-three-sheets', title: 'Flat, trapezoidal and wavy sheet',
+    labels: { w: 'w', a: 'a', b: 'b', be: 'β', r: 'r' },
+    caption: 'Flat parts buckle early, and then only strips beside the edges work. Waves stay in shape much longer.',
+  },
+  'mechanical/A-9109': {
+    figure: 'alu-perforated', title: 'Pattern of holes and a perforated web',
+    labels: { d: 'd', a: 'a', sw: 's_w', sper: 's_per' },
+    caption: 'The holes make the sheet weaker and softer. The code replaces it by a thinner sheet without holes.',
+  },
+  'mechanical/A-1403': {
+    figure: 'alu-effective-section', title: 'Section with its slender parts taken off',
+    labels: { h: 'h', b: 'b', tf: 't_f', tw: 't_w', es: 'e_s' },
+    caption: 'Thin pressed parts buckle early and count only in part (blue is what counts). The neutral axis moves to the pulled side.',
+  },
+  'mechanical/A-1604': {
+    figure: 'alu-haz-plate', title: 'Plate with a soft zone beside a weld',
+    labels: { b: 'b', bz: 'b_z', t: 't', tz: 't_z' },
+    caption: 'The heat of the weld softens the metal. That zone counts with a smaller thickness, drawn dashed.',
+  },
+  'mechanical/A-1612': {
+    figure: 'i-and-channel-dims', title: 'Channel and I-section',
+    labels: { h: 'a', b: 'b', tw: 't_1', tf: 't_2' },
+    caption: 'Web and flanges hold each other at their corners. The whole section can carry more than its weakest plate alone.',
+  },
+  'mechanical/A-9207': {
+    figure: 'alu-stiff-shell', title: 'Cylinder with stringers and rings',
+    labels: { r: 'r', l: 'l', ds: 'd_s', dr: 'd_r', nx: 'n_x,Ed', p: 'p_Ed' },
+    caption: 'Upright stiffeners help against pressure from above, rings against pressure from outside. A corrugated wall acts as one or the other.',
+  },
+  'mechanical/A-9301': {
+    figure: 'alu-round-gusset', title: 'Round plate joint of a lattice shell',
+    labels: { R0: 'R_0', h: 'h', t: 't', M: 'M', N: 'N' },
+    caption: 'The beam flanges are bolted to the two plates. The plate can tear around the bolts, or its free middle can buckle.',
+  },
+  'mechanical/A-2402': {
+    figure: 'alu-truss-lengths', title: 'Buckling lengths in a truss',
+    labels: { l1: 'L' },
+    caption: 'In the plane of the truss every joint holds the member. Out of the plane only the side supports do, so that length is longer.',
+  },
+  'mechanical/A-3210': {
+    figure: 'alu-plates', title: 'Flange and wall of a beam',
+    labels: { b: 'b', t: 't' },
+    caption: 'A thin pressed flange shows waves long before the beam fails. The limit keeps it looking straight and safe.',
+  },
+  'mechanical/K-2314': {
+    figure: 'crane-bridge-box', title: 'Crane girder and its box section',
+    labels: { L: 'L', c: 'c', e: 'e', Q: 'Q', b: 'b', b0: 'b_0', hw: 'h_w', tw: 't_w' },
+    caption: 'The web buckles where bending or shear is largest. Near the supports it is shear, near the middle bending.',
+  },
+  'mechanical/K-3012': {
+    figure: 'crane-bridge-box', title: 'Crane girder and its box section',
+    labels: { L: 'L', c: 'c', e: 'e', Q: 'Q', b: 'b', b0: 'b_0' },
+    caption: 'The trolley can stand anywhere. Each section has its own worst place for it.',
+  },
+  'mechanical/K-3015': {
+    figure: 'crane-bridge-box', title: 'Crane girder and its box section',
+    labels: { L: 'L', c: 'c', e: 'e', Q: 'Q' },
+    caption: 'A deeper box needs less metal for the flanges and more for the webs. In between lies the lightest girder.',
+  },
+  'mechanical/K-8211': {
+    figure: 'crane-bridge-box', title: 'Crane girder and its box section',
+    labels: { L: 'L', c: 'c', e: 'e', Q: 'Q', b: 'b', b0: 'b_0', hw: 'h_w', tw: 't_w' },
+    caption: 'Strength, buckling of the plates, sag and fatigue are checked in one go for the worst places of the trolley.',
+  },
+  'mechanical/K-2214': {
+    figure: 'crane-girder-moments', title: 'Girder with a trolley that travels',
+    labels: { S: 'L', c: 'c' },
+    caption: 'Every pass of the trolley raises and lowers the stress. Heavy lifts near the middle use up most of the life.',
+  },
+  'mechanical/K-4005': {
+    figure: 'crane-boom-sideways', title: 'Boom that moves to the side',
+    labels: { L: 'L', N: 'N' },
+    caption: 'The push acts on the shifted head and moves it further. The ropes pull it back in part.',
+  },
+  'mechanical/K-4010': {
+    figure: 'crane-fly-jib', title: 'Jib on the boom head with strut and stays',
+    labels: { L: 'L', l: 'l', th: 'θ', be: 'β', ga: 'γ', s: 's', F: 'F', Z1: 'Z_1', Z2: 'Z_2' },
+    caption: 'The load bends the jib down. The strut and the two stays carry this pull back to the boom.',
+  },
+  'mechanical/K-4013': {
+    figure: 'crane-lattice-boom', title: 'Lattice boom held by ropes',
+    labels: { L: 'L', th: 'θ' },
+    caption: 'The ropes pull and the load pushes along the boom. At flat angles the chords near the foot decide.',
+  },
+  'mechanical/K-8212': {
+    figure: 'crane-lattice-boom', title: 'Lattice boom held by ropes',
+    labels: { L: 'L', th: 'θ', FQ: 'Q' },
+    caption: 'The boom is pressed along its axis and bent by its weight and the wind. Chords and diagonals are checked together.',
+  },
+  'mechanical/K-4014': {
+    figure: 'crane-superlift', title: 'Boom with a superlift mast',
+    labels: { L: 'L', Lm: 'L_m', th: 'θ', thm: 'θ_m', Q: 'Q', P: 'P', T1: 'T_1' },
+    caption: 'The mast moves the rope far away from the boom, so the pull and the push get smaller. The hanging weight keeps the crane from tipping.',
+  },
+  'mechanical/K-4110': {
+    figure: 'crane-tele-shift', title: 'Telescopic boom that sags',
+    labels: { l1: 'l_1', l2: 'l_2', l3: 'l_3', th: 'θ', N: 'N' },
+    caption: 'Each section leans a little in the play of its pads and bends under load. The push along the boom makes the shift grow.',
+  },
+  'mechanical/K-4111': {
+    figure: 'crane-tele-links', title: 'Telescopic boom with an extension cylinder',
+    labels: { l1: 'l_1', l2: 'l_2', l3: 'l_3', N0: 'N_0', C: 'C', x1: 'x_1', x2: 'x_2' },
+    caption: 'The cylinder takes over part of the push between its two ends. The rest of the boom keeps the full push and can bow.',
+  },
+  'mechanical/K-6302': {
+    figure: 'guy-rope-sag', title: 'Guy rope from the mast head to its anchor',
+    labels: { c: 'c', al: 'α', d0: 'd_0', u: 'u', T0: 'T_0' },
+    caption: 'A slack rope gives a lot before it pulls. The tighter it is, the more its pull jumps when the mast head moves.',
+  },
+  'mechanical/K-6308': {
+    figure: 'crane-cableway', title: 'Track rope with a load',
+    labels: { l: 'l', x: 'x', P: 'P', h: 'h', S: 'S' },
+    caption: 'The load pulls the rope into two straight parts. Cold or a heavier load raises the pull, and the supports give a little.',
+  },
+  'mechanical/K-3010': {
+    figure: 'crane-box-distort', title: 'Girder with diaphragms and its box section',
+    labels: { L: 'L', P1: 'P_1', P2: 'P_2', c: 'c', b0: 'b_0', h: 'h', e: 'e' },
+    caption: 'A wheel over one web pushes the box out of square between two diaphragms. This adds stress along and across the girder.',
+  },
+  'mechanical/K-3208': {
+    figure: 'crane-four-trusses', title: 'Bridge girder made of four trusses',
+    labels: { L: 'L', h: 'h', B: 'B', P: 'P', c: 'c' },
+    caption: 'The main truss carries the trolley. Between two nodes the rail chord also bends like a beam.',
+  },
+  'mechanical/K-3210': {
+    figure: 'crane-vierendeel', title: 'Girder with posts and no diagonals',
+    labels: { a: 'a', h: 'h', P: 'P', q: 'q' },
+    caption: 'Without diagonals the shear bends chords and posts in every opening. The corners carry the largest moments.',
+  },
+  'mechanical/K-3309': {
+    figure: 'crane-trolley-grid', title: 'Trolley frame from above',
+    labels: { a: 'a', b: 'b', x1: 'x_1', P1: 'P_1', y1: 'y_1' },
+    caption: 'Drum and sheaves press on the cross beams. The side beams twist a little and share the load with the wheels.',
+  },
+  'mechanical/K-3311': {
+    figure: 'crane-bridge-grid', title: 'Bridge with rigid corners, from above',
+    labels: { L: 'L', c: 'c', B: 'B', P1: 'P_1', P2: 'P_2', x: 'x' },
+    caption: 'The stiff corners tie the two girders together. The less loaded girder helps the other one through the end carriages.',
+  },
+  'mechanical/K-3403': {
+    figure: 'crane-leg-shapes', title: 'Leg shapes: L, C, U and A',
+    labels: { h: 'h', V: 'V', S: 'S', B: 'B', hk: 'h_k' },
+    caption: 'A straight leg lets no container pass beside it. A knee makes room but bends the leg.',
+  },
+  'mechanical/K-6105': {
+    figure: 'crane-quay-stays', title: 'Quay crane with boom and stays',
+    labels: { L: 'L_o', h: 'H', xs: 'f_1', xa: 'a_x' },
+    caption: 'The boom hangs on its fore stays. The back stay passes the pull to the girder behind the landside leg.',
+  },
+  'mechanical/K-6113': {
+    figure: 'crane-overhang-girder', title: 'Girder with overhangs at both ends',
+    labels: { l: 'L', c1: 'L_1', c2: 'L_2', s: 'c', q: 'q', P1: 'P', P2: 'P', Mf: 'M_1' },
+    caption: 'With the trolley at an end the girder bends up over the leg. With the trolley in the middle it bends down.',
+  },
+  'mechanical/K-6002': {
+    figure: 'crane-outriggers', title: 'Mobile crane on four outriggers, from above',
+    labels: { L: 'a', B: 'b', ph: 'φ', r: 'r', mQ: 'm_Q' },
+    caption: 'The corner below the boom carries the most. A chassis that twists passes more of the load to that corner.',
+  },
+  'mechanical/K-6005': {
+    figure: 'crane-jack-frame', title: 'Chassis on four jacks, from above',
+    labels: { af: 'a_f', ar: 'a_r', bf: 'b_f', br: 'b_r', r: 'r', M: 'M' },
+    caption: 'The moment presses the jacks on the boom side and relieves the others. The frame bends and twists between them.',
+  },
+  'mechanical/K-6006': {
+    figure: 'crane-turntable', title: 'Turntable from the side and from the front',
+    labels: { x1: 'x_1', z1: 'z_1', Fz: 'F_z', Fx: 'F_x', r: 'r', b: 'b' },
+    caption: 'The boom pushes the front down and forward, the counterweight presses the back. The beams bend most at the ring.',
+  },
+  'mechanical/K-6101': {
+    figure: 'crane-crossed-portal', title: 'Portal from the side and from above',
+    labels: { Df: 'D_f', Dt: 'D_t', h: 'h', r: 'r', V: 'V', M: 'M', H: 'H' },
+    caption: 'The frame below the boom bends most. When the crane turns, the load moves to the other frame.',
+  },
+  'mechanical/K-6107': {
+    figure: 'crane-portal-sway', title: 'Portal that sways along the rail',
+    labels: { B: 'B', hp: 'h_p', ht: 'h_t', V1: 'V_1', V2: 'V_2', Ft: 'F_t', Fp: 'F_p' },
+    caption: 'There are no diagonals in this direction. The corners between legs and beams hold the crane when it starts or brakes.',
+  },
+  'mechanical/K-8007': {
+    figure: 'crane-ball-raceway', title: 'Slewing ring and one of its balls',
+    labels: { D: 'D', d: 'd', al: 'α', V: 'V' },
+    caption: 'The tilting moment loads the front balls through one diagonal and the rear balls through the other. The front decides.',
+  },
+  'mechanical/K-5002': {
+    figure: 'crane-mast-sway', title: 'Mast that bends to the side',
+    labels: { H: 'H', F: 'F', q: 'w', N: 'N', D: 'δ' },
+    caption: 'The weight above acts beside the foot once the mast bends. This makes the moment at the foot grow.',
+  },
+  'mechanical/K-5206': {
+    figure: 'crane-mast-ties', title: 'Mast with ties to the building',
+    labels: { hi: 'z_1', Ft: 'F', Mt: 'M_t', w: 'w', H: 'H', Rn: 'R_n', M0: 'M_0' },
+    caption: 'The mast may stand free only up to a certain height. Above that it is tied to the building again and again.',
+  },
+  'mechanical/K-5211': {
+    figure: 'crane-climb-cage', title: 'Climbing cage around the mast',
+    labels: { G: 'G', W: 'W', zw: 'z_w', hr: 'h_r', bc: 'b_c', M0: 'M_0' },
+    caption: 'While the ram lifts the crane, only the rollers keep it upright. Poor balance and wind press them on the mast.',
+  },
+  'mechanical/C-4107': {
+    figure: 'pad-design', title: 'Load, moment and soil pressure of a pad footing',
+    labels: { F: 'F_k', M: 'M_k', V: 'V_k', hv: 'h_v', b: 'b', l: 'l', h: 'h', bt: 'b_t', at: 'a_t' },
+    caption: 'Load and moment press the soil unevenly. The size follows from the soil, the height from punching and the bars from bending.',
+  },
+  'mechanical/C-4305': {
+    figure: 'pad-design', title: 'Load, moment and soil pressure of a pad footing',
+    labels: { F: 'G', M: 'M_G', d: 'D', b: 'L', l: 'B', h: 'h', bt: 'c_1', at: 'c_2', pmax: 'p_max', pmin: 'p_min' },
+    caption: 'The size follows from the soil, the height from punching and shear, and the bars from bending at the column.',
+  },
+  'mechanical/C-4308': {
+    figure: 'pad-design', title: 'Load, moment and soil pressure of a pad footing',
+    labels: { F: 'G', M: 'M_G', d: 'D', b: 'L', l: 'B', h: 'h', bt: 'c_1', at: 'c_2', pmax: 'p_max', pmin: 'p_min' },
+    caption: 'The size follows from the soil, the height from punching and shear, and the bars from bending at the column.',
+  },
+  'mechanical/C-2107': {
+    figure: 'pad-design', title: 'Load, moment and soil pressure of a pad footing',
+    labels: { F: 'F_k', M: 'M_b', d: 'd', b: 'b', l: 'l' },
+    caption: 'The footing is made larger until the soil carries the mean and the edge pressure.',
+  },
+  'mechanical/C-2002': {
+    figure: 'biaxial-zero-line', title: 'Base from above with the line of zero pressure',
+    labels: { b: 'b', l: 'l', pk: 'p_kmax', p2: 'p_2', p3: 'p_3', p4: 'p_4', xb: 'x_b', xl: 'x_l' },
+    caption: 'Two moments tip the base over a corner. Beyond the dashed line the base lifts, and the rest carries more.',
+  },
+  'mechanical/C-2006': {
+    figure: 'polygon-base', title: 'Base with many corners, from above',
+    labels: { x1: 'x_1', y1: 'y_1', xF: 'x_F', yF: 'y_F', F: 'F_k' },
+    caption: 'Each corner is given by its two distances. Where the base would pull on the soil it lifts, and the rest carries more.',
+  },
+  'mechanical/C-5405': {
+    figure: 'soft-edge-slab', title: 'Footings joined by a thin slab against water',
+    labels: { a: 'a', H: 'H', h: 'h', L: 'L_x', bs: 'b_s', Hw: 'H_w', N: 'N_k' },
+    caption: 'The footings carry the columns. A soft layer around them keeps the slab from being pushed up when they settle.',
+  },
+  'mechanical/C-8601': {
+    figure: 'octagon-tower', title: 'Foundation of a tall vessel',
+    labels: { N: 'N_i', V: 'V_i', M: 'M_i', b: 'b', bp: 'b_p', h: 'h' },
+    caption: 'Wind and earthquake tip the tall vessel. The wide slab keeps the soil pressure even enough.',
+  },
+  'mechanical/C-4609': {
+    figure: 'octagon-tower', title: 'Eight-sided foundation of a tower',
+    labels: { N: 'N', V: 'V', M: 'M', b: 'b', bp: 'b_p', h: 'h', hp: 'h_p', d: 'd' },
+    caption: 'The tower loads the pedestal, and the slab spreads the load on the soil. Part of the slab may lift a little.',
+  },
+  'mechanical/C-8602': {
+    figure: 'saddle-piers', title: 'Lying vessel on two piers',
+    labels: { L: 'L', hc: 'h_c', hp: 'h_p', ap: 'a_p', b: 'b', Wx: 'W_x', Wy: 'W_y', bp: 'b_p', l: 'l', Go: 'G_o' },
+    caption: 'One saddle is fixed and one slides. Wind, heat and pulling the bundle push the piers along the vessel or across it.',
+  },
+  'mechanical/C-8605': {
+    figure: 'sphere-ring-base', title: 'Spherical tank on a ring of concrete',
+    labels: { DB: 'D_B', Hc: 'H_c', Gk: 'G_k', Fk: 'F_k', B: 'B', hf: 'h_f', b: 'b', h: 'h' },
+    caption: 'Weight presses all legs alike. Wind or earthquake adds load on one side and takes it off on the other.',
+  },
+  'mechanical/C-4605': {
+    figure: 'm-shell-base', title: 'Chimney on two cone shells',
+    labels: { N: 'N_k', M: 'M_k', r2: 'r_2', ra: 'r_a', al: 'α', l: 'l', z2: 'z_2' },
+    caption: 'The upper shell carries the chimney down in compression. The lower shell presses on the soil and is pulled in rings.',
+  },
+  'mechanical/C-4607': {
+    figure: 'ring-slab', title: 'Ring-shaped slab from above and in section',
+    labels: { a: 'a', b: 'b', c: 'c', h: 'h', W: 'W', M: 'M', pmax: 'p_max', pmin: 'p_min' },
+    caption: 'The wall presses on a circle, and the soil pushes back over the whole ring. The slab bends along the radius and around it.',
+  },
+  'mechanical/C-9006': {
+    figure: 'turbine-base', title: 'Foundation of a wind turbine',
+    labels: { R: 'R', M: 'M_ex', G: 'G_0' },
+    caption: 'The wind tips the tower back and forth. The base must stay pressed on the soil and must not turn too much.',
+  },
+  'mechanical/C-4406': {
+    figure: 'beam-on-springs', title: 'Strip footing below columns, on springs',
+    labels: { L: 'L', x: 'x', k: 'k_s', P: 'N_i', M: 'M_i' },
+    caption: 'The columns press the beam into the soil. A soft beam sinks more under the columns, a stiff one spreads the load.',
+  },
+  'mechanical/C-6604': {
+    figure: 'pile-bend-depth', title: 'Pile with a side load and its bending moment',
+    labels: { H: 'H', M: 'M', l0: 'l_0', d: 'd', h: 'h', Mmax: 'M_max', yM: 'y_M', y: 'y' },
+    caption: 'The soil gets stiffer with depth and holds the pile. The moment is largest a short way below the ground.',
+  },
+  'mechanical/C-6609': {
+    figure: 'pile-bend-depth', title: 'Pile with a side load and its bending moment',
+    labels: { H: 'H', M: 'M', l0: 'e', d: 'D', h: 'L' },
+    caption: 'The soil pushes back less and less as the pile moves. The compression acts on the bent pile and bends it further.',
+  },
+  'mechanical/C-6605': {
+    figure: 'lateral-group', title: 'Pile group with a push from the side',
+    labels: { H: 'H', P: 'N+G', d: 'd' },
+    caption: 'The cap joins the heads of the piles. They move together and share the push, the load and the moment.',
+  },
+  'mechanical/C-6113': {
+    figure: 'piles-to-layers', title: 'Piles that reach a firm layer at each borehole',
+    labels: { z0: 'z_0', l: 'l', a: 'a', zj: 'z_j', qs: 'q_sik', qp: 'q_pk' },
+    caption: 'A deeper layer carries more for each pile but needs longer piles. The layer with the least concrete is best.',
+  },
+  'mechanical/C-6703': {
+    figure: 'group-settlement', title: 'Piles and the soil layers below them',
+    labels: { l: 'l', d: 'd', Q: 'Q_j' },
+    caption: 'Each pile passes its load to the soil along its shaft and at its tip. The layers below the tips are pressed together.',
+  },
+  'mechanical/C-6212': {
+    figure: 'pile-hammer', title: 'Hammer and pile',
+    labels: { h: 'h', Wh: 'm_r', Wr: 'm_h', L: 'L' },
+    caption: 'The blow runs down the pile as a wave. Part of it comes back from the tip and can pull on the concrete.',
+  },
+  'mechanical/C-7012': {
+    figure: 'cap-design', title: 'Cap on piles below one column',
+    labels: { F: 'F_k', M: 'M_x', H: 'H_x', hv: 'h_v', h: 'h', d: 'd', Lx: 'L_x', Ly: 'L_y', hc: 'h_c', bc: 'b_c' },
+    caption: 'The piles push back from below. The column can punch through the cap, a corner pile can too, and the bars take the bending.',
+  },
+  'mechanical/C-7106': {
+    figure: 'cap-truss', title: 'Struts and ties in a pile cap',
+    labels: { N: 'N', z: 'z', c: 'c_x', d: 'd_p' },
+    caption: 'Slanted struts carry the column load to the piles. Bars at the bottom hold the pile heads together.',
+  },
+  'mechanical/C-6006': {
+    figure: 'pile-group', title: 'Cap with load, moment and side load',
+    labels: { F: 'F_k', G: 'G_k', M: 'M_x', H: 'H_x', h: 'h' },
+    caption: 'The moment presses the piles on one side and lifts them on the other. A pile that cannot pull is left out.',
+  },
+  'mechanical/C-8105': {
+    figure: 'block-parts', title: 'Boxes and point masses of the foundation',
+    labels: { a: 'a_i', xi: 'x_i', zi: 'z_i', mi: 'm_i' },
+    caption: 'The boxes of concrete and the machines give the centre of gravity. The moving pistons shake the block around it.',
+  },
+  'mechanical/C-8114': {
+    figure: 'block-six-ways', title: 'Block that can move and turn in six directions',
+    labels: { Kx: 'K_x', Ky: 'K_y', Kz: 'K_z', Krx: 'K_r,x', Kry: 'K_r,y', Krz: 'K_r,z' },
+    caption: 'The soil or the springs hold the block in six ways. When its centre is not above theirs, the motions mix.',
+  },
+  'mechanical/C-9503': {
+    figure: 'mass-block', title: 'Temperatures in thick concrete',
+    labels: { h: 'h', Tm: 'T_p', Tb: 'T_b' },
+    caption: 'The core gets hot and cools slowly. The top cools first, so the concrete near it is pulled.',
+  },
+  'mechanical/C-5112': {
+    figure: 'raft-plan', title: 'Plan of the raft with its columns',
+    labels: { L: 'L', B: 'B', x: 'x', N: 'N' },
+    caption: 'Each column has its place and load. The raft can be thicker and the soil stiffer in some areas.',
+  },
+  'mechanical/C-7207': {
+    figure: 'raft-plan', title: 'Plan of the slab with its columns',
+    labels: { L: 'L', B: 'B', x: 'x', N: 'N' },
+    caption: 'Anchors and piles hold the slab below the columns and between them. Water pushes it up from below.',
+  },
+  'mechanical/C-5203': {
+    figure: 'box-foundation', title: 'Box foundation below a building',
+    labels: { L: 'L', B: 'B', H: 'h' },
+    caption: 'The box bends as a whole like a deep beam, and its slabs bend between the walls.',
+  },
+  'mechanical/C-9409': {
+    figure: 'open-pit', title: 'Open pit in the ground, in section and from above',
+    labels: { L: 'L', B: 'B', H: 'H', h0: 'h_0t', tw: 't_w', ts: 't_s', q: 'q', zw: 'z_w' },
+    caption: 'Soil and water push on the walls from outside. An empty pit can float when the water stands high.',
+  },
+  'mechanical/C-9402': {
+    figure: 'cantilever-wall', title: 'Retaining wall with a sloping ground behind it',
+    labels: { Hs: 'H_s', t1: 't_1', Db: 'h_b', Lt: 'L_t', Lh: 'L_h', be: 'β', q: 'q' },
+    caption: 'The soil pushes the wall over. The ground on the heel holds it down, and the soil below the toe carries the most.',
+  },
+  'mechanical/C-9403': {
+    figure: 'counterfort-wall', title: 'Wall with counterforts, in section and from above',
+    labels: { Hs: 'H_s', t: 't', hb: 'h_b', Lt: 'L_t', Lh: 'L_h', lc: 'l_c', bc: 'b_c', be: 'β' },
+    caption: 'The counterforts tie the wall to the base. The wall spans between them like a slab.',
+  },
+  'mechanical/C-2404': {
+    figure: 'slip-circle', title: 'Footing near a slope and a circle of slip',
+    labels: { H: 'H', be: 'β', a: 'a', b: 'b', p: 'p', q: 'q', zw: 'z_w' },
+    caption: 'The ground with the footing can turn on a circle. The circle with the smallest safety decides.',
+  },
+  'mechanical/Y-2002': {
+    figure: 'turning-passes', title: 'Turning a bar in several passes',
+    labels: { D1: 'D_1', D2: 'D_2', ap: 'a', f: 'f', L: 'L' },
+    caption: 'Each pass takes a layer of the same depth. The tool also runs a short way before and after the cut.',
+  },
+  'mechanical/Y-1406': {
+    figure: 'turning-passes', title: 'Turning a bar',
+    labels: { D1: 'd', ap: 'a_p', f: 'f_2', L: 'L' },
+    caption: 'A higher feed saves time until the force, the power or the finish sets the limit.',
+  },
+  'mechanical/Y-1407': {
+    figure: 'turning-passes', title: 'Turning a bar in several passes',
+    labels: { D1: 'd', ap: 'a_f', L: 'L', f: 'f_f' },
+    caption: 'A few deep passes and one thin last pass take the stock off. Too many passes waste time, too deep ones wear the edge.',
+  },
+  'mechanical/Y-1305': {
+    figure: 'turning-passes', title: 'Turning: depth and feed',
+    labels: { ap: 'a_2', f: 'f_2' },
+    caption: 'Speed wears the edge the most, then the feed, and the depth the least.',
+  },
+  'mechanical/Y-1103': {
+    figure: 'edge-angle-cut', title: 'Layer cut in one turn',
+    labels: { ap: 'a_p', f: 'f', k: 'κ', Ff: 'F_f', Fp: 'F_p' },
+    caption: 'The tool shears the layer into a chip. The shear strength of the material sets the force.',
+  },
+  'mechanical/Y-1203': {
+    figure: 'edge-angle-cut', title: 'Layer cut in one turn',
+    labels: { ap: 'a_p', f: 'f', k: 'κ' },
+    caption: 'A thin chip needs more force for its area than a thick one. The material group gives the numbers.',
+  },
+  'mechanical/Y-2003': {
+    figure: 'facing-cut', title: 'Facing and parting from the rim to the axis',
+    labels: { D1: 'D_1', D2: 'D_2', La: 'L_a', f: 'f', n: 'n_1' },
+    caption: 'Near the axis the speed of the cut falls unless the spindle turns faster. At some diameter the spindle reaches its limit.',
+  },
+  'mechanical/Y-1201': {
+    figure: 'orthogonal-cut', title: 'Chip in front of the edge',
+    labels: { h: 'h', b: 'b', ga: 'γ', Fc: 'F_c', vc: 'v_c' },
+    caption: 'The force grows with the area of the layer. A thin layer needs more force for its area than a thick one.',
+  },
+  'mechanical/Y-1303': {
+    figure: 'orthogonal-cut', title: 'Where the heat of cutting comes from',
+    labels: { h: 'f', b: 'a_p', Fc: 'F_c', Ts: 'T_s', Tc: 'T_c', T0: 'T_0' },
+    caption: 'The metal heats up where it is sheared. Friction on the tool then heats the chip more.',
+  },
+  'mechanical/Y-1002': {
+    figure: 'mill-engagement', title: 'Milling cutter and its feed',
+    labels: { n: 'n', vf: 'v_f' },
+    caption: 'With each turn every tooth moves on by the feed per tooth. All teeth together give the feed of one turn.',
+  },
+  'mechanical/Y-1003': {
+    figure: 'mill-engagement', title: 'Cutter and work, from above and from the side',
+    labels: { ap: 'a_p', ae: 'a_e', vf: 'v_f', D: 'D' },
+    caption: 'In milling the volume is width times depth times feed rate. In turning and drilling the cutting speed takes the place of the feed rate.',
+  },
+  'mechanical/Y-2103': {
+    figure: 'mill-engagement', title: 'Cutter and work, from above and from the side',
+    labels: { D: 'D', ae: 'a_e', vf: 'v_f', ap: 'a_p', n: 'n' },
+    caption: 'The chip starts thin and gets thicker, or the other way round. The force follows from its mean thickness.',
+  },
+  'mechanical/Y-2105': {
+    figure: 'mill-engagement', title: 'Cutter and work, from above and from the side',
+    labels: { D: 'D', ae: 'a_e', ap: 'a_p', n: 'n', be: 'β' },
+    caption: 'The force rises and falls as the teeth enter and leave. Slanted teeth make it smoother.',
+  },
+  'mechanical/Y-4006': {
+    figure: 'mill-engagement', title: 'Cutter and work, from above and from the side',
+    labels: { D: 'D', ae: 'a_e', ap: 'a_p', n: 'n', be: 'β' },
+    caption: 'The cutter bends and swings with the hits of its teeth. What it cuts last at the wall stays as the error.',
+  },
+  'mechanical/Y-4003': {
+    figure: 'mill-engagement', title: 'Cutter and work, from above and from the side',
+    labels: { D: 'D', ae: 'a_e', ap: 'a_p', n: 'n' },
+    caption: 'Each tooth cuts the waves that the last one left. At some speeds the waves fit and a deeper cut stays quiet.',
+  },
+  'mechanical/Y-2108': {
+    figure: 'mill-travel', title: 'Way of the cutter over the surface',
+    labels: { L: 'L', D: 'D', ae: 'a_e', vf: 'v_f', Lt: 'L_t' },
+    caption: 'The cutter must travel farther than the surface is long. A large cutter on a short part loses the most time.',
+  },
+  'mechanical/Y-2104': {
+    figure: 'slab-milling', title: 'Slab milling from the side and along the feed',
+    labels: { D: 'D', ae: 'a_e', B: 'B', Ft: 'F_t' },
+    caption: 'Many teeth share the cut. The average force grows with the width, the depth and the feed.',
+  },
+  'mechanical/Y-2201': {
+    figure: 'drilling-forces', title: 'Drill with its torque and thrust',
+    labels: { D: 'd', f: 'f', M: 'M', Ff: 'F_f' },
+    caption: 'The outer part of the lips makes most of the torque. The blunt middle of the drill makes much of the thrust.',
+  },
+  'mechanical/Y-2202': {
+    figure: 'drilling-forces', title: 'Drill with its torque and thrust',
+    labels: { D: 'd', f: 'f', M: 'M_2', Ff: 'F_2' },
+    caption: 'Real drills and materials scatter, so torque and thrust come as a range.',
+  },
+  'mechanical/Y-2204': {
+    figure: 'drilling-forces', title: 'Drill with its torque',
+    labels: { D: 'D', d0: 'd_0', f: 'f', sg: 'σ', M: 'M' },
+    caption: 'Each lip cuts half of the feed. A hole that is already there takes work off the drill.',
+  },
+  'mechanical/Y-2302': {
+    figure: 'form-tap', title: 'Thread that is pressed, not cut',
+    labels: { D: 'D', P: 'P', dh: 'd_h', Df: 'D_f' },
+    caption: 'The tap pushes metal from the grooves into the gaps, so the hole starts larger than for a cutting tap.',
+  },
+  'mechanical/Y-2303': {
+    figure: 'tap-chamfer', title: 'Tap that cuts a thread',
+    labels: { D: 'D', P: 'P', Dh: 'D_h', ka: 'κ', M: 'M' },
+    caption: 'Only the teeth on the cone cut. A long cone gives each tooth less to do.',
+  },
+  'mechanical/Y-2306': {
+    figure: 'thread-turning', title: 'Turning a thread',
+    labels: { d: 'd', P: 'P', psi: 'ψ', vf: 'v_f' },
+    caption: 'Once per turn the tool moves by the lead. A steep thread needs a tool that leans with the helix.',
+  },
+  'mechanical/Y-2311': {
+    figure: 'change-gears', title: 'Change gears of a lathe',
+    labels: { z1: 'z_1', z2: 'z_2', z3: 'z_3', z4: 'z_4', Pw: 'P_w', Ps: 'P_s' },
+    caption: 'The gears set how far the tool moves for one turn of the work. The teeth must give the wanted pitch closely enough.',
+  },
+  'mechanical/Y-5002': {
+    figure: 'blanking-forces', title: 'Forces of blanking, stripping and pushing',
+    labels: { F: 'F', t: 't', h: 'h', Fs: 'F_s', Fp: 'F_p' },
+    caption: 'The press must cut the sheet and also strip it from the punch and push the pieces out of the die.',
+  },
+  'mechanical/Y-5006': {
+    figure: 'slanted-punch', title: 'Punch with a level and with a slanted edge',
+    labels: { H: 'H', t: 't', F: 'F', Fh: 'F_h' },
+    caption: 'A slanted edge cuts bit by bit. The largest force falls, but the work stays about the same.',
+  },
+  'mechanical/Y-5010': {
+    figure: 'nested-blanks', title: 'Blanks turned on the strip',
+    labels: { a: 'a', p: 'p', B: 'B' },
+    caption: 'Turning the blank can make the strip narrower or the feed shorter. The best angle wastes the least sheet.',
+  },
+  'mechanical/Y-5012': {
+    figure: 'punch-column', title: 'Slim punch above the sheet',
+    labels: { d: 'd', l: 'l', t: 't', F: 'F' },
+    caption: 'A thin punch in a thick sheet is crushed. A long one buckles to the side.',
+  },
+  'mechanical/Y-5211': {
+    figure: 'drawn-cup-section', title: 'Finished cup and its blank',
+    labels: { di: 'd_i', H: 'h', t: 't', rp: 'r_b', D: 'D' },
+    caption: 'The blank has the surface of the finished cup. If the cup is too deep for one draw, more draws follow.',
+  },
+  'mechanical/Y-7208': {
+    figure: 'cavity-shrink', title: 'Cavity and the part after cooling',
+    labels: { L: 'L', Lm: 'L_m' },
+    caption: 'The part shrinks as it cools, so the cavity is made larger. The spread of the shrinkage uses up part of the tolerance.',
+  },
+  'mechanical/Y-6006': {
+    figure: 'flash-land', title: 'Closed dies with the flash',
+    labels: { b: 'b', wf: 'w_f', hf: 'h_f', H: 'H', F: 'F' },
+    caption: 'The thin flash is hard to press out. It holds the metal back, so the cavity fills, but it raises the force.',
+  },
+  'mechanical/Y-6008': {
+    figure: 'billet-to-forging', title: 'Billets from a bar and the forging',
+    labels: { L: 'L', lb: 'l_b', d: 'd', k: 'k' },
+    caption: 'The billet must hold the part, the flash and the metal lost as scale. Saw cuts and bar ends are lost as well.',
+  },
+  'mechanical/Y-2405': {
+    figure: 'saw-cuts', title: 'Stock and saw blade',
+    labels: { b: 'b', h: 'h', s: 's', vc: 'v_c', p: 'p' },
+    caption: 'The time is the area of the cut over the area that the blade cuts in a minute.',
+  },
+  'mechanical/Y-2504': {
+    figure: 'hobbing', title: 'Hob and gear',
+    labels: { d0: 'd_0', fa: 'f_a', Ft: 'F_t' },
+    caption: 'Each tooth of the hob takes one chip from the gap. All chips in contact make the torque of the hob.',
+  },
+  'mechanical/Y-2505': {
+    figure: 'hob-feed-marks', title: 'Hollows along the tooth',
+    labels: { fa: 'f_r', dr: 'δ_r', da: 'd_a' },
+    caption: 'The hollows get deeper with the square of the feed and shallower with a larger hob.',
+  },
+  'mechanical/Y-2506': {
+    figure: 'gear-shaping', title: 'Shaping cutter and gear',
+    labels: { b: 'b', lu: 'l_u', vc: 'v_c', fr: 'f_r' },
+    caption: 'The cutter goes up and down while both turn. It first feeds in and then the gear makes a full turn.',
+  },
+  'mechanical/Y-2508': {
+    figure: 'milled-helix', title: 'Helix and its unrolled turn',
+    labels: { d: 'd', be: 'β', Pr: 'P_r' },
+    caption: 'The dividing head turns the part while the table moves. The change gears tie one turn to the lead.',
+  },
+  'mechanical/Y-3001': {
+    figure: 'grinding-speeds', title: 'Grinding wheel and round work',
+    labels: { ds: 'd_s', dw: 'd_w', vs: 'v_s', ns: 'n_s', nw: 'n_w' },
+    caption: 'The surface of the wheel must not run faster than its mark allows. A worn wheel runs slower at the same spindle speed.',
+  },
+  'mechanical/Y-3002': {
+    figure: 'surface-grinding', title: 'Surface grinding from the side and from the end',
+    labels: { L: 'L', b: 'b', bs: 'b_s', s: 's', fc: 'f_c', vw: 'v_w' },
+    caption: 'The wheel crosses the surface in many strokes, and each crossing takes a thin layer. Passes without infeed finish the surface.',
+  },
+  'mechanical/Y-3010': {
+    figure: 'wheel-burst', title: 'Grinding wheel and its bore',
+    labels: { ds: 'd_s', db: 'd_b', vs: 'v_s', st: 'σ_t', n: 'n' },
+    caption: 'The stress grows with the square of the speed and is largest at the bore. There a wheel starts to burst.',
+  },
+  'mechanical/Y-4009': {
+    figure: 'screw-drive', title: 'Motor, screw and slide',
+    labels: { JM: 'J_m', i: 'i', J2: 'J_s', m: 'm', F: 'F_f' },
+    caption: 'The motor moves the slide against friction and the cutting force. When it speeds up it also has to turn the screw and itself.',
+  },
+  'mechanical/Y-4106': {
+    figure: 'part-size-chain', title: 'Sizes that add up',
+    labels: { A0: 'A_0', Ax: 'A_x', A1: 'A_i' },
+    caption: 'The size in red is not measured but results from the others. Their tolerances add up in it.',
+  },
+  'mechanical/Y-4301': {
+    figure: 'chip-conveyor', title: 'Conveyor and bin for loose chips',
+    labels: { Q: 'Q', v: 'v', Vb: 'V_b' },
+    caption: 'Loose chips take up many times the space of the solid metal. That decides how soon the bin is full.',
+  },
+  'mechanical/Y-9104': {
+    figure: 'blank-and-bends', title: 'Blank with holes and bends',
+    labels: { l: 'l', b: 'b', Lb: 'L_b', D: 'D' },
+    caption: 'The size of the blank sets the die. Each punch and each bend adds hours of tool making.',
+  },
+  'mechanical/Y-9007': {
+    figure: 'blank-and-bends', title: 'Blank and the bent part',
+    labels: { l: 'L', b: 'W' },
+    caption: 'Each bend takes one stroke, and between two bends the worker turns the part. Large parts take longer to turn.',
+  },
+  'mechanical/Y-3207': {
+    figure: 'ecm-gap-flow', title: 'Liquid in the gap between tool and work',
+    labels: { Q: 'Q_r', s: 's', T1: 'T_1', T2: 'T_2', I: 'I', U: 'U' },
+    caption: 'The current heats the liquid in the gap. The flow must be large enough that it does not boil.',
+  },
+  'mechanical/Y-3401': {
+    figure: 'beam-cut', title: 'Laser head and the slot in the plate',
+    labels: { t: 't', w: 'w', v: 'v', P: 'P' },
+    caption: 'The beam must melt the metal of the slot. A thicker plate or a wider slot makes the cut slower.',
+  },
+  'mechanical/Y-3404': {
+    figure: 'beam-cut', title: 'Plasma torch and the slot in the plate',
+    labels: { t: 't', w: 'w', v: 'v_1', h: 'h_c', P: 'Q' },
+    caption: 'The chart gives speed, voltage and height for the thickness. Each new start costs time for piercing.',
+  },
+  'mechanical/Y-3405': {
+    figure: 'beam-cut', title: 'Torch and the slot in the plate',
+    labels: { t: 't', w: 'w', v: 'v', P: 'Q_o' },
+    caption: 'The iron in the slot burns in the oxygen and gives most of the heat. The jet blows the slag out.',
+  },
+  'mechanical/Y-6104': {
+    figure: 'roll-bite', title: 'Strip between the rolls',
+    labels: { R: 'R', t0: 'h_1', t1: 'h_2' },
+    caption: 'The hard rolls flatten a little under the load, so the arc gets longer and the force rises. Tension on the strip lowers it.',
+  },
+  'mechanical/Y-6107': {
+    figure: 'roll-passes', title: 'Passes of hot rolling',
+    labels: { h0: 'h_0', hN: 'h_N', R: 'R', T0: 'T_0' },
+    caption: 'Each pass takes off some of the thickness. The slab cools between the passes and gets harder to roll.',
+  },
+  'mechanical/Y-8206': {
+    figure: 'simple-shapes', title: 'Rod, ring and plate',
+    labels: { L: 'L', Dr: 'D', D: 'D', d: 'd', a: 'L', b: 'b', h: 'h' },
+    caption: 'Small thin parts have a large surface for their mass. The current of a bath follows from this surface.',
+  },
+  'mechanical/Y-7001': {
+    figure: 'casting-shapes', title: 'Block, cylinder and ball',
+    labels: { L: 'L', Wd: 'W', T: 'T', D: 'D' },
+    caption: 'A body with much volume and little surface freezes slowly. The time grows with the square of volume over surface.',
+  },
+  'mechanical/Y-5107': {
+    figure: 'bend-neutral-line', title: 'Bent sheet',
+    labels: { R: 'R_min', t: 't' },
+    caption: 'The outer side of the bend is stretched the most. Below a certain radius it cracks.',
+  },
+  'mechanical/Y-5109': {
+    figure: 'springback-bend', title: 'Sheet before and after springback',
+    labels: { R1: 'R_1', R2: 'R_2' },
+    caption: 'The sheet opens a little when the tool lets go. A pull along the sheet during bending makes this much smaller.',
+  },
+  'mechanical/Q-2001': {
+    figure: 'system-and-pump', title: 'Pump curve, pipe system and working point',
+    labels: { Hs: 'H_s', H: 'H_p', Q: 'Q', hf: 'H_f' },
+    caption: 'The rated point gets a margin over what the system needs. The pump then runs further out, where both curves cross.',
+  },
+  'mechanical/Q-2004': {
+    figure: 'affinity-of-pump', title: 'Full and trimmed impeller',
+    labels: { Q1: 'Q_f', H1: 'H_f', Q2: 'Q', H2: 'H' },
+    caption: 'The dashed line leads from the wanted point to a point on the full curve. The ratio of the two gives the smaller diameter.',
+  },
+  'mechanical/Q-2007': {
+    figure: 'equal-pumps-together', title: 'One pump and pumps side by side',
+    labels: { Hs: 'H_s' },
+    caption: 'More pumps in parallel share the flow. The best number keeps each of them near its best point.',
+  },
+  'mechanical/Q-1105': {
+    figure: 'speed-curves', title: 'Pump at full and at lower speed',
+    labels: { Hs: 'H_s', H0: 'H_0', Q1: 'Q_1', H1: 'H_1', Q2: 'Q' },
+    caption: 'At lower speed the pump gives only the head that the system needs. A throttle valve would burn the difference.',
+  },
+  'mechanical/Q-2008': {
+    figure: 'valve-behind-pump', title: 'What is left for the control valve',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', H0: 'H_0', H1: 'H_1', Hs: 'H_s', dp1: 'Δ p_1', dp2: 'Δ p_2' },
+    caption: 'At small flow the pump gives more head and the pipes take less, so the valve must take much more.',
+  },
+  'mechanical/Q-2009': {
+    figure: 'pump-bypass', title: 'Bypass from the pump back to the tank',
+    labels: { Qb: 'Q_b', Qp: 'Q_p', H: 'H', Hs: 'H_s', d: 'd' },
+    caption: 'When the plant takes little, the bypass keeps enough flow in the pump. The orifice burns the head of the pump.',
+  },
+  'mechanical/Q-2102': {
+    figure: 'pump-above-water', title: 'Pump above the water level',
+    labels: { z: 'z_max', pa: 'p_a', hf: 'h_f' },
+    caption: 'Only the pressure of the air lifts the water. On a mountain or with warm water the pump must stand lower.',
+  },
+  'mechanical/Q-2107': {
+    figure: 'pump-above-water', title: 'Runner above the water level',
+    labels: { z: 'H_s', pa: 'p_a', hf: 'h_f', H: 'H' },
+    caption: 'The higher the machine stands, the lower the pressure in it. Below the critical Thoma number it cavitates.',
+  },
+  'mechanical/Q-2104': {
+    figure: 'npsh-two-speeds', title: 'NPSH needed at two speeds',
+    labels: { Q: 'Q', Q2: 'Q_2', NP: 'NPSH', NP2: 'NPSH_2' },
+    caption: 'The flow grows with the speed and the NPSH with its square. The points that belong together lie on one curve.',
+  },
+  'mechanical/Q-2206': {
+    figure: 'pumps-in-series', title: 'Pumps one after the other',
+    labels: { ps: 'p_s', p1: 'p_1', pn: 'p_n', z: 'z_p', hf: 'h_f', Q: 'Q' },
+    caption: 'Each pump adds its head. The casing of the last one must carry the full pressure.',
+  },
+  'mechanical/Q-2302': {
+    figure: 'pump-gauges', title: 'Pump with its two gauges',
+    labels: { p1: 'p_1', p2: 'p_2', z1: 'z_1', z2: 'z_2', d1: 'd_1', d2: 'd_2', Q: 'Q' },
+    caption: 'The head is the difference of the readings plus the heights and the velocities. Both heights count from one level.',
+  },
+  'mechanical/Q-3004': {
+    figure: 'radial-impeller', title: 'Impeller from the front and in section',
+    labels: { D2: 'D_2', b2: 'b_2', u2: 'u_2', s: 's' },
+    caption: 'The tip speed sets the head and the outlet width sets the flow. Blades take some of the outlet.',
+  },
+  'mechanical/Q-7301': {
+    figure: 'radial-impeller', title: 'Impeller of a compressor',
+    labels: { D2: 'D_2', N: 'N', u2: 'u_2', c1: 'c_1' },
+    caption: 'The gas takes up work that grows with the square of the tip speed.',
+  },
+  'mechanical/Q-7302': {
+    figure: 'radial-impeller', title: 'Impeller of a compressor stage',
+    labels: { D1: 'D_1', Dh: 'D_h', D2: 'D_2', b2: 'b_2', N: 'N' },
+    caption: 'The gas enters between hub and eye and leaves at the rim. Friction, gaps and turning cost part of the work.',
+  },
+  'mechanical/Q-1006': {
+    figure: 'radial-impeller', title: 'Impeller with its tip speed',
+    labels: { D1: 'D_1', D2: 'D_2', N: 'N', u2: 'u_2', c1: 'c_1' },
+    caption: 'The tip speed over the speed of sound shows how close the flow is to its limit.',
+  },
+  'mechanical/Q-1001': {
+    figure: 'radial-impeller', title: 'Impeller of the stage',
+    labels: { D2: 'D', N: 'N', u2: 'u_2', Q: 'Q' },
+    caption: 'Flow, head and power are divided by powers of speed and diameter. Machines of the same shape then have the same numbers.',
+  },
+  'mechanical/Q-1002': {
+    figure: 'radial-impeller', title: 'Impeller of the stage',
+    labels: { D2: 'D_2', N: 'n', Q: 'Q' },
+    caption: 'Speed, flow and head together tell which shape of impeller fits, from narrow radial to axial.',
+  },
+  'mechanical/Q-1008': {
+    figure: 'radial-impeller', title: 'Impeller of one stage',
+    labels: { D2: 'D', N: 'n', u2: 'u', Q: 'Q' },
+    caption: 'One impeller gives only the head that its tip speed allows. More head needs more stages.',
+  },
+  'mechanical/Q-8003': {
+    figure: 'compressor-rod', title: 'Cylinder of a compressor stage',
+    labels: { D: 'D_c', d: 'd', s: 's', N: 'N', p1: 'p_1', p2: 'p_2' },
+    caption: 'The cylinder must take in more than it delivers, because gas left in the clearance expands again and some leaks.',
+  },
+  'mechanical/Q-8008': {
+    figure: 'compressor-rod', title: 'Cylinder and crank of a compressor',
+    labels: { D: 'D', d: 'd', s: 's', l: 'l', N: 'N', m: 'm', p1: 'p_1', p2: 'p_2' },
+    caption: 'The gas needs its largest force near the end of the stroke. The flywheel gives this work and takes it back.',
+  },
+  'mechanical/Q-8014': {
+    figure: 'compressor-rod', title: 'First cylinder of the compressor',
+    labels: { D: 'D_1', d: 'd', s: 's', N: 'N', p1: 'p_1' },
+    caption: 'All cylinders share one crankshaft and stroke. Each later one is smaller, because the gas gets denser.',
+  },
+  'mechanical/Q-4001': {
+    figure: 'compressor-rod', title: 'Piston, rod and crank of the pump',
+    labels: { D: 'D', d: 'd', s: 's', N: 'N' },
+    caption: 'Each turn moves the volume of the stroke. The rod takes some of the volume on its side.',
+  },
+  'mechanical/Q-8102': {
+    figure: 'screw-rotors', title: 'Rotors of a screw compressor',
+    labels: { D: 'D', L: 'L', n: 'n', p1: 'p_1', p2: 'p_2' },
+    caption: 'The spaces between the lobes fill with gas and get shorter as the rotors turn. Lobe area, length and speed give the flow.',
+  },
+  'mechanical/Q-4007': {
+    figure: 'cone-valve', title: 'Valve of the pump when open',
+    labels: { ds: 'd_s', h: 'h', cs: 'c_s', cg: 'c_g' },
+    caption: 'The valve lifts until the ring gap lets the flow pass. A high lift makes it close late and hit its seat.',
+  },
+  'mechanical/Q-4105': {
+    figure: 'peristaltic-pump', title: 'Hose pump with its rollers',
+    labels: { Dt: 'D_t', di: 'd_i', N: 'N', Q: 'Q' },
+    caption: 'Each turn moves the content of the hose between the rollers. The hose wears with every squeeze.',
+  },
+  'mechanical/Q-4203': {
+    figure: 'deep-well-jet', title: 'Pump at the surface and jet in the well',
+    labels: { hw: 'h_w', hj: 'h_j', Q1: 'Q_1', Q2: 'Q_2', Q: 'Q', dn: 'd_n', dt: 'd_t' },
+    caption: 'A pump at the surface can lift water only a few metres by suction. The jet at the bottom adds the pressure that is missing.',
+  },
+  'mechanical/Q-9003': {
+    figure: 'radial-turbine', title: 'Radial turbine from the front and in section',
+    labels: { r0: 'r_0', r1: 'r_1', N: 'N', m: 'm', rt: 'r_t' },
+    caption: 'The gas gives up its spin on the way inward. Friction, gaps and the speed at the exit cost part of the work.',
+  },
+  'mechanical/Q-6102': {
+    figure: 'duct-shapes', title: 'Rectangular duct and the round one like it',
+    labels: { a: 'a', b: 'b', D: 'D', Q: 'Q' },
+    caption: 'The round duct has the same friction loss at the same air flow. Its section is smaller, so the air runs faster in it.',
+  },
+  'mechanical/Q-6105': {
+    figure: 'duct-shapes', title: 'Rectangular duct or round duct',
+    labels: { a: 'a', b: 'b', D: 'D', Q: 'Q', v: 'u' },
+    caption: 'The duct is made so large that each metre costs the same friction. The speed must also stay quiet.',
+  },
+  'mechanical/Q-6205': {
+    figure: 'axial-fan', title: 'Rotor of an axial fan',
+    labels: { D: 'D', dh: 'd_h', Q: 'Q', Fa: 'F_a', T: 'T' },
+    caption: 'The pressure rise pushes the rotor against the flow, and the bearing must hold it. The torque turns the air.',
+  },
+  'mechanical/Q-7207': {
+    figure: 'recycle-valve-loop', title: 'Compressor with its recycle line',
+    labels: { L1: 'L_1', L2: 'L_2', tv: 't_v', I: 'I', p1: 'p_1', p2: 'p_2', Qo: 'Q_o' },
+    caption: 'When the driver stops, the valve must open before the flow turns back. Long pipes make the pressure wave late.',
+  },
+  'mechanical/Q-5206': {
+    figure: 'irrigation-pump', title: 'Pump and field',
+    labels: { A: 'A', d: 'd', Q: 'Q', H: 'H' },
+    caption: 'Area times water depth is the volume for one turn. The hours in which the pump runs give its flow.',
+  },
+  'mechanical/Q-8302': {
+    figure: 'vacuum-pipe', title: 'Pipe between two vessels',
+    labels: { d: 'd', L: 'L', p1: 'p_1', p2: 'p_2', q: 'q' },
+    caption: 'At very low pressure the molecules hit only the wall, so the pipe lets through a fixed volume per second.',
+  },
+  'mechanical/J-2005': {
+    figure: 'mason-beam-bearing', title: 'End of a floor beam on the wall',
+    labels: { Nl: 'N_l', a: 'a', hc: 'h_c', b: 'b_c', h: 'h' },
+    caption: 'Each floor adds its load at the inner edge of the wall. Lower storeys carry more, but the load is closer to the middle.',
+  },
+  'mechanical/J-2006': {
+    figure: 'mason-portal', title: 'Frame of the hall under wind',
+    labels: { W: 'W', q1: 'w_1', q2: 'w_2', H: 'H' },
+    caption: 'The roof links the two columns, so both resist the wind together. It bends them most at the foot.',
+  },
+  'mechanical/J-3003': {
+    figure: 'mason-lintel', title: 'Lintel above an opening',
+    labels: { qf: 'q_f', ln: 'l_n', hw: 'h_wl' },
+    caption: 'Only the lowest part of the wall above rests on the lintel. Higher masonry carries itself across the opening.',
+  },
+  'mechanical/J-3008': {
+    figure: 'mason-wall-beam', title: 'Wall on a concrete beam',
+    labels: { Q2: 'Q_2', Q1: 'Q_1', hw: 'h_w', hb: 'h_b', l0: 'l_c' },
+    caption: 'The wall works as an arch and the beam as its tie. The load goes mostly to the columns, not to the middle of the beam.',
+  },
+  'mechanical/J-1103': {
+    figure: 'mason-shear', title: 'Wall that slides along a joint',
+    labels: { s: 'σ_d' },
+    caption: 'Pressure across the joint adds friction to the bond of the mortar. The strength of the bricks sets the upper limit.',
+  },
+  'mechanical/J-3308': {
+    figure: 'mason-block-wall', title: 'Plan of the wall with its bars',
+    labels: { h: 'h', b: 'b', as: 'a_s', As: 'A_s' },
+    caption: 'The strong bars stand at both ends. With little axial load the wall fails in bending, with much of it by crushing.',
+  },
+  'mechanical/J-2105': {
+    figure: 'mason-pad', title: 'Concrete pad under the beam',
+    labels: { Nl: 'N_l', N0: 'σ_0', ab: 'a_b', tb: 't_b', bb: 'b_b' },
+    caption: 'The pad spreads the reaction of the beam over more masonry. It must be thick enough to stay stiff.',
+  },
+  'mechanical/J-9005': {
+    figure: 'timber-char', title: 'Beam charred on three sides',
+    labels: { b: 'b_min', dc: 'd_ch' },
+    caption: 'Char grows inward at a steady rate and protects the wood behind it. A board on the wood delays the start.',
+  },
+  'mechanical/J-7005': {
+    figure: 'fastener-embedment', title: 'Bolt that presses on the wood',
+    labels: { d: 'd', al: 'α', f: 'f_e' },
+    caption: 'Dense wood resists more. Across the grain it gives way sooner than along it.',
+  },
+  'mechanical/J-7203': {
+    figure: 'fastener-embedment', title: 'Nail that presses on the wood',
+    labels: { d: 'd', t: 't', f: 'f_h' },
+    caption: 'The nail fails when the wood is crushed or when it bends itself. Both values go into the capacity of the joint.',
+  },
+  'mechanical/J-7206': {
+    figure: 'fastener-embedment', title: 'Bolt that presses on the wood',
+    labels: { d: 'd', al: 'α', f: 'f_h' },
+    caption: 'The wood takes less across the grain. Thick bolts need more room and lose more strength at an angle.',
+  },
+  'mechanical/J-7010': {
+    figure: 'timber-dowel', title: 'Bolted splice',
+    labels: { F: 'N', ts: 't_s', tm: 't_m', d: 'd' },
+    caption: 'The force passes from the middle member through the bolts into the side members. More rows need more length.',
+  },
+  'mechanical/J-7215': {
+    figure: 'timber-dowel', title: 'Joint with bolts in double shear',
+    labels: { F: 'F_d', ts: 't_s', tm: 't', d: 'd' },
+    caption: 'The number of fasteners follows from the force. Their distances then set the size of the joint.',
+  },
+  'mechanical/J-7507': {
+    figure: 'timber-dowel', title: 'Bolted splice in double shear',
+    labels: { F: 'P', ts: 't_s', tm: 't_m', d: 'D' },
+    caption: 'Bolts in one row do not share the force evenly, so more of them bring less and less.',
+  },
+  'mechanical/J-7213': {
+    figure: 'timber-dowel', title: 'Joint that slips under load',
+    labels: { F: 'F_J', d: 'd' },
+    caption: 'The fasteners press into the wood and the members move a little. Over the years this slip grows.',
+  },
+  'mechanical/J-7105': {
+    figure: 'timber-splice-plate', title: 'Splice of a chord with a toothed plate',
+    labels: { T: 'T_f', w: 'w', h: 'h' },
+    caption: 'The plate pulls on one side and the wood presses on the other. Together they carry the moment.',
+  },
+  'mechanical/J-7107': {
+    figure: 'timber-splice-plate', title: 'Splice of a chord with toothed plates',
+    labels: { T: 'N', h: 'h' },
+    caption: 'The teeth need area and the steel needs width. The smallest plate that meets both is taken.',
+  },
+  'mechanical/J-5002': {
+    figure: 'timber-section', title: 'Section of the beam',
+    labels: { b: 'b', h: 'h' },
+    caption: 'Tests use one standard depth. Smaller sections are stronger, larger ones weaker.',
+  },
+  'mechanical/J-5004': {
+    figure: 'timber-section', title: 'Section of the lumber',
+    labels: { b: 'b', h: 'h' },
+    caption: 'The grade gives the base values. The depth and the width of the section correct them.',
+  },
+  'mechanical/J-5102': {
+    figure: 'timber-section', title: 'Section of the member',
+    labels: { h: 'h' },
+    caption: 'A shallow beam is stronger than the tested one, because it has less chance of a weak spot.',
+  },
+  'mechanical/J-5205': {
+    figure: 'timber-laminated', title: 'Glulam beam',
+    labels: { L: 'L', b: 'b', h: 'd' },
+    caption: 'The strongest boards lie at the top and the bottom. A beam with a large volume gets a lower design value.',
+  },
+  'mechanical/J-6001': {
+    figure: 'timber-tie', title: 'Timber member under tension',
+    labels: { N: 'N', h: 'h', b: 'b', d: 'd' },
+    caption: 'Only the wood beside the cuts carries the force. Dry cracks and eccentric cuts make it worse.',
+  },
+  'mechanical/J-6003': {
+    figure: 'timber-column', title: 'Column between its ends',
+    labels: { l: 'l', h: 'h' },
+    caption: 'The way the ends are held changes the length that bows out. The slenderness must stay below a limit.',
+  },
+  'mechanical/J-6204': {
+    figure: 'timber-column', title: 'Column with its section',
+    labels: { N: 'N', l: 'l', b: 'b', h: 'h' },
+    caption: 'The column can be crushed or bow sideways. The section grows step by step until all checks are met.',
+  },
+  'mechanical/J-6102': {
+    figure: 'timber-span', title: 'Beam under an even load',
+    labels: { q: 'q', l: 'l' },
+    caption: 'The shear is largest at the supports and splits the wood along the grain at mid-depth.',
+  },
+  'mechanical/J-6106': {
+    figure: 'timber-span', title: 'Beam under its loads',
+    labels: { q: 'q_d', P: 'P_d', l: 'l' },
+    caption: 'Short beams are set by shear, medium ones by bending and long ones by their sag.',
+  },
+  'mechanical/J-6412': {
+    figure: 'timber-sag', title: 'Beam and its sag',
+    labels: { g: 'g_k', q: 'q_k', l: 'l' },
+    caption: 'The beam must be strong, must not tip over and must not sag too much. For long spans the sag decides.',
+  },
+  'mechanical/J-6709': {
+    figure: 'timber-sag', title: 'Beam and its sag',
+    labels: { g: 'w_D', q: 'w_L', l: 'L' },
+    caption: 'The beam must be strong, must not tip over and must not sag too much. For long spans the sag decides.',
+  },
+  'mechanical/J-8503': {
+    figure: 'timber-floor-joists', title: 'Joists of the floor',
+    labels: { s: 's', b: 'b', D: 'h' },
+    caption: 'Each joist carries a strip of the floor. Closer or deeper joists allow a longer span.',
+  },
+  'mechanical/J-6404': {
+    figure: 'shear-and-torsion', title: 'Section under shear and torsion',
+    labels: { V: 'V', T: 'T', b: 'b', h: 'h' },
+    caption: 'On one long side the stresses of shear and torsion point the same way and add up. There a crack starts.',
+  },
+  'mechanical/J-8105': {
+    figure: 'timber-roof-truss', title: 'Light roof truss',
+    labels: { L: 'L', h: 'h_r' },
+    caption: 'The top chords are pressed and bent, the bottom chord is pulled. Toothed plates join the members.',
+  },
+  'mechanical/J-2309': {
+    figure: 'aac-panel', title: 'Panel under wind and its section',
+    labels: { l0: 'l_0', h: 'h', b: 'b', As1: 'A_s1', As2: 'A_s2', w: 'w_1' },
+    caption: 'Wind and earthquake bend the panel between its supports. The bars on the pulled side set the longest span.',
+  },
+  'mechanical/J-3310': {
+    figure: 'buried-tank', title: 'Tank in the ground',
+    labels: { L: 'L', H: 'H', h: 'h', hw: 'h_w', hs: 'h_s', hg: 'h_g', q: 'q' },
+    caption: 'Full, the water bends the walls outward. Empty, soil and ground water press inward and lift the tank.',
+  },
+  'mechanical/R-9602': {
+    figure: 'con-moment-rotation', title: 'Moment over the curvature of the section',
+    labels: { M: 'M_y', y: 'φ_y' },
+    caption: 'The section is stiff until the bars yield. Then it bends much further before the concrete is crushed.',
+  },
+  'mechanical/R-2404': {
+    figure: 'con-deflection', title: 'Beam that sags',
+    labels: { L: 'l_0', M: 'M_q' },
+    caption: 'A low beam needs more bars and sags more. The lowest height that meets all limits is taken.',
+  },
+  'mechanical/R-2908': {
+    figure: 'con-span-moments', title: 'Continuous beam and its moments',
+    labels: { l: 'l_i', q: 'q_k' },
+    caption: 'Each span and each support gets its own bars. The live load is placed so that every section gets its worst moment.',
+  },
+  'mechanical/R-2909': {
+    figure: 'con-span-moments', title: 'Continuous beam and its moments',
+    labels: { l: 'l_i', q: 'q_k' },
+    caption: 'Each span and each support gets its own bars. The live load is placed so that every section gets its worst moment.',
+  },
+  'mechanical/R-2910': {
+    figure: 'con-span-moments', title: 'Continuous beam and its moments',
+    labels: { l: 'l_i', q: 'q_k' },
+    caption: 'Each span and each support gets its own bars. The live load is placed so that every section gets its worst moment.',
+  },
+  'mechanical/R-7209': {
+    figure: 'con-span-moments', title: 'Continuous beam and its moments',
+    labels: { l: 'l_i', q: 'q_k' },
+    caption: 'The tendons follow the moments and carry a part of the load. Bars add what is still missing.',
+  },
+  'mechanical/R-3009': {
+    figure: 'con-span-moments', title: 'Slab strip and its moments',
+    labels: { l: 'l', q: 'q' },
+    caption: 'A strip of the slab works like a beam over several supports. The thickness and the bars follow from its moments.',
+  },
+  'mechanical/R-2911': {
+    figure: 'con-tee-stress', title: 'Section of the beam',
+    labels: { b: 'b', h: 'h', bf: 'b_f', hf: 'h_f', h0: 'h_0' },
+    caption: 'The same section gets different bars in each code, because the load and strength factors differ.',
+  },
+  'mechanical/R-4401': {
+    figure: 'con-shaped-column', title: 'Column with limbs',
+    labels: { hc: 'h_c', bc: 'b_c', bf: 'b_f', hf: 'h_f', N: 'N' },
+    caption: 'The column hides in the walls. Its strength depends on the direction in which the force lies.',
+  },
+  'mechanical/R-4510': {
+    figure: 'con-column-bow', title: 'Column under force and end moments',
+    labels: { l: 'l_0y', N: 'N_Ed', M1: 'M_ty', M2: 'M_by' },
+    caption: 'The force acts on the bent column and adds to the moment. The bars must hold both directions together.',
+  },
+  'mechanical/R-4310': {
+    figure: 'con-quake-column', title: 'Column between two floors in an earthquake',
+    labels: { H: 'H_n', Mt: 'M_tx', Mb: 'M_bx', V: 'V_x' },
+    caption: 'The shear is taken from the moments that the ends can reach. So the column bends before it breaks.',
+  },
+  'mechanical/R-1201': {
+    figure: 'con-outer-cover', title: 'Cover of the bars',
+    labels: { c: 'c', d: 'd' },
+    caption: 'The cover keeps carbonation and frost away from the steel. Dense concrete slows both down.',
+  },
+  'mechanical/R-1202': {
+    figure: 'con-outer-cover', title: 'Cover of the bars',
+    labels: { c: 'c', d: 'd' },
+    caption: 'Chloride moves slowly through the cover to the steel. Dense concrete and a thick cover delay it.',
+  },
+  'mechanical/R-8402': {
+    figure: 'fire-section', title: 'Beam in a fire',
+    labels: { b: 'b', a: 'a', h: 'h', as: 'a_s' },
+    caption: 'The bars lose strength when they get hot. A wide beam and bars deep inside keep them cool for longer.',
+  },
+  'mechanical/R-8411': {
+    figure: 'fire-section', title: 'Section heated from three sides',
+    labels: { b: 'b', h: 'h', x: 'x', y: 'y' },
+    caption: 'Heat moves slowly into the concrete. The corners get hot first and the middle last.',
+  },
+  'mechanical/R-8412': {
+    figure: 'fire-section', title: 'Beam in a fire',
+    labels: { b: 'b', c: 'c' },
+    caption: 'The cover delays the heat on its way to the bars. The width of the member keeps the inside cool.',
+  },
+  'mechanical/R-8403': {
+    figure: 'fire-slab', title: 'Slab over a fire',
+    labels: { h: 'h', h2: 'h_2', a: 'a' },
+    caption: 'The slab must keep the heat away from the room above and the bars cool. A floor finish helps with the first.',
+  },
+  'mechanical/R-8408': {
+    figure: 'con-fire-column', title: 'Column in a fire',
+    labels: { b: 'b', h: 'h', l0: 'l_0,fi', N: 'N_Ed,fi' },
+    caption: 'The hot outer zone gets soft, and the column bows further. The force then adds to the moment.',
+  },
+  'mechanical/R-6304': {
+    figure: 'deep-beam-opening', title: 'Deep beam with an opening',
+    labels: { F: 'F_Ed', l: 'l', h: 'h', x1: 'x_1', lw: 'l_w', hw: 'h_w', y1: 'y_1' },
+    caption: 'The opening cuts the straight way to the support. The force splits, and extra ties guide it around the opening.',
+  },
+  'mechanical/R-4802': {
+    figure: 'factory-bent', title: 'One-storey factory in section',
+    labels: { H: 'H' },
+    caption: 'The roof links the bents and the gable walls. So the columns of some bents get more force than a flat model shows.',
+  },
+  'mechanical/R-4805': {
+    figure: 'factory-bent', title: 'Weights of the factory',
+    labels: { H: 'H', Ge: 'G_eq', l: 'l', Gc: 'G_ci', Hc: 'H_ci' },
+    caption: 'The earthquake pushes along the building. The roof and the crane girders give their force to the braced rows.',
+  },
+  'mechanical/R-9009': {
+    figure: 'silo-opening', title: 'Opening in the wall of the silo',
+    labels: { bo: 'b_o', ho: 'h_o', sh: 'σ_h', sv: 'σ_v', lh: 'l_h', lv: 'l_v' },
+    caption: 'The pull of the hoops must go around the opening. The stress is highest at the corners, where cracks begin.',
+  },
+  'mechanical/R-3105': {
+    figure: 'con-two-way-slab', title: 'Two-way slab from above',
+    labels: { a: 'l_y', b: 'l_x' },
+    caption: 'The slab carries more along the short span. Edges that run on into the next slab take moments with tension at the top.',
+  },
+  'mechanical/R-3110': {
+    figure: 'con-two-way-slab', title: 'Two-way slab from above',
+    labels: { a: 'l_a', b: 'l_b' },
+    caption: 'The slab carries more along the short span. Fixed edges need bars at the top.',
+  },
+  'mechanical/R-3111': {
+    figure: 'slab-with-hole', title: 'Slab with an opening',
+    labels: { a: 'a', b: 'b', lx: 'l_x', ly: 'l_y', x: 'x', y: 'y' },
+    caption: 'The slab is cut into small elements. Moments crowd at the corners of the opening, where extra bars are needed.',
+  },
+  'mechanical/R-3312': {
+    figure: 'con-punching', title: 'Column that punches through the slab',
+    labels: { b: 'b_c', h0: 'h_0', F: 'F_l' },
+    caption: 'The slab breaks along a cone around the column. Stirrups, studs or a thicker plate make it stronger.',
+  },
+  'mechanical/R-8611': {
+    figure: 'con-enlarged-beam', title: 'Old beam with a new layer',
+    labels: { b: 'b', A0: 'A_s0', A2: 'A_s2', As: 'A_s' },
+    caption: 'New concrete and bars are one way. Steel plates, angles or carbon sheets are others, and all are compared.',
+  },
+  'mechanical/R-9506': {
+    figure: 'tall-building-size', title: 'Tall building and its plan',
+    labels: { H: 'H', B: 'B' },
+    caption: 'Tall and slim buildings sway more under wind and earthquake. The limits depend on the type of the structure.',
+  },
+  'mechanical/R-9108': {
+    figure: 'buried-tank', title: 'Open tank in the ground',
+    labels: { L: 'L', H: 'H', h: 't', hs: 'H_s', hg: 'H_w', q: 'q_s' },
+    caption: 'Full, the water bends the walls outward. Empty, soil and ground water press inward and lift the tank.',
+  },
+  'mechanical/R-9109': {
+    figure: 'buried-tank', title: 'Open round tank in the ground',
+    labels: { L: 'D', H: 'H', h: 't', hs: 'H_s', hg: 'H_w', q: 'q_s' },
+    caption: 'The full tank is held together by its hoop bars. Empty, soil and ground water press inward and lift it.',
+  },
+  'mechanical/R-5109': {
+    figure: 'con-wall-section', title: 'Plan of the wall with its bars',
+    labels: { hw: 'h_w', bw: 'b_w' },
+    caption: 'Strong bars at both ends carry the moment. The thin bars between them carry the shear.',
   },
   'mechanical/G-4401': {
     figure: 'braced-column', title: 'Column held by a brace',

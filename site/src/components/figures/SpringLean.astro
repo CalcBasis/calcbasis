@@ -1,0 +1,34 @@
+---
+/** Spring that leans and whose ends are not parallel. Slots: e1, e2, L0, D, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 290" role="img" aria-label="A coil spring on a flat plate leans a little to one side, and its upper end slopes.">
+  <Defs />
+  <path d="M90 240 H350" fill="none" stroke="#14232b" stroke-width="2" /><rect x="90" y="240" width="260" height="8" fill="url(#hatch)" />
+  <path d="M150 228 L256 216" fill="none" stroke="#8fa1a9" stroke-width="7" />
+  <path d="M152.6 204 L258.6 191.5" fill="none" stroke="#8fa1a9" stroke-width="7" />
+  <path d="M155.2 180 L261.2 167" fill="none" stroke="#8fa1a9" stroke-width="7" />
+  <path d="M157.8 156 L263.8 142.5" fill="none" stroke="#8fa1a9" stroke-width="7" />
+  <path d="M160.4 132 L266.4 118" fill="none" stroke="#8fa1a9" stroke-width="7" />
+  <path d="M163 108 L269 93.5" fill="none" stroke="#8fa1a9" stroke-width="7" />
+  <path d="M165.6 84 L271.6 69" fill="none" stroke="#8fa1a9" stroke-width="7" />
+  <path d="M168.2 60 L274.2 44.5" fill="none" stroke="#8fa1a9" stroke-width="7" />
+  <path d="M256 216 L152 204" fill="none" stroke="#4d5b61" stroke-width="3" />
+  <path d="M258.6 191.5 L154.6 180" fill="none" stroke="#4d5b61" stroke-width="3" />
+  <path d="M261.2 167 L157.2 156" fill="none" stroke="#4d5b61" stroke-width="3" />
+  <path d="M263.8 142.5 L159.8 132" fill="none" stroke="#4d5b61" stroke-width="3" />
+  <path d="M266.4 118 L162.4 108" fill="none" stroke="#4d5b61" stroke-width="3" />
+  <path d="M269 93.5 L165 84" fill="none" stroke="#4d5b61" stroke-width="3" />
+  <path d="M271.6 69 L167.6 60" fill="none" stroke="#4d5b61" stroke-width="3" />
+  <path d="M261 236 V24" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  {l.e1 && <><path d="M282 60 V24" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="240" y1="32" x2="260" y2="32" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="302" y1="32" x2="283" y2="32" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.L0 && <><path d="M160 50 H96" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="104" y1="51" x2="104" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M150 252 V276 M256 252 V276" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="151" y1="270" x2="255" y2="270" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.e2 && <></>}
+  {l.d && <><path d="M260 142 L304 160" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.L0} x={96} y={150} anchor="end" /><Sym s={l.D} x={264} y={276} /><Sym s={l.d} x={308} y={166} /></g>
+  <g class="sym load halo"><Sym s={l.e1} x={308} y={38} /></g>
+</svg>

@@ -1,0 +1,26 @@
+---
+/** Wall cladding on studs with the area that one stud carries. Slots: L, s, At. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 270" role="img" aria-label="A wall with upright studs. The strip that loads one stud is marked, and so is the small area that loads one screw.">
+  <Defs />
+  <rect x="50" y="40" width="300" height="180" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <rect x="130" y="40" width="70" height="180" fill="#f8ddd1" stroke="#14232b" stroke-width="0.1" />
+  <rect x="91" y="40" width="8" height="180" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <rect x="161" y="40" width="8" height="180" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <rect x="231" y="40" width="8" height="180" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <rect x="301" y="40" width="8" height="180" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" />
+  <rect x="200" y="114" width="70" height="30" fill="#f3c9b6" stroke="#14232b" stroke-width="1.2" />
+  <circle cx="235" cy="69" r="3" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="235" cy="99" r="3" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="235" cy="129" r="3" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="235" cy="159" r="3" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="235" cy="189" r="3" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.s && <><path d="M130 224 V252 M200 224 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="244" x2="199" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M46 40 H18 M46 220 H18" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="26" y1="41" x2="26" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.At && <><path d="M264 128 L372 128" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.s} x={206} y={249} /><Sym s={l.L} x={32} y={136} /><Sym s={l.At} x={378} y={133} /></g>
+</svg>

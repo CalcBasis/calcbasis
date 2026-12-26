@@ -1,0 +1,20 @@
+---
+/** Helix on a round part and its unrolled triangle. Slots: d, be, Pr, C. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 250" role="img" aria-label="Left, a slanted groove winds around a bar. Right, one turn unrolled gives a triangle of the circumference and the lead.">
+  <Defs />
+  <rect x="20" y="80" width="210" height="90" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M50 170 Q86 150 100 125 Q114 100 150 80 M110 170 Q146 150 160 125 Q174 100 210 80" fill="none" stroke="#b93a0a" stroke-width="2.4" />
+  <path d="M10 125 H242" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.d && <><path d="M234 80 H262 M234 170 H262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="254" y1="81" x2="254" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Pr && <></>}
+  <path d="M310 40 V200 H410 Z" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  {l.Pr && <><line x1="300" y1="41" x2="300" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M306 40 H292 M306 200 H292" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <path d="M310 40 L410 200" fill="none" stroke="#b93a0a" stroke-width="2.4" />
+  {l.be && <><path d="M310 100 A60 60 0 0 0 341.8 90.9" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.d} x={260} y={130} /><Sym s={l.Pr} x={294} y={126} anchor="end" /><Sym s={l.be} x={324} y={120} /></g>
+</svg>

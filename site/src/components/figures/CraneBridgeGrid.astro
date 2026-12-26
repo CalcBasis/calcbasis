@@ -1,0 +1,25 @@
+---
+/** Bridge with two girders and rigid end carriages, from above. Slots: L, c, B, P1, P2, x. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 270" role="img" aria-label="A bridge crane from above. Two girders are joined stiffly to two end carriages. The trolley presses on both girders.">
+  <Defs />
+  <path d="M50 30 V230 M390 30 V230" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="56" y="86" width="328" height="16" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="56" y="156" width="328" height="16" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="41" y="60" width="18" height="138" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <rect x="381" y="60" width="18" height="138" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <rect x="45" y="54" width="10" height="18" fill="#4d5b61" stroke="#14232b" stroke-width="1" /><rect x="45" y="186" width="10" height="18" fill="#4d5b61" stroke="#14232b" stroke-width="1" /><rect x="385" y="54" width="10" height="18" fill="#4d5b61" stroke="#14232b" stroke-width="1" /><rect x="385" y="186" width="10" height="18" fill="#4d5b61" stroke="#14232b" stroke-width="1" />
+  <rect x="150" y="80" width="44" height="98" fill="none" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="172" cy="94" r="6" fill="#b93a0a" stroke="#b93a0a" stroke-width="1.5" />
+  <circle cx="172" cy="164" r="6" fill="#b93a0a" stroke="#b93a0a" stroke-width="1.5" />
+  {l.c && <><line x1="290" y1="95" x2="290" y2="163" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.B && <><path d="M36 63 H12 M36 195 H12" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="20" y1="64" x2="20" y2="194" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.x && <><path d="M172 74 V34" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="51" y1="42" x2="171" y2="42" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M50 206 V252 M390 206 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="51" y1="244" x2="389" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.c} x={298} y={134} /><Sym s={l.B} x={20} y={134} anchor="middle" /><Sym s={l.x} x={111} y={36} anchor="middle" /><Sym s={l.L} x={220} y={238} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P1} x={202} y={82} /><Sym s={l.P2} x={202} y={192} /></g>
+</svg>

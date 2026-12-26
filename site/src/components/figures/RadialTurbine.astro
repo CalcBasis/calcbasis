@@ -1,0 +1,48 @@
+---
+/** Radial inflow turbine from the front and in section. Slots: r0, r1, rt, a0, a1, N, m. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 290" role="img" aria-label="Gas flows from the outside through guide vanes to a wheel, turns it and leaves in the middle.">
+  <Defs />
+  <circle cx="150" cy="146" r="128" fill="#eef3f5" stroke="#14232b" stroke-width="2" />
+  <path d="M272 146 L232.7 186.3" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M255.7 207 L201.4 222.3" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M211 251.7 L156.4 237.8" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M150 268 L109.7 228.7" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M89 251.7 L73.7 197.4" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M44.3 207 L58.2 152.4" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M28 146 L67.3 105.7" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M44.3 85 L98.6 69.7" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M89 40.3 L143.6 54.2" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M150 24 L190.3 63.3" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M211 40.3 L226.3 94.6" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M255.7 85 L241.8 139.6" fill="none" stroke="#14232b" stroke-width="4" />
+  <circle cx="150" cy="146" r="82" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M227.3 166.7 L182.8 154.8" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M195.9 211.5 L169.5 173.9" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M143 225.7 L147 179.9" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M93.4 202.6 L126 170" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M70.3 153 L116.1 149" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M84.5 100.1 L122.1 126.5" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M129.3 68.7 L141.2 113.2" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M183.8 73.5 L164.4 115.2" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M222.5 112.2 L180.8 131.6" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="150" cy="146" r="34" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="150" cy="146" r="10" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  {l.N && <><path d="M107.1 110 A56 56 0 0 1 178 97.5" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <line x1="28.8" y1="76" x2="58.1" y2="68.9" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="271.2" y1="76" x2="262.8" y2="105" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.r1 && <><line x1="150" y1="146" x2="221" y2="187" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.r0 && <><line x1="150" y1="146" x2="182.1" y2="265.8" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M350 64 H358 Q362 128 420 132 V160 Q362 164 358 228 H350 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M358 64 H376 Q380 104 420 108 V132 Q362 128 358 64 Z M358 228 H376 Q380 188 420 184 V160 Q362 164 358 228 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="350" y="24" width="26" height="32" fill="#4d5a60" stroke="#14232b" stroke-width="1.4" />
+  <rect x="350" y="236" width="26" height="32" fill="#4d5a60" stroke="#14232b" stroke-width="1.4" />
+  <path d="M330 146 H470" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.m && <><line x1="434" y1="120" x2="472" y2="120" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.rt && <><path d="M424 184 H452" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="444" y1="147" x2="444" y2="183" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.N} x={150} y={84} anchor="middle" /><Sym s={l.r1} x={196} y={166} /><Sym s={l.r0} x={176} y={214} /><Sym s={l.m} x={454} y={112} anchor="middle" /><Sym s={l.rt} x={452} y={172} /></g>
+</svg>

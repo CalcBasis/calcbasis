@@ -1,0 +1,22 @@
+---
+/** Face gear with a spur pinion, in section. Slots: R1, R2, bu, z1, z2, S. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 280" role="img" aria-label="A spur pinion runs on the teeth on the face of a flat gear. The teeth reach from an inner to an outer radius.">
+  <Defs />
+  <path d="M80 30 V262" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <path d="M60 84 H410" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <rect x="236" y="50" width="110" height="68" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <rect x="346" y="74" width="50" height="20" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M236 104 H346" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M80 160 H240 V124 H340 V190 H80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M240 138 H340" fill="none" stroke="#14232b" stroke-width="1.4" />
+  {l.R1 && <><path d="M240 194 V226" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="80" y1="218" x2="239" y2="218" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.R2 && <><path d="M340 194 V258" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="80" y1="250" x2="339" y2="250" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.bu && <><line x1="241" y1="218" x2="339" y2="218" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.S && <><path d="M116 84 A36 36 0 0 1 80 120" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.z1} x={290} y={82} anchor="middle" /><Sym s={l.z2} x={160} y={182} anchor="middle" /><Sym s={l.R1} x={164} y={212} anchor="middle" /><Sym s={l.R2} x={164} y={244} anchor="middle" /><Sym s={l.bu} x={290} y={212} anchor="middle" /><Sym s={l.S} x={114} y={124} /></g>
+</svg>

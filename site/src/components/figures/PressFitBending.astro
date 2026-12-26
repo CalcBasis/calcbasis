@@ -1,0 +1,22 @@
+---
+/** Hub pressed on a shaft that bends. Slots: D, l, Dh, M, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 260" role="img" aria-label="A hub sits on a shaft with a bending moment. The pressure is low at one edge and high at the other.">
+  <Defs />
+  <rect x="40" y="106" width="360" height="48" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <rect x="150" y="50" width="130" height="54" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <rect x="150" y="156" width="130" height="54" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M24 130 H420" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <path d="M150 104 L150 96 L280 66 V104 Z" fill="#fbe3d8" stroke="#b93a0a" stroke-width="1.4" />
+  <path d="M150 156 V194 L280 164 V156 Z" fill="#fbe3d8" stroke="#b93a0a" stroke-width="1.4" />
+  {l.D && <><line x1="70" y1="107" x2="70" y2="153" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Dh && <><path d="M146 50 H106 M146 210 H106" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="114" y1="51" x2="114" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M150 214 V244 M280 214 V244" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="151" y1="236" x2="279" y2="236" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.M && <><path d="M412 168.1 A44 44 0 0 0 412 91.9" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={78} y={124} /><Sym s={l.Dh} x={106} y={90} anchor="end" /><Sym s={l.l} x={215} y={230} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.p} x={290} y={82} /><Sym s={l.M} x={440} y={136} /></g>
+</svg>

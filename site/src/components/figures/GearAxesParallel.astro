@@ -1,0 +1,28 @@
+---
+/** Two gear axes that are not quite parallel. Slots: a, b, L, fx, fy. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Two gears on their axes from above, with one axis turned a little, and the same axes from the side.">
+  <Defs />
+  <path d="M50 84 H290" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <rect x="140" y="54" width="60" height="60" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <rect x="140" y="116" width="60" height="100" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M50 166 H290" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <path d="M50 158 L290 178" fill="none" stroke="#b93a0a" stroke-width="1.8" />
+  <rect x="62" y="72" width="12" height="24" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="266" y="72" width="12" height="24" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="62" y="147" width="12" height="24" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="266" y="164" width="12" height="24" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  {l.a && <><line x1="110" y1="85" x2="110" y2="162" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M140 50 V28 M200 50 V28" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="141" y1="36" x2="199" y2="36" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M68 176 V250 M272 192 V250" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="69" y1="242" x2="271" y2="242" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.fx && <><path d="M290 178 H316" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="308" y1="146" x2="308" y2="165" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="308" y1="198" x2="308" y2="179" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M352 120 H440" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 3 2 3" />
+  <path d="M352 112 L440 128" fill="none" stroke="#b93a0a" stroke-width="1.8" />
+  {l.fy && <><line x1="440" y1="100" x2="440" y2="119" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="440" y1="148" x2="440" y2="129" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={102} y={132} anchor="end" /><Sym s={l.b} x={208} y={40} /><Sym s={l.L} x={170} y={236} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.fx} x={318} y={176} /><Sym s={l.fy} x={440} y={94} anchor="middle" /></g>
+</svg>

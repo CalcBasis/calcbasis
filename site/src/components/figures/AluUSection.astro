@@ -1,0 +1,17 @@
+---
+/** U-section with its middle lines. Slots: b, h, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A U-section whose legs point up. Width and height are measured to the middle of the walls.">
+  <Defs />
+  <path d="M130 40 H146 V164 H284 V40 H300 V180 H130 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="2.2" />
+  <path d="M138 30 V172 H292 V30" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  {l.b && <><path d="M138 184 V214 M292 184 V214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="139" y1="206" x2="291" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M304 172 H346 M304 40 H346" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="338" y1="41" x2="338" y2="171" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><line x1="108" y1="80" x2="129" y2="80" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="168" y1="80" x2="147" y2="80" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M215 24 V190" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <g class="sym halo"><Sym s={l.b} x={215} y={200} anchor="middle" /><Sym s={l.h} x={344} y={110} /><Sym s={l.t} x={172} y={85} /></g>
+</svg>

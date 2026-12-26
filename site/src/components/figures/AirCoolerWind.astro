@@ -1,0 +1,22 @@
+---
+/** Air coolers on a structure in the wind. Slots: L, B, h, FL, G, Fv. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 260" role="img" aria-label="Air coolers with fans on top of a steel structure.">
+  <Defs />
+  <path d="M40 230 H400" fill="none" stroke="#14232b" stroke-width="2" /><rect x="40" y="230" width="360" height="8" fill="url(#hatch)" />
+  <path d="M130 230 V130 M320 230 V130 M120 130 H330" fill="none" stroke="#14232b" stroke-width="4.5" />
+  <rect x="120" y="60" width="210" height="50" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <path d="M140 110 V130 M310 110 V130" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M154 118 H206" fill="none" stroke="#14232b" stroke-width="3" /><path d="M180 118 V126" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M244 118 H296" fill="none" stroke="#14232b" stroke-width="3" /><path d="M270 118 V126" fill="none" stroke="#14232b" stroke-width="2" />
+  {l.FL && <><line x1="60" y1="85" x2="114" y2="85" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.h && <><path d="M334 60 H376 M334 110 H376" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="368" y1="61" x2="368" y2="109" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M120 56 V26 M330 56 V26" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="34" x2="329" y2="34" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.G && <><line x1="180" y1="136" x2="180" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.h} x={374} y={90} /><Sym s={l.L} x={225} y={28} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.FL} x={84} y={74} anchor="middle" /><Sym s={l.G} x={188} y={176} /></g>
+</svg>

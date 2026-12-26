@@ -1,0 +1,19 @@
+---
+/** Snow guard on a sloped roof. Slots: a, b, s, Fs. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 240" role="img" aria-label="A sloped roof with a snow guard near its lower edge. The snow above it pushes against the guard.">
+  <Defs />
+  <path d="M60 60 L370 190 L364 204 L54 74 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M330 173 L345 137" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M66 61 L331 172 L343 143 L78 32 Z" fill="#eaf3f7" stroke="#14232b" stroke-width="1.6" />
+  <line x1="226" y1="109" x2="290" y2="135.8" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.s && <><line x1="160" y1="16" x2="160" y2="58" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="190" y1="28" x2="190" y2="70" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.b && <><path d="M66 78 V230 M331 192 V230" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="67" y1="222" x2="330" y2="222" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <><path d="M370 190 H290" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M304 190 A66 66 0 0 1 309.2 164.4" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={198} y={216} anchor="middle" /><Sym s={l.a} x={296} y={182} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Fs} x={268} y={112} /><Sym s={l.s} x={198} y={44} /></g>
+</svg>

@@ -1,0 +1,21 @@
+---
+/** Round member with a coat of ice, from the end and from the side. Slots: td, D, bi, L, wi. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 210" role="img" aria-label="A round member with ice all around it, seen from the end and from the side.">
+  <Defs />
+  <circle cx="100" cy="100" r="62" fill="#eaf3f7" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="100" cy="100" r="34" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  {l.D && <><line x1="67" y1="100" x2="133" y2="100" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.td && <><path d="M134 66 L166 34" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.bi && <><path d="M38 106 V196 M162 106 V196" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="39" y1="188" x2="161" y2="188" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="220" y="60" width="200" height="80" fill="#eaf3f7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="210" y="78" width="220" height="44" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  {l.L && <><path d="M220 146 V196 M420 146 V196" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="221" y1="188" x2="419" y2="188" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.wi && <><line x1="320" y1="20" x2="320" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.D} x={100} y={94} anchor="middle" /><Sym s={l.td} x={170} y={34} /><Sym s={l.bi} x={100} y={182} anchor="middle" /><Sym s={l.L} x={320} y={182} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.wi} x={328} y={38} /></g>
+</svg>

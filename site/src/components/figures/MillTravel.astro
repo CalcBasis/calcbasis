@@ -1,0 +1,20 @@
+---
+/** Way of a milling cutter over a surface. Slots: L, D, ae, vf, e1, Lt. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A block from above. The cutter starts beside the block, runs over it and stops when it has left it.">
+  <Defs />
+  <rect x="120" y="90" width="210" height="90" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="120" y="90" width="210" height="56" fill="#eef3f5" stroke="#14232b" stroke-width="1" />
+  <path d="M120.1 120.1 L130.0 112.0 L117.8 107.9 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><path d="M95.1 147.3 L107.0 151.8 L104.4 139.2 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><path d="M59.0 139.2 L61.0 151.8 L70.6 143.3 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><path d="M47.9 103.9 L38.0 112.0 L50.2 116.1 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><path d="M72.9 76.7 L61.0 72.2 L63.6 84.8 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><path d="M109.0 84.8 L107.0 72.2 L97.4 80.7 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><circle cx="84" cy="112" r="36" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /><circle cx="84" cy="112" r="46" fill="none" stroke="#14232b" stroke-width="0.8" />
+  <path d="M422 112 a46 46 0 1 0 -92 0 a46 46 0 1 0 92 0" fill="none" stroke="#14232b" stroke-width="1.3" stroke-dasharray="6 4" />
+  {l.vf && <><line x1="140" y1="112" x2="192" y2="112" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D && <><path d="M84 66 H28 M84 158 H28" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="36" y1="67" x2="36" y2="157" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ae && <><line x1="296" y1="91" x2="296" y2="145" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M120 184 V212 M330 184 V212" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="204" x2="329" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lt && <><path d="M84 112 V28 M376 112 V28" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="85" y1="36" x2="375" y2="36" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.vf} x={200} y={118} /><Sym s={l.D} x={30} y={118} anchor="end" /><Sym s={l.ae} x={290} y={124} anchor="end" /><Sym s={l.L} x={225} y={198} anchor="middle" /><Sym s={l.Lt} x={230} y={30} anchor="middle" /></g>
+</svg>

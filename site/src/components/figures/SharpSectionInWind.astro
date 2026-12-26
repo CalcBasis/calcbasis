@@ -1,0 +1,21 @@
+---
+/** Section with sharp edges in the wind. Slots: b, d, fx, fy, l. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 380 230" role="img" aria-label="A rolled section with sharp edges seen from the end, with the wind from the left and the two forces on it.">
+  <Defs />
+  <line x1="20" y1="74" x2="70" y2="74" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="20" y1="115" x2="70" y2="115" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="20" y1="156" x2="70" y2="156" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <path d="M155.0 55.0 h90 v8 h-41.0 v104 h41.0 v8 h-90 v-8 h41.0 v-104 h-41.0 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.fx && <><line x1="250" y1="115" x2="312" y2="115" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.fy && <><line x1="200" y1="50" x2="200" y2="16" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.b && <><path d="M150 55 H108 M150 175 H108" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="116" y1="56" x2="116" y2="174" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M155 180 V214 M245 180 V214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="156" y1="206" x2="244" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={122} y={100} /><Sym s={l.d} x={200} y={200} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.fx} x={318} y={121} /><Sym s={l.fy} x={208} y={30} /></g>
+  <g class="note"><text x="44" y="60" text-anchor="middle">wind</text></g>
+</svg>

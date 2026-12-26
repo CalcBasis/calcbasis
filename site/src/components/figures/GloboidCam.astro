@@ -1,0 +1,21 @@
+---
+/** Cam with a groove along a curved body, and a turret with rollers. Slots: C, Rt, rr, n, b. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 455 300" role="img" aria-label="An hourglass cam turns a turret. Rollers on the turret run along the rib of the cam.">
+  <Defs />
+  <circle cx="290" cy="110" r="62" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="290" cy="110" r="7" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M290 172 L290 186" fill="none" stroke="#14232b" stroke-width="6" /><circle cx="290" cy="194" r="10" fill="#ffffff" stroke="#14232b" stroke-width="2" /><path d="M236.3 141 L224.2 148" fill="none" stroke="#14232b" stroke-width="6" /><circle cx="217.3" cy="152" r="10" fill="#ffffff" stroke="#14232b" stroke-width="2" /><path d="M236.3 79 L224.2 72" fill="none" stroke="#14232b" stroke-width="6" /><circle cx="217.3" cy="68" r="10" fill="#ffffff" stroke="#14232b" stroke-width="2" /><path d="M290 48 L290 34" fill="none" stroke="#14232b" stroke-width="6" /><circle cx="290" cy="26" r="10" fill="#ffffff" stroke="#14232b" stroke-width="2" /><path d="M343.7 79 L355.8 72" fill="none" stroke="#14232b" stroke-width="6" /><circle cx="362.7" cy="68" r="10" fill="#ffffff" stroke="#14232b" stroke-width="2" /><path d="M343.7 141 L355.8 148" fill="none" stroke="#14232b" stroke-width="6" /><circle cx="362.7" cy="152" r="10" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <path d="M204 158 A98 98 0 0 0 376 158 V284 H204 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <path d="M170 245 H204 M376 245 H420" fill="none" stroke="#14232b" stroke-width="6" />
+  <path d="M160 245 H430" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 3 2 3" />
+  <path d="M232 190 C250 222 250 250 236 283 M272 206 C300 226 314 250 326 283 M318 204 C346 230 352 262 354 283" fill="none" stroke="#14232b" stroke-width="1.4" />
+  {l.C && <><path d="M282 110 H130 M160 245 H130" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="138" y1="111" x2="138" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Rt && <><path d="M290 110 L362.7 68" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="290" y1="110" x2="362.7" y2="68" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.n && <><path d="M431 225.9 A22 22 0 0 1 431 264.1" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.C} x={130} y={192} anchor="end" /><Sym s={l.Rt} x={316} y={84} anchor="end" /><Sym s={l.rr} x={384} y={64} /><Sym s={l.n} x={438} y={223} /></g>
+</svg>

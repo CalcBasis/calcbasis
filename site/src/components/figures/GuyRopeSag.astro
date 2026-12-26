@@ -1,0 +1,21 @@
+---
+/** Mast head held by a sagging guy rope. Slots: c, al, T0, d0, u, h, w. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A mast held by a rope that runs down to an anchor in the ground. The rope sags below its straight line, and the mast head can move.">
+  <Defs />
+  <path d="M20 250 H420" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="250" width="400" height="8" fill="url(#hatch)" />
+  <path d="M110 250 L110 50" fill="none" stroke="#14232b" stroke-width="9" /><path d="M110 250 L110 50" fill="none" stroke="#dfe5e7" stroke-width="6" />
+  <path d="M110 50 Q230 176 380 246" fill="none" stroke="#2f6f8f" stroke-width="2.2" />
+  <path d="M110 50 L380 246" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="7 4" />
+  <path d="M366 250 L380 236 L394 250 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="2" />
+  {l.al && <><path d="M310 246 A70 70 0 0 1 323.4 204.9" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d0 && <><line x1="245" y1="148" x2="228.5" y2="166" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.u && <><path d="M110 250 L92 52" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="6 4" /><line x1="110" y1="34" x2="92" y2="34" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.T0 && <><line x1="130" y1="52" x2="166" y2="78" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.al} x={296} y={238} /><Sym s={l.d0} x={222} y={186} anchor="end" /><Sym s={l.c} x={268} y={142} /><Sym s={l.u} x={100} y={26} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.T0} x={170} y={72} /></g>
+</svg>

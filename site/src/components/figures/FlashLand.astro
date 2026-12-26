@@ -1,0 +1,20 @@
+---
+/** Closed forging dies with flash. Slots: b, wf, hf, H, F, pe. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Two dies close on hot metal. The metal fills the cavity, and a thin flash runs out between the dies on both sides.">
+  <Defs />
+  <path d="M40 60 H400 V136 H344 L330 140 H296 Q280 92 220 92 Q160 92 144 140 H110 L96 136 H40 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M40 250 H400 V172 H344 L330 152 H296 Q280 212 220 212 Q160 212 144 152 H110 L96 172 H40 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M144 140 Q160 92 220 92 Q280 92 296 140 H352 V152 H296 Q280 212 220 212 Q160 212 144 152 H88 V140 Z" fill="#f0b48f" stroke="#14232b" stroke-width="1.8" />
+  {l.F && <><line x1="220" y1="12" x2="220" y2="58" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.b && <><line x1="145" y1="146" x2="295" y2="146" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><line x1="250" y1="98" x2="250" y2="206" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.wf && <><path d="M296 156 V228 M330 156 V228" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="297" y1="220" x2="329" y2="220" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hf && <><path d="M344 140 H420 M334 152 H420" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="412" y1="122" x2="412" y2="140" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="412" y1="170" x2="412" y2="152" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={182} y={140} anchor="middle" /><Sym s={l.H} x={256} y={182} /><Sym s={l.wf} x={336} y={228} /><Sym s={l.hf} x={420} y={136} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={228} y={34} /></g>
+</svg>

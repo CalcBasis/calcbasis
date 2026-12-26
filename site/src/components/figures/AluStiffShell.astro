@@ -1,0 +1,22 @@
+---
+/** Cylinder with stringers and rings. Slots: r, l, t, ds, dr, nx, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A standing cylinder with upright stiffeners and rings on its wall, pressed from above and from outside.">
+  <Defs />
+  <path d="M130 60 V232 A90 24 0 0 0 310 232 V60" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <ellipse cx="220" cy="60" rx="90" ry="24" fill="#ffffff" stroke="#14232b" stroke-width="3" />
+  <path d="M130 112 A90 24 0 0 0 310 112" fill="none" stroke="#6f8790" stroke-width="5" /><path d="M130 164 A90 24 0 0 0 310 164" fill="none" stroke="#6f8790" stroke-width="5" /><path d="M130 216 A90 24 0 0 0 310 216" fill="none" stroke="#6f8790" stroke-width="5" />
+  <path d="M142.1 72 V244" fill="none" stroke="#4d5b61" stroke-width="3" /><path d="M167.1 79.4 V251.4" fill="none" stroke="#4d5b61" stroke-width="3" /><path d="M201.3 83.5 V255.5" fill="none" stroke="#4d5b61" stroke-width="3" /><path d="M238.7 83.5 V255.5" fill="none" stroke="#4d5b61" stroke-width="3" /><path d="M272.9 79.4 V251.4" fill="none" stroke="#4d5b61" stroke-width="3" /><path d="M297.9 72 V244" fill="none" stroke="#4d5b61" stroke-width="3" />
+  {l.r && <><line x1="220" y1="60" x2="306" y2="60" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M124 60 H76 M124 232 H76" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="84" y1="61" x2="84" y2="231" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dr && <><path d="M316 112 H352 M316 164 H352" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="344" y1="113" x2="344" y2="163" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ds && <><path d="M201 258 V282 M239 258 V282" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="202" y1="274" x2="238" y2="274" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <line x1="150" y1="6" x2="150" y2="30" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="290" y1="6" x2="290" y2="30" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <line x1="398" y1="196" x2="318" y2="196" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.r} x={262} y={54} anchor="middle" /><Sym s={l.l} x={78} y={150} anchor="end" /><Sym s={l.dr} x={350} y={143} /><Sym s={l.ds} x={246} y={280} /></g>
+  <g class="sym load halo"><Sym s={l.nx} x={300} y={22} /><Sym s={l.p} x={404} y={200} /></g>
+</svg>

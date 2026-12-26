@@ -1,0 +1,21 @@
+---
+/** Large ring bearing under a turning platform. Slots: dm, D, Fa, Fr, M, Db. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 270" role="img" aria-label="A large ring with one row of balls between a turning platform and a base. A force down, a force to the side and a moment act on it.">
+  <Defs />
+  <rect x="70" y="70" width="300" height="24" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <rect x="70" y="206" width="300" height="20" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <path d="M82 94 h44 v44 h-44 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M98 162 h44 v44 h-44 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M82 138 h44 M98 162 h44" fill="none" stroke="#14232b" stroke-width="1" /><circle cx="112" cy="150" r="17" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <path d="M314 94 h44 v44 h-44 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M298 162 h44 v44 h-44 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M314 138 h44 M298 162 h44" fill="none" stroke="#14232b" stroke-width="1" /><circle cx="328" cy="150" r="17" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  {l.dm && <><line x1="113" y1="150" x2="327" y2="150" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Fa && <><line x1="220" y1="16" x2="220" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Fr && <><line x1="374" y1="82" x2="424" y2="82" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.M && <><path d="M122.4 56.3 A40 40 0 0 1 194.6 50" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D && <><path d="M324 160 L388 180" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.dm} x={220} y={144} anchor="middle" /><Sym s={l.D} x={392} y={188} /></g>
+  <g class="sym load halo"><Sym s={l.Fa} x={228} y={34} /><Sym s={l.Fr} x={404} y={72} anchor="middle" /><Sym s={l.M} x={118} y={36} anchor="end" /></g>
+</svg>

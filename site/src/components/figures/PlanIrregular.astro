@@ -1,0 +1,18 @@
+---
+/** Plan of a building with a missing corner, an opening and uneven drift. Slots: cx, cy, L1, L2, D1, D2, Ao. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 280" role="img" aria-label="A building seen from above with one corner missing and an opening in the floor.">
+  <Defs />
+  <path d="M90 60 H240 V130 H340 V220 H90 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2.4" />
+  <rect x="130" y="120" width="60" height="50" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  {l.cx && <><path d="M340 126 V22 M240 56 V22" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="241" y1="30" x2="339" y2="30" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.cy && <><path d="M244 60 H392 M344 130 H392" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="384" y1="61" x2="384" y2="129" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Ao && <><path d="M160 144 L62 110" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.L1 && <><path d="M90 224 V262 M340 224 V262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="91" y1="254" x2="339" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L2 && <><path d="M86 60 H50 M86 220 H50" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="58" y1="61" x2="58" y2="219" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.cx} x={290} y={24} anchor="middle" /><Sym s={l.cy} x={390} y={100} /><Sym s={l.Ao} x={58} y={112} anchor="end" /><Sym s={l.L1} x={215} y={248} anchor="middle" /><Sym s={l.L2} x={52} y={176} anchor="end" /></g>
+</svg>

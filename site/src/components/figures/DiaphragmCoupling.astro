@@ -1,0 +1,21 @@
+---
+/** Thin contoured disc between a hub and a rim, upper half. Slots: di, do, ti, to, T, de. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Section of the upper half of a diaphragm coupling. A disc that gets thinner outwards joins the hub to the rim.">
+  <Defs />
+  <path d="M40 236 H420" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <rect x="60" y="190" width="120" height="46" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M168 236 V150 H188 L193 76 H168 V48 H330 V76 H203 L208 150 H226 V236 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.di && <><path d="M230 150 H300" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="292" y1="236" x2="292" y2="151" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.do && <><path d="M334 76 H380" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="372" y1="236" x2="372" y2="77" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.ti && <><line x1="160" y1="142" x2="188" y2="142" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="236" y1="142" x2="209" y2="142" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.to && <><line x1="170" y1="90" x2="192" y2="90" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="228" y1="90" x2="205" y2="90" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.T && <><path d="M43 232.3 A30 30 0 0 1 43 193.7" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.de && <><line x1="334" y1="60" x2="376" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.di} x={298} y={200} /><Sym s={l.do} x={378} y={170} /><Sym s={l.ti} x={156} y={146} anchor="end" /><Sym s={l.to} x={232} y={96} /></g>
+  <g class="sym load halo"><Sym s={l.T} x={30} y={218} anchor="end" /><Sym s={l.de} x={382} y={64} /></g>
+</svg>

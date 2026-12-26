@@ -1,0 +1,19 @@
+---
+/** Thimble in the eye of a rope with a pin. Slots: A, B, D, E, dp, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 455 290" role="img" aria-label="A drop-shaped metal thimble lines the eye of a rope. A pin goes through the opening.">
+  <Defs />
+  <path d="M330 128 L190 64 C110 40 56 84 56 140 C56 196 110 240 190 216 L330 152" fill="none" stroke="#4d5b61" stroke-width="14" />
+  <path d="M318 140 L186 82 C118 58 76 94 76 140 C76 186 118 222 186 198 Z" fill="#ffffff" stroke="#8fa1a9" stroke-width="9" />
+  <path d="M330 140 H400" fill="none" stroke="#4d5b61" stroke-width="22" />
+  <line x1="404" y1="140" x2="440" y2="140" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <circle cx="106" cy="140" r="24" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  {l.A && <><line x1="172" y1="90" x2="172" y2="190" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M82 146 V272 M300 146 V272" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="83" y1="264" x2="299" y2="264" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.dp} x={106} y={146} anchor="middle" /><Sym s={l.A} x={180} y={146} /><Sym s={l.D} x={190} y={258} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={424} y={128} anchor="middle" /></g>
+</svg>

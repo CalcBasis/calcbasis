@@ -1,0 +1,16 @@
+---
+/** Half bearing shell in its housing, one end stands proud. Slots: DL, e, a, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 240" role="img" aria-label="A half shell lies in the lower half of a housing. One end stands a little above the joint face.">
+  <Defs />
+  <path d="M40 80 H80 A110 110 0 0 0 300 80 H340 V214 H40 Z" fill="#e5e0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M80 80 A110 110 0 0 0 300 80 V66 H284 V80 A94 94 0 0 1 96 80 H80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.DL && <><path d="M80 76 V22 M300 62 V22" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="30" x2="299" y2="30" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <><path d="M304 66 H376 M344 80 H376" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="368" y1="48" x2="368" y2="65" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="368" y1="98" x2="368" y2="81" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.e && <><line x1="190" y1="152" x2="190" y2="173" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="190" y1="210" x2="190" y2="191" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.DL} x={190} y={24} anchor="middle" /><Sym s={l.a} x={376} y={78} /><Sym s={l.e} x={198} y={160} /></g>
+</svg>

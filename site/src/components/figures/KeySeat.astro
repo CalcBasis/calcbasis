@@ -1,0 +1,23 @@
+---
+/** Key between shaft and hub, in section. Slots: d, b, h, t1, t2, S, Th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Section across a shaft with a rectangular key that sits half in the shaft and half in the hub.">
+  <Defs />
+  <path d="M190 91 A80 80 0 1 0 250 91" fill="none" stroke="#14232b" stroke-width="0.1" />
+  <path d="M80 30 H360 V250 H80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="220" cy="150" r="72" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <rect x="196" y="62" width="48" height="40" fill="#4d5b61" stroke="#14232b" stroke-width="2" />
+  {l.b && <><path d="M196 58 V14 M244 58 V14" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="197" y1="22" x2="243" y2="22" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M192 62 H52 M192 102 H52" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="60" y1="63" x2="60" y2="101" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t1 && <></>}
+  {l.t1 && <><path d="M248 102 H398 M222 78 H398" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="390" y1="79" x2="390" y2="101" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t2 && <><path d="M248 62 H398" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="390" y1="44" x2="390" y2="61" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="148" y1="150" x2="292" y2="150" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.S && <><line x1="208" y1="103" x2="208" y2="221" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Th && <><path d="M192 62 H100 M220 222 H100" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="108" y1="63" x2="108" y2="221" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={252} y={22} /><Sym s={l.h} x={52} y={88} anchor="end" /><Sym s={l.t1} x={398} y={96} /><Sym s={l.t2} x={398} y={56} /><Sym s={l.d} x={250} y={144} /><Sym s={l.S} x={202} y={190} anchor="end" /><Sym s={l.Th} x={114} y={190} /></g>
+</svg>

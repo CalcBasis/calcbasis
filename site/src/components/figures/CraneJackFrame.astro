@@ -1,0 +1,24 @@
+---
+/** Crane chassis on four jacks, from above. Slots: af, ar, bf, br, b0, r, V, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 260" role="img" aria-label="A long frame with four outrigger beams, seen from above. The slewing ring lies between them, and the boom moment points to one corner.">
+  <Defs />
+  <rect x="40" y="108" width="370" height="44" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="103" y="40" width="14" height="68" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /><rect x="103" y="152" width="14" height="68" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /><rect x="333" y="40" width="14" height="68" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /><rect x="333" y="152" width="14" height="68" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="110" cy="36" r="11" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><circle cx="110" cy="224" r="11" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><circle cx="340" cy="36" r="11" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><circle cx="340" cy="224" r="11" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="215" cy="130" r="34" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <circle cx="215" cy="130" r="3" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <line x1="219" y1="126" x2="282" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.V && <></>}
+  {l.ar && <><line x1="111" y1="186" x2="214" y2="186" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M215 134 V196" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.af && <><line x1="216" y1="186" x2="339" y2="186" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.br && <><line x1="84" y1="37" x2="84" y2="129" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M76 130 H40 M76 36 H98" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.bf && <><line x1="366" y1="37" x2="366" y2="129" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M352 36 H374" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.r && <><line x1="215" y1="130" x2="239" y2="154" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.ar} x={162} y={180} anchor="middle" /><Sym s={l.af} x={278} y={180} anchor="middle" /><Sym s={l.br} x={78} y={84} anchor="end" /><Sym s={l.bf} x={374} y={84} /><Sym s={l.r} x={208} y={150} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.M} x={290} y={72} /><Sym s={l.V} x={206} y={126} anchor="end" /></g>
+</svg>

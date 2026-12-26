@@ -1,0 +1,20 @@
+---
+/** Pump above a water level. Slots: z (height), pa (pressure on the water), hf (loss in the suction line), H (head of the pump), Hs. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 280" role="img" aria-label="A pump stands above the water. The pressure of the air on the water pushes it up the suction pipe.">
+  <Defs />
+  <rect x="30" y="190" width="250" height="70" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M30 190 H280" fill="none" stroke="#2f6f8f" stroke-width="1.6" />
+  <path d="M30 150 V260 H280 V150" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M180 236 V90 H290" fill="none" stroke="#14232b" stroke-width="12"  stroke-linejoin="round" /><path d="M180 236 V90 H290" fill="none" stroke="#dcebf5" stroke-width="9"  stroke-linejoin="round" />
+  <path d="M314 66 V30 H400" fill="none" stroke="#14232b" stroke-width="12"  stroke-linejoin="round" /><path d="M314 66 V30 H400" fill="none" stroke="#dcebf5" stroke-width="9"  stroke-linejoin="round" />
+  <circle cx="290" cy="90" r="24" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><path d="M290 66 H328 V82 H311" fill="#c6d0d4" stroke="#14232b" stroke-width="2" /><circle cx="290" cy="90" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  {l.pa && <><line x1="80" y1="150" x2="80" y2="186" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /><line x1="120" y1="150" x2="120" y2="186" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.z && <><path d="M320 90 H350 M284 190 H350" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="340" y1="91" x2="340" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.pa} x={100} y={142} anchor="middle" /><Sym s={l.z} x={348} y={146} /><Sym s={l.hf} x={166} y={130} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.H} x={330} y={60} /></g>
+</svg>

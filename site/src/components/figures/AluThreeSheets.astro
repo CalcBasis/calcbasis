@@ -1,0 +1,21 @@
+---
+/** Flat, trapezoidal and wavy sheet from the end. Slots: w, t, a, b, be, r. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Three thin sheets from the end: a flat one held at both edges, a trapezoidal one and a wavy one.">
+  <Defs />
+  <path d="M60 44 H380" fill="none" stroke="#14232b" stroke-width="5" />
+  <path d="M60 48 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M380 48 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  {l.w && <><path d="M60 66 V92 M380 66 V92" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="84" x2="379" y2="84" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M40 170 L70 120 H140 L170 170 H230 L260 120 H330 L360 170 H400" fill="none" stroke="#14232b" stroke-width="4" />
+  {l.a && <><line x1="72" y1="130" x2="138" y2="130" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><line x1="152" y1="120" x2="180" y2="167" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.be && <><path d="M330 120 H384" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M368 120 A38 38 0 0 1 350.1 152.2" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M40 230 Q65 196 90 230 T140 230 T190 230 T240 230 T290 230 T340 230 T390 230" fill="none" stroke="#14232b" stroke-width="4" />
+  {l.r && <><path d="M265 240 V256" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="265" y1="240" x2="280" y2="219" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.w} x={220} y={78} anchor="middle" /><Sym s={l.a} x={105} y={148} anchor="middle" /><Sym s={l.b} x={174} y={142} /><Sym s={l.be} x={372} y={146} /><Sym s={l.r} x={272} y={258} /></g>
+</svg>

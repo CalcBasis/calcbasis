@@ -1,0 +1,23 @@
+---
+/** Bar between two supports that is heated. Slots: L, dT, d0, N, k, g. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 200" role="img" aria-label="A bar between a rigid wall and an elastic support is heated.">
+  <Defs />
+  <path d="M60 50 V150" fill="none" stroke="#14232b" stroke-width="3" />
+  <rect x="52" y="50" width="8" height="100" fill="url(#hatch)" />
+  <rect x="60" y="86" width="240" height="28" fill="#f8d8c8" stroke="#14232b" stroke-width="2.2" />
+  {l.g && <><path d="M300 118 V166 M316 118 V166" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="282" y1="158" x2="299" y2="158" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="334" y1="158" x2="317" y2="158" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M316 82 V118" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M316 100 h8 l5 -12 l8 24 l8 -24 l8 24 l8 -24 l5 12 h10" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M376 60 V140" fill="none" stroke="#14232b" stroke-width="3" />
+  <rect x="376" y="60" width="8" height="80" fill="url(#hatch)" />
+  {l.L && <><path d="M60 154 V186 M300 166 V186" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="61" y1="180" x2="299" y2="180" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.N && <></>}
+  {l.d0 && <><path d="M300 82 V44" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="300" y1="56" x2="340" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.g} x={338} y={163} /><Sym s={l.k} x={346} y={76} anchor="middle" /><Sym s={l.L} x={180} y={174} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.dT} x={180} y={106} anchor="middle" /><Sym s={l.d0} x={320} y={44} anchor="middle" /></g>
+</svg>

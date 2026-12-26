@@ -1,0 +1,27 @@
+---
+/** Box girder that is pushed out of square between diaphragms. Slots: L, P1, P2, c, b0, h, b, tw, t1, t2, e. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 260" role="img" aria-label="Left, a girder from the side with diaphragms at equal distances and two wheels. Right, the section: the wheel beside the middle pushes the box out of square.">
+  <Defs />
+  <rect x="24" y="96" width="270" height="50" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M69 96 V146" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M114 96 V146" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M159 96 V146" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M204 96 V146" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M249 96 V146" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M30 148 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M288 148 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <line x1="140" y1="46" x2="140" y2="94" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="182" y1="46" x2="182" y2="94" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.c && <><path d="M140 40 V20 M182 40 V20" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="141" y1="28" x2="181" y2="28" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M30 168 V210 M288 168 V210" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="31" y1="202" x2="287" y2="202" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M356.0 80 H436.0 V88 H356.0 Z M356.0 182 H436.0 V190 H356.0 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="361" y="88" width="6" height="94" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" /><rect x="425" y="88" width="6" height="94" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M378 84 L442 90 L414 190 L350 184 Z" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="7 4" />
+  <rect x="422" y="64" width="12" height="14" fill="#4d5b61" stroke="#14232b" stroke-width="1" />
+  <line x1="428" y1="24" x2="428" y2="62" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.h && <><path d="M356 84 H330 M356 186 H330" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="338" y1="85" x2="338" y2="185" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b0 && <><path d="M364 194 V216 M428 194 V216" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="365" y1="208" x2="427" y2="208" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.e && <><path d="M396 60 V34" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="397" y1="42" x2="427" y2="42" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.c} x={161} y={22} anchor="middle" /><Sym s={l.L} x={159} y={196} anchor="middle" /><Sym s={l.h} x={332} y={140} anchor="end" /><Sym s={l.b0} x={396} y={226} anchor="middle" /><Sym s={l.e} x={411} y={36} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.P1} x={132} y={56} anchor="end" /><Sym s={l.P2} x={190} y={56} /></g>
+</svg>

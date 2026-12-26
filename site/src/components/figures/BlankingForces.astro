@@ -1,0 +1,25 @@
+---
+/** Punch and die with the forces of one stroke. Slots: F, t, h, Fs, Fp, Fe, d, l. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A punch cuts a round piece out of a sheet. The sheet clings to the punch and must be stripped off, and the pieces stick in the die and are pushed down.">
+  <Defs />
+  <rect x="150" y="30" width="120" height="100" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M40 130 H146 V146 H40 Z M274 130 H380 V146 H274 Z" fill="#e9d48a" stroke="#14232b" stroke-width="1.8" />
+  <path d="M40 148 H148 V190 L136 262 H40 Z M380 148 H272 V190 L284 262 H380 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M150 140 H270 V154 H150 Z" fill="#e9d48a" stroke="#14232b" stroke-width="1.8" />
+  <path d="M150 156 H270 V170 H150 Z" fill="#e9d48a" stroke="#14232b" stroke-width="1.8" />
+  <path d="M150 172 H270 V186 H150 Z" fill="#e9d48a" stroke="#14232b" stroke-width="1.8" />
+  <rect x="60" y="96" width="70" height="16" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="290" y="96" width="70" height="16" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  {l.F && <><line x1="210" y1="40" x2="210" y2="96" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Fs && <><line x1="110" y1="70" x2="110" y2="94" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="310" y1="70" x2="310" y2="94" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Fp && <><line x1="210" y1="192" x2="210" y2="236" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.t && <><path d="M384 130 H412 M384 146 H412" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="404" y1="112" x2="404" y2="130" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="404" y1="164" x2="404" y2="146" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M276 190 H320 M276 148 H320" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="312" y1="149" x2="312" y2="189" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.t} x={412} y={142} /><Sym s={l.h} x={318} y={174} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={218} y={74} /><Sym s={l.Fs} x={102} y={76} anchor="end" /><Sym s={l.Fp} x={218} y={226} /></g>
+</svg>

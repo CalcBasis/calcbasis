@@ -1,0 +1,23 @@
+---
+/** Fire in a tall hall below a member. Slots: z, x, r, a, Tg, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="A fire on the floor of a tall hall. Hot gas rises and spreads below the roof, where a member hangs to the side of the fire.">
+  <Defs />
+  <path d="M30 240 V60 L230 24 L430 60 V240" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M20 240 H440" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="240" width="420" height="8" fill="url(#hatch)" />
+  <path d="M36 78 V64 L230 30 L424 64 V78 Q230 66 36 78 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="0.5" />
+  <path d="M110 238 Q100 200 126 172 Q130 190 140 160 Q152 184 158 176 Q180 206 168 238 Z" fill="#f3b89a" stroke="#b93a0a" stroke-width="1.6" />
+  <path d="M130 160 Q120 110 96 76 M150 160 Q160 110 186 74" fill="none" stroke="#b93a0a" stroke-width="1.4" stroke-dasharray="6 4" />
+  <path d="M319 78 H341 V83 H332 V103 H341 V108 H319 V103 H328 V83 H319 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  {l.z && <><path d="M346 108 H392" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="384" y1="109" x2="384" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.x && <><path d="M330 112 V206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="140" y1="198" x2="329" y2="198" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.r && <><path d="M139 236 L324 106" fill="none" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" /></>}
+  {l.a && <><path d="M108 252 V268 M170 252 V268" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="109" y1="262" x2="169" y2="262" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Tg && <></>}
+  <g class="sym halo"><Sym s={l.z} x={390} y={180} /><Sym s={l.x} x={262} y={192} anchor="middle" /><Sym s={l.r} x={222} y={166} anchor="end" /><Sym s={l.a} x={178} y={266} /></g>
+  <g class="sym load halo"><Sym s={l.Tg} x={300} y={86} anchor="end" /><Sym s={l.Q} x={90} y={214} anchor="end" /></g>
+</svg>

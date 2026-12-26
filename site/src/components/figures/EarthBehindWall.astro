@@ -1,0 +1,22 @@
+---
+/** Earth behind a leaning retaining wall. Slots: H, be, q, E, al, de. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A retaining wall with sloped ground behind it. The earth pushes against the back of the wall.">
+  <Defs />
+  <path d="M250 240 L220 70 L430 34 V240 Z" fill="#efe6d5" stroke="#14232b" stroke-width="0.1" />
+  <path d="M220 70 L430 34" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M160 240 L186 70 H220 L250 240 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <path d="M60 240 H430" fill="none" stroke="#14232b" stroke-width="2" /><rect x="60" y="240" width="370" height="8" fill="url(#hatch)" />
+  {l.H && <><path d="M182 70 H112 M156 240 H112" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="120" y1="71" x2="120" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.be && <><path d="M220 70 H310" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M296 70 A76 76 0 0 0 294.9 57.2" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.q && <><line x1="340" y1="19.4" x2="340" y2="46.4" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" /><line x1="364" y1="15.3" x2="364" y2="42.3" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" /><line x1="388" y1="11.2" x2="388" y2="38.2" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" /><line x1="412" y1="7" x2="412" y2="34" stroke="#b93a0a" stroke-width="1.7" marker-end="url(#af)" /></>}
+  {l.E && <><line x1="316" y1="164" x2="250" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.al && <><path d="M210 240 A40 40 0 0 1 243.1 200.6" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.de && <><path d="M240 184 L300 173.4" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3" /></>}
+  <g class="sym halo"><Sym s={l.H} x={114} y={160} anchor="end" /><Sym s={l.be} x={314} y={66} /><Sym s={l.al} x={216} y={226} anchor="end" /><Sym s={l.ga} x={380} y={120} /></g>
+  <g class="sym load halo"><Sym s={l.q} x={326} y={30} anchor="end" /><Sym s={l.E} x={322} y={166} /></g>
+</svg>

@@ -1,0 +1,19 @@
+---
+/** Sheet with a V-notch on each side. Slots: w, a, rho, om, S. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 430 250" role="img" aria-label="A sheet that is pulled, with a V-shaped notch at each edge. The root of the notch is slightly rounded.">
+  <Defs />
+  <path d="M130 30 H310 V106 L262 121 Q257 125 262 129 L310 144 V220 H130 V144 L178 129 Q183 125 178 121 L130 106 Z" fill="#d6e2ea" stroke="#14232b" stroke-width="2.2" />
+  {l.w && <><path d="M130 224 V246 M310 224 V246" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="240" x2="309" y2="240" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <><path d="M310 102 V66 M260 118 V66" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="261" y1="74" x2="309" y2="74" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.rho && <><line x1="228" y1="100" x2="256" y2="122" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.om && <><path d="M334.5 102.1 A76 76 0 0 1 334.5 147.9" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M310 106 L350 93.5 M310 144 L350 156.5" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <line x1="80" y1="96" x2="80" y2="40" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="80" y1="154" x2="80" y2="210" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.w} x={220} y={236} anchor="middle" /><Sym s={l.a} x={284} y={68} anchor="middle" /><Sym s={l.rho} x={224} y={100} anchor="end" /><Sym s={l.om} x={344} y={130} /></g>
+  <g class="sym load halo"><Sym s={l.S} x={72} y={130} anchor="end" /></g>
+</svg>

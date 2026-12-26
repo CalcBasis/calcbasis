@@ -1,0 +1,22 @@
+---
+/** Strip load on the ground behind a wall. Slots: H, a, b, q, P, z, zP. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A wall with level ground behind it. A strip of load lies on the ground at a distance from the wall.">
+  <Defs />
+  <rect x="140" y="70" width="290" height="170" fill="#efe6d5" stroke="#14232b" stroke-width="0.1" />
+  <path d="M140 70 H430" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="110" y="70" width="30" height="170" fill="#c6d0d4" stroke="#14232b" stroke-width="2.2" />
+  <path d="M40 240 H430" fill="none" stroke="#14232b" stroke-width="2" /><rect x="40" y="240" width="390" height="8" fill="url(#hatch)" />
+  <path d="M220 69 V35 L320 35 V69 Z" fill="#fbe3d8" stroke="#b93a0a" stroke-width="1.3" /><line x1="220" y1="35" x2="220" y2="69" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" /><line x1="240" y1="35" x2="240" y2="69" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" /><line x1="260" y1="35" x2="260" y2="69" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" /><line x1="280" y1="35" x2="280" y2="69" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" /><line x1="300" y1="35" x2="300" y2="69" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" /><line x1="320" y1="35" x2="320" y2="69" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />
+  {l.a && <><path d="M220 74 V104" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="141" y1="96" x2="219" y2="96" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M320 74 V104" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="221" y1="96" x2="319" y2="96" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.P && <><line x1="206" y1="150" x2="144" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.zP && <><path d="M106 70 H40 M106 150 H76" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="84" y1="71" x2="84" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><path d="M106 240 H40" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="48" y1="71" x2="48" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={180} y={114} anchor="middle" /><Sym s={l.b} x={270} y={114} anchor="middle" /><Sym s={l.zP} x={78} y={116} anchor="end" /><Sym s={l.H} x={42} y={190} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.q} x={270} y={28} anchor="middle" /><Sym s={l.P} x={212} y={156} /></g>
+</svg>

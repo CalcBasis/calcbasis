@@ -1,0 +1,27 @@
+---
+/** Beam over three spans with loads and plastic hinges. Slots: L1, L2, L3, q1, P1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 230" role="img" aria-label="A beam over three spans under an even load and a point load. In the first span it has folded at two hinges.">
+  <Defs />
+  <path d="M40 46 H170" fill="none" stroke="#b93a0a" stroke-width="1.5" /><line x1="40" y1="46" x2="40" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="66" y1="46" x2="66" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="92" y1="46" x2="92" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="118" y1="46" x2="118" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="144" y1="46" x2="144" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" /><line x1="170" y1="46" x2="170" y2="80" stroke="#b93a0a" stroke-width="1.8" marker-end="url(#af)" />
+  <line x1="108" y1="14" x2="108" y2="80" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M40 92 H420" fill="none" stroke="#9aa7ad" stroke-width="9" />
+  <path d="M40 92 H420" fill="none" stroke="#d6e2ea" stroke-width="5" />
+  <path d="M40 92 L108 132 L170 92 H420" fill="none" stroke="#b93a0a" stroke-width="2.2" stroke-dasharray="7 4" />
+  <circle cx="108" cy="132" r="5" fill="#ffffff" stroke="#b93a0a" stroke-width="2" />
+  <circle cx="170" cy="92" r="5" fill="#ffffff" stroke="#b93a0a" stroke-width="2" />
+  <path d="M40 98 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M170 98 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M300 98 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M420 98 l-9 15 h18 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M40 118 V188 M170 118 V188 M300 118 V188 M420 118 V188" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="41" y1="180" x2="169" y2="180" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="171" y1="180" x2="299" y2="180" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <line x1="301" y1="180" x2="419" y2="180" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.L1} x={105} y={174} anchor="middle" /><Sym s={l.L2} x={235} y={174} anchor="middle" /><Sym s={l.L3} x={360} y={174} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.q1} x={60} y={36} anchor="middle" /><Sym s={l.P1} x={116} y={24} /></g>
+</svg>

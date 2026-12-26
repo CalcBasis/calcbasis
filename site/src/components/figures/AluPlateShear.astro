@@ -1,0 +1,22 @@
+---
+/** Plate in shear. Slots: a, b, t, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="A flat plate from the front with shear along its four edges, which makes slanted folds. Beside it the plate from its edge.">
+  <Defs />
+  <rect x="70" y="50" width="220" height="130" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  <path d="M96 170 Q116 110 166 62" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="7 4" /><path d="M146 170 Q166 110 216 62" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="7 4" /><path d="M196 170 Q216 110 266 62" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="7 4" />
+  <line x1="56" y1="64" x2="56" y2="168" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="304" y1="168" x2="304" y2="64" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="100" y1="38" x2="260" y2="38" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="260" y1="192" x2="100" y2="192" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.a && <><path d="M70 184 V222 M290 184 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="71" y1="214" x2="289" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M294 50 H352 M294 180 H352" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="344" y1="51" x2="344" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <rect x="400" y="50" width="10" height="130" fill="#d6e2ea" stroke="#14232b" stroke-width="2" />
+  {l.t && <><line x1="382" y1="100" x2="399" y2="100" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="428" y1="100" x2="411" y2="100" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={180} y={210} anchor="middle" /><Sym s={l.b} x={350} y={130} /><Sym s={l.t} x={432} y={105} /></g>
+  <g class="sym load halo"><Sym s={l.V} x={312} y={112} /></g>
+</svg>

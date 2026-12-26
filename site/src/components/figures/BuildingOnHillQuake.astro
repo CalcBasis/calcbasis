@@ -1,0 +1,17 @@
+---
+/** Building near the edge of a slope. Slots: H, L, L1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A building stands on a hill near the edge of the slope.">
+  <Defs />
+  <path d="M20 210 H120 L230 90 H430 V236 H20 Z" fill="#efe6d5" stroke="#14232b" stroke-width="0.1" />
+  <path d="M20 210 H120 L230 90 H430" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <rect x="300" y="40" width="60" height="50" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  {l.H && <><path d="M224 90 H68 M116 210 H68" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="76" y1="91" x2="76" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M120 214 V246 M230 96 V246" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="238" x2="229" y2="238" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L1 && <><path d="M230 84 V24 M300 36 V24" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="231" y1="32" x2="299" y2="32" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.H} x={70} y={156} anchor="end" /><Sym s={l.L} x={175} y={232} anchor="middle" /><Sym s={l.L1} x={265} y={26} anchor="middle" /></g>
+</svg>

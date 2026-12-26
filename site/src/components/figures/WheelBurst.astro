@@ -1,0 +1,19 @@
+---
+/** Grinding wheel that turns fast. Slots: ds, db, vs, st, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 280" role="img" aria-label="A wheel with a bore. Its own mass pulls it apart, most of all along the edge of the bore.">
+  <Defs />
+  <circle cx="180" cy="140" r="116" fill="#d8d2c4" stroke="#14232b" stroke-width="2" />
+  <circle cx="180" cy="140" r="30" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  {l.n && <><path d="M106.5 78.3 A96 96 0 0 1 241.7 66.5" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.vs && <><line x1="300" y1="96" x2="300" y2="150" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.st && <><line x1="180" y1="96" x2="220" y2="96" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="180" y1="96" x2="140" y2="96" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.db && <><line x1="151" y1="140" x2="209" y2="140" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ds && <><path d="M64 140 V272 M296 160 V272" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="65" y1="264" x2="295" y2="264" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.n} x={160} y={72} /><Sym s={l.vs} x={308} y={122} /><Sym s={l.db} x={180} y={134} anchor="middle" /><Sym s={l.ds} x={306} y={270} /></g>
+  <g class="sym load halo"><Sym s={l.st} x={228} y={102} /></g>
+</svg>

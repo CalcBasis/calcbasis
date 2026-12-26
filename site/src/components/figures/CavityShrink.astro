@@ -1,0 +1,15 @@
+---
+/** Mould cavity and the smaller part. Slots: L, Lm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 210" role="img" aria-label="A part has shrunk away from the walls of the cavity in which it was cast.">
+  <Defs />
+  <path d="M40 40 H90 V130 H350 V40 H400 V176 H40 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="102" y="52" width="236" height="72" fill="#e9d48a" stroke="#14232b" stroke-width="1.8" />
+  {l.L && <><line x1="103" y1="88" x2="337" y2="88" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Lm && <><path d="M90 36 V10 M350 36 V10" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="91" y1="18" x2="349" y2="18" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={220} y={82} anchor="middle" /><Sym s={l.Lm} x={220} y={36} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,24 @@
+---
+/** Building behind lower neighbours that lift the wind. Slots: h, ha, hd, x. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 270" role="img" aria-label="A taller building stands behind a group of lower ones. The wind passes over them as if the ground were higher.">
+  <Defs />
+  <path d="M20 210 H440" fill="none" stroke="#14232b" stroke-width="2" /><rect x="20" y="210" width="420" height="8" fill="url(#hatch)" />
+  <rect x="90" y="150" width="34" height="60" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="140" y="150" width="34" height="60" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="190" y="150" width="34" height="60" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="240" y="150" width="34" height="60" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="330" y="60" width="54" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <line x1="20" y1="60" x2="70" y2="60" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M20 176 H440" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  {l.hd && <><line x1="66" y1="177" x2="66" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ha && <><line x1="157" y1="151" x2="157" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M388 60 H420" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="412" y1="61" x2="412" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.x && <><path d="M274 218 V252 M330 218 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="275" y1="244" x2="329" y2="244" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.hd} x={58} y={198} anchor="end" /><Sym s={l.ha} x={164} y={170} /><Sym s={l.h} x={420} y={130} /><Sym s={l.x} x={302} y={238} anchor="middle" /></g>
+  <g class="note"><text x="43" y="48" text-anchor="middle">wind</text></g>
+</svg>

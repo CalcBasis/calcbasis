@@ -1,0 +1,29 @@
+---
+/** Footings joined by a thin slab that holds back water. Slots: a, H, h, cx, L, bs, ts, Hw, N, q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 300" role="img" aria-label="Two columns on thick footings with a thin slab between them. A soft layer lies below the slab around each footing. Water pushes from below.">
+  <Defs />
+  <path d="M30 150 H410 V178 H346 V226 H246 V178 H190 V226 H90 V178 H30 Z" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <rect x="126" y="60" width="28" height="90" fill="#d9dcd8" stroke="#14232b" stroke-width="2" /><rect x="282" y="60" width="28" height="90" fill="#d9dcd8" stroke="#14232b" stroke-width="2" />
+  <rect x="190" y="179" width="24" height="9" fill="#e9d48a" stroke="#14232b" stroke-width="1.2" />
+  <rect x="222" y="179" width="24" height="9" fill="#e9d48a" stroke="#14232b" stroke-width="1.2" />
+  <rect x="66" y="179" width="24" height="9" fill="#e9d48a" stroke="#14232b" stroke-width="1.2" />
+  <rect x="346" y="179" width="24" height="9" fill="#e9d48a" stroke="#14232b" stroke-width="1.2" />
+  <path d="M20 110 H124 M156 110 H280 M312 110 H420" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <line x1="140" y1="14" x2="140" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="296" y1="14" x2="296" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.L && <><line x1="141" y1="84" x2="295" y2="84" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <><path d="M90 230 V262 M190 230 V262" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="91" y1="254" x2="189" y2="254" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><line x1="270" y1="151" x2="270" y2="225" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><line x1="218" y1="151" x2="218" y2="177" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.bs && <><path d="M214 190 V214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="172" y1="207" x2="190" y2="207" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="232" y1="207" x2="214" y2="207" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.Hw && <><path d="M412 178 H438" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="430" y1="111" x2="430" y2="177" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M416 110 l-6 -9 h12 Z" fill="#2f6f8f" stroke="#14232b" stroke-width="1" />
+  <line x1="40" y1="206" x2="40" y2="184" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#ah)" /><line x1="54" y1="206" x2="54" y2="184" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#ah)" /><line x1="386" y1="206" x2="386" y2="184" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#ah)" /><line x1="400" y1="206" x2="400" y2="184" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.L} x={218} y={78} anchor="middle" /><Sym s={l.a} x={140} y={248} anchor="middle" /><Sym s={l.H} x={276} y={206} /><Sym s={l.h} x={224} y={170} /><Sym s={l.bs} x={204} y={224} anchor="middle" /><Sym s={l.Hw} x={436} y={150} /></g>
+  <g class="sym load halo"><Sym s={l.N} x={148} y={34} /></g>
+</svg>

@@ -1,0 +1,22 @@
+---
+/** Round stacks side by side across the wind. Slots: b, a, F, v. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 400 250" role="img" aria-label="Three round stacks in a row, seen from above. The wind blows across the row.">
+  <Defs />
+  <circle cx="200" cy="50" r="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="200" cy="125" r="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="200" cy="200" r="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <line x1="40" y1="50" x2="96" y2="50" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="40" y1="125" x2="96" y2="125" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="40" y1="200" x2="96" y2="200" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.a && <><path d="M200 50 H300 M200 125 H300" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="292" y1="51" x2="292" y2="124" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><line x1="174.5" y1="200" x2="225.5" y2="200" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.F && <><line x1="126" y1="125" x2="170" y2="125" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={298} y={92} /><Sym s={l.b} x={200} y={194} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={140} y={113} anchor="middle" /></g>
+  <g class="note"><text x="68" y="38" text-anchor="middle">wind</text></g>
+</svg>

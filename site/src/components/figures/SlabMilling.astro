@@ -1,0 +1,24 @@
+---
+/** Cutter on a level axis that takes a layer off. Slots: D, ae, B, Ft, fz, n, vf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 260" role="img" aria-label="Left, a round cutter turns above a block and takes a layer off its top. Right, the width of the surface seen along the feed.">
+  <Defs />
+  <path d="M20 230 V168 H140 A62 62 0 0 0 188 146 H290 V230 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M189.6 124.7 L201.4 114.6 L190.0 107.0 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><path d="M161.9 154.3 L177.3 155.5 L174.7 142.0 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><path d="M121.3 155.6 L131.4 167.4 L139.0 156.0 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><path d="M91.7 127.9 L90.5 143.3 L104.0 140.7 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><path d="M90.4 87.3 L78.6 97.4 L90.0 105.0 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><path d="M118.1 57.7 L102.7 56.5 L105.3 70.0 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><path d="M158.7 56.4 L148.6 44.6 L141.0 56.0 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><path d="M188.3 84.1 L189.5 68.7 L176.0 71.3 Z" fill="#4d5b61" stroke="#14232b" stroke-width="1.5" /><circle cx="140" cy="106" r="52" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /><circle cx="140" cy="106" r="62" fill="none" stroke="#14232b" stroke-width="0.8" />
+  <path d="M190 168 H270 M280 146 H280" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.ae && <><path d="M190 168 H280" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="262" y1="147" x2="262" y2="167" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.n && <><path d="M108.1 94.4 A34 34 0 0 1 166 84.1" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D && <><path d="M136 44 H24 M136 168 H24" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="34" y1="45" x2="34" y2="167" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Ft && <><line x1="190" y1="136" x2="232" y2="108" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <rect x="340" y="168" width="110" height="62" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="332" y="44" width="126" height="124" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M332 100 H300 M458 100 H480" fill="none" stroke="#14232b" stroke-width="6" />
+  <path d="M332 150 L380 44 M364 168 L420 44 M404 168 L458 48" fill="none" stroke="#14232b" stroke-width="1.2" />
+  {l.B && <><path d="M340 234 V252 M450 234 V252" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="341" y1="246" x2="449" y2="246" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.ae} x={268} y={164} /><Sym s={l.n} x={140} y={112} anchor="middle" /><Sym s={l.D} x={28} y={112} anchor="end" /><Sym s={l.B} x={458} y={250} /></g>
+  <g class="sym load halo"><Sym s={l.Ft} x={238} y={110} /></g>
+</svg>
