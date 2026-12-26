@@ -60,6 +60,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'ammonia-share' | 'stepped-column' | 'glycol-contactor' | 'tray-stripper'
   | 'murphree-steps' | 'tangent-pinch' | 'packing-loads' | 'scrubber-loop'
   | 'column-streams' | 'condenser-reflux' | 'column-orders' | 'batch-cycle' | 'pressure-profile' | 'absorber-lines' | 'bubble-shift' | 'loss-over-load' | 'stefan-tube' | 'cubic-isotherm' | 'equilibrium-curve' | 'towards-critical'
   | 'bubble-bed' | 'runaway-grades' | 'hazard-ladders' | 'shrinking-sphere' | 'mixed-sizes' | 'coke-burning-bed' | 'batch-tangent' | 'unequal-tanks' | 'start-up-curve' | 'laminar-tube' | 'tube-with-recycle' | 'bypass-tank' | 'swinging-reactor' | 'outer-cooler' | 'cold-shot-beds' | 'best-temperature' | 'bent-arrhenius' | 'dump-tank' | 'branched-net' | 'cell-with-tank' | 'voltage-stack'
@@ -13803,6 +13804,61 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'packed-tower', title: 'Water stripped with air',
     labels: { ug: 'Q_G', B: 'Q_W', Z2: 'c_1' },
     caption: 'What the water loses leaves with the air at the top.',
+  },
+  'mechanical/X-1507': {
+    figure: 'ammonia-share', title: 'Free ammonia over the pH',
+    labels: { f: 'f' },
+    caption: 'Below pH 7 almost all of it is ammonium, above pH 11 almost all is free. Warm water shifts the curve to a lower pH.',
+  },
+  'mechanical/X-3004': {
+    figure: 'stepped-column', title: 'Column with two diameters',
+    labels: { D: 'D', Ds: 'D_s', h1: 'h_1', h2: 'h_2' },
+    caption: 'The section with the most vapour decides the diameter of a straight shell.',
+  },
+  'mechanical/X-4009': {
+    figure: 'packing-loads', title: 'Where the methods differ',
+    labels: { uF: 'u_F' },
+    caption: 'Each method puts the flooding point at another velocity, and the pressure loss with it.',
+  },
+  'mechanical/X-4101': {
+    figure: 'packed-tower', title: 'Transfer in a random packing',
+    labels: { D: 'D', H: 'Z', ug: 'm_V', B: 'm_L' },
+    caption: 'Only the wetted part of the surface takes part in the transfer.',
+  },
+  'mechanical/X-6111': {
+    figure: 'packed-tower', title: 'Exhaust air washed with a liquid',
+    labels: { ug: 'G', B: 'L', Z2: 'y_2' },
+    caption: 'The less the vapour likes the liquid, the more liquid must be pumped.',
+  },
+  'mechanical/X-6203': {
+    figure: 'glycol-contactor', title: 'Glycol against dew point',
+    labels: { w1: 'w', W2: 't_r' },
+    caption: 'The gas leaves in contact with the lean glycol, so its strength sets the dew point.',
+  },
+  'mechanical/X-6204': {
+    figure: 'glycol-contactor', title: 'Dryer with triethylene glycol',
+    labels: { W1: 'W_1', W2: 'W_2', w1: 'w_1', w2: 'w_2' },
+    caption: 'The water that the gas loses thins the glycol.',
+  },
+  'mechanical/X-6205': {
+    figure: 'glycol-contactor', title: 'Trays of a glycol contactor',
+    labels: { W1: 'W_1', W2: 'W_2', w1: 'w' },
+    caption: 'More trays save glycol, but the lean strength limits the dryness.',
+  },
+  'mechanical/X-6301': {
+    figure: 'packed-tower', title: 'Water stripped with air',
+    labels: { D: 'D', H: 'Z', ug: 'Q_G', B: 'Q_W' },
+    caption: 'Water and air flow against each other; the height is that of a transfer unit times their number.',
+  },
+  'mechanical/X-6302': {
+    figure: 'tray-stripper', title: 'Low stripper with sieve trays',
+    labels: { c1: 'c_1', c2: 'c_2', QG: 'Q_G', pt: 'p_t' },
+    caption: 'The blower must overcome the water on all trays.',
+  },
+  'mechanical/X-6304': {
+    figure: 'packed-tower', title: 'Ammonia stripped with air',
+    labels: { ug: 'Q_G', B: 'Q_W' },
+    caption: 'Only free ammonia passes into the air, so the pH must be high all the way down.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',
