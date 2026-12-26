@@ -1504,7 +1504,7 @@
     }
   },
   "counts": {
-    "available": 5789,
+    "available": 5807,
     "hosted": 777,
     "planned": 0
   },
@@ -1116553,6 +1116553,526 @@
       "featured_case": "N-1001-V1"
     },
     {
+      "id": "mechanical/N-1002",
+      "name": "Outdoor design temperatures worked out the simplified way from monthly and extreme values (GB 50019 annex B)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Outdoor design temperatures of a place whose weather record is too short or too coarse for the usual ranking, after annex B of GB 50019: each design temperature is a weighted mean of a monthly mean and an extreme value of the station, and the standard has every one of them rounded to a whole degree.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "coldest_month_mean",
+          "description": "Mean temperature of the coldest month over the whole record.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_lp",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{lp}"
+        },
+        {
+          "name": "lowest_daily_mean",
+          "description": "Lowest daily mean temperature of the whole record.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_pmin",
+          "unit": "degC",
+          "range": {
+            "hard_min": -70.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{pmin}"
+        },
+        {
+          "name": "hottest_month_mean",
+          "description": "Mean temperature of the hottest month over the whole record.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_rp",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{rp}"
+        },
+        {
+          "name": "extreme_maximum",
+          "description": "Highest temperature ever measured at the station.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_max",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{max}"
+        },
+        {
+          "name": "wet_bulb_month",
+          "description": "Wet bulb temperature that goes with the mean temperature and the mean humidity of the hottest month. Read it off a psychrometric chart drawn for the local pressure. Leave it and the one below out not to work the design wet bulb out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_srp",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{srp}"
+        },
+        {
+          "name": "wet_bulb_extreme",
+          "description": "Wet bulb temperature that goes with the highest temperature and the mean humidity of the hottest month.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_smax",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{smax}"
+        },
+        {
+          "name": "region",
+          "description": "Part of the country the station is in, which sets the weights of the design wet bulb in clause B.0.5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "north",
+            "central",
+            "south"
+          ],
+          "default": {
+            "value": "central",
+            "reason": "the middle of the three, which the standard writes as the central region"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heating_temperature",
+          "description": "Outdoor design temperature for heating.",
+          "unit": "degC",
+          "symbol": "t_wn",
+          "symbol_latex": "t_{wn}"
+        },
+        {
+          "name": "heating_rounded",
+          "description": "The same, rounded to the whole degree the standard asks for.",
+          "unit": "degC",
+          "symbol": "t_wnr",
+          "symbol_latex": "t_{wnr}"
+        },
+        {
+          "name": "winter_ac_temperature",
+          "description": "Outdoor design temperature for winter air conditioning.",
+          "unit": "degC",
+          "symbol": "t_wk",
+          "symbol_latex": "t_{wk}"
+        },
+        {
+          "name": "winter_ac_rounded",
+          "description": "The same, rounded.",
+          "unit": "degC",
+          "symbol": "t_wkr",
+          "symbol_latex": "t_{wkr}"
+        },
+        {
+          "name": "summer_ventilation_temperature",
+          "description": "Outdoor design temperature for summer ventilation.",
+          "unit": "degC",
+          "symbol": "t_wf",
+          "symbol_latex": "t_{wf}"
+        },
+        {
+          "name": "summer_ventilation_rounded",
+          "description": "The same, rounded.",
+          "unit": "degC",
+          "symbol": "t_wfr",
+          "symbol_latex": "t_{wfr}"
+        },
+        {
+          "name": "summer_dry_bulb",
+          "description": "Outdoor design dry bulb temperature for summer air conditioning.",
+          "unit": "degC",
+          "symbol": "t_wg",
+          "symbol_latex": "t_{wg}"
+        },
+        {
+          "name": "summer_dry_bulb_rounded",
+          "description": "The same, rounded.",
+          "unit": "degC",
+          "symbol": "t_wgr",
+          "symbol_latex": "t_{wgr}"
+        },
+        {
+          "name": "summer_wet_bulb",
+          "description": "Outdoor design wet bulb temperature for summer air conditioning.",
+          "unit": "degC",
+          "symbol": "t_ws",
+          "symbol_latex": "t_{ws}"
+        },
+        {
+          "name": "summer_wet_bulb_rounded",
+          "description": "The same, rounded.",
+          "unit": "degC",
+          "symbol": "t_wsr",
+          "symbol_latex": "t_{wsr}"
+        },
+        {
+          "name": "summer_daily_mean",
+          "description": "Outdoor design daily mean temperature for summer air conditioning.",
+          "unit": "degC",
+          "symbol": "t_wp",
+          "symbol_latex": "t_{wp}"
+        },
+        {
+          "name": "summer_daily_mean_rounded",
+          "description": "The same, rounded.",
+          "unit": "degC",
+          "symbol": "t_wpr",
+          "symbol_latex": "t_{wpr}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_wn = 0.57·t_lp + 0.43·t_pmin",
+          "latex": "t_{wn} = 0.57 t_{lp} + 0.43 t_{p,min}"
+        },
+        {
+          "text": "t_wk = 0.30·t_lp + 0.70·t_pmin",
+          "latex": "t_{wk} = 0.30 t_{lp} + 0.70 t_{p,min}"
+        },
+        {
+          "text": "t_wf = 0.71·t_rp + 0.29·t_max",
+          "latex": "t_{wf} = 0.71 t_{rp} + 0.29 t_{max}"
+        },
+        {
+          "text": "t_wg = 0.47·t_rp + 0.53·t_max",
+          "latex": "t_{wg} = 0.47 t_{rp} + 0.53 t_{max}"
+        },
+        {
+          "text": "t_ws = 0.72, 0.75 or 0.80 of t_srp and the rest of t_smax",
+          "latex": "t_{ws} = \\kappa t_{s,rp} + (1 - \\kappa) t_{s,max}, \\quad \\kappa = 0.72, \\ 0.75, \\ 0.80"
+        },
+        {
+          "text": "t_wp = 0.80·t_rp + 0.20·t_max",
+          "latex": "t_{wp} = 0.80 t_{rp} + 0.20 t_{max}"
+        }
+      ],
+      "assumptions": [
+        "The monthly means are over the whole record of the station, which clause 4.2.24 wants to be about thirty years.",
+        "The weights of the annex stand for the shape of the Chinese climate, which is what they were fitted to.",
+        "The wet bulb values are read off a chart drawn for the pressure of the place, as clause B.0.5 says."
+      ],
+      "limitations": [
+        "Clause 4.2.25 lets this annex be used only where the observations of the station are not enough for the ranking of clauses 4.2.1 to 4.2.24. Where the full record is there, rank it instead with mechanical/N-1003.",
+        "The annex names three regions for the design wet bulb but does not draw their boundary on the page that was read, so the region has to be taken from the weather data book the design follows.",
+        "The weights were fitted to Chinese stations. They should not be carried to a climate of another kind.",
+        "Each result is rounded to a whole degree, which can move it by half a degree against the value of the formula."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2015,
+          "section": "Annex B, clauses B.0.1 to B.0.6",
+          "url": "https://gf.cabr-fire.com/article-35517.htm",
+          "note": "Read for the simplified way to work the outdoor design temperatures out of the monthly and extreme values of a weather station. The formulas were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-1003",
+        "mechanical/N-1001",
+        "mechanical/N-2001",
+        "mechanical/N-2101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-1002.yaml"
+      },
+      "name_zh": "室外计算温度的简化统计法",
+      "keywords": [
+        "outdoor design temperature",
+        "simplified statistics of design temperature",
+        "heating outdoor temperature",
+        "summer air conditioning outdoor temperature",
+        "design wet bulb temperature",
+        "室外计算温度简化统计",
+        "供暖室外计算温度",
+        "夏季空调室外计算干球温度",
+        "夏季空调室外计算湿球温度",
+        "室外计算参数",
+        "simplified outdoor design temperature",
+        "monthly mean and extreme temperature",
+        "室外计算温度简化算法"
+      ],
+      "group": "building-loads",
+      "slug": "n-1002-simplified-design-temperatures",
+      "guidance": "Use this where the record of the station is too short for the ranking. For the ranking itself use mechanical/N-1003.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-1002-V1"
+    },
+    {
+      "id": "mechanical/N-1003",
+      "name": "Outdoor design parameters ranked out of the record of a weather station (GB 50019 section 4.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Rank that an outdoor design parameter takes in the sorted record of a weather station, after clauses 4.2.1 to 4.2.9 and 4.2.24 of GB 50019: the heating temperature is the value that leaves five days a year out, the winter air conditioning temperature one day, the summer temperatures fifty hours and the summer enthalpy seven hours, so over n years the design value is the one at rank 5n+1, n+1, 50n+1 or 7n+1 of the sorted record.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "years",
+          "description": "Years the record covers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "parameter",
+          "description": "Design parameter that is wanted. The heating temperature and the summer daily mean leave five days a year out, the winter air conditioning temperature one day, the summer dry bulb and wet bulb fifty hours and the summer enthalpy seven hours.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "heating",
+            "winter_air_conditioning",
+            "summer_daily_mean",
+            "summer_dry_bulb",
+            "summer_wet_bulb",
+            "summer_enthalpy"
+          ],
+          "default": {
+            "value": "heating",
+            "reason": "the outdoor design temperature for heating"
+          }
+        },
+        {
+          "name": "record",
+          "description": "Part of the record sorted towards the design value: the coldest daily means first for a winter parameter, the hottest values first for a summer one. Leave the table out to get the rank alone.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "value",
+              "description": "One value of the record.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x",
+              "unit": "degC",
+              "range": {
+                "hard_min": -80.0,
+                "hard_min_exclusive": false,
+                "hard_max": 70.0,
+                "unit": "degC"
+              },
+              "symbol_latex": "x"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rank",
+          "description": "Place the design value takes in the sorted record, counted from the coldest for a winter parameter and from the hottest for a summer one.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "not_guaranteed",
+          "description": "Days or hours a year the design value is not held, as the clause sets it.",
+          "unit": "1",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "total_not_guaranteed",
+          "description": "Days or hours of the whole record that lie beyond the design value.",
+          "unit": "1",
+          "symbol": "d_t",
+          "symbol_latex": "d_{t}"
+        },
+        {
+          "name": "counts_days",
+          "description": "1 when the clause counts days, 0 when it counts hours.",
+          "unit": "1",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "from_cold",
+          "description": "1 when the record is sorted from the coldest, 0 when it is sorted from the hottest.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "design_value",
+          "description": "Value at that rank, when the table reaches it.",
+          "unit": "degC",
+          "symbol": "x_d",
+          "symbol_latex": "x_d"
+        },
+        {
+          "name": "rows_given",
+          "description": "Values the table holds.",
+          "unit": "1",
+          "symbol": "n_r",
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "rows_short",
+          "description": "Values still missing before the rank is reached.",
+          "unit": "1",
+          "symbol": "n_s",
+          "symbol_latex": "n_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "heating and summer daily mean: r = 5n + 1",
+          "latex": "r = 5n + 1 \\ \\text{(heating, summer daily mean)}"
+        },
+        {
+          "text": "winter air conditioning: r = n + 1",
+          "latex": "r = n + 1 \\ \\text{(winter air conditioning)}"
+        },
+        {
+          "text": "summer dry bulb and wet bulb: r = 50n + 1",
+          "latex": "r = 50n + 1 \\ \\text{(summer dry bulb, wet bulb)}"
+        },
+        {
+          "text": "summer enthalpy: r = 7n + 1",
+          "latex": "r = 7n + 1 \\ \\text{(summer enthalpy)}"
+        }
+      ],
+      "assumptions": [
+        "The record is the one of a station near the site, over the years clause 4.2.24 wants, with no gap in it.",
+        "Every day of the record counts the same, which is what the ranking of the explanation of clause 4.2.1 does.",
+        "The values handed in are already sorted the way the explanation sorts them."
+      ],
+      "limitations": [
+        "This gives the rank and, where the table reaches it, the value. Sorting a whole record of thirty years is work for a weather data tool, not for a table of sixty rows.",
+        "Clause 4.2.24 wants about thirty years, at least ten, and says a shorter record has to be corrected. How to correct it is not in the standard.",
+        "The summer enthalpy is ranked over the same hour of the day, 24 ranks in all, so its rank holds for one hour of the day at a time.",
+        "The design wet bulb is ranked on its own, not taken from the design dry bulb hour."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2015,
+          "section": "Clauses 4.2.1 to 4.2.10 and 4.2.24 with their explanations, and table 4.2.10",
+          "url": "https://gf.cabr-fire.com/article-35408.htm",
+          "note": "Read for the rank each outdoor design parameter takes in the sorted record of a weather station, for the days and hours a year that are not guaranteed, for the least number of years, and for the hourly temperature of the summer design day."
+        }
+      ],
+      "related": [
+        "mechanical/N-1002",
+        "mechanical/N-1001",
+        "mechanical/N-2101",
+        "mechanical/N-2001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-1003.yaml"
+      },
+      "name_zh": "室外计算参数的不保证天数与排序位次",
+      "keywords": [
+        "outdoor design parameter statistics",
+        "not guaranteed days",
+        "not guaranteed hours",
+        "ranking of a weather record",
+        "years of record",
+        "不保证天数",
+        "不保证小时数",
+        "室外计算参数统计",
+        "累年排序",
+        "气象资料年份",
+        "not guaranteed days ranking",
+        "weather record statistics design",
+        "累年排序 位次",
+        "不保证天数 不保证小时"
+      ],
+      "group": "building-loads",
+      "slug": "n-1003-design-parameter-ranks",
+      "guidance": "Use this for which value of the record a design parameter takes. For the simplified way use mechanical/N-1002.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-1003-V1"
+    },
+    {
       "id": "mechanical/N-1007",
       "name": "Degree days, balance point and heat for a heating season",
       "version": "1.0.0",
@@ -1123675,6 +1124195,291 @@
       "featured_case": "N-2003-V1"
     },
     {
+      "id": "mechanical/N-2004",
+      "name": "Heat that warms the cold air coming in through gaps, by the air change method and by the percentage method (GB 50019 annex F)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat a heated industrial building spends on the cold air that comes in through the gaps of its doors and windows, after annex F of GB 50019: the air change method takes the air as a number of room volumes an hour, the percentage method takes the heat as a share of the loss through the envelope, and both are the simple ways the annex allows where the gap lengths and the wind are not known.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volume",
+          "description": "Volume of the room, inside its walls.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "air_changes",
+          "description": "Air changes an hour of table F.0.5: 0.5 for a room with windows on one side, 0.5 to 1.0 on two sides, 1.0 to 1.5 on three sides and 2 for an entrance hall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1/h"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "a room with windows on one side",
+            "unit": "1/h"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "indoor_temperature",
+          "description": "Design temperature of the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 18.0,
+            "reason": "a usual workshop",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Outdoor design temperature for heating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_wn",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{wn}"
+        },
+        {
+          "name": "outdoor_density",
+          "description": "Density of the air at the outdoor design temperature. Left out, it follows from that temperature at sea level.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_wn",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{wn}"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the air at constant pressure. The annex sets it at 1 kJ per kg and degree.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value the annex sets",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        },
+        {
+          "name": "envelope_loss",
+          "description": "Loss through the envelope of the building, to use the percentage method as well. Leave it out to use the air change method alone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_w",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "percentage",
+          "description": "Share of the envelope loss that the infiltration is, from table F.0.6. The table gives 0.25 to 0.40 for single glazing, 0.20 to 0.35 for mixed and 0.15 to 0.30 for double glazing, the larger values for the taller buildings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "single glazing in a building under 4.5 m, the first value of table F.0.6",
+            "unit": "1"
+          },
+          "symbol_latex": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "infiltration_flow",
+          "description": "Air that comes in through the gaps.",
+          "unit": "m**3/h",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "infiltration_loss",
+          "description": "Heat that warms that air.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "percentage_loss",
+          "description": "Heat the percentage method gives.",
+          "unit": "W",
+          "symbol": "Q_p",
+          "symbol_latex": "Q_{p}"
+        },
+        {
+          "name": "density_used",
+          "description": "Density the calculation worked with.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_u",
+          "symbol_latex": "\\rho_u"
+        },
+        {
+          "name": "loss_per_volume",
+          "description": "Heat of the infiltration for each m³ of room.",
+          "unit": "W/m**3",
+          "symbol": "q_v",
+          "symbol_latex": "q_{v}"
+        },
+        {
+          "name": "difference",
+          "description": "Percentage method less air change method.",
+          "unit": "W",
+          "symbol": "Q_d",
+          "symbol_latex": "Q_{d}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L = k·V",
+          "latex": "L = k V"
+        },
+        {
+          "text": "Q = 0.28·c_p·ρ_wn·L·(t_n − t_wn)",
+          "latex": "Q = 0.28 c_p \\rho_{wn} L (t_n - t_{wn})"
+        },
+        {
+          "text": "Q_p = p·Q_w",
+          "latex": "Q_p = p \\, Q_w"
+        },
+        {
+          "text": "ρ_wn = 353/(273.15 + t_wn) where no density is given",
+          "latex": "\\rho_{wn} = \\frac{353}{273.15 + t_{wn}}"
+        }
+      ],
+      "assumptions": [
+        "The room is at its design temperature all through, and the air that comes in is at the outdoor design temperature.",
+        "The 0.28 of the annex turns kJ per hour into W.",
+        "Where no density is given, the air is taken as dry air at sea level, which is what the figure 353 stands for."
+      ],
+      "limitations": [
+        "The air change method and the percentage method are the rough ways of the annex. Where the gaps, the wind and the height of the building are known, clauses F.0.2 to F.0.4 give the gap method, which is not worked out here.",
+        "Table F.0.5 is for rooms of ordinary buildings; a hall with large doors that open often loses much more, which clause 5.2.1 counts apart.",
+        "The percentage method needs the loss through the envelope, which comes from another calculation such as mechanical/N-2001.",
+        "Both methods leave the air that comes in through open doors and holes out; that is a separate item of clause 5.2.1."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2015,
+          "section": "Annex F, clauses F.0.1, F.0.5 and F.0.6 with tables F.0.5 and F.0.6",
+          "url": "https://gf.cabr-fire.com/article-35522.htm",
+          "note": "Read for the heat that warms the cold air coming in through gaps, for the air changes method and for the share of the envelope loss that the percentage method gives. The formulas and the tables were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-2001",
+        "mechanical/N-2003",
+        "mechanical/N-3403",
+        "mechanical/N-2012"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-2004.yaml"
+      },
+      "name_zh": "冷风渗透耗热量的换气次数法与百分率法",
+      "keywords": [
+        "infiltration heat loss",
+        "air change method",
+        "percentage method",
+        "cold air through gaps",
+        "heating load of infiltration",
+        "冷风渗透耗热量",
+        "换气次数法",
+        "百分率法",
+        "门窗缝隙渗透",
+        "供暖热负荷",
+        "infiltration heat loss air change",
+        "percentage method envelope loss",
+        "换气次数法 百分率法"
+      ],
+      "group": "building-loads",
+      "slug": "n-2004-infiltration-air-changes",
+      "guidance": "Use this for the gaps of an ordinary heated building. For the air that comes in through open doors use mechanical/N-2003.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-2004-V1"
+    },
+    {
       "id": "mechanical/N-2007",
       "name": "Heat load of a dwelling with its own meter: intermittent running and heat between dwellings",
       "version": "1.0.0",
@@ -1124830,6 +1125635,281 @@
         }
       ],
       "featured_case": "N-2011-V1"
+    },
+    {
+      "id": "mechanical/N-2012",
+      "name": "Smallest heat transfer resistance of the envelope of a heated industrial building (GB 50019 clause 5.1.6)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Smallest heat transfer resistance that the envelope of a heated industrial building may have after clause 5.1.6 of GB 50019, which keeps the inner surface warm enough that it does not run with water and does not chill the people near it, with the correction factor of the envelope, the temperature drop the room allows at the surface and the inner film of the surface.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "indoor_temperature",
+          "description": "Winter design temperature of the room. Clause 5.1.6 takes the temperature at the work place in a room under 4 m, the mean of the room for a wall in a taller one and the temperature under the roof for a roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 18.0,
+            "reason": "a usual workshop",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Winter outdoor design temperature of the envelope from table 5.1.6-2, which goes by the thermal inertia D of the construction: the heating design temperature where D is above 6, the lowest daily mean where D is 1.5 or less, and a mixture in between.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_e",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "correction",
+          "description": "Correction factor of table 5.1.6-3: 1.00 for a wall, a roof or a floor that meets the air outside, 0.90 over an unheated space open to the air, 0.60 or 0.50 next to an unheated stair, 0.75, 0.60 or 0.40 over an unheated cellar, 0.70 or 0.40 next to an unheated room and 0.30 at an expansion joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "a wall, a roof or a floor that meets the air outside",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "allowed_drop",
+          "description": "Temperature drop the room allows between its air and the inner surface, from table 5.1.6-4: 7.0 for a wall and 5.5 for a roof in a dry auxiliary building, 10.0 and 8.0 in a dry workshop, 8.0 and 7.0 at ordinary humidity, 12.0 for a workshop that gives off more than 23 W per m³ at a humidity of 50 % or less, and the difference to the dew point in a damp room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_y",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "K"
+          },
+          "default": {
+            "value": 7.0,
+            "reason": "a wall of a dry auxiliary building",
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t_y"
+        },
+        {
+          "name": "inner_film",
+          "description": "Heat transfer coefficient of the inner surface from table 5.1.6-5: 8.7 for a wall, a floor or a smooth ceiling, and 7.6 for a ceiling with ribs standing more than 0.3 of their spacing out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_n",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 8.7,
+            "reason": "a wall, a floor or a smooth ceiling",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "\\alpha_n"
+        },
+        {
+          "name": "factor",
+          "description": "Correction factor k of clause 5.1.6: 0.95 for a wall of brick or stone, 0.60 for an outer door and 1 for everything else.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "everything but masonry walls and outer doors",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "actual_resistance",
+          "description": "Heat transfer resistance the construction really has, to check it. Leave it out not to check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_o",
+          "unit": "m**2*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "m**2*K/W"
+          },
+          "symbol_latex": "R_o"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_resistance",
+          "description": "Smallest resistance the envelope may have.",
+          "unit": "m**2*K/W",
+          "symbol": "R_min",
+          "symbol_latex": "R_{min}"
+        },
+        {
+          "name": "maximum_transmittance",
+          "description": "Largest heat transfer coefficient that goes with it.",
+          "unit": "W/(m**2*K)",
+          "symbol": "K_max",
+          "symbol_latex": "K_{\\max}"
+        },
+        {
+          "name": "inner_resistance",
+          "description": "Resistance of the inner film.",
+          "unit": "m**2*K/W",
+          "symbol": "R_n",
+          "symbol_latex": "R_n"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Temperature the inner surface reaches with the resistance the construction really has.",
+          "unit": "degC",
+          "symbol": "t_i",
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "margin",
+          "description": "Resistance of the construction less the smallest one allowed.",
+          "unit": "m**2*K/W",
+          "symbol": "R_d",
+          "symbol_latex": "R_d"
+        },
+        {
+          "name": "meets",
+          "description": "1 when the construction reaches the smallest resistance, 0 when it does not.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_min = k·α·(t_n − t_e)/(Δt_y·α_n)",
+          "latex": "R_{o,min} = \\frac{k \\alpha (t_n - t_e)}{\\Delta t_y \\alpha_n}"
+        },
+        {
+          "text": "R_min = k·α·(t_n − t_e)·R_n/Δt_y, with R_n = 1/α_n",
+          "latex": "R_{o,min} = \\frac{k \\alpha (t_n - t_e) R_n}{\\Delta t_y}, \\quad R_n = \\frac{1}{\\alpha_n}"
+        },
+        {
+          "text": "K_max = 1/R_min",
+          "latex": "K_{max} = \\frac{1}{R_{o,min}}"
+        },
+        {
+          "text": "t_i = t_n − (t_n − t_e)·α·R_n/R_o",
+          "latex": "t_i = t_n - \\frac{(t_n - t_e) \\alpha R_n}{R_o}"
+        }
+      ],
+      "assumptions": [
+        "The heat flows straight through the construction and the room is at its design temperature.",
+        "The inner film is the one of table 5.1.6-5, which already holds the radiation to the other surfaces of the room.",
+        "The surface temperature is worked out for the construction as a whole, not for a thermal bridge in it."
+      ],
+      "limitations": [
+        "This is the floor the standard sets against condensation and cold surfaces. The energy codes ask for far more resistance than this, and the larger of the two governs.",
+        "Clause 5.1.6 leaves windows, balcony doors and roof lights out; they are covered by the window rules of the energy codes.",
+        "In a damp room the allowed drop is the difference between the room temperature and its dew point, which has to be worked out from the humidity before it is handed in here.",
+        "The thermal inertia D that picks the outdoor temperature out of table 5.1.6-2 is not worked out here. Use mechanical/H-1104 or the thermal design code for it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2015,
+          "section": "Clause 5.1.6 with tables 5.1.6-1 to 5.1.6-6",
+          "url": "https://gf.cabr-fire.com/article-35425.htm",
+          "note": "Read for the smallest heat transfer resistance an envelope of a heated industrial building may have, with the correction factor, the allowed temperature drop at the inner surface and the inner film. The formulas and the tables were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-2001",
+        "mechanical/N-2004",
+        "mechanical/N-2003",
+        "mechanical/N-2013"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-2012.yaml"
+      },
+      "name_zh": "供暖厂房围护结构的最小传热阻",
+      "keywords": [
+        "minimum thermal resistance",
+        "condensation on the inner surface",
+        "envelope of a heated building",
+        "inner surface film",
+        "maximum heat transfer coefficient",
+        "最小传热阻",
+        "围护结构防结露",
+        "内表面换热",
+        "温差修正系数",
+        "传热系数限值",
+        "minimum thermal resistance envelope",
+        "inner surface condensation limit",
+        "内表面温度 结露"
+      ],
+      "group": "building-loads",
+      "slug": "n-2012-minimum-thermal-resistance",
+      "guidance": "Use this for the floor the standard sets against condensation. For the heat loss itself use mechanical/N-2001.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-2012-V1"
     },
     {
       "id": "mechanical/N-2013",
@@ -1127613,6 +1128693,349 @@
         }
       ],
       "featured_case": "N-2111-V1"
+    },
+    {
+      "id": "mechanical/N-2113",
+      "name": "Sol-air temperature and hourly cooling load of the envelope of an industrial building (GB 50019 clauses 8.2.5 to 8.2.9)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Sol-air temperature and hourly cooling load of the envelope of an industrial building, after clauses 8.2.5 to 8.2.9 of GB 50019: the sun on the outer surface is turned into a temperature that stands for air and radiation together, hourly for a light construction and as a daily mean for a heavy one, and the load follows from the transmittance, the area and the difference to the room.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outdoor_hourly",
+          "description": "Outdoor air temperature of the hour, from the design day of clause 4.2.10.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_sh",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{sh}"
+        },
+        {
+          "name": "daily_mean",
+          "description": "Outdoor design daily mean temperature of summer air conditioning.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_wp",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{wp}"
+        },
+        {
+          "name": "absorptivity",
+          "description": "Absorption coefficient of the outer surface for solar radiation. Light paint is near 0.3, ordinary masonry near 0.7 and a dark roof near 0.9.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "solar_hourly",
+          "description": "Total solar radiation on the surface in that hour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "J",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "J"
+        },
+        {
+          "name": "solar_daily",
+          "description": "Daily mean of the solar radiation on the surface, for the sol-air temperature as a daily mean. Leave it out not to work that mean out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "J_p",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "J_{p}"
+        },
+        {
+          "name": "outer_film",
+          "description": "Heat transfer coefficient of the outer surface. Take it from the thermal design code for the surface and the wind of the place.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_w",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "\\alpha_w"
+        },
+        {
+          "name": "internal_rise",
+          "description": "Rise of clause 8.2.5 that the mean temperature of a room next door is above the outdoor daily mean: 0 to 2 K where that room gives off little heat, 3 K under 23 W per m³ and 5 K from 23 to 116 W per m³.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_1s",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 15.0,
+            "unit": "K"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "a room that gives off less than 23 W per m³",
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t_{1s}"
+        },
+        {
+          "name": "indoor_temperature",
+          "description": "Design temperature of the room that is air conditioned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 26.0,
+            "reason": "a usual summer design temperature",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "element",
+          "description": "Part of the envelope the load is wanted for. A wall or roof of a light construction follows clause 8.2.6 with the sol-air temperature of the hour, one of a heavy construction follows clause 8.2.7 with the daily mean, a window follows clause 8.2.8 with the air temperature and an inner wall follows clause 8.2.9 with the room next door.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "wall_or_roof_hourly",
+            "wall_or_roof_mean",
+            "window",
+            "internal_wall"
+          ],
+          "default": {
+            "value": "wall_or_roof_hourly",
+            "reason": "a wall or a roof worked out hour by hour"
+          }
+        },
+        {
+          "name": "transmittance",
+          "description": "Heat transfer coefficient of that part of the envelope. Leave it and the area out to get the temperatures alone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "area",
+          "description": "Area of that part of the envelope.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**2"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "lagged_sol_air",
+          "description": "Sol-air temperature of the hour that lies earlier by the time lag of the construction, which clause 8.2.6 asks for. Left out, the sol-air temperature of this hour is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 110.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{w1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sol_air_hourly",
+          "description": "Sol-air temperature of the hour.",
+          "unit": "degC",
+          "symbol": "t_zs",
+          "symbol_latex": "t_{zs}"
+        },
+        {
+          "name": "sol_air_daily_mean",
+          "description": "Sol-air temperature as a daily mean.",
+          "unit": "degC",
+          "symbol": "t_zp",
+          "symbol_latex": "t_{zp}"
+        },
+        {
+          "name": "adjacent_temperature",
+          "description": "Mean temperature of the room next door.",
+          "unit": "degC",
+          "symbol": "t_1s",
+          "symbol_latex": "t_{1s}"
+        },
+        {
+          "name": "driving_temperature",
+          "description": "Temperature on the outer side that drives the load of the chosen part.",
+          "unit": "degC",
+          "symbol": "t_o",
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "temperature_difference",
+          "description": "Difference that drives the load.",
+          "unit": "K",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "cooling_load",
+          "description": "Cooling load of that part of the envelope.",
+          "unit": "W",
+          "symbol": "CL",
+          "symbol_latex": "CL"
+        },
+        {
+          "name": "load_per_area",
+          "description": "Cooling load for each m² of it.",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_zs = t_sh + ρ·J/α_w",
+          "latex": "t_{zs} = t_{sh} + \\frac{\\rho J}{\\alpha_w}"
+        },
+        {
+          "text": "t_zp = t_wp + ρ·J_p/α_w",
+          "latex": "t_{zp} = t_{wp} + \\frac{\\rho J_p}{\\alpha_w}"
+        },
+        {
+          "text": "t_1s = t_wp + Δt_1s",
+          "latex": "t_{1s} = t_{wp} + \\Delta t_{1s}"
+        },
+        {
+          "text": "CL = K·F·(t_o − t_n)",
+          "latex": "CL = K F (t_o - t_n)"
+        }
+      ],
+      "assumptions": [
+        "The sol-air temperature stands for the air and the solar radiation on the surface together, which is what clauses 8.2.5 to 8.2.7 do.",
+        "The long wave radiation to the sky is left out, which is what the clause does for a wall. A flat roof really loses a few degrees that way.",
+        "The room next door is taken at the mean the clause gives, not worked out from its own balance."
+      ],
+      "limitations": [
+        "This gives the load of one part of the envelope in one hour. The whole load of the room needs every part and every hour, and the storage of the construction, which clause 8.2.6 holds in the time lag it asks for.",
+        "The time lag of the construction is not worked out here. Take the sol-air temperature of the earlier hour from the hourly series and hand it in.",
+        "Clause 8.2.8 covers the conduction through a window. The solar gain through its glass is a separate item, for which mechanical/N-2110 or mechanical/N-2104 can be used.",
+        "The hourly outdoor temperature of the design day comes from clause 4.2.10, which mechanical/N-1001 works out."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2015,
+          "section": "Clauses 8.2.5 to 8.2.9 with table 8.2.5",
+          "url": "https://gf.cabr-fire.com/article-35458.htm",
+          "note": "Read for the sol-air temperature of an industrial building, hourly and as a daily mean, for the mean temperature of a room next door, and for the hourly cooling load of walls, roofs, windows and inner walls. The formulas and the table were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-1001",
+        "mechanical/N-2101",
+        "mechanical/N-2110",
+        "mechanical/N-2104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-2113.yaml"
+      },
+      "name_zh": "工业厂房的室外综合温度与逐时冷负荷",
+      "keywords": [
+        "sol air temperature",
+        "comprehensive outdoor temperature",
+        "hourly cooling load of a wall",
+        "industrial building cooling load",
+        "adjacent room temperature",
+        "室外综合温度",
+        "逐时冷负荷",
+        "围护结构冷负荷",
+        "工业厂房空调负荷",
+        "邻室温度",
+        "sol air temperature industrial",
+        "hourly envelope cooling load",
+        "围护结构逐时冷负荷"
+      ],
+      "group": "building-loads",
+      "slug": "n-2113-industrial-sol-air-load",
+      "guidance": "Use this for the envelope of an industrial building hour by hour. For the solar gain of its glass use mechanical/N-2110.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-2113-V1"
     },
     {
       "id": "mechanical/N-2114",
@@ -1130801,6 +1132224,846 @@
       "featured_case": "N-2303-V1"
     },
     {
+      "id": "mechanical/N-2304",
+      "name": "Moisture a swimming pool hall gives off, from people, deck, water surface and fresh air (CJJ 122 clause 9.5.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Moisture the air of a swimming pool hall has to carry away, after clause 9.5.2 of CJJ 122: the people standing on the deck, the water film on the wet deck, the open surface of the pool and the fresh air brought in, which together set the size of the dehumidifying plant.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "swimmers",
+          "description": "People on the deck that the moisture is worked out for. Clause 9.5.2 takes about a third of the swimming load and leaves the spectators out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0.0,
+            "reason": "a pool with nobody in it",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "per_person",
+          "description": "Moisture one person gives off. The clause sets it at 120 g an hour.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "g/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "g/h"
+          },
+          "default": {
+            "value": 120.0,
+            "reason": "the value the clause sets",
+            "unit": "g/h"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "crowd_factor",
+          "description": "Crowd factor of the clause, which stands for the people not all being there at once. The clause sets it at 0.92.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_q",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.92,
+            "reason": "the value the clause sets",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{q}"
+        },
+        {
+          "name": "deck_area",
+          "description": "Area of the wet deck around the pool, which leaves the dry part of the stands out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**2"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "deck_share",
+          "description": "Share of the deck that is really wet, which the clause puts at 0.2 to 0.4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "the middle of the range the clause gives",
+            "unit": "1"
+          },
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "dry_bulb",
+          "description": "Design dry bulb temperature of the air of the hall. Clause 9.5.1 keeps it at 28 °C to 30 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_g",
+          "unit": "degC",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 29.0,
+            "reason": "the middle of the range clause 9.5.1 asks for",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "wet_bulb",
+          "description": "Design wet bulb temperature of the air of the hall, which goes with that dry bulb and the humidity of 55 % to 65 % clause 9.5.1 asks for.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_q",
+          "unit": "degC",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 23.0,
+            "reason": "29 °C at about 60 % relative humidity",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{q}"
+        },
+        {
+          "name": "surface_area",
+          "description": "Area of the open water surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "saturation_pressure",
+          "description": "Saturation pressure of the water vapour at the temperature of the pool water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_b",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20000.0,
+            "unit": "Pa"
+          },
+          "symbol_latex": "P_{b}"
+        },
+        {
+          "name": "vapour_pressure",
+          "description": "Partial pressure of the water vapour in the air of the hall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_q",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20000.0,
+            "unit": "Pa"
+          },
+          "symbol_latex": "P_{q}"
+        },
+        {
+          "name": "air_velocity",
+          "description": "Velocity of the air over the water surface, which the clause keeps at 0.2 m/s to 0.3 m/s.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_w",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "the middle of the range the clause gives",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_w"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Standard atmospheric pressure divided by the pressure of the place, the B over B prime of the clause. It is 1 at sea level and above 1 higher up.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "a place at sea level",
+            "unit": "1"
+          },
+          "symbol_latex": "B_{r}"
+        },
+        {
+          "name": "fresh_air",
+          "description": "Fresh air the hall takes in all together. The clause reckons 30 m³ an hour for each person. Leave it and the four values below out not to count the fresh air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_x",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "G_{x}"
+        },
+        {
+          "name": "outdoor_moisture",
+          "description": "Moisture content of the outdoor air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_x",
+          "unit": "g/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "g/kg"
+          },
+          "symbol_latex": "I_x"
+        },
+        {
+          "name": "indoor_moisture",
+          "description": "Moisture content of the air of the hall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_sn",
+          "unit": "g/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "g/kg"
+          },
+          "symbol_latex": "I_{sn}"
+        },
+        {
+          "name": "outdoor_density",
+          "description": "Density of the outdoor air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_x",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at about 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\delta_{x}"
+        },
+        {
+          "name": "indoor_density",
+          "description": "Density of the air of the hall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_n",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.17,
+            "reason": "air at about 29 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\delta_n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "people_moisture",
+          "description": "Moisture the people give off.",
+          "unit": "kg/h",
+          "symbol": "W_1",
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "deck_moisture",
+          "description": "Moisture the wet deck gives off.",
+          "unit": "kg/h",
+          "symbol": "W_2",
+          "symbol_latex": "W_2"
+        },
+        {
+          "name": "surface_moisture",
+          "description": "Moisture the open water surface gives off.",
+          "unit": "kg/h",
+          "symbol": "W_s",
+          "symbol_latex": "W_{s}"
+        },
+        {
+          "name": "fresh_air_moisture",
+          "description": "Moisture the fresh air brings in.",
+          "unit": "kg/h",
+          "symbol": "W_4",
+          "symbol_latex": "W_{4}"
+        },
+        {
+          "name": "total_moisture",
+          "description": "All of it together.",
+          "unit": "kg/h",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "surface_rate",
+          "description": "Moisture of the water surface for each m² of it.",
+          "unit": "kg/(h*m**2)",
+          "symbol": "w_s",
+          "symbol_latex": "w_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "W_1 = 0.001·n·n_q·g",
+          "latex": "W_1 = 0.001 \\, n \\, n_q \\, g"
+        },
+        {
+          "text": "W_2 = 0.0171·(t_g − t_q)·F·n_s",
+          "latex": "W_2 = 0.0171 (t_g - t_q) F n_s"
+        },
+        {
+          "text": "W_s = 0.0075·(0.0178 + 0.0125·v_w)·(P_b − P_q)·A_s·B_r",
+          "latex": "W_3 = 0.0075 (0.0178 + 0.0125 v_w)(P_b - P_q) A_s \\frac{B}{B'}"
+        },
+        {
+          "text": "W_4 = G_x·(I_x·δ_x − I_sn·δ_n)/1000",
+          "latex": "W_4 = \\frac{G_x (I_x \\delta_x - I_{sn} \\delta_n)}{1000}"
+        }
+      ],
+      "assumptions": [
+        "The hall is kept at the 28 °C to 30 °C and the 55 % to 65 % relative humidity that clause 9.5.1 asks for.",
+        "The water surface is still, with only the slow air of the clause over it.",
+        "The 0.0075 of the third formula turns the pressure difference from Pa into mmHg, which is the unit the coefficient beside it is written for."
+      ],
+      "limitations": [
+        "Clause 9.5.2 is for an indoor pool of the ordinary kind. A pool with waves, slides or fountains throws far more water into the air than this.",
+        "The moisture of the water surface comes out about twice what the evaporation formulas of ASHRAE give for the same water and air, so the result is on the safe side for the plant.",
+        "The saturation pressure at the water temperature and the partial pressure in the hall have to be worked out from the state of the air first, for which thermal/D-1001 can be used.",
+        "The clause writes the fresh air as the air for one person. The whole air of the hall has to be handed in here, and the term counts only what the fresh air brings in, not what the extract takes away."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CJJ 122-2017 Technical specification for water supply and drainage of swimming pools (游泳池给水排水工程技术规程)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2017,
+          "section": "Clause 9.5.2",
+          "url": "https://gf.cabr-fire.com/article-45359.htm",
+          "note": "Read for the moisture a pool hall has to take out: the people on the deck, the wet deck itself, the open water surface and the fresh air. The formulas were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-2305",
+        "mechanical/N-2306",
+        "mechanical/N-2303",
+        "mechanical/N-5004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-2304.yaml"
+      },
+      "name_zh": "游泳池大厅的散湿量",
+      "keywords": [
+        "swimming pool hall moisture",
+        "evaporation from a pool surface",
+        "wet deck evaporation",
+        "dehumidification of a pool hall",
+        "pool hall ventilation",
+        "游泳池散湿量",
+        "池水表面蒸发",
+        "潮湿地面散湿",
+        "泳池除湿",
+        "泳池空调",
+        "swimming pool hall moisture load",
+        "pool surface evaporation rate",
+        "泳池散湿量",
+        "池水表面蒸发量"
+      ],
+      "group": "building-loads",
+      "slug": "n-2304-pool-hall-moisture",
+      "guidance": "Use this for the moisture a pool hall gives off. For the heat its water loses use mechanical/N-2305.",
+      "updated": "2026-12-26T19:25:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-2304-V1"
+    },
+    {
+      "id": "mechanical/N-2305",
+      "name": "Heat a swimming pool loses by evaporation and needs for its make-up water (CJJ 122 clauses 7.2.1 to 7.2.4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat a swimming pool has to be given, after clauses 7.2.1 to 7.2.4 of CJJ 122: the evaporation from the water surface, which is the largest part by far, another fifth of it for the shell of the pool, the pipes and the plant, and the heat that warms the make-up water from the mains temperature to the temperature of the pool.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "surface_area",
+          "description": "Area of the water surface of the pool.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "saturation_pressure",
+          "description": "Saturation pressure of the water vapour at the temperature of the pool water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_b",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20000.0,
+            "unit": "Pa"
+          },
+          "symbol_latex": "P_{b}"
+        },
+        {
+          "name": "vapour_pressure",
+          "description": "Partial pressure of the water vapour in the air over the pool.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_q",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20000.0,
+            "unit": "Pa"
+          },
+          "symbol_latex": "P_{q}"
+        },
+        {
+          "name": "air_velocity",
+          "description": "Velocity of the air over the water surface. Clause 7.2.2 takes 0.2 m/s to 0.5 m/s for an indoor pool and 2 m/s to 3 m/s for one in the open.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_w",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "an indoor pool",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_w"
+        },
+        {
+          "name": "water_density",
+          "description": "Density of the pool water, which clause 7.2.2 writes in kg for each litre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/L",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.1,
+            "unit": "kg/L"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "fresh water",
+            "unit": "kg/L"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of the water at the temperature of the pool.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 2200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2600.0,
+            "unit": "kJ/kg"
+          },
+          "default": {
+            "value": 2430.0,
+            "reason": "water at about 28 °C",
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Standard atmospheric pressure divided by the pressure of the place, the B over B prime of the clause.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "a place at sea level",
+            "unit": "1"
+          },
+          "symbol_latex": "B_{r}"
+        },
+        {
+          "name": "other_share",
+          "description": "Share of the evaporation loss that clause 7.2.3 adds for the shell of the pool, the pipes and the plant. The clause puts it at 20 %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "the 20 % of clause 7.2.3",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "make_up_volume",
+          "description": "Make-up water of the period below. Leave it out not to count the make-up water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_b",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "pool_temperature",
+          "description": "Temperature the pool water is kept at.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_d",
+          "unit": "degC",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 28.0,
+            "reason": "a usual pool",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_d"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the make-up water as it arrives.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_f",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 10.0,
+            "reason": "mains water in a mild month",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_f"
+        },
+        {
+          "name": "heating_hours",
+          "description": "Hours the make-up water is warmed over.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_h",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 720.0,
+            "unit": "h"
+          },
+          "default": {
+            "value": 24.0,
+            "reason": "a whole day",
+            "unit": "h"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "water_heat",
+          "description": "Specific heat of the water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 3.5,
+            "hard_min_exclusive": false,
+            "hard_max": 4.5,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 4.187,
+            "reason": "fresh water",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "C"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "evaporation_loss",
+          "description": "Heat the evaporation from the surface takes.",
+          "unit": "W",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_s"
+        },
+        {
+          "name": "other_loss",
+          "description": "Heat of the shell, the pipes and the plant.",
+          "unit": "W",
+          "symbol": "Q_t",
+          "symbol_latex": "Q_t"
+        },
+        {
+          "name": "make_up_load",
+          "description": "Heat that warms the make-up water.",
+          "unit": "W",
+          "symbol": "Q_b",
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "total_load",
+          "description": "All of it together.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "surface_rate",
+          "description": "Evaporation loss for each m² of water surface.",
+          "unit": "W/m**2",
+          "symbol": "q_s",
+          "symbol_latex": "q_s"
+        },
+        {
+          "name": "evaporation_rate",
+          "description": "Water that leaves the surface.",
+          "unit": "kg/h",
+          "symbol": "m_s",
+          "symbol_latex": "m_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m_s = ρ·(0.0174·v_w + 0.0229)·(P_b − P_q)·A_s·B_r/133.32",
+          "latex": "m_s = \\frac{\\rho (0.0174 v_w + 0.0229)(P_b - P_q) A_s \\frac{B}{B'}}{133.32}"
+        },
+        {
+          "text": "Q_s = m_s·γ, which the clause gives in kJ/h",
+          "latex": "Q_s = m_s \\gamma"
+        },
+        {
+          "text": "Q_t = k·Q_s",
+          "latex": "Q_t = k \\, Q_s"
+        },
+        {
+          "text": "Q_b = ρ·V_b·C·(T_d − T_f)/t_h",
+          "latex": "Q_b = \\frac{\\rho V_b C (T_d - T_f)}{t_h}"
+        },
+        {
+          "text": "Q = Q_s + Q_t + Q_b",
+          "latex": "Q = Q_s + Q_t + Q_b"
+        }
+      ],
+      "assumptions": [
+        "The pool is kept at a steady temperature and the air over it at a steady state.",
+        "The 133.32 Pa of the clause turns the pressure difference into mmHg, which is the unit the coefficient beside it is written for, and that coefficient gives litres an hour for each m².",
+        "The make-up water is warmed evenly over the hours given."
+      ],
+      "limitations": [
+        "Clause 7.2.2 is for a pool whose surface is still. A pool with waves, slides or fountains loses much more.",
+        "The heat the pool loses through its walls and its floor to the ground is inside the 20 % of clause 7.2.3, not worked out on its own.",
+        "The saturation pressure at the water temperature and the partial pressure of the air have to be worked out from the state of the air first, for which thermal/D-1001 can be used.",
+        "The evaporation this gives is about two to three times what the formulas of ASHRAE give for the same water and air, so it is on the safe side for the plant.",
+        "Where the pool is covered at night, the evaporation of those hours falls far below this, which the clause does not cover."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CJJ 122-2017 Technical specification for water supply and drainage of swimming pools (游泳池给水排水工程技术规程)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2017,
+          "section": "Clauses 7.2.1 to 7.2.4",
+          "url": "https://gf.cabr-fire.com/article-45317.htm",
+          "note": "Read for the heat a pool loses by evaporation, for the 20 % of it that stands for the pool shell, the pipes and the plant, and for the heat that warms the make-up water. The formulas were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-2304",
+        "mechanical/N-2306",
+        "mechanical/N-2303",
+        "mechanical/N-5004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-2305.yaml"
+      },
+      "name_zh": "游泳池的池水加热负荷与补水加热",
+      "keywords": [
+        "swimming pool heating load",
+        "evaporation loss of a pool",
+        "make-up water heating",
+        "pool water heater sizing",
+        "pool heat loss",
+        "游泳池耗热量",
+        "池水表面蒸发损失",
+        "补充水加热",
+        "池水加热负荷",
+        "泳池热负荷",
+        "make up water heating pool",
+        "补充水加热量"
+      ],
+      "group": "building-loads",
+      "slug": "n-2305-pool-heating-load",
+      "guidance": "Use this for the heat a pool needs. For the moisture its hall has to carry away use mechanical/N-2304.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-2305-V1"
+    },
+    {
       "id": "mechanical/N-2306",
       "name": "Kitchen: heat of the equipment, exhaust of the hoods and make-up air",
       "version": "1.0.0",
@@ -1133841,6 +1136104,596 @@
       "featured_case": "N-3006-V1"
     },
     {
+      "id": "mechanical/N-3007",
+      "name": "Air a hot workshop moves by stack effect and the area of its inlets and outlets (GB 50019 annex H)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air a hot workshop carries its heat away with, after annex H of GB 50019: the air follows from the heat given off and the rise between the inlet and the outlet, either with the temperature at the outlet or with the effective heat coefficient against the room temperature, and the openings follow from the pressure the stack gives at their height.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_release",
+          "description": "Heat the room gives off into its air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000000.0,
+            "unit": "W"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the air that comes in, which is the outdoor design temperature for ventilation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_wf",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{wf}"
+        },
+        {
+          "name": "exhaust_temperature",
+          "description": "Temperature of the air that leaves at the outlet, after clause H.0.2. Leave it and the coefficient below out to have it taken from the room temperature instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "indoor_temperature",
+          "description": "Design temperature of the work place, for the way of clause H.0.1-2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "effective_coefficient",
+          "description": "Effective heat coefficient m of clause H.0.3, which is the share of the heat that really reaches the work place. Hand it in with the room temperature to use the second way.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the air at constant pressure. The annex sets it at 1 kJ per kg and degree.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value the annex sets",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        },
+        {
+          "name": "inlet_height",
+          "description": "Height of the middle of the inlet below the neutral plane. Leave it and the loss factor out not to work the inlet out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_j",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{j}"
+        },
+        {
+          "name": "inlet_loss",
+          "description": "Loss factor of the inlet. A simple opening in a wall is about 2 and a louvre more.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ξ_j",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "a plain opening in a wall",
+            "unit": "1"
+          },
+          "symbol_latex": "ξ_{j}"
+        },
+        {
+          "name": "outlet_height",
+          "description": "Height of the middle of the outlet above the neutral plane. Leave it and the loss factor out not to work the outlet out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "m"
+          },
+          "symbol_latex": "h_p"
+        },
+        {
+          "name": "outlet_loss",
+          "description": "Loss factor of the outlet, from the catalogue of the ventilator.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ξ_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.5,
+            "reason": "a plain roof ventilator",
+            "unit": "1"
+          },
+          "symbol_latex": "\\xi_p"
+        },
+        {
+          "name": "indoor_density",
+          "description": "Mean density of the air inside, for the pressure of the stack. Left out, it follows from the mean of the inlet and the outlet temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_np",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{np}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass_flow",
+          "description": "Air the room moves.",
+          "unit": "kg/h",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "volume_flow",
+          "description": "The same air, at the density it comes in with.",
+          "unit": "m**3/h",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "supply_density",
+          "description": "Density of the air that comes in.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_wf",
+          "symbol_latex": "\\rho_{wf}"
+        },
+        {
+          "name": "indoor_density_used",
+          "description": "Mean density inside that the calculation worked with.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_u",
+          "symbol_latex": "\\rho_u"
+        },
+        {
+          "name": "inlet_area",
+          "description": "Free area the inlets need.",
+          "unit": "m**2",
+          "symbol": "F_j",
+          "symbol_latex": "F_{j}"
+        },
+        {
+          "name": "outlet_area",
+          "description": "Free area the outlets need.",
+          "unit": "m**2",
+          "symbol": "F_p",
+          "symbol_latex": "F_p"
+        },
+        {
+          "name": "exhaust_used",
+          "description": "Temperature at the outlet the calculation worked with.",
+          "unit": "degC",
+          "symbol": "t_u",
+          "symbol_latex": "t_{u}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G = Q/(α·c_p·(t_p − t_wf)), with α = 0.28",
+          "latex": "G = \\frac{Q}{\\alpha c_p (t_p - t_{wf})}, \\quad \\alpha = 0.28"
+        },
+        {
+          "text": "G = m·Q/(α·c_p·(t_n − t_wf))",
+          "latex": "G = \\frac{m Q}{\\alpha c_p (t_n - t_{wf})}"
+        },
+        {
+          "text": "F_j = G/(3600·√(2·g·ρ_wf·h_j·(ρ_wf − ρ_np)/ξ_j))",
+          "latex": "F_j = \\frac{G}{3600 \\sqrt{2 g \\rho_{wf} h_j (\\rho_{wf} - \\rho_{np}) / \\xi_j}}"
+        },
+        {
+          "text": "F_p = G/(3600·√(2·g·ρ_p·h_p·(ρ_wf − ρ_np)/ξ_p))",
+          "latex": "F_p = \\frac{G}{3600 \\sqrt{2 g \\rho_p h_p (\\rho_{wf} - \\rho_{np}) / \\xi_p}}"
+        }
+      ],
+      "assumptions": [
+        "The room is in a steady state, with all the heat carried out by the air that leaves at the outlet.",
+        "The wind is left out, which is what annex H does; clause 6.2 counts it apart where it helps.",
+        "Where no density is given, the air is taken as dry air at sea level, which is what the figure 353 stands for."
+      ],
+      "limitations": [
+        "Annex H is for a hot workshop whose heat rises in a plume. A room with little heat is driven by the wind as much as by the stack, which this does not cover.",
+        "The height above and below the neutral plane has to be known. Where the plane is is settled by the areas themselves, so the openings are usually sized by trying a height and checking it.",
+        "The effective heat coefficient m comes from the three factors of clause H.0.3, which mechanical/N-3008 works out.",
+        "The loss factors of the openings come from the catalogue of the louvre or the ventilator, not from the standard."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2015,
+          "section": "Annex H, clauses H.0.1 to H.0.4 with tables H.0.2, H.0.3-1 and H.0.3-2 and figure H.0.3",
+          "url": "https://gf.cabr-fire.com/article-35524.htm",
+          "note": "Read for the air a hot workshop moves by stack effect alone, for the temperature at the outlet, for the effective heat coefficient as the product of three factors, and for the area of the inlets and the outlets. The formulas, the tables and the figure were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-3008",
+        "mechanical/N-3001",
+        "mechanical/N-3003",
+        "mechanical/N-3006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-3007.yaml"
+      },
+      "name_zh": "热车间自然通风的换气量与进排风口面积",
+      "keywords": [
+        "natural ventilation of a hot shop",
+        "stack ventilation air flow",
+        "air inlet area",
+        "roof ventilator area",
+        "gravity ventilation",
+        "自然通风换气量",
+        "热压通风",
+        "进风口面积",
+        "排风口面积",
+        "厂房自然通风",
+        "natural ventilation hot workshop",
+        "stack effect opening area",
+        "进排风口面积"
+      ],
+      "group": "ventilation",
+      "slug": "n-3007-natural-ventilation-flow",
+      "guidance": "Use this for the air a hot workshop moves by itself. For the effective heat coefficient use mechanical/N-3008.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-3007-V1"
+    },
+    {
+      "id": "mechanical/N-3008",
+      "name": "Effective heat coefficient of a hot workshop and the temperature of the air at the outlet (GB 50019 annex H)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective heat coefficient of a hot workshop and the temperature its air reaches at the outlet, after clauses H.0.2 and H.0.3 of GB 50019: the coefficient is the product of three factors, for the share of the floor the sources take, for the height they sit at and for the part of their heat that is radiation, and the outlet temperature follows either from the gradient of the room or from the coefficient itself.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "plan_factor",
+          "description": "Factor m1 of figure H.0.3, read off against the share of the floor the heat sources take. The figure runs from about 0.05 where they take almost none of it to 1.0 at a share of 0.7.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.01,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "m_1"
+        },
+        {
+          "name": "source_height",
+          "description": "Height the heat sources sit at, for the factor m2 of table H.0.3-1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 40.0,
+            "unit": "m"
+          },
+          "symbol_latex": "h_s"
+        },
+        {
+          "name": "radiant_share",
+          "description": "Share of the heat of the sources that leaves them as radiation, for the factor m3 of table H.0.3-2. The table runs from 0.40 to 0.70.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "the first line of table H.0.3-2",
+            "unit": "1"
+          },
+          "symbol_latex": "Q_r"
+        },
+        {
+          "name": "indoor_temperature",
+          "description": "Design temperature of the work place.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "height",
+          "description": "Height of the workshop, from the floor to the middle of the outlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "gradient",
+          "description": "Temperature gradient of table H.0.2, in K for each m of height. The table runs from 0.2 to 1.5 and goes by the heat the room gives off for each m³ and by its height. It holds only up to 116 W per m³.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_H",
+          "unit": "K/m",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "K/m"
+          },
+          "symbol_latex": "\\Delta t_H"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the air that comes in, for the second way of clause H.0.2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_wf",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{wf}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "plan_factor_used",
+          "description": "Factor m1 the calculation worked with.",
+          "unit": "1",
+          "symbol": "m_1",
+          "symbol_latex": "m_1"
+        },
+        {
+          "name": "height_factor",
+          "description": "Factor m2 for the height of the sources.",
+          "unit": "1",
+          "symbol": "m_2",
+          "symbol_latex": "m_{2}"
+        },
+        {
+          "name": "radiant_factor",
+          "description": "Factor m3 for the radiation of the sources.",
+          "unit": "1",
+          "symbol": "m_3",
+          "symbol_latex": "m_{3}"
+        },
+        {
+          "name": "effective_coefficient",
+          "description": "Effective heat coefficient, the three of them multiplied.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "exhaust_by_gradient",
+          "description": "Temperature at the outlet worked out from the gradient of the room.",
+          "unit": "degC",
+          "symbol": "t_pg",
+          "symbol_latex": "t_{pg}"
+        },
+        {
+          "name": "exhaust_by_coefficient",
+          "description": "Temperature at the outlet worked out from the effective heat coefficient.",
+          "unit": "degC",
+          "symbol": "t_pm",
+          "symbol_latex": "t_{pm}"
+        },
+        {
+          "name": "rise_above_room",
+          "description": "How far the outlet is above the work place, by the gradient.",
+          "unit": "K",
+          "symbol": "Δt_p",
+          "symbol_latex": "\\Delta t_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m = m_1·m_2·m_3",
+          "latex": "m = m_1 m_2 m_3"
+        },
+        {
+          "text": "t_p = t_n + Δt_H·(H − 2)",
+          "latex": "t_p = t_n + \\Delta t_H (H - 2)"
+        },
+        {
+          "text": "t_p = t_wf + (t_n − t_wf)/m",
+          "latex": "t_p = t_{wf} + \\frac{t_n - t_{wf}}{m}"
+        }
+      ],
+      "assumptions": [
+        "The heat of the sources rises in a plume and the room is in a steady state, which is what annex H takes.",
+        "The gradient of table H.0.2 is counted from 2 m above the floor, which is the height of the work place in clause H.0.2-1.",
+        "The factors of tables H.0.3-1 and H.0.3-2 are read between their lines where the height or the share falls in between."
+      ],
+      "limitations": [
+        "Table H.0.2 holds only where the room gives off no more than 116 W for each m³ and the workshop is 5 m to 15 m tall. Outside that the gradient has to come from a measurement.",
+        "Figure H.0.3 is a curve, so the factor m1 has to be read off it and handed in. The standard prints no formula for it.",
+        "The effective heat coefficient is for a hot workshop with its sources near the floor. A source high up heats the roof rather than the work place, which is what the small values of m2 stand for.",
+        "The air the workshop moves follows from this coefficient with mechanical/N-3007."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2015,
+          "section": "Annex H, clauses H.0.1 to H.0.4 with tables H.0.2, H.0.3-1 and H.0.3-2 and figure H.0.3",
+          "url": "https://gf.cabr-fire.com/article-35524.htm",
+          "note": "Read for the air a hot workshop moves by stack effect alone, for the temperature at the outlet, for the effective heat coefficient as the product of three factors, and for the area of the inlets and the outlets. The formulas, the tables and the figure were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-3007",
+        "mechanical/N-3001",
+        "mechanical/N-3003",
+        "mechanical/N-3006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-3008.yaml"
+      },
+      "name_zh": "自然通风的有效热量系数与排风温度",
+      "keywords": [
+        "effective heat coefficient",
+        "exhaust air temperature of a hot shop",
+        "temperature gradient of a workshop",
+        "heat source height factor",
+        "radiant share factor",
+        "有效热量系数",
+        "排风温度",
+        "温度梯度",
+        "热源高度系数",
+        "辐射散热比例",
+        "effective heat coefficient natural ventilation",
+        "exhaust temperature gradient shop",
+        "排风温度 温度梯度"
+      ],
+      "group": "ventilation",
+      "slug": "n-3008-effective-heat-coefficient",
+      "guidance": "Use this for the share of the heat that reaches the work place. For the air the shop moves use mechanical/N-3007.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-3008-V1"
+    },
+    {
       "id": "mechanical/N-3010",
       "name": "Ventilation air of an industrial building for sensible and for latent heat (IS 3103)",
       "version": "1.0.0",
@@ -1134782,6 +1137635,482 @@
       "featured_case": "N-3012-V1"
     },
     {
+      "id": "mechanical/N-3104",
+      "name": "Air a receiving hood above a hot source has to take (GB 50019 clause 6.6.7)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air a receiving hood above a hot source has to take, after clause 6.6.7 of GB 50019: the rising stream arrives at the face of the hood with a flow of its own, and on top of that the hood has to draw air in over the part of its face the stream does not fill, at 0.5 m/s to 0.7 m/s, so that the stream is not pushed out again by the room.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "plume_flow",
+          "description": "Flow of the rising stream where it reaches the face of the hood.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_z",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "L_z"
+        },
+        {
+          "name": "face_velocity",
+          "description": "Velocity the hood draws air in with over the rest of its face. The clause asks for 0.5 m/s to 0.7 m/s.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 0.6,
+            "reason": "the middle of the range the clause asks for",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "enlarged_area",
+          "description": "Part of the face of the hood that the rising stream does not fill. Leave it out and give the two areas below instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "m**2"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "hood_area",
+          "description": "Whole face of the hood.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_h",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "m**2"
+          },
+          "symbol_latex": "F_h"
+        },
+        {
+          "name": "plume_area",
+          "description": "Section the rising stream fills at the face of the hood.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_z",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "m**2"
+          },
+          "symbol_latex": "F_{z}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "exhaust_flow",
+          "description": "Air the hood has to take.",
+          "unit": "m**3/h",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "enlarged_area_used",
+          "description": "Part of the face the calculation worked with.",
+          "unit": "m**2",
+          "symbol": "F_u",
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "induced_flow",
+          "description": "Air drawn in over that part.",
+          "unit": "m**3/h",
+          "symbol": "L_v",
+          "symbol_latex": "L_v"
+        },
+        {
+          "name": "plume_share",
+          "description": "Share of the whole flow that the rising stream is.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "mean_face_velocity",
+          "description": "Mean velocity over the whole face of the hood.",
+          "unit": "m/s",
+          "symbol": "v_m",
+          "symbol_latex": "v_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L = L_z + v·F",
+          "latex": "L = L_z + v F"
+        },
+        {
+          "text": "F = F_h − F_z where the two areas are given",
+          "latex": "F = F_h - F_z"
+        }
+      ],
+      "assumptions": [
+        "The rising stream reaches the hood without being blown aside, which is what the clause takes.",
+        "The air drawn in over the rest of the face comes in evenly at the velocity given.",
+        "The flow of the rising stream is known from the source and the height, which the clause does not work out itself."
+      ],
+      "limitations": [
+        "Clause 6.6.7 is for a hood that only receives a stream that rises to it. A hood that has to pull air in from a source that does not rise is sized by the capture velocity instead, for which mechanical/N-3103 or mechanical/N-3102 can be used.",
+        "The flow of the rising stream has to come from another calculation or from a measurement.",
+        "The clause says nothing about a cross draught in the room. A draught across the stream can carry it past the hood whatever the flow is, which is why the clause asks for the enlarged face.",
+        "Where the hood sits more than one to two times its width above the source, the stream spreads so far that a receiving hood stops being the right thing."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2015,
+          "section": "Clause 6.6.7",
+          "url": "https://gf.cabr-fire.com/article-35444.htm",
+          "note": "Read for the air a receiving hood above a hot source takes: the flow of the rising stream at the face plus the air drawn in over the enlarged face at 0.5 m/s to 0.7 m/s. The formula was read from the picture on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-3103",
+        "mechanical/N-3102",
+        "mechanical/N-3105",
+        "mechanical/N-3101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-3104.yaml"
+      },
+      "name_zh": "热接受罩的排风量",
+      "keywords": [
+        "receiving hood",
+        "canopy hood over a hot source",
+        "thermal plume flow",
+        "hood face velocity",
+        "local exhaust of a hot source",
+        "热接受罩",
+        "热射流",
+        "伞形罩",
+        "罩口风速",
+        "局部排风罩",
+        "receiving hood exhaust flow",
+        "canopy hood hot source",
+        "热接受罩排风量",
+        "罩口扩大面积"
+      ],
+      "group": "ventilation",
+      "slug": "n-3104-receiving-hood-flow",
+      "guidance": "Use this for a hood that receives a rising stream. For a hood that has to capture a source use mechanical/N-3103.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-3104-V1"
+    },
+    {
+      "id": "mechanical/N-3106",
+      "name": "Air a spray booth has to exhaust, by solvent dilution and by the velocity into its openings (29 CFR 1910.94)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air a spray booth has to exhaust, after paragraph (c)(6) of 29 CFR 1910.94: enough to hold the solvent vapour at a quarter of its lower explosive limit, which the rule writes as four times the air the limit alone would need, and at the same time enough to keep the velocity into the openings of the booth at the value table G-10 asks for.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vapour_ratio",
+          "description": "Volume of vapour that one volume of the liquid gives off. The rule prints 30.4 cubic feet for each gallon of toluene, which is 227 volumes of vapour for each volume of liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "explosive_limit",
+          "description": "Lower explosive limit of the solvent, as a share of the air by volume. Toluene is 0.014, which the rule writes as 1.4 %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0001,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Liquid that evaporates in the booth. Leave it out to get the air for each volume of liquid alone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V_l"
+        },
+        {
+          "name": "opening_area",
+          "description": "Area of the openings of the booth that the air comes in through. Leave it out not to work the velocity side out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "booth_size",
+          "description": "Size of the booth, as table G-10 splits it. The table calls a booth large when it is big enough for the operator to be inside it.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "large",
+            "small"
+          ],
+          "default": {
+            "value": "large",
+            "reason": "a booth the operator can stand in"
+          }
+        },
+        {
+          "name": "operation",
+          "description": "Line of table G-10 the work falls on: electrostatic or automatic airless guns with nobody in the booth and almost no draught across it, air operated guns with a draught of up to 50 feet a minute, or air operated guns with a draught of up to 100 feet a minute.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "electrostatic_no_operator",
+            "air_operated_light_draught",
+            "air_operated_strong_draught"
+          ],
+          "default": {
+            "value": "air_operated_light_draught",
+            "reason": "hand held air operated guns in an ordinary draught"
+          }
+        },
+        {
+          "name": "crossdraft",
+          "description": "Draught across the booth, to check it against the rule. Leave it out not to check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_c",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dilution_ratio",
+          "description": "Air each volume of liquid needs.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "dilution_flow",
+          "description": "Air the dilution needs.",
+          "unit": "m**3/h",
+          "symbol": "L_d",
+          "symbol_latex": "L_{d}"
+        },
+        {
+          "name": "design_velocity",
+          "description": "Velocity table G-10 asks for into the openings.",
+          "unit": "m/s",
+          "symbol": "v_t",
+          "symbol_latex": "v_{t}"
+        },
+        {
+          "name": "velocity_low",
+          "description": "Lower end of the range that line of the table gives.",
+          "unit": "m/s",
+          "symbol": "v_lo",
+          "symbol_latex": "v_{lo}"
+        },
+        {
+          "name": "velocity_high",
+          "description": "Upper end of that range.",
+          "unit": "m/s",
+          "symbol": "v_hi",
+          "symbol_latex": "v_{hi}"
+        },
+        {
+          "name": "face_flow",
+          "description": "Air that velocity needs over the openings.",
+          "unit": "m**3/h",
+          "symbol": "L_f",
+          "symbol_latex": "L_{f}"
+        },
+        {
+          "name": "governing_flow",
+          "description": "The larger of the two, which the booth has to be built for.",
+          "unit": "m**3/h",
+          "symbol": "L_g",
+          "symbol_latex": "L_g"
+        },
+        {
+          "name": "vapour_flow",
+          "description": "Vapour the liquid gives off.",
+          "unit": "m**3/h",
+          "symbol": "V_v",
+          "symbol_latex": "V_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R = 4·(100 − 100·L)·V_r/(100·L)",
+          "latex": "R = \\frac{4 (100 - 100 L) V_r}{100 L}"
+        },
+        {
+          "text": "L_d = R·V_l",
+          "latex": "L_d = R V_l"
+        },
+        {
+          "text": "L_f = 3600·v_t·A",
+          "latex": "L_f = 3600 v_t A"
+        },
+        {
+          "text": "L_g = the larger of L_d and L_f",
+          "latex": "L_g = \\max (L_d, \\ L_f)"
+        }
+      ],
+      "assumptions": [
+        "All the solvent that is sprayed evaporates inside the booth, which is what the rule takes.",
+        "The vapour mixes evenly with the air of the booth, so the mean concentration stands for the worst place in it.",
+        "The volume of vapour each volume of liquid gives is the one the rule tabulates for the solvent, at room temperature."
+      ],
+      "limitations": [
+        "The rule is a United States federal regulation. A design in another country follows its own rule, and the figures of table G-10 may differ.",
+        "The four in the formula is what holds the mean concentration at a quarter of the lower explosive limit. A spray gun makes a cloud far richer than the mean right at its nozzle, which no dilution figure covers.",
+        "The rule says a draught across the booth above 100 feet a minute, which is 0.51 m/s, should not be allowed at all, whatever the exhaust is.",
+        "Where a booth holds several guns or several solvents, the air of each of them has to be added up, which this does not do."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "29 CFR 1910.94 Ventilation (spray finishing operations)",
+          "license_status": "method_cited",
+          "publisher": "United States Occupational Safety and Health Administration; text on law.cornell.edu",
+          "year": 2024,
+          "section": "Paragraph (c)(6) with table G-10",
+          "url": "https://www.law.cornell.edu/cfr/text/29/1910.94",
+          "note": "Read for the velocity that has to be kept into the openings of a spray booth and for the air that dilutes the solvent to a quarter of its lower explosive limit, with the worked example of toluene."
+        }
+      ],
+      "related": [
+        "mechanical/N-3105",
+        "mechanical/N-3103",
+        "mechanical/N-3102",
+        "mechanical/N-3001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-3106.yaml"
+      },
+      "name_zh": "喷漆室的稀释排风量与罩口风速",
+      "keywords": [
+        "spray booth ventilation",
+        "solvent dilution ventilation",
+        "lower explosive limit",
+        "spray booth face velocity",
+        "paint booth exhaust",
+        "喷漆室排风",
+        "溶剂稀释通风",
+        "爆炸下限",
+        "喷漆室风速",
+        "喷涂通风",
+        "spray booth dilution ventilation",
+        "lower explosive limit dilution",
+        "喷漆室排风量",
+        "爆炸下限 稀释通风"
+      ],
+      "group": "ventilation",
+      "slug": "n-3106-spray-booth-exhaust",
+      "guidance": "Use this for a spray booth after the American rule. For a general dilution job use mechanical/N-3105.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-3106-V1"
+    },
+    {
       "id": "mechanical/N-3109",
       "name": "Dilution air for the vapour of a solvent, down to its threshold limit value (IS 3103)",
       "version": "1.0.0",
@@ -1135339,6 +1138668,328 @@
         }
       ],
       "featured_case": "N-3110-V1"
+    },
+    {
+      "id": "mechanical/N-3111",
+      "name": "Air shower over a work place: stream width, velocity and temperature at the outlet (GB 50019 annex J)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air shower over a work place, after annex J of GB 50019: the stream widens as it travels, so the outlet has to blow faster and, in summer, colder than the work place is meant to feel, and the annex gives the width of the stream where it arrives, the velocity and the temperature the outlet needs and the flow that goes with them.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "distance",
+          "description": "Distance from the outlet to the work place.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 30.0,
+            "unit": "m"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "spread",
+          "description": "Spreading coefficient a of the outlet. The annex gives 0.076 for a round outlet and 0.087 for a swirl one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.01,
+            "hard_min_exclusive": false,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.076,
+            "reason": "a round outlet",
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "outlet_diameter",
+          "description": "Diameter of a round outlet. Leave it out and give the two sides below for a rectangular one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "m"
+          },
+          "symbol_latex": "d_{0}"
+        },
+        {
+          "name": "outlet_width",
+          "description": "One side of a rectangular outlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "m"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "outlet_length",
+          "description": "The other side of it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "m"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "work_velocity",
+          "description": "Velocity the air is to have at the work place.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_g",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_g"
+        },
+        {
+          "name": "velocity_decay",
+          "description": "Coefficient b of figure J.0.2, read off against the width of the work place divided by the width of the stream. The figure runs from about 0.485 where the work place is narrow to about 0.10 where it fills the stream.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 0.6,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.485,
+            "reason": "the left end of figure J.0.2, a narrow work place",
+            "unit": "1"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "indoor_temperature",
+          "description": "Temperature of the air of the room away from the stream.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "work_temperature",
+          "description": "Temperature the air is to have at the work place.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_g",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "temperature_decay",
+          "description": "Coefficient c of figure J.0.2 for the temperature, read off the same way. The figure runs from about 0.35 to about 0.23.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 0.6,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.35,
+            "reason": "the left end of figure J.0.2",
+            "unit": "1"
+          },
+          "symbol_latex": "c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "jet_width",
+          "description": "Width the stream has where it reaches the work place.",
+          "unit": "m",
+          "symbol": "d_s",
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "outlet_velocity",
+          "description": "Velocity the outlet has to blow with.",
+          "unit": "m/s",
+          "symbol": "v_0",
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "outlet_flow",
+          "description": "Air the outlet has to send.",
+          "unit": "m**3/h",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "outlet_area",
+          "description": "Free area of the outlet.",
+          "unit": "m**2",
+          "symbol": "F_0",
+          "symbol_latex": "F_{0}"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Temperature the air has to leave the outlet with.",
+          "unit": "degC",
+          "symbol": "t_0",
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "equivalent_diameter",
+          "description": "Diameter the calculation worked with for the outlet.",
+          "unit": "m",
+          "symbol": "d_e",
+          "symbol_latex": "d_{e}"
+        },
+        {
+          "name": "spread_ratio",
+          "description": "Width of the stream divided by the diameter of the outlet.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d_s = 6.8·(a·s + 0.145·d_0) for a round outlet",
+          "latex": "d_s = 6.8 (a s + 0.145 d_0)"
+        },
+        {
+          "text": "d_s = 6.8·(a·s + 0.164·√(A·B)) for a rectangular one",
+          "latex": "d_s = 6.8 (a s + 0.164 \\sqrt{AB})"
+        },
+        {
+          "text": "v_0 = (v_g/b)·(a·s/d_0 + 0.145)",
+          "latex": "v_0 = \\frac{v_g}{b} \\left( \\frac{a s}{d_0} + 0.145 \\right)"
+        },
+        {
+          "text": "t_0 = t_n − ((t_n − t_g)/c)·(a·s/d_0 + 0.145)",
+          "latex": "t_0 = t_n - \\frac{t_n - t_g}{c} \\left( \\frac{a s}{d_0} + 0.145 \\right)"
+        },
+        {
+          "text": "L = 3600·F_0·v_0",
+          "latex": "L = 3600 F_0 v_0"
+        }
+      ],
+      "assumptions": [
+        "The stream is free, with nothing in its way between the outlet and the work place.",
+        "The room around the stream is at the temperature given, so the stream mixes with air of that temperature all along.",
+        "The coefficients b and c are read off figure J.0.2 against the width of the work place over the width of the stream."
+      ],
+      "limitations": [
+        "Annex J is for an air shower blown straight at a work place in a hot workshop. A stream that has to turn, or that meets a draught, does not follow it.",
+        "The annex wants the diameter of the outlet to be 20 % to 30 % of the distance to the work place. Outside that the formulas are being pushed beyond what they were fitted to.",
+        "Figure J.0.2 is a curve, so the two coefficients have to be read off it and handed in. The standard prints no formula for them.",
+        "The temperature at the outlet can come out below what the plant can reach or below what the people at the work place can bear, which the annex does not check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50019-2015 Design code for heating, ventilation and air conditioning of industrial buildings (工业建筑供暖通风与空气调节设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2015,
+          "section": "Annex J, clauses J.0.1 to J.0.4 with figure J.0.2",
+          "url": "https://gf.cabr-fire.com/article-35525.htm",
+          "note": "Read for an air shower over a work place: the width of the stream where it arrives, the velocity and the temperature it has to leave the outlet with, and the flow of the outlet. The formulas and the figure were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-3007",
+        "mechanical/N-3008",
+        "mechanical/N-6102",
+        "mechanical/N-6001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-3111.yaml"
+      },
+      "name_zh": "岗位空气淋浴的送风口风速与温度",
+      "keywords": [
+        "air shower",
+        "spot cooling of a work place",
+        "free jet spreading",
+        "outlet velocity of a spot cooler",
+        "jet temperature",
+        "空气淋浴",
+        "岗位送风",
+        "射流扩散",
+        "送风口风速",
+        "局部送风",
+        "air shower spot cooling jet",
+        "jet spreading work place",
+        "空气淋浴送风",
+        "岗位送风 射流扩散"
+      ],
+      "group": "ventilation",
+      "slug": "n-3111-air-shower-outlet",
+      "guidance": "Use this for an air shower blown at a work place. For the whole shop use mechanical/N-3007.",
+      "updated": "2026-12-26T19:25:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-3111-V1"
     },
     {
       "id": "mechanical/N-3112",
@@ -1140604,6 +1144255,656 @@
         }
       ],
       "featured_case": "N-3304-V1"
+    },
+    {
+      "id": "mechanical/N-3305",
+      "name": "Sampling points and sample volume for the particle count of a clean room (GB 50073 clause A.3.5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Sampling points and sample volume for the particle count of a clean room, after clause A.3.5 of GB 50073: the least number of points is the square root of the area of the room, rounded up, and each sample has to hold enough air that twenty particles would be counted at the limit of the class, never less than 2 L and never taking less than a minute.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "area",
+          "description": "Area of the clean room or of the clean zone that is being tested.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "class_limit",
+          "description": "Limit of the class of the room for the particle size that is being counted, as particles in each m³.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_nm",
+          "unit": "1/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000000.0,
+            "unit": "1/m**3"
+          },
+          "symbol_latex": "C_{nm}"
+        },
+        {
+          "name": "counter_flow",
+          "description": "Flow the particle counter draws. Clause A.3.5 wants at least 1 L a minute.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "L/min"
+          },
+          "default": {
+            "value": 2.83,
+            "reason": "the one cubic foot a minute of a usual counter",
+            "unit": "L/min"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "points_given",
+          "description": "Points the test really uses, to check them against the least number. Leave it out not to check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "points",
+          "description": "Least number of sampling points, rounded up as the clause asks.",
+          "unit": "1",
+          "symbol": "N_L",
+          "symbol_latex": "N_{L}"
+        },
+        {
+          "name": "points_exact",
+          "description": "Square root of the area, before it is rounded up.",
+          "unit": "1",
+          "symbol": "N_e",
+          "symbol_latex": "N_e"
+        },
+        {
+          "name": "sample_volume",
+          "description": "Sample volume the limit of the class asks for.",
+          "unit": "L",
+          "symbol": "V_S",
+          "symbol_latex": "V_{S}"
+        },
+        {
+          "name": "sample_volume_used",
+          "description": "Sample volume to work with, which is never below the 2 L the clause sets.",
+          "unit": "L",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "sample_time",
+          "description": "Time one sample takes with that counter.",
+          "unit": "min",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "total_volume",
+          "description": "Air of the whole test, over every point.",
+          "unit": "L",
+          "symbol": "V_t",
+          "symbol_latex": "V_t"
+        },
+        {
+          "name": "repeats",
+          "description": "Times a single point has to be sampled. The clause asks for at least three where the room has only one point.",
+          "unit": "1",
+          "symbol": "n_r",
+          "symbol_latex": "n_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "N_L = ceil(√A)",
+          "latex": "N_L = \\lceil \\sqrt{A} \\ \\rceil"
+        },
+        {
+          "text": "V_S = (20/C_nm)·1000",
+          "latex": "V_S = \\frac{20}{C_{n,m}} \\times 1000"
+        },
+        {
+          "text": "V_u = the larger of V_S and 2 L",
+          "latex": "V_u = \\max (V_S, \\ 2 \\ \\mathrm{L})"
+        },
+        {
+          "text": "t_s = V_u/q",
+          "latex": "t_s = \\frac{V_u}{q}"
+        }
+      ],
+      "assumptions": [
+        "The twenty particles of the clause are what makes the count of one sample mean anything at the limit of the class.",
+        "The counter draws its rated flow all through the sample.",
+        "The points are spread evenly over the room, which clause A.3.2 asks for."
+      ],
+      "limitations": [
+        "This gives the least number of points and the least volume. Where the points are put, and at what height, is settled by clauses A.3.2 and A.3.3, not here.",
+        "Clause A.3.5 also asks that no sample take less than a minute, which can ask for more air than the volume worked out here. The time is reported so that it can be checked.",
+        "For a class of 5 or cleaner at 0.5 µm the volume comes out so large that the test takes a long time at the flow of an ordinary counter.",
+        "The counting itself, and how the results are judged, follow clause A.5, which mechanical/N-3306 works out."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50073-2013 Code for design of clean room (洁净厂房设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2013,
+          "section": "Annex A, clause A.3.5",
+          "url": "https://gf.cabr-fire.com/article-17880.htm",
+          "note": "Read for the least number of sampling points of a clean room, for the volume of each sample and for the 2 L and the one minute that every sample has to reach. The formulas were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-3306",
+        "mechanical/N-3308",
+        "mechanical/N-3304",
+        "mechanical/N-3301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-3305.yaml"
+      },
+      "name_zh": "洁净室的最少采样点数与采样量",
+      "keywords": [
+        "clean room particle count",
+        "number of sampling points",
+        "minimum sample volume",
+        "cleanliness test",
+        "particle counter",
+        "洁净室采样点数",
+        "最少采样量",
+        "洁净度检测",
+        "采样点",
+        "尘埃粒子计数",
+        "clean room sampling points",
+        "minimum sample volume particle",
+        "最少采样点数",
+        "最小采样量"
+      ],
+      "group": "ventilation",
+      "slug": "n-3305-clean-room-sampling",
+      "guidance": "Use this to plan the particle count of a clean room. To judge the counts use mechanical/N-3306.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-3305-V1"
+    },
+    {
+      "id": "mechanical/N-3306",
+      "name": "Judging the particle counts of a clean room test with the upper confidence limit of the mean (GB 50073 clause A.5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Judging the particle counts of a clean room test, after clause A.5 of GB 50073: with ten sampling points or fewer the mean alone is not enough, so the standard deviation, the standard error and the upper 95 % confidence limit of the mean are worked out and that limit has to stay inside the class, while with more than ten points the mean itself is what is judged.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "counts",
+          "description": "Mean count of each sampling point, as particles in each m³. Give one row for each point.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "value",
+              "description": "Mean count of that point.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x",
+              "unit": "1/m**3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1000000000000.0,
+                "unit": "1/m**3"
+              },
+              "symbol_latex": "x"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "class_limit",
+          "description": "Limit of the class of the room for that particle size, to judge the result against. Leave it out to get the statistics alone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_nm",
+          "unit": "1/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000000.0,
+            "unit": "1/m**3"
+          },
+          "symbol_latex": "C_{nm}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "point_count",
+          "description": "Sampling points the test used.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "mean",
+          "description": "Mean of the counts of all the points.",
+          "unit": "1/m**3",
+          "symbol": "x_m",
+          "symbol_latex": "x_m"
+        },
+        {
+          "name": "standard_deviation",
+          "description": "Standard deviation of those means.",
+          "unit": "1/m**3",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "standard_error",
+          "description": "Standard error of the mean.",
+          "unit": "1/m**3",
+          "symbol": "s_e",
+          "symbol_latex": "s_{e}"
+        },
+        {
+          "name": "t_value",
+          "description": "Value of the t distribution for 95 % on one side with n − 1 degrees of freedom.",
+          "unit": "1",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "upper_confidence_limit",
+          "description": "Upper 95 % confidence limit of the mean.",
+          "unit": "1/m**3",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "governing_value",
+          "description": "Value that is judged against the class: the confidence limit with ten points or fewer, the mean above that.",
+          "unit": "1/m**3",
+          "symbol": "x_g",
+          "symbol_latex": "x_{g}"
+        },
+        {
+          "name": "meets",
+          "description": "1 when the room keeps inside its class, 0 when it does not.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x_m = Σx_i/n",
+          "latex": "\\bar{x} = \\frac{\\sum x_i}{n}"
+        },
+        {
+          "text": "s = √(Σ(x_i − x_m)²/(n − 1))",
+          "latex": "s = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{n - 1}}"
+        },
+        {
+          "text": "s_e = s/√n",
+          "latex": "s_e = \\frac{s}{\\sqrt{n}}"
+        },
+        {
+          "text": "U = x_m + t·s_e",
+          "latex": "U = \\bar{x} + t \\, s_e"
+        }
+      ],
+      "assumptions": [
+        "The counts of the points are a sample of the whole room, which is what the confidence limit of the clause stands for.",
+        "The counts are taken as normally spread around the mean, which is what the t distribution asks for.",
+        "Each point is weighted the same, which is what the clause does."
+      ],
+      "limitations": [
+        "Clause A.5.2 asks for the confidence limit only where the room has ten sampling points or fewer. Above that the mean is judged on its own, which this follows.",
+        "The count of every single point also has to stay inside the class, which the clause asks for apart from the mean. That check is not made here.",
+        "The standard prints the t values as a table, which was not read. They are worked out here from the t distribution itself, which gives 6.31 for one degree of freedom, 2.92 for two and 1.83 for nine.",
+        "Where a point was sampled several times, the mean of that point goes in as one row, which is what clause A.5.1 asks for."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50073-2013 Code for design of clean room (洁净厂房设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2013,
+          "section": "Annex A, clauses A.5.1 and A.5.2",
+          "url": "https://gf.cabr-fire.com/article-17998.htm",
+          "note": "Read for the way the counts of a clean room test are judged: with ten points or fewer the mean, the standard deviation, the standard error and the upper 95 % confidence limit, and with more than ten points the mean alone."
+        }
+      ],
+      "related": [
+        "mechanical/N-3305",
+        "mechanical/N-3308",
+        "mechanical/N-3304",
+        "mechanical/N-3301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-3306.yaml"
+      },
+      "name_zh": "洁净度检测结果的统计评定",
+      "keywords": [
+        "clean room evaluation",
+        "upper confidence limit",
+        "standard error of the mean",
+        "particle count statistics",
+        "cleanliness class check",
+        "洁净度评定",
+        "95 % 置信上限",
+        "标准误差",
+        "平均值",
+        "洁净室验收",
+        "upper confidence limit clean room",
+        "standard error particle counts",
+        "洁净度统计评定"
+      ],
+      "group": "ventilation",
+      "slug": "n-3306-clean-room-evaluation",
+      "guidance": "Use this to judge the counts of a clean room test. To plan the test use mechanical/N-3305.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-3306-V1"
+    },
+    {
+      "id": "mechanical/N-3308",
+      "name": "Supply face of a clean operating room: coverage and evenness of velocity (GB 50333 clause 8.2.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Supply face of a clean operating room, after clause 8.2.3 of GB 50333: the clean stream has to come out of almost the whole of the supply face, and its velocity, measured over a section 1.2 m above the floor, has to be even enough that the stream stays a stream, which the standard holds to an unevenness of 0.24.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "face_area",
+          "description": "Area of the whole supply face over the operating table.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_s",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "m**2"
+          },
+          "symbol_latex": "F_s"
+        },
+        {
+          "name": "clean_area",
+          "description": "Part of that face the clean stream really comes out of, which leaves out the frames, the lights and the blind corners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_c",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "m**2"
+          },
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "velocities",
+          "description": "Velocities measured over the section 1.2 m above the floor. Give one row for each point. Leave the table out not to work the unevenness out.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "value",
+              "description": "Velocity at that point.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "v",
+              "unit": "m/s",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 10.0,
+                "unit": "m/s"
+              },
+              "symbol_latex": "v"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "supply_flow",
+          "description": "Air the supply face sends, to work its mean velocity out. Leave it out not to work that out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "blind_side",
+          "description": "Longest side of the largest blind corner of the face, which clause 8.2.3 holds to 0.25 m. Leave it out not to check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "coverage_ratio",
+          "description": "Share of the supply face the clean stream covers.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "unevenness",
+          "description": "Unevenness of the velocity over the section.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "mean_velocity",
+          "description": "Mean of the velocities measured.",
+          "unit": "m/s",
+          "symbol": "v_m",
+          "symbol_latex": "v_m"
+        },
+        {
+          "name": "face_velocity",
+          "description": "Mean velocity over the whole supply face, from the air it sends.",
+          "unit": "m/s",
+          "symbol": "v_f",
+          "symbol_latex": "v_{f}"
+        },
+        {
+          "name": "point_count",
+          "description": "Points the velocity was measured at.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "meets_coverage",
+          "description": "1 when the share reaches the 0.9 of the clause, 0 when it does not.",
+          "unit": "1",
+          "symbol": "m_r",
+          "symbol_latex": "m_r"
+        },
+        {
+          "name": "meets_unevenness",
+          "description": "1 when the unevenness stays inside the 0.24 of the clause, 0 when it does not.",
+          "unit": "1",
+          "symbol": "m_b",
+          "symbol_latex": "m_b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "r = F_c/F_s",
+          "latex": "r = \\frac{F_c}{F_s}"
+        },
+        {
+          "text": "β = √(Σ(v_i − v_m)²/k)/v_m",
+          "latex": "\\beta = \\frac{\\sqrt{\\sum (v_i - \\bar{v})^2 / k}}{\\bar{v}}"
+        },
+        {
+          "text": "v_f = L/(3600·F_s)",
+          "latex": "v_f = \\frac{L}{3600 F_s}"
+        }
+      ],
+      "assumptions": [
+        "The velocities are measured over the section 1.2 m above the floor that the clause names, with nothing in the way.",
+        "The points are spread evenly over that section, so their mean stands for the whole of it.",
+        "The clean stream comes out of the whole of the area given as clean."
+      ],
+      "limitations": [
+        "Clause 8.2.3 is for an operating room of class I. A room of another class is held to the air changes of clause 8.2.1 instead, for which mechanical/N-3301 or mechanical/N-3304 can be used.",
+        "The unevenness is worked out over the points that were measured. Too few points, or points that miss the edge of the stream, make it look better than it is.",
+        "The standard asks for 0.2 m/s to 0.25 m/s at 1.2 m above the floor and for at least 0.13 m/s at the supply face itself. Those are checked against the values handed in, not worked out here.",
+        "A positive pressure operating room also has to take at least 250 m³ an hour out, which clause 8.2.3 asks for apart from this."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50333-2013 Code for design of clean operating department of hospitals (医院洁净手术部建筑技术规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2013,
+          "section": "Clauses 8.2.1 and 8.2.3 with their explanations",
+          "url": "https://www.yuanlin8.com/guifan/jianzhu/ef80bf1a.html",
+          "note": "Read for the supply face of an operating room, for the share of that face the clean stream really covers, and for the unevenness of the velocity over the cross section 1.2 m above the floor. The formulas were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-3301",
+        "mechanical/N-3304",
+        "mechanical/N-3305",
+        "mechanical/N-3306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-3308.yaml"
+      },
+      "name_zh": "洁净手术室的送风面满布比与速度不均匀度",
+      "keywords": [
+        "clean operating room",
+        "laminar supply face",
+        "velocity unevenness",
+        "air supply coverage",
+        "operating theatre ventilation",
+        "洁净手术室送风",
+        "洁净气流满布比",
+        "速度不均匀度",
+        "送风面风速",
+        "手术室气流组织",
+        "operating room supply face",
+        "velocity unevenness clean room"
+      ],
+      "group": "ventilation",
+      "slug": "n-3308-operating-room-supply",
+      "guidance": "Use this for the supply face of a class I operating room. For the air changes of other rooms use mechanical/N-3301.",
+      "updated": "2026-12-26T19:25:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-3308-V1"
     },
     {
       "id": "mechanical/N-3309",
@@ -1193797,6 +1198098,429 @@
       "featured_case": "N-8501-V1"
     },
     {
+      "id": "mechanical/N-8502",
+      "name": "Capacity a cold store counts as, from the nominal volume of its rooms (GB 50072-2021 clause 3.0.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Capacity a cold store counts as, after clause 3.0.2 of GB 50072-2021: the nominal volume of each cold room is multiplied by the share of that volume the goods really take and by the density of the goods, and the rooms are added up, so that stores of different shapes can be compared and charged by one figure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_volume",
+          "description": "Nominal volume of the room, which clause 3.0.1 works out as the inner area of the room times its clear height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_1",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_1"
+        },
+        {
+          "name": "goods_density",
+          "description": "Density the goods are stacked at. Clause 3.0.5 wants the real density and never less than table 3.0.5 of the standard gives.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_s",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 250.0,
+            "reason": "frozen meat in cartons",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_s"
+        },
+        {
+          "name": "goods",
+          "description": "Kind of goods the room holds. The explanation of clause 3.0.3 multiplies the factor of its table by 0.8 for a store of fruit and vegetables.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "general",
+            "fruit_vegetable"
+          ],
+          "default": {
+            "value": "general",
+            "reason": "goods other than fruit and vegetables"
+          }
+        },
+        {
+          "name": "factor",
+          "description": "Volume utilisation factor of clause 3.0.3, the volume the goods take divided by the nominal volume. Leave it out to fall back on table 1 of the explanation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tonnage",
+          "description": "Capacity the room counts as.",
+          "unit": "t",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "factor_used",
+          "description": "Volume utilisation factor the calculation worked with.",
+          "unit": "1",
+          "symbol": "η_u",
+          "symbol_latex": "\\eta_u"
+        },
+        {
+          "name": "table_factor",
+          "description": "Factor table 1 of the explanation gives for a room of that size, before the fruit and vegetable correction.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "goods_volume",
+          "description": "Volume the goods themselves take.",
+          "unit": "m**3",
+          "symbol": "V_g",
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "tonnage_per_volume",
+          "description": "Capacity for each m³ of nominal volume.",
+          "unit": "t/m**3",
+          "symbol": "g_v",
+          "symbol_latex": "g_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G = Σ(V_i·η_i·ρ_i)/1000, here for one room",
+          "latex": "G = \\frac{\\sum_{i=1}^{n} V_i \\eta_i \\rho_i}{1000}"
+        },
+        {
+          "text": "η = 0.40 for 500 to 1000 m³, 0.50 to 2000 m³, 0.55 to 10000 m³",
+          "latex": "\\eta = 0.40 \\ (500 \\ \\text{to} \\ 1000 \\ \\mathrm{m^3}), \\ 0.50, \\ 0.55"
+        },
+        {
+          "text": "η = 0.60 to 15000 m³ and 0.62 above that",
+          "latex": "\\eta = 0.60 \\ (\\text{to} \\ 15000 \\ \\mathrm{m^3}), \\ 0.62 \\ (\\text{above})"
+        },
+        {
+          "text": "η is multiplied by 0.8 for a store of fruit and vegetables",
+          "latex": "\\eta_{veg} = 0.8 \\, \\eta"
+        }
+      ],
+      "assumptions": [
+        "The nominal volume is the one of clause 3.0.1, the inner area of the room times its clear height, with the columns and the plant inside it not taken out.",
+        "The goods are stacked the ordinary way for their kind, which is what the factor of table 1 stands for.",
+        "Clause 3.0.2 adds the rooms of a store up, so each room is worked out on its own and the results added."
+      ],
+      "limitations": [
+        "Clause 3.0.3 wants the factor worked out by taking the aisles, the equipment, the columns, the gaps around the goods and the pallets out of the volume. Table 1 of the explanation is only what to fall back on where that cannot be worked out.",
+        "Table 1 of the explanation starts at 500 m³. A room smaller than that is not covered by it.",
+        "The capacity is a figure for comparing and charging. It is not how much the room can really hold on a given day, which depends on the packing and the pallets.",
+        "A store that keeps its goods on racks is counted by the largest load of each pallet position instead, which clause 3.0.4 asks for."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50072-2021 Standard for design of cold store (冷库设计标准)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2021,
+          "section": "Clauses 3.0.1 to 3.0.5 with table 1 of the explanation of clause 3.0.3",
+          "url": "https://gf.cabr-fire.com/article-39158.htm",
+          "note": "Read for the capacity a cold store counts as, from the nominal volume of each room, the share of that volume the goods take and the density of the goods. The formula and the table were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-8503",
+        "mechanical/N-8501",
+        "mechanical/N-8506",
+        "mechanical/N-8504"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-8502.yaml"
+      },
+      "name_zh": "冷库的计算容量与容积利用系数",
+      "keywords": [
+        "cold store capacity",
+        "nominal volume of a cold store",
+        "volume utilisation factor",
+        "cold store tonnage",
+        "frozen goods density",
+        "冷库计算容量",
+        "公称容积",
+        "容积利用系数",
+        "冷库吨位",
+        "冷藏容量",
+        "cold store calculated capacity",
+        "volume utilisation factor store"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8502-cold-store-capacity",
+      "guidance": "Use this for the capacity a cold store counts as. For what a freezing room works through use mechanical/N-8503.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8502-V1"
+    },
+    {
+      "id": "mechanical/N-8503",
+      "name": "Goods a chilling or freezing room works through in a day, on overhead rails or on shelf freezers (GB 50072-2010 clause 6.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Goods a chilling room or a freezing room works through in a day, after clauses 6.2.1 and 6.2.4 of GB 50072-2010: a room with overhead rails holds as much as the length of its rails times the load each metre of rail carries, and a room with shelf freezers as much as the number of positions times what one position holds, and both are turned into a daily figure by how many hours one batch takes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "Way the room is loaded. Clause 6.2.1 covers goods hung on overhead rails and clause 6.2.4 covers shelf freezers and the like.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "overhead_rail",
+            "shelf"
+          ],
+          "default": {
+            "value": "overhead_rail",
+            "reason": "goods hung on overhead rails"
+          }
+        },
+        {
+          "name": "rail_length",
+          "description": "Length of the overhead rails that carry goods.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "load_per_metre",
+          "description": "Load each metre of rail carries, from table 6.2.2. The table gives 200 to 265 kg for pig carcasses pushed by hand and 170 to 210 kg where they are moved by machine, 195 to 400 kg for half carcasses of beef and 130 to 265 kg for quarters, and 170 to 240 kg for mutton.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "positions",
+          "description": "Positions the shelf freezers hold.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "position_load",
+          "description": "Goods one position holds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_g",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "kg"
+          },
+          "symbol_latex": "G_{g}"
+        },
+        {
+          "name": "cycle_hours",
+          "description": "Hours one batch takes, from the goods going in to their coming out, including the time the room is loaded and emptied.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 240.0,
+            "unit": "h"
+          },
+          "default": {
+            "value": 24.0,
+            "reason": "a batch that takes a whole day",
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "daily_capacity",
+          "description": "Goods the room works through in a day.",
+          "unit": "t/d",
+          "symbol": "G_d",
+          "symbol_latex": "G_{d}"
+        },
+        {
+          "name": "batch_load",
+          "description": "Goods one batch holds.",
+          "unit": "t",
+          "symbol": "G_b",
+          "symbol_latex": "G_{b}"
+        },
+        {
+          "name": "cycles_per_day",
+          "description": "Batches the room does in a day.",
+          "unit": "1/d",
+          "symbol": "n_c",
+          "symbol_latex": "n_c"
+        },
+        {
+          "name": "capacity_per_metre",
+          "description": "Daily capacity for each m of rail.",
+          "unit": "t/(d*m)",
+          "symbol": "g_l",
+          "symbol_latex": "g_{l}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G_d = (l·g/1000)·(24/τ) for overhead rails",
+          "latex": "G_d = \\frac{l \\, g}{1000} \\cdot \\frac{24}{\\tau}"
+        },
+        {
+          "text": "G_d = (N·G_g/1000)·(24/τ) for shelf freezers",
+          "latex": "G_d = \\frac{N \\, G'_g}{1000} \\cdot \\frac{24}{\\tau}"
+        },
+        {
+          "text": "G_b = the load of one batch in t",
+          "latex": "n_c = \\frac{24}{\\tau}"
+        }
+      ],
+      "assumptions": [
+        "The room is filled right up each time, which is what the load of the table stands for.",
+        "Every batch takes the same hours, including the loading and the emptying.",
+        "The rails or the positions given are the ones that really carry goods, not the whole length of rail in the room."
+      ],
+      "limitations": [
+        "This is the edition of 2010, which the edition of 2021 replaces. It is here for reference only, and a room being designed now follows the newer edition.",
+        "The hours one batch takes come from the goods, their size and the temperature of the room, which clause 6.2.3 and the plant settle. They are not worked out here.",
+        "Table 6.2.2 gives ranges, so the load for each metre has to be chosen inside the range for the goods and the way they are moved.",
+        "The refrigeration the room needs for that throughput is another calculation, for which mechanical/N-8501 can be used."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50072-2010 Code for design of cold store (冷库设计规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2010,
+          "section": "Clauses 6.2.1, 6.2.2 and 6.2.4 with table 6.2.2",
+          "url": "https://www.yuanlin8.com/guifan/jianzhu/fcfcfdb4ed.html",
+          "note": "Read for the goods a chilling room or a freezing room can work through in a day, on overhead rails or on shelf freezers. The formulas and the table were read from the pictures on that page. The edition of 2021 replaces it and was not read."
+        }
+      ],
+      "related": [
+        "mechanical/N-8502",
+        "mechanical/N-8501",
+        "mechanical/N-8506",
+        "mechanical/N-8504"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-8503.yaml"
+      },
+      "name_zh": "冻结间与冷却间的生产能力",
+      "keywords": [
+        "freezing room capacity",
+        "chilling room capacity",
+        "overhead rail load",
+        "shelf freezer capacity",
+        "daily throughput of a cold store",
+        "冻结间生产能力",
+        "冷却间生产能力",
+        "吊轨负荷",
+        "搁架冻结",
+        "冻结周期",
+        "freezing room daily capacity",
+        "overhead rail load cold store",
+        "吊轨负荷 冻结周期"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8503-freezing-room-capacity",
+      "guidance": "Use this for what a freezing room works through in a day. For the capacity of the store use mechanical/N-8502.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8503-V1"
+    },
+    {
       "id": "mechanical/N-8504",
       "name": "Heat to cool or freeze goods in a cold store",
       "version": "1.0.0",
@@ -1194568,6 +1199292,398 @@
         }
       ],
       "featured_case": "N-8505-V1"
+    },
+    {
+      "id": "mechanical/N-8506",
+      "name": "Heat a ventilated floor of a cold store needs, and the air that carries it (GB 50072-2021 annex A)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat the ventilated floor of a cold store has to be given so that the ground under it does not freeze and heave, after annex A of GB 50072-2021: the floor loses heat upwards into the cold room and gets some of it back from the ground, and the difference, raised for the hours the system really runs and for the climate, is what the warm air blown through the ducts has to carry in.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "floor_area",
+          "description": "Area of the floor that is ventilated.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_d",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "m**2"
+          },
+          "symbol_latex": "F_{d}"
+        },
+        {
+          "name": "floor_temperature",
+          "description": "Temperature the heating layer of the floor is kept at. Clause A.0.4 wants 1 °C to 2 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "the middle of the range clause A.0.4 asks for",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "room_temperature",
+          "description": "Temperature of the cold room above the floor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 15.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "soil_temperature",
+          "description": "Temperature of the soil 3.2 m down. Clause A.0.5 takes the mean of the two coldest months of the year at that depth from its table A.0.5, and where there is no such figure, the yearly mean air temperature less 2 K.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_tu",
+          "unit": "degC",
+          "range": {
+            "hard_min": -15.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{tu}"
+        },
+        {
+          "name": "floor_transmittance",
+          "description": "Heat transfer coefficient of the floor above the heating layer, through its insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_d",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "K_d"
+        },
+        {
+          "name": "soil_conductivity",
+          "description": "Thermal conductivity of the soil, from table A.0.1. The table gives 0.84 W per m and degree for silty clay.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_tu",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "W/(m*K)"
+          },
+          "default": {
+            "value": 0.84,
+            "reason": "silty clay, the value of table A.0.1",
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "\\lambda_{tu}"
+        },
+        {
+          "name": "added_resistance",
+          "description": "Resistance of any layer between the heating layer and the soil, on top of the soil itself.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_a",
+          "unit": "m**2*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "m**2*K/W"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "nothing between the heating layer and the soil",
+            "unit": "m**2*K/W"
+          },
+          "symbol_latex": "R_a"
+        },
+        {
+          "name": "annual_mean",
+          "description": "Yearly mean outdoor temperature of the place, which sets the factor a of clause A.0.2: 1 below 10 °C and 1.15 at 10 °C or above.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 35.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "running_hours",
+          "description": "Hours a day the system really runs. Clause A.0.2 wants at least 4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 24.0,
+            "unit": "h"
+          },
+          "default": {
+            "value": 24.0,
+            "reason": "a system that runs all day",
+            "unit": "h"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "air_heat",
+          "description": "Specific heat of the air at constant pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_k",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 1.01,
+            "reason": "air at the temperature of the ducts",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "C_{k}"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air in the ducts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_k",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "air at about 10 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{k}"
+        },
+        {
+          "name": "supply_air",
+          "description": "Temperature the air is blown into the ducts at. Clause A.0.7 wants about 10 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 10.0,
+            "reason": "the value clause A.0.7 asks for",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "return_air",
+          "description": "Temperature the air leaves the ducts at. Clause A.0.7 wants about 5 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "degC",
+          "range": {
+            "hard_min": -5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 35.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "the value clause A.0.7 asks for",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "floor_loss",
+          "description": "Heat the heating layer loses up into the cold room.",
+          "unit": "W",
+          "symbol": "Q_r",
+          "symbol_latex": "Q_r"
+        },
+        {
+          "name": "soil_gain",
+          "description": "Heat the heating layer gets back from the soil.",
+          "unit": "W",
+          "symbol": "Q_tu",
+          "symbol_latex": "Q_{tu}"
+        },
+        {
+          "name": "heating_duty",
+          "description": "Heat the air has to carry into the ducts.",
+          "unit": "W",
+          "symbol": "Q_f",
+          "symbol_latex": "Q_f"
+        },
+        {
+          "name": "soil_transmittance",
+          "description": "Heat transfer coefficient from the soil to the heating layer.",
+          "unit": "W/(m**2*K)",
+          "symbol": "K_tu",
+          "symbol_latex": "K_{tu}"
+        },
+        {
+          "name": "air_flow",
+          "description": "Air the ducts need.",
+          "unit": "m**3/h",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "climate_factor",
+          "description": "Factor a of clause A.0.2 for the climate of the place.",
+          "unit": "1",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "duty_per_area",
+          "description": "Heat for each m² of ventilated floor.",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_r = F_d·(t_r − t_n)·K_d",
+          "latex": "Q_r = F_d (t_r - t_n) K_d"
+        },
+        {
+          "text": "Q_tu = F_d·(t_tu − t_r)·K_tu",
+          "latex": "Q_{tu} = F_d (t_{tu} - t_r) K_{tu}"
+        },
+        {
+          "text": "K_tu = 1/(3.2/λ_tu + R_a)",
+          "latex": "K_{tu} = \\frac{1}{\\frac{\\delta_{tu}}{\\lambda_{tu}} + \\sum \\frac{\\delta_{i-n}}{\\lambda_{i-n}}}"
+        },
+        {
+          "text": "Q_f = a·(Q_r − Q_tu)·24/T",
+          "latex": "Q_f = a (Q_r - Q_{tu}) \\frac{24}{T}"
+        },
+        {
+          "text": "V_s = 1.15·3.6·Q_f/(C_k·ρ_k·(t_s − t_p))",
+          "latex": "V_s = 1.15 \\times \\frac{3.6 Q_f}{C_k \\rho_k (t_s - t_p)}"
+        }
+      ],
+      "assumptions": [
+        "The heat flows straight down through 3.2 m of soil, which is the thickness clause A.0.6 sets.",
+        "The soil stays at the temperature given all through the year, which is what the depth of 3.2 m is for.",
+        "The 1.15 of clause A.0.7 is the margin on the air flow for the losses of the ducts themselves."
+      ],
+      "limitations": [
+        "Annex A is for a floor ventilated with warm air. A floor heated by cables or by pipes is sized another way.",
+        "Table A.0.1 of the standard gives the thermal properties of a few soils, taken from a book of 1981. A soil that is wetter or looser than those conducts differently.",
+        "The soil under a store that has run for years is colder than the undisturbed soil this takes, so the heat really needed can be more than this in the first years.",
+        "Where the soil temperature of the place is not in table A.0.5, clause A.0.5 falls back on the yearly mean air temperature less 2 K, which is a rough figure."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50072-2021 Standard for design of cold store (冷库设计标准)",
+          "license_status": "method_cited",
+          "publisher": "China; text on gf.cabr-fire.com, the standards site of the fire research institute of the China Academy of Building Research",
+          "year": 2021,
+          "section": "Annex A, clauses A.0.1 to A.0.7",
+          "url": "https://gf.cabr-fire.com/article-39229.htm",
+          "note": "Read for the heat a ventilated floor of a cold store has to be given to keep the ground from freezing and for the air that carries it. The formulas were read from the pictures on that page."
+        }
+      ],
+      "related": [
+        "mechanical/N-8502",
+        "mechanical/N-8503",
+        "mechanical/N-8501",
+        "mechanical/N-8504"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-8506.yaml"
+      },
+      "name_zh": "冷库地面防冻的加热负荷与通风送风量",
+      "keywords": [
+        "cold store floor heating",
+        "frost heave of a cold store",
+        "ventilated floor",
+        "ground heating of a freezer",
+        "floor duct air flow",
+        "冷库地面防冻",
+        "地面通风",
+        "架空地面",
+        "冻胀",
+        "地面加热量",
+        "cold store floor frost heave",
+        "ventilated floor heating load",
+        "地面防冻加热负荷",
+        "机械通风送风量"
+      ],
+      "group": "refrigeration-heat-pumps",
+      "slug": "n-8506-cold-store-floor-heating",
+      "guidance": "Use this for a cold store floor ventilated with warm air. For the capacity of the store use mechanical/N-8502.",
+      "updated": "2026-12-26T18:58:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-8506-V1"
     },
     {
       "id": "mechanical/N-8507",

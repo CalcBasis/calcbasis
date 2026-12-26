@@ -1,0 +1,268 @@
+calculation: mechanical/N-2113
+cases:
+- id: N-2113-V1
+  title: Workshop roof at two in the afternoon
+  kind: hand_calculation
+  source: 33 + 0.7·500/18.6 = 51.82 °C now, and the roof is driven by the 42 °C of the lagged hour, so 1.1·60·16 = 1056
+    W.
+  inputs:
+    outdoor_hourly: 33 degC
+    daily_mean: 30 degC
+    absorptivity: 0.7
+    solar_hourly: 500 W/m**2
+    solar_daily: 260 W/m**2
+    outer_film: 18.6 W/(m**2*K)
+    transmittance: 1.1 W/(m**2*K)
+    area: 60 m**2
+    lagged_sol_air: 42 degC
+  expect:
+    no_warnings: true
+    results:
+      sol_air_hourly:
+        value: 51.8172043
+        unit: degC
+        rel_tol: 1.0e-06
+      adjacent_temperature:
+        value: 33.0
+        unit: degC
+        rel_tol: 1.0e-06
+      sol_air_daily_mean:
+        value: 39.7849462
+        unit: degC
+        rel_tol: 1.0e-06
+      driving_temperature:
+        value: 42.0
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: 16.0
+        unit: K
+        rel_tol: 1.0e-06
+      cooling_load:
+        value: 1056.0
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 17.6
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2113-V2
+  title: Heavy wall worked out as a daily mean
+  kind: hand_calculation
+  source: A heavy wall follows clause 8.2.7 with the daily mean of 38.2 °C.
+  inputs:
+    outdoor_hourly: 31 degC
+    daily_mean: 29.5 degC
+    absorptivity: 0.9
+    solar_hourly: 180 W/m**2
+    solar_daily: 180 W/m**2
+    outer_film: 18.6 W/(m**2*K)
+    element: wall_or_roof_mean
+    transmittance: 0.8 W/(m**2*K)
+    area: 120 m**2
+  expect:
+    no_warnings: true
+    results:
+      sol_air_hourly:
+        value: 39.7096774
+        unit: degC
+        rel_tol: 1.0e-06
+      adjacent_temperature:
+        value: 32.5
+        unit: degC
+        rel_tol: 1.0e-06
+      sol_air_daily_mean:
+        value: 38.2096774
+        unit: degC
+        rel_tol: 1.0e-06
+      driving_temperature:
+        value: 38.2096774
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: 12.2096774
+        unit: K
+        rel_tol: 1.0e-06
+      cooling_load:
+        value: 1172.12903
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 9.76774194
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2113-V3
+  title: Window, conduction alone
+  kind: hand_calculation
+  source: Clause 8.2.8 drives a window with the air temperature of the hour.
+  inputs:
+    outdoor_hourly: 34 degC
+    daily_mean: 30 degC
+    absorptivity: 0.5
+    solar_hourly: 420 W/m**2
+    outer_film: 16 W/(m**2*K)
+    element: window
+    transmittance: 3.2 W/(m**2*K)
+    area: 15 m**2
+  expect:
+    no_warnings: true
+    results:
+      sol_air_hourly:
+        value: 47.125
+        unit: degC
+        rel_tol: 1.0e-06
+      adjacent_temperature:
+        value: 33.0
+        unit: degC
+        rel_tol: 1.0e-06
+      driving_temperature:
+        value: 34.0
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: 8.0
+        unit: K
+        rel_tol: 1.0e-06
+      cooling_load:
+        value: 384.0
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 25.6
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2113-V4
+  title: Wall to a hot room next door
+  kind: hand_calculation
+  source: A room that gives off 23 to 116 W per m³ is 5 K above the outdoor daily mean.
+  inputs:
+    outdoor_hourly: 32 degC
+    daily_mean: 29 degC
+    absorptivity: 0.6
+    solar_hourly: 300 W/m**2
+    outer_film: 18.6 W/(m**2*K)
+    element: internal_wall
+    internal_rise: 5 K
+    transmittance: 1.8 W/(m**2*K)
+    area: 45 m**2
+  expect:
+    no_warnings: true
+    results:
+      sol_air_hourly:
+        value: 41.6774194
+        unit: degC
+        rel_tol: 1.0e-06
+      adjacent_temperature:
+        value: 34.0
+        unit: degC
+        rel_tol: 1.0e-06
+      driving_temperature:
+        value: 34.0
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: 8.0
+        unit: K
+        rel_tol: 1.0e-06
+      cooling_load:
+        value: 648.0
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 14.4
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2113-B1
+  title: Night hour cooler than the room
+  kind: boundary
+  source: With no sun and an hour below the room the load comes out below zero.
+  inputs:
+    outdoor_hourly: 25 degC
+    daily_mean: 24 degC
+    absorptivity: 0.3
+    solar_hourly: 0 W/m**2
+    outer_film: 18.6 W/(m**2*K)
+    element: window
+    transmittance: 2.8 W/(m**2*K)
+    area: 10 m**2
+  expect:
+    warnings:
+    - heat_flows_outwards
+    results:
+      sol_air_hourly:
+        value: 25.0
+        unit: degC
+        rel_tol: 1.0e-06
+      adjacent_temperature:
+        value: 27.0
+        unit: degC
+        rel_tol: 1.0e-06
+      driving_temperature:
+        value: 25.0
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: -1.0
+        unit: K
+        rel_tol: 1.0e-06
+      cooling_load:
+        value: -28.0
+        unit: W
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: -2.8
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2113-B2
+  title: Hour without the lagged temperature
+  kind: boundary
+  source: Without the lagged hour the sol-air temperature of this hour is used and the storage is left out.
+  inputs:
+    outdoor_hourly: 30 degC
+    daily_mean: 28 degC
+    absorptivity: 0.8
+    solar_hourly: 350 W/m**2
+    outer_film: 18.6 W/(m**2*K)
+  expect:
+    warnings:
+    - no_time_lag
+    results:
+      sol_air_hourly:
+        value: 45.0537634
+        unit: degC
+        rel_tol: 1.0e-06
+      adjacent_temperature:
+        value: 31.0
+        unit: degC
+        rel_tol: 1.0e-06
+      driving_temperature:
+        value: 45.0537634
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: 19.0537634
+        unit: K
+        rel_tol: 1.0e-06
+- id: N-2113-R1
+  title: Heavy wall without the daily radiation
+  kind: reject
+  source: The daily mean of the radiation is needed for that way.
+  inputs:
+    outdoor_hourly: 31 degC
+    daily_mean: 29 degC
+    absorptivity: 0.7
+    solar_hourly: 200 W/m**2
+    outer_film: 18.6 W/(m**2*K)
+    element: wall_or_roof_mean
+  expect_error: out_of_scope
+- id: N-2113-R2
+  title: Absorption above one
+  kind: reject
+  source: A surface cannot take in more than falls on it.
+  inputs:
+    outdoor_hourly: 31 degC
+    daily_mean: 29 degC
+    absorptivity: 1.4
+    solar_hourly: 200 W/m**2
+    outer_film: 18.6 W/(m**2*K)
+  expect_error: out_of_scope

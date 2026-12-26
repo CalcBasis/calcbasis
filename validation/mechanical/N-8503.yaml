@@ -1,0 +1,147 @@
+calculation: mechanical/N-8503
+cases:
+- id: N-8503-V1
+  title: Freezing room with 240 m of rail, a batch of 20 hours
+  kind: hand_calculation
+  source: 240 m at 230 kg/m hold 55.2 t, and at 1.2 batches a day the room works through 66.24 t.
+  inputs:
+    rail_length: 240 m
+    load_per_metre: 230 kg/m
+    cycle_hours: 20 h
+  expect:
+    no_warnings: true
+    results:
+      daily_capacity:
+        value: 66.24
+        unit: t/d
+        rel_tol: 1.0e-06
+      batch_load:
+        value: 55.2
+        unit: t
+        rel_tol: 1.0e-06
+      cycles_per_day:
+        value: 1.2
+        unit: 1/d
+        rel_tol: 1.0e-06
+      capacity_per_metre:
+        value: 0.276
+        unit: t/(d*m)
+        rel_tol: 1.0e-06
+- id: N-8503-V2
+  title: Shelf freezers with 480 positions
+  kind: hand_calculation
+  source: 480 positions of 25 kg hold 12 t, and two batches a day make 24 t.
+  inputs:
+    method: shelf
+    positions: 480
+    position_load: 25 kg
+    cycle_hours: 12 h
+  expect:
+    no_warnings: true
+    results:
+      daily_capacity:
+        value: 24.0
+        unit: t/d
+        rel_tol: 1.0e-06
+      batch_load:
+        value: 12.0
+        unit: t
+        rel_tol: 1.0e-06
+      cycles_per_day:
+        value: 2.0
+        unit: 1/d
+        rel_tol: 1.0e-06
+- id: N-8503-V3
+  title: Chilling room worked through once a day
+  kind: hand_calculation
+  source: Mutton at 180 kg for each m of rail over 600 m.
+  inputs:
+    rail_length: 600 m
+    load_per_metre: 180 kg/m
+  expect:
+    no_warnings: true
+    results:
+      daily_capacity:
+        value: 108.0
+        unit: t/d
+        rel_tol: 1.0e-06
+      batch_load:
+        value: 108.0
+        unit: t
+        rel_tol: 1.0e-06
+      cycles_per_day:
+        value: 1.0
+        unit: 1/d
+        rel_tol: 1.0e-06
+      capacity_per_metre:
+        value: 0.18
+        unit: t/(d*m)
+        rel_tol: 1.0e-06
+- id: N-8503-B1
+  title: Batch so short that it leaves no time to load
+  kind: boundary
+  source: Two hours a batch is below the time the clause counts for loading and emptying.
+  inputs:
+    rail_length: 100 m
+    load_per_metre: 265 kg/m
+    cycle_hours: 2 h
+  expect:
+    warnings:
+    - cycle_very_short
+    results:
+      daily_capacity:
+        value: 318.0
+        unit: t/d
+        rel_tol: 1.0e-06
+      batch_load:
+        value: 26.5
+        unit: t
+        rel_tol: 1.0e-06
+      cycles_per_day:
+        value: 12.0
+        unit: 1/d
+        rel_tol: 1.0e-06
+      capacity_per_metre:
+        value: 3.18
+        unit: t/(d*m)
+        rel_tol: 1.0e-06
+- id: N-8503-B2
+  title: Room with no positions filled
+  kind: boundary
+  source: With nothing on the shelves the room works through nothing.
+  inputs:
+    method: shelf
+    positions: 0
+    position_load: 30 kg
+    cycle_hours: 10 h
+  expect:
+    results:
+      daily_capacity:
+        value: 0.0
+        unit: t/d
+        abs_tol: 1.0e-09
+      batch_load:
+        value: 0.0
+        unit: t
+        abs_tol: 1.0e-09
+      cycles_per_day:
+        value: 2.4
+        unit: 1/d
+        rel_tol: 1.0e-06
+- id: N-8503-R1
+  title: Rail without a load
+  kind: reject
+  source: The load each metre carries is needed.
+  inputs:
+    rail_length: 240 m
+    cycle_hours: 20 h
+  expect_error: out_of_scope
+- id: N-8503-R2
+  title: Shelf room given the rail inputs
+  kind: reject
+  source: The shelf way needs the positions and what one holds.
+  inputs:
+    method: shelf
+    rail_length: 240 m
+    load_per_metre: 230 kg/m
+  expect_error: out_of_scope

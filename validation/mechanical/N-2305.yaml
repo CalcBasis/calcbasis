@@ -1,0 +1,208 @@
+calculation: mechanical/N-2305
+cases:
+- id: N-2305-V1
+  title: Indoor pool of 400 m², 12 m³ of make-up a day
+  kind: hand_calculation
+  source: 0.02812 L/(h·m²·mmHg) over 11.33 mmHg and 400 m² give 127.4 kg/h, which at 2430 kJ/kg is 86.0 kW; the make-up
+    water adds 10.5 kW.
+  inputs:
+    surface_area: 400 m**2
+    saturation_pressure: 3780 Pa
+    vapour_pressure: 2270 Pa
+    make_up_volume: 12 m**3
+  expect:
+    no_warnings: true
+    results:
+      evaporation_loss:
+        value: 85992.5293
+        unit: W
+        rel_tol: 1.0e-06
+      other_loss:
+        value: 17198.5059
+        unit: W
+        rel_tol: 1.0e-06
+      surface_rate:
+        value: 214.981323
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      evaporation_rate:
+        value: 127.39634
+        unit: kg/h
+        rel_tol: 1.0e-06
+      make_up_load:
+        value: 10467.5
+        unit: W
+        rel_tol: 1.0e-06
+      total_load:
+        value: 113658.535
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2305-V2
+  title: Open air pool in a breeze
+  kind: hand_calculation
+  source: A pool in the open takes 2 m/s to 3 m/s, which trebles the evaporation coefficient.
+  inputs:
+    surface_area: 250 m**2
+    saturation_pressure: 3360 Pa
+    vapour_pressure: 1900 Pa
+    air_velocity: 2.5 m/s
+    latent_heat: 2440 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      evaporation_loss:
+        value: 123211.988
+        unit: W
+        rel_tol: 1.0e-06
+      other_loss:
+        value: 24642.3976
+        unit: W
+        rel_tol: 1.0e-06
+      surface_rate:
+        value: 492.847951
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      evaporation_rate:
+        value: 181.788179
+        unit: kg/h
+        rel_tol: 1.0e-06
+      total_load:
+        value: 147854.385
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2305-V3
+  title: Pool high up, make-up warmed overnight
+  kind: hand_calculation
+  source: The make-up water is warmed over eight hours, so its load is three times the daily mean.
+  inputs:
+    surface_area: 600 m**2
+    saturation_pressure: 4240 Pa
+    vapour_pressure: 2600 Pa
+    pressure_ratio: 1.12
+    other_share: 0.25
+    make_up_volume: 20 m**3
+    pool_temperature: 30 degC
+    supply_temperature: 6 degC
+    heating_hours: 8 h
+  expect:
+    no_warnings: true
+    results:
+      evaporation_loss:
+        value: 156905.044
+        unit: W
+        rel_tol: 1.0e-06
+      other_loss:
+        value: 39226.261
+        unit: W
+        rel_tol: 1.0e-06
+      surface_rate:
+        value: 261.508407
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      evaporation_rate:
+        value: 232.451917
+        unit: kg/h
+        rel_tol: 1.0e-06
+      make_up_load:
+        value: 69783.3333
+        unit: W
+        rel_tol: 1.0e-06
+      total_load:
+        value: 265914.638
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2305-B1
+  title: Air that cannot take any more water
+  kind: boundary
+  source: At saturation the evaporation stops and only the make-up water is left.
+  inputs:
+    surface_area: 300 m**2
+    saturation_pressure: 3780 Pa
+    vapour_pressure: 3780 Pa
+    make_up_volume: 5 m**3
+  expect:
+    warnings:
+    - air_saturated
+    results:
+      evaporation_loss:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      other_loss:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      surface_rate:
+        value: 0.0
+        unit: W/m**2
+        abs_tol: 1.0e-09
+      evaporation_rate:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      make_up_load:
+        value: 4361.45833
+        unit: W
+        rel_tol: 1.0e-06
+      total_load:
+        value: 4361.45833
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2305-B2
+  title: Make-up water warmer than the pool
+  kind: boundary
+  source: Mains water above the pool temperature needs no heat, and the term comes out below zero.
+  inputs:
+    surface_area: 200 m**2
+    saturation_pressure: 3780 Pa
+    vapour_pressure: 2270 Pa
+    make_up_volume: 4 m**3
+    pool_temperature: 12 degC
+    supply_temperature: 14 degC
+  expect:
+    warnings:
+    - make_up_warm_enough
+    results:
+      evaporation_loss:
+        value: 42996.2646
+        unit: W
+        rel_tol: 1.0e-06
+      other_loss:
+        value: 8599.25293
+        unit: W
+        rel_tol: 1.0e-06
+      surface_rate:
+        value: 214.981323
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      evaporation_rate:
+        value: 63.6981698
+        unit: kg/h
+        rel_tol: 1.0e-06
+      make_up_load:
+        value: -387.685185
+        unit: W
+        rel_tol: 1.0e-06
+      total_load:
+        value: 51207.8324
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2305-R1
+  title: Pool without a surface
+  kind: reject
+  source: A pool has to have a water surface.
+  inputs:
+    surface_area: 0 m**2
+    saturation_pressure: 3780 Pa
+    vapour_pressure: 2270 Pa
+  expect_error: out_of_scope
+- id: N-2305-R2
+  title: Latent heat far too small
+  kind: reject
+  source: Water does not evaporate at 500 kJ/kg.
+  inputs:
+    surface_area: 400 m**2
+    saturation_pressure: 3780 Pa
+    vapour_pressure: 2270 Pa
+    latent_heat: 500 kJ/kg
+  expect_error: out_of_scope

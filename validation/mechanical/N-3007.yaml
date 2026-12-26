@@ -1,0 +1,214 @@
+calculation: mechanical/N-3007
+cases:
+- id: N-3007-V1
+  title: Hot shop of 350 kW, outlet at 42 °C
+  kind: hand_calculation
+  source: 350000/(0.28·14) = 89286 kg/h; with the inlet 3 m below and the outlet 6 m above the neutral plane the openings
+    come to a few m².
+  inputs:
+    heat_release: 350 kW
+    supply_temperature: 28 degC
+    exhaust_temperature: 42 degC
+    inlet_height: 3 m
+    outlet_height: 6 m
+  expect:
+    no_warnings: true
+    results:
+      supply_density:
+        value: 1.17217334
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      exhaust_used:
+        value: 42.0
+        unit: degC
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 89285.7143
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 76171.0846
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      indoor_density_used:
+        value: 1.145546
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      inlet_area:
+        value: 25.8776344
+        unit: m**2
+        rel_tol: 1.0e-06
+      outlet_area:
+        value: 20.9281965
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-3007-V2
+  title: The same shop worked from the work place
+  kind: hand_calculation
+  source: With an effective heat coefficient of 0.45 the air follows from the temperature of the work place.
+  inputs:
+    heat_release: 500 kW
+    supply_temperature: 30 degC
+    indoor_temperature: 35 degC
+    effective_coefficient: 0.45
+    inlet_height: 2.5 m
+    inlet_loss: 3.0
+    outlet_height: 8 m
+    outlet_loss: 2.0
+  expect:
+    no_warnings: true
+    results:
+      supply_density:
+        value: 1.16444005
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      exhaust_used:
+        value: 41.1111111
+        unit: degC
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 160714.286
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 138018.515
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      indoor_density_used:
+        value: 1.14348444
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      inlet_area:
+        value: 70.6780316
+        unit: m**2
+        rel_tol: 1.0e-06
+      outlet_area:
+        value: 32.8458391
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-3007-V3
+  title: Air alone, with the inside density given
+  kind: hand_calculation
+  source: Without the heights of the openings only the air is worked out.
+  inputs:
+    heat_release: 120 kW
+    supply_temperature: 25 degC
+    exhaust_temperature: 38 degC
+    indoor_density: 1.14 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      supply_density:
+        value: 1.1839678
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      exhaust_used:
+        value: 38.0
+        unit: degC
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 32967.033
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 27844.5351
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      indoor_density_used:
+        value: 1.14
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: N-3007-V4
+  title: Tall shop with a high ventilator
+  kind: hand_calculation
+  source: A tall shop gives the stack more height, so the outlet can be smaller.
+  inputs:
+    heat_release: 200 kW
+    supply_temperature: 20 degC
+    exhaust_temperature: 55 degC
+    inlet_height: 1 m
+    outlet_height: 12 m
+    outlet_loss: 4.0
+  expect:
+    no_warnings: true
+    results:
+      supply_density:
+        value: 1.20416169
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      exhaust_used:
+        value: 55.0
+        unit: degC
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 20408.1633
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 16948.0257
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      indoor_density_used:
+        value: 1.13632706
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      inlet_area:
+        value: 6.33284361
+        unit: m**2
+        rel_tol: 1.0e-06
+      outlet_area:
+        value: 2.73535938
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-3007-B1
+  title: Air inside no lighter than outside
+  kind: boundary
+  source: Where the density inside is given as the one outside, the stack gives nothing and no opening can be worked out.
+  inputs:
+    heat_release: 100 kW
+    supply_temperature: 30 degC
+    exhaust_temperature: 32 degC
+    inlet_height: 4 m
+    outlet_height: 4 m
+    indoor_density: 1.17 kg/m**3
+  expect:
+    warnings:
+    - no_buoyancy
+    results:
+      supply_density:
+        value: 1.16444005
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      exhaust_used:
+        value: 32.0
+        unit: degC
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 178571.429
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 153353.905
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      indoor_density_used:
+        value: 1.17
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: N-3007-R1
+  title: Outlet no warmer than the inlet
+  kind: reject
+  source: Without a rise the stack moves nothing.
+  inputs:
+    heat_release: 100 kW
+    supply_temperature: 30 degC
+    exhaust_temperature: 30 degC
+  expect_error: out_of_scope
+- id: N-3007-R2
+  title: Neither way given
+  kind: reject
+  source: Either the outlet temperature or the room with its coefficient is needed.
+  inputs:
+    heat_release: 100 kW
+    supply_temperature: 30 degC
+  expect_error: out_of_scope

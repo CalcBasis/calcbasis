@@ -1,0 +1,166 @@
+calculation: mechanical/N-3104
+cases:
+- id: N-3104-V1
+  title: Canopy over a hot bath, face of 3.2 m²
+  kind: hand_calculation
+  source: The stream fills 1.8 m² of the face, so 1.4 m² are left and 3600·0.6·1.4 = 3024 m³/h are drawn in on top of the
+    4200 m³/h of the stream.
+  inputs:
+    plume_flow: 4200 m**3/h
+    hood_area: 3.2 m**2
+    plume_area: 1.8 m**2
+  expect:
+    no_warnings: true
+    results:
+      exhaust_flow:
+        value: 7224.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      enlarged_area_used:
+        value: 1.4
+        unit: m**2
+        rel_tol: 1.0e-06
+      induced_flow:
+        value: 3024.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      plume_share:
+        value: 0.581395349
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_face_velocity:
+        value: 0.627083333
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3104-V2
+  title: Enlarged area handed in, at the top of the range
+  kind: hand_calculation
+  source: 0.7 m/s is the upper end of what clause 6.6.7 asks for.
+  inputs:
+    plume_flow: 8000 m**3/h
+    face_velocity: 0.7 m/s
+    enlarged_area: 2.5 m**2
+  expect:
+    no_warnings: true
+    results:
+      exhaust_flow:
+        value: 14300.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      enlarged_area_used:
+        value: 2.5
+        unit: m**2
+        rel_tol: 1.0e-06
+      induced_flow:
+        value: 6300.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      plume_share:
+        value: 0.559440559
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3104-V3
+  title: Small hood over a furnace door
+  kind: hand_calculation
+  source: 0.5 m/s is the lower end of the range.
+  inputs:
+    plume_flow: 1500 m**3/h
+    face_velocity: 0.5 m/s
+    hood_area: 1.2 m**2
+    plume_area: 0.4 m**2
+  expect:
+    no_warnings: true
+    results:
+      exhaust_flow:
+        value: 2940.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      enlarged_area_used:
+        value: 0.8
+        unit: m**2
+        rel_tol: 1.0e-06
+      induced_flow:
+        value: 1440.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      plume_share:
+        value: 0.510204082
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_face_velocity:
+        value: 0.680555556
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3104-B1
+  title: Stream that fills the whole face
+  kind: boundary
+  source: With nothing left over the hood takes only the stream itself.
+  inputs:
+    plume_flow: 5000 m**3/h
+    hood_area: 2 m**2
+    plume_area: 2 m**2
+  expect:
+    warnings:
+    - no_enlarged_area
+    results:
+      exhaust_flow:
+        value: 5000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      enlarged_area_used:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-09
+      induced_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      plume_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_face_velocity:
+        value: 0.694444444
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3104-B2
+  title: No enlarged area given at all
+  kind: boundary
+  source: An enlarged area of zero leaves the stream on its own.
+  inputs:
+    plume_flow: 600 m**3/h
+    enlarged_area: 0 m**2
+  expect:
+    results:
+      exhaust_flow:
+        value: 600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      enlarged_area_used:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-09
+      induced_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      plume_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3104-R1
+  title: Stream wider than the hood
+  kind: reject
+  source: The stream cannot be wider than the face of the hood.
+  inputs:
+    plume_flow: 4000 m**3/h
+    hood_area: 1 m**2
+    plume_area: 1.5 m**2
+  expect_error: out_of_scope
+- id: N-3104-R2
+  title: Neither area given
+  kind: reject
+  source: The enlarged area, or the two areas it comes from, is needed.
+  inputs:
+    plume_flow: 4000 m**3/h
+  expect_error: out_of_scope
