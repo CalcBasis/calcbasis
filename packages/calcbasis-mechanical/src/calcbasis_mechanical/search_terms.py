@@ -10591,6 +10591,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "liquid falls through holes efficiency",
         "漏液率 效率",
         "塔板 漏液 塔板数",
+        "筛板 漏液 板效率 降低",
     ),
     "mechanical/X-3107": (
         "liquid level drop across a tray",

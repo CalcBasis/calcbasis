@@ -125,6 +125,8 @@ COLUMN_SYMBOLS = {
     "x_B1": r"x_{B1}",
     "x_B2": r"x_{B2}",
     "Δp_C": r"\Delta p_C",
+    "Δp_3": r"\Delta p_3",
+    "Δp_H": r"\Delta p_H",
     "t_C1": r"t_{C1}",
     "t_C2": r"t_{C2}",
     "Δt_S": r"\Delta t_S",
