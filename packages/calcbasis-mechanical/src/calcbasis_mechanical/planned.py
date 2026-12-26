@@ -9315,6 +9315,42 @@ _PLANNED = (
         keywords=("AQL", "sampling plan", "acceptance sampling", "MIL-STD-105E", "ISO 2859-1", "GB/T 2828.1", "sample size code letter", "抽样方案", "抽样检验", "接收质量限", "样本量字码", "验收抽样",),
         related=("mechanical/Y-9301", "mechanical/Y-9305",),
     ),
+    PlannedCalculation(
+        id="mechanical/X-2109",
+        name="Dividing wall column (Petlyuk): least vapour, split of liquid and vapour at the wall, and energy saved",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Least vapour of one column that makes three products, for up to ten components, how liquid and vapour divide on both sides of the wall, and the saving against two ordinary columns."
+        ),
+        methods=("Minimum vapour diagram of a Petlyuk column",),
+        keywords=("dividing wall column", "divided wall column", "Petlyuk column", "fully thermally coupled column", "Vmin diagram", "minimum energy mountain", "prefractionator preferred split", "three product column", "隔壁塔", "分隔壁精馏塔", "热耦合精馏", "Petlyuk 塔 最小汽量", "隔壁塔 节能",),
+        related=("mechanical/X-2102", "mechanical/X-2110", "mechanical/X-7108", "mechanical/X-2107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-2305",
+        name="Extractive distillation: least solvent, smallest and largest reflux ratio",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "How much of a heavy solvent an extractive column needs at least to split an azeotrope, and between which reflux ratios it works. Too much reflux spoils the product as well as too little."
+        ),
+        methods=("Pinches of the extractive section",),
+        keywords=("extractive distillation minimum solvent", "extractive distillation reflux range", "maximum reflux ratio", "minimum entrainer flow", "entrainer to feed ratio", "extractive column design limits", "萃取精馏 最小溶剂量", "萃取精馏 回流比 范围", "最大回流比", "溶剂比 萃取精馏", "萃取精馏塔 操作范围",),
+        related=("mechanical/X-2304", "mechanical/X-2306", "mechanical/X-2107", "mechanical/X-1213",),
+    ),
+    PlannedCalculation(
+        id="mechanical/X-3009",
+        name="Valve tray: performance diagram and operating range (F1 valves)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "The five limits of a tray with heavy F1 valves: entrainment, filling of the downcomer, too much liquid, weeping and too little liquid. With points to draw the diagram, the operating range and its limits."
+        ),
+        methods=("Hydraulic limits of a tray with F1 valves",),
+        keywords=("valve tray performance diagram", "F1 valve tray operating range", "float valve tray hydraulics", "valve tray turndown", "valve tray downcomer flooding", "浮阀塔板 负荷性能图", "浮阀塔 操作弹性", "F1 型浮阀 水力学计算", "浮阀塔板 压降", "雾沫夹带线 液泛线 漏液线",),
+        related=("mechanical/S-4008", "mechanical/S-4009", "mechanical/X-3306", "mechanical/S-4001",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

@@ -5220,6 +5220,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/X-4001",
         "mechanical/X-4002",
         "mechanical/X-4003",
+        "mechanical/X-4005",
         "mechanical/X-4009",
         "mechanical/X-4010",
         "mechanical/X-4011",

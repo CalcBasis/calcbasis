@@ -16417,6 +16417,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { A: 'A_m', Nm: 'N_m', Nv: 'N_v', L: 'L_i', d: 'd', s: 's_w', hF: 'h_F', rho: 'ρ_m' },
     caption: 'Source and detector move down together. The liquid on a tray holds back rays, the vapour lets them pass.',
   },
+  'mechanical/X-4005': {
+    figure: 'structured-packing', title: 'Structured packing at its limit',
+    labels: { D: 'D', Q: 'm_G', Ql: 'm_L' },
+    caption: 'The faster the gas climbs through the channels, the more liquid it holds back, until the column floods.',
+  },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',
     labels: { D: 'D', Ht: 'H_t', v: 'u_n' },

@@ -1,0 +1,460 @@
+calculation: mechanical/X-4005
+cases:
+- id: X-4005-P1
+  title: Montz B1-250
+  kind: published
+  source: 'O. Yildirim et al., Chemical Engineering Transactions 45 (2015) 1165-1170, Fig. 5: point read from the flooding
+    line, air and water, so the packing just floods. Reading error about 0.5 units of the axis.'
+  inputs:
+    gas_flow: 4183.091 kg/h
+    liquid_flow: 615.483 kg/h
+    gas_density: 1.2 kg/m**3
+    liquid_density: 998.0 kg/m**3
+    surface_tension: 72.0 mN/m
+    packing_area: 250 m**2/m**3
+    column_diameter: 0.6 m
+  expect:
+    warnings:
+    - flooded
+    results:
+      flooding_approach:
+        value: 100.0
+        unit: '%'
+        rel_tol: 0.04
+- id: X-4005-P2
+  title: Montz B1-750, little liquid
+  kind: published
+  source: 'O. Yildirim et al., Chemical Engineering Transactions 45 (2015) 1165-1170, Fig. 5: point read from the flooding
+    line, air and water, so the packing just floods. Reading error about 0.5 units of the axis.'
+  inputs:
+    gas_flow: 2773.646 kg/h
+    liquid_flow: 615.483 kg/h
+    gas_density: 1.2 kg/m**3
+    liquid_density: 998.0 kg/m**3
+    surface_tension: 72.0 mN/m
+    packing_area: 750 m**2/m**3
+    column_diameter: 0.6 m
+  expect:
+    warnings:
+    - flooded
+    results:
+      flooding_approach:
+        value: 100.0
+        unit: '%'
+        rel_tol: 0.04
+- id: X-4005-P3
+  title: Montz B1-750, much liquid
+  kind: published
+  source: 'O. Yildirim et al., Chemical Engineering Transactions 45 (2015) 1165-1170, Fig. 5: point read from the flooding
+    line, air and water, so the packing just floods. Reading error about 0.5 units of the axis.'
+  inputs:
+    gas_flow: 907.27 kg/h
+    liquid_flow: 22157.381 kg/h
+    gas_density: 1.2 kg/m**3
+    liquid_density: 998.0 kg/m**3
+    surface_tension: 72.0 mN/m
+    packing_area: 750 m**2/m**3
+    column_diameter: 0.6 m
+  expect:
+    warnings:
+    - flooded
+    results:
+      flooding_approach:
+        value: 100.0
+        unit: '%'
+        rel_tol: 0.04
+- id: X-4005-V1
+  title: Diameter for an organic mixture
+  kind: cross_check
+  source: The same equations written out in SI units with numpy; the diameter with brentq on the sum of both roots.
+  inputs: &id001
+    gas_flow: 12000.0 kg/h
+    liquid_flow: 15000.0 kg/h
+    gas_density: 2.8 kg/m**3
+    liquid_density: 760.0 kg/m**3
+    surface_tension: 19.0 mN/m
+    packing_area: 250 m**2/m**3
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 1.25712055
+        unit: m
+        rel_tol: 1.0e-06
+      flooding_diameter:
+        value: 1.08869833
+        unit: m
+        rel_tol: 1.0e-06
+      flooding_approach:
+        value: 75.0
+        unit: '%'
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 0.959128912
+        unit: m/s
+        rel_tol: 1.0e-06
+      f_factor:
+        value: 1.60492964
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      flooding_f_factor:
+        value: 2.13990619
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      liquid_load:
+        value: 15.9013478
+        unit: m/h
+        rel_tol: 1.0e-06
+      gas_capacity:
+        value: 0.245210736
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      liquid_capacity:
+        value: 0.067543039
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      ordinate:
+        value: 0.34962184
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.852355181
+        unit: '1'
+        rel_tol: 1.0e-06
+      bond_number:
+        value: 94.4852683
+        unit: '1'
+        rel_tol: 1.0e-06
+      hydraulic_diameter:
+        value: 15.52
+        unit: mm
+        rel_tol: 1.0e-06
+      flooding_f_same_liquid:
+        value: 2.27664318
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+- id: X-4005-V2
+  title: Given column, packing of type X
+  kind: cross_check
+  source: The same equations written out in SI units with numpy; the diameter with brentq on the sum of both roots.
+  inputs:
+    gas_flow: 9000.0 kg/h
+    liquid_flow: 8000.0 kg/h
+    gas_density: 1.2 kg/m**3
+    liquid_density: 998.0 kg/m**3
+    surface_tension: 72.0 mN/m
+    packing_area: 250 m**2/m**3
+    channel_angle: 30.0 deg
+    column_diameter: 1.4 m
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 1.4
+        unit: m
+        rel_tol: 1.0e-06
+      flooding_diameter:
+        value: 0.793326811
+        unit: m
+        rel_tol: 1.0e-06
+      flooding_approach:
+        value: 32.1105831
+        unit: '%'
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 1.35335836
+        unit: m/s
+        rel_tol: 1.0e-06
+      f_factor:
+        value: 1.4825298
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      flooding_f_factor:
+        value: 4.61695074
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      liquid_load:
+        value: 5.20731072
+        unit: m/h
+        rel_tol: 1.0e-06
+      gas_capacity:
+        value: 0.220020852
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      liquid_capacity:
+        value: 0.0386278252
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      ordinate:
+        value: 0.448637642
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.885502997
+        unit: '1'
+        rel_tol: 1.0e-06
+      bond_number:
+        value: 32.7417701
+        unit: '1'
+        rel_tol: 1.0e-06
+      hydraulic_diameter:
+        value: 15.52
+        unit: mm
+        rel_tol: 1.0e-06
+      flooding_f_same_liquid:
+        value: 5.25997333
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+- id: X-4005-V3
+  title: Sandwich packing for an absorber
+  kind: cross_check
+  source: The same equations written out in SI units with numpy; the diameter with brentq on the sum of both roots.
+  inputs:
+    gas_flow: 5000.0 kg/h
+    liquid_flow: 20000.0 kg/h
+    gas_density: 1.15 kg/m**3
+    liquid_density: 1010.0 kg/m**3
+    surface_tension: 60.0 mN/m
+    packing_area: 125 m**2/m**3
+    void_share: 0.98
+    flooding_share: 0.6
+    packing_type: sandwich
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 1.03700041
+        unit: m
+        rel_tol: 1.0e-06
+      flooding_diameter:
+        value: 0.80325706
+        unit: m
+        rel_tol: 1.0e-06
+      flooding_approach:
+        value: 60.0
+        unit: '%'
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 1.42995355
+        unit: m/s
+        rel_tol: 1.0e-06
+      f_factor:
+        value: 1.53345434
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      flooding_f_factor:
+        value: 2.55575724
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      liquid_load:
+        value: 23.445575
+        unit: m/h
+        rel_tol: 1.0e-06
+      gas_capacity:
+        value: 0.221955411
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      liquid_capacity:
+        value: 0.0815435941
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      ordinate:
+        value: 0.425971194
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      slope:
+        value: 1.32445054
+        unit: '1'
+        rel_tol: 1.0e-06
+      bond_number:
+        value: 162.346491
+        unit: '1'
+        rel_tol: 1.0e-06
+      hydraulic_diameter:
+        value: 31.36
+        unit: mm
+        rel_tol: 1.0e-06
+      flooding_f_same_liquid:
+        value: 3.14712275
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+- id: X-4005-B1
+  title: Dry gas, very fine packing
+  kind: boundary
+  source: The same equations written out in SI units with numpy; the diameter with brentq on the sum of both roots.
+  inputs:
+    gas_flow: 9000.0 kg/h
+    liquid_flow: 0.0 kg/h
+    gas_density: 1.2 kg/m**3
+    liquid_density: 998.0 kg/m**3
+    surface_tension: 72.0 mN/m
+    packing_area: 1200 m**2/m**3
+    column_diameter: 1.6 m
+  expect:
+    warnings:
+    - packing_range
+    results:
+      diameter:
+        value: 1.6
+        unit: m
+        rel_tol: 1.0e-06
+      flooding_diameter:
+        value: 1.08418371
+        unit: m
+        rel_tol: 1.0e-06
+      flooding_approach:
+        value: 45.9161844
+        unit: '%'
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 1.03616499
+        unit: m/s
+        rel_tol: 1.0e-06
+      f_factor:
+        value: 1.13506188
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      flooding_f_factor:
+        value: 2.47203006
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      liquid_load:
+        value: 0.0
+        unit: m/h
+        abs_tol: 1.0e-09
+      gas_capacity:
+        value: 0.192518245
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      liquid_capacity:
+        value: 0.0
+        unit: m**0.5/s**0.5
+        abs_tol: 1.0e-09
+      ordinate:
+        value: 0.284111622
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.99137829
+        unit: '1'
+        rel_tol: 1.0e-06
+      bond_number:
+        value: 1.42108377
+        unit: '1'
+        rel_tol: 1.0e-06
+      hydraulic_diameter:
+        value: 3.23333333
+        unit: mm
+        rel_tol: 1.0e-06
+      flooding_f_same_liquid:
+        value: 2.47203006
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+- id: X-4005-B2
+  title: Column too narrow
+  kind: boundary
+  source: The same equations written out in SI units with numpy; the diameter with brentq on the sum of both roots.
+  inputs:
+    gas_flow: 9000.0 kg/h
+    liquid_flow: 9000.0 kg/h
+    gas_density: 1.2 kg/m**3
+    liquid_density: 998.0 kg/m**3
+    surface_tension: 72.0 mN/m
+    packing_area: 500 m**2/m**3
+    column_diameter: 0.9 m
+  expect:
+    warnings:
+    - flooded
+    results:
+      diameter:
+        value: 0.9
+        unit: m
+        rel_tol: 1.0e-06
+      flooding_diameter:
+        value: 1.10389889
+        unit: m
+        rel_tol: 1.0e-06
+      flooding_approach:
+        value: 150.44355
+        unit: '%'
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 3.27479307
+        unit: m/s
+        rel_tol: 1.0e-06
+      f_factor:
+        value: 3.58735607
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      flooding_f_factor:
+        value: 2.38451969
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      liquid_load:
+        value: 14.175457
+        unit: m/h
+        rel_tol: 1.0e-06
+      gas_capacity:
+        value: 0.342254659
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      liquid_capacity:
+        value: 0.0637326599
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      ordinate:
+        value: 0.327403427
+        unit: m**0.5/s**0.5
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.930816761
+        unit: '1'
+        rel_tol: 1.0e-06
+      bond_number:
+        value: 8.18544252
+        unit: '1'
+        rel_tol: 1.0e-06
+      hydraulic_diameter:
+        value: 7.76
+        unit: mm
+        rel_tol: 1.0e-06
+      flooding_f_same_liquid:
+        value: 2.2009216
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+- id: X-4005-H1
+  title: Hydraulic diameter by hand
+  kind: hand_calculation
+  source: d_h = 4·0.97/250 = 15.52 mm.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      hydraulic_diameter:
+        value: 15.52
+        unit: mm
+        rel_tol: 1.0e-06
+- id: X-4005-R1
+  title: Densities exchanged
+  kind: reject
+  source: The gas is heavier than the liquid.
+  inputs:
+    gas_flow: 12000.0 kg/h
+    liquid_flow: 15000.0 kg/h
+    gas_density: 900 kg/m**3
+    liquid_density: 760.0 kg/m**3
+    surface_tension: 19.0 mN/m
+    packing_area: 250 m**2/m**3
+  expect_error: out_of_scope
+- id: X-4005-R2
+  title: No liquid density in the units of a density
+  kind: reject
+  source: A flow is not a density.
+  inputs:
+    gas_flow: 12000.0 kg/h
+    liquid_flow: 15000.0 kg/h
+    gas_density: 2.8 kg/m**3
+    liquid_density: 760 kg/h
+    surface_tension: 19.0 mN/m
+    packing_area: 250 m**2/m**3
+  expect_error: wrong_dimension
