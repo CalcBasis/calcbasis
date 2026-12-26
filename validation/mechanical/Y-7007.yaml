@@ -1,0 +1,164 @@
+calculation: mechanical/Y-7007
+cases:
+- id: Y-7007-V1
+  title: 'Gate at the middle, 1 : 2 : 2'
+  kind: cross_check
+  source: The filling time is integrated over the level in the mould.
+  inputs:
+    poured_mass: 30 kg
+    pouring_time: 12 s
+    metal_density: 7000 kg/m**3
+    sprue_head: 250 mm
+    casting_height: 120 mm
+    discharge_factor: 0.8
+    sprue_ratio: 1
+    runner_ratio: 2
+    gate_ratio: 2
+    height_above_gate: 60 mm
+    gates: 4
+  expect:
+    no_warnings: true
+    results:
+      effective_head:
+        value: 233.715874
+        unit: mm
+        rel_tol: 1.0e-06
+      choke_area:
+        value: 208.512714
+        unit: mm**2
+        rel_tol: 1.0e-06
+      sprue_area:
+        value: 208.512714
+        unit: mm**2
+        rel_tol: 1.0e-06
+      runner_area:
+        value: 417.025428
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gate_area:
+        value: 417.025428
+        unit: mm**2
+        rel_tol: 1.0e-06
+      one_gate:
+        value: 104.256357
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gate_speed:
+        value: 0.856405469
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Y-7007-V2
+  title: 'Bottom gate, pressurised 4 : 3 : 2'
+  kind: cross_check
+  source: The gates are the choke.
+  inputs:
+    poured_mass: 30 kg
+    pouring_time: 12 s
+    metal_density: 7000 kg/m**3
+    sprue_head: 250 mm
+    casting_height: 120 mm
+    discharge_factor: 0.8
+    sprue_ratio: 4
+    runner_ratio: 3
+    gate_ratio: 2
+    height_above_gate: 120 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_head:
+        value: 185.138782
+        unit: mm
+        rel_tol: 1.0e-06
+      gate_area:
+        value: 234.276078
+        unit: mm**2
+        rel_tol: 1.0e-06
+      sprue_area:
+        value: 468.552156
+        unit: mm**2
+        rel_tol: 1.0e-06
+      runner_area:
+        value: 351.414117
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: Y-7007-B1
+  title: Top gate
+  kind: boundary
+  source: The whole head acts all the time.
+  inputs:
+    poured_mass: 30 kg
+    pouring_time: 12 s
+    metal_density: 7000 kg/m**3
+    sprue_head: 250 mm
+    casting_height: 120 mm
+    discharge_factor: 0.8
+    sprue_ratio: 1
+    runner_ratio: 2
+    gate_ratio: 2
+    height_above_gate: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_head:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      choke_area:
+        value: 201.60748
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: Y-7007-V3
+  title: Metal rises to the level of the basin
+  kind: hand_calculation
+  source: 'p = c = H: the mean speed is half, so the head is a quarter.'
+  inputs:
+    poured_mass: 30 kg
+    pouring_time: 12 s
+    metal_density: 7000 kg/m**3
+    sprue_head: 120 mm
+    casting_height: 120 mm
+    discharge_factor: 0.8
+    sprue_ratio: 1
+    runner_ratio: 2
+    gate_ratio: 2
+    height_above_gate: 120 mm
+  expect:
+    warnings:
+    - little_head
+    results:
+      effective_head:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7007-R1
+  title: More above the gate than the casting is high
+  kind: reject
+  source: 130 of 120 mm.
+  inputs:
+    poured_mass: 30 kg
+    pouring_time: 12 s
+    metal_density: 7000 kg/m**3
+    sprue_head: 250 mm
+    casting_height: 120 mm
+    discharge_factor: 0.8
+    sprue_ratio: 1
+    runner_ratio: 2
+    gate_ratio: 2
+    height_above_gate: 130 mm
+  expect_error: out_of_scope
+- id: Y-7007-R2
+  title: Casting above the basin
+  kind: reject
+  source: The basin is 100 mm over the gate.
+  inputs:
+    poured_mass: 30 kg
+    pouring_time: 12 s
+    metal_density: 7000 kg/m**3
+    sprue_head: 100 mm
+    casting_height: 120 mm
+    discharge_factor: 0.8
+    sprue_ratio: 1
+    runner_ratio: 2
+    gate_ratio: 2
+    height_above_gate: 120 mm
+  expect_error: out_of_scope

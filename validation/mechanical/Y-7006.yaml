@@ -1,0 +1,122 @@
+calculation: mechanical/Y-7006
+cases:
+- id: Y-7006-V1
+  title: 50 kg in 10 s
+  kind: hand_calculation
+  source: 'The metal falls freely over 50 and 250 mm: v = g·√(2·h/g).'
+  inputs:
+    poured_mass: 50 kg
+    pouring_time: 10 s
+    metal_density: 7000 kg/m**3
+    basin_depth: 50 mm
+    sprue_height: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 0.714285714
+        unit: L/s
+        rel_tol: 1.0e-06
+      top_speed:
+        value: 0.990285312
+        unit: m/s
+        rel_tol: 1.0e-06
+      foot_speed:
+        value: 2.21434528
+        unit: m/s
+        rel_tol: 1.0e-06
+      top_area:
+        value: 721.292849
+        unit: mm**2
+        rel_tol: 1.0e-06
+      foot_area:
+        value: 322.571968
+        unit: mm**2
+        rel_tol: 1.0e-06
+      foot_diameter:
+        value: 20.2660155
+        unit: mm
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 2.23606798
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-7006-V2
+  title: With losses and Reynolds number
+  kind: hand_calculation
+  source: Speeds times 0.9; Re = 4·Q/(π·D·ν).
+  inputs:
+    poured_mass: 50 kg
+    pouring_time: 10 s
+    metal_density: 7000 kg/m**3
+    basin_depth: 50 mm
+    sprue_height: 200 mm
+    discharge_factor: 0.9
+    viscosity: 0.9 mm**2/s
+  expect:
+    warnings:
+    - turbulent
+    results:
+      foot_speed:
+        value: 1.99291075
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 47303.4108
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7006-B1
+  title: Basin as deep as the sprue is high
+  kind: boundary
+  source: The area ratio is the root of 2.
+  inputs:
+    poured_mass: 50 kg
+    pouring_time: 10 s
+    metal_density: 7000 kg/m**3
+    basin_depth: 200 mm
+    sprue_height: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 1.41421356
+        unit: '1'
+        rel_tol: 1.0e-06
+      foot_speed:
+        value: 2.80094984
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Y-7006-V3
+  title: Thick melt
+  kind: hand_calculation
+  source: '10 g over 20 s with 50 mm²/s: smooth flow.'
+  inputs:
+    poured_mass: 10 g
+    pouring_time: 20 s
+    metal_density: 2500 kg/m**3
+    basin_depth: 20 mm
+    sprue_height: 80 mm
+    viscosity: 50 mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 11.9436679
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7006-R1
+  title: Faster than free fall
+  kind: reject
+  source: Discharge factor 1.2.
+  inputs:
+    poured_mass: 50 kg
+    pouring_time: 10 s
+    metal_density: 7000 kg/m**3
+    basin_depth: 50 mm
+    sprue_height: 200 mm
+    discharge_factor: 1.2
+  expect_error: out_of_scope

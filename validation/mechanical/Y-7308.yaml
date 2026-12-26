@@ -1,0 +1,117 @@
+calculation: mechanical/Y-7308
+cases:
+- id: Y-7308-V1
+  title: Infusion from a line
+  kind: cross_check
+  source: Darcy's law over the wetted length, step by step.
+  inputs:
+    flow_length: 500 mm
+    pressure_difference: 90 kPa
+    viscosity: 200 mPa*s
+    permeability: 100 um**2
+    fibre_volume: 50 percent
+    gate: line
+    gel_time: 60 min
+  expect:
+    no_warnings: true
+    results:
+      fill_time:
+        value: 23.1481481
+        unit: min
+        rel_tol: 1.0e-06
+      porosity:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      front_speed:
+        value: 10.8
+        unit: mm/min
+        rel_tol: 1.0e-06
+      time_use:
+        value: 0.385802469
+        unit: '1'
+        rel_tol: 1.0e-06
+      reach_at_gel:
+        value: 804.984472
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7308-V2
+  title: Round hole of 5 mm radius
+  kind: cross_check
+  source: The front is followed; the gel time is that of 400 mm.
+  inputs:
+    flow_length: 500 mm
+    pressure_difference: 90 kPa
+    viscosity: 200 mPa*s
+    permeability: 100 um**2
+    fibre_volume: 50 percent
+    gate: point
+    gate_radius: 5 mm
+    gel_time: 57.5126631063 min
+  expect:
+    warnings:
+    - gels_too_early
+    results:
+      fill_time:
+        value: 95.028245
+        unit: min
+        rel_tol: 1.0e-06
+      front_speed:
+        value: 2.3451902
+        unit: mm/min
+        rel_tol: 1.0e-06
+      reach_at_gel:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7308-B1
+  title: Empty mould
+  kind: boundary
+  source: 'No fibre: all the space is open.'
+  inputs:
+    flow_length: 500 mm
+    pressure_difference: 90 kPa
+    viscosity: 200 mPa*s
+    permeability: 100 um**2
+    fibre_volume: 0 percent
+    gate: line
+  expect:
+    no_warnings: true
+    results:
+      porosity:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      fill_time:
+        value: 46.2962963
+        unit: min
+        rel_tol: 1.0e-06
+      reach_at_gel:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-7308-R1
+  title: Hole larger than the part
+  kind: reject
+  source: 600 mm for 500 mm.
+  inputs:
+    flow_length: 500 mm
+    pressure_difference: 90 kPa
+    viscosity: 200 mPa*s
+    permeability: 100 um**2
+    fibre_volume: 50 percent
+    gate: point
+    gate_radius: 600 mm
+  expect_error: out_of_scope
+- id: Y-7308-R2
+  title: Hole without radius
+  kind: reject
+  source: The radius is missing.
+  inputs:
+    flow_length: 500 mm
+    pressure_difference: 90 kPa
+    viscosity: 200 mPa*s
+    permeability: 100 um**2
+    fibre_volume: 50 percent
+    gate: point
+  expect_error: missing_input

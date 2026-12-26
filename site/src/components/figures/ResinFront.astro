@@ -1,0 +1,14 @@
+---
+/** Resin flows through a fibre bed. Slots: L (length), dp (pressure), r0 (hole), v (front speed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="Resin enters at the left and its front moves through the dry fibres.">
+  <Defs />
+  <path d="M40 60 H420 V76 H40 Z M40 176 H420 V192 H40 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><rect x="40" y="76" width="380" height="100" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M40 76 H250 Q262 126 250 176 H40 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M44 90 H416" stroke="#9aa7ac" /><path d="M44 104 H416" stroke="#9aa7ac" /><path d="M44 118 H416" stroke="#9aa7ac" /><path d="M44 132 H416" stroke="#9aa7ac" /><path d="M44 146 H416" stroke="#9aa7ac" /><path d="M44 160 H416" stroke="#9aa7ac" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="258" y1="126" x2="306" y2="126" marker-end="url(#ah)" /><line x1="8" y1="126" x2="38" y2="126" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M40 196 V226 M420 196 V226" /><line x1="42" y1="220" x2="418" y2="220" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.v} x={282} y={116} anchor="middle" /><Sym s={l.L} x={230} y={212} anchor="middle" /><Sym s={l.dp} x={130} y={54} anchor="middle" /></g>
+  <g class="note"><text x="140" y="132" text-anchor="middle">resin</text><text x="350" y="132" text-anchor="middle">dry fibres</text></g>
+</svg>

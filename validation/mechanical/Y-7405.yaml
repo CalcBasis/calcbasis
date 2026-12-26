@@ -1,0 +1,142 @@
+calculation: mechanical/Y-7405
+cases:
+- id: Y-7405-V1
+  title: Steel build
+  kind: hand_calculation
+  source: 6 L at 4.4 g/cm³ are 26.4 kg; 3 + 0.32 kg melted; 4 % of 23.08 kg lost.
+  inputs:
+    part_mass: 3 kg
+    support_volume: 200 cm**3
+    support_density: 20 percent
+    solid_density: 8 g/cm**3
+    bed_area: 600 cm**2
+    build_height: 100 mm
+    bed_density: 55 percent
+    loss_share: 4 percent
+  expect:
+    no_warnings: true
+    results:
+      powder_load:
+        value: 26.4
+        unit: kg
+        rel_tol: 1.0e-06
+      support_mass:
+        value: 0.32
+        unit: kg
+        rel_tol: 1.0e-06
+      solid_mass:
+        value: 3.32
+        unit: kg
+        rel_tol: 1.0e-06
+      lost_powder:
+        value: 0.9232
+        unit: kg
+        rel_tol: 1.0e-06
+      reused_powder:
+        value: 22.1568
+        unit: kg
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 70.7013575
+        unit: percent
+        rel_tol: 1.0e-06
+      new_powder_share:
+        value: 16.0727273
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_cycles:
+        value: 6.22171946
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7405-V2
+  title: Powder spread beyond the bed
+  kind: hand_calculation
+  source: '30 % more: 34.32 kg.'
+  inputs:
+    part_mass: 3 kg
+    support_volume: 200 cm**3
+    support_density: 20 percent
+    solid_density: 8 g/cm**3
+    bed_area: 600 cm**2
+    build_height: 100 mm
+    bed_density: 55 percent
+    loss_share: 4 percent
+    overfeed: 30 percent
+  expect:
+    no_warnings: true
+    results:
+      powder_load:
+        value: 34.32
+        unit: kg
+        rel_tol: 1.0e-06
+      lost_powder:
+        value: 1.24
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Y-7405-B1
+  title: All loose powder thrown away
+  kind: boundary
+  source: Everything loaded is used once.
+  inputs:
+    part_mass: 3 kg
+    support_volume: 200 cm**3
+    support_density: 20 percent
+    solid_density: 8 g/cm**3
+    bed_area: 600 cm**2
+    build_height: 100 mm
+    bed_density: 55 percent
+    loss_share: 100 percent
+  expect:
+    no_warnings: true
+    results:
+      reused_powder:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-06
+      mean_cycles:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_powder_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 11.3636364
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-7405-V3
+  title: Small part alone
+  kind: hand_calculation
+  source: 0.2 kg in 26.4 kg.
+  inputs:
+    part_mass: 0.2 kg
+    support_volume: 0 cm**3
+    support_density: 20 percent
+    solid_density: 8 g/cm**3
+    bed_area: 600 cm**2
+    build_height: 100 mm
+    bed_density: 55 percent
+    loss_share: 4 percent
+  expect:
+    warnings:
+    - nearly_empty_bed
+    results:
+      solid_mass:
+        value: 0.2
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Y-7405-R1
+  title: More metal than powder
+  kind: reject
+  source: 30 kg from a bed of 26.4 kg.
+  inputs:
+    part_mass: 30 kg
+    support_volume: 200 cm**3
+    support_density: 20 percent
+    solid_density: 8 g/cm**3
+    bed_area: 600 cm**2
+    build_height: 100 mm
+    bed_density: 55 percent
+    loss_share: 4 percent
+  expect_error: out_of_scope

@@ -213,3 +213,44 @@ def test_fitted_hardening_curve_gives_back_its_exponent():
     out = run("Y-5404", data_kind="true", points=points)
     assert out["hardening_exponent"] == pytest.approx(0.21, rel=1e-9)
     assert out["strength_coefficient"] == pytest.approx(530, rel=1e-9)
+
+
+def test_choke_is_the_smallest_area_of_the_gating_system():
+    data = {"poured_mass": "30 kg", "pouring_time": "12 s", "metal_density": "7000 kg/m**3", "sprue_head": "250 mm"}
+    out = run(
+        "Y-7007",
+        casting_height="120 mm",
+        height_above_gate="60 mm",
+        discharge_factor=0.8,
+        sprue_ratio=3,
+        runner_ratio=2,
+        gate_ratio=1,
+        **data,
+    )
+    assert out["choke_area"] == pytest.approx(min(out["sprue_area"], out["runner_area"], out["gate_area"]), rel=1e-12)
+
+
+def test_wanted_wall_of_a_blown_bottle_comes_back():
+    data = {"die_diameter": "20 mm", "diameter_swell": 1.3, "thickness_swell": 1.6, "mold_diameter": "70 mm"}
+    gap = run("Y-7304", die_gap="1 mm", wanted_wall="1.2 mm", **data)["needed_gap"]
+    assert run("Y-7304", die_gap=f"{gap!r} mm", **data)["wall"] == pytest.approx(1.2, rel=1e-9)
+
+
+def test_resin_that_gels_at_the_fill_time_just_fills_the_part():
+    data = {
+        "gate": "point",
+        "gate_radius": "5 mm",
+        "flow_length": "500 mm",
+        "pressure_difference": "90 kPa",
+        "viscosity": "200 mPa*s",
+        "permeability": "100 um**2",
+        "fibre_volume": "50 percent",
+    }
+    time = run("Y-7308", **data)["fill_time"]
+    assert run("Y-7308", gel_time=f"{time!r} min", **data)["reach_at_gel"] == pytest.approx(500, rel=1e-9)
+
+
+def test_constant_force_ends_at_the_speed_that_needs_this_force():
+    data = {"charge_volume": "100 cm**3", "start_height": "20 mm", "final_height": "3 mm", "viscosity": "1e4 Pa*s"}
+    speed = run("Y-7305", force="50 kN", **data)["end_speed"]
+    assert run("Y-7305", closing_speed=f"{speed!r} mm/s", **data)["end_force"] == pytest.approx(50, rel=1e-9)

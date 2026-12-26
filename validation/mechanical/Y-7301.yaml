@@ -1,0 +1,133 @@
+calculation: mechanical/Y-7301
+cases:
+- id: Y-7301-V1
+  title: Sheet of the MIT lecture at 3 kW/m²
+  kind: hand_calculation
+  source: 1350·1210·0.00159·160/3000 = 138.5 s. The lecture prints 148 s, which its own data do not give.
+  inputs:
+    thickness: 1.59 mm
+    density: 1.35 g/cm**3
+    specific_heat: 1.21 kJ/(kg*K)
+    start_temperature: 20 degC
+    forming_temperature: 180 degC
+    sides: one
+    heat_flux: 3 kW/m**2
+    conductivity: 0.2 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      heating_time:
+        value: 138.5208
+        unit: s
+        rel_tol: 1.0e-06
+      sheet_heat:
+        value: 415.5624
+        unit: kJ/m**2
+        rel_tol: 1.0e-06
+      lag:
+        value: 11.925
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: Y-7301-V2
+  title: Heaters of 260 °C, one side, exchange factor 0.7391
+  kind: cross_check
+  source: 1/(2/0.85 − 1); the balance is integrated over the temperature. At the start 4.2·0.7391 kW/m².
+  inputs:
+    thickness: 1.59 mm
+    density: 1.35 g/cm**3
+    specific_heat: 1.21 kJ/(kg*K)
+    start_temperature: 20 degC
+    forming_temperature: 180 degC
+    sides: one
+    heater_temperature: 260 degC
+    exchange_factor: 0.7391
+  expect:
+    no_warnings: true
+    results:
+      heating_time:
+        value: 171.659642
+        unit: s
+        rel_tol: 1.0e-06
+      start_flux:
+        value: 3.07669001
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+      end_flux:
+        value: 1.61901141
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+- id: Y-7301-V3
+  title: Hot heaters on both sides
+  kind: cross_check
+  source: '600 °C on 6 mm: the middle lags far behind.'
+  inputs:
+    thickness: 6 mm
+    density: 1.35 g/cm**3
+    specific_heat: 1.21 kJ/(kg*K)
+    start_temperature: 20 degC
+    forming_temperature: 180 degC
+    sides: both
+    heater_temperature: 600 degC
+    exchange_factor: 0.8
+    conductivity: 0.2 W/(m*K)
+  expect:
+    warnings:
+    - cold_middle
+    results:
+      heating_time:
+        value: 30.8718345
+        unit: s
+        rel_tol: 1.0e-06
+      lag:
+        value: 183.404875
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: Y-7301-B1
+  title: Heater hardly hotter than the sheet
+  kind: boundary
+  source: 1 K above the forming temperature.
+  inputs:
+    thickness: 1.59 mm
+    density: 1.35 g/cm**3
+    specific_heat: 1.21 kJ/(kg*K)
+    start_temperature: 20 degC
+    forming_temperature: 180 degC
+    sides: one
+    heater_temperature: 181 degC
+    exchange_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      heating_time:
+        value: 696.528437
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-7301-R1
+  title: Heater too cold
+  kind: reject
+  source: 170 °C for 180 °C.
+  inputs:
+    thickness: 1.59 mm
+    density: 1.35 g/cm**3
+    specific_heat: 1.21 kJ/(kg*K)
+    start_temperature: 20 degC
+    forming_temperature: 180 degC
+    sides: one
+    heater_temperature: 170 degC
+    exchange_factor: 0.8
+  expect_error: out_of_scope
+- id: Y-7301-R2
+  title: Flux and heater
+  kind: reject
+  source: Only one of them can be given.
+  inputs:
+    thickness: 1.59 mm
+    density: 1.35 g/cm**3
+    specific_heat: 1.21 kJ/(kg*K)
+    start_temperature: 20 degC
+    forming_temperature: 180 degC
+    sides: one
+    heat_flux: 3 kW/m**2
+    heater_temperature: 260 degC
+    exchange_factor: 0.8
+  expect_error: invalid_value

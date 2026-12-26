@@ -146,6 +146,40 @@ MANUFACTURING_GROUPS = {
             "size, density and porosity."
         ),
     },
+    "sand-casting": {
+        "name": "Sand and centrifugal casting",
+        "name_zh": "砂型与离心铸造",
+        "description": (
+            "Solidification time and modulus, feeding distance and riser size, sprue and gating areas, "
+            "lifting force on the cope, buoyancy of cores, pattern size, casting yield with charge mix, "
+            "and centrifugal casting speed."
+        ),
+    },
+    "die-casting-injection-molding": {
+        "name": "Die casting and injection moulding",
+        "name_zh": "压铸与注塑",
+        "description": (
+            "Gate area and fill time, clamping force, shot sleeve and pressure-flow diagram, cooling time "
+            "and cooling water, shot size, melt pressure drop and runner balance, cavity size, ejection "
+            "force and support plates."
+        ),
+    },
+    "polymer-composite-forming": {
+        "name": "Plastics forming and composites",
+        "name_zh": "塑料成型与复合材料",
+        "description": (
+            "Sheet heating and draw ratio in thermoforming, extruder output, blow moulding, compression "
+            "moulding, equivalent cure time, fibre volume of laminates and resin infusion."
+        ),
+    },
+    "additive-manufacturing": {
+        "name": "Additive manufacturing",
+        "name_zh": "增材制造",
+        "description": (
+            "Energy density, build time, powder use and part cost of powder bed fusion, and flow and "
+            "print time of filament printing."
+        ),
+    },
 }
 
 MANUFACTURING_SYMBOLS = {
@@ -1935,6 +1969,526 @@ MANUFACTURING = {
             r"D_r = \frac{\rho}{\rho_t}, \quad P = 1 - D_r",
             r"P_o = \frac{(m_w - m_d) \rho}{\rho_l m_d}, \quad P_c = P - P_o",
             r"\varphi_1 = \frac{w_1/\rho_1}{\sum w_i/\rho_i}",
+        ],
+    },
+    "mechanical/Y-7001": {
+        "group": "sand-casting",
+        "slug": "y-7001-solidification-time-modulus",
+        "featured_case": "Y-7001-V1",
+        "guidance": (
+            "Use this to compare sections of a casting: the one with the largest modulus freezes last and "
+            "needs the riser. Take the mould constant from a trial in the own foundry."
+        ),
+        "formulas_latex": [
+            r"M = \frac{V}{A}",
+            r"t_s = B_u M^2",
+            r"B_u = \frac{t_1}{M_1^2}",
+        ],
+    },
+    "mechanical/Y-7002": {
+        "group": "sand-casting",
+        "slug": "y-7002-steel-casting-feeding-distance",
+        "featured_case": "Y-7002-V1",
+        "guidance": (
+            "Use this to place risers and chills on steel plates, rings and bars. If the length to feed "
+            "is longer than the result, add a riser or a chill or pad the section toward the riser."
+        ),
+        "formulas_latex": [
+            r"f_0 = -4.29 \cdot 10^{-4} x^4 + 0.01741 x^3 - 0.2661 x^2 + 1.991 x + 1.97, \quad x = \frac{W}{T}",
+            r"FD = f_0 C_t T",
+            r"L_s = \sqrt{\left(\frac{D_R}{2} + FD\right)^2 - \frac{W^2}{4}} - \frac{D_R}{2}",
+        ],
+    },
+    "mechanical/Y-7003": {
+        "group": "sand-casting",
+        "slug": "y-7003-steel-riser-size",
+        "featured_case": "Y-7003-V1",
+        "guidance": (
+            "Use this after the casting has been divided into the parts that each riser feeds. The riser "
+            "must also freeze later than the section, which Y-7005 checks with the modulus."
+        ),
+        "formulas_latex": [
+            r"SF = \frac{L + W}{T}",
+            r"q_V = \frac{V_R}{V_C} = 2.51 SF^{-0.74}",
+            r"D_R = \left(\frac{4 V_R}{\pi h_r}\right)^{1/3}, \quad H_R = h_r D_R",
+        ],
+    },
+    "mechanical/Y-7005": {
+        "group": "sand-casting",
+        "slug": "y-7005-riser-modulus-shrinkage-volume",
+        "featured_case": "Y-7005-V1",
+        "guidance": (
+            "Use this for any metal when shrinkage and feed share are known. Chunky castings are governed "
+            "by the metal needed, plates by the modulus."
+        ),
+        "formulas_latex": [
+            r"M_R = \frac{D_R h_r}{4 h_r + j}",
+            r"D_1 = k_M M_C \frac{4 h_r + j}{h_r}",
+            r"V_R \ge \frac{\beta V_C}{\varepsilon_f - \beta}, \quad D_2 = \left(\frac{4 V_R}{\pi h_r}\right)^{1/3}",
+        ],
+    },
+    "mechanical/Y-7006": {
+        "group": "sand-casting",
+        "slug": "y-7006-sprue-taper-pouring-speed",
+        "featured_case": "Y-7006-V1",
+        "guidance": (
+            "Use this to shape a sprue that stays full and draws in no air. The foot is the choke of an "
+            "unpressurised system."
+        ),
+        "formulas_latex": [
+            r"Q = \frac{m}{\rho t}",
+            r"v_t = c \sqrt{2 g h_b}, \quad v_f = c \sqrt{2 g (h_b + h_s)}",
+            r"A = \frac{Q}{v}, \quad R_A = \sqrt{\frac{h_b + h_s}{h_b}}",
+            r"Re = \frac{v_f D_f}{\nu}",
+        ],
+    },
+    "mechanical/Y-7007": {
+        "group": "sand-casting",
+        "slug": "y-7007-choke-area-gating-ratio",
+        "featured_case": "Y-7007-V1",
+        "guidance": (
+            "Use this to size sprue, runners and gates together. A ratio whose last number is the "
+            "smallest gives a pressurised system, a ratio that grows toward the gates a calm one."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{\sqrt{H_e}} = \frac{1 - p/c_h}{\sqrt{H}} + \frac{2 (\sqrt{H} - \sqrt{H - p})}{c_h}",
+            r"A_c = \frac{m}{\rho t c \sqrt{2 g H_e}}",
+            r"A_i = A_c \frac{r_i}{\min(r_s, r_r, r_g)}",
+        ],
+    },
+    "mechanical/Y-7009": {
+        "group": "sand-casting",
+        "slug": "y-7009-cope-lifting-force-weights",
+        "featured_case": "Y-7009-V1",
+        "guidance": (
+            "Use this before pouring any mould with a large flat top. Set the weights before the first "
+            "metal is poured and leave them until the casting has a solid shell."
+        ),
+        "formulas_latex": [
+            r"p = \rho g h, \quad F = k_d p A + F_k",
+            r"m_w = \max\left(0, \frac{S F}{g} - m_k\right)",
+        ],
+    },
+    "mechanical/Y-7010": {
+        "group": "sand-casting",
+        "slug": "y-7010-core-buoyancy-chaplets",
+        "featured_case": "Y-7010-V1",
+        "guidance": (
+            "Use this for long or heavy cores in iron and steel castings. The net lift also acts on the "
+            "cope, so carry it on to Y-7009."
+        ),
+        "formulas_latex": [
+            r"F_b = \rho g V_i, \quad F_k = F_b - \rho_k g V_k",
+            r"F_r = \max(0, F_k - p_a A_p), \quad n = \left\lceil \frac{F_r}{F_1} \right\rceil",
+        ],
+    },
+    "mechanical/Y-7011": {
+        "group": "sand-casting",
+        "slug": "y-7011-pattern-size-shrinkage-allowance",
+        "featured_case": "Y-7011-V1",
+        "guidance": (
+            "Use this when a pattern or core box is drawn from the finished part. Measure the first "
+            "casting and correct the contraction for the next pattern of the same kind."
+        ),
+        "formulas_latex": [
+            r"L_c = L \pm n z",
+            r"L_p = f L_c, \quad f = (1 + s)(1 + s_2) \text{ or } \frac{1}{(1 - s)(1 - s_2)}",
+            r"L_w = L_p \pm 2 h \tan \varphi",
+        ],
+    },
+    "mechanical/Y-7012": {
+        "group": "sand-casting",
+        "slug": "y-7012-casting-yield-charge",
+        "featured_case": "Y-7012-V1",
+        "guidance": (
+            "Use this to plan a heat and to compare gating variants. A few percent more yield often save "
+            "more than a cheaper charge."
+        ),
+        "formulas_latex": [
+            r"m_m = n m_c + m_r + m_g, \quad Y_c = \frac{n m_c}{m_m}",
+            r"n_m = \left\lceil \frac{N}{n (1 - a)} \right\rceil",
+            r"m_s = \frac{n_m m_m}{1 - q}, \quad m_e = \frac{m_s}{1 - l}",
+            r"c = \frac{\sum x_i c_i y_i}{1 - l}, \quad p = \sum x_i p_i",
+        ],
+    },
+    "mechanical/Y-7013": {
+        "group": "sand-casting",
+        "slug": "y-7013-centrifugal-casting-speed",
+        "featured_case": "Y-7013-V1",
+        "guidance": (
+            "Use this to set the speed of a pipe, bush or ring casting machine. Too little speed lets the "
+            "metal slip, too much tears the first thin shell."
+        ),
+        "formulas_latex": [
+            r"\omega = \sqrt{\frac{G g}{r}}, \quad N = \frac{60 \omega}{2 \pi}",
+            r"p = \frac{\rho \omega^2 (D_o^2 - D_i^2)}{8}",
+            r"D_t^2 = D_i^2 + \frac{8 g L}{\omega^2}",
+        ],
+    },
+    "mechanical/Y-7101": {
+        "group": "die-casting-injection-molding",
+        "slug": "y-7101-die-casting-gate-area",
+        "featured_case": "Y-7101-V1",
+        "guidance": (
+            "Use this at the start of the die design. Then check with the pressure-flow diagram whether "
+            "the machine reaches the gate speed with this area."
+        ),
+        "formulas_latex": [
+            r"A = \frac{V}{v_g t}",
+            r"x = v_g t, \quad Q = \frac{V}{t}, \quad b_g = \frac{A}{s_g}",
+        ],
+    },
+    "mechanical/Y-7103": {
+        "group": "die-casting-injection-molding",
+        "slug": "y-7103-mold-clamping-force",
+        "featured_case": "Y-7103-V1",
+        "guidance": (
+            "Use this to choose the machine. The cavity pressure comes from a trial, a simulation or the "
+            "maker of the material."
+        ),
+        "formulas_latex": [
+            r"F_o = p (n A_c + A_r) + p A_s \tan \alpha",
+            r"F_c = k F_o",
+        ],
+    },
+    "mechanical/Y-7104": {
+        "group": "die-casting-injection-molding",
+        "slug": "y-7104-shot-sleeve-fill-speed",
+        "featured_case": "Y-7104-V1",
+        "guidance": (
+            "Use this for the first setting of the slow phase on a cold chamber machine. Then change the "
+            "speed in small steps and look at the porosity."
+        ),
+        "formulas_latex": [
+            r"\varphi_f = \frac{4 V}{\pi D^2 L}",
+            r"v_c = \int_{h_0}^{D} \sqrt{\frac{g b}{A}} \, dh",
+            r"s = L (1 - \varphi_f)",
+        ],
+    },
+    "mechanical/Y-7105": {
+        "group": "die-casting-injection-molding",
+        "slug": "y-7105-pq2-diagram-operating-point",
+        "featured_case": "Y-7105-V1",
+        "guidance": (
+            "Use this to match gate, plunger and machine. If the gate speed is too low, a smaller plunger "
+            "raises the pressure and a larger one the flow."
+        ),
+        "formulas_latex": [
+            r"p_s = p_a \left(\frac{D_h}{D_p}\right)^2, \quad Q_m = k_v v_d \frac{\pi D_p^2}{4}",
+            r"p = p_s \left(1 - \frac{Q^2}{Q_m^2}\right)",
+            r"p = \frac{\rho}{2} \left(\frac{Q}{c_d A_g}\right)^2",
+            r"A_o = \frac{Q_m}{c_d} \sqrt{\frac{\rho}{4 p_s}}",
+        ],
+    },
+    "mechanical/Y-7106": {
+        "group": "die-casting-injection-molding",
+        "slug": "y-7106-die-heat-balance-cycle",
+        "featured_case": "Y-7106-V1",
+        "guidance": (
+            "Use this to see whether the cooling allows the wanted cycle, and how much a longer channel "
+            "or more spray would bring."
+        ),
+        "formulas_latex": [
+            r"E = m (c (T_m - T_e) + h_l)",
+            r"P_c = \alpha_w \pi d l (T_w - T_c)",
+            r"t_m = \frac{E - E_s}{P_c + P_a}",
+        ],
+    },
+    "mechanical/Y-7202": {
+        "group": "die-casting-injection-molding",
+        "slug": "y-7202-injection-mold-cooling-time",
+        "featured_case": "Y-7202-V1",
+        "guidance": (
+            "Use this for the longest part of the moulding cycle. Half the wall thickness needs only a "
+            "quarter of the time."
+        ),
+        "formulas_latex": [
+            r"\Theta = \frac{T_e - T_w}{T_m - T_w}",
+            r"t = \frac{s^2}{\pi^2 a} \ln \frac{C}{\Theta}, \quad C = \frac{4}{\pi} \text{ or } \frac{8}{\pi^2}",
+            r"t = \frac{s^2}{4 \cdot 2.4048^2 a} \ln \frac{C}{\Theta}, \quad C = 1.602 \text{ or } 0.6917",
+        ],
+    },
+    "mechanical/Y-7203": {
+        "group": "die-casting-injection-molding",
+        "slug": "y-7203-shot-size-residence-time",
+        "featured_case": "Y-7203-V1",
+        "guidance": (
+            "Use this to see whether a mould suits the injection unit. A small shot in a large barrel "
+            "overheats the plastic."
+        ),
+        "formulas_latex": [
+            r"m_s = n m_p + m_r, \quad V_s = \frac{m_s}{\rho_m}",
+            r"s = \frac{4 V_s}{\pi D^2 (1 - l_b)}, \quad s_d = s + s_c",
+            r"t_r = \frac{m_b}{m_s} t_c",
+        ],
+    },
+    "mechanical/Y-7204": {
+        "group": "die-casting-injection-molding",
+        "slug": "y-7204-melt-pressure-drop-runner",
+        "featured_case": "Y-7204-V1",
+        "guidance": (
+            "Use this for each part of the way from the nozzle to the end of the cavity and add the "
+            "pressures. Take the viscosity near the shear rate that comes out."
+        ),
+        "formulas_latex": [
+            r"\gamma_w = \frac{3 n + 1}{4 n} \frac{32 Q}{\pi s^3}, \quad \Delta p = \frac{4 L \tau_w}{s}",
+            r"\gamma_w = \frac{2 n + 1}{3 n} \frac{6 Q}{W s^2}, \quad \Delta p = \frac{2 L \tau_w}{s}",
+            r"\tau_w = \eta_w \gamma_w, \quad \eta_w = \eta_r \left(\frac{\gamma_w}{\gamma_r}\right)^{n - 1}",
+        ],
+    },
+    "mechanical/Y-7205": {
+        "group": "die-casting-injection-molding",
+        "slug": "y-7205-runner-balance-two-branches",
+        "featured_case": "Y-7205-V1",
+        "guidance": (
+            "Use this when cavities lie at different distances from the sprue or have different volumes. "
+            "Drill the shorter branches smaller at first and open them after the first shots."
+        ),
+        "formulas_latex": [
+            r"\Delta p \sim \frac{L Q^n}{d^{m_d}}, \quad m_d = 3 n + 1",
+            r"d_2 = d_1 \left(\frac{L_2}{L_1} q^n\right)^{1/m_d}",
+            r"q_u = \left(\frac{L_1}{L_2}\right)^{1/n}",
+        ],
+    },
+    "mechanical/Y-7207": {
+        "group": "die-casting-injection-molding",
+        "slug": "y-7207-mold-cooling-water-flow",
+        "featured_case": "Y-7207-V1",
+        "guidance": (
+            "Use this to choose the temperature control unit and to see whether circuits may be put in "
+            "series. A small rise keeps the mould even."
+        ),
+        "formulas_latex": [
+            r"P = \frac{m_s \Delta h (1 - x_o)}{t_c}",
+            r"Q = \frac{P}{\rho c_w \Delta T}",
+            r"Re = \frac{4 Q}{\pi d \nu n}, \quad Q_t = \frac{4000 \pi d \nu n}{4}",
+        ],
+    },
+    "mechanical/Y-7208": {
+        "group": "die-casting-injection-molding",
+        "slug": "y-7208-cavity-size-plastic-shrinkage",
+        "featured_case": "Y-7208-V1",
+        "guidance": (
+            "Use this before steel is cut. If the tolerance is used up, agree a wider one or choose a "
+            "plastic with less spread."
+        ),
+        "formulas_latex": [
+            r"s_m = \frac{s_1 + s_2}{2}, \quad L_m = \frac{L}{1 - s_m}",
+            r"L_1 = \left(L_m - \frac{T_m}{2}\right) (1 - s_2), \quad L_2 = \left(L_m + \frac{T_m}{2}\right) (1 - s_1)",
+            r"\Delta L = L_m (s_2 - s_1) + T_m (1 - s_m)",
+        ],
+    },
+    "mechanical/Y-7209": {
+        "group": "die-casting-injection-molding",
+        "slug": "y-7209-ejection-force-ejector-pins",
+        "featured_case": "Y-7209-V1",
+        "guidance": (
+            "Use this to see how many pins a deep cup or sleeve needs and whether they would mark it. "
+            "More draft helps more than more pins."
+        ),
+        "formulas_latex": [
+            r"\sigma_t = \frac{E s}{1 - \nu}",
+            r"F_g = 2 \pi \sigma_t t L \frac{\mu - \tan \varphi}{1 + \mu \tan \varphi}",
+            r"p_c = \frac{2 \sigma_t t}{d (1 + \mu \tan \varphi)}, \quad \varphi_0 = \arctan \mu",
+            r"F = F_g + p_v \frac{\pi d^2}{4}",
+        ],
+    },
+    "mechanical/Y-7210": {
+        "group": "die-casting-injection-molding",
+        "slug": "y-7210-mold-support-plate-deflection",
+        "featured_case": "Y-7210-V1",
+        "guidance": (
+            "Use this to keep the parting plane closed so no flash forms. The deflection allowed is less "
+            "than the gap that the plastic or the metal can enter."
+        ),
+        "formulas_latex": [
+            r"F = p A",
+            r"f = \frac{F (8 L^3 - 4 L l_c^2 + l_c^3)}{384 E I}, \quad I = \frac{B h^3}{12}",
+            r"\sigma_b = \frac{6}{B h^2} \frac{F}{4} \left(L - \frac{l_c}{2}\right), \quad h_n = h \left(\frac{f}{f_a}\right)^{1/3}",
+        ],
+    },
+    "mechanical/Y-7301": {
+        "group": "polymer-composite-forming",
+        "slug": "y-7301-thermoforming-heating-time",
+        "featured_case": "Y-7301-V1",
+        "guidance": (
+            "Use this for the first setting of the oven. Compare the lag with the forming window of the "
+            "plastic; if it is too large, give the sheet time to even out."
+        ),
+        "formulas_latex": [
+            r"\tau = \frac{\rho c t (T_f - T_0)}{n q}",
+            r"\tau = \frac{\rho c t}{n \varepsilon_e \sigma} \left[\Phi(T_f) - \Phi(T_0)\right], \quad \Phi(T) = \frac{\ln \frac{T_h + T}{T_h - T} + 2 \arctan \frac{T}{T_h}}{4 T_h^3}",
+            r"\Delta T_m = \frac{q_1 t}{2 \lambda} \text{ or } \frac{q_1 t}{4 \lambda}",
+        ],
+    },
+    "mechanical/Y-7302": {
+        "group": "polymer-composite-forming",
+        "slug": "y-7302-thermoforming-draw-ratio-thickness",
+        "featured_case": "Y-7302-V1",
+        "guidance": (
+            "Use this to choose the sheet for a new part and then check the thinnest corner on the first samples."
+        ),
+        "formulas_latex": [
+            r"R_A = \frac{A}{A_0}, \quad t_m = \frac{t_0}{R_A}",
+            r"A = L W + 2 H (L + W)",
+            r"A = \frac{\pi D_b^2}{4} + \frac{\pi}{2} (D + D_b) \sqrt{H^2 + \frac{(D - D_b)^2}{4}}",
+            r"A = \pi \left(\frac{D^2}{4} + H^2\right)",
+        ],
+    },
+    "mechanical/Y-7303": {
+        "group": "polymer-composite-forming",
+        "slug": "y-7303-screw-extruder-output",
+        "featured_case": "Y-7303-V1",
+        "guidance": (
+            "Use this to see how output reacts to speed, channel depth and die. A shallow screw is less "
+            "sensitive to the pressure of the die."
+        ),
+        "formulas_latex": [
+            r"Q = Q_d - Q_p, \quad Q_d = \frac{\pi^2 D^2 N h \sin \varphi \cos \varphi}{2}",
+            r"Q_p = \frac{\pi D h^3 \sin^2 \varphi \, p}{12 \eta L}",
+            r"Q = \frac{\pi d^4 p}{128 \eta l}",
+            r"\gamma = \frac{\pi D N}{h}",
+        ],
+    },
+    "mechanical/Y-7304": {
+        "group": "polymer-composite-forming",
+        "slug": "y-7304-blow-molding-parison-wall",
+        "featured_case": "Y-7304-V1",
+        "guidance": (
+            "Use this to choose die and mandrel for a bottle or a canister. Program the gap along the "
+            "length for bodies that are not cylindrical."
+        ),
+        "formulas_latex": [
+            r"D_p = B_d D_d, \quad t_p = B_t t_d, \quad B = \frac{D_m}{D_p}",
+            r"t (D_m - t) = t_p (D_p - t_p)",
+            r"p = \frac{2 \sigma_m t}{D_m}",
+        ],
+    },
+    "mechanical/Y-7305": {
+        "group": "polymer-composite-forming",
+        "slug": "y-7305-compression-molding-force-time",
+        "featured_case": "Y-7305-V1",
+        "guidance": (
+            "Use this to see how strongly the last tenths of a millimetre control the force. Halving the "
+            "thickness needs 32 times the force at the same speed."
+        ),
+        "formulas_latex": [
+            r"F = \frac{3 \eta V^2 v}{2 \pi h^5}",
+            r"t = \frac{3 \eta V^2}{8 \pi F} \left(\frac{1}{h_1^4} - \frac{1}{h_0^4}\right)",
+            r"D = \sqrt{\frac{4 V}{\pi h_1}}, \quad p_m = \frac{4 F}{\pi D^2}, \quad p_{max} = 2 p_m",
+        ],
+    },
+    "mechanical/Y-7306": {
+        "group": "polymer-composite-forming",
+        "slug": "y-7306-rubber-cure-time-equivalent",
+        "featured_case": "Y-7306-V1",
+        "guidance": (
+            "Use this to carry a rheometer result to the press temperature or to judge the cure in the "
+            "middle of a thick part."
+        ),
+        "formulas_latex": [
+            r"k_r = \exp\left(\frac{E_a}{R} \left(\frac{1}{T_1} - \frac{1}{T_2}\right)\right), \quad t_2 = \frac{t_1}{k_r}",
+            r"t_e = \sum t_i \exp\left(\frac{E_a}{R} \left(\frac{1}{T_1} - \frac{1}{T_i}\right)\right), \quad S = \frac{t_e}{t_1}",
+        ],
+    },
+    "mechanical/Y-7307": {
+        "group": "polymer-composite-forming",
+        "slug": "y-7307-fibre-volume-laminate-thickness",
+        "featured_case": "Y-7307-V1",
+        "guidance": (
+            "Use this to plan layers for a thickness and to order resin. Weighing the finished part gives "
+            "the density and with it a quick check of the fibre share."
+        ),
+        "formulas_latex": [
+            r"\varphi_f = \frac{n W_f}{\rho_f t_l}",
+            r"\psi_f = \frac{\varphi_f \rho_f}{\rho_l}, \quad \rho_l = \varphi_f \rho_f + (1 - \varphi_f - v_v) \rho_r",
+            r"m_r = (1 + w) A t_l (1 - \varphi_f - v_v) \rho_r",
+        ],
+    },
+    "mechanical/Y-7308": {
+        "group": "polymer-composite-forming",
+        "slug": "y-7308-resin-transfer-fill-time",
+        "featured_case": "Y-7308-V1",
+        "guidance": (
+            "Use this to choose the distance of the inlet lines. The time grows with the square of the "
+            "distance, so a second line in the middle cuts it to a quarter."
+        ),
+        "formulas_latex": [
+            r"t = \frac{\varepsilon_p \eta L^2}{2 K \Delta p}",
+            r"t = \frac{\varepsilon_p \eta}{K \Delta p} \left(\frac{L^2}{2} \ln \frac{L}{r_0} - \frac{L^2 - r_0^2}{4}\right)",
+            r"\varepsilon_p = 1 - V_f",
+        ],
+    },
+    "mechanical/Y-7401": {
+        "group": "additive-manufacturing",
+        "slug": "y-7401-laser-powder-energy-density",
+        "featured_case": "Y-7401-V1",
+        "guidance": (
+            "Use this to move a known set of parameters to another layer thickness or hatch. Keep power "
+            "and speed near tested values."
+        ),
+        "formulas_latex": [
+            r"E_v = \frac{P}{v h t}",
+            r"E_a = \frac{P}{v h}, \quad E_l = \frac{P}{v}",
+            r"B = n v h t, \quad x_m = \frac{\rho \Delta h}{E_v}",
+        ],
+    },
+    "mechanical/Y-7402": {
+        "group": "additive-manufacturing",
+        "slug": "y-7402-powder-bed-build-time",
+        "featured_case": "Y-7402-V1",
+        "guidance": (
+            "Use this for a quotation before the build is prepared. Turning a part flat lowers the number "
+            "of layers but often needs more supports."
+        ),
+        "formulas_latex": [
+            r"N = \left\lceil \frac{H}{t} \right\rceil, \quad T_r = N t_r",
+            r"T_h = \frac{n_p (V_p + V_s) (1 + j)}{n_l v_h h t}",
+            r"T_c = \frac{n_p n_c A_c}{n_l v_c t}",
+            r"T = T_h + T_c + T_r + t_0",
+        ],
+    },
+    "mechanical/Y-7403": {
+        "group": "additive-manufacturing",
+        "slug": "y-7403-additive-part-cost",
+        "featured_case": "Y-7403-V1",
+        "guidance": (
+            "Use this to compare printing with machining or casting and to see what drives the cost. For "
+            "metal it is nearly always the machine time."
+        ),
+        "formulas_latex": [
+            r"k_h = \frac{K_m / a + K_a}{h_a}",
+            r"K_1 = \frac{k_h T}{n (1 - f)}, \quad K_2 = \frac{m (1 + l) p_m}{1 - f}, \quad K_3 = \frac{P p_e T}{n (1 - f)}",
+            r"K_4 = w \left(\frac{t_b}{n (1 - f)} + t_p\right), \quad K = K_1 + K_2 + K_3 + K_4 + K_x",
+        ],
+    },
+    "mechanical/Y-7404": {
+        "group": "additive-manufacturing",
+        "slug": "y-7404-filament-printing-flow-time",
+        "featured_case": "Y-7404-V1",
+        "guidance": (
+            "Use this to see whether a wide nozzle or a fast one is worth it: when the hot end limits the "
+            "flow, only a stronger hot end makes the print faster."
+        ),
+        "formulas_latex": [
+            r"A_b = (w - h) h + \frac{\pi h^2}{4}, \quad Q = A_b v",
+            r"v_f = \frac{4 Q}{\pi d_f^2}",
+            r"V = V_w + x V_i, \quad T = \frac{V}{Q} (1 + j)",
+        ],
+    },
+    "mechanical/Y-7405": {
+        "group": "additive-manufacturing",
+        "slug": "y-7405-powder-use-support-waste",
+        "featured_case": "Y-7405-V1",
+        "guidance": (
+            "Use this to order powder and to plan the mixing of new and used powder. The mean number of "
+            "builds shows how old the stock becomes."
+        ),
+        "formulas_latex": [
+            r"m_s = m_p + V_s x_s \rho_s",
+            r"m_l = A H x_b \rho_s (1 + o)",
+            r"m_v = l (m_l - m_s), \quad \eta_p = \frac{m_p}{m_s + m_v}",
+            r"x_n = \frac{m_s + m_v}{m_l}, \quad n_m = \frac{1}{x_n}",
         ],
     },
 }

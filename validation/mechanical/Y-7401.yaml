@@ -1,0 +1,115 @@
+calculation: mechanical/Y-7401
+cases:
+- id: Y-7401-V1
+  title: 200 W at 800 mm/s
+  kind: hand_calculation
+  source: 0.25 J/mm, 2.5 J/mm², 83.3 J/mm³; 2.4 mm³/s are 8.64 cm³/h.
+  inputs:
+    laser_power: 200 W
+    scan_speed: 800 mm/s
+    hatch_distance: 100 um
+    layer_thickness: 30 um
+  expect:
+    no_warnings: true
+    results:
+      line_energy:
+        value: 0.25
+        unit: J/mm
+        rel_tol: 1.0e-06
+      area_energy:
+        value: 2.5
+        unit: J/mm**2
+        rel_tol: 1.0e-06
+      volume_energy:
+        value: 83.3333333
+        unit: J/mm**3
+        rel_tol: 1.0e-06
+      build_rate:
+        value: 8.64
+        unit: cm**3/hour
+        rel_tol: 1.0e-06
+- id: Y-7401-V2
+  title: Four lasers, melting heat of steel
+  kind: hand_calculation
+  source: 7.9 g/cm³ with 1300 kJ/kg need 10.27 J/mm³.
+  inputs:
+    laser_power: 200 W
+    scan_speed: 800 mm/s
+    hatch_distance: 100 um
+    layer_thickness: 30 um
+    lasers: 4
+    density: 7.9 g/cm**3
+    melting_heat: 1300 kJ/kg
+    spot_diameter: 80 um
+  expect:
+    no_warnings: true
+    results:
+      build_rate:
+        value: 34.56
+        unit: cm**3/hour
+        rel_tol: 1.0e-06
+      melting_share:
+        value: 12.324
+        unit: percent
+        rel_tol: 1.0e-06
+      overlap:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7401-V3
+  title: Too little energy
+  kind: hand_calculation
+  source: '20 W: 8.33 J/mm³ are less than 10.27.'
+  inputs:
+    laser_power: 20 W
+    scan_speed: 800 mm/s
+    hatch_distance: 100 um
+    layer_thickness: 30 um
+    density: 7.9 g/cm**3
+    melting_heat: 1300 kJ/kg
+  expect:
+    warnings:
+    - not_enough_energy
+    results:
+      melting_share:
+        value: 123.24
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-7401-B1
+  title: Spot equal to the hatch distance
+  kind: boundary
+  source: The lines just touch.
+  inputs:
+    laser_power: 200 W
+    scan_speed: 800 mm/s
+    hatch_distance: 100 um
+    layer_thickness: 30 um
+    spot_diameter: 100 um
+  expect:
+    no_warnings: true
+    results:
+      overlap:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7401-R1
+  title: Density without melting heat
+  kind: reject
+  source: One of the two is missing.
+  inputs:
+    laser_power: 200 W
+    scan_speed: 800 mm/s
+    hatch_distance: 100 um
+    layer_thickness: 30 um
+    density: 7.9 g/cm**3
+  expect_error: missing_input
+- id: Y-7401-R2
+  title: No layer
+  kind: reject
+  source: 0 µm.
+  inputs:
+    laser_power: 200 W
+    scan_speed: 800 mm/s
+    hatch_distance: 100 um
+    layer_thickness: 0 um
+  expect_error: out_of_scope

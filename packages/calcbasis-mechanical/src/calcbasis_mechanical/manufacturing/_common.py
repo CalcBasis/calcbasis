@@ -643,3 +643,136 @@ def spring_curvature(curvature: float, limit: float) -> float:
 def growth(x: float) -> float:
     """(eˣ − 1)/x, also for small x."""
     return math.expm1(x) / x if x else 1.0
+
+
+IOWA_RED = Source(
+    title="Feeding & Risering Guidelines for Steel Castings (2001)",
+    publisher="Steel Founders' Society of America; University of Iowa",
+    license_status="method_cited",
+    section="Shape factor, riser volume (equations 7 and 8), multipliers (equation 6 and table), chills",
+    url="https://beckermann.lab.uiowa.edu/sites/beckermann.lab.uiowa.edu/files/2023-10/redbook.pdf",
+    note="Read as extracted text. The riser equations 7 and 8 agree with each other (4/π·2.51 = 3.20).",
+)
+IOWA_FEED = Source(
+    title="Development of new feeding-distance rules using casting simulation, part II: the new rules",
+    publisher="S. Ou, K. D. Carlson, R. A. Hardin, C. Beckermann, University of Iowa",
+    license_status="method_cited",
+    section="Equations A1 to A3, equations 3 to 6, table I",
+    url="https://beckermann.lab.uiowa.edu/sites/beckermann.lab.uiowa.edu/files/2023-10/FeedingPart2.pdf",
+    note="Read as extracted text with damaged signs. The polynomials used here give the values that the text "
+    "states: 3.7 and 9.0 for the feeding distance, 2.05 and 4.2 for the end zone, 1.65 (1.63 here) and 3.05 for the "
+    "riser zone.",
+)
+NPTEL_CAST = Source(
+    title="NPTEL course 112107144, Metal Casting, lectures 13 and 14: gating system",
+    publisher="Indian Institute of Technology Roorkee",
+    license_status="method_cited",
+    section="Reynolds number, Bernoulli's equation, pressurised and unpressurised gating",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112107144/metalcasting/lecture13%2614.htm",
+    note="Used for the limit of 2000 between smooth and turbulent flow and for the two kinds of gating.",
+)
+GATE_REPORT = Source(
+    title="Report AD1098841 on the design of high pressure die castings",
+    publisher="Defense Technical Information Center",
+    license_status="method_cited",
+    section="Equations 3 and 4",
+    url="https://apps.dtic.mil/sti/pdfs/AD1098841.pdf",
+    note="Read as extracted text for the gate area V/(v·t) and the flow distance v·t. The time itself is an input here.",
+)
+
+
+def _mit_lecture(title: str, path: str, section: str, note: str) -> Source:
+    return Source(
+        title=title,
+        publisher="Massachusetts Institute of Technology, course 2.810",
+        license_status="method_cited",
+        section=section,
+        url="https://web.mit.edu/course/2/2.810/www/files/lectures/" + path,
+        note=note,
+    )
+
+
+MIT_MOLD = _mit_lecture(
+    "Lecture 8: injection molding (2019)",
+    "lec8-injection-molding-2019.pdf",
+    "Clamp force, heat transfer in a slab",
+    "Clamping force as pressure times projected area; cooling as one-dimensional conduction with fixed wall temperature.",
+)
+MIT_THERMO = _mit_lecture(
+    "Lecture 10: thermoforming (2019)",
+    "lec10-thermoforming-2019.pdf",
+    "Heating time estimate",
+    "Used for the balance of heat flux and stored heat. Its example (1.59 mm, 160 K, 3 kW/m²) prints 148 s; its own "
+    "data give 138 s.",
+)
+COOLING = _own(
+    "Solidification time and modulus",
+    "The mould takes up heat in proportion to the surface and to the root of time (Chvorinov), so the time goes with "
+    "the square of volume over surface.",
+)
+RISER_BALANCE = _own(
+    "Riser that freezes last and holds enough metal",
+    "Modulus of a round riser from its surfaces, and a volume balance of the shrinkage of casting and riser.",
+)
+HYDRAULICS = _own("Flow of a liquid from a height", "Bernoulli's equation and constant flow, with a given loss factor.")
+HYDROSTATIC = _own(
+    "Pressure of a liquid at rest", "Pressure grows with depth; the lift is the weight of the metal displaced."
+)
+SHRINKAGE = _own(
+    "Linear contraction", "Every length changes by the same share, which is counted from the mould or from the part."
+)
+MASS_BALANCE = _own("Mass balance", "What goes in is what comes out plus the losses given.")
+ROTATION = _own("Liquid in a rotating mould", "Balance of a ring of liquid under centrifugal force and gravity.")
+FORCE_AREA = _own("Pressure times area", "The pressure in the cavity acts on the area projected on the parting plane.")
+SHALLOW_WAVE = _own(
+    "Wave in front of a shot plunger",
+    "Shallow water in a round channel that is partly full, one wave without friction. The plunger is as fast as the "
+    "metal behind a wave that just reaches the top of the sleeve.",
+)
+PQ_LINE = _own(
+    "Injection cylinder and gate",
+    "The pressure on the metal falls with the square of the flow through the valve; the pressure at the gate rises "
+    "with the square of the flow (Bernoulli).",
+)
+HEAT_BALANCE = _own(
+    "Heat balance of one cycle", "All heat of the shot leaves through the cooling and the other losses given."
+)
+CONDUCTION = _own(
+    "Cooling of a plate or a round bar",
+    "First term of the series for one-dimensional conduction with the surface at the temperature of the mould.",
+)
+POWER_LAW = _own(
+    "Flow of a power-law fluid",
+    "Steady flow in a long round channel or wide slot, viscosity η = η_r·(γ/γ_r)^(n−1), no slip at the wall.",
+)
+GRIP = _own(
+    "Part shrunk on a core", "Hoop tension of a thin wall that cannot shrink, balanced with friction on a tapered core."
+)
+BEAM = _own("Bending of a beam on two supports", "Even load over the middle part of the span.")
+RADIATION = _own(
+    "Heating of a sheet by radiation",
+    "Net radiation between two surfaces with one common emissivity; the sheet has one mean temperature.",
+)
+STRETCH = _own("Stretching of a sheet at constant volume", "The mean thickness falls as the surface grows.")
+SCREW_FLOW = _own(
+    "Drag and pressure flow in a screw channel",
+    "Newtonian melt in a shallow channel between parallel plates, no leakage over the flights.",
+)
+SQUEEZE = _own("Squeeze flow between two plates", "Newtonian disc without slip, with constant volume (Stefan).")
+ARRHENIUS = _own(
+    "Time and temperature of a reaction", "The rate follows the Arrhenius equation with one activation energy."
+)
+LAMINATE = _own("Volumes of fibre, resin and voids", "The masses and densities of the parts add up to the laminate.")
+DARCY = _own("Flow through a fibre bed", "Darcy's law with a sharp front and constant permeability and viscosity.")
+LAYERS = _own("Time and volume of a layered build", "Sum of exposure, contour, layer change and fixed times.")
+BUILD_COST = _own("Cost of a build", "Machine time, material, energy and labour are shared by the good parts.")
+BEAD = _own("Section of a printed bead", "The volume through the nozzle is the volume of the bead.")
+ENERGY = _own("Energy per volume of a scanned layer", "Laser power over the volume swept in the same time.")
+
+
+def cylinder_surface(diameter: float, length: float) -> float:
+    return math.pi * diameter * length + 0.5 * math.pi * diameter**2
+
+
+def round_area(diameter: float) -> float:
+    return 0.25 * math.pi * diameter**2

@@ -1,0 +1,119 @@
+calculation: mechanical/Y-7001
+cases:
+- id: Y-7001-V1
+  title: Plate
+  kind: hand_calculation
+  source: '100 x 100 x 20 mm: 200 cm³ over 280 cm² is 0.714 cm; with B = 2 min/cm² 1.02 min.'
+  inputs:
+    shape: block
+    length: 100 mm
+    width: 100 mm
+    thickness: 20 mm
+    mold_constant: 2 min/cm**2
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 200.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+      cooling_surface:
+        value: 280.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      modulus:
+        value: 0.714285714
+        unit: cm
+        rel_tol: 1.0e-06
+      time:
+        value: 1.02040816
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-7001-V2
+  title: Cylinder with a trial casting
+  kind: hand_calculation
+  source: '60 mm wide and 90 mm high: M = D·H/(4·H + 2·D). A trial with 1 cm took 2.5 min.'
+  inputs:
+    shape: cylinder
+    diameter: 60 mm
+    length: 90 mm
+    trial_modulus: 1 cm
+    trial_time: 2.5 min
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 1.125
+        unit: cm
+        rel_tol: 1.0e-06
+      time:
+        value: 3.1640625
+        unit: min
+        rel_tol: 1.0e-06
+      used_constant:
+        value: 2.5
+        unit: min/cm**2
+        rel_tol: 1.0e-06
+- id: Y-7001-V3
+  title: Cube with its foot covered
+  kind: hand_calculation
+  source: '50 mm cube, five faces cool: 125/125 = 1 cm.'
+  inputs:
+    shape: block
+    length: 50 mm
+    width: 50 mm
+    thickness: 50 mm
+    covered_surface: 25 cm**2
+    mold_constant: 3 min/cm**2
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 1.0
+        unit: cm
+        rel_tol: 1.0e-06
+      time:
+        value: 3.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-7001-B1
+  title: Ball, the body with the least surface
+  kind: boundary
+  source: Modulus D/6; entered as a shape and as a ball.
+  inputs:
+    shape: ball
+    diameter: 60 mm
+    mold_constant: 1 min/cm**2
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 1.0
+        unit: cm
+        rel_tol: 1.0e-06
+      time:
+        value: 1.0
+        unit: min
+        rel_tol: 1.0e-06
+      volume:
+        value: 113.097336
+        unit: cm**3
+        rel_tol: 1.0e-06
+- id: Y-7001-R1
+  title: Less surface than a ball
+  kind: reject
+  source: 1000 cm³ with 100 cm².
+  inputs:
+    shape: own
+    own_volume: 1000 cm**3
+    own_surface: 100 cm**2
+    mold_constant: 1 min/cm**2
+  expect_error: out_of_scope
+- id: Y-7001-R2
+  title: No mould constant
+  kind: reject
+  source: Neither a constant nor a trial.
+  inputs:
+    shape: ball
+    diameter: 60 mm
+  expect_error: missing_input

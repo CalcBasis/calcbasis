@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,204** in total: 4,529 open source, 675 closed source in the hosted service |
-| **Verification cases** | **31,489**: 2,205 from published literature, 12,148 hand calculations, 2,311 cross-checks, 6,580 boundary and 8,245 reject cases |
+| **Calculations** | **5,241** in total: 4,566 open source, 675 closed source in the hosted service |
+| **Verification cases** | **31,696**: 2,208 from published literature, 12,214 hand calculations, 2,352 cross-checks, 6,617 boundary and 8,305 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -866,7 +866,7 @@ Timber follows.
 </details>
 
 <details>
-<summary><b>🛠️ Machining and manufacturing</b> · 114 open, more being added</summary>
+<summary><b>🛠️ Machining and manufacturing</b> · 151 open, more being added</summary>
 
 <br>
 
@@ -889,6 +889,10 @@ Timber follows.
 | [Forging and upsetting](https://calcbasis.com/calculations/mechanical/forging/) | 7 |
 | [Rolling, extrusion and wire drawing](https://calcbasis.com/calculations/mechanical/rolling-extrusion-drawing/) | 6 |
 | [Powder metallurgy](https://calcbasis.com/calculations/mechanical/powder-metallurgy/) | 4 |
+| [Sand and centrifugal casting](https://calcbasis.com/calculations/mechanical/sand-casting/) | 11 |
+| [Die casting and injection moulding](https://calcbasis.com/calculations/mechanical/die-casting-injection-molding/) | 13 |
+| [Plastics forming and composites](https://calcbasis.com/calculations/mechanical/polymer-composite-forming/) | 8 |
+| [Additive manufacturing](https://calcbasis.com/calculations/mechanical/additive-manufacturing/) | 5 |
 
 Spindle speed, feed and removal rate, torque and power against the limits of a spindle. Chip ratio and shear angle,
 Merchant's circle, cutting force from shear strength or hardness and from the specific cutting force. Cutting
@@ -902,6 +906,9 @@ clamping force of chucks and fixtures. Blanking and shearing force, clearance, s
 force, K-factor, flat length, springback, minimum bend radius. Blank size, force and number of draws in deep drawing,
 hole flanging, forming limits, three-roll plate bending, tube bending. Upsetting and die forging force, hammer blows, flat
 rolling, extrusion, wire drawing. Powder compaction, sintering shrinkage, porosity.
+Casting modulus, risers and gating, core buoyancy, casting yield, centrifugal casting. Die casting gates and the
+pressure-flow diagram, clamping force, mould cooling, melt pressure drop, ejection force. Thermoforming, extruder output,
+blow moulding, cure time, laminates and resin infusion. Energy density, build time and cost of additive manufacturing.
 
 </details>
 
@@ -1056,7 +1063,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,529 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,566 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

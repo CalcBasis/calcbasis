@@ -1,0 +1,14 @@
+---
+/** A closed mould with weights. Slots: F (lift), m (weights), h (head), A (projected area). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 255" role="img" aria-label="The liquid metal pushes the upper half of a mould up. Weights hold it down.">
+  <Defs />
+  <path d="M40 90 H420 V170 H40 Z M40 170 H420 V240 H40 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M80 90 V60 H140 V90 H122 V170 H160 V150 H380 V196 H98 V90 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="200" y="40" width="150" height="48" fill="#dde3e6" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="148" x2="230" y2="112" marker-end="url(#af)" /><line x1="310" y1="148" x2="310" y2="112" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none">{l.h && <line x1="178" y1="64" x2="178" y2="149" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.h && <path d="M142 64 H186" />}{l.A && <line x1="162" y1="214" x2="378" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.F} x={270} y={134} anchor="middle" /><Sym s={l.m} x={275} y={70} anchor="middle" /><Sym s={l.h} x={172} y={128} anchor="end" /><Sym s={l.A} x={270} y={232} anchor="middle" /></g>
+  <g class="note"><text x="52" y="110">cope</text><text x="52" y="230">drag</text></g>
+</svg>

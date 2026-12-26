@@ -30,6 +30,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'taper-work' | 'end-mill-beam' | 'drill-point' | 'countersink-cut' | 'tap-hole-thread' | 'thread-infeed' | 'three-wires' | 'broach-teeth' | 'hob-travel' | 'wheel-contact' | 'spark-pulses' | 'ecm-gap' | 'abrasive-jet'
   | 'tool-in-holder' | 'shaft-v-block' | 'two-pins-plate' | 'bore-on-mandrel' | 'chuck-jaws' | 'fixture-forces' | 'strap-clamp' | 'ring-in-jaws' | 'punch-and-die' | 'inclined-blade' | 'strip-of-parts' | 'staggered-discs' | 'air-bend-v-die' | 'bend-neutral-line' | 'springback-bend'
   | 'drawn-cup-section' | 'deep-draw-tool' | 'cup-redraws' | 'cup-ears' | 'hole-flange' | 'grid-circles' | 'three-roll-bender' | 'tube-bend-section' | 'tube-corner-lengths' | 'upset-cylinder' | 'friction-hill' | 'headed-bar' | 'closed-die-forging' | 'forging-hammer' | 'roll-bite' | 'extrusion-container' | 'wire-draw-die' | 'powder-press' | 'compact-wall-friction' | 'sintered-part-shrinkage'
+  | 'riser-on-plate' | 'sprue-gating' | 'cope-lift' | 'core-in-mould' | 'pattern-allowance' | 'centrifugal-mould' | 'mold-clamp' | 'shot-sleeve' | 'mould-cooling' | 'injection-unit' | 'melt-channel' | 'runner-branches' | 'sleeve-on-core' | 'support-plate' | 'sheet-heater' | 'thermoformed-part' | 'extruder-screw' | 'parison-blow' | 'squeeze-disc' | 'laminate-section' | 'resin-front' | 'laser-hatch' | 'printed-bead' | 'powder-bed'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
@@ -13441,5 +13442,160 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'sintered-part-shrinkage', title: 'Part before and after sintering',
     labels: { ld: 'l_d', ls: 'l_s', hg: 'h_g', hs: 'h_s' },
     caption: 'The die is made larger by the shrinkage. The height often shrinks by another share.',
+  },
+  'mechanical/Y-7002': {
+    figure: 'riser-on-plate', title: 'Riser and section to feed',
+    labels: { D: 'D_R', T: 'T', FD: 'FD' },
+    caption: 'Beyond the feeding distance the middle of the plate freezes before metal can reach it.',
+  },
+  'mechanical/Y-7003': {
+    figure: 'riser-on-plate', title: 'Riser on its section',
+    labels: { D: 'D_R', H: 'H_R', T: 'T' },
+    caption: 'The thinner the section for its length and width, the smaller the share of metal in the riser.',
+  },
+  'mechanical/Y-7005': {
+    figure: 'riser-on-plate', title: 'Top riser on a casting',
+    labels: { D: 'D_R', H: 'H_R' },
+    caption: 'The riser must freeze later than the casting and still hold enough liquid metal.',
+  },
+  'mechanical/Y-7006': {
+    figure: 'sprue-gating', title: 'Basin and tapered sprue',
+    labels: { hb: 'h_b', hs: 'h_s', At: 'A_t', Af: 'A_f' },
+    caption: 'The falling metal gets faster and thinner, so a sprue that stays full is narrower at its foot.',
+  },
+  'mechanical/Y-7007': {
+    figure: 'sprue-gating', title: 'Head and casting height',
+    labels: { H: 'H', ch: 'c_h', p: 'p' },
+    caption: 'The metal over the gate pushes back, so the head falls while the mould fills.',
+  },
+  'mechanical/Y-7009': {
+    figure: 'cope-lift', title: 'Forces on the cope',
+    labels: { F: 'F', m: 'm_w', h: 'h', A: 'A' },
+    caption: 'The metal lifts the cope with its pressure times the area seen from above.',
+  },
+  'mechanical/Y-7010': {
+    figure: 'core-in-mould', title: 'Core between its prints',
+    labels: { F: 'F_k', Fr: 'F_r', p: 'p' },
+    caption: 'The core is much lighter than the metal it displaces, so it is pushed up.',
+  },
+  'mechanical/Y-7011': {
+    figure: 'pattern-allowance', title: 'Part, casting and pattern',
+    labels: { L: 'L', Lc: 'L_c', Lp: 'L_p', z: 'z', ph: 'φ', h: 'h' },
+    caption: 'The dashed line is the pattern: contraction and draft are added to the raw casting.',
+  },
+  'mechanical/Y-7013': {
+    figure: 'centrifugal-mould', title: 'Rotating mould with level axis',
+    labels: { Do: 'D_o', Di: 'D_i', L: 'L', N: 'N' },
+    caption: 'The faster the mould turns, the more firmly the metal lies against its wall.',
+  },
+  'mechanical/Y-7103': {
+    figure: 'mold-clamp', title: 'Closed mould under pressure',
+    labels: { Fc: 'F_c', p: 'p', A: 'A_c' },
+    caption: 'The pressure on the projected area opens the mould; the machine must hold against it.',
+  },
+  'mechanical/Y-7104': {
+    figure: 'shot-sleeve', title: 'Cold chamber sleeve',
+    labels: { D: 'D', L: 'L', h0: 'h_0', v: 'v_c' },
+    caption: 'At the critical speed the wave just reaches the top of the sleeve and pushes the air out ahead.',
+  },
+  'mechanical/Y-7105': {
+    figure: 'shot-sleeve', title: 'Plunger and sleeve',
+    labels: { Dp: 'D_p', v: 'v_p' },
+    caption: 'A smaller plunger gives more pressure, a larger one more flow.',
+  },
+  'mechanical/Y-7106': {
+    figure: 'mould-cooling', title: 'Cooled die',
+    labels: { d: 'd', Tm: 'T_m', Tw: 'T_w' },
+    caption: 'In the steady state the channels, the spray and the air take away what each shot brings.',
+  },
+  'mechanical/Y-7202': {
+    figure: 'mould-cooling', title: 'Wall between mould halves',
+    labels: { s: 's', Tm: 'T_m', Tw: 'T_w' },
+    caption: 'The heat has to flow from the middle of the wall to the faces, so the time grows with the square of the thickness.',
+  },
+  'mechanical/Y-7203': {
+    figure: 'injection-unit', title: 'Screw drawn back for a shot',
+    labels: { D: 'D', s: 's', sc: 's_c', V: 'V_s' },
+    caption: 'The stroke of the screw pushes the melt into the mould; the cushion keeps the pressure up.',
+  },
+  'mechanical/Y-7204': {
+    figure: 'melt-channel', title: 'Speed across the channel',
+    labels: { s: 's', L: 'L', Q: 'Q', dp: 'Δ p', tw: 'τ_w' },
+    caption: 'Shear makes the melt thin near the wall, so its speed is nearly even in the middle.',
+  },
+  'mechanical/Y-7205': {
+    figure: 'runner-branches', title: 'Two branches from one sprue',
+    labels: { L1: 'L_1', L2: 'L_2', d1: 'd_1', d2: 'd_2' },
+    caption: 'The longer branch needs the larger diameter to fill in the same time.',
+  },
+  'mechanical/Y-7207': {
+    figure: 'mould-cooling', title: 'Cooling channels',
+    labels: { d: 'd', Q: 'Q' },
+    caption: 'Turbulent water takes the heat away much better than a slow, smooth flow.',
+  },
+  'mechanical/Y-7209': {
+    figure: 'sleeve-on-core', title: 'Part on its core',
+    labels: { d: 'd', L: 'L', t: 't', ph: 'φ', F: 'F' },
+    caption: 'The part has shrunk onto the core; draft lets it come free after a short way.',
+  },
+  'mechanical/Y-7210': {
+    figure: 'support-plate', title: 'Plate over the spacer blocks',
+    labels: { L: 'L', h: 'h', lc: 'l_c', F: 'F', f: 'f' },
+    caption: 'The deflection grows with the third power of the gap.',
+  },
+  'mechanical/Y-7301': {
+    figure: 'sheet-heater', title: 'Sheet under a heater',
+    labels: { t: 't', Th: 'T_h', q: 'q_0', Tf: 'T_f' },
+    caption: 'The heat enters at the face, so the middle of a thick sheet lags behind.',
+  },
+  'mechanical/Y-7302': {
+    figure: 'thermoformed-part', title: 'Sheet drawn into a mould',
+    labels: { t0: 't_0', t: 't_m', H: 'H', L: 'L' },
+    caption: 'The clamped sheet gets thinner as its surface grows.',
+  },
+  'mechanical/Y-7303': {
+    figure: 'extruder-screw', title: 'Metering zone and die',
+    labels: { D: 'D', h: 'h', L: 'L', p: 'p_w', d: 'd' },
+    caption: 'The turning screw drags the melt forward; the pressure at the die pushes a part of it back.',
+  },
+  'mechanical/Y-7304': {
+    figure: 'parison-blow', title: 'Parison and blown part',
+    labels: { Dp: 'D_p', tp: 't_p', Dm: 'D_m', t: 't' },
+    caption: 'The section of the ring stays the same, so the wall gets thin as the diameter grows.',
+  },
+  'mechanical/Y-7305': {
+    figure: 'squeeze-disc', title: 'Charge between the platens',
+    labels: { F: 'F_e', pm: 'p_max', D: 'D', h: 'h_1' },
+    caption: 'The curve shows the pressure: it is highest in the middle and zero at the edge.',
+  },
+  'mechanical/Y-7307': {
+    figure: 'laminate-section', title: 'Layers of a laminate',
+    labels: { t: 't_l', t1: 't_1', f: 'φ_f' },
+    caption: 'More pressure squeezes resin out: the laminate gets thinner and the fibre share rises.',
+  },
+  'mechanical/Y-7308': {
+    figure: 'resin-front', title: 'Resin front in the fibres',
+    labels: { L: 'L', dp: 'Δ p', v: 'v' },
+    caption: 'The longer the wet part, the slower the front moves.',
+  },
+  'mechanical/Y-7401': {
+    figure: 'laser-hatch', title: 'Scan lines in a layer',
+    labels: { P: 'P', v: 'v', h: 'h', t: 't' },
+    caption: 'The energy density counts the volume that the scan lines cover, not the size of the melt pool.',
+  },
+  'mechanical/Y-7402': {
+    figure: 'powder-bed', title: 'Build with its layers',
+    labels: { H: 'H', t: 't' },
+    caption: 'Every layer costs the same time for new powder, whether it holds one part or many.',
+  },
+  'mechanical/Y-7404': {
+    figure: 'printed-bead', title: 'Section of the bead',
+    labels: { w: 'w', h: 'h', df: 'd_f', v: 'v' },
+    caption: 'The volume of filament that goes in comes out as the bead.',
+  },
+  'mechanical/Y-7405': {
+    figure: 'powder-bed', title: 'Parts, supports and loose powder',
+    labels: { H: 'H', A: 'A', mp: 'm_p' },
+    caption: 'Most of the powder is not melted; what sieving loses must be replaced.',
   },
 };
