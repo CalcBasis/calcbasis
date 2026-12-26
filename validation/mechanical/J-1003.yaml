@@ -1,0 +1,136 @@
+calculation: mechanical/J-1003
+cases:
+- id: J-1003-V1
+  title: MU15, Mb10 and Cb25, every second cavity filled
+  kind: hand_calculation
+  source: 4.02 + 0.6·0.46·0.5·11.9 = 5.662 MPa.
+  inputs:
+    block_grade: MU15
+    mortar: M10
+    grout: Cb25
+    void_ratio: 0.46
+    grouted_share: 0.5
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 5.6622
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.519005379
+        unit: MPa
+        rel_tol: 1.0e-06
+      elastic_modulus:
+        value: 11324.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 4529.76
+        unit: MPa
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 0.23
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1003-P1
+  title: Table of JGJ/T 14 with one cavity in three filled
+  kind: published
+  source: JGJ/T 14-2011, Table A.0.1-1 prints 6.01 MPa for MU15, Mb15 and Cb30.
+  inputs:
+    block_grade: MU15
+    mortar: M15
+    grout: Cb30
+    void_ratio: 0.49
+    grouted_share: 0.33
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 6.01
+        unit: MPa
+        rel_tol: 0.003
+- id: J-1003-P2
+  title: Table of JGJ/T 14 with all cavities filled
+  kind: published
+  source: JGJ/T 14-2011, Table A.0.1-4 prints 11.92 MPa for MU20, Mb20 and Cb40.
+  inputs:
+    block_grade: MU20
+    mortar: M20
+    grout: Cb40
+    void_ratio: 0.49
+    grouted_share: 1
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 11.92
+        unit: MPa
+        rel_tol: 0.002
+- id: J-1003-P3
+  title: Limit of twice the strength
+  kind: published
+  source: JGJ/T 14-2011, Table A.0.1-4 prints 5.58 MPa for MU10, Mb10 and Cb30.
+  inputs:
+    block_grade: MU10
+    mortar: M10
+    grout: Cb30
+    void_ratio: 0.49
+    grouted_share: 1
+  expect:
+    warnings:
+    - strength_limited
+    results:
+      strength:
+        value: 5.58
+        unit: MPa
+        rel_tol: 1.0e-06
+      unlimited_strength:
+        value: 6.9942
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1003-B1
+  title: Grout of exactly 1.5 times the block
+  kind: boundary
+  source: MU20 with Cb30 is the weakest grout allowed; 0.33 is the least share.
+  inputs:
+    block_grade: MU20
+    mortar: M7.5
+    grout: Cb30
+    void_ratio: 0.49
+    grouted_share: 0.33
+    section_area: 0.19 m**2
+    reinforced: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 5.76911214
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1003-R1
+  title: Grout too weak
+  kind: reject
+  source: MU15 needs at least Cb22.5.
+  inputs:
+    block_grade: MU15
+    mortar: M10
+    grout: Cb20
+    void_ratio: 0.46
+    grouted_share: 1
+  expect_error: out_of_scope
+- id: J-1003-R2
+  title: Too few cavities filled
+  kind: reject
+  source: 20 % is below 33 %.
+  inputs:
+    block_grade: MU10
+    mortar: M10
+    grout: Cb20
+    void_ratio: 0.46
+    grouted_share: 0.2
+  expect_error: out_of_scope

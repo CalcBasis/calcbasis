@@ -1,0 +1,121 @@
+calculation: mechanical/J-2203
+cases:
+- id: J-2203-V1
+  title: Brick wall of 240 mm by 3 m, lower of both
+  kind: hand_calculation
+  source: '1.2: 0.14 + 0.60·0.2362·0.6; 1.35: 0.14 + 0.64·0.2112·0.6, which governs.'
+  inputs:
+    shear_force: 100 kN
+    area: 0.72 m**2
+    shear_strength: 0.14 MPa
+    strength: 2.07 MPa
+    permanent_stress: 0.6 MPa
+    masonry: brick
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 159.181357
+        unit: kN
+        rel_tol: 1.0e-06
+      combined_strength:
+        value: 0.221085217
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.21115942
+        unit: '1'
+        rel_tol: 1.0e-06
+      correction:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.628214272
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2203-V2
+  title: The same with a load factor of 1.2
+  kind: hand_calculation
+  source: 0.2250 MPa.
+  inputs:
+    shear_force: 100 kN
+    area: 0.72 m**2
+    shear_strength: 0.14 MPa
+    strength: 2.07 MPa
+    permanent_stress: 0.6 MPa
+    masonry: brick
+    load_factor: '1.2'
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 162.031304
+        unit: kN
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.236231884
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2203-B1
+  title: Blocks at the largest compression
+  kind: boundary
+  source: 'σ_0 = 0.8·f: μ = 0.23 − 0.052.'
+  inputs:
+    shear_force: 100 kN
+    area: 0.5 m**2
+    shear_strength: 0.08 MPa
+    strength: 2.5 MPa
+    permanent_stress: 2 MPa
+    masonry: block
+    load_factor: '1.35'
+  expect:
+    no_warnings: true
+    results:
+      friction_factor:
+        value: 0.178
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 157.48
+        unit: kN
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2203-B2
+  title: No compression, overloaded
+  kind: boundary
+  source: 'Only the bond is left: 0.11·500.'
+  inputs:
+    shear_force: 60 kN
+    area: 0.5 m**2
+    shear_strength: 0.11 MPa
+    strength: 1.5 MPa
+    permanent_stress: 0 MPa
+    masonry: brick
+  expect:
+    warnings:
+    - overloaded
+    results:
+      capacity:
+        value: 55.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.09090909
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2203-R1
+  title: Too much compression
+  kind: reject
+  source: 1.3 MPa is above 0.8·1.5.
+  inputs:
+    shear_force: 60 kN
+    area: 0.5 m**2
+    shear_strength: 0.11 MPa
+    strength: 1.5 MPa
+    permanent_stress: 1.3 MPa
+    masonry: brick
+  expect_error: out_of_scope

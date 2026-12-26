@@ -1361,8 +1361,7 @@ REACTORS = {
         "slug": "u-6301-shrinking-core-gas",
         "featured_case": "U-6301-V1",
         "guidance": (
-            "Use this for roasting, reduction or sorbents that take up a gas. For leaching with a liquid "
-            "use D-6006."
+            "Use this for roasting, reduction or sorbents that take up a gas. For leaching with a liquid use D-6006."
         ),
         "formulas_latex": [
             r"C_u = C_g \quad \text{or} \quad \frac{10^5 p \, y_g}{R_g T}",
@@ -1390,9 +1389,7 @@ REACTORS = {
         "group": "multiphase-reactors",
         "slug": "u-7202-hydrogenation-batch",
         "featured_case": "U-7202-V1",
-        "guidance": (
-            "Use this to size the hydrogen supply and to see whether transfer or cooling sets the time."
-        ),
+        "guidance": ("Use this to size the hydrogen supply and to see whether transfer or cooling sets the time."),
         "formulas_latex": [
             r"n_H = \frac{z_H X m_S}{M_S}, \quad V_H = 22.414 \, n_H, \quad m_H = 2.016 \, n_H",
             r"\theta_t = \frac{n_H}{3.6 \, k_{La} C_e V}, \quad \theta_c = \frac{Q_t}{3.6 \, Q_c}, \quad Q_t = -\Delta H \, n_H, \quad \theta_m = \max(\theta_t, \theta_c)",
@@ -1509,8 +1506,7 @@ REACTORS = {
         "slug": "u-9007-copolymer-composition",
         "featured_case": "U-9007-V1",
         "guidance": (
-            "Use this to choose the feed of a copolymerization. Close to the azeotrope the composition "
-            "hardly drifts."
+            "Use this to choose the feed of a copolymerization. Close to the azeotrope the composition hardly drifts."
         ),
         "formulas_latex": [
             r"F = \frac{r_1 f^2 + f g}{r_1 f^2 + 2 f g + r_2 g^2}, \quad g = 1 - f",

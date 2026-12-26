@@ -1,0 +1,15 @@
+---
+/** Wall that slides along a bed joint. Slots: V (shear force), s (compression), A (area). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 264" role="img" aria-label="A wall with a horizontal force at its top slides along a bed joint while the load above presses the joint together.">
+  <Defs />
+  <rect x="130" y="150" width="200" height="80" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M130 166 H330 M130 182 H330 M130 198 H330 M130 214 H330" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="146" y="60" width="200" height="88" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M146 76 H346 M146 92 H346 M146 108 H346 M146 124 H346 M146 140 H346" fill="none" stroke="#c9a48e" stroke-width="1" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="70" y1="100" x2="142" y2="100" marker-end="url(#ah)" /><line x1="166" y1="24" x2="166" y2="56" marker-end="url(#ah)" /><line x1="198" y1="24" x2="198" y2="56" marker-end="url(#ah)" /><line x1="230" y1="24" x2="230" y2="56" marker-end="url(#ah)" /><line x1="262" y1="24" x2="262" y2="56" marker-end="url(#ah)" /><line x1="294" y1="24" x2="294" y2="56" marker-end="url(#ah)" /><line x1="326" y1="24" x2="326" y2="56" marker-end="url(#ah)" /><path d="M166 24 H326" /></g>
+  <path d="M120 149 H360" stroke="#b3402a" stroke-width="2.5" />
+  <g class="sym"><Sym s={l.V} x={78} y={90} /><Sym s={l.s} x={336} y={36} /><Sym s={l.A} x={366} y={154} /></g>
+  <g class="note"><text x="230" y="252" text-anchor="middle">the bed joint gives way</text></g>
+</svg>

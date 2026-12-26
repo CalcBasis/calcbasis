@@ -1,0 +1,129 @@
+calculation: mechanical/J-2104
+cases:
+- id: J-2104-V1
+  title: Ring beam of 240 by 240 mm in C20 on brickwork
+  kind: hand_calculation
+  source: E = 1600·1.5 = 2400 MPa; h_0 = 2·∛(25500·2.7648e8/(2400·240)).
+  inputs:
+    beam_reaction: 80 kN
+    bearing_width: 240 mm
+    bearing_height: 240 mm
+    concrete_modulus: 25500 MPa
+    wall_thickness: 240 mm
+    masonry_modulus: 2400 MPa
+    strength: 1.5 MPa
+    stress_above: 0.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      second_moment:
+        value: 276480000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      equivalent_height:
+        value: 460.918141
+        unit: mm
+        rel_tol: 1.0e-06
+      spread_length:
+        value: 1448.01705
+        unit: mm
+        rel_tol: 1.0e-06
+      load_above:
+        value: 52.1286136
+        unit: kN
+        rel_tol: 1.0e-06
+      demand:
+        value: 132.128614
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 318.586619
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.41473372
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2104-V2
+  title: Low beam, even load
+  kind: hand_calculation
+  source: 180 mm high in a wall of 370 mm.
+  inputs:
+    beam_reaction: 150 kN
+    bearing_width: 240 mm
+    bearing_height: 180 mm
+    concrete_modulus: 25500 MPa
+    wall_thickness: 370 mm
+    masonry_modulus: 2400 MPa
+    strength: 1.5 MPa
+    stress_above: 0.5 MPa
+    spread: even
+    length: 2 m
+  expect:
+    no_warnings: true
+    results:
+      second_moment:
+        value: 116640000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      equivalent_height:
+        value: 299.241326
+        unit: mm
+        rel_tol: 1.0e-06
+      spread_length:
+        value: 940.094352
+        unit: mm
+        rel_tol: 1.0e-06
+      load_above:
+        value: 56.4056611
+        unit: kN
+        rel_tol: 1.0e-06
+      demand:
+        value: 206.405661
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 258.544506
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.798337062
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2104-B1
+  title: Modulus chosen for a round h_0
+  kind: boundary
+  source: E_c·I_c = E·h·100³ gives h_0 = 200 mm.
+  inputs:
+    beam_reaction: 50 kN
+    bearing_width: 240 mm
+    bearing_height: 200 mm
+    concrete_modulus: 24000 MPa
+    wall_thickness: 240 mm
+    masonry_modulus: 16000 MPa
+    strength: 1.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_height:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 138.24
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2104-R1
+  title: Beam too short
+  kind: reject
+  source: 1 m is less than π·h_0 = 1.4 m.
+  inputs:
+    beam_reaction: 80 kN
+    bearing_width: 240 mm
+    bearing_height: 240 mm
+    concrete_modulus: 25500 MPa
+    wall_thickness: 240 mm
+    masonry_modulus: 2400 MPa
+    strength: 1.5 MPa
+    length: 1 m
+  expect_error: out_of_scope
