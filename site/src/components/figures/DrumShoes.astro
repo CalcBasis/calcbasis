@@ -10,7 +10,7 @@ const s = (q: number[]) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`, m = (q: numb
 const seg = (f: (q: number[]) => string, r1: number, r2: number, a: number, b: number, w: number) => `M${f(pt(r2, a))} A${r2} ${r2} 0 0 ${w} ${f(pt(r2, b))} L${f(pt(r1, b))} A${r1} ${r1} 0 0 ${1 - w} ${f(pt(r1, a))} z`;
 const t1 = 26, t2 = 138, tip = pt(82, 156);
 ---
-<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Drum brake with two shoes inside the drum, hinged at the bottom and pushed apart at the top.">
+<svg class="fig" viewBox="0 0 440 312" role="img" aria-label="Drum brake with two shoes inside the drum, hinged at the bottom and pushed apart at the top.">
   <Defs />
   <path d={`M${cx - R - 13} ${cy} a${R + 13} ${R + 13} 0 1 0 ${2 * R + 26} 0 a${R + 13} ${R + 13} 0 1 0 ${-2 * R - 26} 0 M${cx - R} ${cy} a${R} ${R} 0 1 1 ${2 * R} 0 a${R} ${R} 0 1 1 ${-2 * R} 0`} fill="url(#hatch)" fill-rule="evenodd" stroke="#14232b" stroke-width="1.5" />
   <g stroke="#14232b" stroke-width="1.5" stroke-linejoin="round">{[s, m].map((f, i) => <g><path d={seg(f, 78, R - 9, 8, 160, i ? 1 : 0)} fill="#eef2f3" /><path d={seg(f, R - 9, R, t1, t2, i ? 1 : 0)} fill="#e7b9a4" /></g>)}
@@ -24,4 +24,5 @@ const t1 = 26, t2 = 138, tip = pt(82, 156);
   <g stroke="#b93a0a" stroke-width="2.6"><line x1={cx + 14} y1={cy - 80} x2={cx + 62} y2={cy - 80} marker-end="url(#af)" /><line x1={cx - 14} y1={cy - 80} x2={cx - 62} y2={cy - 80} marker-end="url(#af)" /></g>
   <g class="sym halo"><Sym s={l.t1} x={cx - 6} y={cy + 66} anchor="end" /><Sym s={l.t2} x={pt(52, 78)[0]} y={pt(52, 78)[1] + 4} /><Sym s={l.a} x="340" y={cy + A / 2 + 4} anchor="end" /><Sym s={l.c} x="405" y={cy + 6} /></g>
   <g class="sym load halo"><Sym s={l.F} x={cx + 30} y={cy - 56} /><Sym s={l.F} x={cx - 30} y={cy - 56} anchor="end" /></g>
+  {l.D && <><g stroke="#3a4a52" stroke-width="1" fill="none"><path d={`M${cx - R} ${cy} V304 M${cx + R} ${cy} V304`} stroke-dasharray="4 3" /><line x1={cx - R + 2} y1="296" x2={cx + R - 2} y2="296" marker-start="url(#ah)" marker-end="url(#ah)" /></g><g class="sym halo"><Sym s={l.D} x={cx} y={290} anchor="middle" /></g></>}
 </svg>

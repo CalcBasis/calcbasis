@@ -328,7 +328,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/A-2206': {
     figure: 'column-buckling', title: 'Buckling length of a column',
-    labels: { L: 'L', Le: 'L_cr', i: 'i' },
+    labels: { L: 'L', Le: 'L_cr' },
     caption: 'The buckling length is one half wave of the bent shape. Soft ends make it longer.',
   },
   'mechanical/A-2301': {
@@ -378,7 +378,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/A-3102': {
     figure: 'beam-ltb', title: 'Beam that buckles sideways',
-    labels: {},
+    labels: { M: 'M_Ed' },
     caption: 'The flange in compression moves sideways and the section twists.',
   },
   'mechanical/A-3103': {
@@ -673,7 +673,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/A-3205': {
     figure: 'i-section', title: 'Section of the beam',
-    labels: {},
+    labels: { ix: 'M_r' },
     caption: 'The flanges and the web each have a strength of their own. Their shares add up to the moment for local buckling.',
   },
   'mechanical/A-3206': {
@@ -1673,17 +1673,17 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/G-3104': {
     figure: 'beam-ltb', title: 'Beam between lateral restraints, seen from above',
-    labels: {},
+    labels: { M: 'M_Ed' },
     caption: 'Between points of lateral restraint the compression flange can bow sideways while the section twists. The elastic critical moment M_cr measures how easily that happens for the beam\'s span, loading and restraints.',
   },
   'mechanical/G-3105': {
     figure: 'beam-ltb', title: 'Beam between lateral restraints, seen from above',
-    labels: {},
+    labels: { M: 'M_Ed' },
     caption: 'Between points of lateral restraint the compression flange can bow sideways while the section twists. A moment that falls away from its peak between the restraints is less severe than a uniform one; the factor k_c allows for that.',
   },
   'mechanical/G-3205': {
     figure: 'beam-ltb', title: 'Beam between lateral restraints, seen from above',
-    labels: {},
+    labels: { M: 'M_x' },
     caption: 'Between lateral supports the compression flange can bow sideways while the section twists. The slenderness λ_y is the distance between those supports over the weak-axis radius of gyration.',
   },
   'mechanical/G-3405': {
@@ -1692,23 +1692,23 @@ export const FIGURES: Record<string, FigureSpec> = {
     caption: 'When the load acts sideways, parallel to the flanges, the two flanges carry the shear and the web does almost nothing. Each flange counts with its full width times its thickness.',
   },
   'mechanical/G-3409': {
-    figure: 'i-section', title: 'Built-up I-section',
-    labels: {},
+    figure: 'web-shear-flow', title: 'Shear in a built-up I-section',
+    labels: { V: 'V', S: 'Q' },
     caption: 'As the bending moment changes along the beam, the force in each flange changes with it. The joint between flange and web passes that change on as a shear force per unit length, which the welds or fasteners must carry.',
   },
   'mechanical/G-3501': {
     figure: 'box-section', title: 'Rectangular hollow section in torsion',
-    labels: {},
+    labels: { b: 'B', h: 'H', t: 't' },
     caption: 'Torque is carried by shear flowing round the closed wall. The longer wall, being the more slender, decides whether the wall yields or buckles first.',
   },
   'mechanical/G-3509': {
-    figure: 'box-section', title: 'Closed thin-walled section in torsion',
-    labels: {},
+    figure: 'thin-wall-torsion', title: 'Thin-walled sections in torsion',
+    labels: { Am: 'A_m', tau: 'τ' },
     caption: 'The shear flow is the same all round a single cell and depends only on the torque and on the area enclosed by the mid-line of the wall.',
   },
   'mechanical/G-3606': {
     figure: 'i-section', title: 'I-section bent about both axes',
-    labels: {},
+    labels: { ix: 'M_x', iy: 'M_y' },
     caption: 'The stresses from bending about the two axes add at one pair of opposite flange tips. Because the weak axis is so much more flexible, the section deflects mostly sideways even under a nearly vertical load.',
   },
   'mechanical/G-3012': {
@@ -1723,12 +1723,12 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/G-3502': {
     figure: 'box-section', title: 'Hollow section under combined forces',
-    labels: {},
+    labels: { ix: 'M_r' },
     caption: 'Axial force and bending cause normal stress in the wall; shear force and torsion both cause shear stress. The check adds each pair and then combines the two kinds.',
   },
   'mechanical/G-3107': {
     figure: 'beam-ltb', title: 'Beam between lateral restraints, seen from above',
-    labels: {},
+    labels: { M: 'M_Ed' },
     caption: 'A short enough segment between restraints cannot buckle sideways before the cross-section reaches its full bending resistance. The slenderness compares the two.',
   },
   'mechanical/G-3210': {
@@ -10478,7 +10478,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/G-4402': {
     figure: 'beam-ltb', title: 'Beam between lateral braces, seen from above',
-    labels: {},
+    labels: { Lb: 'L_br' },
     caption: 'The compression flange behaves like a column that wants to bow sideways. Lateral braces hold it at intervals; each needs enough stiffness and strength to do so.',
   },
   'mechanical/G-2502': {
@@ -10513,7 +10513,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/G-3204': {
     figure: 'beam-ltb', title: 'Beam between lateral supports, seen from above',
-    labels: {},
+    labels: { M: 'M_x' },
     caption: 'Between lateral supports the compression flange can bow sideways while the section twists. The overall stability factor reduces the bending resistance for that.',
   },
   'mechanical/G-3301': {
@@ -10532,13 +10532,13 @@ export const FIGURES: Record<string, FigureSpec> = {
     caption: 'The ratio of outside diameter to design wall thickness decides whether the tube reaches its plastic moment or buckles locally first.',
   },
   'mechanical/G-2102': {
-    figure: 'column-buckling', title: 'Column in axial compression',
-    labels: {},
+    figure: 'twisting-column', title: 'Column that twists',
+    labels: { N: 'P_n', l: 'L_cz' },
     caption: 'Besides bowing sideways, a column can buckle by twisting about its length, or by bending and twisting together when the shear centre is not at the centroid. This check covers those two modes; flexural buckling is checked separately.',
   },
   'mechanical/G-3006': {
     figure: 'box-section', title: 'Rectangular hollow section in bending',
-    labels: {},
+    labels: { ix: 'M_n' },
     caption: 'The compression flange and the webs are checked for local buckling by their width-to-thickness ratios, measured on the flat width between the corner radii.',
   },
   'mechanical/G-3402': {
@@ -14563,7 +14563,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/C-6201': {
     figure: 'layered-pile', title: 'Driven pile in sand layers',
-    labels: { N: 'N', d: 'b', l: 'Δ d_i', qs: 'φ_i', qp: 'p_t' },
+    labels: { N: 'N', d: 'b', l: 'Δ d_i', qs: 'R_s', qp: 'R_t' },
     caption: 'Each layer holds the shaft by friction. The soil below the toe carries the rest.',
   },
   'mechanical/C-6202': {
@@ -14603,7 +14603,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/C-6209': {
     figure: 'open-pile', title: 'Open pipe with soil inside',
-    labels: { N: 'R_n', d: 'D', t: 't', hb: 'L_p', qs: 'f_so', qp: 'q_p' },
+    labels: { d: 'D', t: 't', hb: 'L_p', qs: 'f_so', qp: 'q_p' },
     caption: 'The soil inside can stick to the pipe and act as a closed foot.',
   },
   'mechanical/C-6210': {
@@ -14623,7 +14623,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/C-6302': {
     figure: 'drilled-shaft', title: 'Shaft in sand',
-    labels: { N: 'N', D: 'D', L: 'L', l: 'l_i', fs: 'γ_i', qt: 'q_t' },
+    labels: { N: 'N', D: 'D', L: 'L', l: 'l_i', fs: 'Q_s', qt: 'Q_t' },
     caption: 'The friction in each layer follows from the weight γ_i of the soil above, and the tip pressure from the blow count.',
   },
   'mechanical/C-6303': {
@@ -18243,7 +18243,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/U-5103': {
     figure: 'bed-staircase', title: 'Beds with cooling in between',
-    labels: { t0: 't_0', tz: 't_z', X1: 'X_1', X2: 'X_2', X: 'X' },
+    labels: { t0: 't_0', tz: 't_z', X1: 'X_1', X2: 'X_2' },
     caption: 'Drawn for a reaction that gives off heat.',
   },
   'mechanical/U-6001': {
