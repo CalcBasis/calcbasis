@@ -223,3 +223,140 @@ def density(description: str = "Bulk density of the material as it lies on the c
 TROUGH_NEEDED = Param(
     "trough_angle", "Angle of the side rollers to the level.", unit="deg", symbol="λ", hard_min=0.0, hard_max=60.0
 )
+
+
+# --- starting, stopping, curves and parts ----------------------------------------------------------------
+
+MOTION = _own(
+    "Newton's law for a belt conveyor",
+    "All moving masses are reduced to the belt; force is mass times acceleration, and the energy follows from it.",
+)
+GRIP = _own(
+    "Grip of the material on the belt",
+    "Balance along the slope: friction of the weight across the belt, less the weight along it.",
+)
+TROUGH_STRAIN = _own(
+    "Strain of a troughed belt",
+    "Three equal rollers: the edge lies 2/9 of B·sin λ from the mean height of the belt, the middle 1/9.",
+)
+LIFT_WORK = _own("Work against gravity and friction", "Weight times height plus friction force times distance.")
+# Typical specific modulus of the belt: modulus over the rated tension
+SPECIFIC_MODULUS = {"cotton": 9.0, "polyamide": 7.0, "polyester": 16.0, "nylon": 6.5, "rayon": 12.0, "steel_cord": 50.0}
+LOWEST_TENSION = 4.5
+
+RATED_TENSION = Param(
+    "rated_tension",
+    "Highest steady tension the belt is rated for, per width (strength over the safety factor).",
+    unit="kN/m",
+    symbol="T_m",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+)
+BELT_KIND = Param(
+    "belt_material",
+    "Material of the carcass, for the typical modulus of the code. Leave out when belt_modulus is given.",
+    kind="choice",
+    choices=tuple(SPECIFIC_MODULUS),
+    required=False,
+)
+MODULUS = Param(
+    "belt_modulus",
+    "Elastic modulus of the belt per width, from its maker.",
+    unit="kN/m",
+    symbol="E",
+    required=False,
+    hard_min=0.0,
+    hard_min_exclusive=True,
+)
+TROUGH_ANGLE = Param(
+    "trough_angle",
+    "Trough angle of three equal rollers.",
+    unit="deg",
+    symbol="λ",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+    hard_max=60.0,
+)
+
+
+def modulus_of(calc_id: str, v, ctx) -> float:
+    """Modulus of the belt in kN/m, given or typical for its material."""
+    given, kind = v["belt_modulus"], v["belt_material"]
+    if (given is None) == (kind is None):
+        raise CalcError(
+            "missing_input" if given is None else "invalid_value",
+            f"{calc_id}: give either belt_modulus or belt_material.",
+            hint="The value of the belt maker is better than the typical one.",
+        )
+    if given is not None:
+        return given
+    ctx.default_used("belt_modulus", SPECIFIC_MODULUS[kind] * v["rated_tension"], "kN/m", "typical value of the code")
+    return SPECIFIC_MODULUS[kind] * v["rated_tension"]
+
+
+# --- screws, chain conveyors and bucket elevators -----------------------------------------------------------
+
+
+def elevator_code(section: str, note: str) -> Source:
+    return Source(
+        title="IS 7167:1974, Code for selection and use of bucket elevators",
+        publisher="Bureau of Indian Standards",
+        license_status="method_cited",
+        year=1974,
+        section=section,
+        url=f"{BIS}is.7167.1974.pdf",
+        note=f"{note} Whether the code has been revised since was not found out.",
+    )
+
+
+FLIGHT_CODE = Source(
+    title="IS 8646:1994, Flight conveyors (scraper conveyors)",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    year=1994,
+    section="Clause 7.1 and table 1",
+    url=f"{BIS}is.8646.1994.pdf",
+    note="Read for the capacity and the largest lump of each flight size.",
+)
+APRON_CODE = Source(
+    title="IS 8599:1977, Recommendations for selection of apron conveyors",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    year=1977,
+    section="Clauses 4, 5 and 8, table 1",
+    url=f"{BIS}is.8599.1977.pdf",
+    note="Read for the lump size by width, the depth of two thirds of the skirt height and the usual speeds. "
+    "It was reaffirmed in 2005.",
+)
+HELIX = _own(
+    "Geometry of a screw flight",
+    "One turn sweeps the ring between shaft and flight over one pitch. A flat ring keeps the lengths of both edges.",
+)
+SIDE_PRESSURE = _own(
+    "Friction of a load along side walls",
+    "Side pressure is the pressure ratio times the vertical pressure, summed over the depth.",
+)
+CENTRIFUGAL = _own(
+    "Gravity and centrifugal force on a rotating wheel",
+    "Their resultant always points away from one fixed point above the shaft, the pole, at the height g/ω².",
+)
+BEAM = _own("Simply supported beam", "Bending of a uniform beam under its own weight.")
+EXPANSION = _own("Thermal expansion", "Free growth in proportion to length and temperature rise.")
+# Height added for the pick-up force in the boot, in m
+PICK_UP = {"centrifugal": 10.0, "positive": 10.0, "continuous": 3.0}
+ELEVATOR_LIFT = Param(
+    "lift", "Height between boot and head shaft.", unit="m", symbol="H", hard_min=0.0, hard_min_exclusive=True
+)
+DISCHARGE = Param(
+    "discharge",
+    "How the buckets empty: thrown off at the head, tipped over a snub wheel, or over the back of the bucket ahead.",
+    kind="choice",
+    choices=("centrifugal", "positive", "continuous"),
+)
+BUCKET_MASS = Param("bucket_mass", "Mass of one empty bucket with its bolts.", unit="kg", symbol="m_b", hard_min=0.0)
+BUCKET_LOAD = Param(
+    "bucket_load", "Material in one bucket.", unit="kg", symbol="W", hard_min=0.0, hard_min_exclusive=True
+)
+BUCKET_SPACING = Param(
+    "spacing", "Spacing of the buckets.", unit="m", symbol="S", hard_min=0.0, hard_min_exclusive=True
+)

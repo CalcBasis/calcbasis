@@ -1,0 +1,151 @@
+calculation: mechanical/Z-4001
+cases:
+- id: Z-4001-V1
+  title: 1000 mm belt with coal
+  kind: hand_calculation
+  source: Two thirds of 120 kg and one third of 21.6 kg on the centre roller; factors 1.3, 1.0 and 1.3 for 16 h,
+    2.5 m/s and 150 mm.
+  inputs:
+    line_load: 100 kg/m
+    belt_mass: 18 kg/m
+    spacing: 1.2 m
+    speed: 2.5 m/s
+    daily_hours: 16 hour
+    lump_size: 150 mm
+    grading: unsized
+    roller_diameter: 108 mm
+  expect:
+    no_warnings: true
+    results:
+      centre_roller_load:
+        value: 855.13988
+        unit: N
+        rel_tol: 1.0e-06
+      set_load:
+        value: 1388.62164
+        unit: N
+        rel_tol: 1.0e-06
+      application_factor:
+        value: 1.69
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_load:
+        value: 722.593199
+        unit: N
+        rel_tol: 1.0e-06
+      roller_speed:
+        value: 442.097064
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Z-4001-V2
+  title: Largest unsized lump
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), table 28: 1.7 for 24 h, 1.2 for 5 m/s, 4.3 for 600 mm.'
+  inputs:
+    line_load: 100 kg/m
+    belt_mass: 18 kg/m
+    spacing: 1.2 m
+    speed: 5 m/s
+    daily_hours: 24 hour
+    lump_size: 600 mm
+    grading: unsized
+  expect:
+    no_warnings: true
+    results:
+      service_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      lump_factor:
+        value: 4.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4001-V3
+  title: Sized lumps
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), table 28: 1.0 for 8 h, 0.9 for 1.5 m/s, 2.3 for sized lumps
+    of 250 mm.'
+  inputs:
+    line_load: 100 kg/m
+    belt_mass: 18 kg/m
+    spacing: 1.2 m
+    speed: 1.5 m/s
+    daily_hours: 8 hour
+    lump_size: 250 mm
+    grading: sized
+  expect:
+    no_warnings: true
+    results:
+      service_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      lump_factor:
+        value: 2.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4001-V4
+  title: Extra load of a convex curve
+  kind: hand_calculation
+  source: 1.5 kN more on the set give 500 N more on each roller, and 6 kg of roller 58.8 N.
+  inputs:
+    line_load: 100 kg/m
+    belt_mass: 18 kg/m
+    spacing: 1.2 m
+    speed: 2.5 m/s
+    daily_hours: 16 hour
+    lump_size: 150 mm
+    grading: unsized
+    extra_load: 1.5 kN
+    roller_mass: 6 kg
+  expect:
+    no_warnings: true
+    results:
+      centre_roller_load:
+        value: 1413.97978
+        unit: N
+        rel_tol: 1.0e-06
+      set_load:
+        value: 2888.62164
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-4001-B1
+  title: Limits of the lowest ranges
+  kind: boundary
+  source: At 6 h, 1 m/s and 100 mm the lowest factors still hold.
+  inputs:
+    line_load: 100 kg/m
+    belt_mass: 18 kg/m
+    spacing: 1.2 m
+    speed: 1 m/s
+    daily_hours: 6 hour
+    lump_size: 100 mm
+    grading: unsized
+  expect:
+    no_warnings: true
+    results:
+      application_factor:
+        value: 0.56
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4001-R1
+  title: Sized lumps of 400 mm
+  kind: reject
+  source: The table for sized lumps ends at 300 mm.
+  inputs:
+    line_load: 100 kg/m
+    belt_mass: 18 kg/m
+    spacing: 1.2 m
+    speed: 2.5 m/s
+    daily_hours: 16 hour
+    lump_size: 400 mm
+    grading: sized
+  expect_error: out_of_scope

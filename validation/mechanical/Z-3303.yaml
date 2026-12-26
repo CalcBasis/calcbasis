@@ -1,0 +1,124 @@
+calculation: mechanical/Z-3303
+cases:
+- id: Z-3303-V1
+  title: Belt of 1000 mm near the head
+  kind: cross_check
+  source: Lever arms by integration over the width; the idler load is the vector sum of the two belt pulls.
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 35 deg
+    rated_tension: 100 kN/m
+    belt_modulus: 1600 kN/m
+    curve_tension: 70 kN/m
+    low_tension: 50 kN/m
+    idler_spacing: 0.5 m
+    slope_change: 12 deg
+  expect:
+    warnings:
+    - deep_trough
+    results:
+      needed_radius:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      edge_radius:
+        value: 6.79794295
+        unit: m
+        rel_tol: 1.0e-06
+      centre_radius:
+        value: 2.24108009
+        unit: m
+        rel_tol: 1.0e-06
+      idler_extra_load:
+        value: 2.91645569
+        unit: kN
+        rel_tol: 1.0e-05
+      curve_length:
+        value: 2.51327412
+        unit: m
+        rel_tol: 1.0e-06
+      idler_spacings:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3303-V2
+  title: Radius built too small
+  kind: cross_check
+  source: 20 m where more is needed.
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 30 deg
+    rated_tension: 100 kN/m
+    belt_material: polyester
+    curve_tension: 70 kN/m
+    radius: 10 m
+    idler_spacing: 0.6 m
+    slope_change: 3 deg
+  expect:
+    warnings:
+    - tight_curve
+    results:
+      edge_radius:
+        value: 5.92592593
+        unit: m
+        rel_tol: 1.0e-06
+      centre_radius:
+        value: 1.35708227
+        unit: m
+        rel_tol: 1.0e-06
+      needed_radius:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      idler_extra_load:
+        value: 4.19937003
+        unit: kN
+        rel_tol: 1.0e-06
+      curve_length:
+        value: 0.523598776
+        unit: m
+        rel_tol: 1.0e-06
+      idler_spacings:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3303-B1
+  title: Twelve belt widths
+  kind: boundary
+  source: A soft belt with much reserve needs only the least radius.
+  inputs:
+    belt_width: 800 mm
+    trough_angle: 20 deg
+    rated_tension: 100 kN/m
+    belt_modulus: 700 kN/m
+    curve_tension: 30 kN/m
+  expect:
+    no_warnings: true
+    results:
+      needed_radius:
+        value: 9.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-3303-R1
+  title: No reserve
+  kind: reject
+  source: The belt already carries its rated tension.
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 30 deg
+    rated_tension: 100 kN/m
+    belt_modulus: 1600 kN/m
+    curve_tension: 100 kN/m
+  expect_error: out_of_scope
+- id: Z-3303-R2
+  title: Both modulus and material
+  kind: reject
+  source: Only one of them can hold.
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 30 deg
+    rated_tension: 100 kN/m
+    belt_modulus: 1600 kN/m
+    belt_material: nylon
+    curve_tension: 60 kN/m
+  expect_error: invalid_value

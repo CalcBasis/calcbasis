@@ -1,0 +1,16 @@
+---
+/** Bucket elevator. Slots: H (lift), S (spacing), V (speed), W (load of a bucket), T (largest tension), D (head pulley), M (torque). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 356" role="img" aria-label="Buckets on a belt run up on the right side, filled, and down on the left side, empty, between a head and a boot pulley.">
+  <Defs />
+  <circle cx="250" cy="64" r="50" fill="#eef2f3" stroke="#14232b" stroke-width="2" /><circle cx="250" cy="286" r="50" fill="#eef2f3" stroke="#14232b" stroke-width="2" /><circle cx="250" cy="64" r="4" fill="#14232b" /><circle cx="250" cy="286" r="4" fill="#14232b" />
+  <path d="M200 64 A50 50 0 0 1 300 64 V286 A50 50 0 0 1 200 286 Z" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" /><path d="M302 80 h24 l-4 22 h-20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M304 86 h18 l-2 14 h-16 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1" /><path d="M302 114 h24 l-4 22 h-20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M304 120 h18 l-2 14 h-16 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1" /><path d="M302 148 h24 l-4 22 h-20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M304 154 h18 l-2 14 h-16 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1" /><path d="M302 182 h24 l-4 22 h-20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M304 188 h18 l-2 14 h-16 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1" /><path d="M302 216 h24 l-4 22 h-20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M304 222 h18 l-2 14 h-16 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1" /><path d="M198 102 h-24 l4 -22 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M198 136 h-24 l4 -22 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M198 170 h-24 l4 -22 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M198 204 h-24 l4 -22 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M198 238 h-24 l4 -22 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none">{l.V && <line x1="352" y1="240" x2="352" y2="190" marker-end="url(#ah)" />}</g><g stroke="#b93a0a" stroke-width="1.5" fill="none">{l.T && <line x1="290" y1="176" x2="290" y2="126" marker-end="url(#af)" />}<path d="M270 38 A32 32 0 0 0 230 38" marker-end="url(#af)" /></g>
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none">{l.H && <path d="M244 64 H96 M244 286 H96" />}{l.S && <path d="M328 114 H396 M328 148 H396" />}</g><g stroke="#3a4a52" stroke-width="1" fill="none">{l.H && <line x1="104" y1="64" x2="104" y2="286" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.S && <line x1="388" y1="114" x2="388" y2="148" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.H} x={96} y={180} anchor="end" /><Sym s={l.S} x={395} y={136} /><Sym s={l.V} x={360} y={220} /><Sym s={l.W} x={340} y={96} /><Sym s={l.T} x={282} y={158} anchor="end" /><Sym s={l.M} x={250} y={54} anchor="middle" /><Sym s={l.D} x={250} y={88} anchor="middle" /></g>
+  <g class="note"><text x="250" y="350" text-anchor="middle">boot</text></g>
+</svg>

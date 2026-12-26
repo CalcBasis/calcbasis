@@ -1,0 +1,123 @@
+calculation: mechanical/Z-3101
+cases:
+- id: Z-3101-V1
+  title: 600 m with a drive of 6 kg·m²
+  kind: cross_check
+  source: Energy of motion of all parts summed, then turned into one mass at belt speed.
+  inputs:
+    length: 600 m
+    speed: 2.5 m/s
+    belt_mass: 18 kg/m
+    line_load: 100 kg/m
+    carrying_idler_mass: 20 kg/m
+    return_idler_mass: 8 kg/m
+    pulley_mass: 1500 kg
+    drive_inertia: 6 kg*m**2
+    motor_speed: 1485 rpm
+  expect:
+    no_warnings: true
+    results:
+      moving_mass:
+        value: 123115.678
+        unit: kg
+        rel_tol: 1.0e-06
+      moving_mass_empty:
+        value: 63115.6783
+        unit: kg
+        rel_tol: 1.0e-06
+      belt_side_mass:
+        value: 99900.0
+        unit: kg
+        rel_tol: 1.0e-06
+      drive_mass:
+        value: 23215.6783
+        unit: kg
+        rel_tol: 1.0e-06
+      drive_share:
+        value: 0.188568008
+        unit: '1'
+        rel_tol: 1.0e-06
+      stored_energy:
+        value: 384.736495
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: Z-3101-V2
+  title: The same with the flywheel effect
+  kind: cross_check
+  source: With GD² of 24 kg·m², a quarter of which is the moment of inertia, by the equation per metre in IS 11592:2000
+    (Bureau of Indian Standards), clause 8.11.3.2.
+  inputs:
+    length: 600 m
+    speed: 2.5 m/s
+    belt_mass: 18 kg/m
+    line_load: 100 kg/m
+    carrying_idler_mass: 20 kg/m
+    return_idler_mass: 8 kg/m
+    pulley_mass: 1500 kg
+    drive_inertia: 6.0 kg*m**2
+    motor_speed: 1485 rpm
+  expect:
+    no_warnings: true
+    results:
+      moving_mass:
+        value: 123115.678
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Z-3101-B1
+  title: Empty belt without the drive
+  kind: boundary
+  source: Only belt and idlers are left.
+  inputs:
+    length: 600 m
+    speed: 2.5 m/s
+    belt_mass: 18 kg/m
+    line_load: 0 kg/m
+    carrying_idler_mass: 20 kg/m
+    return_idler_mass: 8 kg/m
+    pulley_mass: 0 kg
+  expect:
+    no_warnings: true
+    results:
+      moving_mass:
+        value: 38400.0
+        unit: kg
+        rel_tol: 1.0e-06
+      moving_mass_empty:
+        value: 38400.0
+        unit: kg
+        rel_tol: 1.0e-06
+      drive_mass:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-06
+      drive_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Z-3101-R1
+  title: Inertia without motor speed
+  kind: reject
+  source: The speed is needed to bring the inertia to the belt.
+  inputs:
+    length: 600 m
+    speed: 2.5 m/s
+    belt_mass: 18 kg/m
+    line_load: 100 kg/m
+    carrying_idler_mass: 20 kg/m
+    return_idler_mass: 8 kg/m
+    pulley_mass: 1500 kg
+    drive_inertia: 6 kg*m**2
+  expect_error: missing_input
+- id: Z-3101-R2
+  title: Belt at rest
+  kind: reject
+  source: The reduction needs a speed.
+  inputs:
+    length: 600 m
+    speed: 0 m/s
+    belt_mass: 18 kg/m
+    line_load: 100 kg/m
+    carrying_idler_mass: 20 kg/m
+    return_idler_mass: 8 kg/m
+    pulley_mass: 1500 kg
+  expect_error: out_of_scope

@@ -44,6 +44,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'impeller-disc-stress' | 'reference-fan'
   | 'intake-model' | 'fan-part-load'
   | 'conveyor-section' | 'conveyor-line' | 'belt-loading' | 'conveyor-pulley' | 'drive-tensions' | 'conveyor-discharge'
+  | 'screw-conveyor' | 'screw-blank' | 'apron-section' | 'bucket-elevator' | 'bucket-pole'
+  | 'belt-concave' | 'belt-convex' | 'belt-transition' | 'belt-take-up' | 'idler-load' | 'belt-grip'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -12598,5 +12600,80 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'conveyor-discharge', title: 'Stream behind the head pulley',
     labels: { V: 'V', D: 'D', H1: 'H_1', h: 'h', x: 'x', xu: 'x_u', Vh: 'V_h' },
     caption: 'Drawn to scale for 2.5 m/s and a pulley of 800 mm. The upper edge moves faster than the belt and lands farther out.',
+  },
+  'mechanical/Z-3103': {
+    figure: 'belt-grip', title: 'Material held by friction',
+    labels: { d: 'δ', V: 'V', mu: 'μ_1', a: 'a_max', b: 'b_max' },
+    caption: 'Uphill, gravity works against the start and helps the brake. Downhill it is the other way round.',
+  },
+  'mechanical/Z-3301': {
+    figure: 'belt-concave', title: 'From level to uphill',
+    labels: { R: 'R_c', Tc: 'T_c', q: 'm_B', dd: 'Δδ', Z: 'Z' },
+    caption: 'The tension pulls the belt off the rollers, its weight holds it down. The larger the radius, the less it lifts.',
+  },
+  'mechanical/Z-3303': {
+    figure: 'belt-convex', title: 'From uphill to level',
+    labels: { R: 'R_c', Tc: 'T_c', Pk: 'P_k', Fk: 'F_k', dd: 'Δδ' },
+    caption: 'The belt tension presses on the rollers of the curve, on top of the weight of belt and material.',
+  },
+  'mechanical/Z-3305': {
+    figure: 'belt-transition', title: 'From the pulley to the trough',
+    labels: { x: 'x', y: 'y', Tt: 'T_t', lam: 'λ' },
+    caption: 'Over this length the edge of the belt takes a longer way than its middle and is stretched more.',
+  },
+  'mechanical/Z-4001': {
+    figure: 'idler-load', title: 'Load on the centre roller',
+    labels: { F1: 'F_1', Feq: 'F_eq', Pc: 'P_c', mG: 'm_G' },
+    caption: 'Two thirds of the material and one third of the belt rest on the centre roller, shared by its two bearings.',
+  },
+  'mechanical/Z-4301': {
+    figure: 'belt-take-up', title: 'Vertical take-up with a hanging weight',
+    labels: { Tu: 'T_u', mw: 'm_w', mcw: 'm_cw', su: 's_u' },
+    caption: 'The weight, together with the pulley and its frame, balances the tension of both belt runs.',
+  },
+  'mechanical/Z-6001': {
+    figure: 'screw-conveyor', title: 'Screw in its trough',
+    labels: { D: 'D', d: 'd', S: 'S', n: 'n', v: 'v' },
+    caption: 'Each turn moves the material by one pitch at most. Only part of the trough is filled.',
+  },
+  'mechanical/Z-6009': {
+    figure: 'screw-blank', title: 'Flat ring and finished flight',
+    labels: { d0: 'd_0', D0: 'D_0', a: 'α', S: 'S', D: 'D' },
+    caption: 'To scale for a flight of 300 mm on a pipe of 76 mm with a pitch of 300 mm. Both edges keep their length.',
+  },
+  'mechanical/Z-6401': {
+    figure: 'apron-section', title: 'Section between the skirts',
+    labels: { B: 'B', h: 'h', hs: 'h_s', mG: 'm_G' },
+    caption: 'The code takes the material two thirds as deep as the skirts are high.',
+  },
+  'mechanical/Z-6404': {
+    figure: 'apron-section', title: 'Load that rubs along the skirts',
+    labels: { h: 'h', mG: 'm_G' },
+    caption: 'The chains carry pan and material on rollers. The material also rubs along both fixed skirts.',
+  },
+  'mechanical/Z-6501': {
+    figure: 'bucket-elevator', title: 'Buckets on their way up',
+    labels: { S: 'S', V: 'V', W: 'W' },
+    caption: 'The flow is the load of one bucket times the number of buckets that pass.',
+  },
+  'mechanical/Z-6503': {
+    figure: 'bucket-elevator', title: 'Tension at the head',
+    labels: { H: 'H', S: 'S', W: 'W', T: 'T_m' },
+    caption: 'The rising run hangs on the head wheel with chain, buckets and material.',
+  },
+  'mechanical/Z-6504': {
+    figure: 'bucket-elevator', title: 'Tension at the head',
+    labels: { H: 'H', S: 'S', W: 'W', T: 'T_m' },
+    caption: 'The belt carries the rising run and must be tight enough for the head pulley to drive it.',
+  },
+  'mechanical/Z-6505': {
+    figure: 'bucket-elevator', title: 'Drive at the head',
+    labels: { H: 'H', V: 'V', M: 'M_t' },
+    caption: 'The material is raised by the lift; the pick-up in the boot counts as extra height.',
+  },
+  'mechanical/Z-6507': {
+    figure: 'bucket-pole', title: 'Forces on a grain at the head',
+    labels: { l: 'l_p', D: 'D', p: 'p', n: 'n_h' },
+    caption: 'The resultant of weight and centrifugal force points away from the pole. The faster the wheel, the lower the pole.',
   },
 };
