@@ -160,3 +160,154 @@ def test_lower_of_both_shear_cases():
             for case in ("1.2", "1.35", "lower_of_both")
         )
         assert low == pytest.approx(min(a, b), rel=1e-12)
+
+
+BALCONY = {"projection": "1.4 m", "beam_depth": "350 mm", "line_load": "9 kN/m", "tip_load": "4 kN"}
+
+
+@pytest.mark.parametrize("tail", [0.7, 0.8, 1.5, 3.0])
+@pytest.mark.parametrize("support", ["wall", "post"])
+def test_balcony_moment_is_the_same_in_both_checks(tail, support):
+    common = {**BALCONY, "embedment": f"{tail} m", "support": support}
+    tipping = _run("J-3009", wall_weight="5 kN/m**2", wall_height="2.8 m", **common)
+    bearing = _run("J-3010", beam_width="240 mm", strength="1.5 MPa", wall_shape="tee", **common)
+    assert tipping["overturning_moment"] == pytest.approx(bearing["maximum_moment"], rel=1e-12)
+    assert tipping["tipping_distance"] == pytest.approx(bearing["tipping_distance"], rel=1e-12)
+
+
+def test_composite_wall_with_rare_columns_nears_the_plain_wall():
+    wall = _run(
+        "J-3204",
+        force="1 kN",
+        spacing="60 m",
+        column_width="240 mm",
+        wall_thickness="240 mm",
+        effective_height="3.36 m",
+        strength="1.5 MPa",
+        concrete="C20",
+        bar_area="452 mm**2",
+    )
+    plain = _run(
+        "J-2001",
+        force="1 kN",
+        height="240 mm",
+        width="60000 mm",
+        effective_height="3.36 m",
+        strength="1.5 MPa",
+        masonry="fired_brick",
+    )
+    assert wall["capacity"] == pytest.approx(plain["capacity"], rel=0.02)
+
+
+SHEAR_WALL = {
+    "wall_length": "3000 mm",
+    "wall_thickness": "190 mm",
+    "strength": "5.66 MPa",
+    "height": "3 m",
+    "tension_bars": "942 mm**2",
+    "compression_bars": "942 mm**2",
+    "distributed_ratio": 0.0015,
+}
+
+
+@pytest.mark.parametrize("force", [150, 600, 1300, 1700, 2200])
+def test_shear_wall_is_used_up_at_its_moment_capacity(force):
+    capacity = _run("J-3302", force=f"{force} kN", moment="0 kN*m", **SHEAR_WALL)["moment_capacity"]
+    if capacity > 0.05 * 3.0 * force:
+        full = _run("J-3302", force=f"{force} kN", moment=f"{capacity} kN*m", **SHEAR_WALL)
+        assert full["utilization"] == pytest.approx(1.0, rel=1e-9)
+
+
+def test_shear_wall_passes_through_all_three_modes():
+    modes = [
+        _run("J-3302", force=f"{force} kN", moment="0 kN*m", **SHEAR_WALL)["mode"] for force in range(100, 2400, 100)
+    ]
+    assert modes == sorted(modes, key=lambda mode: (2, 1, 3).index(mode))
+    assert set(modes) == {1, 2, 3}
+
+
+# Printed in Annex E of EN 1996-1-1 for h/l = 0.5, 1.0 and 2.0, at an orthogonal ratio of 0.5 or 1.0.
+ANNEX_E = [
+    ({"top": "free"}, 1.0, (0.045, 0.071, 0.094)),
+    ({"top": "free", "left": "continuous"}, 1.0, (0.035, 0.053, 0.068)),
+    ({}, 1.0, (0.018, 0.042, 0.071)),
+    ({"right": "free", "left": "continuous"}, 1.0, (0.021, 0.056, 0.123)),
+    ({"right": "free"}, 0.5, (0.042, 0.113, 0.280)),
+]
+
+
+@pytest.mark.parametrize("edges, ratio, printed", ANNEX_E)
+def test_yield_lines_give_the_coefficients_of_annex_e(edges, ratio, printed):
+    for height, value in zip((2.0, 4.0, 8.0), printed, strict=True):
+        found = _run(
+            "J-2404",
+            load="0.01 kN/m**2",
+            wall_length="4 m",
+            height=f"{height} m",
+            wall_thickness="200 mm",
+            strength_bed=f"{0.4 * ratio} MPa",
+            strength_across="0.4 MPa",
+            material_factor=2.0,
+            **edges,
+        )["coefficient_across"]
+        assert found == pytest.approx(value, abs=0.0015)
+
+
+@pytest.mark.parametrize("moment", [0, 200, 400, 480])
+@pytest.mark.parametrize("joints", ["filled", "unfilled"])
+def test_eurocode_shear_wall_uses_the_strength_of_its_bed_joints(moment, joints):
+    wall = _run(
+        "J-2403",
+        shear_force="1 kN",
+        vertical_force="300 kN",
+        moment=f"{moment} kN*m",
+        wall_length="4 m",
+        wall_thickness="200 mm",
+        initial_strength="0.2 MPa",
+        unit_strength="10 MPa",
+        material_factor=2.0,
+        perpend_joints=joints,
+    )
+    strength = _run(
+        "J-1103",
+        unit_material="clay",
+        mortar="general",
+        mortar_strength="5 MPa",
+        compressive_stress=f"{wall['mean_stress']} MPa",
+        unit_strength="10 MPa",
+        joints=joints,
+    )["shear_strength"]
+    assert wall["shear_strength"] == pytest.approx(strength, rel=1e-9)
+    assert wall["capacity"] == pytest.approx(strength / 2.0 * 200.0 * wall["compressed_length"], rel=1e-9)
+    assert wall["mean_stress"] <= wall["edge_stress"] * (1.0 + 1e-12)
+
+
+@pytest.mark.parametrize("eccentricity", [0, 5, 20, 30, 50])
+def test_indian_wall_uses_the_permissible_stress_of_its_masonry(eccentricity):
+    masonry = {"mortar": "M2", "unit_strength": "9 MPa", "unit_shape": 1.0, "slenderness": 13.0}
+    wall = _run(
+        "J-2501",
+        load="50 kN",
+        length="700 mm",
+        thickness="230 mm",
+        eccentricity=f"{eccentricity} mm",
+        **masonry,
+    )
+    stress = _run("J-1108", area="0.161 m**2", eccentricity_ratio=eccentricity / 230.0, **masonry)
+    increase = 1.25 if eccentricity > 230 / 24 else 1.0
+    assert wall["permissible_stress"] == pytest.approx(increase * stress["permissible_stress"], rel=1e-9)
+    assert wall["capacity"] * wall["utilization"] == pytest.approx(50.0, rel=1e-9)
+
+
+def test_indian_free_standing_wall_uses_the_permissible_tension():
+    for mortar in ("H1", "M1", "M2", "M3"):
+        wall = _run(
+            "J-2503",
+            wind_pressure="0.3 kN/m**2",
+            height="1 m",
+            thickness="230 mm",
+            unit_weight="20 kN/m**3",
+            mortar=mortar,
+        )
+        allowed = _run("J-1109", mortar=mortar, unit_strength="10 MPa", dead_load_stress="0 MPa")
+        assert wall["permissible_tension"] == allowed["tension_across"]

@@ -1,0 +1,450 @@
+calculation: mechanical/J-8203
+cases:
+- id: J-8203-V1
+  title: Wall of 3.6 m under 10 kN/m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.4.3
+  inputs:
+    length: 3.6 m
+    height: 2.4 m
+    fastener_capacity: 0.6 kN
+    diameter: 3.1 mm
+    spacing: 100 mm
+    density: 350 kg/m**3
+    vertical_load: 10 kN/m
+    vertical_force: 0 kN
+    force_distance: 0 m
+    force: 15 kN
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 30.8238532
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.48663611
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_spacing:
+        value: 85.9142857
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.17607902
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.63771225
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_factor:
+        value: 0.636538181
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 10.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8203-short
+  title: Wall shorter than high, anchor force
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.4.3
+  inputs:
+    length: 1.2 m
+    height: 2.4 m
+    fastener_capacity: 0.6 kN
+    diameter: 3.1 mm
+    spacing: 75 mm
+    density: 350 kg/m**3
+    vertical_load: 0 kN/m
+    vertical_force: 8 kN
+    force_distance: 1.2 m
+    force: 4 kN
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 7.2100547
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.554780812
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift:
+        value: 8.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_spacing:
+        value: 85.9142857
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 2.27259207
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_factor:
+        value: 0.757146562
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 13.3333333
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8203-long
+  title: Wall of 8 m with sheets on both sides
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.4.3
+  inputs:
+    length: 8 m
+    height: 2.7 m
+    fastener_capacity: 0.55 kN
+    diameter: 2.8 mm
+    spacing: 150 mm
+    density: 380 kg/m**3
+    vertical_load: 5 kN/m
+    vertical_force: 0 kN
+    force_distance: 0 m
+    second_strength: 20 kN
+    force: 25 kN
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 50.5929663
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.494139835
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift:
+        value: 8.4375
+        unit: kN
+        rel_tol: 1.0e-06
+      base_spacing:
+        value: 71.4736842
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.25878335
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.24403134
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_factor:
+        value: 0.421077437
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 1.2463481
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 5.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8203-second-stronger
+  title: Second side is the stronger one
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.4.3
+  inputs:
+    length: 2.4 m
+    height: 2.4 m
+    fastener_capacity: 0.4 kN
+    diameter: 2.8 mm
+    spacing: 150 mm
+    density: 350 kg/m**3
+    vertical_load: 3 kN/m
+    vertical_force: 0 kN
+    force_distance: 0 m
+    second_strength: 30 kN
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 33.4408423
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      uplift:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      base_spacing:
+        value: 77.6
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.2418
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_factor:
+        value: 0.447954189
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 1.11469474
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-8203-weak
+  title: Overloaded wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.4.3
+  inputs:
+    length: 1.2 m
+    height: 2.4 m
+    fastener_capacity: 0.6 kN
+    diameter: 3.1 mm
+    spacing: 150 mm
+    density: 350 kg/m**3
+    vertical_load: 0 kN/m
+    vertical_force: 0 kN
+    force_distance: 0 m
+    force: 9 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      design_capacity:
+        value: 2.02279984
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 4.44927857
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift:
+        value: 18.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_spacing:
+        value: 85.9142857
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_factor:
+        value: 0.482742788
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-06
+- id: J-8203-parabola
+  title: More load than the top of the parabola gives no more strength
+  kind: boundary
+  source: The factor stays at its value for 0.083/(2 · 0.0008) = 51.875 kN/m.
+  inputs:
+    length: 3.6 m
+    height: 2.4 m
+    fastener_capacity: 0.6 kN
+    diameter: 3.1 mm
+    spacing: 100 mm
+    density: 350 kg/m**3
+    vertical_load: 90 kN/m
+    vertical_force: 0 kN
+    force_distance: 0 m
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 53.273652
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      uplift:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      base_spacing:
+        value: 85.9142857
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.17607902
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 2.83049987
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_factor:
+        value: 0.636538181
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8203-high
+  title: Long wall that is still higher than long
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1 9.2.4.3
+  inputs:
+    length: 5 m
+    height: 5.5 m
+    fastener_capacity: 0.6 kN
+    diameter: 3.1 mm
+    spacing: 100 mm
+    density: 350 kg/m**3
+    vertical_load: 0 kN/m
+    vertical_force: 0 kN
+    force_distance: 0 m
+    force: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      design_capacity:
+        value: 20.2063394
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      uplift:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      base_spacing:
+        value: 85.9142857
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_factor:
+        value: 0.636538181
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-06
+- id: J-8203-narrow
+  title: Narrower than a quarter of the height
+  kind: boundary
+  source: 9.2.4.3.1 asks for h/4.
+  inputs:
+    length: 0.5 m
+    height: 2.4 m
+    fastener_capacity: 0.6 kN
+    diameter: 3.1 mm
+    spacing: 100 mm
+    density: 350 kg/m**3
+    vertical_load: 0 kN/m
+    vertical_force: 0 kN
+    force_distance: 0 m
+    force: 0 kN
+  expect:
+    warnings:
+    - narrow_panel
+    results:
+      design_capacity:
+        value: 0.463061946
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      uplift:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      base_spacing:
+        value: 85.9142857
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.208333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_factor:
+        value: 0.636538181
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-06
+- id: J-8203-no-density
+  title: Timber without a density
+  kind: reject
+  source: The basic spacing needs the density.
+  inputs:
+    length: 3.6 m
+    height: 2.4 m
+    fastener_capacity: 0.6 kN
+    diameter: 3.1 mm
+    spacing: 100 mm
+    density: 0 kg/m**3
+    vertical_load: 0 kN/m
+    vertical_force: 0 kN
+    force_distance: 0 m
+    force: 0 kN
+  expect_error: out_of_scope

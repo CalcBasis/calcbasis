@@ -1,0 +1,124 @@
+calculation: mechanical/J-6102
+cases:
+- id: J-6102-V1
+  title: Floor beam
+  kind: hand_calculation
+  source: 6·(2 - 0.24) = 10.56 kN.
+  inputs:
+    width: 120 mm
+    depth: 240 mm
+    shear_strength: 1.4 MPa
+    uniform_load: 6 kN/m
+    span: 4 m
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 10.56
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.55
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.392857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 26.88
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6102-V2
+  title: Load hung from below
+  kind: hand_calculation
+  source: 12 kN counts in full.
+  inputs:
+    width: 120 mm
+    depth: 240 mm
+    shear_strength: 1.4 MPa
+    uniform_load: 6 kN/m
+    span: 4 m
+    load_on_top: 'no'
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.625
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6102-V3
+  title: Round beam
+  kind: hand_calculation
+  source: 16·10000/(3·π·200²).
+  inputs:
+    section: circle
+    width: 200 mm
+    shear_strength: 1.4 MPa
+    shear_force: 10 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 0.424413182
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6102-V4
+  title: Both loads
+  kind: hand_calculation
+  source: 5 + 10.56 kN.
+  inputs:
+    width: 120 mm
+    depth: 240 mm
+    shear_strength: 1.4 MPa
+    uniform_load: 6 kN/m
+    span: 4 m
+    shear_force: 5 kN
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 15.56
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6102-B1
+  title: Too much shear
+  kind: boundary
+  source: Twice the capacity.
+  inputs:
+    width: 120 mm
+    depth: 240 mm
+    shear_strength: 1.4 MPa
+    shear_force: 53.76 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6102-R1
+  title: Span below two depths
+  kind: reject
+  source: 0.4 m.
+  inputs:
+    width: 120 mm
+    depth: 240 mm
+    shear_strength: 1.4 MPa
+    uniform_load: 6 kN/m
+    span: 0.4 m
+  expect_error: out_of_scope
+- id: J-6102-R2
+  title: No load
+  kind: reject
+  source: Nothing to check.
+  inputs:
+    width: 120 mm
+    depth: 240 mm
+    shear_strength: 1.4 MPa
+  expect_error: missing_input

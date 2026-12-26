@@ -1,0 +1,206 @@
+calculation: mechanical/J-9102
+cases:
+- id: J-9102-V1
+  title: Shear wall, 20 kN against 18.72 kN
+  kind: hand_calculation
+  source: '18.72/0.85 = 22.02 kN: 0.908.'
+  inputs:
+    part: shear_wall
+    effect: 20
+    resistance: 18.72
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.908119658
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      effect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_effect:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_resistance:
+        value: 22.0235294
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9102-beam
+  title: Beam below a wall that stops
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 4.1.8 and 4.2.10
+  inputs:
+    part: column_beam
+    effect: 10
+    resistance: 12
+    increase: transfer
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.766666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      effect_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_effect:
+        value: 11.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_resistance:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9102-joint
+  title: Joint between roof and wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 4.1.8 and 4.2.10
+  inputs:
+    part: joint
+    effect: 4
+    resistance: 6
+    increase: roof_joint
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      effect_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_effect:
+        value: 4.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_resistance:
+        value: 6.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9102-vertical
+  title: Vertical earthquake alone
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 4.1.8 and 4.2.10
+  inputs:
+    part: tension_shear
+    effect: 5
+    resistance: 6
+    vertical_only: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effect_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_effect:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_resistance:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9102-weak
+  title: Weak storey with a factor of its own, too weak
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 4.1.8 and 4.2.10
+  inputs:
+    part: shear_wall
+    effect: 20
+    resistance: 18
+    increase: weak_storey
+    increase_factor: 1.25
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.18055556
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      effect_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_effect:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_resistance:
+        value: 21.1764706
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9102-small
+  title: Factor below the least one
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 4.1.8 and 4.2.10
+  inputs:
+    part: shear_wall
+    effect: 10
+    resistance: 18
+    increase: weak_storey
+    increase_factor: 1.1
+  expect:
+    warnings:
+    - small_increase
+    results:
+      utilization:
+        value: 0.519444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      effect_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_effect:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_resistance:
+        value: 21.1764706
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9102-zero
+  title: No resistance
+  kind: reject
+  source: It must be above zero.
+  inputs:
+    part: joint
+    effect: 4
+    resistance: 0
+  expect_error: out_of_scope

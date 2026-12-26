@@ -1,0 +1,157 @@
+calculation: mechanical/J-7105
+cases:
+- id: J-7105-V1
+  title: Plate of 125 mm on a chord of 40 by 140 mm
+  kind: hand_calculation
+  source: y = (16800 + 9250 - 12500)/440.
+  inputs:
+    moment: 0.4 kN*m
+    tension: 5 kN
+    tensile_strength: 200 N/mm
+    plate_width: 125 mm
+    chord_depth: 140 mm
+    chord_width: 40 mm
+    compressive_strength: 12 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.891191184
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 0.448837474
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      axis_shift:
+        value: 30.7954545
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7105-V2
+  title: Moment alone
+  kind: hand_calculation
+  source: No tension.
+  inputs:
+    moment: 0.4 kN*m
+    tension: 0 kN
+    tensile_strength: 200 N/mm
+    plate_width: 125 mm
+    chord_depth: 140 mm
+    chord_width: 40 mm
+    compressive_strength: 12 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.6717478
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 0.59546157
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      axis_shift:
+        value: 9.77272727
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7105-V3
+  title: Wide plate over a filler
+  kind: hand_calculation
+  source: w_b = 0.77·150 mm on a chord of 90 mm.
+  inputs:
+    moment: 0.3 kN*m
+    tension: 2 kN
+    tensile_strength: 200 N/mm
+    plate_width: 150 mm
+    chord_depth: 90 mm
+    chord_width: 40 mm
+    compressive_strength: 12 MPa
+    filler: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.888527951
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 0.337637099
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 0.0865800866
+        unit: '1'
+        rel_tol: 1.0e-06
+      axis_shift:
+        value: 6.70454545
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 115.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7105-B1
+  title: Too much moment
+  kind: boundary
+  source: 3 kN·m.
+  inputs:
+    moment: 3 kN*m
+    tension: 5 kN
+    tensile_strength: 200 N/mm
+    plate_width: 125 mm
+    chord_depth: 140 mm
+    chord_width: 40 mm
+    compressive_strength: 12 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 6.68393388
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 0.448837474
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      axis_shift:
+        value: 30.7954545
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-7105-R1
+  title: Neutral axis outside the plate
+  kind: reject
+  source: A narrow plate and much tension.
+  inputs:
+    moment: 0.4 kN*m
+    tension: 9 kN
+    tensile_strength: 200 N/mm
+    plate_width: 50 mm
+    chord_depth: 140 mm
+    chord_width: 40 mm
+    compressive_strength: 12 MPa
+  expect_error: out_of_scope

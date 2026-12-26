@@ -1,0 +1,127 @@
+calculation: mechanical/J-7101
+cases:
+- id: J-7101-V1
+  title: Web with 12 kN
+  kind: hand_calculation
+  source: 1.9·10000 = 19 kN.
+  inputs:
+    force: 12 kN
+    plate_area: 10000 mm**2
+    tooth_strength: 1.9 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.631578947
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 19.0
+        unit: kN
+        rel_tol: 1.0e-06
+      heel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_area:
+        value: 6315.78947
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7101-V2
+  title: Heel at 20°
+  kind: hand_calculation
+  source: k_h = 0.85 - 0.05·(12·0.36397 - 2) = 0.7316.
+  inputs:
+    force: 12 kN
+    plate_area: 10000 mm**2
+    tooth_strength: 1.9 MPa
+    heel: 'yes'
+    angle: 20 deg
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.863263436
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 13.9007393
+        unit: kN
+        rel_tol: 1.0e-06
+      heel_factor:
+        value: 0.731617859
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_area:
+        value: 8632.63436
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7101-B1
+  title: Flat heel
+  kind: boundary
+  source: At 5° the factor stays at 0.85.
+  inputs:
+    force: 12 kN
+    plate_area: 10000 mm**2
+    tooth_strength: 1.9 MPa
+    heel: 'yes'
+    angle: 5 deg
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.743034056
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 16.15
+        unit: kN
+        rel_tol: 1.0e-06
+      heel_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_area:
+        value: 7430.34056
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7101-B2
+  title: Steep heel
+  kind: boundary
+  source: At 45° it stays at 0.65.
+  inputs:
+    force: 13 kN
+    plate_area: 10000 mm**2
+    tooth_strength: 1.9 MPa
+    heel: 'yes'
+    angle: 45 deg
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.05263158
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 12.35
+        unit: kN
+        rel_tol: 1.0e-06
+      heel_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_area:
+        value: 10526.3158
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-7101-R1
+  title: Heel without its angle
+  kind: reject
+  source: It is needed.
+  inputs:
+    force: 12 kN
+    plate_area: 10000 mm**2
+    tooth_strength: 1.9 MPa
+    heel: 'yes'
+  expect_error: missing_input

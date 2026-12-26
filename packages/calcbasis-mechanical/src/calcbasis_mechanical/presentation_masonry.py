@@ -29,6 +29,37 @@ MASONRY_GROUPS = {
             "and bearing beams, bending, and shear along the joints."
         ),
     },
+    "masonry-lintels": {
+        "name": "Lintels, cantilevers and canopies in masonry",
+        "name_zh": "过梁、挑梁与雨篷",
+        "description": (
+            "Loads on lintels, brick lintels with and without bars, and the overturning and local "
+            "pressure of balcony beams and canopies that a masonry wall holds."
+        ),
+    },
+    "masonry-reinforced": {
+        "name": "Composite and reinforced masonry",
+        "name_zh": "组合砌体与配筋砌体",
+        "description": (
+            "Brick walls with concrete tie columns, and walls of grouted blocks with bars under axial "
+            "force, moment and shear."
+        ),
+    },
+    "masonry-eurocode": {
+        "name": "Masonry walls to Eurocode 6",
+        "name_zh": "欧标砌体墙",
+        "description": (
+            "Unreinforced masonry walls to EN 1996-1-1 and EN 1996-3: vertical load, beams on walls, "
+            "shear walls, wind and earth pressure."
+        ),
+    },
+    "masonry-india": {
+        "name": "Masonry walls to IS 1905",
+        "name_zh": "印度标准砌体墙",
+        "description": (
+            "Unreinforced masonry walls to the Indian code IS 1905: vertical load, and free-standing walls in the wind."
+        ),
+    },
 }
 
 MASONRY_SYMBOLS = {
@@ -62,6 +93,45 @@ MASONRY_SYMBOLS = {
     "τ_u": r"\tau_u",
     "r_σ": r"r_\sigma",
     "φ_b": r"\varphi_b",
+    "φ_com": r"\varphi_{com}",
+    "φ_0g": r"\varphi_{0g}",
+    "f_y'": r"f_y'",
+    "A_s'": r"A_s'",
+    "a_s'": r"a_s'",
+    "M_ov": r"M_{ov}",
+    "M_max": r"M_{max}",
+    "V_max": r"V_{max}",
+    "r_min": r"r_{min}",
+    "A_sh": r"A_{sh}",
+    "f_yh": r"f_{yh}",
+    "L_b": r"L_b",
+    "ρ_w": r"\rho_w",
+    "σ_s": r"\sigma_s",
+    "f_vk0": r"f_{vk0}",
+    "f_v,lim": r"f_{v,lim}",
+    "f_b,u": r"f_{b,u}",
+    "f_m,u": r"f_{m,u}",
+    "f_xk1": r"f_{xk1}",
+    "f_xk2": r"f_{xk2}",
+    "k_tef": r"k_{tef}",
+    "l_efm": r"l_{efm}",
+    "N_Edc": r"N_{Edc}",
+    "N_Rdc": r"N_{Rdc}",
+    "N_Rd,i": r"N_{Rd,i}",
+    "N_Rd,m": r"N_{Rd,m}",
+    "M_Ed1": r"M_{Ed1}",
+    "M_Ed2": r"M_{Ed2}",
+    "M_Rd1": r"M_{Rd1}",
+    "M_Rd2": r"M_{Rd2}",
+    "e_mk": r"e_{mk}",
+    "f_t1": r"f_{t1}",
+    "f_t2": r"f_{t2}",
+    "f_ta": r"f_{ta}",
+    "SR": r"SR",
+    "SR_max": r"SR_{max}",
+    "W_max": r"W_{max}",
+    "t_min": r"t_{min}",
+    "t_pl": r"t_{pl}",
 }
 
 MASONRY = {
@@ -409,6 +479,425 @@ MASONRY = {
             r"\gamma_G = 1.2: \; \mu = 0.26 - 0.082 \frac{\sigma_0}{f}, \quad \alpha = 0.60 \text{ (brick)},\; 0.64 \text{ (block)}",
             r"\gamma_G = 1.35: \; \mu = 0.23 - 0.065 \frac{\sigma_0}{f}, \quad \alpha = 0.64 \text{ (brick)},\; 0.66 \text{ (block)}",
             r"\sigma_0 \le 0.8 f",
+        ],
+    },
+    "mechanical/J-3001": {
+        "group": "masonry-lintels",
+        "slug": "j-3001-masonry-lintel-loads",
+        "featured_case": "J-3001-V1",
+        "guidance": (
+            "Start of every lintel design. Masonry forms an arch over an opening, so a lintel does not "
+            "carry the whole wall above it. The arch also takes the floor load once the masonry below the "
+            "floor is as high as the opening is wide. For a concrete lintel use the moment and shear "
+            "force in a concrete beam design, and check the bearing with mechanical/J-2102."
+        ),
+        "formulas_latex": [
+            r"h_c = \min\left(h_w, \frac{l_n}{3}\right) \text{ (brick)}, \quad \min\left(h_w, \frac{l_n}{2}\right) \text{ (block)}",
+            r"q_c = q_f \;(h_w < l_n), \quad 0 \;(h_w \ge l_n)",
+            r"q = \gamma_G (g_w h_c + g_l) + q_c",
+            r"M = \frac{q l_0^2}{8}, \quad V = \frac{q l_n}{2}",
+        ],
+    },
+    "mechanical/J-3002": {
+        "group": "masonry-lintels",
+        "slug": "j-3002-brick-lintel-capacity",
+        "featured_case": "J-3002-V1",
+        "guidance": (
+            "For small openings and for old buildings with brick lintels. Take the loads from "
+            "mechanical/J-3001 first, and say here whether the floor load counted there. A flat arch "
+            "depends on the bond of the joints alone, so its capacity is small. If the check fails, a "
+            "precast concrete lintel is the usual way out."
+        ),
+        "formulas_latex": [
+            r"h = \min\left(h_w, \frac{l_n}{3}\right); \quad h = h_w \text{ with floor load}",
+            r"\text{flat arch:} \quad M \le M_u = f_{tm} \frac{b h^2}{6}",
+            r"\text{reinforced:} \quad M \le M_u = 0.85 h_0 f_y A_s, \quad h_0 = h - a_s",
+            r"V \le V_u = f_v b z, \quad z = \frac{2h}{3}",
+            r"l_n \le 1.2\,\text{m (flat arch)}, \; 1.5\,\text{m (reinforced)}",
+        ],
+    },
+    "mechanical/J-3009": {
+        "group": "masonry-lintels",
+        "slug": "j-3009-cantilever-beam-overturning",
+        "featured_case": "J-3009-V1",
+        "guidance": (
+            "For balcony and gallery beams that run into a cross wall. The beam does not tip about the "
+            "face of the wall but about a point a little inside, since the edge of the masonry gives way. "
+            "Do not count variable loads on the resisting side. If the check fails, a longer tail helps "
+            "most, because it adds masonry and lever arm at once."
+        ),
+        "formulas_latex": [
+            r"x_0 = \min(0.3 h_b, 0.13 l_1) \;(l_1 \ge 2.2 h_b), \quad 0.13 l_1 \;(l_1 < 2.2 h_b); \quad 0.5 x_0 \text{ with a post}",
+            r"M_{ov} = F (l + x_0) + q l \left(\frac{l}{2} + x_0\right)",
+            r"M_r = 0.8 \sum G (l_2 - x_0)",
+            r"l_3 = \min(H, l_1, l_w), \quad G_r = g_w \left(l_1 H + l_3 H - \frac{l_3^2}{2} - A_d\right)",
+            r"M_{ov} \le M_r, \quad \frac{l_1}{l} > 1.2, \; 2 \text{ without masonry on the tail}",
+        ],
+    },
+    "mechanical/J-3010": {
+        "group": "masonry-lintels",
+        "slug": "j-3010-cantilever-beam-bearing",
+        "featured_case": "J-3010-V1",
+        "guidance": (
+            "The second check of a balcony beam, after overturning (mechanical/J-3009). Use the moment "
+            "and the shear force for the bars of the beam. The masonry at the edge of the wall takes "
+            "twice the load of the balcony. If it is too weak, use stronger bricks there, a pad, or a "
+            "concrete tie column at the face."
+        ),
+        "formulas_latex": [
+            r"N_l = 2R \le N_u = \eta \gamma f A_l, \quad \eta = 0.7",
+            r"R = F + q l",
+            r"A_l = 1.2 b h_b, \quad \gamma = 1.25 \text{ (straight wall)},\; 1.5 \text{ (tee)}",
+            r"M_{max} = F (l + x_0) + q l \left(\frac{l}{2} + x_0\right), \quad V_{max} = F + q l",
+            r"x_0 = \min(0.3 h_b, 0.13 l_1) \;(l_1 \ge 2.2 h_b), \quad 0.13 l_1 \;(l_1 < 2.2 h_b); \quad 0.5 x_0 \text{ with a post}",
+        ],
+    },
+    "mechanical/J-3011": {
+        "group": "masonry-lintels",
+        "slug": "j-3011-canopy-overturning",
+        "featured_case": "J-3011-V1",
+        "guidance": (
+            "For canopies above doors whose slab hangs on a beam in the wall. Only the masonry above "
+            "holds it, with half the thickness of the wall as lever arm, so thin or low walls give "
+            "little. If the check fails, make the beam longer into the wall on both sides, or tie the "
+            "beam to a floor slab. Prop the canopy until the wall above it is finished."
+        ),
+        "formulas_latex": [
+            r"x_0 = \min(0.3 h_b, 0.13 l_1) \;(l_1 \ge 2.2 h_b), \quad 0.13 l_1 \;(l_1 < 2.2 h_b)",
+            r"M_{ov} = p B l \left(\frac{l}{2} + x_0\right) + F (l + x_0)",
+            r"M_r = 0.8 G_r \left(\frac{l_1}{2} - x_0\right) \ge M_{ov}",
+            r"A_w = L_b H + 2 l_3 \left(H - \frac{l_3}{2}\right) - A_o, \quad l_3 = \min\left(\frac{l_n}{2}, H\right), \quad G_r = g_w A_w + G_f",
+        ],
+    },
+    "mechanical/J-3204": {
+        "group": "masonry-reinforced",
+        "slug": "j-3204-brick-wall-tie-columns",
+        "featured_case": "J-3204-V1",
+        "guidance": (
+            "Shows what tie columns add to a bearing wall of bricks. Take the part of the wall from the "
+            "middle of one panel to the middle of the next. Tie columns about 2 m apart work best. Close "
+            "to 4 m they add little more than their own section. Compare with the plain wall in "
+            "mechanical/J-2001."
+        ),
+        "formulas_latex": [
+            r"N \le N_u = \varphi_{com} [f A + \eta (f_c A_c + f_y' A_s)]",
+            r"\eta = \left[\frac{1}{\frac{l}{b_c} - 3}\right]^{\frac{1}{4}}, \quad \frac{l}{b_c} \ge 4",
+            r"A = (l - b_c - l_o) h, \quad A_c = b_c h",
+            r"\varphi_{com} = \varphi_{com}(\beta, \rho), \quad \beta = \frac{H_0}{h}, \quad \rho = \frac{A_s}{l h}",
+        ],
+    },
+    "mechanical/J-3301": {
+        "group": "masonry-reinforced",
+        "slug": "j-3301-reinforced-block-axial-compression",
+        "featured_case": "J-3301-V1",
+        "guidance": (
+            "For walls and columns of grouted blocks with bars in the cavities. Take the strength from "
+            "mechanical/J-1003 first. The bars add less than they seem to, because the masonry reaches "
+            "its limit early. Without ties or horizontal bars the vertical bars can buckle and do not "
+            "count at all."
+        ),
+        "formulas_latex": [
+            r"N \le N_u = \varphi_{0g} (f_g A + 0.8 f_y' A_s)",
+            r"\varphi_{0g} = \frac{1}{1 + 0.001 \beta^2}, \quad \beta = \frac{H_0}{h}",
+            r"A_s = 0 \text{ without ties}",
+        ],
+    },
+    "mechanical/J-3302": {
+        "group": "masonry-reinforced",
+        "slug": "j-3302-reinforced-block-wall-bending",
+        "featured_case": "J-3302-V1",
+        "guidance": (
+            "For walls of grouted blocks that carry wind along their length. Check the case with the "
+            "least axial force too: with mode 1 or 2 less axial force means a smaller moment capacity. "
+            "The end bars sit in the outer three cavities, which is why their distance to the edge is 300 "
+            "mm. Then check the shear with mechanical/J-3304."
+        ),
+        "formulas_latex": [
+            r"N = f_g b x + f_y A_s' - \sigma_s A_s - f_y \rho_w b (h_0 - 1.5 x)",
+            r"N e_N \le f_g b x \left(h_0 - \frac{x}{2}\right) + f_y A_s' (h_0 - a_s') - \frac{f_y \rho_w b}{2} (h_0 - 1.5 x)^2",
+            r"x \le \xi_b h_0: \; \sigma_s = f_y; \quad x > \xi_b h_0: \; \sigma_s = \frac{f_y}{\xi_b - 0.8} \left(\frac{x}{h_0} - 0.8\right), \; \rho_w = 0",
+            r"x < 2 a_s': \; N e_N' \le f_y A_s (h_0 - a_s')",
+            r"e_N = e + e_a + \frac{h}{2} - a_s, \quad e_N' = e + e_a - \frac{h}{2} + a_s', \quad e = \frac{M}{N} \ge 0.05 h",
+            r"e_a = \frac{\beta^2 h}{2200} (1 - 0.022 \beta), \quad \beta = \frac{H_0}{h}; \quad \xi_b = 0.57 \text{ (HPB300)},\; 0.52 \text{ (HRB400)}",
+        ],
+    },
+    "mechanical/J-3304": {
+        "group": "masonry-reinforced",
+        "slug": "j-3304-reinforced-block-wall-shear",
+        "featured_case": "J-3304-V1",
+        "guidance": (
+            "The shear check that belongs to mechanical/J-3302. Take the moment and the shear force from "
+            "the same section and the same load case, and the smallest axial force that can go with them. "
+            "If the section limit governs, more bars do not help: the wall has to be longer, thicker or "
+            "stronger."
+        ),
+        "formulas_latex": [
+            r"V \le V_m = 0.25 f_g b h_0",
+            r"\text{compression:} \; V \le V_u = \frac{0.6 f_{vg} b h_0 + 0.12 N_c r_w}{\lambda - 0.5} + 0.9 f_{yh} \frac{A_{sh}}{s} h_0",
+            r"\text{tension:} \; V \le V_u = \frac{0.6 f_{vg} b h_0 - 0.22 N r_w}{\lambda - 0.5} + 0.9 f_{yh} \frac{A_{sh}}{s} h_0",
+            r"\lambda = \frac{M}{V h_0}, \quad 1.5 \le \lambda \le 2.2",
+            r"f_{vg} = 0.2 f_g^{0.55}, \quad N_c \le 0.25 f_g b h",
+        ],
+    },
+    "mechanical/J-1101": {
+        "group": "masonry-material",
+        "slug": "j-1101-eurocode-masonry-compressive-strength",
+        "featured_case": "J-1101-V1",
+        "guidance": (
+            "First step for a wall by Eurocode 6. The strength of units and mortar is on the declaration "
+            "of the maker; the group tells how much of the unit is holes. Check first whether your "
+            "National Annex has its own K or exponents, since many countries changed them. Then divide by "
+            "the partial factor for the design strength."
+        ),
+        "formulas_latex": [
+            r"f_k = K f_b^{0.7} f_m^{0.3} \text{ (general and lightweight mortar)}",
+            r"f_k = K f_b^{0.85} \text{ (thin layer)}, \quad K f_b^{0.7} \text{ (thin layer, clay groups 2 and 3)}",
+            r"f_b \le 75 \text{ (general)}, \; 50\,\mathrm{MPa} \text{ (thin layer)}; \quad f_m \le \min(20, 2 f_b) \text{ (general)}, \; 10\,\mathrm{MPa} \text{ (lightweight)}",
+            r"0.8 K \text{ with a joint along the wall}; \quad f_d = \frac{f_k}{\gamma_M}",
+        ],
+    },
+    "mechanical/J-1103": {
+        "group": "masonry-material",
+        "slug": "j-1103-eurocode-masonry-shear-strength",
+        "featured_case": "J-1103-V1",
+        "guidance": (
+            "Pressure on the bed joints helps a wall to resist sliding, so use the smallest vertical load "
+            "that acts together with the shear force, with a partial factor of 1.0 or below. Take the "
+            "mean pressure over the compressed part of the wall only. mechanical/J-2403 does all of this "
+            "for a rectangular shear wall."
+        ),
+        "formulas_latex": [
+            r"\text{filled:} \quad f_{vk} = f_{vk0} + 0.4\sigma_d \le 0.065 f_b",
+            r"\text{unfilled:} \quad f_{vk} = 0.5 f_{vk0} + 0.4\sigma_d \le 0.045 f_b",
+            r"\text{shell bedded:} \quad f_{vk} = \frac{g}{t} f_{vk0} + 0.4\sigma_d \text{, not above the value for unfilled}",
+        ],
+    },
+    "mechanical/J-1104": {
+        "group": "masonry-material",
+        "slug": "j-1104-eurocode-masonry-flexural-strength",
+        "featured_case": "J-1104-V1",
+        "guidance": (
+            "Needed for walls under wind. A wall that spans from floor to floor cracks along a bed joint "
+            "and is weak; a wall that spans between cross walls cracks through the units or around them "
+            "and is stronger. Put both values into mechanical/J-2404, which also adds the help of the "
+            "vertical load."
+        ),
+        "formulas_latex": [
+            r"f_{xk1},\, f_{xk2} \text{ from the tables in 3.6.3}",
+            r"\text{aerated concrete, thin layer:} \quad f_{xk1} = 0.035 f_b, \quad f_{xk2} = 0.035 f_b \text{ (filled)}, \; 0.025 f_b \text{ (unfilled)}",
+            r"f_{xk2} \le f_{bt}, \quad \mu = \frac{f_{xk1}}{f_{xk2}}",
+        ],
+    },
+    "mechanical/J-1308": {
+        "group": "masonry-buildings",
+        "slug": "j-1308-eurocode-masonry-effective-height",
+        "featured_case": "J-1308-V1",
+        "guidance": (
+            "The slenderness decides how much of the strength of the masonry a wall can use. Close cross "
+            "walls help only if the wall between them is short: 30 times the thickness, or 15 times with "
+            "one free edge. Give the effective height and thickness to mechanical/J-2401."
+        ),
+        "formulas_latex": [
+            r"\lambda = \frac{h_{ef}}{t_{ef}} \le 27, \quad h_{ef} = \rho_n h",
+            r"\rho_2 = 0.75 \text{ (concrete floors)}, \; 1.0 \text{ (timber floors or large eccentricity)}",
+            r"\text{one side:} \quad \rho_3 = \frac{\rho_2}{1 + \left(\frac{\rho_2 h}{3 l}\right)^2} \;(h \le 3.5 l), \quad \frac{1.5 l}{h} \ge 0.3 \;(h > 3.5 l)",
+            r"\text{two sides:} \quad \rho_4 = \frac{\rho_2}{1 + \left(\frac{\rho_2 h}{l}\right)^2} \;(h \le 1.15 l), \quad \frac{0.5 l}{h} \;(h > 1.15 l)",
+            r"\text{cavity:} \quad t_{ef} = \sqrt[3]{k_{tef} t_1^3 + t^3}; \quad \text{piers:} \quad t_{ef} = \rho_t t \text{, Table 5.1}",
+            r"\text{sides do not count for } l \ge 15t \text{ (one)}, \; 30t \text{ (two)}",
+        ],
+    },
+    "mechanical/J-2401": {
+        "group": "masonry-eurocode",
+        "slug": "j-2401-eurocode-masonry-vertical-load",
+        "featured_case": "J-2401-V1",
+        "guidance": (
+            "Main check of a bearing wall. Outer walls often fail at the top, where the floor turns and "
+            "bends the wall; inner walls at mid height, where they buckle. The load at the end is that at "
+            "the underside of the floor; at mid height add half of the weight of the wall. For ordinary "
+            "houses mechanical/J-2407 is quicker and needs no moments."
+        ),
+        "formulas_latex": [
+            r"N_{Ed} \le N_{Rd} = \Phi t f_d",
+            r"\Phi_i = 1 - 2\frac{e_i}{t}, \quad e_i = \frac{M_{id}}{N_{id}} + e_{he} + e_{init} \ge 0.05t",
+            r"e_{mk} = e_m + e_k \ge 0.05t, \quad e_m = \frac{M_{md}}{N_{md}} + e_{hm} + e_{init}, \quad e_{init} = \frac{h_{ef}}{450}",
+            r"e_k = 0.002\,\varphi \lambda \sqrt{t e_m} \;(\lambda > 15), \quad 0 \;(\lambda \le 15), \quad \lambda = \frac{h_{ef}}{t_{ef}}",
+            r"\Phi_m = \left(1 - 2\frac{e_{mk}}{t}\right) e^{-u^2/2}, \quad u = \frac{\lambda/\sqrt{K_E} - 0.063}{0.73 - 1.17 e_{mk}/t}",
+            r"f_d (0.7 + 3A) \text{ for } A = l_w t < 0.1\,\mathrm{m^2}",
+        ],
+    },
+    "mechanical/J-2402": {
+        "group": "masonry-eurocode",
+        "slug": "j-2402-eurocode-masonry-concentrated-load",
+        "featured_case": "J-2402-V1",
+        "guidance": (
+            "Check below every beam, lintel or girder that rests on a wall. Solid units take up to 1.5 "
+            "times their strength on a small area, because the masonry around helps. Near the end of a "
+            "wall there is less help. If it fails, put a longer bearing or a pad of concrete below the "
+            "beam."
+        ),
+        "formulas_latex": [
+            r"N_{Edc} \le N_{Rdc} = \beta A_b f_d, \quad A_b = l_b b_b",
+            r"\beta = \left(1 + 0.3\frac{a_1}{h_c}\right)\left(1.5 - 1.1\frac{A_b}{A_{ef}}\right), \quad 1.0 \le \beta \le \min\left(1.25 + \frac{a_1}{2h_c},\, 1.5\right)",
+            r"A_{ef} = l_{efm} t, \quad \frac{A_b}{A_{ef}} \le 0.45; \quad \beta = 1 \text{ for other units}",
+            r"l_{efm} = l_b + \min(a_1, s) + \min(a_2, s), \quad s = \frac{h_c}{2\tan 60^\circ}",
+        ],
+    },
+    "mechanical/J-2403": {
+        "group": "masonry-eurocode",
+        "slug": "j-2403-eurocode-masonry-shear-wall",
+        "featured_case": "J-2403-V1",
+        "guidance": (
+            "Checks a wall that carries wind to the ground. Take the vertical load with its smallest "
+            "value, since it presses the joints together. Once the load leaves the middle third of the "
+            "wall, the tension side opens and only the rest counts. Check the foot of the wall, where the "
+            "moment is largest."
+        ),
+        "formulas_latex": [
+            r"V_{Ed} \le V_{Rd} = \frac{f_{vk}}{\gamma_M} t l_c",
+            r"l_c = l \;(e \le \tfrac{l}{6}), \quad 3\left(\tfrac{l}{2} - e\right) \;(e > \tfrac{l}{6}), \quad e = \frac{M_{Ed}}{N_{Ed}}",
+            r"f_{vk} = f_{vk0} + 0.4\sigma_d \le 0.065 f_b \text{ (filled)}, \quad 0.5 f_{vk0} + 0.4\sigma_d \le 0.045 f_b \text{ (unfilled)}",
+            r"\sigma_d = \frac{N_{Ed}}{t l_c}",
+        ],
+    },
+    "mechanical/J-2404": {
+        "group": "masonry-eurocode",
+        "slug": "j-2404-eurocode-masonry-panel-wind",
+        "featured_case": "J-2404-V1",
+        "guidance": (
+            "For outer walls and gables that carry little vertical load. Bending along the wall is "
+            "stronger than bending from floor to floor, so posts or cross walls at the sides help most. A "
+            "damp proof course counts as an edge that can turn, unless the wall above is heavy enough. "
+            "Because the strengths and the moments have the same ratio, one check covers both directions."
+        ),
+        "formulas_latex": [
+            r"M_{Ed2} = \alpha_2 W_{Ed} l^2 \le M_{Rd2} = \frac{f_{xk2}}{\gamma_M} \frac{t^2}{6}",
+            r"M_{Ed1} = \mu \alpha_2 W_{Ed} l^2 \le M_{Rd1} = f_{xd1,app} \frac{t^2}{6}",
+            r"f_{xd1,app} = \frac{f_{xk1}}{\gamma_M} + \min(\sigma_d, 0.2 f_d), \quad \mu = \frac{f_{xd1,app}}{f_{xk2}/\gamma_M}",
+            r"\alpha_2 = \max_{\text{patterns}} \frac{\int \delta \, dA}{l^2 \sum \theta_n l_n}",
+            r"\text{four edges, } x \le l: \quad \alpha_2 = \max_x \frac{\frac{h l}{2} - \frac{h x}{6}}{l^2 \left(\frac{h S_v}{x} + \frac{\mu l S_h}{h}\right)}, \quad S = \left(\sqrt{1 + i_1} + \sqrt{1 + i_2}\right)^2",
+        ],
+    },
+    "mechanical/J-2405": {
+        "group": "masonry-eurocode",
+        "slug": "j-2405-eurocode-masonry-basement-wall",
+        "featured_case": "J-2405-V1",
+        "guidance": (
+            "A masonry basement wall holds the earth back only because the house above presses on it. So "
+            "the light parts are critical: below large windows, below terraces and while the house is "
+            "being built. Do not fill in the earth before the floor above and enough load are in place. "
+            "Cross walls closer than twice the height lower the load that is needed."
+        ),
+        "formulas_latex": [
+            r"N_{max} \le N_{lim} = \frac{t f_d}{3}",
+            r"N_{min} \ge N_{req} = \frac{\rho_e h h_e^2}{\beta t}",
+            r"\beta = 20 \;(b_c \ge 2h), \quad 60 - 20\frac{b_c}{h} \;(h < b_c < 2h), \quad 40 \;(b_c \le h)",
+        ],
+    },
+    "mechanical/J-2407": {
+        "group": "masonry-eurocode",
+        "slug": "j-2407-eurocode-masonry-simplified-method",
+        "featured_case": "J-2407-V1",
+        "guidance": (
+            "The quick way for houses and small blocks of flats. No moments are needed, because the "
+            "limits on span and height keep them small. Outer walls lose the most by a long floor span, "
+            "and walls below the roof carry little load off centre, so their factor is only 0.4. If a "
+            "limit is not met, go to mechanical/J-2401."
+        ),
+        "formulas_latex": [
+            r"N_{Ed} \le N_{Rd} = \Phi_s t f_d",
+            r"\Phi_s = 0.85 - 0.0011\lambda^2, \quad \lambda = \frac{\rho_n h}{t_{ef}} \le 27",
+            r"\text{end support: also } \Phi_s \le 1.3 - \frac{l_{f,ef}}{8} \le 0.85; \quad \text{top floor: also } \Phi_s \le 0.4",
+            r"\rho_2 = 0.75 \text{ (rigid floors, intermediate)}, \text{ else } 1.0; \quad \rho_3 = \frac{1.5 l}{h} \le \rho_2; \quad \rho_4 = \frac{l}{2h} \le \rho_2",
+            r"l_{f,ef} = l_f,\; 0.7 l_f,\; 0.5 l_f \text{ in m (one span; several or both ways; both)}",
+            r"l_f \le 7\,\mathrm{m} \;(N_{Ed} \le k_G t f_d), \text{ else } \min(4.5 + 10t,\, 7\,\mathrm{m};\, 6\,\mathrm{m} \text{ for } f_d \le 2.5\,\mathrm{MPa}), \quad k_G = 0.2,\, 0.1",
+            r"\text{wind:} \quad t \ge \frac{c_1 q_w h^2}{N_{min}} + c_2 h, \quad c_1,\, c_2 \text{ by } \frac{N_{min}}{t f_d} \text{, Table 4.1}",
+        ],
+    },
+    "mechanical/J-1108": {
+        "group": "masonry-material",
+        "slug": "j-1108-is-1905-compressive-stress",
+        "featured_case": "J-1108-V1",
+        "guidance": (
+            "Choose the strength of the units and the grade of the mortar, then see how much slenderness "
+            "takes away. Strong mortar helps little with weak bricks: from M1 upwards the stress for "
+            "bricks of 5 MPa stays at 0.50 MPa. Modular bricks are as high as they are wide, so give a "
+            "unit shape of 1.0 for them."
+        ),
+        "formulas_latex": [
+            r"f_c = f_b k_s k_a k_p",
+            r"k_a = 0.7 + 1.5 A \le 1 \quad (A \text{ in } \mathrm{m}^2)",
+            r"k_p = 1 \text{ for units above } 15\,\mathrm{MPa}",
+            r"\text{random rubble:} \quad 0.75 f_b",
+        ],
+    },
+    "mechanical/J-1109": {
+        "group": "masonry-material",
+        "slug": "j-1109-is-1905-tension-shear",
+        "featured_case": "J-1109-V1",
+        "guidance": (
+            "Masonry carries almost no tension, so the code allows it only where a crack would not bring "
+            "down a load. Take the smallest dead load for the shear stress and leave live load out. For a "
+            "compound wall mechanical/J-2503 uses these values directly."
+        ),
+        "formulas_latex": [
+            r"f_s = 0.1 + \frac{f_d}{6} \le 0.5\,\mathrm{MPa} \text{ (M1 or better)}",
+            r"\text{M1 or better:} \quad f_{t1} = 0.07\,\mathrm{MPa}, \; f_{t2} = 0.14\,\mathrm{MPa} \text{ (units of 10 MPa or more)}",
+            r"\text{M2:} \quad f_{t1} = 0.05\,\mathrm{MPa}, \; f_{t2} = 0.10\,\mathrm{MPa} \text{ (units of 7.5 MPa or more)}",
+            r"\text{boundary walls:} \quad f_{t1} = 0.10\,\mathrm{MPa} \text{ (M1)}, \; 0.07\,\mathrm{MPa} \text{ (M2)}",
+        ],
+    },
+    "mechanical/J-1309": {
+        "group": "masonry-buildings",
+        "slug": "j-1309-is-1905-wall-slenderness",
+        "featured_case": "J-1309-V1",
+        "guidance": (
+            "Start with the height, then try the length: a short wall between cross walls is often less "
+            "slender that way, and the code lets you use the smaller ratio. Concrete floors that rest on "
+            "the wall give the best factor, 0.75. Take the result to mechanical/J-1108 or "
+            "mechanical/J-2501."
+        ),
+        "formulas_latex": [
+            r"\text{wall:} \quad SR = \min\left(\frac{h}{t_e}, \frac{l}{t}\right)",
+            r"h = 0.75H \text{ (full)}, \; 0.85H \text{ (one end partial)}, \; 1.0H \text{ (partial)}, \; 1.5H \text{ (free top)}",
+            r"l = 0.8L, \; 0.9L, \; 1.0L, \; 1.5L \text{ or } 2.0L \text{ by Table 5}",
+            r"t_e = k_n t \text{ (piers)}, \quad \tfrac{2}{3}(t + t_2) \text{ (cavity)}",
+            r"\text{column:} \quad SR = \max\left(\frac{h_t}{t}, \frac{h_b}{b}\right) \le 12, \quad h = H \text{ if held, else } 2H",
+        ],
+    },
+    "mechanical/J-2501": {
+        "group": "masonry-india",
+        "slug": "j-2501-is-1905-vertical-load",
+        "featured_case": "J-2501-V1",
+        "guidance": (
+            "Find the slenderness first with mechanical/J-1309. Take the load at the foot of the storey "
+            "with the weight of the wall. A floor on one side only pushes the load off centre, which "
+            "costs twice: the reduction factor drops and the stress at the edge grows. If the wall fails, "
+            "stronger bricks help more than stronger mortar."
+        ),
+        "formulas_latex": [
+            r"e \le \frac{t}{24}: \quad f_1 = \frac{W}{b t}, \quad f_c = f_b k_s k_a k_p",
+            r"\frac{t}{24} < e \le \frac{t}{6}: \quad f_1 = \frac{W}{b t}\left(1 + \frac{6e}{t}\right), \quad f_c = 1.25 f_b k_s k_a k_p",
+            r"e > \frac{t}{6}: \quad t_c = 3\left(\frac{t}{2} - e\right), \quad f_1 = \frac{2W}{b t_c}, \quad f_c \text{ as before}",
+            r"k_a = 0.7 + 1.5 b t \le 1 \quad (b, t \text{ in m})",
+            r"U = \frac{f_1}{f_c}",
+        ],
+    },
+    "mechanical/J-2503": {
+        "group": "masonry-india",
+        "slug": "j-2503-indian-free-standing-wall",
+        "featured_case": "J-2503-V1",
+        "guidance": (
+            "The table is the quick way; the tension check is the design. The two can differ, since the "
+            "table is a rule of thumb and the tension falls with the square of the thickness. A plain "
+            "wall of one brick is safe only to about 1.5 m in moderate wind; piers, a staggered plan or "
+            "cross walls help more than extra thickness."
+        ),
+        "formulas_latex": [
+            r"f_t = \frac{3 p H^2}{t^2} - w H",
+            r"F_1 = \frac{w t^2}{p H}, \quad F_2 = \frac{w t^2}{p H_d}",
+            r"U = \max\left(\min\left(\frac{f_t}{f_{ta}}, \frac{1.5}{F_1}\right), \; \frac{1.5}{F_2} \text{ with a damp-proof course}\right)",
+            r"t_{min} = \max\left(\frac{H}{r}, \frac{H_d}{0.75 r}\right)",
+            r"r = 10, \; 7, \; 5, \; 4 \text{ at } p = 0.285, \; 0.575, \; 0.86, \; 1.15\,\mathrm{kN/m^2}",
         ],
     },
 }

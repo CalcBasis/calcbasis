@@ -1,0 +1,439 @@
+"""Timber calculations checked against each other and against closed solutions."""
+
+import math
+
+import calcbasis_mechanical  # noqa: F401
+import pytest
+from calcbasis import api
+from calcbasis_mechanical.timber import _common as rules
+
+
+def _run(calc, **inputs):
+    result = api.run_calculation(f"mechanical/{calc}", inputs)
+    assert result["status"] == "ok", result
+    return {k: v["value"] for k, v in {**result["results"], **result["intermediates"]}.items()}
+
+
+def test_boards_have_the_same_service_classes_in_both_tables():
+    for durations, creep, _ in rules.MATERIALS.values():
+        assert set(durations) == set(creep)
+
+
+def test_modification_factor_grows_with_shorter_loads_and_drier_timber():
+    for durations, _, _ in rules.MATERIALS.values():
+        rows = [[k for k in row if k is not None] for row in durations.values()]
+        assert all(row == sorted(row) for row in rows)
+        for dry, wet in zip(list(durations.values()), list(durations.values())[1:], strict=False):
+            assert all(b is None or a >= b for a, b in zip(dry, wet, strict=True))
+
+
+def test_torsion_of_a_rectangle_matches_the_known_coefficients():
+    """Square: 0.1406 and 0.2082; twice as long as wide: 0.2287 and 0.2459; very long: one third."""
+    for ratio, inertia, modulus in ((1.0, 0.1406, 0.2082), (2.0, 0.2287, 0.2459), (1e4, 1.0 / 3.0, 1.0 / 3.0)):
+        assert rules.torsion_inertia(ratio) == pytest.approx(inertia, abs=1e-4)
+        assert rules.torsion_modulus(ratio, 1.0) == pytest.approx(modulus, abs=1e-4)
+
+
+def test_short_formula_for_lateral_buckling_is_near_the_general_one():
+    """For softwood the code takes G = E/16, and the ratio of the sides adds a few percent."""
+    beam = {
+        "moment": "60 kN*m",
+        "width": "120 mm",
+        "depth": "800 mm",
+        "span": "8 m",
+        "loading": "simple_uniform",
+        "bending_strength": "16 MPa",
+        "bending_strength_k": "24 MPa",
+        "modulus_5": "9600 MPa",
+    }
+    short = _run("J-6407", **beam)["critical_stress"]
+    general = _run("J-6407", shear_modulus_5="600 MPa", **beam)["critical_stress"]
+    assert short == pytest.approx(general, rel=0.06)
+
+
+@pytest.mark.parametrize("length", [0.1, 1, 2, 4, 8])
+def test_column_stays_below_the_euler_load(length):
+    column = {
+        "timber": "solid",
+        "width": "100 mm",
+        "depth": "100 mm",
+        "buckling_length_strong": f"{length} m",
+        "buckling_length_weak": f"{length} m",
+        "compressive_strength": "21 MPa",
+        "compressive_strength_k": "21 MPa",
+        "modulus_5": "7400 MPa",
+    }
+    capacity = _run("J-6406", axial_force="1 kN", **column)["axial_capacity"]
+    euler = math.pi**2 * 7400 * 100**4 / 12 / (1000 * length) ** 2 / 1000
+    assert capacity <= min(210.0, euler) * (1.0 + 1e-9)
+    assert _run("J-6406", axial_force=f"{capacity} kN", **column)["utilization"] == pytest.approx(1.0, rel=1e-9)
+
+
+def test_deflection_after_creep_equals_the_one_with_the_final_modulus():
+    beam = {"span": "4 m", "width": "80 mm", "depth": "200 mm", "material": "glulam", "service_class": "2"}
+    lasting = _run(
+        "J-6411", permanent_load="1 kN/m", variable_load="0 kN/m", quasi_permanent=0, mean_modulus="11000 MPa", **beam
+    )
+    final = _run("J-5103", material="glulam", service_class="2", mean_modulus="11000 MPa")["final_modulus"]
+    soft = _run(
+        "J-6411",
+        permanent_load="1 kN/m",
+        variable_load="0 kN/m",
+        quasi_permanent=0,
+        mean_modulus=f"{final} MPa",
+        **beam,
+    )
+    assert lasting["final"] == pytest.approx(soft["instantaneous"], rel=1e-9)
+
+
+def test_chinese_stability_factor_matches_the_commentary():
+    """GB 50005: the new formulas keep φ = 3000/λ² above 75 and 2800/λ² above 91 of the older standard."""
+    for wood, top, limit in (("strong", 3000.0, 75.0), ("other_sawn", 2800.0, 91.0)):
+        for slenderness in range(int(limit) + 1, 201, 7):
+            factor = rules.gb_column_factor("mechanical/J-6002", {"wood": wood}, slenderness)
+            assert factor == pytest.approx(top / slenderness**2, rel=0.005)
+
+
+def test_chinese_stability_factor_has_no_jump():
+    for wood in ("strong", "other_sawn"):
+        _, _, c, beta, ratio = rules.GB_COLUMN[wood]
+        limit = c * math.sqrt(beta * ratio)
+        below, above = (
+            rules.gb_column_factor("mechanical/J-6002", {"wood": wood}, limit * x) for x in (1 - 1e-9, 1 + 1e-9)
+        )
+        assert below == pytest.approx(above, rel=0.02)
+
+
+def test_chinese_beam_column_without_moment_is_a_column():
+    column = {
+        "wood": "strong",
+        "force": "60 kN",
+        "width": "150 mm",
+        "depth": "150 mm",
+        "effective_length_depth": "3 m",
+        "effective_length_width": "3 m",
+        "compressive_strength": "12 MPa",
+    }
+    alone = _run("J-6002", **column)["stability_utilization"]
+    both = _run("J-6202", eccentricity="0 mm", bending_strength="15 MPa", **column)
+    assert both["utilization"] == pytest.approx(alone, rel=1e-12)
+    assert both["bending_factor"] == 1.0
+
+
+def test_notched_joint_uses_the_same_bearing_strength_as_the_rule():
+    for angle in (8, 26, 45):
+        rule = _run("J-5003", compressive_strength="10 MPa", bearing_strength="2.9 MPa", angle=f"{angle} deg")
+        joint = _run(
+            "J-7001",
+            force="10 kN",
+            angle=f"{angle} deg",
+            notch_depth="40 mm",
+            width="100 mm",
+            depth="150 mm",
+            shear_length="300 mm",
+            compressive_strength="10 MPa",
+            bearing_strength="2.9 MPa",
+            shear_strength="1.4 MPa",
+        )
+        assert joint["inclined_strength"] == pytest.approx(rule["inclined_strength"], rel=1e-12)
+
+
+def test_single_shear_joint_of_dowels_does_not_depend_on_which_member_is_named_first():
+    """With equal safety for both forms of mode III, swapping two members only renames them."""
+    base = {"joint": "single", "diameter": "12 mm", "yield_strength": "235 MPa"}
+    equal = {"side_embedment": "30 MPa", "main_embedment": "30 MPa"}
+    first = _run("J-7004", side_thickness="60 mm", main_thickness="90 mm", **base, **equal)
+    second = _run("J-7004", side_thickness="90 mm", main_thickness="60 mm", **base, **equal)
+    assert first["plane_capacity"] == pytest.approx(second["plane_capacity"], rel=1e-9)
+
+
+def test_combined_plate_strength_reaches_pure_shear_and_pure_tension():
+    base = {"force": "1 kN", "length_1": "100 mm", "shear_strength_1": "90 N/mm", "tensile_strength_1": "160 N/mm"}
+    assert _run("J-7103", angle="0 deg", **base)["capacity"] == pytest.approx(9.0)
+    assert _run("J-7103", angle="90 deg", **base)["capacity"] == pytest.approx(16.0)
+
+
+def test_johansen_modes_do_not_depend_on_which_member_is_named_first():
+    base = {"fastener": "bolt", "diameter": "16 mm", "yield_moment": "160000 N*mm", "modification_factor": 0.8}
+    base |= {"shear": "single", "axial_capacity": "10 kN"}
+    for first, second in ((40, 90), (30, 35), (120, 140)):
+        one = _run(
+            "J-7201",
+            thickness_1=f"{first} mm",
+            thickness_2=f"{second} mm",
+            embedment_1="24 MPa",
+            embedment_2="16 MPa",
+            **base,
+        )
+        two = _run(
+            "J-7201",
+            thickness_1=f"{second} mm",
+            thickness_2=f"{first} mm",
+            embedment_1="16 MPa",
+            embedment_2="24 MPa",
+            **base,
+        )
+        assert one["characteristic_capacity"] == pytest.approx(two["characteristic_capacity"], rel=1e-9)
+
+
+def test_dowel_joint_agrees_with_the_general_steel_to_timber_joint():
+    group = _run(
+        "J-7207",
+        layout="plate",
+        diameter="12 mm",
+        tensile_strength="510 MPa",
+        density="385 kg/m**3",
+        side_thickness="70 mm",
+        rows=2,
+        dowels_in_row=4,
+        spacing="60 mm",
+        angle="30 deg",
+        modification_factor=0.8,
+    )
+    bolt = _run(
+        "J-7206",
+        diameter="12 mm",
+        tensile_strength="510 MPa",
+        density="385 kg/m**3",
+        bolts_in_row=4,
+        spacing="60 mm",
+        angle="30 deg",
+    )
+    general = _run(
+        "J-7202",
+        layout="inner",
+        fastener="dowel",
+        diameter="12 mm",
+        plate_thickness="8 mm",
+        timber_thickness="70 mm",
+        embedment=f"{bolt['embedment_strength']!r} MPa",
+        yield_moment=f"{bolt['yield_moment']!r} N*mm",
+        modification_factor=0.8,
+        effective_number=2 * bolt["effective_number"],
+    )
+    assert group["design_capacity"] == pytest.approx(general["design_capacity"], rel=1e-9)
+
+
+def test_built_up_beam_upside_down_is_the_same_beam():
+    top = {"width": 300, "depth": 40, "modulus": 9000, "spacing": 80, "slip": 1200}
+    foot = {"width": 120, "depth": 60, "modulus": 11000, "spacing": 50, "slip": 2500}
+    units = {"width": " mm", "depth": " mm", "modulus": " MPa", "spacing": " mm", "slip": " N/mm"}
+    web = {"width_2": "90 mm", "depth_2": "220 mm", "modulus_2": "12600 MPa"}
+    load = {"span": "5 m", "moment": "12 kN*m", "shear": "10 kN"}
+
+    def beam(first, third):
+        parts = {f"{key}_1": f"{value}{units[key]}" for key, value in first.items()}
+        parts |= {f"{key}_3": f"{value}{units[key]}" for key, value in third.items()}
+        return _run("J-6503", **parts, **web, **load)
+
+    one, two = beam(top, foot), beam(foot, top)
+    for name in ("effective_stiffness", "shear_stress", "axial_stress_2"):
+        assert one[name] == pytest.approx(two[name], rel=1e-9)
+    assert one["fastener_force_1"] == pytest.approx(two["fastener_force_3"], rel=1e-9)
+    assert one["axis_shift"] == pytest.approx(-two["axis_shift"], rel=1e-9)
+
+
+def test_char_behind_a_board_never_passes_that_of_bare_timber_and_never_shrinks():
+    wood = {"wood": "glulam", "density": "385 kg/m**3"}
+    boards = (
+        {"protection": "gypsum_a", "board_thickness": "12.5 mm"},
+        {"protection": "gypsum_f", "board_thickness": "15 mm", "failure_time": "45 min"},
+        {"protection": "wood_panel", "board_thickness": "22 mm"},
+        {
+            "protection": "rock_wool",
+            "board_thickness": "40 mm",
+            "protection_density": "30 kg/m**3",
+            "failure_time": "50 min",
+        },
+    )
+    for board in boards:
+        last = 0.0
+        for minutes in range(5, 125, 5):
+            bare = _run("J-9005", time=f"{minutes} min", **wood)["char_depth"]
+            depth = _run("J-9005", time=f"{minutes} min", **wood, **board)["char_depth"]
+            assert last <= depth <= bare + 1e-9
+            last = depth
+
+
+def test_wall_of_method_b_gains_from_load_and_closer_nails():
+    wall = {"length": "2.4 m", "height": "2.4 m", "fastener_capacity": "0.6 kN", "diameter": "3.1 mm"}
+    wall |= {"density": "350 kg/m**3"}
+
+    def strength(load, spacing):
+        return _run("J-8203", vertical_load=f"{load} kN/m", spacing=f"{spacing} mm", **wall)["design_capacity"]
+
+    loads = [strength(load, 100) for load in (0, 5, 20, 50, 80)]
+    assert loads == sorted(loads)
+    nails = [strength(5, spacing) for spacing in (150, 100, 75, 50)]
+    assert nails == sorted(nails)
+
+
+def test_clt_with_boards_one_way_is_a_solid_panel():
+    layers = [{"thickness": "40 mm", "along": 1, "modulus": "10000 MPa"} for _ in range(3)]
+    solid = _run("J-8301", layers=layers, moment="10 kN*m", bending_strength="13 MPa")
+    assert solid["stiffness"] == pytest.approx(10000 * 1000 * 120**3 / 12 / 1e9, rel=1e-9)
+    crossed = _run(
+        "J-8301", layers=[layers[0], layers[1] | {"along": 0}, layers[2]], moment="10 kN*m", bending_strength="13 MPa"
+    )
+    assert crossed["stiffness"] / solid["stiffness"] == pytest.approx(1 - 1 / 27, rel=1e-9)
+
+
+def test_forces_of_all_walls_and_storeys_add_up():
+    walls = [
+        {"length": "3 m", "stiffness": "2.6 kN/mm", "weight": 40},
+        {"length": "5 m", "stiffness": "3 kN/mm", "weight": 90},
+    ]
+    walls.append({"length": "4 m", "stiffness": "4.4 kN/mm", "weight": 60})
+    shares = [_run("J-8007", force="50 kN", walls=walls, wall=number) for number in (1, 2, 3)]
+    for name in ("force_by_area", "force_by_stiffness"):
+        assert sum(share[name] for share in shares) == pytest.approx(50.0, rel=1e-9)
+    storeys = [
+        {"weight": "250 kN", "height": "2.9 m"},
+        {"weight": "230 kN", "height": "5.7 m"},
+        {"weight": "90 kN", "height": "8.4 m"},
+    ]
+    levels = [_run("J-9101", seismic_coefficient=0.16, storeys=storeys, storey=number) for number in (1, 2, 3)]
+    assert sum(level["storey_force"] for level in levels) == pytest.approx(levels[0]["base_shear"], rel=1e-9)
+    assert levels[0]["storey_shear"] == pytest.approx(levels[0]["base_shear"], rel=1e-9)
+
+
+def test_vibration_span_grows_with_the_joist_and_glue():
+    floor = {"joist_spacing": "406 mm", "joist_width": "38 mm", "joist_modulus": "9700 MPa", "joist_mass": "4 kg/m"}
+    floor |= {"panel_thickness": "15.5 mm", "panel_density": "500 kg/m**3", "axial_along": "47 MN/m"}
+    floor |= {"bending_along": "0.63 kN*m**2/m", "bending_across": "2 kN*m**2/m"}
+    spans = [_run("J-9201", joist_depth=f"{depth} mm", **floor)["longest_span"] for depth in (140, 184, 235, 286)]
+    assert spans == sorted(spans)
+    assert _run("J-9201", joist_depth="235 mm", glued="yes", **floor)["longest_span"] > spans[2]
+
+
+def test_fire_on_a_column_is_never_kinder_with_moment_or_length():
+    column = {"grading": "glulam", "residual_width": "148 mm", "residual_depth": "148 mm", "compression": "60 kN"}
+    column |= {
+        "bending_strength_k": "28 MPa",
+        "compressive_strength_k": "24 MPa",
+        "modulus_k": "7900 MPa",
+        "wood": "glulam",
+    }
+    last = 0.0
+    for length in (1, 2, 3, 4, 5):
+        use = _run("J-9002", effective_length_depth=f"{length} m", **column)["utilization"]
+        assert use >= last
+        assert _run("J-9002", effective_length_depth=f"{length} m", moment="2 kN*m", **column)["utilization"] > use
+        last = use
+
+
+def test_indian_columns_never_gain_with_length():
+    column = {"least_side": "100 mm", "compressive_strength": "7.8 MPa", "modulus": "9800 MPa", "force": "1 kN"}
+    loads = [_run("J-6604", length=f"{length / 10} m", **column)["capacity"] for length in range(5, 50)]
+    assert loads == sorted(loads, reverse=True)
+    member = {"member_thickness": "50 mm", "member_width": "200 mm"} | {
+        k: v for k, v in column.items() if k != "least_side"
+    }
+    loads = [_run("J-6606", length=f"{length / 10} m", **member)["capacity"] for length in range(5, 40)]
+    assert loads == sorted(loads, reverse=True)
+
+
+def test_indian_box_beam_becomes_a_solid_one():
+    beam = {"depth": "400 mm", "width": "150 mm", "span": "6 m", "dead_load": "3 kN", "live_load": "7 kN"}
+    beam |= {"bending_strength": "12 MPa", "modulus": "9800 MPa"}
+    solid = _run("J-6601", **beam)
+    box = _run("J-6601", shape="box", flange_thickness="199.99 mm", web_thickness="75 mm", **beam)
+    assert box["inertia"] == pytest.approx(solid["inertia"], rel=1e-6)
+    assert box["bending_stress"] == pytest.approx(solid["bending_stress"], rel=1e-6)
+
+
+def test_indian_bearing_at_an_angle_is_the_hankinson_strength():
+    strengths = {"angle": "35 deg"}
+    bearing = _run(
+        "J-6603",
+        force="1 kN",
+        width="50 mm",
+        length="50 mm",
+        bearing_strength="2.5 MPa",
+        compressive_strength="7.8 MPa",
+        **strengths,
+    )
+    curve = _run("J-5303", strength_along="7.8 MPa", strength_across="2.5 MPa", **strengths)
+    assert bearing["permissible_stress"] == pytest.approx(curve["strength"], rel=1e-12)
+
+
+def test_nds_stability_factors_stay_between_zero_and_one():
+    post = {"depth": "5.5 in", "compressive_strength": "1000 psi", "modulus_min": "470000 psi", "force": "1 kN"}
+    factors = [_run("J-6703", length_strong=f"{length} ft", **post)["stability_factor"] for length in range(1, 23)]
+    assert factors == sorted(factors, reverse=True)
+    assert 0.99 < factors[0] < 1.0
+    beam = {"width": "1.5 in", "depth": "11.25 in", "moment": "1 kN*m", "bending_strength": "1000 psi"}
+    beam |= {"modulus_min": "580000 psi", "loading": "end_moments"}
+    factors = [_run("J-6701", unsupported_length=f"{length} ft", **beam)["stability_factor"] for length in range(1, 23)]
+    assert factors == sorted(factors, reverse=True)
+    assert factors[0] < 1.0
+
+
+def test_nds_eccentric_load_without_eccentricity_is_the_plain_interaction():
+    member = {
+        "action": "compression",
+        "depth": "7.5 in",
+        "width": "5.5 in",
+        "force": "40 kN",
+        "axial_strength": "700 psi",
+    }
+    member |= {"bending_strength_edge": "1300 psi", "bending_strength_flat": "1300 psi", "modulus_min": "470000 psi"}
+    member |= {"length_strong": "12 ft", "length_weak": "12 ft", "moment_edge": "1 kN*m"}
+    plain = _run("J-6704", **member)["interaction"]
+    assert _run("J-6704", eccentricity_edge="0.001 mm", **member)["interaction"] == pytest.approx(plain, rel=1e-4)
+    assert _run("J-6704", eccentricity_edge="10 mm", **member)["interaction"] > plain
+
+
+def test_nds_yield_limit_falls_with_the_angle_and_is_symmetric():
+    bolt = {"diameter": "0.75 in", "main_length": "3 in", "side_length": "3 in", "yield_strength": "45000 psi"}
+    values = [
+        _run("J-7501", main_gravity=0.5, side_angle=f"{a} deg", **bolt)["reference_value"] for a in range(0, 91, 10)
+    ]
+    assert values == sorted(values, reverse=True)
+    one = _run("J-7501", main_gravity=0.5, side_gravity=0.4, **bolt)
+    other = _run("J-7501", main_gravity=0.4, side_gravity=0.5, **bolt)
+    assert one["reference_value"] == pytest.approx(other["reference_value"], rel=1e-9)
+    assert one["mode_3m"] == pytest.approx(other["mode_3s"], rel=1e-9)
+
+
+def test_nds_group_action_tends_to_one_for_stiff_members():
+    row = {"reference_value": "5 kN", "diameter": "20 mm", "in_row": 8, "spacing": "80 mm", "end_distance": "140 mm"}
+    row |= {"loading": "tension", "main_modulus": "10 GPa", "side_modulus": "10 GPa"}
+    factors = [
+        _run("J-7504", main_area=f"{area} mm**2", side_area=f"{area} mm**2", **row)["group_factor"]
+        for area in (1e3, 1e4, 1e6, 1e12)
+    ]
+    assert factors == sorted(factors)
+    assert factors[-1] == pytest.approx(1.0, abs=1e-6)
+
+
+def test_sdpws_deflection_terms_match_beam_theory():
+    # A diaphragm is a beam with I = A*W**2/2 and shear stiffness G_a*W.
+    w, length, width, area, modulus, stiffness = 3.0, 20.0, 10.0, 6000.0, 11.0, 2.5
+    common = {"load": "wind", "nominal_shear": "20 kN/m", "length": f"{length} m", "width": f"{width} m"}
+    common |= {"chord_area": f"{area} mm**2", "modulus": f"{modulus} GPa", "stiffness": f"{stiffness} kN/mm"}
+    inertia = area * (width * 1e3) ** 2 / 2
+    long = length * 1e3
+    rigid = modulus * 1e3 * inertia
+    span = _run("J-8205", line_load=f"{w} kN/m", **common)
+    assert span["bending_part"] == pytest.approx(5 * w * long**4 / (384 * rigid), rel=1e-9)
+    assert span["shear_part"] == pytest.approx(w * long**2 / 8 / (stiffness * 1e3 * width * 1e3), rel=1e-9)
+    free = _run("J-8205", case="cantilever", line_load=f"{w} kN/m", **common)
+    assert free["bending_part"] == pytest.approx(w * long**4 / (8 * rigid), rel=1e-9)
+    end = _run("J-8205", case="cantilever_end", end_load="30 kN", **common)
+    assert end["bending_part"] == pytest.approx(30e3 * long**3 / (3 * rigid), rel=1e-9)
+
+
+def test_sdpws_perforated_wall_without_openings_equals_a_plain_wall():
+    wall = {"load": "seismic", "nominal_shear": "15 kN/m", "height": "2.5 m", "force": "10 kN"}
+    plain = _run("J-8204", length="5 m", **wall)
+    holes = _run("J-8206", wall_length="5 m", opening_area="0 m**2", segments=1, segment_length="5 m", **wall)
+    assert holes["design_shear"] == pytest.approx(plain["design_shear"], rel=1e-12)
+
+
+def test_fds_strength_falls_with_time():
+    beam = {"width": "200 mm", "depth": "400 mm", "bending_strength": "12 MPa", "beam_length": "6 m"}
+    strengths = [
+        _run("J-9013", time=f"{t} min", modulus_min="4000 MPa", **beam)["moment_strength"] for t in range(10, 121, 10)
+    ]
+    assert strengths == sorted(strengths, reverse=True)

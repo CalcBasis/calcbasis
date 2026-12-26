@@ -1,0 +1,150 @@
+calculation: mechanical/J-6003
+cases:
+- id: J-6003-V1
+  title: Pinned post
+  kind: hand_calculation
+  source: 3000·√12/150.
+  inputs:
+    length: 3 m
+    size: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 69.2820323
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.577350269
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6003-V2
+  title: Log as a mast
+  kind: hand_calculation
+  source: '2.1·3 m, d = 200 mm: λ = 126.'
+  inputs:
+    length: 3 m
+    size: 200 mm
+    section: circle
+    ends: fixed_free
+  expect:
+    warnings:
+    - too_slender
+    results:
+      effective_length:
+        value: 6.3
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 126.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6003-V3
+  title: Frame post pinned at the foot
+  kind: hand_calculation
+  source: 2.4·3 m, as another member.
+  inputs:
+    length: 3 m
+    size: 200 mm
+    ends: pinned_guided
+    member: other
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 7.2
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 124.707658
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6003-V4
+  title: Fixed at the foot and pinned at the top
+  kind: hand_calculation
+  source: 0.8.
+  inputs:
+    length: 3 m
+    size: 150 mm
+    ends: fixed_pinned
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-6003-V5
+  title: Fixed at both ends
+  kind: hand_calculation
+  source: 0.65.
+  inputs:
+    length: 3 m
+    size: 150 mm
+    ends: fixed_fixed
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 1.95
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-6003-V6
+  title: Top that slides without turning
+  kind: hand_calculation
+  source: 1.2.
+  inputs:
+    length: 3 m
+    size: 150 mm
+    ends: fixed_guided
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-6003-B1
+  title: Brace at its limit
+  kind: boundary
+  source: 'd = 60 mm, 3 m: λ = 200.'
+  inputs:
+    length: 3 m
+    size: 60 mm
+    section: circle
+    member: bracing
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6003-R1
+  title: No size
+  kind: reject
+  source: It must be positive.
+  inputs:
+    length: 3 m
+    size: 0 mm
+  expect_error: out_of_scope

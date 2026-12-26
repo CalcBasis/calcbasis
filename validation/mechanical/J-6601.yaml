@@ -1,0 +1,389 @@
+calculation: mechanical/J-6601
+cases:
+- id: J-6601-V1
+  title: Joist 75 mm x 200 mm over 3 m, 1 kN dead and 3 kN live
+  kind: hand_calculation
+  source: M = 4 · 3/8 = 1.5 kN·m, Z = 500000 mm³, stress 3 MPa; I = 5·10⁷ mm⁴, 5 kN count for the deflection.
+  inputs:
+    depth: 200 mm
+    width: 75 mm
+    span: 3 m
+    dead_load: 1 kN
+    live_load: 3 kN
+    bending_strength: 12 MPa
+    modulus: 9800 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.286989796
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_utilization:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.286989796
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      form_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 1.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 3.58737245
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 50000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-6601-handbook
+  title: Teak beam 10 cm x 12 cm over 5 m, 100 kg/m
+  kind: published
+  source: 'SP 33:1986, Appendix K, example 1: 12 cm is enough in bending at 151 kg/cm², since the needed depth is
+    11.2 cm. The deflection it prints, 1.04 cm, does not follow from its own formula, which gives 5.1 cm, so only
+    the bending is compared.'
+  inputs:
+    depth: 120 mm
+    width: 100 mm
+    span: 5 m
+    dead_load: 4.90332 kN
+    live_load: 0 kN
+    bending_strength: 14.808 MPa
+    modulus: 10807 MPa
+  expect:
+    warnings:
+    - too_soft
+    results:
+      bending_utilization:
+        value: 0.871111111
+        unit: '1'
+        rel_tol: 0.02
+- id: J-6601-deep
+  title: 'Beam 400 mm deep: the form factor lowers the stress'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.5.3 to 7.5.6,
+    7.5.9.6
+  inputs:
+    shape: rectangle
+    depth: 400 mm
+    width: 150 mm
+    span: 6 m
+    dead_load: 5 kN
+    live_load: 15 kN
+    bending_strength: 12 MPa
+    modulus: 9800 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.358737245
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_utilization:
+        value: 0.332588335
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.358737245
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 3.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 11.2752
+        unit: MPa
+        rel_tol: 1.0e-06
+      form_factor:
+        value: 0.9396
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 15.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 8.96843112
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 800000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-6601-round
+  title: Round pole with a point load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.5.3 to 7.5.6,
+    7.5.9.6
+  inputs:
+    shape: circle
+    depth: 200 mm
+    support: point
+    span: 3 m
+    dead_load: 0.5 kN
+    live_load: 4 kN
+    bending_strength: 8.5 MPa
+    modulus: 5600 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.51156946
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_utilization:
+        value: 0.428433047
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.51156946
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 4.29718346
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 10.03
+        unit: MPa
+        rel_tol: 1.0e-06
+      form_factor:
+        value: 1.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 3.375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 6.39461825
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 78539816.3
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-6601-diagonal
+  title: Square on its diagonal as a cantilever
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.5.3 to 7.5.6,
+    7.5.9.6
+  inputs:
+    shape: diagonal
+    depth: 150 mm
+    support: cantilever_uniform
+    span: 1.5 m
+    dead_load: 0.2 kN
+    live_load: 1 kN
+    bending_strength: 12 MPa
+    modulus: 9800 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_utilization:
+        value: 0.133353471
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 2.2627417
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 16.968
+        unit: MPa
+        rel_tol: 1.0e-06
+      form_factor:
+        value: 1.414
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.9
+        unit: kN*m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.42857143
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 42187500.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-6601-box
+  title: Box beam 400 mm deep, brittle ceiling
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.5.3 to 7.5.6,
+    7.5.9.6
+  inputs:
+    shape: box
+    depth: 400 mm
+    width: 150 mm
+    flange_thickness: 50 mm
+    web_thickness: 50 mm
+    span: 6 m
+    dead_load: 3 kN
+    live_load: 7 kN
+    bending_strength: 12 MPa
+    modulus: 9800 MPa
+    ceiling: brittle
+    creep: 'no'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.299467613
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_utilization:
+        value: 0.255936391
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.299467613
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 2.60869565
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 10.19275
+        unit: MPa
+        rel_tol: 1.0e-06
+      form_factor:
+        value: 0.849395833
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 7.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 4.99112689
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 575000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-6601-slim
+  title: Thin deep board, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.5.3 to 7.5.6,
+    7.5.9.6
+  inputs:
+    depth: 250 mm
+    width: 40 mm
+    support: cantilever_point
+    span: 3 m
+    dead_load: 2 kN
+    live_load: 10 kN
+    bending_strength: 8.5 MPa
+    modulus: 5600 MPa
+  expect:
+    warnings:
+    - narrow
+    - side_support
+    - overloaded
+    - too_soft
+    results:
+      utilization:
+        value: 21.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_utilization:
+        value: 10.1647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 21.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 86.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 8.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      form_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 36.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 432.0
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 52083333.3
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-6601-no-width
+  title: Rectangle without its width
+  kind: reject
+  source: The width is needed.
+  inputs:
+    depth: 200 mm
+    span: 3 m
+    dead_load: 1 kN
+    live_load: 3 kN
+    bending_strength: 12 MPa
+    modulus: 9800 MPa
+  expect_error: missing_input
+- id: J-6601-solid-box
+  title: Flanges that fill the beam
+  kind: reject
+  source: Use a rectangle.
+  inputs:
+    depth: 200 mm
+    width: 75 mm
+    span: 3 m
+    dead_load: 1 kN
+    live_load: 3 kN
+    bending_strength: 12 MPa
+    modulus: 9800 MPa
+    shape: box
+    flange_thickness: 100 mm
+    web_thickness: 20 mm
+  expect_error: out_of_scope
+- id: J-6601-no-load
+  title: Beam without a load
+  kind: reject
+  source: There is nothing to check.
+  inputs:
+    depth: 200 mm
+    width: 75 mm
+    span: 3 m
+    dead_load: 0 kN
+    live_load: 0 kN
+    bending_strength: 12 MPa
+    modulus: 9800 MPa
+  expect_error: missing_input

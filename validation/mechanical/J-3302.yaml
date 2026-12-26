@@ -1,0 +1,174 @@
+calculation: mechanical/J-3302
+cases:
+- id: J-3302-V1
+  title: Wall of 4 m with end bars and distributed bars
+  kind: hand_calculation
+  source: Depth from the balance of forces by halving an interval, moment about the middle of the wall.
+  inputs:
+    force: 1500 kN
+    moment: 2500 kN*m
+    wall_length: 4000 mm
+    wall_thickness: 190 mm
+    strength: 5.66 MPa
+    height: 3 m
+    tension_bars: 942 mm**2
+    compression_bars: 942 mm**2
+    distributed_ratio: 0.002
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 3390.59322
+        unit: kN*m
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 1566.57817
+        unit: mm
+        rel_tol: 1.0e-06
+      mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_eccentricity:
+        value: 1.00585227
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.850121519
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3302-V2
+  title: 'High axial force: the masonry fails first'
+  kind: hand_calculation
+  source: HPB300 bars, whose stress falls below their strength.
+  inputs:
+    force: 1800 kN
+    moment: 300 kN*m
+    wall_length: 2400 mm
+    wall_thickness: 190 mm
+    strength: 5.66 MPa
+    height: 3 m
+    grade: HPB300
+    tension_bars: 763 mm**2
+    compression_bars: 763 mm**2
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 949.499565
+        unit: kN*m
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 1538.39342
+        unit: mm
+        rel_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 79.1589574
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.747520403
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3302-V3
+  title: Low axial force
+  kind: hand_calculation
+  source: 'Little depth in compression: moment about the compression bars, 360·942·2600 N·mm plus the axial force
+    times its lever arm.'
+  inputs:
+    force: 200 kN
+    moment: 1300 kN*m
+    wall_length: 3200 mm
+    wall_thickness: 190 mm
+    strength: 5.66 MPa
+    height: 3 m
+    tension_bars: 942 mm**2
+    compression_bars: 942 mm**2
+  expect:
+    warnings:
+    - overloaded
+    results:
+      mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 1141.46159
+        unit: kN*m
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 185.977311
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.17980747
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3302-B1
+  title: No moment
+  kind: boundary
+  source: The least eccentricity of 0.05·h acts, far inside the compression bars.
+  inputs:
+    force: 200 kN
+    moment: 0 kN*m
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    strength: 5.66 MPa
+    height: 3 m
+    tension_bars: 942 mm**2
+    compression_bars: 942 mm**2
+  expect:
+    no_warnings: true
+    results:
+      mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      added_eccentricity:
+        value: 1.33363636
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_eccentricity:
+        value: 1351.33364
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3302-R1
+  title: More axial force than the section carries
+  kind: reject
+  source: 4 MN on 2.4 m of wall.
+  inputs:
+    force: 4000 kN
+    moment: 100 kN*m
+    wall_length: 2400 mm
+    wall_thickness: 190 mm
+    strength: 5.66 MPa
+    height: 3 m
+    tension_bars: 763 mm**2
+    compression_bars: 763 mm**2
+  expect_error: out_of_scope
+- id: J-3302-R2
+  title: Bars overlap
+  kind: reject
+  source: A pier of 600 mm has no room for 300 mm at both ends.
+  inputs:
+    force: 100 kN
+    moment: 10 kN*m
+    wall_length: 600 mm
+    wall_thickness: 190 mm
+    strength: 5.66 MPa
+    height: 3 m
+    tension_bars: 763 mm**2
+    compression_bars: 763 mm**2
+  expect_error: invalid_value

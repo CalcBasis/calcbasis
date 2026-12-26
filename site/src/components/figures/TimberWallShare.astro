@@ -1,0 +1,15 @@
+---
+/** Storey in plan with three walls. Slots: V (force), l (length of a wall), G (load that belongs to a wall), F (force on a wall). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 232" role="img" aria-label="A storey seen from above with three walls in the direction of the force; the part of the floor that belongs to the middle wall is shaded.">
+  <Defs />
+  <rect x="80" y="50" width="300" height="130" fill="#f8f1e0" stroke="#14232b" stroke-width="2" /><path d="M155 50 H305 V180 H155 Z" fill="#ecd3a4" stroke="#c39a5b" stroke-width="1" /><rect x="76" y="60" width="8" height="80" fill="#8a5a1f" stroke="#14232b" stroke-width="2" /><rect x="226" y="50" width="8" height="130" fill="#8a5a1f" stroke="#14232b" stroke-width="2" /><rect x="376" y="80" width="8" height="100" fill="#8a5a1f" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M80 24 H380" /><line x1="80" y1="24" x2="80" y2="46" marker-end="url(#ah)" /><line x1="130" y1="24" x2="130" y2="46" marker-end="url(#ah)" /><line x1="180" y1="24" x2="180" y2="46" marker-end="url(#ah)" /><line x1="230" y1="24" x2="230" y2="46" marker-end="url(#ah)" /><line x1="280" y1="24" x2="280" y2="46" marker-end="url(#ah)" /><line x1="330" y1="24" x2="330" y2="46" marker-end="url(#ah)" /><line x1="380" y1="24" x2="380" y2="46" marker-end="url(#ah)" /><line x1="230" y1="222" x2="230" y2="186" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="210" y1="50" x2="210" y2="180" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.V} x={230} y={16} anchor="middle" /><Sym s={l.l} x={202} y={120} anchor="end" /><Sym s={l.G} x={262} y={120} /><Sym s={l.F} x={240} y={214} /></g>
+  <g class="note"></g>
+</svg>

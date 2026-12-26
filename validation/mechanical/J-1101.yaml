@@ -1,0 +1,177 @@
+calculation: mechanical/J-1101
+cases:
+- id: J-1101-V1
+  title: Clay bricks of 20 MPa in M10
+  kind: hand_calculation
+  source: 0.55·20^0.7·10^0.3; design strength with 2.0.
+  inputs:
+    unit_material: clay
+    unit_group: '1'
+    mortar: general
+    unit_strength: 20 MPa
+    mortar_strength: 10 MPa
+    material_factor: 2.0
+  expect:
+    no_warnings: true
+    results:
+      characteristic_strength:
+        value: 8.93477636
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 4.46738818
+        unit: MPa
+        rel_tol: 1.0e-06
+      constant:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1101-V2
+  title: Aerated concrete in thin layer mortar
+  kind: hand_calculation
+  source: 0.80·4^0.85.
+  inputs:
+    unit_material: aerated_concrete
+    unit_group: '1'
+    mortar: thin_layer
+    unit_strength: 4 MPa
+  expect:
+    no_warnings: true
+    results:
+      characteristic_strength:
+        value: 2.59920767
+        unit: MPa
+        rel_tol: 1.0e-06
+      mortar_strength_used:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+- id: J-1101-V3
+  title: Clay blocks of group 2 in thin layer mortar
+  kind: hand_calculation
+  source: 'The exponent is 0.7: 0.70·10^0.7.'
+  inputs:
+    unit_material: clay
+    unit_group: '2'
+    mortar: thin_layer
+    unit_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      characteristic_strength:
+        value: 3.50831064
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 3.50831064
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1101-V4
+  title: Lightweight mortar
+  kind: hand_calculation
+  source: 'Mortar of 12 MPa counts as 10: 0.25·8^0.7·10^0.3.'
+  inputs:
+    unit_material: clay
+    unit_group: '2'
+    mortar: light_800
+    unit_strength: 8 MPa
+    mortar_strength: 12 MPa
+  expect:
+    no_warnings: true
+    results:
+      characteristic_strength:
+        value: 2.1384692
+        unit: MPa
+        rel_tol: 1.0e-06
+      mortar_strength_used:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1101-V5
+  title: Joint along the wall
+  kind: hand_calculation
+  source: K drops to 0.8·0.55.
+  inputs:
+    unit_material: clay
+    unit_group: '1'
+    mortar: general
+    unit_strength: 20 MPa
+    mortar_strength: 10 MPa
+    longitudinal_joint: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      constant:
+        value: 0.44
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 7.14782109
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1101-B1
+  title: Limits of units and mortar
+  kind: boundary
+  source: 90 MPa counts as 75 and 25 MPa as 20.
+  inputs:
+    unit_material: clay
+    unit_group: '1'
+    mortar: general
+    unit_strength: 90 MPa
+    mortar_strength: 25 MPa
+  expect:
+    no_warnings: true
+    results:
+      characteristic_strength:
+        value: 27.7469066
+        unit: MPa
+        rel_tol: 1.0e-06
+      unit_strength_used:
+        value: 75.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      mortar_strength_used:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1101-B2
+  title: Mortar stronger than twice the units
+  kind: boundary
+  source: '4 MPa units: the mortar counts with 8 MPa.'
+  inputs:
+    unit_material: aggregate_concrete
+    unit_group: '2'
+    mortar: general
+    unit_strength: 4 MPa
+    mortar_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      mortar_strength_used:
+        value: 8.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 2.21605994
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1101-R1
+  title: No value in the table
+  kind: reject
+  source: Natural stone in thin layer mortar.
+  inputs:
+    unit_material: natural_stone
+    unit_group: '1'
+    mortar: thin_layer
+    unit_strength: 40 MPa
+  expect_error: out_of_scope
+- id: J-1101-R2
+  title: Mortar strength missing
+  kind: reject
+  source: General purpose mortar needs it.
+  inputs:
+    unit_material: clay
+    unit_group: '1'
+    mortar: general
+    unit_strength: 20 MPa
+  expect_error: missing_input

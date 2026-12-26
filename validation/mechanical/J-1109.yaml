@@ -1,0 +1,165 @@
+calculation: mechanical/J-1109
+cases:
+- id: J-1109-V1
+  title: M1 mortar and bricks of 10 MPa
+  kind: hand_calculation
+  source: Shear 0.1 + 0.3/6 = 0.15 MPa.
+  inputs:
+    mortar: M1
+    unit_strength: 10 MPa
+    dead_load_stress: 0.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      tension_across:
+        value: 0.07
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_along:
+        value: 0.14
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.15
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1109-V2
+  title: Boundary wall in H2
+  kind: hand_calculation
+  source: The higher tension of 0.10 MPa.
+  inputs:
+    mortar: H2
+    unit_strength: 10 MPa
+    dead_load_stress: 0 MPa
+    wall_use: boundary
+  expect:
+    no_warnings: true
+    results:
+      tension_across:
+        value: 0.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_along:
+        value: 0.14
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.1
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1109-V3
+  title: M2 mortar
+  kind: hand_calculation
+  source: No shear value for M2.
+  inputs:
+    mortar: M2
+    unit_strength: 7.5 MPa
+    dead_load_stress: 0.3 MPa
+  expect:
+    warnings:
+    - no_shear_value
+    results:
+      tension_across:
+        value: 0.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_along:
+        value: 0.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+- id: J-1109-V4
+  title: Wall that holds back water
+  kind: hand_calculation
+  source: No tension at all.
+  inputs:
+    mortar: M1
+    unit_strength: 10 MPa
+    dead_load_stress: 0.3 MPa
+    wall_use: water_or_earth
+  expect:
+    no_warnings: true
+    results:
+      tension_across:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      tension_along:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      shear_stress:
+        value: 0.15
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1109-B1
+  title: Upper limit of the shear stress
+  kind: boundary
+  source: 0.1 + 3/6 = 0.6 is cut to 0.5 MPa.
+  inputs:
+    mortar: M1
+    unit_strength: 10 MPa
+    dead_load_stress: 3 MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 0.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1109-B2
+  title: Bricks just too weak
+  kind: boundary
+  source: '9.9 MPa in M1: no tension along the joints.'
+  inputs:
+    mortar: M1
+    unit_strength: 9.9 MPa
+    dead_load_stress: 0.3 MPa
+  expect:
+    warnings:
+    - weak_units
+    results:
+      tension_across:
+        value: 0.07
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_along:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+- id: J-1109-B3
+  title: Lean mortar
+  kind: boundary
+  source: M3 gives neither tension nor shear.
+  inputs:
+    mortar: M3
+    unit_strength: 10 MPa
+    dead_load_stress: 0.3 MPa
+  expect:
+    warnings:
+    - no_shear_value
+    results:
+      tension_across:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      tension_along:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+- id: J-1109-R1
+  title: Tension in place of pressure
+  kind: reject
+  source: The dead load stress cannot be negative.
+  inputs:
+    mortar: M1
+    unit_strength: 10 MPa
+    dead_load_stress: -0.1 MPa
+  expect_error: out_of_scope

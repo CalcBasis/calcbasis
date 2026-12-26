@@ -1,0 +1,147 @@
+calculation: mechanical/J-6105
+cases:
+- id: J-6105-V1
+  title: Slope of 1 in 2
+  kind: hand_calculation
+  source: cos α = 0.8944 and sin α = 0.4472; limit 15 mm.
+  inputs:
+    span: 3 m
+    slope: 26.565051177078 deg
+    design_load: 2 kN/m
+    characteristic_load: 1.5 kN/m
+    width: 100 mm
+    depth: 150 mm
+    bending_strength: 13 MPa
+    modulus: 9000 MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_strong:
+        value: 2.01246118
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_weak:
+        value: 1.00623059
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 0.722421962
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_strong:
+        value: 5.59016994
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_weak:
+        value: 6.28894119
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 8.41432001
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.722421962
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6105-V2
+  title: Higher strength about the weak axis
+  kind: hand_calculation
+  source: 14.3 MPa.
+  inputs:
+    span: 3 m
+    slope: 26.565051177078 deg
+    design_load: 2 kN/m
+    characteristic_load: 1.5 kN/m
+    width: 100 mm
+    depth: 150 mm
+    bending_strength: 13 MPa
+    modulus: 9000 MPa
+    bending_strength_weak: 14.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      strength_utilization:
+        value: 0.694275652
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6105-B1
+  title: Flat roof
+  kind: boundary
+  source: Only the strong axis works.
+  inputs:
+    span: 3 m
+    slope: 0 deg
+    design_load: 2 kN/m
+    characteristic_load: 1.5 kN/m
+    width: 100 mm
+    depth: 150 mm
+    bending_strength: 13 MPa
+    modulus: 9000 MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_strong:
+        value: 2.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_weak:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      deflection_weak:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      strength_utilization:
+        value: 0.461538462
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6105-B2
+  title: Too long
+  kind: boundary
+  source: '4.5 m on a flat roof with 5 kN/m: both checks fail.'
+  inputs:
+    span: 4.5 m
+    slope: 0 deg
+    design_load: 5 kN/m
+    characteristic_load: 1.5 kN/m
+    width: 100 mm
+    depth: 150 mm
+    bending_strength: 13 MPa
+    modulus: 9000 MPa
+  expect:
+    warnings:
+    - overloaded
+    - too_soft
+    results:
+      strength_utilization:
+        value: 2.59615385
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 31.640625
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-6105-R1
+  title: Very steep
+  kind: reject
+  source: 70°.
+  inputs:
+    span: 3 m
+    slope: 70 deg
+    design_load: 2 kN/m
+    characteristic_load: 1.5 kN/m
+    width: 100 mm
+    depth: 150 mm
+    bending_strength: 13 MPa
+    modulus: 9000 MPa
+  expect_error: out_of_scope
