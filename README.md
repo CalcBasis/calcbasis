@@ -88,7 +88,7 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 ## What it covers
 
-Eighteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Nineteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
