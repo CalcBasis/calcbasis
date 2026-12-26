@@ -1022,6 +1022,11 @@
       "name_zh": "轻型木结构与正交胶合木（国标）",
       "description": "Floors, roofs, shear walls and studs of light timber frames, trusses, cross-laminated timber, vibration and earthquake checks to GB 50005."
     },
+    "timber-india": {
+      "name": "Timber to the Indian code IS 883",
+      "name_zh": "木结构（印度规范 IS 883）",
+      "description": "Permissible stresses, beams, notches, bearing, solid, box and spaced columns and combined stresses to IS 883."
+    },
     "humid-air": {
       "name": "Humid air",
       "name_zh": "湿空气",
@@ -1169,7 +1174,7 @@
     }
   },
   "counts": {
-    "available": 4500,
+    "available": 4509,
     "hosted": 675,
     "planned": 0
   },
@@ -726677,6 +726682,470 @@
       "featured_case": "J-5103-V1"
     },
     {
+      "id": "mechanical/J-5201",
+      "name": "Permissible stresses of structural timber (IS 883)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Permissible stresses of the timber groups A, B and C with the factors for grade, location, durability, slope of grain and duration of load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "group",
+          "description": "Group of the species in Table 1: A is the strongest, for example sal; teak is in group B or C by its origin.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "name": "grade",
+          "description": "Grade of the timber.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "select",
+            "grade_1",
+            "grade_2"
+          ],
+          "default": {
+            "value": "grade_1",
+            "reason": "the grade of the table"
+          }
+        },
+        {
+          "name": "location",
+          "description": "inside, outside or wet.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "inside",
+            "outside",
+            "wet"
+          ],
+          "default": {
+            "value": "inside",
+            "reason": "a dry building"
+          }
+        },
+        {
+          "name": "low_durability",
+          "description": "yes: timber of low durability, treated. Lowers the stresses outside and in wet places.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "durable timber"
+          }
+        },
+        {
+          "name": "grain_slope",
+          "description": "Slope of the grain as 1 in this number, for timber that is not graded.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "1",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 15.0,
+            "reason": "graded timber, 1 in 15 or flatter",
+            "unit": "1"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "duration",
+          "description": "Shortest load in the combination. normal: continuous.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normal",
+            "two_months",
+            "seven_days",
+            "wind_earthquake",
+            "impact"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "permanent load"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bending_strength",
+          "description": "Permissible bending stress; the same for tension along the grain.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "compressive_strength",
+          "description": "Permissible compression along the grain.",
+          "unit": "MPa",
+          "symbol": "f_cp",
+          "symbol_latex": "f_{cp}"
+        },
+        {
+          "name": "bearing_strength",
+          "description": "Permissible compression across the grain.",
+          "unit": "MPa",
+          "symbol": "f_cn",
+          "symbol_latex": "f_{cn}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Permissible horizontal shear, for beams.",
+          "unit": "MPa",
+          "symbol": "f_h",
+          "symbol_latex": "f_h"
+        },
+        {
+          "name": "shear_along_grain",
+          "description": "Permissible shear along the grain, for all else.",
+          "unit": "MPa",
+          "symbol": "f_hg",
+          "symbol_latex": "f_{hg}"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity, for deflection.",
+          "unit": "MPa",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "column_modulus",
+          "description": "Modulus of elasticity for columns, with the factor for duration.",
+          "unit": "MPa",
+          "symbol": "E_c",
+          "symbol_latex": "E_c"
+        },
+        {
+          "name": "slope_factor",
+          "description": "Factor for the slope of grain in beams and ties.",
+          "unit": "1",
+          "symbol": "K_1",
+          "symbol_latex": "K_1"
+        },
+        {
+          "name": "column_slope_factor",
+          "description": "The same for posts and columns.",
+          "unit": "1",
+          "symbol": "K_1c",
+          "symbol_latex": "K_{1c}"
+        },
+        {
+          "name": "duration_factor",
+          "description": "Factor for the duration of load.",
+          "unit": "1",
+          "symbol": "K_2",
+          "symbol_latex": "K_2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f = f_group·K_G·K_L·K_1·K_2",
+          "latex": "f = f_{group} K_G K_L K_1 K_2"
+        },
+        {
+          "text": "K_G = 1.16 (select), 1.0 (grade I), 0.84 (grade II)",
+          "latex": "K_G = 1.16 \\text{ (select)}, \\; 1.0 \\text{ (grade I)}, \\; 0.84 \\text{ (grade II)}"
+        },
+        {
+          "text": "K_L = 1, 5/6 (outside), 2/3 (wet), times 0.8 with low durability",
+          "latex": "K_L = 1, \\; \\tfrac{5}{6} \\text{ (outside)}, \\; \\tfrac{2}{3} \\text{ (wet), times } 0.8 \\text{ with low durability}"
+        },
+        {
+          "text": "K_2 = 1.0, 1.15, 1.25, 1.33, 2.0 (Table 11)",
+          "latex": "K_2 = 1.0,\\; 1.15,\\; 1.25,\\; 1.33,\\; 2.0"
+        },
+        {
+          "text": "E_c = K_2·E",
+          "latex": "E_c = K_2 E"
+        }
+      ],
+      "assumptions": [
+        "The timber is of high or moderate durability, or is treated.",
+        "Between the slopes of Table 10 the factor runs on a straight line.",
+        "Compression across the grain takes the slope factor of beams, since the code names no other."
+      ],
+      "limitations": [
+        "Follows IS 883:2016, a code of permissible stresses: loads and moments are working values, without load factors.",
+        "These are the lowest values of each group. The species in Table 1 mostly have higher ones, which may be used with the same factors.",
+        "Check the section for the permanent load alone too, with a duration factor of 1."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "6.2, 6.3, 6.4, Tables 9, 10 and 11",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Stresses of the groups and their factors. The equations were read from a scan of the 1994 edition; the text of 2016 has the same clauses. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6601",
+        "mechanical/J-6604",
+        "mechanical/J-5001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-5201.yaml"
+      },
+      "name_zh": "印度结构木材容许应力与修正系数（IS 883）",
+      "keywords": [
+        "permissible stress",
+        "working stress",
+        "timber group",
+        "grade",
+        "slope of grain",
+        "duration of load",
+        "容许应力",
+        "修正系数",
+        "纹理斜度",
+        "荷载持续时间",
+        "IS 883",
+        "timber",
+        "India",
+        "permissible stress",
+        "木结构",
+        "印度规范",
+        "IS 883 table 9 group A B C",
+        "permissible stress teak sal deodar",
+        "indian standard timber working stress",
+        "印度木材 A B C 组"
+      ],
+      "group": "timber-india",
+      "slug": "j-5201-is883-permissible-stresses",
+      "guidance": "Start here, then pass the stresses on to the beam and column checks. Shear and the modulus do not depend on the location. A steep grain hurts posts more than beams: at 1 in 10 a post loses a quarter of its strength.",
+      "updated": "2026-12-26T03:27:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-5201-V1"
+    },
+    {
+      "id": "mechanical/J-5303",
+      "name": "Strength of timber at an angle to the grain (Hankinson)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of wood under a force at an angle to its grain from the strengths along and across it, by the Hankinson formula.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "strength_along",
+          "description": "Strength along the grain, of any kind: design, permissible or mean.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{P}"
+        },
+        {
+          "name": "strength_across",
+          "description": "Strength across the grain, of the same kind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_Q",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{Q}"
+        },
+        {
+          "name": "angle",
+          "description": "Angle between the force and the grain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "exponent",
+          "description": "Power of sine and cosine. 2 for compression and bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "compression, as in IS 883",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "stress",
+          "description": "Stress in the direction of the force. Brings the utilization.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "only the strength is wanted",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "strength",
+          "description": "Strength at this angle.",
+          "unit": "MPa",
+          "symbol": "f_cθ",
+          "symbol_latex": "f_{c\\theta}"
+        },
+        {
+          "name": "utilization",
+          "description": "Utilization, 0 without a stress.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "ratio",
+          "description": "Strength at this angle over that along the grain.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_cθ = f_P·f_Q/(f_P·sin^n θ + f_Q·cos^n θ)",
+          "latex": "f_{c\\theta} = \\frac{f_P f_Q}{f_P\\sin^n\\theta + f_Q\\cos^n\\theta}"
+        }
+      ],
+      "assumptions": [
+        "Both strengths are of the same kind and hold the same factors."
+      ],
+      "limitations": [
+        "GB 50005 uses another curve below and above 10°: take mechanical/J-5005 for it.",
+        "With a power other than 2 the formula is a fit to tests; take the power from the tests or the code you follow."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "7.5.8.3.1 (g)",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Bearing stress at an angle to the grain, with the power 2. The equations were read from a scan of the 1994 edition; the text of 2016 has the same clauses. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-5201",
+        "mechanical/J-6603",
+        "mechanical/J-7001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-5303.yaml"
+      },
+      "name_zh": "木材斜纹强度（Hankinson 公式）",
+      "keywords": [
+        "Hankinson",
+        "angle to grain",
+        "bearing",
+        "compression",
+        "斜纹强度",
+        "斜纹承压",
+        "夹角",
+        "IS 883",
+        "timber",
+        "wood",
+        "木材",
+        "Hankinson equation wood",
+        "strength vs grain angle",
+        "斜向木纹 抗压强度",
+        "bearing stress inclined to grain"
+      ],
+      "group": "timber-material",
+      "slug": "j-5303-hankinson-timber-strength",
+      "guidance": "The strength falls fast: at 30° most softwoods keep about half of their strength along the grain. Use it for the bearing of rafters and struts on a chord, and for the wood under bolts that pull at an angle.",
+      "updated": "2026-12-26T03:27:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-5303-V1"
+    },
+    {
       "id": "mechanical/J-6001",
       "name": "Timber tension member (GB 50005)",
       "version": "1.0.0",
@@ -732603,6 +733072,2088 @@
         }
       ],
       "featured_case": "J-6503-V1"
+    },
+    {
+      "id": "mechanical/J-6601",
+      "name": "Timber beam in bending with deflection (IS 883)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending stress of a rectangular, round, box or I beam against the permissible stress with its form factor, and the deflection with twice the dead load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "rectangle, circle, diagonal: square with the load along its diagonal, or box: box or I beam.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rectangle",
+            "circle",
+            "diagonal",
+            "box"
+          ],
+          "default": {
+            "value": "rectangle",
+            "reason": "sawn timber"
+          }
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the beam, diameter of a circle, or side of a square on its diagonal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "width",
+          "description": "Width of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange of a box or I beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, or of both webs together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "support",
+          "description": "uniform or point: beam on two supports with an even load or a load in the middle. cantilever_uniform, cantilever_point: load spread out, or at the free end.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "uniform",
+            "point",
+            "cantilever_uniform",
+            "cantilever_point"
+          ],
+          "default": {
+            "value": "uniform",
+            "reason": "floor joist"
+          }
+        },
+        {
+          "name": "span",
+          "description": "Effective span, or length of the cantilever.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "dead_load",
+          "description": "Total dead load on the beam with its own weight.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_d",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{d}"
+        },
+        {
+          "name": "live_load",
+          "description": "Total live load on the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_l",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{l}"
+        },
+        {
+          "name": "bending_strength",
+          "description": "Permissible bending stress, from mechanical/J-5201.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "ceiling",
+          "description": "brittle: carries gypsum, slates, tiles or asbestos sheets, limit 1/360. other: 1/240.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "brittle",
+            "other"
+          ],
+          "default": {
+            "value": "other",
+            "reason": "no brittle finish"
+          }
+        },
+        {
+          "name": "creep",
+          "description": "yes: the dead load counts twice in the deflection.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "timber that is dry at first"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "bending_utilization",
+          "description": "Bending stress over the permissible one.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_{b}"
+        },
+        {
+          "name": "deflection_utilization",
+          "description": "Deflection over its limit.",
+          "unit": "1",
+          "symbol": "U_d",
+          "symbol_latex": "U_{d}"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress.",
+          "unit": "MPa",
+          "symbol": "f_ab",
+          "symbol_latex": "f_{ab}"
+        },
+        {
+          "name": "permissible_stress",
+          "description": "Permissible stress with the form factor.",
+          "unit": "MPa",
+          "symbol": "f_K",
+          "symbol_latex": "f_K"
+        },
+        {
+          "name": "form_factor",
+          "description": "Form factor.",
+          "unit": "1",
+          "symbol": "K_F",
+          "symbol_latex": "K_{F}"
+        },
+        {
+          "name": "moment",
+          "description": "Largest moment.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "inertia",
+          "description": "Moment of inertia.",
+          "unit": "mm**4",
+          "symbol": "I",
+          "symbol_latex": "I"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_ab = M/Z ≤ K_F·f_b",
+          "latex": "f_{ab} = \\frac{M}{Z} \\le K_F f_b"
+        },
+        {
+          "text": "rectangle: K_F = 0.81·(D² + 89400)/(D² + 55000) for D > 300 mm, else 1",
+          "latex": "\\text{rectangle: } K_F = 0.81\\frac{D^2 + 89400}{D^2 + 55000} \\text{ for } D > 300 \\text{ mm, else } 1"
+        },
+        {
+          "text": "box, I: K_F = 0.8 + 0.8·y·((D² + 89400)/(D² + 55000) - 1) ≤ 1",
+          "latex": "\\text{box, I: } K_F = 0.8 + 0.8y\\left(\\frac{D^2 + 89400}{D^2 + 55000} - 1\\right) \\le 1"
+        },
+        {
+          "text": "y = p_1²·(6 - 8·p_1 + 3·p_1²)·(1 - q_1) + q_1, p_1 = t_f/D, q_1 = t_w/b",
+          "latex": "y = p_1^2(6 - 8p_1 + 3p_1^2)(1 - q_1) + q_1, \\quad p_1 = \\frac{t_f}{D}, \\; q_1 = \\frac{t_w}{b}"
+        },
+        {
+          "text": "circle: K_F = 1.18, diagonal: K_F = 1.414",
+          "latex": "\\text{circle: } K_F = 1.18, \\quad \\text{diagonal: } K_F = 1.414"
+        },
+        {
+          "text": "δ = K·(2·W_d + W_l)·L³/(E·I), K = 5/384, 1/48, 1/8, 1/3",
+          "latex": "\\delta = \\frac{K(2W_d + W_l)L^3}{EI}, \\quad K = \\tfrac{5}{384},\\; \\tfrac{1}{48},\\; \\tfrac{1}{8},\\; \\tfrac{1}{3}"
+        },
+        {
+          "text": "M = W·L/8, W·L/4, W·L/2, W·L",
+          "latex": "M = \\frac{WL}{8},\\; \\frac{WL}{4},\\; \\frac{WL}{2},\\; WL"
+        }
+      ],
+      "assumptions": [
+        "The shear strain does not count in the deflection, as in the code."
+      ],
+      "limitations": [
+        "Follows IS 883:2016, a code of permissible stresses: loads and moments are working values, without load factors.",
+        "The form factor of a box or I beam is held at 1; the printed equation passes 1 for shallow solid sections.",
+        "Check shear with mechanical/J-6602 and the supports with mechanical/J-6603."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "7.5.3 to 7.5.6, 7.5.9.6",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Bending, form factors, proportions and deflection. The equations were read from a scan of the 1994 edition; the text of 2016 has the same clauses. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-5201",
+        "mechanical/J-6602",
+        "mechanical/J-6603",
+        "mechanical/J-6101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-6601.yaml"
+      },
+      "name_zh": "印度木梁受弯、形状系数与挠度（IS 883）",
+      "keywords": [
+        "beam",
+        "bending",
+        "form factor",
+        "deflection",
+        "joist",
+        "木梁",
+        "受弯",
+        "形状系数",
+        "挠度",
+        "IS 883",
+        "timber",
+        "India",
+        "permissible stress",
+        "木结构",
+        "印度规范",
+        "IS 883 beam design example",
+        "timber joist India",
+        "form factor K3 depth above 300 mm",
+        "印度木梁设计"
+      ],
+      "group": "timber-india",
+      "slug": "j-6601-is883-beam-bending-deflection",
+      "guidance": "Deflection governs most floor joists, because the dead load counts twice. The effective span is the clear span plus half the needed bearing at each end. Round poles gain 18 % by the form factor, deep beams lose up to a fifth.",
+      "updated": "2026-12-26T03:27:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6601-V1"
+    },
+    {
+      "id": "mechanical/J-6602",
+      "name": "Shear and notches in a timber beam (IS 883)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Horizontal shear stress in a rectangular timber beam from loads near and far from the support, with a notch in its lower or upper face.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "width",
+          "description": "Width of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Permissible horizontal shear, from mechanical/J-5201.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_h",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_h"
+        },
+        {
+          "name": "shear_force",
+          "description": "Shear force, if you know it. It takes the place of the loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_0",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{0}"
+        },
+        {
+          "name": "span",
+          "description": "Span, for the loads below.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "uniform_load",
+          "description": "Total even load on the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no even load",
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "point_loads",
+          "description": "Point loads on the beam.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "load",
+              "description": "The load.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "C",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              },
+              "symbol_latex": "C"
+            },
+            {
+              "name": "distance",
+              "description": "Distance from the support that is checked.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "x"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "notch",
+          "description": "bottom: in the tension face at the support. top: in the upper face at the support.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "bottom",
+            "top"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "a whole beam"
+          }
+        },
+        {
+          "name": "notch_depth",
+          "description": "Depth of the notch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{2}"
+        },
+        {
+          "name": "notch_length",
+          "description": "Length of a top notch from the inner edge of the support to its far end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Horizontal shear stress.",
+          "unit": "MPa",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "counted_shear",
+          "description": "Shear force that counts.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "counted_depth",
+          "description": "Depth of a whole beam with the same stress.",
+          "unit": "mm",
+          "symbol": "D_e",
+          "symbol_latex": "D_e"
+        },
+        {
+          "name": "capacity",
+          "description": "Permissible shear force.",
+          "unit": "kN",
+          "symbol": "V_p",
+          "symbol_latex": "V_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "H = 3·V/(2·b·D)",
+          "latex": "H = \\frac{3V}{2bD}"
+        },
+        {
+          "text": "bottom notch: H = 3·V·D/(2·b·D_1²), D_1 = D - D_2",
+          "latex": "\\text{bottom notch: } H = \\frac{3VD}{2bD_1^2}, \\quad D_1 = D - D_2"
+        },
+        {
+          "text": "top notch, e ≥ D: H = 3·V/(2·b·D_1)",
+          "latex": "\\text{top notch, } e \\ge D: \\; H = \\frac{3V}{2bD_1}"
+        },
+        {
+          "text": "top notch, e < D: H = 3·V/(2·b·(D - D_2·e/D))",
+          "latex": "\\text{top notch, } e < D: \\; H = \\frac{3V}{2b\\left(D - \\frac{D_2}{D}e\\right)}"
+        },
+        {
+          "text": "even load: V = W/2·(1 - 2·D/l)",
+          "latex": "\\text{even load: } V = \\frac{W}{2}\\left(1 - \\frac{2D}{l}\\right)"
+        },
+        {
+          "text": "point load: V = 10·C·(l - x)·(x/D)²/(9·l·(2 + (x/D)²))",
+          "latex": "\\text{point load: } V = \\frac{10C(l - x)(x/D)^2}{9l\\left(2 + (x/D)^2\\right)}"
+        }
+      ],
+      "assumptions": [
+        "A rectangular beam on two supports.",
+        "The load acts on the upper face, so that a load near the support passes straight into it."
+      ],
+      "limitations": [
+        "Follows IS 883:2016, a code of permissible stresses: loads and moments are working values, without load factors.",
+        "Loads that hang from the beam near a support need the full reaction: give shear_force.",
+        "A notch may reach at most a sixth of the span from the support."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "7.5.7.1 to 7.5.7.4",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Shear stress, notches and the shear force that counts. The equations were read from a scan of the 1994 edition; the text of 2016 has the same clauses. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6601",
+        "mechanical/J-6603",
+        "mechanical/J-6103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 7
+        },
+        "file": "validation/mechanical/J-6602.yaml"
+      },
+      "name_zh": "印度木梁受剪与切口（IS 883）",
+      "keywords": [
+        "shear",
+        "horizontal shear",
+        "notch",
+        "notched beam",
+        "reaction",
+        "受剪",
+        "水平剪应力",
+        "切口",
+        "木梁",
+        "IS 883",
+        "timber",
+        "India",
+        "permissible stress",
+        "木结构",
+        "印度规范",
+        "IS 883 notched beam",
+        "shear at support timber beam india",
+        "notch at bottom of joist",
+        "concentrated load near support shear timber"
+      ],
+      "group": "timber-india",
+      "slug": "j-6602-is883-beam-shear-notch",
+      "guidance": "A bottom notch at the support is worst: a fifth of the depth cut away raises the stress by more than half. Put notches in the upper face, or taper them. Shear seldom governs beams longer than 15 depths.",
+      "updated": "2026-12-26T03:27:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6602-V1"
+    },
+    {
+      "id": "mechanical/J-6603",
+      "name": "Bearing of timber across the grain (IS 883)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bearing stress at a support, under a load or under a washer, with the factor for short bearings and the angle to the grain, and the length that is needed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Force on the bearing under working loads.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "width",
+          "description": "Width of the bearing, across the grain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "length",
+          "description": "Length of the bearing along the grain, or diameter of a washer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "bearing_strength",
+          "description": "Permissible compression across the grain, from mechanical/J-5201.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_cn",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{cn}"
+        },
+        {
+          "name": "position",
+          "description": "end: less than 75 mm from the end of the member. inner: 75 mm or more from it.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "end",
+            "inner"
+          ],
+          "default": {
+            "value": "end",
+            "reason": "the safe case"
+          }
+        },
+        {
+          "name": "angle",
+          "description": "Angle between the force and the grain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "across the grain",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "compressive_strength",
+          "description": "Permissible compression along the grain, for a force at an angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_cp",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{cp}"
+        },
+        {
+          "name": "area",
+          "description": "Net bearing area, if it is not width times length, for example of a round washer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_n",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "stress",
+          "description": "Bearing stress.",
+          "unit": "MPa",
+          "symbol": "f_ac",
+          "symbol_latex": "f_{ac}"
+        },
+        {
+          "name": "permissible_stress",
+          "description": "Permissible stress with all factors.",
+          "unit": "MPa",
+          "symbol": "f_cθ",
+          "symbol_latex": "f_{c\\theta}"
+        },
+        {
+          "name": "length_factor",
+          "description": "Factor for the length of the bearing.",
+          "unit": "1",
+          "symbol": "K_7",
+          "symbol_latex": "K_{7}"
+        },
+        {
+          "name": "capacity",
+          "description": "Permissible force.",
+          "unit": "kN",
+          "symbol": "N_p",
+          "symbol_latex": "N_p"
+        },
+        {
+          "name": "needed_length",
+          "description": "Length that is needed at this width, without the length factor.",
+          "unit": "mm",
+          "symbol": "l_n",
+          "symbol_latex": "l_n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "N/(b·l) ≤ K_7·f_cθ",
+          "latex": "\\frac{N}{b l} \\le K_7 f_{c\\theta}"
+        },
+        {
+          "text": "K_7 = 1.67, 1.40, 1.25, 1.20, 1.13, 1.10, 1.00 at l = 15, 25, 40, 50, 75, 100, 150 mm",
+          "latex": "K_7 = 1.67 \\ldots 1.00 \\text{ for } l = 15 \\ldots 150 \\text{ mm (Table 13)}"
+        },
+        {
+          "text": "at the end of a member K_7 = 1",
+          "latex": "\\text{at the end of a member } K_7 = 1"
+        },
+        {
+          "text": "f_cθ = f_cp·f_cn/(f_cp·sin² θ + f_cn·cos² θ)",
+          "latex": "f_{c\\theta} = \\frac{f_{cp} f_{cn}}{f_{cp}\\sin^2\\theta + f_{cn}\\cos^2\\theta}"
+        }
+      ],
+      "assumptions": [
+        "The stress is even over the bearing; the slope of a bent beam does not count.",
+        "Between the lengths of Table 13 the factor runs on a straight line, and below 15 mm it stays at 1.67."
+      ],
+      "limitations": [
+        "Follows IS 883:2016, a code of permissible stresses: loads and moments are working values, without load factors.",
+        "Beams on masonry or concrete need a bearing of at least 75 mm, whatever the stress."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "7.5.8.1, 7.5.8.3.1, Table 13",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Bearing stress, its factor and the angle to the grain. The equations were read from a scan of the 1994 edition; the text of 2016 has the same clauses. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-5201",
+        "mechanical/J-6601",
+        "mechanical/J-5303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/J-6603.yaml"
+      },
+      "name_zh": "印度木梁支承压应力（IS 883）",
+      "keywords": [
+        "bearing",
+        "support",
+        "washer",
+        "compression perpendicular to grain",
+        "横纹承压",
+        "支承长度",
+        "垫板",
+        "承压",
+        "IS 883",
+        "timber",
+        "India",
+        "permissible stress",
+        "木结构",
+        "印度规范",
+        "IS 883 bearing length K7",
+        "washer on timber india",
+        "beam seat length wood",
+        "印度 木材 横纹承压"
+      ],
+      "group": "timber-india",
+      "slug": "j-6603-is883-timber-bearing",
+      "guidance": "Bearing often sets the size of a post under a heavy beam. Spread the load with a hardwood pad or a steel plate, since wood crushed across its grain dents but seldom splits. The needed length also gives the effective span of the beam.",
+      "updated": "2026-12-26T03:27:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6603-V1"
+    },
+    {
+      "id": "mechanical/J-6604",
+      "name": "Solid timber column (IS 883)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Permissible load of a short, intermediate or long solid column, square, rectangular, round or tapered, from its slenderness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "rectangle or circle.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rectangle",
+            "circle"
+          ],
+          "default": {
+            "value": "rectangle",
+            "reason": "a sawn post"
+          }
+        },
+        {
+          "name": "length",
+          "description": "Unsupported length of the column between hinged ends.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "least_side",
+          "description": "Least side, or diameter. At the small end of a tapered column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "other_side",
+          "description": "Other side of a rectangle. Without it the column is square.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "large_end",
+          "description": "Least side or diameter at the large end of a tapered column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{l}"
+        },
+        {
+          "name": "compressive_strength",
+          "description": "Permissible compression along the grain, with its factors from J-5201.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_cp",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{cp}"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity, for columns with the factor for duration.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "force",
+          "description": "Axial compression under working loads.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "permissible_stress",
+          "description": "Permissible stress.",
+          "unit": "MPa",
+          "symbol": "f_c",
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "capacity",
+          "description": "Permissible load.",
+          "unit": "kN",
+          "symbol": "N_p",
+          "symbol_latex": "N_p"
+        },
+        {
+          "name": "stress",
+          "description": "Stress in the column.",
+          "unit": "MPa",
+          "symbol": "f_ac",
+          "symbol_latex": "f_{ac}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Length over the least side that counts.",
+          "unit": "1",
+          "symbol": "S/d",
+          "symbol_latex": "\\mathrm{S/d}"
+        },
+        {
+          "name": "slenderness_limit",
+          "description": "Limit between intermediate and long columns.",
+          "unit": "1",
+          "symbol": "K_8",
+          "symbol_latex": "K_{8}"
+        },
+        {
+          "name": "column_class",
+          "description": "1: short. 2: intermediate. 3: long.",
+          "unit": "1",
+          "symbol": "class",
+          "symbol_latex": "\\text{class}"
+        },
+        {
+          "name": "counted_side",
+          "description": "Least side that counts for the slenderness.",
+          "unit": "mm",
+          "symbol": "d_s",
+          "symbol_latex": "d_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "S/d ≤ 11: f_c = f_cp",
+          "latex": "\\frac{S}{d} \\le 11: \\; f_c = f_{cp}"
+        },
+        {
+          "text": "S/d ≤ K_8: f_c = f_cp·(1 - 1/3·(S/(K_8·d))⁴)",
+          "latex": "\\frac{S}{d} \\le K_8: \\; f_c = f_{cp}\\left[1 - \\frac{1}{3}\\left(\\frac{S}{K_8 d}\\right)^4\\right]"
+        },
+        {
+          "text": "S/d > K_8: f_c = 0.329·E/(S/d)² ≤ 2/3·f_cp",
+          "latex": "\\frac{S}{d} > K_8: \\; f_c = \\frac{0.329E}{(S/d)^2} \\le \\frac{2}{3}f_{cp}"
+        },
+        {
+          "text": "K_8 = 0.584·√(E/f_cp)",
+          "latex": "K_8 = 0.584\\sqrt{\\frac{E}{f_{cp}}}"
+        },
+        {
+          "text": "circle: d = 0.886 times the diameter",
+          "latex": "\\text{circle: } d = 0.886 \\text{ times the diameter}"
+        },
+        {
+          "text": "tapered: d = d_1 + (d_l - d_1)/3 ≤ 1.5·d_1",
+          "latex": "\\text{tapered: } d = d_1 + \\frac{d_l - d_1}{3} \\le 1.5d_1"
+        }
+      ],
+      "assumptions": [
+        "Hinged ends. For other ends give the effective length.",
+        "The gross section counts. For a tapered column the area of the small end counts, which is on the safe side."
+      ],
+      "limitations": [
+        "Follows IS 883:2016, a code of permissible stresses: loads and moments are working values, without load factors.",
+        "Just above the limit K the printed equation for long columns gives up to 0.96 f_cp, more than the 0.67 f_cp of an intermediate column. The stress is held at 0.67 f_cp there, so that it never rises with the length. The Indian handbook SP 33 prints 0.702 in place of 0.584; there both equations meet.",
+        "No notches. Holes need a check of the stress around them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "4, 7.6, 7.6.1.1 to 7.6.1.6",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Classes, constants and stresses of solid columns. The equations were read from a scan of the 1994 edition; the text of 2016 has the same clauses. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-5201",
+        "mechanical/J-6605",
+        "mechanical/J-6606",
+        "mechanical/J-6607"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-6604.yaml"
+      },
+      "name_zh": "印度实腹木柱（短、中、长柱，IS 883）",
+      "keywords": [
+        "column",
+        "post",
+        "pole",
+        "buckling",
+        "slenderness",
+        "木柱",
+        "稳定",
+        "长细比",
+        "圆木柱",
+        "变截面",
+        "IS 883",
+        "timber",
+        "India",
+        "permissible stress",
+        "木结构",
+        "印度规范",
+        "IS 883 column S/d",
+        "timber post capacity india",
+        "intermediate column K8 0.584",
+        "印度木柱容许荷载"
+      ],
+      "group": "timber-india",
+      "slug": "j-6604-is883-solid-timber-column",
+      "guidance": "Above a slenderness of about 25 only the stiffness of the timber counts, so a stronger grade does not help. Both strength and modulus rise with the factor for short loads. Bracing at mid-height can raise the load up to four times.",
+      "updated": "2026-12-26T03:27:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6604-V1"
+    },
+    {
+      "id": "mechanical/J-6605",
+      "name": "Timber box column (IS 883)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Permissible load of a hollow column nailed from planks of 25 mm to 50 mm, from its slenderness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Unsupported length of the column between hinged ends.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "outer_side",
+          "description": "Least overall width of the box.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "plank_thickness",
+          "description": "Thickness of the planks.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 25.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "other_side",
+          "description": "Overall width of the other side. Without it the box is square.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "compressive_strength",
+          "description": "Permissible compression along the grain, with its factors from J-5201.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_cp",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{cp}"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity, for columns with the factor for duration.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "force",
+          "description": "Axial compression under working loads.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "permissible_stress",
+          "description": "Permissible stress.",
+          "unit": "MPa",
+          "symbol": "f_c",
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "capacity",
+          "description": "Permissible load.",
+          "unit": "kN",
+          "symbol": "N_p",
+          "symbol_latex": "N_p"
+        },
+        {
+          "name": "stress",
+          "description": "Stress in the planks.",
+          "unit": "MPa",
+          "symbol": "f_ac",
+          "symbol_latex": "f_{ac}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the box.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "slenderness_limit",
+          "description": "Limit between intermediate and long columns.",
+          "unit": "1",
+          "symbol": "K_9",
+          "symbol_latex": "K_{9}"
+        },
+        {
+          "name": "column_class",
+          "description": "1: short. 2: intermediate. 3: long.",
+          "unit": "1",
+          "symbol": "class",
+          "symbol_latex": "\\text{class}"
+        },
+        {
+          "name": "area",
+          "description": "Area of the planks.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "plank_factor",
+          "description": "Factor for the thickness of the planks.",
+          "unit": "1",
+          "symbol": "U_t",
+          "symbol_latex": "U_{t}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "λ = S/√(d_1² + d_2²), d_2 = d_1 - 2·t",
+          "latex": "\\lambda = \\frac{S}{\\sqrt{d_1^2 + d_2^2}}, \\quad d_2 = d_1 - 2t"
+        },
+        {
+          "text": "λ < 8: f_c = q·f_cp",
+          "latex": "\\lambda < 8: \\; f_c = q f_{cp}"
+        },
+        {
+          "text": "λ ≤ K_9: f_c = q·f_cp·(1 - 1/3·(λ/K_9)⁴)",
+          "latex": "\\lambda \\le K_9: \\; f_c = q f_{cp}\\left[1 - \\frac{1}{3}\\left(\\frac{\\lambda}{K_9}\\right)^4\\right]"
+        },
+        {
+          "text": "λ > K_9: f_c = 0.329·U_t·E/λ²",
+          "latex": "\\lambda > K_9: \\; f_c = \\frac{0.329U_t E}{\\lambda^2}"
+        },
+        {
+          "text": "K_9 = π/2·√(U_t·E/(5·q·f_cp)), q = 1",
+          "latex": "K_9 = \\frac{\\pi}{2}\\sqrt{\\frac{U_t E}{5q f_{cp}}}, \\quad q = 1"
+        },
+        {
+          "text": "U_t = 0.80 for 25 mm, 0.60 for 50 mm",
+          "latex": "U_t = 0.80 \\text{ for } 25 \\text{ mm}, \\; 0.60 \\text{ for } 50 \\text{ mm}"
+        }
+      ],
+      "assumptions": [
+        "Four planks with solid blocks at the ends and in between, and hinged ends.",
+        "Between planks of 25 mm and 50 mm the factor runs on a straight line."
+      ],
+      "limitations": [
+        "Follows IS 883:2016, a code of permissible stresses: loads and moments are working values, without load factors.",
+        "The nails that join the planks are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "4, 7.6.2.1 to 7.6.2.5",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Classes, constants and stresses of box columns. The equations were read from a scan of the 1994 edition; the text of 2016 has the same clauses. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6604",
+        "mechanical/J-6606",
+        "mechanical/J-6607"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/J-6605.yaml"
+      },
+      "name_zh": "印度箱形组合木柱（IS 883）",
+      "keywords": [
+        "box column",
+        "built-up column",
+        "hollow column",
+        "plank",
+        "箱形柱",
+        "组合柱",
+        "空心木柱",
+        "木板",
+        "IS 883",
+        "timber",
+        "India",
+        "permissible stress",
+        "木结构",
+        "印度规范",
+        "IS 883 box column K9",
+        "hollow timber column planks",
+        "nailed box column india",
+        "印度 箱形木柱"
+      ],
+      "group": "timber-india",
+      "slug": "j-6605-is883-timber-box-column",
+      "guidance": "A box needs much less timber than a solid post of the same stiffness, and thin planks are easier to get and to season. Keep the planks at most 5 times as wide as thick, as the Indian handbook SP 33 advises.",
+      "updated": "2026-12-26T03:27:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6605-V1"
+    },
+    {
+      "id": "mechanical/J-6606",
+      "name": "Spaced timber column (IS 883)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Permissible load of a column of two or more members with blocks between them, from the slenderness of one member and of the whole.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Unsupported length of the column between hinged ends.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "member_thickness",
+          "description": "Thickness of one member, its least side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "member_width",
+          "description": "Width of one member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "members",
+          "description": "Number of members.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2.0,
+            "reason": "two members",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "fastener_position",
+          "description": "near: centre of the end fasteners at 1/20 of the length from the end or closer. far: between 1/20 and 1/10 of it.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "near",
+            "far"
+          ],
+          "default": {
+            "value": "near",
+            "reason": "the safe value"
+          }
+        },
+        {
+          "name": "compressive_strength",
+          "description": "Permissible compression along the grain, with its factors from J-5201.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_cp",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{cp}"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity, for columns with the factor for duration.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "force",
+          "description": "Axial compression under working loads.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "permissible_stress",
+          "description": "Permissible stress, the lower of both directions.",
+          "unit": "MPa",
+          "symbol": "f_c",
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "capacity",
+          "description": "Permissible load.",
+          "unit": "kN",
+          "symbol": "N_p",
+          "symbol_latex": "N_p"
+        },
+        {
+          "name": "stress",
+          "description": "Stress in the members.",
+          "unit": "MPa",
+          "symbol": "f_ac",
+          "symbol_latex": "f_{ac}"
+        },
+        {
+          "name": "member_stress",
+          "description": "Permissible stress for buckling of the members across their thickness.",
+          "unit": "MPa",
+          "symbol": "f_c1",
+          "symbol_latex": "f_{c1}"
+        },
+        {
+          "name": "whole_stress",
+          "description": "Permissible stress for buckling in the direction of the width.",
+          "unit": "MPa",
+          "symbol": "f_c2",
+          "symbol_latex": "f_{c2}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Length over the thickness of one member.",
+          "unit": "1",
+          "symbol": "S/d",
+          "symbol_latex": "\\mathrm{S/d}"
+        },
+        {
+          "name": "slenderness_limit",
+          "description": "Limit between intermediate and long columns.",
+          "unit": "1",
+          "symbol": "K_10",
+          "symbol_latex": "K_{10}"
+        },
+        {
+          "name": "restraint_factor",
+          "description": "Restraint factor of the end blocks.",
+          "unit": "1",
+          "symbol": "K_r",
+          "symbol_latex": "K_{r}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "S/d ≤ 11: f_c = f_cp",
+          "latex": "\\frac{S}{d} \\le 11: \\; f_c = f_{cp}"
+        },
+        {
+          "text": "S/d ≤ K_10: f_c = f_cp·(1 - 1/3·(S/(K_10·d))⁴)",
+          "latex": "\\frac{S}{d} \\le K_{10}: \\; f_c = f_{cp}\\left[1 - \\frac{1}{3}\\left(\\frac{S}{K_{10}d}\\right)^4\\right]"
+        },
+        {
+          "text": "S/d > K_10: f_c = 0.329·K_r·E/(S/d)² ≤ 2/3·f_cp",
+          "latex": "\\frac{S}{d} > K_{10}: \\; f_c = \\frac{0.329K_r E}{(S/d)^2} \\le \\frac{2}{3}f_{cp}"
+        },
+        {
+          "text": "K_10 = 0.584·√(K_r·E/f_cp), K_r = 2.5 or 3",
+          "latex": "K_{10} = 0.584\\sqrt{\\frac{K_r E}{f_{cp}}}, \\quad K_r = 2.5 \\text{ or } 3"
+        },
+        {
+          "text": "the other way: as a solid column with S/b",
+          "latex": "\\text{the other way: as a solid column with } \\frac{S}{b}"
+        }
+      ],
+      "assumptions": [
+        "Blocks and connectors at the ends hold the members together, and the ends are hinged.",
+        "The members share the load evenly."
+      ],
+      "limitations": [
+        "Follows IS 883:2016, a code of permissible stresses: loads and moments are working values, without load factors.",
+        "Just above the limit K the printed equation for long columns gives up to 0.96 f_cp, more than the 0.67 f_cp of an intermediate column. The stress is held at 0.67 f_cp there, so that it never rises with the length. The Indian handbook SP 33 prints 0.702 in place of 0.584; there both equations meet.",
+        "The equations print the factor 2.5; the clause allows 3 when the fasteners sit farther from the end, and it is used in the same place.",
+        "The blocks and their fasteners are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "4, 7.6.3.1 to 7.6.3.4",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Restraint factor, constant and stresses of spaced columns. The equations were read from a scan of the 1994 edition; the text of 2016 has the same clauses. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6604",
+        "mechanical/J-6605",
+        "mechanical/J-6607"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-6606.yaml"
+      },
+      "name_zh": "印度分肢木柱（IS 883）",
+      "keywords": [
+        "spaced column",
+        "built-up column",
+        "end blocks",
+        "truss chord",
+        "分肢柱",
+        "组合柱",
+        "垫块",
+        "缀块",
+        "IS 883",
+        "timber",
+        "India",
+        "permissible stress",
+        "木结构",
+        "印度规范",
+        "IS 883 spaced column K10",
+        "two plank column blocks",
+        "double chord timber truss compression",
+        "印度 分肢 木柱"
+      ],
+      "group": "timber-india",
+      "slug": "j-6606-is883-timber-spaced-column",
+      "guidance": "Truss chords and posts of two planks with blocks between them are spaced columns. The end blocks clamp the members, which raises the buckling load two and a half times over loose planks. Often the width then governs.",
+      "updated": "2026-12-26T03:27:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6606-V1"
+    },
+    {
+      "id": "mechanical/J-6607",
+      "name": "Timber member in bending and axial load (IS 883)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Combined check of a rectangular timber member under compression or tension with bending about one or both axes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "action",
+          "description": "compression, tension, or none for bending alone.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "tension",
+            "none"
+          ]
+        },
+        {
+          "name": "force",
+          "description": "Axial force under working loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "bending alone",
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "moment",
+          "description": "Moment about the strong axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no moment",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "moment_weak",
+          "description": "Moment about the weak axis, for example of a purlin on a slope.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no moment",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "width",
+          "description": "Width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "net_area",
+          "description": "Net area in tension, without holes and cuts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_n",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_n"
+        },
+        {
+          "name": "bending_strength",
+          "description": "Permissible bending stress with its form factor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "axial_strength",
+          "description": "Permissible axial stress: f_c of mechanical/J-6604 for a column, f_t for a tie.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization. Safe up to 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "axial_part",
+          "description": "Axial part.",
+          "unit": "1",
+          "symbol": "U_a",
+          "symbol_latex": "U_{a}"
+        },
+        {
+          "name": "bending_part",
+          "description": "Bending part.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_{b}"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Axial stress.",
+          "unit": "MPa",
+          "symbol": "f_ac",
+          "symbol_latex": "f_{ac}"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Largest bending stress, both axes together.",
+          "unit": "MPa",
+          "symbol": "f_ab",
+          "symbol_latex": "f_{ab}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "compression: f_ac/f_c + f_ab/f_b ≤ 1",
+          "latex": "\\text{compression: } \\frac{f_{ac}}{f_c} + \\frac{f_{ab}}{f_b} \\le 1"
+        },
+        {
+          "text": "tension: f_at/f_t + f_ab/f_b ≤ 1",
+          "latex": "\\text{tension: } \\frac{f_{at}}{f_t} + \\frac{f_{ab}}{f_b} \\le 1"
+        },
+        {
+          "text": "f_ac = N/(b·D), f_at = N/A_n",
+          "latex": "f_{ac} = \\frac{N}{bD}, \\quad f_{at} = \\frac{N}{A_n}"
+        },
+        {
+          "text": "f_ab = 6·M_x/(b·D²) + 6·M_y/(D·b²)",
+          "latex": "f_{ab} = \\frac{6M_x}{bD^2} + \\frac{6M_y}{Db^2}"
+        }
+      ],
+      "assumptions": [
+        "The largest stresses of all loads act at the same corner."
+      ],
+      "limitations": [
+        "Follows IS 883:2016, a code of permissible stresses: loads and moments are working values, without load factors.",
+        "The code leaves out the extra moment that compression causes in a bent member. For slender members add it to the moment.",
+        "A purlin adds the stresses of both directions, as 7.5.9.5 asks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 883:2016, Design of structural timber in building: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2016,
+          "section": "7.7.1, 7.7.2, 7.5.9.5",
+          "url": "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+          "note": "Both sums of stresses, and purlins. The equations were read from a scan of the 1994 edition; the text of 2016 has the same clauses. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/J-6601",
+        "mechanical/J-6604",
+        "mechanical/J-6202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/J-6607.yaml"
+      },
+      "name_zh": "印度木构件弯曲与轴力共同作用（IS 883）",
+      "keywords": [
+        "combined stress",
+        "beam-column",
+        "tension and bending",
+        "top chord",
+        "purlin",
+        "压弯",
+        "拉弯",
+        "共同作用",
+        "双向受弯",
+        "IS 883",
+        "timber",
+        "India",
+        "permissible stress",
+        "木结构",
+        "印度规范",
+        "IS 883 bending and compression",
+        "truss top chord timber india",
+        "purlin biaxial bending IS 883",
+        "印度 压弯 木构件"
+      ],
+      "group": "timber-india",
+      "slug": "j-6607-is883-timber-combined-stress",
+      "guidance": "Top chords with purlins between the nodes and posts in outer walls need this check. Wind is short, so all permissible stresses may rise by 1.33, but then check the case without wind too.",
+      "updated": "2026-12-26T03:27:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "J-6607-V1"
     },
     {
       "id": "mechanical/J-7001",
@@ -740212,7 +742763,7 @@
       "group": "timber-systems",
       "slug": "j-8002-light-frame-diaphragm-shear",
       "guidance": "Read the strength for the panel thickness, nail and nail spacing in Table P.0.3-2; blocked panels with close nails carry two to three times as much as unblocked ones. Check the edge members with mechanical/J-8003 as well.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -740496,7 +743047,7 @@
       "group": "timber-systems",
       "slug": "j-8003-light-frame-diaphragm-edges",
       "guidance": "The double top plate of the wall usually serves as the edge member: check it, and its nailed splice, for the force from here. Openings near the end of the floor cost shear width, openings near an edge add force to the edge member.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -740856,7 +743407,7 @@
       "group": "timber-systems",
       "slug": "j-8004-light-frame-shear-wall",
       "guidance": "Table N.0.2 starts at 3.5 kN/m for thin panels with nails at 150 mm; nails at 50 mm give two and a half times as much. Panels on both sides simply add. Check the uplift next, since strong short piers fail at their anchors first.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -741116,7 +743667,7 @@
       "group": "timber-systems",
       "slug": "j-8005-shear-wall-end-uplift",
       "guidance": "Short piers give large end forces, since the force grows with height over length. Take only the permanent load that is sure to be there, with a factor of 1.0 or less. Uplift adds up from storey to storey: enter the moment of the walls above.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -741434,7 +743985,7 @@
       "group": "timber-systems",
       "slug": "j-8006-timber-shear-wall-drift",
       "guidance": "The shear part, that is the slip of the nails, usually gives most of the drift, and in short walls the hold-down adds a similar amount. Closer nails and longer walls help both. Pass the rotation of each storey on to the next one up.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -741663,7 +744214,7 @@
       "group": "timber-systems",
       "slug": "j-8007-timber-wall-force-share",
       "guidance": "A bare wood floor is flexible, so walls take what their tributary area brings, whatever their stiffness. A concrete topping makes it stiffer. When in doubt design every wall for the larger value, as the standard asks beyond 15 %.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -742068,7 +744619,7 @@
       "group": "timber-systems",
       "slug": "j-8008-timber-wall-stud",
       "guidance": "Outer walls need two cases: full vertical load with wind, and wind with little vertical load. A deeper stud helps far more than closer spacing. Studs beside openings carry the load of the opening too: enter the wider spacing for them.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -742366,7 +744917,7 @@
       "group": "timber-systems",
       "slug": "j-8101-light-truss-member-design",
       "guidance": "Feed the results into mechanical/J-6202 for a compressed member or J-6201 for a pulled one. Long webs often need a brace in the middle: then the length out of the plane is half of the web, so enter the web as a chord with the brace distance.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -742704,7 +745255,7 @@
       "group": "timber-systems",
       "slug": "j-8107-timber-rafter-batten-board",
       "guidance": "Short battens and boards are governed by the worker, long rafters by deflection under snow. For a batten both directions count, which can double the utilization on a steep roof. Purlins have a calculation of their own, mechanical/J-6105.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -744207,7 +746758,7 @@
       "group": "timber-systems",
       "slug": "j-8301-clt-stiffness-bending",
       "guidance": "The outer layers do nearly all the work, so their thickness and grade decide. The three-layer panel of 40 mm boards keeps 96 % of the stiffness of a solid one. Deflection or vibration mostly govern floors, not strength.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -744503,7 +747054,7 @@
       "group": "timber-systems",
       "slug": "j-8302-clt-rolling-shear",
       "guidance": "Rolling shear governs short, heavily loaded panels and panels on point supports. Wood shears easily across its rings, so the strength is only about a third of that along the grain. More or thicker outer layers help little; a deeper panel does.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -744736,7 +747287,7 @@
       "group": "timber-systems",
       "slug": "j-8303-clt-deflection",
       "guidance": "Floors of 5 to 6 m usually need five layers and are governed by deflection or vibration. A second span reduces the deflection by more than half, so run the panels over the middle wall.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -745010,7 +747561,7 @@
       "group": "timber-members",
       "slug": "j-8501-board-plywood-span",
       "guidance": "Deflection governs most floors. Take the full thickness only for solid boards and OSB; for plywood enter the section values of the maker, since the layers across the span hardly count. Formwork panels have a calculation of their own in the concrete group.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -745241,7 +747792,7 @@
       "group": "timber-fire",
       "slug": "j-9001-timber-char-section-gb",
       "guidance": "One hour takes about 46 mm from every exposed side, so members below 150 mm of width seldom last an hour without protection. Take the section into mechanical/J-9002. The European method in J-9006 gives 49 to 55 mm for the same hour.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -745628,7 +748179,7 @@
       "group": "timber-fire",
       "slug": "j-9002-timber-member-fire-gb",
       "guidance": "Fire design works with unfactored loads and mean strengths, so a beam that is fully used in the cold still has a reserve. Columns are worse off, because the slenderness grows as they get thinner. Leave the strengths that you do not need empty.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -746715,7 +749266,7 @@
       "group": "timber-systems",
       "slug": "j-9101-light-timber-base-shear",
       "guidance": "Light timber buildings are short and stiff, so the standard skips the period and takes the top of the spectrum. The weight is small, which is why wind often governs: compare both. Share the storey shear among the walls with mechanical/J-8007.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -746934,7 +749485,7 @@
       "group": "timber-systems",
       "slug": "j-9102-timber-seismic-check",
       "guidance": "An earthquake is short and rare, so the resistance may be divided by 0.8 to 0.9. Do not also raise the strength of wood for short loads unless the table asks for it, as it does with 1.25 for nailed walls and floors.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -747400,7 +749951,7 @@
       "group": "timber-systems",
       "slug": "j-9201-joist-vibration-span",
       "guidance": "Vibration often governs long joists. Deeper joists help most; bracing adds up to a tenth. A concrete topping makes the floor stiffer but also heavier, so check that the span really grows.",
-      "updated": "2026-12-26T03:18:53+00:00",
+      "updated": "2026-12-26T03:20:35+00:00",
       "changes": [
         {
           "version": "1.0.0",

@@ -58,6 +58,14 @@ TIMBER_GROUPS = {
             "timber, vibration and earthquake checks to GB 50005."
         ),
     },
+    "timber-india": {
+        "name": "Timber to the Indian code IS 883",
+        "name_zh": "木结构（印度规范 IS 883）",
+        "description": (
+            "Permissible stresses, beams, notches, bearing, solid, box and spaced columns and combined "
+            "stresses to IS 883."
+        ),
+    },
 }
 
 TIMBER_SYMBOLS = {
@@ -457,6 +465,51 @@ TIMBER_SYMBOLS = {
     "u_s": r"u_{s}",
     "w_k": r"w_{k}",
     "k_st": r"k_{st}",
+    "K_1c": r"K_{1c}",
+    "f_K": r"f_{K}",
+    "U_d": r"U_{d}",
+    "V_0": r"V_{0}",
+    "V_p": r"V_{p}",
+    "D_e": r"D_{e}",
+    "N_p": r"N_{p}",
+    "l_n": r"l_{n}",
+    "f_c1": r"f_{c1}",
+    "f_c2": r"f_{c2}",
+    "f_a": r"f_{a}",
+    "U_a": r"U_{a}",
+    "K_2": r"K_{2}",
+    "K_7": r"K_{7}",
+    "K_8": r"K_{8}",
+    "K_9": r"K_{9}",
+    "K_10": r"K_{10}",
+    "K_L": r"K_{L}",
+    "K_G": r"K_{G}",
+    "K_F": r"K_{F}",
+    "f_b": r"f_{b}",
+    "f_t": r"f_{t}",
+    "f_cp": r"f_{cp}",
+    "f_cn": r"f_{cn}",
+    "f_c": r"f_{c}",
+    "f_ab": r"f_{ab}",
+    "f_ac": r"f_{ac}",
+    "f_at": r"f_{at}",
+    "f_hg": r"f_{hg}",
+    "f_cθ": r"f_{c\theta}",
+    "f_P": r"f_{P}",
+    "f_Q": r"f_{Q}",
+    "D_1": r"D_{1}",
+    "D_2": r"D_{2}",
+    "d_2": r"d_{2}",
+    "d_s": r"d_{s}",
+    "d_l": r"d_{l}",
+    "p_1": r"p_{1}",
+    "q_1": r"q_{1}",
+    "W_l": r"W_{l}",
+    "L_r": r"L_{r}",
+    "Z_x": r"Z_{x}",
+    "Z_y": r"Z_{y}",
+    "E_c": r"E_{c}",
+    "K_r": r"K_{r}",
 }
 
 TIMBER = {
@@ -1734,6 +1787,158 @@ TIMBER = {
             r"K_s = 0.0294 + 0.536r^{0.25} + 0.516r^{0.5} - 0.31r^{0.75}",
             r"r = \frac{K_j}{K_j + K_f}, \quad K_j = \frac{EI_e}{l^3}",
             r"K_f = \frac{0.585\, l\, EI_f}{b^3}, \; EI_f \text{ of panel and topping across the joists}",
+        ],
+    },
+    "mechanical/J-5201": {
+        "group": "timber-india",
+        "slug": "j-5201-is883-permissible-stresses",
+        "featured_case": "J-5201-V1",
+        "guidance": (
+            "Start here, then pass the stresses on to the beam and column checks. Shear and the modulus "
+            "do not depend on the location. A steep grain hurts posts more than beams: at 1 in 10 a post "
+            "loses a quarter of its strength."
+        ),
+        "formulas_latex": [
+            r"f = f_{group} K_G K_L K_1 K_2",
+            r"K_G = 1.16 \text{ (select)}, \; 1.0 \text{ (grade I)}, \; 0.84 \text{ (grade II)}",
+            r"K_L = 1, \; \tfrac{5}{6} \text{ (outside)}, \; \tfrac{2}{3} \text{ (wet), times } 0.8 \text{ with low durability}",
+            r"K_2 = 1.0,\; 1.15,\; 1.25,\; 1.33,\; 2.0",
+            r"E_c = K_2 E",
+        ],
+    },
+    "mechanical/J-5303": {
+        "group": "timber-material",
+        "slug": "j-5303-hankinson-timber-strength",
+        "featured_case": "J-5303-V1",
+        "guidance": (
+            "The strength falls fast: at 30° most softwoods keep about half of their strength along the "
+            "grain. Use it for the bearing of rafters and struts on a chord, and for the wood under bolts "
+            "that pull at an angle."
+        ),
+        "formulas_latex": [
+            r"f_{c\theta} = \frac{f_P f_Q}{f_P\sin^n\theta + f_Q\cos^n\theta}",
+        ],
+    },
+    "mechanical/J-6601": {
+        "group": "timber-india",
+        "slug": "j-6601-is883-beam-bending-deflection",
+        "featured_case": "J-6601-V1",
+        "guidance": (
+            "Deflection governs most floor joists, because the dead load counts twice. The effective span "
+            "is the clear span plus half the needed bearing at each end. Round poles gain 18 % by the "
+            "form factor, deep beams lose up to a fifth."
+        ),
+        "formulas_latex": [
+            r"f_{ab} = \frac{M}{Z} \le K_F f_b",
+            r"\text{rectangle: } K_F = 0.81\frac{D^2 + 89400}{D^2 + 55000} \text{ for } D > 300 \text{ mm, else } 1",
+            r"\text{box, I: } K_F = 0.8 + 0.8y\left(\frac{D^2 + 89400}{D^2 + 55000} - 1\right) \le 1",
+            r"y = p_1^2(6 - 8p_1 + 3p_1^2)(1 - q_1) + q_1, \quad p_1 = \frac{t_f}{D}, \; q_1 = \frac{t_w}{b}",
+            r"\text{circle: } K_F = 1.18, \quad \text{diagonal: } K_F = 1.414",
+            r"\delta = \frac{K(2W_d + W_l)L^3}{EI}, \quad K = \tfrac{5}{384},\; \tfrac{1}{48},\; \tfrac{1}{8},\; \tfrac{1}{3}",
+            r"M = \frac{WL}{8},\; \frac{WL}{4},\; \frac{WL}{2},\; WL",
+        ],
+    },
+    "mechanical/J-6602": {
+        "group": "timber-india",
+        "slug": "j-6602-is883-beam-shear-notch",
+        "featured_case": "J-6602-V1",
+        "guidance": (
+            "A bottom notch at the support is worst: a fifth of the depth cut away raises the stress by "
+            "more than half. Put notches in the upper face, or taper them. Shear seldom governs beams "
+            "longer than 15 depths."
+        ),
+        "formulas_latex": [
+            r"H = \frac{3V}{2bD}",
+            r"\text{bottom notch: } H = \frac{3VD}{2bD_1^2}, \quad D_1 = D - D_2",
+            r"\text{top notch, } e \ge D: \; H = \frac{3V}{2bD_1}",
+            r"\text{top notch, } e < D: \; H = \frac{3V}{2b\left(D - \frac{D_2}{D}e\right)}",
+            r"\text{even load: } V = \frac{W}{2}\left(1 - \frac{2D}{l}\right)",
+            r"\text{point load: } V = \frac{10C(l - x)(x/D)^2}{9l\left(2 + (x/D)^2\right)}",
+        ],
+    },
+    "mechanical/J-6603": {
+        "group": "timber-india",
+        "slug": "j-6603-is883-timber-bearing",
+        "featured_case": "J-6603-V1",
+        "guidance": (
+            "Bearing often sets the size of a post under a heavy beam. Spread the load with a hardwood "
+            "pad or a steel plate, since wood crushed across its grain dents but seldom splits. The "
+            "needed length also gives the effective span of the beam."
+        ),
+        "formulas_latex": [
+            r"\frac{N}{b l} \le K_7 f_{c\theta}",
+            r"K_7 = 1.67 \ldots 1.00 \text{ for } l = 15 \ldots 150 \text{ mm (Table 13)}",
+            r"\text{at the end of a member } K_7 = 1",
+            r"f_{c\theta} = \frac{f_{cp} f_{cn}}{f_{cp}\sin^2\theta + f_{cn}\cos^2\theta}",
+        ],
+    },
+    "mechanical/J-6604": {
+        "group": "timber-india",
+        "slug": "j-6604-is883-solid-timber-column",
+        "featured_case": "J-6604-V1",
+        "guidance": (
+            "Above a slenderness of about 25 only the stiffness of the timber counts, so a stronger grade "
+            "does not help. Both strength and modulus rise with the factor for short loads. Bracing at "
+            "mid-height can raise the load up to four times."
+        ),
+        "formulas_latex": [
+            r"\frac{S}{d} \le 11: \; f_c = f_{cp}",
+            r"\frac{S}{d} \le K_8: \; f_c = f_{cp}\left[1 - \frac{1}{3}\left(\frac{S}{K_8 d}\right)^4\right]",
+            r"\frac{S}{d} > K_8: \; f_c = \frac{0.329E}{(S/d)^2} \le \frac{2}{3}f_{cp}",
+            r"K_8 = 0.584\sqrt{\frac{E}{f_{cp}}}",
+            r"\text{circle: } d = 0.886 \text{ times the diameter}",
+            r"\text{tapered: } d = d_1 + \frac{d_l - d_1}{3} \le 1.5d_1",
+        ],
+    },
+    "mechanical/J-6605": {
+        "group": "timber-india",
+        "slug": "j-6605-is883-timber-box-column",
+        "featured_case": "J-6605-V1",
+        "guidance": (
+            "A box needs much less timber than a solid post of the same stiffness, and thin planks are "
+            "easier to get and to season. Keep the planks at most 5 times as wide as thick, as the Indian "
+            "handbook SP 33 advises."
+        ),
+        "formulas_latex": [
+            r"\lambda = \frac{S}{\sqrt{d_1^2 + d_2^2}}, \quad d_2 = d_1 - 2t",
+            r"\lambda < 8: \; f_c = q f_{cp}",
+            r"\lambda \le K_9: \; f_c = q f_{cp}\left[1 - \frac{1}{3}\left(\frac{\lambda}{K_9}\right)^4\right]",
+            r"\lambda > K_9: \; f_c = \frac{0.329U_t E}{\lambda^2}",
+            r"K_9 = \frac{\pi}{2}\sqrt{\frac{U_t E}{5q f_{cp}}}, \quad q = 1",
+            r"U_t = 0.80 \text{ for } 25 \text{ mm}, \; 0.60 \text{ for } 50 \text{ mm}",
+        ],
+    },
+    "mechanical/J-6606": {
+        "group": "timber-india",
+        "slug": "j-6606-is883-timber-spaced-column",
+        "featured_case": "J-6606-V1",
+        "guidance": (
+            "Truss chords and posts of two planks with blocks between them are spaced columns. The end "
+            "blocks clamp the members, which raises the buckling load two and a half times over loose "
+            "planks. Often the width then governs."
+        ),
+        "formulas_latex": [
+            r"\frac{S}{d} \le 11: \; f_c = f_{cp}",
+            r"\frac{S}{d} \le K_{10}: \; f_c = f_{cp}\left[1 - \frac{1}{3}\left(\frac{S}{K_{10}d}\right)^4\right]",
+            r"\frac{S}{d} > K_{10}: \; f_c = \frac{0.329K_r E}{(S/d)^2} \le \frac{2}{3}f_{cp}",
+            r"K_{10} = 0.584\sqrt{\frac{K_r E}{f_{cp}}}, \quad K_r = 2.5 \text{ or } 3",
+            r"\text{the other way: as a solid column with } \frac{S}{b}",
+        ],
+    },
+    "mechanical/J-6607": {
+        "group": "timber-india",
+        "slug": "j-6607-is883-timber-combined-stress",
+        "featured_case": "J-6607-V1",
+        "guidance": (
+            "Top chords with purlins between the nodes and posts in outer walls need this check. Wind is "
+            "short, so all permissible stresses may rise by 1.33, but then check the case without wind "
+            "too."
+        ),
+        "formulas_latex": [
+            r"\text{compression: } \frac{f_{ac}}{f_c} + \frac{f_{ab}}{f_b} \le 1",
+            r"\text{tension: } \frac{f_{at}}{f_t} + \frac{f_{ab}}{f_b} \le 1",
+            r"f_{ac} = \frac{N}{bD}, \quad f_{at} = \frac{N}{A_n}",
+            r"f_{ab} = \frac{6M_x}{bD^2} + \frac{6M_y}{Db^2}",
         ],
     },
 }

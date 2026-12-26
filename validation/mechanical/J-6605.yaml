@@ -1,0 +1,276 @@
+calculation: mechanical/J-6605
+cases:
+- id: J-6605-V1
+  title: Box of 200 mm from 25 mm planks, 1.5 m
+  kind: hand_calculation
+  source: 'd_2 = 150, √(200² + 150²) = 250, λ = 6; A = 17500 mm², 7.8 MPa: 136.5 kN.'
+  inputs:
+    length: 1.5 m
+    outer_side: 200 mm
+    plank_thickness: 25 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.732600733
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 7.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 136.5
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 5.71428571
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 22.2713019
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 17500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      plank_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6605-handbook
+  title: Teak box column of 2.5 cm planks, 3 m, 6000 kg
+  kind: published
+  source: 'SP 33:1986, Appendix K, example 3: λ = 20.7, K_9 = 22, 60 kg/cm² acts and 72 kg/cm² is allowed. These
+    are rounded: K_9 is 21.3 from its own figures, which lowers the stress to 68.'
+  inputs:
+    length: 3 m
+    outer_side: 125 mm
+    plank_thickness: 25 mm
+    compressive_strength: 9.414384 MPa
+    modulus: 10806.9283 MPa
+    force: 58.839900 kN
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 20.7
+        unit: '1'
+        rel_tol: 0.01
+      slenderness_limit:
+        value: 22.0
+        unit: '1'
+        rel_tol: 0.04
+      stress:
+        value: 5.88399
+        unit: MPa
+        rel_tol: 0.001
+      permissible_stress:
+        value: 7.060788
+        unit: MPa
+        rel_tol: 0.06
+      column_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6605-middle
+  title: Intermediate box of 37.5 mm planks
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.6.2
+  inputs:
+    length: 3 m
+    outer_side: 200 mm
+    plank_thickness: 37.5 mm
+    other_side: 250 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.477983541
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 7.43865688
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 209.212225
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 3.55555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.7199746
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 20.8328953
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 28125.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      plank_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6605-long
+  title: Long box of 50 mm planks
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.6.2
+  inputs:
+    length: 5 m
+    outer_side: 200 mm
+    plank_thickness: 50 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.516924095
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 3.86904
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 116.0712
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 22.3606798
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 19.2875132
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 30000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      plank_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6605-over
+  title: Overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 883:2016, 7.6.2
+  inputs:
+    length: 5 m
+    outer_side: 150 mm
+    plank_thickness: 25 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 120 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.86296422
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 3.353168
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 41.9146
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 9.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 27.7350098
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 22.2713019
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 12500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      plank_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-6605-solid
+  title: Planks that fill the box
+  kind: reject
+  source: It is a solid column.
+  inputs:
+    length: 3 m
+    outer_side: 100 mm
+    plank_thickness: 50 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 50 kN
+  expect_error: out_of_scope
+- id: J-6605-order
+  title: Sides in the wrong order
+  kind: reject
+  source: The least side comes first.
+  inputs:
+    length: 3 m
+    outer_side: 200 mm
+    plank_thickness: 25 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 50 kN
+    other_side: 150 mm
+  expect_error: out_of_scope
+- id: J-6605-thin
+  title: Planks of 20 mm
+  kind: reject
+  source: The code gives factors from 25 mm to 50 mm.
+  inputs:
+    length: 3 m
+    outer_side: 200 mm
+    plank_thickness: 20 mm
+    compressive_strength: 7.8 MPa
+    modulus: 9800 MPa
+    force: 50 kN
+  expect_error: out_of_scope

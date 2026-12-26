@@ -49,6 +49,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'timber-step' | 'timber-two-steps' | 'timber-dowel' | 'timber-spacing' | 'timber-lag' | 'timber-tie-rod' | 'timber-splice-plate' | 'timber-web-plate'
   | 'timber-slot-plate' | 'timber-steel-side' | 'timber-nail-pull' | 'timber-staple' | 'timber-screw' | 'timber-hanger' | 'timber-block-shear'
   | 'timber-layers' | 'timber-bracing' | 'timber-diaphragm' | 'timber-wall-panels' | 'timber-wall-length' | 'timber-char' | 'timber-floor-point'
+  | 'timber-grain-slope' | 'timber-grain-angle' | 'timber-beam-shapes' | 'timber-top-notch' | 'timber-box-column' | 'timber-spaced-column'
   | 'timber-rolling' | 'timber-clt-floor' | 'timber-floor-shear' | 'timber-floor-opening' | 'timber-wall-piers' | 'timber-wall-hold-down' | 'timber-wall-drift' | 'timber-wall-share' | 'timber-stud' | 'timber-truss-member' | 'timber-roof-batten' | 'timber-clt' | 'timber-deck' | 'timber-char-left' | 'timber-fire-member' | 'timber-storeys' | 'timber-joist-floor'
   | 'mason-flexure' | 'mason-ec-height' | 'mason-ec-wall' | 'mason-ec-point' | 'mason-ec-shear' | 'mason-panel' | 'mason-basement' | 'mason-ec-house'
   | 'mason-lintel' | 'mason-brick-lintel' | 'mason-cantilever' | 'mason-cant-bearing' | 'mason-canopy' | 'mason-tie-columns' | 'mason-block-wall' | 'mason-block-shear' | 'mason-block-column'
@@ -7155,6 +7156,51 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-joist-floor', title: 'Joists, panel and topping',
     labels: { s: 'b', b: 'b_j', h: 'h_j', p: 'h_s', t: 'h_t' },
     caption: 'The braces between the joists are one of the ways to stiffen the floor sideways.',
+  },
+  'mechanical/J-5201': {
+    figure: 'timber-grain-slope', title: 'Slope of the grain',
+    labels: { s: 's' },
+    caption: 'Grain of 1 in 15 or flatter does not lower the stresses.',
+  },
+  'mechanical/J-5303': {
+    figure: 'timber-grain-angle', title: 'Force at an angle to the grain',
+    labels: { s: 'σ', a: 'θ' },
+    caption: 'At 0° the strength along the grain counts, at 90° the one across it.',
+  },
+  'mechanical/J-6601': {
+    figure: 'timber-beam-shapes', title: 'Rectangle, box and I beam',
+    labels: { b: 'b', D: 'D', tf: 't_f', tw: 't_w' },
+    caption: 'For a box the web thickness is that of both webs together.',
+  },
+  'mechanical/J-6602': {
+    figure: 'timber-top-notch', title: 'Notch in the upper face at a support',
+    labels: { V: 'V', D: 'D', D2: 'D_2', e: 'e' },
+    caption: 'A notch in the lower face at the support weakens the beam more.',
+  },
+  'mechanical/J-6603': {
+    figure: 'timber-angle', title: 'Bearing on timber',
+    labels: { N: 'N', l: 'l', a: 'θ' },
+    caption: 'Across the grain the angle is 90°.',
+  },
+  'mechanical/J-6604': {
+    figure: 'timber-column', title: 'Column between two hinges',
+    labels: { N: 'N', l: 'S', b: 'd', h: 'b' },
+    caption: 'It bows in the direction of the smaller side.',
+  },
+  'mechanical/J-6605': {
+    figure: 'timber-box-column', title: 'Column nailed from four planks',
+    labels: { N: 'N', S: 'S', d: 'd_1', b: 'b', t: 't' },
+    caption: '',
+  },
+  'mechanical/J-6606': {
+    figure: 'timber-spaced-column', title: 'Two members with blocks between them',
+    labels: { N: 'N', S: 'S', d: 'd', b: 'b' },
+    caption: 'The blocks at the ends clamp the members.',
+  },
+  'mechanical/J-6607': {
+    figure: 'timber-section', title: 'Section with moments about both axes',
+    labels: { b: 'b', h: 'D', My: 'M_x', Mz: 'M_y' },
+    caption: 'The axial force adds an even stress.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

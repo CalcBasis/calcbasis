@@ -320,3 +320,38 @@ def test_fire_on_a_column_is_never_kinder_with_moment_or_length():
         assert use >= last
         assert _run("J-9002", effective_length_depth=f"{length} m", moment="2 kN*m", **column)["utilization"] > use
         last = use
+
+
+def test_indian_columns_never_gain_with_length():
+    column = {"least_side": "100 mm", "compressive_strength": "7.8 MPa", "modulus": "9800 MPa", "force": "1 kN"}
+    loads = [_run("J-6604", length=f"{length / 10} m", **column)["capacity"] for length in range(5, 50)]
+    assert loads == sorted(loads, reverse=True)
+    member = {"member_thickness": "50 mm", "member_width": "200 mm"} | {
+        k: v for k, v in column.items() if k != "least_side"
+    }
+    loads = [_run("J-6606", length=f"{length / 10} m", **member)["capacity"] for length in range(5, 40)]
+    assert loads == sorted(loads, reverse=True)
+
+
+def test_indian_box_beam_becomes_a_solid_one():
+    beam = {"depth": "400 mm", "width": "150 mm", "span": "6 m", "dead_load": "3 kN", "live_load": "7 kN"}
+    beam |= {"bending_strength": "12 MPa", "modulus": "9800 MPa"}
+    solid = _run("J-6601", **beam)
+    box = _run("J-6601", shape="box", flange_thickness="199.99 mm", web_thickness="75 mm", **beam)
+    assert box["inertia"] == pytest.approx(solid["inertia"], rel=1e-6)
+    assert box["bending_stress"] == pytest.approx(solid["bending_stress"], rel=1e-6)
+
+
+def test_indian_bearing_at_an_angle_is_the_hankinson_strength():
+    strengths = {"angle": "35 deg"}
+    bearing = _run(
+        "J-6603",
+        force="1 kN",
+        width="50 mm",
+        length="50 mm",
+        bearing_strength="2.5 MPa",
+        compressive_strength="7.8 MPa",
+        **strengths,
+    )
+    curve = _run("J-5303", strength_along="7.8 MPa", strength_across="2.5 MPa", **strengths)
+    assert bearing["permissible_stress"] == pytest.approx(curve["strength"], rel=1e-12)

@@ -616,3 +616,32 @@ def gb_bent_column(push: float, side: float, offset: float, phi: float) -> tuple
     grow = 1.0 + math.sqrt(push)
     reduction = max(1.0 - bend / grow, 0.0) ** 2 * max(1.0 - offset / grow, 0.0)
     return push + bend, push / (phi * max(reduction, 1e-6))
+
+
+# ---- Timber to the Indian code IS 883 ----
+is883 = _read(
+    "IS 883:2016, Design of structural timber in building: Code of practice",
+    "Bureau of Indian Standards",
+    2016,
+    "https://archive.org/stream/gov.in.is.883.2016/is.883.2016_djvu.txt",
+)
+IS_SCOPE = (
+    "Follows IS 883:2016, a code of permissible stresses: loads and moments are working values, without load factors."
+)
+IS_FCP = positive(
+    "compressive_strength", "Permissible compression along the grain, with its factors from J-5201.", "MPa", "f_cp"
+)
+IS_E = positive("modulus", "Modulus of elasticity, for columns with the factor for duration.", "MPa", "E")
+IS_FORCE = not_negative("force", "Axial compression under working loads.", "kN", "N")
+IS_LENGTH = positive("length", "Unsupported length of the column between hinged ends.", "m", "S")
+
+
+def is_column_stress(ratio: float, strength: float, modulus: float, restraint: float = 1.0) -> tuple[float, float, str]:
+    """Permissible stress of a solid or spaced column, the limit K_8 or K_10, and the class (7.6.1 and 7.6.3)."""
+    limit = 0.584 * math.sqrt(restraint * modulus / strength)
+    if ratio <= 11.0:
+        return strength, limit, "short"
+    if ratio <= limit:
+        return strength * (1.0 - (ratio / limit) ** 4 / 3.0), limit, "intermediate"
+    # The printed equation for long columns starts at 0.96 f_cp, where the one for intermediate columns ends at 2/3 f_cp.
+    return min(2.0 / 3.0 * strength, 0.329 * restraint * modulus / ratio**2), limit, "long"
