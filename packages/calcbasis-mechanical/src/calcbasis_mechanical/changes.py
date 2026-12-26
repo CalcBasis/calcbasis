@@ -5832,6 +5832,9 @@ CATALOG_CHANGES = {
     "mechanical/Z-3305": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 637},
     ],
+    "mechanical/Z-3401": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Z-4001": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 637},
     ],
@@ -5846,6 +5849,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Z-4105": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 645},
+    ],
+    "mechanical/Z-4107": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Z-4111": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 637},
@@ -5876,6 +5882,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Z-4401": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 630},
+    ],
+    "mechanical/Z-4403": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Z-4404": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 637},

@@ -614,6 +614,23 @@ CONVEYING = {
             r"x = 0.707\, y \sqrt{\frac{E}{\Delta T}}, \quad \Delta T_b = \frac{E\, y^2}{2 x_b^2}",
         ],
     },
+    "mechanical/Z-3401": {
+        "group": "belt-conveyor-motion",
+        "slug": "z-3401-belt-horizontal-curve-radius",
+        "featured_case": "Z-3401-V1",
+        "guidance": (
+            "The empty belt at full starting pull often decides, because its weight is small while the "
+            "pull stays high. Bank more for the empty belt and tilt the rolls for the loaded one."
+        ),
+        "formulas_latex": [
+            r"F_T = \frac{1000\, T\, l}{R}, \quad R_{min} = \frac{1000\, T\, l}{F_H}",
+            r"b_{i,o} = \frac{B - b_c}{2} \pm e, \quad G = g (m_B + m_M)\, l \cos\alpha",
+            r"F_G = \frac{G}{B} \left[ b_i \sin(\lambda + \beta) \cos\lambda + b_c \sin\beta - b_o \sin(\lambda - \beta) \cos\lambda \right]",
+            r"F_{i,o} = f_v\, \mu_{i,o}\, G\, \frac{b_{i,o}}{B} \cos(\lambda \pm \beta) \cos\lambda",
+            r"F_c = \frac{f_v\, \mu_c\, G}{B} \left[ b_c \cos\beta + b_i \sin(\lambda + \beta) \sin\lambda + b_o \sin(\lambda - \beta) \sin\lambda \right]",
+            r"F_H = F_G + F_i + F_c - F_o, \quad F_H(e_s) = F_T",
+        ],
+    },
     "mechanical/Z-4001": {
         "group": "belt-conveyor-parts",
         "slug": "z-4001-idler-roller-load",
@@ -689,6 +706,23 @@ CONVEYING = {
             r"\theta = \frac{M c}{2\, E I}, \quad I = \frac{\pi d^4}{64}",
             r"\theta_L = \theta + \frac{F a^2}{4\, E I_L}",
             r"y_h = \theta\, a + \frac{F a^3}{6\, E I_L}, \quad y_m = y_h + \frac{\theta\, c}{4}",
+        ],
+    },
+    "mechanical/Z-4107": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4107-pulley-end-disc-bending",
+        "featured_case": "Z-4107-V1",
+        "guidance": (
+            "Discs fail by fatigue, because the bending turns once per turn of the pulley. A thicker "
+            "shaft relieves the disc; a thicker disc draws more moment to itself and gains less than "
+            "expected."
+        ),
+        "formulas_latex": [
+            r"M_0 = \frac{F a}{2}, \quad \theta = \frac{M_0}{c_d + \dfrac{2 E I}{b}}, \quad \theta_0 = \frac{M_0 b}{2 E I}, \quad I = \frac{\pi d^4}{64}",
+            r"c_d = \frac{4 \pi K}{\ln\frac{1}{\kappa} - \frac{1 - \kappa^2}{1 + \kappa^2}}, \quad K = \frac{E t^3}{12 (1 - \nu^2)}, \quad \kappa = \frac{D_h}{D_i}",
+            r"M_d = c_d\, \theta, \quad M_i = M_0 - M_d, \quad k_d = \frac{M_d}{M_0}",
+            r"\sigma_d = \frac{6\, M_d (1 - \kappa^2)}{\pi D_h t^2 (1 + \kappa^2)}, \quad \sigma_r = \kappa\, \sigma_d",
+            r"\theta_B = \theta + \frac{F a^2}{4 E I}, \quad \tau_d = \frac{2\, T}{\pi D_h^2 t}, \quad u = \frac{2\, \sigma_d}{\sigma_R}",
         ],
     },
     "mechanical/Z-4111": {
@@ -840,6 +874,23 @@ CONVEYING = {
             r"x = r \sin\theta + V \cos\theta\, t_f, \quad r \cos\theta + h = V \sin\theta\, t_f + \frac{g\, t_f^2}{2}",
             r"V_h^2 = V^2 + 2 g (r \cos\theta + h), \quad \cos\gamma = \frac{V \cos\theta}{V_h}",
             r"r_u = r + H_1, \quad V_u = V\, \frac{r_u}{r}",
+        ],
+    },
+    "mechanical/Z-4403": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4403-impact-plate-rebound-landing",
+        "featured_case": "Z-4403-V1",
+        "guidance": (
+            "Set the plate so that the stream hits it in its upper half at full and at low speed, and so "
+            "that the landing lies in the middle of the next belt. For cross belts take the landing "
+            "distance across the belt."
+        ),
+        "formulas_latex": [
+            r"\cos\varphi_1 = \min\left( 1, \frac{v^2}{g R} \right), \quad x_2 = d_1 - R \sin\varphi_1, \quad t_2 = \frac{x_2}{v \cos\varphi_1}",
+            r"y_2 = v \sin\varphi_1\, t_2 + \frac{g\, t_2^2}{2}, \quad h_2 = H - R (1 - \cos\varphi_1) - y_2",
+            r"v_2 = \sqrt{v_x^2 + v_y^2}, \quad \tan\varphi_2 = \frac{v_x}{v_y}, \quad v_r = \sqrt{(\varepsilon v_x)^2 + v_y^2}",
+            r"v_{3y} = \sqrt{v_y^2 + 2 g h_2}, \quad x_3 = \varepsilon v_x \frac{v_{3y} - v_y}{g}",
+            r"F_P = \frac{Q}{3.6} (1 + \varepsilon) v_x, \quad P_n = \frac{Q}{3600}\, v_n (v_n + \varepsilon v_x)",
         ],
     },
     "mechanical/Z-4404": {

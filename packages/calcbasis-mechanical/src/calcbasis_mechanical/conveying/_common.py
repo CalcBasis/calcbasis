@@ -1028,3 +1028,32 @@ STAND = _own(
     "Pair of posts below a conveyor",
     "Wind above the feet loads one post and lifts the other; sway adds bending if unbraced.",
 )
+
+
+# --- horizontal curves, impact plates, pulley discs ---
+
+
+SIDEWAYS_CURVE = Source(
+    title="Eytelwein documentation, package horizontal_curves (after K.-J. Grimmer and F. Kessler, 1987)",
+    publisher="Eytelwein project",
+    license_status="method_cited",
+    section="Conventional method: weight, material and tilted idler forces",
+    url="https://mdvoith.github.io/eytelwein/eytelwein.horizontal_curves.html",
+    note="Read for the side forces of weight and tilted idlers on a belt in a curve, with worked examples.",
+)
+IMPACT_PLATE = Source(
+    title="V. Molnár and others, Energy calculation model of an outgoing conveyor with a damping plate",
+    publisher="Mechanical Sciences 7, pages 167 to 177",
+    license_status="method_cited",
+    year=2016,
+    section="Equations 1 to 15, table 1",
+    url="https://ms.copernicus.org/articles/7/167/2016/ms-7-167-2016.pdf",
+    note="Read for the three phases. Its equations 4 and 9 are misprinted or wrong and are not used as printed.",
+)
+PLATE_REBOUND = _own(
+    "Rebound from an upright plate", "The level speed is multiplied by the restitution; the fall goes on unchanged."
+)
+PULLEY_DISCS = _own(
+    "Pulley shaft held by two flat discs",
+    "Bending line of the shaft, and the exact solution of a thin ring plate whose stiff hub is tilted in a stiff rim.",
+)

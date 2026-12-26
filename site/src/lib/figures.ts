@@ -52,6 +52,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'roller-pitch' | 'bend-guard' | 'taper-roller' | 'load-incline' | 'gap-pull' | 'roller-section'
   | 'pile-section' | 'windrow' | 'chute-flow' | 'shaker-trough' | 'rotary-feeder' | 'belt-feeder'
   | 'conveying-line' | 'stepped-pipe' | 'blow-tank' | 'hopper-feeder'
+  | 'curve-idler-forces' | 'impact-plate-rebound' | 'pulley-disc-bending'
   | 'curved-chute-stream' | 'pallet-chain-loops' | 'overhead-chain-route' | 'track-moving-loads' | 'flight-wedge' | 'scraper-chain-runs' | 'super-elevator-buckets' | 'swing-buckets' | 'spiral-lift-hops' | 'table-feeder-cone' | 'venturi-feeder-jet' | 'conveyor-stand-wind'
   | 'spiral-chute-load' | 'knife-edge-belt' | 'carrier-spacing' | 'screw-coupling' | 'feeder-screw-pitch' | 'pan-impact' | 'elevator-throw' | 'crank-trough' | 'magnet-feeder-gap' | 'shaken-trough-beam'
   | 'pulley-shaft-hubs' | 'winch-take-up' | 'tramp-metal-detector' | 'weigh-span-alignment' | 'belt-run-back' | 'stopping-pair' | 'coasting-with-flywheel'
@@ -14973,5 +14974,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'conveyor-stand-wind', title: 'Stand below a belt conveyor in side wind',
     labels: { W: 'W', V: 'V', hW: 'h_W', h: 'h', b: 'b', N1: 'N_1', N2: 'N_2', Db: 'D' },
     caption: 'With the diagonal the posts are only pressed. Without it they bend at their feet.',
+  },
+  'mechanical/Z-3401': {
+    figure: 'curve-idler-forces', title: 'Belt on banked idlers in a curve',
+    labels: { FT: 'F_T', FH: 'F_H', la: 'λ', be: 'β', Fi: 'F_i', Fc: 'F_c', Fo: 'F_o' },
+    caption: 'The inside of the curve is on the left and is raised. Arrows show how the rolls push the belt.',
+  },
+  'mechanical/Z-4403': {
+    figure: 'impact-plate-rebound', title: 'Grain between head pulley, plate and next belt',
+    labels: { v: 'v', R: 'R', d1: 'd_1', y2: 'y_2', h2: 'h_2', x3: 'x_3', vn: 'v_n' },
+    caption: 'Real material does not bounce like one grain; the path shows the limit.',
+  },
+  'mechanical/Z-4107': {
+    figure: 'pulley-disc-bending', title: 'Pulley with two flat end discs',
+    labels: { F2: 'F', a: 'a', b: 'b', d: 'd', Dh: 'D_h', Di: 'D_i', t: 't' },
+    caption: 'Each disc brings half of F to the shaft. The dashed line is the bent shaft, drawn much too deep. It tilts the hubs and bends the discs.',
   },
 };
