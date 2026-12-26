@@ -1,0 +1,136 @@
+calculation: mechanical/Y-4203
+cases:
+- id: Y-4203-V1
+  title: Milling against a solid stop
+  kind: published
+  source: 'Carr Lane, clamping force calculations: 1800 lb cutting force, 1500 lb work, friction 0.19, 1290 lb clamping
+    force: 1270 lb on the stop.'
+  inputs:
+    side_force: 1800 lbf
+    weight: 1500 lbf
+    stop: solid
+    support_friction: 0.19
+    safety: 1
+    clamp_force: 1290 lbf
+  expect:
+    warnings:
+    - weight_suffices
+    results:
+      stop_load:
+        value: 5649.24145
+        unit: N
+        rel_tol: 0.001
+      required_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+- id: Y-4203-V2
+  title: Friction only, clamps that hold too
+  kind: cross_check
+  source: Support reaction and clamping force from the two equations of equilibrium at double cutting forces.
+  inputs:
+    side_force: 1 kN
+    lift_force: 300 N
+    weight: 200 N
+    stop: none
+    support_friction: 0.15
+    clamp_friction: 0.1
+    safety: 2
+    clamps: 4
+  expect:
+    no_warnings: true
+    results:
+      sliding_force:
+        value: 8240.0
+        unit: N
+        rel_tol: 1.0e-06
+      lifting_force:
+        value: 400.0
+        unit: N
+        rel_tol: 1.0e-06
+      required_force:
+        value: 8240.0
+        unit: N
+        rel_tol: 1.0e-06
+      force_per_clamp:
+        value: 2060.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-4203-V3
+  title: Tipping governs
+  kind: hand_calculation
+  source: 1.5·2000·60 − 100·50 = 175 000 N·mm over 40 mm.
+  inputs:
+    side_force: 2 kN
+    weight: 100 N
+    stop: solid
+    support_friction: 0.2
+    force_height: 60 mm
+    clamp_arm: 40 mm
+    weight_arm: 50 mm
+    safety: 1.5
+    clamp_force: 4 kN
+  expect:
+    warnings:
+    - clamping_too_weak
+    results:
+      tipping_force:
+        value: 4375.0
+        unit: N
+        rel_tol: 1.0e-06
+      required_force:
+        value: 4375.0
+        unit: N
+        rel_tol: 1.0e-06
+      stop_load:
+        value: 1180.0
+        unit: N
+        rel_tol: 1.0e-06
+      force_use:
+        value: 1.09375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4203-B1
+  title: Weight just carries the lift
+  kind: boundary
+  source: 2·250 N against 500 N.
+  inputs:
+    side_force: 0 N
+    lift_force: 250 N
+    weight: 500 N
+    stop: none
+    support_friction: 0.2
+    safety: 2
+  expect:
+    warnings:
+    - weight_suffices
+    results:
+      required_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      lifting_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+- id: Y-4203-R1
+  title: No cutting force
+  kind: reject
+  source: Nothing to hold.
+  inputs:
+    side_force: 0 N
+    stop: none
+    support_friction: 0.2
+    safety: 2
+  expect_error: out_of_scope
+- id: Y-4203-R2
+  title: Tipping without the place of the clamp
+  kind: reject
+  source: The lever arm is missing.
+  inputs:
+    side_force: 1 kN
+    stop: solid
+    support_friction: 0.2
+    force_height: 50 mm
+    safety: 2
+  expect_error: missing_input

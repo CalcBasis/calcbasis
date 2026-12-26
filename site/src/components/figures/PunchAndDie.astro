@@ -1,0 +1,15 @@
+---
+/** A punch and a die with a sheet between them. Slots: F (force), dp (punch), dd (die), c (clearance on each side), t (thickness). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A punch pushes a blank out of a sheet through the opening of a die. The opening is a little wider than the punch.">
+  <Defs />
+  <path d="M20 150 H128 V250 H20 Z M332 150 H440 V250 H332 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M20 118 H144 V150 H20 Z M316 118 H440 V150 H316 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M146 136 H314 V168 H146 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M146 34 H314 V136 H146 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" />{l.F && <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="4" x2="230" y2="32" marker-end="url(#af)" /></g>}
+  {l.c && <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="148" y1="84" x2="312" y2="84" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="130" y1="226" x2="330" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="100" y1="196" x2="127" y2="196" marker-end="url(#ah)" /><line x1="173" y1="196" x2="147" y2="196" marker-end="url(#ah)" /><path d="M146 170 V204" /></g>}<g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="400" y1="120" x2="400" y2="148" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.F} x={240} y={18} /><Sym s={l.dp} x={230} y={78} anchor="middle" /><Sym s={l.dd} x={230} y={218} anchor="middle" /><Sym s={l.c} x={180} y={200} /><Sym s={l.t} x={408} y={140} /></g>
+  <g class="note"><text x="230" y="54" text-anchor="middle">punch</text><text x="382" y="240" text-anchor="middle">die</text><text x="230" y="156" text-anchor="middle">blank</text></g>
+</svg>

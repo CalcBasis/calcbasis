@@ -1,0 +1,141 @@
+calculation: mechanical/Y-5204
+cases:
+- id: Y-5204-V1
+  title: Cup of example 24
+  kind: published
+  source: 'University of Basrah: 86.8 kN.'
+  inputs:
+    blank_diameter: 138 mm
+    punch_diameter: 75 mm
+    thickness: 2.4 mm
+    die_radius: 6 mm
+    yield_strength: 175 MPa
+  expect:
+    no_warnings: true
+    results:
+      holding_force:
+        value: 86.8
+        unit: kN
+        rel_tol: 0.001
+      wall_gap:
+        value: 26.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      holder_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5204-V2
+  title: Pressure on the ring and rule of one third
+  kind: hand_calculation
+  source: Ring π/4·(138² − 92.28²) mm²; force over ring is 4·0.015·175 = 10.5 MPa.
+  inputs:
+    blank_diameter: 138 mm
+    punch_diameter: 75 mm
+    thickness: 2.4 mm
+    die_radius: 6 mm
+    yield_strength: 175 MPa
+    drawing_force: 193.4 kN
+  expect:
+    no_warnings: true
+    results:
+      holding_pressure:
+        value: 10.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      held_area:
+        value: 82.6898728
+        unit: cm**2
+        rel_tol: 1.0e-06
+      third_of_draw:
+        value: 64.4666667
+        unit: kN
+        rel_tol: 1.0e-06
+      holding_force:
+        value: 86.8243664
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5204-V3
+  title: Short rim
+  kind: hand_calculation
+  source: 'The blank is 8 mm larger than the punch at 2 mm thickness: 4 is below 5.'
+  inputs:
+    blank_diameter: 58 mm
+    punch_diameter: 50 mm
+    thickness: 2 mm
+    die_radius: 0 mm
+    yield_strength: 200 MPa
+  expect:
+    warnings:
+    - no_holder
+    results:
+      wall_gap:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      holder_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      holding_force:
+        value: 3.81364215
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5204-B1
+  title: Rim of exactly five thicknesses
+  kind: boundary
+  source: At the limit the holder is still needed.
+  inputs:
+    blank_diameter: 60 mm
+    punch_diameter: 50 mm
+    thickness: 2 mm
+    die_radius: 1 mm
+    yield_strength: 200 MPa
+  expect:
+    no_warnings: true
+    results:
+      wall_gap:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      holder_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      holding_force:
+        value: 3.94935896
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Y-5204-V4
+  title: Blank ends on the radius
+  kind: hand_calculation
+  source: 'Die radius 40 mm: nothing is held.'
+  inputs:
+    blank_diameter: 138 mm
+    punch_diameter: 75 mm
+    thickness: 2.4 mm
+    die_radius: 40 mm
+    yield_strength: 175 MPa
+  expect:
+    warnings:
+    - nothing_to_hold
+    results:
+      holding_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      held_area:
+        value: 0.0
+        unit: cm**2
+        abs_tol: 1.0e-06
+- id: Y-5204-R1
+  title: Punch larger than the blank
+  kind: reject
+  source: Diameters exchanged.
+  inputs:
+    blank_diameter: 75 mm
+    punch_diameter: 138 mm
+    thickness: 2.4 mm
+    die_radius: 6 mm
+    yield_strength: 175 MPa
+  expect_error: out_of_scope

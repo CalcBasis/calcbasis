@@ -1,0 +1,88 @@
+calculation: mechanical/Z-4209
+cases:
+- id: Z-4209-V1
+  title: 40 turns of a 12 mm belt on a 500 mm core
+  kind: cross_check
+  source: The length is summed turn by turn at mid thickness.
+  inputs:
+    thickness: 12 mm
+    core_diameter: 500 mm
+    length: 123.150432021 m
+    belt_line_mass: 14 kg/m
+  expect:
+    no_warnings: true
+    results:
+      roll_diameter:
+        value: 1460.0
+        unit: mm
+        rel_tol: 1.0e-06
+      turns:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roll_mass:
+        value: 1724.10605
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Z-4209-V2
+  title: Back from the measured diameter
+  kind: cross_check
+  source: The same roll.
+  inputs:
+    thickness: 12 mm
+    core_diameter: 500 mm
+    outer_diameter: 1460 mm
+  expect:
+    no_warnings: true
+    results:
+      belt_length:
+        value: 123.150432
+        unit: m
+        rel_tol: 1.0e-06
+      turns:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4209-B1
+  title: Roll exactly at the transport limit
+  kind: boundary
+  source: Its length is the longest that fits.
+  inputs:
+    thickness: 12 mm
+    core_diameter: 500 mm
+    outer_diameter: 1460 mm
+    diameter_limit: 1460 mm
+  expect:
+    no_warnings: true
+    results:
+      longest_length:
+        value: 123.150432
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-4209-B2
+  title: Roll above the limit
+  kind: boundary
+  source: Limit of 1400 mm.
+  inputs:
+    thickness: 12 mm
+    core_diameter: 500 mm
+    outer_diameter: 1460 mm
+    diameter_limit: 1400 mm
+  expect:
+    warnings:
+    - does_not_fit
+    results:
+      longest_length:
+        value: 111.919238
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-4209-R1
+  title: Length and diameter given
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    thickness: 12 mm
+    core_diameter: 500 mm
+    length: 100 m
+    outer_diameter: 1460 mm
+  expect_error: invalid_value

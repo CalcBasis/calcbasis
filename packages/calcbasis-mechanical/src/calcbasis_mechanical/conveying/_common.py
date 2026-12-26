@@ -568,3 +568,111 @@ def hopper_pressure(j: float, width: float, top: float, slope: float, surcharge:
     # (1 - (B/D)^(j-1))/(j-1), which tends to ln(D/B) at j = 1
     rest = -ratio if abs(j - 1.0) < 1e-9 else -math.expm1((j - 1.0) * ratio) / (j - 1.0)
     return width * rest / (2.0 * math.tan(slope)) + surcharge * math.exp(j * ratio)
+
+
+# --- modular belts and chains, chain driven rollers, belt and pulley parts -----------------------------------
+
+
+def modular_guide(section: str, note: str) -> Source:
+    return Source(
+        title="Siegling Prolink modular belts: recommendations for machine design (ref. no. 206-2, 02/16)",
+        publisher="Forbo Siegling GmbH",
+        license_status="method_cited",
+        section=section,
+        url="https://www.forbo.com/media/document/8d828b24-c03a-498c-ab3b-713371a7a5d5",
+        note=note,
+    )
+
+
+MODULAR_PULL = modular_guide(
+    "Calculation, pages 16 to 19",
+    "Read for the effective pull, the operational factor, the temperature factor, the spacing of the sprockets, the "
+    "shaft load and the power. The friction and strength tables of the maker are not copied.",
+)
+MODULAR_SHAFT = modular_guide(
+    "Shafts, page 4", "Read for the tooth engagement angle, its limit of 1.2 deg, and the deflection of the shaft."
+)
+MODULAR_HEAT = modular_guide(
+    "Effect of temperature, page 15",
+    "Read for the change in length and width, the coefficients and the worked example.",
+)
+MODULAR_CURVE = modular_guide(
+    "Curve conveyors, page 12", "Read for the least inner radius as a multiple of the belt width."
+)
+CHAIN_GUIDE = Source(
+    title="CHAIN-SeleCalc: help to the selection of plastic conveyor chains",
+    publisher="Habasit",
+    license_status="method_cited",
+    section="Accumulation length, maximum speeds, service factor, admissible tensile force",
+    url="https://selecalc.habasit.com/help/help_chain.pdf",
+    note="Read for the speed limit by length, the additions to the service factor, the limit of the slope with "
+    "accumulation and the advice to look closely above 70 % of the strength.",
+)
+ROLLER_CHAIN = Source(
+    title="Rollers: planning basics (01/2026)",
+    publisher="Interroll",
+    license_status="method_cited",
+    section="Drive elements, chains, page 189",
+    url="https://www.interroll.com/fileadmin/products/product_data/Rollers_Technical_Information_Planning/"
+    "Foerderrollen_Planungsgrundlagen_EN.pdf",
+    note="Read for the longest drive length, the drive power, the safety factor of 7, the breaking loads of three "
+    "chain sizes, the usual roller resistance of 0.1 and the advice on speed and length.",
+)
+PULLEY_CODE = Source(
+    title="IS 8531:1986, Pulleys for belt conveyors (first revision)",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    section="Clauses 3.3, 3.4 and 5.1",
+    url=BIS + "is.8531.1986.pdf",
+    note="Read for the edge clearance by belt width, the face width and the crown of 1 to 2 mm per 300 mm.",
+)
+HANGING = _own("Hanging belt", "A belt that hangs between two supports of equal height takes the shape of a catenary.")
+CURVE_PULL = _own(
+    "Pull through a guided curve",
+    "On a short piece of the curve the pull grows by the friction under the load and by the friction of the inner edge, "
+    "which carries pull over radius.",
+)
+RAIL_FRICTION = _own(
+    "Pull of a chain on slider rails",
+    "Friction under chain and load, friction of the chain under stopped products, and the lift of the products.",
+)
+STRING = _own(
+    "Vibration of a stretched belt", "Lowest sideways vibration of a stretched string that moves along its length."
+)
+TUBE_WHIRL = _own("Whirling of a tube", "Lowest bending vibration of a uniform tube held at both ends.")
+DROP = _own(
+    "Fall onto a spring", "The work of the weight over fall and spring travel is stored in the spring; nothing is lost."
+)
+WRAP_PRESSURE = _own(
+    "Belt around a pulley", "Pressure is tension over radius and width; shear follows from the friction where it slips."
+)
+SPLICE = _own(
+    "Forces in a stepped splice",
+    "At each step one ply is cut, and its force passes through the rubber of one step length.",
+)
+COIL = _own("Belt wound on a core", "The side face of the roll equals length times thickness.")
+LOOP = _own("Length of a closed belt", "Straight parts between the tangent points and arcs on the pulleys.")
+
+MODULAR_TEMPERATURE = {  # share of the strength at 20 degC that is left, by belt temperature
+    "PE": ((20.0, 1.0), (40.0, 0.90), (60.0, 0.62)),
+    "PP": ((20.0, 1.0), (40.0, 1.0), (60.0, 0.85), (80.0, 0.65), (100.0, 0.45)),
+    "POM": ((20.0, 1.0), (40.0, 1.0), (60.0, 0.96), (80.0, 0.75)),
+    "PA": ((20.0, 1.0), (40.0, 1.0), (60.0, 0.95), (80.0, 0.72), (100.0, 0.50), (120.0, 0.40)),
+    "PA_HT": ((20.0, 1.0), (155.0, 1.0)),
+}
+MODULAR_COLDEST = {"PE": -60.0, "PP": 0.0, "POM": -40.0, "PA": -20.0, "PA_HT": -20.0}
+MODULAR_EXPANSION = {"PE": 0.21, "PP": 0.15, "POM": 0.12, "PA": 0.12, "PA_HT": 0.10, "PBT": 0.16}  # mm/(m·K)
+CONVEYOR_CHAINS = {"06B": 9100.0, "08B": 18200.0, "10B": 22700.0}  # breaking load, N
+
+
+def catenary(span: float, extra: float) -> tuple[float, float]:
+    """Parameter and sag of a belt that is `extra` longer than the span it hangs across."""
+
+    def longer(u: float) -> float:
+        return math.sinh(u) / u - 1.0 if u > 0.01 else u * u / 6.0 * (1.0 + u * u / 20.0)
+
+    high = 0.001
+    while longer(high) < extra / span:
+        high *= 2.0
+    x = bisect(lambda u: longer(u) - extra / span, high / 2.0 if high > 0.001 else 0.0, high)
+    return span / (2.0 * x), span / x * math.sinh(x / 2.0) ** 2

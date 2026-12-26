@@ -1,0 +1,173 @@
+calculation: mechanical/X-7002
+cases:
+- id: X-7002-V1
+  title: Benzene with cooling water
+  kind: cross_check
+  source: Partial pressures at 55 °C; the dew point by root finding.
+  inputs:
+    components:
+    - fraction: 0.95
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+    - fraction: 0.05
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    coolant_inlet: 30 degC
+    coolant_rise: 10 K
+    approach: 15 K
+    condenser_loss: 5 kPa
+  expect:
+    warnings:
+    - vacuum
+    results:
+      product_temperature:
+        value: 55.0
+        unit: degC
+        rel_tol: 1.0e-06
+      condenser_pressure:
+        value: 42.1698385
+        unit: kPa
+        rel_tol: 1.0e-06
+      column_pressure:
+        value: 47.1698385
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapor_temperature:
+        value: 56.5288705
+        unit: degC
+        rel_tol: 1.0e-06
+      pressure_rise:
+        value: 1.5494259
+        unit: kPa/K
+        rel_tol: 1.0e-06
+- id: X-7002-V2
+  title: Light mixture with a partial condenser
+  kind: cross_check
+  source: Dew point pressure at 50 °C with two made-up light components.
+  inputs:
+    components:
+    - fraction: 0.3
+      antoine_a: 6.80338
+      antoine_b: 804.0
+      antoine_c: 247.04
+    - fraction: 0.7
+      antoine_a: 6.80776
+      antoine_b: 935.77
+      antoine_c: 238.789
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    coolant_inlet: 30 degC
+    coolant_rise: 10 K
+    approach: 10 K
+    condenser: partial
+  expect:
+    no_warnings: true
+    results:
+      product_temperature:
+        value: 50.0
+        unit: degC
+        rel_tol: 1.0e-06
+      condenser_pressure:
+        value: 624.354921
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapor_temperature:
+        value: 50.0
+        unit: degC
+        rel_tol: 1.0e-06
+      pressure_rise:
+        value: 15.7900723
+        unit: kPa/K
+        rel_tol: 1.0e-06
+- id: X-7002-V3
+  title: The same with a total condenser
+  kind: cross_check
+  source: Bubble point pressure at 55 °C.
+  inputs:
+    components:
+    - fraction: 0.3
+      antoine_a: 6.80338
+      antoine_b: 804.0
+      antoine_c: 247.04
+    - fraction: 0.7
+      antoine_a: 6.80776
+      antoine_b: 935.77
+      antoine_c: 238.789
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    coolant_inlet: 30 degC
+    coolant_rise: 10 K
+    approach: 15 K
+  expect:
+    no_warnings: true
+    results:
+      condenser_pressure:
+        value: 945.361063
+        unit: kPa
+        rel_tol: 1.0e-06
+      column_pressure:
+        value: 945.361063
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapor_temperature:
+        value: 67.4029326
+        unit: degC
+        rel_tol: 1.0e-06
+- id: X-7002-B1
+  title: Pure product
+  kind: boundary
+  source: Bubble and dew point agree.
+  inputs:
+    components:
+    - fraction: 0.5
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+    - fraction: 0.5
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    coolant_inlet: 30 degC
+    coolant_rise: 10 K
+    approach: 50 K
+  expect:
+    results:
+      condenser_pressure:
+        value: 136.121001
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapor_temperature:
+        value: 90.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: X-7002-R1
+  title: Fractions that do not add up
+  kind: reject
+  source: The table is incomplete.
+  inputs:
+    components:
+    - fraction: 0.5
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+    - fraction: 0.4
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    coolant_inlet: 30 degC
+    coolant_rise: 10 K
+    approach: 15 K
+  expect_error: invalid_value

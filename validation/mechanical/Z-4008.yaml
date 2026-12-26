@@ -1,0 +1,101 @@
+calculation: mechanical/Z-4008
+cases:
+- id: Z-4008-V1
+  title: 133 mm roller at 5 m/s
+  kind: hand_calculation
+  source: n = 60·5/(π·0.133) = 718 rpm.
+  inputs:
+    belt_speed: 5 m/s
+    roller_diameter: 133 mm
+  expect:
+    no_warnings: true
+    results:
+      roller_speed:
+        value: 717.992224
+        unit: rpm
+        rel_tol: 1.0e-06
+      roller_frequency:
+        value: 11.9665371
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: Z-4008-V2
+  title: Critical speed from section, mass and static sag
+  kind: cross_check
+  source: ω² = (π⁴/ (384/5))·g/y with the sag y under own weight gives the same frequency.
+  inputs:
+    belt_speed: 5 m/s
+    roller_diameter: 133 mm
+    wall: 4 mm
+    roller_span: 1400 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_speed:
+        value: 11240.024
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 0.0638781756
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4008-V3
+  title: Flat return belt, 20 kN, 15 kg/m, idlers 3 m apart
+  kind: cross_check
+  source: A wave needs a/(c − v) one way and a/(c + v) back; its inverse is the frequency.
+  inputs:
+    belt_speed: 5 m/s
+    roller_diameter: 133 mm
+    belt_tension: 20 kN
+    line_mass: 15 kg/m
+    idler_spacing: 3 m
+    margin: 0.2
+  expect:
+    no_warnings: true
+    results:
+      belt_frequency:
+        value: 5.97169733
+        unit: Hz
+        rel_tol: 1.0e-06
+      belt_ratio:
+        value: 0.499033036
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_in_tune:
+        value: 1.49709911
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-4008-B1
+  title: Idlers at the spacing in tune
+  kind: boundary
+  source: Belt and roller swing together.
+  inputs:
+    belt_speed: 5 m/s
+    roller_diameter: 133 mm
+    belt_tension: 20 kN
+    line_mass: 15 kg/m
+    idler_spacing: 1.49709910841 m
+    margin: 0.1
+    support_frequency: 24 Hz
+  expect:
+    warnings:
+    - belt_flaps
+    results:
+      belt_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      support_ratio:
+        value: 2.00559275
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4008-R1
+  title: Belt faster than its own wave
+  kind: reject
+  source: A very slack belt.
+  inputs:
+    belt_speed: 5 m/s
+    roller_diameter: 133 mm
+    belt_tension: 0.1 kN
+    line_mass: 15 kg/m
+    idler_spacing: 3 m
+  expect_error: out_of_scope

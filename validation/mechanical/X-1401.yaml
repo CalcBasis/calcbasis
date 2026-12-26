@@ -1,0 +1,210 @@
+calculation: mechanical/X-1401
+cases:
+- id: X-1401-V1
+  title: Benzene, toluene and p-xylene at 1 atm
+  kind: cross_check
+  source: Sums of the partial pressures solved by Brent's method.
+  inputs:
+    components: &id001
+    - fraction: 0.4
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+    - fraction: 0.35
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+    - fraction: 0.25
+      antoine_a: 6.99052
+      antoine_b: 1453.43
+      antoine_c: 215.307
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      bubble_temperature:
+        value: 98.4211025
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_temperature:
+        value: 113.236712
+        unit: degC
+        rel_tol: 1.0e-06
+      glide:
+        value: 14.8156094
+        unit: K
+        rel_tol: 1.0e-06
+      vapor_1:
+        value: 0.680871764
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_2:
+        value: 0.244160074
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_3:
+        value: 0.0749681626
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.159507436
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_2:
+        value: 0.325157866
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_3:
+        value: 0.515334698
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1401-V2
+  title: The same mixture at 90 °C
+  kind: hand_calculation
+  source: Direct sums.
+  inputs:
+    components: *id001
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    temperature: 90 degC
+  expect:
+    no_warnings: true
+    results:
+      bubble_pressure:
+        value: 79.0878544
+        unit: kPa
+        rel_tol: 1.0e-06
+      dew_pressure:
+        value: 48.9346096
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapor_1:
+        value: 0.688454543
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_2:
+        value: 0.239980446
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_3:
+        value: 0.071565011
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.143797404
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_2:
+        value: 0.315839589
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_3:
+        value: 0.540363006
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1401-V3
+  title: Ethanol 0.3 in water with activity coefficients
+  kind: cross_check
+  source: Coefficients from van Laar for the liquid; bubble point by Brent's method.
+  inputs:
+    components:
+    - fraction: 0.3
+      antoine_a: 8.20417
+      antoine_b: 1642.89
+      antoine_c: 230.3
+      activity_coefficient: 1.69899774
+    - fraction: 0.7
+      antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+      activity_coefficient: 1.19391232
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      bubble_temperature:
+        value: 81.7090984
+        unit: degC
+        rel_tol: 1.0e-06
+      vapor_1:
+        value: 0.58230556
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1401-B1
+  title: Only one component is there
+  kind: boundary
+  source: Bubble and dew point agree with its boiling point.
+  inputs:
+    components:
+    - fraction: 1
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+    - fraction: 0
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+  expect:
+    results:
+      bubble_temperature:
+        value: 80.0999934
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_temperature:
+        value: 80.0999934
+        unit: degC
+        rel_tol: 1.0e-06
+      glide:
+        value: 0.0
+        unit: K
+        abs_tol: 1.0e-09
+      vapor_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_2:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: X-1401-R1
+  title: Fractions add up to 0.9
+  kind: reject
+  source: They must add up to 1.
+  inputs:
+    components:
+    - fraction: 0.4
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+    - fraction: 0.5
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 100 kPa
+  expect_error: invalid_value
+- id: X-1401-R2
+  title: Pressure and temperature
+  kind: reject
+  source: That is a flash.
+  inputs:
+    components: *id001
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 100 kPa
+    temperature: 90 degC
+  expect_error: invalid_value

@@ -1,0 +1,112 @@
+calculation: mechanical/Y-3306
+cases:
+- id: Y-3306-V1
+  title: Speed of the mixed jet
+  kind: published
+  source: 'NPTEL lesson 37, problem 3: 1 kg/min of abrasive slows the jet from 894 to 707 m/s. The depth at 300
+    mm/min follows from the power of the abrasive, 61 mm.'
+  inputs:
+    pressure: 4000 bar
+    orifice_diameter: 0.3 mm
+    abrasive_flow: 1 kg/min
+    specific_energy: 13.6 J/mm**3
+    kerf_width: 1 mm
+    traverse_speed: 300 mm/min
+  expect:
+    no_warnings: true
+    results:
+      abrasive_speed:
+        value: 707.0
+        unit: m/s
+        rel_tol: 0.002
+      abrasive_power:
+        value: 4.17521338
+        unit: kW
+        rel_tol: 1.0e-06
+      depth:
+        value: 61.4001967
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3306-V2
+  title: Speed for 20 mm with losses
+  kind: cross_check
+  source: Momentum of the water shared with the abrasive, 80 % of the speed kept.
+  inputs:
+    pressure: 4000 bar
+    orifice_diameter: 0.3 mm
+    abrasive_flow: 0.4 kg/min
+    specific_energy: 13.6 J/mm**3
+    kerf_width: 1 mm
+    discharge_coefficient: 0.7
+    mixing_factor: 0.8
+    use_factor: 0.9
+    thickness: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      loading:
+        value: 0.150637575
+        unit: '1'
+        rel_tol: 1.0e-06
+      abrasive_speed:
+        value: 621.865449
+        unit: m/s
+        rel_tol: 1.0e-06
+      traverse_speed:
+        value: 255.915422
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: Y-3306-B1
+  title: As much abrasive as water
+  kind: boundary
+  source: The jet has half the speed; here the power of the abrasive is largest.
+  inputs:
+    pressure: 4000 bar
+    orifice_diameter: 0.3 mm
+    abrasive_flow: 3.7933999547582 kg/min
+    specific_energy: 13.6 J/mm**3
+    kerf_width: 1 mm
+    thickness: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      loading:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      abrasive_speed:
+        value: 447.213595
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Y-3306-V3
+  title: Too much abrasive
+  kind: hand_calculation
+  source: 5 kg/min on 3.79 kg/min of water.
+  inputs:
+    pressure: 4000 bar
+    orifice_diameter: 0.3 mm
+    abrasive_flow: 5 kg/min
+    specific_energy: 13.6 J/mm**3
+    kerf_width: 1 mm
+    thickness: 50 mm
+  expect:
+    warnings:
+    - too_much_abrasive
+    results:
+      loading:
+        value: 1.31807878
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3306-R1
+  title: Speed and thickness given
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    pressure: 4000 bar
+    orifice_diameter: 0.3 mm
+    abrasive_flow: 1 kg/min
+    specific_energy: 13.6 J/mm**3
+    kerf_width: 1 mm
+    thickness: 50 mm
+    traverse_speed: 100 mm/min
+  expect_error: invalid_value

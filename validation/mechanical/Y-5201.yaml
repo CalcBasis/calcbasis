@@ -1,0 +1,175 @@
+calculation: mechanical/Y-5201
+cases:
+- id: Y-5201-V1
+  title: Plain cup with sharp corner
+  kind: hand_calculation
+  source: 'Mean diameter 81 mm, wall 49.5 mm along the middle line: D² = 81² + 4·81·49.5 = 22599 mm².'
+  inputs:
+    inside_diameter: 80 mm
+    height: 50 mm
+    thickness: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      blank_diameter:
+        value: 150.329638
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_diameter:
+        value: 81.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5201-V2
+  title: Rounded bottom and trim
+  kind: cross_check
+  source: The middle line is turned about the axis and its surface integrated.
+  inputs:
+    inside_diameter: 80 mm
+    height: 50 mm
+    thickness: 1 mm
+    bottom_radius: 6 mm
+    trim_height: 3 mm
+  expect:
+    no_warnings: true
+    results:
+      blank_diameter:
+        value: 150.47647
+        unit: mm
+        rel_tol: 1.0e-06
+      surface:
+        value: 177.839025
+        unit: cm**2
+        rel_tol: 1.0e-06
+      mean_diameter:
+        value: 81.0
+        unit: mm
+        rel_tol: 1.0e-06
+      draw_ratio:
+        value: 1.85773419
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_thickness:
+        value: 0.664555729
+        unit: percent
+        rel_tol: 1.0e-06
+      blank_mass_volume:
+        value: 17.7839025
+        unit: cm**3
+        rel_tol: 1.0e-06
+- id: Y-5201-V3
+  title: Cup with flange and both radii
+  kind: cross_check
+  source: The same integration with the arc between wall and flange.
+  inputs:
+    inside_diameter: 60 mm
+    height: 35 mm
+    thickness: 1.5 mm
+    bottom_radius: 5 mm
+    flange_diameter: 100 mm
+    flange_radius: 6 mm
+    trim_height: 2 mm
+  expect:
+    warnings:
+    - several_draws
+    results:
+      blank_diameter:
+        value: 133.207651
+        unit: mm
+        rel_tol: 1.0e-06
+      surface:
+        value: 139.363236
+        unit: cm**2
+        rel_tol: 1.0e-06
+      mean_diameter:
+        value: 61.5
+        unit: mm
+        rel_tol: 1.0e-06
+      draw_ratio:
+        value: 2.16597807
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_thickness:
+        value: 1.12606144
+        unit: percent
+        rel_tol: 1.0e-06
+      blank_mass_volume:
+        value: 20.9044854
+        unit: cm**3
+        rel_tol: 1.0e-06
+- id: Y-5201-V4
+  title: Cup of example 25
+  kind: published
+  source: 'University of Basrah: inside 70 mm, wall 50 mm on a bottom 3 mm thick, thickness 3 mm, blank 139.6 mm
+    from equal volume. With the sharp corner measured along the middle line the result is a little larger.'
+  inputs:
+    inside_diameter: 70 mm
+    height: 50 mm
+    thickness: 3 mm
+  expect:
+    no_warnings: true
+    results:
+      blank_diameter:
+        value: 139.6
+        unit: mm
+        rel_tol: 0.01
+- id: Y-5201-B1
+  title: Half a ball
+  kind: boundary
+  source: 'A cup of 40 mm with a bottom radius of 20 mm less half the sheet and no wall is half a ball: D² = 2·d².'
+  inputs:
+    inside_diameter: 40 mm
+    height: 22 mm
+    thickness: 2 mm
+    bottom_radius: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      blank_diameter:
+        value: 59.3969696
+        unit: mm
+        rel_tol: 1.0e-06
+      draw_ratio:
+        value: 1.41421356
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5201-V5
+  title: Deep cup
+  kind: hand_calculation
+  source: Height of twice the diameter.
+  inputs:
+    inside_diameter: 49 mm
+    height: 100.5 mm
+    thickness: 1 mm
+  expect:
+    warnings:
+    - several_draws
+    results:
+      blank_diameter:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      draw_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5201-R1
+  title: Radius larger than the cup
+  kind: reject
+  source: Bottom radius 50 mm in a cup of 80 mm.
+  inputs:
+    inside_diameter: 80 mm
+    height: 50 mm
+    thickness: 1 mm
+    bottom_radius: 50 mm
+  expect_error: out_of_scope
+- id: Y-5201-R2
+  title: Flange inside its radius
+  kind: reject
+  source: Flange of 84 mm with a radius of 6 mm.
+  inputs:
+    inside_diameter: 80 mm
+    height: 50 mm
+    thickness: 1 mm
+    flange_diameter: 84 mm
+    flange_radius: 6 mm
+  expect_error: out_of_scope

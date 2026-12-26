@@ -1,0 +1,123 @@
+calculation: mechanical/Y-4204
+cases:
+- id: Y-4204-V1
+  title: 1-8 stud of a clamp table
+  kind: published
+  source: 'Carr Lane, strap clamps: 333 ft·lb for a 1-8 stud give 10000 lb on the work at a ratio of 2 to 1.'
+  inputs:
+    work_force: 10000 lbf
+    heel_distance: 50 mm
+    work_distance: 50 mm
+    stud_diameter: 1 in
+  expect:
+    no_warnings: true
+    results:
+      tightening_torque:
+        value: 451.487377
+        unit: N*m
+        rel_tol: 0.002
+      stud_tension:
+        value: 88964.4323
+        unit: N
+        rel_tol: 1.0e-06
+      heel_load:
+        value: 44482.2162
+        unit: N
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4204-V2
+  title: M12 stud close to the work
+  kind: cross_check
+  source: 'Moments about the heel: 10 kN·90 mm = F_s·60 mm.'
+  inputs:
+    work_force: 10 kN
+    heel_distance: 60 mm
+    work_distance: 30 mm
+    stud_diameter: 12 mm
+    stress_area: 84.3 mm**2
+    allowed_stress: 200 MPa
+  expect:
+    no_warnings: true
+    results:
+      stud_tension:
+        value: 15000.0
+        unit: N
+        rel_tol: 1.0e-06
+      heel_load:
+        value: 5000.0
+        unit: N
+        rel_tol: 1.0e-06
+      tightening_torque:
+        value: 36.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      stud_stress:
+        value: 177.935943
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_use:
+        value: 0.889679715
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4204-V3
+  title: From the torque, stud near the heel
+  kind: hand_calculation
+  source: 40 N·m on M12 with K = 0.2 pull with 16.667 kN; a third reaches the work.
+  inputs:
+    torque: 40 N*m
+    heel_distance: 30 mm
+    work_distance: 60 mm
+    stud_diameter: 12 mm
+    stress_area: 84.3 mm**2
+    allowed_stress: 150 MPa
+  expect:
+    warnings:
+    - stud_near_heel
+    - stud_overloaded
+    results:
+      stud_tension:
+        value: 16666.6667
+        unit: N
+        rel_tol: 1.0e-06
+      clamping_force:
+        value: 5555.55556
+        unit: N
+        rel_tol: 1.0e-06
+      stress_use:
+        value: 1.31804402
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4204-B1
+  title: Stud in the middle
+  kind: boundary
+  source: Half the tension reaches the work.
+  inputs:
+    torque: 24 N*m
+    heel_distance: 40 mm
+    work_distance: 40 mm
+    stud_diameter: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      clamping_force:
+        value: 5000.0
+        unit: N
+        rel_tol: 1.0e-06
+      heel_load:
+        value: 5000.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-4204-R1
+  title: Force and torque given
+  kind: reject
+  source: Only one of them.
+  inputs:
+    work_force: 10 kN
+    torque: 40 N*m
+    heel_distance: 60 mm
+    work_distance: 30 mm
+    stud_diameter: 12 mm
+  expect_error: invalid_value

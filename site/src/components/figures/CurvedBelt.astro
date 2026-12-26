@@ -1,0 +1,16 @@
+---
+/** Belt with a curve, seen from above. Slots: l (straight), R (radius at the middle), Ri (inner radius), th (angle), b (width), Fd (pull at the drive), pc (edge force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 244" role="img" aria-label="A belt runs along a straight part, around a quarter turn against its inner rail, and on to the drive.">
+  <Defs />
+  <path d="M30 34 H230 A130 130 0 0 1 360 164 V206 H310 V164 A80 80 0 0 0 230 84 H30 Z" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><path d="M30 86.500 H230 A77.500 77.500 0 0 1 307.500 164 V206" stroke="#14232b" stroke-width="4" fill="none" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M30 59 H230 A105 105 0 0 1 335 164 V206 M230 164 V59 M230 164 H335" /></g><circle cx="230.0" cy="164.0" r="3" fill="#14232b" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="60" y1="59" x2="110" y2="59" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none">{l.Fd && <line x1="335" y1="206" x2="335" y2="236" marker-end="url(#ah)" />}{l.pc && <line x1="256" y1="92" x2="247" y2="117" marker-end="url(#ah)" />}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="20" y1="34" x2="20" y2="84" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="30" y1="102" x2="226" y2="102" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M230 164 L304.200 89.800" />{l.Ri && <path d="M230 164 L176 164" stroke-opacity="0" />}<path d="M230 140 A24 24 0 0 1 254 164" /></g>
+  <g class="sym"><Sym s={l.l} x={128} y={119} anchor="middle" /><Sym s={l.R} x={274} y={140} /><Sym s={l.th} x={250} y={154} /><Sym s={l.b} x={14} y={64} anchor="end" /><Sym s={l.Fd} x={344} y={232} /><Sym s={l.pc} x={224} y={114} anchor="end" /></g>
+  <g class="note"></g>
+</svg>

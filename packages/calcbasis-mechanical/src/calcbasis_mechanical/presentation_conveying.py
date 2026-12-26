@@ -96,6 +96,14 @@ CONVEYING_GROUPS = {
             "Air flow, pipe size, saltation speed, pressure drop, stepped pipes, and blow tanks with their air supply."
         ),
     },
+    "modular-belts-chains": {
+        "name": "Modular belts and flat top chains",
+        "name_zh": "塑料链板带与平顶链",
+        "description": (
+            "Pull, strength, shaft deflection, thermal growth and sag of modular plastic belts and flat "
+            "top chains, also through curves."
+        ),
+    },
 }
 
 CONVEYING_SYMBOLS = {
@@ -449,6 +457,110 @@ CONVEYING = {
             r"F_s = (m_G + m_B)\, g\, P_c + F_k, \quad n_r = \frac{60 V}{\pi D_r}",
         ],
     },
+    "mechanical/Z-4008": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4008-idler-speed-resonance",
+        "featured_case": "Z-4008-V1",
+        "guidance": (
+            "Use this for return strands of fast belts and for long rollers. The flat belt between two "
+            "idlers acts like a string; if its frequency meets the turning speed of the rollers it flaps "
+            "and shakes the frame. Uneven idler spacing also helps."
+        ),
+        "formulas_latex": [
+            r"n = \frac{60\, v}{\pi\, D}, \quad f_r = \frac{n}{60}",
+            r"n_c = 60\, \frac{\pi}{2\, l^2} \sqrt{\frac{E\, I}{\rho_t\, A}}",
+            r"f_b = \frac{c^2 - v^2}{2\, a\, c}, \quad c = \sqrt{\frac{T}{m}}",
+        ],
+    },
+    "mechanical/Z-4010": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4010-lump-impact-on-idlers",
+        "featured_case": "Z-4010-V1",
+        "guidance": (
+            "Use this for loading points below crushers, screens and high chutes. The force grows with "
+            "the root of the stiffness, so soft discs or a slider bed pay off. A layer of fines below the "
+            "lumps helps more than any idler."
+        ),
+        "formulas_latex": [
+            r"v_z = \sqrt{2\, g\, h}, \quad W = m\, g\, h",
+            r"F = m\, g \left( 1 + \sqrt{1 + \frac{2\, h\, k}{m\, g}} \right), \quad \delta = \frac{F}{k}",
+            r"k_{max} = \frac{F_{lim} (F_{lim} - 2\, m\, g)}{2\, m\, g\, h}",
+            r"F_s = Q\, v_z",
+        ],
+    },
+    "mechanical/Z-4103": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4103-pulley-face-width-crown",
+        "featured_case": "Z-4103-V1",
+        "guidance": (
+            "Use this to size pulleys and to check the room between belt edge and frame. Leave high "
+            "tension pulleys flat and crown at most the tail or the bends with low tension."
+        ),
+        "formulas_latex": [
+            r"L = b + 2\, c",
+            r"C = \frac{S}{300} \cdot \frac{L}{2} \;\; (L \le 1150\ \mathrm{mm}), \quad C = \frac{S}{300} \cdot \frac{L}{3} \;\; (L > 1150\ \mathrm{mm})",
+            r"D_e = D - 2\, C, \quad \varepsilon = \frac{2\, C}{D_e}",
+        ],
+    },
+    "mechanical/Z-4111": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4111-pulley-pressure-lagging-shear",
+        "featured_case": "Z-4111-V1",
+        "guidance": (
+            "Use this to compare pulley diameters and lagging. The rest arc is the reserve against slip: "
+            "a drive with none slips when it gets wet. Lagging wears where the belt creeps, that is on "
+            "the side where the belt leaves on a drive pulley."
+        ),
+        "formulas_latex": [
+            r"p = \frac{2\, T}{D\, B}",
+            r"\tau_m = \frac{2\, (T_1 - T_2)}{D\, B\, \alpha}",
+            r"\alpha_s = \frac{1}{\mu} \ln \frac{T_1}{T_2}, \quad \tau_{max} = \mu\, p_1",
+            r"u_l = \frac{\tau_{max}\, t_l}{G_l}",
+        ],
+    },
+    "mechanical/Z-4203": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4203-belt-splice-strength",
+        "featured_case": "Z-4203-V1",
+        "guidance": (
+            "Use this to order belt with enough spare length and to see how the splice governs the belt "
+            "choice. Fewer plies lose more: a two ply belt keeps half its strength in a stepped splice."
+        ),
+        "formulas_latex": [
+            r"L_v = (n - 1)\, l_s, \quad L_s = L_v + B \tan\beta",
+            r"k_u = \frac{n - 1}{n}, \quad F_s = k_u\, S_T\, B",
+            r"S = \frac{F_s}{T}, \quad \tau = \frac{T}{n\, B\, l_s}",
+        ],
+    },
+    "mechanical/Z-4209": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4209-belt-roll-diameter-length",
+        "featured_case": "Z-4209-V1",
+        "guidance": (
+            "Use this to check transport and lifting, and to find how much belt is left on a roll in "
+            "store. It holds for any flat material on a core."
+        ),
+        "formulas_latex": [
+            r"D = \sqrt{d^2 + \frac{4\, t\, L}{\pi}}",
+            r"L = \frac{\pi\, (D^2 - d^2)}{4\, t}",
+            r"N = \frac{D - d}{2\, t}",
+        ],
+    },
+    "mechanical/Z-4210": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4210-conveyor-belt-length",
+        "featured_case": "Z-4210-V1",
+        "guidance": (
+            "Use this to order a belt. Take the position of the take-up in which the new belt is spliced: "
+            "near its upper end, so that the travel is left for stretch."
+        ),
+        "formulas_latex": [
+            r"\sin\beta = \frac{D_1 - D_2}{2\, C}",
+            r"L = 2\, C \cos\beta + D_1 \left( \frac{\pi}{2} + \beta \right) + D_2 \left( \frac{\pi}{2} - \beta \right) + L_t",
+            r"L_t = 2\, h + \left( \frac{\pi}{2} - 1 \right) (D_b + D_t)",
+            r"L_o = L + n_s\, L_v + L_e",
+        ],
+    },
     "mechanical/Z-4301": {
         "group": "belt-conveyor-parts",
         "slug": "z-4301-belt-take-up-weight",
@@ -540,6 +652,83 @@ CONVEYING = {
             r"a_{s2} = g (\mu \cos\beta + \sin\beta), \quad a_{t2} = g \left( \frac{e_f}{h_s} \cos\beta + \sin\beta \right)",
         ],
     },
+    "mechanical/Z-5201": {
+        "group": "modular-belts-chains",
+        "slug": "z-5201-modular-belt-pull",
+        "featured_case": "Z-5201-V1",
+        "guidance": (
+            "Use this for straight modular belts that slide on wear strips. Start with the friction for a "
+            "dirty belt. Above 60 % of the strength, look for a stronger belt or split the conveyor "
+            "before you add sprockets."
+        ),
+        "formulas_latex": [
+            r"m = q\, l, \quad m_B = 2\, w\, b\, l",
+            r"F_U = \mu_T\, g\, (m + m_B) + \mu_{ST}\, g\, m + g\, m \sin\alpha",
+            r"F_B = F_U \frac{C_1}{C_2}, \quad C_3 = \frac{F_B}{b} \le C_{3max}",
+            r"F_W = F_U\, C_1 + m_W\, g, \quad P_A = \frac{F_U\, v}{60000}",
+        ],
+    },
+    "mechanical/Z-5203": {
+        "group": "modular-belts-chains",
+        "slug": "z-5203-modular-belt-shaft-deflection",
+        "featured_case": "Z-5203-V1",
+        "guidance": (
+            "Use this after the pull of a modular belt is known. The teeth decide, not the stress: the "
+            "shaft may bend only little before outer sprockets climb. Doubling the span raises the angle "
+            "four times."
+        ),
+        "formulas_latex": [
+            r"y_W = \frac{5\, F_W\, l^3}{384\, E\, I}",
+            r"\alpha_z = \arctan \frac{2\, y_W}{l} \le \alpha_{lim}",
+            r"\sigma_b = \frac{F_W\, l\, d}{16\, I}",
+        ],
+    },
+    "mechanical/Z-5204": {
+        "group": "modular-belts-chains",
+        "slug": "z-5204-modular-belt-length-sag",
+        "featured_case": "Z-5204-V1",
+        "guidance": (
+            "Use this for plastic belts through ovens, washers, coolers and freezers. Leave room for the "
+            "greater sag below the frame, and for the width beside the belt. A belt fitted warm for cold "
+            "service needs spare length."
+        ),
+        "formulas_latex": [
+            r"\Delta l = l_0\, a\, (T_2 - T_1), \quad \Delta b = b_0\, a\, (T_2 - T_1)",
+            r"2 c \sinh \frac{s}{2c} = s_1 + \Delta l, \quad h_2 = c \left( \cosh \frac{s}{2c} - 1 \right)",
+            r"T_s = m_b\, g\, (c + h)",
+        ],
+    },
+    "mechanical/Z-5205": {
+        "group": "modular-belts-chains",
+        "slug": "z-5205-side-flexing-belt-curves",
+        "featured_case": "Z-5205-V1",
+        "guidance": (
+            "Use this for bottle conveyors, spirals of one turn and belts around corners. Put curves near "
+            "the tail: the exponential term multiplies the pull that is already there. Discs that turn "
+            "with the chain cut the friction at the edge."
+        ),
+        "formulas_latex": [
+            r"F_2 = F_1 + \mu\, m\, g\, l",
+            r"F_2 = F_1\, e^{\mu_c \theta} + \frac{\mu}{\mu_c}\, m\, g\, R \left( e^{\mu_c \theta} - 1 \right)",
+            r"p_c = \frac{F_2}{R}, \quad R_i = R - \frac{b}{2} \ge k_r\, b",
+            r"F_U = F_d - F_0",
+        ],
+    },
+    "mechanical/Z-5207": {
+        "group": "modular-belts-chains",
+        "slug": "z-5207-flat-top-chain-check",
+        "featured_case": "Z-5207-V1",
+        "guidance": (
+            "Use this for filling and packing lines. Waiting products rub on the chain and also press it "
+            "on the rails, so accumulation often sets the size of chain and drive. Take the friction of a "
+            "dirty line."
+        ),
+        "formulas_latex": [
+            r"F_E = g \left[ \mu_G \left( m_P (l_0 - l_a) + m_a l_a + 2 m_C l_0 \right) + \mu_P m_a l_a + m_P h_0 \left( 1 - \frac{l_a}{l_0} \right) + m_a h_0 \frac{l_a}{l_0} \right]",
+            r"F_S = C_s\, F_E, \quad F_{adm} = F_N\, C_T\, C_v",
+            r"h_{max} = 0.8\, l_0\, \mu_P",
+        ],
+    },
     "mechanical/Z-5301": {
         "group": "roller-conveyors",
         "slug": "z-5301-roller-pitch-load",
@@ -584,6 +773,21 @@ CONVEYING = {
             r"v_t = \sqrt{\frac{a_0\, m\, p}{m_r}}",
             r"v_e^2 = v_t^2 + (v_0^2 - v_t^2)\, e^{-k}, \quad k = \frac{2\, m_r\, L}{m\, p}",
             r"t = \frac{v_t}{2 a_0} \left( 2 \ln \frac{v_t + v_e}{v_t + v_0} + k \right), \quad E_k = \frac{m v_e^2}{2}",
+        ],
+    },
+    "mechanical/Z-5306": {
+        "group": "roller-conveyors",
+        "slug": "z-5306-chain-driven-rollers-length",
+        "featured_case": "Z-5306-V1",
+        "guidance": (
+            "Use this for pallet and drum conveyors. Heavier loads, shorter cycles and slower speed all "
+            "put more weight on each metre and shorten the drive length. The number of loads that fit on "
+            "the conveyor should be above one for the mean load to hold."
+        ),
+        "formulas_latex": [
+            r"F_{max} = \frac{F_b}{s}",
+            r"L_{max} = \frac{F_{max}\, S\, t}{\mu\, m\, g}",
+            r"P = \frac{L\, \mu\, m\, g}{t\, \eta}",
         ],
     },
     "mechanical/Z-5309": {

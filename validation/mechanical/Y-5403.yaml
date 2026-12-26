@@ -1,0 +1,155 @@
+calculation: mechanical/Y-5403
+cases:
+- id: Y-5403-V1
+  title: Stretched both ways
+  kind: hand_calculation
+  source: '20 % and 10 %: thickness 1/(1.2·1.1) of 1 mm.'
+  inputs:
+    strain_kind: engineering
+    major_strain: 20 percent
+    minor_strain: 10 percent
+    thickness: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      true_major:
+        value: 0.182321557
+        unit: '1'
+        rel_tol: 1.0e-06
+      true_minor:
+        value: 0.0953101798
+        unit: '1'
+        rel_tol: 1.0e-06
+      true_thickness:
+        value: -0.277631737
+        unit: '1'
+        rel_tol: 1.0e-06
+      thinning:
+        value: 24.2424242
+        unit: percent
+        rel_tol: 1.0e-06
+      final_thickness:
+        value: 0.757575758
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_strain:
+        value: 0.282140109
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5403-V2
+  title: Tensile test
+  kind: hand_calculation
+  source: '25 % and 400 MPa: 500 MPa true; width and thickness shrink by 1/√1.25.'
+  inputs:
+    strain_kind: engineering
+    major_strain: 25 percent
+    engineering_stress: 400 MPa
+    thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      true_stress:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      engineering_minor:
+        value: -10.5572809
+        unit: percent
+        rel_tol: 1.0e-06
+      final_thickness:
+        value: 1.78885438
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_strain:
+        value: 0.223143551
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5403-V3
+  title: True strains given
+  kind: hand_calculation
+  source: 0.4 and −0.2.
+  inputs:
+    strain_kind: 'true'
+    major_strain: 40 percent
+    minor_strain: -20 percent
+  expect:
+    no_warnings: true
+    results:
+      engineering_major:
+        value: 49.1824698
+        unit: percent
+        rel_tol: 1.0e-06
+      engineering_minor:
+        value: -18.1269247
+        unit: percent
+        rel_tol: 1.0e-06
+      true_thickness:
+        value: -0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_strain:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5403-B1
+  title: Pure shear
+  kind: boundary
+  source: Strains of equal size and opposite sign leave the thickness as it is.
+  inputs:
+    strain_kind: 'true'
+    major_strain: 30 percent
+    minor_strain: -30 percent
+    thickness: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      true_thickness:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      thinning:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+      final_thickness:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_strain:
+        value: 0.346410162
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5403-V4
+  title: Strains exchanged
+  kind: hand_calculation
+  source: The minor strain is the larger one.
+  inputs:
+    strain_kind: 'true'
+    major_strain: 10 percent
+    minor_strain: 20 percent
+  expect:
+    warnings:
+    - order
+    results:
+      true_thickness:
+        value: -0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5403-R1
+  title: Stress with two strains
+  kind: reject
+  source: The conversion only holds in tension.
+  inputs:
+    strain_kind: engineering
+    major_strain: 20 percent
+    minor_strain: 10 percent
+    engineering_stress: 300 MPa
+  expect_error: invalid_value
+- id: Y-5403-R2
+  title: Shorter than nothing
+  kind: reject
+  source: −100 % engineering strain.
+  inputs:
+    strain_kind: engineering
+    major_strain: -100 percent
+  expect_error: out_of_scope

@@ -1,0 +1,14 @@
+---
+/** Pulley with its belt, seen across. Slots: b (belt), L (face width), c (edge clearance), D (largest diameter), De (diameter at the ends), C (crown). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 216" role="img" aria-label="A slightly barrel shaped pulley on its shaft, with a belt that is narrower than the pulley.">
+  <Defs />
+  <path d="M80 58 L220 46 L360 58 V150 L220 162 L80 150 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><path d="M30 96 H80 V112 H30 Z M360 96 H410 V112 H360 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><path d="M116 50 Q220 40 324 50" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M80 46 H380 M220 46 V162" /></g><g stroke="#3a4a52" stroke-width="1" fill="none">{l.b && <line x1="116" y1="24" x2="324" y2="24" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.L && <line x1="80" y1="190" x2="360" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.c && <line x1="80" y1="36" x2="116" y2="36" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.D && <line x1="220" y1="48" x2="220" y2="160" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.De && <line x1="100" y1="58" x2="100" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" />}<path d="M80 46 V58" /></g>
+  <g class="sym"><Sym s={l.b} x={220} y={18} anchor="middle" /><Sym s={l.L} x={220} y={207} anchor="middle" /><Sym s={l.c} x={98} y={30} anchor="middle" /><Sym s={l.D} x={228} y={126} /><Sym s={l.De} x={108} y={126} /><Sym s={l.C} x={74} y={56} anchor="end" /></g>
+  <g class="note"></g>
+</svg>

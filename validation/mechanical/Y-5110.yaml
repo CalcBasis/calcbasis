@@ -1,0 +1,105 @@
+calculation: mechanical/Y-5110
+cases:
+- id: Y-5110-V1
+  title: 3 mm steel, usual die
+  kind: hand_calculation
+  source: 24 mm, 3.84 mm radius, 16.8 mm flange.
+  inputs:
+    thickness: 3 mm
+  expect:
+    no_warnings: true
+    results:
+      opening:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      inside_radius:
+        value: 3.84
+        unit: mm
+        rel_tol: 1.0e-06
+      shortest_flange:
+        value: 16.8
+        unit: mm
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_ratio:
+        value: 1.28
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5110-V2
+  title: Die for a wanted radius in stainless steel
+  kind: hand_calculation
+  source: 4.4 mm over 0.22 ask for 20 mm.
+  inputs:
+    thickness: 2 mm
+    wanted_radius: 4.4 mm
+    radius_share: 0.22
+    die_type: acute
+    flange: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      opening:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shortest_flange:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-06
+      inside_radius:
+        value: 4.4
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-5110-V3
+  title: Wide die and short flange
+  kind: hand_calculation
+  source: 16 times the thickness; 35 mm of flange needed.
+  inputs:
+    thickness: 3.125 mm
+    die_opening: 50 mm
+    flange: 30 mm
+  expect:
+    warnings:
+    - unusual_opening
+    - flange_too_short
+    results:
+      shortest_flange:
+        value: 35.0
+        unit: mm
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5110-B1
+  title: Flange just long enough
+  kind: boundary
+  source: 70 % of 20 mm; the die is 12 times the thickness.
+  inputs:
+    thickness: 1.66666666666667 mm
+    die_opening: 20 mm
+    flange: 14 mm
+  expect:
+    no_warnings: true
+    results:
+      shortest_flange:
+        value: 14.0
+        unit: mm
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5110-R1
+  title: Opening and radius given
+  kind: reject
+  source: Only one of them.
+  inputs:
+    thickness: 3 mm
+    die_opening: 24 mm
+    wanted_radius: 4 mm
+  expect_error: invalid_value

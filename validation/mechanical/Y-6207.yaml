@@ -1,0 +1,130 @@
+calculation: mechanical/Y-6207
+cases:
+- id: Y-6207-V1
+  title: Ideal limit
+  kind: published
+  source: 'IIT Guwahati: without friction and hardening a wire can be reduced by at most 0.632.'
+  inputs:
+    entry_diameter: 10 mm
+    final_diameter: 7 mm
+    die_angle: 8 deg
+    friction: 0
+    stress_share: 1
+  expect:
+    no_warnings: true
+    results:
+      limit_reduction:
+        value: 63.2
+        unit: percent
+        rel_tol: 0.001
+      draws:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_reduction:
+        value: 51.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6207-V2
+  title: Rod to wire
+  kind: hand_calculation
+  source: '5.5 to 2 mm: total strain 2·ln 2.75; limit 0.6/(1 + 0.05/tan 8°).'
+  inputs:
+    entry_diameter: 5.5 mm
+    final_diameter: 2 mm
+    die_angle: 8 deg
+    friction: 0.05
+  expect:
+    no_warnings: true
+    results:
+      limit_reduction:
+        value: 35.7605986
+        unit: percent
+        rel_tol: 1.0e-06
+      total_strain:
+        value: 2.02320182
+        unit: '1'
+        rel_tol: 1.0e-06
+      draws:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      step_reduction:
+        value: 33.2783278
+        unit: percent
+        rel_tol: 1.0e-06
+      first_die:
+        value: 4.49258343
+        unit: mm
+        rel_tol: 1.0e-06
+      before_last_die:
+        value: 2.44847985
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.49876339
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6207-B1
+  title: Three steps of exactly 20 %
+  kind: boundary
+  source: 'Planned reduction of 20 % per die: D_n = 10·0.8^1.5.'
+  inputs:
+    entry_diameter: 10 mm
+    final_diameter: 7.15541752799933 mm
+    die_angle: 8 deg
+    friction: 0.05
+    planned_reduction: 20 percent
+  expect:
+    no_warnings: true
+    results:
+      draws:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      step_reduction:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+      first_die:
+        value: 8.94427191
+        unit: mm
+        rel_tol: 1.0e-06
+      total_reduction:
+        value: 48.8
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-6207-V3
+  title: Plan above the limit, hardening metal
+  kind: hand_calculation
+  source: '45 % per die, n = 0.2: limit 1.2·0.6/(1 + 0.1/tan 6°).'
+  inputs:
+    entry_diameter: 10 mm
+    final_diameter: 5 mm
+    die_angle: 6 deg
+    friction: 0.1
+    hardening_exponent: 0.2
+    planned_reduction: 45 percent
+  expect:
+    warnings:
+    - step_too_large
+    - hard_after_first
+    results:
+      limit_reduction:
+        value: 30.8546227
+        unit: percent
+        rel_tol: 1.0e-06
+      draws:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6207-R1
+  title: Diameters exchanged
+  kind: reject
+  source: 2 mm to 5 mm.
+  inputs:
+    entry_diameter: 2 mm
+    final_diameter: 5 mm
+    die_angle: 8 deg
+    friction: 0.05
+  expect_error: out_of_scope

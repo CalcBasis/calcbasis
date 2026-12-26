@@ -1,0 +1,192 @@
+calculation: mechanical/X-2012
+cases:
+- id: X-2012-V1
+  title: Twelve stages, boiling feed
+  kind: cross_check
+  source: Balances of all stages written as one set of equations and solved together.
+  inputs:
+    relative_volatility: 2.5
+    feed: 0.45
+    stages: 12
+    feed_stage: 6
+    reflux_ratio: 2.2
+    distillate_share: 0.45
+  expect:
+    no_warnings: true
+    results:
+      distillate:
+        value: 0.960930522
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottoms:
+        value: 0.0319659367
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.960930522
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_recovery:
+        value: 0.968034063
+        unit: '1'
+        rel_tol: 1.0e-06
+      feed_stage_liquid:
+        value: 0.430074502
+        unit: '1'
+        rel_tol: 1.0e-06
+      boilup:
+        value: 1.44
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2012-V2
+  title: Feed half evaporated on the third stage
+  kind: cross_check
+  source: Balances of all stages written as one set of equations and solved together.
+  inputs:
+    relative_volatility: 2.5
+    feed: 0.45
+    stages: 9
+    feed_stage: 3
+    reflux_ratio: 2.2
+    distillate_share: 0.45
+    feed_quality: 0.5
+  expect:
+    no_warnings: true
+    results:
+      distillate:
+        value: 0.871979323
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottoms:
+        value: 0.10474419
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.871979323
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_recovery:
+        value: 0.89525581
+        unit: '1'
+        rel_tol: 1.0e-06
+      feed_stage_liquid:
+        value: 0.449557228
+        unit: '1'
+        rel_tol: 1.0e-06
+      boilup:
+        value: 0.94
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2012-B1
+  title: More distillate than light component
+  kind: boundary
+  source: The balance allows 0.75 at most.
+  inputs:
+    relative_volatility: 2.5
+    feed: 0.45
+    stages: 30
+    feed_stage: 15
+    reflux_ratio: 6
+    distillate_share: 0.6
+  expect:
+    warnings:
+    - balance_limit
+    results:
+      distillate:
+        value: 0.749999776
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottoms:
+        value: 3.35455468e-07
+        unit: '1'
+        rel_tol: 0.001
+      limit:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2012-B2
+  title: Two stages with the feed in the reboiler
+  kind: boundary
+  source: Balances of all stages written as one set of equations and solved together.
+  inputs:
+    relative_volatility: 2.5
+    feed: 0.45
+    stages: 2
+    feed_stage: 2
+    reflux_ratio: 2.2
+    distillate_share: 0.45
+  expect:
+    results:
+      distillate:
+        value: 0.652255366
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottoms:
+        value: 0.284518337
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.652255366
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_recovery:
+        value: 0.715481663
+        unit: '1'
+        rel_tol: 1.0e-06
+      feed_stage_liquid:
+        value: 0.284518337
+        unit: '1'
+        rel_tol: 1.0e-06
+      boilup:
+        value: 1.44
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2012-R1
+  title: Feed below the last stage
+  kind: reject
+  source: The column has only 12 stages.
+  inputs:
+    relative_volatility: 2.5
+    feed: 0.45
+    stages: 12
+    feed_stage: 13
+    reflux_ratio: 2.2
+    distillate_share: 0.45
+  expect_error: invalid_value
+- id: X-2012-R2
+  title: No vapour below a vapour feed
+  kind: reject
+  source: The feed brings more vapour than leaves at the top.
+  inputs:
+    relative_volatility: 2.5
+    feed: 0.45
+    stages: 12
+    feed_stage: 6
+    reflux_ratio: 1
+    distillate_share: 0.2
+    feed_quality: 0
+  expect_error: out_of_scope
+- id: X-2012-R3
+  title: Half a stage
+  kind: reject
+  source: Stages are whole numbers.
+  inputs:
+    relative_volatility: 2.5
+    feed: 0.45
+    stages: 7.5
+    feed_stage: 6
+    reflux_ratio: 2.2
+    distillate_share: 0.45
+  expect_error: out_of_scope

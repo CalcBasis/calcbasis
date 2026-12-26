@@ -1,0 +1,121 @@
+calculation: mechanical/Y-2210
+cases:
+- id: Y-2210-V1
+  title: 90° countersink, 10 mm hole to 12 mm
+  kind: hand_calculation
+  source: 'At 90° depth and width are equal: 1 mm; the tip stands 6 mm deep.'
+  inputs:
+    hole_diameter: 10 mm
+    included_angle: 90 deg
+    surface_diameter: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      chamfer_depth:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tool_depth:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      chamfer_width:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      face_length:
+        value: 1.41421356
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2210-V2
+  title: 82° tool with a flat tip, by tip depth
+  kind: hand_calculation
+  source: '0.05 in flat, 0.15 in deep: 0.05 + 0.3·tan 41° in.'
+  inputs:
+    hole_diameter: 0.2 in
+    included_angle: 82 deg
+    tip_flat: 0.05 in
+    tool_depth: 0.15 in
+  expect:
+    no_warnings: true
+    results:
+      surface_diameter:
+        value: 0.310786021
+        unit: in
+        rel_tol: 1.0e-06
+      chamfer_depth:
+        value: 0.0637223695
+        unit: in
+        rel_tol: 1.0e-06
+- id: Y-2210-V3
+  title: 60° tool, chamfer depth of 1.5 mm
+  kind: hand_calculation
+  source: 8 + 2·1.5·tan 30° mm at the surface.
+  inputs:
+    hole_diameter: 8 mm
+    included_angle: 60 deg
+    chamfer_depth: 1.5 mm
+  expect:
+    no_warnings: true
+    results:
+      surface_diameter:
+        value: 9.73205081
+        unit: mm
+        rel_tol: 1.0e-06
+      tool_depth:
+        value: 8.42820323
+        unit: mm
+        rel_tol: 1.0e-06
+      face_length:
+        value: 1.73205081
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2210-V4
+  title: Tip wider than the hole
+  kind: hand_calculation
+  source: A flat of 2 mm over a hole of 1 mm; the cone starts at 2 mm.
+  inputs:
+    hole_diameter: 1 mm
+    included_angle: 90 deg
+    tip_flat: 2 mm
+    surface_diameter: 6 mm
+  expect:
+    warnings:
+    - flat_cuts
+    results:
+      chamfer_depth:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tool_depth:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2210-B1
+  title: Spot drill in solid material
+  kind: boundary
+  source: Without a hole the depth of the cone and of the tip are the same.
+  inputs:
+    hole_diameter: 0 mm
+    included_angle: 90 deg
+    surface_diameter: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      chamfer_depth:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tool_depth:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2210-R1
+  title: Not deep enough
+  kind: reject
+  source: The tip at 3 mm opens only 6 mm, the hole has 10 mm.
+  inputs:
+    hole_diameter: 10 mm
+    included_angle: 90 deg
+    tool_depth: 3 mm
+  expect_error: out_of_scope

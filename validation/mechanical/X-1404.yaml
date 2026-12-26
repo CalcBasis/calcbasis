@@ -1,0 +1,186 @@
+calculation: mechanical/X-1404
+cases:
+- id: X-1404-V1
+  title: Hot aromatics let down to 1 atm
+  kind: cross_check
+  source: Enthalpy balance closed by root finding over a flash solved with Newton's method.
+  inputs:
+    components:
+    - fraction: 0.4
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+      heat_of_vaporization: 31 kJ/mol
+      heat_capacity: 150 J/(mol*K)
+    - fraction: 0.35
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+      heat_of_vaporization: 33.5 kJ/mol
+      heat_capacity: 175 J/(mol*K)
+    - fraction: 0.25
+      antoine_a: 6.99052
+      antoine_b: 1453.43
+      antoine_c: 215.307
+      heat_of_vaporization: 36 kJ/mol
+      heat_capacity: 205 J/(mol*K)
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    feed_temperature: 140 degC
+    pressure: 101.325 kPa
+    feed: 100 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 101.163064
+        unit: degC
+        rel_tol: 1.0e-07
+      vapor_share:
+        value: 0.208206933
+        unit: '1'
+        rel_tol: 1.0e-06
+      cooling:
+        value: 38.8369358
+        unit: K
+        rel_tol: 1.0e-06
+      feed_pressure:
+        value: 291.593136
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapor_flow:
+        value: 20.8206933
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.340839926
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_2:
+        value: 0.368555079
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_3:
+        value: 0.290604995
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_1:
+        value: 0.624980677
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_2:
+        value: 0.27943663
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_3:
+        value: 0.0955826933
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1404-V2
+  title: With activity coefficients, into a vacuum
+  kind: cross_check
+  source: The same solution for 60 kPa.
+  inputs:
+    components:
+    - fraction: 0.3
+      antoine_a: 8.20417
+      antoine_b: 1642.89
+      antoine_c: 230.3
+      activity_coefficient: 1.8
+      heat_of_vaporization: 39 kJ/mol
+      heat_capacity: 140 J/(mol*K)
+    - fraction: 0.7
+      antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+      activity_coefficient: 1.1
+      heat_of_vaporization: 41 kJ/mol
+      heat_capacity: 75.4 J/(mol*K)
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    feed_temperature: 110 degC
+    pressure: 60 kPa
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 69.9855825
+        unit: degC
+        rel_tol: 1.0e-07
+      vapor_share:
+        value: 0.0952152944
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.27008603
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_1:
+        value: 0.584257934
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1404-B1
+  title: Feed too cold to flash
+  kind: boundary
+  source: Nothing evaporates and the temperature stays.
+  inputs:
+    components:
+    - fraction: 0.5
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+      heat_of_vaporization: 31 kJ/mol
+      heat_capacity: 150 J/(mol*K)
+    - fraction: 0.5
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+      heat_of_vaporization: 33.5 kJ/mol
+      heat_capacity: 175 J/(mol*K)
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    feed_temperature: 80 degC
+    pressure: 101.325 kPa
+  expect:
+    warnings:
+    - no_vapor
+    results:
+      temperature:
+        value: 80.0
+        unit: degC
+        rel_tol: 1.0e-06
+      vapor_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      cooling:
+        value: 0.0
+        unit: K
+        abs_tol: 1.0e-09
+- id: X-1404-R1
+  title: Everything evaporates
+  kind: reject
+  source: A liquid far above its boiling range leaves no liquid.
+  inputs:
+    components:
+    - fraction: 0.5
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+      heat_of_vaporization: 31 kJ/mol
+      heat_capacity: 150 J/(mol*K)
+    - fraction: 0.5
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+      heat_of_vaporization: 33.5 kJ/mol
+      heat_capacity: 175 J/(mol*K)
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    feed_temperature: 320 degC
+    pressure: 101.325 kPa
+  expect_error: out_of_scope

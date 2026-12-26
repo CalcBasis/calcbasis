@@ -1,0 +1,121 @@
+calculation: mechanical/Y-3005
+cases:
+- id: Y-3005-V1
+  title: Shaft of 50 mm
+  kind: cross_check
+  source: 1/(1/400 + 1/50) = 44.44 mm; the exact arc comes from crossing both circles numerically.
+  inputs:
+    process: external
+    wheel_diameter: 400 mm
+    work_diameter: 50 mm
+    depth_of_cut: 0.02 mm
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 44.4444444
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_length:
+        value: 0.942809042
+        unit: mm
+        rel_tol: 1.0e-06
+      exact_contact_length:
+        value: 0.942663231
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3005-V2
+  title: Bore of 50 mm with a wheel of 40 mm
+  kind: cross_check
+  source: 1/(1/40 − 1/50) = 200 mm.
+  inputs:
+    process: internal
+    wheel_diameter: 40 mm
+    work_diameter: 50 mm
+    depth_of_cut: 0.05 mm
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_length:
+        value: 3.16227766
+        unit: mm
+        rel_tol: 1.0e-06
+      exact_contact_length:
+        value: 3.15141598
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3005-V3
+  title: Flat surface, deep cut
+  kind: cross_check
+  source: '5 mm deep with a wheel of 200 mm: the arc is R·arccos(1 − a/R).'
+  inputs:
+    process: flat
+    wheel_diameter: 200 mm
+    depth_of_cut: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_length:
+        value: 31.6227766
+        unit: mm
+        rel_tol: 1.0e-06
+      exact_contact_length:
+        value: 31.7560429
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3005-B1
+  title: Shaft as large as the wheel
+  kind: boundary
+  source: Half the diameter remains.
+  inputs:
+    process: external
+    wheel_diameter: 300 mm
+    work_diameter: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3005-V4
+  title: Wheel nearly as wide as the bore
+  kind: hand_calculation
+  source: 1/(1/48 − 1/50) = 1200 mm.
+  inputs:
+    process: internal
+    wheel_diameter: 48 mm
+    work_diameter: 50 mm
+  expect:
+    warnings:
+    - close_fit
+    results:
+      equivalent_diameter:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3005-R1
+  title: Wheel larger than the bore
+  kind: reject
+  source: It does not fit.
+  inputs:
+    process: internal
+    wheel_diameter: 60 mm
+    work_diameter: 50 mm
+  expect_error: out_of_scope

@@ -1,0 +1,246 @@
+calculation: mechanical/X-1403
+cases:
+- id: X-1403-V1
+  title: Benzene, toluene and xylene at 100 °C and 1 atm
+  kind: cross_check
+  source: All balances and equilibria solved together with Newton's method.
+  inputs:
+    components:
+    - fraction: 0.4
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+    - fraction: 0.35
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+    - fraction: 0.25
+      antoine_a: 6.99052
+      antoine_b: 1453.43
+      antoine_c: 215.307
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    temperature: 100 degC
+    pressure: 101.325 kPa
+    feed: 100 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      vapor_share:
+        value: 0.123184868
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_flow:
+        value: 12.3184868
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      liquid_flow:
+        value: 87.6815132
+        unit: kmol/h
+        rel_tol: 1.0e-07
+      bubble_temperature:
+        value: 98.4210975
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_temperature:
+        value: 113.236707
+        unit: degC
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.36506009
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_2:
+        value: 0.361949106
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_3:
+        value: 0.272990805
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_1:
+        value: 0.648698095
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_2:
+        value: 0.264947698
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_3:
+        value: 0.0863542067
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-1403-V2
+  title: Benzene and toluene, by the lever rule
+  kind: hand_calculation
+  source: x = (P − p_2)/(p_1 − p_2), y = x·p_1/P, share = (z − x)/(y − x).
+  inputs:
+    components:
+    - fraction: 0.5
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+    - fraction: 0.5
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    temperature: 95 degC
+    pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      vapor_share:
+        value: 0.430534707
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_1:
+        value: 0.404485322
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_1:
+        value: 0.626336606
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1403-V3
+  title: With activity coefficients
+  kind: cross_check
+  source: The same solution with given coefficients.
+  inputs:
+    components:
+    - fraction: 0.3
+      antoine_a: 8.20417
+      antoine_b: 1642.89
+      antoine_c: 230.3
+      activity_coefficient: 1.8
+    - fraction: 0.7
+      antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+      activity_coefficient: 1.1
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    temperature: 86 degC
+    pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      vapor_share:
+        value: 0.369414626
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_1:
+        value: 0.196584168
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_2:
+        value: 0.803415832
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_1:
+        value: 0.476529315
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_2:
+        value: 0.523470685
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-1403-B1
+  title: Colder than the bubble point
+  kind: boundary
+  source: All liquid with the composition of the feed.
+  inputs:
+    components:
+    - fraction: 0.5
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+    - fraction: 0.5
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    temperature: 80 degC
+    pressure: 101.325 kPa
+  expect:
+    warnings:
+    - one_phase
+    results:
+      vapor_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      liquid_1:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      bubble_temperature:
+        value: 92.111715
+        unit: degC
+        rel_tol: 1.0e-06
+- id: X-1403-B2
+  title: Hotter than the dew point
+  kind: boundary
+  source: All vapour.
+  inputs:
+    components:
+    - fraction: 0.5
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+    - fraction: 0.5
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    temperature: 110 degC
+    pressure: 101.325 kPa
+    feed: 10 kmol/h
+  expect:
+    warnings:
+    - one_phase
+    results:
+      vapor_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_1:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_flow:
+        value: 0.0
+        unit: kmol/h
+        abs_tol: 1.0e-09
+      dew_temperature:
+        value: 98.7727893
+        unit: degC
+        rel_tol: 1.0e-06
+- id: X-1403-R1
+  title: Fractions that do not add up
+  kind: reject
+  source: 0.5 and 0.4 leave a tenth unknown.
+  inputs:
+    components:
+    - fraction: 0.5
+      antoine_a: 6.90565
+      antoine_b: 1211.033
+      antoine_c: 220.79
+    - fraction: 0.4
+      antoine_a: 6.95464
+      antoine_b: 1344.8
+      antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    temperature: 95 degC
+    pressure: 101.325 kPa
+  expect_error: invalid_value

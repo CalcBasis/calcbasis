@@ -1,0 +1,14 @@
+---
+/** A column with a condenser and steam blown in at the bottom. Slots: xF, xD, xB, R, S (steam), D, B, N, nF. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 320" role="img" aria-label="Steam enters straight at the bottom, so the column needs no reboiler.">
+  <Defs />
+
+  <rect x="170" y="50" width="80" height="220" rx="26" fill="#fff" stroke="#14232b" stroke-width="2" /><rect x="172" y="234" width="76" height="20" fill="#cfe3ee" /><line x1="172" y1="84" x2="248" y2="84" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><line x1="172" y1="108" x2="248" y2="108" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><line x1="172" y1="132" x2="248" y2="132" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><line x1="172" y1="156" x2="248" y2="156" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><line x1="172" y1="180" x2="248" y2="180" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><line x1="172" y1="204" x2="248" y2="204" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 3" /><circle cx="330" cy="40" r="16" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M306 46 L324 46 L330 32 L336 48 L340 36 H354" stroke="#14232b" stroke-width="1.5" fill="none" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M210 50 L210 22 L330 22"  /><path d="M40 222 L168 222" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M330 56 L330 84" marker-end="url(#ah)" /><path d="M330 84 L400 84" marker-end="url(#ah)" /><path d="M330 84 L252 84" marker-end="url(#ah)" /><path d="M60 144 L168 144" marker-end="url(#ah)" /><path d="M210 270 L210 304 L300 304" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none">{l.N && <><line x1="252" y1="204" x2="292" y2="204"  /><line x1="284" y1="86" x2="284" y2="202" marker-start="url(#ah)" marker-end="url(#ah)" /></>}</g>
+  <g class="sym"><Sym s={l.xF} x={70} y={136} /><Sym s={l.xD} x={406} y={89} /><Sym s={l.R} x={284} y={76} anchor="middle" /><Sym s={l.S} x={50} y={212} /><Sym s={l.xB} x={306} y={309} /><Sym s={l.N} x={292} y={150} /><Sym s={l.nF} x={160} y={160} anchor="end" /><Sym s={l.D} x={370} y={76} anchor="middle" /><Sym s={l.B} x={256} y={298} anchor="middle" /></g><g class="note"><text x="50" y="240">steam</text><text x="60" y="162">feed</text><text x="356" y="34">condenser</text><text x="306" y="294">bottoms</text></g>
+</svg>

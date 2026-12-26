@@ -1,0 +1,193 @@
+calculation: mechanical/X-5203
+cases:
+- id: X-5203-V1
+  title: Between fast and instantaneous
+  kind: cross_check
+  source: Differential equations of the film solved numerically; the implicit equation is an approximation of it.
+  inputs:
+    rate_constant: 0.05 m**3/(mol*s)
+    reactant: 1000 mol/m**3
+    interface_concentration: 20 mol/m**3
+    gas_diffusivity: 1.5e-09 m**2/s
+    reactant_diffusivity: 1e-09 m**2/s
+    film_coefficient: 0.0001 m/s
+    stoichiometry: 2
+  expect:
+    no_warnings: true
+    results:
+      enhancement:
+        value: 2.6399039
+        unit: '1'
+        rel_tol: 0.05
+      hatta:
+        value: 2.73861279
+        unit: '1'
+        rel_tol: 1.0e-06
+      instant_factor:
+        value: 17.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      flux:
+        value: 0.00527980779
+        unit: mol/(m**2*s)
+        rel_tol: 0.05
+      fast_factor:
+        value: 2.76160874
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5203-V2
+  title: Carbon dioxide and MEA at low pressure
+  kind: cross_check
+  source: Differential equations of the film solved numerically; the implicit equation is an approximation of it.
+  inputs:
+    rate_constant: 8 m**3/(mol*s)
+    reactant: 2000 mol/m**3
+    interface_concentration: 10 mol/m**3
+    gas_diffusivity: 1.5e-09 m**2/s
+    reactant_diffusivity: 1e-09 m**2/s
+    film_coefficient: 0.0001 m/s
+    stoichiometry: 2
+  expect:
+    no_warnings: true
+    results:
+      enhancement:
+        value: 34.5920828
+        unit: '1'
+        rel_tol: 0.1
+      hatta:
+        value: 48.9897949
+        unit: '1'
+        rel_tol: 1.0e-06
+      instant_factor:
+        value: 67.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      flux:
+        value: 0.0345920828
+        unit: mol/(m**2*s)
+        rel_tol: 0.1
+      fast_factor:
+        value: 48.9897949
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5203-V3
+  title: Hatta number near 0.3
+  kind: cross_check
+  source: Differential equations of the film solved numerically; the implicit equation is an approximation of it.
+  inputs:
+    rate_constant: 0.0005 m**3/(mol*s)
+    reactant: 1000 mol/m**3
+    interface_concentration: 5 mol/m**3
+    gas_diffusivity: 1.5e-09 m**2/s
+    reactant_diffusivity: 1e-09 m**2/s
+    film_coefficient: 0.0001 m/s
+    stoichiometry: 2
+  expect:
+    warnings:
+    - slow
+    results:
+      enhancement:
+        value: 1.0248678
+        unit: '1'
+        rel_tol: 0.01
+      hatta:
+        value: 0.273861279
+        unit: '1'
+        rel_tol: 1.0e-06
+      instant_factor:
+        value: 67.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      flux:
+        value: 0.0005124339
+        unit: mol/(m**2*s)
+        rel_tol: 0.01
+      fast_factor:
+        value: 1.02487589
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5203-V4
+  title: Root of the implicit equation
+  kind: cross_check
+  source: Solved for E by Brent's method.
+  inputs:
+    rate_constant: 0.05 m**3/(mol*s)
+    reactant: 1000 mol/m**3
+    interface_concentration: 20 mol/m**3
+    gas_diffusivity: 1.5e-09 m**2/s
+    reactant_diffusivity: 1e-09 m**2/s
+    film_coefficient: 0.0001 m/s
+    stoichiometry: 2
+    interfacial_area: 150 1/m
+  expect:
+    no_warnings: true
+    results:
+      enhancement:
+        value: 2.63003362
+        unit: '1'
+        rel_tol: 1.0e-06
+      reactant_left:
+        value: 0.902197983
+        unit: '1'
+        rel_tol: 1.0e-06
+      volumetric_rate:
+        value: 0.789010085
+        unit: mol/(m**3*s)
+        rel_tol: 1.0e-06
+      film_thickness:
+        value: 15.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: X-5203-B1
+  title: Instantaneous reaction
+  kind: boundary
+  source: The factor reaches its limit.
+  inputs:
+    rate_constant: 1000000.0 m**3/(mol*s)
+    reactant: 1000 mol/m**3
+    interface_concentration: 50 mol/m**3
+    gas_diffusivity: 1.5e-09 m**2/s
+    reactant_diffusivity: 1e-09 m**2/s
+    film_coefficient: 0.0001 m/s
+    stoichiometry: 2
+  expect:
+    warnings:
+    - instantaneous
+    results:
+      enhancement:
+        value: 7.66666667
+        unit: '1'
+        rel_tol: 0.002
+- id: X-5203-B2
+  title: Hardly any reaction
+  kind: boundary
+  source: Physical absorption.
+  inputs:
+    rate_constant: 1e-09 m**3/(mol*s)
+    reactant: 1000 mol/m**3
+    interface_concentration: 50 mol/m**3
+    gas_diffusivity: 1.5e-09 m**2/s
+    reactant_diffusivity: 1e-09 m**2/s
+    film_coefficient: 0.0001 m/s
+    stoichiometry: 2
+  expect:
+    warnings:
+    - slow
+    results:
+      enhancement:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5203-R1
+  title: No reactant
+  kind: reject
+  source: The concentration must be positive.
+  inputs:
+    rate_constant: 1e-09 m**3/(mol*s)
+    reactant: 0 mol/m**3
+    interface_concentration: 50 mol/m**3
+    gas_diffusivity: 1.5e-09 m**2/s
+    reactant_diffusivity: 1e-09 m**2/s
+    film_coefficient: 0.0001 m/s
+    stoichiometry: 2
+  expect_error: out_of_scope

@@ -1,0 +1,136 @@
+calculation: mechanical/Y-6301
+cases:
+- id: Y-6301-V1
+  title: Iron bush
+  kind: hand_calculation
+  source: Area 9.4248 cm²; 471.2 kN, with 20 % 565.5 kN; fill 15·6.8/3.2 = 31.875 mm.
+  inputs:
+    outside_diameter: 40 mm
+    bore_diameter: 20 mm
+    height: 15 mm
+    pressure: 500 MPa
+    green_density: 6.8 g/cm**3
+    apparent_density: 3.2 g/cm**3
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 9.42477796
+        unit: cm**2
+        rel_tol: 1.0e-06
+      force:
+        value: 471.238898
+        unit: kN
+        rel_tol: 1.0e-06
+      press_force:
+        value: 565.486678
+        unit: kN
+        rel_tol: 1.0e-06
+      press_tons:
+        value: 57.6635933
+        unit: tonne_force
+        rel_tol: 1.0e-06
+      compression_ratio:
+        value: 2.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      fill_depth:
+        value: 31.875
+        unit: mm
+        rel_tol: 1.0e-06
+      powder_mass:
+        value: 96.1327352
+        unit: g
+        rel_tol: 1.0e-06
+- id: Y-6301-V2
+  title: Given area
+  kind: hand_calculation
+  source: '25 cm² at 600 MPa without reserve: 1500 kN.'
+  inputs:
+    projected_area: 25 cm**2
+    height: 8 mm
+    pressure: 600 MPa
+    green_density: 7 g/cm**3
+    apparent_density: 3 g/cm**3
+    reserve: 0 percent
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      press_force:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      fill_depth:
+        value: 18.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      powder_mass:
+        value: 140.0
+        unit: g
+        rel_tol: 1.0e-06
+- id: Y-6301-B1
+  title: Height of 1.5 wall widths
+  kind: boundary
+  source: 'D − d = 20 mm, height 30 mm: no remark yet.'
+  inputs:
+    outside_diameter: 40 mm
+    bore_diameter: 20 mm
+    height: 30 mm
+    pressure: 500 MPa
+    green_density: 6.8 g/cm**3
+    apparent_density: 3.2 g/cm**3
+  expect:
+    no_warnings: true
+    results:
+      fill_depth:
+        value: 63.75
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6301-V3
+  title: Tall bush
+  kind: hand_calculation
+  source: 40 mm high with the same section.
+  inputs:
+    outside_diameter: 40 mm
+    bore_diameter: 20 mm
+    height: 40 mm
+    pressure: 500 MPa
+    green_density: 6.8 g/cm**3
+    apparent_density: 3.2 g/cm**3
+  expect:
+    warnings:
+    - tall_part
+    results:
+      fill_depth:
+        value: 85.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6301-R1
+  title: Densities exchanged
+  kind: reject
+  source: Loose powder denser than the part.
+  inputs:
+    outside_diameter: 40 mm
+    bore_diameter: 20 mm
+    height: 15 mm
+    pressure: 500 MPa
+    green_density: 3.2 g/cm**3
+    apparent_density: 6.8 g/cm**3
+  expect_error: out_of_scope
+- id: Y-6301-R2
+  title: Area and diameter
+  kind: reject
+  source: Only one of them can be given.
+  inputs:
+    outside_diameter: 40 mm
+    bore_diameter: 20 mm
+    height: 15 mm
+    pressure: 500 MPa
+    green_density: 6.8 g/cm**3
+    apparent_density: 3.2 g/cm**3
+    projected_area: 10 cm**2
+  expect_error: invalid_value

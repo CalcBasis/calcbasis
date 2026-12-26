@@ -1,0 +1,222 @@
+calculation: mechanical/X-2001
+cases:
+- id: X-2001-V1
+  title: Ethanol and water in shares of the mass
+  kind: cross_check
+  source: The balance written in masses as two linear equations; the calculation works in moles.
+  inputs:
+    basis: mass
+    light_molar_mass: 46.07 g/mol
+    heavy_molar_mass: 18.015 g/mol
+    feed_mass: 1000 kg/h
+    feed_fraction: 0.35
+    top_fraction: 0.92
+    bottom_fraction: 0.005
+    reflux_ratio: 2.5
+  expect:
+    no_warnings: true
+    results:
+      distillate_mass:
+        value: 377.04918
+        unit: kg/h
+        rel_tol: 1.0e-06
+      bottoms_mass:
+        value: 622.95082
+        unit: kg/h
+        rel_tol: 1.0e-06
+      distillate:
+        value: 9.20390445
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms:
+        value: 34.4742739
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.991100703
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_recovery:
+        value: 0.953593947
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_purity:
+        value: 0.005
+        unit: '1'
+        rel_tol: 1.0e-06
+      feed_mole_fraction:
+        value: 0.173934332
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_mole_fraction:
+        value: 0.818079509
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_mole_fraction:
+        value: 0.00196114825
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_vapor:
+        value: 32.2136656
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      top_liquid:
+        value: 23.0097611
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottom_vapor:
+        value: 32.2136656
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottom_liquid:
+        value: 66.6879395
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-2001-V2
+  title: From the recovery
+  kind: cross_check
+  source: 98 % of 350 kg/h in a distillate of 92 % gives its mass; the rest is the bottoms.
+  inputs:
+    basis: mass
+    light_molar_mass: 46.07 g/mol
+    heavy_molar_mass: 18.015 g/mol
+    feed_mass: 1000 kg/h
+    feed_fraction: 0.35
+    top_fraction: 0.92
+    recovery: 0.98
+  expect:
+    no_warnings: true
+    results:
+      distillate_mass:
+        value: 372.826087
+        unit: kg/h
+        rel_tol: 1.0e-06
+      bottoms_mass:
+        value: 627.173913
+        unit: kg/h
+        rel_tol: 1.0e-06
+      bottom_purity:
+        value: 0.0111611785
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate:
+        value: 9.10081724
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 0.98
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2001-V3
+  title: In moles, with a vapour feed
+  kind: hand_calculation
+  source: D = 100·(0.4 − 0.02)/(0.95 − 0.02); below the feed the vapour is smaller by the feed.
+  inputs:
+    basis: mole
+    light_molar_mass: 78.11 g/mol
+    heavy_molar_mass: 92.14 g/mol
+    feed_moles: 100 kmol/h
+    feed_fraction: 0.4
+    top_fraction: 0.95
+    bottom_fraction: 0.02
+    reflux_ratio: 3
+    feed_quality: 0
+  expect:
+    no_warnings: true
+    results:
+      distillate:
+        value: 40.8602151
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms:
+        value: 59.1397849
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      top_vapor:
+        value: 163.44086
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottom_vapor:
+        value: 63.4408602
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottom_liquid:
+        value: 122.580645
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      distillate_mass:
+        value: 3220.25484
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: X-2001-B1
+  title: Pure products
+  kind: boundary
+  source: Everything of the light component goes to the top.
+  inputs:
+    basis: mole
+    light_molar_mass: 78.11 g/mol
+    heavy_molar_mass: 92.14 g/mol
+    feed_moles: 100 kmol/h
+    feed_fraction: 0.4
+    top_fraction: 1
+    bottom_fraction: 0
+  expect:
+    results:
+      distillate:
+        value: 40.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      bottoms:
+        value: 60.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      light_recovery:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_recovery:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2001-R1
+  title: Bottoms richer than the feed
+  kind: reject
+  source: No balance closes.
+  inputs:
+    basis: mass
+    light_molar_mass: 46.07 g/mol
+    heavy_molar_mass: 18.015 g/mol
+    feed_mass: 1000 kg/h
+    feed_fraction: 0.35
+    top_fraction: 0.92
+    bottom_fraction: 0.5
+  expect_error: invalid_value
+- id: X-2001-R2
+  title: Purity and recovery together
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    basis: mass
+    light_molar_mass: 46.07 g/mol
+    heavy_molar_mass: 18.015 g/mol
+    feed_mass: 1000 kg/h
+    feed_fraction: 0.35
+    top_fraction: 0.92
+    bottom_fraction: 0.005
+    recovery: 0.98
+  expect_error: invalid_value
+- id: X-2001-R3
+  title: Vapour feed with little reflux
+  kind: reject
+  source: Nothing is left for the reboiler.
+  inputs:
+    basis: mole
+    light_molar_mass: 78.11 g/mol
+    heavy_molar_mass: 92.14 g/mol
+    feed_moles: 100 kmol/h
+    feed_fraction: 0.4
+    top_fraction: 0.95
+    bottom_fraction: 0.02
+    reflux_ratio: 1
+    feed_quality: 0
+  expect_error: out_of_scope

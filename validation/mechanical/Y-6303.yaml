@@ -1,0 +1,133 @@
+calculation: mechanical/Y-6303
+cases:
+- id: Y-6303-V1
+  title: Bush pressed from one end
+  kind: cross_check
+  source: Slices with friction on die and core rod, step by step.
+  inputs:
+    height: 30 mm
+    outside_diameter: 30 mm
+    bore_diameter: 18 mm
+    pressure: 500 MPa
+    friction: 0.12
+    pressure_ratio: 0.5
+    pressing: one_end
+    least_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      lowest_pressure:
+        value: 274.405818
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 375.990303
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_share:
+        value: 0.548811636
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 102.056404
+        unit: kN
+        rel_tol: 1.0e-06
+      max_height:
+        value: 11.1571776
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6303-V2
+  title: The same from both ends
+  kind: cross_check
+  source: Each half behaves like a bush of 15 mm.
+  inputs:
+    height: 30 mm
+    outside_diameter: 30 mm
+    bore_diameter: 18 mm
+    pressure: 500 MPa
+    friction: 0.12
+    pressure_ratio: 0.5
+    pressing: both_ends
+    least_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      lowest_pressure:
+        value: 370.40911
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 431.969632
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 117.251075
+        unit: kN
+        rel_tol: 1.0e-06
+      max_height:
+        value: 22.3143551
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-6303-B1
+  title: No friction
+  kind: boundary
+  source: The pressure is the same everywhere.
+  inputs:
+    height: 30 mm
+    outside_diameter: 30 mm
+    bore_diameter: 18 mm
+    pressure: 500 MPa
+    friction: 0
+    pressure_ratio: 0.5
+    pressing: one_end
+  expect:
+    no_warnings: true
+    results:
+      lowest_pressure:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: Y-6303-V3
+  title: Tall solid pin
+  kind: hand_calculation
+  source: '60 mm high, 10 mm thick: exp(−1.44).'
+  inputs:
+    height: 60 mm
+    outside_diameter: 10 mm
+    pressure: 400 MPa
+    friction: 0.12
+    pressure_ratio: 0.5
+    pressing: one_end
+  expect:
+    warnings:
+    - uneven
+    results:
+      lowest_pressure:
+        value: 94.7711035
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 211.964511
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-6303-R1
+  title: Core rod as thick as the die
+  kind: reject
+  source: No space for powder.
+  inputs:
+    height: 30 mm
+    outside_diameter: 30 mm
+    bore_diameter: 30 mm
+    pressure: 500 MPa
+    friction: 0.12
+    pressure_ratio: 0.5
+    pressing: one_end
+  expect_error: out_of_scope

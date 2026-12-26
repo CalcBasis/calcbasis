@@ -1,0 +1,138 @@
+calculation: mechanical/Y-4102
+cases:
+- id: Y-4102-V1
+  title: Two 20 mm holes 200 mm apart
+  kind: cross_check
+  source: The land is found by moving the corner of the pin by the offset until it touches the wall of the hole.
+  inputs:
+    hole_1: 20 mm
+    hole_1_tolerance: 0.021 mm
+    pin_1: 19.993 mm
+    pin_1_tolerance: 0.013 mm
+    hole_2: 20 mm
+    hole_2_tolerance: 0.021 mm
+    pin_2: 19.98 mm
+    pin_2_tolerance: 0.013 mm
+    distance: 200 mm
+    hole_spacing_tolerance: 0.05 mm
+    pin_spacing_tolerance: 0.02 mm
+  expect:
+    no_warnings: true
+    results:
+      shift:
+        value: 0.041
+        unit: mm
+        rel_tol: 1.0e-06
+      side_shift_2:
+        value: 0.054
+        unit: mm
+        rel_tol: 1.0e-06
+      rotation:
+        value: 0.816464843
+        unit: arcmin
+        rel_tol: 1.0e-06
+      offset_needed:
+        value: 0.0665
+        unit: mm
+        rel_tol: 1.0e-06
+      land_width:
+        value: 2.93951504
+        unit: mm
+        rel_tol: 1.0e-06
+      land_share:
+        value: 0.147122875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-4102-V2
+  title: Wider clearances
+  kind: hand_calculation
+  source: Offset 0.12 − 0.01 = 0.11 mm; b = (16² − 15.95²)/0.44 − 0.11.
+  inputs:
+    hole_1: 12 mm
+    hole_1_tolerance: 0.021 mm
+    pin_1: 11.98 mm
+    pin_1_tolerance: 0.013 mm
+    hole_2: 16 mm
+    hole_2_tolerance: 0.021 mm
+    pin_2: 15.95 mm
+    pin_2_tolerance: 0.013 mm
+    distance: 80 mm
+    hole_spacing_tolerance: 0.1 mm
+    pin_spacing_tolerance: 0.02 mm
+  expect:
+    no_warnings: true
+    results:
+      offset_needed:
+        value: 0.11
+        unit: mm
+        rel_tol: 1.0e-06
+      land_width:
+        value: 3.52068182
+        unit: mm
+        rel_tol: 1.0e-06
+      shift:
+        value: 0.054
+        unit: mm
+        rel_tol: 1.0e-06
+      side_shift_2:
+        value: 0.084
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-4102-B1
+  title: Clearances just take up the spacing
+  kind: boundary
+  source: '0.02 mm of offset over the round pin equals the radial clearance of the second pin: it may stay round.'
+  inputs:
+    hole_1: 20 mm
+    hole_1_tolerance: 0.021 mm
+    pin_1: 19.98 mm
+    pin_1_tolerance: 0.013 mm
+    hole_2: 20 mm
+    hole_2_tolerance: 0.021 mm
+    pin_2: 19.95 mm
+    pin_2_tolerance: 0.013 mm
+    distance: 200 mm
+    hole_spacing_tolerance: 0.02 mm
+    pin_spacing_tolerance: 0.01 mm
+  expect:
+    warnings:
+    - round_pin_fits
+    results:
+      offset_needed:
+        value: 0.02
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-4102-R1
+  title: Pin larger than its hole
+  kind: reject
+  source: 20.01 mm in 20 mm.
+  inputs:
+    hole_1: 20 mm
+    hole_1_tolerance: 0.021 mm
+    pin_1: 20.01 mm
+    pin_1_tolerance: 0.013 mm
+    hole_2: 20 mm
+    hole_2_tolerance: 0.021 mm
+    pin_2: 19.98 mm
+    pin_2_tolerance: 0.013 mm
+    distance: 200 mm
+    hole_spacing_tolerance: 0.05 mm
+    pin_spacing_tolerance: 0.02 mm
+  expect_error: out_of_scope
+- id: Y-4102-R2
+  title: Spacing tolerance too wide
+  kind: reject
+  source: 2 mm cannot be taken up by a clearance of 0.02 mm.
+  inputs:
+    hole_1: 20 mm
+    hole_1_tolerance: 0.021 mm
+    pin_1: 19.993 mm
+    pin_1_tolerance: 0.013 mm
+    hole_2: 20 mm
+    hole_2_tolerance: 0.021 mm
+    pin_2: 19.98 mm
+    pin_2_tolerance: 0.013 mm
+    distance: 200 mm
+    hole_spacing_tolerance: 2 mm
+    pin_spacing_tolerance: 0.02 mm
+  expect_error: out_of_scope
