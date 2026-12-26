@@ -1,0 +1,167 @@
+calculation: mechanical/U-8106
+cases:
+- id: U-8106-V1
+  title: 'Example 1 of the source: sphere of 0.25 m radius'
+  kind: published
+  source: 'Printed: cooling rate 2.67·10⁻⁵ 1/s, with a root read from a table.'
+  inputs:
+    shape: sphere
+    width: 500 mm
+    heat_transfer: 10 W/(m**2*K)
+    density: 1000 kg/m**3
+    specific_heat: 1 kJ/(kg*K)
+    conductivity: 0.2 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      cooling_rate:
+        value: 0.09612
+        unit: 1/h
+        rel_tol: 0.005
+      half_time:
+        value: 7.21126904
+        unit: h
+        rel_tol: 0.005
+- id: U-8106-V2
+  title: 'Example 2 of the source: drum of 36 L'
+  kind: published
+  source: 'Printed: 4.97·10⁻⁵ 1/s for a radius of 0.18 m, height 0.36 m and 8.6 W/(m²·K).'
+  inputs:
+    shape: cylinder
+    width: 360 mm
+    height: 360 mm
+    heat_transfer: 8.6 W/(m**2*K)
+    density: 464 kg/m**3
+    specific_heat: 1.45 kJ/(kg*K)
+    conductivity: 0.16 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      cooling_rate:
+        value: 0.17892
+        unit: 1/h
+        rel_tol: 0.004
+- id: U-8106-V3
+  title: Shift from a faster test vessel
+  kind: cross_check
+  source: Highest surrounding temperature with a steady state searched by scipy for both vessels.
+  inputs:
+    shape: sphere
+    width: 500 mm
+    heat_transfer: 10 W/(m**2*K)
+    density: 1000 kg/m**3
+    specific_heat: 1 kJ/(kg*K)
+    conductivity: 0.2 W/(m*K)
+    test_temperature: 50 degC
+    test_cooling_rate: 0.4 1/h
+    activation_energy: 120 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      cooling_rate:
+        value: 0.0965480412
+        unit: 1/h
+        rel_tol: 1.0e-06
+      package_temperature:
+        value: 39.5828234
+        unit: degC
+        rel_tol: 1.0e-05
+      change:
+        value: -10.4171766
+        unit: delta_degC
+        rel_tol: 0.0001
+      rounded_temperature:
+        value: 40.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-8106-V4
+  title: Box, and a round side with scipy
+  kind: cross_check
+  source: Roots of the three pairs of sides by scipy.
+  inputs:
+    shape: box
+    width: 400 mm
+    height: 600 mm
+    depth: 800 mm
+    heat_transfer: 5 W/(m**2*K)
+    density: 800 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    conductivity: 0.2 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      cooling_rate:
+        value: 0.0347918653
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: U-8106-V5
+  title: Drum with liquid
+  kind: hand_calculation
+  source: Surface over volume 4/0.6 + 2/0.9 = 8.8889 1/m; 5·8.8889/(1000·2000) 1/s.
+  inputs:
+    content: liquid
+    shape: cylinder
+    width: 600 mm
+    height: 900 mm
+    heat_transfer: 5 W/(m**2*K)
+    density: 1000 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      cooling_rate:
+        value: 0.08
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: U-8106-B1
+  title: Package cools as fast as the test vessel
+  kind: boundary
+  source: Same limit as in the test.
+  inputs:
+    content: liquid
+    shape: sphere
+    width: 600 mm
+    heat_transfer: 10 W/(m**2*K)
+    density: 1000 kg/m**3
+    specific_heat: 2 kJ/(kg*K)
+    test_temperature: 45 degC
+    test_cooling_rate: 0.18 1/h
+    activation_energy: 100 kJ/mol
+  expect:
+    results:
+      cooling_rate:
+        value: 0.18
+        unit: 1/h
+        rel_tol: 1.0e-06
+      package_temperature:
+        value: 45.0
+        unit: degC
+        rel_tol: 1.0e-06
+      rounded_temperature:
+        value: 45.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: U-8106-R1
+  title: Solid without conductivity
+  kind: reject
+  source: It decides the cooling of the core.
+  inputs:
+    shape: sphere
+    width: 500 mm
+    heat_transfer: 10 W/(m**2*K)
+    density: 1000 kg/m**3
+    specific_heat: 1 kJ/(kg*K)
+  expect_error: missing_input
+- id: U-8106-R2
+  title: Test data incomplete
+  kind: reject
+  source: All three belong together.
+  inputs:
+    shape: sphere
+    width: 500 mm
+    heat_transfer: 10 W/(m**2*K)
+    density: 1000 kg/m**3
+    specific_heat: 1 kJ/(kg*K)
+    conductivity: 0.2 W/(m*K)
+    test_temperature: 50 degC
+  expect_error: missing_input

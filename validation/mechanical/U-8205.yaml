@@ -1,0 +1,148 @@
+calculation: mechanical/U-8205
+cases:
+- id: U-8205-V1
+  title: Pressure rise without separation
+  kind: cross_check
+  source: Temperature integrated by scipy; the flow was varied until the peak was 6 K.
+  inputs:
+    volume: 10 m**3
+    mass: 6000 kg
+    heat_input: 2000 kW
+    liquid_density: 800 kg/m**3
+    set_temperature: 100 degC
+    peak_temperature: 106 degC
+    specific_heat: 2 kJ/(kg*K)
+    evaporation_heat: 400 kJ/kg
+    volume_change: 0.1 m**3/kg
+    mass_flux: 1500 kg/(m**2*s)
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 87.415632
+        unit: kg/s
+        rel_tol: 1.0e-06
+      area:
+        value: 582.77088
+        unit: cm**2
+        rel_tol: 1.0e-06
+      area_constant_pressure:
+        value: 2000.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      start_void:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      case:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8205-V2
+  title: Separation at half the volume
+  kind: cross_check
+  source: Same, with the peak at the separation when 4000 kg are left.
+  inputs:
+    volume: 10 m**3
+    mass: 6000 kg
+    heat_input: 2000 kW
+    liquid_density: 800 kg/m**3
+    set_temperature: 100 degC
+    peak_temperature: 106 degC
+    specific_heat: 2 kJ/(kg*K)
+    evaporation_heat: 400 kJ/kg
+    volume_change: 0.1 m**3/kg
+    mass_flux: 1500 kg/(m**2*s)
+    separation_void: 0.5
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 52.8867532
+        unit: kg/s
+        rel_tol: 1.0e-06
+      area_separation:
+        value: 352.578355
+        unit: cm**2
+        rel_tol: 1.0e-06
+      area_no_separation:
+        value: 582.77088
+        unit: cm**2
+        rel_tol: 1.0e-06
+      case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steam_flow:
+        value: 5.0
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: U-8205-V3
+  title: Separation too late to help
+  kind: cross_check
+  source: With the separation at 98 % vapour the peak has passed before.
+  inputs:
+    volume: 10 m**3
+    mass: 6000 kg
+    heat_input: 2000 kW
+    liquid_density: 800 kg/m**3
+    set_temperature: 100 degC
+    peak_temperature: 106 degC
+    specific_heat: 2 kJ/(kg*K)
+    evaporation_heat: 400 kJ/kg
+    volume_change: 0.1 m**3/kg
+    mass_flux: 1500 kg/(m**2*s)
+    separation_void: 0.98
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 87.415632
+        unit: kg/s
+        rel_tol: 1.0e-06
+      case:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8205-B1
+  title: No pressure rise
+  kind: boundary
+  source: w = Q·m_0·Δv/(V·h_v) = 2·10⁶·6000/(10·4·10⁶) = 300 kg/s.
+  inputs:
+    volume: 10 m**3
+    mass: 6000 kg
+    heat_input: 2000 kW
+    liquid_density: 800 kg/m**3
+    set_temperature: 100 degC
+    peak_temperature: 100 degC
+    specific_heat: 2 kJ/(kg*K)
+    evaporation_heat: 400 kJ/kg
+    volume_change: 0.1 m**3/kg
+    mass_flux: 1500 kg/(m**2*s)
+  expect:
+    results:
+      flow:
+        value: 300.0
+        unit: kg/s
+        rel_tol: 1.0e-06
+      area:
+        value: 2000.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: U-8205-R1
+  title: Separation at the start
+  kind: reject
+  source: The vessel already has more vapour space.
+  inputs:
+    volume: 10 m**3
+    mass: 6000 kg
+    heat_input: 2000 kW
+    liquid_density: 800 kg/m**3
+    set_temperature: 100 degC
+    peak_temperature: 106 degC
+    specific_heat: 2 kJ/(kg*K)
+    evaporation_heat: 400 kJ/kg
+    volume_change: 0.1 m**3/kg
+    mass_flux: 1500 kg/(m**2*s)
+    separation_void: 0.2
+  expect_error: out_of_scope

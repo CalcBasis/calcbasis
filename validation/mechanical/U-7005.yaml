@@ -1,0 +1,119 @@
+calculation: mechanical/U-7005
+cases:
+- id: U-7005-V1
+  title: Churning flow at 5 cm/s
+  kind: cross_check
+  source: Equation VI-16 written a second time.
+  inputs:
+    regime: churning
+    gas_velocity: 0.05 m/s
+    clear_height: 2 m
+    column_diameter: 0.229 m
+    liquid_density: 680 kg/m**3
+    surface_tension: 24 mN/m
+  expect:
+    no_warnings: true
+    results:
+      holdup:
+        value: 0.136911069
+        unit: '1'
+        rel_tol: 1.0e-06
+      expanded_height:
+        value: 2.31725831
+        unit: m
+        rel_tol: 1.0e-06
+- id: U-7005-V2
+  title: Foam over a perforated plate
+  kind: cross_check
+  source: Equation VI-14 written a second time.
+  inputs:
+    regime: foaming
+    gas_velocity: 0.03 m/s
+    liquid_viscosity: 3 mPa*s
+    gas_density: 0.75 kg/m**3
+    hole_diameter: 1.85 mm
+    hole_velocity: 30 m/s
+    column_diameter: 0.229 m
+    liquid_density: 680 kg/m**3
+    surface_tension: 24 mN/m
+  expect:
+    no_warnings: true
+    results:
+      holdup:
+        value: 0.183867556
+        unit: '1'
+        rel_tol: 1.0e-06
+      bubble_velocity:
+        value: 0.163160923
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: U-7005-V3
+  title: Sintered plate, foam
+  kind: hand_calculation
+  source: 10560·0.02/(1 + 2.6) = 58.67 %.
+  inputs:
+    regime: foaming
+    distributor: sintered
+    gas_velocity: 0.02 m/s
+  expect:
+    no_warnings: true
+    results:
+      holdup:
+        value: 0.586666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7005-V4
+  title: Sintered plate, slugs
+  kind: hand_calculation
+  source: 98·0.1^0.61 %.
+  inputs:
+    regime: churning
+    distributor: sintered
+    gas_velocity: 0.1 m/s
+  expect:
+    no_warnings: true
+    results:
+      holdup:
+        value: 0.240561474
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7005-B1
+  title: Column wider than in the tests
+  kind: boundary
+  source: Result with a warning.
+  inputs:
+    regime: churning
+    gas_velocity: 0.05 m/s
+    column_diameter: 1 m
+    liquid_density: 680 kg/m**3
+    surface_tension: 24 mN/m
+  expect:
+    warnings:
+    - outside_tests
+    results:
+      holdup:
+        value: 0.136911069
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7005-R1
+  title: Foam at 0.1 m/s
+  kind: reject
+  source: The equation ends at 0.07 m/s.
+  inputs:
+    regime: foaming
+    gas_velocity: 0.1 m/s
+    column_diameter: 0.229 m
+    liquid_density: 680 kg/m**3
+    surface_tension: 24 mN/m
+  expect_error: out_of_scope
+- id: U-7005-R2
+  title: Plate without its holes
+  kind: reject
+  source: The jets decide the foam.
+  inputs:
+    regime: foaming
+    gas_velocity: 0.03 m/s
+    column_diameter: 0.229 m
+    liquid_density: 680 kg/m**3
+    surface_tension: 24 mN/m
+  expect_error: missing_input
