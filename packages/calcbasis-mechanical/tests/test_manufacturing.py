@@ -91,3 +91,45 @@ def test_turning_and_milling_use_the_same_removal_rate_as_the_rate_itself():
         efficiency=1,
     )
     assert power["cutting_power"] == pytest.approx(mill["power"], rel=1e-9)
+
+
+def test_forming_tap_hole_and_engagement_are_inverse():
+    size = {"major_diameter": "10 mm", "pitch": "1.5 mm"}
+    hole = run("Y-2302", **size, engagement=0.7)["hole_diameter"]
+    assert run("Y-2302", **size, hole_diameter=f"{hole!r} mm")["engagement"] == pytest.approx(0.7, rel=1e-9)
+
+
+def test_measurement_over_wires_is_inverse_for_any_wire():
+    for wire in ("1.35 mm", "1.443375 mm", "1.6 mm"):
+        over = run("Y-2310", pitch="2.5 mm", wire_diameter=wire, pitch_diameter="18.376 mm")["measurement"]
+        back = run("Y-2310", pitch="2.5 mm", wire_diameter=wire, measurement=f"{over!r} mm")
+        assert back["pitch_diameter"] == pytest.approx(18.376, rel=1e-9)
+
+
+def test_abrasive_jet_starts_from_the_water_jet():
+    data = {"pressure": "3000 bar", "orifice_diameter": "0.35 mm"}
+    water = run("Y-3303", **data)
+    cut = run(
+        "Y-3306",
+        **data,
+        abrasive_flow="0.3 kg/min",
+        specific_energy="13.6 J/mm**3",
+        kerf_width="1 mm",
+        traverse_speed="200 mm/min",
+    )
+    assert cut["jet_speed"] == pytest.approx(water["jet_speed"], rel=1e-9)
+    assert cut["abrasive_speed"] < cut["jet_speed"]
+
+
+def test_contact_length_is_the_same_in_both_grinding_calculations():
+    wheel = run("Y-3005", process="external", wheel_diameter="400 mm", work_diameter="80 mm", depth_of_cut="0.03 mm")
+    chip = run(
+        "Y-3003",
+        wheel_speed="35 m/s",
+        work_speed="15 m/min",
+        depth_of_cut="0.03 mm",
+        equivalent_diameter=f"{wheel['equivalent_diameter']!r} mm",
+        grain_density="2 1/mm**2",
+        shape_ratio=10,
+    )
+    assert chip["contact_length"] == pytest.approx(wheel["contact_length"], rel=1e-9)

@@ -27,6 +27,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank'
   | 'humidity-chart' | 'air-mixing' | 'air-coil' | 'evaporator-body' | 'evaporator-train' | 'mixed-crystallizer' | 'drying-curve' | 'wet-surface' | 'slab-diffusion' | 'dryer-balance' | 'crosscurrent-stages' | 'ternary-diagram' | 'leaching-tank'
   | 'chip-shear-plane' | 'merchant-circle' | 'edge-angle-cut' | 'turned-shaft' | 'tool-overhang' | 'boring-bar-cut' | 'milling-arc' | 'ball-nose-cut' | 'scallop-ridges' | 'speed-cost-curves' | 'spindle-torque'
+  | 'taper-work' | 'end-mill-beam' | 'drill-point' | 'countersink-cut' | 'tap-hole-thread' | 'thread-infeed' | 'three-wires' | 'broach-teeth' | 'hob-travel' | 'wheel-contact' | 'spark-pulses' | 'ecm-gap' | 'abrasive-jet'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
@@ -12562,5 +12563,75 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'scallop-ridges', title: 'Ridges between two paths',
     labels: { r: 'r', s: 's', h: 'h' },
     caption: 'Half the step over leaves a quarter of the ridge height.',
+  },
+  'mechanical/Y-2008': {
+    figure: 'taper-work', title: 'Bar with a taper',
+    labels: { D: 'D', d: 'd', l: 'l', L: 'L', a: 'α' },
+    caption: 'The compound slide is set to half of the taper angle. An offset tailstock tilts the whole length between the centres.',
+  },
+  'mechanical/Y-2110': {
+    figure: 'end-mill-beam', title: 'End mill as a stepped beam',
+    labels: { L1: 'L_1', L2: 'L_2', D1: 'D_1', D2: 'D_2', F: 'F', d: 'δ' },
+    caption: 'The fluted part is thinner and has less metal, so its length counts most.',
+  },
+  'mechanical/Y-2205': {
+    figure: 'drill-point', title: 'Travel of the drill',
+    labels: { D: 'D', L: 'L', p: 'p', U: 'U', A: 'A', s: 'σ' },
+    caption: 'The drill travels the depth of the hole, the length of its point, the approach and the overrun.',
+  },
+  'mechanical/Y-2210': {
+    figure: 'countersink-cut', title: 'Cone at the mouth of a hole',
+    labels: { D: 'D', d: 'd', h: 'h', zt: 'z_t', th: 'θ' },
+    caption: 'The machine is set by the depth of the tip, the drawing gives the diameter at the surface.',
+  },
+  'mechanical/Y-2301': {
+    figure: 'tap-hole-thread', title: 'Section of the tapped hole',
+    labels: { D: 'D', dh: 'd_h', P: 'P', D1: 'D_1' },
+    caption: 'A hole wider than the basic minor diameter leaves less than the full height of the thread.',
+  },
+  'mechanical/Y-2305': {
+    figure: 'thread-infeed', title: 'Groove cut in steps of equal area',
+    labels: { h: 'h', a1: 'a_1', an: 'a_N', al: 'α' },
+    caption: 'The groove gets wider as it gets deeper, so equal areas need smaller and smaller infeeds.',
+  },
+  'mechanical/Y-2310': {
+    figure: 'three-wires', title: 'Wires in the grooves',
+    labels: { M: 'M', d2: 'd_2', w: 'w', P: 'P' },
+    caption: 'Wires of the best size touch the flanks right at the pitch diameter. Then an error of the thread angle has the least effect.',
+  },
+  'mechanical/Y-2401': {
+    figure: 'broach-teeth', title: 'Teeth in the cut',
+    labels: { l: 'l', p: 'p', F: 'F' },
+    caption: 'The force depends on how many teeth are in the work at the same time.',
+  },
+  'mechanical/Y-2501': {
+    figure: 'hob-travel', title: 'Path of the hob',
+    labels: { A: 'A_1', b: 'b', U: 'U', D: 'D', h: 'h' },
+    caption: 'A larger hob needs a longer approach. Cutting several blanks at once spreads it over more gears.',
+  },
+  'mechanical/Y-3003': {
+    figure: 'wheel-contact', title: 'Wheel on flat work',
+    labels: { ds: 'd_e', ae: 'a_e', lc: 'l_c', vs: 'v_s', vw: 'v_w' },
+    caption: 'A grain cuts along the whole contact, so its chip is long and very thin.',
+  },
+  'mechanical/Y-3005': {
+    figure: 'wheel-contact', title: 'Wheel on flat work',
+    labels: { ds: 'd_s', ae: 'a_e', lc: 'l_c' },
+    caption: 'Outside grinding bends the work away and shortens the contact. Inside grinding does the opposite.',
+  },
+  'mechanical/Y-3201': {
+    figure: 'spark-pulses', title: 'Pulses over time',
+    labels: { U: 'U', I: 'I', ton: 't_on', toff: 't_off', tc: 't_c' },
+    caption: 'Longer pulses remove more with each spark and leave deeper craters.',
+  },
+  'mechanical/Y-3205': {
+    figure: 'ecm-gap', title: 'Tool and work',
+    labels: { vf: 'v_f', s: 's', A: 'A', I: 'I', U: 'U' },
+    caption: 'The gap sets itself: when it gets narrow the current rises and the work dissolves faster.',
+  },
+  'mechanical/Y-3306': {
+    figure: 'abrasive-jet', title: 'Cutting head and plate',
+    labels: { p: 'p', do: 'd_o', ma: 'm_a', vj: 'v_j', vf: 'v_f', h: 'h_t', w: 'w' },
+    caption: 'The power of the abrasive divided by kerf width and traverse speed gives the depth.',
   },
 };

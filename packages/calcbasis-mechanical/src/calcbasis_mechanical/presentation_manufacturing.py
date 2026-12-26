@@ -25,16 +25,52 @@ MANUFACTURING_GROUPS = {
         "name": "Turning and boring",
         "name_zh": "车削与镗削",
         "description": (
-            "Forces, power and time in turning, facing and parting, and the deflection of workpiece, tool "
-            "holder and boring bar."
+            "Forces, power and time in turning, facing and parting, tapers with compound slide or "
+            "tailstock offset, and the deflection of workpiece, tool holder and boring bar."
         ),
     },
     "milling": {
         "name": "Milling",
         "name_zh": "铣削",
         "description": (
-            "Chip thickness, power and torque of milling cutters, the effective diameter of ball nose "
-            "cutters, and the step over for a scallop height."
+            "Chip thickness, power, torque and time of milling, slab milling from force constants, the "
+            "effective diameter of ball nose cutters, the step over for a scallop height, and the "
+            "deflection of end mills."
+        ),
+    },
+    "drilling-threading": {
+        "name": "Drilling, tapping and threading",
+        "name_zh": "钻孔、攻丝与螺纹加工",
+        "description": (
+            "Torque, thrust, power and time of drilling, countersinks and spot drills, tap drills for "
+            "cutting and forming taps, infeed of turned threads, and the measurement of threads over "
+            "three wires."
+        ),
+    },
+    "gear-cutting-sawing": {
+        "name": "Gear cutting, broaching and sawing",
+        "name_zh": "齿轮加工、拉削与锯切",
+        "description": (
+            "Hobbing time with approach and overrun, dividing heads with simple and differential "
+            "indexing, pulling force and strength of broaches, and the time to saw off stock."
+        ),
+    },
+    "grinding": {
+        "name": "Grinding",
+        "name_zh": "磨削",
+        "description": (
+            "Wheel and work speed, time for surface, traverse and plunge grinding, chip thickness of a "
+            "grain, equivalent wheel diameter, power, forces and specific energy, and the stress in a "
+            "rotating wheel."
+        ),
+    },
+    "nontraditional-machining": {
+        "name": "Spark, electrochemical, jet and laser cutting",
+        "name_zh": "特种加工与热切割",
+        "description": (
+            "Pulse energy and removal rate of spark erosion, current, feed and gap of electrochemical "
+            "machining, speed and power of water jets, cutting depth with abrasive, laser cutting speed "
+            "from a heat balance, and the time to cut out plate parts."
         ),
     },
 }
@@ -47,6 +83,14 @@ MANUFACTURING_SYMBOLS = {
     "t_ch": r"t_{ch}",
     "v_co": r"v_{co}",
     "K_ch": r"K_{ch}",
+    "h_eq": r"h_{eq}",
+    "t_on": r"t_{on}",
+    "t_off": r"t_{off}",
+    "e_iso": r"e_{iso}",
+    "e_am": r"e_{am}",
+    "ΔU": r"\Delta U",
+    "Δφ": r"\Delta\varphi",
+    "Δφ_N": r"\Delta\varphi_N",
 }
 
 MANUFACTURING = {
@@ -381,6 +425,23 @@ MANUFACTURING = {
             r"f_1 = \frac{1}{2 \pi} \sqrt{\frac{k}{m_h + 0.2427\, m}}",
         ],
     },
+    "mechanical/Y-2008": {
+        "group": "turning-boring",
+        "slug": "y-2008-taper-turning-offset",
+        "featured_case": "Y-2008-V1",
+        "guidance": (
+            "Use this to set up a lathe without a taper attachment. The compound slide suits short steep "
+            "tapers, the tailstock offset long slender ones. Diameters and angles of a cone alone come "
+            "from mechanical/M-1018, standard tapers from mechanical/M-1021."
+        ),
+        "formulas_latex": [
+            r"C = \frac{D - d}{l}",
+            r"\alpha = \arctan \frac{D - d}{2 l}",
+            r"S = L \sin \alpha",
+            r"S_0 = \frac{L (D - d)}{2 l}",
+            r"s = \frac{l}{\cos \alpha}",
+        ],
+    },
     "mechanical/Y-2101": {
         "group": "milling",
         "slug": "y-2101-milling-chip-thickness",
@@ -414,6 +475,21 @@ MANUFACTURING = {
             r"P_m = \frac{P_c}{\eta}",
         ],
     },
+    "mechanical/Y-2104": {
+        "group": "milling",
+        "slug": "y-2104-slab-milling-force",
+        "featured_case": "Y-2104-V1",
+        "guidance": (
+            "Use this when a handbook gives milling forces as a power law with a constant and exponents. "
+            "With a specific cutting force from a tool maker use mechanical/Y-2103 instead."
+        ),
+        "formulas_latex": [
+            r"F_t = \frac{C_p}{\pi} \cdot \frac{B f_z^x a_e^y z}{D^q}",
+            r"M = \frac{F_t D}{2000}, \quad P = \frac{F_t v_c}{60000}",
+            r"P_m = \frac{P}{\eta}",
+            r"k_c = \frac{\pi D F_t}{B a_e f_z z}",
+        ],
+    },
     "mechanical/Y-2106": {
         "group": "milling",
         "slug": "y-2106-ball-nose-effective-diameter",
@@ -443,6 +519,434 @@ MANUFACTURING = {
             r"s = 4 \rho \arcsin \sqrt{\frac{h (2 r - h)}{4 (\rho + r)(\rho + h)}} \quad \text{(convex)}",
             r"s = 4 \rho \arcsin \sqrt{\frac{h (2 r - h)}{4 (\rho - r)(\rho - h)}} \quad \text{(concave)}",
             r"N = \left\lceil \frac{B}{s} \right\rceil",
+        ],
+    },
+    "mechanical/Y-2108": {
+        "group": "milling",
+        "slug": "y-2108-milling-time",
+        "featured_case": "Y-2108-V1",
+        "guidance": (
+            "Use this to estimate the time of a milling cut. The feed rate from teeth, feed per tooth and "
+            "spindle speed comes from mechanical/Y-1002. Teaching texts often take half the cutter "
+            "diameter as run-in for every case, which is too long for shallow side cuts."
+        ),
+        "formulas_latex": [
+            r"e_1 = \sqrt{a_e (D - a_e)} \quad \text{(side)}",
+            r"e_1 = \frac{D - \sqrt{D^2 - a_e^2}}{2} \quad \text{(centred)}",
+            r"L_t = L + e_1 + e_2 + c",
+            r"e_2 = 0 \ \text{(end of cut)}, \quad e_1 \ \text{(clear, side)}, \quad D - e_1 \ \text{(clear, centred)}",
+            r"t_1 = \frac{L_t}{v_f}, \quad t = N (t_1 + t_r)",
+        ],
+    },
+    "mechanical/Y-2110": {
+        "group": "milling",
+        "slug": "y-2110-end-mill-deflection",
+        "featured_case": "Y-2110-V1",
+        "guidance": (
+            "Use this to see how far an end mill is pushed off and to choose the overhang. The error left "
+            "on a wall is close to the deflection at the point where the tooth leaves the surface. The "
+            "deflection grows with the third power of the overhang."
+        ),
+        "formulas_latex": [
+            r"\delta = C \frac{F}{E} \left( \frac{L_1^3}{D_1^4} + \frac{L_2^3 - L_1^3}{D_2^4} \right)^N",
+            r"C = 7.93,\ 8.30,\ 9.05; \quad N = 0.974,\ 0.965,\ 0.950 \quad (z = 2, 3, 4)",
+            r"k = \frac{F}{\delta}, \quad F_{lim} = k\, \delta_{lim}",
+            r"r = \frac{3 \pi E \delta}{64 F \left( \frac{L_1^3}{D_1^4} + \frac{L_2^3 - L_1^3}{D_2^4} \right)}",
+        ],
+    },
+    "mechanical/Y-2201": {
+        "group": "drilling-threading",
+        "slug": "y-2201-drill-thrust-hardness",
+        "featured_case": "Y-2201-V1",
+        "guidance": (
+            "Use this to choose a machine or a clamp for drilling steel when only the hardness is known. "
+            "The torque turns the work, the thrust pushes it down. For cast iron use mechanical/Y-2202, "
+            "with a specific cutting force mechanical/Y-2204."
+        ),
+        "formulas_latex": [
+            r"M = \frac{K g \cdot 0.087\, HB\, f^{0.8} d^{1.8}}{1000}",
+            r"F_f = K g\, HB \left( 0.195 f^{0.8} d^{0.8} + 0.0022 d^2 \right)",
+            r"P = \frac{2 \pi n M}{60000}",
+        ],
+    },
+    "mechanical/Y-2202": {
+        "group": "drilling-threading",
+        "slug": "y-2202-drill-torque-range",
+        "featured_case": "Y-2202-V1",
+        "guidance": (
+            "Use this for a first check whether a machine can drill a hole. For steel of known hardness "
+            "mechanical/Y-2201 gives one value instead of a range."
+        ),
+        "formulas_latex": [
+            r"M = \frac{g\, C_1 d^x f^y}{1000}",
+            r"F = g\, C_2\, d f^w",
+            r"\text{steel: } C_1 = 35 \ldots 55,\ x = 2,\ y = 0.8 \ldots 0.6;\ C_2 = 85 \ldots 160,\ w = 0.7",
+            r"\text{cast iron: } C_1 = 20 \ldots 23,\ x = 1.9,\ y = 0.8;\ C_2 = 50,\ w = 0.8",
+        ],
+    },
+    "mechanical/Y-2204": {
+        "group": "drilling-threading",
+        "slug": "y-2204-drilling-power-torque",
+        "featured_case": "Y-2204-V1",
+        "guidance": (
+            "Use this when the tool maker gives a specific cutting force for the material. For steel of "
+            "known hardness mechanical/Y-2201 also gives the thrust."
+        ),
+        "formulas_latex": [
+            r"h = \frac{f}{z} \sin \frac{\sigma}{2}",
+            r"k_c = K k_{c1} h^{-m_c}",
+            r"M = \frac{k_c f \left( D^2 - d_0^2 \right)}{8000}",
+            r"P = \frac{2 \pi n M}{60000}, \quad P_m = \frac{P}{\eta}",
+            r"Q = \frac{\pi \left( D^2 - d_0^2 \right) f n}{4000}",
+        ],
+    },
+    "mechanical/Y-2205": {
+        "group": "drilling-threading",
+        "slug": "y-2205-drilling-time",
+        "featured_case": "Y-2205-V1",
+        "guidance": (
+            "Use this to estimate the time for holes or to find how deep the tip goes below a blind hole. "
+            "The spindle speed for a cutting speed alone comes from mechanical/Y-1001."
+        ),
+        "formulas_latex": [
+            r"p = \frac{D - d_0}{2 \tan (\sigma/2)}",
+            r"L_t = L + A + p + U \ \text{(through)}, \quad L + A + p \ \text{(blind)}",
+            r"t_1 = \frac{L_t}{n f}",
+            r"t = N (t_1 + t_r)",
+        ],
+    },
+    "mechanical/Y-2210": {
+        "group": "drilling-threading",
+        "slug": "y-2210-countersink-depth-diameter",
+        "featured_case": "Y-2210-V1",
+        "guidance": (
+            "Use this to program the depth of a chamfer or of a spot drill that also breaks the edge. Set "
+            "the tip depth in the program when the tool is measured at its tip, or the travel from the "
+            "edge when it is set by touching the hole."
+        ),
+        "formulas_latex": [
+            r"h = \frac{D - d}{2 \tan(\theta/2)}",
+            r"z_t = \frac{D - d_t}{2 \tan(\theta/2)}",
+            r"b = \frac{D - d}{2}, \quad a = \frac{b}{\sin(\theta/2)}",
+        ],
+    },
+    "mechanical/Y-2301": {
+        "group": "drilling-threading",
+        "slug": "y-2301-tap-drill-size",
+        "featured_case": "Y-2301-V1",
+        "guidance": (
+            "Use this to choose a tap drill or to judge a hole that came out too large. The two "
+            "percentages differ because American tables refer to a taller thread; diameter less pitch "
+            "gives 92 % on the ISO basis and 77 % on the American one. For taps that form the thread "
+            "without chips use mechanical/Y-2302."
+        ),
+        "formulas_latex": [
+            r"H = \frac{\sqrt{3}}{2} P",
+            r"d_h = D - 2 e h_f, \quad h_f = \frac{5}{8} H \ \text{(iso)}, \ \frac{3}{4} H \ \text{(american)}",
+            r"e_{iso} = \frac{D - d_h}{1.25 H}, \quad e_{am} = \frac{D - d_h}{1.5 H}",
+            r"d_s = D - P, \quad D_1 = D - 1.25 H",
+        ],
+    },
+    "mechanical/Y-2302": {
+        "group": "drilling-threading",
+        "slug": "y-2302-form-tap-hole",
+        "featured_case": "Y-2302-V1",
+        "guidance": (
+            "Use this to check a hole for a forming tap. The hole is larger than for a cutting tap, "
+            "because the metal flows inwards and builds up the crests.."
+        ),
+        "formulas_latex": [
+            r"D_f = D - 1.25\, e H, \quad H = \frac{\sqrt{3}}{2} P",
+            r"w(r) = \frac{P}{8} + \frac{D - 2 r}{\sqrt{3}}",
+            r"d_h^2 = D_f^2 + \frac{8}{P} \int_{D_f/2}^{D/2} r\, w(r)\, dr",
+        ],
+    },
+    "mechanical/Y-2305": {
+        "group": "drilling-threading",
+        "slug": "y-2305-threading-infeed-passes",
+        "featured_case": "Y-2305-V1",
+        "guidance": (
+            "Use this to program a threading cycle with falling infeed. Controls that work with a first "
+            "depth and an equal area follow the same rule. Ask for one pass after the other to get the "
+            "whole table."
+        ),
+        "formulas_latex": [
+            r"N = \left\lceil \left( \frac{h}{a_1} \right)^2 \right\rceil, \quad a_1 = \frac{h}{\sqrt{N}}",
+            r"h_i = h \sqrt{\frac{i}{N}}, \quad a_i = h_i - h_{i-1}",
+            r"A_p = \frac{h^2 \tan(\alpha/2)}{N}",
+            r"t = (N + N_s) \left( \frac{L}{P_h n} + t_r \right)",
+        ],
+    },
+    "mechanical/Y-2310": {
+        "group": "drilling-threading",
+        "slug": "y-2310-three-wire-measurement",
+        "featured_case": "Y-2310-V1",
+        "guidance": (
+            "Use this to check an external thread with three wires and a micrometer. The best wire makes "
+            "the result independent of errors of the flank angle. The limits of the pitch diameter of ISO "
+            "metric threads come from mechanical/B-57."
+        ),
+        "formulas_latex": [
+            r"w_b = \frac{P}{2 \cos(\alpha/2)}",
+            r"M = d_2 + w \left( 1 + \frac{1}{\sin(\alpha/2)} \right) - \frac{P}{2 \tan(\alpha/2)}",
+            r"e = \frac{w \cos^2(\alpha/2)}{2 \sin(\alpha/2)} - \frac{P}{4 \tan(\alpha/2)}",
+            r"\tan \psi = \frac{z_s P}{\pi d_2}",
+        ],
+    },
+    "mechanical/Y-2401": {
+        "group": "gear-cutting-sawing",
+        "slug": "y-2401-broaching-force-power",
+        "featured_case": "Y-2401-V1",
+        "guidance": (
+            "Use this to check whether a broaching machine can pull a broach and whether the broach "
+            "holds. The number of teeth in the cut is rounded up, because that is the largest number that "
+            "occurs during the stroke."
+        ),
+        "formulas_latex": [
+            r"z_e = \left\lceil \frac{l}{p} \right\rceil",
+            r"k_c = K k_{c1} h^{-m_c}",
+            r"F = z_e b h k_c, \quad P = \frac{F v_c}{60000}",
+            r"z_c = \left\lceil \frac{s}{h} \right\rceil, \quad L_z = (z_c + z_f) p, \quad t = \frac{L_z + l}{1000 v_c}",
+            r"\sigma = \frac{F}{A}",
+        ],
+    },
+    "mechanical/Y-2405": {
+        "group": "gear-cutting-sawing",
+        "slug": "y-2405-saw-cutting-time",
+        "featured_case": "Y-2405-V1",
+        "guidance": (
+            "Use this to plan sawing work. With the cutting rate from the blade maker the time follows "
+            "from the area. With chip load and pitch it follows from the feed; both ways give the same "
+            "result for a rectangle."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi b^2}{4} \ \text{(round)}, \quad \pi s (b - s) \ \text{(tube)}, \quad b h \ \text{(rectangle)}",
+            r"A_c = k A, \quad t_1 = \frac{A_c}{q}",
+            r"v_f = \frac{v_c f_z}{p}, \quad t_1 = \frac{H}{v_f}",
+            r"z_m = \frac{A_c}{H p}",
+            r"t = N (t_1 + t_r), \quad t_p = \frac{t}{N k}",
+        ],
+    },
+    "mechanical/Y-2501": {
+        "group": "gear-cutting-sawing",
+        "slug": "y-2501-gear-hobbing-time",
+        "featured_case": "Y-2501-V1",
+        "guidance": (
+            "Use this to estimate the time for hobbing a gear or a stack of gears. Give the three values "
+            "of the second cut for a roughing and a finishing pass."
+        ),
+        "formulas_latex": [
+            r"A = c + \sqrt{w \left( \frac{D + d_a - w}{\cos^2 \beta} - d_a \right)}",
+            r"w = h \ \text{(one cut)}; \quad h - h_2,\ \text{then } h_2 \ \text{(two cuts)}",
+            r"U = c + \frac{h_a \cos \beta \tan \eta}{\tan \alpha}, \quad \eta = |\beta \mp \gamma|",
+            r"L = N b + b_s + A + U",
+            r"n = \frac{1000 v_c}{\pi D}, \quad n_g = \frac{n k}{z}",
+            r"t = \sum \frac{z L}{n k f_a}, \quad t_g = \frac{t}{N}",
+        ],
+    },
+    "mechanical/Y-2507": {
+        "group": "gear-cutting-sawing",
+        "slug": "y-2507-dividing-head-indexing",
+        "featured_case": "Y-2507-V1",
+        "guidance": (
+            "Use this to set a dividing head. List the hole circles of the plates at hand. When no circle "
+            "works, try a trial number of divisions close by that they can do, and gear the plate for the "
+            "difference."
+        ),
+        "formulas_latex": [
+            r"T = \frac{R}{N} = \frac{R \varphi}{360^\circ}",
+            r"T \approx T_w + \frac{h}{n_h}",
+            r"\Delta \varphi = \frac{360^\circ}{R} \left( T_w + \frac{h}{n_h} - T \right)",
+            r"i = \frac{R (N_t - N)}{N_t} \quad \text{(differential, crank set for } N_t \text{)}",
+        ],
+    },
+    "mechanical/Y-3001": {
+        "group": "grinding",
+        "slug": "y-3001-grinding-wheel-speed-ratio",
+        "featured_case": "Y-3001-V1",
+        "guidance": (
+            "Use this to set the spindle of a grinder and to see how the speed falls as the wheel wears. "
+            "The stress in the wheel from the rotation comes from mechanical/Y-3010."
+        ),
+        "formulas_latex": [
+            r"v_s = \frac{\pi d_s n_s}{60000}",
+            r"v_w = \frac{\pi d_w n_w}{1000}",
+            r"q = \frac{60\, v_s}{v_w}",
+            r"n_{max} = \frac{60000\, v_{max}}{\pi d_s}",
+            r"v_{min} = v_s \frac{d_{min}}{d_s}",
+        ],
+    },
+    "mechanical/Y-3002": {
+        "group": "grinding",
+        "slug": "y-3002-grinding-time",
+        "featured_case": "Y-3002-V1",
+        "guidance": (
+            "Use this to estimate the time for a grinding job. For bores use traverse with the length of "
+            "the bore. The power for the removal rate comes from mechanical/Y-3007."
+        ),
+        "formulas_latex": [
+            r"N = \left\lceil \frac{s}{a_e} \right\rceil + N_s",
+            r"t_1 = \frac{(L + U)(b + b_s)}{1000\, v_w f_c} \quad \text{(surface)}",
+            r"t_1 = \frac{L + U}{n_w f_a} \quad \text{(traverse)}",
+            r"t_g = N t_1; \quad t_g = \frac{s}{v_r} + t_d \ \text{(plunge)}",
+            r"t = t_g + t_h",
+        ],
+    },
+    "mechanical/Y-3003": {
+        "group": "grinding",
+        "slug": "y-3003-grinding-chip-thickness",
+        "featured_case": "Y-3003-V1",
+        "guidance": (
+            "Use this to compare grinding settings: a thicker chip wears the wheel faster and leaves a "
+            "rougher surface, a thin one needs more energy per volume. For round work take the equivalent "
+            "diameter from mechanical/Y-3005."
+        ),
+        "formulas_latex": [
+            r"l_c = \sqrt{a_e d_e}",
+            r"h_m = \sqrt{\frac{4 v_w a_e}{C r v_s l_c}}",
+            r"h_{eq} = \frac{a_e v_w}{v_s}",
+            r"\lambda = \frac{l_c}{h_m}, \quad n_c = C v_s",
+        ],
+    },
+    "mechanical/Y-3005": {
+        "group": "grinding",
+        "slug": "y-3005-equivalent-wheel-diameter",
+        "featured_case": "Y-3005-V1",
+        "guidance": (
+            "Use this before calculations written for surface grinding, so that they also hold for shafts "
+            "and bores. A long contact, as in bores, makes heat and coolant supply harder."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{d_e} = \frac{1}{d_s} + \frac{1}{d_w} \ \text{(external)}, \quad \frac{1}{d_s} - \frac{1}{d_w} \ \text{(internal)}, \quad \frac{1}{d_s} \ \text{(flat)}",
+            r"l_c = \sqrt{a_e d_e}",
+            r"l_x = \frac{d_s \beta}{2}, \quad \text{from the triangle of the two centres}",
+        ],
+    },
+    "mechanical/Y-3007": {
+        "group": "grinding",
+        "slug": "y-3007-grinding-power-energy",
+        "featured_case": "Y-3007-V1",
+        "guidance": (
+            "Use this to size a grinding spindle, or to find the specific energy from a power reading and "
+            "apply it to other settings. The normal force shows how much a slender shaft is pushed off."
+        ),
+        "formulas_latex": [
+            r"Q_w = a_e v_w",
+            r"h_{eq} = \frac{Q_w}{v_s}",
+            r"P = e_c Q_w b, \quad P_m = \frac{P}{\eta}",
+            r"F_t = \frac{P}{v_s}, \quad F_n = \frac{F_t}{\mu}",
+        ],
+    },
+    "mechanical/Y-3010": {
+        "group": "grinding",
+        "slug": "y-3010-grinding-wheel-stress",
+        "featured_case": "Y-3010-V1",
+        "guidance": (
+            "Use this to understand how the stress in a wheel grows with the square of the speed and why "
+            "the bore is the critical place. For the spindle speed that belongs to a marked speed use "
+            "mechanical/Y-3001; for discs of other shape mechanical/M-7311."
+        ),
+        "formulas_latex": [
+            r"\sigma_t = \frac{\rho v_s^2}{4} \left( (3 + \nu) + (1 - \nu) \left( \frac{d_b}{d_s} \right)^2 \right)",
+            r"\sigma_r = \frac{3 + \nu}{8} \rho v_s^2 \left( 1 - \frac{d_b}{d_s} \right)^2",
+            r"\sigma_o = \frac{\rho v_s^2}{4} \left( (1 - \nu) + (3 + \nu) \left( \frac{d_b}{d_s} \right)^2 \right)",
+            r"v_b = v_s \sqrt{\frac{R_m}{\sigma_t}}",
+            r"S_v = \frac{v_b}{v_s}, \quad S_\sigma = \frac{R_m}{\sigma_t}",
+        ],
+    },
+    "mechanical/Y-3201": {
+        "group": "nontraditional-machining",
+        "slug": "y-3201-edm-spark-energy",
+        "featured_case": "Y-3201-V1",
+        "guidance": (
+            "Use this to compare settings of a spark erosion machine. Halving the energy of the spark "
+            "lowers the crater depth by only a fifth, so a fine surface costs much time."
+        ),
+        "formulas_latex": [
+            r"W = U I t_{on} \ \text{(pulse)}, \quad \frac{C U_c^2}{2} \ \text{(relaxation)}",
+            r"t_c = t_{on} + t_{off} \ \text{(pulse)}, \quad -R_c C \ln \left( 1 - \frac{U_c}{U_0} \right) \ \text{(relaxation)}",
+            r"f = \frac{1}{t_c}, \quad P = \lambda W f",
+            r"V_c = g W, \quad h_c = \left( \frac{3 V_c}{2 \pi} \right)^{1/3}",
+            r"Q = g P",
+        ],
+    },
+    "mechanical/Y-3205": {
+        "group": "nontraditional-machining",
+        "slug": "y-3205-electrochemical-removal-rate",
+        "featured_case": "Y-3205-V1",
+        "guidance": (
+            "Use this to find the current for a removal rate, or the feed rate that a power supply "
+            "allows. The gap does not depend on where the tool starts: it settles where the metal "
+            "dissolves as fast as the tool moves."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{E} = \sum \frac{w\, n_e}{M}",
+            r"Q = \frac{\eta I E}{F \rho}, \quad F = 96485\ \text{C/mol}",
+            r"v_f = \frac{Q}{A}, \quad J = \frac{I}{A}",
+            r"s = \frac{U - \Delta U}{\rho_e J}",
+        ],
+    },
+    "mechanical/Y-3303": {
+        "group": "nontraditional-machining",
+        "slug": "y-3303-water-jet-speed-power",
+        "featured_case": "Y-3303-V1",
+        "guidance": (
+            "Use this to size the pump for a water jet or to see which orifice a pump can feed. How deep "
+            "a jet with abrasive cuts comes from mechanical/Y-3306."
+        ),
+        "formulas_latex": [
+            r"p = i\, p_h",
+            r"v_j = \varphi \sqrt{\frac{2 p}{\rho}}",
+            r"q = N c_d \frac{\pi d_o^2}{4} \sqrt{\frac{2 p}{\rho}}",
+            r"P = p q, \quad P_m = \frac{P}{\eta}",
+            r"F = \rho q v_j",
+        ],
+    },
+    "mechanical/Y-3306": {
+        "group": "nontraditional-machining",
+        "slug": "y-3306-abrasive-waterjet-depth",
+        "featured_case": "Y-3306-V1",
+        "guidance": (
+            "Use this to carry a test cut over to another thickness, pressure or orifice: enter the test, "
+            "adjust the specific energy until the depth fits, then change the settings."
+        ),
+        "formulas_latex": [
+            r"v_j = \sqrt{\frac{2 p}{\rho}}, \quad m_w = \rho c_d \frac{\pi d_o^2}{4} v_j",
+            r"R = \frac{m_a}{m_w}, \quad v_a = \frac{\eta v_j}{1 + R}",
+            r"P_a = \frac{m_a v_a^2}{2}",
+            r"Q = \frac{\xi P_a}{u}",
+            r"h_t = \frac{Q}{w v_f}",
+        ],
+    },
+    "mechanical/Y-3401": {
+        "group": "nontraditional-machining",
+        "slug": "y-3401-laser-cutting-speed",
+        "featured_case": "Y-3401-V1",
+        "guidance": (
+            "Use this to see how speed changes with power and thickness, or fit the absorbed share to a "
+            "known cut and carry it over. The time for a whole plate comes from mechanical/Y-3406."
+        ),
+        "formulas_latex": [
+            r"e = \rho \left( c (T_m - T_0) + L_m + x_v L_v \right)",
+            r"P_u = (A P + P_r)(1 - q_l)",
+            r"v = \frac{P_u}{e t w}",
+            r"E_l = \frac{P}{v}",
+        ],
+    },
+    "mechanical/Y-3406": {
+        "group": "nontraditional-machining",
+        "slug": "y-3406-profile-cutting-time",
+        "featured_case": "Y-3406-V1",
+        "guidance": (
+            "Use this to estimate the time and machine cost of a nested plate. List each kind of contour "
+            "with its length and number: outlines and holes separately, because every hole needs its own "
+            "pierce."
+        ),
+        "formulas_latex": [
+            r"L = \sum n_i L_i, \quad n = \sum n_i",
+            r"t_c = \frac{L}{k v}",
+            r"t_1 = t_c + \frac{n t_p}{k} + \frac{L_r}{v_r}",
+            r"t = N (t_1 + t_w), \quad K = \frac{K_h t}{60}",
         ],
     },
 }

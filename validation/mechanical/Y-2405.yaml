@@ -1,0 +1,143 @@
+calculation: mechanical/Y-2405
+cases:
+- id: Y-2405-V1
+  title: Round bar of 200 mm at 40 cm² per minute
+  kind: hand_calculation
+  source: 314.159 cm² take 7.854 min; the blade sinks 25.46 mm/min.
+  inputs:
+    shape: round
+    width: 200 mm
+    cutting_rate: 40 cm**2/min
+    tooth_pitch: 8 mm
+    cuts: 10
+    time_between: 1 min
+  expect:
+    no_warnings: true
+    results:
+      cut_area:
+        value: 314.159265
+        unit: cm**2
+        rel_tol: 1.0e-06
+      time_per_cut:
+        value: 7.85398163
+        unit: min
+        rel_tol: 1.0e-06
+      total_time:
+        value: 88.5398163
+        unit: min
+        rel_tol: 1.0e-06
+      mean_feed:
+        value: 25.4647909
+        unit: mm/min
+        rel_tol: 1.0e-06
+      mean_teeth:
+        value: 19.6349541
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2405-V2
+  title: Rectangle from the chip load
+  kind: hand_calculation
+  source: 60 m/min over a pitch of 6 mm pass 10000 teeth a minute; at 0.005 mm each the blade sinks 50 mm/min.
+  inputs:
+    shape: rectangle
+    width: 100 mm
+    height: 150 mm
+    blade_speed: 60 m/min
+    tooth_pitch: 6 mm
+    chip_load: 0.005 mm
+  expect:
+    no_warnings: true
+    results:
+      mean_feed:
+        value: 50.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+      time_per_cut:
+        value: 3.0
+        unit: min
+        rel_tol: 1.0e-06
+      cutting_rate:
+        value: 50.0
+        unit: cm**2/min
+        rel_tol: 1.0e-06
+      mean_teeth:
+        value: 16.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2405-V3
+  title: Bundle of four tubes
+  kind: cross_check
+  source: Ring area as the difference of two circles.
+  inputs:
+    shape: tube
+    width: 60 mm
+    wall: 3 mm
+    pieces_at_once: 4
+    cutting_rate: 25 cm**2/min
+    tooth_pitch: 4 mm
+    cuts: 2
+    time_between: 0.5 min
+  expect:
+    no_warnings: true
+    results:
+      cut_area:
+        value: 21.4884938
+        unit: cm**2
+        rel_tol: 1.0e-06
+      time_per_piece:
+        value: 0.339884938
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2405-V4
+  title: Thin tube with a coarse blade
+  kind: hand_calculation
+  source: 'On average 94.2/(30·10) of a tooth pitch per wall: far fewer than three teeth.'
+  inputs:
+    shape: tube
+    width: 30 mm
+    wall: 1 mm
+    cutting_rate: 10 cm**2/min
+    tooth_pitch: 10 mm
+  expect:
+    warnings:
+    - few_teeth
+    results:
+      mean_teeth:
+        value: 0.30368729
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2405-B1
+  title: Tube with a wall of half its diameter
+  kind: boundary
+  source: It is a solid bar.
+  inputs:
+    shape: tube
+    width: 50 mm
+    wall: 25 mm
+    cutting_rate: 20 cm**2/min
+  expect:
+    no_warnings: true
+    results:
+      cut_area:
+        value: 19.6349541
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: Y-2405-R1
+  title: Area without a height
+  kind: reject
+  source: The chip load gives a feed, and that needs the height of the section.
+  inputs:
+    shape: area
+    area: 2000 mm**2
+    blade_speed: 60 m/min
+    tooth_pitch: 6 mm
+    chip_load: 0.005 mm
+  expect_error: out_of_scope
+- id: Y-2405-R2
+  title: Neither rate nor chip load
+  kind: reject
+  source: Nothing says how fast the blade cuts.
+  inputs:
+    shape: round
+    width: 50 mm
+  expect_error: missing_input

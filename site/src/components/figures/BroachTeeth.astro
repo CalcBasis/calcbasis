@@ -1,0 +1,16 @@
+---
+/** A broach in a hole, one side. Slots: h (rise per tooth), p (pitch of the teeth), l (length of cut), F (pulling force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Each tooth stands a little higher than the one before it and takes a thin chip. Several teeth cut at the same time.">
+  <Defs />
+  <rect x="150" y="52" width="180" height="86" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <path d="M40 220 V170 L60 150 L82 150 C86 178 108 184 130 147 L152 147 C156 175 178 181 200 144 L222 144 C226 172 248 178 270 141 L292 141 C296 169 318 175 340 138 L362 138 C366 166 388 172 410 135  L432 135 V220 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M150 48 V26 M330 48 V26 M200 146 V256 M270 143 V256" /><line x1="152" y1="32" x2="328" y2="32" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="202" y1="250" x2="268" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="36" y1="200" x2="4" y2="200" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.l} x={240} y={26} anchor="middle" /><Sym s={l.p} x={235} y={244} anchor="middle" /><Sym s={l.F} x={22} y={190} anchor="middle" /></g>
+  <g class="note"><text x="240" y="96" text-anchor="middle">work</text><text x="350" y="206" text-anchor="middle">broach</text></g>
+</svg>

@@ -10,7 +10,7 @@ import math
 
 from calcbasis import CalcError, Param, Source
 
-from ..unitops._common import one_of, positive, scope_error  # noqa: F401
+from ..unitops._common import bisect, one_of, positive, scope_error  # noqa: F401
 
 NPTEL_TITLE = "NPTEL course 112105127, Manufacturing Processes II"
 NPTEL_URL = "https://archive.nptel.ac.in/content/storage2/courses/112105127/pdf/LM-{}.pdf"
@@ -215,3 +215,110 @@ def milling_arc(calc_id: str, v) -> tuple[float, float]:
         return 2.0 * math.asin(share), 1.0
     arc = 2.0 * math.asin(math.sqrt(share))
     return arc, math.sin(arc) if arc < math.pi / 2.0 else 1.0
+
+
+NPTEL_DRILL = _nptel(
+    9,
+    "analytical and experimental determination of cutting forces",
+    "Equations 9.41 to 9.47 and table 9.1",
+    "Read on the page itself for the forces in drilling and plain milling. The lesson gives them in kgf and mm.",
+)
+NPTEL_DRILL_TIME = _nptel(
+    25,
+    "estimation of machining time",
+    "Equations 4.9.8, 4.9.9 and 4.9.13 with their examples",
+    "Read for the time of drilling and plain milling; the examples are used as verification cases.",
+)
+NPTEL_GRIND = _nptel(
+    27,
+    "grinding",
+    "Section 27.8.2",
+    "Read for the length of the chip and for the balance between the chips and the metal removed.",
+)
+NPTEL_JET = _nptel(
+    37,
+    "water jet and abrasive water jet machining",
+    "Equations for jet speed, flow, power and depth of penetration, problems 1 to 4",
+    "Read on the page itself. Problems 1 to 3 are used as verification cases. The depth in problem 4, 77.6 mm, does "
+    "not follow from the equation of the lesson, which gives 61 mm with the same numbers, and is not used.",
+)
+NPTEL_ECM = _nptel(
+    38,
+    "electrochemical machining",
+    "Equations for the removal rate of metals and alloys and for the steady gap, problems 1 to 3",
+    "Read for the equations; problem 1 is used as a verification case. The voltage printed for problem 3, 8.73 V, "
+    "does not follow from its own last equation, which gives 13.73 V.",
+)
+NPTEL_EDM = _nptel(
+    39,
+    "electro discharge machining",
+    "Section 7 on material removal and section 9 on relaxation generators, problems 1 to 4",
+    "Read for spark energy, removal rate and crater depth. The charging time of the lesson divides by the logarithm; "
+    "the solution of the circuit multiplies by it, and that is used here.",
+)
+SHAW_MALKIN = Source(
+    title="Review of grinding fundamentals, CIRP Annals (accepted manuscript)",
+    publisher="NSF Public Access Repository",
+    license_status="method_cited",
+    section="Equations 1 to 3 and 6, equivalent wheel diameter",
+    url="https://par.nsf.gov/servlets/purl/10636866",
+    note="Read as extracted text for specific energy, contact length, chip thickness and equivalent chip thickness. "
+    "The chip thickness was derived again here from the volume of the chips.",
+)
+KIVANC = Source(
+    title="Structural modeling of end mills for form error and stability analysis",
+    publisher="E. B. Kivanc and E. Budak, Sabanci University",
+    year=2004,
+    license_status="method_cited",
+    section="Simplified deflection equation, constants for 2, 3 and 4 flutes, and the table of deflections",
+    url="https://research.sabanciuniv.edu/id/eprint/361/",
+    note="Read as extracted text in the paper and in the thesis behind it. The equation was checked against the "
+    "table: for the six tools of high speed steel it lies within 5 % of the beam model with 200 GPa.",
+)
+ENDOY = Source(
+    title="Estimating hobbing times",
+    publisher="Gear Technology, July/August 1989, R. Endoy",
+    year=1989,
+    license_status="method_cited",
+    section="Equations 1 to 7 and examples 1 and 2",
+    url="https://ik.imagekit.io/agmamedia/gt/issues/0789x/endoy.pdf",
+    note="Read on the page itself. Example 1 is used as a verification case.",
+)
+RED_SEAL = Source(
+    title="Machinist formulas and reference tables",
+    publisher="Red Seal Program, Canada",
+    license_status="method_cited",
+    section="Tap drill size, three wire method",
+    url="https://www.red-seal.ca/_conf/assets/custom/docms/machinist/formulas.pdf",
+    note="Read as extracted text for the tap drill (diameter less pitch) and the three wire formulas for 60° threads.",
+)
+THREAD = _own(
+    "Geometry of a symmetrical thread", "Flanks, pitch line and truncation follow from the angle and the pitch."
+)
+VOLUME = _own(
+    "Constant volume of the thread formed", "The metal pressed out of the grooves fills the crests; none is lost."
+)
+INDEXING = _own("Gear ratio of a dividing head", "The spindle turns once for a fixed number of turns of the crank.")
+DISC = _own(
+    "Elastic stress in a rotating disc",
+    "Thin disc of constant thickness with a free bore; the hoop stress is largest at the bore.",
+)
+HEAT = _own("Heat balance of a melting cut", "The absorbed power heats and melts the kerf; losses are a given share.")
+
+GRAVITY = 9.80665
+
+
+def cot(angle: float) -> float:
+    return math.cos(angle) / math.sin(angle)
+
+
+def whole_up(x: float) -> int:
+    """Round up, forgiving rounding errors, so that 6.000000001 stays 6."""
+    return max(1, math.ceil(x * (1.0 - 1e-9)))
+
+
+def many(calc_id: str, x: float, what: str) -> int:
+    """Round up a count and refuse absurd numbers."""
+    if x > 1.0e9:
+        raise scope_error(calc_id, f"this needs more than a thousand million {what}.", "Check the inputs.")
+    return whole_up(x)

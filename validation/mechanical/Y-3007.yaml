@@ -1,0 +1,111 @@
+calculation: mechanical/Y-3007
+cases:
+- id: Y-3007-V1
+  title: Surface grinding, 20 mm wide
+  kind: hand_calculation
+  source: 0.02 mm at 15 m/min is 5 mm³/s per mm; 100 mm³/s at 40 J/mm³ make 4 kW and 133.3 N at 30 m/s.
+  inputs:
+    width: 20 mm
+    wheel_speed: 30 m/s
+    depth_of_cut: 0.02 mm
+    work_speed: 15 m/min
+    specific_energy: 40 J/mm**3
+    force_ratio: 0.4
+    efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      specific_rate:
+        value: 5.0
+        unit: mm**3/s/mm
+        rel_tol: 1.0e-06
+      equivalent_thickness:
+        value: 0.166666667
+        unit: µm
+        rel_tol: 1.0e-06
+      power:
+        value: 4.0
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 5.0
+        unit: kW
+        rel_tol: 1.0e-06
+      tangential_force:
+        value: 133.333333
+        unit: N
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 333.333333
+        unit: N
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 6.0
+        unit: cm**3/min
+        rel_tol: 1.0e-06
+- id: Y-3007-V2
+  title: Energy from a power reading
+  kind: hand_calculation
+  source: '3 kW for 2 mm³/s per mm over 25 mm: 60 J/mm³.'
+  inputs:
+    width: 25 mm
+    wheel_speed: 45 m/s
+    specific_rate: 2 mm**3/s/mm
+    measured_power: 3 kW
+  expect:
+    no_warnings: true
+    results:
+      specific_energy:
+        value: 60.0
+        unit: J/mm**3
+        rel_tol: 1.0e-06
+      tangential_force:
+        value: 66.6666667
+        unit: N
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 3.0
+        unit: cm**3/min
+        rel_tol: 1.0e-06
+- id: Y-3007-B1
+  title: Efficiency 1
+  kind: boundary
+  source: Motor and wheel power are the same.
+  inputs:
+    width: 10 mm
+    wheel_speed: 30 m/s
+    specific_rate: 1 mm**3/s/mm
+    specific_energy: 30 J/mm**3
+    efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 0.3
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 0.3
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-3007-R1
+  title: Depth without a work speed
+  kind: reject
+  source: The removal rate cannot be found.
+  inputs:
+    width: 10 mm
+    wheel_speed: 30 m/s
+    depth_of_cut: 0.02 mm
+    specific_energy: 30 J/mm**3
+  expect_error: missing_input
+- id: Y-3007-R2
+  title: Energy and power given
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    width: 10 mm
+    wheel_speed: 30 m/s
+    specific_rate: 1 mm**3/s/mm
+    specific_energy: 30 J/mm**3
+    measured_power: 1 kW
+  expect_error: invalid_value

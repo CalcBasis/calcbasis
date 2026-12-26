@@ -766,7 +766,7 @@ compression from test data or in small steps with an equation of state, and the 
 </details>
 
 <details>
-<summary><b>🛠️ Machining and manufacturing</b> · 25 open, more being added</summary>
+<summary><b>🛠️ Machining and manufacturing</b> · 54 open, more being added</summary>
 
 <br>
 
@@ -774,14 +774,21 @@ compression from test data or in small steps with an equation of state, and the 
 | --- | ---: |
 | [Cutting speed, force and power](https://calcbasis.com/calculations/mechanical/cutting-basics/) | 10 |
 | [Tool life and cutting economics](https://calcbasis.com/calculations/mechanical/tool-life/) | 5 |
-| [Turning and boring](https://calcbasis.com/calculations/mechanical/turning-boring/) | 6 |
-| [Milling](https://calcbasis.com/calculations/mechanical/milling/) | 4 |
+| [Turning and boring](https://calcbasis.com/calculations/mechanical/turning-boring/) | 7 |
+| [Milling](https://calcbasis.com/calculations/mechanical/milling/) | 7 |
+| [Drilling, tapping and threading](https://calcbasis.com/calculations/mechanical/drilling-threading/) | 9 |
+| [Gear cutting, broaching and sawing](https://calcbasis.com/calculations/mechanical/gear-cutting-sawing/) | 4 |
+| [Grinding](https://calcbasis.com/calculations/mechanical/grinding/) | 6 |
+| [Spark, electrochemical, jet and laser cutting](https://calcbasis.com/calculations/mechanical/nontraditional-machining/) | 6 |
 
 Spindle speed, feed and removal rate, torque and power against the limits of a spindle. Chip ratio and shear angle,
 Merchant's circle, cutting force from shear strength or hardness and from the specific cutting force. Cutting
 temperature, Taylor tool life from tests, the cheapest and the fastest cutting speed, tool cost per piece. Turning:
 three forces, time with several passes, facing at constant surface speed, bending of the work, the tool holder and the
-boring bar. Milling: chip thinning, power and torque, ball nose cutters and scallop height.
+boring bar, tapers. Milling: chip thinning, power and torque, time, ball nose cutters, scallop height, deflection of end
+mills. Drilling torque, thrust and time, tap drills, thread infeed, measurement over wires. Broaching, sawing, hobbing
+and dividing heads. Grinding: chip thickness, time, power, bursting speed. Spark erosion, electrochemical machining,
+water jets, laser cutting and profile cutting.
 
 </details>
 
