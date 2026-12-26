@@ -106,6 +106,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     x4001_packing_holdup,
     x4002_loading_and_flooding,
     x4003_packing_pressure_drop,
+    x4005_wallis_flooding,
     x4009_packing_methods_compared,
     x4010_multiple_bed_pressure,
     x4011_packing_operating_range,
