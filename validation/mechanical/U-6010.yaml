@@ -1,0 +1,136 @@
+calculation: mechanical/U-6010
+cases:
+- id: U-6010-V1
+  title: Sphere, first order, modulus 3
+  kind: cross_check
+  source: Slope of ln η over ln φ by differences.
+  inputs:
+    modulus: 3
+    activation_energy: 100 kJ/mol
+    diffusion_energy: 10 kJ/mol
+  expect:
+    warnings:
+    - diffusion_rules
+    results:
+      effectiveness:
+        value: 0.67163649
+        unit: '1'
+        rel_tol: 1.0e-06
+      sensitivity:
+        value: -0.548207546
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_apparent:
+        value: 75.3306604
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      order_apparent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_effect:
+        value: 1.30464837
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6010-V2
+  title: Slab, second order, modulus 2
+  kind: cross_check
+  source: Boundary value problem solved with scipy (solve_bvp), slope by differences.
+  inputs:
+    modulus: 2
+    shape: slab
+    order: 2
+    measured_energy: 60 kJ/mol
+  expect:
+    warnings:
+    - diffusion_rules
+    results:
+      effectiveness:
+        value: 0.390007585
+        unit: '1'
+        rel_tol: 1.0e-06
+      sensitivity:
+        value: -0.874154122
+        unit: '1'
+        rel_tol: 1.0e-05
+      order_apparent:
+        value: 1.56292294
+        unit: '1'
+        rel_tol: 1.0e-05
+      energy_true:
+        value: 106.586525
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+- id: U-6010-V3
+  title: Cylinder, modulus 1
+  kind: cross_check
+  source: Bessel functions of scipy.
+  inputs:
+    modulus: 1
+    shape: cylinder
+    activation_energy: 80 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      effectiveness:
+        value: 0.892779932
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_apparent:
+        value: 71.7521504
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: U-6010-B1
+  title: Very large modulus
+  kind: boundary
+  source: Half of the activation energy; order 2 looks like 1.5.
+  inputs:
+    modulus: 1000000.0
+    order: 2
+    activation_energy: 100 kJ/mol
+  expect:
+    warnings:
+    - diffusion_rules
+    results:
+      energy_apparent:
+        value: 50.0
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+      order_apparent:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: U-6010-B2
+  title: Very small modulus
+  kind: boundary
+  source: No effect of the diffusion.
+  inputs:
+    modulus: 0.001
+    activation_energy: 100 kJ/mol
+  expect:
+    results:
+      energy_apparent:
+        value: 100.0
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6010-R1
+  title: Both energies
+  kind: reject
+  source: One of them follows.
+  inputs:
+    modulus: 3
+    activation_energy: 100 kJ/mol
+    measured_energy: 60 kJ/mol
+  expect_error: invalid_value
+- id: U-6010-R2
+  title: Order 0.5
+  kind: reject
+  source: Orders between 0 and 1 are not covered.
+  inputs:
+    modulus: 3
+    order: 0.5
+  expect_error: out_of_scope

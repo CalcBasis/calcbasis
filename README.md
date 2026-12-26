@@ -656,17 +656,21 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 Stoichiometry: conversion, yield and selectivity, limiting reactant, composition with change of volume, several
 reactions at once, recycle with purge, raw material for a yearly output. Heat and equilibrium: heat of reaction and
 equilibrium constants from the NASA gas data, adiabatic temperature rise, equilibrium conversion, water-gas shift.
-Rates: Arrhenius equation, order from tests, units of rate constants, half-life, adsorption on a catalyst, loss of
-activity, approach to equilibrium, space velocity. Reactors: batch, semi-batch, stirred tanks alone and in series, plug
-flow also for gases that swell, sizes from measured rates, tubes, packed beds with pressure drop, series and parallel
-reactions. Temperature: cooling duty, adiabatic and cooled reactors, several steady states, beds with cooling in
-between, dosing limited by the cooling, reflux cooling, scale-up. Real reactors: tracer tests with a pulse or a step,
-residence time distribution, tanks in series, axial dispersion. Catalyst particles: effective diffusivity, Thiele
-modulus and effectiveness factor, Weisz-Prater and Mears criteria, mass transfer, proportions of a bed. Safety: highest
-temperature after loss of cooling, time to maximum rate, time left to act, quench. Waste gas and water: SCR and SNCR
-against NOx, thermal and catalytic incinerators, explosive limit of waste gas, disinfection contact time. Shrinking core model, slurry reactors, hydrogenation.
-Polymers: Carothers equation, radical polymerization, copolymer composition, heat. Electrolysis: law of Faraday,
-limiting current, size of a plant. Critical temperature and size by Semenov and Frank-Kamenetskii, phi factor.
+Rates: Arrhenius equation, order from tests with one or several reactants, units of rate constants, half-life,
+adsorption on a catalyst, loss of activity, approach to equilibrium, space velocity. Reactors: batch and its best time,
+semi-batch, stirred tanks alone and in series with their best sizes, start-up, plug flow also for gases that swell,
+laminar flow, recycle, sizes from measured rates, tubes, packed beds with pressure drop, series and parallel reactions.
+Temperature: cooling duty, adiabatic and cooled reactors, several steady states and their stability, beds with cooling
+or cold gas in between, best temperature, dosing limited by the cooling, reflux and loop cooling, scale-up. Real
+reactors: tracer tests with a pulse or a step, residence time distribution, tanks in series, axial dispersion, bypass
+and dead zones. Catalyst particles: effective diffusivity, Thiele modulus and effectiveness factor, apparent activation
+energy, Weisz-Prater and Mears criteria, mass transfer, proportions of a bed, coke burn-off. Solids and slurries:
+shrinking core and shrinking particle, mixed sizes, bubbles in fluidized beds, slurry reactors, hydrogenation. Safety:
+highest temperature after loss of cooling, time to maximum rate, severity grades and hazard classes, critical
+temperature and size by Semenov and Frank-Kamenetskii, phi factor, time left to act, quench and quench tank. Waste gas
+and water: SCR and SNCR against NOx, thermal and catalytic incinerators, explosive limit of waste gas, disinfection
+contact time. Polymers: Carothers equation, gel point, radical polymerization, initiator half-life, copolymer
+composition, heat. Electrolysis: law of Faraday, limiting current, recirculated tank, cell voltage, size of a plant.
 
 </details>
 

@@ -206,3 +206,14 @@ def fit_line(x: list[float], y: list[float]) -> tuple[float, float, float]:
     slope = sum((a - mx) * (b - my) for a, b in zip(x, y, strict=True)) / sxx
     rest = sum((b - my - slope * (a - mx)) ** 2 for a, b in zip(x, y, strict=True))
     return slope, my - slope * mx, 1.0 - rest / syy if syy > 0.0 else 0.0
+
+
+HEBEI = Source(
+    title="DB13/T 5617-2022, Guidelines for the safety risk assessment of fine chemical reactions (local standard)",
+    publisher="Market Supervision Administration of Hebei Province",
+    license_status="method_cited",
+    section="Tables 1 to 4",
+    url="https://img67.huajx.com/4/20220920/637992838133637193818.pdf",
+    note="Read as extracted text for the grades in tables 1 to 4. The risk matrix of figure 1 is a picture and was not "
+    "read.",
+)

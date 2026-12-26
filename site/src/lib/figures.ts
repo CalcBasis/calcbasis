@@ -51,6 +51,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'bubble-bed' | 'runaway-grades' | 'hazard-ladders' | 'shrinking-sphere' | 'mixed-sizes' | 'coke-burning-bed' | 'batch-tangent' | 'unequal-tanks' | 'start-up-curve' | 'laminar-tube' | 'tube-with-recycle' | 'bypass-tank' | 'swinging-reactor' | 'outer-cooler' | 'cold-shot-beds' | 'best-temperature' | 'bent-arrhenius' | 'dump-tank' | 'branched-net' | 'cell-with-tank' | 'voltage-stack'
   | 'core-in-ash' | 'gas-to-catalyst' | 'hydrogen-autoclave' | 'dosing-peak' | 'adiabatic-bomb' | 'heat-balance-tangent' | 'hot-centre' | 'step-growth' | 'radical-chain' | 'copolymer-curve' | 'polymer-kettle' | 'electrolysis-cell' | 'plate-channel' | 'cell-stack'
   | 'gas-heat-curve' | 'enthalpy-levels' | 'kirchhoff-square' | 'insulated-reactor' | 'rise-bar' | 'vant-hoff-line' | 'gibbs-valley' | 'adiabatic-equilibrium' | 'shift-bed' | 'rate-units' | 'rate-order-line' | 'integral-line' | 'surface-sites' | 'activity-decay' | 'competing-paths' | 'jacketed-tank' | 'insulated-tank' | 'heat-curves' | 'hot-batch' | 'dosed-cooling' | 'reflux-condenser' | 'scale-up-vessels' | 'hot-tube' | 'bed-staircase'
   | 'reactor-balance' | 'limiting-bars' | 'mole-change' | 'reactor-loop' | 'yield-chain' | 'arrhenius-hill' | 'arrhenius-plot' | 'decay-halves' | 'two-way-rates' | 'catalyst-hours' | 'batch-reactor' | 'semi-batch-dosing' | 'series-reaction' | 'stirred-flow' | 'stirred-row' | 'plug-flow-tube' | 'swelling-flow' | 'inverse-rate' | 'rate-table' | 'tube-bundle-reactor' | 'pressure-bed' | 'tracer-pulse' | 'tracer-step' | 'ideal-ages' | 'tank-model' | 'axial-spread' | 'taylor-tube'
@@ -7303,6 +7304,126 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'cell-stack', title: 'Cells in series with a rectifier',
     labels: { N: 'N_s', A: 'A_c', U: 'U_l', I: 'I_l', P: 'P_g' },
     caption: 'Drawn for one line.',
+  },
+  'mechanical/U-2103': {
+    figure: 'rate-order-line', title: 'Rates against one concentration',
+    labels: { n: 'a', k: 'k', r2: 'r_2' },
+    caption: 'Drawn for one reactant; the others have lines of their own.',
+  },
+  'mechanical/U-2104': {
+    figure: 'rate-order-line', title: 'Rates from the steady states',
+    labels: { n: 'n', k: 'k', r2: 'r_2' },
+    caption: 'Each point is one steady state of the reactor.',
+  },
+  'mechanical/U-3004': {
+    figure: 'batch-tangent', title: 'When to stop a batch',
+    labels: { ti: 't_i', t: 't_1', X: 'X_1' },
+    caption: 'A longer idle time moves the point to the right.',
+  },
+  'mechanical/U-3103': {
+    figure: 'unequal-tanks', title: 'Two tanks of different size',
+    labels: { q: 'q', t1: 'τ_1', t2: 'τ_2', y1: 'y_1', X: 'X' },
+    caption: 'Drawn for an order above 1.',
+  },
+  'mechanical/U-3105': {
+    figure: 'start-up-curve', title: 'Concentration after the start',
+    labels: { Cs: 'C_s', Ce: 'C_e', tf: 't_f', Ct: 'C_t' },
+    caption: 'Drawn for a tank filled with solvent.',
+  },
+  'mechanical/U-3207': {
+    figure: 'laminar-tube', title: 'Laminar flow in a reactor tube',
+    labels: { q: 'q', Xc: 'X_c', X: 'X', tau: 'τ' },
+    caption: 'The velocity in the middle is twice the mean.',
+  },
+  'mechanical/U-3303': {
+    figure: 'tube-with-recycle', title: 'Tubular reactor with recycle',
+    labels: { q: 'q', Xi: 'X_i', tau: 'τ', X: 'X', R: 'R' },
+    caption: 'The recycle leaves the composition of the outlet as it is.',
+  },
+  'mechanical/U-4108': {
+    figure: 'bypass-tank', title: 'Bypass and dead zone',
+    labels: { b: 'β', a: 'α', Xm: 'X_m', X: 'X_r' },
+    caption: 'Dashed: the part of the flow that passes by.',
+  },
+  'mechanical/U-5005': {
+    figure: 'swinging-reactor', title: 'After a small disturbance',
+    labels: { t: 't', tp: 't_p' },
+    caption: 'Blue: stable. Red: unstable.',
+  },
+  'mechanical/U-5013': {
+    figure: 'outer-cooler', title: 'Cooling by an external loop',
+    labels: { tr: 't_r', qu: 'q_u', tb: 't_b', t1: 't_1', t2: 't_2', A: 'A_h', V: 'V' },
+    caption: 'Drawn for counterflow.',
+  },
+  'mechanical/U-5105': {
+    figure: 'cold-shot-beds', title: 'Cold gas between two beds',
+    labels: { Fb: 'F_b', tb: 't_b', Fc: 'F_c', tn: 't_n', to: 't_o' },
+    caption: 'The feed splits into the main flow and the cold gas.',
+  },
+  'mechanical/U-5106': {
+    figure: 'best-temperature', title: 'Rate at one conversion',
+    labels: { to: 't_o', te: 't_e', r: 'r_o' },
+    caption: 'At the equilibrium temperature the rate is zero.',
+  },
+  'mechanical/U-6010': {
+    figure: 'bent-arrhenius', title: 'Rate and temperature with pore diffusion',
+    labels: { E: 'E', Ea: 'E_a' },
+    caption: 'Dashed: the rate without the resistance of the pores.',
+  },
+  'mechanical/U-6110': {
+    figure: 'coke-burning-bed', title: 'Burning the coke off a bed',
+    labels: { tg: 't_g', y: 'y_O2', to: 't_o', mK: 'm_K' },
+    caption: 'More oxygen makes the zone hotter.',
+  },
+  'mechanical/U-6201': {
+    figure: 'bubble-bed', title: 'Bubbles in a fluidized bed',
+    labels: { u0: 'u_0', db: 'd_b', ub: 'u_b', D: 'D_t', h: 'h', us: 'u_s' },
+    caption: 'Between the bubbles the solids sink.',
+  },
+  'mechanical/U-6304': {
+    figure: 'shrinking-sphere', title: 'A particle that dissolves',
+    labels: { d0: 'd_0', d: 'd', D: 'D_f', k: 'k_s', t: 'θ' },
+    caption: 'Small particles vanish ever faster.',
+  },
+  'mechanical/U-6306': {
+    figure: 'mixed-sizes', title: 'Particles of several sizes after the same time',
+    labels: { Xl: 'X_l', t: 'θ', X: 'X_m' },
+    caption: 'Dark: the core that has not reacted yet.',
+  },
+  'mechanical/U-8001': {
+    figure: 'runaway-grades', title: 'Temperature in a runaway',
+    labels: { d: 'Δ t_ad', th: 'θ_m' },
+    caption: 'Drawn without any heat loss.',
+  },
+  'mechanical/U-8005': {
+    figure: 'hazard-ladders', title: 'Five classes by the order of four temperatures',
+    labels: { tp: 't_p', ts: 't_s', tm: 't_m', td: 't_24' },
+    caption: 'Arrow: from the process temperature to the highest temperature of the wanted reaction.',
+  },
+  'mechanical/U-8206': {
+    figure: 'dump-tank', title: 'Emptying a reactor into cold liquid',
+    labels: { me: 'm_e', te: 't_e', mq: 'm_q', tx: 't_x', VT: 'V_T' },
+    caption: 'The pipe ends well below the surface.',
+  },
+  'mechanical/U-9003': {
+    figure: 'branched-net', title: 'Net of monomers with three groups',
+    labels: { fA: 'f_A', p: 'p_c' },
+    caption: 'Dashed: the net goes on.',
+  },
+  'mechanical/U-9006': {
+    figure: 'decay-halves', title: 'Initiator left over the time',
+    labels: { c0: 'I_0', t1: 'θ_h', tx: 'θ_t', c: 'f_I' },
+    caption: 'After each half-life half of the rest is gone.',
+  },
+  'mechanical/U-9104': {
+    figure: 'cell-with-tank', title: 'Cell with a recirculated tank',
+    labels: { C: 'C', V: 'V', q: 'q', Xp: 'X_p', I: 'I_0', A: 'A' },
+    caption: 'The tank holds nearly all of the solution.',
+  },
+  'mechanical/U-9106': {
+    figure: 'voltage-stack', title: 'Parts of the cell voltage',
+    labels: { Ur: 'U_r', ea: 'η_a', ec: 'η_c', Uo: 'U_o', Uk: 'U_k', U: 'U_c', Uh: 'U_h' },
+    caption: 'Drawn for a cell that must be cooled.',
   },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',
