@@ -1,0 +1,310 @@
+calculation: mechanical/J-3606
+cases:
+- id: J-3606-V1
+  title: 3/4 inch bolt, 6 inch deep
+  kind: published
+  source: TM 5-809-3 (1992), Tables 5-12 to 5-14
+  inputs:
+    tension: 500 lbf
+    shear: 500 lbf
+    diameter: 0.75 inch
+    embedment: 6 inch
+    edge_distance: 12 inch
+    masonry_strength: 1350 psi
+    yield_strength: 36000 psi
+  expect:
+    no_warnings: true
+    results:
+      masonry_tension:
+        value: 2080.0
+        unit: lbf
+        rel_tol: 0.003
+      steel_tension:
+        value: 3180.0
+        unit: lbf
+        rel_tol: 0.001
+      allowed_shear:
+        value: 1730.0
+        unit: lbf
+        rel_tol: 0.001
+- id: J-3606-tables-2
+  title: 1 inch bolt, 8 inch deep, stronger masonry
+  kind: published
+  source: TM 5-809-3 (1992), Tables 5-12 to 5-14
+  inputs:
+    tension: 500 lbf
+    shear: 500 lbf
+    diameter: 1 inch
+    embedment: 8 inch
+    edge_distance: 12 inch
+    masonry_strength: 2500 psi
+    yield_strength: 36000 psi
+  expect:
+    no_warnings: true
+    results:
+      masonry_tension:
+        value: 5030.0
+        unit: lbf
+        rel_tol: 0.001
+      steel_tension:
+        value: 5650.0
+        unit: lbf
+        rel_tol: 0.001
+      allowed_shear:
+        value: 2330.0
+        unit: lbf
+        rel_tol: 0.001
+- id: J-3606-tables-3
+  title: 5/8 inch bolt, the steel governs in shear
+  kind: published
+  source: TM 5-809-3 (1992), Tables 5-12 to 5-14
+  inputs:
+    tension: 300 lbf
+    shear: 300 lbf
+    diameter: 0.625 inch
+    embedment: 4 inch
+    edge_distance: 8 inch
+    masonry_strength: 1500 psi
+    yield_strength: 36000 psi
+  expect:
+    no_warnings: true
+    results:
+      masonry_tension:
+        value: 970.0
+        unit: lbf
+        rel_tol: 0.005
+      steel_tension:
+        value: 2210.0
+        unit: lbf
+        rel_tol: 0.001
+      allowed_shear:
+        value: 1330.0
+        unit: lbf
+        rel_tol: 0.005
+- id: J-3606-edge
+  title: Close to the face of the wall
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-7, with the
+    formulas behind its tables
+  inputs:
+    tension: 300 lbf
+    shear: 200 lbf
+    diameter: 0.75 inch
+    embedment: 6 inch
+    edge_distance: 3.8 inch
+    masonry_strength: 1350 psi
+    yield_strength: 36000 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.737029408
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_tension:
+        value: 833.40088
+        unit: lbf
+        rel_tol: 1.0e-06
+      masonry_tension:
+        value: 833.40088
+        unit: lbf
+        rel_tol: 1.0e-06
+      steel_tension:
+        value: 3180.86256
+        unit: lbf
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 530.421551
+        unit: lbf
+        rel_tol: 1.0e-06
+      edge_factor:
+        value: 0.306666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3606-close
+  title: Two bolts close together
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-7, with the
+    formulas behind its tables
+  inputs:
+    tension: 300 lbf
+    shear: 200 lbf
+    diameter: 0.625 inch
+    embedment: 5 inch
+    edge_distance: 10 inch
+    masonry_strength: 1350 psi
+    yield_strength: 36000 psi
+    bolt_spacing: 6 inch
+  expect:
+    warnings:
+    - cones_overlap
+    results:
+      utilization:
+        value: 0.358821612
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_tension:
+        value: 1442.86856
+        unit: lbf
+        rel_tol: 1.0e-06
+      masonry_tension:
+        value: 1442.86856
+        unit: lbf
+        rel_tol: 1.0e-06
+      steel_tension:
+        value: 2208.93233
+        unit: lbf
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 1325.3594
+        unit: lbf
+        rel_tol: 1.0e-06
+      edge_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3606-over
+  title: Too much load
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-7, with the
+    formulas behind its tables
+  inputs:
+    tension: 1800 lbf
+    shear: 900 lbf
+    diameter: 0.75 inch
+    embedment: 6 inch
+    edge_distance: 12 inch
+    masonry_strength: 1350 psi
+    yield_strength: 36000 psi
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.38667063
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_tension:
+        value: 2077.73072
+        unit: lbf
+        rel_tol: 1.0e-06
+      masonry_tension:
+        value: 2077.73072
+        unit: lbf
+        rel_tol: 1.0e-06
+      steel_tension:
+        value: 3180.86256
+        unit: lbf
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 1729.63549
+        unit: lbf
+        rel_tol: 1.0e-06
+      edge_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3606-least
+  title: Least embedment of 4 diameters
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-7, with the
+    formulas behind its tables
+  inputs:
+    tension: 100 lbf
+    shear: 100 lbf
+    diameter: 0.75 inch
+    embedment: 3 inch
+    edge_distance: 9 inch
+    masonry_strength: 1350 psi
+    yield_strength: 36000 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.250333379
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_tension:
+        value: 519.432681
+        unit: lbf
+        rel_tol: 1.0e-06
+      masonry_tension:
+        value: 519.432681
+        unit: lbf
+        rel_tol: 1.0e-06
+      steel_tension:
+        value: 3180.86256
+        unit: lbf
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 1729.63549
+        unit: lbf
+        rel_tol: 1.0e-06
+      edge_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3606-free
+  title: No load
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-7, with the
+    formulas behind its tables
+  inputs:
+    tension: 0 lbf
+    shear: 0 lbf
+    diameter: 0.75 inch
+    embedment: 6 inch
+    edge_distance: 12 inch
+    masonry_strength: 1350 psi
+    yield_strength: 36000 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      allowed_tension:
+        value: 2077.73072
+        unit: lbf
+        rel_tol: 1.0e-06
+      masonry_tension:
+        value: 2077.73072
+        unit: lbf
+        rel_tol: 1.0e-06
+      steel_tension:
+        value: 3180.86256
+        unit: lbf
+        rel_tol: 1.0e-06
+      allowed_shear:
+        value: 1729.63549
+        unit: lbf
+        rel_tol: 1.0e-06
+      edge_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3606-shallow
+  title: Embedment too short
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), Table 5-12
+  inputs:
+    tension: 1 kN
+    shear: 1 kN
+    diameter: 0.75 inch
+    embedment: 2 inch
+    edge_distance: 6 inch
+    masonry_strength: 1350 psi
+  expect_error: out_of_scope
+- id: J-3606-face
+  title: Bolt at the edge
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), Table 5-14
+  inputs:
+    tension: 1 kN
+    shear: 1 kN
+    diameter: 0.75 inch
+    embedment: 6 inch
+    edge_distance: 1.5 inch
+    masonry_strength: 1350 psi
+  expect_error: out_of_scope

@@ -1,0 +1,314 @@
+calculation: mechanical/J-3705
+cases:
+- id: J-3705-V1
+  title: Shallow cap under its weight and snow
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine: the load of the cap comes from a numerical integral, the
+    ring force from the balance across the shell.'
+  inputs:
+    radius: 6 m
+    thickness: 240 mm
+    angle: 40 deg
+    weight: 4.8 kPa
+    snow: 0.5 kPa
+  expect:
+    no_warnings: true
+    results:
+      meridian_force:
+        value: 17.8076304
+        unit: kN/m
+        rel_tol: 1.0e-06
+      hoop_force:
+        value: 6.01492186
+        unit: kN/m
+        rel_tol: 1.0e-06
+      meridian_stress:
+        value: 0.0741984599
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 0.0250621744
+        unit: MPa
+        rel_tol: 1.0e-06
+      thrust:
+        value: 13.6414363
+        unit: kN/m
+        rel_tol: 1.0e-06
+      ring_tension:
+        value: 52.6112774
+        unit: kN
+        rel_tol: 1.0e-06
+      total_load:
+        value: 277.378148
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3705-low
+  title: Half dome, level where the rings pull
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine: the load of the cap comes from a numerical integral, the
+    ring force from the balance across the shell.'
+  inputs:
+    radius: 6 m
+    thickness: 240 mm
+    angle: 70 deg
+    weight: 4.8 kPa
+    foot_angle: 90 deg
+  expect:
+    warnings:
+    - rings_pull
+    results:
+      meridian_force:
+        value: 21.4601846
+        unit: kN/m
+        rel_tol: 1.0e-06
+      hoop_force:
+        value: -11.6100045
+        unit: kN/m
+        rel_tol: 1.0e-06
+      meridian_stress:
+        value: 0.0894174358
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: -0.0483750186
+        unit: MPa
+        rel_tol: 1.0e-06
+      thrust:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-06
+      ring_tension:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      total_load:
+        value: 1085.73442
+        unit: kN
+        rel_tol: 1.0e-06
+      neutral_angle:
+        value: 51.8272924
+        unit: deg
+        rel_tol: 1.0e-06
+- id: J-3705-lantern
+  title: Opening with a lantern
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine: the load of the cap comes from a numerical integral, the
+    ring force from the balance across the shell.'
+  inputs:
+    radius: 8 m
+    thickness: 370 mm
+    angle: 45 deg
+    weight: 7 kPa
+    snow: 0.6 kPa
+    opening_angle: 12 deg
+    lantern: 5 kN/m
+    foot_angle: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      meridian_force:
+        value: 34.6281978
+        unit: kN/m
+        rel_tol: 1.0e-06
+      hoop_force:
+        value: 7.36978195
+        unit: kN/m
+        rel_tol: 1.0e-06
+      meridian_stress:
+        value: 0.0935897238
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 0.0199183296
+        unit: MPa
+        rel_tol: 1.0e-06
+      thrust:
+        value: 19.6747191
+        unit: kN/m
+        rel_tol: 1.0e-06
+      ring_tension:
+        value: 136.310452
+        unit: kN
+        rel_tol: 1.0e-06
+      total_load:
+        value: 1483.43887
+        unit: kN
+        rel_tol: 1.0e-06
+      neutral_angle:
+        value: 51.7401295
+        unit: deg
+        rel_tol: 1.0e-06
+- id: J-3705-thick
+  title: Very thick shell
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine: the load of the cap comes from a numerical integral, the
+    ring force from the balance across the shell.'
+  inputs:
+    radius: 3 m
+    thickness: 370 mm
+    angle: 40 deg
+    weight: 7.4 kPa
+  expect:
+    warnings:
+    - thick_shell
+    results:
+      meridian_force:
+        value: 12.5704651
+        unit: kN/m
+        rel_tol: 1.0e-06
+      hoop_force:
+        value: 4.43572156
+        unit: kN/m
+        rel_tol: 1.0e-06
+      meridian_stress:
+        value: 0.0339742299
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 0.0119884366
+        unit: MPa
+        rel_tol: 1.0e-06
+      thrust:
+        value: 9.62953492
+        unit: kN/m
+        rel_tol: 1.0e-06
+      ring_tension:
+        value: 18.5692372
+        unit: kN
+        rel_tol: 1.0e-06
+      total_load:
+        value: 97.9010754
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3705-half
+  title: Foot of a half dome pushes only down
+  kind: boundary
+  source: 'Worked out in Python apart from the engine: the load of the cap comes from a numerical integral, the
+    ring force from the balance across the shell.'
+  inputs:
+    radius: 6 m
+    thickness: 240 mm
+    angle: 90 deg
+    weight: 4.8 kPa
+  expect:
+    warnings:
+    - rings_pull
+    results:
+      meridian_force:
+        value: 28.8
+        unit: kN/m
+        rel_tol: 1.0e-06
+      hoop_force:
+        value: -28.8
+        unit: kN/m
+        rel_tol: 1.0e-06
+      meridian_stress:
+        value: 0.12
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: -0.12
+        unit: MPa
+        rel_tol: 1.0e-06
+      thrust:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-06
+      ring_tension:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      total_load:
+        value: 1085.73442
+        unit: kN
+        rel_tol: 1.0e-06
+      neutral_angle:
+        value: 51.8272924
+        unit: deg
+        rel_tol: 1.0e-06
+- id: J-3705-edge
+  title: At the edge of an open eye without a lantern
+  kind: boundary
+  source: 'Worked out in Python apart from the engine: the load of the cap comes from a numerical integral, the
+    ring force from the balance across the shell.'
+  inputs:
+    radius: 8 m
+    thickness: 370 mm
+    angle: 15 deg
+    weight: 7 kPa
+    opening_angle: 15 deg
+    foot_angle: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      meridian_force:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-06
+      hoop_force:
+        value: 54.0918463
+        unit: kN/m
+        rel_tol: 1.0e-06
+      meridian_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      hoop_stress:
+        value: 0.146194179
+        unit: MPa
+        rel_tol: 1.0e-06
+      thrust:
+        value: 17.3945642
+        unit: kN/m
+        rel_tol: 1.0e-06
+      ring_tension:
+        value: 120.513076
+        unit: kN
+        rel_tol: 1.0e-06
+      total_load:
+        value: 1311.51924
+        unit: kN
+        rel_tol: 1.0e-06
+      neutral_angle:
+        value: 54.4756144
+        unit: deg
+        rel_tol: 1.0e-06
+- id: J-3705-known
+  title: Ring force of a closed dome is 0 at 51.83°
+  kind: cross_check
+  source: 'Textbook result: cos θ = (√5 - 1)/2, so θ = 51.827°.'
+  inputs:
+    radius: 6 m
+    thickness: 240 mm
+    angle: 45 deg
+    weight: 5 kPa
+    foot_angle: 80 deg
+  expect:
+    no_warnings: true
+    results:
+      neutral_angle:
+        value: 51.827
+        unit: deg
+        rel_tol: 0.0001
+- id: J-3705-below
+  title: Level below the foot
+  kind: reject
+  source: 'Worked out in Python apart from the engine: geometry'
+  inputs:
+    radius: 6 m
+    thickness: 240 mm
+    angle: 60 deg
+    weight: 5 kPa
+    foot_angle: 50 deg
+  expect_error: invalid_value
+- id: J-3705-eye
+  title: Lantern without an opening
+  kind: reject
+  source: 'Worked out in Python apart from the engine: geometry'
+  inputs:
+    radius: 6 m
+    thickness: 240 mm
+    angle: 40 deg
+    weight: 5 kPa
+    lantern: 5 kN/m
+  expect_error: missing_input

@@ -1,0 +1,471 @@
+calculation: mechanical/J-3605
+cases:
+- id: J-3605-V1
+  title: 16 inch pilaster at mid-height with wind
+  kind: published
+  source: TM 5-809-3 (1992), 9-6
+  inputs:
+    axial_load: 42000 lbf
+    moment: 232000 lbf*inch
+    width: 15.62 inch
+    thickness: 15.62 inch
+    nominal_thickness: 16 inch
+    effective_depth: 12 inch
+    steel_area: 6.0 inch**2
+    tension_steel: 3.0 inch**2
+    effective_height: 16 ft
+    masonry_strength: 1350 psi
+    yield_strength: 60000 psi
+    wind_or_earthquake: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      axial_stress:
+        value: 114.0
+        unit: psi
+        rel_tol: 0.008
+      allowed_axial_stress:
+        value: 811.0
+        unit: psi
+        rel_tol: 0.002
+      height_factor:
+        value: 0.973
+        unit: '1'
+        rel_tol: 0.001
+      bending_stress:
+        value: 457.0
+        unit: psi
+        rel_tol: 0.005
+      allowed_bending_stress:
+        value: 600.0
+        unit: psi
+        rel_tol: 0.003
+      steel_stress:
+        value: 7907.0
+        unit: psi
+        rel_tol: 0.002
+      steel_share:
+        value: 0.0246
+        unit: '1'
+        rel_tol: 0.002
+      utilization:
+        value: 0.9
+        unit: '1'
+        rel_tol: 0.005
+- id: J-3605-uncracked
+  title: The load at the top stays in the middle sixth
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 9-5
+  inputs:
+    axial_load: 40000 lbf
+    moment: 80000 lbf*inch
+    width: 15.62 inch
+    thickness: 15.62 inch
+    nominal_thickness: 16 inch
+    effective_depth: 12 inch
+    steel_area: 6.0 inch**2
+    tension_steel: 3.0 inch**2
+    masonry_strength: 1350 psi
+    yield_strength: 60000 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.453881949
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_stress:
+        value: 109.029469
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_axial_stress:
+        value: 626.631085
+        unit: psi
+        rel_tol: 2.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      bending_stress:
+        value: 125.949993
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_bending_stress:
+        value: 450.0
+        unit: psi
+        rel_tol: 2.0e-06
+      steel_stress:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      steel_share:
+        value: 0.0245917362
+        unit: '1'
+        rel_tol: 2.0e-06
+      eccentricity:
+        value: 2.0
+        unit: inch
+        rel_tol: 2.0e-06
+- id: J-3605-top-far
+  title: Larger eccentricity at the top
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 9-5
+  inputs:
+    axial_load: 40000 lbf
+    moment: 160000 lbf*inch
+    width: 15.62 inch
+    thickness: 15.62 inch
+    nominal_thickness: 16 inch
+    effective_depth: 12 inch
+    steel_area: 6.0 inch**2
+    tension_steel: 3.0 inch**2
+    masonry_strength: 1350 psi
+    yield_strength: 60000 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.874041483
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_stress:
+        value: 109.029469
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_axial_stress:
+        value: 626.631085
+        unit: psi
+        rel_tol: 2.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      bending_stress:
+        value: 315.021784
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_bending_stress:
+        value: 450.0
+        unit: psi
+        rel_tol: 2.0e-06
+      steel_stress:
+        value: 5450.78597
+        unit: psi
+        rel_tol: 2.0e-06
+      steel_share:
+        value: 0.0245917362
+        unit: '1'
+        rel_tol: 2.0e-06
+      eccentricity:
+        value: 4.0
+        unit: inch
+        rel_tol: 2.0e-06
+- id: J-3605-big
+  title: 24 inch column, high
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 9-5
+  inputs:
+    axial_load: 90000 lbf
+    moment: 500000 lbf*inch
+    width: 23.62 inch
+    thickness: 23.62 inch
+    nominal_thickness: 24 inch
+    effective_depth: 20 inch
+    steel_area: 6 inch**2
+    tension_steel: 3 inch**2
+    effective_height: 24 ft
+    masonry_strength: 2000 psi
+    yield_strength: 60000 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.7919094
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_stress:
+        value: 140.866145
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_axial_stress:
+        value: 513.520871
+        unit: psi
+        rel_tol: 2.0e-06
+      height_factor:
+        value: 0.973
+        unit: '1'
+        rel_tol: 2.0e-06
+      bending_stress:
+        value: 345.063365
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_bending_stress:
+        value: 666.666667
+        unit: psi
+        rel_tol: 2.0e-06
+      steel_stress:
+        value: 9422.69315
+        unit: psi
+        rel_tol: 2.0e-06
+      steel_share:
+        value: 0.0107545307
+        unit: '1'
+        rel_tol: 2.0e-06
+      eccentricity:
+        value: 5.55555556
+        unit: inch
+        rel_tol: 2.0e-06
+- id: J-3605-heavy
+  title: Too heavy
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 9-5
+  inputs:
+    axial_load: 150000 lbf
+    moment: 400000 lbf*inch
+    width: 15.62 inch
+    thickness: 15.62 inch
+    nominal_thickness: 16 inch
+    effective_depth: 12 inch
+    steel_area: 6.0 inch**2
+    tension_steel: 3.0 inch**2
+    effective_height: 16 ft
+    masonry_strength: 1350 psi
+    yield_strength: 60000 psi
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 2.4207007
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_stress:
+        value: 408.86051
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_axial_stress:
+        value: 609.712045
+        unit: psi
+        rel_tol: 2.0e-06
+      height_factor:
+        value: 0.973
+        unit: '1'
+        rel_tol: 2.0e-06
+      bending_stress:
+        value: 787.554459
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_bending_stress:
+        value: 450.0
+        unit: psi
+        rel_tol: 2.0e-06
+      steel_stress:
+        value: 13626.9649
+        unit: psi
+        rel_tol: 2.0e-06
+      steel_share:
+        value: 0.0245917362
+        unit: '1'
+        rel_tol: 2.0e-06
+      eccentricity:
+        value: 2.66666667
+        unit: inch
+        rel_tol: 2.0e-06
+- id: J-3605-few
+  title: Little steel, thin column
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 9-5
+  inputs:
+    axial_load: 10000 lbf
+    moment: 10000 lbf*inch
+    width: 7.62 inch
+    thickness: 15.62 inch
+    nominal_thickness: 8 inch
+    effective_depth: 12 inch
+    steel_area: 0.4 inch**2
+    tension_steel: 0.2 inch**2
+    effective_height: 10 ft
+    masonry_strength: 1350 psi
+    yield_strength: 60000 psi
+  expect:
+    warnings:
+    - steel_share
+    - too_thin
+    results:
+      utilization:
+        value: 0.352605493
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_stress:
+        value: 78.6058513
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_axial_stress:
+        value: 279.847108
+        unit: psi
+        rel_tol: 2.0e-06
+      height_factor:
+        value: 0.947265625
+        unit: '1'
+        rel_tol: 2.0e-06
+      bending_stress:
+        value: 32.2726197
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_bending_stress:
+        value: 450.0
+        unit: psi
+        rel_tol: 2.0e-06
+      steel_stress:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      steel_share:
+        value: 0.00336065546
+        unit: '1'
+        rel_tol: 2.0e-06
+      eccentricity:
+        value: 1.0
+        unit: inch
+        rel_tol: 2.0e-06
+- id: J-3605-sixth
+  title: Load right at the middle sixth
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 9-5
+  inputs:
+    axial_load: 60000 lbf
+    moment: 156200.0 lbf*inch
+    width: 15.62 inch
+    thickness: 15.62 inch
+    nominal_thickness: 16 inch
+    effective_depth: 12 inch
+    steel_area: 6.0 inch**2
+    tension_steel: 3.0 inch**2
+    effective_height: 16 ft
+    masonry_strength: 1350 psi
+    yield_strength: 60000 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.8147149
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_stress:
+        value: 163.544204
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_axial_stress:
+        value: 609.712045
+        unit: psi
+        rel_tol: 2.0e-06
+      height_factor:
+        value: 0.973
+        unit: '1'
+        rel_tol: 2.0e-06
+      bending_stress:
+        value: 245.917362
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_bending_stress:
+        value: 450.0
+        unit: psi
+        rel_tol: 2.0e-06
+      steel_stress:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      steel_share:
+        value: 0.0245917362
+        unit: '1'
+        rel_tol: 2.0e-06
+      eccentricity:
+        value: 2.60333333
+        unit: inch
+        rel_tol: 2.0e-06
+- id: J-3605-centre
+  title: Load in the centre
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 9-5
+  inputs:
+    axial_load: 60000 lbf
+    moment: 0 lbf*inch
+    width: 15.62 inch
+    thickness: 15.62 inch
+    nominal_thickness: 16 inch
+    effective_depth: 12 inch
+    steel_area: 6.0 inch**2
+    tension_steel: 3.0 inch**2
+    effective_height: 16 ft
+    masonry_strength: 1350 psi
+    yield_strength: 60000 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.268231873
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_stress:
+        value: 163.544204
+        unit: psi
+        rel_tol: 2.0e-06
+      allowed_axial_stress:
+        value: 609.712045
+        unit: psi
+        rel_tol: 2.0e-06
+      height_factor:
+        value: 0.973
+        unit: '1'
+        rel_tol: 2.0e-06
+      bending_stress:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      allowed_bending_stress:
+        value: 450.0
+        unit: psi
+        rel_tol: 2.0e-06
+      steel_stress:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      steel_share:
+        value: 0.0245917362
+        unit: '1'
+        rel_tol: 2.0e-06
+      eccentricity:
+        value: 0.0
+        unit: inch
+        abs_tol: 1.0e-06
+- id: J-3605-bars
+  title: More bars in tension than there are
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 9-5
+  inputs:
+    axial_load: 40 kN
+    moment: 0 kN*m
+    width: 400 mm
+    thickness: 400 mm
+    nominal_thickness: 16 inch
+    effective_depth: 300 mm
+    steel_area: 2000 mm**2
+    tension_steel: 3000 mm**2
+    masonry_strength: 1350 psi
+  expect_error: invalid_value
+- id: J-3605-tall
+  title: Column too slender
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 9-5
+  inputs:
+    axial_load: 40 kN
+    moment: 0 kN*m
+    width: 400 mm
+    thickness: 400 mm
+    nominal_thickness: 16 inch
+    effective_depth: 300 mm
+    steel_area: 2000 mm**2
+    tension_steel: 1000 mm**2
+    masonry_strength: 1350 psi
+    effective_height: 17 m
+  expect_error: out_of_scope

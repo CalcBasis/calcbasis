@@ -1,0 +1,304 @@
+calculation: mechanical/J-1111
+cases:
+- id: J-1111-V1
+  title: Hollow units, the printed stresses
+  kind: published
+  source: TM 5-809-3 (1992), Table 5-7 and 6-8, example 1
+  inputs:
+    masonry_strength: 1350 psi
+    wall_height: 24 ft
+    nominal_thickness: 12 inch
+  expect:
+    no_warnings: true
+    results:
+      axial_stress:
+        value: 212.0
+        unit: psi
+        rel_tol: 0.002
+      flexural_stress:
+        value: 450.0
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 37.0
+        unit: psi
+        rel_tol: 0.008
+      shear_stress_with_steel:
+        value: 111.0
+        unit: psi
+        rel_tol: 0.008
+      bearing_stress:
+        value: 338.0
+        unit: psi
+        rel_tol: 0.002
+      local_bearing_stress:
+        value: 405.0
+        unit: psi
+        rel_tol: 1.0e-06
+      elastic_modulus:
+        value: 1350000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 540000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      modular_ratio:
+        value: 21.5
+        unit: '1'
+        rel_tol: 0.002
+      balanced_ratio:
+        value: 0.0027
+        unit: '1'
+        rel_tol: 0.02
+      rupture_stress:
+        value: 91.8
+        unit: psi
+        rel_tol: 0.001
+- id: J-1111-solid
+  title: Solid units, the printed stresses
+  kind: published
+  source: TM 5-809-3 (1992), Table 5-7 and 6-8, example 1
+  inputs:
+    masonry_strength: 1500 psi
+    wall_height: 12 ft
+    nominal_thickness: 8 inch
+  expect:
+    no_warnings: true
+    results:
+      flexural_stress:
+        value: 500.0
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 39.0
+        unit: psi
+        rel_tol: 0.008
+      shear_stress_with_steel:
+        value: 117.0
+        unit: psi
+        rel_tol: 0.008
+      bearing_stress:
+        value: 375.0
+        unit: psi
+        rel_tol: 1.0e-06
+      local_bearing_stress:
+        value: 450.0
+        unit: psi
+        rel_tol: 1.0e-06
+      elastic_modulus:
+        value: 1500000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 600000.0
+        unit: psi
+        rel_tol: 1.0e-06
+- id: J-1111-wind
+  title: Type N mortar with wind
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-5
+  inputs:
+    masonry_strength: 1000 psi
+    wind_or_earthquake: 'yes'
+    wall_height: 14 ft
+    nominal_thickness: 8 inch
+  expect:
+    no_warnings: true
+    results:
+      axial_stress:
+        value: 227.508969
+        unit: psi
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.855296875
+        unit: '1'
+        rel_tol: 1.0e-06
+      flexural_stress:
+        value: 443.333333
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 42.0582929
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress_with_steel:
+        value: 126.174879
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_stress:
+        value: 332.5
+        unit: psi
+        rel_tol: 1.0e-06
+      local_bearing_stress:
+        value: 399.0
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 31920.0
+        unit: psi
+        rel_tol: 1.0e-06
+      elastic_modulus:
+        value: 1000000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 400000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      modular_ratio:
+        value: 29.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 0.00199394939
+        unit: '1'
+        rel_tol: 1.0e-06
+      rupture_stress:
+        value: 79.0569415
+        unit: psi
+        rel_tol: 1.0e-06
+- id: J-1111-strong
+  title: The strongest masonry, all upper limits
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-5
+  inputs:
+    masonry_strength: 3500 psi
+    wall_height: 10 ft
+    nominal_thickness: 10 inch
+  expect:
+    no_warnings: true
+    results:
+      axial_stress:
+        value: 681.1
+        unit: psi
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.973
+        unit: '1'
+        rel_tol: 1.0e-06
+      flexural_stress:
+        value: 900.0
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 50.0
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress_with_steel:
+        value: 120.0
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_stress:
+        value: 875.0
+        unit: psi
+        rel_tol: 1.0e-06
+      local_bearing_stress:
+        value: 1050.0
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 24000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      elastic_modulus:
+        value: 3000000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 1200000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      modular_ratio:
+        value: 9.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 0.00498853211
+        unit: '1'
+        rel_tol: 1.0e-06
+      rupture_stress:
+        value: 147.901995
+        unit: psi
+        rel_tol: 1.0e-06
+- id: J-1111-low
+  title: Low wall
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 5-5
+  inputs:
+    masonry_strength: 2000 psi
+    wall_height: 4 ft
+    nominal_thickness: 6 inch
+  expect:
+    no_warnings: true
+    results:
+      axial_stress:
+        value: 396.8
+        unit: psi
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.992
+        unit: '1'
+        rel_tol: 1.0e-06
+      flexural_stress:
+        value: 666.666667
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 44.7213595
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_stress_with_steel:
+        value: 120.0
+        unit: psi
+        rel_tol: 1.0e-06
+      bearing_stress:
+        value: 500.0
+        unit: psi
+        rel_tol: 1.0e-06
+      local_bearing_stress:
+        value: 600.0
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 24000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      elastic_modulus:
+        value: 2000000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 800000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      modular_ratio:
+        value: 14.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 0.00398789879
+        unit: '1'
+        rel_tol: 1.0e-06
+      rupture_stress:
+        value: 111.803399
+        unit: psi
+        rel_tol: 1.0e-06
+- id: J-1111-tall
+  title: Wall 40 times as high as thick
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), equation 5-25
+  inputs:
+    masonry_strength: 1350 psi
+    wall_height: 20 ft
+    nominal_thickness: 6 inch
+  expect_error: out_of_scope
+- id: J-1111-above
+  title: Strength above the upper limit
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), Table 5-7
+  inputs:
+    masonry_strength: 4000 psi
+    wall_height: 10 ft
+    nominal_thickness: 8 inch
+  expect_error: out_of_scope

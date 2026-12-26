@@ -1,0 +1,217 @@
+calculation: mechanical/J-1409
+cases:
+- id: J-1409-V1
+  title: Joints every 44 feet, 3/4 inch wide
+  kind: published
+  source: TM 5-809-3 (1992), Table 4-2
+  inputs:
+    wall_type: clay_brick
+    joint_spacing: 44 ft
+    temperature_range: 100 delta_degF
+  expect:
+    no_warnings: true
+    results:
+      growth:
+        value: 0.375
+        unit: inch
+        rel_tol: 0.02
+      joint_width:
+        value: 0.75
+        unit: inch
+        rel_tol: 0.02
+      largest_brick_spacing:
+        value: 60.0
+        unit: ft
+        rel_tol: 0.01
+- id: J-1409-hot
+  title: A larger temperature difference
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), equation 4-1
+  inputs:
+    wall_type: clay_brick
+    joint_spacing: 30 ft
+    temperature_range: 140 delta_degF
+  expect:
+    no_warnings: true
+    results:
+      growth:
+        value: 0.3096
+        unit: inch
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 0.6192
+        unit: inch
+        rel_tol: 1.0e-06
+      largest_brick_spacing:
+        value: 48.4496124
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-1409-mild
+  title: A small temperature difference counts as 100 °F
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), equation 4-1
+  inputs:
+    wall_type: clay_brick
+    joint_spacing: 22 ft
+    temperature_range: 60 delta_degF
+  expect:
+    no_warnings: true
+    results:
+      growth:
+        value: 0.1848
+        unit: inch
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 0.3696
+        unit: inch
+        rel_tol: 1.0e-06
+      largest_brick_spacing:
+        value: 59.5238095
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-1409-long
+  title: Joints too far apart
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), equation 4-1
+  inputs:
+    wall_type: clay_brick
+    joint_spacing: 80 ft
+    temperature_range: 100 delta_degF
+  expect:
+    warnings:
+    - joint_too_wide
+    results:
+      growth:
+        value: 0.672
+        unit: inch
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 1.344
+        unit: inch
+        rel_tol: 1.0e-06
+      largest_brick_spacing:
+        value: 59.5238095
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-1409-panel
+  title: Steel in every second joint, high wall
+  kind: published
+  source: TM 5-809-3 (1992), Table 4-1
+  inputs:
+    wall_type: concrete_block
+    wall_height: 12 ft
+    joint_steel: 16_inch
+  expect:
+    no_warnings: true
+    results:
+      block_spacing:
+        value: 24.0
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-1409-plain
+  title: No joint steel, high wall
+  kind: published
+  source: TM 5-809-3 (1992), Table 4-1
+  inputs:
+    wall_type: concrete_block
+    wall_height: 14 ft
+  expect:
+    no_warnings: true
+    results:
+      block_spacing:
+        value: 18.0
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-1409-ratio
+  title: Low wall, the ratio governs
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 4-2
+  inputs:
+    wall_type: concrete_block
+    wall_height: 6 ft
+    joint_steel: 8_inch
+  expect:
+    no_warnings: true
+    results:
+      block_spacing:
+        value: 24.0
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-1409-humid
+  title: Humid air
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 4-2
+  inputs:
+    wall_type: concrete_block
+    wall_height: 12 ft
+    joint_steel: 8_inch
+    climate: humid
+  expect:
+    no_warnings: true
+    results:
+      block_spacing:
+        value: 36.0
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-1409-arid
+  title: Arid air near a corner
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 4-2
+  inputs:
+    wall_type: concrete_block
+    wall_height: 12 ft
+    joint_steel: 16_inch
+    climate: arid
+    end_held: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      block_spacing:
+        value: 9.0
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-1409-hidden
+  title: Cracks would not be seen
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 4-2
+  inputs:
+    wall_type: concrete_block
+    wall_height: 14 ft
+    exposed: 'no'
+  expect:
+    no_warnings: true
+    results:
+      block_spacing:
+        value: 56.0
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-1409-far
+  title: Out of sight, the limit of 100 feet
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 4-2
+  inputs:
+    wall_type: concrete_block
+    wall_height: 25 ft
+    exposed: 'no'
+  expect:
+    no_warnings: true
+    results:
+      block_spacing:
+        value: 100.0
+        unit: ft
+        rel_tol: 1.0e-06
+- id: J-1409-nothing
+  title: No height
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 4-2
+  inputs:
+    wall_type: concrete_block
+  expect_error: missing_input
+- id: J-1409-bare
+  title: Brick without a temperature
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 4-3
+  inputs:
+    wall_type: clay_brick
+    joint_spacing: 30 ft
+  expect_error: missing_input

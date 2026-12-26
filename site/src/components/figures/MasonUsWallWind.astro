@@ -1,0 +1,16 @@
+---
+/** Wall under wind with a load off its centre. Slots: P (load), e (eccentricity), w (wind), h (height), Ra (reaction), x (place of the largest moment), D (deflection). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 246" role="img" aria-label="Section of a wall between floor and roof with wind on the left and a load on top to one side. A dashed curve shows how it bends.">
+  <Defs />
+  <rect x="200" y="40" width="36" height="190" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M200 59 H236 M200 78 H236 M200 97 H236 M200 116 H236 M200 135 H236 M200 154 H236 M200 173 H236 M200 192 H236 M200 211 H236" fill="none" stroke="#c9a48e" stroke-width="1" /><path d="M170 230 H270 M178 230 l-7 8 M186 230 l-7 8 M194 230 l-7 8 M202 230 l-7 8 M210 230 l-7 8 M218 230 l-7 8 M226 230 l-7 8 M234 230 l-7 8 M242 230 l-7 8 M250 230 l-7 8 M258 230 l-7 8 M266 230 l-7 8" fill="none" stroke="#14232b" stroke-width="1.5" /><path d="M218 40 Q262 130 218 230" fill="none" stroke="#b3402a" stroke-width="2" stroke-dasharray="6 4" /><path d="M218 24 V230" stroke="#14232b" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="120" y1="52" x2="194" y2="52" marker-end="url(#ah)" /><line x1="120" y1="80" x2="194" y2="80" marker-end="url(#ah)" /><line x1="120" y1="108" x2="194" y2="108" marker-end="url(#ah)" /><line x1="120" y1="136" x2="194" y2="136" marker-end="url(#ah)" /><line x1="120" y1="164" x2="194" y2="164" marker-end="url(#ah)" /><line x1="120" y1="192" x2="194" y2="192" marker-end="url(#ah)" /><line x1="120" y1="220" x2="194" y2="220" marker-end="url(#ah)" /><path d="M120 46 V228" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="206" y1="-2" x2="206" y2="38" marker-end="url(#ah)" /><line x1="290" y1="222" x2="240" y2="222" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="92" y1="40" x2="92" y2="230" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="206" y1="18" x2="218" y2="18" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="330" y1="120" x2="330" y2="230" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="218" y1="135" x2="240" y2="135" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M86 40 H200 M86 230 H170 M240 120 H336 M272 230 H336" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.P} x={200} y={10} anchor="end" /><Sym s={l.e} x={224} y={18} /><Sym s={l.w} x={112} y={140} anchor="end" /><Sym s={l.h} x={84} y={140} anchor="end" /><Sym s={l.Ra} x={296} y={216} /><Sym s={l.x} x={338} y={180} /><Sym s={l.D} x={246} y={140} /></g>
+  <g class="note"></g>
+</svg>

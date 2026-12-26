@@ -1,0 +1,15 @@
+---
+/** Wall of a hot brick chimney with a steel hoop. Slots: r1 (inner radius), t (thickness), dT (temperature drop), Ah (steel). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 264" role="img" aria-label="Section of a brick chimney wall. Hot gas is on the left. The temperature falls through the wall, and hoops hold the outer face.">
+  <Defs />
+  <rect x="190" y="30" width="110" height="190" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M190 46 H300 M190 62 H300 M190 78 H300 M190 94 H300 M190 110 H300 M190 126 H300 M190 142 H300 M190 158 H300 M190 174 H300 M190 190 H300 M190 206 H300" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="300" y="60" width="8" height="26" fill="#c3ccd1" stroke="#14232b" stroke-width="2" /><rect x="300" y="164" width="8" height="26" fill="#c3ccd1" stroke="#14232b" stroke-width="2" /><path d="M190 70 L300 170" stroke="#b3402a" stroke-width="2" fill="none" /><path d="M60 20 V230" stroke="#14232b" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="90" y1="170" x2="90" y2="110" marker-end="url(#ah)" /><line x1="118" y1="180" x2="118" y2="120" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="210" x2="190" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="190" y1="236" x2="300" y2="236" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="180" y1="70" x2="180" y2="170" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M190 220 V242 M300 220 V242 M174 70 H190 M174 170 H300 M308 72 H344" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.r1} x={125} y={228} anchor="middle" /><Sym s={l.t} x={245} y={254} anchor="middle" /><Sym s={l.dT} x={172} y={128} anchor="end" /><Sym s={l.Ah} x={348} y={77} /></g>
+  <g class="note"><text x="106" y="92" text-anchor="middle">hot gas</text><text x="384" y="130" text-anchor="middle">outside</text><text x="66" y="30" text-anchor="start">axis</text></g>
+</svg>

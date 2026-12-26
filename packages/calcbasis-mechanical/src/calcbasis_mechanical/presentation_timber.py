@@ -1084,6 +1084,87 @@ TIMBER_SYMBOLS = {
     "u_v": r"u_{v}",
     "r_h": r"r_{h}",
     "f_0": r"f_{0}",
+    "f_i": r"f_{i}",
+    "f_min": r"f_{min}",
+    "f_tlk": r"f_{tlk}",
+    "f_mjk": r"f_{mjk}",
+    "f_vk": r"f_{vk}",
+    "f_vk,min": r"f_{vk,min}",
+    "f_mjk,min": r"f_{mjk,min}",
+    "n_r0": r"n_{r0}",
+    "n_r90": r"n_{r90}",
+    "f_c90": r"f_{c90}",
+    "u_m": r"u_{m}",
+    "u_c": r"u_{c}",
+    "u_t": r"u_{t}",
+    "T_c": r"T_{c}",
+    "T_v": r"T_{v}",
+    "T_n": r"T_{n}",
+    "f_t90": r"f_{t90}",
+    "l_j": r"l_{j}",
+    "A_g": r"A_{g}",
+    "g_s": r"g_{s}",
+    "r_s": r"r_{s}",
+    "λ_w": r"\lambda_{w}",
+    "w_t": r"w_{t}",
+    "τ_s": r"\tau_{s}",
+    "s_m": r"s_{m}",
+    "d_i": r"d_{i}",
+    "r_3": r"r_{3}",
+    "I_s": r"I_{s}",
+    "W_s": r"W_{s}",
+    "M_k": r"M_{k}",
+    "η_s": r"\eta_{s}",
+    "M_w": r"M_{w}",
+    "d_b": r"d_{b}",
+    "d_t": r"d_{t}",
+    "L_o": r"L_{o}",
+    "D_G": r"D_{G}",
+    "D_T": r"D_{T}",
+    "L_i": r"L_{i}",
+    "n_i": r"n_{i}",
+    "S_1": r"S_{1}",
+    "S_2": r"S_{2}",
+    "F_s": r"F_{s}",
+    "F_G": r"F_{G}",
+    "M_p": r"M_{p}",
+    "M_c": r"M_{c}",
+    "z_c": r"z_{c}",
+    "W_u": r"W_{u}",
+    "h_F": r"h_{F}",
+    "P_n": r"P_{n}",
+    "σ_b": r"\sigma_{b}",
+    "Z_n": r"Z_{n}",
+    "s_n": r"s_{n}",
+    "L_f": r"L_{f}",
+    "L_g": r"L_{g}",
+    "D_t": r"D_{t}",
+    "D_b": r"D_{b}",
+    "F_h": r"F_{h}",
+    "N_cr": r"N_{cr}",
+    "L_e": r"L_{e}",
+    "s_x": r"s_{x}",
+    "s_y": r"s_{y}",
+    "p_a": r"p_{a}",
+    "u_h": r"u_{h}",
+    "A_max": r"A_{max}",
+    "γ_F": r"\gamma_{F}",
+    "σ_p": r"\sigma_{p}",
+    "τ_p": r"\tau_{p}",
+    "p_b": r"p_{b}",
+    "τ_b": r"\tau_{b}",
+    "z_r": r"z_{r}",
+    "R_s": r"R_{s}",
+    "H_R": r"H_{R}",
+    "w_p": r"w_{p}",
+    "L_s": r"L_{s}",
+    "L_a": r"L_{a}",
+    "θ_h": r"\theta_{h}",
+    "S_t": r"S_{t}",
+    "Q_m": r"Q_{m}",
+    "Q_p": r"Q_{p}",
+    "L_m": r"L_{m}",
+    "L_p": r"L_{p}",
 }
 
 TIMBER = {
@@ -4072,6 +4153,236 @@ TIMBER = {
             r"f_0 = l/200 \text{ (truss)}",
             r"f_0 = 1.5 w_d \text{ (beam)}, \quad w_d = \frac{5 g_k l^4}{32 E b h^3}",
             r"R = \frac{l^2}{8 f_0} + \frac{f_0}{2}",
+        ],
+    },
+    "mechanical/J-5008": {
+        "group": "timber-material",
+        "slug": "j-5008-timber-strength-from-tests",
+        "featured_case": "J-5008-V1",
+        "guidance": (
+            "Test pieces from several days of production, not from one stack. Twenty pieces are a good "
+            "start: with ten the factor k costs much strength, while beyond fifty it hardly falls."
+        ),
+        "formulas_latex": [
+            r"f_k = m - k S",
+            r"k:\ P\left(T_{n-1;\,1.645\sqrt{n}} \le k \sqrt{n}\right) = 0.75",
+        ],
+    },
+    "mechanical/J-5009": {
+        "group": "timber-material",
+        "slug": "j-5009-glulam-grade-from-tests",
+        "featured_case": "J-5009-V1",
+        "guidance": (
+            "The way from the boards is much cheaper than breaking beams and fits daily quality control. "
+            "Use whole beams to approve a new species or a new layup."
+        ),
+        "formulas_latex": [
+            r"\text{beams: } f_{mk} = k_h (m - k S), \quad k_h = \left(\frac{300}{h}\right)^{1/9}",
+            r"\text{boards: } f_{mk} = 7.5 + 1.25 f_{tlk}, \quad E_m = 1.05 E_l",
+            r"\text{boards: } f_{mjk} \ge 1.2 f_{mk}",
+        ],
+    },
+    "mechanical/J-7106": {
+        "group": "timber-joints",
+        "slug": "j-7106-truss-plate-test-strength",
+        "featured_case": "J-7106-V1",
+        "guidance": (
+            "The design strengths go into the checks of the truss joints. Keep the test report with them: "
+            "the values only hold for this plate, this steel and lumber of about the density that was "
+            "tested."
+        ),
+        "formulas_latex": [
+            r"n_{r0} = \frac{n_1 n_2}{n_1 \sin^2\alpha + n_2 \cos^2\alpha}, \quad n_{r90} = \frac{n'_1 n'_2}{n'_1 \sin^2\alpha + n'_2 \cos^2\alpha}",
+            r"n_1, n_2, \ldots = \frac{\text{mean of the three lowest results}}{k}",
+            r"n_r = n_{r0} + (n_{r90} - n_{r0}) \frac{\beta}{90^\circ}; \quad t_r = \frac{\text{mean of the two lowest}}{1.75}",
+        ],
+    },
+    "mechanical/J-7601": {
+        "group": "timber-joints",
+        "slug": "j-7601-dovetail-straight-tenon",
+        "featured_case": "J-7601-V1",
+        "guidance": (
+            "The flanks of a dovetail give way long before the neck breaks, so a wider flare helps more "
+            "than a wider neck. Common dovetails open by about a tenth of their length on each side."
+        ),
+        "formulas_latex": [
+            r"\frac{1.5 V}{b_1 h} \left(\frac{H}{h}\right)^2 \le f_v, \quad \frac{3 V l}{b_1 h^2} \le f_m, \quad \frac{V}{b_m l} \le f_{c90}",
+            r"T_c = 2 f_{c\alpha} h l \tan\theta, \quad T_v = 2 f_v h l, \quad T_n = f_t b_1 h",
+            r"\tan\theta = \frac{b_2 - b_1}{2 l}, \quad \alpha = 90^\circ - \theta",
+        ],
+    },
+    "mechanical/J-7602": {
+        "group": "timber-joints",
+        "slug": "j-7602-glued-finger-scarf-joint",
+        "featured_case": "J-7602-V1",
+        "guidance": (
+            "With usual fingers the glue is strong enough and the tips decide: thin tips matter more than "
+            "long fingers. A scarf of 1 in 10 or flatter comes close to the strength of the board."
+        ),
+        "formulas_latex": [
+            r"\text{finger: } \sigma_t = \frac{N}{b t (1 - b_t/p)}, \quad \tau_g = \frac{N p}{2 b t l_j}",
+            r"\text{scarf: } \tau_g = \frac{N}{b t} \frac{n}{1 + n^2}, \quad \sigma_{90} = \frac{N}{b t} \frac{1}{1 + n^2}, \quad \frac{\tau_g}{f_g} + \frac{\sigma_{90}}{f_{t90}} \le 1",
+            r"\text{lap: } \tau_g = \frac{N}{m b l}",
+        ],
+    },
+    "mechanical/J-8502": {
+        "group": "timber-systems",
+        "slug": "j-8502-timber-stair-tread-stringer",
+        "featured_case": "J-8502-V1",
+        "guidance": (
+            "The single load on one tread mostly decides its thickness, not the spread load. For cut "
+            "stringers measure the depth from the inner corner of a cut to the lower edge."
+        ),
+        "formulas_latex": [
+            r"\text{tread: } M = \max\left(\frac{(g + q) g_s B^2}{8},\ \frac{g g_s B^2}{8} + \frac{Q B}{4}\right)",
+            r"\text{stringer: } L = n g_s, \quad w = \frac{(g + q) B}{2}, \quad M = \frac{w L^2}{8}, \quad V = \frac{w L \cos\alpha}{2}",
+            r"w_s = \frac{5 w L^4}{384 \gamma E I \cos\alpha}",
+        ],
+    },
+    "mechanical/J-9305": {
+        "group": "timber-heritage",
+        "slug": "j-9305-rotted-timber-post-repair",
+        "featured_case": "J-9305-V1",
+        "guidance": (
+            "First find out why the post got wet and stop that. Keep as much old wood as the check "
+            "allows: patch a rotted surface, splice a new foot, and replace the post only when both fail."
+        ),
+        "formulas_latex": [
+            r"A_n = \frac{\pi}{4} \left((D - 2 d_s)^2 - d_i^2\right)",
+            r"i = \frac{\sqrt{(D - 2 d_s)^2 + d_i^2}}{4}, \quad \lambda = \frac{l_0}{i}",
+            r"N \le \varphi f_c A_n, \quad h_r \le \frac{H}{4}, \quad \frac{D - 2 d_s - d_i}{2} \ge 50\ \text{mm}, \quad d_c \le \frac{D}{3}",
+        ],
+    },
+    "mechanical/J-9306": {
+        "group": "timber-heritage",
+        "slug": "j-9306-timber-beam-steel-channel",
+        "featured_case": "J-9306-V1",
+        "guidance": (
+            "A channel that lies flat is not stiff, so it takes little of the load that is already there. "
+            "Prop the beam and lift it a little before you tighten the bolts, then the steel works from "
+            "the start."
+        ),
+        "formulas_latex": [
+            r"\eta_s = \frac{E_s I_s}{E_s I_s + E_w I_w}, \quad I_w = \frac{b h^3}{12}",
+            r"M_s = \eta_s M_2, \quad M_w = M_1 + (1 - \eta_s) M_2",
+            r"F_b = \frac{M_s}{a}, \quad w = \frac{5 M_k L^2}{48 (E_s I_s + E_w I_w)}",
+        ],
+    },
+    "mechanical/J-9401": {
+        "group": "timber-systems",
+        "slug": "j-9401-timber-pile-strength-spacing",
+        "featured_case": "J-9401-V1",
+        "guidance": (
+            "Measure the spacing with the diameter at the head. If driving governs, use a lighter hammer "
+            "with more blows or an iron shoe, not a thinner cushion."
+        ),
+        "formulas_latex": [
+            r"\sigma_c = \frac{P}{A} \le f_{ac}, \quad A \text{ at the tip or at the head}",
+            r"\frac{P_d}{A} \le 2 f_{cp}",
+            r"s \ge 2.5 D \text{ on a hard layer}, \quad 3 D \text{ by friction}, \quad D \text{ around the section}",
+        ],
+    },
+    "mechanical/J-9402": {
+        "group": "timber-systems",
+        "slug": "j-9402-wood-pole-overhead-line",
+        "featured_case": "J-9402-V1",
+        "guidance": (
+            "The wires at the top give most of the moment, so shorter spans help more than a thicker top. "
+            "Poles rot at the ground first: check old poles with the diameter that is left there."
+        ),
+        "formulas_latex": [
+            r"M_p = \frac{P H^2 (D_G + 2 D_T)}{9}, \quad M_c = \sum n_i P_c L_i \frac{S_1 + S_2}{2}",
+            r"F_G = \frac{\pi D_G^3}{32} \frac{R}{M_p + M_c} \ge F_s",
+            r"W_n = \frac{F_s M}{H - 0.6\ \text{m}}",
+        ],
+    },
+    "mechanical/J-9403": {
+        "group": "timber-systems",
+        "slug": "j-9403-nailed-timber-line-post",
+        "featured_case": "J-9403-V1",
+        "guidance": (
+            "Keep the splices of the flanges out of the lower third, where the moment is largest. Set the "
+            "foot on a concrete pillar above the ground, for small boards rot faster than a round pole."
+        ),
+        "formulas_latex": [
+            r"M = F h_F + \frac{w H^2}{2} \le f_b Z",
+            r"I = \frac{b_f h^3 - (b_f - t_w) h_w^3}{12}, \quad h = h_w + 2 t_f, \quad Z = \frac{2 I}{h}",
+            r"s_n = \frac{n P_n I}{V S_f}, \quad S_f = b_f t_f \frac{h_w + t_f}{2}; \quad \frac{\sigma_c}{f_{ac}} + \frac{\sigma_b}{f_b} \le 1",
+        ],
+    },
+    "mechanical/J-9404": {
+        "group": "timber-systems",
+        "slug": "j-9404-wood-pole-stay",
+        "featured_case": "J-9404-V1",
+        "guidance": (
+            "A steep stay puts far more load on the pole and on itself. Set the anchor at least half as "
+            "far from the pole as the stay is high, better the same distance."
+        ),
+        "formulas_latex": [
+            r"F_h = \frac{M}{h_s}, \quad T = \frac{F_h}{\cos\beta}, \quad N = F_h \tan\beta + G, \quad \tan\beta = \frac{h_s}{a}",
+            r"N_{cr} = \frac{4.16 d_e^4}{L_e^2}\ (\text{kgf, cm, m}), \quad L_e = L_f - L_g + 0.3\ \text{m}",
+            r"d_e = D_t + \frac{L_f - L_g + 0.9}{0.9 (L_f - 1.8)} (D_b - D_t), \quad d_e \le \text{diameter at the ground}",
+        ],
+    },
+    "mechanical/J-9405": {
+        "group": "timber-systems",
+        "slug": "j-9405-timber-prop-shoring",
+        "featured_case": "J-9405-V1",
+        "guidance": (
+            "The bearing at the head often decides for thick, short props: a hardwood or steel pad helps "
+            "there. For long props a level bracing at half the height gives up to four times the load."
+        ),
+        "formulas_latex": [
+            r"N = q s_x s_y \le \varphi f_c A",
+            r"\lambda = \frac{4 l_0}{d} \text{ (round)}, \quad \frac{\sqrt{12}\, l_0}{d} \text{ (rectangle)}, \quad \lambda \le 150",
+            r"\frac{N}{A} \le f_{c90}, \quad \frac{N}{A_s} \le p_a",
+        ],
+    },
+    "mechanical/J-9406": {
+        "group": "timber-systems",
+        "slug": "j-9406-timber-post-plank-wall",
+        "featured_case": "J-9406-V1",
+        "guidance": (
+            "Lay gravel and a drain behind the planks, for standing water easily doubles the load. The "
+            "post grows with the cube of the height, so two low walls with a step between them are "
+            "cheaper than one high wall."
+        ),
+        "formulas_latex": [
+            r"p_b = \gamma_F K (\gamma H + q), \quad V_p = \gamma_F K s \left(\frac{\gamma H^2}{2} + q H\right)",
+            r"M_p = \gamma_F K s \left(\frac{\gamma H^3}{6} + \frac{q H^2}{2}\right) + V_p f",
+            r"\text{plank: } \sigma_b = \frac{6 p_b s^2}{8 t^2}, \quad \tau_b = \frac{1.5 p_b s}{2 t}",
+        ],
+    },
+    "mechanical/J-7508": {
+        "group": "timber-joints-nds",
+        "slug": "j-7508-us-truss-plate-joint",
+        "featured_case": "J-7508-V1",
+        "guidance": (
+            "Size the plate for its teeth first and then check its steel at tension joints and heels. "
+            "Moving the plate a little can matter as much as a larger one, because wood outside the plate "
+            "does not count at the joint."
+        ),
+        "formulas_latex": [
+            r"A_p = \max\left(\frac{P_d}{2 V_a},\ \frac{375\ \text{lb}}{2 V_p C_M}\right)",
+            r"V_a = V_p C_D C_M H_R, \quad 0.65 \le H_R = 0.85 - 0.05(12\tan\theta - 2) \le 0.85",
+            r"w_p = \frac{P}{2 t_1 R_t \cdot 0.6 F_y}, \quad L_s = \frac{V_s}{2 t_1 R_s \cdot 0.4 F_y}",
+            r"t_1 = \frac{t_{min} - c}{0.95}, \quad h_n = \frac{P}{b F}",
+        ],
+    },
+    "mechanical/J-8112": {
+        "group": "timber-systems-us",
+        "slug": "j-8112-us-truss-chord-moment",
+        "featured_case": "J-8112-V1",
+        "guidance": (
+            "Check both places: at the panel point the wood is also weakened by the plate, and between "
+            "the points the chord can buckle. If the first panel governs, move the first web toward the "
+            "heel, since the moment grows with the square of the length."
+        ),
+        "formulas_latex": [
+            r"M = \frac{w (Q L)^2}{8}",
+            r"Q_m = 0.58 (\cot\theta)^{0.23} \text{ or } 0.53 (\cot\theta)^{0.36}, \quad Q_m \ge 0.74",
+            r"L = \max\left(0.9 L_i,\ \frac{L_i + L_a}{2},\ 0.9 L_a\right)",
+            r"L_e = \frac{Q_m L_m}{\cos\theta_h}",
         ],
     },
 }

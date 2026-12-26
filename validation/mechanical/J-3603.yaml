@@ -1,0 +1,296 @@
+calculation: mechanical/J-3603
+cases:
+- id: J-3603-V1
+  title: Slender pier beside a door
+  kind: published
+  source: TM 5-809-3 (1992), 7-9, example 2
+  inputs:
+    shear: 760 lbf
+    length: 32 inch
+    height: 88 inch
+    equivalent_thickness: 7.62 inch
+    ends: both
+    masonry_strength: 1350 psi
+    wind_or_earthquake: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 3.1
+        unit: psi
+        rel_tol: 0.008
+      shape_ratio:
+        value: 1.38
+        unit: '1'
+        rel_tol: 0.005
+      allowed_without_steel:
+        value: 46.5
+        unit: psi
+        rel_tol: 0.002
+- id: J-3603-pier-c
+  title: Squat pier between door and window
+  kind: published
+  source: TM 5-809-3 (1992), 7-9, example 2
+  inputs:
+    shear: 2400 lbf
+    length: 40 inch
+    height: 56 inch
+    equivalent_thickness: 7.62 inch
+    ends: both
+    masonry_strength: 1350 psi
+    wind_or_earthquake: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 7.9
+        unit: psi
+        rel_tol: 0.005
+      shape_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_without_steel:
+        value: 53.7
+        unit: psi
+        rel_tol: 0.003
+- id: J-3603-steel
+  title: Steel carries the shear
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-3 and 7-4
+  inputs:
+    shear: 60000 lbf
+    length: 160 inch
+    height: 120 inch
+    equivalent_thickness: 7.62 inch
+    masonry_strength: 2000 psi
+    steel_area: 0.44 inch**2
+    steel_spacing: 24 inch
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.852272727
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 49.2125984
+        unit: psi
+        rel_tol: 1.0e-06
+      shape_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_without_steel:
+        value: 46.25
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_with_steel:
+        value: 72.6722093
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 0.1875
+        unit: inch**2/ft
+        rel_tol: 1.0e-06
+- id: J-3603-needs
+  title: Shear steel is missing
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-3 and 7-4
+  inputs:
+    shear: 60000 lbf
+    length: 160 inch
+    height: 120 inch
+    equivalent_thickness: 7.62 inch
+    masonry_strength: 1350 psi
+  expect:
+    warnings:
+    - shear_steel_needed
+    - overloaded
+    results:
+      utilization:
+        value: 1.23636672
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 49.2125984
+        unit: psi
+        rel_tol: 1.0e-06
+      shape_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_without_steel:
+        value: 39.8042083
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_with_steel:
+        value: 59.7063125
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 0.1875
+        unit: inch**2/ft
+        rel_tol: 1.0e-06
+- id: J-3603-too-much
+  title: More than masonry with steel may take
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-3 and 7-4
+  inputs:
+    shear: 120000 lbf
+    length: 160 inch
+    height: 120 inch
+    equivalent_thickness: 7.62 inch
+    masonry_strength: 1350 psi
+    steel_area: 0.6 inch**2
+    steel_spacing: 8 inch
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.64848896
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 98.4251969
+        unit: psi
+        rel_tol: 1.0e-06
+      shape_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_without_steel:
+        value: 39.8042083
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_with_steel:
+        value: 59.7063125
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 0.375
+        unit: inch**2/ft
+        rel_tol: 1.0e-06
+- id: J-3603-squat
+  title: Very squat wall of strong masonry, the upper limits
+  kind: hand_calculation
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-3 and 7-4
+  inputs:
+    shear: 40000 lbf
+    length: 240 inch
+    height: 60 inch
+    equivalent_thickness: 7.62 inch
+    masonry_strength: 3000 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.319464892
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 21.872266
+        unit: psi
+        rel_tol: 1.0e-06
+      shape_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_without_steel:
+        value: 68.4653197
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_with_steel:
+        value: 102.69798
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 0.0833333333
+        unit: inch**2/ft
+        rel_tol: 1.0e-06
+- id: J-3603-one
+  title: Shape ratio 1, where the equations meet
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-3 and 7-4
+  inputs:
+    shear: 10000 lbf
+    length: 120 inch
+    height: 120 inch
+    equivalent_thickness: 5 inch
+    masonry_strength: 2000 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.476190476
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 16.6666667
+        unit: psi
+        rel_tol: 1.0e-06
+      shape_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_without_steel:
+        value: 35.0
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_with_steel:
+        value: 67.0820393
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 0.0416666667
+        unit: inch**2/ft
+        rel_tol: 1.0e-06
+- id: J-3603-idle
+  title: No shear
+  kind: boundary
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-3 and 7-4
+  inputs:
+    shear: 0 lbf
+    length: 120 inch
+    height: 144 inch
+    equivalent_thickness: 5 inch
+    masonry_strength: 1350 psi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      shear_stress:
+        value: 0.0
+        unit: psi
+        abs_tol: 1.0e-06
+      shape_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_without_steel:
+        value: 35.0
+        unit: psi
+        rel_tol: 1.0e-06
+      allowed_with_steel:
+        value: 55.1135192
+        unit: psi
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 0.0
+        unit: inch**2/ft
+        abs_tol: 1.0e-06
+- id: J-3603-length
+  title: Zero length
+  kind: reject
+  source: Worked out in Python in inches and pounds, apart from the engine, from TM 5-809-3 (1992), 7-4
+  inputs:
+    shear: 10 kN
+    length: 0 m
+    height: 3 m
+    equivalent_thickness: 100 mm
+    masonry_strength: 1350 psi
+  expect_error: out_of_scope

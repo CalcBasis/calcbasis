@@ -625,3 +625,65 @@ def test_design_forces_of_an_alternating_joint_swap_with_the_loads():
     one = _run("J-7214", tension="12 kN", compression="7 kN")
     two = _run("J-7214", tension="7 kN", compression="12 kN")
     assert one["design_tension"] == two["design_compression"]
+
+
+def test_test_series_gets_a_lower_factor_with_more_pieces():
+    factors = [
+        _run("J-5008", strengths=[{"strength": f"{40 + i % 2} MPa"} for i in range(n)])["factor"]
+        for n in (10, 20, 100, 300)
+    ]
+    assert factors == sorted(factors, reverse=True)
+    assert factors[-1] > 1.645
+
+
+def test_dovetail_without_flare_would_hold_nothing():
+    tenon = dict(
+        shape="dovetail", shear_force="5 kN", neck_width="70 mm", length="80 mm", height="240 mm",
+        bending_strength="11 MPa", shear_strength="1.2 MPa", compressive_strength="10 MPa", bearing_strength="2.9 MPa",
+    )  # fmt: skip
+    small = _run("J-7601", end_width="70.01 mm", **tenon)["pull_capacity"]
+    assert small < 0.01 < _run("J-7601", end_width="90 mm", **tenon)["pull_capacity"]
+
+
+def test_channel_and_beam_share_the_whole_moment():
+    out = _run(
+        "J-9306", moment_before="3 kN*m", moment_after="9 kN*m", width="150 mm", depth="220 mm",
+        wood_modulus="8000 MPa", bending_strength="11 MPa", steel_inertia="900000 mm**4",
+        steel_section_modulus="20000 mm**3", steel_width="160 mm", steel_strength="215 MPa",
+    )  # fmt: skip
+    assert out["wood_moment"] + out["steel_moment"] == pytest.approx(12.0)
+
+
+def test_weakest_section_of_a_pole_matches_the_rule_of_the_code_for_one_load():
+    # a single load at the top of a long taper: the weakest section has 1.5 times the diameter at the load
+    out = _run(
+        "J-9402", height="10 m", ground_diameter="300 mm", top_diameter="100 mm", wind_pressure="0.000001 kPa",
+        wires=[{"height": "10 m", "wind": "5 N/m", "number": 2}], span_left="50 m", span_right="50 m",
+        rupture="50 MPa",
+    )  # fmt: skip
+    assert 0.3 - 0.02 * out["critical_height"] == pytest.approx(0.15, abs=0.001)
+
+
+def test_sound_post_keeps_its_whole_strength():
+    out = _run(
+        "J-9305", load="50 kN", diameter="250 mm", effective_length="3.5 m", post_height="3.5 m",
+        compressive_strength="10 MPa", wood="strong",
+    )  # fmt: skip
+    assert out["share_left"] == pytest.approx(1.0)
+
+
+def test_truss_chord_moment_grows_where_the_heel_joint_gets_longer():
+    chord = dict(
+        chord="triangular", panels=2, load="1.5 kN/m", panel_length="2.1 m", neighbour_length="2.1 m",
+        chord_angle="18 deg", heel_panel="this", bearing="89 mm",
+    )  # fmt: skip
+    outs = [_run("J-8112", scarf=f"{0.2 + 0.1 * k} m", **chord) for k in range(9)]
+    assert [o["mid_moment"] for o in outs] == sorted(o["mid_moment"] for o in outs)
+    assert outs[0]["point_moment"] == outs[4]["point_moment"] < outs[-1]["point_moment"]
+
+
+def test_old_truss_specification_is_marked():
+    from calcbasis import api
+
+    for name in ("J-7508", "J-8112"):
+        assert "ANSI/TPI 1-2022" in str(api.describe_calculation(f"mechanical/{name}")["edition_notice"])

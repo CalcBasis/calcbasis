@@ -955,3 +955,74 @@ EC5_PARAMETRIC_SCOPE = (
     "Follows the first generation of EN 1995-1-2, Annex A, for a room fire with cooling and bare softwood. The National "
     "Annex of your country can forbid the annex or set other values, and a second generation exists."
 )
+
+
+# ---- poles, piles, repairs and tests ----
+is5978 = _read(
+    "IS 5978:1970, Code of practice for design of wood poles for overhead power and telecommunication lines",
+    _BIS,
+    1970,
+    _IS_SCANS + "is.5978.1970.pdf",
+)
+is7683 = _read(
+    "IS 7683:1975, Code of practice for nail-jointed timber posts for overhead electric distribution lines",
+    _BIS,
+    1975,
+    _IS_SCANS + "is.7683.1975.pdf",
+)
+is2911_2 = _read(
+    "IS 2911 (Part 2):2021, Design and construction of pile foundations: Timber piles",
+    _BIS,
+    2021,
+    _IS_SCANS + "is.2911.2.2021.pdf",
+)
+jgj426 = _read(
+    "JGJ/T 426-2018, Technical standard for the strengthening of dangerous rural houses",
+    _MOHURD,
+    2018,
+    _LIBRARY + "a3b11e7603.html",
+)
+KGF = 9.80665  # N
+F_CK = positive(
+    "compressive_strength_k",
+    "Characteristic compressive strength from Annex E. Needed for dimension lumber and glulam.",
+    "MPa",
+    "f_ck",
+    required=False,
+)
+
+
+def tolerance_factor(count: int) -> float:
+    """Factor k of m - k·S for the 5 % value at 75 % confidence, from the noncentral t distribution."""
+    shift, free = 1.6448536269514722 * math.sqrt(count), count - 1
+    top = 1.0 + 9.0 / math.sqrt(2.0 * free)
+    steps = 2000
+    size = top / steps
+    level = math.log(2.0) + free / 2.0 * math.log(free / 2.0) - math.lgamma(free / 2.0)
+    points = []
+    for i in range(1, steps + 1):  # density of S/σ, by Simpson's rule
+        x = i * size
+        weight = 1.0 if i == steps else 4.0 if i % 2 else 2.0
+        points.append((x, weight * size / 3.0 * math.exp(level + (free - 1) * math.log(x) - free * x * x / 2.0)))
+    low, high = 1.0, 10.0
+    for _ in range(50):
+        middle = 0.5 * (low + high)
+        chance = sum(w * 0.5 * math.erfc((shift - middle * math.sqrt(count) * x) / math.sqrt(2.0)) for x, w in points)
+        if chance < 0.75:
+            low = middle
+        else:
+            high = middle
+    return 0.5 * (low + high)
+
+
+# ---- American truss plates and truss chords, from a specification of 1985 ----
+tpi1985 = _read(
+    "TPI 1-1985 (TPI-85), Design specification for metal plate connected wood trusses",
+    "Truss Plate Institute",
+    1985,
+    "https://law.resource.org/pub/us/cfr/ibr/006/tpi.1985.pdf",
+)
+TPI_SCOPE = (
+    "Follows an American specification of 1985 with allowable stresses. ANSI/TPI 1-2022 is the present one, so use "
+    "the result to understand or check old trusses, not for a new design."
+)

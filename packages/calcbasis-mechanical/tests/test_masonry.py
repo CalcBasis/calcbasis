@@ -716,3 +716,116 @@ def test_slice_factor_meets_the_values_of_its_table():
     for shear, factor in ((0.15, 0.35), (0.20, 0.75), (0.25, 0.86), (0.30, 1.0)):
         rows = [{"force": f"{shear * 1000 / 0.95} N", "area": "1000 mm**2"}] * 5
         assert _run("J-4509", method="slice", slices=rows)["weak_factor"] == pytest.approx(factor)
+
+
+def test_after_fire_strengths_start_from_the_design_tables():
+    # GB 50003-2011, Table 3.2.1-1: design strength of fired bricks before a fire
+    for brick, mortar, value in ((10, 5, 1.50), (10, 7.5, 1.69), (15, 7.5, 2.07), (20, 10, 2.67), (30, 15, 3.94)):
+        given = dict(brick_strength=f"{brick} MPa", mortar_strength=f"{mortar} MPa", brick_share=1, mortar_share=1)
+        assert _run("J-4305", **given)["strength"] == pytest.approx(value, abs=0.011)
+
+
+def test_chimney_bars_grow_with_the_moment_and_shrink_with_the_weight():
+    base = dict(outer_diameter="3.6 m", wall="370 mm", height_above="25 m", strength="1.69 MPa", bar_strength="300 MPa")
+
+    def steel(moment, weight):
+        return _run("J-4603", seismic_moment=f"{moment} kN*m", wind_moment="900 kN*m", weight=f"{weight} kN", **base)[
+            "steel_area"
+        ]
+
+    by_moment = [steel(m, 1500) for m in range(1600, 2600, 100)]
+    assert all(b > a for a, b in zip(by_moment, by_moment[1:], strict=False))
+    by_weight = [steel(1500, w) for w in range(400, 1500, 100)]
+    assert all(b < a for a, b in zip(by_weight, by_weight[1:], strict=False))
+
+
+def test_dome_ring_force_passes_zero_at_the_neutral_angle():
+    dome = dict(radius="8 m", thickness="370 mm", weight="7 kPa", snow="0.6 kPa", foot_angle="80 deg")
+    turn = _run("J-3705", angle="40 deg", **dome)["neutral_angle"]
+    assert _run("J-3705", angle=f"{turn} deg", **dome)["hoop_force"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_dam_stress_does_not_jump_where_the_joint_begins_to_open():
+    dam = dict(top_width="1 m", base_width="3.2 m", height="6 m", density="24 kN/m**3")
+    toes = [_run("J-3706", water_depth=f"{4.5 + 0.02 * k} m", **dam)["toe_stress"] for k in range(40)]
+    steps = [b - a for a, b in zip(toes, toes[1:], strict=False)]
+    assert all(0.0 < s < 0.02 for s in steps)
+
+
+def test_mortar_two_grades_short_leaves_no_years():
+    wall = dict(environment="II-D", unit_grade=20, age="20 yr", damage="none")
+    years = [_run("J-4505", mortar_grade=m, **wall)["remaining_life"] for m in (10, 7.5, 5)]
+    assert years == [40.0, 40.0, 0.0]
+
+
+def test_block_wall_method_gives_the_printed_tables():
+    # TM 5-809-3 (1992), Tables 5-2 and 5-4: equivalent thickness in inch and moment of inertia in inch^4
+    walls = {
+        (5.625, 1.0): {16: (3.70, 204), 24: (3.13, 290), 32: (2.85, 377)},
+        (7.625, 1.25): {16: (4.90, 496), 24: (4.10, 702), 32: (3.70, 907), 40: (3.46, 1113), 48: (3.30, 1319)},
+        (9.625, 1.375): {16: (5.98, 959), 24: (4.91, 1337), 32: (4.37, 1714), 40: (4.05, 2092), 48: (3.83, 2470)},
+        (11.625, 1.5): {16: (7.04, 1640), 24: (5.70, 2260), 32: (5.02, 2879), 40: (4.62, 3499), 48: (4.35, 4119)},
+    }
+    for (thickness, shell), rows in walls.items():
+        for spacing, (solid, inertia) in rows.items():
+            out = _run(
+                "J-1112", thickness=f"{thickness} inch", face_shell=f"{shell} inch", spacing=f"{spacing} inch",
+                masonry_strength="1350 psi",
+            )  # fmt: skip
+            assert out["equivalent_thickness"] / 25.4 == pytest.approx(solid, abs=0.015)
+            assert out["inertia"] / 25.4**4 == pytest.approx(inertia, rel=0.004)
+
+
+def _bolt(strength, diameter, embedment):
+    out = _run(
+        "J-3606", tension="0 kN", shear="0 kN", diameter=f"{diameter} inch", embedment=f"{embedment} inch",
+        edge_distance="20 inch", masonry_strength=f"{strength} psi", yield_strength="36000 psi",
+    )  # fmt: skip
+    return {k: out[k] / 0.0044482216 for k in ("masonry_tension", "steel_tension", "allowed_shear")}
+
+
+def test_anchor_bolt_formulas_give_the_printed_tables():
+    # TM 5-809-3 (1992), Tables 5-12 to 5-14, in pounds
+    depths = (2, 3, 4, 6, 7, 8, 9, 10)
+    tension = {
+        1350: (230, 520, 920, 2080, 2830, 3690, 4670, 5770),
+        1500: (240, 550, 970, 2190, 2980, 3890, 4930, 6080),
+        2000: (280, 630, 1120, 2530, 3440, 4500, 5690, 7024),
+        2500: (310, 710, 1260, 2830, 3850, 5030, 6360, 7850),
+        3000: (340, 770, 1380, 3100, 4220, 5510, 6970, 8600),
+    }
+    sizes = (0.625, 0.75, 0.875, 1.0, 1.125)
+    shear = {
+        1350: (1330, 1730, 1870, 2000, 2120),
+        1500: (1330, 1780, 1920, 2050, 2180),
+        2000: (1330, 1910, 2060, 2200, 2330),
+        2500: (1330, 1910, 2180, 2330, 2470),
+        3000: (1330, 1910, 2280, 2440, 2580),
+    }
+    for strength, row in tension.items():
+        for depth, value in zip(depths, row, strict=True):
+            assert _bolt(strength, 0.5, depth)["masonry_tension"] == pytest.approx(value, abs=11)
+    for strength, row in shear.items():
+        for size, value in zip(sizes, row, strict=True):
+            assert _bolt(strength, size, 10)["allowed_shear"] == pytest.approx(value, abs=11)
+    for size, value in zip(sizes, (2210, 3180, 4330, 5650, 7160), strict=True):
+        assert _bolt(1350, size, 10)["steel_tension"] == pytest.approx(value, abs=11)
+
+
+def test_second_order_deflection_does_not_jump_where_the_wall_cracks():
+    wall = dict(
+        height="18 ft", thickness="7.625 inch", nominal_thickness="8 inch", face_shell="1.25 inch", spacing="32 inch",
+        effective_depth="3.81 inch", steel_area="0.31 inch**2", masonry_strength="1350 psi", axial_load="400 lbf/ft",
+        eccentricity="2 inch", wall_weight="65 lbf/ft**2", wind_or_earthquake="yes",
+    )  # fmt: skip
+    bent = [_run("J-3602", lateral_load=f"{8 + 0.25 * k} lbf/ft**2", **wall)["deflection"] for k in range(40)]
+    steps = [b - a for a, b in zip(bent, bent[1:], strict=False)]
+    assert all(s > 0.0 for s in steps)
+    assert max(steps) < 1.5  # mm
+
+
+def test_american_masonry_manual_is_marked_as_an_old_edition():
+    from calcbasis import api
+
+    for name in ("J-1111", "J-1112", "J-1409", "J-3102", "J-3601", "J-3602", "J-3603", "J-3604", "J-3605", "J-3606"):
+        assert "TMS 402" in str(api.describe_calculation(f"mechanical/{name}")["edition_notice"])
