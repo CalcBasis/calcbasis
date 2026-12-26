@@ -1,0 +1,125 @@
+calculation: mechanical/Z-3301
+cases:
+- id: Z-3301-V1
+  title: Empty belt of 1000 mm before a 12 deg rise
+  kind: cross_check
+  source: The lever arms of edge and middle come from integrating the height of the trough over the width; the arc
+    from geometry.
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 35 deg
+    rated_tension: 100 kN/m
+    belt_modulus: 1600 kN/m
+    curve_tension: 30 kN/m
+    belt_mass: 18 kg/m
+    slope_change: 12 deg
+  expect:
+    no_warnings: true
+    results:
+      needed_radius:
+        value: 169.952702
+        unit: m
+        rel_tol: 1.0e-06
+      lift_radius:
+        value: 169.952702
+        unit: m
+        rel_tol: 1.0e-06
+      edge_radius:
+        value: 7.99757994
+        unit: m
+        rel_tol: 1.0e-06
+      centre_radius:
+        value: 1.45670206
+        unit: m
+        rel_tol: 1.0e-06
+      curve_length:
+        value: 35.5948107
+        unit: m
+        rel_tol: 1.0e-06
+      tangent_length:
+        value: 17.8627488
+        unit: m
+        rel_tol: 1.0e-06
+      offset:
+        value: 0.936146996
+        unit: m
+        rel_tol: 1.0e-05
+- id: Z-3301-V2
+  title: Loaded curve with a steel cord belt
+  kind: cross_check
+  source: Typical modulus of the code for steel cord, 50 times the rated tension; the least tension at the edge
+    governs.
+  inputs:
+    belt_width: 1200 mm
+    trough_angle: 30 deg
+    rated_tension: 160 kN/m
+    belt_material: steel_cord
+    curve_tension: 60 kN/m
+    low_tension: 12 kN/m
+    belt_mass: 40 kg/m
+    line_load: 150 kg/m
+    steepest_slope: 10 deg
+  expect:
+    no_warnings: true
+    results:
+      needed_radius:
+        value: 142.222222
+        unit: m
+        rel_tol: 1.0e-06
+      lift_radius:
+        value: 39.2379908
+        unit: m
+        rel_tol: 1.0e-06
+      edge_radius:
+        value: 142.222222
+        unit: m
+        rel_tol: 1.0e-06
+      centre_radius:
+        value: 5.33333333
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-3301-B1
+  title: Practical least radius
+  kind: boundary
+  source: All three conditions ask for less than 45 m.
+  inputs:
+    belt_width: 500 mm
+    trough_angle: 20 deg
+    rated_tension: 100 kN/m
+    belt_modulus: 500 kN/m
+    curve_tension: 20 kN/m
+    belt_mass: 60 kg/m
+  expect:
+    no_warnings: true
+    results:
+      needed_radius:
+        value: 45.0
+        unit: m
+        rel_tol: 1.0e-06
+      lift_radius:
+        value: 16.9952702
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-3301-R1
+  title: Tension too low
+  kind: reject
+  source: At 4 kN/m the edges can go slack.
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 35 deg
+    rated_tension: 100 kN/m
+    belt_modulus: 1600 kN/m
+    curve_tension: 4 kN/m
+    belt_mass: 18 kg/m
+  expect_error: out_of_scope
+- id: Z-3301-R2
+  title: No modulus
+  kind: reject
+  source: Modulus or material is needed.
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 35 deg
+    rated_tension: 100 kN/m
+    curve_tension: 30 kN/m
+    belt_mass: 18 kg/m
+  expect_error: missing_input

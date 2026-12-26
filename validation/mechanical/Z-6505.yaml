@@ -1,0 +1,97 @@
+calculation: mechanical/Z-6505
+cases:
+- id: Z-6505-V1
+  title: 100 t/h up 25 m
+  kind: cross_check
+  source: Work per second on 27.8 kg/s over 25 m and 10 m more; torque as power over turning speed.
+  inputs:
+    lift: 25 m
+    flow: 100 t/h
+    discharge: centrifugal
+    speed: 1.55 m/s
+    efficiency: 0.9
+    head_diameter: 760 mm
+  expect:
+    no_warnings: true
+    results:
+      shaft_power:
+        value: 9.53424306
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 10.5936034
+        unit: kW
+        rel_tol: 1.0e-06
+      lifting_power:
+        value: 6.81017361
+        unit: kW
+        rel_tol: 1.0e-06
+      effective_tension:
+        value: 6.15112455
+        unit: kN
+        rel_tol: 1.0e-06
+      lifting_share:
+        value: 0.642857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_speed:
+        value: 38.9510782
+        unit: rpm
+        rel_tol: 1.0e-06
+      shaft_torque:
+        value: 2337.42733
+        unit: N*m
+        rel_tol: 1.0e-06
+      holdback_torque:
+        value: 2504.38642
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Z-6505-V2
+  title: Continuous buckets, 36 t/h up 17 m
+  kind: hand_calculation
+  source: 10 kg/s over 20 m.
+  inputs:
+    lift: 17 m
+    flow: 36 t/h
+    discharge: continuous
+    speed: 0.6 m/s
+    efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      shaft_power:
+        value: 1.96133
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 1.96133
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Z-6505-B1
+  title: Lift as high as the pick-up allowance
+  kind: boundary
+  source: At 10 m only half of the power lifts the material.
+  inputs:
+    lift: 10 m
+    flow: 50 t/h
+    discharge: positive
+    speed: 0.61 m/s
+    efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      lifting_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-6505-R1
+  title: Efficiency above 1
+  kind: reject
+  source: A gearbox cannot give more than it gets.
+  inputs:
+    lift: 10 m
+    flow: 50 t/h
+    discharge: positive
+    speed: 0.61 m/s
+    efficiency: 1.1
+  expect_error: out_of_scope

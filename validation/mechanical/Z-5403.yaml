@@ -1,0 +1,119 @@
+calculation: mechanical/Z-5403
+cases:
+- id: Z-5403-V1
+  title: Parcel from rest to 2 m/s
+  kind: hand_calculation
+  source: Friction 0.4 with a reserve of 1.5.
+  inputs:
+    end_speed: 2 m/s
+    friction: 0.4
+    reserve: 1.5
+    load_mass: 30 kg
+  expect:
+    no_warnings: true
+    results:
+      greatest_acceleration:
+        value: 2.61510667
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      time:
+        value: 0.76478716
+        unit: s
+        rel_tol: 1.0e-06
+      distance:
+        value: 0.76478716
+        unit: m
+        rel_tol: 1.0e-06
+      slip_distance:
+        value: 0.76478716
+        unit: m
+        rel_tol: 1.0e-06
+      belt_force:
+        value: 78.4532
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-5403-V2
+  title: Slowed down on a rising belt
+  kind: cross_check
+  source: 'Motion integrated in time: on 8 deg uphill the weight helps to brake.'
+  inputs:
+    start_speed: 1.5 m/s
+    end_speed: 0.5 m/s
+    friction: 0.35
+    slope: 8 deg
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 0.209918823
+        unit: s
+        rel_tol: 1.0e-06
+      distance:
+        value: 0.209918823
+        unit: m
+        rel_tol: 1.0e-06
+      slip_distance:
+        value: 0.104959412
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-5403-V3
+  title: Speeded up on the same belt
+  kind: cross_check
+  source: The weight now works against it.
+  inputs:
+    start_speed: 0.5 m/s
+    end_speed: 1.5 m/s
+    friction: 0.35
+    slope: 8 deg
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 0.491617326
+        unit: s
+        rel_tol: 1.0e-06
+      distance:
+        value: 0.491617326
+        unit: m
+        rel_tol: 1.0e-06
+      slip_distance:
+        value: 0.245808663
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-5403-B1
+  title: Stop from 1 m/s
+  kind: boundary
+  source: At the end speed of 0 the way is v²/(2·μ·g).
+  inputs:
+    start_speed: 1 m/s
+    end_speed: 0 m/s
+    friction: 0.5
+  expect:
+    no_warnings: true
+    results:
+      distance:
+        value: 0.101971621
+        unit: m
+        rel_tol: 1.0e-06
+      slip_distance:
+        value: 0.101971621
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-5403-R1
+  title: Too steep to speed up
+  kind: reject
+  source: Friction 0.3 holds up to 16.7 deg.
+  inputs:
+    end_speed: 1 m/s
+    friction: 0.3
+    slope: 17 deg
+  expect_error: out_of_scope
+- id: Z-5403-R2
+  title: No change of speed
+  kind: reject
+  source: Nothing to calculate.
+  inputs:
+    start_speed: 1 m/s
+    end_speed: 1 m/s
+    friction: 0.3
+  expect_error: invalid_value

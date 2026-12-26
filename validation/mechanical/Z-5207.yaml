@@ -1,0 +1,153 @@
+calculation: mechanical/Z-5207
+cases:
+- id: Z-5207-V1
+  title: Level conveyor without accumulation
+  kind: hand_calculation
+  source: 0.25·g·(20·12 + 2·1.5·12); limit 50 m/min up to 15 m.
+  inputs:
+    length: 12 m
+    product_load: 20 kg/m
+    chain_mass: 1.5 kg/m
+    rail_friction: 0.25
+    speed: 25 m/min
+    nominal_pull: 2500 N
+  expect:
+    no_warnings: true
+    results:
+      pull:
+        value: 676.65885
+        unit: N
+        rel_tol: 1.0e-06
+      service_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_pull:
+        value: 676.65885
+        unit: N
+        rel_tol: 1.0e-06
+      admissible_pull:
+        value: 2500.0
+        unit: N
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.27066354
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_limit:
+        value: 50.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      accumulation_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      power:
+        value: 281.941187
+        unit: W
+        rel_tol: 1.0e-06
+- id: Z-5207-V2
+  title: 8 m of waiting products on a rising chain, centre drive
+  kind: hand_calculation
+  source: Waiting products rub on the rail through the chain and on the chain; the rise lifts all products evenly.
+  inputs:
+    length: 12 m
+    product_load: 20 kg/m
+    chain_mass: 1.5 kg/m
+    rail_friction: 0.25
+    speed: 25 m/min
+    nominal_pull: 2500 N
+    rise: 0.5 m
+    accumulation_length: 8 m
+    accumulation_load: 30 kg/m
+    product_friction: 0.2
+    frequent_starts: 'yes'
+    drive: centre
+    temperature_factor: 0.9
+  expect:
+    warnings:
+    - study_conditions
+    results:
+      pull:
+        value: 1474.26638
+        unit: N
+        rel_tol: 1.0e-06
+      service_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_pull:
+        value: 2063.97294
+        unit: N
+        rel_tol: 1.0e-06
+      admissible_pull:
+        value: 2250.0
+        unit: N
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.917321305
+        unit: '1'
+        rel_tol: 1.0e-06
+      greatest_rise:
+        value: 1.92
+        unit: m
+        rel_tol: 1.0e-06
+      accumulation_share:
+        value: 0.319290466
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5207-B1
+  title: 26 m at 15 m/min
+  kind: boundary
+  source: Just past 25 m the guide allows 15 m/min.
+  inputs:
+    length: 26 m
+    product_load: 20 kg/m
+    chain_mass: 1.5 kg/m
+    rail_friction: 0.25
+    speed: 15 m/min
+    nominal_pull: 2500 N
+  expect:
+    no_warnings: true
+    results:
+      pull:
+        value: 1466.09417
+        unit: N
+        rel_tol: 1.0e-06
+      speed_limit:
+        value: 15.0
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: Z-5207-B2
+  title: 26 m at 16 m/min
+  kind: boundary
+  source: The speed is above the limit.
+  inputs:
+    length: 26 m
+    product_load: 20 kg/m
+    chain_mass: 1.5 kg/m
+    rail_friction: 0.25
+    speed: 16 m/min
+    nominal_pull: 2500 N
+  expect:
+    warnings:
+    - too_fast
+    results:
+      speed_limit:
+        value: 15.0
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: Z-5207-R1
+  title: Waiting products without a friction factor
+  kind: reject
+  source: It is needed for the pull.
+  inputs:
+    length: 12 m
+    product_load: 20 kg/m
+    chain_mass: 1.5 kg/m
+    rail_friction: 0.25
+    speed: 25 m/min
+    nominal_pull: 2500 N
+    accumulation_length: 4 m
+    accumulation_load: 30 kg/m
+  expect_error: missing_input

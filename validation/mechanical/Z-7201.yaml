@@ -1,0 +1,169 @@
+calculation: mechanical/Z-7201
+cases:
+- id: Z-7201-V1
+  title: Slot of 1 m x 5 m below a bin
+  kind: cross_check
+  source: The balance of slices is integrated from the top of the hopper down; the wall stress comes from turning
+    the stress tensor.
+  inputs:
+    outlet: slot
+    outlet_width: 1000 mm
+    outlet_length: 5.0 m
+    top_width: 4000 mm
+    half_angle: 20 deg
+    bulk_density: 1000 kg/m**3
+    internal_friction_angle: 50 deg
+    wall_friction_angle: 22 deg
+    surcharge_height: 6.0 m
+    support: rigid
+  expect:
+    no_warnings: true
+    results:
+      initial_load:
+        value: 496.276121
+        unit: kN
+        rel_tol: 1.0e-07
+      flow_load:
+        value: 41.2143168
+        unit: kN
+        rel_tol: 1.0e-07
+      load_ratio:
+        value: 12.0413526
+        unit: '1'
+        rel_tol: 1.0e-07
+      wall_pressure_ratio:
+        value: 2.36483173
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_exponent:
+        value: 3.98992012
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7201-V2
+  title: Conical hopper on a flexibly held feeder
+  kind: cross_check
+  source: The same for a cone.
+  inputs:
+    outlet: round
+    outlet_width: 800 mm
+    top_width: 3000 mm
+    half_angle: 15 deg
+    bulk_density: 900 kg/m**3
+    internal_friction_angle: 48 deg
+    wall_friction_angle: 18 deg
+    surcharge_height: 5.0 m
+    support: flexible
+  expect:
+    no_warnings: true
+    results:
+      initial_load:
+        value: 16.1096752
+        unit: kN
+        rel_tol: 1.0e-07
+      flow_load:
+        value: 2.25470986
+        unit: kN
+        rel_tol: 1.0e-07
+      load_ratio:
+        value: 7.14489942
+        unit: '1'
+        rel_tol: 1.0e-07
+      wall_pressure_ratio:
+        value: 2.99202891
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_exponent:
+        value: 11.2404269
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7201-V3
+  title: 'Test rig of Roberts: 60 mm slot, plastic pellets'
+  kind: cross_check
+  source: Same way; his tests found the load in flow at 18 % of the first one.
+  inputs:
+    outlet: slot
+    outlet_width: 60 mm
+    outlet_length: 0.69 m
+    top_width: 530 mm
+    half_angle: 15 deg
+    bulk_density: 485 kg/m**3
+    internal_friction_angle: 42 deg
+    wall_friction_angle: 20 deg
+    surcharge_height: 0.4 m
+    support: rigid
+  expect:
+    no_warnings: true
+    results:
+      initial_load:
+        value: 0.251457454
+        unit: kN
+        rel_tol: 1.0e-07
+      flow_load:
+        value: 0.0105492076
+        unit: kN
+        rel_tol: 1.0e-07
+      load_ratio:
+        value: 23.8366202
+        unit: '1'
+        rel_tol: 1.0e-07
+      wall_pressure_ratio:
+        value: 2.3274365
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_exponent:
+        value: 4.48892245
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7201-B1
+  title: 'Rigid feeder: hydrostatic pressure'
+  kind: boundary
+  source: 'With an exponent of 0 the whole height above the outlet counts: (D − B)/(2·tan α) + h_s.'
+  inputs:
+    outlet: slot
+    outlet_width: 500 mm
+    outlet_length: 2 m
+    top_width: 2500 mm
+    half_angle: 45 deg
+    bulk_density: 1000 kg/m**3
+    internal_friction_angle: 50 deg
+    wall_friction_angle: 10 deg
+    surcharge_height: 1 m
+  expect:
+    no_warnings: true
+    results:
+      initial_pressure:
+        value: 19.6133
+        unit: kPa
+        rel_tol: 1.0e-06
+      initial_load:
+        value: 19.6133
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-7201-R1
+  title: Slot without a length
+  kind: reject
+  source: The area is unknown.
+  inputs:
+    outlet: slot
+    outlet_width: 500 mm
+    top_width: 2500 mm
+    half_angle: 20 deg
+    bulk_density: 1000 kg/m**3
+    internal_friction_angle: 50 deg
+    wall_friction_angle: 20 deg
+    surcharge_height: 1 m
+  expect_error: missing_input
+- id: Z-7201-R2
+  title: Wall rougher than the material
+  kind: reject
+  source: 50 deg on the wall against 40 deg inside.
+  inputs:
+    outlet: round
+    outlet_width: 500 mm
+    top_width: 2500 mm
+    half_angle: 20 deg
+    bulk_density: 1000 kg/m**3
+    internal_friction_angle: 40 deg
+    wall_friction_angle: 50 deg
+    surcharge_height: 1 m
+  expect_error: out_of_scope

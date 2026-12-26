@@ -1,0 +1,111 @@
+calculation: mechanical/Z-6001
+cases:
+- id: Z-6001-V1
+  title: 300 mm screw at 60 rpm
+  kind: cross_check
+  source: Volume of one turn by integration over the radius.
+  inputs:
+    screw_diameter: 300 mm
+    shaft_diameter: 76 mm
+    pitch: 300 mm
+    filling: 0.3
+    bulk_density: 800 kg/m**3
+    speed: 60 rpm
+  expect:
+    no_warnings: true
+    results:
+      volume_per_turn:
+        value: 5.95344374
+        unit: L
+        rel_tol: 1.0e-06
+      capacity:
+        value: 17.145918
+        unit: t/h
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 21.4323975
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      axial_speed:
+        value: 0.3
+        unit: m/s
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 0.942477796
+        unit: m/s
+        rel_tol: 1.0e-06
+      line_load:
+        value: 15.87585
+        unit: kg/m
+        rel_tol: 1.0e-06
+      screw_speed:
+        value: 60.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Z-6001-V2
+  title: Speed for 20 t/h on a slope
+  kind: cross_check
+  source: The flow at 60 rpm times 0.7 scales with the speed.
+  inputs:
+    screw_diameter: 300 mm
+    shaft_diameter: 76 mm
+    pitch: 300 mm
+    filling: 0.3
+    bulk_density: 800 kg/m**3
+    flow: 20 t/h
+    reduction: 0.7
+  expect:
+    no_warnings: true
+    results:
+      screw_speed:
+        value: 99.9821483
+        unit: rpm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 20.0
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-6001-B1
+  title: No shaft and full
+  kind: boundary
+  source: A full screw without a shaft moves the whole cylinder.
+  inputs:
+    screw_diameter: 200 mm
+    pitch: 200 mm
+    filling: 1
+    bulk_density: 1000 kg/m**3
+    speed: 1 rpm
+  expect:
+    no_warnings: true
+    results:
+      volume_per_turn:
+        value: 6.28318531
+        unit: L
+        rel_tol: 1.0e-06
+      capacity:
+        value: 0.376991118
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-6001-R1
+  title: Shaft as thick as the screw
+  kind: reject
+  source: No room is left.
+  inputs:
+    screw_diameter: 300 mm
+    shaft_diameter: 300 mm
+    pitch: 300 mm
+    filling: 0.3
+    bulk_density: 800 kg/m**3
+    speed: 60 rpm
+  expect_error: invalid_value
+- id: Z-6001-R2
+  title: Neither speed nor flow
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    screw_diameter: 300 mm
+    shaft_diameter: 76 mm
+    pitch: 300 mm
+    filling: 0.3
+    bulk_density: 800 kg/m**3
+  expect_error: missing_input

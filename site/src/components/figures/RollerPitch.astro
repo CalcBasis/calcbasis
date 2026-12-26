@@ -1,0 +1,14 @@
+---
+/** Load on a roller conveyor. Slots: l (load length), p (pitch), m (mass), d (roller diameter), v (speed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="A box lies on a row of rollers; four rollers are under it.">
+  <Defs />
+  <circle cx="50.0" cy="150.0" r="17" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="50.0" cy="150.0" r="4" fill="#14232b" /><circle cx="102.0" cy="150.0" r="17" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="102.0" cy="150.0" r="4" fill="#14232b" /><circle cx="154.0" cy="150.0" r="17" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="154.0" cy="150.0" r="4" fill="#14232b" /><circle cx="206.0" cy="150.0" r="17" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="206.0" cy="150.0" r="4" fill="#14232b" /><circle cx="258.0" cy="150.0" r="17" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="258.0" cy="150.0" r="4" fill="#14232b" /><circle cx="310.0" cy="150.0" r="17" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="310.0" cy="150.0" r="4" fill="#14232b" /><circle cx="362.0" cy="150.0" r="17" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="362.0" cy="150.0" r="4" fill="#14232b" /><circle cx="414.0" cy="150.0" r="17" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><circle cx="414.0" cy="150.0" r="4" fill="#14232b" /><rect x="118" y="65" width="208" height="67" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><path d="M30 176 H434" stroke="#14232b" stroke-width="2" />
+  {l.v && <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="350" y1="98" x2="410" y2="98" marker-end="url(#ah)" /></g>}{l.l && <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M118 62 V24 M326 62 V24" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="118" y1="32" x2="326" y2="32" marker-start="url(#ah)" marker-end="url(#ah)" /></g></g>}{l.p && <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M206 154 V222 M258 154 V222" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="206" y1="214" x2="258" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" /></g></g>}
+  <g class="sym"><Sym s={l.l} x={222} y={25} anchor="middle" /><Sym s={l.p} x={232} y={207} anchor="middle" /><Sym s={l.m} x={222} y={104} anchor="middle" /><Sym s={l.v} x={380} y={90} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

@@ -48,6 +48,12 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
   | 'intake-model' | 'fan-part-load'
   | 'conveyor-section' | 'conveyor-line' | 'belt-loading' | 'conveyor-pulley' | 'drive-tensions' | 'conveyor-discharge'
+  | 'screw-conveyor' | 'screw-blank' | 'apron-section' | 'bucket-elevator' | 'bucket-pole'
+  | 'roller-pitch' | 'bend-guard' | 'taper-roller' | 'load-incline' | 'gap-pull' | 'roller-section'
+  | 'pile-section' | 'windrow' | 'chute-flow' | 'shaker-trough' | 'rotary-feeder' | 'belt-feeder'
+  | 'conveying-line' | 'stepped-pipe' | 'blow-tank' | 'hopper-feeder'
+  | 'sprocket-shaft' | 'belt-sag' | 'curved-belt' | 'belt-flap' | 'lump-impact' | 'pulley-face' | 'wrap-pressure' | 'belt-splice' | 'belt-roll' | 'conveyor-loop'
+  | 'belt-concave' | 'belt-convex' | 'belt-transition' | 'belt-take-up' | 'idler-load' | 'belt-grip'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -13441,5 +13447,250 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'sintered-part-shrinkage', title: 'Part before and after sintering',
     labels: { ld: 'l_d', ls: 'l_s', hg: 'h_g', hs: 'h_s' },
     caption: 'The die is made larger by the shrinkage. The height often shrinks by another share.',
+  },
+  'mechanical/Z-3103': {
+    figure: 'belt-grip', title: 'Material held by friction',
+    labels: { d: 'δ', V: 'V', mu: 'μ_1', a: 'a_max', b: 'b_max' },
+    caption: 'Uphill, gravity works against the start and helps the brake. Downhill it is the other way round.',
+  },
+  'mechanical/Z-3301': {
+    figure: 'belt-concave', title: 'From level to uphill',
+    labels: { R: 'R_c', Tc: 'T_c', q: 'm_B', dd: 'Δδ', Z: 'Z' },
+    caption: 'The tension pulls the belt off the rollers, its weight holds it down. The larger the radius, the less it lifts.',
+  },
+  'mechanical/Z-3303': {
+    figure: 'belt-convex', title: 'From uphill to level',
+    labels: { R: 'R_c', Tc: 'T_c', Pk: 'P_k', Fk: 'F_k', dd: 'Δδ' },
+    caption: 'The belt tension presses on the rollers of the curve, on top of the weight of belt and material.',
+  },
+  'mechanical/Z-3305': {
+    figure: 'belt-transition', title: 'From the pulley to the trough',
+    labels: { x: 'x', y: 'y', Tt: 'T_t', lam: 'λ' },
+    caption: 'Over this length the edge of the belt takes a longer way than its middle and is stretched more.',
+  },
+  'mechanical/Z-4001': {
+    figure: 'idler-load', title: 'Load on the centre roller',
+    labels: { F1: 'F_1', Feq: 'F_eq', Pc: 'P_c', mG: 'm_G' },
+    caption: 'Two thirds of the material and one third of the belt rest on the centre roller, shared by its two bearings.',
+  },
+  'mechanical/Z-4301': {
+    figure: 'belt-take-up', title: 'Vertical take-up with a hanging weight',
+    labels: { Tu: 'T_u', mw: 'm_w', mcw: 'm_cw', su: 's_u' },
+    caption: 'The weight, together with the pulley and its frame, balances the tension of both belt runs.',
+  },
+  'mechanical/Z-6001': {
+    figure: 'screw-conveyor', title: 'Screw in its trough',
+    labels: { D: 'D', d: 'd', S: 'S', n: 'n', v: 'v' },
+    caption: 'Each turn moves the material by one pitch at most. Only part of the trough is filled.',
+  },
+  'mechanical/Z-6009': {
+    figure: 'screw-blank', title: 'Flat ring and finished flight',
+    labels: { d0: 'd_0', D0: 'D_0', a: 'α', S: 'S', D: 'D' },
+    caption: 'To scale for a flight of 300 mm on a pipe of 76 mm with a pitch of 300 mm. Both edges keep their length.',
+  },
+  'mechanical/Z-6401': {
+    figure: 'apron-section', title: 'Section between the skirts',
+    labels: { B: 'B', h: 'h', hs: 'h_s', mG: 'm_G' },
+    caption: 'The code takes the material two thirds as deep as the skirts are high.',
+  },
+  'mechanical/Z-6404': {
+    figure: 'apron-section', title: 'Load that rubs along the skirts',
+    labels: { h: 'h', mG: 'm_G' },
+    caption: 'The chains carry pan and material on rollers. The material also rubs along both fixed skirts.',
+  },
+  'mechanical/Z-6501': {
+    figure: 'bucket-elevator', title: 'Buckets on their way up',
+    labels: { S: 'S', V: 'V', W: 'W' },
+    caption: 'The flow is the load of one bucket times the number of buckets that pass.',
+  },
+  'mechanical/Z-6503': {
+    figure: 'bucket-elevator', title: 'Tension at the head',
+    labels: { H: 'H', S: 'S', W: 'W', T: 'T_m' },
+    caption: 'The rising run hangs on the head wheel with chain, buckets and material.',
+  },
+  'mechanical/Z-6504': {
+    figure: 'bucket-elevator', title: 'Tension at the head',
+    labels: { H: 'H', S: 'S', W: 'W', T: 'T_m' },
+    caption: 'The belt carries the rising run and must be tight enough for the head pulley to drive it.',
+  },
+  'mechanical/Z-6505': {
+    figure: 'bucket-elevator', title: 'Drive at the head',
+    labels: { H: 'H', V: 'V', M: 'M_t' },
+    caption: 'The material is raised by the lift; the pick-up in the boot counts as extra height.',
+  },
+  'mechanical/Z-6507': {
+    figure: 'bucket-pole', title: 'Forces on a grain at the head',
+    labels: { l: 'l_p', D: 'D', p: 'p', n: 'n_h' },
+    caption: 'The resultant of weight and centrifugal force points away from the pole. The faster the wheel, the lower the pole.',
+  },
+  'mechanical/Z-5301': {
+    figure: 'roller-pitch', title: 'Load on its rollers',
+    labels: { l: 'l', p: 'p', m: 'm' },
+    caption: 'Three rollers must be under the load at every moment, so the pitch is at most a third of its length.',
+  },
+  'mechanical/Z-5304': {
+    figure: 'roller-pitch', title: 'Load on free rollers',
+    labels: { p: 'p', m: 'm' },
+    caption: 'Every roller that the load reaches must first be brought to its speed. This limits the speed on a long slope.',
+  },
+  'mechanical/Z-5311': {
+    figure: 'roller-pitch', title: 'Load on driven rollers',
+    labels: { m: 'm', v: 'v' },
+    caption: 'One roller holds the motor and drives the others of its zone by belts.',
+  },
+  'mechanical/Z-5310': {
+    figure: 'bend-guard', title: 'Load in the bend',
+    labels: { r: 'r', w: 'w', l: 'l', K: 'K' },
+    caption: 'To scale for a load of 700 x 400 mm and an inner radius of 800 mm, with 50 mm of clearance at the outer corners.',
+  },
+  'mechanical/Z-5309': {
+    figure: 'taper-roller', title: 'Cone with its tip in the centre of the bend',
+    labels: { r: 'r_b', b: 'b', di: 'd_i', do: 'd_o', t: 'τ_r' },
+    caption: 'The upper line of the roller is level. Its speed grows outwards just as that of the load.',
+  },
+  'mechanical/Z-5111': {
+    figure: 'load-incline', title: 'Load on a rising belt',
+    labels: { b: 'β', h: 'h_s', er: 'e_r', ef: 'e_f' },
+    caption: 'The load tips when the line of the resultant force passes the edge of its base.',
+  },
+  'mechanical/Z-5402': {
+    figure: 'gap-pull', title: 'Two belts with a step in speed',
+    labels: { s1: 's_1', s2: 's_2', l: 'l', v1: 'v_1', v2: 'v_b' },
+    caption: 'The time between two loads stays the same, so their distance grows with the speed.',
+  },
+  'mechanical/Z-5303': {
+    figure: 'roller-section', title: 'Tube, bearings and fixed axle',
+    labels: { F: 'F', b: 'b', L: 'L', c: 'c', D: 'D', d: 'd' },
+    caption: 'The tube bends between the bearings and the axle between its supports in the frame.',
+  },
+  'mechanical/Z-9001': {
+    figure: 'pile-section', title: 'Pile in section',
+    labels: { H: 'H_p', D: 'D_p', a: 'α' },
+    caption: 'All around the pile the surface lies at the angle of repose.',
+  },
+  'mechanical/Z-9003': {
+    figure: 'pile-section', title: 'Crater above an opening in the middle',
+    labels: { H: 'H', a: 'α', b: 'β', Dc: 'D_c' },
+    caption: 'To scale for 37 and 60 deg. Only the material inside the dashed line flows out by itself.',
+  },
+  'mechanical/Z-9002': {
+    figure: 'windrow', title: 'Pile from above and in section',
+    labels: { L: 'L_r', B: 'B', H: 'H_p', a: 'α' },
+    caption: 'Between the tips the section is a triangle; both ends together make one cone.',
+  },
+  'mechanical/Z-4404': {
+    figure: 'chute-flow', title: 'Layer on the chute',
+    labels: { t: 'θ', L: 'L', h0: 'h_0', he: 'h_e', v0: 'v_0', ve: 'v_e' },
+    caption: 'As the material speeds up its layer gets thinner, since the same flow passes everywhere.',
+  },
+  'mechanical/Z-7001': {
+    figure: 'shaker-trough', title: 'Trough on leaf springs',
+    labels: { b: 'β', a: 'a' },
+    caption: 'The trough swings along a slanted line. The amplitude is half of the way from end to end.',
+  },
+  'mechanical/Z-7002': {
+    figure: 'shaker-trough', title: 'Material thrown forward',
+    labels: { b: 'β', a: 'a', v: 'v' },
+    caption: 'In each upward stroke the material is thrown forward and lands further along the trough.',
+  },
+  'mechanical/Z-7005': {
+    figure: 'shaker-trough', title: 'Trough on leaf springs',
+    labels: { a: 'a', L: 'L', m: 'm_1' },
+    caption: 'The leaves stand at right angles to the motion and are clamped at both ends.',
+  },
+  'mechanical/Z-7105': {
+    figure: 'rotary-feeder', title: 'Rotor in its housing',
+    labels: { D: 'D', d: 'd', n: 'n_r' },
+    caption: 'The cells fill from above and empty below; the empty cells carry gas back up.',
+  },
+  'mechanical/Z-7106': {
+    figure: 'belt-feeder', title: 'Opening that rises towards the gate',
+    labels: { h0: 'h_0', hg: 'h_g', L: 'L', v: 'v_b', e: 'ε' },
+    caption: 'As the opening rises along the outlet, the belt can take in new material everywhere.',
+  },
+  'mechanical/Z-8001': {
+    figure: 'conveying-line', title: 'Pressure line with a rotary valve',
+    labels: { p1: 'p_1', p2: 'p_2', v1: 'v_1', v2: 'v_2', Qs: 'Q_s', Qg: 'Q_g', D: 'D' },
+    caption: 'The pressure falls along the pipe, so the air expands and gets faster.',
+  },
+  'mechanical/Z-8102': {
+    figure: 'conveying-line', title: 'Section of a conveying line',
+    labels: { Qs: 'Q_s', Qg: 'Q_g', v1: 'v', D: 'D', H: 'H' },
+    caption: 'Friction, acceleration, lift and bends each take their share of the pressure.',
+  },
+  'mechanical/Z-8108': {
+    figure: 'stepped-pipe', title: 'Air speed along a stepped pipe',
+    labels: { vm: 'v_m', v12: 'v_12', v23: 'v_23', v2: 'v_2', D1: 'D_1', D2: 'D_2', D3: 'D_3', p1: 'p_1', p12: 'p_12', p23: 'p_23', p2: 'p_2' },
+    caption: 'At each enlargement the air speed drops back to the least value, never below it.',
+  },
+  'mechanical/Z-8206': {
+    figure: 'blow-tank', title: 'Tank with its air supply',
+    labels: { V: 'V', mb: 'm_b' },
+    caption: 'A batch is filled in from above, put under pressure and pushed out into the pipe.',
+  },
+  'mechanical/Z-8207': {
+    figure: 'blow-tank', title: 'Tank and receiver',
+    labels: { V: 'V', mb: 'm_b', pc: 'p_c', Vs: 'V_s', ph: 'p_h' },
+    caption: 'The receiver bridges the high demand while a batch is conveyed.',
+  },
+  'mechanical/Z-7201': {
+    figure: 'hopper-feeder', title: 'Hopper above a feeder',
+    labels: { D: 'D', B: 'B', hs: 'h_s', a: 'α', L: 'L', Q: 'Q_i' },
+    caption: 'Across the slot on the left, along it on the right.',
+  },
+  'mechanical/Z-7202': {
+    figure: 'hopper-feeder', title: 'Material sheared out of the hopper',
+    labels: { B: 'B', L: 'L_h', psi: 'ψ', v: 'v', Q: 'Q' },
+    caption: 'The dashed line is the shear plane. It rises towards the gate by the release angle.',
+  },
+  'mechanical/Z-5203': {
+    figure: 'sprocket-shaft', title: 'Shaft under the pull of the belt',
+    labels: { FW: 'F_W', l: 'l', y: 'y_W', az: 'α_z' },
+    caption: 'The more the shaft bends, the worse the outer sprockets engage.',
+  },
+  'mechanical/Z-5204': {
+    figure: 'belt-sag', title: 'Return strand with its free span',
+    labels: { s: 's', h1: 'h_1', h2: 'h_2', Ts: 'T_s2' },
+    caption: 'Dashed: the belt at the start. Solid: in service, after it has grown.',
+  },
+  'mechanical/Z-5205': {
+    figure: 'curved-belt', title: 'Belt in a curve, seen from above',
+    labels: { l: 'l', R: 'R', th: 'θ', b: 'b', Fd: 'F_d', pc: 'p_c' },
+    caption: 'The pull presses the belt against the inner rail.',
+  },
+  'mechanical/Z-4008': {
+    figure: 'belt-flap', title: 'Belt between two idlers',
+    labels: { a: 'a', T: 'T', v: 'v', D: 'D' },
+    caption: 'The free belt swings like a string. An unbalanced roller drives it once per turn.',
+  },
+  'mechanical/Z-4010': {
+    figure: 'lump-impact', title: 'Lump on elastic idlers',
+    labels: { m: 'm', h: 'h', k: 'k', d: 'δ' },
+    caption: 'The fall and the travel of the springs both add to the energy.',
+  },
+  'mechanical/Z-4103': {
+    figure: 'pulley-face', title: 'Pulley with crown',
+    labels: { b: 'b', L: 'L', c: 'c_u', D: 'D', De: 'D_e', C: 'C' },
+    caption: 'The crown is drawn much larger than it is.',
+  },
+  'mechanical/Z-4111': {
+    figure: 'wrap-pressure', title: 'Pressure around the pulley',
+    labels: { T1: 'T_1', T2: 'T_2', p1: 'p_1', p2: 'p_2', ar: 'α_r', as: 'α_s' },
+    caption: 'The belt arrives on the tight side and rests at first. Only on the creep arc does its tension fall.',
+  },
+  'mechanical/Z-4203': {
+    figure: 'belt-splice', title: 'Stepped splice',
+    labels: { ls: 'l_s', Lv: 'L_v', T: 'T' },
+    caption: 'At every step one ply is cut, so its force must pass through the rubber.',
+  },
+  'mechanical/Z-4209': {
+    figure: 'belt-roll', title: 'Belt on a core',
+    labels: { D: 'D_r', d: 'd', L: 'L_r', t: 't' },
+    caption: 'Length times thickness equals the ring between core and outer diameter.',
+  },
+  'mechanical/Z-4210': {
+    figure: 'conveyor-loop', title: 'Closed belt with take-up',
+    labels: { C: 'C', D1: 'D_1', D2: 'D_2', h: 'h', Db: 'D_b', Dt: 'D_t' },
+    caption: 'The take-up loop adds two drops and the arcs on three pulleys.',
   },
 };

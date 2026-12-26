@@ -1,0 +1,104 @@
+calculation: mechanical/Z-7105
+cases:
+- id: Z-7105-V1
+  title: Rotor of 300 x 300 mm with 8 vanes at 20 rpm
+  kind: cross_check
+  source: Free length of the circles between the vanes integrated from hub to housing.
+  inputs:
+    rotor_diameter: 300 mm
+    hub_diameter: 100 mm
+    rotor_length: 300 mm
+    vanes: 8
+    vane_thickness: 6 mm
+    filling: 0.6
+    bulk_density: 600 kg/m**3
+    speed: 20 rpm
+  expect:
+    no_warnings: true
+    results:
+      cell_volume:
+        value: 17.4095559
+        unit: L
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 12.5348803
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      capacity:
+        value: 7.52092816
+        unit: t/h
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 0.314159265
+        unit: m/s
+        rel_tol: 1.0e-06
+      cells_per_second:
+        value: 2.66666667
+        unit: Hz
+        rel_tol: 1.0e-06
+      carried_gas:
+        value: 20.8914671
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Z-7105-V2
+  title: Speed for 10 t/h
+  kind: cross_check
+  source: The flow at 20 rpm scales with the speed.
+  inputs:
+    rotor_diameter: 300 mm
+    hub_diameter: 100 mm
+    rotor_length: 300 mm
+    vanes: 8
+    vane_thickness: 6 mm
+    filling: 0.6
+    bulk_density: 600 kg/m**3
+    flow: 10 t/h
+  expect:
+    no_warnings: true
+    results:
+      rotor_speed:
+        value: 26.5924625
+        unit: rpm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 10.0
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-7105-B1
+  title: Rotor without hub and vane thickness
+  kind: boundary
+  source: The cells fill the whole housing.
+  inputs:
+    rotor_diameter: 200 mm
+    hub_diameter: 0 mm
+    rotor_length: 100 mm
+    vanes: 6
+    vane_thickness: 0 mm
+    filling: 1
+    bulk_density: 1000 kg/m**3
+    speed: 10 rpm
+  expect:
+    no_warnings: true
+    results:
+      cell_volume:
+        value: 3.14159265
+        unit: L
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1.88495559
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-7105-R1
+  title: Vanes that fill the ring
+  kind: reject
+  source: 60 vanes of 12 mm leave no room.
+  inputs:
+    rotor_diameter: 300 mm
+    hub_diameter: 100 mm
+    rotor_length: 300 mm
+    vanes: 60
+    vane_thickness: 12 mm
+    filling: 0.6
+    bulk_density: 600 kg/m**3
+    speed: 20 rpm
+  expect_error: invalid_value

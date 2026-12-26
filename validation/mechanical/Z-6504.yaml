@@ -1,0 +1,177 @@
+calculation: mechanical/Z-6504
+cases:
+- id: Z-6504-V1
+  title: 20 m belt elevator, weights govern
+  kind: cross_check
+  source: 'Weights as above with a belt of 8 kg/m: 585 kg. A bare pulley with a screw needs 1.97 times 225 kg.'
+  inputs:
+    lift: 20 m
+    discharge: centrifugal
+    bucket_mass: 4 kg
+    bucket_load: 3 kg
+    spacing: 0.4 m
+    belt_line_mass: 8 kg/m
+    pulley: bare
+    take_up: screw
+    belt_width: 300 mm
+    ply_strength: 6 kN/m
+  expect:
+    no_warnings: true
+    results:
+      weight_tension:
+        value: 5.73689025
+        unit: kN
+        rel_tol: 1.0e-06
+      grip_tension:
+        value: 4.34679761
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_tension:
+        value: 2.20649625
+        unit: kN
+        rel_tol: 1.0e-06
+      belt_tension:
+        value: 5.73689025
+        unit: kN
+        rel_tol: 1.0e-06
+      take_up_tension:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      tension_per_width:
+        value: 19.1229675
+        unit: kN/m
+        rel_tol: 1.0e-06
+      plies:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-6504-V2
+  title: Bare pulley, gravity take-up
+  kind: published
+  source: 'IS 7167:1974 (Bureau of Indian Standards), clause 6.2.2: K = 0.64; the slack side is K times the force
+    of the drive.'
+  inputs:
+    lift: 5 m
+    discharge: centrifugal
+    belt_line_mass: 3 kg/m
+    bucket_mass: 2 kg
+    bucket_load: 10 kg
+    spacing: 0.3 m
+    pulley: bare
+    take_up: gravity
+  expect:
+    no_warnings: true
+    results:
+      grip_tension:
+        value: 8.041453
+        unit: kN
+        rel_tol: 1.0e-06
+      belt_tension:
+        value: 8.041453
+        unit: kN
+        rel_tol: 1.0e-06
+      take_up_tension:
+        value: 2.66413992
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-6504-V3
+  title: Lagged pulley, screw take-up
+  kind: published
+  source: 'IS 7167:1974 (Bureau of Indian Standards), clause 6.2.2: K = 0.8; the slack side is K times the force
+    of the drive.'
+  inputs:
+    lift: 5 m
+    discharge: centrifugal
+    belt_line_mass: 3 kg/m
+    bucket_mass: 2 kg
+    bucket_load: 10 kg
+    spacing: 0.3 m
+    pulley: lagged
+    take_up: screw
+  expect:
+    no_warnings: true
+    results:
+      grip_tension:
+        value: 8.825985
+        unit: kN
+        rel_tol: 1.0e-06
+      belt_tension:
+        value: 8.825985
+        unit: kN
+        rel_tol: 1.0e-06
+      take_up_tension:
+        value: 3.44867192
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-6504-V4
+  title: Lagged pulley, gravity take-up
+  kind: published
+  source: 'IS 7167:1974 (Bureau of Indian Standards), clause 6.2.2: K = 0.5; the slack side is K times the force
+    of the drive.'
+  inputs:
+    lift: 5 m
+    discharge: centrifugal
+    belt_line_mass: 3 kg/m
+    bucket_mass: 2 kg
+    bucket_load: 10 kg
+    spacing: 0.3 m
+    pulley: lagged
+    take_up: gravity
+  expect:
+    no_warnings: true
+    results:
+      grip_tension:
+        value: 7.3549875
+        unit: kN
+        rel_tol: 1.0e-06
+      belt_tension:
+        value: 7.3549875
+        unit: kN
+        rel_tol: 1.0e-06
+      take_up_tension:
+        value: 1.97767442
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-6504-B1
+  title: Weightless belt and buckets
+  kind: boundary
+  source: Then the tension from the weights is the force of the drive alone and the grip governs.
+  inputs:
+    lift: 20 m
+    discharge: continuous
+    belt_line_mass: 1e-9 kg/m
+    bucket_mass: 0 kg
+    bucket_load: 4 kg
+    spacing: 0.2 m
+    pulley: lagged
+    take_up: gravity
+  expect:
+    no_warnings: true
+    results:
+      weight_tension:
+        value: 4.511059
+        unit: kN
+        rel_tol: 1.0e-06
+      belt_tension:
+        value: 6.7665885
+        unit: kN
+        rel_tol: 1.0e-06
+      take_up_tension:
+        value: 2.2555295
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-6504-R1
+  title: Empty buckets
+  kind: reject
+  source: Without material there is nothing to size.
+  inputs:
+    lift: 20 m
+    discharge: centrifugal
+    bucket_mass: 4 kg
+    bucket_load: 0 kg
+    spacing: 0.4 m
+    belt_line_mass: 8 kg/m
+    pulley: bare
+    take_up: screw
+  expect_error: out_of_scope

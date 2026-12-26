@@ -1,0 +1,89 @@
+calculation: mechanical/Z-5405
+cases:
+- id: Z-5405-V1
+  title: Cross belt sorter with 1.2 m pitch at 2 m/s
+  kind: hand_calculation
+  source: 6000 places per hour, 90 % filled, 5 % of the loads on two places, 3 % go round again.
+  inputs:
+    pitch: 1200 mm
+    speed: 2 m/s
+    fill: 0.9
+    double_share: 0.05
+    recirculation: 0.03
+    outlets: 60
+  expect:
+    no_warnings: true
+    results:
+      places:
+        value: 6000.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      carried_flow:
+        value: 5142.85714
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      sorted_flow:
+        value: 4988.57143
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      place_time:
+        value: 0.6
+        unit: s
+        rel_tol: 1.0e-06
+      outlet_flow:
+        value: 83.1428571
+        unit: 1/hour
+        rel_tol: 1.0e-06
+- id: Z-5405-V2
+  title: Speed for 9000 per hour
+  kind: hand_calculation
+  source: 2.5 per second, 0.8 m each, 80 % filled.
+  inputs:
+    pitch: 800 mm
+    flow: 9000 1/hour
+    fill: 0.8
+  expect:
+    no_warnings: true
+    results:
+      sorter_speed:
+        value: 2.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      sorted_flow:
+        value: 9000.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+- id: Z-5405-B1
+  title: Ideal sorter
+  kind: boundary
+  source: Every place counts.
+  inputs:
+    pitch: 1000 mm
+    speed: 1 m/s
+  expect:
+    no_warnings: true
+    results:
+      places:
+        value: 3600.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      sorted_flow:
+        value: 3600.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+- id: Z-5405-R1
+  title: Everything goes round again
+  kind: reject
+  source: Then nothing leaves the sorter.
+  inputs:
+    pitch: 1000 mm
+    speed: 1 m/s
+    recirculation: 1
+  expect_error: out_of_scope
+- id: Z-5405-R2
+  title: Neither speed nor flow
+  kind: reject
+  source: One is needed.
+  inputs:
+    pitch: 1000 mm
+  expect_error: missing_input

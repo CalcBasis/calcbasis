@@ -1,0 +1,140 @@
+calculation: mechanical/Z-6501
+cases:
+- id: Z-6501-V1
+  title: Grain in buckets of 6 L
+  kind: cross_check
+  source: IS 7167:1974 (Bureau of Indian Standards), clause 4.2, equation as printed, with the lower filling of
+    0.7.
+  inputs:
+    spacing: 0.4 m
+    speed: 1.35 m/s
+    bulk_density: 750 kg/m**3
+    discharge: centrifugal
+    bucket_volume: 6 L
+    material: small_mild
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 38.2725
+        unit: t/h
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 51.03
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      filling_used:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_filling:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      bucket_load:
+        value: 3.15
+        unit: kg
+        rel_tol: 1.0e-06
+      line_load:
+        value: 7.875
+        unit: kg/m
+        rel_tol: 1.0e-06
+      buckets_per_minute:
+        value: 202.5
+        unit: 1/min
+        rel_tol: 1.0e-06
+- id: Z-6501-V2
+  title: Buckets for 50 t/h
+  kind: cross_check
+  source: 50 t/h over 12150 buckets per hour of 0.75 x 0.75 kg per litre.
+  inputs:
+    spacing: 0.4 m
+    speed: 1.35 m/s
+    bulk_density: 750 kg/m**3
+    discharge: centrifugal
+    flow: 50 t/h
+    filling: 0.75
+  expect:
+    no_warnings: true
+    results:
+      needed_volume:
+        value: 7.31595793
+        unit: L
+        rel_tol: 1.0e-06
+      capacity:
+        value: 50.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      bucket_load:
+        value: 4.11522634
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Z-6501-V3
+  title: Highly abrasive small lumps, continuous buckets
+  kind: published
+  source: 'IS 7167:1974 (Bureau of Indian Standards), table 2: 0.7 to 0.85.'
+  inputs:
+    spacing: 0.4 m
+    speed: 1.35 m/s
+    bulk_density: 750 kg/m**3
+    discharge: continuous
+    bucket_volume: 10 L
+    material: small_abrasive
+  expect:
+    no_warnings: true
+    results:
+      filling_used:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_filling:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-6501-B1
+  title: Filling above the range
+  kind: boundary
+  source: Wet material fills to 0.6 at most by the code.
+  inputs:
+    spacing: 0.4 m
+    speed: 1.35 m/s
+    bulk_density: 750 kg/m**3
+    discharge: centrifugal
+    bucket_volume: 10 L
+    material: sluggish
+    filling: 0.7
+  expect:
+    warnings:
+    - overfilled
+    results:
+      highest_filling:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      filling_used:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-6501-R1
+  title: Fragile lumps thrown off
+  kind: reject
+  source: The code has only continuous buckets for them.
+  inputs:
+    spacing: 0.4 m
+    speed: 1.35 m/s
+    bulk_density: 750 kg/m**3
+    discharge: centrifugal
+    bucket_volume: 10 L
+    material: fragile
+  expect_error: out_of_scope
+- id: Z-6501-R2
+  title: No filling at all
+  kind: reject
+  source: Filling or material is needed.
+  inputs:
+    spacing: 0.4 m
+    speed: 1.35 m/s
+    bulk_density: 750 kg/m**3
+    discharge: centrifugal
+    bucket_volume: 10 L
+  expect_error: missing_input

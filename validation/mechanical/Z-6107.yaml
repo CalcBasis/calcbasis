@@ -1,0 +1,96 @@
+calculation: mechanical/Z-6107
+cases:
+- id: Z-6107-V1
+  title: 6 m screw with hot ash
+  kind: cross_check
+  source: Growth of 300 K and 200 K; the bow is the rise of an arc whose inner and outer edge differ by the growth
+    of 60 K.
+  inputs:
+    length: 6 m
+    screw_temperature: 320 degC
+    trough_temperature: 220 degC
+    screw_expansion: 1.2e-5 1/K
+    trough_expansion: 1.2e-5 1/K
+    trough_difference: 60 K
+    trough_depth: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      screw_growth:
+        value: 21.6
+        unit: mm
+        rel_tol: 1.0e-06
+      trough_growth:
+        value: 14.4
+        unit: mm
+        rel_tol: 1.0e-06
+      bearing_travel:
+        value: 7.2
+        unit: mm
+        rel_tol: 1.0e-06
+      trough_bow:
+        value: 8.10005905
+        unit: mm
+        rel_tol: 0.0001
+      end_slope:
+        value: 0.309398713
+        unit: deg
+        rel_tol: 0.0001
+- id: Z-6107-V2
+  title: Stainless screw in a steel trough
+  kind: hand_calculation
+  source: 16 millionths over 80 K and 12 millionths over 40 K on 10 m.
+  inputs:
+    length: 10 m
+    screw_temperature: 100 degC
+    trough_temperature: 60 degC
+    screw_expansion: 1.6e-5 1/K
+    trough_expansion: 1.2e-5 1/K
+  expect:
+    no_warnings: true
+    results:
+      screw_growth:
+        value: 12.8
+        unit: mm
+        rel_tol: 1.0e-06
+      trough_growth:
+        value: 4.8
+        unit: mm
+        rel_tol: 1.0e-06
+      bearing_travel:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-6107-B1
+  title: Same temperature as at assembly
+  kind: boundary
+  source: Nothing grows.
+  inputs:
+    length: 6 m
+    screw_temperature: 20 degC
+    trough_temperature: 20 degC
+    screw_expansion: 1.2e-5 1/K
+    trough_expansion: 1.2e-5 1/K
+  expect:
+    no_warnings: true
+    results:
+      screw_growth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      bearing_travel:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Z-6107-R1
+  title: Difference without depth
+  kind: reject
+  source: The bow needs both.
+  inputs:
+    length: 6 m
+    screw_temperature: 320 degC
+    trough_temperature: 220 degC
+    screw_expansion: 1.2e-5 1/K
+    trough_expansion: 1.2e-5 1/K
+    trough_difference: 60 K
+  expect_error: missing_input

@@ -1,0 +1,125 @@
+calculation: mechanical/Z-4404
+cases:
+- id: Z-4404-V1
+  title: 600 t/h of ore on a chute of 50 deg
+  kind: cross_check
+  source: The equation of motion with friction on bottom and sides is integrated in time.
+  inputs:
+    flow: 600 t/h
+    bulk_density: 1600 kg/m**3
+    width: 800 mm
+    length: 5 m
+    slope: 50 deg
+    wall_friction: 0.5
+    start_speed: 1.5 m/s
+    pressure_ratio: 0.4
+  expect:
+    no_warnings: true
+    results:
+      end_speed:
+        value: 6.73467968
+        unit: m/s
+        rel_tol: 1.0e-06
+      time:
+        value: 1.21694306
+        unit: s
+        rel_tol: 1.0e-06
+      start_depth:
+        value: 86.8055556
+        unit: mm
+        rel_tol: 1.0e-06
+      end_depth:
+        value: 19.3340054
+        unit: mm
+        rel_tol: 1.0e-06
+      start_acceleration:
+        value: 4.22373646
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      material_on_chute:
+        value: 202.823843
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Z-4404-V2
+  title: Wide chute without side friction
+  kind: hand_calculation
+  source: v² = v_0² + 2·a·L.
+  inputs:
+    flow: 200 t/h
+    bulk_density: 800 kg/m**3
+    width: 1000 mm
+    length: 3 m
+    slope: 45 deg
+    wall_friction: 0.4
+    start_speed: 2 m/s
+  expect:
+    no_warnings: true
+    results:
+      end_speed:
+        value: 5.38178924
+        unit: m/s
+        rel_tol: 1.0e-06
+      time:
+        value: 0.812811069
+        unit: s
+        rel_tol: 1.0e-06
+      wear_power:
+        value: 462.289914
+        unit: W
+        rel_tol: 1.0e-06
+- id: Z-4404-B1
+  title: Free fall
+  kind: boundary
+  source: A vertical pipe has no pressure on its wall.
+  inputs:
+    flow: 200 t/h
+    bulk_density: 800 kg/m**3
+    width: 1000 mm
+    length: 3 m
+    slope: 90 deg
+    wall_friction: 0.6
+    start_speed: 1 m/s
+  expect:
+    no_warnings: true
+    results:
+      end_speed:
+        value: 7.73562538
+        unit: m/s
+        rel_tol: 1.0e-06
+      wear_power:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-06
+- id: Z-4404-B2
+  title: Chute that is too flat but short
+  kind: boundary
+  source: The material slows down but still gets through.
+  inputs:
+    flow: 100 t/h
+    bulk_density: 1000 kg/m**3
+    width: 800 mm
+    length: 2 m
+    slope: 25 deg
+    wall_friction: 0.6
+    start_speed: 3 m/s
+  expect:
+    warnings:
+    - slows_down
+    results:
+      end_speed:
+        value: 2.0608381
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-4404-R1
+  title: Material that stops
+  kind: reject
+  source: The same chute with 10 m.
+  inputs:
+    flow: 100 t/h
+    bulk_density: 1000 kg/m**3
+    width: 800 mm
+    length: 10 m
+    slope: 25 deg
+    wall_friction: 0.6
+    start_speed: 3 m/s
+  expect_error: out_of_scope

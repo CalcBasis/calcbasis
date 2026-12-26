@@ -1,0 +1,116 @@
+calculation: mechanical/Z-6404
+cases:
+- id: Z-6404-V1
+  title: Apron 30 m long that rises 6 m
+  kind: cross_check
+  source: The tension is added up piece by piece round the chain; the side pressure is integrated over the depth.
+  inputs:
+    length: 30 m
+    lift: 6 m
+    line_load: 300 kg/m
+    apron_line_mass: 90 kg/m
+    rolling_friction: 0.1
+    speed: 15 m/min
+    layer_depth: 400 mm
+    skirt_length: 30 m
+    bulk_density: 1600 kg/m**3
+    pressure_ratio: 0.5
+    skirt_friction: 0.6
+    efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      chain_pull:
+        value: 57.0158631
+        unit: kN
+        rel_tol: 1.0e-06
+      drive_force:
+        value: 54.3680676
+        unit: kN
+        rel_tol: 1.0e-06
+      skirt_force:
+        value: 22.5945216
+        unit: kN
+        rel_tol: 1.0e-06
+      lift_force:
+        value: 17.65197
+        unit: kN
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 14.121576
+        unit: kN
+        rel_tol: 1.0e-06
+      strand_pull:
+        value: 28.5079315
+        unit: kN
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 15.9906081
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Z-6404-V2
+  title: Level slat conveyor
+  kind: hand_calculation
+  source: 0.15 of 20 m x (50 + 2 x 40) kg/m, and 1 kN left in the slack chain.
+  inputs:
+    length: 20 m
+    line_load: 50 kg/m
+    apron_line_mass: 40 kg/m
+    rolling_friction: 0.15
+    speed: 12 m/min
+    low_tension: 1 kN
+    strands: 1
+    efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      drive_force:
+        value: 3.8245935
+        unit: kN
+        rel_tol: 1.0e-06
+      chain_pull:
+        value: 4.8245935
+        unit: kN
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 0.956148375
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Z-6404-B1
+  title: Load that drives the conveyor
+  kind: boundary
+  source: Falling 10 m over 20 m gives more than the friction takes.
+  inputs:
+    length: 20 m
+    lift: -10 m
+    line_load: 200 kg/m
+    apron_line_mass: 40 kg/m
+    rolling_friction: 0.1
+    speed: 12 m/min
+    efficiency: 0.8
+  expect:
+    warnings:
+    - drives_itself
+    results:
+      motor_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-06
+      drive_force:
+        value: -14.121576
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-6404-R1
+  title: Skirts without data
+  kind: reject
+  source: Friction along skirts needs density, pressure ratio and friction.
+  inputs:
+    length: 20 m
+    line_load: 50 kg/m
+    apron_line_mass: 40 kg/m
+    rolling_friction: 0.15
+    speed: 12 m/min
+    layer_depth: 300 mm
+    skirt_length: 20 m
+    efficiency: 0.8
+  expect_error: missing_input

@@ -1,0 +1,97 @@
+calculation: mechanical/Z-3103
+cases:
+- id: Z-3103-V1
+  title: Coal on a belt 12 deg uphill
+  kind: cross_check
+  source: The acceleration at which the force along the belt equals the friction is found numerically.
+  inputs:
+    slope: 12 deg
+    friction: 0.5
+    safety_factor: 1.25
+    speed: 3 m/s
+    acceleration: 0.3 m/s**2
+    deceleration: 0.6 m/s**2
+  expect:
+    no_warnings: true
+    results:
+      highest_acceleration:
+        value: 1.79802328
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      highest_deceleration:
+        value: 5.87585765
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      shortest_start:
+        value: 1.66849897
+        unit: s
+        rel_tol: 1.0e-06
+      shortest_stop:
+        value: 0.510563764
+        unit: s
+        rel_tol: 1.0e-06
+      shortest_stopping_distance:
+        value: 0.765845646
+        unit: m
+        rel_tol: 1.0e-06
+      limit_slope:
+        value: 21.8014095
+        unit: deg
+        rel_tol: 1.0e-06
+      start_reserve:
+        value: 5.99341095
+        unit: '1'
+        rel_tol: 1.0e-06
+      braking_reserve:
+        value: 9.79309608
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3103-V2
+  title: Downhill belt that brakes too hard
+  kind: cross_check
+  source: At 14 deg downhill the grip leaves less than 2 m/s².
+  inputs:
+    slope: -14 deg
+    friction: 0.45
+    speed: 2.5 m/s
+    deceleration: 2.2 m/s**2
+  expect:
+    warnings:
+    - material_slips
+    results:
+      highest_deceleration:
+        value: 1.90946441
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      braking_reserve:
+        value: 0.867938366
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3103-B1
+  title: Level belt
+  kind: boundary
+  source: On the level both limits are g times the friction.
+  inputs:
+    friction: 0.4
+    speed: 2 m/s
+    slope: 0 deg
+  expect:
+    no_warnings: true
+    results:
+      highest_acceleration:
+        value: 3.92266
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      highest_deceleration:
+        value: 3.92266
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: Z-3103-R1
+  title: Slope steeper than the friction angle
+  kind: reject
+  source: tan 25 deg is above 0.4.
+  inputs:
+    friction: 0.4
+    speed: 2 m/s
+    slope: 25 deg
+  expect_error: out_of_scope

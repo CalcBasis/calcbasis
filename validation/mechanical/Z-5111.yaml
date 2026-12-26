@@ -1,0 +1,123 @@
+calculation: mechanical/Z-5111
+cases:
+- id: Z-5111-V1
+  title: Carton of 400 mm on a 15 deg slope
+  kind: cross_check
+  source: Balance of forces along the belt and of moments about the edges, solved for the acceleration.
+  inputs:
+    front_base: 200 mm
+    rear_base: 200 mm
+    height: 150 mm
+    friction: 0.5
+    slope: 15 deg
+    acceleration: 1 m/s**2
+  expect:
+    no_warnings: true
+    results:
+      slide_slope:
+        value: 26.5650512
+        unit: deg
+        rel_tol: 1.0e-06
+      tip_slope:
+        value: 53.1301024
+        unit: deg
+        rel_tol: 1.0e-06
+      start_slide:
+        value: 2.19810046
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      start_tip:
+        value: 10.0918476
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      stop_slide:
+        value: 7.27439604
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      stop_tip:
+        value: 15.1681431
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      start_limit:
+        value: 2.19810046
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: Z-5111-V2
+  title: Tall bottle on a level belt
+  kind: hand_calculation
+  source: 35 mm over 120 mm times g, below the friction limit of 0.4·g.
+  inputs:
+    front_base: 35 mm
+    rear_base: 35 mm
+    height: 120 mm
+    friction: 0.4
+  expect:
+    no_warnings: true
+    results:
+      start_limit:
+        value: 2.86027292
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      stop_limit:
+        value: 2.86027292
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      start_slide:
+        value: 3.92266
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: Z-5111-V3
+  title: Downhill with the weight in front
+  kind: cross_check
+  source: On a slope of -10 deg braking is the worse case.
+  inputs:
+    front_base: 100 mm
+    rear_base: 300 mm
+    height: 300 mm
+    friction: 0.6
+    slope: -10 deg
+    deceleration: 2 m/s**2
+  expect:
+    warnings:
+    - too_fast
+    results:
+      stop_tip:
+        value: 1.51631475
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      stop_limit:
+        value: 1.51631475
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      start_tip:
+        value: 11.3605719
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: Z-5111-B1
+  title: Slope just above the friction angle
+  kind: boundary
+  source: '30 deg with a friction factor of 0.57 slides at rest: tan 30 deg is 0.577.'
+  inputs:
+    front_base: 200 mm
+    rear_base: 200 mm
+    height: 150 mm
+    friction: 0.57
+    slope: 30 deg
+  expect:
+    warnings:
+    - no_rest
+    results:
+      start_limit:
+        value: 0.0
+        unit: m/s**2
+        abs_tol: 1.0e-06
+- id: Z-5111-R1
+  title: No height
+  kind: reject
+  source: A load without height has no centre of gravity above the belt.
+  inputs:
+    front_base: 200 mm
+    rear_base: 200 mm
+    height: 0 mm
+    friction: 0.5
+  expect_error: out_of_scope

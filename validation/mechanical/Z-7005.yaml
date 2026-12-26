@@ -1,0 +1,107 @@
+calculation: mechanical/Z-7005
+cases:
+- id: Z-7005-V1
+  title: Eight leaves of 80 x 5 x 250 mm between trough and base
+  kind: cross_check
+  source: Stiffness from the work of the bending moments, stress from the end moment.
+  inputs:
+    trough_mass: 300 kg
+    counter_mass: 1200 kg
+    leaves: 8
+    leaf_length: 250 mm
+    leaf_width: 80 mm
+    leaf_thickness: 5 mm
+    youngs_modulus: 206 GPa
+    frequency: 600 rpm
+    amplitude: 3 mm
+    wanted_ratio: 0.9
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 1054.72
+        unit: N/mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 633.044663
+        unit: rpm
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 0.947800424
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 148.32
+        unit: MPa
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 3.16416
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_leaves:
+        value: 8.87235203
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7005-V2
+  title: Glass fibre leaves on a rigid base
+  kind: hand_calculation
+  source: k = 10·40000·50·10³/200³ = 2500 N/mm; 100 kg swing at 158.1 rad/s.
+  inputs:
+    trough_mass: 100 kg
+    leaves: 10
+    leaf_length: 200 mm
+    leaf_width: 50 mm
+    leaf_thickness: 10 mm
+    youngs_modulus: 40 GPa
+    frequency: 1000 rpm
+    amplitude: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 2500.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 1509.87636
+        unit: rpm
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Z-7005-B1
+  title: Exactly at resonance
+  kind: boundary
+  source: The working speed equals the natural frequency.
+  inputs:
+    trough_mass: 100 kg
+    leaves: 10
+    leaf_length: 200 mm
+    leaf_width: 50 mm
+    leaf_thickness: 10 mm
+    youngs_modulus: 40 GPa
+    frequency: 1509.87636313461 rpm
+    amplitude: 2 mm
+  expect:
+    warnings:
+    - at_resonance
+    results:
+      frequency_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7005-R1
+  title: Stub instead of a leaf
+  kind: reject
+  source: 50 mm long and 10 mm thick.
+  inputs:
+    trough_mass: 100 kg
+    leaves: 10
+    leaf_length: 50 mm
+    leaf_width: 50 mm
+    leaf_thickness: 10 mm
+    youngs_modulus: 40 GPa
+    frequency: 1000 rpm
+    amplitude: 2 mm
+  expect_error: out_of_scope
