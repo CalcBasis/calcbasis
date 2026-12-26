@@ -85,3 +85,66 @@ def test_enhancement_stays_between_one_and_its_limits():
         )
         assert last <= out["enhancement"] <= min(out["fast_factor"], out["instant_factor"]) * (1 + 1e-9)
         last = out["enhancement"]
+
+
+AROMATICS = [
+    {"fraction": 0.5, "antoine_a": 6.90565, "antoine_b": 1211.033, "antoine_c": 220.79},
+    {"fraction": 0.5, "antoine_a": 6.95464, "antoine_b": 1344.8, "antoine_c": 219.482},
+]
+
+
+def test_flash_ends_at_bubble_and_dew_point():
+    base = {"components": AROMATICS, **MMHG, "pressure": "101.325 kPa"}
+    ends = _run("X-1403", **base, temperature="95 degC")
+    first = _run("X-1403", **base, temperature=f"{ends['bubble_temperature'] + 1e-6} degC")
+    last = _run("X-1403", **base, temperature=f"{ends['dew_temperature'] - 1e-6} degC")
+    assert first["vapor_share"] == pytest.approx(0, abs=1e-5)
+    assert last["vapor_share"] == pytest.approx(1, abs=1e-5)
+
+
+def test_flash_keeps_every_component():
+    out = _run("X-1403", components=AROMATICS, **MMHG, pressure="101.325 kPa", temperature="95 degC")
+    for i in (1, 2):
+        share = out["vapor_share"]
+        assert share * out[f"vapor_{i}"] + (1 - share) * out[f"liquid_{i}"] == pytest.approx(0.5)
+
+
+def test_batch_column_of_one_stage_is_a_simple_still():
+    base = {"relative_volatility": 2.4, "initial_fraction": 0.5, "final_fraction": 0.3}
+    still = _run("X-2201", **base)
+    for reflux in (0.5, 5):
+        column = _run("X-2204", **base, stages=1, reflux_ratio=reflux)
+        assert column["distilled"] == pytest.approx(still["distilled"], rel=1e-9)
+
+
+def test_rising_reflux_needs_less_vapor_than_a_constant_one():
+    base = {"relative_volatility": 2.4, "stages": 8, "initial_fraction": 0.5, "charge": "100 kmol"}
+    rising = _run("X-2205", **base, distillate_fraction=0.95, final_fraction=0.1)
+    constant = [_run("X-2204", **base, reflux_ratio=r, final_fraction=0.1) for r in (3, 4, 5, 6, 8, 12)]
+    enough = [out["vapor"] for out in constant if out["average_distillate"] >= 0.95]
+    assert enough and rising["vapor"] < min(enough)
+
+
+def test_duties_agree_with_the_balance():
+    flows = _run(
+        "X-2001",
+        basis="mole",
+        light_molar_mass="78 g/mol",
+        heavy_molar_mass="92 g/mol",
+        feed_moles="100 kmol/h",
+        feed_fraction=0.4,
+        top_fraction=0.95,
+        bottom_fraction=0.02,
+        reflux_ratio=3,
+        feed_quality=0.6,
+    )
+    heat = _run(
+        "X-7001",
+        distillate=f"{flows['distillate']} kmol/h",
+        reflux_ratio=3,
+        top_heat="31 kJ/mol",
+        bottom_heat="34 kJ/mol",
+        feed="100 kmol/h",
+        feed_quality=0.6,
+    )
+    assert heat["boilup"] == pytest.approx(flows["bottom_vapor"])

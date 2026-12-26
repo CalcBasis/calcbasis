@@ -566,7 +566,7 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 100 open, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 102 open, more being added</summary>
 
 <br>
 
@@ -579,7 +579,7 @@ complete circuits follow.
 | [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 |
 | [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 |
 | [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 |
-| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 10 |
+| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 12 |
 | [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 9 |
 | [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 |
 | [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 |
@@ -634,25 +634,27 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🗼 Distillation and absorption</b> · 22 open, more being added</summary>
+<summary><b>🗼 Distillation and absorption</b> · 37 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 7 |
-| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 6 |
-| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 4 |
-| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 3 |
-| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 2 |
+| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 9 |
+| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 12 |
+| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 6 |
+| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 5 |
+| [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 5 |
 
 Vapour-liquid equilibrium: Antoine constants, vapour pressure from two or three boiling points, activity coefficients
-by Margules, van Laar and Wilson, binary azeotropes, bubble and dew points, Henry's law. Distillation: live steam, the
-products of an existing column, the split of a feed with many components, solvent swaps, pressure swing, steam
-distillation. Absorption: the loop of absorber and stripper, forms of the mass transfer coefficient, transfer units
-from a column test, the Hatta number and the enhancement factor. Amine circulation and reboiler duty, air stripping of
-water, the least work of a separation and tests at total reflux. Tray and packing hydraulics are listed under process
-vessel sizing.
+by Margules, van Laar and Wilson, binary azeotropes, bubble and dew points, flashes with and without heat, Henry's
+law. Distillation: balances and feed condition, batch columns with constant or rising reflux, simple and molecular
+distillation, live steam, the products of an existing column, the split of a feed with many components, solvent swaps,
+pressure swing, steam distillation. Absorption: the loop of absorber and stripper, recirculated liquid, solvent
+losses, forms of the mass transfer coefficient, transfer units from a column test, the Hatta number and the
+enhancement factor. Amine circulation, lean and rich exchanger and reboiler duty, saturation of flue gas, air
+stripping of water, condenser and reboiler duties, column pressure from the coolant, vapour recompression, the least
+work of a separation and tests at total reflux. Tray and packing hydraulics are listed under process vessel sizing.
 
 </details>
 

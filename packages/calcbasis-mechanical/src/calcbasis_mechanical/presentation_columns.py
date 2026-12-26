@@ -66,6 +66,9 @@ COLUMN_SYMBOLS = {
     "t_L2": r"t_{L2}",
     "t_R2": r"t_{R2}",
     "COP": r"\mathrm{COP}",
+    "COP_C": r"\mathrm{COP}_C",
+    "Δt_R": r"\Delta t_R",
+    "Δt_W": r"\Delta t_W",
 }
 
 COLUMNS = {
