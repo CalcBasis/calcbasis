@@ -1,0 +1,111 @@
+calculation: mechanical/U-2005
+cases:
+- id: U-2005-V1
+  title: Two reactants, two products
+  kind: hand_calculation
+  source: 'Q = 1.2·1.2/(0.8·0.4) = 4.5 against K = 9: half way.'
+  inputs:
+    forward_rate: 0.04 mol/(L*min)
+    equilibrium_constant: 9
+    concentration_a: 0.8 mol/L
+    concentration_b: 0.4 mol/L
+    concentration_c: 1.2 mol/L
+    concentration_d: 1.2 mol/L
+    temperature: 350 K
+  expect:
+    no_warnings: true
+    results:
+      reaction_quotient:
+        value: 4.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_rate:
+        value: 0.02
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      reverse_rate:
+        value: 0.02
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      gibbs_change:
+        value: -2.01710121
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: U-2005-V2
+  title: 2 A + B ⇌ 3 C
+  kind: hand_calculation
+  source: Q = 0.5³/(1²·2) = 0.0625; K = 0.25.
+  inputs:
+    forward_rate: 1 mol/(L*min)
+    equilibrium_constant: 0.25
+    concentration_a: 1 mol/L
+    concentration_b: 2 mol/L
+    concentration_c: 0.5 mol/L
+    coefficient_a: 2
+    coefficient_c: 3
+  expect:
+    no_warnings: true
+    results:
+      approach:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_rate:
+        value: 0.75
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+- id: U-2005-P1
+  title: Beyond equilibrium
+  kind: hand_calculation
+  source: Q = 4, K = 2.
+  inputs:
+    forward_rate: 1 mol/(L*min)
+    equilibrium_constant: 2
+    concentration_a: 1 mol/L
+    concentration_c: 4 mol/L
+  expect:
+    warnings:
+    - runs_backwards
+    results:
+      net_rate:
+        value: -1.0
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      approach:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2005-B1
+  title: No product yet
+  kind: boundary
+  source: Only the forward reaction.
+  inputs:
+    forward_rate: 1 mol/(L*min)
+    equilibrium_constant: 2
+    concentration_a: 1 mol/L
+    concentration_c: 0 mol/L
+    temperature: 300 K
+  expect:
+    results:
+      net_rate:
+        value: 1.0
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      approach:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-2005-R1
+  title: Wrong units of the constant
+  kind: reject
+  source: The mixture would be 10^300 beyond equilibrium.
+  inputs:
+    forward_rate: 1 mol/(L*min)
+    equilibrium_constant: 1.0e-200
+    concentration_a: 1e-100 mol/L
+    concentration_c: 1 mol/L
+  expect_error: out_of_scope

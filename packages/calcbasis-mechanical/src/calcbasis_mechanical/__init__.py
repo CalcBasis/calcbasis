@@ -17,6 +17,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     piping,
     planned,
     process,
+    reactors,
     rotating,
     steel,
     tanks,

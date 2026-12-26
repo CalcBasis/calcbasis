@@ -1,0 +1,114 @@
+calculation: mechanical/U-1007
+cases:
+- id: U-1007-V1
+  title: Ethyl acetate from acetic acid
+  kind: hand_calculation
+  source: 5000 t in 7200 h, step by step.
+  inputs:
+    annual_output: 5000 t
+    operating_hours: 7200 h
+    product_molar_mass: 88.11 g/mol
+    reactant_molar_mass: 60.05 g/mol
+    conversion: 0.65
+    selectivity: 0.98
+    recovery: 0.95
+    purity: 0.99
+    batch_cycle: 10 h
+    reactors: 2
+  expect:
+    no_warnings: true
+    results:
+      product_rate:
+        value: 694.444444
+        unit: kg/h
+        rel_tol: 1.0e-06
+      product_made:
+        value: 8.29638125
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      reactant_flow:
+        value: 13.0241464
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      raw_material_rate:
+        value: 789.999991
+        unit: kg/h
+        rel_tol: 1.0e-06
+      batches_per_year:
+        value: 1440.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      product_per_batch:
+        value: 3472.22222
+        unit: kg
+        rel_tol: 1.0e-06
+      raw_material_per_batch:
+        value: 3949.99995
+        unit: kg
+        rel_tol: 1.0e-06
+      raw_material_per_product:
+        value: 1137.59999
+        unit: kg/t
+        rel_tol: 1.0e-06
+- id: U-1007-V2
+  title: Two moles for one
+  kind: hand_calculation
+  source: '2 A → P, 100 kg/h of P with M 200 from A with M 100: 1 kmol/h of A at X = 1.'
+  inputs:
+    annual_output: 800 t
+    operating_hours: 8000 h
+    product_molar_mass: 200 g/mol
+    reactant_molar_mass: 100 g/mol
+    conversion: 1
+    reactant_coefficient: 2
+  expect:
+    no_warnings: true
+    results:
+      reactant_flow:
+        value: 1.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      raw_material_rate:
+        value: 100.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      raw_material_per_product:
+        value: 1000.0
+        unit: kg/t
+        rel_tol: 1.0e-06
+- id: U-1007-B1
+  title: One batch a year
+  kind: boundary
+  source: The cycle fills the operating time.
+  inputs:
+    annual_output: 1 t
+    operating_hours: 100 h
+    product_molar_mass: 100 g/mol
+    reactant_molar_mass: 100 g/mol
+    conversion: 1
+    batch_cycle: 100 h
+  expect:
+    results:
+      batches_per_year:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raw_material_per_batch:
+        value: 1000.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: U-1007-R1
+  title: Batch longer than the year
+  kind: reject
+  source: No batch is finished.
+  inputs:
+    annual_output: 5000 t
+    operating_hours: 7200 h
+    product_molar_mass: 88.11 g/mol
+    reactant_molar_mass: 60.05 g/mol
+    conversion: 0.65
+    selectivity: 0.98
+    recovery: 0.95
+    purity: 0.99
+    batch_cycle: 8000 h
+  expect_error: invalid_value

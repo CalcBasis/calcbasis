@@ -1,0 +1,129 @@
+calculation: mechanical/U-3007
+cases:
+- id: U-3007-V1
+  title: Fast first step
+  kind: cross_check
+  source: Numerical search for the highest B; balances solved with scipy at 3 min.
+  inputs:
+    rate_constant_first: 0.5 1/min
+    rate_constant_next: 0.1 1/min
+    concentration: 2 mol/L
+    time: 3 min
+  expect:
+    no_warnings: true
+    results:
+      best_time:
+        value: 4.02359476
+        unit: min
+        rel_tol: 1.0e-06
+      best_yield:
+        value: 0.668740305
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_conversion:
+        value: 0.866251938
+        unit: '1'
+        rel_tol: 1.0e-06
+      tank_best_time:
+        value: 4.47213602
+        unit: min
+        rel_tol: 1.0e-06
+      tank_best_yield:
+        value: 0.477457514
+        unit: '1'
+        rel_tol: 1.0e-06
+      concentration_a:
+        value: 0.44626032
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_b:
+        value: 1.29422015
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_c:
+        value: 0.259519528
+        unit: mol/L
+        rel_tol: 1.0e-06
+      tank_concentration_b:
+        value: 0.923076923
+        unit: mol/L
+        rel_tol: 1.0e-06
+- id: U-3007-V2
+  title: Equal rate constants
+  kind: hand_calculation
+  source: t = 1/k, Y = 1/e; tank 1/4.
+  inputs:
+    rate_constant_first: 0.2 1/min
+    rate_constant_next: 0.2 1/min
+    concentration: 1 mol/L
+    time: 5 min
+  expect:
+    no_warnings: true
+    results:
+      best_time:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      best_yield:
+        value: 0.367879441
+        unit: '1'
+        rel_tol: 1.0e-06
+      tank_best_yield:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      concentration_b:
+        value: 0.367879441
+        unit: mol/L
+        rel_tol: 1.0e-06
+- id: U-3007-V3
+  title: Slow first step
+  kind: hand_calculation
+  source: 'k_1 = 0.1, k_2 = 1: (0.1)^(1/0.9) = 0.0774.'
+  inputs:
+    rate_constant_first: 0.1 1/min
+    rate_constant_next: 1 1/min
+    concentration: 1 mol/L
+  expect:
+    no_warnings: true
+    results:
+      best_yield:
+        value: 0.0774263683
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_time:
+        value: 2.55842788
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-3007-B1
+  title: Start
+  kind: boundary
+  source: Only A.
+  inputs:
+    rate_constant_first: 0.5 1/min
+    rate_constant_next: 0.1 1/min
+    concentration: 2 mol/L
+    time: 0 min
+  expect:
+    results:
+      concentration_a:
+        value: 2.0
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_b:
+        value: 0.0
+        unit: mol/L
+        abs_tol: 1.0e-09
+      concentration_c:
+        value: 0.0
+        unit: mol/L
+        abs_tol: 1.0e-09
+- id: U-3007-R1
+  title: Second constant of zero
+  kind: reject
+  source: Then the yield of B only grows.
+  inputs:
+    rate_constant_first: 0.5 1/min
+    rate_constant_next: 0 1/min
+    concentration: 2 mol/L
+  expect_error: out_of_scope

@@ -1,0 +1,185 @@
+calculation: mechanical/U-3001
+cases:
+- id: U-3001-V1
+  title: First order
+  kind: hand_calculation
+  source: t = ln 20/0.05.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    concentration: 2 mol/L
+    conversion: 0.95
+  expect:
+    no_warnings: true
+    results:
+      time_result:
+        value: 59.9146455
+        unit: min
+        rel_tol: 1.0e-06
+      concentration_out:
+        value: 0.1
+        unit: mol/L
+        rel_tol: 1.0e-06
+      rate_start:
+        value: 0.1
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      rate_end:
+        value: 0.005
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      mean_rate:
+        value: 0.0317117791
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+- id: U-3001-V2
+  title: Two reactants, B runs out first
+  kind: cross_check
+  source: Quadrature of dX/[(1 − X)·(1.4 − 2X)]; the limit is 0.7.
+  inputs:
+    kinetics: two_reactants
+    rate_constant_second: 0.02 L/(mol*min)
+    concentration: 1.5 mol/L
+    reactant_ratio: 1.4
+    reactant_coefficient: 2
+    conversion: 0.6
+  expect:
+    no_warnings: true
+    results:
+      time_result:
+        value: 57.2010787
+        unit: min
+        rel_tol: 1.0e-06
+      conversion_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_end:
+        value: 0.0036
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+- id: U-3001-V3
+  title: Conversion after 50 minutes
+  kind: cross_check
+  source: The same balance solved forward in time with scipy.
+  inputs:
+    kinetics: two_reactants
+    rate_constant_second: 0.02 L/(mol*min)
+    concentration: 1.5 mol/L
+    reactant_ratio: 1.4
+    reactant_coefficient: 2
+    time: 50 min
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.580654905
+        unit: '1'
+        rel_tol: 1.0e-08
+- id: U-3001-V4
+  title: Reversible, some product in the feed
+  kind: cross_check
+  source: Limit (3 − 0.2)/4 = 0.7; quadrature.
+  inputs:
+    kinetics: reversible
+    rate_constant: 0.1 1/min
+    equilibrium_constant: 3
+    product_ratio: 0.2
+    concentration: 1 mol/L
+    conversion: 0.65
+  expect:
+    no_warnings: true
+    results:
+      conversion_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_result:
+        value: 19.79293
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-3001-V5
+  title: Second order, equal amounts
+  kind: hand_calculation
+  source: 'M_B = b: t = X/[(1 − X)·k·C0].'
+  inputs:
+    kinetics: two_reactants
+    rate_constant_second: 0.02 L/(mol*min)
+    concentration: 1.5 mol/L
+    reactant_ratio: 1
+    reactant_coefficient: 1
+    conversion: 0.9
+  expect:
+    no_warnings: true
+    results:
+      time_result:
+        value: 300.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-3001-B1
+  title: No conversion
+  kind: boundary
+  source: No time.
+  inputs:
+    order: 1
+    rate_constant: 0.05 1/min
+    concentration: 2 mol/L
+    conversion: 0
+  expect:
+    results:
+      time_result:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-09
+- id: U-3001-B2
+  title: Half order reaches the end
+  kind: boundary
+  source: 'G(1) = 2: t = 2·C0/r0.'
+  inputs:
+    order: 0.5
+    initial_rate: 0.1 mol/(L*min)
+    concentration: 2 mol/L
+    conversion: 1
+  expect:
+    results:
+      time_result:
+        value: 40.0
+        unit: min
+        rel_tol: 1.0e-06
+      rate_end:
+        value: 0.0
+        unit: mol/(L*min)
+        abs_tol: 1.0e-09
+- id: U-3001-R1
+  title: Beyond equilibrium
+  kind: reject
+  source: 0.7 is the limit.
+  inputs:
+    kinetics: reversible
+    rate_constant: 0.1 1/min
+    equilibrium_constant: 3
+    product_ratio: 0.2
+    concentration: 1 mol/L
+    conversion: 0.75
+  expect_error: out_of_scope
+- id: U-3001-R2
+  title: Order left out
+  kind: reject
+  source: A power law needs it.
+  inputs:
+    rate_constant: 0.05 1/min
+    concentration: 2 mol/L
+    conversion: 0.5
+  expect_error: missing_input
+- id: U-3001-R3
+  title: Feed beyond equilibrium
+  kind: reject
+  source: Four times as much product as A, K = 3.
+  inputs:
+    kinetics: reversible
+    rate_constant: 0.1 1/min
+    equilibrium_constant: 3
+    product_ratio: 4
+    concentration: 1 mol/L
+    conversion: 0.1
+  expect_error: out_of_scope
