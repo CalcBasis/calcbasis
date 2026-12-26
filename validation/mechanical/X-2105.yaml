@@ -1,0 +1,306 @@
+calculation: mechanical/X-2105
+cases:
+- id: X-2105-V1
+  title: Three components, light one overhead
+  kind: cross_check
+  source: Balances of all stages integrated over time with scipy until steady, then closed with fsolve.
+  inputs:
+    components:
+    - fraction: 0.3
+      volatility: 4
+    - fraction: 0.4
+      volatility: 2
+    - fraction: 0.3
+      volatility: 1
+    stages: 15
+    feed_stage: 7
+    reflux_ratio: 3
+    distillate_share: 0.3
+  expect:
+    no_warnings: true
+    results:
+      distillate_1:
+        value: 0.929399638
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottoms_1:
+        value: 0.0302572978
+        unit: '1'
+        rel_tol: 1.0e-05
+      recovery_1:
+        value: 0.929399638
+        unit: '1'
+        rel_tol: 1.0e-05
+      distillate_2:
+        value: 0.0702209043
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottoms_2:
+        value: 0.541333898
+        unit: '1'
+        rel_tol: 1.0e-05
+      recovery_2:
+        value: 0.0526656783
+        unit: '1'
+        rel_tol: 1.0e-05
+      distillate_3:
+        value: 0.000379457199
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottoms_3:
+        value: 0.428408804
+        unit: '1'
+        rel_tol: 1.0e-05
+      recovery_3:
+        value: 0.000379457199
+        unit: '1'
+        rel_tol: 1.0e-05
+      feed_stage_match:
+        value: 0.0842361045
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-2105-V2
+  title: Four components, half evaporated feed
+  kind: cross_check
+  source: Balances of all stages integrated over time with scipy until steady, then closed with fsolve.
+  inputs:
+    components:
+    - fraction: 0.1
+      volatility: 6
+    - fraction: 0.4
+      volatility: 3
+    - fraction: 0.35
+      volatility: 1.5
+    - fraction: 0.15
+      volatility: 0.7
+    stages: 12
+    feed_stage: 6
+    reflux_ratio: 2.5
+    distillate_share: 0.5
+    feed_quality: 0.5
+  expect:
+    no_warnings: true
+    results:
+      distillate_1:
+        value: 0.199911288
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottoms_1:
+        value: 8.87120617e-05
+        unit: '1'
+        rel_tol: 1.0e-05
+      recovery_1:
+        value: 0.99955644
+        unit: '1'
+        rel_tol: 1.0e-05
+      distillate_2:
+        value: 0.743935343
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottoms_2:
+        value: 0.0560646573
+        unit: '1'
+        rel_tol: 1.0e-05
+      recovery_2:
+        value: 0.929919178
+        unit: '1'
+        rel_tol: 1.0e-05
+      distillate_3:
+        value: 0.0559466428
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottoms_3:
+        value: 0.644053357
+        unit: '1'
+        rel_tol: 1.0e-05
+      recovery_3:
+        value: 0.0799237755
+        unit: '1'
+        rel_tol: 1.0e-05
+      distillate_4:
+        value: 0.000206726521
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottoms_4:
+        value: 0.299793273
+        unit: '1'
+        rel_tol: 1.0e-05
+      recovery_4:
+        value: 0.000689088403
+        unit: '1'
+        rel_tol: 1.0e-05
+      feed_stage_match:
+        value: 0.105472231
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-2105-V3
+  title: Feed on the wrong stage
+  kind: cross_check
+  source: Balances of all stages integrated over time with scipy until steady, then closed with fsolve.
+  inputs:
+    components:
+    - fraction: 0.3
+      volatility: 4
+    - fraction: 0.4
+      volatility: 2
+    - fraction: 0.3
+      volatility: 1
+    stages: 14
+    feed_stage: 2
+    reflux_ratio: 3
+    distillate_share: 0.6
+  expect:
+    warnings:
+    - feed_stage
+    results:
+      distillate_1:
+        value: 0.499967466
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottoms_1:
+        value: 4.88003319e-05
+        unit: '1'
+        rel_tol: 1.0e-05
+      recovery_1:
+        value: 0.999934933
+        unit: '1'
+        rel_tol: 1.0e-05
+      distillate_2:
+        value: 0.463795962
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottoms_2:
+        value: 0.304306058
+        unit: '1'
+        rel_tol: 1.0e-05
+      recovery_2:
+        value: 0.695693942
+        unit: '1'
+        rel_tol: 1.0e-05
+      distillate_3:
+        value: 0.036236572
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottoms_3:
+        value: 0.695645142
+        unit: '1'
+        rel_tol: 1.0e-05
+      recovery_3:
+        value: 0.0724731439
+        unit: '1'
+        rel_tol: 1.0e-05
+      feed_stage_match:
+        value: 0.222845764
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-2105-V4
+  title: Two components against the staircase
+  kind: cross_check
+  source: Stage by stage from the top with the operating lines of a binary column, distillate found with scipy brentq.
+  inputs:
+    components:
+    - fraction: 0.5
+      volatility: 2.5
+    - fraction: 0.5
+      volatility: 1
+    stages: 10
+    feed_stage: 5
+    reflux_ratio: 2
+    distillate_share: 0.5
+  expect:
+    no_warnings: true
+    results:
+      distillate_1:
+        value: 0.946587527
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_2:
+        value: 0.053412473
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottoms_1:
+        value: 0.053412473
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottoms_2:
+        value: 0.946587527
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2105-B1
+  title: Equal volatilities
+  kind: boundary
+  source: 'Nothing is separated: both products have the contents of the feed.'
+  inputs:
+    components:
+    - fraction: 0.5
+      volatility: 1
+    - fraction: 0.5
+      volatility: 1
+    stages: 10
+    feed_stage: 5
+    reflux_ratio: 2
+    distillate_share: 0.5
+  expect:
+    results:
+      distillate_1:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottoms_1:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_1:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2105-R1
+  title: Feed below the last stage
+  kind: reject
+  source: Stage 20 of 15.
+  inputs:
+    components:
+    - fraction: 0.3
+      volatility: 4
+    - fraction: 0.4
+      volatility: 2
+    - fraction: 0.3
+      volatility: 1
+    stages: 15
+    feed_stage: 20
+    reflux_ratio: 3
+    distillate_share: 0.3
+  expect_error: invalid_value
+- id: X-2105-R2
+  title: No vapour below the feed
+  kind: reject
+  source: 'A vapour feed with little reflux: V = 1.5·0.3 − 1 is negative.'
+  inputs:
+    components:
+    - fraction: 0.3
+      volatility: 4
+    - fraction: 0.4
+      volatility: 2
+    - fraction: 0.3
+      volatility: 1
+    stages: 15
+    feed_stage: 7
+    reflux_ratio: 0.5
+    distillate_share: 0.3
+    feed_quality: 0
+  expect_error: out_of_scope
+- id: X-2105-R3
+  title: Fractions that do not add up
+  kind: reject
+  source: They add up to 0.8.
+  inputs:
+    components:
+    - fraction: 0.3
+      volatility: 2
+    - fraction: 0.5
+      volatility: 1
+    stages: 15
+    feed_stage: 7
+    reflux_ratio: 3
+    distillate_share: 0.3
+  expect_error: invalid_value

@@ -10,27 +10,28 @@ COLUMN_GROUPS = {
         "name_zh": "汽液平衡与物性",
         "description": (
             "Vapour pressure and boiling point from Antoine constants, a few measured points, the "
-            "critical point or Wagner constants, acentric factor, heat of vaporization, density, "
-            "viscosity and surface tension of liquids and their mixtures, equilibrium curves, activity "
-            "coefficients by Margules, van Laar, Wilson, NRTL and UNIQUAC, azeotropes, bubble and dew "
-            "points, flashes with and without heat, the equations of state of Peng-Robinson and Soave, "
-            "the second virial coefficient, Henry's law with its many units, constants from infinite "
-            "dilution, and a consistency test of measured data."
+            "critical point or Wagner constants, acentric factor, heat of vaporization, enthalpy of "
+            "streams, density, viscosity and surface tension of liquids and their mixtures, equilibrium "
+            "curves, activity coefficients by Margules, van Laar, Wilson, NRTL and UNIQUAC, azeotropes, "
+            "bubble and dew points, flashes with and without heat, also for a given share of vapour, the "
+            "equations of state of Peng-Robinson and Soave, the second virial coefficient, Henry's law "
+            "with its many units, constants from infinite dilution, and a consistency test of measured "
+            "data."
         ),
     },
     "distillation-methods": {
         "name": "Distillation methods",
         "name_zh": "精馏过程计算",
         "description": (
-            "Columns and stills beyond the standard design: balances and feed condition, several feeds "
-            "and side draws, stages in closed form and for traces, the reflux with the least cost, "
-            "columns with one section, actual trays with the Murphree efficiency, the least reflux of an "
-            "inflected equilibrium, partial condensers and cold reflux, the order of columns for a "
-            "mixture, live steam, the products of an existing column, the split of a feed with many "
-            "components, solvent swap, pressure swing, two columns with a decanter, extractive "
-            "distillation with its solvent, distillation with steam or inert gas, in vacuum and in "
-            "molecular stills, and batch stills and columns with their heat, time and yearly output, also "
-            "at total reflux in cycles."
+            "Columns and stills beyond the standard design: a first check if distillation is the right "
+            "way, balances and feed condition, several feeds and side draws, stages in closed form and "
+            "for traces, the reflux with the least cost, columns with one section, actual trays with the "
+            "Murphree efficiency, the least reflux of an inflected equilibrium, partial condensers and "
+            "cold reflux, the order of columns for a mixture, live steam, the products of an existing "
+            "column, also tray by tray for several components, the split of a feed with many components, "
+            "solvent swap, pressure swing, two columns with a decanter, extractive distillation with its "
+            "solvent, distillation with steam or inert gas, in vacuum and in molecular stills, and batch "
+            "stills and columns with their heat, time and yearly output, also at total reflux in cycles."
         ),
     },
     "absorption-stripping": {
@@ -55,9 +56,9 @@ COLUMN_GROUPS = {
             "sulfide, the exchanger between lean and rich solution, physical solvents with flash stages, "
             "the water in natural gas and its removal with triethylene glycol, the heat to regenerate "
             "amine and glycol, alkali and waste water of acid gas scrubbers, scrubbers with ammonia, soda "
-            "or limestone with their salts, tower and slurry tank, hot gas in a wet scrubber, absorption "
-            "of organic vapours, air stripping of volatile substances and ammonia from water with its "
-            "off-gas, steam stripping, and oxygen out of water by vacuum or nitrogen."
+            "or limestone with their salts, oxidation air, tower and slurry tank, hot gas in a wet "
+            "scrubber, absorption of organic vapours, air stripping of volatile substances and ammonia "
+            "from water with its off-gas, steam stripping, and oxygen out of water by vacuum or nitrogen."
         ),
     },
     "column-energy": {
@@ -68,10 +69,10 @@ COLUMN_GROUPS = {
             "pressure that a coolant allows, two columns that share their heat, intermediate reboilers "
             "and condensers, a heat pump that compresses the overhead vapour, the load of the vacuum "
             "system, product lost at the vent, reflux by gravity, the least work of a separation with the "
-            "thermodynamic efficiency of a column, start-up time, the evaluation of a test at total "
-            "reflux, measured data fitted to the balances, products after a change of operation, the tray "
-            "for temperature control, tray temperatures corrected for pressure, and fouling or flooding "
-            "seen from the pressure loss."
+            "thermodynamic efficiency of a column and the exergy losses of its parts, start-up time, the "
+            "evaluation of a test at total reflux, measured data fitted to the balances, products after a "
+            "change of operation, heat spent on too much purity, the tray for temperature control, tray "
+            "temperatures corrected for pressure, and fouling or flooding seen from the pressure loss."
         ),
     },
 }
@@ -122,6 +123,23 @@ COLUMN_SYMBOLS = {
     "D_12": r"D_{12}",
     "σ_12": r"\sigma_{12}",
     "ε_12": r"\varepsilon_{12}",
+    "x_D2": r"x_{D2}",
+    "x_D3": r"x_{D3}",
+    "x_D4": r"x_{D4}",
+    "x_D5": r"x_{D5}",
+    "x_D6": r"x_{D6}",
+    "x_D7": r"x_{D7}",
+    "x_D8": r"x_{D8}",
+    "x_W1": r"x_{W1}",
+    "x_W2": r"x_{W2}",
+    "x_W3": r"x_{W3}",
+    "x_W4": r"x_{W4}",
+    "x_W5": r"x_{W5}",
+    "x_W6": r"x_{W6}",
+    "x_W7": r"x_{W7}",
+    "x_W8": r"x_{W8}",
+    "N_mS": r"N_{mS}",
+    "R_mS": r"R_{mS}",
 }
 
 COLUMNS = {
@@ -2759,6 +2777,126 @@ COLUMNS = {
             r"f_1 = 0.073 + \frac{0.46}{T_r} - \frac{0.5}{T_r^2} - \frac{0.097}{T_r^3} - \frac{0.0073}{T_r^8}",
             r"\text{Abbott: } f_0 = 0.083 - \frac{0.422}{T_r^{1.6}}, \quad f_1 = 0.139 - \frac{0.172}{T_r^{4.2}}",
             r"Z = 1 + \frac{B P}{R T}, \quad V_m = \frac{Z R T}{P}, \quad \ln \varphi = \frac{B P}{R T}",
+        ],
+    },
+    "mechanical/X-1109": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1109-stream-enthalpy",
+        "featured_case": "X-1109-V1",
+        "guidance": (
+            "Use this for the streams in the heat balance of a column, all with the same reference "
+            "temperature. The balance itself is mechanical/X-7006."
+        ),
+        "formulas_latex": [
+            r"h_L = \sum_i x_i c_{L,i} (t - t_0) + h_E",
+            r"h_V = \sum_i y_i \left[ h_i + c_{V,i} (t - t_0) \right]",
+            r"\Delta h = h_V - h_L",
+            r"h_S = (1 - \psi) h_L + \psi h_V",
+            r"Q_S = F h_S",
+        ],
+    },
+    "mechanical/X-1405": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1405-flash-with-duty",
+        "featured_case": "X-1405-V1",
+        "guidance": (
+            "Use this when a heater or reboiler evaporates a part of a mixture. At a known temperature "
+            "take mechanical/X-1403, without heat mechanical/X-1404."
+        ),
+        "formulas_latex": [
+            r"K_i = \frac{\gamma_i\, p_i(t)}{P}",
+            r"\sum_i \frac{z_i (K_i - 1)}{1 + \psi (K_i - 1)} = 0",
+            r"x_i = \frac{z_i}{1 + \psi (K_i - 1)}, \quad y_i = K_i x_i",
+            r"q = \sum_i z_i c_{L,i} (t - t_F) + \psi \sum_i y_i h_i",
+            r"Q = F q",
+        ],
+    },
+    "mechanical/X-2105": {
+        "group": "distillation-methods",
+        "slug": "x-2105-multicomponent-tray-to-tray",
+        "featured_case": "X-2105-V1",
+        "guidance": (
+            "Use this to see what an existing or assumed column does with a mixture of several "
+            "components. For the number of stages of a new column start with mechanical/S-4011."
+        ),
+        "formulas_latex": [
+            r"\text{for one mole of feed: } L = R d \text{ above stage } N_F, \quad L = R d + q \text{ from it down}",
+            r"V = (R + 1) d \text{ down to stage } N_F, \quad V = (R + 1) d - 1 + q \text{ below it}",
+            r"y_{i,j} = \frac{\alpha_i x_{i,j}}{\sum_k \alpha_k x_{k,j}}",
+            r"V_{j+1}\, y_{i,j+1} + L_{j-1}\, x_{i,j-1} + z_i\, [j = N_F] = V_j\, y_{i,j} + L_j\, x_{i,j}",
+            r"\text{total condenser: } x_{D,i} = y_{i,1}",
+            r"\varphi_i = \frac{d\, x_{D,i}}{z_i}",
+            r"\delta_F = \max_i \left| x_{i,N_F} - z_i \right|",
+        ],
+    },
+    "mechanical/X-2111": {
+        "group": "distillation-methods",
+        "slug": "x-2111-distillation-screening",
+        "featured_case": "X-2111-V1",
+        "guidance": (
+            "Use this before any design, to compare plain distillation with a solvent or another "
+            "pressure. Then go on with mechanical/X-2003 or, with a solvent, mechanical/X-2306."
+        ),
+        "formulas_latex": [
+            r"S_F = \frac{x_D (1 - x_W)}{(1 - x_D)\, x_W}",
+            r"N_m = \frac{\ln S_F}{\ln \alpha}",
+            r"R_m = \frac{x_D - y_F}{y_F - x_F}, \quad y_F = \frac{\alpha x_F}{1 + (\alpha - 1) x_F}",
+            r"\frac{D}{F} = \frac{x_F - x_W}{x_D - x_W}",
+            r"v_F = (f_R R_m + 1) \frac{D}{F}, \quad q_F = v_F h_v",
+            r"N_{\mathrm{mS}}, R_{\mathrm{mS}}, v_S: \text{ the same with } \alpha_S, \quad \delta_v = 100 \left( 1 - \frac{v_S}{v_F} \right)",
+        ],
+    },
+    "mechanical/X-6108": {
+        "group": "gas-treating",
+        "slug": "x-6108-oxidation-air",
+        "featured_case": "X-6108-V1",
+        "guidance": (
+            "Use this for the blower of a scrubber that makes gypsum or sulfate. The limestone itself is "
+            "in mechanical/X-6103, the tank in mechanical/X-6106."
+        ),
+        "formulas_latex": [
+            r"\mathrm{SO_3^{2-}} + 0.5\, \mathrm{O_2} \rightarrow \mathrm{SO_4^{2-}}",
+            r"n = \frac{m_A}{64.06}, \quad m_O = 0.5 \cdot 32.00\, n\, (1 - f_N)",
+            r"m_L = \frac{m_O}{0.2314\, \eta_O}",
+            r"V_n = \frac{m_L}{28.96} \cdot 22.414",
+            r"r_O = \frac{2 m_L \cdot 0.2314}{32.00\, n}",
+            r"P_s = P_0 + \rho_s g h_s",
+            r"u_G = \frac{4 m_L R T}{28.96\, P_m \pi D_T^2}, \quad P_m = \frac{P_0 + P_s}{2}",
+        ],
+    },
+    "mechanical/X-7102": {
+        "group": "column-energy",
+        "slug": "x-7102-exergy-losses",
+        "featured_case": "X-7102-V1",
+        "guidance": (
+            "Use this after mechanical/X-7101, to see which part of a column wastes the most: the "
+            "exchangers, the coolant, the pressure drop or the stages."
+        ),
+        "formulas_latex": [
+            r"E_S = Q_R \left( 1 - \frac{T_0}{T_S} \right)",
+            r"E_R = Q_R T_0 \left( \frac{1}{T_R} - \frac{1}{T_S} \right)",
+            r"E_C = Q_C T_0 \left( \frac{1}{T_W} - \frac{1}{T_C} \right)",
+            r"E_W = Q_C \left( 1 - \frac{T_0}{T_W} \right)",
+            r"E_P = V R T_0 \ln \frac{P_b}{P_t}",
+            r"E_K = E_S - E_R - E_C - E_W - E_P - W_m",
+            r"\begin{gathered} \eta_E = 100 \frac{W_m}{E_S} \\ \delta_E = 100 \frac{\max (E_R, E_C, E_W, E_P, E_K)}{E_S} \end{gathered}",
+        ],
+    },
+    "mechanical/X-7307": {
+        "group": "column-energy",
+        "slug": "x-7307-quality-giveaway",
+        "featured_case": "X-7307-V1",
+        "guidance": (
+            "Use this for a running column whose product is purer than it has to be. The stages of the "
+            "column come from a test, mechanical/X-7206."
+        ),
+        "formulas_latex": [
+            r"N(R, x_D): \text{ ideal stages, boiling feed on the best stage}",
+            r"N(R_1, x_1) = N, \quad N(R_2, x_2) = N",
+            r"\frac{D_i}{F} = \frac{x_F - x_W}{x_i - x_W}",
+            r"v_i = (R_i + 1) \frac{D_i}{F}",
+            r"\delta_v = 100 \left( 1 - \frac{v_2}{v_1} \right), \quad \delta_D = 100 \left( \frac{D_2}{D_1} - 1 \right)",
+            r"Q_s = F (v_1 - v_2) h_v, \quad D_g = D_2 - D_1",
         ],
     },
 }

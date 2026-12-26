@@ -1,0 +1,200 @@
+calculation: mechanical/X-7307
+cases:
+- id: X-7307-V1
+  title: From 99 % to 95 %
+  kind: cross_check
+  source: Stages counted with the fixed points of the step as a Moebius map (numpy roots), reflux with scipy brentq, least
+    reflux after Underwood.
+  inputs:
+    relative_volatility: 2.5
+    stages: 14
+    feed_fraction: 0.5
+    present_purity: 0.99
+    needed_purity: 0.95
+    bottoms_fraction: 0.05
+    feed: 100 kmol/h
+    heat_of_vaporization: 32 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      present_reflux:
+        value: 2.10702446
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_reflux:
+        value: 1.36754464
+        unit: '1'
+        rel_tol: 1.0e-06
+      present_vapor:
+        value: 1.48740533
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_vapor:
+        value: 1.18377232
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_saving:
+        value: 20.4136021
+        unit: '%'
+        rel_tol: 1.0e-05
+      more_distillate:
+        value: 4.44444444
+        unit: '%'
+        rel_tol: 1.0e-06
+      distillate_gain:
+        value: 2.12765957
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      heat_saving:
+        value: 269.896005
+        unit: kW
+        rel_tol: 1.0e-05
+- id: X-7307-V2
+  title: Close boilers, one point less
+  kind: cross_check
+  source: Stages counted with the fixed points of the step as a Moebius map (numpy roots), reflux with scipy brentq, least
+    reflux after Underwood.
+  inputs:
+    relative_volatility: 1.4
+    stages: 45
+    feed_fraction: 0.4
+    present_purity: 0.98
+    needed_purity: 0.97
+    bottoms_fraction: 0.02
+    feed: 250 kmol/h
+    heat_of_vaporization: 30 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      present_reflux:
+        value: 7.57331956
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_reflux:
+        value: 7.16051261
+        unit: '1'
+        rel_tol: 1.0e-06
+      present_vapor:
+        value: 3.39360566
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_vapor:
+        value: 3.26420504
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_saving:
+        value: 3.81307164
+        unit: '%'
+        rel_tol: 1.0e-05
+      more_distillate:
+        value: 1.05263158
+        unit: '%'
+        rel_tol: 1.0e-06
+      distillate_gain:
+        value: 1.04166667
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      heat_saving:
+        value: 269.584615
+        unit: kW
+        rel_tol: 1.0e-05
+- id: X-7307-V3
+  title: More purity than now
+  kind: cross_check
+  source: Stages counted with the fixed points of the step as a Moebius map (numpy roots), reflux with scipy brentq, least
+    reflux after Underwood.
+  inputs:
+    relative_volatility: 2.5
+    stages: 14
+    feed_fraction: 0.5
+    present_purity: 0.95
+    needed_purity: 0.98
+    bottoms_fraction: 0.05
+    feed: 100 kmol/h
+  expect:
+    warnings:
+    - no_giveaway
+    results:
+      present_reflux:
+        value: 1.36754464
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_reflux:
+        value: 1.77811499
+        unit: '1'
+        rel_tol: 1.0e-06
+      present_vapor:
+        value: 1.18377232
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_vapor:
+        value: 1.34424919
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_saving:
+        value: -13.5563964
+        unit: '%'
+        rel_tol: 1.0e-05
+      more_distillate:
+        value: -3.22580645
+        unit: '%'
+        rel_tol: 1.0e-06
+      distillate_gain:
+        value: -1.61290323
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-7307-B1
+  title: Same purity
+  kind: boundary
+  source: No change at all; reflux as above.
+  inputs:
+    relative_volatility: 2.5
+    stages: 14
+    feed_fraction: 0.5
+    present_purity: 0.97
+    needed_purity: 0.97
+    bottoms_fraction: 0.05
+  expect:
+    warnings:
+    - no_giveaway
+    results:
+      present_reflux:
+        value: 1.59938119
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_reflux:
+        value: 1.59938119
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_saving:
+        value: 0.0
+        unit: '%'
+        abs_tol: 1.0e-09
+      more_distillate:
+        value: 0.0
+        unit: '%'
+        abs_tol: 1.0e-09
+- id: X-7307-R1
+  title: Too few stages
+  kind: reject
+  source: Ten stages at α = 1.5 cannot reach 99 % even at total reflux.
+  inputs:
+    relative_volatility: 1.5
+    stages: 10
+    feed_fraction: 0.5
+    present_purity: 0.99
+    needed_purity: 0.95
+    bottoms_fraction: 0.05
+  expect_error: out_of_scope
+- id: X-7307-R2
+  title: Feed richer than the product
+  kind: reject
+  source: 0.96 in the feed.
+  inputs:
+    relative_volatility: 2.5
+    stages: 14
+    feed_fraction: 0.96
+    present_purity: 0.99
+    needed_purity: 0.95
+    bottoms_fraction: 0.05
+  expect_error: invalid_value
