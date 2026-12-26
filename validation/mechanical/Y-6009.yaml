@@ -1,0 +1,124 @@
+calculation: mechanical/Y-6009
+cases:
+- id: Y-6009-V1
+  title: Drop hammer
+  kind: cross_check
+  source: Momentum and rebound give both speeds after the blow; what is missing in the energy went into the forging.
+  inputs:
+    ram_mass: 1000 kg
+    drop_height: 1.5 m
+    anvil_mass: 15000 kg
+    rebound: 0.3
+    work: 60 kJ
+  expect:
+    no_warnings: true
+    results:
+      ram_speed:
+        value: 5.42401604
+        unit: m/s
+        rel_tol: 1.0e-06
+      blow_energy:
+        value: 14.709975
+        unit: kJ
+        rel_tol: 1.0e-06
+      useful_energy:
+        value: 12.5494474
+        unit: kJ
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.853125
+        unit: '1'
+        rel_tol: 1.0e-06
+      anvil_speed:
+        value: 0.440701303
+        unit: m/s
+        rel_tol: 1.0e-06
+      blows:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6009-V2
+  title: Power hammer
+  kind: cross_check
+  source: 60 kN of air on the ram.
+  inputs:
+    ram_mass: 2000 kg
+    drop_height: 1.2 m
+    cylinder_force: 60 kN
+    anvil_mass: 40000 kg
+  expect:
+    no_warnings: true
+    results:
+      ram_speed:
+        value: 9.77424984
+        unit: m/s
+        rel_tol: 1.0e-06
+      blow_energy:
+        value: 95.53596
+        unit: kJ
+        rel_tol: 1.0e-06
+      useful_energy:
+        value: 90.9866286
+        unit: kJ
+        rel_tol: 1.0e-06
+      anvil_speed:
+        value: 0.465440469
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Y-6009-B1
+  title: Fixed anvil and dead blow
+  kind: boundary
+  source: All energy goes into the forging; four blows fit exactly.
+  inputs:
+    ram_mass: 1000 kg
+    drop_height: 1 m
+    work: 39.2266 kJ
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      useful_energy:
+        value: 9.80665
+        unit: kJ
+        rel_tol: 1.0e-06
+      blows:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anvil_speed:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-06
+- id: Y-6009-V3
+  title: Small hammer with a light anvil
+  kind: hand_calculation
+  source: Anvil of 5 times the ram, 200 kJ of work.
+  inputs:
+    ram_mass: 500 kg
+    drop_height: 1 m
+    anvil_mass: 2500 kg
+    work: 200 kJ
+  expect:
+    warnings:
+    - light_anvil
+    - many_blows
+    results:
+      efficiency:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      blows:
+        value: 49.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-6009-R1
+  title: No drop
+  kind: reject
+  source: Stroke of zero.
+  inputs:
+    ram_mass: 1000 kg
+    drop_height: 0 m
+  expect_error: out_of_scope

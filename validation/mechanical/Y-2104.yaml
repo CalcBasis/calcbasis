@@ -1,0 +1,110 @@
+calculation: mechanical/Y-2104
+cases:
+- id: Y-2104-V1
+  title: Constant in kgf
+  kind: hand_calculation
+  source: The power law of NPTEL lesson 9, equation 9.45, with free example constants; torque over the radius of
+    40 mm, power 9.81·F·v/60000.
+  inputs:
+    force_constant: 70
+    constant_gives: kilogram_force
+    feed_exponent: 0.7
+    depth_exponent: 0.85
+    diameter_exponent: 0.9
+    width: 50 mm
+    feed_per_tooth: 0.1 mm
+    depth: 4 mm
+    teeth: 8
+    diameter: 80 mm
+    cutting_speed: 30 m/min
+    efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      tangential_force:
+        value: 1097.73835
+        unit: N
+        rel_tol: 1.0e-06
+      torque:
+        value: 43.9095342
+        unit: N*m
+        rel_tol: 1.0e-06
+      power:
+        value: 0.548869177
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 0.686086472
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-2104-V2
+  title: Constant specific force
+  kind: cross_check
+  source: With exponents 1, 1, 1 and C_p = 2000 N the force is 2000 MPa times the mean chip area B·a·f·z/(π·D).
+  inputs:
+    force_constant: 2000
+    constant_gives: newton
+    feed_exponent: 1
+    depth_exponent: 1
+    diameter_exponent: 1
+    width: 60 mm
+    feed_per_tooth: 0.15 mm
+    depth: 3 mm
+    teeth: 10
+    diameter: 100 mm
+    cutting_speed: 25 m/min
+  expect:
+    no_warnings: true
+    results:
+      specific_force:
+        value: 2000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tangential_force:
+        value: 1718.87339
+        unit: N
+        rel_tol: 1.0e-06
+      power:
+        value: 0.716197244
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-2104-B1
+  title: Depth equal to the radius
+  kind: boundary
+  source: The deepest cut that is accepted.
+  inputs:
+    force_constant: 70
+    constant_gives: kilogram_force
+    feed_exponent: 0.7
+    depth_exponent: 0.85
+    diameter_exponent: 0.9
+    width: 50 mm
+    feed_per_tooth: 0.1 mm
+    depth: 40 mm
+    teeth: 8
+    diameter: 80 mm
+    cutting_speed: 30 m/min
+  expect:
+    no_warnings: true
+    results:
+      tangential_force:
+        value: 7771.3924
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-2104-R1
+  title: Deeper than the radius
+  kind: reject
+  source: 41 mm with a cutter of 80 mm.
+  inputs:
+    force_constant: 70
+    constant_gives: kilogram_force
+    feed_exponent: 0.7
+    depth_exponent: 0.85
+    diameter_exponent: 0.9
+    width: 50 mm
+    feed_per_tooth: 0.1 mm
+    depth: 41 mm
+    teeth: 8
+    diameter: 80 mm
+    cutting_speed: 30 m/min
+  expect_error: out_of_scope

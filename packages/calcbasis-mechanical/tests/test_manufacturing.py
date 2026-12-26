@@ -91,3 +91,125 @@ def test_turning_and_milling_use_the_same_removal_rate_as_the_rate_itself():
         efficiency=1,
     )
     assert power["cutting_power"] == pytest.approx(mill["power"], rel=1e-9)
+
+
+def test_forming_tap_hole_and_engagement_are_inverse():
+    size = {"major_diameter": "10 mm", "pitch": "1.5 mm"}
+    hole = run("Y-2302", **size, engagement=0.7)["hole_diameter"]
+    assert run("Y-2302", **size, hole_diameter=f"{hole!r} mm")["engagement"] == pytest.approx(0.7, rel=1e-9)
+
+
+def test_measurement_over_wires_is_inverse_for_any_wire():
+    for wire in ("1.35 mm", "1.443375 mm", "1.6 mm"):
+        over = run("Y-2310", pitch="2.5 mm", wire_diameter=wire, pitch_diameter="18.376 mm")["measurement"]
+        back = run("Y-2310", pitch="2.5 mm", wire_diameter=wire, measurement=f"{over!r} mm")
+        assert back["pitch_diameter"] == pytest.approx(18.376, rel=1e-9)
+
+
+def test_abrasive_jet_starts_from_the_water_jet():
+    data = {"pressure": "3000 bar", "orifice_diameter": "0.35 mm"}
+    water = run("Y-3303", **data)
+    cut = run(
+        "Y-3306",
+        **data,
+        abrasive_flow="0.3 kg/min",
+        specific_energy="13.6 J/mm**3",
+        kerf_width="1 mm",
+        traverse_speed="200 mm/min",
+    )
+    assert cut["jet_speed"] == pytest.approx(water["jet_speed"], rel=1e-9)
+    assert cut["abrasive_speed"] < cut["jet_speed"]
+
+
+def test_contact_length_is_the_same_in_both_grinding_calculations():
+    wheel = run("Y-3005", process="external", wheel_diameter="400 mm", work_diameter="80 mm", depth_of_cut="0.03 mm")
+    chip = run(
+        "Y-3003",
+        wheel_speed="35 m/s",
+        work_speed="15 m/min",
+        depth_of_cut="0.03 mm",
+        equivalent_diameter=f"{wheel['equivalent_diameter']!r} mm",
+        grain_density="2 1/mm**2",
+        shape_ratio=10,
+    )
+    assert chip["contact_length"] == pytest.approx(wheel["contact_length"], rel=1e-9)
+
+
+def test_chuck_speed_is_the_inverse_of_the_chuck_force():
+    chuck = {"jaw_moment": "0.6 kg*m", "clamping_safety": 1.6}
+    force = run("Y-4201", **chuck, machining_grip="5 kN", speed="1400 rpm", gripping="outside")
+    speed = run(
+        "Y-4202",
+        **chuck,
+        standstill_force=f"{force['standstill_force']!r} N",
+        working_force=f"{force['working_force']!r} N",
+    )
+    assert speed["grip_speed"] == pytest.approx(1400, rel=1e-9)
+
+
+def test_chatter_limit_is_never_below_the_safe_width():
+    data = {
+        "natural_frequency": "200 Hz",
+        "stiffness": "30 N/um",
+        "damping_ratio": 0.04,
+        "specific_force": "2000 MPa",
+    }
+    for rpm in range(1300, 9000, 370):
+        out = run("Y-4004", **data, spindle_speed=f"{rpm} rpm")
+        assert out["limit_width"] >= out["safe_width"] * (1 - 1e-9)
+
+
+def test_k_factor_of_a_test_bend_gives_back_the_flat_length():
+    bend = {"thickness": "2 mm", "inside_radius": "2.5 mm"}
+    value = run("Y-5104", **bend, flat_length="96.6 mm", flange_a="60 mm", flange_b="40 mm")["k_factor"]
+    flat = run(
+        "Y-5105",
+        thickness="2 mm",
+        flanges=[{"outer_length": "60 mm"}, {"outer_length": "40 mm"}],
+        bends=[{"bend_angle": "90 deg", "inside_radius": "2.5 mm"}],
+        k_factor=value,
+    )
+    assert flat["flat_length"] == pytest.approx(96.6, rel=1e-9)
+
+
+def test_springback_is_undone_by_the_tool_for_the_finished_part():
+    sheet = {"thickness": "1.5 mm", "yield_strength": "350 MPa", "elastic_modulus": "205 GPa"}
+    for radius in (3, 20, 90):
+        tool = run("Y-5108", **sheet, radius_is="finished", bend_radius=f"{radius} mm", bend_angle="75 deg")
+        part = run(
+            "Y-5108",
+            **sheet,
+            radius_is="under_load",
+            bend_radius=f"{tool['loaded_radius']!r} mm",
+            bend_angle=f"{tool['loaded_angle']!r} deg",
+        )
+        assert part["final_radius"] == pytest.approx(radius, rel=1e-9)
+        assert part["final_angle"] == pytest.approx(75, rel=1e-9)
+
+
+def test_drawn_cup_blank_keeps_the_surface_of_a_sharp_cup():
+    out = run("Y-5201", inside_diameter="79 mm", height="50 mm", thickness="1 mm", bottom_radius="0 mm")
+    mean = 80.0
+    assert out["blank_diameter"] == pytest.approx((mean**2 + 4 * mean * 49.5) ** 0.5, rel=1e-6)
+
+
+def test_thin_strip_and_disc_without_friction_carry_the_flow_stress():
+    data = {"height": "10 mm", "flow_stress": "200 MPa", "friction": 0}
+    disc = run("Y-6003", diameter="100 mm", **data)
+    strip = run("Y-6002", width="100 mm", length="1 m", **data)
+    assert disc["mean_pressure"] == pytest.approx(200, rel=1e-9)
+    assert strip["mean_pressure"] == pytest.approx(200 * 2 / 3**0.5, rel=1e-9)
+
+
+def test_greatest_draft_just_bites():
+    pass_ = {"entry_thickness": "20 mm", "roll_radius": "300 mm", "friction": 0.12}
+    limit = run("Y-6101", exit_thickness="18 mm", **pass_)["max_draft"]
+    out = run("Y-6101", exit_thickness=f"{20 - limit!r} mm", **pass_)
+    assert out["needed_friction"] == pytest.approx(0.12, rel=1e-6)
+
+
+def test_fitted_hardening_curve_gives_back_its_exponent():
+    points = [{"strain": f"{100 * x!r} %", "stress": f"{530 * x**0.21!r} MPa"} for x in (0.02, 0.05, 0.1, 0.18)]
+    out = run("Y-5404", data_kind="true", points=points)
+    assert out["hardening_exponent"] == pytest.approx(0.21, rel=1e-9)
+    assert out["strength_coefficient"] == pytest.approx(530, rel=1e-9)

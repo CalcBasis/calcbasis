@@ -1,0 +1,170 @@
+calculation: mechanical/Y-5404
+cases:
+- id: Y-5404-V1
+  title: Five true points
+  kind: cross_check
+  source: Fitted with numpy.polyfit on the logarithms.
+  inputs:
+    data_kind: 'true'
+    points:
+    - strain: 2 percent
+      stress: 250 MPa
+    - strain: 5 percent
+      stress: 305 MPa
+    - strain: 8 percent
+      stress: 338 MPa
+    - strain: 12 percent
+      stress: 365 MPa
+    - strain: 18 percent
+      stress: 398 MPa
+  expect:
+    no_warnings: true
+    results:
+      hardening_exponent:
+        value: 0.211266632
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_coefficient:
+        value: 572.993166
+        unit: MPa
+        rel_tol: 1.0e-06
+      uniform_strain:
+        value: 23.5241666
+        unit: percent
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 334.007955
+        unit: MPa
+        rel_tol: 1.0e-06
+      fit_quality:
+        value: 0.999524552
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 0.575765032
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-5404-V2
+  title: Engineering points of a known curve
+  kind: hand_calculation
+  source: Points made with 500·ε^0.2 and turned into engineering values must give the curve back.
+  inputs:
+    data_kind: engineering
+    points:
+    - strain: 3 percent
+      stress: 240.032553931 MPa
+    - strain: 6 percent
+      stress: 267.147746506 MPa
+    - strain: 10 percent
+      stress: 284.056791294 MPa
+    - strain: 15 percent
+      stress: 293.325587728 MPa
+    - strain: 20 percent
+      stress: 296.453350028 MPa
+  expect:
+    no_warnings: true
+    results:
+      hardening_exponent:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_coefficient:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      uniform_strain:
+        value: 22.1402758
+        unit: percent
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 296.6997
+        unit: MPa
+        rel_tol: 1.0e-06
+      fit_quality:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5404-B1
+  title: Two points
+  kind: boundary
+  source: 'A line through (1 %, 200 MPa) and (10 %, 400 MPa): n = lg 2.'
+  inputs:
+    data_kind: 'true'
+    points:
+    - strain: 1 percent
+      stress: 200 MPa
+    - strain: 10 percent
+      stress: 400 MPa
+  expect:
+    warnings:
+    - two_points
+    results:
+      hardening_exponent:
+        value: 0.301029996
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_coefficient:
+        value: 800.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      fit_quality:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-5404-V3
+  title: Points after the neck
+  kind: hand_calculation
+  source: n = 0.1, but a point at 30 %.
+  inputs:
+    data_kind: 'true'
+    points:
+    - strain: 2 percent
+      stress: 405.746002684 MPa
+    - strain: 10 percent
+      stress: 476.596940835 MPa
+    - strain: 30 percent
+      stress: 531.940890339 MPa
+  expect:
+    warnings:
+    - after_neck
+    results:
+      hardening_exponent:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_coefficient:
+        value: 600.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      uniform_strain:
+        value: 10.5170918
+        unit: percent
+        rel_tol: 1.0e-06
+      tensile_strength:
+        value: 431.242745
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-5404-R1
+  title: Falling stress
+  kind: reject
+  source: Points after the greatest load.
+  inputs:
+    data_kind: 'true'
+    points:
+    - strain: 20 percent
+      stress: 400 MPa
+    - strain: 30 percent
+      stress: 380 MPa
+  expect_error: out_of_scope
+- id: Y-5404-R2
+  title: One strain only
+  kind: reject
+  source: Two points at 5 %.
+  inputs:
+    data_kind: 'true'
+    points:
+    - strain: 5 percent
+      stress: 300 MPa
+    - strain: 5 percent
+      stress: 310 MPa
+  expect_error: out_of_scope

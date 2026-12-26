@@ -1,0 +1,16 @@
+---
+/** An end mill held in a chuck. Slots: L1 (flute length), L2 (overhang), D1 (cutting diameter), D2 (shank diameter), F (force), d (deflection). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="An end mill sticks out of its holder. The force at the tip bends the thick shank a little and the thin fluted part a lot.">
+  <Defs />
+  <rect x="24" y="60" width="80" height="44" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><rect x="24" y="156" width="80" height="44" fill="url(#hatch)" stroke="#14232b" stroke-width="2" />
+  <path d="M24 104 H104 L238 106 V113 L396 126 L394 160 L238 146 V153 L104 156 H24 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M250 146 L286 118 M290 150 L326 121 M330 153 L366 124" stroke="#9aa7ac" fill="none" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M104 130 H420" /></g><path d="M104 130 C200 130 300 134 395 143" fill="none" stroke="#b93a0a" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="395" y1="66" x2="395" y2="122" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M104 204 V262 M238 156 V232 M395 164 V262" /><line x1="240" y1="226" x2="393" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="106" y1="256" x2="393" y2="256" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="150" y1="106" x2="150" y2="154" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="262" y1="116" x2="262" y2="147" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="424" y1="108" x2="424" y2="129" marker-end="url(#ah)" /><line x1="424" y1="166" x2="424" y2="144" marker-end="url(#ah)" /><path d="M396 143 H434" /></g>
+  <g class="sym"><Sym s={l.L1} x={316} y={220} anchor="middle" /><Sym s={l.L2} x={250} y={250} anchor="middle" /><Sym s={l.D2} x={158} y={126} /><Sym s={l.D1} x={262} y={108} anchor="middle" /><Sym s={l.F} x={385} y={86} anchor="end" /><Sym s={l.d} x={434} y={140} /></g>
+  <g class="note"><text x="64" y="220" text-anchor="middle">holder</text></g>
+</svg>

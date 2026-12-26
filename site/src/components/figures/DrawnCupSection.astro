@@ -1,0 +1,14 @@
+---
+/** A drawn cup with flange over its flat blank. Slots: di (inside diameter), H (height), t (thickness), rp, rd (radii), df (flange), D (blank). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="A drawn cup in section with the flat round blank below it. Both have the same surface.">
+  <Defs />
+  <path d="M50 60 H96 Q114 60 114 78 V190 Q114 208 132 208 H268 Q286 208 286 190 V78 Q286 60 304 60 H350" fill="none" stroke="#14232b" stroke-width="14" /><path d="M50 60 H96 Q114 60 114 78 V190 Q114 208 132 208 H268 Q286 208 286 190 V78 Q286 60 304 60 H350" fill="none" stroke="#eef4f7" stroke-width="10" /><rect x="20" y="238" width="360" height="12" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M200 34 V256" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="123" y1="130" x2="277" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M352 53 H420 M280 215 H420 M20 252 V276 M380 252 V276" /><line x1="410" y1="55" x2="410" y2="213" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="22" y1="270" x2="378" y2="270" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="330" y1="30" x2="330" y2="52" marker-end="url(#ah)" /><line x1="330" y1="90" x2="330" y2="67" marker-end="url(#ah)" />{l.rp && <path d="M127 195 L150 172" />}{l.rd && <path d="M103 71 L82 92" />}{l.df && <line x1="52" y1="22" x2="348" y2="22" marker-start="url(#ah)" marker-end="url(#ah)" />}<path d="M50 50 V16 M350 50 V16" /></g>
+  <g class="sym"><Sym s={l.di} x={200} y={122} anchor="middle" /><Sym s={l.H} x={418} y={138} /><Sym s={l.t} x={338} y={44} /><Sym s={l.rp} x={153} y={170} /><Sym s={l.rd} x={78} y={104} anchor="end" /><Sym s={l.df} x={200} y={14} anchor="middle" /><Sym s={l.D} x={200} y={266} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

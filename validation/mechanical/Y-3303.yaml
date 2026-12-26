@@ -1,0 +1,101 @@
+calculation: mechanical/Y-3303
+cases:
+- id: Y-3303-V1
+  title: 0.3 mm orifice at 4000 bar
+  kind: published
+  source: 'NPTEL lesson 37, problems 1 and 2: 894 m/s and 3.79 kg/min.'
+  inputs:
+    pressure: 4000 bar
+    orifice_diameter: 0.3 mm
+  expect:
+    warnings:
+    - water_compressed
+    results:
+      jet_speed:
+        value: 894.0
+        unit: m/s
+        rel_tol: 0.001
+      mass_flow:
+        value: 3.79
+        unit: kg/min
+        rel_tol: 0.002
+      power:
+        value: 25.289333
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-3303-V2
+  title: Intensifier with losses
+  kind: cross_check
+  source: 100 bar times 40 as in the lesson; power as the kinetic energy of the ideal flow, thrust as momentum.
+  inputs:
+    oil_pressure: 100 bar
+    area_ratio: 40
+    orifice_diameter: 0.25 mm
+    orifices: 2
+    velocity_coefficient: 0.95
+    discharge_coefficient: 0.65
+    efficiency: 0.7
+  expect:
+    warnings:
+    - water_compressed
+    results:
+      pressure:
+        value: 400.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      jet_speed:
+        value: 849.705831
+        unit: m/s
+        rel_tol: 1.0e-06
+      flow:
+        value: 3.42459718
+        unit: l/min
+        rel_tol: 1.0e-06
+      power:
+        value: 22.8306479
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 32.6152113
+        unit: kW
+        rel_tol: 1.0e-06
+      thrust:
+        value: 48.4983366
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-3303-B1
+  title: 100 MPa
+  kind: boundary
+  source: The highest pressure without the remark on compression.
+  inputs:
+    pressure: 100 MPa
+    orifice_diameter: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      jet_speed:
+        value: 447.213595
+        unit: m/s
+        rel_tol: 1.0e-06
+      thrust:
+        value: 157.079633
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-3303-R1
+  title: Oil pressure without an area ratio
+  kind: reject
+  source: The water pressure cannot be found.
+  inputs:
+    oil_pressure: 100 bar
+    orifice_diameter: 0.3 mm
+  expect_error: missing_input
+- id: Y-3303-R2
+  title: More flow than speed
+  kind: reject
+  source: A discharge coefficient above the velocity coefficient.
+  inputs:
+    pressure: 300 MPa
+    orifice_diameter: 0.3 mm
+    velocity_coefficient: 0.6
+    discharge_coefficient: 0.7
+  expect_error: out_of_scope

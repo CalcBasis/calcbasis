@@ -1,0 +1,168 @@
+calculation: mechanical/Y-6202
+cases:
+- id: Y-6202-V1
+  title: Billet of example 4, full length
+  kind: published
+  source: 'University of Basrah: 373 MPa, strain 2.879, 3312 MPa at 75 mm and 1074 MPa at the end.'
+  inputs:
+    billet_diameter: 25 mm
+    extruded_area: 122.718463030851 mm**2
+    strength_coefficient: 415 MPa
+    hardening_exponent: 0.18
+    method: direct
+    billet_length: 75 mm
+  expect:
+    no_warnings: true
+    results:
+      extrusion_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_flow_stress:
+        value: 373.0
+        unit: MPa
+        rel_tol: 0.001
+      extrusion_strain:
+        value: 2.879
+        unit: '1'
+        rel_tol: 0.001
+      ram_pressure:
+        value: 3312.0
+        unit: MPa
+        rel_tol: 0.001
+      end_pressure:
+        value: 1074.0
+        unit: MPa
+        rel_tol: 0.001
+- id: Y-6202-V2
+  title: Billet of example 6
+  kind: published
+  source: 'University of Basrah: 35 to 20 mm, b = 1.4, 40 mm left: 493.7 MPa, 2297.1 MPa, 2210 kN.'
+  inputs:
+    billet_diameter: 35 mm
+    extruded_area: 314.159265358979 mm**2
+    strength_coefficient: 600 MPa
+    hardening_exponent: 0.25
+    constant_b: 1.4
+    method: direct
+    billet_length: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      mean_flow_stress:
+        value: 493.7
+        unit: MPa
+        rel_tol: 0.001
+      extrusion_strain:
+        value: 2.367
+        unit: '1'
+        rel_tol: 0.001
+      ram_pressure:
+        value: 2297.1
+        unit: MPa
+        rel_tol: 0.001
+      force:
+        value: 2210.0
+        unit: kN
+        rel_tol: 0.001
+- id: Y-6202-V3
+  title: Section of example 7
+  kind: published
+  source: 'University of Basrah: L-section of 1200 mm² with 224 mm perimeter from a 100 mm billet: ratio 6.545,
+    factor 1.057.'
+  inputs:
+    billet_diameter: 100 mm
+    extruded_area: 1200 mm**2
+    perimeter: 224 mm
+    strength_coefficient: 50 MPa
+    hardening_exponent: 0
+    method: indirect
+  expect:
+    no_warnings: true
+    results:
+      extrusion_ratio:
+        value: 6.545
+        unit: '1'
+        rel_tol: 0.001
+      shape_factor:
+        value: 1.057
+        unit: '1'
+        rel_tol: 0.001
+- id: Y-6202-V4
+  title: Indirect extrusion of the same section
+  kind: hand_calculation
+  source: Pressure from the parts; ram at 4 mm/s.
+  inputs:
+    billet_diameter: 100 mm
+    extruded_area: 1200 mm**2
+    perimeter: 224 mm
+    strength_coefficient: 50 MPa
+    hardening_exponent: 0
+    method: indirect
+    ram_speed: 4 mm/s
+  expect:
+    no_warnings: true
+    results:
+      ram_pressure:
+        value: 191.275177
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_pressure:
+        value: 191.275177
+        unit: MPa
+        rel_tol: 1.0e-06
+      force:
+        value: 1502.27173
+        unit: kN
+        rel_tol: 1.0e-06
+      power:
+        value: 6.00908692
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-6202-B1
+  title: Perimeter of a circle
+  kind: boundary
+  source: The factor becomes 1.
+  inputs:
+    billet_diameter: 25 mm
+    extruded_area: 122.718463030851 mm**2
+    strength_coefficient: 415 MPa
+    hardening_exponent: 0.18
+    method: direct
+    billet_length: 0 mm
+    perimeter: 39.2699081698724 mm
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ram_pressure:
+        value: 1074.01003
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-6202-R1
+  title: Perimeter too short
+  kind: reject
+  source: No section of 1200 mm² has 100 mm around it.
+  inputs:
+    billet_diameter: 100 mm
+    extruded_area: 1200 mm**2
+    strength_coefficient: 415 MPa
+    hardening_exponent: 0.18
+    method: direct
+    perimeter: 100 mm
+    billet_length: 50 mm
+  expect_error: out_of_scope
+- id: Y-6202-R2
+  title: Direct extrusion without billet length
+  kind: reject
+  source: The length is missing.
+  inputs:
+    billet_diameter: 25 mm
+    extruded_area: 122.718463030851 mm**2
+    strength_coefficient: 415 MPa
+    hardening_exponent: 0.18
+    method: direct
+  expect_error: missing_input

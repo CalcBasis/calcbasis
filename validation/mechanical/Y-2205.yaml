@@ -1,0 +1,136 @@
+calculation: mechanical/Y-2205
+cases:
+- id: Y-2205-V1
+  title: Through hole of 25 mm
+  kind: published
+  source: 'NPTEL lesson 25, drilling example: 0.5 min (rounded). By hand π·25·(64 + 12.5·cot 60°)/(1000·44·0.25)
+    = 0.508 min.'
+  inputs:
+    hole: through
+    diameter: 25 mm
+    depth: 60 mm
+    feed: 0.25 mm
+    cutting_speed: 44 m/min
+    point_angle: 120 deg
+  expect:
+    no_warnings: true
+    results:
+      time_per_hole:
+        value: 0.5
+        unit: min
+        rel_tol: 0.02
+      point_length:
+        value: 7.21687836
+        unit: mm
+        rel_tol: 1.0e-06
+      travel:
+        value: 71.2168784
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2205-V2
+  title: Blind hole of 25 mm at 315 rpm
+  kind: published
+  source: 'NPTEL lesson 25, problem 2: 1.0 min (rounded) with 5 mm approach and a point of 118°; the lesson rounds
+    the travel to 50 mm.'
+  inputs:
+    hole: blind
+    diameter: 25 mm
+    depth: 40 mm
+    feed: 0.16 mm
+    spindle_speed: 315 rpm
+    approach: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      travel:
+        value: 52.5
+        unit: mm
+        rel_tol: 0.002
+      time_per_hole:
+        value: 1.04
+        unit: min
+        rel_tol: 0.005
+      bottom_depth:
+        value: 47.5107577
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2205-V3
+  title: Forty holes with a pilot hole
+  kind: hand_calculation
+  source: The cone starts to cut at 8 mm, so only 3.61 mm of point; 0.1 min between holes.
+  inputs:
+    hole: through
+    diameter: 20 mm
+    depth: 30 mm
+    feed: 0.3 mm
+    spindle_speed: 400 rpm
+    pilot_diameter: 8 mm
+    approach: 1 mm
+    overrun: 1 mm
+    holes: 40
+    time_between: 0.1 min
+  expect:
+    no_warnings: true
+    results:
+      point_length:
+        value: 3.60516371
+        unit: mm
+        rel_tol: 1.0e-06
+      feed_rate:
+        value: 120.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+      total_time:
+        value: 15.8683879
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2205-B1
+  title: Flat drill
+  kind: boundary
+  source: At 180° there is no point.
+  inputs:
+    hole: through
+    diameter: 10 mm
+    depth: 20 mm
+    feed: 0.1 mm
+    spindle_speed: 1000 rpm
+    point_angle: 180 deg
+    approach: 0 mm
+    overrun: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      point_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      travel:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      time_per_hole:
+        value: 0.2
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2205-R1
+  title: Pilot hole too wide
+  kind: reject
+  source: 12 mm in front of a drill of 10 mm.
+  inputs:
+    hole: through
+    diameter: 10 mm
+    depth: 20 mm
+    feed: 0.1 mm
+    spindle_speed: 1000 rpm
+    pilot_diameter: 12 mm
+  expect_error: out_of_scope
+- id: Y-2205-R2
+  title: No speed
+  kind: reject
+  source: Cutting speed or spindle speed is needed.
+  inputs:
+    hole: through
+    diameter: 10 mm
+    depth: 20 mm
+    feed: 0.1 mm
+  expect_error: missing_input

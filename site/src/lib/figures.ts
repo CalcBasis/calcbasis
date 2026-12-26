@@ -27,6 +27,9 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank'
   | 'humidity-chart' | 'air-mixing' | 'air-coil' | 'evaporator-body' | 'evaporator-train' | 'mixed-crystallizer' | 'drying-curve' | 'wet-surface' | 'slab-diffusion' | 'dryer-balance' | 'crosscurrent-stages' | 'ternary-diagram' | 'leaching-tank'
   | 'chip-shear-plane' | 'merchant-circle' | 'edge-angle-cut' | 'turned-shaft' | 'tool-overhang' | 'boring-bar-cut' | 'milling-arc' | 'ball-nose-cut' | 'scallop-ridges' | 'speed-cost-curves' | 'spindle-torque'
+  | 'taper-work' | 'end-mill-beam' | 'drill-point' | 'countersink-cut' | 'tap-hole-thread' | 'thread-infeed' | 'three-wires' | 'broach-teeth' | 'hob-travel' | 'wheel-contact' | 'spark-pulses' | 'ecm-gap' | 'abrasive-jet'
+  | 'tool-in-holder' | 'shaft-v-block' | 'two-pins-plate' | 'bore-on-mandrel' | 'chuck-jaws' | 'fixture-forces' | 'strap-clamp' | 'ring-in-jaws' | 'punch-and-die' | 'inclined-blade' | 'strip-of-parts' | 'staggered-discs' | 'air-bend-v-die' | 'bend-neutral-line' | 'springback-bend'
+  | 'drawn-cup-section' | 'deep-draw-tool' | 'cup-redraws' | 'cup-ears' | 'hole-flange' | 'grid-circles' | 'three-roll-bender' | 'tube-bend-section' | 'tube-corner-lengths' | 'upset-cylinder' | 'friction-hill' | 'headed-bar' | 'closed-die-forging' | 'forging-hammer' | 'roll-bite' | 'extrusion-container' | 'wire-draw-die' | 'powder-press' | 'compact-wall-friction' | 'sintered-part-shrinkage'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
@@ -13128,5 +13131,315 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'conveyor-discharge', title: 'Stream behind the head pulley',
     labels: { V: 'V', D: 'D', H1: 'H_1', h: 'h', x: 'x', xu: 'x_u', Vh: 'V_h' },
     caption: 'Drawn to scale for 2.5 m/s and a pulley of 800 mm. The upper edge moves faster than the belt and lands farther out.',
+  },
+  'mechanical/Y-2008': {
+    figure: 'taper-work', title: 'Bar with a taper',
+    labels: { D: 'D', d: 'd', l: 'l', L: 'L', a: 'α' },
+    caption: 'The compound slide is set to half of the taper angle. An offset tailstock tilts the whole length between the centres.',
+  },
+  'mechanical/Y-2110': {
+    figure: 'end-mill-beam', title: 'End mill as a stepped beam',
+    labels: { L1: 'L_1', L2: 'L_2', D1: 'D_1', D2: 'D_2', F: 'F', d: 'δ' },
+    caption: 'The fluted part is thinner and has less metal, so its length counts most.',
+  },
+  'mechanical/Y-2205': {
+    figure: 'drill-point', title: 'Travel of the drill',
+    labels: { D: 'D', L: 'L', p: 'p', U: 'U', A: 'A', s: 'σ' },
+    caption: 'The drill travels the depth of the hole, the length of its point, the approach and the overrun.',
+  },
+  'mechanical/Y-2210': {
+    figure: 'countersink-cut', title: 'Cone at the mouth of a hole',
+    labels: { D: 'D', d: 'd', h: 'h', zt: 'z_t', th: 'θ' },
+    caption: 'The machine is set by the depth of the tip, the drawing gives the diameter at the surface.',
+  },
+  'mechanical/Y-2301': {
+    figure: 'tap-hole-thread', title: 'Section of the tapped hole',
+    labels: { D: 'D', dh: 'd_h', P: 'P', D1: 'D_1' },
+    caption: 'A hole wider than the basic minor diameter leaves less than the full height of the thread.',
+  },
+  'mechanical/Y-2305': {
+    figure: 'thread-infeed', title: 'Groove cut in steps of equal area',
+    labels: { h: 'h', a1: 'a_1', an: 'a_N', al: 'α' },
+    caption: 'The groove gets wider as it gets deeper, so equal areas need smaller and smaller infeeds.',
+  },
+  'mechanical/Y-2310': {
+    figure: 'three-wires', title: 'Wires in the grooves',
+    labels: { M: 'M', d2: 'd_2', w: 'w', P: 'P' },
+    caption: 'Wires of the best size touch the flanks right at the pitch diameter. Then an error of the thread angle has the least effect.',
+  },
+  'mechanical/Y-2401': {
+    figure: 'broach-teeth', title: 'Teeth in the cut',
+    labels: { l: 'l', p: 'p', F: 'F' },
+    caption: 'The force depends on how many teeth are in the work at the same time.',
+  },
+  'mechanical/Y-2501': {
+    figure: 'hob-travel', title: 'Path of the hob',
+    labels: { A: 'A_1', b: 'b', U: 'U', D: 'D', h: 'h' },
+    caption: 'A larger hob needs a longer approach. Cutting several blanks at once spreads it over more gears.',
+  },
+  'mechanical/Y-3003': {
+    figure: 'wheel-contact', title: 'Wheel on flat work',
+    labels: { ds: 'd_e', ae: 'a_e', lc: 'l_c', vs: 'v_s', vw: 'v_w' },
+    caption: 'A grain cuts along the whole contact, so its chip is long and very thin.',
+  },
+  'mechanical/Y-3005': {
+    figure: 'wheel-contact', title: 'Wheel on flat work',
+    labels: { ds: 'd_s', ae: 'a_e', lc: 'l_c' },
+    caption: 'Outside grinding bends the work away and shortens the contact. Inside grinding does the opposite.',
+  },
+  'mechanical/Y-3201': {
+    figure: 'spark-pulses', title: 'Pulses over time',
+    labels: { U: 'U', I: 'I', ton: 't_on', toff: 't_off', tc: 't_c' },
+    caption: 'Longer pulses remove more with each spark and leave deeper craters.',
+  },
+  'mechanical/Y-3205': {
+    figure: 'ecm-gap', title: 'Tool and work',
+    labels: { vf: 'v_f', s: 's', A: 'A', I: 'I', U: 'U' },
+    caption: 'The gap sets itself: when it gets narrow the current rises and the work dissolves faster.',
+  },
+  'mechanical/Y-3306': {
+    figure: 'abrasive-jet', title: 'Cutting head and plate',
+    labels: { p: 'p', do: 'd_o', ma: 'm_a', vj: 'v_j', vf: 'v_f', h: 'h_t', w: 'w' },
+    caption: 'The power of the abrasive divided by kerf width and traverse speed gives the depth.',
+  },
+  'mechanical/Y-4001': {
+    figure: 'tool-in-holder', title: 'Tool, holder and spindle',
+    labels: { F: 'F', D: 'D', L: 'L', d: 'δ' },
+    caption: 'The bending of the tool grows with the third power of its free length, the tilt of the clamping with the second.',
+  },
+  'mechanical/Y-4101': {
+    figure: 'shaft-v-block', title: 'Shaft in a V-block',
+    labels: { d: 'd', al: 'α', H: 'H' },
+    caption: 'A smaller shaft lies lower. Across the bisector the block centres every shaft without error.',
+  },
+  'mechanical/Y-4102': {
+    figure: 'two-pins-plate', title: 'Plate on two pins',
+    labels: { D1: 'D_1', D2: 'D_2', d1: 'd_1', b: 'b', L: 'L' },
+    caption: 'The relieved pin guides only across the line of the pins. Along it the plate has room for the tolerance of the distance.',
+  },
+  'mechanical/Y-4103': {
+    figure: 'bore-on-mandrel', title: 'Work on a mandrel',
+    labels: { D: 'D', d: 'd', X: 'X_2' },
+    caption: 'On a horizontal mandrel the work always hangs on the same side.',
+  },
+  'mechanical/Y-4201': {
+    figure: 'chuck-jaws', title: 'Forces on the jaws',
+    labels: { Fj: 'F_j', Ff: 'F_f', n: 'n' },
+    caption: 'Gripped from outside, the pull of the turning jaws takes away grip. Gripped from inside, it adds grip.',
+  },
+  'mechanical/Y-4202': {
+    figure: 'chuck-jaws', title: 'Forces on the jaws',
+    labels: { Ff: 'F_f', n: 'n' },
+    caption: 'The pull of the jaws grows with the square of the speed.',
+  },
+  'mechanical/Y-4203': {
+    figure: 'fixture-forces', title: 'Forces on the work',
+    labels: { P: 'P', F: 'F', G: 'G', R: 'R', h: 'h', lc: 'l_c' },
+    caption: 'Friction under the work takes part of the side force and the stop takes the rest.',
+  },
+  'mechanical/Y-4204': {
+    figure: 'strap-clamp', title: 'Strap clamp',
+    labels: { F: 'F', Fs: 'F_s', Fh: 'F_h', a: 'a', b: 'b' },
+    caption: 'The nearer the stud is to the work, the more of its tension reaches the work.',
+  },
+  'mechanical/Y-4208': {
+    figure: 'ring-in-jaws', title: 'Ring pressed by three jaws',
+    labels: { d1: 'δ_1', d2: 'δ_2' },
+    caption: 'The shape is drawn far too large. Bored round in this state, the ring keeps the same error when it is let go.',
+  },
+  'mechanical/Y-5001': {
+    figure: 'punch-and-die', title: 'Punch, sheet and die',
+    labels: { F: 'F', t: 't' },
+    caption: 'The force is the area of the cut edge times the shear strength.',
+  },
+  'mechanical/Y-5005': {
+    figure: 'punch-and-die', title: 'Punch, sheet and die',
+    labels: { dp: 'd_p', dd: 'd_d', c: 'c', t: 't' },
+    caption: 'The blank takes the size of the die, the hole that of the punch.',
+  },
+  'mechanical/Y-5008': {
+    figure: 'strip-of-parts', title: 'Strip with one row of parts',
+    labels: { l: 'l', B: 'B', Be: 'B_e', C: 'C', W: 'W' },
+    caption: 'Each stroke uses one pitch of the strip.',
+  },
+  'mechanical/Y-5009': {
+    figure: 'staggered-discs', title: 'Three staggered rows',
+    labels: { D: 'D', C: 'C', r: 'r', W: 'W' },
+    caption: 'Three neighbours form a triangle with equal sides, so the rows are closer than one pitch.',
+  },
+  'mechanical/Y-5016': {
+    figure: 'inclined-blade', title: 'Plate shear from the front',
+    labels: { F: 'F', ph: 'φ', t: 't', ba: 'b_a', b: 'b' },
+    caption: 'A steeper blade cuts a shorter part at a time and needs less force but more travel.',
+  },
+  'mechanical/Y-5101': {
+    figure: 'air-bend-v-die', title: 'Sheet over a V die',
+    labels: { F: 'F', V: 'V', t: 't' },
+    caption: 'The sheet works like a beam on the two shoulders with the punch in the middle.',
+  },
+  'mechanical/Y-5104': {
+    figure: 'bend-neutral-line', title: 'Neutral line of a bend',
+    labels: { R: 'R', t: 't', rho: 'ρ', A: 'A', B: 'B' },
+    caption: 'The inside is pressed together and the outside is stretched. Between them lies the line that keeps its length.',
+  },
+  'mechanical/Y-5108': {
+    figure: 'springback-bend', title: 'Bend under load and after',
+    labels: { R1: 'R_1', R2: 'R_2' },
+    caption: 'The length of the arc stays the same, so a larger radius means a smaller bend angle.',
+  },
+  'mechanical/Y-5110': {
+    figure: 'air-bend-v-die', title: 'Sheet over a V die',
+    labels: { V: 'V', t: 't', R: 'R' },
+    caption: 'In air bending the opening of the die sets the inside radius.',
+  },
+  'mechanical/Y-5201': {
+    figure: 'drawn-cup-section', title: 'Cup and flat blank',
+    labels: { di: 'd_i', H: 'H', t: 't', rp: 'r_p', rd: 'r_d', df: 'd_f', D: 'D' },
+    caption: 'The sheet keeps its thickness, so the cup and the blank have the same surface.',
+  },
+  'mechanical/Y-5203': {
+    figure: 'deep-draw-tool', title: 'Punch, die and blank holder',
+    labels: { F: 'F', Fh: 'F_h', Db: 'D_b', Dp: 'D_p' },
+    caption: 'The wall of the cup carries the punch force. If the blank is too large, the wall tears.',
+  },
+  'mechanical/Y-5204': {
+    figure: 'deep-draw-tool', title: 'Punch, die and blank holder',
+    labels: { Fh: 'F_h', Db: 'D_b', Dp: 'D_p', Rd: 'R_d' },
+    caption: 'The holder presses on the ring outside the die radius and keeps it from wrinkling.',
+  },
+  'mechanical/Y-5206': {
+    figure: 'cup-redraws', title: 'Blank and cups after each draw',
+    labels: { D: 'D', d1: 'd_1', d2: 'd_2', d: 'd' },
+    caption: 'Each draw makes the cup narrower and higher. The surface stays the same.',
+  },
+  'mechanical/Y-5207': {
+    figure: 'deep-draw-tool', title: 'Punch, die and clearance',
+    labels: { Dp: 'D_p', Dd: 'D_d', Rd: 'R_d', z: 'z' },
+    caption: 'The gap is a little wider than the sheet, because the rim of the blank gets thicker.',
+  },
+  'mechanical/Y-5209': {
+    figure: 'cup-ears', title: 'Ears on a drawn cup',
+    labels: { r0: 'r_0', r45: 'r_45', r90: 'r_90', ph: 'φ_e' },
+    caption: 'Drawn for a sheet with ears at 45° to the rolling direction.',
+  },
+  'mechanical/Y-5301': {
+    figure: 'hole-flange', title: 'Hole with a collar',
+    labels: { d0: 'd_0', D: 'D', H: 'H', t: 't', r: 'r' },
+    caption: 'The edge of the pilot hole is stretched to the size of the collar and gets thinner.',
+  },
+  'mechanical/Y-5401': {
+    figure: 'grid-circles', title: 'Grid circle before and after',
+    labels: { e1: 'e_1' },
+    caption: 'The long axis of the ellipse gives the major strain, which must stay below the limit.',
+  },
+  'mechanical/Y-5402': {
+    figure: 'grid-circles', title: 'Grid circle before and after',
+    labels: { e1: 'ε_1' },
+    caption: 'The long axis of the ellipse gives the major strain.',
+  },
+  'mechanical/Y-5403': {
+    figure: 'grid-circles', title: 'Grid circle before and after',
+    labels: { e1: 'ε_1', e2: 'ε_2' },
+    caption: 'What the sheet gains in its plane it loses in thickness.',
+  },
+  'mechanical/Y-5501': {
+    figure: 'three-roll-bender', title: 'Plate between three rolls',
+    labels: { Dt: 'D_t', Ds: 'D_s', L: 'L', w: 'w', R1: 'R_1' },
+    caption: 'The travel counts from the position where the top roll just touches the flat plate.',
+  },
+  'mechanical/Y-5502': {
+    figure: 'three-roll-bender', title: 'Plate between three rolls',
+    labels: { Ds: 'D_s', L: 'L', R1: 'R_1', F: 'F' },
+    caption: 'The side rolls push at right angles to the plate, so they carry more than half of the force each.',
+  },
+  'mechanical/Y-5505': {
+    figure: 'tube-bend-section', title: 'Bent tube cut open',
+    labels: { D: 'D', t: 't', to: 't_o', ti: 't_i', R: 'R' },
+    caption: 'The outside of the bend is stretched and gets thinner. The inside is pressed together.',
+  },
+  'mechanical/Y-5506': {
+    figure: 'tube-bend-section', title: 'Bent tube cut open',
+    labels: { D: 'D', t: 't', R: 'R' },
+    caption: 'The tighter the bend, the higher the strain of the wall and the moment.',
+  },
+  'mechanical/Y-5508': {
+    figure: 'tube-corner-lengths', title: 'Lengths to the corner',
+    labels: { A1: 'A_i', A2: 'A_i', R: 'R_i', th: 'θ_i' },
+    caption: 'The tube follows the arc and not the corner, so the cut length is shorter than the sum of the legs.',
+  },
+  'mechanical/Y-6001': {
+    figure: 'upset-cylinder', title: 'Cylinder between flat dies',
+    labels: { D0: 'D_0', h0: 'h_0', h1: 'h_1', F: 'F' },
+    caption: 'The volume stays the same, so the piece gets wider as it gets lower.',
+  },
+  'mechanical/Y-6002': {
+    figure: 'friction-hill', title: 'Pressure over the width',
+    labels: { b: 'b', h: 'h', pe: 'p_e', pk: 'p_max' },
+    caption: 'Friction holds the metal back, so the pressure rises toward the middle.',
+  },
+  'mechanical/Y-6003': {
+    figure: 'friction-hill', title: 'Pressure over the diameter',
+    labels: { b: 'D', h: 'h', pe: 'p_e', pk: 'p_max' },
+    caption: 'Friction holds the metal back, so the pressure rises toward the axis.',
+  },
+  'mechanical/Y-6004': {
+    figure: 'headed-bar', title: 'Bar and head',
+    labels: { d: 'd', l: 'l_0', D: 'D', H: 'H' },
+    caption: 'If the free length is much more than twice the bar diameter, the bar buckles.',
+  },
+  'mechanical/Y-6005': {
+    figure: 'closed-die-forging', title: 'Part and flash between the dies',
+    labels: { F: 'F_2', A: 'A', Af: 'A_f' },
+    caption: 'The flash cools fast and closes the gap, so the pressure rises until the die is full.',
+  },
+  'mechanical/Y-6009': {
+    figure: 'forging-hammer', title: 'Ram, forging and anvil',
+    labels: { mr: 'm_r', H: 'H', Fz: 'F_z', ma: 'm_a', v: 'v' },
+    caption: 'The heavier the anvil, the more of the energy goes into the forging.',
+  },
+  'mechanical/Y-6101': {
+    figure: 'roll-bite', title: 'Strip between two rolls',
+    labels: { t0: 't_0', t1: 't_1', R: 'R', al: 'α', L: 'L' },
+    caption: 'The rolls pull the strip in only if the coefficient of friction is at least the tangent of the angle of the bite.',
+  },
+  'mechanical/Y-6102': {
+    figure: 'roll-bite', title: 'Strip between two rolls',
+    labels: { t0: 't_0', t1: 't_1', R: 'R', L: 'L' },
+    caption: 'The force is the mean pressure times the width and the length of the contact.',
+  },
+  'mechanical/Y-6201': {
+    figure: 'extrusion-container', title: 'Billet, container and die',
+    labels: { F: 'F', D0: 'D_0', L: 'L', al: 'α', A1: 'A_1' },
+    caption: 'In direct extrusion the billet slides along the container, which costs extra pressure.',
+  },
+  'mechanical/Y-6202': {
+    figure: 'extrusion-container', title: 'Billet, container and die',
+    labels: { F: 'F', D0: 'D_0', L: 'L', A1: 'A_1' },
+    caption: 'As the billet gets shorter, less friction at the container is left.',
+  },
+  'mechanical/Y-6206': {
+    figure: 'wire-draw-die', title: 'Wire in a die',
+    labels: { D0: 'D_0', D1: 'D_1', al: 'α', F: 'F' },
+    caption: 'The drawn wire carries the whole force, so it must be stronger than the draw stress.',
+  },
+  'mechanical/Y-6207': {
+    figure: 'wire-draw-die', title: 'Wire in a die',
+    labels: { D0: 'D_0', D1: 'D_1', al: 'α' },
+    caption: 'Each die takes the wire of the die before it.',
+  },
+  'mechanical/Y-6301': {
+    figure: 'powder-press', title: 'Filling and pressing',
+    labels: { hf: 'h_f', h: 'h', p: 'p' },
+    caption: 'The mass stays the same, so the fill is as many times higher as the part is denser.',
+  },
+  'mechanical/Y-6303': {
+    figure: 'compact-wall-friction', title: 'Powder column in the die',
+    labels: { p0: 'p_0', pm: 'p_min', H: 'H', D: 'D' },
+    caption: 'Pressed from one end, the far end gets the lowest pressure and density.',
+  },
+  'mechanical/Y-6304': {
+    figure: 'sintered-part-shrinkage', title: 'Part before and after sintering',
+    labels: { ld: 'l_d', ls: 'l_s', hg: 'h_g', hs: 'h_s' },
+    caption: 'The die is made larger by the shrinkage. The height often shrinks by another share.',
   },
 };

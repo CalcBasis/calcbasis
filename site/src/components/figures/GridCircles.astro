@@ -1,0 +1,14 @@
+---
+/** A circle on a sheet becomes an ellipse. Slots: e1 (major strain), e2 (minor strain). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 265" role="img" aria-label="A circle printed on a sheet is stretched to an ellipse. Its long and short axes show the two strains.">
+  <Defs />
+  <rect x="20" y="70" width="140" height="140" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><circle cx="90" cy="140" r="46" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="210" y="54" width="226" height="172" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><ellipse cx="323" cy="140" rx="82" ry="56" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><circle cx="323" cy="140" r="46" fill="none" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="168" y1="140" x2="202" y2="140" marker-end="url(#ah)" /><line x1="243" y1="140" x2="403" y2="140" marker-start="url(#ah)" marker-end="url(#ah)" />{l.e2 && <line x1="323" y1="86" x2="323" y2="194" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.e1} x={382} y={132} anchor="middle" /><Sym s={l.e2} x={331} y={112} /></g>
+  <g class="note"><text x="90" y="234" text-anchor="middle">before</text><text x="323" y="250" text-anchor="middle">after</text></g>
+</svg>

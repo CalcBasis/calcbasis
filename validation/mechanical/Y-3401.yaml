@@ -1,0 +1,113 @@
+calculation: mechanical/Y-3401
+cases:
+- id: Y-3401-V1
+  title: 4 kW on 5 mm steel
+  kind: hand_calculation
+  source: 10.296 J/mm³; 1600 W melt 155.4 mm³/s, which is a kerf of 1.5 mm² at 103.6 mm/s.
+  inputs:
+    thickness: 5 mm
+    kerf_width: 0.3 mm
+    density: 7800 kg/m**3
+    specific_heat: 700 J/kg/K
+    melting_temperature: 1520 degC
+    melting_heat: 270 kJ/kg
+    absorbed_share: 0.4
+    power: 4 kW
+  expect:
+    no_warnings: true
+    results:
+      melting_energy:
+        value: 10.296
+        unit: J/mm**3
+        rel_tol: 1.0e-06
+      useful_power:
+        value: 1.6
+        unit: kW
+        rel_tol: 1.0e-06
+      cutting_speed:
+        value: 6.21600622
+        unit: m/min
+        rel_tol: 1.0e-06
+      energy_per_length:
+        value: 38.61
+        unit: J/mm
+        rel_tol: 1.0e-06
+- id: Y-3401-V2
+  title: Power for 2 m/min with oxygen and losses
+  kind: cross_check
+  source: 'Heat of one second of kerf: mass melted times its heat, 30 % lost, 1 kW from burning iron.'
+  inputs:
+    thickness: 5 mm
+    kerf_width: 0.3 mm
+    density: 7800 kg/m**3
+    specific_heat: 700 J/kg/K
+    melting_temperature: 1520 degC
+    melting_heat: 270 kJ/kg
+    absorbed_share: 0.4
+    cutting_speed: 2 m/min
+    loss_share: 0.3
+    reaction_power: 1 kW
+    evaporated_share: 0.1
+    evaporation_heat: 7000 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      melting_energy:
+        value: 15.756
+        unit: J/mm**3
+        rel_tol: 1.0e-06
+      power:
+        value: 0.313571429
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-3401-B1
+  title: Plate at the melting point
+  kind: boundary
+  source: Only the latent heat is left.
+  inputs:
+    thickness: 5 mm
+    kerf_width: 0.3 mm
+    density: 7800 kg/m**3
+    specific_heat: 700 J/kg/K
+    melting_temperature: 1520 degC
+    melting_heat: 270 kJ/kg
+    absorbed_share: 0.4
+    power: 1 kW
+    start_temperature: 1520 degC
+  expect:
+    no_warnings: true
+    results:
+      melting_energy:
+        value: 2.106
+        unit: J/mm**3
+        rel_tol: 1.0e-06
+- id: Y-3401-R1
+  title: All heat lost
+  kind: reject
+  source: Nothing melts.
+  inputs:
+    thickness: 5 mm
+    kerf_width: 0.3 mm
+    density: 7800 kg/m**3
+    specific_heat: 700 J/kg/K
+    melting_temperature: 1520 degC
+    melting_heat: 270 kJ/kg
+    absorbed_share: 0.4
+    power: 1 kW
+    loss_share: 1
+  expect_error: out_of_scope
+- id: Y-3401-R2
+  title: Burning iron alone is enough
+  kind: reject
+  source: At 0.1 m/min 5 kW of reaction heat need no beam.
+  inputs:
+    thickness: 5 mm
+    kerf_width: 0.3 mm
+    density: 7800 kg/m**3
+    specific_heat: 700 J/kg/K
+    melting_temperature: 1520 degC
+    melting_heat: 270 kJ/kg
+    absorbed_share: 0.4
+    cutting_speed: 0.1 m/min
+    reaction_power: 5 kW
+  expect_error: out_of_scope

@@ -1,0 +1,16 @@
+---
+/** A strap clamp with stud and heel. Slots: F (force on the work), Fs (tension of the stud), Fh (load on the heel), a (stud to heel), b (stud to work). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A flat bar rests on a heel block and on the work. A stud between them pulls it down.">
+  <Defs />
+  <rect x="20" y="206" width="420" height="40" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><rect x="60" y="126" width="44" height="80" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="300" y="126" width="130" height="80" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <path d="M56 98 H346 V126 H320 L312 118 H56 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="222" y="60" width="16" height="146" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="210" y="78" width="40" height="20" fill="#dde3e6" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="82" y1="176" x2="82" y2="129" marker-end="url(#af)" /><line x1="333" y1="176" x2="333" y2="129" marker-end="url(#af)" /><line x1="258" y1="120" x2="258" y2="186" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M82 96 V28 M230 58 V28 M333 96 V28" /><line x1="84" y1="38" x2="228" y2="38" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="232" y1="38" x2="331" y2="38" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.a} x={156} y={30} anchor="middle" /><Sym s={l.b} x={282} y={30} anchor="middle" /><Sym s={l.F} x={342} y={160} /><Sym s={l.Fs} x={266} y={160} /><Sym s={l.Fh} x={110} y={160} /></g>
+  <g class="note"><text x="390" y="194" text-anchor="middle">work</text></g>
+</svg>

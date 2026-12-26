@@ -1,0 +1,81 @@
+calculation: mechanical/Y-2302
+cases:
+- id: Y-2302-V1
+  title: M6, 65 % engagement
+  kind: cross_check
+  source: The square of the radius of the thread surface is integrated numerically along one pitch.
+  inputs:
+    major_diameter: 6 mm
+    pitch: 1 mm
+    engagement: 0.65
+  expect:
+    no_warnings: true
+    results:
+      hole_diameter:
+        value: 5.53407538
+        unit: mm
+        rel_tol: 1.0e-06
+      formed_minor_diameter:
+        value: 5.29635436
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_tap_drill:
+        value: 5.29635436
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2302-V2
+  title: M10, engagement from the hole
+  kind: cross_check
+  source: The hole that the integral gives for 80 % is put in.
+  inputs:
+    major_diameter: 10 mm
+    pitch: 1.5 mm
+    hole_diameter: 9.20196099639 mm
+  expect:
+    no_warnings: true
+    results:
+      engagement:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      formed_minor_diameter:
+        value: 8.70096189
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2302-B1
+  title: Full height
+  kind: boundary
+  source: At 100 % the minor diameter is that of the basic profile.
+  inputs:
+    major_diameter: 8 mm
+    pitch: 1.25 mm
+    engagement: 1
+  expect:
+    no_warnings: true
+    results:
+      hole_diameter:
+        value: 7.25677278
+        unit: mm
+        rel_tol: 1.0e-06
+      formed_minor_diameter:
+        value: 6.6468
+        unit: mm
+        rel_tol: 1.0e-05
+- id: Y-2302-R1
+  title: Hole too small
+  kind: reject
+  source: 6.7 mm for M8 suits a cutting tap; a forming tap would jam.
+  inputs:
+    major_diameter: 8 mm
+    pitch: 1.25 mm
+    hole_diameter: 6.7 mm
+  expect_error: out_of_scope
+- id: Y-2302-R2
+  title: Hole as wide as the thread
+  kind: reject
+  source: No metal to form.
+  inputs:
+    major_diameter: 8 mm
+    pitch: 1.25 mm
+    hole_diameter: 8 mm
+  expect_error: out_of_scope

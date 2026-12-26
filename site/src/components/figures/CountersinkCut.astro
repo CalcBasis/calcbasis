@@ -1,0 +1,15 @@
+---
+/** A countersink of 90 degrees over a hole. Slots: D (diameter at the surface), d (hole), h (depth of the chamfer), zt (depth of the tip of the tool), th (included angle). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A pointed tool cuts a cone at the mouth of a hole. The tip goes deeper than the cone, because the hole is open below.">
+  <Defs />
+  <path d="M50 110 H136 L176 150 V236 H50 Z M370 110 H284 L244 150 V236 H370 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <path d="M136 60 V110 L210 184 L284 110 V60" fill="none" stroke="#2f6f8f" stroke-width="2" stroke-dasharray="6 4" /><path d="M210 40 V262" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M136 56 V40 M284 56 V40 M370 110 H436 M244 150 H404 M210 184 H436" /><line x1="138" y1="46" x2="282" y2="46" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="178" y1="222" x2="242" y2="222" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="396" y1="112" x2="396" y2="148" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="428" y1="112" x2="428" y2="182" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M181.7 155.7 L183.2 154.3 L184.8 152.9 L186.5 151.6 L188.2 150.5 L190.0 149.4 L191.8 148.4 L193.7 147.5 L195.7 146.7 L197.6 146.0 L199.6 145.4 L201.7 144.9 L203.7 144.5 L205.8 144.2 L207.9 144.1 L210.0 144.0 L212.1 144.1 L214.2 144.2 L216.3 144.5 L218.3 144.9 L220.4 145.4 L222.4 146.0 L224.3 146.7 L226.3 147.5 L228.2 148.4 L230.0 149.4 L231.8 150.5 L233.5 151.6 L235.2 152.9 L236.8 154.3 L238.3 155.7" /></g>
+  <g class="sym"><Sym s={l.D} x={240} y={40} anchor="middle" /><Sym s={l.d} x={224} y={216} /><Sym s={l.h} x={388} y={136} anchor="end" /><Sym s={l.zt} x={420} y={176} anchor="end" /><Sym s={l.th} x={200} y={140} anchor="end" /></g>
+  <g class="note"><text x="94" y="222" text-anchor="middle">work</text><text x="292" y="76">tool</text></g>
+</svg>
