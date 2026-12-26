@@ -1,0 +1,229 @@
+calculation: mechanical/X-3103
+cases:
+- id: X-3103-V1
+  title: Hydrocarbon tray
+  kind: cross_check
+  source: Worked in inch, gal/min and ft/s as printed in the source, then converted.
+  inputs:
+    vapor_flow: 10000 m**3/h
+    liquid_flow: 30 m**3/h
+    vapor_density: 3 kg/m**3
+    liquid_density: 700 kg/m**3
+    active_area: 1.6 m**2
+    weir_length: 1.1 m
+    weir_height: 50 mm
+    tray_spacing: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      clear_liquid:
+        value: 19.6359441
+        unit: mm
+        rel_tol: 1.0e-07
+      froth_height:
+        value: 111.664861
+        unit: mm
+        rel_tol: 1.0e-07
+      froth_density:
+        value: 0.175847118
+        unit: '1'
+        rel_tol: 1.0e-07
+      capacity_factor:
+        value: 0.113899484
+        unit: m/s
+        rel_tol: 1.0e-07
+      pressure_loss:
+        value: 134.793982
+        unit: Pa
+        rel_tol: 1.0e-07
+      liquid_time:
+        value: 3.77010127
+        unit: s
+        rel_tol: 1.0e-07
+      vapor_time:
+        value: 0.0530086564
+        unit: s
+        rel_tol: 1.0e-07
+      space_use:
+        value: 18.6108102
+        unit: '%'
+        rel_tol: 1.0e-07
+- id: X-3103-V2
+  title: High pressure
+  kind: cross_check
+  source: Worked in inch, gal/min and ft/s as printed in the source, then converted.
+  inputs:
+    vapor_flow: 2000 m**3/h
+    liquid_flow: 60 m**3/h
+    vapor_density: 20 kg/m**3
+    liquid_density: 550 kg/m**3
+    active_area: 1.2 m**2
+    weir_length: 0.9 m
+    weir_height: 40 mm
+    tray_spacing: 450 mm
+  expect:
+    no_warnings: true
+    results:
+      clear_liquid:
+        value: 31.9139331
+        unit: mm
+        rel_tol: 1.0e-07
+      froth_height:
+        value: 129.664852
+        unit: mm
+        rel_tol: 1.0e-07
+      froth_density:
+        value: 0.246126322
+        unit: '1'
+        rel_tol: 1.0e-07
+      capacity_factor:
+        value: 0.0899338761
+        unit: m/s
+        rel_tol: 1.0e-07
+      pressure_loss:
+        value: 172.132825
+        unit: Pa
+        rel_tol: 1.0e-07
+      liquid_time:
+        value: 2.29780319
+        unit: s
+        rel_tol: 1.0e-07
+      vapor_time:
+        value: 0.211141984
+        unit: s
+        rel_tol: 1.0e-07
+      space_use:
+        value: 28.8144115
+        unit: '%'
+        rel_tol: 1.0e-07
+- id: X-3103-V3
+  title: Froth density in metres
+  kind: cross_check
+  source: D. L. Bennett writes the same relation in another paper as φ_e = exp(−12.55·K_s^0.91) with K_s in m/s (userpages.umbc.edu,
+    tray and packing comparison, equation 7).
+  inputs:
+    vapor_flow: 17258.386483 m**3/h
+    liquid_flow: 20 m**3/h
+    vapor_density: 2 kg/m**3
+    liquid_density: 800 kg/m**3
+    active_area: 2 m**2
+    weir_length: 1.2 m
+    weir_height: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      froth_density:
+        value: 0.161600084
+        unit: '1'
+        rel_tol: 0.002
+- id: X-3103-B1
+  title: Froth fills the space
+  kind: boundary
+  source: Worked in inch, gal/min and ft/s as printed in the source, then converted.
+  inputs:
+    vapor_flow: 10000 m**3/h
+    liquid_flow: 30 m**3/h
+    vapor_density: 3 kg/m**3
+    liquid_density: 700 kg/m**3
+    active_area: 1.6 m**2
+    weir_length: 1.1 m
+    weir_height: 50 mm
+    tray_spacing: 150 mm
+  expect:
+    warnings:
+    - little_room
+    results:
+      clear_liquid:
+        value: 19.6359441
+        unit: mm
+        rel_tol: 1.0e-07
+      froth_height:
+        value: 111.664861
+        unit: mm
+        rel_tol: 1.0e-07
+      froth_density:
+        value: 0.175847118
+        unit: '1'
+        rel_tol: 1.0e-07
+      capacity_factor:
+        value: 0.113899484
+        unit: m/s
+        rel_tol: 1.0e-07
+      pressure_loss:
+        value: 134.793982
+        unit: Pa
+        rel_tol: 1.0e-07
+      liquid_time:
+        value: 3.77010127
+        unit: s
+        rel_tol: 1.0e-07
+      vapor_time:
+        value: 0.0530086564
+        unit: s
+        rel_tol: 1.0e-07
+      space_use:
+        value: 74.443241
+        unit: '%'
+        rel_tol: 1.0e-07
+- id: X-3103-B2
+  title: Froth reaches the tray above
+  kind: boundary
+  source: Worked in inch, gal/min and ft/s as printed in the source, then converted.
+  inputs:
+    vapor_flow: 10000 m**3/h
+    liquid_flow: 30 m**3/h
+    vapor_density: 3 kg/m**3
+    liquid_density: 700 kg/m**3
+    active_area: 1.6 m**2
+    weir_length: 1.1 m
+    weir_height: 50 mm
+    tray_spacing: 100 mm
+  expect:
+    warnings:
+    - froth_to_tray
+    results:
+      clear_liquid:
+        value: 19.6359441
+        unit: mm
+        rel_tol: 1.0e-07
+      froth_height:
+        value: 111.664861
+        unit: mm
+        rel_tol: 1.0e-07
+      froth_density:
+        value: 0.175847118
+        unit: '1'
+        rel_tol: 1.0e-07
+      capacity_factor:
+        value: 0.113899484
+        unit: m/s
+        rel_tol: 1.0e-07
+      pressure_loss:
+        value: 134.793982
+        unit: Pa
+        rel_tol: 1.0e-07
+      liquid_time:
+        value: 3.77010127
+        unit: s
+        rel_tol: 1.0e-07
+      vapor_time:
+        value: 0.0530086564
+        unit: s
+        rel_tol: 1.0e-07
+      space_use:
+        value: 111.664861
+        unit: '%'
+        rel_tol: 1.0e-07
+- id: X-3103-R1
+  title: Liquid blown away
+  kind: reject
+  source: At 10 m/s nothing is left of the froth.
+  inputs:
+    vapor_flow: 57600 m**3/h
+    liquid_flow: 30 m**3/h
+    vapor_density: 3 kg/m**3
+    liquid_density: 700 kg/m**3
+    active_area: 1.6 m**2
+    weir_length: 1.1 m
+    weir_height: 50 mm
+  expect_error: out_of_scope

@@ -99,6 +99,9 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'hollow-fiber'
+  | 'froth-tray' | 'surface-shapes' | 'controlled-column'
+  | 'enthalpy-diagram' | 'residue-triangle' | 'falling-film-tubes' | 'cooled-absorber'
   | 'runaway-vent' | 'gassy-vent' | 'heated-vessel-vent' | 'package-cooling' | 'trickle-bed' | 'wetted-particles' | 'three-phase-steps' | 'axial-mixing' | 'airlift-loop' | 'foaming-column' | 'solids-over-height' | 'hot-spot-limit' | 'regenerative-oxidizer'
   | 'oxidation-tank' | 'exergy-stairs'
   | 'two-pass-tray' | 'draining-tray' | 'extractive-column' | 'consistency-areas' | 'profile-shift'
@@ -16041,6 +16044,131 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'tray-column', title: 'Same column, two purities',
     labels: { F: 'x_F', Dd: 'x_1', R: 'R_1', N: 'N' },
     caption: 'The stages stay as they are. A lower purity needs less reflux and gives more distillate.',
+  },
+  'mechanical/X-2009': {
+    figure: 'enthalpy-diagram', title: 'Stages in the enthalpy diagram',
+    labels: { D: 'x_D', W: 'x_W', F: 'h_F', H: 'H', h: 'h' },
+    caption: 'More reflux moves the upper point up and the lower one down. The stages alternate between tie lines and lines to these points.',
+  },
+  'mechanical/X-2303': {
+    figure: 'residue-triangle', title: 'Residue curves in the triangle',
+    labels: { a: 'a_1', b: 'b_3', z: 'z_i', x: 'x_1' },
+    caption: 'While the liquid boils away its composition moves along the curve, away from the lightest and towards the heaviest boiling point.',
+  },
+  'mechanical/X-2304': {
+    figure: 'extractive-column', title: 'What the solvent has to do',
+    labels: { S: 'x_3', F: 'x_s' },
+    caption: 'On the trays below the solvent the liquid must hold enough of it to keep the two components apart.',
+  },
+  'mechanical/X-5304': {
+    figure: 'falling-film-tubes', title: 'Absorber with a cooled film',
+    labels: { G: 'G', L: 'L', y1: 'y_1', y2: 'y_2', t1: 't_1', t2: 't_2', W1: 't_W1', W2: 't_W2', l: 'l_T' },
+    caption: 'The heat of absorption goes from the film through the wall into the water.',
+  },
+  'mechanical/X-5306': {
+    figure: 'cooled-absorber', title: 'Cooler between two stages',
+    labels: { y1: 'y_1', y2: 'y_2', t2: 't_2', tv: 't_v', tK: 't_K', t1: 't_1', Q: 'Q_K', k: 'k_u' },
+    caption: 'Cold liquid takes up more. Too high in the tower there is little heat to remove, too low the cooling comes too late.',
+  },
+  'mechanical/X-2102': {
+    figure: 'tray-column', title: 'Component between the keys',
+    labels: { Dd: 'D', R: 'R_m' },
+    caption: 'A component that boils between the keys goes partly over the top and partly down. Its split is a result.',
+  },
+  'mechanical/X-2103': {
+    figure: 'tray-column', title: 'Stages at the chosen reflux',
+    labels: { R: 'R', N: 'N_2' },
+    caption: 'More reflux needs fewer stages.',
+  },
+  'mechanical/X-3001': {
+    figure: 'tray-column', title: 'Column at the system limit',
+    labels: { D: 'D', v: 'u_u' },
+    caption: 'Above this velocity the vapour carries the liquid away, whatever the trays look like.',
+  },
+  'mechanical/X-4106': {
+    figure: 'packed-tower', title: 'Packed scrubber',
+    labels: { H: 'Z', ug: 'G', B: 'L' },
+    caption: 'The bed is as high as the number of transfer units times the height of one unit.',
+  },
+  'mechanical/X-6104': {
+    figure: 'scrubber-loop', title: 'Where the power goes',
+    labels: { G: 'P_g' },
+    caption: 'Fans for the flue gas and pumps for the slurry take most of the power.',
+  },
+  'mechanical/X-3103': {
+    figure: 'froth-tray', title: 'Froth on a sieve tray',
+    labels: { V: 'Q_v', L: 'Q_l', hF: 'h_F', hw: 'h_w', Ht: 'H_t' },
+    caption: 'The froth holds much vapour: the clear liquid in it is only a part of its height.',
+  },
+  'mechanical/X-3204': {
+    figure: 'froth-tray', title: 'Where the transfer takes place',
+    labels: { V: 'u_a', L: 'Q_l' },
+    caption: 'Vapour and liquid exchange the components in the froth between the tray and the crest over the weir.',
+  },
+  'mechanical/X-5104': {
+    figure: 'surface-shapes', title: 'The three surfaces',
+    labels: { u: 'u', l1: 'l', l2: 'l', l3: 'l' },
+    caption: 'The size l is the length of the plate along the flow and the diameter of the cylinder or tube.',
+  },
+  'mechanical/X-7201': {
+    figure: 'controlled-column', title: 'Way of the liquid',
+    labels: { L: 'Q_l', Mi: 'V_L' },
+    caption: 'A change of the reflux passes from tray to tray and reaches the sump only after the sum of all lags.',
+  },
+  'mechanical/X-7202': {
+    figure: 'controlled-column', title: 'Hold-ups of the column',
+    labels: { F: 'F', D: 'x_D', B: 'x_B', L: 'L_R', V: 'V_B', MD: 'M_D', MB: 'M_B', Mi: 'M_i' },
+    caption: 'The impurities leave only with the products. The purer these are, the longer it takes to fill or empty the hold-ups.',
+  },
+  'mechanical/X-7203': {
+    figure: 'controlled-column', title: 'Inputs and products',
+    labels: { F: 'z_F', D: 'x_D', B: 'x_B', L: 'l_F', V: 'v_F' },
+    caption: 'Reflux and boilup act on both products at once.',
+  },
+  'mechanical/X-1307': {
+    figure: 'equilibrium-drum', title: 'Equilibrium at high pressure',
+    labels: { P: 'P' },
+    caption: 'The pressure presses molecules out of the liquid: its fugacity rises above the vapour pressure.',
+  },
+  'mechanical/X-1308': {
+    figure: 'equilibrium-drum', title: 'Vapour with pairs of acid',
+    labels: { P: 'P', y: 'y_1' },
+    caption: 'A part of the acid in the vapour is bound in pairs, so there are fewer free particles than counted.',
+  },
+  'mechanical/X-1506': {
+    figure: 'equilibrium-drum', title: 'Gas over a blend of solvents',
+    labels: { P: 'p', x: 'x_g' },
+    caption: 'The liquid is the mixture of solvents; only little gas dissolves in it.',
+  },
+  'mechanical/X-3307': {
+    figure: 'tray-column', title: 'New trays in the old shell',
+    labels: { F: 'F_2', v: 'r_T' },
+    caption: 'The shell stays. Better trays take more vapour before they flood.',
+  },
+  'mechanical/X-5107': {
+    figure: 'stefan-tube', title: 'Two vapours leave a liquid',
+    labels: { N: 'N_1', z: 'L' },
+    caption: 'The gas above does not move. Both vapours pass through it and through each other.',
+  },
+  'mechanical/X-5109': {
+    figure: 'hollow-fiber', title: 'Wall of one fibre',
+    labels: { Q: 'Q_l', l: 'l', di: 'd_i', do: 'd_o', km: 'k_m', kl: 'k_l', kg: 'k_g' },
+    caption: 'The liquid cannot enter the pores. The gas crosses them and is carried away outside.',
+  },
+  'mechanical/X-5204': {
+    figure: 'two-films', title: 'Reaction in the liquid film',
+    labels: { re: 'E', ci: 'c_i', kl: 'k_L', N: 'N_g' },
+    caption: 'The faster the reaction at the interface, the steeper the fall of the concentration.',
+  },
+  'mechanical/X-6010': {
+    figure: 'absorber-stripper', title: 'Carbonate going round',
+    labels: { G: 'G', y1: 'y_1', y2: 'y_2', x1: 'X_2', x2: 'X_1', L: 'Q_l', Q: 'Q_R' },
+    caption: 'The carbonate takes up carbon dioxide as bicarbonate and gives it off again in the stripper.',
+  },
+  'mechanical/X-6011': {
+    figure: 'absorber-stripper', title: 'Where amine is lost',
+    labels: { G: 'Q_g', y2: 'm_G', L: 'c_A' },
+    caption: 'Vapour and droplets leave with the gas; heat and strong acids use up amine in the loop.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

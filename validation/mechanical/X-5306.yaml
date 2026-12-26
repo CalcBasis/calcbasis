@@ -1,0 +1,238 @@
+calculation: mechanical/X-5306
+cases:
+- id: X-5306-V1
+  title: Best place for one cooler
+  kind: cross_check
+  source: Stages from the top with scipy brentq in mole fractions; every place of the cooler is tried.
+  inputs:
+    gas_in: 0.1
+    gas_out: 0.005
+    liquid_in: 0
+    slope: 0.7
+    liquid_temperature: 20 degC
+    heat_of_absorption: 36 kJ/mol
+    heat_capacity: 75.3 J/(mol*K)
+    liquid_ratio: 2.5
+    cooled_temperature: 25 degC
+    carrier_flow: 100 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      stages_with:
+        value: 3.35305651
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_stage:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_before:
+        value: 29.0093258
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_out:
+        value: 36.278034
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_without:
+        value: 40.2873598
+        unit: degC
+        rel_tol: 1.0e-06
+      heat:
+        value: 0.754755581
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      stages_without:
+        value: 3.78148368
+        unit: '1'
+        rel_tol: 1.0e-06
+      duty:
+        value: 20.9654328
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-5306-V2
+  title: Too little liquid without a cooler
+  kind: cross_check
+  source: Stages from the top with scipy brentq in mole fractions; every place of the cooler is tried.
+  inputs:
+    gas_in: 0.1
+    gas_out: 0.005
+    liquid_in: 0
+    slope: 0.7
+    liquid_temperature: 20 degC
+    heat_of_absorption: 36 kJ/mol
+    heat_capacity: 75.3 J/(mol*K)
+    liquid_ratio: 1.8
+    cooled_temperature: 25 degC
+    carrier_flow: 100 kmol/h
+  expect:
+    warnings:
+    - cooler_needed
+    results:
+      stages_with:
+        value: 6.06901974
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_stage:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_before:
+        value: 36.1487034
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_out:
+        value: 37.0281851
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_without:
+        value: 48.1768886
+        unit: degC
+        rel_tol: 1.0e-06
+      heat:
+        value: 1.51109526
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      duty:
+        value: 41.9748684
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-5306-V3
+  title: Given stage, organic solvent
+  kind: cross_check
+  source: Stages from the top with scipy brentq in mole fractions; every place of the cooler is tried.
+  inputs:
+    gas_in: 0.06
+    gas_out: 0.002
+    liquid_in: 0.0005
+    slope: 0.9
+    liquid_temperature: 25 degC
+    heat_of_absorption: 30 kJ/mol
+    heat_capacity: 120 J/(mol*K)
+    liquid_ratio: 1.6
+    cooled_temperature: 25 degC
+    cooler_stage: 3
+  expect:
+    no_warnings: true
+    results:
+      stages_with:
+        value: 6.30111956
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_stage:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_before:
+        value: 27.2131017
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_out:
+        value: 32.4471763
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_without:
+        value: 34.660278
+        unit: degC
+        rel_tol: 1.0e-06
+      heat:
+        value: 0.424915519
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      stages_without:
+        value: 7.12162176
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5306-B1
+  title: Concentrated gas, large rise
+  kind: boundary
+  source: Stages from the top with scipy brentq in mole fractions; every place of the cooler is tried.
+  inputs:
+    gas_in: 0.3
+    gas_out: 0.02
+    liquid_in: 0
+    slope: 0.35
+    liquid_temperature: 20 degC
+    heat_of_absorption: 40 kJ/mol
+    heat_capacity: 75.3 J/(mol*K)
+    liquid_ratio: 5
+    cooled_temperature: 25 degC
+  expect:
+    warnings:
+    - large_rise
+    results:
+      stages_with:
+        value: 2.08397649
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_stage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_before:
+        value: 34.4344713
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_out:
+        value: 53.9294878
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_without:
+        value: 63.3639591
+        unit: degC
+        rel_tol: 1.0e-06
+      heat:
+        value: 3.55207845
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      stages_without:
+        value: 2.70247418
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5306-R1
+  title: Stage above which nothing is warm
+  kind: reject
+  source: The liquid of stage 1 is colder than the cooler makes it.
+  inputs:
+    gas_in: 0.1
+    gas_out: 0.005
+    liquid_in: 0
+    slope: 0.7
+    liquid_temperature: 20 degC
+    heat_of_absorption: 36 kJ/mol
+    heat_capacity: 75.3 J/(mol*K)
+    liquid_ratio: 2.5
+    cooled_temperature: 25 degC
+    cooler_stage: 1
+  expect_error: invalid_value
+- id: X-5306-R2
+  title: Stage below the tower
+  kind: reject
+  source: The tower has only about four stages.
+  inputs:
+    gas_in: 0.1
+    gas_out: 0.005
+    liquid_in: 0
+    slope: 0.7
+    liquid_temperature: 20 degC
+    heat_of_absorption: 36 kJ/mol
+    heat_capacity: 75.3 J/(mol*K)
+    liquid_ratio: 2.5
+    cooled_temperature: 25 degC
+    cooler_stage: 30
+  expect_error: invalid_value
+- id: X-5306-R3
+  title: Loaded solvent
+  kind: reject
+  source: The entering liquid holds more than the clean gas allows.
+  inputs:
+    gas_in: 0.1
+    gas_out: 0.005
+    liquid_in: 0.02
+    slope: 0.7
+    liquid_temperature: 20 degC
+    heat_of_absorption: 36 kJ/mol
+    heat_capacity: 75.3 J/(mol*K)
+    liquid_ratio: 2.5
+    cooled_temperature: 25 degC
+  expect_error: out_of_scope

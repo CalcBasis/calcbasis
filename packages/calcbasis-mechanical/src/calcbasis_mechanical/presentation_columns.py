@@ -12,11 +12,12 @@ COLUMN_GROUPS = {
             "Vapour pressure and boiling point from Antoine constants, a few measured points, the "
             "critical point or Wagner constants, acentric factor, heat of vaporization, enthalpy of "
             "streams, density, viscosity and surface tension of liquids and their mixtures, equilibrium "
-            "curves, activity coefficients by Margules, van Laar, Wilson, NRTL and UNIQUAC, azeotropes, "
-            "bubble and dew points, flashes with and without heat, also for a given share of vapour, the "
-            "equations of state of Peng-Robinson and Soave, the second virial coefficient, Henry's law "
-            "with its many units, constants from infinite dilution, and a consistency test of measured "
-            "data."
+            "curves, activity coefficients by Margules, van Laar, Wilson, NRTL and UNIQUAC or from "
+            "solubility parameters, azeotropes, bubble and dew points, flashes with and without heat, "
+            "also for a given share of vapour, the equations of state of Peng-Robinson and Soave, the "
+            "second virial coefficient, liquids at high pressure, acids that form pairs in the vapour, "
+            "Henry's law with its many units and in mixed solvents, constants from infinite dilution, and "
+            "a consistency test of measured data."
         ),
     },
     "distillation-methods": {
@@ -24,41 +25,47 @@ COLUMN_GROUPS = {
         "name_zh": "精馏过程计算",
         "description": (
             "Columns and stills beyond the standard design: a first check if distillation is the right "
-            "way, balances and feed condition, several feeds and side draws, stages in closed form and "
-            "for traces, the reflux with the least cost, columns with one section, actual trays with the "
-            "Murphree efficiency, the least reflux of an inflected equilibrium, partial condensers and "
-            "cold reflux, the order of columns for a mixture, live steam, the products of an existing "
-            "column, also tray by tray for several components, the split of a feed with many components, "
-            "solvent swap, pressure swing, two columns with a decanter, extractive distillation with its "
-            "solvent, distillation with steam or inert gas, in vacuum and in molecular stills, and batch "
-            "stills and columns with their heat, time and yearly output, also at total reflux in cycles."
+            "way, balances and feed condition, several feeds and side draws, stages in closed form, with "
+            "heat balances and for traces, the reflux with the least cost, columns with one section, "
+            "actual trays with the Murphree efficiency, the least reflux of an inflected equilibrium, "
+            "partial condensers and cold reflux, the order of columns for a mixture, live steam, the "
+            "products of an existing column, also tray by tray for several components, the split of a "
+            "feed with many components, the least reflux with components between the keys, stages from "
+            "the Gilliland chart, solvent swap, pressure swing, two columns with a decanter, extractive "
+            "distillation with its solvent and the choice of it, residue curves of three components, "
+            "reactive distillation in chemical equilibrium, distillation with steam or inert gas, in "
+            "vacuum and in molecular stills, and batch stills and columns with their heat, time and "
+            "yearly output, also at total reflux in cycles."
         ),
     },
     "absorption-stripping": {
         "name": "Absorption and stripping",
         "name_zh": "吸收与解吸",
         "description": (
-            "The loop of absorber and stripper with its solvent and stages, parallel flow, two towers in "
-            "series, gases with several components, concentrated gases with a curved equilibrium, the "
-            "warming of the liquid by the heat of absorption, recirculation over an absorber, solvent "
-            "lost with the gas, diffusion coefficients in gases, gas mixtures and liquids, diffusion "
-            "through a stagnant film, the two-film, penetration and surface renewal theories, the analogy "
-            "with heat transfer, the forms of a mass transfer coefficient, the height of a transfer unit "
-            "from a column test, bubble columns and spray towers, and absorption with a chemical reaction "
-            "in the liquid, also as the height of a bed for carbon dioxide in caustic soda."
+            "The loop of absorber and stripper with its solvent and stages, solvents compared, parallel "
+            "flow, two towers in series, gases with several components, concentrated gases with a curved "
+            "equilibrium, the warming of the liquid by the heat of absorption, intercoolers, cooled "
+            "falling film absorbers, recirculation over an absorber, solvent lost with the gas, diffusion "
+            "coefficients in gases, gas mixtures and liquids, diffusion of one or two gases through a "
+            "stagnant one, the two-film, penetration and surface renewal theories, the analogy with heat "
+            "transfer, the forms of a mass transfer coefficient, coefficients at plates, cylinders and "
+            "wetted tubes, the height of a transfer unit from a column test, bubble columns, spray towers "
+            "and hollow fibre membranes, and absorption with a chemical reaction of any order in the "
+            "liquid, also as the height of a bed for carbon dioxide in caustic soda."
         ),
     },
     "gas-treating": {
         "name": "Gas treating and water stripping",
         "name_zh": "气体净化与水的吹脱",
         "description": (
-            "Circulation, strength and loading of amine solutions for carbon dioxide and hydrogen "
-            "sulfide, the exchanger between lean and rich solution, physical solvents with flash stages, "
-            "the water in natural gas and its removal with triethylene glycol, the heat to regenerate "
-            "amine and glycol, alkali and waste water of acid gas scrubbers, scrubbers with ammonia, soda "
-            "or limestone with their salts, oxidation air, tower and slurry tank, hot gas in a wet "
-            "scrubber, absorption of organic vapours, air stripping of volatile substances and ammonia "
-            "from water with its off-gas, steam stripping, and oxygen out of water by vacuum or nitrogen."
+            "Circulation, strength, loading and losses of amine solutions for carbon dioxide and hydrogen "
+            "sulfide, hot potassium carbonate, the exchanger between lean and rich solution, physical "
+            "solvents with flash stages, the water in natural gas and its removal with triethylene "
+            "glycol, the heat to regenerate amine and glycol, alkali and waste water of acid gas "
+            "scrubbers, scrubbers with ammonia, soda or limestone with their salts, oxidation air, tower "
+            "and slurry tank, hot gas in a wet scrubber, absorption of organic vapours, air stripping of "
+            "volatile substances and ammonia from water with its off-gas, steam stripping, and oxygen out "
+            "of water by vacuum or nitrogen."
         ),
     },
     "column-energy": {
@@ -70,9 +77,11 @@ COLUMN_GROUPS = {
             "and condensers, a heat pump that compresses the overhead vapour, the load of the vacuum "
             "system, product lost at the vent, reflux by gravity, the least work of a separation with the "
             "thermodynamic efficiency of a column and the exergy losses of its parts, start-up time, the "
-            "evaluation of a test at total reflux, measured data fitted to the balances, products after a "
-            "change of operation, heat spent on too much purity, the tray for temperature control, tray "
-            "temperatures corrected for pressure, and fouling or flooding seen from the pressure loss."
+            "time constants of compositions and of the liquid on the trays, gains and the relative gain "
+            "array for the control of both products, the evaluation of a test at total reflux, measured "
+            "data fitted to the balances, products after a change of operation, heat spent on too much "
+            "purity, the tray for temperature control, tray temperatures corrected for pressure, and "
+            "fouling or flooding seen from the pressure loss."
         ),
     },
 }
@@ -140,6 +149,15 @@ COLUMN_SYMBOLS = {
     "x_W8": r"x_{W8}",
     "N_mS": r"N_{mS}",
     "R_mS": r"R_{mS}",
+    "x_e1": r"x_{e1}",
+    "x_e2": r"x_{e2}",
+    "y_e1": r"y_{e1}",
+    "y_e2": r"y_{e2}",
+    "t_W1": r"t_{W1}",
+    "t_W2": r"t_{W2}",
+    "t_1o": r"t_{1o}",
+    "λ_LV": r"\lambda_{\mathrm{LV}}",
+    "λ_DV": r"\lambda_{\mathrm{DV}}",
 }
 
 COLUMNS = {
@@ -2897,6 +2915,476 @@ COLUMNS = {
             r"v_i = (R_i + 1) \frac{D_i}{F}",
             r"\delta_v = 100 \left( 1 - \frac{v_2}{v_1} \right), \quad \delta_D = 100 \left( \frac{D_2}{D_1} - 1 \right)",
             r"Q_s = F (v_1 - v_2) h_v, \quad D_g = D_2 - D_1",
+        ],
+    },
+    "mechanical/X-2009": {
+        "group": "distillation-methods",
+        "slug": "x-2009-ponchon-savarit",
+        "featured_case": "X-2009-V1",
+        "guidance": (
+            "Use this when the heats of vaporization of the two components differ much, or when mixing "
+            "heat matters. With constant flows mechanical/X-2003 is quicker."
+        ),
+        "formulas_latex": [
+            r"H_D = h(x_D) + (R + 1) \left[ H(x_D) - h(x_D) \right]",
+            r"\frac{D}{F} = \frac{x_F - x_W}{x_D - x_W}, \quad \frac{W}{F} = 1 - \frac{D}{F}",
+            r"H_W = \frac{h_F - H_D\, D/F}{W/F}",
+            r"\text{stage: } x_n \text{ in equilibrium with } y_n",
+            r"\begin{gathered} y_{n+1}: \text{ where the line from } (x_n, h_n) \text{ to } (x_D, H_D) \\ \text{or, below the feed, to } (x_W, H_W) \text{ meets } H(y) \end{gathered}",
+            r"R_m: \text{ smallest } R \text{ for which no tie line runs into the difference point}",
+            r"q_C = \left[ H_D - h(x_D) \right] \frac{D}{F}, \quad q_R = q_C + h(x_D) \frac{D}{F} + h(x_W) \frac{W}{F} - h_F",
+            r"Q = F q",
+        ],
+    },
+    "mechanical/X-2303": {
+        "group": "distillation-methods",
+        "slug": "x-2303-residue-curve",
+        "featured_case": "X-2303-V1",
+        "guidance": (
+            "Use this for azeotropic mixtures of three components, to see which products a column can "
+            "reach from a feed. The constants come from mechanical/X-1204 or a data book."
+        ),
+        "formulas_latex": [
+            r"\frac{dx_i}{d\xi} = x_i - y_i, \quad \xi = \ln \frac{1}{1 - e}",
+            r"y_i = \frac{\gamma_i x_i p_i(t)}{P}, \quad \sum_i y_i = 1",
+            r"x_{D,i} = \frac{z_i - (1 - e)\, x_i}{e}",
+            r"a: \ \xi \to -\infty, \quad b: \ \xi \to +\infty",
+        ],
+    },
+    "mechanical/X-2304": {
+        "group": "distillation-methods",
+        "slug": "x-2304-entrainer-screening",
+        "featured_case": "X-2304-V1",
+        "guidance": (
+            "Use this to compare solvents for an azeotropic or close-boiling pair. The column with the "
+            "chosen solvent follows with mechanical/X-2306."
+        ),
+        "formulas_latex": [
+            r"x_1 = x_s (1 - x_3), \quad x_2 = (1 - x_s)(1 - x_3)",
+            r"\sum_i \gamma_i x_i p_i(t) = P",
+            r"\alpha = \frac{\gamma_1 p_1(t)}{\gamma_2 p_2(t)}",
+            r"\alpha(x_w) = \alpha_w, \quad r_w = \frac{x_w}{1 - x_w}",
+            r"\alpha(x_e) = 1",
+            r"\alpha_3 = \frac{\gamma_3 p_3(t)}{\min \left[ \gamma_1 p_1(t), \gamma_2 p_2(t) \right]}",
+        ],
+    },
+    "mechanical/X-2402": {
+        "group": "distillation-methods",
+        "slug": "x-2402-reactive-transformed-compositions",
+        "featured_case": "X-2402-V1",
+        "guidance": (
+            "Use this at the start of a reactive column, to see if the reaction in equilibrium leaves a "
+            "way past the azeotropes. With the transformed compositions go on as for ordinary "
+            "distillation."
+        ),
+        "formulas_latex": [
+            r"x_i = \frac{z_i + \nu_i \xi}{1 + \nu_T \xi}, \quad \nu_T = \sum_i \nu_i",
+            r"\prod_i x_i^{\nu_i} = K_x",
+            r"y_i = \frac{\alpha_i x_i}{\sum_j \alpha_j x_j}",
+            r"X_i = \frac{\nu_k x_i - \nu_i x_k}{\nu_k - \nu_T x_k}",
+            r"Y_i = \frac{\nu_k y_i - \nu_i y_k}{\nu_k - \nu_T y_k}",
+            r"\delta_X = \max_i \left| Y_i - X_i \right|",
+        ],
+    },
+    "mechanical/X-5009": {
+        "group": "absorption-stripping",
+        "slug": "x-5009-solvent-comparison",
+        "featured_case": "X-5009-V1",
+        "guidance": (
+            "Use this at the start of a design with several candidate solvents. The loop with the chosen "
+            "one follows with mechanical/X-5007."
+        ),
+        "formulas_latex": [
+            r"Y = \frac{y}{1 - y}, \quad G_C = G (1 - y_1), \quad n = G_C (Y_1 - Y_2)",
+            r"x_m = \frac{y_1}{m_i}, \quad X_m = \frac{x_m}{1 - x_m}",
+            r"L_i = \frac{f_L\, n M_i}{X_m}, \quad V_i = \frac{L_i}{\rho_i}",
+            r"S_i = M_i G_C (1 + Y_2) \frac{p_i}{P - p_i}",
+            r"Q_i = L_i c_i \Delta T_i + n H_i",
+            r"i_V, i_S, i_Q: \text{ smallest } V_i, S_i, Q_i",
+        ],
+    },
+    "mechanical/X-5304": {
+        "group": "absorption-stripping",
+        "slug": "x-5304-falling-film-absorber",
+        "featured_case": "X-5304-V1",
+        "guidance": (
+            "Use this for gases that dissolve with much heat, such as hydrogen chloride or ammonia. "
+            "Without cooling take mechanical/X-5301."
+        ),
+        "formulas_latex": [
+            r"Y = \frac{y}{1 - y}, \quad n_A = G (1 - y_1)(Y_1 - Y_2)",
+            r"Q = n_A H_A - L c_L (t_2 - t_1)",
+            r"\Delta y_m = \frac{(y_1 - y_{\mathrm{e1}}) - (y_2 - y_{\mathrm{e2}})}{\ln \frac{y_1 - y_{\mathrm{e1}}}{y_2 - y_{\mathrm{e2}}}}",
+            r"\Delta T_m = \frac{(t_1 - t_{\mathrm{W2}}) - (t_2 - t_{\mathrm{W1}})}{\ln \frac{t_1 - t_{\mathrm{W2}}}{t_2 - t_{\mathrm{W1}}}}",
+            r"A_m = \frac{n_A}{K_y \Delta y_m}",
+            r"A_Q = \frac{Q}{U \Delta T_m}, \quad A = \max (A_m, A_Q)",
+            r"m_W = \frac{Q}{c_W (t_{\mathrm{W2}} - t_{\mathrm{W1}})}, \quad c_W = 4.18\ \mathrm{kJ/(kg\,K)}",
+            r"l_T = \frac{A}{\pi d_i n_T}, \quad \Gamma = \frac{L}{\pi d_i n_T}",
+        ],
+    },
+    "mechanical/X-5306": {
+        "group": "absorption-stripping",
+        "slug": "x-5306-absorber-intercooler",
+        "featured_case": "X-5306-V1",
+        "guidance": (
+            "Use this when mechanical/X-5301 shows that the liquid becomes too warm. It takes one cooler; "
+            "a second one can be tried by hand from its outlet."
+        ),
+        "formulas_latex": [
+            r"Y = \frac{y}{1 - y}, \quad X = \frac{x}{1 - x}",
+            r"Y_{n+1} = Y_2 + l_G (X_n - X_2)",
+            r"t = t_a + \frac{H_A (X - X_a)}{c_L}, \quad a: \text{ top or cooler}",
+            r"m(t) = m\, \exp \left[ \frac{H_A}{R} \left( \frac{1}{T_2} - \frac{1}{T} \right) \right]",
+            r"\text{stage: } Y_n \text{ in equilibrium with } X_n \text{ at } t(X_n)",
+            r"k_u: \text{ smallest } N_K",
+            r"q_K = l_G c_L (t_v - t_K), \quad Q_K = G_C q_K",
+        ],
+    },
+    "mechanical/X-2102": {
+        "group": "distillation-methods",
+        "slug": "x-2102-underwood-distributing",
+        "featured_case": "X-2102-V1",
+        "guidance": (
+            "Use this when a component boils between the two keys. With neighbouring keys "
+            "mechanical/S-4011 gives the same reflux together with the stages."
+        ),
+        "formulas_latex": [
+            r"\sum_i \frac{\alpha_i f_i}{\alpha_i - \theta} = F (1 - q_F), \quad \text{one root } \theta \text{ between each two neighbours}",
+            r"\sum_i \frac{\alpha_i d_i}{\alpha_i - \theta_j} = V_m \text{ for every root } \theta_j",
+            r"d_L = \varphi_L f_L, \quad d_H = (1 - \varphi_H) f_H",
+            r"\alpha_i > \alpha_L: \ d_i = f_i, \quad \alpha_i < \alpha_H: \ d_i = 0",
+            r"D = \sum_i d_i, \quad R_m = \frac{V_m}{D} - 1",
+        ],
+    },
+    "mechanical/X-2103": {
+        "group": "distillation-methods",
+        "slug": "x-2103-gilliland-fits",
+        "featured_case": "X-2103-V1",
+        "guidance": (
+            "Use this when the least reflux and the least stages are known. They come from "
+            "mechanical/S-4011 or, with components between the keys, from mechanical/X-2102."
+        ),
+        "formulas_latex": [
+            r"X_G = \frac{R - R_m}{R + 1}, \quad Y_G = \frac{N - N_m}{N + 1}",
+            r"\text{Molokanov: } Y_G = 1 - \exp \left[ \frac{1 + 54.4 X_G}{11 + 117.2 X_G} \cdot \frac{X_G - 1}{\sqrt{X_G}} \right]",
+            r"\text{Eduljee: } Y_G = 0.75 \left( 1 - X_G^{0.5668} \right)",
+            r"\text{Liddle: } Y_G = 0.545827 - 0.591422 X_G + \frac{0.002743}{X_G}",
+            r"N = \frac{Y_G + N_m}{1 - Y_G}",
+            r"\delta_N = \max N - \min N, \quad f_R = \frac{R}{R_m}",
+        ],
+    },
+    "mechanical/X-3001": {
+        "group": "tray-columns",
+        "slug": "x-3001-ultimate-capacity",
+        "featured_case": "X-3001-V1",
+        "guidance": (
+            "Use this to see how much a revamp with high-capacity trays can gain at most. The usual "
+            "design starts from mechanical/S-4001."
+        ),
+        "formulas_latex": [
+            r"F_u = \frac{1}{1 + 1.4 \sqrt{\frac{\rho_l - \rho_v}{\rho_v}}}",
+            r"C_1 = 0.445 (1 - F_u) \left( \frac{\sigma}{\rho_l - \rho_v} \right)^{0.25} - 1.4 u_L",
+            r"C_2 = 0.356 (1 - F_u) \left( \frac{\sigma}{\rho_l - \rho_v} \right)^{0.25}",
+            r"C_u = \min (C_1, C_2), \quad u_u = C_u \sqrt{\frac{\rho_l - \rho_v}{\rho_v}}",
+            r"u_L = u_u \frac{Q_l}{Q_v}",
+            r"D_u = \sqrt{\frac{4 Q_v}{\pi (1 - x_d) u_u}}",
+            r"\eta_u = 100 \frac{Q_v}{(1 - x_d) \frac{\pi D^2}{4} u_u}",
+        ],
+    },
+    "mechanical/X-3103": {
+        "group": "tray-columns",
+        "slug": "x-3103-froth-height",
+        "featured_case": "X-3103-V1",
+        "guidance": (
+            "Use this for the liquid that counts in the pressure loss and the mass transfer of a sieve "
+            "tray. The froth height shows if the tray spacing is enough."
+        ),
+        "formulas_latex": [
+            r"u_a = \frac{Q_v}{A_a}, \quad K_s = u_a \sqrt{\frac{\rho_v}{\rho_l - \rho_v}}",
+            r"\varphi_e = \exp \left( -4.257 K_s^{0.91} \right), \quad K_s \text{ in ft/s}",
+            r"\begin{gathered} h_L = \varphi_e \left[ h_w + C_l \left( \frac{Q_l}{l_w \varphi_e} \right)^{2/3} \right] \\ C_l = 0.362 + 0.317\, e^{-3.5 h_w}, \quad \text{in inch and gal/min} \end{gathered}",
+            r"h_F = \frac{h_L}{\varphi_e}",
+            r"\Delta p_L = \rho_l g h_L",
+            r"t_L = \frac{A_a h_L}{Q_l}, \quad t_V = \frac{h_F - h_L}{u_a}",
+            r"\eta_H = 100 \frac{h_F}{H_t}",
+        ],
+    },
+    "mechanical/X-3204": {
+        "group": "tray-columns",
+        "slug": "x-3204-sieve-tray-mass-transfer",
+        "featured_case": "X-3204-V1",
+        "guidance": (
+            "Use this for a mixture without measured efficiencies. The clear liquid comes from "
+            "mechanical/X-3103; mechanical/X-3203 adds the liquid that is not mixed on wide trays."
+        ),
+        "formulas_latex": [
+            r"\varphi_e = \exp \left( -4.257 K_s^{0.91} \right), \quad K_s = u_a \sqrt{\frac{\rho_v}{\rho_l - \rho_v}} \text{ in ft/s}",
+            r"t_V = \frac{(1 - \varphi_e) h_L}{\varphi_e u_a}, \quad t_L = \frac{A_a h_L}{Q_l}",
+            r"k_G = \frac{1030 \sqrt{D_v} \left( f_s - 0.842 f_s^2 \right)}{\sqrt{h_L}}, \quad h_L \text{ in cm}",
+            r"k_L = 78.8 \sqrt{D_l} (F_s + 0.425), \quad F_s = u_a \sqrt{\rho_v}",
+            r"\begin{gathered} N_G = k_G t_V, \quad N_L = k_L t_L \\ \frac{1}{N_{\mathrm{OG}}} = \frac{1}{N_G} + \frac{\lambda}{N_L} \end{gathered}",
+            r"E_p = 100 \left( 1 - e^{-N_{\mathrm{OG}}} \right)",
+            r"E_o = 100 \frac{\ln \left[ 1 + \frac{E_p}{100} (\lambda - 1) \right]}{\ln \lambda}",
+            r"r_L = 100 \frac{\lambda}{N_L} N_{\mathrm{OG}}",
+        ],
+    },
+    "mechanical/X-4106": {
+        "group": "packed-columns",
+        "slug": "x-4106-film-unit-heights",
+        "featured_case": "X-4106-V1",
+        "guidance": (
+            "Use this for a first height of a packed scrubber with one of the listed packings. The "
+            "transfer units come from mechanical/S-4107."
+        ),
+        "formulas_latex": [
+            r"H_G = 0.3048\, \alpha \frac{G^\beta}{L^\Gamma} \sqrt{\mathrm{Sc}_g}, \quad G, L \text{ in } \mathrm{lb/(h\,ft^2)}",
+            r"H_L = 0.3048\, \varphi \left( \frac{L}{\mu_l} \right)^b \sqrt{\mathrm{Sc}_l}, \quad \mu_l \text{ in } \mathrm{lb/(h\,ft)}",
+            r"\mathrm{Sc}_g = \frac{\mu_g}{\rho_g D_g}, \quad \mathrm{Sc}_l = \frac{\mu_l}{\rho_l D_l}",
+            r"H_t = H_G + \frac{H_L}{A_f}",
+            r"s_L = 100 \frac{H_L}{A_f H_t}, \quad Z = N_t H_t",
+        ],
+    },
+    "mechanical/X-5104": {
+        "group": "absorption-stripping",
+        "slug": "x-5104-mass-transfer-shapes",
+        "featured_case": "X-5104-V1",
+        "guidance": (
+            "Use this for simple surfaces, such as a drying plate, a dissolving pipe wall or a "
+            "wetted-wall column. For packing take mechanical/X-4101."
+        ),
+        "formulas_latex": [
+            r"\mathrm{Re} = \frac{u l \rho}{\mu}, \quad \mathrm{Sc} = \frac{\mu}{\rho D_{\mathrm{AB}}}",
+            r"\begin{gathered} \text{plate: } \mathrm{Sh} = 0.664\, \mathrm{Re}^{1/2} \mathrm{Sc}^{1/3}, \quad \mathrm{Re} < 3 \cdot 10^5 \\ \mathrm{Sh} = 0.036\, \mathrm{Re}^{4/5} \mathrm{Sc}^{1/3}, \quad \mathrm{Re} \ge 3 \cdot 10^5 \end{gathered}",
+            r"\text{cylinder: } \mathrm{Sh} = 0.281\, \mathrm{Re}^{0.6} \mathrm{Sc}^{0.44}, \quad 400 < \mathrm{Re} < 25000",
+            r"\text{tube: } \mathrm{Sh} = 0.023\, \mathrm{Re}^{0.83} \mathrm{Sc}^{0.44}, \quad 2000 < \mathrm{Re} < 3500",
+            r"\text{tube: } \mathrm{Sh} = 0.023\, \mathrm{Re}^{0.83} \mathrm{Sc}^{1/3}, \quad 4000 < \mathrm{Re} < 70000",
+            r"k_c = \frac{\mathrm{Sh}\, D_{\mathrm{AB}}}{l}, \quad N_A = k_c \Delta c, \quad n_A = N_A A",
+        ],
+    },
+    "mechanical/X-6104": {
+        "group": "gas-treating",
+        "slug": "x-6104-scrubber-power",
+        "featured_case": "X-6104-V1",
+        "guidance": (
+            "Use this for a budget before the fans and pumps are chosen. The limestone and the gypsum "
+            "follow with mechanical/X-6103."
+        ),
+        "formulas_latex": [
+            r"S = \frac{e_S}{429.92} \text{ in lb/MMBtu}",
+            r"f_H = \frac{q_h}{10550.56}",
+            r"P_s = 1000 \cdot 0.0112\, e^{0.155 S} f_C f_H P_g",
+            r"f_C = 1 \text{ (bituminous)}, \ 1.05 \text{ (subbituminous)}, \ 1.07 \text{ (lignite)}",
+            r"s_P = \frac{P_s}{10 P_g}, \quad W_a = \frac{P_s t_a}{1000}, \quad C_a = 1000 W_a c_e",
+            r"w_S = \frac{10^6 P_s}{P_g q_h e_S}",
+        ],
+    },
+    "mechanical/X-7201": {
+        "group": "column-energy",
+        "slug": "x-7201-tray-liquid-lag",
+        "featured_case": "X-7201-V1",
+        "guidance": (
+            "Use this before tuning the level and temperature control of a tray column. The slow answer "
+            "of the compositions follows with mechanical/X-7202."
+        ),
+        "formulas_latex": [
+            r"h_c = 0.75 \left( \frac{Q_l}{l_w} \right)^{2/3} \text{ in m}, \quad Q_l \text{ in } \mathrm{m^3/s}",
+            r"V_L = \varphi_e A_a h_w + A_a h_c",
+            r"\tau_L = \frac{dV_L}{dQ_l} = \frac{2}{3} \cdot \frac{A_a h_c}{Q_l}",
+            r"\theta_L = N_T \tau_L",
+            r"1 - e^{-s} \sum_{k=0}^{N_T - 1} \frac{s^k}{k!} = 0.1 \text{ and } 0.9, \quad s = \frac{t}{\tau_L}",
+            r"t_p = \frac{N_T V_L}{Q_l}",
+        ],
+    },
+    "mechanical/X-7202": {
+        "group": "column-energy",
+        "slug": "x-7202-column-time-constants",
+        "featured_case": "X-7202-V1",
+        "guidance": (
+            "Use this to plan how long a test or a step in the plant must last. The start-up of the "
+            "column is mechanical/X-7305."
+        ),
+        "formulas_latex": [
+            r"\tau_1 = \frac{\sum_j M_j \Delta x_j}{D \Delta x_D + B \Delta x_B}",
+            r"\Delta x_j: \text{ change of the stages for a little more reflux at the same boilup}",
+            r"S = \frac{x_D}{1 - x_D} \cdot \frac{1 - x_B}{x_B}",
+            r"I_s = \frac{D x_D (1 - x_D) + B x_B (1 - x_B)}{F}",
+            r"\begin{gathered} \tau_s = \frac{M_I / \ln S + M_D x_D (1 - x_D) + M_B x_B (1 - x_B)}{F I_s} \\ M_I = (N - 1) M_i \end{gathered}",
+            r"\tau_2 = \frac{N}{2 \ln S} \cdot \frac{M_I}{L_R}",
+            r"t_{95} = \ln 20 \cdot \tau_1",
+        ],
+    },
+    "mechanical/X-7203": {
+        "group": "column-energy",
+        "slug": "x-7203-column-gains-rga",
+        "featured_case": "X-7203-V1",
+        "guidance": (
+            "Use this to choose the control scheme of a column whose two products both matter. With one "
+            "product under control mechanical/X-7204 finds the tray for the temperature."
+        ),
+        "formulas_latex": [
+            r"g_{11} = \frac{\Delta x_D}{\Delta l_F}, \quad g_{21} = \frac{\Delta x_B}{\Delta l_F}, \quad v_F \text{ fixed}",
+            r"g_{12} = \frac{\Delta x_D}{\Delta v_F}, \quad g_{22} = \frac{\Delta x_B}{\Delta v_F}, \quad l_F \text{ fixed}",
+            r"\lambda_{\mathrm{LV}} = \frac{1}{1 - \frac{g_{12} g_{21}}{g_{11} g_{22}}}",
+            r"\lambda_{\mathrm{DV}} = \frac{1}{1 - \frac{(g_{11} + g_{12}) g_{21}}{g_{11} (g_{21} + g_{22})}}",
+            r"\lambda_s = \frac{2}{N} \cdot \frac{l_F (l_F + 1)}{(1 - x_D) D/F + x_B B/F}",
+        ],
+    },
+    "mechanical/X-1215": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1215-regular-solution",
+        "featured_case": "X-1215-V1",
+        "guidance": (
+            "Use this when no equilibrium data exist for two nonpolar liquids. With data, "
+            "mechanical/X-1207 fits a model that is far more exact."
+        ),
+        "formulas_latex": [
+            r"\varphi_1 = \frac{x_1 V_1}{x_1 V_1 + x_2 V_2}, \quad \delta_m = \varphi_1 \delta_1 + \varphi_2 \delta_2",
+            r"\ln \gamma_i = \frac{V_i (\delta_i - \delta_m)^2}{R T}",
+            r"\ln \gamma_A = \frac{V_1 (\delta_1 - \delta_2)^2}{R T}, \quad \ln \gamma_B = \frac{V_2 (\delta_1 - \delta_2)^2}{R T}",
+            r"x_c = \frac{V_2}{V_1 + \sqrt{V_1^2 - V_1 V_2 + V_2^2}}",
+            r"T_c = \frac{2 x_c (1 - x_c) V_1^2 V_2^2 (\delta_1 - \delta_2)^2}{R \left[ x_c V_1 + (1 - x_c) V_2 \right]^3}",
+        ],
+    },
+    "mechanical/X-1307": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1307-poynting-correction",
+        "featured_case": "X-1307-V1",
+        "guidance": (
+            "Use this for equilibrium constants above some 10 bar. The fugacity coefficients of the "
+            "vapour come from mechanical/X-1301."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} F_P = \exp \left[ \frac{V_1 \left( 1 - e^{-\kappa (P - p_s)} \right)}{\kappa R T} \right] \\ \kappa = 0: \quad F_P = \exp \left[ \frac{V_1 (P - p_s)}{R T} \right] \end{gathered}",
+            r"f_L = p_s \varphi_s F_P",
+            r"K = \frac{\gamma f_L}{\varphi_v P}, \quad K_R = \frac{p_s}{P}",
+            r"\delta_K = 100 \left( \frac{K}{K_R} - 1 \right)",
+        ],
+    },
+    "mechanical/X-1308": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1308-acid-dimers",
+        "featured_case": "X-1308-V1",
+        "guidance": (
+            "Use this for acetic, formic or propionic acid at low pressure. The activity coefficients "
+            "follow with mechanical/X-1203."
+        ),
+        "formulas_latex": [
+            r"p_M = \frac{2 y_1 P}{1 + \sqrt{1 + 4 K_D (2 - y_1) y_1 P}}",
+            r"p_D = K_D p_M^2",
+            r"\eta_D = 100 \frac{2 p_D}{p_M + 2 p_D}",
+            r"\varphi_1 = \frac{p_M}{y_1 P}, \quad \varphi_2 = \frac{P - p_M - p_D}{(1 - y_1) P}",
+            r"Z = \frac{P}{P + p_D}",
+            r"\varphi_s = \frac{2}{1 + \sqrt{1 + 4 K_D p_s}}, \quad K_1 = \frac{\gamma_1 p_s \varphi_s}{\varphi_1 P}",
+            r"\delta_K = 100 \left( \frac{\varphi_s}{\varphi_1} - 1 \right)",
+        ],
+    },
+    "mechanical/X-1506": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1506-henry-mixed-solvent",
+        "featured_case": "X-1506-V1",
+        "guidance": (
+            "Use this for a gas over a blend of solvents. The units of the constants are converted with "
+            "mechanical/X-1502."
+        ),
+        "formulas_latex": [
+            r"\ln H_m = \sum_j x_j \ln H_j + b x_1 x_2",
+            r"H_a = \sum_j x_j H_j",
+            r"x_g = \frac{p}{H_m}, \quad X_g = \frac{x_g}{1 - x_g}",
+        ],
+    },
+    "mechanical/X-3307": {
+        "group": "tray-columns",
+        "slug": "x-3307-tray-revamp",
+        "featured_case": "X-3307-V1",
+        "guidance": (
+            "Use this for a first look at a revamp. The capacity factors come from mechanical/S-4001 or "
+            "from the maker of the trays."
+        ),
+        "formulas_latex": [
+            r"r_T = \frac{C_2 A_2 \eta_2}{C_1 A_1 \eta_1}",
+            r"r_D = \frac{3600 u_d A_d}{Q_l}",
+            r"F_2 = F \frac{\min (r_T, r_D)}{r_V}",
+            r"\delta_F = 100 \left( \frac{F_2}{F} - 1 \right)",
+            r"\delta_1 = 100 \left( \frac{\eta_2}{\eta_1} - 1 \right)",
+        ],
+    },
+    "mechanical/X-5107": {
+        "group": "absorption-stripping",
+        "slug": "x-5107-maxwell-stefan",
+        "featured_case": "X-5107-V1",
+        "guidance": (
+            "Use this when two vapours leave a liquid together. For one gas mechanical/X-1101 gives the "
+            "coefficient and mechanical/X-5101 the transfer through both films."
+        ),
+        "formulas_latex": [
+            r"c_t = \frac{P}{R T}",
+            r"c_t \frac{dy_i}{dz} = \sum_j \frac{y_i N_j - y_j N_i}{D_{\mathrm{ij}}}, \quad N_3 = 0",
+            r"\frac{N_1}{D_2} + \frac{N_2}{D_3} = \frac{c_t}{L} \ln \frac{1 - y_A - y_B}{1 - y_1 - y_2}",
+            r"N_A = \frac{c_t D_2}{L} \ln \frac{1 - y_A}{1 - y_1}, \quad N_B = \frac{c_t D_3}{L} \ln \frac{1 - y_B}{1 - y_2}",
+        ],
+    },
+    "mechanical/X-5109": {
+        "group": "absorption-stripping",
+        "slug": "x-5109-membrane-contactor",
+        "featured_case": "X-5109-V1",
+        "guidance": (
+            "Use this to size a degassing module. Steam or vacuum towers for the same task are "
+            "mechanical/X-6301 and mechanical/X-6303."
+        ),
+        "formulas_latex": [
+            r"u = \frac{4 Q_l}{n \pi d_i^2}, \quad \mathrm{Re} = \frac{u d_i}{\nu}, \quad \mathrm{Gz} = \frac{u d_i^2}{D_l l}",
+            r"k_l = 1.62\, \mathrm{Gz}^{1/3} \frac{D_l}{d_i}",
+            r"k_m = \frac{2 D_g \varepsilon}{\tau (d_o - d_i)}",
+            r"\frac{1}{K_l} = \frac{1}{k_l} + \frac{d_i}{H_c d_m k_m} + \frac{d_i}{H_c d_o k_g}, \quad d_m = \frac{d_o - d_i}{\ln (d_o / d_i)}",
+            r"A_i = n \pi d_i l, \quad N_l = \frac{K_l A_i}{Q_l}",
+            r"\eta_R = 100 \left( 1 - e^{-N_l} \right), \quad r_L = 100 \frac{K_l}{k_l}",
+        ],
+    },
+    "mechanical/X-5204": {
+        "group": "absorption-stripping",
+        "slug": "x-5204-order-m-reaction",
+        "featured_case": "X-5204-V1",
+        "guidance": (
+            "Use this for reactions such as the oxidation of sulphite. First order with gas left in the "
+            "bulk is mechanical/X-5201; a second reactant that runs short is mechanical/X-5203."
+        ),
+        "formulas_latex": [
+            r"\mathrm{Ha} = \frac{1}{k_L} \sqrt{\frac{2}{m + 1} \cdot \frac{D_l r_i}{c_i}}",
+            r"D_l \frac{d^2 c}{dz^2} = r_i \left( \frac{c}{c_i} \right)^m, \quad c(0) = c_i, \ c(D_l / k_L) = 0",
+            r"\int_0^1 \frac{du}{\sqrt{\mathrm{Ha}^2 u^{m+1} + E^2 - \mathrm{Ha}^2}} = 1",
+            r"N_p = k_L c_i, \quad N_g = E N_p, \quad N_f = \mathrm{Ha}\, N_p",
+            r"\delta_f = 100 \left( \frac{N_f}{N_g} - 1 \right), \quad n_g = N_g A",
+        ],
+    },
+    "mechanical/X-6010": {
+        "group": "gas-treating",
+        "slug": "x-6010-hot-carbonate",
+        "featured_case": "X-6010-V1",
+        "guidance": ("Use this for a first balance of a hot carbonate unit. Amine units are mechanical/X-6001."),
+        "formulas_latex": [
+            r"\mathrm{CO_2 + K_2CO_3 + H_2O = 2\, KHCO_3}",
+            r"n_C = G \frac{y_1 - y_2}{1 - y_2}, \quad \eta_C = 100 \frac{n_C}{G y_1}",
+            r"m_l = \frac{138.205\, n_C}{w (X_2 - X_1)}, \quad Q_l = \frac{m_l}{\rho_l}",
+            r"V_C = 22.414 \frac{n_C}{Q_l}, \quad m_w = 18.015\, n_C",
+            r"w_B = \frac{2 \cdot 100.115\, w X_2}{138.205 + 44.010\, w X_2}",
+            r"Q_R = \frac{q_R \cdot 44.010\, n_C}{3.6}",
+        ],
+    },
+    "mechanical/X-6011": {
+        "group": "gas-treating",
+        "slug": "x-6011-amine-makeup",
+        "featured_case": "X-6011-V1",
+        "guidance": (
+            "Use this for the yearly budget of an amine unit and to size the cleaning of the solution. "
+            "The circulation follows with mechanical/X-6001."
+        ),
+        "formulas_latex": [
+            r"m_G = \frac{Q_g t_a}{10^6} \left( c_V + \frac{c_D c_A}{\rho_l} \right)",
+            r"Q_P = \frac{m_S}{x_S c_A}",
+            r"m_P = Q_P c_A \left[ 1 - \eta_S x_S - \eta_F (1 - x_S) \right] \frac{t_a}{24}, \quad \eta_F = 1 \text{ with cleaning, else } 0",
+            r"m_A = m_G + V_L c_A + m_B \frac{t_a}{24} + m_P",
+            r"t_S = \frac{x_S c_A V}{m_S}",
+            r"r_A = 100 \frac{m_A}{V c_A}, \quad C_a = m_A c_e",
         ],
     },
 }

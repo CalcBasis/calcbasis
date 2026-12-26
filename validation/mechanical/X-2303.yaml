@@ -1,0 +1,414 @@
+calculation: mechanical/X-2303
+cases:
+- id: X-2303-V1
+  title: Mixture with a light azeotrope
+  kind: cross_check
+  source: Moles of the liquid integrated over the vapour drawn off (scipy LSODA), NRTL or Wilson in matrix form; azeotrope
+    of components 1 and 2 with brentq.
+  inputs:
+    components:
+    - antoine_a: 7.11714
+      antoine_b: 1210.595
+      antoine_c: 229.664
+      fraction: 0.3
+    - antoine_a: 8.08097
+      antoine_b: 1582.271
+      antoine_c: 239.726
+      fraction: 0.3
+    - antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+      fraction: 0.4
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+    pairs:
+    - first: 1
+      second: 2
+      constant_ij: 0.35
+      constant_ji: 0.33
+      nonrandomness: 0.3
+    - first: 1
+      second: 3
+      constant_ij: 0.6
+      constant_ji: 1.4
+      nonrandomness: 0.3
+    - first: 2
+      second: 3
+      constant_ij: -0.4
+      constant_ji: 0.9
+      nonrandomness: 0.3
+  expect:
+    warnings:
+    - azeotrope
+    results:
+      start_temperature:
+        value: 61.5966557
+        unit: degC
+        rel_tol: 1.0e-06
+      residue_temperature:
+        value: 71.7121878
+        unit: degC
+        rel_tol: 1.0e-06
+      residue_1:
+        value: 0.0696623468
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_1:
+        value: 0.530337653
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_2:
+        value: 0.283622108
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_2:
+        value: 0.316377892
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_3:
+        value: 0.646715546
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_3:
+        value: 0.153284454
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_end_1:
+        value: 0.771082779
+        unit: '1'
+        rel_tol: 1.0e-05
+      light_end_2:
+        value: 0.228917221
+        unit: '1'
+        rel_tol: 1.0e-05
+      light_end_temperature:
+        value: 55.1029732
+        unit: degC
+        rel_tol: 1.0e-06
+      heavy_end_3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_end_temperature:
+        value: 99.9968297
+        unit: degC
+        rel_tol: 1.0e-06
+- id: X-2303-V2
+  title: Wilson constants, in vacuum
+  kind: cross_check
+  source: Moles of the liquid integrated over the vapour drawn off (scipy LSODA), NRTL or Wilson in matrix form; the ends
+    from a long integration.
+  inputs:
+    components:
+    - antoine_a: 7.11714
+      antoine_b: 1210.595
+      antoine_c: 229.664
+      fraction: 0.2
+    - antoine_a: 8.08097
+      antoine_b: 1582.271
+      antoine_c: 239.726
+      fraction: 0.5
+    - antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+      fraction: 0.3
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 60.0 kPa
+    pairs:
+    - first: 1
+      second: 2
+      constant_ij: 0.72
+      constant_ji: 0.7
+    - first: 1
+      second: 3
+      constant_ij: 0.16
+      constant_ji: 0.45
+    - first: 2
+      second: 3
+      constant_ij: 0.55
+      constant_ji: 0.95
+    model: wilson
+    evaporated: 0.7
+  expect:
+    warnings:
+    - azeotrope
+    results:
+      start_temperature:
+        value: 48.67112
+        unit: degC
+        rel_tol: 1.0e-06
+      residue_temperature:
+        value: 64.0098894
+        unit: degC
+        rel_tol: 1.0e-06
+      residue_1:
+        value: 0.00216526594
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_1:
+        value: 0.284786315
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_2:
+        value: 0.332387804
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_2:
+        value: 0.571833798
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_3:
+        value: 0.66544693
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_3:
+        value: 0.143379887
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_end_1:
+        value: 0.864577639
+        unit: '1'
+        rel_tol: 1.0e-05
+      light_end_2:
+        value: 0.135422361
+        unit: '1'
+        rel_tol: 1.0e-05
+      heavy_end_3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-2303-B1
+  title: 'No constants: ideal liquid'
+  kind: boundary
+  source: Moles of the liquid integrated over the vapour drawn off (scipy LSODA), NRTL or Wilson in matrix form; the curve
+    runs from the lightest to the heaviest component.
+  inputs:
+    components:
+    - antoine_a: 7.11714
+      antoine_b: 1210.595
+      antoine_c: 229.664
+      fraction: 0.4
+    - antoine_a: 8.08097
+      antoine_b: 1582.271
+      antoine_c: 239.726
+      fraction: 0.4
+    - antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+      fraction: 0.2
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+    evaporated: 0.3
+  expect:
+    warnings:
+    - ideal
+    results:
+      start_temperature:
+        value: 65.1847178
+        unit: degC
+        rel_tol: 1.0e-06
+      residue_temperature:
+        value: 67.0310785
+        unit: degC
+        rel_tol: 1.0e-06
+      residue_1:
+        value: 0.348123321
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_1:
+        value: 0.521045584
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_2:
+        value: 0.391308477
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_2:
+        value: 0.42028022
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_3:
+        value: 0.260568202
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_3:
+        value: 0.0586741961
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_end_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_end_3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_end_temperature:
+        value: 56.1012795
+        unit: degC
+        rel_tol: 1.0e-06
+      heavy_end_temperature:
+        value: 99.9968297
+        unit: degC
+        rel_tol: 1.0e-06
+- id: X-2303-B2
+  title: Constants that split the liquid
+  kind: boundary
+  source: Moles of the liquid integrated over the vapour drawn off (scipy LSODA), NRTL or Wilson in matrix form; the warning
+    tells that one liquid phase is not true here.
+  inputs:
+    components:
+    - antoine_a: 7.11714
+      antoine_b: 1210.595
+      antoine_c: 229.664
+      fraction: 0.05
+    - antoine_a: 8.08097
+      antoine_b: 1582.271
+      antoine_c: 239.726
+      fraction: 0.45
+    - antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+      fraction: 0.5
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+    pairs:
+    - first: 1
+      second: 2
+      constant_ij: 0
+      constant_ji: 0
+      nonrandomness: 0.3
+    - first: 1
+      second: 3
+      constant_ij: 0
+      constant_ji: 0
+      nonrandomness: 0.3
+    - first: 2
+      second: 3
+      constant_ij: 3.0
+      constant_ji: 3.0
+      nonrandomness: 0.2
+    evaporated: 0.2
+  expect:
+    warnings:
+    - two_liquids
+    - azeotrope
+    results:
+      start_temperature:
+        value: 50.9994116
+        unit: degC
+        rel_tol: 1.0e-06
+      residue_temperature:
+        value: 48.1886861
+        unit: degC
+        rel_tol: 1.0e-06
+      residue_1:
+        value: 0.0591173724
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_1:
+        value: 0.0135305104
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_2:
+        value: 0.352677087
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_2:
+        value: 0.839291654
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_3:
+        value: 0.588205541
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_3:
+        value: 0.147177836
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2303-R1
+  title: Pure component
+  kind: reject
+  source: Nothing changes.
+  inputs:
+    components:
+    - antoine_a: 7.11714
+      antoine_b: 1210.595
+      antoine_c: 229.664
+      fraction: 1
+    - antoine_a: 8.08097
+      antoine_b: 1582.271
+      antoine_c: 239.726
+      fraction: 0
+    - antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+      fraction: 0
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+    pairs:
+    - first: 1
+      second: 2
+      constant_ij: 0.35
+      constant_ji: 0.33
+      nonrandomness: 0.3
+    - first: 1
+      second: 3
+      constant_ij: 0.6
+      constant_ji: 1.4
+      nonrandomness: 0.3
+    - first: 2
+      second: 3
+      constant_ij: -0.4
+      constant_ji: 0.9
+      nonrandomness: 0.3
+  expect_error: invalid_value
+- id: X-2303-R2
+  title: Fractions that do not add up
+  kind: reject
+  source: They add up to 0.9.
+  inputs:
+    components:
+    - antoine_a: 7.11714
+      antoine_b: 1210.595
+      antoine_c: 229.664
+      fraction: 0.3
+    - antoine_a: 8.08097
+      antoine_b: 1582.271
+      antoine_c: 239.726
+      fraction: 0.3
+    - antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+      fraction: 0.3
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+    pairs:
+    - first: 1
+      second: 2
+      constant_ij: 0.35
+      constant_ji: 0.33
+      nonrandomness: 0.3
+    - first: 1
+      second: 3
+      constant_ij: 0.6
+      constant_ji: 1.4
+      nonrandomness: 0.3
+    - first: 2
+      second: 3
+      constant_ij: -0.4
+      constant_ji: 0.9
+      nonrandomness: 0.3
+  expect_error: invalid_value

@@ -1,0 +1,153 @@
+calculation: mechanical/X-6011
+cases:
+- id: X-6011-V1
+  title: Plain purge
+  kind: cross_check
+  source: Losses added one by one, free and bound amine of the purge counted apart.
+  inputs:
+    inventory: 100 m**3
+    amine_concentration: 400 kg/m**3
+    gas_flow: 150000 m**3/h
+    vapor_content: 5 mg/m**3
+    droplet_content: 15 mg/m**3
+    leakage: 3 m**3/year
+    breakdown: 10 kg/day
+    salt_formation: 4 kg/day
+    amine_price: 2.5 1/kg
+  expect:
+    no_warnings: true
+    results:
+      makeup:
+        value: 30925.4902
+        unit: kg/year
+        rel_tol: 1.0e-07
+      turnover:
+        value: 77.3137255
+        unit: '%'
+        rel_tol: 1.0e-07
+      gas_loss:
+        value: 13058.8235
+        unit: kg/year
+        rel_tol: 1.0e-07
+      purge_flow:
+        value: 0.1
+        unit: m**3/day
+        rel_tol: 1.0e-07
+      purge_loss:
+        value: 13333.3333
+        unit: kg/year
+        rel_tol: 1.0e-07
+      salt_time:
+        value: 1000.0
+        unit: day
+        rel_tol: 1.0e-07
+      yearly_cost:
+        value: 77313.7255
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-6011-V2
+  title: Cleaning by ion exchange
+  kind: cross_check
+  source: Losses added one by one, free and bound amine of the purge counted apart.
+  inputs:
+    inventory: 100 m**3
+    amine_concentration: 400 kg/m**3
+    gas_flow: 150000 m**3/h
+    vapor_content: 5 mg/m**3
+    droplet_content: 15 mg/m**3
+    leakage: 3 m**3/year
+    breakdown: 10 kg/day
+    salt_formation: 4 kg/day
+    amine_price: 2.5 1/kg
+    recovery: 0.9
+    salt_limit: 0.05
+    density: 1040 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      makeup:
+        value: 17589.7436
+        unit: kg/year
+        rel_tol: 1.0e-07
+      turnover:
+        value: 43.974359
+        unit: '%'
+        rel_tol: 1.0e-07
+      gas_loss:
+        value: 12923.0769
+        unit: kg/year
+        rel_tol: 1.0e-07
+      purge_flow:
+        value: 0.2
+        unit: m**3/day
+        rel_tol: 1.0e-07
+      purge_loss:
+        value: 133.333333
+        unit: kg/year
+        rel_tol: 1.0e-07
+      salt_time:
+        value: 500.0
+        unit: day
+        rel_tol: 1.0e-07
+      yearly_cost:
+        value: 43974.359
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-6011-B1
+  title: Evaporation only
+  kind: boundary
+  source: Losses added one by one, free and bound amine of the purge counted apart.
+  inputs:
+    inventory: 100 m**3
+    amine_concentration: 400 kg/m**3
+    gas_flow: 150000 m**3/h
+    vapor_content: 5 mg/m**3
+  expect:
+    results:
+      makeup:
+        value: 6000.0
+        unit: kg/year
+        rel_tol: 1.0e-07
+      turnover:
+        value: 15.0
+        unit: '%'
+        rel_tol: 1.0e-07
+      gas_loss:
+        value: 6000.0
+        unit: kg/year
+        rel_tol: 1.0e-07
+- id: X-6011-B2
+  title: More than the inventory lost
+  kind: boundary
+  source: Losses added one by one, free and bound amine of the purge counted apart.
+  inputs:
+    inventory: 5 m**3
+    amine_concentration: 400 kg/m**3
+    gas_flow: 150000 m**3/h
+    droplet_content: 100 mg/m**3
+    leakage: 20 m**3/year
+  expect:
+    warnings:
+    - high_loss
+    results:
+      makeup:
+        value: 55058.8235
+        unit: kg/year
+        rel_tol: 1.0e-07
+      turnover:
+        value: 2752.94118
+        unit: '%'
+        rel_tol: 1.0e-07
+      gas_loss:
+        value: 47058.8235
+        unit: kg/year
+        rel_tol: 1.0e-07
+- id: X-6011-R1
+  title: Concentration above the density
+  kind: reject
+  source: Not possible.
+  inputs:
+    inventory: 5 m**3
+    amine_concentration: 1100 kg/m**3
+    gas_flow: 1000 m**3/h
+  expect_error: invalid_value

@@ -1,0 +1,132 @@
+calculation: mechanical/X-6104
+cases:
+- id: X-6104-V1
+  title: Unit of 500 MW, 3 lb/MMBtu
+  kind: published
+  source: 'EPA cost manual, section 1.2.4.6: 9,500 Btu/kWh, 3.0 lb/MMBtu, 8,470 kW; with 8,000 h and 0.0361 $/kWh.'
+  inputs:
+    gross_power: 500 MW
+    heat_rate: 10023.0306 kJ/(kW*h)
+    sulfur_dioxide: 1289.767842 g/GJ
+    coal: bituminous
+    hours: 8000 h
+    power_price: 0.0361
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 8470.0
+        unit: kW
+        rel_tol: 0.001
+      annual_cost:
+        value: 2446136.0
+        unit: '1'
+        rel_tol: 0.001
+- id: X-6104-V2
+  title: Powder River Basin coal
+  kind: cross_check
+  source: Units converted by hand in a separate script.
+  inputs:
+    gross_power: 660 MW
+    heat_rate: 9200 kJ/(kW*h)
+    sulfur_dioxide: 900 g/GJ
+    coal: subbituminous
+    hours: 7000 h
+    power_price: 0.4
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 9362.29248
+        unit: kW
+        rel_tol: 1.0e-07
+      share:
+        value: 1.41852916
+        unit: '%'
+        rel_tol: 1.0e-07
+      energy_per_sulfur:
+        value: 1.71319947
+        unit: kW*h/kg
+        rel_tol: 1.0e-07
+      energy:
+        value: 65536.0473
+        unit: MW*h
+        rel_tol: 1.0e-07
+      annual_cost:
+        value: 26214418.9
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-6104-V3
+  title: Lignite
+  kind: cross_check
+  source: Units converted by hand in a separate script.
+  inputs:
+    gross_power: 300 MW
+    heat_rate: 10800 kJ/(kW*h)
+    sulfur_dioxide: 2500 g/GJ
+    coal: lignite
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 9063.83171
+        unit: kW
+        rel_tol: 1.0e-07
+      share:
+        value: 3.02127724
+        unit: '%'
+        rel_tol: 1.0e-07
+      energy_per_sulfur:
+        value: 1.11899157
+        unit: kW*h/kg
+        rel_tol: 1.0e-07
+- id: X-6104-B1
+  title: Hardly any sulfur
+  kind: boundary
+  source: At the standard heat rate the share ends at 1.12 %.
+  inputs:
+    gross_power: 300 MW
+    heat_rate: 10550.5585262 kJ/(kW*h)
+    sulfur_dioxide: 1e-06 g/GJ
+    coal: bituminous
+  expect:
+    results:
+      share:
+        value: 1.12
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-6104-B2
+  title: Very much sulfur
+  kind: boundary
+  source: Units converted by hand in a separate script.
+  inputs:
+    gross_power: 300 MW
+    heat_rate: 10000 kJ/(kW*h)
+    sulfur_dioxide: 4000 g/GJ
+    coal: lignite
+  expect:
+    warnings:
+    - much_sulfur
+    results:
+      power:
+        value: 14412.9328
+        unit: kW
+        rel_tol: 1.0e-07
+      share:
+        value: 4.80431094
+        unit: '%'
+        rel_tol: 1.0e-07
+      energy_per_sulfur:
+        value: 1.20107774
+        unit: kW*h/kg
+        rel_tol: 1.0e-07
+- id: X-6104-R1
+  title: More power than heat
+  kind: reject
+  source: A kilowatt-hour needs at least 3600 kJ.
+  inputs:
+    gross_power: 300 MW
+    heat_rate: 3000 kJ/(kW*h)
+    sulfur_dioxide: 1000 g/GJ
+    coal: bituminous
+  expect_error: out_of_scope

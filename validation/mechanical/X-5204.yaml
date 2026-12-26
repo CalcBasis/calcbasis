@@ -1,0 +1,200 @@
+calculation: mechanical/X-5204
+cases:
+- id: X-5204-V1
+  title: Second order in the gas, sulphite type
+  kind: cross_check
+  source: Film equation solved as a boundary value problem (scipy solve_bvp).
+  inputs:
+    order: 2
+    interface_rate: 20 mol/(m**3*s)
+    interface_concentration: 1.2 mol/m**3
+    diffusivity: 2e-09 m**2/s
+    liquid_coefficient: 0.0001 m/s
+    area: 50 m**2
+  expect:
+    no_warnings: true
+    results:
+      hatta:
+        value: 1.49071198
+        unit: '1'
+        rel_tol: 1.0e-08
+      enhancement:
+        value: 1.69084689
+        unit: '1'
+        rel_tol: 1.0e-06
+      flux:
+        value: 0.000202901627
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      plain_flux:
+        value: 0.00012
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-08
+      fast_flux:
+        value: 0.000178885438
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-08
+      fast_error:
+        value: -11.8363709
+        unit: '%'
+        rel_tol: 0.0001
+      absorbed:
+        value: 0.0101450814
+        unit: mol/s
+        rel_tol: 1.0e-06
+- id: X-5204-V2
+  title: Order 1.5, moderate rate
+  kind: cross_check
+  source: Film equation solved as a boundary value problem (scipy solve_bvp).
+  inputs:
+    order: 1.5
+    interface_rate: 2 mol/(m**3*s)
+    interface_concentration: 30 mol/m**3
+    diffusivity: 1.8e-09 m**2/s
+    liquid_coefficient: 1e-05 m/s
+  expect:
+    no_warnings: true
+    results:
+      hatta:
+        value: 0.979795897
+        unit: '1'
+        rel_tol: 1.0e-08
+      enhancement:
+        value: 1.31704357
+        unit: '1'
+        rel_tol: 1.0e-06
+      flux:
+        value: 0.000395113071
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      plain_flux:
+        value: 0.0003
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-08
+      fast_flux:
+        value: 0.000293938769
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-08
+      fast_error:
+        value: -25.6064173
+        unit: '%'
+        rel_tol: 0.0001
+- id: X-5204-V3
+  title: First order
+  kind: cross_check
+  source: Known closed form E = Ha/tanh Ha.
+  inputs:
+    order: 1
+    interface_rate: 8 mol/(m**3*s)
+    interface_concentration: 2 mol/m**3
+    diffusivity: 2e-09 m**2/s
+    liquid_coefficient: 5e-05 m/s
+  expect:
+    no_warnings: true
+    results:
+      hatta:
+        value: 1.78885438
+        unit: '1'
+        rel_tol: 1.0e-08
+      enhancement:
+        value: 1.8916874
+        unit: '1'
+        rel_tol: 1.0e-06
+      flux:
+        value: 0.00018916874
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      plain_flux:
+        value: 0.0001
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-08
+      fast_flux:
+        value: 0.000178885438
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-08
+      fast_error:
+        value: -5.43604705
+        unit: '%'
+        rel_tol: 0.0001
+- id: X-5204-V4
+  title: Order one half, gas used up inside the film
+  kind: cross_check
+  source: The concentration reaches zero at the depth 4/Ha of the film, so E = Ha exactly.
+  inputs:
+    order: 0.5
+    interface_rate: 50 mol/(m**3*s)
+    interface_concentration: 1 mol/m**3
+    diffusivity: 2e-09 m**2/s
+    liquid_coefficient: 5e-05 m/s
+  expect:
+    no_warnings: true
+    results:
+      hatta:
+        value: 7.30296743
+        unit: '1'
+        rel_tol: 1.0e-08
+      enhancement:
+        value: 7.30296743
+        unit: '1'
+        rel_tol: 1.0e-06
+      flux:
+        value: 0.000365148372
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      plain_flux:
+        value: 5.0e-05
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-08
+      fast_flux:
+        value: 0.000365148372
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-08
+- id: X-5204-B1
+  title: Slow reaction
+  kind: boundary
+  source: Film equation solved as a boundary value problem (scipy solve_bvp).
+  inputs:
+    order: 2
+    interface_rate: 0.001 mol/(m**3*s)
+    interface_concentration: 1.2 mol/m**3
+    diffusivity: 2e-09 m**2/s
+    liquid_coefficient: 0.0001 m/s
+  expect:
+    warnings:
+    - slow_reaction
+    results:
+      hatta:
+        value: 0.0105409255
+        unit: '1'
+        rel_tol: 1.0e-08
+      enhancement:
+        value: 1.00004167
+        unit: '1'
+        rel_tol: 1.0e-06
+      flux:
+        value: 0.000120005
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      plain_flux:
+        value: 0.00012
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-08
+      fast_flux:
+        value: 1.26491106e-06
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-08
+      fast_error:
+        value: -98.9459514
+        unit: '%'
+        rel_tol: 0.0001
+- id: X-5204-R1
+  title: Instantaneous
+  kind: reject
+  source: Far beyond any fast reaction.
+  inputs:
+    order: 1
+    interface_rate: 1000000000.0 mol/(m**3*s)
+    interface_concentration: 0.1 mol/m**3
+    diffusivity: 2e-09 m**2/s
+    liquid_coefficient: 1e-05 m/s
+  expect_error: out_of_scope

@@ -1,0 +1,279 @@
+calculation: mechanical/X-5304
+cases:
+- id: X-5304-V1
+  title: 'Rich acid gas: the cooling rules'
+  kind: cross_check
+  source: Logarithmic means by integration of 1/Δ, balances in SI units.
+  inputs:
+    gas_flow: 20 kmol/h
+    gas_in: 0.8
+    gas_out: 0.02
+    equilibrium_in: 0
+    equilibrium_out: 0
+    mass_transfer_coefficient: 4 kmol/(m**2*h)
+    heat_of_absorption: 65 kJ/mol
+    heat_transfer_coefficient: 700 W/(m**2*K)
+    liquid_flow: 1500 kg/h
+    liquid_heat_capacity: 3.3 kJ/(kg*K)
+    liquid_in: 35 degC
+    liquid_out: 45 degC
+    water_in: 25 degC
+    water_out: 32 degC
+    tube_diameter: 25 mm
+    tubes: 60
+  expect:
+    warnings:
+    - cooling_rules
+    results:
+      absorbed:
+        value: 15.9183673
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      heat:
+        value: 273.664966
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_gas_difference:
+        value: 0.211446324
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_temperature_difference:
+        value: 8.96095141
+        unit: K
+        rel_tol: 1.0e-06
+      mass_transfer_area:
+        value: 18.8208135
+        unit: m**2
+        rel_tol: 1.0e-06
+      cooling_area:
+        value: 43.6281745
+        unit: m**2
+        rel_tol: 1.0e-06
+      area:
+        value: 43.6281745
+        unit: m**2
+        rel_tol: 1.0e-06
+      cooling_water:
+        value: 33670.3307
+        unit: kg/h
+        rel_tol: 1.0e-06
+      tube_length:
+        value: 9.25818617
+        unit: m
+        rel_tol: 1.0e-06
+      film_load:
+        value: 0.0884194128
+        unit: kg/(m*s)
+        rel_tol: 1.0e-06
+- id: X-5304-V2
+  title: 'Lean gas: the transfer rules'
+  kind: cross_check
+  source: Logarithmic means by integration of 1/Δ, balances in SI units.
+  inputs:
+    gas_flow: 60 kmol/h
+    gas_in: 0.06
+    gas_out: 0.003
+    equilibrium_in: 0.004
+    equilibrium_out: 0.0005
+    mass_transfer_coefficient: 2.5 kmol/(m**2*h)
+    heat_of_absorption: 60 kJ/mol
+    heat_transfer_coefficient: 900 W/(m**2*K)
+    liquid_flow: 1200 kg/h
+    liquid_heat_capacity: 3.8 kJ/(kg*K)
+    liquid_in: 30 degC
+    liquid_out: 34 degC
+    water_in: 22 degC
+    water_out: 26 degC
+    tube_diameter: 32 mm
+    tubes: 80
+  expect:
+    no_warnings: true
+    results:
+      absorbed:
+        value: 3.43029087
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      heat:
+        value: 52.1048479
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_gas_difference:
+        value: 0.0172077681
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_temperature_difference:
+        value: 7.28191381
+        unit: K
+        rel_tol: 1.0e-06
+      mass_transfer_area:
+        value: 79.7381939
+        unit: m**2
+        rel_tol: 1.0e-06
+      cooling_area:
+        value: 7.9504203
+        unit: m**2
+        rel_tol: 1.0e-06
+      area:
+        value: 79.7381939
+        unit: m**2
+        rel_tol: 1.0e-06
+      cooling_water:
+        value: 11218.7472
+        unit: kg/h
+        rel_tol: 1.0e-06
+      tube_length:
+        value: 9.91463102
+        unit: m
+        rel_tol: 1.0e-06
+      film_load:
+        value: 0.0414465998
+        unit: kg/(m*s)
+        rel_tol: 1.0e-06
+- id: X-5304-V3
+  title: Without tubes, liquid at constant temperature
+  kind: cross_check
+  source: Logarithmic means by integration of 1/Δ, balances in SI units.
+  inputs:
+    gas_flow: 20 kmol/h
+    gas_in: 0.3
+    gas_out: 0.01
+    equilibrium_in: 0.02
+    equilibrium_out: 0.001
+    mass_transfer_coefficient: 6 kmol/(m**2*h)
+    heat_of_absorption: 55 kJ/mol
+    heat_transfer_coefficient: 500 W/(m**2*K)
+    liquid_flow: 2000 kg/h
+    liquid_heat_capacity: 3.5 kJ/(kg*K)
+    liquid_in: 40 degC
+    liquid_out: 40 degC
+    water_in: 28 degC
+    water_out: 28.5 degC
+  expect:
+    warnings:
+    - cooling_rules
+    results:
+      absorbed:
+        value: 5.85858586
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      heat:
+        value: 89.5061728
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_gas_difference:
+        value: 0.0788348723
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_temperature_difference:
+        value: 11.7482267
+        unit: K
+        rel_tol: 1.0e-06
+      mass_transfer_area:
+        value: 12.3857748
+        unit: m**2
+        rel_tol: 1.0e-06
+      cooling_area:
+        value: 15.2373928
+        unit: m**2
+        rel_tol: 1.0e-06
+      area:
+        value: 15.2373928
+        unit: m**2
+        rel_tol: 1.0e-06
+      cooling_water:
+        value: 154173.312
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: X-5304-B1
+  title: Equal temperature differences at both ends
+  kind: boundary
+  source: The logarithmic mean is the difference itself, 14 K.
+  inputs:
+    gas_flow: 20 kmol/h
+    gas_in: 0.3
+    gas_out: 0.01
+    equilibrium_in: 0
+    equilibrium_out: 0
+    mass_transfer_coefficient: 1 kmol/(m**2*h)
+    heat_of_absorption: 55 kJ/mol
+    heat_transfer_coefficient: 2000 W/(m**2*K)
+    liquid_flow: 2000 kg/h
+    liquid_heat_capacity: 3.5 kJ/(kg*K)
+    liquid_in: 40 degC
+    liquid_out: 34 degC
+    water_in: 20 degC
+    water_out: 26 degC
+  expect:
+    results:
+      mean_temperature_difference:
+        value: 14.0
+        unit: K
+        rel_tol: 1.0e-06
+      area:
+        value: 68.7110582
+        unit: m**2
+        rel_tol: 1.0e-06
+      heat:
+        value: 101.17284
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-5304-R1
+  title: Water hotter than the film
+  kind: reject
+  source: 36 °C at the top, where the liquid has 35 °C.
+  inputs:
+    gas_flow: 20 kmol/h
+    gas_in: 0.8
+    gas_out: 0.02
+    equilibrium_in: 0
+    equilibrium_out: 0
+    mass_transfer_coefficient: 4 kmol/(m**2*h)
+    heat_of_absorption: 65 kJ/mol
+    heat_transfer_coefficient: 700 W/(m**2*K)
+    liquid_flow: 1500 kg/h
+    liquid_heat_capacity: 3.3 kJ/(kg*K)
+    liquid_in: 35 degC
+    liquid_out: 45 degC
+    water_in: 25 degC
+    water_out: 36 degC
+  expect_error: out_of_scope
+- id: X-5304-R2
+  title: Liquid saturated at the outlet
+  kind: reject
+  source: The equilibrium lies above the leaving gas.
+  inputs:
+    gas_flow: 20 kmol/h
+    gas_in: 0.8
+    gas_out: 0.02
+    equilibrium_in: 0
+    equilibrium_out: 0.03
+    mass_transfer_coefficient: 4 kmol/(m**2*h)
+    heat_of_absorption: 65 kJ/mol
+    heat_transfer_coefficient: 700 W/(m**2*K)
+    liquid_flow: 1500 kg/h
+    liquid_heat_capacity: 3.3 kJ/(kg*K)
+    liquid_in: 35 degC
+    liquid_out: 45 degC
+    water_in: 25 degC
+    water_out: 32 degC
+  expect_error: out_of_scope
+- id: X-5304-R3
+  title: Liquid carries all of the heat
+  kind: reject
+  source: 90 t/h that warm by 10 K take more than the heat of absorption.
+  inputs:
+    gas_flow: 20 kmol/h
+    gas_in: 0.8
+    gas_out: 0.02
+    equilibrium_in: 0
+    equilibrium_out: 0
+    mass_transfer_coefficient: 4 kmol/(m**2*h)
+    heat_of_absorption: 65 kJ/mol
+    heat_transfer_coefficient: 700 W/(m**2*K)
+    liquid_flow: 90000 kg/h
+    liquid_heat_capacity: 3.3 kJ/(kg*K)
+    liquid_in: 35 degC
+    liquid_out: 45 degC
+    water_in: 25 degC
+    water_out: 32 degC
+  expect_error: out_of_scope

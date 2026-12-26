@@ -1,0 +1,435 @@
+calculation: mechanical/X-2304
+cases:
+- id: X-2304-V1
+  title: Water with an azeotrope, wanted volatility 2
+  kind: cross_check
+  source: Bubble point and roots with scipy brentq on a fine grid, activity coefficients in matrix form with numpy.
+  inputs:
+    components:
+    - antoine_a: 7.11714
+      antoine_b: 1210.595
+      antoine_c: 229.664
+    - antoine_a: 8.08097
+      antoine_b: 1582.271
+      antoine_c: 239.726
+    - antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+    pairs:
+    - first: 1
+      second: 2
+      constant_ij: 0.35
+      constant_ji: 0.33
+      nonrandomness: 0.3
+    - first: 1
+      second: 3
+      constant_ij: 0.6
+      constant_ji: 1.4
+      nonrandomness: 0.3
+    - first: 2
+      second: 3
+      constant_ij: -0.4
+      constant_ji: 0.9
+      nonrandomness: 0.3
+    light_share: 0.5
+    solvent_fraction: 0.5
+    wanted_volatility: 2.0
+  expect:
+    no_warnings: true
+    results:
+      original_volatility:
+        value: 1.41033133
+        unit: '1'
+        rel_tol: 1.0e-06
+      volatility:
+        value: 2.55592381
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_volatility:
+        value: 4.48876173
+        unit: '1'
+        rel_tol: 1.0e-06
+      solvent_volatility:
+        value: 0.300225516
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature:
+        value: 63.066161
+        unit: degC
+        rel_tol: 1.0e-06
+      original_temperature:
+        value: 55.9667984
+        unit: degC
+        rel_tol: 1.0e-06
+      equal_solvent_1:
+        value: 0.168391079
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_solvent:
+        value: 0.304068089
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_ratio:
+        value: 0.436922181
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2304-V2
+  title: At the azeotrope itself
+  kind: cross_check
+  source: Bubble point and roots with scipy brentq on a fine grid, activity coefficients in matrix form with numpy.
+  inputs:
+    components:
+    - antoine_a: 7.11714
+      antoine_b: 1210.595
+      antoine_c: 229.664
+    - antoine_a: 8.08097
+      antoine_b: 1582.271
+      antoine_c: 239.726
+    - antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+    pairs:
+    - first: 1
+      second: 2
+      constant_ij: 0.35
+      constant_ji: 0.33
+      nonrandomness: 0.3
+    - first: 1
+      second: 3
+      constant_ij: 0.6
+      constant_ji: 1.4
+      nonrandomness: 0.3
+    - first: 2
+      second: 3
+      constant_ij: -0.4
+      constant_ji: 0.9
+      nonrandomness: 0.3
+    light_share: 0.8
+    solvent_fraction: 0.3
+    wanted_volatility: 1.5
+  expect:
+    no_warnings: true
+    results:
+      original_volatility:
+        value: 0.963010132
+        unit: '1'
+        rel_tol: 1.0e-06
+      volatility:
+        value: 1.52138204
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_volatility:
+        value: 4.48876173
+        unit: '1'
+        rel_tol: 1.0e-06
+      solvent_volatility:
+        value: 0.396982271
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature:
+        value: 58.9549862
+        unit: degC
+        rel_tol: 1.0e-06
+      original_temperature:
+        value: 55.1149299
+        unit: degC
+        rel_tol: 1.0e-06
+      equal_solvent:
+        value: 0.0251668315
+        unit: '1'
+        rel_tol: 1.0e-06
+      equal_solvent_1:
+        value: 0.168391079
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_solvent:
+        value: 0.290977236
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_ratio:
+        value: 0.410391951
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2304-V3
+  title: Wilson constants in vacuum
+  kind: cross_check
+  source: Bubble point and roots with scipy brentq on a fine grid, activity coefficients in matrix form with numpy.
+  inputs:
+    components:
+    - antoine_a: 7.11714
+      antoine_b: 1210.595
+      antoine_c: 229.664
+    - antoine_a: 8.08097
+      antoine_b: 1582.271
+      antoine_c: 239.726
+    - antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 60.0 kPa
+    pairs:
+    - first: 1
+      second: 2
+      constant_ij: 0.72
+      constant_ji: 0.7
+    - first: 1
+      second: 3
+      constant_ij: 0.16
+      constant_ji: 0.45
+    - first: 2
+      second: 3
+      constant_ij: 0.55
+      constant_ji: 0.95
+    model: wilson
+    light_share: 0.6
+    solvent_fraction: 0.4
+  expect:
+    no_warnings: true
+    results:
+      original_volatility:
+        value: 1.3902919
+        unit: '1'
+        rel_tol: 1.0e-06
+      volatility:
+        value: 2.1740361
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_volatility:
+        value: 6.4890403
+        unit: '1'
+        rel_tol: 1.0e-06
+      solvent_volatility:
+        value: 0.311013764
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature:
+        value: 46.6471057
+        unit: degC
+        rel_tol: 1.0e-06
+      original_temperature:
+        value: 41.9948465
+        unit: degC
+        rel_tol: 1.0e-06
+      equal_solvent_1:
+        value: 0.111931257
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2304-B1
+  title: Amount of solvent that does too little
+  kind: boundary
+  source: Bubble point and roots with scipy brentq on a fine grid, activity coefficients in matrix form with numpy.
+  inputs:
+    components:
+    - antoine_a: 7.11714
+      antoine_b: 1210.595
+      antoine_c: 229.664
+    - antoine_a: 8.08097
+      antoine_b: 1582.271
+      antoine_c: 239.726
+    - antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+    pairs:
+    - first: 1
+      second: 2
+      constant_ij: 0.35
+      constant_ji: 0.33
+      nonrandomness: 0.3
+    - first: 1
+      second: 3
+      constant_ij: 0.6
+      constant_ji: 1.4
+      nonrandomness: 0.3
+    - first: 2
+      second: 3
+      constant_ij: -0.4
+      constant_ji: 0.9
+      nonrandomness: 0.3
+    light_share: 0.8
+    solvent_fraction: 0.02
+  expect:
+    warnings:
+    - weak
+    results:
+      original_volatility:
+        value: 0.963010132
+        unit: '1'
+        rel_tol: 1.0e-06
+      volatility:
+        value: 0.992287658
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_volatility:
+        value: 4.48876173
+        unit: '1'
+        rel_tol: 1.0e-06
+      solvent_volatility:
+        value: 0.485079754
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature:
+        value: 55.3964938
+        unit: degC
+        rel_tol: 1.0e-06
+      original_temperature:
+        value: 55.1149299
+        unit: degC
+        rel_tol: 1.0e-06
+      equal_solvent:
+        value: 0.0251668315
+        unit: '1'
+        rel_tol: 1.0e-06
+      equal_solvent_1:
+        value: 0.168391079
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2304-B2
+  title: Volatility that is never reached
+  kind: boundary
+  source: Bubble point and roots with scipy brentq on a fine grid, activity coefficients in matrix form with numpy.
+  inputs:
+    components:
+    - antoine_a: 7.11714
+      antoine_b: 1210.595
+      antoine_c: 229.664
+    - antoine_a: 8.08097
+      antoine_b: 1582.271
+      antoine_c: 239.726
+    - antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+    pairs:
+    - first: 1
+      second: 2
+      constant_ij: 0.35
+      constant_ji: 0.33
+      nonrandomness: 0.3
+    - first: 1
+      second: 3
+      constant_ij: 0.6
+      constant_ji: 1.4
+      nonrandomness: 0.3
+    - first: 2
+      second: 3
+      constant_ij: -0.4
+      constant_ji: 0.9
+      nonrandomness: 0.3
+    light_share: 0.5
+    solvent_fraction: 0.5
+    wanted_volatility: 50.0
+  expect:
+    warnings:
+    - not_reached
+    results:
+      original_volatility:
+        value: 1.41033133
+        unit: '1'
+        rel_tol: 1.0e-06
+      volatility:
+        value: 2.55592381
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_volatility:
+        value: 4.48876173
+        unit: '1'
+        rel_tol: 1.0e-06
+      solvent_volatility:
+        value: 0.300225516
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature:
+        value: 63.066161
+        unit: degC
+        rel_tol: 1.0e-06
+      original_temperature:
+        value: 55.9667984
+        unit: degC
+        rel_tol: 1.0e-06
+      equal_solvent_1:
+        value: 0.168391079
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2304-R1
+  title: Pair given twice
+  kind: reject
+  source: 1-2 and 2-1 are the same pair.
+  inputs:
+    components:
+    - antoine_a: 7.11714
+      antoine_b: 1210.595
+      antoine_c: 229.664
+    - antoine_a: 8.08097
+      antoine_b: 1582.271
+      antoine_c: 239.726
+    - antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+    pairs:
+    - first: 1
+      second: 2
+      constant_ij: 0.35
+      constant_ji: 0.33
+      nonrandomness: 0.3
+    - first: 1
+      second: 3
+      constant_ij: 0.6
+      constant_ji: 1.4
+      nonrandomness: 0.3
+    - first: 2
+      second: 1
+      constant_ij: 0.1
+      constant_ji: 0.1
+      nonrandomness: 0.3
+    light_share: 0.5
+    solvent_fraction: 0.5
+  expect_error: invalid_value
+- id: X-2304-R2
+  title: Negative Wilson constant
+  kind: reject
+  source: Λ is positive by definition.
+  inputs:
+    components:
+    - antoine_a: 7.11714
+      antoine_b: 1210.595
+      antoine_c: 229.664
+    - antoine_a: 8.08097
+      antoine_b: 1582.271
+      antoine_c: 239.726
+    - antoine_a: 8.07131
+      antoine_b: 1730.63
+      antoine_c: 233.426
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    pressure: 101.325 kPa
+    pairs:
+    - first: 1
+      second: 2
+      constant_ij: -0.5
+      constant_ji: 0.7
+    model: wilson
+    light_share: 0.5
+    solvent_fraction: 0.5
+  expect_error: invalid_value
