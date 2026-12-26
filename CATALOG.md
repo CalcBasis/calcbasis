@@ -167665,7 +167665,7 @@ When to use: Aim for mode (f) or (k): two hinges per plane give a tough joint. I
 
 **Limitations**
 
-- EC5_SCOPE
+- Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.
 - The characteristic value follows the standard; the design value is k_mod times it over γ_M.
 - Nails need a penetration of at least 8 diameters, or 6 if they are not smooth.
 - Check splitting (mechanical/J-7210), spacing (J-7212) and the members on their own.
@@ -167736,7 +167736,7 @@ When to use: A plate slotted into the timber with dowels is the usual strong joi
 
 **Limitations**
 
-- EC5_SCOPE
+- Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.
 - The characteristic value follows the standard; the design value is k_mod times it over γ_M.
 - Check the steel plate on its own to EN 1993.
 - Near a loaded end the timber around the group can tear out: use mechanical/J-7211.
@@ -167801,7 +167801,7 @@ When to use: Take embedment and yield moment into mechanical/J-7201 or J-7202. T
 
 **Limitations**
 
-- EC5_SCOPE
+- Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.
 - Nails thicker than 8 mm follow the rules for bolts: mechanical/J-7206.
 - Species that split easily, such as fir and Douglas fir, need twice the thickness or wider edges before holes can be left out.
 - At least two nails are needed in a joint.
@@ -167872,7 +167872,7 @@ When to use: Smooth nails lose their grip as the timber dries, so use ring nails
 
 **Limitations**
 
-- EC5_SCOPE
+- Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.
 - Smooth nails may not carry a permanent or long-term pull.
 - Nails in end grain carry no pull at all.
 - Spacing and edges are the same as for shear: mechanical/J-7212.
@@ -167942,7 +167942,7 @@ When to use: Take one leg into mechanical/J-7201 as a round nail and multiply th
 
 **Limitations**
 
-- EC5_SCOPE
+- Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.
 - At least two staples are needed in a joint.
 - For boards take the embedment strength from mechanical/J-7203.
 
@@ -168012,7 +168012,7 @@ When to use: Take the results into mechanical/J-7201 or J-7202. Bolts in a long 
 
 **Limitations**
 
-- EC5_SCOPE
+- Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.
 - For plywood the embedment strength is 0.11·(1 - 0.01·d)·ρ_k, for particleboard and OSB 50·d^-0.6·t^0.2.
 - The axial capacity feeds the rope effect, of which bolts may use 25 % of the yield part.
 
@@ -168083,7 +168083,7 @@ When to use: Dowels of 8 to 16 mm in timber sides of at least 4 to 5 diameters r
 
 **Limitations**
 
-- EC5_SCOPE
+- Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.
 - The dowels fit tightly; holes in the timber are not larger than the dowel.
 - Check the plate to EN 1993, tear-out with mechanical/J-7211 and splitting with J-7210.
 - Other distances are in mechanical/J-7212.
@@ -168157,7 +168157,7 @@ When to use: For shear use the effective diameter from here in mechanical/J-7201
 
 **Limitations**
 
-- EC5_SCOPE
+- Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.
 - Without head_diameter the head counts as held by steel; without tension_capacity the steel is not checked.
 - Screws in compression can buckle; that is not covered.
 - A smooth shank that reaches at least 4 diameters into the member at the point may count with its own diameter in shear.
@@ -168220,7 +168220,7 @@ When to use: Hang loads from the upper part of the beam: the capacity rises stee
 
 **Limitations**
 
-- EC5_SCOPE
+- Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.
 - The formula does not see the length of the joint along the grain or a joint near the end of a beam. Take care there.
 
 **Methods and sources**
@@ -168287,7 +168287,7 @@ When to use: Tear-out matters for compact groups with many small fasteners near 
 
 **Limitations**
 
-- EC5_SCOPE
+- Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.
 - Annex A is informative; National Annexes can ask for another method.
 - The first areas follow the drawing in Figure A.1: with n fasteners in a row the length along one edge is n clear distances.
 
@@ -168337,12 +168337,17 @@ When to use: The end distance under load is the one that sets the size of most j
 
 **Formulas**
 
-- `nails, ρ_k ≤ 420: a_1 = (5 + 5·cos α)·d, from 5 mm (5 + 7·cos α)·d, a_2 = 5·d, a_3t = (10 + 5·cos α)·d, a_3c = 10·d, a_4t = (5 + 2·sin α)·d, from 5 mm (5 + 5·sin α)·d, a_4c = 5·d`
-- `nails, ρ_k > 420: 7 + 8·cos α, 7, 15 + 5·cos α, 15, 7 + 2·sin α or 7 + 5·sin α, 7`
-- `nails, predrilled: 4 + cos α, 3 + sin α, 7 + 5·cos α, 7, 3 + 2·sin α or 3 + 4·sin α, 3`
-- `bolts: 4 + cos α, 4, max(7·d, 80 mm), max(4, 1 + 6·sin α), max(3, 2 + 2·sin α), 3`
-- `dowels: 3 + 2·cos α, 3, max(7·d, 80 mm), max(a_3t·sin α, 3·d), max(3, 2 + 2·sin α), 3`
-- `screws under pull: 7, 5, end 10, edge 4`
+- `nails, ρ_k ≤ 420: a_1 = (5 + 5·cos α)·d, from 5 mm (5 + 7·cos α)·d, a_2 = 5·d`
+- `a_3t = (10 + 5·cos α)·d, a_3c = 10·d, a_4c = 5·d`
+- `a_4t = (5 + 2·sin α)·d, from 5 mm (5 + 5·sin α)·d`
+- `nails, ρ_k > 420: a_1 = (7 + 8·cos α)·d, a_2 = 7·d, a_3t = (15 + 5·cos α)·d`
+- `a_3c = 15·d, a_4t = (7 + 2·sin α)·d, from 5 mm (7 + 5·sin α)·d, a_4c = 7·d`
+- `nails, predrilled: a_1 = (4 + cos α)·d, a_2 = (3 + sin α)·d, a_3t = (7 + 5·cos α)·d`
+- `a_3c = 7·d, a_4t = (3 + 2·sin α)·d, from 5 mm (3 + 4·sin α)·d, a_4c = 3·d`
+- `bolts: a_1 = (4 + cos α)·d, a_2 = 4·d, a_3c = max(4, 1 + 6·sin α)·d`
+- `dowels: a_1 = (3 + 2·cos α)·d, a_2 = 3·d, a_3c = max(a_3t·sin α, 3·d)`
+- `both: a_3t = max(7·d, 80 mm), a_4t = max(3, 2 + 2·sin α)·d, a_4c = 3·d`
+- `screws under pull: a_1 = 7·d, a_2 = 5·d, ends 10·d, edges 4·d`
 
 **Assumptions**
 
@@ -168351,7 +168356,7 @@ When to use: The end distance under load is the one that sets the size of most j
 
 **Limitations**
 
-- EC5_SCOPE
+- Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.
 - Plywood has smaller edges for nails (8.3.1.3).
 - Timber above 500 kg/m³ always needs predrilled holes.
 
@@ -168416,7 +168421,7 @@ When to use: Bolts slip into contact first, so a truss with bolted joints can sa
 
 **Limitations**
 
-- EC5_SCOPE
+- Follows the first generation of Eurocode 5 with its amendment of 2008 and the values that it recommends. The National Annex of your country can set others, and later amendments and a second generation exist.
 - The density is the mean one here, not the characteristic one.
 - For members that creep differently k_def of the joint is 2·√(k_def,1·k_def,2).
 
