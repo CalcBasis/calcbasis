@@ -1,0 +1,133 @@
+calculation: mechanical/Y-1404
+cases:
+- id: Y-1404-V1
+  title: Indexable insert
+  kind: hand_calculation
+  source: 12/4 + 150/300 = 3.5 per edge; 15 min life at 2.4 min per piece gives 6 whole pieces; change 1 min at
+    60 per hour.
+  inputs:
+    tool_price: 12
+    edges: 4
+    holder_price: 150
+    holder_edges: 300
+    tool_life: 15 min
+    cutting_time: 2.4 min
+    change_time: 1 min
+    hourly_rate: 60
+  expect:
+    no_warnings: true
+    results:
+      edge_cost:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      pieces_per_edge:
+        value: 6.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_pieces_per_edge:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tool_cost:
+        value: 0.583333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      change_cost:
+        value: 0.166666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_cost:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1404-V2
+  title: Drill with 9 regrinds
+  kind: hand_calculation
+  source: (80 + 9·12)/10 = 18.8 per edge, 40 pieces.
+  inputs:
+    tool_price: 80
+    edges: 10
+    regrind_cost: 12
+    tool_life: 60 min
+    cutting_time: 1.5 min
+  expect:
+    no_warnings: true
+    results:
+      edge_cost:
+        value: 18.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_pieces_per_edge:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tool_cost:
+        value: 0.47
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_cost:
+        value: 0.47
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1404-B1
+  title: Exactly one piece
+  kind: boundary
+  source: Life and cutting time are equal.
+  inputs:
+    tool_price: 10
+    edges: 1
+    tool_life: 5 min
+    cutting_time: 5 min
+  expect:
+    no_warnings: true
+    results:
+      full_pieces_per_edge:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tool_cost:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1404-B2
+  title: Edge does not last
+  kind: boundary
+  source: A piece of 20 min takes two edges of 10 min.
+  inputs:
+    tool_price: 10
+    edges: 2
+    tool_life: 10 min
+    cutting_time: 20 min
+    change_time: 3 min
+    hourly_rate: 30
+  expect:
+    warnings:
+    - edge_change_in_cut
+    results:
+      full_pieces_per_edge:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      pieces_per_edge:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      tool_cost:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      change_cost:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1404-R1
+  title: Half an edge
+  kind: reject
+  source: The number of edges must be whole.
+  inputs:
+    tool_price: 10
+    edges: 2.5
+    tool_life: 10 min
+    cutting_time: 2 min
+  expect_error: out_of_scope

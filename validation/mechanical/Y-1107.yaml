@@ -1,0 +1,91 @@
+calculation: mechanical/Y-1107
+cases:
+- id: Y-1107-V1
+  title: 45° tool
+  kind: hand_calculation
+  source: Thickness 0.3·0.7071, width 4/0.7071; a thrust of 1000 N splits evenly.
+  inputs:
+    depth_of_cut: 4 mm
+    feed: 0.3 mm
+    edge_angle: 45 deg
+    thrust_force: 1000 N
+    wanted_thickness: 0.3 mm
+  expect:
+    no_warnings: true
+    results:
+      chip_thickness:
+        value: 0.212132034
+        unit: mm
+        rel_tol: 1.0e-06
+      chip_width:
+        value: 5.65685425
+        unit: mm
+        rel_tol: 1.0e-06
+      chip_area:
+        value: 1.2
+        unit: mm**2
+        rel_tol: 1.0e-06
+      feed_force:
+        value: 707.106781
+        unit: N
+        rel_tol: 1.0e-06
+      passive_force:
+        value: 707.106781
+        unit: N
+        rel_tol: 1.0e-06
+      feed_for_thickness:
+        value: 0.424264069
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-1107-V2
+  title: 30° tool
+  kind: hand_calculation
+  source: Half the feed as thickness, twice the depth as width.
+  inputs:
+    depth_of_cut: 2 mm
+    feed: 0.5 mm
+    edge_angle: 30 deg
+  expect:
+    no_warnings: true
+    results:
+      chip_thickness:
+        value: 0.25
+        unit: mm
+        rel_tol: 1.0e-06
+      chip_width:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-1107-B1
+  title: 90° tool
+  kind: boundary
+  source: No passive force.
+  inputs:
+    depth_of_cut: 2 mm
+    feed: 0.5 mm
+    edge_angle: 90 deg
+    thrust_force: 800 N
+  expect:
+    no_warnings: true
+    results:
+      passive_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      feed_force:
+        value: 800.0
+        unit: N
+        rel_tol: 1.0e-06
+      chip_thickness:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-1107-R1
+  title: More than 90°
+  kind: reject
+  source: Give the angle between edge and feed direction.
+  inputs:
+    depth_of_cut: 2 mm
+    feed: 0.5 mm
+    edge_angle: 95 deg
+  expect_error: out_of_scope

@@ -1,0 +1,153 @@
+calculation: mechanical/Y-2004
+cases:
+- id: Y-2004-V1
+  title: Chuck and centre
+  kind: cross_check
+  source: 'Shaft of 30 mm, 400 mm long, tool at 240 mm: 20 beam elements with the end in the chuck fixed and the
+    centre held.'
+  inputs:
+    support: chuck_and_centre
+    force: 300 N
+    diameter: 30 mm
+    length: 400 mm
+    position: 240 mm
+    elastic_modulus: 206 GPa
+    allowed_error: 0.02 mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.0229535834
+        unit: mm
+        rel_tol: 1.0e-06
+      diameter_error:
+        value: 0.0459071668
+        unit: mm
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 13069.8547
+        unit: N/mm
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 130.698547
+        unit: N
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 13.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2004-V2
+  title: Worst place found by search
+  kind: cross_check
+  source: The deflection under the tool is searched for its largest value along the shaft.
+  inputs:
+    support: chuck_and_centre
+    force: 300 N
+    diameter: 30 mm
+    length: 400 mm
+    elastic_modulus: 206 GPa
+  expect:
+    no_warnings: true
+    results:
+      largest_deflection:
+        value: 0.0230014436
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.0230014436
+        unit: mm
+        rel_tol: 1.0e-06
+      position:
+        value: 234.314575
+        unit: mm
+        rel_tol: 0.0001
+- id: Y-2004-V3
+  title: Tube between centres
+  kind: cross_check
+  source: Aluminium tube 40/30 mm, 600 mm long, tool at 150 mm; beam elements held at both ends.
+  inputs:
+    support: between_centres
+    force: 200 N
+    diameter: 40 mm
+    bore: 30 mm
+    length: 600 mm
+    position: 150 mm
+    elastic_modulus: 70 GPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.0841897168
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_deflection:
+        value: 0.149670608
+        unit: mm
+        rel_tol: 1.0e-06
+      worst_position:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2004-V4
+  title: Chuck alone
+  kind: hand_calculation
+  source: F·L³/(3·E·I) with 100 N, 20 mm and 100 mm.
+  inputs:
+    support: chuck
+    force: 100 N
+    diameter: 20 mm
+    length: 100 mm
+    elastic_modulus: 200 GPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.0212206591
+        unit: mm
+        rel_tol: 1.0e-06
+      position:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2004-B1
+  title: Short work
+  kind: boundary
+  source: 'Twice the diameter: a warning that bending is not all.'
+  inputs:
+    support: chuck
+    force: 100 N
+    diameter: 50 mm
+    length: 100 mm
+    elastic_modulus: 200 GPa
+  expect:
+    warnings:
+    - short_work
+    results:
+      deflection:
+        value: 0.000543248872
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2004-R1
+  title: Tool at the centre
+  kind: reject
+  source: There the work cannot bend.
+  inputs:
+    support: between_centres
+    force: 100 N
+    diameter: 20 mm
+    length: 300 mm
+    position: 300 mm
+    elastic_modulus: 200 GPa
+  expect_error: out_of_scope
+- id: Y-2004-R2
+  title: Bore as large as the work
+  kind: reject
+  source: No material is left.
+  inputs:
+    support: chuck
+    force: 100 N
+    diameter: 20 mm
+    bore: 20 mm
+    length: 300 mm
+    elastic_modulus: 200 GPa
+  expect_error: out_of_scope

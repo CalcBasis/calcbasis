@@ -1,0 +1,148 @@
+calculation: mechanical/Z-2006
+cases:
+- id: Z-2006-V1
+  title: Coal on 1200 mm at 3.15 m/s, 12 deg
+  kind: cross_check
+  source: Area by numerical integration, slope factor 0.93 of the code for 12 deg.
+  inputs:
+    belt_width: 1200 mm
+    trough_angle: 35 deg
+    surcharge_angle: 20 deg
+    centre_roll_length: 475 mm
+    bulk_density: 850 kg/m**3
+    speed: 3.15 m/s
+    slope: 12 deg
+    flow: 1100 t/h
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1460.23181
+        unit: t/h
+        rel_tol: 1.0e-06
+      volume_capacity:
+        value: 1717.91978
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      practical_capacity:
+        value: 1314.20863
+        unit: t/h
+        rel_tol: 1.0e-06
+      line_load:
+        value: 128.768237
+        unit: kg/m
+        rel_tol: 1.0e-06
+      slope_reduction:
+        value: 0.93
+        unit: '1'
+        rel_tol: 1.0e-06
+      filling:
+        value: 0.753305053
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_speed:
+        value: 2.63656768
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-2006-V2
+  title: Flow at 1 m/s and 1000 kg/m³
+  kind: published
+  source: 'IS 11592:2000 (Bureau of Indian Standards), table 7: 0.104 m³/s for 1000 mm, 30 deg and 20 deg, or 374.4
+    m³/h.'
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 30 deg
+    surcharge_angle: 20 deg
+    bulk_density: 1000 kg/m**3
+    speed: 1 m/s
+  expect:
+    no_warnings: true
+    results:
+      volume_capacity:
+        value: 374.4
+        unit: m**3/h
+        rel_tol: 0.01
+- id: Z-2006-V3
+  title: Narrow belt of 500 mm at 19 deg
+  kind: cross_check
+  source: Between 18 and 20 deg the slope factor is 0.83; narrow belts keep 25 % in reserve.
+  inputs:
+    belt_width: 500 mm
+    trough_angle: 30 deg
+    surcharge_angle: 20 deg
+    bulk_density: 1600 kg/m**3
+    speed: 1.6 m/s
+    slope: 19 deg
+  expect:
+    no_warnings: true
+    results:
+      slope_reduction:
+        value: 0.83
+        unit: '1'
+        rel_tol: 1.0e-06
+      practical_capacity:
+        value: 127.241527
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-2006-B1
+  title: Belt filled to the last bit of its reserve
+  kind: boundary
+  source: The flow is just above 90 % of the capacity.
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 35 deg
+    surcharge_angle: 20 deg
+    bulk_density: 1000 kg/m**3
+    speed: 1 m/s
+    flow: 379.888722 t/h
+  expect:
+    warnings:
+    - little_reserve
+    results:
+      filling:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-2006-B2
+  title: Overloaded belt
+  kind: boundary
+  source: The flow is above the capacity.
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 35 deg
+    surcharge_angle: 20 deg
+    bulk_density: 1000 kg/m**3
+    speed: 1 m/s
+    flow: 500 t/h
+  expect:
+    warnings:
+    - overloaded
+    results:
+      filling:
+        value: 1.25036615
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-2006-R1
+  title: Belt that holds nothing
+  kind: reject
+  source: A flat belt with a surcharge angle of zero.
+  inputs:
+    belt_width: 1000 mm
+    idler_set: flat
+    surcharge_angle: 0 deg
+    bulk_density: 1000 kg/m**3
+    speed: 1 m/s
+    flow: 1 t/h
+  expect_error: out_of_scope
+- id: Z-2006-R2
+  title: Too steep
+  kind: reject
+  source: The slope factors end at 30 deg.
+  inputs:
+    belt_width: 1000 mm
+    trough_angle: 35 deg
+    surcharge_angle: 20 deg
+    bulk_density: 1000 kg/m**3
+    speed: 1 m/s
+    slope: 35 deg
+  expect_error: out_of_scope

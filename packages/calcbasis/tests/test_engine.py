@@ -359,6 +359,18 @@ def test_displacement_per_revolution_is_the_volume(text):
     assert units.to_canonical(text, "cm**3/rev", param="d")[0] == pytest.approx(28.0)
 
 
+@pytest.mark.parametrize("text", ["0.2 mm/rev", "0.2 mm/r", "0.2 mm/turn", "0.2 mm/tooth", "0.2 mm/z", "0.2 mm"])
+def test_feed_per_revolution_or_tooth_is_a_length(text):
+    assert units.to_canonical(text, "mm", param="f")[0] == pytest.approx(0.2)
+
+
+def test_shop_unit_spellings():
+    assert units.convert(1.0, "ipr", "mm") == pytest.approx(25.4)
+    assert units.convert(0.01, "in/rev", "mm") == pytest.approx(0.254)
+    assert units.convert(100.0, "sfm", "m/min") == pytest.approx(30.48)
+    assert units.convert(10.0, "ipm", "mm/min") == pytest.approx(254.0)
+
+
 def test_hydraulic_unit_spellings():
     assert units.convert(1.0, "in3/rev", "cm**3/rev") == pytest.approx(16.387064)
     assert units.convert(1.0, "gpm", "L/min") == pytest.approx(3.785411784)

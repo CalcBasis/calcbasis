@@ -1,0 +1,144 @@
+calculation: mechanical/Y-2101
+cases:
+- id: Y-2101-V1
+  title: Side milling at a tenth of the diameter
+  kind: cross_check
+  source: The angle is found from the width, the mean of sin φ by integration. The largest thickness is 0.6 of the
+    feed.
+  inputs:
+    diameter: 20 mm
+    width_of_cut: 2 mm
+    position: side
+    teeth: 4
+    feed_per_tooth: 0.1 mm/tooth
+    wanted_largest_thickness: 0.1 mm
+    wanted_mean_thickness: 0.05 mm
+  expect:
+    warnings:
+    - cut_interrupted
+    results:
+      engagement_angle:
+        value: 36.8698976
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_ratio:
+        value: 0.310799775
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_thickness:
+        value: 0.06
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_thickness:
+        value: 0.0310799775
+        unit: mm
+        rel_tol: 1.0e-06
+      feed_for_largest:
+        value: 0.166666667
+        unit: mm
+        rel_tol: 1.0e-06
+      feed_for_mean:
+        value: 0.160875277
+        unit: mm
+        rel_tol: 1.0e-06
+      teeth_in_cut:
+        value: 0.409665529
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2101-V2
+  title: Face mill at 45°
+  kind: cross_check
+  source: Centred cut of 70 mm; both the arc and the 45° edge thin the chip.
+  inputs:
+    diameter: 100 mm
+    width_of_cut: 70 mm
+    position: centred
+    edge_angle: 45 deg
+    teeth: 7
+    feed_per_tooth: 0.3 mm
+  expect:
+    no_warnings: true
+    results:
+      engagement_angle:
+        value: 88.854008
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_thickness:
+        value: 0.212132034
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_thickness:
+        value: 0.191504905
+        unit: mm
+        rel_tol: 1.0e-06
+      teeth_in_cut:
+        value: 1.72771682
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2101-B1
+  title: Full slot
+  kind: boundary
+  source: 180°, mean thickness 2/π of the feed; side and centred agree.
+  inputs:
+    diameter: 10 mm
+    width_of_cut: 10 mm
+    position: side
+    teeth: 2
+    feed_per_tooth: 0.05 mm
+  expect:
+    no_warnings: true
+    results:
+      engagement_angle:
+        value: 180.0
+        unit: deg
+        rel_tol: 1.0e-06
+      mean_thickness:
+        value: 0.0318309886
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_thickness:
+        value: 0.05
+        unit: mm
+        rel_tol: 1.0e-06
+      teeth_in_cut:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2101-B2
+  title: Half the diameter
+  kind: boundary
+  source: '90°: the full feed is just reached.'
+  inputs:
+    diameter: 10 mm
+    width_of_cut: 5 mm
+    position: side
+    teeth: 4
+  expect:
+    no_warnings: true
+    results:
+      engagement_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      teeth_in_cut:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2101-R1
+  title: Wider than the cutter
+  kind: reject
+  source: This needs several paths.
+  inputs:
+    diameter: 10 mm
+    width_of_cut: 12 mm
+    position: side
+    teeth: 2
+  expect_error: out_of_scope

@@ -1,0 +1,104 @@
+calculation: mechanical/Y-2003
+cases:
+- id: Y-2003-V1
+  title: Facing to the centre
+  kind: cross_check
+  source: The time is the integral of dr/(f·n) over the radius with n limited to 2000 rpm.
+  inputs:
+    start_diameter: 200 mm
+    approach: 2 mm
+    feed_per_turn: 0.2 mm
+    cutting_speed: 180 m/min
+    highest_speed: 2000 rpm
+  expect:
+    no_warnings: true
+    results:
+      time_constant_speed:
+        value: 0.925476142
+        unit: min
+        rel_tol: 1.0e-06
+      time_constant_rpm:
+        value: 1.78023584
+        unit: min
+        rel_tol: 1.0e-06
+      limit_diameter:
+        value: 28.6478898
+        unit: mm
+        rel_tol: 1.0e-06
+      start_spindle_speed:
+        value: 286.478898
+        unit: rpm
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.480138461
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_cutting_speed:
+        value: 0.0
+        unit: m/min
+        abs_tol: 1.0e-06
+- id: Y-2003-V2
+  title: Ring, limit not reached
+  kind: cross_check
+  source: 'Down to 60 mm the spindle stays below 3000 rpm: the time follows the area of the ring.'
+  inputs:
+    start_diameter: 120 mm
+    end_diameter: 60 mm
+    feed_per_turn: 0.15 mm
+    cutting_speed: 150 m/min
+    highest_speed: 3000 rpm
+  expect:
+    no_warnings: true
+    results:
+      time_constant_speed:
+        value: 0.376991118
+        unit: min
+        rel_tol: 1.0e-06
+      time_constant_rpm:
+        value: 0.502654825
+        unit: min
+        rel_tol: 1.0e-06
+      end_cutting_speed:
+        value: 150.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2003-B1
+  title: Always at the highest speed
+  kind: boundary
+  source: '20 mm bar at 200 m/min with 2000 rpm: 10 mm at 200 mm/min take 0.05 min both ways.'
+  inputs:
+    start_diameter: 20 mm
+    feed_per_turn: 0.1 mm
+    cutting_speed: 200 m/min
+    highest_speed: 2000 rpm
+  expect:
+    warnings:
+    - speed_limited
+    results:
+      time_constant_speed:
+        value: 0.05
+        unit: min
+        rel_tol: 1.0e-06
+      time_constant_rpm:
+        value: 0.05
+        unit: min
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Y-2003-R1
+  title: Cut outwards
+  kind: reject
+  source: The cut must end at a smaller diameter.
+  inputs:
+    start_diameter: 60 mm
+    end_diameter: 120 mm
+    feed_per_turn: 0.15 mm
+    cutting_speed: 150 m/min
+    highest_speed: 3000 rpm
+  expect_error: out_of_scope

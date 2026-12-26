@@ -1,0 +1,163 @@
+calculation: mechanical/Y-2103
+cases:
+- id: Y-2103-V1
+  title: Face mill of 63 mm in steel
+  kind: cross_check
+  source: The work of a tooth is integrated over the arc with the thickness of each place; the value at the mean
+    thickness meets it within 1 %.
+  inputs:
+    unit_cutting_force: 1700 MPa
+    thickness_exponent: 0.25
+    diameter: 63 mm
+    teeth: 6
+    depth_of_cut: 3 mm
+    width_of_cut: 40 mm
+    position: centred
+    feed_per_tooth: 0.2 mm
+    cutting_speed: 200 m/min
+    efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 6.28662378
+        unit: kW
+        rel_tol: 0.01
+      torque:
+        value: 59.4085947
+        unit: N*m
+        rel_tol: 0.01
+      mean_force:
+        value: 1885.98713
+        unit: N
+        rel_tol: 0.01
+      peak_tooth_force:
+        value: 1525.25576
+        unit: N
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 145.513091
+        unit: cm**3/min
+        rel_tol: 1.0e-06
+      mean_thickness:
+        value: 0.18459523
+        unit: mm
+        rel_tol: 1.0e-06
+      specific_force:
+        value: 2593.54509
+        unit: MPa
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 7.86239088
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-2103-V2
+  title: Side milling with an end mill
+  kind: cross_check
+  source: Tenth of the diameter; the value at the mean thickness lies 4 % above the integral over the arc.
+  inputs:
+    unit_cutting_force: 1700 MPa
+    thickness_exponent: 0.25
+    diameter: 16 mm
+    teeth: 4
+    depth_of_cut: 16 mm
+    width_of_cut: 1.6 mm
+    position: side
+    feed_per_tooth: 0.12 mm
+    cutting_speed: 150 m/min
+  expect:
+    warnings:
+    - cut_interrupted
+    results:
+      power:
+        value: 2.27595151
+        unit: kW
+        rel_tol: 0.04
+      peak_tooth_force:
+        value: 3780.66569
+        unit: N
+        rel_tol: 1.0e-06
+      spindle_speed:
+        value: 2984.15518
+        unit: rpm
+        rel_tol: 1.0e-06
+      feed_rate:
+        value: 1432.39449
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: Y-2103-V3
+  title: Face mill of 250 mm at 45° in H13
+  kind: hand_calculation
+  source: Conditions of ISCAR's example (removal rate 413 cm³/min) with its k_c1 and m_c; power Q·k_c.
+  inputs:
+    unit_cutting_force: 2450 MPa
+    thickness_exponent: 0.23
+    diameter: 250 mm
+    teeth: 12
+    depth_of_cut: 5 mm
+    width_of_cut: 180 mm
+    position: centred
+    edge_angle: 45 deg
+    feed_per_tooth: 0.25 mm
+    cutting_speed: 120 m/min
+    rake_angle: 10 deg
+  expect:
+    no_warnings: true
+    results:
+      removal_rate:
+        value: 413.1
+        unit: cm**3/min
+        rel_tol: 0.002
+      specific_force:
+        value: 3368.98204
+        unit: MPa
+        rel_tol: 1.0e-06
+      power:
+        value: 23.1634143
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-2103-B1
+  title: Constant specific force
+  kind: boundary
+  source: 'With an exponent of 0 the mean thickness has no effect and the integral is exact: 2000 MPa in a full
+    slot.'
+  inputs:
+    unit_cutting_force: 2000 MPa
+    thickness_exponent: 0
+    diameter: 20 mm
+    teeth: 2
+    depth_of_cut: 5 mm
+    width_of_cut: 20 mm
+    position: side
+    feed_per_tooth: 0.1 mm
+    cutting_speed: 62.8318530718 m/min
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 0.666666667
+        unit: kW
+        rel_tol: 1.0e-06
+      peak_tooth_force:
+        value: 1000.0
+        unit: N
+        rel_tol: 1.0e-06
+      mean_force:
+        value: 636.619772
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-2103-R1
+  title: Wider than the cutter
+  kind: reject
+  source: This needs several paths.
+  inputs:
+    unit_cutting_force: 2000 MPa
+    thickness_exponent: 0.2
+    diameter: 20 mm
+    teeth: 2
+    depth_of_cut: 5 mm
+    width_of_cut: 21 mm
+    position: side
+    feed_per_tooth: 0.1 mm
+    cutting_speed: 60 m/min
+  expect_error: out_of_scope
