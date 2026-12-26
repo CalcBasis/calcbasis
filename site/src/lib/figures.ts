@@ -103,6 +103,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'tray-losses' | 'seal-pan' | 'thermosiphon-reboiler'
   | 'hollow-fiber'
   | 'froth-tray' | 'surface-shapes' | 'controlled-column'
   | 'enthalpy-diagram' | 'residue-triangle' | 'falling-film-tubes' | 'cooled-absorber'
@@ -16348,6 +16349,36 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'absorber-stripper', title: 'Where amine is lost',
     labels: { G: 'Q_g', y2: 'm_G', L: 'c_A' },
     caption: 'Vapour and droplets leave with the gas; heat and strong acids use up amine in the loop.',
+  },
+  'mechanical/X-2208': {
+    figure: 'batch-still', title: 'Still with a column on top',
+    labels: { W0: 'W_0', x0: 'x_F', xW: 'x_W', D: 'D', xD: 'x_D', R: 'R', N: 'N', V: 'V_b' },
+    caption: 'What hangs on the trays and in the drum at the end does not become distillate.',
+  },
+  'mechanical/X-3105': {
+    figure: 'tray-losses', title: 'Droplets go the wrong way',
+    labels: { up: 'ψ', E: 'E_M' },
+    caption: 'Droplets carry liquid from the lower tray, which holds less of the light component, to the tray above.',
+  },
+  'mechanical/X-3106': {
+    figure: 'tray-losses', title: 'Liquid falls through the holes',
+    labels: { down: 'w', E: 'E_M' },
+    caption: 'The liquid that falls near the inlet has not met the vapour of this tray.',
+  },
+  'mechanical/X-3107': {
+    figure: 'froth-tray', title: 'Liquid on its way to the weir',
+    labels: { L: 'Q_l', hF: 'h_F', V: 'Δ p_d' },
+    caption: 'The level is highest where the liquid comes in, so the least vapour passes there.',
+  },
+  'mechanical/X-3109': {
+    figure: 'seal-pan', title: 'Pan under the lowest downcomer',
+    labels: { Q: 'Q_l', hD: 'h_D', hP: 'h_P', hw: 'h_w', ha: 'h_a', dp: 'Δ p_T' },
+    caption: 'The pressure below the tray lifts the liquid in the downcomer above the level of the pan.',
+  },
+  'mechanical/X-7007': {
+    figure: 'thermosiphon-reboiler', title: 'Circulation without a pump',
+    labels: { mv: 'm_v', Hl: 'H_l', Lt: 'L_t', Hr: 'H_r', mc: 'm_c', ro: 'ρ_o' },
+    caption: 'The column of liquid is heavier than the mixture in the tubes. The difference drives the circulation.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

@@ -1,0 +1,253 @@
+calculation: mechanical/X-2208
+cases:
+- id: X-2208-V1
+  title: Six stages, 5 % hold-up
+  kind: cross_check
+  source: Inventory of the light component followed over the liquid left in the still (scipy solve_ivp); the distillate
+    is searched from the inventory at each step.
+  inputs:
+    relative_volatility: 2.5
+    stages: 6
+    reflux_ratio: 3
+    charge: 100 kmol
+    feed_fraction: 0.4
+    end_fraction: 0.1
+    tray_holdup: 0.6 kmol
+    drum_holdup: 2 kmol
+    boilup: 20 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      distillate:
+        value: 38.1316347
+        unit: kmol
+        rel_tol: 1.0e-06
+      mean_purity:
+        value: 0.856519914
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery:
+        value: 81.6512612
+        unit: '%'
+        rel_tol: 1.0e-06
+      start_purity:
+        value: 0.966766081
+        unit: '1'
+        rel_tol: 1.0e-07
+      start_still:
+        value: 0.377971658
+        unit: '1'
+        rel_tol: 1.0e-07
+      plain_distillate:
+        value: 38.8656619
+        unit: kmol
+        rel_tol: 1.0e-06
+      plain_purity:
+        value: 0.871889595
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_recovery:
+        value: 84.7164155
+        unit: '%'
+        rel_tol: 1.0e-06
+      held_share:
+        value: 5.0
+        unit: '%'
+        rel_tol: 1.0e-07
+      time:
+        value: 7.62632694
+        unit: h
+        rel_tol: 1.0e-06
+- id: X-2208-V2
+  title: Close boiling mixture
+  kind: cross_check
+  source: Inventory of the light component followed over the liquid left in the still (scipy solve_ivp); the distillate
+    is searched from the inventory at each step.
+  inputs:
+    relative_volatility: 1.6
+    stages: 15
+    reflux_ratio: 8
+    charge: 50 kmol
+    feed_fraction: 0.6
+    end_fraction: 0.2
+    tray_holdup: 0.2 kmol
+    drum_holdup: 1 kmol
+  expect:
+    no_warnings: true
+    results:
+      distillate:
+        value: 23.5867499
+        unit: kmol
+        rel_tol: 1.0e-06
+      mean_purity:
+        value: 0.986497644
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery:
+        value: 77.5609106
+        unit: '%'
+        rel_tol: 1.0e-06
+      start_purity:
+        value: 0.996756535
+        unit: '1'
+        rel_tol: 1.0e-07
+      start_still:
+        value: 0.573647588
+        unit: '1'
+        rel_tol: 1.0e-07
+      plain_distillate:
+        value: 25.3558785
+        unit: kmol
+        rel_tol: 1.0e-06
+      plain_purity:
+        value: 0.988771725
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_recovery:
+        value: 83.5705856
+        unit: '%'
+        rel_tol: 1.0e-06
+      held_share:
+        value: 7.6
+        unit: '%'
+        rel_tol: 1.0e-07
+- id: X-2208-B1
+  title: No hold-up
+  kind: boundary
+  source: Inventory of the light component followed over the liquid left in the still (scipy solve_ivp); the distillate
+    is searched from the inventory at each step. Both results are the same.
+  inputs:
+    relative_volatility: 2.5
+    stages: 6
+    reflux_ratio: 3
+    charge: 100 kmol
+    feed_fraction: 0.4
+    end_fraction: 0.1
+    tray_holdup: 0 kmol
+  expect:
+    results:
+      distillate:
+        value: 38.8656619
+        unit: kmol
+        rel_tol: 1.0e-06
+      mean_purity:
+        value: 0.871889595
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery:
+        value: 84.7164155
+        unit: '%'
+        rel_tol: 1.0e-06
+      start_purity:
+        value: 0.970868738
+        unit: '1'
+        rel_tol: 1.0e-07
+      start_still:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-07
+      plain_distillate:
+        value: 38.8656619
+        unit: kmol
+        rel_tol: 1.0e-06
+      plain_purity:
+        value: 0.871889595
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_recovery:
+        value: 84.7164155
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-2208-B2
+  title: Large hold-up
+  kind: boundary
+  source: Inventory of the light component followed over the liquid left in the still (scipy solve_ivp); the distillate
+    is searched from the inventory at each step.
+  inputs:
+    relative_volatility: 2.5
+    stages: 8
+    reflux_ratio: 3
+    charge: 100 kmol
+    feed_fraction: 0.4
+    end_fraction: 0.1
+    tray_holdup: 2 kmol
+    drum_holdup: 4 kmol
+  expect:
+    warnings:
+    - large_holdup
+    results:
+      distillate:
+        value: 36.0405552
+        unit: kmol
+        rel_tol: 1.0e-06
+      mean_purity:
+        value: 0.856681884
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery:
+        value: 77.1882268
+        unit: '%'
+        rel_tol: 1.0e-06
+      start_purity:
+        value: 0.982464883
+        unit: '1'
+        rel_tol: 1.0e-07
+      start_still:
+        value: 0.318853768
+        unit: '1'
+        rel_tol: 1.0e-07
+      plain_distillate:
+        value: 37.3336957
+        unit: kmol
+        rel_tol: 1.0e-06
+      plain_purity:
+        value: 0.903563629
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_recovery:
+        value: 84.3334239
+        unit: '%'
+        rel_tol: 1.0e-06
+      held_share:
+        value: 18.0
+        unit: '%'
+        rel_tol: 1.0e-07
+- id: X-2208-R1
+  title: End above the charge
+  kind: reject
+  source: The still only loses the light component.
+  inputs:
+    relative_volatility: 2.5
+    stages: 6
+    reflux_ratio: 3
+    charge: 100 kmol
+    feed_fraction: 0.4
+    end_fraction: 0.5
+    tray_holdup: 0.5 kmol
+  expect_error: invalid_value
+- id: X-2208-R2
+  title: Most of the charge in the column
+  kind: reject
+  source: Nothing left to boil.
+  inputs:
+    relative_volatility: 2.5
+    stages: 20
+    reflux_ratio: 3
+    charge: 100 kmol
+    feed_fraction: 0.4
+    end_fraction: 0.1
+    tray_holdup: 3 kmol
+  expect_error: out_of_scope
+- id: X-2208-R3
+  title: End reached by filling the column
+  kind: reject
+  source: The hold-up takes the light component before any distillate.
+  inputs:
+    relative_volatility: 2.5
+    stages: 10
+    reflux_ratio: 20
+    charge: 100 kmol
+    feed_fraction: 0.1
+    end_fraction: 0.095
+    tray_holdup: 1 kmol
+  expect_error: out_of_scope

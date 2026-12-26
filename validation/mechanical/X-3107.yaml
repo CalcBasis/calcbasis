@@ -1,0 +1,178 @@
+calculation: mechanical/X-3107
+cases:
+- id: X-3107-V1
+  title: Gradient given
+  kind: cross_check
+  source: Flow through all holes by quadrature along the path, the pressure loss searched with scipy brentq.
+  inputs:
+    clear_liquid: 50 mm
+    liquid_density: 800 kg/m**3
+    dry_loss: 400 Pa
+    gradient: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      level_drop:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-07
+      outlet_velocity:
+        value: 1.04826932
+        unit: '1'
+        rel_tol: 1.0e-06
+      tray_loss:
+        value: 792.586825
+        unit: Pa
+        rel_tol: 1.0e-07
+      gradient_ratio:
+        value: 0.196133
+        unit: '1'
+        rel_tol: 1.0e-07
+      inlet_velocity:
+        value: 0.950123973
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3107-V2
+  title: Gradient from the friction
+  kind: cross_check
+  source: Flow through all holes by quadrature along the path, the pressure loss searched with scipy brentq.
+  inputs:
+    clear_liquid: 60 mm
+    liquid_density: 700 kg/m**3
+    dry_loss: 350 Pa
+    liquid_flow: 150 m**3/h
+    flow_path: 1.8 m
+    flow_width: 2.4 m
+    froth_height: 200 mm
+    friction_factor: 0.25
+  expect:
+    no_warnings: true
+    results:
+      level_drop:
+        value: 22.4109963
+        unit: mm
+        rel_tol: 1.0e-07
+      outlet_velocity:
+        value: 1.10626324
+        unit: '1'
+        rel_tol: 1.0e-06
+      tray_loss:
+        value: 763.293844
+        unit: Pa
+        rel_tol: 1.0e-07
+      gradient_ratio:
+        value: 0.439553594
+        unit: '1'
+        rel_tol: 1.0e-07
+      inlet_velocity:
+        value: 0.885587239
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3107-B1
+  title: Uneven vapour
+  kind: boundary
+  source: Flow through all holes by quadrature along the path, the pressure loss searched with scipy brentq.
+  inputs:
+    clear_liquid: 60 mm
+    liquid_density: 900 kg/m**3
+    dry_loss: 200 Pa
+    gradient: 19 mm
+  expect:
+    warnings:
+    - uneven_vapor
+    results:
+      level_drop:
+        value: 19.0
+        unit: mm
+        rel_tol: 1.0e-07
+      outlet_velocity:
+        value: 1.19754137
+        unit: '1'
+        rel_tol: 1.0e-06
+      tray_loss:
+        value: 732.533308
+        unit: Pa
+        rel_tol: 1.0e-07
+      gradient_ratio:
+        value: 0.838468575
+        unit: '1'
+        rel_tol: 1.0e-07
+      inlet_velocity:
+        value: 0.771775067
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-3107-B2
+  title: Holes at the inlet without vapour
+  kind: boundary
+  source: Flow through all holes by quadrature along the path, the pressure loss searched with scipy brentq.
+  inputs:
+    clear_liquid: 80 mm
+    liquid_density: 1000 kg/m**3
+    dry_loss: 150 Pa
+    gradient: 60 mm
+  expect:
+    warnings:
+    - idle_holes
+    results:
+      level_drop:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-07
+      outlet_velocity:
+        value: 1.80533295
+        unit: '1'
+        rel_tol: 1.0e-06
+      tray_loss:
+        value: 979.216559
+        unit: Pa
+        rel_tol: 1.0e-07
+      gradient_ratio:
+        value: 3.92266
+        unit: '1'
+        rel_tol: 1.0e-07
+      idle_share:
+        value: 16.9128332
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-3107-B3
+  title: Level tray
+  kind: boundary
+  source: The vapour spreads evenly.
+  inputs:
+    clear_liquid: 50 mm
+    liquid_density: 800 kg/m**3
+    dry_loss: 400 Pa
+    gradient: 0 mm
+  expect:
+    results:
+      inlet_velocity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_velocity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tray_loss:
+        value: 792.266
+        unit: Pa
+        rel_tol: 1.0e-09
+- id: X-3107-R1
+  title: Gradient missing
+  kind: reject
+  source: Neither given nor to be worked out.
+  inputs:
+    clear_liquid: 50 mm
+    liquid_density: 800 kg/m**3
+    dry_loss: 400 Pa
+  expect_error: invalid_value
+- id: X-3107-R2
+  title: Level falls to the tray
+  kind: reject
+  source: Too much liquid.
+  inputs:
+    clear_liquid: 20 mm
+    liquid_density: 800 kg/m**3
+    dry_loss: 400 Pa
+    gradient: 60 mm
+  expect_error: out_of_scope
