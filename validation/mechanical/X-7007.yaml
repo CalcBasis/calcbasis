@@ -1,0 +1,202 @@
+calculation: mechanical/X-7007
+cases:
+- id: X-7007-V1
+  title: Hydrocarbon reboiler
+  kind: cross_check
+  source: Density of the mixture integrated along the tube, the vapour share searched with scipy brentq.
+  inputs:
+    vapor_flow: 10000 kg/h
+    liquid_density: 650 kg/m**3
+    vapor_density: 4 kg/m**3
+    liquid_head: 3 m
+    tube_length: 3 m
+    riser_height: 1 m
+    reference_flow: 100000 kg/h
+    inlet_loss: 3 kPa
+    tube_loss: 2 kPa
+    outlet_loss: 0.5 kPa
+  expect:
+    no_warnings: true
+    results:
+      vapor_share:
+        value: 16.6549215
+        unit: '%'
+        rel_tol: 1.0e-06
+      circulation:
+        value: 60042.3123
+        unit: kg/h
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 5.00423123
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_pressure:
+        value: 16.5280438
+        unit: kPa
+        rel_tol: 1.0e-06
+      outlet_density:
+        value: 23.2994132
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      void_share:
+        value: 97.0124747
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-7007-V2
+  title: Water near atmospheric pressure
+  kind: cross_check
+  source: Density of the mixture integrated along the tube, the vapour share searched with scipy brentq.
+  inputs:
+    vapor_flow: 5000 kg/h
+    liquid_density: 950 kg/m**3
+    vapor_density: 0.6 kg/m**3
+    liquid_head: 2.5 m
+    tube_length: 2.5 m
+    riser_height: 0.5 m
+    reference_flow: 100000 kg/h
+    inlet_loss: 2 kPa
+    tube_loss: 1 kPa
+    outlet_loss: 0.3 kPa
+  expect:
+    no_warnings: true
+    results:
+      vapor_share:
+        value: 14.1922429
+        unit: '%'
+        rel_tol: 1.0e-06
+      circulation:
+        value: 35230.5132
+        unit: kg/h
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 6.04610264
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_pressure:
+        value: 22.7081585
+        unit: kPa
+        rel_tol: 1.0e-06
+      outlet_density:
+        value: 4.21157928
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      void_share:
+        value: 99.6195935
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-7007-B1
+  title: High vapour share
+  kind: boundary
+  source: Density of the mixture integrated along the tube, the vapour share searched with scipy brentq.
+  inputs:
+    vapor_flow: 20000 kg/h
+    liquid_density: 650 kg/m**3
+    vapor_density: 20 kg/m**3
+    liquid_head: 3 m
+    tube_length: 3 m
+    riser_height: 1 m
+    reference_flow: 60000 kg/h
+    inlet_loss: 8 kPa
+    tube_loss: 4 kPa
+    outlet_loss: 1 kPa
+  expect:
+    warnings:
+    - high_vapor_share
+    results:
+      vapor_share:
+        value: 76.0672882
+        unit: '%'
+        rel_tol: 1.0e-06
+      circulation:
+        value: 26292.5109
+        unit: kg/h
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 0.314625543
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_pressure:
+        value: 16.2999153
+        unit: kPa
+        rel_tol: 1.0e-06
+      outlet_density:
+        value: 26.0404191
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      void_share:
+        value: 99.0412033
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-7007-B2
+  title: Low level
+  kind: boundary
+  source: Density of the mixture integrated along the tube, the vapour share searched with scipy brentq.
+  inputs:
+    vapor_flow: 3000 kg/h
+    liquid_density: 650 kg/m**3
+    vapor_density: 4 kg/m**3
+    liquid_head: 1.2 m
+    tube_length: 3 m
+    riser_height: 0 m
+    reference_flow: 100000 kg/h
+    inlet_loss: 3 kPa
+    tube_loss: 2 kPa
+  expect:
+    warnings:
+    - low_level
+    results:
+      vapor_share:
+        value: 6.5929847
+        unit: '%'
+        rel_tol: 1.0e-06
+      circulation:
+        value: 45502.9116
+        unit: kg/h
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 14.1676372
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_pressure:
+        value: 3.23987355
+        unit: kPa
+        rel_tol: 1.0e-06
+      outlet_density:
+        value: 55.8051511
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      void_share:
+        value: 91.9806268
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-7007-R1
+  title: Head too small
+  kind: reject
+  source: The friction of all vapour is above the head.
+  inputs:
+    vapor_flow: 200000 kg/h
+    liquid_density: 650 kg/m**3
+    vapor_density: 4 kg/m**3
+    liquid_head: 0.5 m
+    tube_length: 3 m
+    riser_height: 1 m
+    reference_flow: 50000 kg/h
+    inlet_loss: 30 kPa
+    tube_loss: 20 kPa
+    outlet_loss: 5 kPa
+  expect_error: out_of_scope
+- id: X-7007-R2
+  title: Densities swapped
+  kind: reject
+  source: No circulation upwards.
+  inputs:
+    vapor_flow: 1000 kg/h
+    liquid_density: 4 kg/m**3
+    vapor_density: 650 kg/m**3
+    liquid_head: 3 m
+    tube_length: 3 m
+    riser_height: 1 m
+    reference_flow: 100000 kg/h
+    inlet_loss: 3 kPa
+    tube_loss: 2 kPa
+  expect_error: invalid_value

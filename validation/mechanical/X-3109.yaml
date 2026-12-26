@@ -1,0 +1,272 @@
+calculation: mechanical/X-3109
+cases:
+- id: X-3109-V1
+  title: Hydrocarbon column
+  kind: cross_check
+  source: Heads searched from the flow equations; standstill as two equations for both levels.
+  inputs:
+    liquid_flow: 60 m**3/h
+    liquid_density: 750 kg/m**3
+    pressure_difference: 700 Pa
+    downcomer_area: 0.25 m**2
+    pan_area: 0.35 m**2
+    pan_weir_height: 120 mm
+    pan_weir_length: 1.4 m
+    gap: 60 mm
+    gap_length: 1.3 m
+    downcomer_height: 700 mm
+  expect:
+    no_warnings: true
+    results:
+      crest:
+        value: 34.7217757
+        unit: mm
+        rel_tol: 1.0e-06
+      gap_loss:
+        value: 6.46628916
+        unit: mm
+        rel_tol: 1.0e-06
+      pan_level:
+        value: 154.721776
+        unit: mm
+        rel_tol: 1.0e-06
+      downcomer_level:
+        value: 256.361578
+        unit: mm
+        rel_tol: 1.0e-06
+      downcomer_use:
+        value: 36.6230826
+        unit: '%'
+        rel_tol: 1.0e-06
+      standstill_level:
+        value: 80.3443695
+        unit: mm
+        rel_tol: 1.0e-06
+      seal:
+        value: 20.3443695
+        unit: mm
+        rel_tol: 1.0e-05
+      seal_pressure:
+        value: 1059.1182
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: X-3109-V2
+  title: Water, small column
+  kind: cross_check
+  source: Heads searched from the flow equations; standstill as two equations for both levels.
+  inputs:
+    liquid_flow: 20 m**3/h
+    liquid_density: 1000 kg/m**3
+    pressure_difference: 500 Pa
+    downcomer_area: 0.1 m**2
+    pan_area: 0.12 m**2
+    pan_weir_height: 100 mm
+    pan_weir_length: 0.8 m
+    gap: 40 mm
+    gap_length: 0.7 m
+    downcomer_height: 650 mm
+    discharge_coefficient: 0.62
+  expect:
+    no_warnings: true
+    results:
+      crest:
+        value: 24.2407725
+        unit: mm
+        rel_tol: 1.0e-06
+      gap_loss:
+        value: 5.22161536
+        unit: mm
+        rel_tol: 1.0e-06
+      pan_level:
+        value: 124.240773
+        unit: mm
+        rel_tol: 1.0e-06
+      downcomer_level:
+        value: 180.448199
+        unit: mm
+        rel_tol: 1.0e-06
+      downcomer_use:
+        value: 27.7612613
+        unit: '%'
+        rel_tol: 1.0e-06
+      standstill_level:
+        value: 76.8246315
+        unit: mm
+        rel_tol: 1.0e-06
+      seal:
+        value: 36.8246315
+        unit: mm
+        rel_tol: 1.0e-05
+      seal_pressure:
+        value: 1294.4778
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: X-3109-B1
+  title: Small pan loses its seal
+  kind: boundary
+  source: Heads searched from the flow equations; standstill as two equations for both levels.
+  inputs:
+    liquid_flow: 60 m**3/h
+    liquid_density: 750 kg/m**3
+    pressure_difference: 700 Pa
+    downcomer_area: 0.4 m**2
+    pan_area: 0.1 m**2
+    pan_weir_height: 90 mm
+    pan_weir_length: 1.4 m
+    gap: 60 mm
+    gap_length: 1.3 m
+    downcomer_height: 700 mm
+  expect:
+    warnings:
+    - seal_broken
+    results:
+      crest:
+        value: 34.7217757
+        unit: mm
+        rel_tol: 1.0e-06
+      gap_loss:
+        value: 6.46628916
+        unit: mm
+        rel_tol: 1.0e-06
+      pan_level:
+        value: 124.721776
+        unit: mm
+        rel_tol: 1.0e-06
+      downcomer_level:
+        value: 226.361578
+        unit: mm
+        rel_tol: 1.0e-06
+      downcomer_use:
+        value: 32.3373683
+        unit: '%'
+        rel_tol: 1.0e-06
+      standstill_level:
+        value: 13.8611894
+        unit: mm
+        rel_tol: 1.0e-06
+      seal:
+        value: -46.1388106
+        unit: mm
+        rel_tol: 1.0e-05
+      seal_pressure:
+        value: 275.812031
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: X-3109-B2
+  title: Downcomer more than half full
+  kind: boundary
+  source: Heads searched from the flow equations; standstill as two equations for both levels.
+  inputs:
+    liquid_flow: 150 m**3/h
+    liquid_density: 750 kg/m**3
+    pressure_difference: 900 Pa
+    downcomer_area: 0.25 m**2
+    pan_area: 0.35 m**2
+    pan_weir_height: 120 mm
+    pan_weir_length: 1.4 m
+    gap: 60 mm
+    gap_length: 1.3 m
+    downcomer_height: 600 mm
+  expect:
+    warnings:
+    - high_backup
+    results:
+      crest:
+        value: 63.9580577
+        unit: mm
+        rel_tol: 1.0e-06
+      gap_loss:
+        value: 40.4143073
+        unit: mm
+        rel_tol: 1.0e-06
+      pan_level:
+        value: 183.958058
+        unit: mm
+        rel_tol: 1.0e-06
+      downcomer_level:
+        value: 346.738311
+        unit: mm
+        rel_tol: 1.0e-06
+      downcomer_use:
+        value: 57.7897184
+        unit: '%'
+        rel_tol: 1.0e-06
+      standstill_level:
+        value: 69.0141894
+        unit: mm
+        rel_tol: 1.0e-06
+      seal:
+        value: 9.01418935
+        unit: mm
+        rel_tol: 1.0e-05
+      seal_pressure:
+        value: 1059.1182
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: X-3109-B3
+  title: Downcomer floods
+  kind: boundary
+  source: Heads searched from the flow equations; standstill as two equations for both levels.
+  inputs:
+    liquid_flow: 420 m**3/h
+    liquid_density: 750 kg/m**3
+    pressure_difference: 900 Pa
+    downcomer_area: 0.25 m**2
+    pan_area: 0.35 m**2
+    pan_weir_height: 120 mm
+    pan_weir_length: 1.4 m
+    gap: 60 mm
+    gap_length: 1.3 m
+    downcomer_height: 600 mm
+  expect:
+    warnings:
+    - downcomer_full
+    results:
+      crest:
+        value: 127.057592
+        unit: mm
+        rel_tol: 1.0e-06
+      gap_loss:
+        value: 316.848169
+        unit: mm
+        rel_tol: 1.0e-06
+      pan_level:
+        value: 247.057592
+        unit: mm
+        rel_tol: 1.0e-06
+      downcomer_level:
+        value: 686.271707
+        unit: mm
+        rel_tol: 1.0e-06
+      downcomer_use:
+        value: 114.378618
+        unit: '%'
+        rel_tol: 1.0e-06
+      standstill_level:
+        value: 69.0141894
+        unit: mm
+        rel_tol: 1.0e-06
+      seal:
+        value: 9.01418935
+        unit: mm
+        rel_tol: 1.0e-05
+      seal_pressure:
+        value: 1059.1182
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: X-3109-R1
+  title: Downcomer above the weir
+  kind: reject
+  source: Without a seal at all.
+  inputs:
+    liquid_flow: 60 m**3/h
+    liquid_density: 750 kg/m**3
+    pressure_difference: 700 Pa
+    downcomer_area: 0.25 m**2
+    pan_area: 0.35 m**2
+    pan_weir_height: 50 mm
+    pan_weir_length: 1.4 m
+    gap: 60 mm
+    gap_length: 1.3 m
+    downcomer_height: 700 mm
+  expect_error: invalid_value

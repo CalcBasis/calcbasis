@@ -875,7 +875,7 @@
     "distillation-methods": {
       "name": "Distillation methods",
       "name_zh": "精馏过程计算",
-      "description": "Columns and stills beyond the standard design: a first check if distillation is the right way, balances and feed condition, several feeds and side draws, stages in closed form, with heat balances and for traces, the reflux with the least cost, columns with one section, actual trays with the Murphree efficiency, the least reflux of an inflected equilibrium, partial condensers and cold reflux, the order of columns for a mixture, live steam, the products of an existing column, also tray by tray for several components, the split of a feed with many components, the least reflux with components between the keys, stages from the Gilliland chart, solvent swap, pressure swing, two columns with a decanter, extractive distillation with its solvent and the choice of it, residue curves of three components, reactive distillation in chemical equilibrium, distillation with steam or inert gas, in vacuum and in molecular stills, and batch stills and columns with their heat, time and yearly output, also at total reflux in cycles."
+      "description": "Columns and stills beyond the standard design: a first check if distillation is the right way, balances and feed condition, several feeds and side draws, stages in closed form, with heat balances and for traces, the reflux with the least cost, columns with one section, actual trays with the Murphree efficiency, the least reflux of an inflected equilibrium, partial condensers and cold reflux, the order of columns for a mixture, live steam, the products of an existing column, also tray by tray for several components, the split of a feed with many components, the least reflux with components between the keys, stages from the Gilliland chart, solvent swap, pressure swing, two columns with a decanter, extractive distillation with its solvent and the choice of it, residue curves of three components, reactive distillation in chemical equilibrium, distillation with steam or inert gas, in vacuum and in molecular stills, and batch stills and columns with their heat, time and yearly output, also at total reflux in cycles and with liquid held in the column."
     },
     "absorption-stripping": {
       "name": "Absorption and stripping",
@@ -890,7 +890,7 @@
     "column-energy": {
       "name": "Column tests and energy",
       "name_zh": "塔的标定与节能",
-      "description": "Condenser and reboiler duties, the heat balance of a whole column with feed preheating, the pressure that a coolant allows, two columns that share their heat, intermediate reboilers and condensers, a heat pump that compresses the overhead vapour, the load of the vacuum system, product lost at the vent, reflux by gravity, the least work of a separation with the thermodynamic efficiency of a column and the exergy losses of its parts, start-up time, the time constants of compositions and of the liquid on the trays, gains and the relative gain array for the control of both products, the evaluation of a test at total reflux, measured data fitted to the balances, products after a change of operation, heat spent on too much purity, the tray for temperature control, tray temperatures corrected for pressure, and fouling or flooding seen from the pressure loss."
+      "description": "Condenser and reboiler duties, the heat balance of a whole column with feed preheating, the pressure that a coolant allows, two columns that share their heat, intermediate reboilers and condensers, a heat pump that compresses the overhead vapour, the load of the vacuum system, product lost at the vent, reflux by gravity, the head of a thermosiphon reboiler, the least work of a separation with the thermodynamic efficiency of a column and the exergy losses of its parts, start-up time, the time constants of compositions and of the liquid on the trays, gains and the relative gain array for the control of both products, the evaluation of a test at total reflux, measured data fitted to the balances, products after a change of operation, heat spent on too much purity, the tray for temperature control, tray temperatures corrected for pressure, and fouling or flooding seen from the pressure loss."
     },
     "machine-selection": {
       "name": "Selection, power and test data of pumps and fans",
@@ -1504,7 +1504,7 @@
     }
   },
   "counts": {
-    "available": 5722,
+    "available": 5728,
     "hosted": 718,
     "planned": 0
   },
@@ -1666030,6 +1666030,327 @@
       "featured_case": "X-2207-V1"
     },
     {
+      "id": "mechanical/X-2208",
+      "name": "Batch distillation with liquid held in the column: loss of distillate",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Distillate of a batch column at constant reflux when liquid stays on the trays and in the reflux drum, compared with the same column without this hold-up.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "relative_volatility",
+          "description": "Relative volatility of the light to the heavy component.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "stages",
+          "description": "Ideal stages, with the still as one of them.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "reflux_ratio",
+          "description": "Reflux ratio, held constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "charge",
+          "description": "Liquid in the still at the start, before the column is filled.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_0",
+          "unit": "kmol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol"
+          },
+          "symbol_latex": "W_{0}"
+        },
+        {
+          "name": "feed_fraction",
+          "description": "Mole fraction of the light component in the charge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{F}"
+        },
+        {
+          "name": "end_fraction",
+          "description": "Mole fraction of the light component in the still at the end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{E}"
+        },
+        {
+          "name": "tray_holdup",
+          "description": "Liquid held on each ideal stage of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_S",
+          "unit": "kmol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kmol"
+          },
+          "symbol_latex": "H_{S}"
+        },
+        {
+          "name": "drum_holdup",
+          "description": "Liquid held in the condenser and the reflux drum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_D",
+          "unit": "kmol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kmol"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "left out",
+            "unit": "kmol"
+          },
+          "symbol_latex": "H_{D}"
+        },
+        {
+          "name": "boilup",
+          "description": "Vapour that rises from the still.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_b",
+          "unit": "kmol/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kmol/h"
+          },
+          "symbol_latex": "V_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "distillate",
+          "description": "Distillate taken off.",
+          "unit": "kmol",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "mean_purity",
+          "description": "Mean mole fraction of the light component in it.",
+          "unit": "1",
+          "symbol": "x_M",
+          "symbol_latex": "x_{M}"
+        },
+        {
+          "name": "recovery",
+          "description": "Light component of the charge found in the distillate.",
+          "unit": "%",
+          "symbol": "η_L",
+          "symbol_latex": "\\eta_L"
+        },
+        {
+          "name": "start_purity",
+          "description": "Mole fraction in the distillate at the start.",
+          "unit": "1",
+          "symbol": "x_D",
+          "symbol_latex": "x_D"
+        },
+        {
+          "name": "start_still",
+          "description": "Mole fraction in the still once the column is filled.",
+          "unit": "1",
+          "symbol": "x_W",
+          "symbol_latex": "x_{W}"
+        },
+        {
+          "name": "held_share",
+          "description": "Liquid held in the column over the charge.",
+          "unit": "%",
+          "symbol": "r_H",
+          "symbol_latex": "r_{H}"
+        },
+        {
+          "name": "plain_distillate",
+          "description": "Distillate without any hold-up, down to the same still.",
+          "unit": "kmol",
+          "symbol": "D_0",
+          "symbol_latex": "D_{0}"
+        },
+        {
+          "name": "plain_purity",
+          "description": "Mean mole fraction in it.",
+          "unit": "1",
+          "symbol": "x_P",
+          "symbol_latex": "x_{P}"
+        },
+        {
+          "name": "plain_recovery",
+          "description": "Light component found in it.",
+          "unit": "%",
+          "symbol": "η_0",
+          "symbol_latex": "\\eta_0"
+        },
+        {
+          "name": "time",
+          "description": "Time to take off the distillate.",
+          "unit": "h",
+          "symbol": "t",
+          "symbol_latex": "t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "y_(j+1) = R/(R + 1)·x_j + x_D/(R + 1), y_j = α·x_j/[1 + (α − 1)·x_j]",
+          "latex": "y_{j+1} = \\frac{R}{R + 1} x_j + \\frac{x_D}{R + 1}, \\quad y_j = \\frac{\\alpha x_j}{1 + (\\alpha - 1) x_j}"
+        },
+        {
+          "text": "W·x_W + H_S·Σx_j + H_D·x_D = W_0·x_F at the start, W = W_0 − (N − 1)·H_S − H_D",
+          "latex": "\\begin{gathered} W x_W + H_S \\sum_j x_j + H_D x_D = W_0 x_F \\text{ at the start} \\\\ W = W_0 - (N - 1) H_S - H_D \\end{gathered}"
+        },
+        {
+          "text": "d(W·x_W + H_S·Σx_j + H_D·x_D) = x_D·dW",
+          "latex": "d \\left( W x_W + H_S \\sum_j x_j + H_D x_D \\right) = x_D \\, dW"
+        },
+        {
+          "text": "D = W_start − W_end, t = (R + 1)·D/V_b",
+          "latex": "D = W_1 - W_2, \\quad t = \\frac{(R + 1) D}{V_b}"
+        },
+        {
+          "text": "η_L = 100·D·x_M/(W_0·x_F)",
+          "latex": "\\eta_L = 100 \\frac{D x_M}{W_0 x_F}"
+        }
+      ],
+      "assumptions": [
+        "The liquid held on each stage and in the drum stays constant. The stages follow the change of the still without delay.",
+        "The column starts with the profile of the chosen reflux. The liquid held at the end drains back and is not distillate."
+      ],
+      "limitations": [
+        "Large hold-ups also delay the change of the compositions, which smooths the end of a cut. For more than a tenth of the charge simulate the column in time.",
+        "Vapour hold-up is left out."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of a batch column",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of the still over a small amount distilled, dW·x_D = d(W·x_W), and the operating line stepped down stage by stage. The integrals are taken numerically with Gauss points."
+        },
+        {
+          "title": "Batch column with constant hold-up",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balance of the light component over still, trays and drum with the profile of the running reflux, integrated in steps."
+        }
+      ],
+      "related": [
+        "mechanical/X-2201",
+        "mechanical/X-2204",
+        "mechanical/X-2205",
+        "mechanical/X-7305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/X-2208.yaml"
+      },
+      "name_zh": "塔内持液量对间歇精馏的影响",
+      "keywords": [
+        "batch distillation holdup",
+        "column holdup batch",
+        "tray holdup effect",
+        "batch still liquid on trays",
+        "间歇精馏 持液量",
+        "塔内持液",
+        "持液 影响 间歇",
+        "回流罐 持液",
+        "间歇塔 收率",
+        "batch column liquid holdup loss",
+        "small charge tall batch column",
+        "tray and drum holdup batch",
+        "间歇塔 持液 收率",
+        "塔板 持液 间歇蒸馏"
+      ],
+      "group": "distillation-methods",
+      "slug": "x-2208-batch-holdup",
+      "guidance": "Use this for small batches in a tall column. Without hold-up mechanical/X-2201 gives the plain batch column.",
+      "updated": "2026-12-26T11:22:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 662,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/662"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-2208-V1"
+    },
+    {
       "id": "mechanical/X-2210",
       "name": "Batch column: product per year, batches and boil-up needed",
       "version": "1.0.0",
@@ -1671417,6 +1671738,694 @@
       "featured_case": "X-3103-V1"
     },
     {
+      "id": "mechanical/X-3105",
+      "name": "Tray efficiency with entrainment: how much liquid carried upwards costs",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Murphree efficiency that is left when the vapour carries liquid to the tray above, after Colburn and for a sloping operating line, with the extra trays this needs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dry_efficiency",
+          "description": "Murphree efficiency of the tray for the vapour without this loss.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_M",
+          "unit": "%",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 150.0,
+            "unit": "%"
+          },
+          "symbol_latex": "E_{M}"
+        },
+        {
+          "name": "entrainment",
+          "description": "Liquid carried upwards over all liquid that flows down from the tray, the carried part included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "stripping_factor",
+          "description": "Slope of the equilibrium line times vapour over liquid, m·V/L.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "mean of a whole column",
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "trays",
+          "description": "Trays needed without entrainment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{T}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wet_efficiency",
+          "description": "Murphree efficiency with entrainment.",
+          "unit": "%",
+          "symbol": "E_W",
+          "symbol_latex": "E_{W}"
+        },
+        {
+          "name": "colburn_efficiency",
+          "description": "Value of the equation of Colburn, for λ = 1.",
+          "unit": "%",
+          "symbol": "E_C",
+          "symbol_latex": "E_{C}"
+        },
+        {
+          "name": "loss",
+          "description": "Efficiency lost.",
+          "unit": "%",
+          "symbol": "δ_E",
+          "symbol_latex": "\\delta_{E}"
+        },
+        {
+          "name": "carried_ratio",
+          "description": "Liquid carried upwards over the net liquid flow of the column.",
+          "unit": "1",
+          "symbol": "r_E",
+          "symbol_latex": "r_{E}"
+        },
+        {
+          "name": "trays_needed",
+          "description": "Trays needed with entrainment.",
+          "unit": "1",
+          "symbol": "N_W",
+          "symbol_latex": "N_{W}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "r_E = ψ/(1 − ψ)",
+          "latex": "r_E = \\frac{\\psi}{1 - \\psi}"
+        },
+        {
+          "text": "E_C = E/(1 + r_E·E), E = E_M/100",
+          "latex": "E_C = \\frac{E}{1 + r_E E}, \\quad E = \\frac{E_M}{100}"
+        },
+        {
+          "text": "E·λ·g/(g − 1 + E) = (1 + r_E)·g − r_E",
+          "latex": "\\frac{E \\lambda g}{g - 1 + E} = (1 + r_E) g - r_E"
+        },
+        {
+          "text": "E_W = 100·(g − 1)/(λ − 1); for λ = 1: E_W = 100·E_C",
+          "latex": "E_W = 100 \\frac{g - 1}{\\lambda - 1}, \\quad \\lambda = 1: \\ E_W = 100 E_C"
+        },
+        {
+          "text": "δ_E = 100·(1 − E_W/E_M), N_W = N_T·ln[1 + E·(λ − 1)]/ln g; for λ = 1: N_T·E_M/E_W",
+          "latex": "\\delta_E = 100 \\left( 1 - \\frac{E_W}{E_M} \\right), \\quad N_W = N_T \\frac{\\ln \\left[ 1 + E (\\lambda - 1) \\right]}{\\ln g}"
+        }
+      ],
+      "assumptions": [
+        "Equilibrium line and operating line are straight. The liquid on a tray is mixed and droplets have its composition.",
+        "g is the factor by which the distance of the vapour from the point where both lines meet changes from tray to tray."
+      ],
+      "limitations": [
+        "The entrainment itself comes from mechanical/S-4006. Above ψ = 0.1 trays are usually called entrained: enlarge the column.",
+        "Droplets that carry colour or salts upwards spoil a product long before the efficiency suffers."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Tray balance with liquid carried to the tray above",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Solution of the balance for straight lines; for λ = 1 it becomes the equation that A. P. Colburn gave in 1936."
+        }
+      ],
+      "related": [
+        "mechanical/S-4006",
+        "mechanical/X-3203",
+        "mechanical/X-3106",
+        "mechanical/S-4010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-3105.yaml"
+      },
+      "name_zh": "雾沫夹带对板效率的折减（Colburn）",
+      "keywords": [
+        "entrainment efficiency",
+        "Colburn entrainment",
+        "wet Murphree efficiency",
+        "fractional entrainment effect",
+        "雾沫夹带 板效率",
+        "夹带 效率 折减",
+        "湿板效率",
+        "液沫夹带 影响",
+        "Colburn 夹带",
+        "wet tray efficiency",
+        "Colburn 1936 entrainment correction",
+        "Murphree efficiency entrained liquid",
+        "湿板 默弗里效率",
+        "夹带 塔板数 增加"
+      ],
+      "group": "tray-columns",
+      "slug": "x-3105-entrainment-efficiency",
+      "guidance": "Use this after mechanical/S-4006 has given the entrainment. The liquid that falls the other way is mechanical/X-3106.",
+      "updated": "2026-12-26T11:22:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 662,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/662"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-3105-V1"
+    },
+    {
+      "id": "mechanical/X-3106",
+      "name": "Tray efficiency with weeping: liquid that falls through the holes unused",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Murphree efficiency that is left when a part of the liquid falls through the holes near the inlet and misses the contact with the vapour, with the extra trays this needs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dry_efficiency",
+          "description": "Murphree efficiency of the tray for the vapour without this loss.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_M",
+          "unit": "%",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 150.0,
+            "unit": "%"
+          },
+          "symbol_latex": "E_{M}"
+        },
+        {
+          "name": "weeping",
+          "description": "Liquid that falls through without contact over the liquid that reaches the tray.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "stripping_factor",
+          "description": "Slope of the equilibrium line times vapour over liquid, m·V/L.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "mean of a whole column",
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "trays",
+          "description": "Trays needed without weeping.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{T}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wet_efficiency",
+          "description": "Murphree efficiency of the tray with weeping, for the liquid that leaves it in all.",
+          "unit": "%",
+          "symbol": "E_W",
+          "symbol_latex": "E_{W}"
+        },
+        {
+          "name": "loss",
+          "description": "Efficiency lost.",
+          "unit": "%",
+          "symbol": "δ_E",
+          "symbol_latex": "\\delta_{E}"
+        },
+        {
+          "name": "gain",
+          "description": "Factor of the distance from tray to tray.",
+          "unit": "1",
+          "symbol": "g",
+          "symbol_latex": "g"
+        },
+        {
+          "name": "trays_needed",
+          "description": "Trays needed with weeping.",
+          "unit": "1",
+          "symbol": "N_W",
+          "symbol_latex": "N_{W}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Λ = λ/(1 − w), E = E_M/100",
+          "latex": "\\Lambda = \\frac{\\lambda}{1 - w}, \\quad E = \\frac{E_M}{100}"
+        },
+        {
+          "text": "g = (1 − E + E·Λ)/(1 + w·E·Λ)",
+          "latex": "g = \\frac{1 - E + E \\Lambda}{1 + w E \\Lambda}"
+        },
+        {
+          "text": "E_W = 100·(g − 1)/(λ − 1); for λ = 1: E_W = 100·E·(1 − w)/(1 − w + w·E)",
+          "latex": "E_W = 100 \\frac{g - 1}{\\lambda - 1}, \\quad \\lambda = 1: \\ E_W = 100 \\frac{E (1 - w)}{1 - w + w E}"
+        },
+        {
+          "text": "δ_E = 100·(1 − E_W/E_M)",
+          "latex": "\\delta_E = 100 \\left( 1 - \\frac{E_W}{E_M} \\right)"
+        },
+        {
+          "text": "N_W = N_T·ln[1 + E·(λ − 1)]/ln g; for λ = 1: N_T·E_M/E_W",
+          "latex": "N_W = N_T \\frac{\\ln \\left[ 1 + E (\\lambda - 1) \\right]}{\\ln g}, \\quad \\lambda = 1: \\ N_W = N_T \\frac{E_M}{E_W}"
+        }
+      ],
+      "assumptions": [
+        "The liquid that weeps falls close to the inlet of the tray and takes no part there. It mixes with the rest before the next tray.",
+        "Equilibrium line and operating line are straight, and the liquid that stays on the tray is mixed."
+      ],
+      "limitations": [
+        "This is the worst place for weeping. Liquid that falls near the outlet weir has already met the vapour and costs little.",
+        "The vapour velocity at which weeping starts comes from mechanical/S-4005. The share that weeps must be measured or estimated."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Tray balance with liquid that bypasses the contact",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balance of the vapour with the share 1 − w of the liquid, then mixing of both parts, for straight lines."
+        }
+      ],
+      "related": [
+        "mechanical/S-4005",
+        "mechanical/X-3105",
+        "mechanical/X-3107",
+        "mechanical/S-4010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-3106.yaml"
+      },
+      "name_zh": "漏液对板效率的折减",
+      "keywords": [
+        "weeping efficiency",
+        "weeping effect tray efficiency",
+        "leaking tray",
+        "dumping tray",
+        "liquid bypass tray",
+        "漏液 板效率",
+        "漏液 效率 折减",
+        "塔板漏液 影响",
+        "筛板 漏液 损失",
+        "液体短路 塔板",
+        "weeping loss of efficiency",
+        "leaking sieve tray trays needed",
+        "liquid falls through holes efficiency",
+        "漏液率 效率",
+        "塔板 漏液 塔板数",
+        "筛板 漏液 板效率 降低"
+      ],
+      "group": "tray-columns",
+      "slug": "x-3106-weeping-efficiency",
+      "guidance": "Use this when a sieve tray runs near its weep point, which mechanical/S-4005 gives.",
+      "updated": "2026-12-26T11:22:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 662,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/662"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-3106-V1"
+    },
+    {
+      "id": "mechanical/X-3107",
+      "name": "Liquid gradient on a tray and the uneven vapour flow that it causes",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fall of the liquid level from inlet to outlet of a tray, and the vapour velocity through the holes at both ends that follows because all holes see the same pressure loss.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "clear_liquid",
+          "description": "Clear liquid on the tray, mean value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_L"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "dry_loss",
+          "description": "Pressure loss of the dry tray at the mean vapour velocity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_d",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p_d"
+        },
+        {
+          "name": "gradient",
+          "description": "Fall of the level from inlet to outlet, as clear liquid, if it is known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_{G}"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow over the tray.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "flow_path",
+          "description": "Length of the flow path between inlet and weir.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z_{L}"
+        },
+        {
+          "name": "flow_width",
+          "description": "Mean width of the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "froth_height",
+          "description": "Height of the froth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_F",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{F}"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Friction factor of the froth on the tray, for the equation given here.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "level_drop",
+          "description": "Fall of the liquid level.",
+          "unit": "mm",
+          "symbol": "Δ_h",
+          "symbol_latex": "\\Delta_{h}"
+        },
+        {
+          "name": "inlet_velocity",
+          "description": "Vapour velocity through the holes at the liquid inlet over the mean.",
+          "unit": "1",
+          "symbol": "r_1",
+          "symbol_latex": "r_1"
+        },
+        {
+          "name": "outlet_velocity",
+          "description": "Vapour velocity through the holes at the weir over the mean.",
+          "unit": "1",
+          "symbol": "r_2",
+          "symbol_latex": "r_2"
+        },
+        {
+          "name": "idle_share",
+          "description": "Part of the flow path whose holes pass no vapour.",
+          "unit": "%",
+          "symbol": "s_0",
+          "symbol_latex": "s_{0}"
+        },
+        {
+          "name": "tray_loss",
+          "description": "Pressure loss of the tray with its liquid.",
+          "unit": "Pa",
+          "symbol": "Δp_T",
+          "symbol_latex": "\\Delta p_T"
+        },
+        {
+          "name": "gradient_ratio",
+          "description": "Level drop as pressure over the dry loss.",
+          "unit": "1",
+          "symbol": "r_G",
+          "symbol_latex": "r_{G}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "u = Q_l/(b·h_L), R_h = b·h_F/(b + 2·h_F), Δ_h = f·u²·z_L/(g·R_h)",
+          "latex": "u = \\frac{Q_l}{b h_L}, \\quad R_h = \\frac{b h_F}{b + 2 h_F}, \\quad \\Delta_h = \\frac{f u^2 z_L}{g R_h}"
+        },
+        {
+          "text": "h(s) = h_L + Δ_h·(1/2 − s), s from 0 at the inlet to 1 at the weir",
+          "latex": "h(s) = h_L + \\Delta_h \\left( \\frac{1}{2} - s \\right)"
+        },
+        {
+          "text": "v(s) = √{[Δp_T − ρ_l·g·h(s)]/Δp_d}, 0 where the liquid weighs more",
+          "latex": "v(s) = \\sqrt{\\frac{\\Delta p_T - \\rho_l g h(s)}{\\Delta p_d}} \\text{ or } 0"
+        },
+        {
+          "text": "∫₀¹ v(s) ds = 1 gives Δp_T",
+          "latex": "\\int_0^1 v(s) \\, ds = 1"
+        },
+        {
+          "text": "r_1 = v(0), r_2 = v(1), r_G = ρ_l·g·Δ_h/Δp_d",
+          "latex": "r_1 = v(0), \\quad r_2 = v(1), \\quad r_G = \\frac{\\rho_l g \\Delta_h}{\\Delta p_d}"
+        }
+      ],
+      "assumptions": [
+        "The level falls in a straight line. The pressure is the same everywhere above and below the tray.",
+        "The dry loss grows with the square of the velocity. The pressure to form bubbles is left out."
+      ],
+      "limitations": [
+        "On sieve trays the gradient is mostly small; it matters on wide trays, with much liquid and with bubble caps.",
+        "The friction factor of a froth is far above that of clear water. Take it from tests on the same kind of tray, together with the same equation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Level drop and share of the vapour",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Friction of the froth against its weight, then equal pressure loss through all holes along the flow path."
+        }
+      ],
+      "related": [
+        "mechanical/S-4004",
+        "mechanical/S-4005",
+        "mechanical/X-3103",
+        "mechanical/X-3304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-3107.yaml"
+      },
+      "name_zh": "塔板液面落差与气体分布不均",
+      "keywords": [
+        "hydraulic gradient tray",
+        "liquid gradient sieve tray",
+        "vapour maldistribution tray",
+        "bubble cap gradient",
+        "液面落差",
+        "塔板 液面落差",
+        "气体分布不均 塔板",
+        "液面梯度",
+        "塔板 水力坡度",
+        "liquid level drop across a tray",
+        "uneven vapour through tray holes",
+        "bubble cap tray gradient",
+        "液面落差 筛孔",
+        "塔板 进口 漏液 落差"
+      ],
+      "group": "tray-columns",
+      "slug": "x-3107-hydraulic-gradient",
+      "guidance": "Use this for wide trays with much liquid. If the holes at the inlet pass no vapour, take two passes with mechanical/X-3304.",
+      "updated": "2026-12-26T11:22:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 662,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/662"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-3107-V1"
+    },
+    {
       "id": "mechanical/X-3108",
       "name": "Gap under the downcomer of a tray: velocity, head loss and seal",
       "version": "1.0.0",
@@ -1671655,6 +1672664,341 @@
         }
       ],
       "featured_case": "X-3108-V1"
+    },
+    {
+      "id": "mechanical/X-3109",
+      "name": "Seal pan of the lowest downcomer: levels in service and seal at standstill",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Liquid level in the seal pan and in the lowest downcomer against the higher pressure below the bottom tray, and whether the pan still seals when the liquid stops.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow through the downcomer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "pressure_difference",
+          "description": "Pressure below the bottom tray over that above it (loss of this tray).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_T",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p_T"
+        },
+        {
+          "name": "downcomer_area",
+          "description": "Cross-section of the downcomer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_d",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_d"
+        },
+        {
+          "name": "pan_area",
+          "description": "Surface of the pan outside the downcomer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_p",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_p"
+        },
+        {
+          "name": "pan_weir_height",
+          "description": "Height of the weir of the pan above its floor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "pan_weir_length",
+          "description": "Length of this weir.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_w"
+        },
+        {
+          "name": "gap",
+          "description": "Gap between the floor of the pan and the lower edge of the downcomer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_a"
+        },
+        {
+          "name": "gap_length",
+          "description": "Length of the lower edge that the liquid passes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_a"
+        },
+        {
+          "name": "downcomer_height",
+          "description": "Height from the floor of the pan to the top of the outlet weir of the bottom tray.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H_d"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient of the gap.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999999,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.6,
+            "reason": "sharp edge",
+            "unit": "1"
+          },
+          "symbol_latex": "C_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "crest",
+          "description": "Liquid over the weir of the pan.",
+          "unit": "mm",
+          "symbol": "h_c",
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "gap_loss",
+          "description": "Head lost in the gap.",
+          "unit": "mm",
+          "symbol": "h_g",
+          "symbol_latex": "h_g"
+        },
+        {
+          "name": "pan_level",
+          "description": "Level in the pan above its floor.",
+          "unit": "mm",
+          "symbol": "h_P",
+          "symbol_latex": "h_{P}"
+        },
+        {
+          "name": "downcomer_level",
+          "description": "Clear liquid in the downcomer above the floor of the pan.",
+          "unit": "mm",
+          "symbol": "h_D",
+          "symbol_latex": "h_{D}"
+        },
+        {
+          "name": "downcomer_use",
+          "description": "This level over the height of the downcomer.",
+          "unit": "%",
+          "symbol": "η_D",
+          "symbol_latex": "η_{D}"
+        },
+        {
+          "name": "standstill_level",
+          "description": "Level in the pan without flow, pushed down by the pressure.",
+          "unit": "mm",
+          "symbol": "h_S",
+          "symbol_latex": "h_{S}"
+        },
+        {
+          "name": "seal",
+          "description": "Lower edge of the downcomer below this level; negative if the vapour breaks through.",
+          "unit": "mm",
+          "symbol": "h_E",
+          "symbol_latex": "h_{E}"
+        },
+        {
+          "name": "seal_pressure",
+          "description": "Pressure difference that the pan seals without flow.",
+          "unit": "Pa",
+          "symbol": "Δp_S",
+          "symbol_latex": "\\Delta p_S"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h_c = [Q_l/(1.84·l_w)]^(2/3) in m, Q_l in m³/s",
+          "latex": "h_c = \\left( \\frac{Q_l}{1.84\\, l_w} \\right)^{2/3} \\text{ in m}, \\quad Q_l \\text{ in } \\mathrm{m^3/s}"
+        },
+        {
+          "text": "h_g = [Q_l/(C_a·l_a·h_a)]²/(2·g)",
+          "latex": "h_g = \\frac{1}{2 g} \\left( \\frac{Q_l}{C_a l_a h_a} \\right)^2"
+        },
+        {
+          "text": "h_P = h_w + h_c, h_D = h_P + h_g + Δp_T/(ρ_l·g)",
+          "latex": "h_P = h_w + h_c, \\quad h_D = h_P + h_g + \\frac{\\Delta p_T}{\\rho_l g}"
+        },
+        {
+          "text": "η_D = 100·h_D/H_d",
+          "latex": "\\eta_D = 100 \\frac{h_D}{H_d}"
+        },
+        {
+          "text": "h_S = h_w − [Δp_T/(ρ_l·g)]·A_d/(A_d + A_p), h_E = h_S − h_a",
+          "latex": "h_S = h_w - \\frac{\\Delta p_T}{\\rho_l g} \\cdot \\frac{A_d}{A_d + A_p}, \\quad h_E = h_S - h_a"
+        },
+        {
+          "text": "Δp_S = ρ_l·g·(h_w − h_a)·(A_d + A_p)/A_d",
+          "latex": "\\Delta p_S = \\rho_l g (h_w - h_a) \\frac{A_d + A_p}{A_d}"
+        }
+      ],
+      "assumptions": [
+        "The weir of the pan is straight and flows freely over its whole length.",
+        "Without flow the pan is full to its weir before the pressure pushes liquid up into the downcomer, and nothing drains away."
+      ],
+      "limitations": [
+        "Froth in the downcomer takes more height than clear liquid: keep the use well below 50 % for liquids that foam.",
+        "A drain hole empties the pan at standstill. Fill the column with liquid before vapour enters."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Levels in a seal pan",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Heads on both sides of the lower edge of the downcomer, in service and at standstill with constant volume."
+        },
+        {
+          "title": "Rectangular weir of Francis",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Crest from Q = 1.84·l·h^1.5 in metres and seconds."
+        }
+      ],
+      "related": [
+        "mechanical/X-3108",
+        "mechanical/S-4003",
+        "mechanical/X-3305",
+        "mechanical/X-3302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-3109.yaml"
+      },
+      "name_zh": "塔底受液盘（液封盘）的液位与液封",
+      "keywords": [
+        "seal pan",
+        "bottom downcomer seal",
+        "downcomer backup seal pan",
+        "inlet weir hydraulics",
+        "seal pan weir",
+        "受液盘",
+        "液封盘",
+        "塔底 液封",
+        "降液管 液封 受液盘",
+        "进口堰",
+        "seal pan design",
+        "bottom tray downcomer backup",
+        "vapour breaks through seal pan",
+        "液封盘 设计",
+        "最下层 降液管 液封"
+      ],
+      "group": "tray-columns",
+      "slug": "x-3109-seal-pan",
+      "guidance": "Use this for the pan under the lowest tray. The gap under the other downcomers is mechanical/X-3108.",
+      "updated": "2026-12-26T11:22:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 662,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/662"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-3109-V1"
     },
     {
       "id": "mechanical/X-3110",
@@ -1698518,6 +1699862,307 @@
         }
       ],
       "featured_case": "X-7006-V1"
+    },
+    {
+      "id": "mechanical/X-7007",
+      "name": "Thermosiphon reboiler: circulation and vapour share from the liquid head",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Circulation of a vertical thermosiphon reboiler from the balance of the liquid head against the lighter mixture in tubes and riser and the friction, with the vapour share at the outlet.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vapor_flow",
+          "description": "Vapour that the reboiler makes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_v",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m_{v}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "vapor_density",
+          "description": "Density of the vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_v",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_v"
+        },
+        {
+          "name": "liquid_head",
+          "description": "Level in the column above the lower end of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{l}"
+        },
+        {
+          "name": "tube_length",
+          "description": "Length of the vertical tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_t"
+        },
+        {
+          "name": "riser_height",
+          "description": "Height from the upper end of the tubes to the return nozzle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "nozzle at the top of the tubes",
+            "unit": "m"
+          },
+          "symbol_latex": "H_{r}"
+        },
+        {
+          "name": "reference_flow",
+          "description": "Circulation for which the friction losses below were worked out, as liquid only.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_r",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m_r"
+        },
+        {
+          "name": "inlet_loss",
+          "description": "Friction loss of the inlet line at this flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p_1"
+        },
+        {
+          "name": "tube_loss",
+          "description": "Friction loss of the tubes at this flow, as liquid only.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p_2"
+        },
+        {
+          "name": "outlet_loss",
+          "description": "Friction loss of the outlet line at this flow, as liquid only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_3",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "left out",
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p_3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vapor_share",
+          "description": "Mass share of vapour at the outlet.",
+          "unit": "%",
+          "symbol": "x_o",
+          "symbol_latex": "x_{o}"
+        },
+        {
+          "name": "circulation",
+          "description": "Circulation through the reboiler.",
+          "unit": "kg/h",
+          "symbol": "m_c",
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "circulation_ratio",
+          "description": "Liquid that returns for each kilogram of vapour.",
+          "unit": "1",
+          "symbol": "r_c",
+          "symbol_latex": "r_c"
+        },
+        {
+          "name": "driving_pressure",
+          "description": "Liquid head less the weight of the mixture.",
+          "unit": "kPa",
+          "symbol": "Δp_H",
+          "symbol_latex": "\\Delta p_H"
+        },
+        {
+          "name": "outlet_density",
+          "description": "Density of the mixture at the outlet.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_o",
+          "symbol_latex": "\\rho_o"
+        },
+        {
+          "name": "void_share",
+          "description": "Share of the outlet volume that is vapour.",
+          "unit": "%",
+          "symbol": "ε_o",
+          "symbol_latex": "\\varepsilon_o"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "B = ρ_l/ρ_v − 1, m_c = m_v/x_o",
+          "latex": "B = \\frac{\\rho_l}{\\rho_v} - 1, \\quad m_c = \\frac{m_v}{x_o}"
+        },
+        {
+          "text": "ρ_o = ρ_l/(1 + x_o·B), ρ_t = ρ_l·ln(1 + x_o·B)/(x_o·B)",
+          "latex": "\\rho_o = \\frac{\\rho_l}{1 + x_o B}, \\quad \\rho_t = \\rho_l \\frac{\\ln (1 + x_o B)}{x_o B}"
+        },
+        {
+          "text": "Δp_H = g·(ρ_l·H_l − ρ_t·L_t − ρ_o·H_r)",
+          "latex": "\\Delta p_H = g \\left( \\rho_l H_l - \\rho_t L_t - \\rho_o H_r \\right)"
+        },
+        {
+          "text": "Δp_H = [Δp_1 + Δp_2·(1 + x_o·B/2) + Δp_3·(1 + x_o·B)]·(m_c/m_r)²",
+          "latex": "\\Delta p_H = \\left[ \\Delta p_1 + \\Delta p_2 \\left( 1 + \\frac{x_o B}{2} \\right) + \\Delta p_3 (1 + x_o B) \\right] \\left( \\frac{m_c}{m_r} \\right)^2"
+        },
+        {
+          "text": "r_c = 1/x_o − 1, ε_o = 100·x_o·(1 + B)/(1 + x_o·B)",
+          "latex": "r_c = \\frac{1}{x_o} - 1, \\quad \\varepsilon_o = 100 \\frac{x_o (1 + B)}{1 + x_o B}"
+        }
+      ],
+      "assumptions": [
+        "Vapour and liquid flow at the same speed (homogeneous mixture), and the vapour forms evenly along the whole tube.",
+        "Friction grows with the square of the flow and with the volume of the mixture. The change of momentum is left out."
+      ],
+      "limitations": [
+        "For a first layout. Liquid that enters below its boiling point, which it does under its own head, heats up first and shortens the boiling part.",
+        "A vapour share above some 30 % at the outlet risks dry tubes and an unsteady flow. The heat transfer needs its own design."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Natural circulation of a reboiler",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Weight of the liquid column against that of a homogeneous mixture and its friction."
+        }
+      ],
+      "related": [
+        "mechanical/X-7001",
+        "mechanical/X-7003",
+        "mechanical/V-9306",
+        "mechanical/X-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-7007.yaml"
+      },
+      "name_zh": "热虹吸再沸器的安装高差、循环量与汽化率",
+      "keywords": [
+        "thermosiphon reboiler",
+        "thermosyphon circulation",
+        "reboiler elevation",
+        "natural circulation reboiler",
+        "vapor fraction reboiler outlet",
+        "热虹吸 再沸器",
+        "热虹吸式再沸器",
+        "再沸器 安装高度",
+        "再沸器 汽化率",
+        "循环倍率 再沸器",
+        "thermosyphon reboiler layout",
+        "reboiler circulation ratio",
+        "reboiler liquid driving head",
+        "再沸器 高差",
+        "立式热虹吸 汽化率"
+      ],
+      "group": "column-energy",
+      "slug": "x-7007-thermosiphon-head",
+      "guidance": "Use this for the first layout of a vertical thermosiphon reboiler. The duty comes from mechanical/X-7001.",
+      "updated": "2026-12-26T11:22:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 662,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/662"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-7007-V1"
     },
     {
       "id": "mechanical/X-7101",

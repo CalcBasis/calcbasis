@@ -1,0 +1,17 @@
+---
+/** Two trays: droplets carried up and liquid falling through the holes. Slots: up, down, E. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 330" role="img" aria-label="Vapour carries droplets to the tray above; liquid falls through the holes to the tray below.">
+  <Defs />
+
+  <path d="M100 20 V310 M360 20 V310" stroke="#14232b" stroke-width="2" /><rect x="140" y="76" width="180" height="34" fill="#cfe3ee" stroke="none" /><g stroke="#14232b" stroke-width="4"><line x1="140" y1="110" x2="320" y2="110" stroke-dasharray="14 6" /></g><rect x="140" y="216" width="180" height="34" fill="#cfe3ee" stroke="none" /><g stroke="#14232b" stroke-width="4"><line x1="140" y1="250" x2="320" y2="250" stroke-dasharray="14 6" /></g>
+  <path d="M320 76 V140 M140 216 V280" stroke="#14232b" stroke-width="2" /><path d="M326 80 C344 90 344 130 340 206" stroke="#2f6f8f" stroke-width="2" fill="none" marker-end="url(#ah)" /><path d="M134 220 C116 230 116 270 120 304" stroke="#2f6f8f" stroke-width="2" fill="none" marker-end="url(#ah)" />
+  <g stroke="#b93a0a" stroke-width="2" fill="none"><line x1="190" y1="300" x2="190" y2="262" marker-end="url(#af)" /><line x1="250" y1="300" x2="250" y2="262" marker-end="url(#af)" /><line x1="190" y1="206" x2="190" y2="122" marker-end="url(#af)" /><line x1="250" y1="206" x2="250" y2="122" marker-end="url(#af)" /></g>
+  {l.up && <g><circle cx="172" cy="196" r="3.5" fill="#2f6f8f" /><circle cx="206" cy="180" r="3.5" fill="#2f6f8f" /><circle cx="178" cy="164" r="3.5" fill="#2f6f8f" /><circle cx="208" cy="148" r="3.5" fill="#2f6f8f" /><circle cx="234" cy="190" r="3.5" fill="#2f6f8f" /><circle cx="268" cy="176" r="3.5" fill="#2f6f8f" /><circle cx="236" cy="156" r="3.5" fill="#2f6f8f" /><circle cx="270" cy="140" r="3.5" fill="#2f6f8f" /><circle cx="176" cy="134" r="3.5" fill="#2f6f8f" /></g>}
+  {l.down && <g><circle cx="290" cy="122" r="3.5" fill="#2f6f8f" /><circle cx="300" cy="136" r="3.5" fill="#2f6f8f" /><circle cx="288" cy="150" r="3.5" fill="#2f6f8f" /><circle cx="302" cy="164" r="3.5" fill="#2f6f8f" /><circle cx="290" cy="178" r="3.5" fill="#2f6f8f" /><circle cx="301" cy="192" r="3.5" fill="#2f6f8f" /></g>}
+  <g class="sym"><Sym s={l.up} x={220} y={170} anchor="middle" /><Sym s={l.down} x={276} y={160} anchor="end" /><Sym s={l.E} x={230} y={238} anchor="middle" /></g><g class="note"><text x="222" y="322" text-anchor="middle">vapour</text><text x="368" y="150">downcomer</text></g>
+</svg>
