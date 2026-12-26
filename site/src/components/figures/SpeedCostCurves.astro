@@ -1,0 +1,16 @@
+---
+/** Cost and time of a piece over the cutting speed. Slots: vco, vt (best speeds), K (lowest cost), t (shortest time). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Both curves fall first and rise again at high speed, where the tool wears out too fast. The lowest cost lies at a lower speed than the shortest time.">
+  <Defs />
+  <path d="M60 24 V250 H436" fill="none" stroke="#3a4a52" stroke-width="1.5" />
+  <path d="M66.0 84.1 L73.6 94.6 L81.2 103.8 L88.8 111.9 L96.4 118.8 L104.0 124.8 L111.6 129.8 L119.2 134.0 L126.8 137.5 L134.4 140.2 L142.0 142.2 L149.6 143.6 L157.2 144.3 L164.8 144.4 L172.4 143.9 L180.0 142.8 L187.6 141.2 L195.2 139.1 L202.8 136.3 L210.4 133.1 L218.0 129.3 L225.6 125.0 L233.2 120.2 L240.8 114.8 L248.4 108.9 L256.0 102.5 L263.6 95.6 L271.2 88.1 L278.8 80.1 L286.4 71.6 L294.0 62.6 L301.6 53.0 L309.2 42.8 L316.8 32.1 L324.4 20.9 L332.0 9.1 L339.6 -3.3 L347.2 -16.2 L354.8 -29.8 L362.4 -43.9 L370.0 -58.6" fill="none" stroke="#14232b" stroke-width="2" /><path d="M66.0 68.7 L74.8 80.9 L83.7 91.8 L92.5 101.4 L101.4 109.9 L110.2 117.5 L119.1 124.3 L128.0 130.4 L136.8 135.8 L145.7 140.7 L154.5 145.0 L163.3 148.8 L172.2 152.1 L181.1 155.0 L189.9 157.5 L198.8 159.6 L207.6 161.4 L216.4 162.9 L225.3 164.0 L234.2 164.8 L243.0 165.3 L251.8 165.5 L260.7 165.5 L269.6 165.1 L278.4 164.5 L287.2 163.7 L296.1 162.5 L304.9 161.2 L313.8 159.5 L322.6 157.7 L331.5 155.5 L340.4 153.2 L349.2 150.5 L358.1 147.7 L366.9 144.6 L375.8 141.2 L384.6 137.6 L393.4 133.8 L402.3 129.7 L411.1 125.4 L420.0 120.8" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M162.4 250 V144.4 H60" /><path d="M254.4 250 V165.5 H60" /></g>
+  <circle cx="162.4" cy="144.4" r="4" fill="#b93a0a" /><circle cx="254.4" cy="165.5" r="4" fill="#b93a0a" />
+  <g class="sym"><Sym s={l.vco} x={162.40562305928182} y={268} anchor="middle" /><Sym s={l.vt} x={254.35880430098052} y={268} anchor="middle" /><Sym s={l.K} x={52} y={148.41386243403633} anchor="end" /><Sym s={l.t} x={52} y={169.53607910804428} anchor="end" /></g>
+  <g class="note"><text x="268" y="60" text-anchor="end">cost</text><text x="424" y="150" text-anchor="end">time</text></g>
+</svg>

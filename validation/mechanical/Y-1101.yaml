@@ -1,0 +1,107 @@
+calculation: mechanical/Y-1101
+cases:
+- id: Y-1101-V1
+  title: Turning, 0.0075 in cut to 0.015 in
+  kind: published
+  source: 'ME 478, problem 21.30: r = 0.5, φ = 28.3°, rake 10°. The strain is cot φ + tan(φ − 10°).'
+  inputs:
+    uncut_thickness: 0.0075 in
+    chip_thickness: 0.015 in
+    rake_angle: 10 deg
+    cutting_speed: 785.4 ft/min
+  expect:
+    no_warnings: true
+    results:
+      chip_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_angle:
+        value: 28.3
+        unit: deg
+        rel_tol: 0.002
+      compression:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strain:
+        value: 2.18591257
+        unit: '1'
+        rel_tol: 1.0e-06
+      chip_speed:
+        value: 392.7
+        unit: ft/min
+        rel_tol: 1.0e-06
+- id: Y-1101-V2
+  title: Negative rake, speeds from the triangle of velocities
+  kind: cross_check
+  source: 'φ solved from h·cos(φ − γ) = h_c·sin φ; the three speeds close a triangle: v_s·sin φ = v_ch·cos γ'' with
+    components along and square to the cut.'
+  inputs:
+    uncut_thickness: 0.2 mm
+    chip_thickness: 0.5 mm
+    rake_angle: -6 deg
+    cutting_speed: 150 m/min
+  expect:
+    no_warnings: true
+    results:
+      shear_angle:
+        value: 20.8990245
+        unit: deg
+        rel_tol: 1.0e-06
+      shear_speed:
+        value: 167.276754
+        unit: m/min
+        rel_tol: 1.0e-06
+      chip_speed:
+        value: 60.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      shear_strain:
+        value: 3.12618248
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1101-B1
+  title: Rake 0° and chip as thick as the cut
+  kind: boundary
+  source: φ = 45° and strain 2.
+  inputs:
+    uncut_thickness: 0.3 mm
+    chip_thickness: 0.3 mm
+    rake_angle: 0 deg
+  expect:
+    no_warnings: true
+    results:
+      shear_angle:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+      shear_strain:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1101-B2
+  title: Chip thinner than the cut
+  kind: boundary
+  source: 'Ratio 0.8 at 0°: tan φ = 1.25.'
+  inputs:
+    uncut_thickness: 0.5 mm
+    chip_thickness: 0.4 mm
+    rake_angle: 0 deg
+  expect:
+    warnings:
+    - thin_chip
+    results:
+      shear_angle:
+        value: 51.3401917
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Y-1101-R1
+  title: Impossible chip
+  kind: reject
+  source: With 45° rake the chip cannot be thinner than 0.707 of the cut.
+  inputs:
+    uncut_thickness: 1 mm
+    chip_thickness: 0.7 mm
+    rake_angle: 45 deg
+  expect_error: out_of_scope

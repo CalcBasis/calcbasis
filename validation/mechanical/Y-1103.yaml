@@ -1,0 +1,151 @@
+calculation: mechanical/Y-1103
+cases:
+- id: Y-1103-V1
+  title: Merchant, from a measured chip
+  kind: published
+  source: 'ME 478, problem 21.30: φ = 28.3°, β = 43.4°, F_c = 83.6 lb for 40 000 psi.'
+  inputs:
+    depth_of_cut: 0.075 in
+    feed_per_turn: 0.0075 in/rev
+    rake_angle: 10 deg
+    shear_strength: 40000 psi
+    compression: 2
+    relation: merchant
+  expect:
+    no_warnings: true
+    results:
+      shear_angle:
+        value: 28.3
+        unit: deg
+        rel_tol: 0.002
+      friction_angle:
+        value: 43.4
+        unit: deg
+        rel_tol: 0.002
+      cutting_force:
+        value: 83.6
+        unit: lbf
+        rel_tol: 0.005
+- id: Y-1103-V2
+  title: Merchant, negative rake
+  kind: published
+  source: 'NPTEL lesson 9, question 4: 4697 N with a shear strength of 424 MPa (angles rounded in the source).'
+  inputs:
+    depth_of_cut: 5 mm
+    feed_per_turn: 0.36 mm
+    edge_angle: 75 deg
+    rake_angle: -10 deg
+    shear_strength: 424 MPa
+    compression: 2.875767168
+    relation: merchant
+  expect:
+    no_warnings: true
+    results:
+      cutting_force:
+        value: 4697.0
+        unit: N
+        rel_tol: 0.01
+      shear_angle:
+        value: 17.9
+        unit: deg
+        rel_tol: 0.003
+- id: Y-1103-V3
+  title: Merchant's angle is the one of least force
+  kind: cross_check
+  source: The cutting force over the shear angle is minimised numerically; 200 HB is 364.8 MPa.
+  inputs:
+    depth_of_cut: 3 mm
+    feed_per_turn: 0.3 mm
+    rake_angle: 5 deg
+    brinell_hardness: 200
+    friction_coefficient: 0.6
+    relation: merchant
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 364.80738
+        unit: MPa
+        rel_tol: 1.0e-06
+      cutting_force:
+        value: 1050.1257
+        unit: N
+        rel_tol: 1.0e-06
+      shear_angle:
+        value: 32.0181222
+        unit: deg
+        rel_tol: 1.0e-05
+      thrust_force:
+        value: 511.358485
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-1103-V4
+  title: Lee and Shaffer
+  kind: hand_calculation
+  source: φ = 45° + 5° − 30.96° = 19.04°; F_c = τ·A·(1 + cot φ) with the plane at 45° to the resultant and equals
+    τ·A·cos(β − γ)·√2/sin φ.
+  inputs:
+    depth_of_cut: 3 mm
+    feed_per_turn: 0.3 mm
+    edge_angle: 60 deg
+    rake_angle: 5 deg
+    shear_strength: 364.8 MPa
+    friction_coefficient: 0.6
+    relation: lee_shaffer
+  expect:
+    no_warnings: true
+    results:
+      shear_angle:
+        value: 19.0362435
+        unit: deg
+        rel_tol: 1.0e-06
+      cutting_force:
+        value: 1279.87472
+        unit: N
+        rel_tol: 1.0e-06
+      passive_force:
+        value: 311.61736
+        unit: N
+        rel_tol: 1.0e-06
+      feed_force:
+        value: 539.737099
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-1103-B1
+  title: No friction and no rake
+  kind: boundary
+  source: 'φ = 45°: F_c = 2·τ·A without thrust in both relations.'
+  inputs:
+    depth_of_cut: 1 mm
+    feed_per_turn: 0.5 mm
+    rake_angle: 0 deg
+    shear_strength: 300 MPa
+    friction_coefficient: 0
+    relation: lee_shaffer
+  expect:
+    no_warnings: true
+    results:
+      shear_angle:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+      cutting_force:
+        value: 300.0
+        unit: N
+        rel_tol: 1.0e-06
+      thrust_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+- id: Y-1103-R1
+  title: Lee and Shaffer with much friction
+  kind: reject
+  source: A friction coefficient of 1 and a rake of −5° give a negative shear angle.
+  inputs:
+    depth_of_cut: 1 mm
+    feed_per_turn: 0.5 mm
+    rake_angle: -5 deg
+    shear_strength: 300 MPa
+    friction_coefficient: 1
+    relation: lee_shaffer
+  expect_error: out_of_scope

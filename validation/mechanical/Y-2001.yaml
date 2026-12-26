@@ -1,0 +1,153 @@
+calculation: mechanical/Y-2001
+cases:
+- id: Y-2001-V1
+  title: Longitudinal turning at 75°
+  kind: hand_calculation
+  source: h = 0.2898 mm, k_c = 1700·h^(−0.25); thrust 0.5·F_c split by 75°.
+  inputs:
+    unit_cutting_force: 1700 MPa
+    thickness_exponent: 0.25
+    depth_of_cut: 3 mm
+    feed_per_turn: 0.3 mm/rev
+    edge_angle: 75 deg
+    cutting_speed: 180 m/min
+    diameter: 60 mm
+    thrust_ratio: 0.5
+    efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      chip_thickness:
+        value: 0.289777748
+        unit: mm
+        rel_tol: 1.0e-06
+      specific_force:
+        value: 2317.03537
+        unit: MPa
+        rel_tol: 1.0e-06
+      cutting_force:
+        value: 2085.33183
+        unit: N
+        rel_tol: 1.0e-06
+      feed_force:
+        value: 1007.13794
+        unit: N
+        rel_tol: 1.0e-06
+      passive_force:
+        value: 269.861797
+        unit: N
+        rel_tol: 1.0e-06
+      resultant:
+        value: 2331.47187
+        unit: N
+        rel_tol: 1.0e-06
+      power:
+        value: 6.2559955
+        unit: kW
+        rel_tol: 1.0e-06
+      torque:
+        value: 62.559955
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 7.81999437
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-2001-V2
+  title: Table values for all three forces
+  kind: hand_calculation
+  source: b = 2.828 mm, h = 0.2828 mm; F = k·b·h^(1 − m), all 20 % higher for a worn edge.
+  inputs:
+    unit_cutting_force: 1800 MPa
+    thickness_exponent: 0.2
+    depth_of_cut: 2 mm
+    feed_per_turn: 0.4 mm
+    edge_angle: 45 deg
+    cutting_speed: 100 m/min
+    diameter: 40 mm
+    force_factor: 1.2
+    feed_unit_force: 350 MPa
+    feed_force_exponent: 0.7
+    passive_unit_force: 280 MPa
+    passive_force_exponent: 0.5
+  expect:
+    no_warnings: true
+    results:
+      cutting_force:
+        value: 2224.51193
+        unit: N
+        rel_tol: 1.0e-06
+      feed_force:
+        value: 813.313127
+        unit: N
+        rel_tol: 1.0e-06
+      passive_force:
+        value: 505.425056
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-2001-B1
+  title: Edge square to the feed
+  kind: boundary
+  source: At 90° there is no passive force; 1 mm feed takes k_c1 itself.
+  inputs:
+    unit_cutting_force: 2000 MPa
+    thickness_exponent: 0.25
+    depth_of_cut: 1 mm
+    feed_per_turn: 1 mm
+    edge_angle: 90 deg
+    cutting_speed: 60 m/min
+    diameter: 100 mm
+    thrust_ratio: 0.4
+  expect:
+    no_warnings: true
+    results:
+      cutting_force:
+        value: 2000.0
+        unit: N
+        rel_tol: 1.0e-06
+      feed_force:
+        value: 800.0
+        unit: N
+        rel_tol: 1.0e-06
+      passive_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      power:
+        value: 2.0
+        unit: kW
+        rel_tol: 1.0e-06
+      torque:
+        value: 100.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Y-2001-R1
+  title: Ratio and table values
+  kind: reject
+  source: Give one or the other.
+  inputs:
+    unit_cutting_force: 2000 MPa
+    thickness_exponent: 0.25
+    depth_of_cut: 1 mm
+    feed_per_turn: 1 mm
+    edge_angle: 90 deg
+    cutting_speed: 60 m/min
+    diameter: 100 mm
+    thrust_ratio: 0.4
+    feed_unit_force: 300 MPa
+  expect_error: invalid_value
+- id: Y-2001-R2
+  title: Table values not complete
+  kind: reject
+  source: The passive force is missing.
+  inputs:
+    unit_cutting_force: 2000 MPa
+    thickness_exponent: 0.25
+    depth_of_cut: 1 mm
+    feed_per_turn: 1 mm
+    edge_angle: 90 deg
+    cutting_speed: 60 m/min
+    diameter: 100 mm
+    feed_unit_force: 300 MPa
+    feed_force_exponent: 0.7
+  expect_error: missing_input

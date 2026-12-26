@@ -168,6 +168,14 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "The search box on the website does the same and knows the synonyms of the engine.",
         "reason": "Most Chinese is typed by sound: such slips led to unrelated calculations, and pinyin found nothing.",
     },
+    {
+        "date": "2026-12-26",
+        "summary": "A feed can be given per revolution or per tooth (mm/rev, mm/r, in/rev, mm/tooth) and means the "
+        "length itself, and convert_units does the same: 1 mm/turn is 1 mm. ipr, ipt, ipm and sfm are understood. "
+        "A length per turn was refused before, except mm/turn, which came out too small by the factor 2π in "
+        "any length given that way.",
+        "reason": "The unit library counts a turn as 2π.",
+    },
 ]
 
 
