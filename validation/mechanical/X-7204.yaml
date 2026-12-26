@@ -1,0 +1,288 @@
+calculation: mechanical/X-7204
+cases:
+- id: X-7204-V1
+  title: Benzene and toluene, 20 trays
+  kind: cross_check
+  source: Same differences with numpy arrays and its gradient function.
+  inputs:
+    trays:
+    - base: 80.168 degC
+      more: 80.205 degC
+      less: 80.146 degC
+    - base: 80.217 degC
+      more: 80.283 degC
+      less: 80.18 degC
+    - base: 80.304 degC
+      more: 80.417 degC
+      less: 80.239 degC
+    - base: 80.454 degC
+      more: 80.649 degC
+      less: 80.341 degC
+    - base: 80.712 degC
+      more: 81.044 degC
+      less: 80.517 degC
+    - base: 81.151 degC
+      more: 81.708 degC
+      less: 80.82 degC
+    - base: 81.885 degC
+      more: 82.796 degC
+      less: 81.333 degC
+    - base: 83.082 degC
+      more: 84.51 degC
+      less: 82.187 degC
+    - base: 84.946 degC
+      more: 87.04 degC
+      less: 83.562 degC
+    - base: 87.654 degC
+      more: 90.447 degC
+      less: 85.664 degC
+    - base: 91.22 degC
+      more: 94.504 degC
+      less: 88.64 degC
+    - base: 95.35 degC
+      more: 98.684 degC
+      less: 92.422 degC
+    - base: 99.48 degC
+      more: 102.397 degC
+      less: 96.618 degC
+    - base: 103.046 degC
+      more: 105.284 degC
+      less: 100.629 degC
+    - base: 105.754 degC
+      more: 107.305 degC
+      less: 103.953 degC
+    - base: 107.618 degC
+      more: 108.618 degC
+      less: 106.396 degC
+    - base: 108.815 degC
+      more: 109.431 degC
+      less: 108.037 degC
+    - base: 109.549 degC
+      more: 109.918 degC
+      less: 109.075 degC
+    - base: 109.988 degC
+      more: 110.205 degC
+      less: 109.706 degC
+    - base: 110.246 degC
+      more: 110.372 degC
+      less: 110.081 degC
+    step: 0.5 %
+  expect:
+    no_warnings: true
+    results:
+      control_tray:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      control_gain:
+        value: 5.856
+        unit: K
+        rel_tol: 1.0e-06
+      symmetry:
+        value: 0.878224355
+        unit: '1'
+        rel_tol: 1.0e-06
+      control_temperature:
+        value: 95.35
+        unit: degC
+        rel_tol: 1.0e-06
+      sensitive_tray:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_gain:
+        value: 6.262
+        unit: K
+        rel_tol: 1.0e-06
+      steep_tray:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steepest_slope:
+        value: 4.13
+        unit: K
+        rel_tol: 1.0e-06
+- id: X-7204-V2
+  title: Step too large
+  kind: cross_check
+  source: Same differences with numpy arrays and its gradient function.
+  inputs:
+    trays:
+    - base: 65 degC
+      more: 66 degC
+      less: 65 degC
+    - base: 66 degC
+      more: 68 degC
+      less: 65.3 degC
+    - base: 68 degC
+      more: 75 degC
+      less: 66 degC
+    - base: 75 degC
+      more: 90 degC
+      less: 67 degC
+    - base: 90 degC
+      more: 97 degC
+      less: 70 degC
+    - base: 97 degC
+      more: 99 degC
+      less: 83 degC
+    - base: 99 degC
+      more: 99.8 degC
+      less: 95 degC
+    - base: 100 degC
+      more: 100 degC
+      less: 99 degC
+    step: 5 %
+  expect:
+    no_warnings: true
+    results:
+      control_tray:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      control_gain:
+        value: 1.6
+        unit: K
+        rel_tol: 1.0e-06
+      symmetry:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      control_temperature:
+        value: 75.0
+        unit: degC
+        rel_tol: 1.0e-06
+      sensitive_tray:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_gain:
+        value: 2.7
+        unit: K
+        rel_tol: 1.0e-06
+      steep_tray:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steepest_slope:
+        value: 11.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: X-7204-V3
+  title: Response one-sided
+  kind: cross_check
+  source: Same differences with numpy arrays and its gradient function.
+  inputs:
+    trays:
+    - base: 60 degC
+      more: 61 degC
+      less: 60 degC
+    - base: 60.5 degC
+      more: 63 degC
+      less: 60.4 degC
+    - base: 62 degC
+      more: 70 degC
+      less: 61.7 degC
+    - base: 70 degC
+      more: 82 degC
+      less: 69 degC
+    - base: 80 degC
+      more: 83 degC
+      less: 79.5 degC
+    step: 1 %
+  expect:
+    warnings:
+    - uneven
+    results:
+      control_tray:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      control_gain:
+        value: 1.0
+        unit: K
+        rel_tol: 1.0e-06
+      symmetry:
+        value: 0.0833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      control_temperature:
+        value: 70.0
+        unit: degC
+        rel_tol: 1.0e-06
+      sensitive_tray:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_gain:
+        value: 6.5
+        unit: K
+        rel_tol: 1.0e-06
+      steep_tray:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steepest_slope:
+        value: 10.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: X-7204-B1
+  title: Straight profile that moves by one tray
+  kind: boundary
+  source: Every tray answers with 2 K/1 % in both directions, so the first one is taken.
+  inputs:
+    trays:
+    - base: 50 degC
+      more: 52 degC
+      less: 48 degC
+    - base: 52 degC
+      more: 54 degC
+      less: 50 degC
+    - base: 54 degC
+      more: 56 degC
+      less: 52 degC
+    - base: 56 degC
+      more: 58 degC
+      less: 54 degC
+    - base: 58 degC
+      more: 60 degC
+      less: 56 degC
+    step: 1 %
+  expect:
+    results:
+      control_tray:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      control_gain:
+        value: 2.0
+        unit: K
+        rel_tol: 1.0e-06
+      symmetry:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steepest_slope:
+        value: 2.0
+        unit: K
+        rel_tol: 1.0e-06
+- id: X-7204-R1
+  title: No response in one sense
+  kind: reject
+  source: Both changes warm every tray.
+  inputs:
+    trays:
+    - base: 50 degC
+      more: 52 degC
+      less: 51 degC
+    - base: 51 degC
+      more: 53 degC
+      less: 52 degC
+    - base: 52 degC
+      more: 54 degC
+      less: 53 degC
+    - base: 53 degC
+      more: 55 degC
+      less: 54 degC
+    step: 1 %
+  expect_error: out_of_scope
