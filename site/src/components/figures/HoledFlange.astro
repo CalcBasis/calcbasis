@@ -1,0 +1,17 @@
+---
+/** I-section cut through two bolt holes in its tension flange. Slots: Afg (gross area of the flange), Afn (net area of the flange), M (moment). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 288" role="img" aria-label="Section of an I-beam, cut where two bolt holes go through the lower flange, which is in tension. Beside it the lower flange alone, whole and with the holes taken out.">
+  <Defs />
+  <path d="M50 40 H210 V62 H137 V210 H210 V232 H50 V210 H123 V62 H50 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <g fill="#ffffff" stroke="#14232b" stroke-width="1.5"><rect x="72" y="210" width="20" height="22" /><rect x="168" y="210" width="20" height="22" /></g>
+  <path d="M82 198 V244 M178 198 V244" stroke="#56666e" stroke-width="1" stroke-dasharray="10 3 2 3" fill="none" />
+  <rect x="260" y="130" width="160" height="22" fill="#e9b9a5" stroke="#14232b" stroke-width="1.5" />
+  <g fill="#e9b9a5" stroke="#14232b" stroke-width="1.5"><rect x="260" y="210" width="22" height="22" /><rect x="302" y="210" width="76" height="22" /><rect x="398" y="210" width="22" height="22" /></g>
+  <g class="sym"><Sym s={l.Afg} x={340} y={122} anchor="middle" /><Sym s={l.Afn} x={340} y={202} anchor="middle" /></g>
+  <g class="note"><text x="130" y="30" text-anchor="middle">pressed flange</text><text x="130" y="262" text-anchor="middle">pulled flange with bolt holes</text><text x="340" y="170" text-anchor="middle">whole flange</text><text x="340" y="250" text-anchor="middle">without the holes</text></g>
+</svg>
