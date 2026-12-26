@@ -1,0 +1,154 @@
+calculation: mechanical/U-8203
+cases:
+- id: U-8203-V1
+  title: 'Example 2 of the source: gas and vapour'
+  kind: published
+  source: 'Printed: 0.0485 m² and 0.249 m; 0.614 kg/s of vapour. The calculation of the source takes 298 K for the gas volume
+    although its text says 15 °C, so 298 K is entered.'
+  inputs:
+    volume: 5 m**3
+    mass: 3200 kg
+    gas_rate: 0.146 L/(kg*s)
+    reference_temperature: 298 K
+    reference_pressure: 1.01325 bar
+    relief_temperature: 95 degC
+    relief_pressure: 4.8 bar
+    liquid_density: 800 kg/m**3
+    heat_rate: 53 W/kg
+    evaporation_heat: 276 kJ/kg
+    vapour_molar_mass: 65 g/mol
+    mass_flux: 2400 kg/(m**2*s)
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 485.0
+        unit: cm**2
+        rel_tol: 0.005
+      diameter:
+        value: 249.0
+        unit: mm
+        rel_tol: 0.003
+      vapour_flow:
+        value: 0.06
+        unit: m**3/s
+        rel_tol: 0.01
+      gas_flow:
+        value: 0.122
+        unit: m**3/s
+        rel_tol: 0.005
+      void:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8203-V2
+  title: Gas alone, flow per area calculated
+  kind: cross_check
+  source: Mixture expanded step by step by scipy and the highest flow searched.
+  inputs:
+    volume: 5 m**3
+    mass: 3200 kg
+    gas_rate: 0.146 L/(kg*s)
+    reference_temperature: 15 degC
+    reference_pressure: 1.01325 bar
+    relief_temperature: 95 degC
+    relief_pressure: 4.8 bar
+    liquid_density: 800 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      gas_flow:
+        value: 0.126004017
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      flow:
+        value: 80.6425708
+        unit: kg/s
+        rel_tol: 1.0e-06
+      mass_flux_used:
+        value: 15528.8294
+        unit: kg/(m**2*s)
+        rel_tol: 1.0e-06
+      area:
+        value: 51.9308755
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: U-8203-V3
+  title: Gas alone in a nearly empty vessel, critical flow
+  kind: cross_check
+  source: Same, 90 % gas and friction factor 0.8.
+  inputs:
+    volume: 5 m**3
+    mass: 400 kg
+    gas_rate: 0.146 L/(kg*s)
+    reference_temperature: 15 degC
+    reference_pressure: 1.01325 bar
+    relief_temperature: 95 degC
+    relief_pressure: 4.8 bar
+    liquid_density: 800 kg/m**3
+    flow_factor: 0.8
+  expect:
+    no_warnings: true
+    results:
+      mass_flux_used:
+        value: 3098.01386
+        unit: kg/(m**2*s)
+        rel_tol: 1.0e-06
+      void:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-8203-B1
+  title: Vessel full of liquid
+  kind: boundary
+  source: 'Liquid alone is pushed out: G = √(2·ρ·Δp).'
+  inputs:
+    volume: 5 m**3
+    mass: 4000 kg
+    gas_rate: 0.146 L/(kg*s)
+    reference_temperature: 15 degC
+    reference_pressure: 1.01325 bar
+    relief_temperature: 95 degC
+    relief_pressure: 4.8 bar
+    liquid_density: 800 kg/m**3
+  expect:
+    results:
+      void:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      mass_flux_used:
+        value: 24614.6298
+        unit: kg/(m**2*s)
+        rel_tol: 1.0e-06
+- id: U-8203-R1
+  title: Vapour without a flow per area
+  kind: reject
+  source: A flashing mixture cannot be treated as gas with liquid.
+  inputs:
+    volume: 5 m**3
+    mass: 3200 kg
+    gas_rate: 0.146 L/(kg*s)
+    reference_temperature: 15 degC
+    reference_pressure: 1.01325 bar
+    relief_temperature: 95 degC
+    relief_pressure: 4.8 bar
+    liquid_density: 800 kg/m**3
+    heat_rate: 53 W/kg
+    evaporation_heat: 276 kJ/kg
+    vapour_molar_mass: 65 g/mol
+  expect_error: missing_input
+- id: U-8203-R2
+  title: Too much liquid
+  kind: reject
+  source: It does not fit.
+  inputs:
+    volume: 5 m**3
+    mass: 5000 kg
+    gas_rate: 0.146 L/(kg*s)
+    reference_temperature: 15 degC
+    reference_pressure: 1.01325 bar
+    relief_temperature: 95 degC
+    relief_pressure: 4.8 bar
+    liquid_density: 800 kg/m**3
+  expect_error: out_of_scope

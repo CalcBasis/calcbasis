@@ -1,0 +1,183 @@
+calculation: mechanical/X-2111
+cases:
+- id: X-2111-V1
+  title: Close boilers with a solvent
+  kind: cross_check
+  source: Least reflux from the equations of Underwood, solved with scipy brentq; material balance with numpy.
+  inputs:
+    relative_volatility: 1.08
+    feed_fraction: 0.5
+    distillate_fraction: 0.99
+    bottoms_fraction: 0.01
+    heat_of_vaporization: 32 kJ/mol
+    changed_volatility: 2
+  expect:
+    warnings:
+    - close
+    results:
+      separation_factor:
+        value: 9801.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stages:
+        value: 119.414181
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 24.48
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_per_feed:
+        value: 15.188
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_per_feed:
+        value: 486.016
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      changed_least_stages:
+        value: 13.2587132
+        unit: '1'
+        rel_tol: 1.0e-06
+      changed_minimum_reflux:
+        value: 1.94
+        unit: '1'
+        rel_tol: 1.0e-06
+      changed_vapor_per_feed:
+        value: 1.664
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_saving:
+        value: 89.0439821
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-2111-V2
+  title: Easy separation
+  kind: cross_check
+  source: Least reflux from the equations of Underwood, solved with scipy brentq; material balance with numpy.
+  inputs:
+    relative_volatility: 2.4
+    feed_fraction: 0.3
+    distillate_fraction: 0.98
+    bottoms_fraction: 0.02
+    reflux_factor: 1.3
+  expect:
+    no_warnings: true
+    results:
+      separation_factor:
+        value: 2401.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stages:
+        value: 8.89082644
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 2.28435374
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_per_feed:
+        value: 1.15781746
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2111-V3
+  title: A change that makes it worse
+  kind: cross_check
+  source: Least reflux from the equations of Underwood, solved with scipy brentq; material balance with numpy.
+  inputs:
+    relative_volatility: 1.6
+    feed_fraction: 0.4
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+    reflux_factor: 1.2
+    heat_of_vaporization: 30 kJ/mol
+    changed_volatility: 1.4
+  expect:
+    warnings:
+    - no_gain
+    results:
+      separation_factor:
+        value: 361.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stages:
+        value: 12.5294308
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 3.73611111
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_per_feed:
+        value: 2.13240741
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_per_feed:
+        value: 63.9722222
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      changed_least_stages:
+        value: 17.5018243
+        unit: '1'
+        rel_tol: 1.0e-06
+      changed_minimum_reflux:
+        value: 5.64583333
+        unit: '1'
+        rel_tol: 1.0e-06
+      changed_vapor_per_feed:
+        value: 3.02361111
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_saving:
+        value: -41.7933131
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-2111-B1
+  title: Very close boilers
+  kind: boundary
+  source: Least reflux from the equations of Underwood, solved with scipy brentq; material balance with numpy.
+  inputs:
+    relative_volatility: 1.03
+    feed_fraction: 0.5
+    distillate_fraction: 0.99
+    bottoms_fraction: 0.01
+  expect:
+    warnings:
+    - very_close
+    results:
+      separation_factor:
+        value: 9801.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stages:
+        value: 310.913806
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 65.3133333
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_per_feed:
+        value: 39.688
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2111-R1
+  title: Feed outside the products
+  kind: reject
+  source: The feed holds less than the bottoms.
+  inputs:
+    relative_volatility: 2
+    feed_fraction: 0.02
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.05
+  expect_error: invalid_value
+- id: X-2111-R2
+  title: One flash is enough
+  kind: reject
+  source: The vapour of a boiling feed of 0.5 at α = 10 already holds 0.909.
+  inputs:
+    relative_volatility: 10
+    feed_fraction: 0.5
+    distillate_fraction: 0.9
+    bottoms_fraction: 0.05
+  expect_error: out_of_scope

@@ -8283,6 +8283,366 @@ _PLANNED = (
         keywords=("buffer size", "transfer line", "two machine line", "decoupling", "blocking", "starvation", "availability", "缓冲容量", "缓冲区", "产线平衡", "故障", "在制品", "节拍",),
         related=("mechanical/Y-9201", "mechanical/Y-9202", "mechanical/Y-9203", "mechanical/Y-9004",),
     ),
+    PlannedCalculation(
+        id="mechanical/Z-1002",
+        name="Bulk material data: density, angle of repose and greatest belt inclination",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Loose bulk density, angle of repose, recommended greatest belt inclination and handling class of about 460 bulk materials after IS 8730:2023, with the volume flow for a given mass flow and a check of the conveyor slope."
+        ),
+        methods=("IS 8730:2023, tables 1 to 3",),
+        keywords=("bulk material properties", "bulk density table", "angle of repose", "maximum belt inclination", "material code", "flowability", "abrasiveness", "IS 8730", "散料特性", "松散密度", "堆积密度", "堆积角", "安息角", "最大倾角", "物料特性表", "煤 密度", "矿石 密度",),
+        related=("mechanical/Z-1101", "mechanical/Z-2001", "mechanical/Z-2006", "mechanical/L-1103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Z-2402",
+        name="Belt conveyor with several slopes, loading and unloading points: tensions and power",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Belt tension at every point of a conveyor with several slopes, feeds and discharges, for the belt as fed, empty, and loaded only where the material hinders or only where it drives, with the take-up tension that prevents slip and sag in all four cases and the greatest pulley power."
+        ),
+        methods=("Balance of each section of the belt in four load cases",),
+        keywords=("undulating belt conveyor", "multi-slope conveyor", "point by point tension", "downhill conveyor", "regenerative conveyor", "several loading points", "extendable conveyor", "多坡段", "逐点张力", "起伏线路", "下运输送机", "多点加料", "多点卸料", "可伸缩输送机", "带式输送机整机计算",),
+        related=("mechanical/Z-2101", "mechanical/Z-3001", "mechanical/Z-2104", "mechanical/Z-2106", "mechanical/Z-3301", "mechanical/Z-3303", "mechanical/Z-3204",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Z-3204",
+        name="Starting and stopping of a long belt conveyor with an elastic belt",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tension waves in the belt of a long conveyor during a controlled start, a controlled stop or a coasting stop with or without brake, from the waves that run along the carrying and return side: highest and lowest tension with place and time, peak drive force, movement of the take-up and the time until the belt rests."
+        ),
+        methods=("Method of characteristics for the elastic belt",),
+        keywords=("belt conveyor dynamics", "dynamic simulation", "elastic belt", "belt start-up", "emergency stop", "coasting stop", "take-up travel", "low tension", "输送带动力学", "动态分析", "动张力", "起动", "紧急停机", "自由停车", "低张力", "拉紧行程", "多质量弹簧模型",),
+        related=("mechanical/Z-3102", "mechanical/Z-3104", "mechanical/Z-3106", "mechanical/Z-3111", "mechanical/Z-3201", "mechanical/Z-2402",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Z-4012",
+        name="Idler set for a belt width: roller length, mounting and spindle ends",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Dimensions of a carrying or return idler set after IS 8598:2019: roller length, mounting distances, bolt and slot, clearance under the roller, spindle end, tilt, gap and permissible run-out, with the edge distance of the belt and the speed of the roller."
+        ),
+        methods=("IS 8598:2019, tables 1 to 9",),
+        keywords=("idler dimensions", "roller length", "idler frame", "spindle end", "mounting dimensions", "run-out", "IS 8598", "roller diameter", "return idler", "托辊尺寸", "托辊长度", "轴端尺寸", "安装尺寸", "托辊径向跳动", "托辊架", "托辊选型",),
+        related=("mechanical/Z-4001", "mechanical/Z-4008", "mechanical/Z-2007",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Z-6310",
+        name="Twin-strand scraper chain: pretension and uneven load on the strands",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pretension that keeps a twin-strand scraper chain with fixed shafts taut under load, chain forces at both sprockets with a head and a tail drive, and the share of the load that the shorter strand carries when the strands differ in length."
+        ),
+        methods=("Elastic balance of the chain loop between fixed shafts",),
+        keywords=("armoured face conveyor", "AFC", "twin inboard chain", "double strand chain", "chain pretension", "slack chain", "uneven chain load", "scraper conveyor", "刮板输送机", "双链", "预紧力", "不均载", "链条松弛", "负荷分配", "中双链", "边双链",),
+        related=("mechanical/Z-6301", "mechanical/Z-6304", "mechanical/Z-6303",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Z-8106",
+        name="Dilute pneumatic conveying line, section by section, under pressure or vacuum",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pressure along a dilute phase conveying line with bends, risers and larger pipes towards the end, with the expansion of the air in every step, for a line that blows into a silo or one that sucks from the open air: pressure at the blower or vacuum pump, air speeds, and flow and power for its selection."
+        ),
+        methods=("Pressure gradient of dilute phase conveying integrated along the pipe",),
+        keywords=("dilute phase conveying", "pressure conveying", "vacuum conveying", "pressure drop along line", "blower selection", "vacuum pump selection", "stepped pipeline", "气力输送", "稀相", "正压输送", "负压输送", "吸送", "逐段压降", "罗茨风机选型", "真空泵选型", "变径管",),
+        related=("mechanical/Z-8001", "mechanical/Z-8004", "mechanical/Z-8102", "mechanical/Z-8108", "mechanical/Z-7105", "mechanical/Z-8303",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Z-9011",
+        name="Stackers and reclaimers: load combinations and allowable stresses",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Governing load case at one point of the steel structure of a stacker, reclaimer or ship loader: the stresses of the single loads are combined for load cases I, II and III 1 to III 9 of ISO 5049-1 in the most unfavourable way and compared with the allowable stresses."
+        ),
+        methods=("ISO 5049-1:1994, table 4 and clause 5.3",),
+        keywords=("ISO 5049-1", "IS 13148", "load combination", "load case", "stacker", "reclaimer", "ship loader", "bucket wheel", "allowable stress", "equivalent stress", "载荷组合", "许用应力", "堆取料机钢结构", "装船机", "斗轮机", "工况组合", "折算应力",),
+        related=("mechanical/Z-9012", "mechanical/Z-9007",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-1206",
+        name="Chemical equilibrium of a gas mixture with many reactions (Gibbs energy)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Composition of an ideal gas mixture at equilibrium for all reactions between its gases at once, by the smallest Gibbs energy, at a given temperature or adiabatic, with the heat and the carbon activity."
+        ),
+        methods=("Smallest Gibbs energy, gas data of NASA/TP-2002-211556",),
+        keywords=("simultaneous equilibrium", "Gibbs energy minimization", "multiple reaction equilibrium", "equilibrium composition gas", "adiabatic flame temperature with dissociation", "syngas composition", "Gibbs reactor", "多反应平衡", "吉布斯自由能最小化", "平衡组成", "同时平衡", "合成气平衡组成", "绝热平衡温度", "equilibrium of several gas reactions at once", "几个反应同时平衡 气体组成",),
+        related=("mechanical/U-1203", "mechanical/U-1201", "mechanical/U-1105", "mechanical/U-1212",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-1208",
+        name="Steam reforming of methane: equilibrium composition, methane slip and heat",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Gas behind a steam reformer from the steam to carbon ratio, temperature and pressure with reforming and shift at equilibrium or with an approach to it: methane slip, hydrogen yield, carbon activity and heat."
+        ),
+        methods=("Equilibrium of reforming and shift, gas data of NASA/TP-2002-211556",),
+        keywords=("steam methane reforming", "reformer equilibrium", "methane slip", "steam to carbon ratio", "approach to equilibrium", "hydrogen production", "synthesis gas", "甲烷蒸汽重整", "水碳比", "甲烷转化率", "残余甲烷", "平衡温距", "制氢", "合成气", "methane slip of a steam reformer from the steam to carbon ratio", "蒸汽重整 水碳比 残余甲烷",),
+        related=("mechanical/U-1207", "mechanical/U-1212", "mechanical/U-1201", "mechanical/U-1105",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-2106",
+        name="Nonlinear fit of kinetics to many tests: rate constant, activation energy and order with confidence limits",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Rate constant, activation energy and order of a power law fitted at once by least squares to tests with different start concentrations, times and temperatures, with standard errors, confidence limits, correlation and the worst test."
+        ),
+        methods=("Nonlinear least squares (own derivation)",),
+        keywords=("nonlinear regression kinetics", "least squares rate constant", "confidence interval activation energy", "kinetic parameter estimation", "fit reaction order", "isothermal batch data fit", "parameter correlation", "非线性拟合", "动力学参数估计", "最小二乘法", "置信区间", "反应级数拟合", "活化能拟合", "fit rate constant activation energy and order together", "拟合 反应级数 活化能 置信区间",),
+        related=("mechanical/U-2101", "mechanical/U-2102", "mechanical/U-2002", "mechanical/U-2103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-3208",
+        name="Membrane reactor: conversion with removal of a product",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Gas reaction A = B + C in a tube whose wall lets the product B through: conversion compared with the tube without a membrane and with the equilibrium, product collected and flows at the outlet."
+        ),
+        methods=("Mole balances with permeation (own derivation)",),
+        keywords=("membrane reactor", "product removal equilibrium shift", "hydrogen permeable membrane", "dehydrogenation membrane", "permeate", "sweep gas", "膜反应器", "边反应边分离", "突破平衡转化率", "透氢膜", "脱氢反应", "吹扫气", "reactor whose wall lets hydrogen through", "膜反应器 移走产物 转化率",),
+        related=("mechanical/U-3202", "mechanical/U-1203", "mechanical/U-3201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-3306",
+        name="Network of reactions: concentrations in a batch, tubular or stirred tank reactor",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Concentrations of up to eight species that take part in up to eight reactions of any order, after a time in a batch or tubular reactor or at steady state in a stirred tank, with yield, selectivity and the best time for a product."
+        ),
+        methods=("Mole balances (own derivation)",),
+        keywords=("reaction network", "multiple reactions reactor", "series parallel reactions", "selectivity and yield", "concentration profile", "optimum time intermediate", "ODE kinetics", "complex reactions", "反应网络", "复杂反应", "平行串联反应", "浓度分布", "选择性", "收率", "中间产物最佳时间", "several reactions in series and parallel in a reactor", "平行串联反应 浓度 选择性",),
+        related=("mechanical/U-3304", "mechanical/U-3007", "mechanical/U-1004", "mechanical/U-3101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-4107",
+        name="Conversion from a measured residence time distribution: maximum mixedness model",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Conversion of a real reactor whose liquid mixes as early as its measured residence time distribution allows, for any rate law, with the other bound (full segregation) and an ideal tube and tank for comparison."
+        ),
+        methods=("Maximum mixedness (Zwietering)",),
+        keywords=("maximum mixedness model", "Zwietering", "micromixing bounds", "conversion bounds RTD", "early mixing", "life expectancy", "intensity function", "最大混合模型", "最早混合", "微观混合", "转化率上下限", "停留时间分布", "earliest mixing for a residence time distribution", "最大混合 微观混合 转化率",),
+        related=("mechanical/U-4106", "mechanical/U-4001", "mechanical/U-4101", "mechanical/U-4110",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-4109",
+        name="Real stirred tank as two tanks with interchange",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Conversion of a stirred tank with a well stirred part and a quiet part that exchange liquid, for any rate law, and the size of the parts and the exchange fitted to a measured tracer curve."
+        ),
+        methods=("Two stirred tanks with interchange",),
+        keywords=("two CSTRs with interchange", "two parameter model", "poorly mixed tank", "exchange volume", "tracer fit", "stagnant zone exchange", "两釜交换模型", "双参数模型", "混合不良", "滞流区交换", "示踪拟合", "非理想搅拌釜", "stirred tank with a quiet zone that exchanges liquid", "两釜交换 滞流区 转化率",),
+        related=("mechanical/U-4108", "mechanical/U-4101", "mechanical/U-3101", "mechanical/U-4002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-5007",
+        name="Batch reactor with cooling: temperature and conversion over time",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Temperature and conversion of a batch reactor whose jacket or coil removes the heat of reaction: highest temperature and when it comes, time to a conversion, cooling load and heat removed."
+        ),
+        methods=("Heat and mole balance (own derivation)",),
+        keywords=("batch reactor temperature profile", "jacketed batch reactor exothermic", "cooled batch reactor", "peak temperature", "cooling load batch", "non-isothermal batch", "间歇釜温度曲线", "夹套冷却", "放热反应", "最高温度", "冷却负荷", "非等温间歇反应", "peak temperature of a jacketed batch reactor", "夹套间歇釜 放热反应 最高温度",),
+        related=("mechanical/U-5006", "mechanical/U-5001", "mechanical/U-5012", "mechanical/U-8104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-5008",
+        name="Semi-batch reactor with cooling: temperature, accumulation and MTSR",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Temperature, conversion and unreacted feed of a cooled vessel while one reactant is fed slowly, with the cooling load and the highest temperature that a cooling failure at the worst moment would bring (MTSR)."
+        ),
+        methods=("Heat and mole balance (own derivation)",),
+        keywords=("semi-batch reactor temperature", "fed-batch exothermic reaction", "MTSR", "accumulation", "cooling failure", "dosing controlled reaction", "jacketed semibatch", "半间歇釜温度", "滴加反应温度", "合成反应最高温度", "冷却失效", "物料累积", "夹套冷却", "temperature while a reactant is fed into a cooled vessel", "滴加 釜温 MTSR 冷却失效",),
+        related=("mechanical/U-3005", "mechanical/U-8003", "mechanical/U-8002", "mechanical/U-5009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-5102",
+        name="Tubular reactor with cooling: temperature and conversion along the tube",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Conversion and temperature of a tubular reactor with a jacket at one temperature or with a coolant that flows with or against the reactants: outlet, hot spot and where it lies, coolant outlet and heat removed."
+        ),
+        methods=("Heat and mole balance (own derivation)",),
+        keywords=("cooled tubular reactor", "plug flow reactor heat exchange", "hot spot", "countercurrent coolant reactor", "co-current coolant", "non-isothermal PFR", "jacketed tube reactor", "管式反应器冷却", "热点温度", "逆流冷却", "并流冷却", "非等温平推流", "hot spot of a jacketed plug flow reactor", "带冷却 管式反应器 热点",),
+        related=("mechanical/U-5101", "mechanical/U-5109", "mechanical/U-5108", "mechanical/U-3201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-5104",
+        name="Best inlet temperatures of adiabatic beds with cooling in between",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Inlet temperatures and conversions of up to five adiabatic beds in series that reach a wanted conversion of a reversible exothermic reaction with the least catalyst, with the share of each bed."
+        ),
+        methods=("Conditions for the least catalyst (own derivation)",),
+        keywords=("optimal interstage temperatures", "multi-bed converter optimization", "minimum catalyst volume", "reversible exothermic reaction beds", "sulphur dioxide converter optimum", "optimum bed split", "多段绝热床优化", "最佳进口温度", "催化剂最少", "段间冷却优化", "可逆放热反应", "各段催化剂分配", "least catalyst for beds with cooling in between", "多段床 最佳温度 催化剂分配",),
+        related=("mechanical/U-5103", "mechanical/U-5106", "mechanical/U-5105", "mechanical/U-1205",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-5107",
+        name="Autothermal reactor: steady states with a feed-effluent heat exchanger",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Steady states of an adiabatic tubular reactor or bed whose product heats the feed in a countercurrent exchanger, the feed temperature at which it lights and that at which it goes out."
+        ),
+        methods=("Heat balance of reactor and exchanger (own derivation)",),
+        keywords=("autothermal reactor", "feed effluent heat exchanger", "ignition extinction", "blow-out temperature", "heat integrated reactor", "multiple steady states exchanger", "自热式反应器", "进出料换热", "着火与熄火", "换热器传热单元数", "自热平衡", "多重稳态", "reactor that heats its own feed", "自热 反应器 进出料换热 熄火",),
+        related=("mechanical/U-5101", "mechanical/U-5004", "mechanical/U-5103", "mechanical/U-9211",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-5108",
+        name="Multitubular fixed bed reactor: hot spot, conversion and number of tubes",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Conversion and temperature along catalyst-filled tubes in a cooling bath: hot spot and where it lies, outlet, heat removed, number of tubes and mass of catalyst for the gas flow."
+        ),
+        methods=("One-dimensional pseudo-homogeneous model (own derivation)",),
+        keywords=("multitubular reactor", "fixed bed hot spot", "shell and tube reactor catalyst", "molten salt cooled reactor", "wall cooled packed bed", "partial oxidation reactor", "number of reactor tubes", "列管式固定床反应器", "热点温度", "熔盐冷却", "催化剂列管", "反应管根数", "飞温", "catalyst tubes in a salt bath", "列管 固定床 热点 管数", "how many tubes for a multitubular reactor", "列管式反应器 多少根管子",),
+        related=("mechanical/U-5109", "mechanical/U-5102", "mechanical/U-5112", "mechanical/U-3206",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-5110",
+        name="Runaway of a cooled fixed bed: sensitivity of the hot spot and critical bath temperature",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "How strongly the hot spot of a multitubular reactor answers to the bath temperature, the bath temperature at which it is most sensitive and the reactor is about to run away, and the distance to it."
+        ),
+        methods=("Sensitivity of the hot spot (own derivation)",),
+        keywords=("parametric sensitivity", "thermal runaway fixed bed", "critical coolant temperature", "hot spot sensitivity", "runaway criterion", "safe operation multitubular reactor", "参数敏感性", "固定床飞温", "临界冷却温度", "热点敏感性", "失控判据", "安全裕度", "bath temperature at which a catalyst tube runs away", "飞温 临界 盐浴温度 敏感性",),
+        related=("mechanical/U-5108", "mechanical/U-5109", "mechanical/U-5112",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-5111",
+        name="Cooled fixed bed with radial profiles: hot spot on the axis of the tube",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Temperature and conversion of a multitubular reactor over length and radius, with heat conduction and mixing across the bed: hot spot on the axis, where it lies, and the difference to the usual model with one temperature per cross-section."
+        ),
+        methods=("Two-dimensional pseudo-homogeneous model (own derivation)",),
+        keywords=("two-dimensional fixed bed model", "radial temperature profile", "effective radial conductivity", "wall heat transfer coefficient", "hot spot axis", "orthogonal collocation", "二维固定床模型", "径向温度分布", "径向有效导热系数", "壁面传热系数", "轴心热点", "列管反应器", "temperature over the radius of a catalyst tube", "二维模型 固定床 轴心温度",),
+        related=("mechanical/U-5108", "mechanical/U-5110", "mechanical/U-5109", "mechanical/U-6101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-6006",
+        name="Effectiveness factor of a non-isothermal catalyst pellet",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Effectiveness factor of a slab, cylinder or sphere in which the heat of reaction makes the centre hotter or colder than the surface, with all steady states, the hottest centre and the sizes at which the pellet lights and goes out."
+        ),
+        methods=("Diffusion with heat of reaction (own derivation)",),
+        keywords=("non-isothermal effectiveness factor", "Prater number", "Prater temperature", "internal temperature rise pellet", "Thiele modulus exothermic", "multiple steady states pellet", "非等温有效因子", "普拉特数", "颗粒内部温升", "催化剂颗粒", "西勒模数", "颗粒多重稳态", "pellet hotter inside than at its surface", "普拉特 颗粒温升 有效因子大于1",),
+        related=("mechanical/U-6003", "mechanical/U-6011", "mechanical/U-6008", "mechanical/U-6009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-6104",
+        name="Radial flow reactor: flow distribution over the height of the bed",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "How evenly the gas passes a ring-shaped catalyst bed between an outer annulus and a centre pipe, from friction and recovery of momentum in both channels, the pressure loss of the bed (Ergun) and of the screens."
+        ),
+        methods=("Momentum balance of the channels (own derivation)",),
+        keywords=("radial flow reactor", "flow maldistribution", "centre pipe", "Z flow U flow arrangement", "axial-radial converter", "momentum recovery header", "径向流反应器", "气体分布不均", "中心管", "Z型流动", "U型流动", "径向床压降", "ring-shaped bed between annulus and centre pipe", "径向流 中心管 分布不均",),
+        related=("mechanical/U-6101", "mechanical/U-3206", "mechanical/U-6105",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-6204",
+        name="Bubbling fluidized bed reactor: height and catalyst for a conversion (Kunii-Levenspiel)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Height, catalyst mass and conversion of a bubbling fluidized bed for a first order reaction with the bubble size at half the height found by iteration: from the wanted conversion or from the catalyst charged."
+        ),
+        methods=("Kunii-Levenspiel bubbling bed",),
+        keywords=("fluidized bed reactor design", "Kunii Levenspiel design", "catalyst charge fluidized bed", "bubbling bed height", "fluidized bed conversion", "expanded bed height", "流化床反应器设计", "鼓泡流化床", "催化剂装量", "床层高度", "膨胀床高", "气泡直径迭代", "height and catalyst charge of a bubbling fluidized bed", "流化床 反应器设计 床高", "catalyst mass bubbling fluidized bed reactor conversion", "流化床反应器 转化率 需要多少催化剂",),
+        related=("mechanical/U-6201", "mechanical/U-6205", "mechanical/S-6302", "mechanical/U-3206",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-7011",
+        name="Bubble column reactor: volume for an absorption with reaction",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Volume, diameter and height of a bubble column in which a gas dissolves and reacts in the mixed liquid, for a wanted removal from the gas, or the removal for a given volume, with the concentration left in the liquid."
+        ),
+        methods=("Balances of gas and liquid (own derivation)",),
+        keywords=("bubble column reactor design", "gas liquid reactor volume", "absorption with reaction", "mass transfer limited reaction", "bubble column height", "oxidation reactor sizing", "鼓泡塔反应器设计", "气液反应器体积", "传质控制", "鼓泡塔高度", "气体吸收反应", "氧化反应器", "size of a bubble column with a reaction in the liquid", "鼓泡塔 反应器 体积 高度",),
+        related=("mechanical/U-7004", "mechanical/U-7001", "mechanical/U-7201", "mechanical/S-7009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-8008",
+        name="Semi-batch reactor: target temperature line and safe coolant temperature (Steensma and Westerterp)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Course of a cooled semi-batch reactor with a slow second-order reaction in one or two liquid phases, compared with the target temperature line: does the reaction light at once, stay cold, or store reactant and run away, and which coolant temperatures lead to that."
+        ),
+        methods=("Target temperature line (Steensma and Westerterp)",),
+        keywords=("semibatch runaway criterion", "target temperature line", "Steensma Westerterp", "accumulation of reactant", "coolant temperature limits", "liquid-liquid reaction safety", "QFS ignition", "半间歇反应器失控", "目标温度线", "反应物累积", "冷却介质温度范围", "液液反应安全", "加料期失控", "is my dosing safe or does reactant collect", "半间歇 冷却温度 范围 累积",),
+        related=("mechanical/U-8003", "mechanical/U-5008", "mechanical/U-8002", "mechanical/U-8005",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-8207",
+        name="Relief of a runaway reactor over time (tempered system)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pressure and temperature of a boiling runaway reaction while a vent of a given size is open, for a well mixed two-phase outflow or for vapour alone, with the peak pressure, the content left and the smallest vent for an allowed pressure."
+        ),
+        methods=("Heat and mass balance of the boiling vessel (own derivation)",),
+        keywords=("dynamic vent sizing", "runaway relief simulation", "tempered reaction vent", "two-phase venting model", "peak pressure during relief", "homogeneous vessel venting", "all vapour venting", "泄放动态模拟", "失控反应泄放", "两相泄放", "最高压力", "泄放口面积", "蒸气压体系", "pressure over time while a runaway reactor vents", "泄放过程 压力 随时间",),
+        related=("mechanical/U-8201", "mechanical/U-8202", "mechanical/U-8203", "mechanical/U-8206",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-9010",
+        name="Chain length distribution of a polymer: batch or tube against a stirred tank",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Mean chain lengths and polydispersity of step-growth, living and free-radical polymers made in a batch (or tube) and in a continuous stirred tank at the same conversion, with the weight fraction of a chosen chain length."
+        ),
+        methods=("Balances of chains (own derivation)",),
+        keywords=("molecular weight distribution reactor type", "polydispersity batch vs CSTR", "Flory distribution", "Poisson distribution living polymer", "weight average degree of polymerization", "step growth CSTR", "分子量分布", "多分散系数", "间歇与连续聚合", "重均聚合度", "活性聚合", "自由基聚合", "全混釜聚合", "polydispersity batch against continuous stirred tank", "多分散系数 全混釜 间歇",),
+        related=("mechanical/U-9001", "mechanical/U-9005", "mechanical/U-9004", "mechanical/U-4003",),
+    ),
+    PlannedCalculation(
+        id="mechanical/U-9303",
+        name="Disinfection of drinking water: log inactivation from the CT tables of the US EPA",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Log inactivation of Giardia and viruses by free chlorine, chlorine dioxide, ozone or chloramines from the CT tables of the US EPA, with the CT value and the contact time needed, by the conservative reading or by interpolation."
+        ),
+        methods=("CT tables of the US EPA",),
+        keywords=("CT tables", "CT99.9", "CT99.99", "Giardia inactivation", "virus inactivation", "free chlorine", "chlorine dioxide", "ozone", "chloramines", "surface water treatment rule", "CT值表", "消毒", "贾第鞭毛虫灭活", "病毒灭活", "游离氯", "二氧化氯", "臭氧", "氯胺", "CT99.9 table free chlorine temperature pH", "CT值表 臭氧 二氧化氯 氯胺",),
+        related=("mechanical/U-9301", "mechanical/U-9302", "mechanical/U-9304",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

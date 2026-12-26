@@ -1,0 +1,131 @@
+calculation: mechanical/U-7006
+cases:
+- id: U-7006-V1
+  title: Column without slurry flow
+  kind: cross_check
+  source: Bottom from the mean of the column, integrated by scipy.
+  inputs:
+    gas_velocity: 0.05 m/s
+    column_diameter: 0.21 m
+    expanded_height: 3 m
+    terminal_velocity: 1 mm/s
+    liquid_density: 680 kg/m**3
+    liquid_viscosity: 2 mPa*s
+    solids_density: 5000 kg/m**3
+    solids: 200 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      settling_velocity:
+        value: 3.193539
+        unit: mm/s
+        rel_tol: 1.0e-06
+      dispersion:
+        value: 258.831602
+        unit: cm**2/s
+        rel_tol: 1.0e-06
+      settling_number:
+        value: 0.355342712
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom:
+        value: 237.63433
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      concentration:
+        value: 198.951625
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      top:
+        value: 166.565787
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: U-7006-V2
+  title: Slurry that rises slowly
+  kind: cross_check
+  source: Balance of the solids integrated from the outlet down by scipy.
+  inputs:
+    gas_velocity: 0.05 m/s
+    column_diameter: 0.21 m
+    expanded_height: 3 m
+    terminal_velocity: 1 mm/s
+    liquid_density: 680 kg/m**3
+    liquid_viscosity: 2 mPa*s
+    solids_density: 5000 kg/m**3
+    solids: 200 kg/m**3
+    slurry_velocity: 0.5 mm/s
+    gas_holdup: 0.15
+    level: 0.25
+  expect:
+    no_warnings: true
+    results:
+      concentration:
+        value: 259.476473
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      bottom:
+        value: 282.32377
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      top:
+        value: 200.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: U-7006-B1
+  title: Dust that hardly settles
+  kind: boundary
+  source: Even over the height.
+  inputs:
+    gas_velocity: 0.05 m/s
+    column_diameter: 0.21 m
+    expanded_height: 3 m
+    terminal_velocity: 1e-9 mm/s
+    liquid_density: 680 kg/m**3
+    liquid_viscosity: 2 mPa*s
+    solids_density: 5000 kg/m**3
+    solids: 200 kg/m**3
+  expect:
+    results:
+      bottom:
+        value: 200.0
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+      top:
+        value: 200.0
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+- id: U-7006-B2
+  title: Wider and faster than in the tests
+  kind: boundary
+  source: Result with a warning.
+  inputs:
+    gas_velocity: 0.3 m/s
+    column_diameter: 2 m
+    expanded_height: 3 m
+    terminal_velocity: 1e-9 mm/s
+    liquid_density: 680 kg/m**3
+    liquid_viscosity: 2 mPa*s
+    solids_density: 5000 kg/m**3
+    solids: 200 kg/m**3
+  expect:
+    warnings:
+    - outside_tests
+    results:
+      top:
+        value: 200.0
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+- id: U-7006-R1
+  title: More solids than fit
+  kind: reject
+  source: No liquid would be left.
+  inputs:
+    gas_velocity: 0.05 m/s
+    column_diameter: 0.21 m
+    expanded_height: 3 m
+    terminal_velocity: 1 mm/s
+    liquid_density: 680 kg/m**3
+    liquid_viscosity: 2 mPa*s
+    solids_density: 5000 kg/m**3
+    solids: 4000 kg/m**3
+  expect_error: out_of_scope

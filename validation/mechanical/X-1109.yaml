@@ -1,0 +1,189 @@
+calculation: mechanical/X-1109
+cases:
+- id: X-1109-V1
+  title: Two aromatics, partly evaporated
+  kind: cross_check
+  source: Heat capacities integrated over the temperature, flows in mol/s.
+  inputs:
+    components:
+    - liquid_fraction: 0.4
+      vapor_fraction: 0.6
+      liquid_heat_capacity: 150 J/(mol*K)
+      vapor_heat_capacity: 105 J/(mol*K)
+      heat_of_vaporization: 33.8 kJ/mol
+    - liquid_fraction: 0.6
+      vapor_fraction: 0.4
+      liquid_heat_capacity: 175 J/(mol*K)
+      vapor_heat_capacity: 130 J/(mol*K)
+      heat_of_vaporization: 38.0 kJ/mol
+    temperature: 95 degC
+    reference_temperature: 25 degC
+    vapor_share: 0.3
+    flow: 100 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      liquid_enthalpy:
+        value: 11.55
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      vapor_enthalpy:
+        value: 43.53
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      difference:
+        value: 31.98
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      stream_enthalpy:
+        value: 21.144
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 587.333333
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-1109-V2
+  title: With a heat of mixing
+  kind: cross_check
+  source: Heat capacities integrated over the temperature, flows in mol/s.
+  inputs:
+    components:
+    - liquid_fraction: 0.4
+      vapor_fraction: 0.6
+      liquid_heat_capacity: 150 J/(mol*K)
+      vapor_heat_capacity: 105 J/(mol*K)
+      heat_of_vaporization: 33.8 kJ/mol
+    - liquid_fraction: 0.6
+      vapor_fraction: 0.4
+      liquid_heat_capacity: 175 J/(mol*K)
+      vapor_heat_capacity: 130 J/(mol*K)
+      heat_of_vaporization: 38.0 kJ/mol
+    temperature: 80 degC
+    reference_temperature: 25 degC
+    vapor_share: 0
+    heat_of_mixing: -0.35 kJ/mol
+    flow: 50 kmol/h
+  expect:
+    no_warnings: true
+    results:
+      liquid_enthalpy:
+        value: 8.725
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      vapor_enthalpy:
+        value: 41.805
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      difference:
+        value: 33.08
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      stream_enthalpy:
+        value: 8.725
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 121.180556
+        unit: kW
+        rel_tol: 1.0e-06
+- id: X-1109-V3
+  title: Far from the reference temperature
+  kind: cross_check
+  source: Heat capacities integrated over the temperature, flows in mol/s.
+  inputs:
+    components:
+    - liquid_fraction: 0.4
+      vapor_fraction: 0.6
+      liquid_heat_capacity: 150 J/(mol*K)
+      vapor_heat_capacity: 105 J/(mol*K)
+      heat_of_vaporization: 33.8 kJ/mol
+    - liquid_fraction: 0.6
+      vapor_fraction: 0.4
+      liquid_heat_capacity: 175 J/(mol*K)
+      vapor_heat_capacity: 130 J/(mol*K)
+      heat_of_vaporization: 38.0 kJ/mol
+    temperature: 190 degC
+    reference_temperature: 25 degC
+    vapor_share: 1
+  expect:
+    warnings:
+    - far_reference
+    results:
+      liquid_enthalpy:
+        value: 27.225
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      vapor_enthalpy:
+        value: 54.455
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      difference:
+        value: 27.23
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      stream_enthalpy:
+        value: 54.455
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: X-1109-B1
+  title: At the reference temperature
+  kind: boundary
+  source: The liquid has the enthalpy 0, the vapour the heat of vaporization.
+  inputs:
+    components:
+    - liquid_fraction: 1
+      vapor_fraction: 1
+      liquid_heat_capacity: 150 J/(mol*K)
+      vapor_heat_capacity: 105 J/(mol*K)
+      heat_of_vaporization: 33.8 kJ/mol
+    temperature: 25 degC
+    reference_temperature: 25 degC
+    vapor_share: 0.5
+  expect:
+    results:
+      vapor_enthalpy:
+        value: 33.8
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      difference:
+        value: 33.8
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      stream_enthalpy:
+        value: 16.9
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: X-1109-R1
+  title: Fractions that do not add up
+  kind: reject
+  source: The vapour fractions add up to 0.9.
+  inputs:
+    components:
+    - liquid_fraction: 0.4
+      vapor_fraction: 0.5
+      liquid_heat_capacity: 150 J/(mol*K)
+      vapor_heat_capacity: 105 J/(mol*K)
+      heat_of_vaporization: 33.8 kJ/mol
+    - liquid_fraction: 0.6
+      vapor_fraction: 0.4
+      liquid_heat_capacity: 175 J/(mol*K)
+      vapor_heat_capacity: 130 J/(mol*K)
+      heat_of_vaporization: 38 kJ/mol
+    temperature: 95 degC
+    reference_temperature: 25 degC
+  expect_error: invalid_value
+- id: X-1109-R2
+  title: Vapour with less heat than the liquid
+  kind: reject
+  source: The mean data do not reach that far.
+  inputs:
+    components:
+    - liquid_fraction: 1
+      vapor_fraction: 1
+      liquid_heat_capacity: 300 J/(mol*K)
+      vapor_heat_capacity: 30 J/(mol*K)
+      heat_of_vaporization: 20 kJ/mol
+    temperature: 225 degC
+    reference_temperature: 25 degC
+  expect_error: out_of_scope
