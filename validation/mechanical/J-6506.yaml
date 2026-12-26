@@ -1,0 +1,296 @@
+calculation: mechanical/J-6506
+cases:
+- id: J-6506-V1
+  title: Glued V lattice with an eccentricity
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004, C.2.2 and
+    C.4
+  inputs:
+    timber: solid
+    lattice: v
+    joints: glued
+    flange_width: 160 mm
+    flange_depth: 80 mm
+    flange_distance: 500 mm
+    length: 6 m
+    node_distance: 1.2 m
+    eccentricity: 20 mm
+    compressive_strength: 13 MPa
+    compressive_strength_k: 21 MPa
+    modulus_5: 7400 MPa
+    axial_force: 50 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.799391026
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 62.5476123
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_z:
+        value: 322.811353
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_y:
+        value: 62.5476123
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_slenderness:
+        value: 25.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      solid_slenderness:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lattice_factor:
+        value: 0.0208333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_slenderness:
+        value: 51.9615242
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 0.969986037
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 0.429559448
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6506-nailed
+  title: Nailed N lattice, diagonals at 40°
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004, C.2.2 and
+    C.4
+  inputs:
+    timber: glulam
+    lattice: n
+    joints: nailed
+    flange_width: 200 mm
+    flange_depth: 90 mm
+    flange_distance: 600 mm
+    length: 7 m
+    node_distance: 1.4 m
+    diagonal_angle: 40 deg
+    nails: 8
+    slip_modulus: 900 N/mm
+    modulus_mean: 11000 MPa
+    compressive_strength: 16 MPa
+    compressive_strength_k: 24 MPa
+    modulus_5: 9600 MPa
+    axial_force: 90 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.615923888
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 146.121951
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_z:
+        value: 213.414284
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_y:
+        value: 146.121951
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_slenderness:
+        value: 99.2598696
+        unit: '1'
+        rel_tol: 1.0e-06
+      solid_slenderness:
+        value: 23.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      lattice_factor:
+        value: 17.0964685
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_slenderness:
+        value: 53.8860251
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 0.37051091
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 4.04846378
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6506-central
+  title: 'Axes meet in one point: at least 5 % more slenderness'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004, C.2.2 and
+    C.4
+  inputs:
+    timber: solid
+    lattice: n
+    joints: glued
+    flange_width: 160 mm
+    flange_depth: 80 mm
+    flange_distance: 500 mm
+    length: 5 m
+    node_distance: 1.0 m
+    eccentricity: 0 mm
+    compressive_strength: 13 MPa
+    compressive_strength_k: 21 MPa
+    modulus_5: 7400 MPa
+    axial_force: 80 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.910302594
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 87.882865
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_z:
+        value: 328.586179
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_y:
+        value: 87.882865
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_slenderness:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      solid_slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lattice_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      flange_slenderness:
+        value: 43.3012702
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 0.98733828
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 0.675216064
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6506-poor
+  title: Few nails, long bays, too much load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004, C.2.2 and
+    C.4
+  inputs:
+    timber: solid
+    lattice: v
+    joints: nailed
+    flange_width: 120 mm
+    flange_depth: 50 mm
+    flange_distance: 400 mm
+    length: 4 m
+    node_distance: 1.6 m
+    nails: 2
+    slip_modulus: 700 N/mm
+    modulus_mean: 11000 MPa
+    compressive_strength: 13 MPa
+    compressive_strength_k: 21 MPa
+    modulus_5: 7400 MPa
+    axial_force: 130 kN
+  expect:
+    warnings:
+    - few_nails
+    - slender_flange
+    - few_bays
+    - overloaded
+    results:
+      utilization:
+        value: 3.55573236
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 36.560682
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_z:
+        value: 39.7389621
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_y:
+        value: 36.560682
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_slenderness:
+        value: 110.388923
+        unit: '1'
+        rel_tol: 1.0e-06
+      solid_slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lattice_factor:
+        value: 29.4642857
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_slenderness:
+        value: 110.851252
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 0.254736936
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 8.5055065
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6506-no_e
+  title: Glued joints without the eccentricity
+  kind: reject
+  source: ''
+  inputs:
+    timber: solid
+    lattice: v
+    joints: glued
+    flange_width: 160 mm
+    flange_depth: 80 mm
+    flange_distance: 500 mm
+    length: 6 m
+    node_distance: 1.2 m
+    compressive_strength: 13 MPa
+    compressive_strength_k: 21 MPa
+    modulus_5: 7400 MPa
+    axial_force: 80 kN
+  expect_error: missing_input
+- id: J-6506-no_nails
+  title: Nailed joints without nails
+  kind: reject
+  source: ''
+  inputs:
+    timber: solid
+    lattice: v
+    joints: nailed
+    flange_width: 160 mm
+    flange_depth: 80 mm
+    flange_distance: 500 mm
+    length: 6 m
+    node_distance: 1.2 m
+    compressive_strength: 13 MPa
+    compressive_strength_k: 21 MPa
+    modulus_5: 7400 MPa
+    axial_force: 80 kN
+    slip_modulus: 900 N/mm
+  expect_error: missing_input

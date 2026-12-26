@@ -1,0 +1,333 @@
+calculation: mechanical/J-4302
+cases:
+- id: J-4302-V1
+  title: Clay wall of 240 mm, fire on one side
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-2:2005, Annex C, with 6.1.2.2
+    and Annex G of EN 1996-1-1
+  inputs:
+    exposure: one_side
+    load: 200 kN
+    thickness: 240 mm
+    depth_dead: 25 mm
+    depth_warm: 90 mm
+    strength: 5 MPa
+    warm_factor: 0.5
+    material: clay
+    effective_height: 2.6 m
+    expansion: 6e-06 1/K
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.305052925
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 655.623939
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.718491987
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_area:
+        value: 150000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      warm_area:
+        value: 65000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_thickness:
+        value: 215.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bowing:
+        value: 13.6772093
+        unit: mm
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 19.4549871
+        unit: mm
+        rel_tol: 1.0e-06
+      warm_temperature:
+        value: 100.0
+        unit: degC
+        rel_tol: 1.0e-06
+      dead_temperature:
+        value: 600.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: J-4302-column
+  title: Column of 365 by 490 mm in fire on all sides
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-2:2005, Annex C, with 6.1.2.2
+    and Annex G of EN 1996-1-1
+  inputs:
+    exposure: all_round
+    load: 250 kN
+    thickness: 365 mm
+    width: 490 mm
+    depth_dead: 30 mm
+    depth_warm: 100 mm
+    strength: 5 MPa
+    warm_factor: 0.4
+    material: calcium_silicate
+    effective_height: 2.8 m
+    expansion: 9e-06 1/K
+    load_eccentricity: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.730432722
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 342.26287
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.843323568
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_area:
+        value: 47850.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      warm_area:
+        value: 83300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_thickness:
+        value: 305.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bowing:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      total_eccentricity:
+        value: 16.2222222
+        unit: mm
+        rel_tol: 1.0e-06
+      warm_temperature:
+        value: 100.0
+        unit: degC
+        rel_tol: 1.0e-06
+      dead_temperature:
+        value: 500.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: J-4302-aerated
+  title: Aerated concrete wall under a high load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-2:2005, Annex C, with 6.1.2.2
+    and Annex G of EN 1996-1-1
+  inputs:
+    exposure: one_side
+    load: 250 kN
+    thickness: 175 mm
+    depth_dead: 15 mm
+    depth_warm: 70 mm
+    strength: 2.4 MPa
+    warm_factor: 0.6
+    material: aerated
+    effective_height: 2.7 m
+    expansion: 8e-06 1/K
+    modulus_ratio: 700
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 3.06909505
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 81.457236
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.245945761
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_area:
+        value: 105000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      warm_area:
+        value: 55000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_thickness:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bowing:
+        value: 30.9825
+        unit: mm
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 36.9825
+        unit: mm
+        rel_tol: 1.0e-06
+      warm_temperature:
+        value: 200.0
+        unit: degC
+        rel_tol: 1.0e-06
+      dead_temperature:
+        value: 700.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: J-4302-warm
+  title: No cold part is left, only the warm one works
+  kind: cross_check
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-2:2005, Annex C, with 6.1.2.2
+    and Annex G of EN 1996-1-1
+  inputs:
+    exposure: one_side
+    load: 40 kN
+    thickness: 115 mm
+    depth_dead: 20 mm
+    depth_warm: 115 mm
+    strength: 5 MPa
+    warm_factor: 0.5
+    material: clay
+    effective_height: 2.0 m
+    expansion: 6e-06 1/K
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.79397897
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 50.3791681
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.212122813
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-06
+      warm_area:
+        value: 95000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      residual_thickness:
+        value: 95.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bowing:
+        value: 18.3157895
+        unit: mm
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 22.7602339
+        unit: mm
+        rel_tol: 1.0e-06
+      warm_temperature:
+        value: 100.0
+        unit: degC
+        rel_tol: 1.0e-06
+      dead_temperature:
+        value: 600.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: J-4302-cold
+  title: Fire has not yet reached the wall
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-2:2005, Annex C, with 6.1.2.2
+    and Annex G of EN 1996-1-1
+  inputs:
+    exposure: one_side
+    load: 300 kN
+    thickness: 240 mm
+    depth_dead: 0 mm
+    depth_warm: 0 mm
+    strength: 5 MPa
+    warm_factor: 0
+    material: lightweight
+    effective_height: 2.5 m
+    expansion: 1e-08 1/K
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.300521296
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 998.265362
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.831887801
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_area:
+        value: 240000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      warm_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-06
+      residual_thickness:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bowing:
+        value: 0.0123697917
+        unit: mm
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      warm_temperature:
+        value: 100.0
+        unit: degC
+        rel_tol: 1.0e-06
+      dead_temperature:
+        value: 400.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: J-4302-bows
+  title: Thin wall that bows too far
+  kind: reject
+  source: ''
+  inputs:
+    exposure: one_side
+    load: 50 kN
+    thickness: 115 mm
+    strength: 5 MPa
+    warm_factor: 0.5
+    material: clay
+    effective_height: 3.5 m
+    expansion: 6e-6 1/K
+    depth_dead: 50 mm
+    depth_warm: 100 mm
+  expect_error: out_of_scope
+- id: J-4302-order
+  title: Temperature lines in the wrong order
+  kind: reject
+  source: ''
+  inputs:
+    exposure: one_side
+    load: 50 kN
+    thickness: 115 mm
+    strength: 5 MPa
+    warm_factor: 0.5
+    material: clay
+    effective_height: 2.6 m
+    expansion: 6e-6 1/K
+    depth_dead: 60 mm
+    depth_warm: 30 mm
+  expect_error: invalid_value

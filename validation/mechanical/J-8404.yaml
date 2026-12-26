@@ -1,0 +1,171 @@
+calculation: mechanical/J-8404
+cases:
+- id: J-8404-V1
+  title: Planed deck under wheel loads
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, 6.1.2
+  inputs:
+    deck_depth: 300 mm
+    shear_force: 20 kN/m
+    residual_stress: 0.45 MPa
+    initial_stress: 1.0 MPa
+    bar_spacing: 0.6 m
+    lamination_thickness: 45 mm
+    butt_interval: 4
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.777777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      slip_capacity:
+        value: 27.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      friction:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_residual_stress:
+        value: 0.35
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_length:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8404-along
+  title: Sawn laminations at 14 % of moisture
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, 6.1.2
+  inputs:
+    deck_depth: 240 mm
+    shear_force: 35 kN/m
+    direction: along
+    surface: sawn
+    moisture: 14 %
+    residual_stress: 0.6 MPa
+    initial_stress: 1.2 MPa
+    bar_spacing: 0.9 m
+    lamination_thickness: 33 mm
+    butt_interval: 5
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.838122605
+        unit: '1'
+        rel_tol: 1.0e-06
+      slip_capacity:
+        value: 41.76
+        unit: kN/m
+        rel_tol: 1.0e-06
+      friction:
+        value: 0.29
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_residual_stress:
+        value: 0.502873563
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_length:
+        value: 0.99
+        unit: m
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8404-least
+  title: Residual stress exactly at 0.35 MPa
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, 6.1.2
+  inputs:
+    deck_depth: 250 mm
+    shear_force: 10 kN/m
+    surface: concrete
+    moisture: 16 %
+    residual_stress: 0.35 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slip_capacity:
+        value: 35.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      friction:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_residual_stress:
+        value: 0.35
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-8404-poor
+  title: Wet, slack and loaded too much
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, 6.1.2
+  inputs:
+    deck_depth: 200 mm
+    shear_force: 30 kN/m
+    moisture: 20 %
+    residual_stress: 0.3 MPa
+    initial_stress: 0.8 MPa
+    butt_interval: 3
+  expect:
+    warnings:
+    - low_initial_stress
+    - low_residual_stress
+    - wet_laminations
+    - slip
+    - many_joints
+    results:
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      slip_capacity:
+        value: 24.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      friction:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_residual_stress:
+        value: 0.375
+        unit: MPa
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8404-more
+  title: More stress left than there was
+  kind: reject
+  source: ''
+  inputs:
+    deck_depth: 300 mm
+    shear_force: 20 kN/m
+    residual_stress: 0.9 MPa
+    initial_stress: 0.8 MPa
+  expect_error: invalid_value
+- id: J-8404-all_joints
+  title: A joint in every lamination
+  kind: reject
+  source: ''
+  inputs:
+    deck_depth: 300 mm
+    shear_force: 20 kN/m
+    residual_stress: 0.9 MPa
+    butt_interval: 1
+  expect_error: invalid_value

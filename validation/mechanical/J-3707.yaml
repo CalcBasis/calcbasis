@@ -1,0 +1,226 @@
+calculation: mechanical/J-3707
+cases:
+- id: J-3707-V1
+  title: Floor of a house, joists at 1.1 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 14142:1994, 4.1.2 and 4.2.1.1
+  inputs:
+    panel_weight: 1.5 kPa
+    concrete_weight: 0.85 kPa
+    imposed: 2 kPa
+    level: floor
+    panel_span: 1.03 m
+    joist_spacing: 1.1 m
+    joist_span: 3.6 m
+    joist_weight: 0.3 kN/m
+  expect:
+    no_warnings: true
+    results:
+      panel_moment_1:
+        value: 0.298378125
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      panel_moment_2:
+        value: 0.444251875
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      panel_moment_3:
+        value: 0.706912812
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      joist_moment_1:
+        value: 0.729
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joist_moment_2:
+        value: 0.7173
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joist_moment_3:
+        value: 9.98524503
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joist_reaction:
+        value: 11.0947167
+        unit: kN
+        rel_tol: 1.0e-06
+      finish_load:
+        value: 0.980665
+        unit: kPa
+        rel_tol: 1.0e-06
+      total_load:
+        value: 6.1637315
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-3707-roof
+  title: Roof with waterproofing
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 14142:1994, 4.1.2 and 4.2.1.1
+  inputs:
+    panel_weight: 1.5 kPa
+    concrete_weight: 0.85 kPa
+    imposed: 1.5 kPa
+    level: roof
+    panel_span: 0.95 m
+    joist_spacing: 1.03 m
+    joist_span: 3.3 m
+    joist_weight: 0.28 kN/m
+  expect:
+    no_warnings: true
+    results:
+      panel_moment_1:
+        value: 0.253828125
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      panel_moment_2:
+        value: 0.34971875
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      panel_moment_3:
+        value: 0.655590666
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      joist_moment_1:
+        value: 0.571725
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joist_moment_2:
+        value: 0.52529125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joist_moment_3:
+        value: 8.52914315
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joist_reaction:
+        value: 10.3383553
+        unit: kN
+        rel_tol: 1.0e-06
+      finish_load:
+        value: 1.96133
+        unit: kPa
+        rel_tol: 1.0e-06
+      total_load:
+        value: 6.2656699
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-3707-given
+  title: Given finish and accidental load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 14142:1994, 4.1.2 and 4.2.1.1
+  inputs:
+    panel_weight: 1.6 kPa
+    concrete_weight: 0.9 kPa
+    imposed: 3 kPa
+    level: floor
+    finish: 1.5 kPa
+    accident_load: 2 kPa
+    panel_span: 1.1 m
+    joist_spacing: 1.2 m
+    joist_span: 4 m
+    joist_weight: 0.35 kN/m
+  expect:
+    no_warnings: true
+    results:
+      panel_moment_1:
+        value: 0.363
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      panel_moment_2:
+        value: 0.680625
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      panel_moment_3:
+        value: 1.05875
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      joist_moment_1:
+        value: 1.05
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joist_moment_2:
+        value: 1.27777778
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joist_moment_3:
+        value: 17.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joist_reaction:
+        value: 17.5
+        unit: kN
+        rel_tol: 1.0e-06
+      finish_load:
+        value: 1.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      total_load:
+        value: 8.75
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-3707-flush
+  title: Panel as long as the joist distance, no finish
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of IS 14142:1994, 4.1.2 and 4.2.1.1
+  inputs:
+    panel_weight: 1.5 kPa
+    concrete_weight: 0.8 kPa
+    imposed: 2 kPa
+    level: floor
+    finish: 0 kPa
+    panel_span: 1.0 m
+    joist_spacing: 1.0 m
+    joist_span: 3 m
+    joist_weight: 0.3 kN/m
+  expect:
+    no_warnings: true
+    results:
+      panel_moment_1:
+        value: 0.28125
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      panel_moment_2:
+        value: 0.4125
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      panel_moment_3:
+        value: 0.5375
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      joist_moment_1:
+        value: 0.50625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joist_moment_2:
+        value: 0.45
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joist_moment_3:
+        value: 5.175
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joist_reaction:
+        value: 6.9
+        unit: kN
+        rel_tol: 1.0e-06
+      finish_load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-06
+      total_load:
+        value: 4.6
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-3707-weight
+  title: Panel without weight
+  kind: reject
+  source: ''
+  inputs:
+    panel_weight: 0 kPa
+    concrete_weight: 0.8 kPa
+    imposed: 2 kPa
+    panel_span: 1 m
+    joist_spacing: 1.1 m
+    joist_span: 3 m
+    joist_weight: 0.3 kN/m
+  expect_error: out_of_scope

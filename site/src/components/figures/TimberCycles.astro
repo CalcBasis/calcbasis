@@ -1,0 +1,14 @@
+---
+/** Stress of a bridge member over time and the strength that falls with the cycles. Slots: hi, lo (stresses), k (factor). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 212" role="img" aria-label="Left, a stress that rises and falls with every lorry. Right, a line for the strength that falls with the number of cycles.">
+  <Defs />
+  <path d="M40 30 V180 H220 M270 30 V180 H440" fill="none" stroke="#14232b" stroke-width="2" /><path d="M44 150 C54 150 54 70 66 70 S78 150 90 150 S102 70 114 70 S126 150 138 150 S150 70 162 70 S174 150 186 150 S198 70 210 70" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  <path d="M270 50 L430 138" stroke="#b3402a" stroke-width="2.5" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M40 70 H216 M40 150 H216 M380 111 V180 M380 111 H270" /></g><path d="M380 111 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" />
+  <g class="sym"><Sym s={l.hi} x={220} y={75} /><Sym s={l.lo} x={220} y={155} /><Sym s={l.k} x={264} y={116} anchor="end" /></g>
+  <g class="note"><text x="130" y="200" text-anchor="middle">time</text><text x="355" y="200" text-anchor="middle">cycles on a log scale</text></g>
+</svg>

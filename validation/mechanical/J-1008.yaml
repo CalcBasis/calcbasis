@@ -1,0 +1,185 @@
+calculation: mechanical/J-1008
+cases:
+- id: J-1008-V1
+  title: 150 mm cubes of granite
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, A.0.2
+  inputs:
+    side: '150'
+    cubes:
+    - load: 1010 kN
+    - load: 1120 kN
+    - load: 980 kN
+  expect:
+    no_warnings: true
+    results:
+      cube_strength:
+        value: 46.0740741
+        unit: MPa
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.28
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 58.9748148
+        unit: MPa
+        rel_tol: 1.0e-06
+      grade:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1008-70
+  title: Standard cubes
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, A.0.2
+  inputs:
+    cubes:
+    - load: 150 kN
+    - load: 160 kN
+    - load: 155 kN
+  expect:
+    no_warnings: true
+    results:
+      cube_strength:
+        value: 31.6326531
+        unit: MPa
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 31.6326531
+        unit: MPa
+        rel_tol: 1.0e-06
+      grade:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1008-200
+  title: 200 mm cubes
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, A.0.2
+  inputs:
+    side: '200'
+    cubes:
+    - load: 2300 kN
+    - load: 2500 kN
+    - load: 2450 kN
+  expect:
+    no_warnings: true
+    results:
+      cube_strength:
+        value: 60.4166667
+        unit: MPa
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.43
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 86.3958333
+        unit: MPa
+        rel_tol: 1.0e-06
+      grade:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1008-50
+  title: 50 mm cubes lose strength
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, A.0.2
+  inputs:
+    side: '50'
+    cubes:
+    - load: 80 kN
+    - load: 85 kN
+    - load: 90 kN
+  expect:
+    no_warnings: true
+    results:
+      cube_strength:
+        value: 34.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.86
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 29.24
+        unit: MPa
+        rel_tol: 1.0e-06
+      grade:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1008-exact
+  title: Mean right at MU40
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, A.0.2
+  inputs:
+    side: '100'
+    cubes:
+    - load: 350.87719298245617 kN
+    - load: 350.87719298245617 kN
+    - load: 350.87719298245617 kN
+  expect:
+    no_warnings: true
+    results:
+      cube_strength:
+        value: 35.0877193
+        unit: MPa
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.14
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      grade:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1008-weak
+  title: Soft stone below MU20, two cubes
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, A.0.2
+  inputs:
+    side: '70'
+    cubes:
+    - load: 60 kN
+    - load: 70 kN
+  expect:
+    warnings:
+    - few_cubes
+    - weak_stone
+    results:
+      cube_strength:
+        value: 13.2653061
+        unit: MPa
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 13.2653061
+        unit: MPa
+        rel_tol: 1.0e-06
+      grade:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-1008-none
+  title: Size that is not in the table
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, A.0.2
+  inputs:
+    side: '120'
+    cubes:
+    - load: 500 kN
+  expect_error: invalid_value

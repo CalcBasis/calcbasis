@@ -1,0 +1,344 @@
+calculation: mechanical/J-3406
+cases:
+- id: J-3406-V1
+  title: Post-tensioned wall, tendon in the middle
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 6.8.2, with the
+    depth of the compression zone found by bisection
+  inputs:
+    moment: 15 kN*m
+    width: 1000 mm
+    height: 215 mm
+    tendon_depth: 107.5 mm
+    tendon_area: 250 mm**2
+    prestress: 700 MPa
+    tendon_strength: 900 MPa
+    strength: 4 MPa
+    unit_group: group_1
+    bonded: 'no'
+    axial_force: 30 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.893688326
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 16.784375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      decompression_moment:
+        value: 7.34583333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tendon_stress:
+        value: 700.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressed_depth:
+        value: 51.25
+        unit: mm
+        rel_tol: 1.0e-06
+      prestress_force:
+        value: 175.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_prestress:
+        value: 0.953488372
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_prestress:
+        value: 0.953488372
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-3406-yield
+  title: Bonded tendon that reaches its strength
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 6.8.2, with the
+    depth of the compression zone found by bisection
+  inputs:
+    moment: 40 kN*m
+    width: 1000 mm
+    height: 300 mm
+    tendon_depth: 200 mm
+    tendon_area: 300 mm**2
+    prestress: 600 MPa
+    tendon_strength: 900 MPa
+    strength: 6 MPa
+    unit_group: group_1
+    bonded: 'yes'
+    tendon_modulus: 195 GPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.834637454
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 47.925
+        unit: kN*m
+        rel_tol: 1.0e-06
+      decompression_moment:
+        value: 18.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tendon_stress:
+        value: 900.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressed_depth:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+      prestress_force:
+        value: 180.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_prestress:
+        value: 1.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_prestress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+- id: J-3406-elastic
+  title: Bonded tendon that stays below its strength
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 6.8.2, with the
+    depth of the compression zone found by bisection
+  inputs:
+    moment: 30 kN*m
+    width: 600 mm
+    height: 300 mm
+    tendon_depth: 190 mm
+    tendon_area: 500 mm**2
+    prestress: 500 MPa
+    tendon_strength: 1300 MPa
+    strength: 5 MPa
+    unit_group: other
+    bonded: 'yes'
+    tendon_modulus: 195 GPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.639100264
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 46.9409914
+        unit: kN*m
+        rel_tol: 1.0e-06
+      decompression_moment:
+        value: 22.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tendon_stress:
+        value: 724.047831
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressed_depth:
+        value: 120.674638
+        unit: mm
+        rel_tol: 1.0e-06
+      prestress_force:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_prestress:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_prestress:
+        value: 0.277777778
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-3406-beam
+  title: 'Low tendon: tension at the top without load'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 6.8.2, with the
+    depth of the compression zone found by bisection
+  inputs:
+    moment: 20 kN*m
+    width: 215 mm
+    height: 450 mm
+    tendon_depth: 360 mm
+    tendon_area: 200 mm**2
+    prestress: 800 MPa
+    tendon_strength: 1000 MPa
+    strength: 6 MPa
+    unit_group: group_1
+    bonded: 'no'
+  expect:
+    warnings:
+    - tension
+    results:
+      utilization:
+        value: 0.419484912
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 47.6775194
+        unit: kN*m
+        rel_tol: 1.0e-06
+      decompression_moment:
+        value: 33.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tendon_stress:
+        value: 800.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressed_depth:
+        value: 124.031008
+        unit: mm
+        rel_tol: 1.0e-06
+      prestress_force:
+        value: 160.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_prestress:
+        value: 4.63049096
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_prestress:
+        value: -1.32299742
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-3406-kern
+  title: Tendon at the edge of the kern
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 6.8.2, with the
+    depth of the compression zone found by bisection
+  inputs:
+    moment: 10 kN*m
+    width: 1000 mm
+    height: 300 mm
+    tendon_depth: 200 mm
+    tendon_area: 200 mm**2
+    prestress: 700 MPa
+    tendon_strength: 900 MPa
+    strength: 5 MPa
+    unit_group: group_1
+    bonded: 'no'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.384024578
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 26.04
+        unit: kN*m
+        rel_tol: 1.0e-06
+      decompression_moment:
+        value: 14.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tendon_stress:
+        value: 700.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressed_depth:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+      prestress_force:
+        value: 140.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_prestress:
+        value: 0.933333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_prestress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+- id: J-3406-weak
+  title: Moment above the resistance
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 6.8.2, with the
+    depth of the compression zone found by bisection
+  inputs:
+    moment: 60 kN*m
+    width: 1000 mm
+    height: 215 mm
+    tendon_depth: 107.5 mm
+    tendon_area: 250 mm**2
+    prestress: 700 MPa
+    tendon_strength: 900 MPa
+    strength: 4 MPa
+    unit_group: group_1
+    bonded: 'no'
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 4.00417101
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 14.984375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      decompression_moment:
+        value: 6.27083333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tendon_stress:
+        value: 700.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressed_depth:
+        value: 43.75
+        unit: mm
+        rel_tol: 1.0e-06
+      prestress_force:
+        value: 175.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_prestress:
+        value: 0.813953488
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_prestress:
+        value: 0.813953488
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-3406-crush
+  title: More prestress than the masonry bears
+  kind: reject
+  source: ''
+  inputs:
+    moment: 5 kN*m
+    width: 1000 mm
+    height: 215 mm
+    tendon_depth: 107.5 mm
+    tendon_area: 1500 mm**2
+    prestress: 700 MPa
+    tendon_strength: 900 MPa
+    strength: 4 MPa
+    unit_group: group_1
+  expect_error: out_of_scope
+- id: J-3406-modulus
+  title: Bonded tendon without its modulus
+  kind: reject
+  source: ''
+  inputs:
+    moment: 5 kN*m
+    width: 1000 mm
+    height: 215 mm
+    tendon_depth: 107.5 mm
+    tendon_area: 200 mm**2
+    prestress: 700 MPa
+    tendon_strength: 900 MPa
+    strength: 4 MPa
+    unit_group: group_1
+    bonded: 'yes'
+  expect_error: missing_input

@@ -1,0 +1,15 @@
+---
+/** Pitched curved beam under load. Slots: l (span), ha (end depth), hb (middle depth), q (load), w (deflection), tT and tB (slopes). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 244" role="img" aria-label="A beam with a pitched top and a curved soffit on two supports; a dashed line shows its soffit after bending.">
+  <Defs />
+  <path d="M50 150 L230 66 L410 150 L410 176 L320 147 Q230 118 140 147 L50 176 Z" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M50 176 L140 157 Q230 138 320 157 L410 176" stroke="#b3402a" stroke-width="2" /></g><path d="M62 177 l-10.0 18 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M398 177 l-10.0 18 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M50 22 H410" /><line x1="50.0" y1="22" x2="50.0" y2="44" marker-end="url(#ah)" /><line x1="86.0" y1="22" x2="86.0" y2="44" marker-end="url(#ah)" /><line x1="122.0" y1="22" x2="122.0" y2="44" marker-end="url(#ah)" /><line x1="158.0" y1="22" x2="158.0" y2="44" marker-end="url(#ah)" /><line x1="194.0" y1="22" x2="194.0" y2="44" marker-end="url(#ah)" /><line x1="230.0" y1="22" x2="230.0" y2="44" marker-end="url(#ah)" /><line x1="266.0" y1="22" x2="266.0" y2="44" marker-end="url(#ah)" /><line x1="302.0" y1="22" x2="302.0" y2="44" marker-end="url(#ah)" /><line x1="338.0" y1="22" x2="338.0" y2="44" marker-end="url(#ah)" /><line x1="374.0" y1="22" x2="374.0" y2="44" marker-end="url(#ah)" /><line x1="410.0" y1="22" x2="410.0" y2="44" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="230" y1="68" x2="230" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="34" y1="150" x2="34" y2="176" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="62" y1="216" x2="398" y2="216" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M28 150 H48 M28 176 H48 M62 196 V222 M398 196 V222 M320 108 H372 M332 176 H406" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.q} x={424} y={36} /><Sym s={l.hb} x={236} y={108} /><Sym s={l.ha} x={26} y={168} anchor="end" /><Sym s={l.l} x={230} y={234} anchor="middle" /><Sym s={l.w} x={180} y={170} anchor="middle" /><Sym s={l.tT} x={360} y={104} /><Sym s={l.tB} x={330} y={194} /></g>
+  <g class="note"></g>
+</svg>

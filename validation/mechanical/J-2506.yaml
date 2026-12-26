@@ -1,0 +1,136 @@
+calculation: mechanical/J-2506
+cases:
+- id: J-2506-V1
+  title: Wall of 300 mm under a heavy house
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 4.2.2.6 and Table 3
+  inputs:
+    ground_height: 1.5 m
+    permanent_load: 65 kN/m
+    thickness: 300 mm
+    ceiling_height: 2.4 m
+    unit_strength: 7.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.857142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 1.75
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2506-thick
+  title: Wall of 400 mm under a light house
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 4.2.2.6 and Table 3
+  inputs:
+    ground_height: 1.8 m
+    permanent_load: 35 kN/m
+    thickness: 400 mm
+    ceiling_height: 2.4 m
+    unit_strength: 7.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2506-deep
+  title: Ground too high for 300 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 4.2.2.6 and Table 3
+  inputs:
+    ground_height: 2.2 m
+    permanent_load: 80 kN/m
+    thickness: 300 mm
+    ceiling_height: 2.4 m
+    unit_strength: 7.5 MPa
+  expect:
+    warnings:
+    - too_high
+    results:
+      utilization:
+        value: 1.25714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 1.75
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2506-fifty
+  title: Load of just 50 kN/m takes the lower height
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 4.2.2.6 and Table 3
+  inputs:
+    ground_height: 1.4 m
+    permanent_load: 50 kN/m
+    thickness: 300 mm
+    ceiling_height: 2.4 m
+    unit_strength: 7.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 1.4
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2506-none
+  title: No thickness of the table is enough
+  kind: cross_check
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 4.2.2.6 and Table 3
+  inputs:
+    ground_height: 2.4 m
+    permanent_load: 40 kN/m
+    thickness: 400 mm
+    ceiling_height: 2.4 m
+    unit_strength: 7.5 MPa
+  expect:
+    warnings:
+    - too_high
+    results:
+      utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-2506-high
+  title: Basement of 3 m
+  kind: reject
+  source: ''
+  inputs:
+    ground_height: 1.5 m
+    permanent_load: 60 kN/m
+    thickness: 400 mm
+    ceiling_height: 3 m
+    unit_strength: 7.5 MPa
+  expect_error: out_of_scope

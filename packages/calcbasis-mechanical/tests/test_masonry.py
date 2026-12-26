@@ -627,3 +627,92 @@ def test_no_public_text_shows_a_name_from_the_code():
     for calc in default_registry.latest():
         texts = (*calc.limitations, *calc.assumptions, *calc.formulas)
         assert not [t for t in texts if re.fullmatch(r"[A-Z][A-Z0-9]*(_[A-Z0-9]+)+", t)], calc.id
+
+
+def test_chase_depth_limits_grow_with_the_wall():
+    depths = []
+    for wall in (150, 200, 250, 350):
+        out = _run("J-2412", chase="horizontal", wall_thickness=f"{wall} mm", depth="5 mm", width="30 mm")
+        depths.append(out["max_depth"])
+    assert depths == [0.0, 10.0, 15.0, 20.0]
+
+
+def test_stiff_foundation_leaves_only_the_bending_of_the_core():
+    out = _run(
+        "J-2413",
+        moment="1000 kN*m",
+        core_load="2000 kN",
+        building_load="8000 kN",
+        total_height="12 m",
+        core_depth="5 m",
+        rotation_stiffness="1e12 kN*m/rad",
+    )
+    assert out["magnification"] == pytest.approx(1.0, abs=1e-6)
+    assert out["eccentricity"] == pytest.approx(out["first_order"] + out["additional"], rel=1e-6)
+
+
+def test_bonded_tendon_gives_no_less_than_an_unbonded_one():
+    section = dict(
+        moment="10 kN*m",
+        width="1000 mm",
+        height="300 mm",
+        tendon_depth="200 mm",
+        tendon_area="300 mm**2",
+        prestress="600 MPa",
+        tendon_strength="1300 MPa",
+        strength="6 MPa",
+        unit_group="group_1",
+    )
+    loose = _run("J-3406", **section)
+    grouted = _run("J-3406", bonded="yes", tendon_modulus="195 GPa", **section)
+    assert grouted["tendon_stress"] > loose["tendon_stress"]
+    assert grouted["moment_resistance"] > loose["moment_resistance"]
+
+
+def test_fire_section_with_no_heat_is_the_cold_wall():
+    out = _run(
+        "J-4302",
+        exposure="all_round",
+        load="100 kN",
+        thickness="300 mm",
+        width="400 mm",
+        depth_dead="0 mm",
+        depth_warm="0 mm",
+        strength="5 MPa",
+        warm_factor=0.5,
+        material="clay",
+        effective_height="2.7 m",
+        expansion="6e-6 1/K",
+    )
+    assert out["warm_area"] == pytest.approx(0.0, abs=1e-9)
+    assert out["cold_area"] == pytest.approx(120000.0)
+    assert out["bowing"] == 0.0
+
+
+def test_mean_of_equal_cubes_is_the_cube():
+    row = {"load": "245 kN"}
+    out = _run("J-1008", side="70", cubes=[row, row, row])
+    assert out["strength"] == pytest.approx(50.0)
+    assert out["grade"] == 50
+
+
+def test_module_section_does_not_jump_where_the_bars_change_their_stress():
+    # equation 5.4.6-3 gives the full stress of the bars at the balanced depth
+    wall = dict(check="bending", moment="60 kN*m", depth="400 mm", strength="6 MPa", height="3 m")
+    wall |= dict(tension_bars="1005 mm**2", bar_distance="90 mm")
+    loads = [_run("J-3309", force=f"{n} kN", **wall) for n in range(150, 400, 5)]
+    depths = [o["compression_depth"] for o in loads]
+    assert all(0.0 <= b - a < 12.0 for a, b in zip(depths, depths[1:], strict=False))
+
+
+def test_level_bars_of_a_mesh_never_lower_the_shear_strength():
+    wall = dict(shear_force="100 kN", length="4000 mm", thickness="240 mm", seismic_strength="0.16 MPa")
+    wall |= dict(stress_factor=1.3, face_thickness="35 mm", mortar_strength="10 MPa", bar_diameter="6 mm", duty="tied")
+    wide, close = (_run("J-4007", bar_spacing=s, **wall)["capacity"] for s in ("300 mm", "150 mm"))
+    assert close > wide
+
+
+def test_slice_factor_meets_the_values_of_its_table():
+    for shear, factor in ((0.15, 0.35), (0.20, 0.75), (0.25, 0.86), (0.30, 1.0)):
+        rows = [{"force": f"{shear * 1000 / 0.95} N", "area": "1000 mm**2"}] * 5
+        assert _run("J-4509", method="slice", slices=rows)["weak_factor"] == pytest.approx(factor)

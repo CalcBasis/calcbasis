@@ -1,0 +1,342 @@
+calculation: mechanical/J-9301
+cases:
+- id: J-9301-V1
+  title: Hall of 300 years
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, F.0.2 and F.0.5
+  inputs:
+    age: 300 yr
+    compression: 13 MPa
+    bending: 13 MPa
+    shear: 1.5 MPa
+    bearing: 2.9 MPa
+    modulus: 9000 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_reduced:
+        value: 11.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_reduced:
+        value: 10.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_reduced:
+        value: 1.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_reduced:
+        value: 2.465
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_reduced:
+        value: 7650.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9301-y200
+  title: Between two rows, dead load alone
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, F.0.2 and F.0.5
+  inputs:
+    piece: old
+    age: 200 yr
+    dead_load_only: 'yes'
+    compression: 13 MPa
+    bending: 13 MPa
+    shear: 1.5 MPa
+    bearing: 2.9 MPa
+    modulus: 9000 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_reduced:
+        value: 9.36
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_reduced:
+        value: 8.84
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_reduced:
+        value: 1.02
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_reduced:
+        value: 2.03
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_reduced:
+        value: 6300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.68
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9301-y800
+  title: Older than 500 years
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, F.0.2 and F.0.5
+  inputs:
+    piece: old
+    age: 800 yr
+    compression: 13 MPa
+    bending: 13 MPa
+    shear: 1.5 MPa
+    bearing: 2.9 MPa
+    modulus: 9000 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_reduced:
+        value: 9.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_reduced:
+        value: 9.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_reduced:
+        value: 1.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_reduced:
+        value: 2.175
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_reduced:
+        value: 6750.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9301-y100
+  title: First row of the table
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, F.0.2 and F.0.5
+  inputs:
+    piece: old
+    age: 100 yr
+    compression: 13 MPa
+    bending: 13 MPa
+    shear: 1.5 MPa
+    bearing: 2.9 MPa
+    modulus: 9000 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_reduced:
+        value: 12.35
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_reduced:
+        value: 11.7
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_reduced:
+        value: 1.35
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_reduced:
+        value: 2.61
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_reduced:
+        value: 8100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9301-y60
+  title: Younger than the table
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, F.0.2 and F.0.5
+  inputs:
+    piece: old
+    age: 60 yr
+    compression: 13 MPa
+    bending: 13 MPa
+    shear: 1.5 MPa
+    bearing: 2.9 MPa
+    modulus: 9000 MPa
+  expect:
+    warnings:
+    - young_building
+    results:
+      compression_reduced:
+        value: 12.35
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_reduced:
+        value: 11.7
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_reduced:
+        value: 1.35
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_reduced:
+        value: 2.61
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_reduced:
+        value: 8100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9301-new
+  title: New piece under dead load alone
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, F.0.2 and F.0.5
+  inputs:
+    piece: new
+    dead_load_only: 'yes'
+    compression: 13 MPa
+    bending: 13 MPa
+    shear: 1.5 MPa
+    bearing: 2.9 MPa
+    modulus: 9000 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_reduced:
+        value: 8.84
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_reduced:
+        value: 8.84
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_reduced:
+        value: 1.02
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_reduced:
+        value: 1.972
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_reduced:
+        value: 6120.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 0.68
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 0.68
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 0.68
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9301-sound
+  title: Sound old member
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, F.0.2 and F.0.5
+  inputs:
+    piece: sound
+    compression: 13 MPa
+    bending: 13 MPa
+    shear: 1.5 MPa
+    bearing: 2.9 MPa
+    modulus: 9000 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_reduced:
+        value: 13.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_reduced:
+        value: 13.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_reduced:
+        value: 1.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_reduced:
+        value: 2.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_reduced:
+        value: 9000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9301-no_age
+  title: Old member without its age
+  kind: reject
+  source: ''
+  inputs:
+    compression: 13 MPa
+    bending: 13 MPa
+    shear: 1.5 MPa
+    bearing: 2.9 MPa
+    modulus: 9000 MPa
+  expect_error: missing_input

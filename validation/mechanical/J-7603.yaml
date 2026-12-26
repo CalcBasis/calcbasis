@@ -1,0 +1,176 @@
+calculation: mechanical/J-7603
+cases:
+- id: J-7603-V1
+  title: Shear wall of 6 m with five bolts M16
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 7.1.13, 9.1.4
+    and 9.5.4
+  inputs:
+    plate_length: 6 m
+    shear: 20 kN
+    bolts: 5
+    diameter: 16 mm
+    embedment: 300 mm
+    shear_capacity: 7.5 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_per_bolt:
+        value: 4.8
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_per_bolt:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      spacing:
+        value: 1.4
+        unit: m
+        rel_tol: 1.0e-06
+      least_bolts:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7603-uplift
+  title: Shear and uplift together
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 7.1.13, 9.1.4
+    and 9.5.4
+  inputs:
+    plate_length: 4.8 m
+    shear: 14 kN
+    uplift: 12 kN
+    bolts: 4
+    diameter: 16 mm
+    embedment: 350 mm
+    end_distance: 150 mm
+    shear_capacity: 7.5 kN
+    tension_capacity: 15 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_per_bolt:
+        value: 4.2
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_per_bolt:
+        value: 3.6
+        unit: kN
+        rel_tol: 1.0e-06
+      spacing:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      least_bolts:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7603-two
+  title: Bolts exactly 2 m apart
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 7.1.13, 9.1.4
+    and 9.5.4
+  inputs:
+    plate_length: 4.4 m
+    shear: 10 kN
+    bolts: 3
+    diameter: 12 mm
+    embedment: 300 mm
+    shear_capacity: 5 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_per_bolt:
+        value: 4.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_per_bolt:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      spacing:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_bolts:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7603-poor
+  title: Thin, short, few bolts
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 7.1.13, 9.1.4
+    and 9.5.4
+  inputs:
+    plate_length: 8 m
+    shear: 30 kN
+    bolts: 3
+    diameter: 10 mm
+    embedment: 200 mm
+    end_distance: 400 mm
+    shear_capacity: 4 kN
+  expect:
+    warnings:
+    - thin_bolt
+    - short_bolt
+    - end_distance
+    - wide_spacing
+    - overloaded
+    results:
+      utilization:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_per_bolt:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_per_bolt:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      spacing:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+      least_bolts:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7603-single
+  title: One bolt only
+  kind: reject
+  source: ''
+  inputs:
+    plate_length: 6 m
+    shear: 20 kN
+    bolts: 1
+    diameter: 16 mm
+    embedment: 300 mm
+    shear_capacity: 7 kN
+  expect_error: invalid_value
+- id: J-7603-no_tension
+  title: Uplift without the tension capacity
+  kind: reject
+  source: ''
+  inputs:
+    plate_length: 6 m
+    shear: 20 kN
+    bolts: 4
+    diameter: 16 mm
+    embedment: 300 mm
+    shear_capacity: 7 kN
+    uplift: 5 kN
+  expect_error: invalid_value

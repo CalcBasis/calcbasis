@@ -1,0 +1,117 @@
+calculation: mechanical/J-7214
+cases:
+- id: J-7214-V1
+  title: Web member of a truss
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004, 8.1.5
+  inputs:
+    tension: 12 kN
+    compression: 8 kN
+    tension_capacity: 20 kN
+    compression_capacity: 18 kN
+  expect:
+    no_warnings: true
+    results:
+      design_tension:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_compression:
+        value: 14.0
+        unit: kN
+        rel_tol: 1.0e-06
+      increase:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7214-equal
+  title: Equal forces both ways
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004, 8.1.5
+  inputs:
+    tension: 10 kN
+    compression: 10 kN
+  expect:
+    no_warnings: true
+    results:
+      design_tension:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_compression:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      increase:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7214-weak
+  title: Joint too weak for the compression
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004, 8.1.5
+  inputs:
+    tension: 6 kN
+    compression: 14 kN
+    tension_capacity: 20 kN
+    compression_capacity: 15 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      design_tension:
+        value: 13.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_compression:
+        value: 17.0
+        unit: kN
+        rel_tol: 1.0e-06
+      increase:
+        value: 1.21428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.13333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7214-one_way
+  title: Tension only
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004, 8.1.5
+  inputs:
+    tension: 9 kN
+    compression: 0 kN
+    tension_capacity: 12 kN
+  expect:
+    warnings:
+    - no_reversal
+    results:
+      design_tension:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_compression:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      increase:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-7214-negative
+  title: Compression with a minus sign
+  kind: reject
+  source: ''
+  inputs:
+    tension: 9 kN
+    compression: -4 kN
+  expect_error: out_of_scope

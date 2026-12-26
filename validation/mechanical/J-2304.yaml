@@ -1,0 +1,230 @@
+calculation: mechanical/J-2304
+cases:
+- id: J-2304-V1
+  title: Low parapet at intensity 7
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.6, and statics
+  inputs:
+    intensity: '7'
+    height: 0.9 m
+    thickness: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 4.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      tallest:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2304-quake
+  title: Taller parapet with the bending check
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.6, and statics
+  inputs:
+    intensity: '8'
+    height: 1.1 m
+    thickness: 200 mm
+    load: 0.5 kPa
+    bed_strength: 0.06 MPa
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 5.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 1.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      tallest:
+        value: 0.8
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 275.0
+        unit: mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.3025
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_use:
+        value: 0.75625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2304-six
+  title: Balcony wall at intensity 6
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.6, and statics
+  inputs:
+    intensity: '6'
+    height: 1.1 m
+    thickness: 150 mm
+    load: 0.5 kPa
+    bed_strength: 0.09 MPa
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 7.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 0.916666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      tallest:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 137.5
+        unit: mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.3025
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_use:
+        value: 0.896296296
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2304-limit
+  title: Right at the limit
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.6, and statics
+  inputs:
+    intensity: '8'
+    height: 0.8 m
+    thickness: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tallest:
+        value: 0.8
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2304-above
+  title: Above the limit without a check
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.6, and statics
+  inputs:
+    intensity: '9'
+    height: 0.6 m
+    thickness: 200 mm
+  expect:
+    warnings:
+    - check_needed
+    results:
+      ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      tallest:
+        value: 0.4
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2304-cracks
+  title: The foot cracks
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.6, and statics
+  inputs:
+    intensity: '9'
+    height: 1.2 m
+    thickness: 200 mm
+    load: 1.2 kPa
+    bed_strength: 0.06 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tallest:
+        value: 0.4
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.864
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_use:
+        value: 2.16
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2304-half
+  title: Load without a strength
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of JGJ/T 17-2020, 5.3.6
+  inputs:
+    intensity: '8'
+    height: 1.2 m
+    thickness: 200 mm
+    load: 0.5 kPa
+  expect_error: missing_input

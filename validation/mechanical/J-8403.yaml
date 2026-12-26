@@ -1,0 +1,107 @@
+calculation: mechanical/J-8403
+cases:
+- id: J-8403-V1
+  title: Wheel of 150 kN on a stressed deck with asphalt
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, 5.1.2 and 5.1.3;
+    moment by cutting the strip in the middle
+  inputs:
+    deck: stress_laminated
+    deck_depth: 300 mm
+    pavement_thickness: 90 mm
+    wheel_width: 400 mm
+    wheel_length: 400 mm
+    wheel_load: 150 kN
+    span: 6 m
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 960.384758
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_width:
+        value: 660.384758
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_length:
+        value: 880.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure:
+        value: 258.113991
+        unit: kPa
+        rel_tol: 1.0e-06
+      moment:
+        value: 208.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 14.4733659
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-8403-clt
+  title: Cross-laminated deck, wheel load only
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, 5.1.2 and 5.1.3;
+    moment by cutting the strip in the middle
+  inputs:
+    deck: cross_laminated
+    deck_depth: 200 mm
+    pavement_thickness: 60 mm
+    wheel_width: 300 mm
+    wheel_length: 200 mm
+    wheel_load: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 1120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_width:
+        value: 620.0
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_length:
+        value: 520.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure:
+        value: 186.104218
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: J-8403-bare
+  title: Bare nailed deck without pavement
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, 5.1.2 and 5.1.3
+  inputs:
+    deck: nail_laminated
+    deck_depth: 140 mm
+    wheel_width: 200 mm
+    wheel_length: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 337.512887
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_width:
+        value: 237.512887
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_length:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8403-kind
+  title: Deck of another kind
+  kind: reject
+  source: ''
+  inputs:
+    deck: concrete
+    deck_depth: 200 mm
+    wheel_width: 400 mm
+    wheel_length: 400 mm
+  expect_error: invalid_value

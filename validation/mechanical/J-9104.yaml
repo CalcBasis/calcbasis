@@ -1,0 +1,109 @@
+calculation: mechanical/J-9104
+cases:
+- id: J-9104-V1
+  title: Column-and-tie house of two storeys at intensity 7
+  kind: hand_calculation
+  source: GB/T 50011-2010, 11.3.3
+  inputs:
+    system: column_and_tie
+    intensity: '7'
+    storeys: 2
+    height: 5.4 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      storey_limit:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9104-nine
+  title: Posts and trusses at intensity 9
+  kind: hand_calculation
+  source: GB/T 50011-2010, 11.3.3
+  inputs:
+    system: post_and_truss
+    intensity: '9'
+    storeys: 1
+    height: 3.0 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 3.3
+        unit: m
+        rel_tol: 1.0e-06
+      storey_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9104-full
+  title: Exactly 6 m at intensity 8
+  kind: boundary
+  source: GB/T 50011-2010, 11.3.3
+  inputs:
+    system: post_and_truss
+    intensity: '8'
+    storeys: 2
+    height: 6 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      storey_limit:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9104-beam
+  title: Posts and beams with two storeys
+  kind: hand_calculation
+  source: GB/T 50011-2010, 11.3.3
+  inputs:
+    system: post_and_beam
+    intensity: '6'
+    storeys: 2
+    height: 3 m
+  expect:
+    warnings:
+    - too_high
+    results:
+      utilization:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_limit:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      storey_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9104-half
+  title: One and a half storeys
+  kind: reject
+  source: ''
+  inputs:
+    system: post_and_beam
+    intensity: '6'
+    storeys: 1.5
+    height: 3 m
+  expect_error: out_of_scope

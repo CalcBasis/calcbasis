@@ -1,0 +1,193 @@
+calculation: mechanical/J-8406
+cases:
+- id: J-8406-V1
+  title: Bridge of 20 m at 3.2 Hz
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, Annex B, with
+    straight lines for Figures B.1 and B.2
+  inputs:
+    span: 20 m
+    mass: 900 kg/m
+    deck_width: 2.5 m
+    damping: 0.015
+    vertical_frequency: 3.2 Hz
+    horizontal_frequency: 2.0 Hz
+    vertical_limit: 3.0 m/s**2
+    horizontal_limit: 0.4 m/s**2
+  expect:
+    no_warnings: true
+    results:
+      stream_people:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 18000.0
+        unit: kg
+        rel_tol: 1.0e-06
+      vertical_factor:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_one:
+        value: 0.37037037
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      vertical_group:
+        value: 0.797333333
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      vertical_stream:
+        value: 1.84
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      vertical_runner:
+        value: 2.22222222
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      horizontal_one:
+        value: 0.185185185
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      horizontal_group:
+        value: 0.173333333
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      horizontal_stream:
+        value: 0.4
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8406-slow
+  title: Long lively bridge at 1.8 Hz
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, Annex B, with
+    straight lines for Figures B.1 and B.2
+  inputs:
+    span: 35 m
+    mass: 700 kg/m
+    deck_width: 3 m
+    damping: 0.01
+    vertical_frequency: 1.8 Hz
+    horizontal_frequency: 1.0 Hz
+    vertical_limit: 0.7 m/s**2
+    horizontal_limit: 0.2 m/s**2
+  expect:
+    warnings:
+    - lively_bridge
+    results:
+      stream_people:
+        value: 63.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 24500.0
+        unit: kg
+        rel_tol: 1.0e-06
+      vertical_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_one:
+        value: 0.816326531
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      vertical_group:
+        value: 2.44081633
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      vertical_stream:
+        value: 11.8285714
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      horizontal_one:
+        value: 0.204081633
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      horizontal_group:
+        value: 0.47755102
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      horizontal_stream:
+        value: 2.31428571
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 16.8979592
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8406-edge
+  title: Vertical frequency exactly 2.5 Hz
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, Annex B, with
+    straight lines for Figures B.1 and B.2
+  inputs:
+    span: 24 m
+    mass: 800 kg/m
+    deck_width: 2 m
+    damping: 0.015
+    vertical_frequency: 2.5 Hz
+  expect:
+    no_warnings: true
+    results:
+      stream_people:
+        value: 28.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 19200.0
+        unit: kg
+        rel_tol: 1.0e-06
+      vertical_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_one:
+        value: 0.694444444
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      vertical_group:
+        value: 2.07638889
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      vertical_stream:
+        value: 4.6
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: J-8406-stiff
+  title: Stiff bridge above 5 Hz
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-2:2004, Annex B, with
+    straight lines for Figures B.1 and B.2
+  inputs:
+    span: 10 m
+    mass: 600 kg/m
+    deck_width: 2 m
+    damping: 0.015
+    vertical_frequency: 6 Hz
+  expect:
+    warnings:
+    - stiff_bridge
+    results:
+      stream_people:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 6000.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: J-8406-undamped
+  title: No damping
+  kind: reject
+  source: ''
+  inputs:
+    span: 20 m
+    mass: 900 kg/m
+    deck_width: 2.5 m
+    damping: 0
+    vertical_frequency: 3 Hz
+  expect_error: out_of_scope

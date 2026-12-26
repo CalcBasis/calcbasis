@@ -1,0 +1,334 @@
+calculation: mechanical/J-8103
+cases:
+- id: J-8103-V1
+  title: Bottom chord on a wall of 140 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.1.4 to 5.1.6
+  inputs:
+    force: 12 kN
+    width: 38 mm
+    depth: 89 mm
+    bearing_length: 140 mm
+    bearing_strength: 3.8 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.593589236
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.2556391
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 20.216
+        unit: kN
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 5320.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-8103-inner
+  title: Inner support of 89 mm away from the end
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.1.4 to 5.1.6
+  inputs:
+    force: 14 kN
+    width: 38 mm
+    depth: 140 mm
+    bearing_length: 89 mm
+    bearing_strength: 3.8 MPa
+    edge_distance: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.978582935
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 4.13956239
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 14.3064011
+        unit: kN
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.1132
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 3382.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-8103-flat
+  title: Chord that lies flat on a narrow support
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.1.4 to 5.1.6
+  inputs:
+    force: 8 kN
+    width: 89 mm
+    depth: 38 mm
+    bearing_length: 38 mm
+    bearing_strength: 3.8 MPa
+    edge_distance: 1 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.433036929
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.36546422
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 18.474175
+        unit: kN
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 3382.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-8103-both
+  title: Wall below and post above
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.1.4 to 5.1.6
+  inputs:
+    force: 10 kN
+    width: 38 mm
+    depth: 140 mm
+    bearing_length: 89 mm
+    bearing_strength: 3.8 MPa
+    loading: both_sides
+    other_length: 140 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.604821638
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.29832222
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 16.5338
+        unit: kN
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 4351.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-8103-cap
+  title: 'Opposite load of twice the length: area at its limit'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.1.4 to 5.1.6
+  inputs:
+    force: 12 kN
+    width: 38 mm
+    depth: 140 mm
+    bearing_length: 89 mm
+    bearing_strength: 3.8 MPa
+    loading: both_sides
+    other_length: 178 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.622490585
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.36546422
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 19.2774
+        unit: kN
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 5073.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-8103-plates
+  title: Nail plates bring back the full capacity
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.1.4 to 5.1.6
+  inputs:
+    force: 11 kN
+    width: 60 mm
+    depth: 89 mm
+    bearing_length: 89 mm
+    bearing_strength: 3.8 MPa
+    loading: both_sides_with_plates
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.542085551
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.05992509
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 20.292
+        unit: kN
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 5340.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-8103-shape
+  title: Width of 1.5 times the depth
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.1.4 to 5.1.6
+  inputs:
+    force: 5 kN
+    width: 60 mm
+    depth: 40 mm
+    bearing_length: 100 mm
+    bearing_strength: 3.0 MPa
+    edge_distance: 75 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.234907212
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.833333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 21.285
+        unit: kN
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.075
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 6000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-8103-crushed
+  title: High bending and too much load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.1.4 to 5.1.6
+  inputs:
+    force: 20 kN
+    width: 38 mm
+    depth: 184 mm
+    bearing_length: 89 mm
+    bearing_strength: 3.8 MPa
+    edge_distance: 1 m
+    high_bending: 'yes'
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.55622646
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 5.91366056
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 12.8516
+        unit: kN
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 3382.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-8103-no_other
+  title: Second bearing missing
+  kind: reject
+  source: ''
+  inputs:
+    force: 10 kN
+    width: 38 mm
+    depth: 140 mm
+    bearing_length: 89 mm
+    bearing_strength: 3.8 MPa
+    loading: both_sides
+  expect_error: missing_input
+- id: J-8103-swapped
+  title: Lengths the wrong way round
+  kind: reject
+  source: ''
+  inputs:
+    force: 10 kN
+    width: 38 mm
+    depth: 140 mm
+    bearing_length: 89 mm
+    bearing_strength: 3.8 MPa
+    loading: both_sides
+    other_length: 60 mm
+  expect_error: invalid_value

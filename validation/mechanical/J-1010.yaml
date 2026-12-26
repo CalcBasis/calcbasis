@@ -1,0 +1,532 @@
+calculation: mechanical/J-1010
+cases:
+- id: J-1010-V1
+  title: 400 mm wall, MU10 with C25
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 3.3.1 to 3.3.8
+  inputs:
+    module: '400'
+    unit: MU10
+    grout: C25
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 9.35
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 6.23333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 6.23333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.5125
+        unit: MPa
+        rel_tol: 1.0e-06
+      aligned_shear:
+        value: 0.68396866
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_flexure:
+        value: 0.541176471
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_flexure:
+        value: 0.805882353
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_tension:
+        value: 0.487058824
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_tension:
+        value: 0.725294118
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 11843.3333
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 4737.33333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1010-curved
+  title: Curved wall of 240 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 3.3.1 to 3.3.8
+  inputs:
+    module: '240'
+    unit: MU7.5
+    grout: C20
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 6.776
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 4.51733333
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 4.51733333
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.425
+        unit: MPa
+        rel_tol: 1.0e-06
+      aligned_shear:
+        value: 0.572961162
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_flexure:
+        value: 0.370588235
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_flexure:
+        value: 0.417647059
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_tension:
+        value: 0.333529412
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_tension:
+        value: 0.375882353
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 8582.93333
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 3433.17333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1010-end
+  title: End modules below traffic
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 3.3.1 to 3.3.8
+  inputs:
+    module: '300'
+    unit: MU15
+    grout: C30
+    piece: end
+    traffic: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 10.0018
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 6.66786667
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 6.00108
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.525
+        unit: MPa
+        rel_tol: 1.0e-06
+      aligned_shear:
+        value: 0.70979479
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_flexure:
+        value: 0.652941176
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_flexure:
+        value: 1.01764706
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_tension:
+        value: 0.587647059
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_tension:
+        value: 0.915882353
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 12668.9467
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 5067.57867
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1010-tee
+  title: T-section, class C, during construction
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 3.3.1 to 3.3.8
+  inputs:
+    module: '300'
+    unit: MU12.5
+    grout: C25
+    piece: tee
+    workmanship: C
+    stage: construction
+  expect:
+    warnings:
+    - workmanship_c
+    results:
+      characteristic:
+        value: 7.9815
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 5.321
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 5.209259
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 0.979
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.48125
+        unit: MPa
+        rel_tol: 1.0e-06
+      aligned_shear:
+        value: 0.6269549
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_flexure:
+        value: 0.570588235
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_flexure:
+        value: 0.929411765
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_tension:
+        value: 0.513529412
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_tension:
+        value: 0.836470588
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 10109.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 4043.96
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1010-small
+  title: Small pier
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 3.3.1 to 3.3.8
+  inputs:
+    module: '400'
+    unit: MU10
+    grout: C20
+    section_area: 0.24 m**2
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 7.91
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 5.27333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 4.95693333
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 0.94
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.46875
+        unit: MPa
+        rel_tol: 1.0e-06
+      aligned_shear:
+        value: 0.623859628
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_flexure:
+        value: 0.458823529
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_flexure:
+        value: 0.723529412
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_tension:
+        value: 0.412941176
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_tension:
+        value: 0.651176471
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 10019.3333
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 4007.73333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1010-bars
+  title: Small reinforced section
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 3.3.1 to 3.3.8
+  inputs:
+    module: '400'
+    unit: MU12.5
+    grout: C30
+    section_area: 0.16 m**2
+    reinforced: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 11.86
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 7.90666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 7.5904
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.56875
+        unit: MPa
+        rel_tol: 1.0e-06
+      aligned_shear:
+        value: 0.779536393
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_flexure:
+        value: 0.652941176
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_flexure:
+        value: 1.01764706
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_tension:
+        value: 0.587647059
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_tension:
+        value: 0.915882353
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 15022.6667
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 6009.06667
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1010-limit
+  title: Area right at 0.3 m²
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 3.3.1 to 3.3.8
+  inputs:
+    module: '400'
+    unit: MU7.5
+    grout: C30
+    section_area: 0.3 m**2
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 10.46
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 6.97333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 6.97333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.56875
+        unit: MPa
+        rel_tol: 1.0e-06
+      aligned_shear:
+        value: 0.727498735
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_flexure:
+        value: 0.564705882
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_flexure:
+        value: 0.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_tension:
+        value: 0.508235294
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_tension:
+        value: 0.72
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 13249.3333
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 5299.73333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1010-thin
+  title: Thin module with bars
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 3.3.1 to 3.3.8
+  inputs:
+    module: '180'
+    unit: MU15
+    grout: C25
+    reinforced: 'yes'
+  expect:
+    warnings:
+    - thin_module
+    results:
+      characteristic:
+        value: 10.351
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 6.90066667
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 6.90066667
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.43125
+        unit: MPa
+        rel_tol: 1.0e-06
+      aligned_shear:
+        value: 0.723319354
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_flexure:
+        value: 0.511764706
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_flexure:
+        value: 0.594117647
+        unit: MPa
+        rel_tol: 1.0e-06
+      bed_tension:
+        value: 0.460588235
+        unit: MPa
+        rel_tol: 1.0e-06
+      toothed_tension:
+        value: 0.534705882
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus:
+        value: 13111.2667
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 5244.50667
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1010-printed
+  title: Rounded values of the design tables, MU10, 300 mm, C30
+  kind: cross_check
+  source: 'CJJ/T 230-2015, Tables 3.3.1-2 and 3.3.2-2: 6.66, 0.53, 0.62 and 0.89 MPa.'
+  inputs:
+    module: '300'
+    unit: MU10
+    grout: C30
+  expect:
+    no_warnings: true
+    results:
+      table_strength:
+        value: 6.66
+        unit: MPa
+        rel_tol: 0.0007657657657657658
+      shear_strength:
+        value: 0.53
+        unit: MPa
+        rel_tol: 0.009622641509433963
+      bed_flexure:
+        value: 0.62
+        unit: MPa
+        rel_tol: 0.008225806451612904
+      toothed_flexure:
+        value: 0.89
+        unit: MPa
+        rel_tol: 0.005730337078651686
+      bed_tension:
+        value: 0.56
+        unit: MPa
+        rel_tol: 0.009107142857142857
+      toothed_tension:
+        value: 0.8
+        unit: MPa
+        rel_tol: 0.0063750000000000005
+- id: J-1010-class_c
+  title: Reinforced masonry in class C
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 3.3.4
+  inputs:
+    module: '400'
+    unit: MU10
+    grout: C25
+    reinforced: 'yes'
+    workmanship: C
+  expect_error: out_of_scope

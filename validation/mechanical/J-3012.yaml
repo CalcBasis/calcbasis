@@ -1,0 +1,229 @@
+calculation: mechanical/J-3012
+cases:
+- id: J-3012-V1
+  title: Ring beam in a 240 mm wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 7.1.5
+  inputs:
+    wall_thickness: 240 mm
+    width: 240 mm
+    height: 180 mm
+    bars: 4
+    bar_diameter: 10 mm
+    stirrup_spacing: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      least_width:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 314.159265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3012-cut
+  title: Ring beam cut by a stair window
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 7.1.5
+  inputs:
+    wall_thickness: 240 mm
+    width: 240 mm
+    height: 240 mm
+    bars: 4
+    bar_diameter: 12 mm
+    stirrup_spacing: 200 mm
+    opening: 1.5 m
+    offset: 700 mm
+  expect:
+    no_warnings: true
+    results:
+      least_width:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 452.389342
+        unit: mm**2
+        rel_tol: 1.0e-06
+      rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lap:
+        value: 1.4
+        unit: m
+        rel_tol: 1.0e-06
+      extra_length:
+        value: 4.3
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3012-lintel
+  title: Ring beam as lintel
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 7.1.5
+  inputs:
+    wall_thickness: 240 mm
+    width: 240 mm
+    height: 300 mm
+    bars: 4
+    bar_diameter: 12 mm
+    stirrup_spacing: 150 mm
+    moment: 22 kN*m
+  expect:
+    no_warnings: true
+    results:
+      least_width:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 452.389342
+        unit: mm**2
+        rel_tol: 1.0e-06
+      rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 31.5402934
+        unit: mm
+        rel_tol: 1.0e-06
+      lintel_bars:
+        value: 250.219661
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3012-both
+  title: Thick wall, short lap, plain bars
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 7.1.5
+  inputs:
+    wall_thickness: 370 mm
+    width: 250 mm
+    height: 240 mm
+    bars: 4
+    bar_diameter: 10 mm
+    stirrup_spacing: 250 mm
+    opening: 1.2 m
+    offset: 300 mm
+    moment: 10 kN*m
+    bar_distance: 35 mm
+    concrete: C20
+    steel: HPB300
+  expect:
+    no_warnings: true
+    results:
+      least_width:
+        value: 246.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 314.159265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lap:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      extra_length:
+        value: 3.2
+        unit: m
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 21.4471012
+        unit: mm
+        rel_tol: 1.0e-06
+      lintel_bars:
+        value: 190.640899
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3012-least
+  title: All rules right at their limits
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 7.1.5
+  inputs:
+    wall_thickness: 240 mm
+    width: 160 mm
+    height: 120 mm
+    bars: 4
+    bar_diameter: 10 mm
+    stirrup_spacing: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      least_width:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 314.159265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3012-bad
+  title: Every rule missed
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 7.1.5
+  inputs:
+    wall_thickness: 190 mm
+    width: 180 mm
+    height: 100 mm
+    bars: 3
+    bar_diameter: 8 mm
+    stirrup_spacing: 350 mm
+  expect:
+    warnings:
+    - narrow
+    - low
+    - few_bars
+    - wide_stirrups
+    results:
+      least_width:
+        value: 190.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 150.796447
+        unit: mm**2
+        rel_tol: 1.0e-06
+      rules_met:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-3012-low
+  title: Moment too large for the section
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 7.1.5
+  inputs:
+    wall_thickness: 240 mm
+    width: 240 mm
+    height: 180 mm
+    bars: 4
+    bar_diameter: 12 mm
+    stirrup_spacing: 200 mm
+    moment: 40 kN*m
+  expect_error: out_of_scope
+- id: J-3012-half
+  title: Opening without the offset
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB 50003-2011, 7.1.5
+  inputs:
+    wall_thickness: 240 mm
+    width: 240 mm
+    height: 180 mm
+    bars: 4
+    bar_diameter: 12 mm
+    stirrup_spacing: 200 mm
+    opening: 1.5 m
+  expect_error: missing_input

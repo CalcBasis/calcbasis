@@ -1,0 +1,252 @@
+calculation: mechanical/J-9304
+cases:
+- id: J-9304-V1
+  title: Main beam with a small sag
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, 5.5.2 and 5.5.4
+    to 5.5.6
+  inputs:
+    capacity_ratio: 0.97
+    span: 5 m
+    depth: 300 mm
+    deflection: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limits_used:
+        value: 0.54
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 27.7777778
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9304-post
+  title: Post with a bow, slanting grain and rot in its shell
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, 5.5.2 and 5.5.4
+    to 5.5.6
+  inputs:
+    capacity_ratio: 1.1
+    bow_length: 3.6 m
+    bow: 9 mm
+    stress_kind: compression
+    grain_slope: 0.12
+    rot_share: 0.02
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limits_used:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      bow_limit:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9304-joist
+  title: Secondary joist with too much sag
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, 5.5.2 and 5.5.4
+    to 5.5.6
+  inputs:
+    role: other
+    capacity_ratio: 0.92
+    deflection_kind: joist
+    span: 4 m
+    depth: 150 mm
+    deflection: 40 mm
+  expect:
+    warnings:
+    - grade_c_or_d
+    results:
+      grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limits_used:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 33.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9304-truss
+  title: Truss of 12 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, 5.5.2 and 5.5.4
+    to 5.5.6
+  inputs:
+    deflection_kind: truss
+    span: 12 m
+    deflection: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limits_used:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9304-rafter
+  title: Rafter and a bow of a beam
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, 5.5.2 and 5.5.4
+    to 5.5.6
+  inputs:
+    deflection_kind: rafter
+    span: 2 m
+    deflection: 10 mm
+    bow_kind: beam
+    bow_length: 2 m
+    bow: 4 mm
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limits_used:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bow_limit:
+        value: 13.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9304-insects
+  title: Insects in a strong member
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, 5.5.2 and 5.5.4
+    to 5.5.6
+  inputs:
+    capacity_ratio: 1.2
+    insects: 'yes'
+  expect:
+    warnings:
+    - grade_c_or_d
+    results:
+      grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9304-pile
+  title: Pile with 8 percent of rot
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, 5.5.2 and 5.5.4
+    to 5.5.6
+  inputs:
+    rot_share: 0.08
+    pile: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limits_used:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9304-weak
+  title: Main member far too weak
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, 5.5.2 and 5.5.4
+    to 5.5.6
+  inputs:
+    capacity_ratio: 0.8
+  expect:
+    warnings:
+    - too_weak
+    results:
+      grade:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_grade:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9304-edge
+  title: Ratio of exactly 0.90 and 10 percent slope in tension
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, 5.5.2 and 5.5.4
+    to 5.5.6
+  inputs:
+    capacity_ratio: 0.9
+    stress_kind: tension
+    grain_slope: 0.1
+  expect:
+    warnings:
+    - too_weak
+    results:
+      grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limits_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9304-none
+  title: No result of a survey
+  kind: reject
+  source: ''
+  inputs: {}
+  expect_error: missing_input
+- id: J-9304-no_span
+  title: Sag without the span
+  kind: reject
+  source: ''
+  inputs:
+    deflection: 10 mm
+  expect_error: missing_input
+- id: J-9304-no_length
+  title: Bow without a length
+  kind: reject
+  source: ''
+  inputs:
+    bow: 10 mm
+  expect_error: missing_input
