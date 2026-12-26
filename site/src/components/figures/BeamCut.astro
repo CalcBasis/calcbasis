@@ -1,0 +1,23 @@
+---
+/** Cutting head above a plate and the kerf. Slots: t, w, v, P, h, Q, q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 260" role="img" aria-label="Left, a cutting head moves along a plate and melts a slot. Right, the plate cut across with the narrow slot.">
+  <Defs />
+  <path d="M20 140 H132 V210 H20 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M140 140 H270 V210 H126 Q138 178 140 140 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M20 140 H140 Q138 178 126 210 H20 Z" fill="#eef3f5" stroke="#14232b" stroke-width="2" />
+  <path d="M118 40 H162 V84 L146 112 H134 L118 84 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="2" />
+  <path d="M140 112 V140 Q138 178 128 226" fill="none" stroke="#b93a0a" stroke-width="3" />
+  {l.v && <><line x1="172" y1="60" x2="226" y2="60" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.P && <><line x1="140" y1="8" x2="140" y2="38" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.h && <><path d="M150 112 H206 M150 140 H206" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="198" y1="113" x2="198" y2="139" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M320 140 H374 L378 210 H320 Z M386 140 H440 V210 H382 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.w && <><path d="M374 136 V112 M386 136 V112" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="356" y1="120" x2="374" y2="120" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="404" y1="120" x2="386" y2="120" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M444 140 H470 M444 210 H470" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="462" y1="141" x2="462" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.v} x={234} y={66} /><Sym s={l.h} x={204} y={132} /><Sym s={l.w} x={380} y={108} anchor="middle" /><Sym s={l.t} x={468} y={182} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={148} y={24} /></g>
+</svg>

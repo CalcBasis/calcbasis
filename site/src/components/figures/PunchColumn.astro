@@ -1,0 +1,21 @@
+---
+/** Slim punch above a hole in a die. Slots: d, l, t, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A slim round punch sticks out of its holder and presses on a sheet that lies on a die. It can buckle or be crushed.">
+  <Defs />
+  <rect x="110" y="20" width="220" height="44" fill="#8fa0a8" stroke="#14232b" stroke-width="2" />
+  <rect x="204" y="64" width="32" height="146" fill="#c6d0d4" stroke="#14232b" stroke-width="2" />
+  <path d="M212 64 Q246 136 220 208" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <rect x="70" y="212" width="300" height="16" fill="#e9d48a" stroke="#14232b" stroke-width="1.8" />
+  <path d="M70 230 H202 V278 H70 Z M238 230 H370 V278 H238 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.F && <><line x1="220" y1="26" x2="220" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.l && <><path d="M240 210 H292" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="284" y1="65" x2="284" y2="209" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M204 170 V170" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="184" y1="176" x2="204" y2="176" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="256" y1="176" x2="236" y2="176" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M374 212 H404 M374 228 H404" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="396" y1="194" x2="396" y2="212" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="396" y1="246" x2="396" y2="228" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.l} x={290} y={142} /><Sym s={l.d} x={180} y={182} anchor="end" /><Sym s={l.t} x={404} y={226} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={228} y={46} /></g>
+</svg>

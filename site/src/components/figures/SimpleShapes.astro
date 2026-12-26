@@ -1,0 +1,22 @@
+---
+/** A rod, a ring and a plate with their sizes. Slots: D, d, L, b, h, W, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 210" role="img" aria-label="Three simple bodies: a round rod, a ring and a flat plate.">
+  <Defs />
+  <path d="M30 70 H110 A14 34 0 0 1 110 138 H30 A14 34 0 0 1 30 70 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M110 70 A14 34 0 0 0 110 138" fill="none" stroke="#14232b" stroke-width="1.4" />
+  {l.L && <><path d="M30 142 V176 M110 142 V176" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="31" y1="168" x2="109" y2="168" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Dr && <><line x1="70" y1="71" x2="70" y2="137" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><circle cx="212" cy="104" r="44" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><circle cx="212" cy="104" r="26" fill="#ffffff" stroke="#14232b" stroke-width="2" /></>}
+  {l.d && <><line x1="187" y1="104" x2="237" y2="104" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M168 104 V176 M256 104 V176" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="169" y1="168" x2="255" y2="168" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M310 110 L350 76 H440 L400 110 Z M310 110 H400 V136 H310 Z M400 110 L440 76 V102 L400 136 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  {l.a && <><path d="M310 140 V176 M400 140 V176" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="311" y1="168" x2="399" y2="168" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M404 140 L416 152 M444 106 L456 118" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="413" y1="149" x2="453" y2="115" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M306 110 H284 M306 136 H284" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="292" y1="92" x2="292" y2="110" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="292" y1="154" x2="292" y2="136" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={70} y={162} anchor="middle" /><Sym s={l.Dr} x={76} y={110} /><Sym s={l.d} x={212} y={98} anchor="middle" /><Sym s={l.D} x={212} y={162} anchor="middle" /><Sym s={l.a} x={355} y={162} anchor="middle" /><Sym s={l.b} x={442} y={150} /><Sym s={l.h} x={286} y={128} anchor="end" /></g>
+</svg>

@@ -1,0 +1,20 @@
+---
+/** A block, a cylinder and a ball with their sizes. Slots: L, W, T, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 210" role="img" aria-label="A block, a cylinder and a ball of the same metal. The ball has the least surface for its volume and stays hot the longest.">
+  <Defs />
+  <path d="M30 104 L70 70 H170 L130 104 Z M30 104 H130 V140 H30 Z M130 104 L170 70 V106 L130 140 Z" fill="#f0b48f" stroke="#14232b" stroke-width="1.8" />
+  {l.L && <><path d="M30 144 V178 M130 144 V178" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="31" y1="170" x2="129" y2="170" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Wd && <><path d="M134 144 L146 156 M174 110 L186 122" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="143" y1="153" x2="183" y2="119" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.T && <><line x1="50" y1="105" x2="50" y2="139" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M250 60 A32 10 0 0 1 314 60 V140 A32 10 0 0 1 250 140 Z" fill="#f0b48f" stroke="#14232b" stroke-width="1.8" />
+  <path d="M250 60 A32 10 0 0 0 314 60" fill="none" stroke="#14232b" stroke-width="1.4" />
+  {l.D && <><line x1="251" y1="104" x2="313" y2="104" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <circle cx="400" cy="104" r="38" fill="#f0b48f" stroke="#14232b" stroke-width="1.8" />
+  {l.D && <><line x1="363" y1="104" x2="437" y2="104" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.L} x={80} y={164} anchor="middle" /><Sym s={l.Wd} x={172} y={154} /><Sym s={l.T} x={56} y={128} /><Sym s={l.D} x={282} y={98} anchor="middle" /><Sym s={l.D} x={400} y={98} anchor="middle" /></g>
+</svg>

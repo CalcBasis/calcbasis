@@ -1,0 +1,21 @@
+---
+/** Cutting tap in a hole. Slots: D, P, Dh, ka, M, vc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A tap goes down into a drilled hole. Its cone-shaped tip cuts the thread step by step.">
+  <Defs />
+  <path d="M50 130 H166 V276 H50 Z M390 130 H274 V276 H390 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M166 40 L166 52 L152 62 L166 72 L152 82 L166 92 L152 102 L166 112 L152 122 L166 132 L152 142 L166 152 L152 162 L166 172 L152 182 L180 250 H260 L274 190 L274 182 L288 172 L274 162 L288 152 L274 142 L288 132 L274 122 L288 112 L274 102 L288 92 L274 82 L288 72 L274 62 L288 52 V40 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="196" y="22" width="48" height="18" fill="#4d5b61" stroke="#14232b" stroke-width="1.6" />
+  <path d="M220 40 V286" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  {l.M && <><path d="M175 36 A52 52 0 0 1 265 36" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.ka && <><path d="M180 250 V196" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M169.7 205.2 A46 46 0 0 1 180 204" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.D && <><line x1="153" y1="92" x2="287" y2="92" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Dh && <><line x1="167" y1="268" x2="273" y2="268" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.P && <><path d="M292 62 H336 M292 82 H336" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="328" y1="63" x2="328" y2="81" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.ka} x={186} y={222} /><Sym s={l.D} x={236} y={86} anchor="middle" /><Sym s={l.Dh} x={200} y={264} anchor="middle" /><Sym s={l.P} x={334} y={78} /></g>
+  <g class="sym load halo"><Sym s={l.M} x={274} y={30} /></g>
+</svg>

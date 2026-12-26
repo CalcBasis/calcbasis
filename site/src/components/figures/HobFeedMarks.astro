@@ -1,0 +1,18 @@
+---
+/** Marks that a hob leaves along a tooth. Slots: fa, dr, da. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="The hob stops at equal distances along the tooth and leaves a row of shallow hollows. Circles of the hob show how they form.">
+  <Defs />
+  <path d="M20 230 V176 Q65 206 110 176 Q155 206 200 176 Q245 206 290 176 Q335 206 380 176 V230 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M13 60 A84 134 0 0 0 65 191 A84 134 0 0 0 117 60" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <path d="M103 60 A84 134 0 0 0 155 191 A84 134 0 0 0 207 60" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <path d="M193 60 A84 134 0 0 0 245 191 A84 134 0 0 0 297 60" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <path d="M283 60 A84 134 0 0 0 335 191 A84 134 0 0 0 387 60" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  {l.fa && <><path d="M155 196 V24 M245 196 V24" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="156" y1="32" x2="244" y2="32" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dr && <><path d="M384 176 H412 M340 191 H412" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="404" y1="158" x2="404" y2="176" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="404" y1="209" x2="404" y2="191" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.fa} x={200} y={26} anchor="middle" /><Sym s={l.dr} x={412} y={188} /><Sym s={l.da} x={396} y={80} /></g>
+</svg>

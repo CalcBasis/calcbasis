@@ -1,0 +1,16 @@
+---
+/** Step sizes of a part that make up one size. Slots: A0, Ax, A1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A stepped part from the side with its sizes along the length. One of them results from the others.">
+  <Defs />
+  <path d="M40 60 H160 V90 H280 V120 H400 V190 H40 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.Ax && <><path d="M40 56 V24 M160 56 V24" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="32" x2="159" y2="32" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.A0 && <><path d="M280 116 V24" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="161" y1="32" x2="279" y2="32" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.A1 && <><path d="M40 194 V226 M280 194 V226" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="41" y1="218" x2="279" y2="218" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Ax} x={100} y={26} anchor="middle" /><Sym s={l.A1} x={160} y={212} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.A0} x={220} y={26} anchor="middle" /></g>
+</svg>

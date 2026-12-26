@@ -1,0 +1,21 @@
+---
+/** Billet cut from a bar and the forging. Slots: L, k, lb, d, e, mf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 230" role="img" aria-label="A long bar is cut into short billets. One billet is forged into a part with flash around it.">
+  <Defs />
+  <rect x="20" y="50" width="380" height="40" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M92 46 V94" fill="none" stroke="#b93a0a" stroke-width="3" /><path d="M164 46 V94" fill="none" stroke="#b93a0a" stroke-width="3" /><path d="M236 46 V94" fill="none" stroke="#b93a0a" stroke-width="3" /><path d="M308 46 V94" fill="none" stroke="#b93a0a" stroke-width="3" />
+  <rect x="380" y="50" width="20" height="40" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  {l.L && <><path d="M20 46 V18 M400 46 V18" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="21" y1="26" x2="399" y2="26" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.lb && <><path d="M20 94 V120 M90 94 V120" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="21" y1="112" x2="89" y2="112" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M404 50 H430 M404 90 H430" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="422" y1="51" x2="422" y2="89" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.k && <><path d="M162 98 V118 M166 98 V118" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="144" y1="110" x2="162" y2="110" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="184" y1="110" x2="166" y2="110" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <rect x="90" y="158" width="70" height="40" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M176 178 H226" fill="none" stroke="#14232b" stroke-width="2.2"  marker-end="url(#ah)"/>
+  <path d="M250 184 H280 V160 Q320 140 360 160 V184 H390 V190 H360 Q320 214 280 190 H250 Z" fill="#f0b48f" stroke="#14232b" stroke-width="1.8" />
+  <g class="sym halo"><Sym s={l.L} x={210} y={38} anchor="middle" /><Sym s={l.lb} x={55} y={130} anchor="middle" /><Sym s={l.d} x={430} y={76} /><Sym s={l.k} x={192} y={116} /></g>
+</svg>

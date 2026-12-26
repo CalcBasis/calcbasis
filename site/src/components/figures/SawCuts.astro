@@ -1,0 +1,21 @@
+---
+/** Sections that a saw cuts and its blade. Slots: b, h, s, vc, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A round bar, a tube and a flat bar in section. Below them a toothed blade runs past and moves up into the stock.">
+  <Defs />
+  <circle cx="80" cy="90" r="46" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="214" cy="90" r="46" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="214" cy="90" r="32" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <rect x="310" y="52" width="70" height="84" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.b && <><line x1="35" y1="90" x2="125" y2="90" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M310 48 V24 M380 48 V24" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="311" y1="36" x2="379" y2="36" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <><line x1="280" y1="90" x2="260" y2="90" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="228" y1="90" x2="246" y2="90" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M384 52 H412 M384 136 H412" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="404" y1="53" x2="404" y2="135" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M20 196 V174 L24 160 L36 174 L40 160 L52 174 L56 160 L68 174 L72 160 L84 174 L88 160 L100 174 L104 160 L116 174 L120 160 L132 174 L136 160 L148 174 L152 160 L164 174 L168 160 L180 174 L184 160 L196 174 L200 160 L212 174 L216 160 L228 174 L232 160 L244 174 L248 160 L260 174 L264 160 L276 174 L280 160 L292 174 L296 160 L308 174 L312 160 L324 174 L328 160 L340 174 L344 160 L356 174 L360 160 L372 174 L376 160 L388 174 L392 160 L404 174 V196 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  {l.vc && <><line x1="170" y1="216" x2="230" y2="216" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.p && <><path d="M344 200 V222 M360 200 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="326" y1="214" x2="344" y2="214" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="378" y1="214" x2="360" y2="214" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={80} y={84} anchor="middle" /><Sym s={l.b} x={345} y={30} anchor="middle" /><Sym s={l.s} x={284} y={82} /><Sym s={l.h} x={410} y={100} /><Sym s={l.vc} x={238} y={222} /><Sym s={l.p} x={384} y={220} /></g>
+</svg>

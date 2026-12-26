@@ -1,0 +1,22 @@
+---
+/** Turning a bar in several passes. Slots: D1, D2, ap, f, L, La, vc, n, at, Fc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 290" role="img" aria-label="A bar held in a chuck turns. A tool below it moves to the left and takes a layer off. A dashed line shows the next pass.">
+  <Defs />
+  <rect x="20" y="56" width="36" height="150" fill="#8fa0a8" stroke="#14232b" stroke-width="2" />
+  <path d="M56 76 H230 V94 H380 V168 H242 L230 186 H56 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M12 131 H404" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <path d="M56 154 H380 M56 108 H380" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" />
+  <path d="M231 186 L262 176 L270 236 H238 Z" fill="#4d5b61" stroke="#14232b" stroke-width="2" />
+  {l.f && <><line x1="226" y1="226" x2="190" y2="226" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.n && <><path d="M404.2 108.4 A24 24 0 0 1 404.2 153.6" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.D1 && <><line x1="84" y1="77" x2="84" y2="185" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D2 && <><line x1="340" y1="95" x2="340" y2="167" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ap && <><path d="M384 168 H424 M244 186 H424" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="416" y1="150" x2="416" y2="168" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="416" y1="204" x2="416" y2="186" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M56 72 V28 M380 90 V28" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="57" y1="36" x2="379" y2="36" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.f} x={200} y={250} anchor="middle" /><Sym s={l.n} x={428} y={136} /><Sym s={l.D1} x={90} y={126} /><Sym s={l.D2} x={346} y={126} /><Sym s={l.ap} x={422} y={206} /><Sym s={l.L} x={218} y={30} anchor="middle" /></g>
+</svg>
