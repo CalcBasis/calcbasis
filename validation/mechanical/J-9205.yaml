@@ -1,0 +1,99 @@
+calculation: mechanical/J-9205
+cases:
+- id: J-9205-V1
+  title: Truss of 24 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 8.1.13
+  inputs:
+    member: truss
+    span: 24 m
+  expect:
+    no_warnings: true
+    results:
+      camber:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      radius:
+        value: 600.06
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-9205-beam
+  title: Beam of 18 m from its dead load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 8.1.13
+  inputs:
+    member: beam
+    span: 18 m
+    dead_load: 4 kN/m
+    width: 170 mm
+    depth: 1100 mm
+    modulus: 10500 MPa
+  expect:
+    no_warnings: true
+    results:
+      deflection_used:
+        value: 27.6155541
+        unit: mm
+        rel_tol: 1.0e-06
+      camber:
+        value: 41.4233312
+        unit: mm
+        rel_tol: 1.0e-06
+      radius:
+        value: 977.730588
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-9205-given
+  title: Beam with a known deflection
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 8.1.13
+  inputs:
+    member: beam
+    span: 20 m
+    dead_deflection: 22 mm
+  expect:
+    no_warnings: true
+    results:
+      deflection_used:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-06
+      camber:
+        value: 33.0
+        unit: mm
+        rel_tol: 1.0e-06
+      radius:
+        value: 1515.16802
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-9205-zero
+  title: No deflection, no camber
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, 8.1.13
+  inputs:
+    member: beam
+    span: 12 m
+    dead_deflection: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      deflection_used:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      camber:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: J-9205-no_load
+  title: Beam without a load
+  kind: reject
+  source: ''
+  inputs:
+    member: beam
+    span: 18 m
+    width: 170 mm
+    depth: 1100 mm
+    modulus: 10500 MPa
+  expect_error: missing_input

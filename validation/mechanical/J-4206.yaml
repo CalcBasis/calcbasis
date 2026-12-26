@@ -1,0 +1,102 @@
+calculation: mechanical/J-4206
+cases:
+- id: J-4206-V1
+  title: Two concrete frames of five storeys
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 4326:2013, 5.1 and Table 1
+  inputs:
+    structure: concrete_frame
+    storeys: 5
+    seismic_coefficient: 0.09
+    gap: 80 mm
+  expect:
+    no_warnings: true
+    results:
+      gap_width:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gap_per_storey:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.9375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4206-walls
+  title: 'Brick houses of two storeys in a mild zone: least gap'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 4326:2013, 5.1 and Table 1
+  inputs:
+    structure: box
+    storeys: 2
+    seismic_coefficient: 0.04
+  expect:
+    no_warnings: true
+    results:
+      gap_width:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gap_per_storey:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4206-drift
+  title: Steel towers with known deflections
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 4326:2013, 5.1 and Table 1
+  inputs:
+    structure: steel_frame
+    storeys: 12
+    seismic_coefficient: 0.06
+    height: 45 m
+    drift_1: 130 mm
+    drift_2: 95 mm
+    gap: 200 mm
+  expect:
+    warnings:
+    - too_narrow
+    results:
+      gap_width:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gap_per_storey:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4206-table
+  title: Coefficient of the table, one storey of steel
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of IS 4326:2013, 5.1 and Table 1
+  inputs:
+    structure: steel_frame
+    storeys: 1
+    seismic_coefficient: 0.12
+  expect:
+    no_warnings: true
+    results:
+      gap_width:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gap_per_storey:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4206-tall
+  title: Building of 60 m without deflections
+  kind: reject
+  source: ''
+  inputs:
+    structure: concrete_frame
+    storeys: 18
+    seismic_coefficient: 0.08
+    height: 60 m
+  expect_error: out_of_scope

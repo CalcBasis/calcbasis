@@ -1,0 +1,379 @@
+calculation: mechanical/J-2308
+cases:
+- id: J-2308-V1
+  title: Roof panel A5.0 of 200 mm, span 4 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.4.1 to 5.4.5,
+    with the section transformed by the ratio of the moduli
+  inputs:
+    grade: A5.0
+    product: fly_ash
+    width: 600 mm
+    depth: 200 mm
+    bar_distance: 25 mm
+    steel_area: 302 mm**2
+    steel_strength: 270 MPa
+    span: 4 m
+    moment: 4.2 kN*m
+    shear: 4.2 kN
+    service_moment: 2.0 kN*m
+    lasting_moment: 1.4 kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.453356039
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 9.26424187
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 16.5375
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 6.2348118
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.31174059
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_tension_utilization:
+        value: 0.64924109
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 47.0242215
+        unit: mm
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 534.63255
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      inertia:
+        value: 534632550.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-2308-wall
+  title: Outer wall panel A3.5 under wind
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.4.1 to 5.4.5,
+    with the section transformed by the ratio of the moduli
+  inputs:
+    grade: A3.5
+    product: sand
+    width: 600 mm
+    depth: 150 mm
+    bar_distance: 25 mm
+    steel_area: 142 mm**2
+    steel_strength: 270 MPa
+    span: 3.0 m
+    moment: 1.1 kN*m
+    shear: 1.5 kN
+    service_moment: 0.75 kN*m
+    lasting_moment: 0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.350367344
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 3.139562
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 10.8
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.1710532
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.14473688
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_tension_utilization:
+        value: 0.564629875
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 31.6336634
+        unit: mm
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 323.863551
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      inertia:
+        value: 200534707.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-2308-cracks
+  title: 'Thin floor panel: too soft and cracked'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.4.1 to 5.4.5,
+    with the section transformed by the ratio of the moduli
+  inputs:
+    grade: A5.0
+    product: fly_ash
+    width: 600 mm
+    depth: 150 mm
+    bar_distance: 25 mm
+    steel_area: 350 mm**2
+    steel_strength: 270 MPa
+    span: 4.5 m
+    moment: 4.0 kN*m
+    shear: 3.5 kN
+    service_moment: 2.8 kN*m
+    lasting_moment: 2.0 kN*m
+  expect:
+    warnings:
+    - deflection
+    - cracks
+    results:
+      utilization:
+        value: 0.577359492
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 6.92809256
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 11.8125
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 25.750142
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 1.14445076
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_tension_utilization:
+        value: 1.50953914
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 54.4982699
+        unit: mm
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 229.367667
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      inertia:
+        value: 231295126.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-2308-steel
+  title: More steel than counts
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.4.1 to 5.4.5,
+    with the section transformed by the ratio of the moduli
+  inputs:
+    grade: A3.5
+    product: fly_ash
+    width: 600 mm
+    depth: 200 mm
+    bar_distance: 25 mm
+    steel_area: 900 mm**2
+    steel_strength: 270 MPa
+    span: 3.0 m
+    moment: 3.0 kN*m
+    shear: 4.0 kN
+    service_moment: 1.5 kN*m
+    lasting_moment: 1.0 kN*m
+  expect:
+    warnings:
+    - too_much_steel
+    results:
+      utilization:
+        value: 0.287375676
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 10.4392969
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 15.12
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.26858235
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.151238823
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_tension_utilization:
+        value: 0.303056899
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 87.5
+        unit: mm
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 619.880518
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      inertia:
+        value: 714971762.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-2308-thinbars
+  title: Less steel than the rule
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.4.1 to 5.4.5,
+    with the section transformed by the ratio of the moduli
+  inputs:
+    grade: A7.5
+    product: fly_ash
+    width: 600 mm
+    depth: 250 mm
+    bar_distance: 30 mm
+    steel_area: 200 mm**2
+    steel_strength: 360 MPa
+    span: 4.0 m
+    moment: 3.0 kN*m
+    shear: 3.0 kN
+    service_moment: 2.0 kN*m
+    lasting_moment: 1.0 kN*m
+  expect:
+    warnings:
+    - little_steel
+    results:
+      utilization:
+        value: 0.271459913
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 11.0513555
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 23.166
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 3.13188385
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.156594193
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_tension_utilization:
+        value: 0.441123778
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 30.6905371
+        unit: mm
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 1064.32214
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      inertia:
+        value: 939107774.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-2308-fails
+  title: Overloaded in shear
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.4.1 to 5.4.5,
+    with the section transformed by the ratio of the moduli
+  inputs:
+    grade: A3.5
+    product: fly_ash
+    width: 600 mm
+    depth: 200 mm
+    bar_distance: 25 mm
+    steel_area: 302 mm**2
+    steel_strength: 270 MPa
+    span: 2.0 m
+    moment: 2.0 kN*m
+    shear: 18.0 kN
+    service_moment: 1.0 kN*m
+    lasting_moment: 0.5 kN*m
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.19047619
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 8.64495557
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 15.12
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.781883082
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.0781883082
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_tension_utilization:
+        value: 0.333340195
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 67.2772277
+        unit: mm
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 532.9015
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      inertia:
+        value: 553184948.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-2308-bars
+  title: Bars above mid-depth
+  kind: reject
+  source: ''
+  inputs:
+    grade: A5.0
+    depth: 200 mm
+    bar_distance: 120 mm
+    steel_area: 300 mm**2
+    span: 4 m
+    moment: 4 kN*m
+    shear: 4 kN
+    service_moment: 2 kN*m
+    lasting_moment: 1 kN*m
+  expect_error: invalid_value
+- id: J-2308-loads
+  title: Lasting moment above the whole moment
+  kind: reject
+  source: ''
+  inputs:
+    grade: A5.0
+    depth: 200 mm
+    bar_distance: 25 mm
+    steel_area: 300 mm**2
+    span: 4 m
+    moment: 4 kN*m
+    shear: 4 kN
+    service_moment: 2 kN*m
+    lasting_moment: 3 kN*m
+  expect_error: invalid_value

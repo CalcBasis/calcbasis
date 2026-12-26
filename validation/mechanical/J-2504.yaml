@@ -1,0 +1,337 @@
+calculation: mechanical/J-2504
+cases:
+- id: J-2504-V1
+  title: Square panel held on four edges
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix D, Tables
+    13 and 14, and 5.4.2
+  inputs:
+    edges: four
+    pressure: 0.8 kPa
+    length: 3 m
+    height: 3 m
+    thickness: 230 mm
+    mortar: M1
+    unit_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.324061572
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.4
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.04536862
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_tension:
+        value: 0.14
+        unit: MPa
+        rel_tol: 1.0e-06
+      divisor:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sideways:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_load:
+        value: 7.2
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2504-three
+  title: Panel with a free top, ratio 0.625 between two columns of the table
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix D, Tables
+    13 and 14, and 5.4.2
+  inputs:
+    edges: three
+    pressure: 0.6 kPa
+    length: 4 m
+    height: 2.5 m
+    thickness: 230 mm
+    mortar: M2
+    unit_strength: 7.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.691331353
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.60952381
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.0691331353
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_tension:
+        value: 0.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      divisor:
+        value: 15.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      sideways:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_load:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2504-upright
+  title: Panel between tall windows
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix D, Tables
+    13 and 14, and 5.4.2
+  inputs:
+    edges: upright
+    pressure: 0.5 kPa
+    length: 1.5 m
+    height: 2.8 m
+    thickness: 230 mm
+    mortar: H2
+    unit_strength: 15 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.793950851
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.49
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.0555765595
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_tension:
+        value: 0.07
+        unit: MPa
+        rel_tol: 1.0e-06
+      divisor:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sideways:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      total_load:
+        value: 2.1
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2504-half
+  title: Half-brick wall in strong wind
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix D, Tables
+    13 and 14, and 5.4.2
+  inputs:
+    edges: four
+    pressure: 1.2 kPa
+    length: 3.5 m
+    height: 3.5 m
+    thickness: 115 mm
+    mortar: M1
+    unit_strength: 12 MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      utilization:
+        value: 2.64650284
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.816666667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.370510397
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_tension:
+        value: 0.14
+        unit: MPa
+        rel_tol: 1.0e-06
+      divisor:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sideways:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_load:
+        value: 14.7
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2504-low
+  title: Long low panel at the lowest ratio of the table
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix D, Tables
+    13 and 14, and 5.4.2
+  inputs:
+    edges: four
+    pressure: 0.7 kPa
+    length: 8 m
+    height: 2.4 m
+    thickness: 230 mm
+    mortar: M1
+    unit_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.504095778
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.622222222
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.0705734089
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_tension:
+        value: 0.14
+        unit: MPa
+        rel_tol: 1.0e-06
+      divisor:
+        value: 72.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sideways:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_load:
+        value: 13.44
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2504-tall
+  title: Tall panel spans sideways
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix D, Tables
+    13 and 14, and 5.4.2
+  inputs:
+    edges: four
+    pressure: 0.9 kPa
+    length: 1.5 m
+    height: 3 m
+    thickness: 115 mm
+    mortar: M1
+    unit_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.820280853
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.253125
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.114839319
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_tension:
+        value: 0.14
+        unit: MPa
+        rel_tol: 1.0e-06
+      divisor:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sideways:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_load:
+        value: 4.05
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2504-flat
+  title: Very long panel spans upright
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix D, Tables
+    13 and 14, and 5.4.2
+  inputs:
+    edges: four
+    pressure: 0.5 kPa
+    length: 12 m
+    height: 3 m
+    thickness: 230 mm
+    mortar: M1
+    unit_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.91142317
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.5625
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.0637996219
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_tension:
+        value: 0.07
+        unit: MPa
+        rel_tol: 1.0e-06
+      divisor:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sideways:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      total_load:
+        value: 18.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-2504-freestanding
+  title: Long wall with a free top
+  kind: reject
+  source: ''
+  inputs:
+    pressure: 0.5 kPa
+    length: 10 m
+    height: 2 m
+    thickness: 230 mm
+    unit_strength: 10 MPa
+    edges: three
+    mortar: M1
+  expect_error: out_of_scope
+- id: J-2504-lime
+  title: Mortar without permitted tension
+  kind: reject
+  source: ''
+  inputs:
+    pressure: 0.5 kPa
+    length: 10 m
+    height: 2 m
+    thickness: 230 mm
+    unit_strength: 10 MPa
+    edges: upright
+    mortar: M3
+  expect_error: out_of_scope

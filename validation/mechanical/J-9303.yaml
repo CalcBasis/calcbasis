@@ -1,0 +1,61 @@
+calculation: mechanical/J-9303
+cases:
+- id: J-9303-V1
+  title: Hall with columns of 5 m
+  kind: hand_calculation
+  source: Worked out by hand from GB/T 50165-2020, H.0.2
+  inputs:
+    column_height: 5 m
+  expect:
+    no_warnings: true
+    results:
+      transverse_period:
+        value: 0.425
+        unit: s
+        rel_tol: 1.0e-06
+      longitudinal_period:
+        value: 0.41
+        unit: s
+        rel_tol: 1.0e-06
+- id: J-9303-limit
+  title: Columns of exactly 20 m
+  kind: boundary
+  source: Worked out by hand from GB/T 50165-2020, H.0.2
+  inputs:
+    column_height: 20 m
+  expect:
+    no_warnings: true
+    results:
+      transverse_period:
+        value: 1.55
+        unit: s
+        rel_tol: 1.0e-06
+      longitudinal_period:
+        value: 1.49
+        unit: s
+        rel_tol: 1.0e-06
+- id: J-9303-high
+  title: Columns above 20 m
+  kind: hand_calculation
+  source: Worked out by hand from GB/T 50165-2020, H.0.2
+  inputs:
+    column_height: 24 m
+  expect:
+    warnings:
+    - high_columns
+    results:
+      transverse_period:
+        value: 1.85
+        unit: s
+        rel_tol: 1.0e-06
+      longitudinal_period:
+        value: 1.778
+        unit: s
+        rel_tol: 1.0e-06
+- id: J-9303-zero
+  title: No height
+  kind: reject
+  source: ''
+  inputs:
+    column_height: 0 m
+  expect_error: out_of_scope

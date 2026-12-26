@@ -1,0 +1,205 @@
+calculation: mechanical/J-8104
+cases:
+- id: J-8104-V1
+  title: Triangular truss of 6 m with a load at the top
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.2.1 and Table
+    4.2.2
+  inputs:
+    place: bottom_chord_total
+    length: 6 m
+    members:
+    - force: -11.18033988749895 kN
+      unit_force: -1.1180339887498951
+      member_length: 3.3541019662496847 m
+      area: 5320 mm**2
+      modulus: 9000 MPa
+    - force: -11.18033988749895 kN
+      unit_force: -1.1180339887498951
+      member_length: 3.3541019662496847 m
+      area: 5320 mm**2
+      modulus: 9000 MPa
+    - force: 10.0 kN
+      unit_force: 1.0
+      member_length: 6 m
+      area: 5320 mm**2
+      modulus: 9000 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0901331762
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_used:
+        value: 3.00443921
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 33.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 180.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8104-dead
+  title: Bottom chord under dead load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.2.1 and Table
+    4.2.2
+  inputs:
+    place: bottom_chord_dead
+    length: 9 m
+    deflection: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_used:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 360.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8104-floor
+  title: Floor truss without a ceiling
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.2.1 and Table
+    4.2.2
+  inputs:
+    place: no_ceiling
+    use: floor
+    length: 6 m
+    deflection: 11 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_used:
+        value: 11.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 16.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 360.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8104-roof
+  title: Roof truss with a light ceiling
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.2.1 and Table
+    4.2.2
+  inputs:
+    place: other_ceiling
+    length: 9 m
+    deflection: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_used:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 240.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8104-panel
+  title: Top chord panel exactly at its limit
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.2.1 and Table
+    4.2.2
+  inputs:
+    place: top_panel
+    length: 1.8 m
+    deflection: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_used:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 180.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8104-soft
+  title: Cantilever that bends too much
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 265-2012, 5.2.1 and Table
+    4.2.2
+  inputs:
+    place: cantilever
+    length: 0.6 m
+    deflection: 7 mm
+  expect:
+    warnings:
+    - too_soft
+    results:
+      utilization:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_used:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8104-floor_overhang
+  title: Overhang of a floor truss
+  kind: reject
+  source: ''
+  inputs:
+    place: overhang
+    use: floor
+    length: 0.5 m
+    deflection: 2 mm
+  expect_error: out_of_scope
+- id: J-8104-empty
+  title: Neither deflection nor members
+  kind: reject
+  source: ''
+  inputs:
+    place: top_panel
+    length: 2 m
+  expect_error: missing_input

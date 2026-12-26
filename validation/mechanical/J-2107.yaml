@@ -1,0 +1,528 @@
+calculation: mechanical/J-2107
+cases:
+- id: J-2107-V1
+  title: Beam on a channel wall, load from above
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: beam
+    load: 90 kN
+    stress_above: 0.6 MPa
+    strength: 5.27 MPa
+    wall_thickness: 400 mm
+    width: 250 mm
+    depth: 300 mm
+    place: edge
+    side_1: 1000 mm
+    beam_height: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      spread:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 420000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bearing_length:
+        value: 136.366511
+        unit: mm
+        rel_tol: 1.0e-06
+      demand:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 251.52803
+        unit: kN
+        rel_tol: 1.0e-06
+      above:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.357813004
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2107-slab
+  title: Cover slab strip in the middle of a wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: beam
+    load: 150 kN
+    strength: 6.2 MPa
+    wall_thickness: 400 mm
+    width: 1000 mm
+    depth: 250 mm
+    place: middle
+    side_1: 0 mm
+    side_2: 0 mm
+    beam_height: 250 mm
+  expect:
+    no_warnings: true
+    results:
+      spread:
+        value: 1.65473701
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 400000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bearing_length:
+        value: 88.9000889
+        unit: mm
+        rel_tol: 1.0e-06
+      demand:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 638.4412
+        unit: kN
+        rel_tol: 1.0e-06
+      above:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.234947243
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2107-lintel
+  title: Lintel over a pipe opening at a wall end
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: beam
+    load: 80 kN
+    strength: 5.27 MPa
+    wall_thickness: 300 mm
+    width: 300 mm
+    depth: 250 mm
+    place: end
+    side_1: 500 mm
+    beam_height: 400 mm
+    full_pressure: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      spread:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 180000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bearing_length:
+        value: 121.969916
+        unit: mm
+        rel_tol: 1.0e-06
+      demand:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 241.043046
+        unit: kN
+        rel_tol: 1.0e-06
+      above:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.331890927
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2107-post
+  title: Post in the middle of the wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: even
+    load: 500 kN
+    strength: 5.27 MPa
+    wall_thickness: 400 mm
+    width: 250 mm
+    depth: 250 mm
+    place: middle
+    side_1: 600 mm
+    side_2: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      spread:
+        value: 1.6822756
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 300000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      demand:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 554.099527
+        unit: kN
+        rel_tol: 1.0e-06
+      above:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.902364964
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2107-corner
+  title: Post at a corner
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: even
+    load: 300 kN
+    strength: 4.67 MPa
+    wall_thickness: 300 mm
+    width: 250 mm
+    depth: 250 mm
+    place: corner
+    side_1: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      spread:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 240000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      demand:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 437.8125
+        unit: kN
+        rel_tol: 1.0e-06
+      above:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.685224839
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2107-pad
+  title: Beam on a pad
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: pad
+    load: 180 kN
+    stress_above: 1.5 MPa
+    strength: 5.27 MPa
+    wall_thickness: 400 mm
+    width: 500 mm
+    depth: 300 mm
+    place: edge
+    side_1: 700 mm
+    beam_height: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      spread:
+        value: 1.23975751
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 520000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bearing_length:
+        value: 78.6450197
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.729874159
+        unit: '1'
+        rel_tol: 1.0e-06
+      demand:
+        value: 405.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 715.29734
+        unit: kN
+        rel_tol: 1.0e-06
+      above:
+        value: 225.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.566198107
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2107-bearing
+  title: Crane beam on a bearing beam
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: bearing_beam
+    load: 250 kN
+    stress_above: 0.4 MPa
+    strength: 5.27 MPa
+    wall_thickness: 400 mm
+    depth: 400 mm
+    place: edge
+    beam_stiffness: 25200.0 kN*m**2
+  expect:
+    no_warnings: true
+    results:
+      equivalent_height:
+        value: 369.223023
+        unit: mm
+        rel_tol: 1.0e-06
+      least_length:
+        value: 1159.94834
+        unit: mm
+        rel_tol: 1.0e-06
+      demand:
+        value: 342.795867
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1494.37849
+        unit: kN
+        rel_tol: 1.0e-06
+      above:
+        value: 92.7958669
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.229390257
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2107-spread
+  title: Bearing beam, even load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: bearing_beam
+    load: 250 kN
+    strength: 5.27 MPa
+    wall_thickness: 300 mm
+    depth: 300 mm
+    place: edge
+    beam_stiffness: 25200 kN*m**2
+    load_across: even
+  expect:
+    no_warnings: true
+    results:
+      equivalent_height:
+        value: 406.38252
+        unit: mm
+        rel_tol: 1.0e-06
+      least_length:
+        value: 1276.68834
+        unit: mm
+        rel_tol: 1.0e-06
+      demand:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1541.97783
+        unit: kN
+        rel_tol: 1.0e-06
+      above:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.162129438
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2107-capped
+  title: 'Small area: the factor stops at its limit'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: even
+    load: 50 kN
+    strength: 5.27 MPa
+    wall_thickness: 400 mm
+    width: 100 mm
+    depth: 100 mm
+    place: edge
+    side_1: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      spread:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 360000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      demand:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 105.4
+        unit: kN
+        rel_tol: 1.0e-06
+      above:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 0.474383302
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2107-sixty
+  title: Load from above right at 0.6 of the strength
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: pad
+    load: 100 kN
+    stress_above: 3.0 MPa
+    strength: 5 MPa
+    wall_thickness: 400 mm
+    width: 500 mm
+    depth: 300 mm
+    place: edge
+    side_1: 400 mm
+    beam_height: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      spread:
+        value: 1.23975751
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 520000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bearing_length:
+        value: 87.2788634
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.944838693
+        unit: '1'
+        rel_tol: 1.0e-06
+      demand:
+        value: 550.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 878.528149
+        unit: kN
+        rel_tol: 1.0e-06
+      above:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.6260471
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2107-over
+  title: Overloaded beam end
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: beam
+    load: 400 kN
+    strength: 4.11 MPa
+    wall_thickness: 240 mm
+    width: 200 mm
+    depth: 200 mm
+    place: edge
+    side_1: 200 mm
+    beam_height: 400 mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      spread:
+        value: 1.71840361
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 144000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bearing_length:
+        value: 138.113815
+        unit: mm
+        rel_tol: 1.0e-06
+      demand:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 136.562719
+        unit: kN
+        rel_tol: 1.0e-06
+      above:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      utilization:
+        value: 2.92905709
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2107-deep
+  title: Area deeper than the wall
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: even
+    load: 100 kN
+    strength: 5 MPa
+    wall_thickness: 300 mm
+    width: 300 mm
+    depth: 350 mm
+    side_1: 200 mm
+  expect_error: invalid_value
+- id: J-2107-stress
+  title: Load from above beyond 0.6 of the strength
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: pad
+    load: 100 kN
+    strength: 5 MPa
+    stress_above: 3.2 MPa
+    wall_thickness: 300 mm
+    width: 300 mm
+    depth: 250 mm
+    side_1: 200 mm
+    beam_height: 400 mm
+  expect_error: out_of_scope
+- id: J-2107-gap
+  title: Beam without its height
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.3 to 5.3.9
+  inputs:
+    case: beam
+    load: 100 kN
+    strength: 5 MPa
+    wall_thickness: 300 mm
+    width: 300 mm
+    depth: 250 mm
+    side_1: 200 mm
+  expect_error: missing_input

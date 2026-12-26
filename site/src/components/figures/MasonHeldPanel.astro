@@ -1,0 +1,16 @@
+---
+/** Infill wall held on four sides and its section under wind. Slots: H (height), l (length), h (thickness), w (load), N (weight). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 262" role="img" aria-label="A block wall inside a concrete frame, and beside it its section, bent by the wind.">
+  <Defs />
+  <rect x="50" y="40" width="220" height="16" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="50" y="196" width="220" height="16" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="50" y="56" width="16" height="140" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="254" y="56" width="16" height="140" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="66" y="56" width="188" height="140" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M66 84 H254 M66 112 H254 M66 140 H254 M66 168 H254" fill="none" stroke="#c9a48e" stroke-width="1" />
+  <rect x="340" y="40" width="70" height="16" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="340" y="196" width="70" height="16" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><path d="M364 56 H386 Q400 126 386 196 H364 Q378 126 364 56 Z" fill="#f3e3d8" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="320" y1="66" x2="358" y2="66" marker-end="url(#ah)" /><line x1="320" y1="90" x2="358" y2="90" marker-end="url(#ah)" /><line x1="320" y1="114" x2="358" y2="114" marker-end="url(#ah)" /><line x1="320" y1="138" x2="358" y2="138" marker-end="url(#ah)" /><line x1="320" y1="162" x2="358" y2="162" marker-end="url(#ah)" /><line x1="320" y1="186" x2="358" y2="186" marker-end="url(#ah)" /><line x1="382" y1="80" x2="382" y2="118" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="30" y1="56" x2="30" y2="196" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="66" y1="232" x2="254" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="364" y1="232" x2="386" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M24 56 H46 M24 196 H46 M66 216 V238 M254 216 V238 M364 216 V238 M386 216 V238" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.H} x={22} y={130} anchor="end" /><Sym s={l.l} x={160} y={252} anchor="middle" /><Sym s={l.h} x={375} y={252} anchor="middle" /><Sym s={l.w} x={314} y={130} anchor="end" /><Sym s={l.N} x={400} y={104} /></g>
+  <g class="note"></g>
+</svg>

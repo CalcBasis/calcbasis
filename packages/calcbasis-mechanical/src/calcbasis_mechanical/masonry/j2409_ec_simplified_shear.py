@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import EC_DESIGN_STRENGTH, EC_MATERIAL_FACTOR, EC_PERPENDS, en1996, en1996_3, scope_error
+from ._common import EC_DESIGN_STRENGTH, EC_MATERIAL_FACTOR, EC_PERPENDS, EC_SCOPE, en1996, en1996_3, scope_error
 
 CALC_ID = "mechanical/J-2409"
 
@@ -116,7 +116,7 @@ register(
             "General purpose, thin layer or lightweight mortar fills the bed joints.",
         ),
         limitations=(
-            "EC_SCOPE",
+            EC_SCOPE,
             "Not for shell bedded masonry.",
             "Check the vertical load in the same section as well (mechanical/J-2407).",
         ),

@@ -1,0 +1,305 @@
+calculation: mechanical/J-4501
+cases:
+- id: J-4501-V1
+  title: Flats of 4 storeys, intensity 7, M2.5, ground floor
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50023-2009, 5.2.9 with its commentary
+  inputs:
+    table_spacing: 5.7 m
+    table_width: 8.5 m
+    wall_spacing: 3.6 m
+    building_width: 11 m
+  expect:
+    no_warnings: true
+    results:
+      wall_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      common_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 5.7
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_use:
+        value: 0.631578947
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_limit:
+        value: 11.9
+        unit: m
+        rel_tol: 1.0e-06
+      width_use:
+        value: 0.924369748
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 0.924369748
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4501-thick
+  title: Walls of 370 mm, heavier floors
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50023-2009, 5.2.9 with its commentary
+  inputs:
+    table_spacing: 5.0 m
+    table_width: 7.4 m
+    wall_spacing: 5.4 m
+    building_width: 12 m
+    inner_long_walls: '2'
+    thickness: 370 mm
+    gravity: 14 kPa
+  expect:
+    no_warnings: true
+    results:
+      wall_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      common_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_use:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_limit:
+        value: 15.984
+        unit: m
+        rel_tol: 1.0e-06
+      width_use:
+        value: 0.750750751
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4501-block
+  title: Small blocks of 190 mm, few openings
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50023-2009, 5.2.9 with its commentary
+  inputs:
+    table_spacing: 6.4 m
+    wall_spacing: 3.9 m
+    cross_openings: 0.15
+    wall: small_block
+    thickness: 190 mm
+  expect:
+    no_warnings: true
+    results:
+      wall_factor:
+        value: 0.633333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      common_factor:
+        value: 0.633333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 6.75555556
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_use:
+        value: 0.577302632
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 0.577302632
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4501-roof
+  title: Stair room on the roof
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50023-2009, 5.2.9 with its commentary
+  inputs:
+    table_spacing: 9.8 m
+    wall_spacing: 2.7 m
+    role: roof_room
+  expect:
+    no_warnings: true
+    results:
+      wall_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      common_factor:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 3.26666667
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_use:
+        value: 0.826530612
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 0.826530612
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4501-wooden
+  title: Top storey under a timber roof, kind of 5.2.7
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB 50023-2009, 5.2.9 with its commentary
+  inputs:
+    table_spacing: 9.8 m
+    table_width: 12 m
+    wall_spacing: 4.5 m
+    building_width: 6 m
+    inner_long_walls: '0'
+    wooden_roof: 'yes'
+    weak_case: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      wall_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      common_factor:
+        value: 0.56
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 5.488
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_use:
+        value: 0.819970845
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_limit:
+        value: 6.72
+        unit: m
+        rel_tol: 1.0e-06
+      width_use:
+        value: 0.892857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 0.892857143
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4501-light
+  title: 'Cross walls without openings: the factor stops at 2'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB 50023-2009, 5.2.9 with its commentary
+  inputs:
+    table_spacing: 5 m
+    wall_spacing: 6 m
+    cross_openings: 0.0
+  expect:
+    warnings:
+    - few_cross_openings
+    results:
+      wall_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      common_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_use:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4501-fails
+  title: The first level is not passed
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB 50023-2009, 5.2.9 with its commentary
+  inputs:
+    table_spacing: 3.7 m
+    wall_spacing: 6.6 m
+  expect:
+    warnings:
+    - second_level
+    results:
+      wall_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      common_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 3.7
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_use:
+        value: 1.78378378
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 1.78378378
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4501-self
+  title: Self-bearing wall of 180 mm
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB 50023-2009, 5.2.9 with its commentary
+  inputs:
+    table_spacing: 5.7 m
+    wall_spacing: 4.2 m
+    thickness: 180 mm
+    role: self_bearing
+  expect:
+    no_warnings: true
+    results:
+      wall_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      common_factor:
+        value: 0.9375
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 5.34375
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_use:
+        value: 0.785964912
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 0.785964912
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4501-t
+  title: Thickness that the table does not have
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB 50023-2009, Table 5.2.9-2
+  inputs:
+    table_spacing: 5 m
+    wall_spacing: 4 m
+    thickness: 200 mm
+  expect_error: invalid_value
+- id: J-4501-half
+  title: Width without its limit
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB 50023-2009, 5.2.9
+  inputs:
+    table_spacing: 5 m
+    wall_spacing: 4 m
+    building_width: 10 m
+  expect_error: missing_input

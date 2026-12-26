@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import en1996
+from ._common import EC_SCOPE, en1996
 
 CALC_ID = "mechanical/J-1106"
 
@@ -194,7 +194,7 @@ register(
             "The stress is permanent and stays in the elastic range.",
         ),
         limitations=(
-            "EC_SCOPE",
+            EC_SCOPE,
             "Test results or national values are better than the ranges of the code, which are wide.",
             "Natural stone creeps very little; the code gives no figure for it.",
             "A wall that is held cannot move and gets stresses instead; they are not in the result.",

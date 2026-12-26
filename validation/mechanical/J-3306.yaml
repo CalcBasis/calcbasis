@@ -1,0 +1,194 @@
+calculation: mechanical/J-3306
+cases:
+- id: J-3306-V1
+  title: One metre of wall with a floor on one side
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 14-2011, 6.2.6, with √((1/φ_0g
+    - 1)/2.5) = β·√0.0004
+  inputs:
+    force: 500 kN
+    eccentricity: 30 mm
+    thickness: 190 mm
+    length: 1000 mm
+    height: 3.0 m
+    strength: 6.0 MPa
+    bar_area: 0 mm**2
+    bar_strength: 360 MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 730.328305
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.684623609
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.640638864
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.800443459
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 15.7894737
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_ratio:
+        value: 0.157894737
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3306-beam
+  title: Beam of 250 mm on the wall, bars with ties
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 14-2011, 6.2.6, with √((1/φ_0g
+    - 1)/2.5) = β·√0.0004
+  inputs:
+    force: 300 kN
+    eccentricity: 50 mm
+    thickness: 190 mm
+    length: 650 mm
+    height: 3.0 m
+    strength: 6.0 MPa
+    bar_area: 565 mm**2
+    bar_strength: 360 MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 491.699955
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.610128183
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.544084401
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.800443459
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 15.7894737
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_ratio:
+        value: 0.263157895
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3306-middle
+  title: Load in the middle gives the factor for central load
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 14-2011, 6.2.6, with √((1/φ_0g
+    - 1)/2.5) = β·√0.0004
+  inputs:
+    force: 500 kN
+    eccentricity: 0 mm
+    thickness: 190 mm
+    length: 1000 mm
+    height: 3.3 m
+    strength: 6.0 MPa
+    bar_area: 0 mm**2
+    bar_strength: 360 MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 875.803362
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.570904408
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.768248564
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.768248564
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 17.3684211
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-3306-far
+  title: Beyond the tests and overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 14-2011, 6.2.6, with √((1/φ_0g
+    - 1)/2.5) = β·√0.0004
+  inputs:
+    force: 700 kN
+    eccentricity: 85 mm
+    thickness: 190 mm
+    length: 1000 mm
+    height: 3.0 m
+    strength: 6.0 MPa
+    bar_area: 0 mm**2
+    bar_strength: 360 MPa
+  expect:
+    warnings:
+    - beyond_tests
+    - overloaded
+    results:
+      capacity:
+        value: 464.164669
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.50808548
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.407161991
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.800443459
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 15.7894737
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_ratio:
+        value: 0.447368421
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3306-outside
+  title: Load outside the wall
+  kind: reject
+  source: ''
+  inputs:
+    force: 100 kN
+    eccentricity: 100 mm
+    thickness: 190 mm
+    length: 1000 mm
+    height: 3 m
+    strength: 6 MPa
+    bar_area: 0 mm**2
+  expect_error: out_of_scope
+- id: J-3306-slender
+  title: Very slender wall
+  kind: reject
+  source: ''
+  inputs:
+    force: 100 kN
+    eccentricity: 0 mm
+    thickness: 190 mm
+    length: 1000 mm
+    height: 6 m
+    strength: 6 MPa
+    bar_area: 0 mm**2
+  expect_error: out_of_scope

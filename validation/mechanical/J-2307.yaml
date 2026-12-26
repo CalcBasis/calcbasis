@@ -1,0 +1,235 @@
+calculation: mechanical/J-2307
+cases:
+- id: J-2307-V1
+  title: Wall of 200 mm, 4.5 m long, joined to the columns
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 6.3.4, counted
+    by hand
+  inputs:
+    method: joined
+    length: 4.5 m
+    height: 3.4 m
+    thickness: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      columns:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      beams:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      rows:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bars_per_row:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_length:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 113.097336
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: J-2307-long
+  title: Long and high wall of 250 mm, joined
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 6.3.4, counted
+    by hand
+  inputs:
+    method: joined
+    length: 7 m
+    height: 7.5 m
+    thickness: 250 mm
+  expect:
+    warnings:
+    - tie_the_top
+    results:
+      columns:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      beams:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rows:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bars_per_row:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_length:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 169.646003
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: J-2307-apart
+  title: Wall of 150 mm apart from the frame
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 6.3.4, counted
+    by hand
+  inputs:
+    method: apart
+    length: 7.2 m
+    height: 4.5 m
+    thickness: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      columns:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      beams:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rows:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_clips:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_spacing:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2307-gate
+  title: Wide opening in a wall apart from the frame
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 6.3.4, counted
+    by hand
+  inputs:
+    method: apart
+    length: 8 m
+    height: 3.5 m
+    thickness: 240 mm
+    opening_width: 2400 mm
+  expect:
+    warnings:
+    - wide_opening
+    results:
+      columns:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      beams:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      rows:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_clips:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_spacing:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2307-limits
+  title: Exactly 5 m long and 4 m high
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 6.3.4, counted
+    by hand
+  inputs:
+    method: joined
+    length: 5 m
+    height: 4 m
+    thickness: 240 mm
+    opening_width: 900 mm
+    edge_distance: 240 mm
+  expect:
+    no_warnings: true
+    results:
+      columns:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      beams:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      rows:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bars_per_row:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_length:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 113.097336
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: J-2307-edge
+  title: Narrow piece of wall beside a door
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 6.3.4, counted
+    by hand
+  inputs:
+    method: joined
+    length: 4 m
+    height: 3 m
+    thickness: 200 mm
+    opening_width: 900 mm
+    edge_distance: 200 mm
+  expect:
+    warnings:
+    - narrow_edge
+    results:
+      columns:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      beams:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      rows:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bars_per_row:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_length:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 113.097336
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: J-2307-fits
+  title: Opening longer than the wall
+  kind: reject
+  source: ''
+  inputs:
+    method: joined
+    length: 3 m
+    height: 3 m
+    thickness: 200 mm
+    opening_width: 3200 mm
+  expect_error: invalid_value

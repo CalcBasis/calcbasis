@@ -1,0 +1,262 @@
+calculation: mechanical/J-2502
+cases:
+- id: J-2502-V1
+  title: Load on both leaves of 100 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 5.5.1 with Tables 8
+    and 9
+  inputs:
+    wall: both_leaves
+    load: 40 kN/m
+    inner_thickness: 100 mm
+    outer_thickness: 100 mm
+    cavity: 50 mm
+    effective_height: 1.5999999999999999 m
+    eccentricity: 0 mm
+    length: 1.0 m
+    mortar: M1
+    unit_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.248015873
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 161.28
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 0.8064
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_thickness:
+        value: 133.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2502-inner
+  title: Floor on the inner leaf of 115 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 5.5.1 with Tables 8
+    and 9
+  inputs:
+    wall: inner_leaf
+    load: 60 kN/m
+    inner_thickness: 115 mm
+    outer_thickness: 115 mm
+    cavity: 50 mm
+    effective_height: 2.3 m
+    eccentricity: 0 mm
+    length: 1.0 m
+    mortar: M1
+    unit_strength: 10 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.00467374
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 59.72088
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.52173913
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 0.519312
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_thickness:
+        value: 115.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.62
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2502-faced
+  title: Faced wall of 230 mm with the load off centre
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 5.5.1 with Tables 8
+    and 9
+  inputs:
+    wall: faced
+    load: 50 kN/m
+    inner_thickness: 115 mm
+    outer_thickness: 115 mm
+    effective_height: 2.3 m
+    eccentricity: 19.166666666666668 mm
+    length: 1.0 m
+    mortar: M2
+    unit_strength: 7.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.508220466
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 98.3825
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.217391304
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 0.42775
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_thickness:
+        value: 230.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.87
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2502-small
+  title: 'Short piece of a cavity wall: reduction for the small section'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 5.5.1 with Tables 8
+    and 9
+  inputs:
+    wall: both_leaves
+    load: 25 kN/m
+    inner_thickness: 100 mm
+    outer_thickness: 100 mm
+    cavity: 50 mm
+    effective_height: 1.0666666666666664 m
+    eccentricity: 0 mm
+    length: 0.6 m
+    mortar: M1
+    unit_strength: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.155751595
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 160.512
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.125
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 0.80256
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_thickness:
+        value: 133.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2502-slender
+  title: 'Slender inner leaf: neither method works'
+  kind: reject
+  source: ''
+  inputs:
+    wall: inner_leaf
+    load: 20 kN/m
+    inner_thickness: 100 mm
+    outer_thickness: 100 mm
+    effective_height: 3 m
+    mortar: M1
+    unit_strength: 10 MPa
+  expect_error: out_of_scope
+- id: J-2502-thin
+  title: Leaf of 60 mm
+  kind: reject
+  source: ''
+  inputs:
+    wall: both_leaves
+    load: 20 kN/m
+    inner_thickness: 100 mm
+    outer_thickness: 60 mm
+    effective_height: 2 m
+    mortar: M1
+    unit_strength: 10 MPa
+  expect_error: out_of_scope
+- id: J-2502-edge
+  title: 'Eccentricity of just 1/24: no bending counted'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of IS 1905:1987, 5.5.1 with Tables 8
+    and 9
+  inputs:
+    wall: faced
+    load: 50 kN/m
+    inner_thickness: 115 mm
+    outer_thickness: 115 mm
+    effective_height: 2.3 m
+    eccentricity: 9.583333333333334 mm
+    length: 1.0 m
+    mortar: M2
+    unit_strength: 7.5 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.418704361
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 119.416
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.217391304
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 0.5192
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_thickness:
+        value: 230.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06

@@ -1,0 +1,364 @@
+calculation: mechanical/J-4502
+cases:
+- id: J-4502-V1
+  title: Three storeys, reference rate from Table B.0.1-2
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50023-2009, 5.2.13 to 5.2.15
+    and the equation in the notes to Appendix B
+  inputs:
+    wall_area: 14 m**2
+    floor_area: 180 m**2
+    intensity: '8'
+    reference_rate_given: 0.0275
+    system_factor: 0.9
+    local_factor: 0.95
+  expect:
+    no_warnings: true
+    results:
+      index:
+        value: 1.61212121
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_index:
+        value: 1.88552189
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_rate:
+        value: 0.0275
+        unit: '1'
+        rel_tol: 1.0e-06
+      intensity_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 8.68421053
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: J-4502-equation
+  title: The same building with the equation
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50023-2009, 5.2.13 to 5.2.15
+    and the equation in the notes to Appendix B
+  inputs:
+    wall_area: 14 m**2
+    floor_area: 180 m**2
+    intensity: '8'
+    storeys: 3
+    storey: 1
+    system_factor: 0.9
+    local_factor: 0.95
+  expect:
+    no_warnings: true
+    results:
+      index:
+        value: 1.58205384
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_index:
+        value: 1.85035537
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_rate:
+        value: 0.0280226451
+        unit: '1'
+        rel_tol: 1.0e-06
+      intensity_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 8.84925635
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: J-4502-pier
+  title: Five storeys, long wall with windows, one pier
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50023-2009, 5.2.13 to 5.2.15
+    and the equation in the notes to Appendix B
+  inputs:
+    wall_area: 11 m**2
+    floor_area: 220 m**2
+    intensity: '7'
+    wall_type: long_opening
+    mortar: M5
+    storeys: 5
+    storey: 4
+    floor_load: 13.5 kPa
+    system_factor: 0.9
+    pier_area: 1.1 m**2
+    stiffness_share: 0.09
+    tributary_area: 24 m**2
+  expect:
+    no_warnings: true
+    results:
+      index:
+        value: 1.93146889
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_index:
+        value: 2.14607655
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_rate:
+        value: 0.0232983302
+        unit: '1'
+        rel_tol: 1.0e-06
+      intensity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 5.69514737
+        unit: m**2
+        rel_tol: 1.0e-06
+      pier_floor_area:
+        value: 21.9
+        unit: m**2
+        rel_tol: 1.0e-06
+      pier_index:
+        value: 1.94028839
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4502-rigid
+  title: Pier below a cast concrete floor
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50023-2009, 5.2.13 to 5.2.15
+    and the equation in the notes to Appendix B
+  inputs:
+    wall_area: 16 m**2
+    floor_area: 200 m**2
+    intensity: '7_15'
+    wall_type: cross_door
+    mortar: M5
+    storeys: 4
+    storey: 3
+    pier_area: 2 m**2
+    stiffness_share: 0.12
+    floor: rigid
+  expect:
+    no_warnings: true
+    results:
+      index:
+        value: 3.0824566
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_index:
+        value: 3.0824566
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_rate:
+        value: 0.0207626605
+        unit: '1'
+        rel_tol: 1.0e-06
+      intensity_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 5.19066513
+        unit: m**2
+        rel_tol: 1.0e-06
+      pier_floor_area:
+        value: 24.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      pier_index:
+        value: 3.2108923
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4502-timber
+  title: Pier below a timber floor
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50023-2009, 5.2.13 to 5.2.15
+    and the equation in the notes to Appendix B
+  inputs:
+    wall_area: 9 m**2
+    floor_area: 150 m**2
+    intensity: '6'
+    wall_type: partition
+    mortar: M1
+    storeys: 2
+    storey: 2
+    pier_area: 1.2 m**2
+    tributary_area: 20 m**2
+    floor: flexible
+  expect:
+    no_warnings: true
+    results:
+      index:
+        value: 4.34483038
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_index:
+        value: 4.34483038
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_rate:
+        value: 0.0197278785
+        unit: '1'
+        rel_tol: 1.0e-06
+      intensity_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 2.07142724
+        unit: m**2
+        rel_tol: 1.0e-06
+      pier_floor_area:
+        value: 20.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      pier_index:
+        value: 4.34483038
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4502-weak
+  title: Weak building on a ridge
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50023-2009, 5.2.13 to 5.2.15
+    and the equation in the notes to Appendix B
+  inputs:
+    wall_area: 7 m**2
+    floor_area: 180 m**2
+    intensity: '8'
+    storeys: 3
+    storey: 3
+    site_factor: 1.6
+    system_factor: 0.8
+    local_factor: 0.8
+  expect:
+    warnings:
+    - below_one
+    results:
+      index:
+        value: 0.573311642
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_index:
+        value: 0.895799441
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_rate:
+        value: 0.0180885396
+        unit: '1'
+        rel_tol: 1.0e-06
+      intensity_factor:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 12.2097643
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: J-4502-seven
+  title: One storey more than the tables hold
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50023-2009, 5.2.13 to 5.2.15
+    and the equation in the notes to Appendix B
+  inputs:
+    wall_area: 20 m**2
+    floor_area: 200 m**2
+    intensity: '6'
+    storeys: 7
+    storey: 7
+  expect:
+    warnings:
+    - many_storeys
+    results:
+      index:
+        value: 6.76942318
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_index:
+        value: 6.76942318
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_rate:
+        value: 0.0211032962
+        unit: '1'
+        rel_tol: 1.0e-06
+      intensity_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 2.95446147
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: J-4502-one
+  title: Index of exactly 1.0
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50023-2009, 5.2.13 to 5.2.15
+    and the equation in the notes to Appendix B
+  inputs:
+    wall_area: 4.95 m**2
+    floor_area: 180 m**2
+    intensity: '7'
+    reference_rate_given: 0.0275
+  expect:
+    no_warnings: true
+    results:
+      index:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_index:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_rate:
+        value: 0.0275
+        unit: '1'
+        rel_tol: 1.0e-06
+      intensity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 4.95
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: J-4502-storeys
+  title: No way to get the reference rate
+  kind: reject
+  source: ''
+  inputs:
+    wall_area: 14 m**2
+    floor_area: 180 m**2
+    intensity: '8'
+  expect_error: missing_input
+- id: J-4502-above
+  title: Storey above the roof
+  kind: reject
+  source: ''
+  inputs:
+    wall_area: 14 m**2
+    floor_area: 180 m**2
+    intensity: '8'
+    storeys: 3
+    storey: 4
+  expect_error: invalid_value
+- id: J-4502-share
+  title: Pier without its stiffness
+  kind: reject
+  source: ''
+  inputs:
+    wall_area: 14 m**2
+    floor_area: 180 m**2
+    intensity: '8'
+    reference_rate_given: 0.0275
+    pier_area: 1 m**2
+    tributary_area: 20 m**2
+  expect_error: missing_input
+- id: J-4502-solid
+  title: Walls larger than the storey
+  kind: reject
+  source: ''
+  inputs:
+    wall_area: 190 m**2
+    floor_area: 180 m**2
+    intensity: '8'
+    reference_rate_given: 0.0275
+  expect_error: invalid_value

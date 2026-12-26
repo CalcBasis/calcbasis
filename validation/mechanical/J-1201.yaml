@@ -1,0 +1,237 @@
+calculation: mechanical/J-1201
+cases:
+- id: J-1201-V1
+  title: M7.5 with cement 32.5
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 98-2010, 5.1.1 and 5.3.5
+  inputs:
+    grade: M7.5
+    sand_density: 1450 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      cement:
+        value: 244.630617
+        unit: kg
+        rel_tol: 1.0e-06
+      lime_putty:
+        value: 105.369383
+        unit: kg
+        rel_tol: 1.0e-06
+      sand:
+        value: 1450.0
+        unit: kg
+        rel_tol: 1.0e-06
+      water_mass:
+        value: 260.0
+        unit: kg
+        rel_tol: 1.0e-06
+      trial_strength:
+        value: 9.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      cement_content:
+        value: 244.630617
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      density:
+        value: 2060.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1201-poor
+  title: M5, uneven site, stiff putty, 2.5 cubic metres
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 98-2010, 5.1.1 and 5.3.5
+  inputs:
+    grade: M5
+    control: poor
+    cement_strength: 36 MPa
+    sand_density: 1500 kg/m**3
+    putty_sinking: 80 mm
+    volume: 2.5 m**3
+  expect:
+    no_warnings: true
+    results:
+      cement:
+        value: 489.090576
+        unit: kg
+        rel_tol: 1.0e-06
+      lime_putty:
+        value: 358.895765
+        unit: kg
+        rel_tol: 1.0e-06
+      sand:
+        value: 3750.0
+        unit: kg
+        rel_tol: 1.0e-06
+      water_mass:
+        value: 650.0
+        unit: kg
+        rel_tol: 1.0e-06
+      trial_strength:
+        value: 6.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      cement_content:
+        value: 195.63623
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      density:
+        value: 2110.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1201-dense
+  title: Mix corrected to its measured density
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 98-2010, 5.1.1 and 5.3.5
+  inputs:
+    grade: M10
+    control: good
+    cement_strength: 42.5 MPa
+    sand_density: 1450 kg/m**3
+    water: 280 kg/m**3
+    measured_density: 1980 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      cement:
+        value: 196.557054
+        unit: kg
+        rel_tol: 1.0e-06
+      lime_putty:
+        value: 136.616023
+        unit: kg
+        rel_tol: 1.0e-06
+      sand:
+        value: 1380.28846
+        unit: kg
+        rel_tol: 1.0e-06
+      water_mass:
+        value: 266.538462
+        unit: kg
+        rel_tol: 1.0e-06
+      trial_strength:
+        value: 11.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      cement_content:
+        value: 206.484178
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      density:
+        value: 2080.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      correction:
+        value: 0.951923077
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1201-same
+  title: 'Measured density within 2 percent: no correction'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 98-2010, 5.1.1 and 5.3.5
+  inputs:
+    grade: M7.5
+    sand_density: 1450 kg/m**3
+    measured_density: 2090 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      cement:
+        value: 244.630617
+        unit: kg
+        rel_tol: 1.0e-06
+      lime_putty:
+        value: 105.369383
+        unit: kg
+        rel_tol: 1.0e-06
+      sand:
+        value: 1450.0
+        unit: kg
+        rel_tol: 1.0e-06
+      water_mass:
+        value: 260.0
+        unit: kg
+        rel_tol: 1.0e-06
+      trial_strength:
+        value: 9.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      cement_content:
+        value: 244.630617
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      density:
+        value: 2060.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1201-light
+  title: Light mortar with little binder and much water
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 98-2010, 5.1.1 and 5.3.5
+  inputs:
+    grade: M5
+    cement_strength: 42.5 MPa
+    sand_density: 1300 kg/m**3
+    binder: 330 kg/m**3
+    water: 320 kg/m**3
+    measured_density: 1750 kg/m**3
+  expect:
+    warnings:
+    - lean_binder
+    - water_range
+    - light_mortar
+    results:
+      cement:
+        value: 146.976689
+        unit: kg
+        rel_tol: 1.0e-06
+      lime_putty:
+        value: 149.177158
+        unit: kg
+        rel_tol: 1.0e-06
+      sand:
+        value: 1166.66667
+        unit: kg
+        rel_tol: 1.0e-06
+      water_mass:
+        value: 287.179487
+        unit: kg
+        rel_tol: 1.0e-06
+      trial_strength:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      cement_content:
+        value: 163.774024
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      density:
+        value: 1950.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      correction:
+        value: 0.897435897
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1201-weak
+  title: Weak cement leaves no room for lime
+  kind: reject
+  source: ''
+  inputs:
+    grade: M15
+    cement_strength: 30 MPa
+    sand_density: 1450 kg/m**3
+  expect_error: out_of_scope

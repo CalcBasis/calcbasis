@@ -1,0 +1,139 @@
+calculation: mechanical/J-9106
+cases:
+- id: J-9106-V1
+  title: Frame with thin bolts and closer nails
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 8.5 and 8.6
+  inputs:
+    ground_acceleration: 0.2
+    soil_factor: 1.2
+    bolt_diameter: 12 mm
+    joint_shear_stress: 1.0 MPa
+    shear_strength: 1.6 MPa
+    joist_width: 63 mm
+    joist_depth: 225 mm
+    nail_spacing: 100 mm
+    least_nail_spacing: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      bolt_use:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_use:
+        value: 0.8125
+        unit: '1'
+        rel_tol: 1.0e-06
+      joist_ratio:
+        value: 3.57142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.892857143
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9106-limit
+  title: Exactly 0.2 g, nails already near their least spacing
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 8.5 and 8.6
+  inputs:
+    ground_acceleration: 0.16
+    soil_factor: 1.25
+    nail_spacing: 70 mm
+    least_nail_spacing: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      reduced_spacing:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9106-calm
+  title: Weak ground motion leaves the nails alone
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 8.5 and 8.6
+  inputs:
+    ground_acceleration: 0.1
+    soil_factor: 1.15
+    bolt_diameter: 20 mm
+    connectors: 'yes'
+    joist_width: 45 mm
+    joist_depth: 245 mm
+    blocking: 'yes'
+    nail_spacing: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      bolt_use:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      joist_ratio:
+        value: 5.44444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9106-poor
+  title: Thick bolts, brittle joint and deep joists
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 8.5 and 8.6
+  inputs:
+    ground_acceleration: 0.25
+    bolt_diameter: 16 mm
+    joint_shear_stress: 1.4 MPa
+    shear_strength: 1.7 MPa
+    joist_width: 45 mm
+    joist_depth: 225 mm
+  expect:
+    warnings:
+    - large_bolts
+    - brittle_joint
+    - slender_joists
+    results:
+      bolt_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_use:
+        value: 1.07058824
+        unit: '1'
+        rel_tol: 1.0e-06
+      joist_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9106-nothing
+  title: Nothing to check
+  kind: reject
+  source: ''
+  inputs:
+    ground_acceleration: 0.2
+  expect_error: missing_input
+- id: J-9106-strength
+  title: Shear stress without a strength
+  kind: reject
+  source: ''
+  inputs:
+    ground_acceleration: 0.2
+    joint_shear_stress: 1 MPa
+  expect_error: missing_input
+- id: J-9106-width
+  title: Joists without a width
+  kind: reject
+  source: ''
+  inputs:
+    ground_acceleration: 0.2
+    joist_depth: 225 mm
+  expect_error: missing_input

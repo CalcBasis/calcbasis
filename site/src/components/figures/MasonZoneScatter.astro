@@ -1,0 +1,15 @@
+---
+/** Results of test zones. Slots: m (mean), k (characteristic value), s (standard deviation), j (suspect zone). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 242" role="img" aria-label="Points for the results of eight test zones scatter about a line for the mean. A lower line marks the characteristic strength, and one point lies far above.">
+  <Defs />
+  <path d="M70 30 V210 H360" fill="none" stroke="#14232b" stroke-width="2" /><path d="M70 120 H352" stroke="#2f6f8f" stroke-width="2" /><path d="M70 178 H352" stroke="#b3402a" stroke-width="2" stroke-dasharray="7 4" />
+  <circle cx="95" cy="132" r="5" fill="#14232b" /><circle cx="130" cy="108" r="5" fill="#14232b" /><circle cx="165" cy="146" r="5" fill="#14232b" /><circle cx="200" cy="118" r="5" fill="#14232b" /><circle cx="235" cy="138" r="5" fill="#14232b" /><circle cx="270" cy="122" r="5" fill="#14232b" /><circle cx="305" cy="144" r="5" fill="#14232b" /><circle cx="338" cy="48" r="6" fill="#b3402a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="84" y1="120" x2="84" y2="152" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M78 152 H92" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.m} x={358} y={125} /><Sym s={l.k} x={358} y={183} /><Sym s={l.s} x={90} y={166} /><Sym s={l.j} x={350} y={52} /></g>
+  <g class="note"><text x="215" y="232" text-anchor="middle">test zones</text><text x="76" y="24">strength</text></g>
+</svg>

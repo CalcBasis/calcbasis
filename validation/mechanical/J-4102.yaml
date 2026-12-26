@@ -1,0 +1,202 @@
+calculation: mechanical/J-4102
+cases:
+- id: J-4102-V1
+  title: Concrete walls in the ground floor
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 55002-2021, 5.5.7, and JGJ
+    248-2012, 4.1.8 and 4.1.9
+  inputs:
+    storey_shear: 2400 kN
+    stiffness_ratio: 1.9
+    intensity: '6_7'
+    frame_storeys: '1'
+    frame_stiffness: 250 kN/mm
+    concrete_stiffness: 1500 kN/mm
+    masonry_stiffness: 0 kN/mm
+    one_wall: 375 kN/mm
+    one_frame: 20 kN/mm
+  expect:
+    no_warnings: true
+    results:
+      increase:
+        value: 1.38
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 3312.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_shear:
+        value: 1182.85714
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 0.357142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      one_wall_shear:
+        value: 828.0
+        unit: kN
+        rel_tol: 1.0e-06
+      one_frame_shear:
+        value: 94.6285714
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4102-masonry
+  title: Confined masonry walls
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 55002-2021, 5.5.7, and JGJ
+    248-2012, 4.1.8 and 4.1.9
+  inputs:
+    storey_shear: 1200 kN
+    stiffness_ratio: 1.6
+    intensity: '6_7'
+    frame_storeys: '1'
+    frame_stiffness: 300 kN/mm
+    concrete_stiffness: 0 kN/mm
+    masonry_stiffness: 1700 kN/mm
+    one_wall: 280 kN/mm
+  expect:
+    no_warnings: true
+    results:
+      increase:
+        value: 1.32
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 1584.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_shear:
+        value: 742.5
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 0.46875
+        unit: '1'
+        rel_tol: 1.0e-06
+      one_wall_shear:
+        value: 260.894118
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-4102-two
+  title: Two frame storeys at intensity 8, increase chosen
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 55002-2021, 5.5.7, and JGJ
+    248-2012, 4.1.8 and 4.1.9
+  inputs:
+    storey_shear: 3000 kN
+    stiffness_ratio: 1.3
+    intensity: '8'
+    frame_storeys: '2'
+    chosen_increase: 1.5
+    frame_stiffness: 400 kN/mm
+    concrete_stiffness: 2600 kN/mm
+    masonry_stiffness: 0 kN/mm
+  expect:
+    no_warnings: true
+    results:
+      increase:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 4500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_shear:
+        value: 1525.42373
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 0.338983051
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4102-equal
+  title: 'Equal stiffness: the smallest increase'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 55002-2021, 5.5.7, and JGJ
+    248-2012, 4.1.8 and 4.1.9
+  inputs:
+    storey_shear: 2000 kN
+    stiffness_ratio: 1.0
+    intensity: '8'
+    frame_storeys: '1'
+    frame_stiffness: 300 kN/mm
+    concrete_stiffness: 2000 kN/mm
+    masonry_stiffness: 0 kN/mm
+  expect:
+    no_warnings: true
+    results:
+      increase:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 2400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_shear:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4102-limit
+  title: Largest ratio, but a smaller factor was chosen
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 55002-2021, 5.5.7, and JGJ
+    248-2012, 4.1.8 and 4.1.9
+  inputs:
+    storey_shear: 2000 kN
+    stiffness_ratio: 2.0
+    intensity: '8'
+    frame_storeys: '1'
+    chosen_increase: 1.3
+    frame_stiffness: 300 kN/mm
+    concrete_stiffness: 1000 kN/mm
+    masonry_stiffness: 0 kN/mm
+  expect:
+    warnings:
+    - low_increase
+    results:
+      increase:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 2600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_shear:
+        value: 1300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4102-soft
+  title: Ratio above the limit
+  kind: reject
+  source: ''
+  inputs:
+    storey_shear: 2000 kN
+    stiffness_ratio: 2.2
+    intensity: '8'
+    frame_stiffness: 300 kN/mm
+    concrete_stiffness: 1000 kN/mm
+  expect_error: out_of_scope
+- id: J-4102-walls
+  title: No walls
+  kind: reject
+  source: ''
+  inputs:
+    storey_shear: 2000 kN
+    stiffness_ratio: 1.5
+    intensity: '8'
+    frame_stiffness: 300 kN/mm
+    concrete_stiffness: 0 kN/mm
+  expect_error: invalid_value

@@ -1,0 +1,361 @@
+calculation: mechanical/J-4101
+cases:
+- id: J-4101-V1
+  title: 'Shops below flats: concrete walls in the ground floor'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 248-2012, Appendix A, in
+    N and mm with bending and shear apart
+  inputs:
+    intensity: '6_7'
+    frame_storeys: '1'
+    frame_stiffness: 250 kN/mm
+    base_walls:
+    - length: 4.0 m
+      height: 4.2 m
+      thickness: 200 mm
+      modulus: 30000 MPa
+      inertia: 0 m**4
+      count: 4
+    upper_piers:
+    - length: 12.0 m
+      height: 2.8 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 6
+      opening: 0
+    - length: 5.1 m
+      height: 2.8 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 4
+      opening: 0.15
+    - length: 1.5 m
+      height: 1.5 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 8
+      opening: 0
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 1.80141423
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_stiffness:
+        value: 4641.38191
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      upper_stiffness:
+        value: 8361.05143
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.720565692
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_stiffness:
+        value: 4391.38191
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      pier_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-4101-masonry
+  title: Confined brick walls in the ground floor
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 248-2012, Appendix A, in
+    N and mm with bending and shear apart
+  inputs:
+    intensity: '6_7'
+    frame_storeys: '1'
+    frame_stiffness: 300 kN/mm
+    base_piers:
+    - length: 5.4 m
+      height: 4.0 m
+      thickness: 370 mm
+      modulus: 2700 MPa
+      count: 9
+      opening: 0.1
+    upper_piers:
+    - length: 12.0 m
+      height: 2.8 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 6
+      opening: 0
+    - length: 5.1 m
+      height: 2.8 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 4
+      opening: 0.15
+    - length: 1.5 m
+      height: 1.5 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 8
+      opening: 0
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 1.96037296
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_stiffness:
+        value: 4265.031
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      upper_stiffness:
+        value: 8361.05143
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.784149182
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+      pier_stiffness:
+        value: 3965.031
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: J-4101-edges
+  title: Wall with end columns, given with its second moment of area, two frame storeys
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 248-2012, Appendix A, in
+    N and mm with bending and shear apart
+  inputs:
+    intensity: '8'
+    frame_storeys: '2'
+    frame_stiffness: 400 kN/mm
+    base_walls:
+    - length: 3.6 m
+      height: 3.9 m
+      thickness: 200 mm
+      modulus: 30000 MPa
+      inertia: 1.35 m**4
+      count: 5
+    upper_piers:
+    - length: 12.0 m
+      height: 2.8 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 6
+      opening: 0
+    - length: 5.1 m
+      height: 2.8 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 4
+      opening: 0.15
+    - length: 1.5 m
+      height: 1.5 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 8
+      opening: 0
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 1.23627094
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_stiffness:
+        value: 6763.12217
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      upper_stiffness:
+        value: 8361.05143
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.824180629
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_stiffness:
+        value: 6363.12217
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      pier_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-4101-soft
+  title: Ground floor too soft; slender piers above do not count
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 248-2012, Appendix A, in
+    N and mm with bending and shear apart
+  inputs:
+    intensity: '8'
+    frame_storeys: '1'
+    frame_stiffness: 200 kN/mm
+    base_walls:
+    - length: 2.0 m
+      height: 4.2 m
+      thickness: 200 mm
+      modulus: 30000 MPa
+      inertia: 0 m**4
+      count: 3
+    upper_piers:
+    - length: 12.0 m
+      height: 2.8 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 6
+      opening: 0
+    - length: 5.1 m
+      height: 2.8 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 4
+      opening: 0.15
+    - length: 1.5 m
+      height: 1.5 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 8
+      opening: 0
+    - length: 0.6 m
+      height: 2.8 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 10
+      opening: 0
+  expect:
+    warnings:
+    - soft_storey
+    results:
+      ratio:
+        value: 9.0373804
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_stiffness:
+        value: 925.163162
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      upper_stiffness:
+        value: 8361.05143
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 4.5186902
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_stiffness:
+        value: 725.163162
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      pier_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-06
+- id: J-4101-stiff
+  title: Ground floor stiffer than the storey above, both kinds of walls
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 248-2012, Appendix A, in
+    N and mm with bending and shear apart
+  inputs:
+    intensity: '6_7'
+    frame_storeys: '1'
+    frame_stiffness: 500 kN/mm
+    base_walls:
+    - length: 8.0 m
+      height: 3.9 m
+      thickness: 250 mm
+      modulus: 30000 MPa
+      inertia: 0 m**4
+      count: 6
+    base_piers:
+    - length: 5.4 m
+      height: 3.9 m
+      thickness: 370 mm
+      modulus: 2700 MPa
+      count: 1
+      opening: 0
+    upper_piers:
+    - length: 12.0 m
+      height: 2.8 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 6
+      opening: 0
+    - length: 5.1 m
+      height: 2.8 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 4
+      opening: 0.15
+    - length: 1.5 m
+      height: 1.5 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+      count: 8
+      opening: 0
+  expect:
+    warnings:
+    - mixed_walls
+    - stiff_base
+    results:
+      ratio:
+        value: 0.303794612
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_stiffness:
+        value: 27522.053
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      upper_stiffness:
+        value: 8361.05143
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.29169761
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_stiffness:
+        value: 26560.9761
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      pier_stiffness:
+        value: 461.076923
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: J-4101-frame
+  title: Frame without any wall
+  kind: reject
+  source: ''
+  inputs:
+    intensity: '6_7'
+    frame_stiffness: 300 kN/mm
+    upper_piers:
+    - length: 5 m
+      height: 2.8 m
+      thickness: 240 mm
+      modulus: 2700 MPa
+  expect_error: out_of_scope

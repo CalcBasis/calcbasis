@@ -1,0 +1,16 @@
+---
+/** Plan of a house with confined walls. Slots: Ax (walls along x), Ay (walls along y), Ap (plan area). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 254" role="img" aria-label="Plan of a house. Walls along x are red, walls along y are blue, with openings between them and small tie-columns at their ends.">
+  <Defs />
+  <rect x="70" y="40" width="300" height="170" fill="#e4e9eb" fill-opacity="0.6" stroke="#14232b" stroke-width="2" />
+  <g fill="#b3402a" fill-opacity="0.55" stroke="#14232b" stroke-width="1"><rect x="70" y="40" width="90" height="11" /><rect x="210" y="40" width="160" height="11" /><rect x="70" y="199" width="110" height="11" /><rect x="250" y="199" width="120" height="11" /><rect x="70" y="120" width="80" height="11" /></g>
+  <g fill="#2f6f8f" fill-opacity="0.55" stroke="#14232b" stroke-width="1"><rect x="70" y="51" width="11" height="69" /><rect x="70" y="131" width="11" height="68" /><rect x="359" y="51" width="11" height="60" /><rect x="359" y="150" width="11" height="49" /><rect x="210" y="51" width="11" height="90" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M290 40 L310 22 M364 176 L398 176" stroke-width="1" /><line x1="30" y1="240" x2="70" y2="240" marker-end="url(#ah)" /><line x1="30" y1="240" x2="30" y2="200" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Ax} x={314} y={24} /><Sym s={l.Ay} x={402} y={181} /><Sym s={l.Ap} x={285} y={150} anchor="middle" /></g>
+  <g class="note"><text x="76" y="245">x</text><text x="26" y="194">y</text></g>
+</svg>

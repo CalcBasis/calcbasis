@@ -1,0 +1,338 @@
+calculation: mechanical/J-2303
+cases:
+- id: J-2303-V1
+  title: Outer infill wall of 250 mm held on all sides
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.3.2 to 5.3.4;
+    the panel factors agree with Navier's series for a hinged plate
+  inputs:
+    support: four_edges
+    height: 3.2 m
+    length: 4.0 m
+    thickness: 250 mm
+    bed_strength: 0.07 MPa
+    wall_weight: 2.2 kPa
+    basic_pressure: 0.35 kPa
+    gust_factor: 1.6
+    shape_factor: 1.0
+    height_factor: 1.0
+    seismic_coefficient: 0.08
+    connection: other
+    level: 1.0
+  expect:
+    no_warnings: true
+    results:
+      horizontal_factor:
+        value: 0.0279
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.0621
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.548898296
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_utilization:
+        value: 0.548898296
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_utilization:
+        value: 0.332243201
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_load:
+        value: 0.756
+        unit: kPa
+        rel_tol: 1.0e-06
+      seismic_load:
+        value: 0.4576
+        unit: kPa
+        rel_tol: 1.0e-06
+      wind_moment:
+        value: 0.480743424
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      seismic_moment:
+        value: 0.29098967
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 0.875833333
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 3.52
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-2303-strip
+  title: Partition between two floors, held at top and bottom by soft joints
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.3.2 to 5.3.4;
+    the panel factors agree with Navier's series for a hinged plate
+  inputs:
+    support: top_and_bottom
+    height: 3.0 m
+    thickness: 200 mm
+    bed_strength: 0.07 MPa
+    wall_weight: 1.8 kPa
+    basic_pressure: 0 kPa
+    gust_factor: 1.0
+    shape_factor: 1.0
+    height_factor: 1.0
+    seismic_coefficient: 0.08
+    connection: flexible
+    level: 0.5
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.680982036
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      seismic_utilization:
+        value: 0.680982036
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-06
+      seismic_load:
+        value: 0.33696
+        unit: kPa
+        rel_tol: 1.0e-06
+      wind_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-06
+      seismic_moment:
+        value: 0.37908
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 0.556666667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 2.7
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-2303-parapet
+  title: Parapet on the roof, both loads
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.3.2 to 5.3.4;
+    the panel factors agree with Navier's series for a hinged plate
+  inputs:
+    support: cantilever
+    height: 0.9 m
+    thickness: 250 mm
+    bed_strength: 0.07 MPa
+    wall_weight: 2.0 kPa
+    basic_pressure: 0.4 kPa
+    gust_factor: 1.6
+    shape_factor: 1.3
+    height_factor: 1.4
+    seismic_coefficient: 0.08
+    connection: parapet
+    level: 1.0
+  expect:
+    warnings:
+    - check_not_needed
+    results:
+      utilization:
+        value: 0.791943295
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_utilization:
+        value: 0.791943295
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_utilization:
+        value: 0.419017617
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_load:
+        value: 1.57248
+        unit: kPa
+        rel_tol: 1.0e-06
+      seismic_load:
+        value: 0.832
+        unit: kPa
+        rel_tol: 1.0e-06
+      wind_moment:
+        value: 0.6368544
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      seismic_moment:
+        value: 0.33696
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 0.804166667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 1.8
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-2303-long
+  title: Panel over twice as long as high
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.3.2 to 5.3.4;
+    the panel factors agree with Navier's series for a hinged plate
+  inputs:
+    support: four_edges
+    height: 3.0 m
+    length: 7.0 m
+    thickness: 200 mm
+    bed_strength: 0.07 MPa
+    wall_weight: 1.8 kPa
+    basic_pressure: 0.2 kPa
+    gust_factor: 1.6
+    shape_factor: 1.0
+    height_factor: 1.0
+    seismic_coefficient: 0.0
+    connection: other
+    level: 1.0
+  expect:
+    warnings:
+    - long_panel
+    results:
+      moment_factor:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.873053892
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_utilization:
+        value: 0.873053892
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      wind_load:
+        value: 0.432
+        unit: kPa
+        rel_tol: 1.0e-06
+      seismic_load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-06
+      wind_moment:
+        value: 0.486
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      seismic_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-06
+      moment_capacity:
+        value: 0.556666667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 2.7
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-2303-high
+  title: Panel over twice as high as long
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.3.2 to 5.3.4;
+    the panel factors agree with Navier's series for a hinged plate
+  inputs:
+    support: four_edges
+    height: 4.4 m
+    length: 2.0 m
+    thickness: 200 mm
+    bed_strength: 0.07 MPa
+    wall_weight: 1.8 kPa
+    basic_pressure: 0.2 kPa
+    gust_factor: 1.6
+    shape_factor: 1.0
+    height_factor: 1.0
+    seismic_coefficient: 0.0
+    connection: other
+    level: 1.0
+  expect:
+    warnings:
+    - high_panel
+    results:
+      horizontal_factor:
+        value: 0.0996
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.0087
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.121541131
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_utilization:
+        value: 0.121541131
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      wind_load:
+        value: 0.432
+        unit: kPa
+        rel_tol: 1.0e-06
+      seismic_load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-06
+      wind_moment:
+        value: 0.072762624
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      seismic_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-06
+      moment_capacity:
+        value: 0.598666667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 3.96
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-2303-length
+  title: Panel without a length
+  kind: reject
+  source: ''
+  inputs:
+    support: four_edges
+    height: 3 m
+    thickness: 200 mm
+    bed_strength: 0.07 MPa
+    wall_weight: 1.8 kPa
+    basic_pressure: 0.4 kPa
+  expect_error: missing_input
+- id: J-2303-calm
+  title: No load
+  kind: reject
+  source: ''
+  inputs:
+    support: four_edges
+    height: 3 m
+    thickness: 200 mm
+    bed_strength: 0.07 MPa
+    wall_weight: 1.8 kPa
+    basic_pressure: 0 kPa
+    length: 4 m
+  expect_error: missing_input

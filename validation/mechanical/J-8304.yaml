@@ -1,0 +1,235 @@
+calculation: mechanical/J-8304
+cases:
+- id: J-8304-V1
+  title: Three layers of 35 mm, 3 m high
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.7.1, 10.4.1 and
+    Appendix D
+  inputs:
+    height: 3 m
+    effective_stiffness: 900 kN*m**2/m
+    shear_stiffness: 7000 kN/m
+    parallel_area: 70000 mm**2/m
+    compressive_strength: 12 MPa
+    load: 150 kN/m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.37390597
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 401.17038
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.477583785
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 6.25492393
+        unit: MPa
+        rel_tol: 1.0e-06
+      apparent_stiffness:
+        value: 770.171149
+        unit: kN*m**2/m
+        rel_tol: 1.0e-06
+      least_stiffness:
+        value: 399.266467
+        unit: kN*m**2/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.14285714
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-8304-five
+  title: Five layers of 35 mm with LRFD factors
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.7.1, 10.4.1 and
+    Appendix D
+  inputs:
+    height: 3.5 m
+    effective_stiffness: 3600 kN*m**2/m
+    shear_stiffness: 13000 kN/m
+    parallel_area: 105000 mm**2/m
+    compressive_strength: 20 MPa
+    load: 600 kN/m
+    stiffness_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.41276542
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1453.61014
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.692195304
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 16.9571421
+        unit: MPa
+        rel_tol: 1.0e-06
+      apparent_stiffness:
+        value: 2841.91741
+        unit: kN*m**2/m
+        rel_tol: 1.0e-06
+      least_stiffness:
+        value: 2209.92891
+        unit: kN*m**2/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 5.71428571
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-8304-fixed
+  title: Fixed ends and a larger spread of the modulus
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.7.1, 10.4.1 and
+    Appendix D
+  inputs:
+    height: 3 m
+    effective_stiffness: 900 kN*m**2/m
+    shear_stiffness: 7000 kN/m
+    parallel_area: 70000 mm**2/m
+    compressive_strength: 12 MPa
+    load: 300 kN/m
+    ends: fixed
+    variation: 0.139
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.419298268
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 715.481133
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.851763253
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 16.0942019
+        unit: MPa
+        rel_tol: 1.0e-06
+      apparent_stiffness:
+        value: 536.626917
+        unit: kN*m**2/m
+        rel_tol: 1.0e-06
+      least_stiffness:
+        value: 256.832665
+        unit: kN*m**2/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 4.28571429
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-8304-exact
+  title: No spread of the modulus
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.7.1, 10.4.1 and
+    Appendix D
+  inputs:
+    height: 2.4 m
+    effective_stiffness: 900 kN*m**2/m
+    shear_stiffness: 7000 kN/m
+    parallel_area: 70000 mm**2/m
+    compressive_strength: 12 MPa
+    load: 100 kN/m
+    variation: 0
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.165716191
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 603.441339
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.718382546
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 10.819631
+        unit: MPa
+        rel_tol: 1.0e-06
+      apparent_stiffness:
+        value: 712.367491
+        unit: kN*m**2/m
+        rel_tol: 1.0e-06
+      least_stiffness:
+        value: 442.011154
+        unit: kN*m**2/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 1.42857143
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-8304-weak
+  title: High thin wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of NDS 2024, 3.7.1, 10.4.1 and
+    Appendix D
+  inputs:
+    height: 4.5 m
+    effective_stiffness: 900 kN*m**2/m
+    shear_stiffness: 7000 kN/m
+    parallel_area: 70000 mm**2/m
+    compressive_strength: 12 MPa
+    load: 300 kN/m
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.46385611
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 204.938175
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.243974018
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 3.02216644
+        unit: MPa
+        rel_tol: 1.0e-06
+      apparent_stiffness:
+        value: 837.271116
+        unit: kN*m**2/m
+        rel_tol: 1.0e-06
+      least_stiffness:
+        value: 434.051939
+        unit: kN*m**2/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 4.28571429
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-8304-spread
+  title: Spread of the modulus above one half
+  kind: reject
+  source: ''
+  inputs:
+    height: 3 m
+    effective_stiffness: 900 kN*m**2/m
+    shear_stiffness: 7000 kN/m
+    parallel_area: 70000 mm**2/m
+    compressive_strength: 12 MPa
+    load: 100 kN/m
+    variation: 0.6
+  expect_error: out_of_scope

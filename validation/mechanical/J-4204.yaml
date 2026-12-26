@@ -1,0 +1,265 @@
+calculation: mechanical/J-4204
+cases:
+- id: J-4204-V1
+  title: Brick house of two storeys in zone III, ground floor
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 13828:1993 with Amendments 1 to
+    3, clause 8 and Tables 1 to 4
+  inputs:
+    zone: III
+    masonry: brick
+    storeys: 2
+    storey: 1
+    storey_height: 2.8 m
+    wall_thickness: 345 mm
+    wall_length: 4.5 m
+    opening_width: 1.5 m
+    corner_distance: 400 mm
+    pier_width: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      most_storeys:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_limit:
+        value: 0.37
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 345.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 78.5398163
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4204-stone
+  title: Stone house in mud mortar, zone IV
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 13828:1993 with Amendments 1 to
+    3, clause 8 and Tables 1 to 4
+  inputs:
+    zone: IV
+    masonry: stone
+    storeys: 1
+    storey: 1
+    storey_height: 2.7 m
+    wall_thickness: 400 mm
+    wall_length: 4.5 m
+    opening_width: 1.2 m
+    corner_distance: 650 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      most_storeys:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 0.266666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_limit:
+        value: 0.42
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_thickness:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 89.7597901
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4204-tall
+  title: Two storeys of stone in mud mortar in zone III, wide openings
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 13828:1993 with Amendments 1 to
+    3, clause 8 and Tables 1 to 4
+  inputs:
+    zone: III
+    masonry: stone
+    storeys: 2
+    storey: 2
+    storey_height: 3 m
+    wall_thickness: 450 mm
+    wall_length: 5 m
+    opening_width: 2.5 m
+  expect:
+    warnings:
+    - breaks_rule
+    - strengthen_openings
+    results:
+      utilization:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      most_storeys:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_limit:
+        value: 0.37
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_thickness:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 100.979764
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4204-zone2
+  title: 'Two storeys of stone in zone II: bars are advised'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 13828:1993 with Amendments 1 to
+    3, clause 8 and Tables 1 to 4
+  inputs:
+    zone: II
+    masonry: stone
+    storeys: 2
+    storey: 1
+    storey_height: 2.7 m
+    wall_thickness: 350 mm
+    wall_length: 4 m
+    opening_width: 1 m
+    roof: flat
+  expect:
+    warnings:
+    - add_bars
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      most_storeys:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_limit:
+        value: 0.37
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_thickness:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_diameter:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      bar_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-06
+- id: J-4204-school
+  title: School in zone II, stone with cement mortar, pitched roof, all at the limit
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of IS 13828:1993 with Amendments 1 to
+    3, clause 8 and Tables 1 to 4
+  inputs:
+    zone: II
+    importance: '1.5'
+    masonry: stone
+    mortar: cement
+    roof: pitched
+    storeys: 2
+    storey: 2
+    storey_height: 3 m
+    wall_thickness: 450 mm
+    wall_length: 5 m
+    opening_width: 1.85 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      most_storeys:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 0.37
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_limit:
+        value: 0.37
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_thickness:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 100.979764
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4204-e
+  title: Zone V is category E
+  kind: reject
+  source: ''
+  inputs:
+    masonry: brick
+    storeys: 1
+    storey: 1
+    storey_height: 2.8 m
+    wall_thickness: 230 mm
+    wall_length: 3.5 m
+    opening_width: 1 m
+    zone: V
+  expect_error: out_of_scope
+- id: J-4204-above
+  title: Wall above the top storey
+  kind: reject
+  source: ''
+  inputs:
+    masonry: brick
+    storeys: 1
+    storey: 2
+    storey_height: 2.8 m
+    wall_thickness: 230 mm
+    wall_length: 3.5 m
+    opening_width: 1 m
+    zone: III
+  expect_error: out_of_scope

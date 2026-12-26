@@ -930,3 +930,28 @@ def gb_dowel_plane(
     partial = BOLT_YIELD_PARTIAL[fastener]
     mode = min(factors, key=lambda number: factors[number] / partial[number - 1])
     return factors[mode] / partial[mode - 1] * side[0] * diameter * side[1] / 1000.0, mode
+
+
+# ---- Timber frame walls and historic timber (China) ----
+gb50361 = _read(
+    "GB/T 50361-2018, Technical standard for infilling walls with timber framework",
+    _MOHURD,
+    2018,
+    "https://www.yuanlin8.com/guifan/jianzhu/38769749a6.html",
+)
+gb50165 = _read(
+    "GB/T 50165-2020, Technical standard for maintenance and strengthening of historic timber buildings",
+    _MOHURD,
+    2020,
+    _LIBRARY + "49db964dfe.html",
+)
+
+
+EC5_BRIDGE_SCOPE = (
+    "Follows the first generation of EN 1995-2 for timber bridges and the values that it recommends. The National "
+    "Annex of your country can set others, and a second generation exists."
+)
+EC5_PARAMETRIC_SCOPE = (
+    "Follows the first generation of EN 1995-1-2, Annex A, for a room fire with cooling and bare softwood. The National "
+    "Annex of your country can forbid the annex or set other values, and a second generation exists."
+)

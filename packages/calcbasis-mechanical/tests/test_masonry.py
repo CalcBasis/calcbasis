@@ -1,10 +1,11 @@
 """Masonry calculations checked against each other and against the formulas behind the tables."""
 
 import math
+import re
 
 import calcbasis_mechanical  # noqa: F401
 import pytest
-from calcbasis import api
+from calcbasis import api, default_registry
 from calcbasis_mechanical.masonry import _common as rules
 
 
@@ -477,3 +478,241 @@ def test_wall_with_wind_and_load_agrees_with_the_wall_under_vertical_load():
         **shared,
     )
     assert wind["capacity"] == pytest.approx(plain["middle_capacity"], rel=1e-12)
+
+
+def test_flanged_wall_with_a_flange_as_wide_as_the_web_is_the_rectangular_wall():
+    shared = dict(
+        wall_length="3000 mm",
+        wall_thickness="190 mm",
+        strength="6 MPa",
+        height="3 m",
+        tension_bars="603 mm**2",
+        compression_bars="603 mm**2",
+        distributed_ratio=0.0015,
+    )
+    for force, moment in ((400, 700), (1200, 900), (2200, 900)):
+        loads = dict(force=f"{force} kN", moment=f"{moment} kN*m")
+        flanged = _run("J-3303", shape="T", flange_width="190 mm", flange_thickness="190 mm", **loads, **shared)
+        plain = _run("J-3302", **loads, **shared)
+        assert flanged["mode"] == plain["mode"]
+        assert flanged["utilization"] == pytest.approx(plain["utilization"], rel=1e-6)
+
+
+def test_aerated_concrete_factor_follows_the_printed_table():
+    table = {4: (0.98, 0.90, 0.80, 0.58), 10: (0.87, 0.76, 0.65, 0.46), 20: (0.62, 0.53, 0.44, 0.32)}
+    for slender, row in table.items():
+        for relative, factor in zip((0.0, 0.05, 0.10, 0.20), row, strict=True):
+            out = _run(
+                "J-2007",
+                force="1 kN",
+                depth="250 mm",
+                width="1000 mm",
+                eccentricity=f"{250 * relative} mm",
+                effective_height=f"{0.25 * slender} m",
+                strength="1 MPa",
+                joints="thin",
+            )
+            assert out["factor"] == pytest.approx(factor, abs=0.006), (slender, relative)
+
+
+def test_stiffness_of_a_frame_supported_storey_feeds_the_shear():
+    pier = dict(length="8 m", height="2.8 m", thickness="240 mm", modulus="2700 MPa", count=4)
+    wall = dict(length="3 m", height="4 m", thickness="200 mm", modulus="30000 MPa", count=2)
+    storey = _run("J-4101", intensity="6_7", frame_stiffness="150 kN/mm", base_walls=[wall], upper_piers=[pier])
+    shear = _run(
+        "J-4102",
+        storey_shear="1000 kN",
+        stiffness_ratio=storey["ratio"],
+        intensity="6_7",
+        frame_stiffness="150 kN/mm",
+        concrete_stiffness=f"{storey['wall_stiffness']} kN/mm",
+        one_wall=f"{storey['wall_stiffness'] / 2} kN/mm",
+    )
+    assert 1.2 <= shear["increase"] <= 1.5
+    assert shear["one_wall_shear"] == pytest.approx(shear["design_shear"] / 2)
+
+
+def test_seismic_index_reference_rate_follows_the_printed_tables():
+    printed = {  # GB 50023-2009, Tables B.0.1-1 and B.0.1-2: M0.4, M1, M2.5, M5, M10
+        ("partition", 1, 1): (0.0219, 0.0148, 0.0095, 0.0069, 0.0050),
+        ("partition", 4, 3): (0.0513, 0.0358, 0.0240, 0.0179, 0.0131),
+        ("cross", 1, 1): (0.0258, 0.0179, 0.0118, 0.0088, 0.0064),
+        ("cross", 3, 3): (0.0387, 0.0268, 0.0178, 0.0132, 0.0095),
+        ("cross", 3, 1): (0.0528, 0.0388, 0.0275, 0.0213, 0.0161),
+        ("cross", 6, 2): (0.0790, 0.0592, 0.0435, 0.0347, 0.0270),
+        ("long_opening", 5, 4): (0.0519, 0.0379, 0.0270, 0.0209, 0.0159),
+    }
+    for (walls, storeys, storey), row in printed.items():
+        for mortar, rate in zip(("M0.4", "M1", "M2.5", "M5", "M10"), row, strict=True):
+            out = _run(
+                "J-4502",
+                wall_area="10 m**2",
+                floor_area="200 m**2",
+                intensity="7",
+                wall_type=walls,
+                mortar=mortar,
+                storeys=storeys,
+                storey=storey,
+            )
+            assert out["reference_rate"] == pytest.approx(rate, rel=0.045), (walls, storeys, storey, mortar)
+
+
+def test_grubbs_limits_follow_the_published_table():
+    published = {5: (1.715, 1.764), 10: (2.290, 2.482), 20: (2.709, 3.001)}  # both sides, 0.05 and 0.01
+    for n, (detect, reject) in published.items():
+        zones = [{"strength": f"{3 + 0.1 * k} MPa"} for k in range(n)]
+        out = _run("J-4512", property="compression", zones=zones)
+        assert out["grubbs_detect"] == pytest.approx(detect, abs=1.5e-3)
+        assert out["grubbs_reject"] == pytest.approx(reject, abs=1.5e-3)
+
+
+def test_one_storey_gives_the_same_index_in_both_seismic_calculations():
+    old = _run(
+        "J-4502",
+        wall_area="14 m**2",
+        floor_area="180 m**2",
+        intensity="8",
+        reference_rate_given=0.0275,
+        system_factor=0.9,
+        local_factor=0.8,
+    )
+    row = dict(original_index=old["mean_index"], system_factor=0.9, local_factor=0.8)
+    assert _run("J-4503", storeys=[row])["lowest_index"] == pytest.approx(old["index"])
+
+
+def test_least_arch_thickness_follows_the_published_limits():
+    # Cocchetti and Rizzi (2020), Table 4, Milankovitch solution: half angle and t/R
+    for angle, ratio in ((90, 0.107478), (80, 0.0686505), (70, 0.0412613), (60, 0.0228489)):
+        a = math.radians(angle)
+        out = _run("J-3701", span=f"{2 * math.sin(a)} m", rise=f"{1 - math.cos(a)} m", thickness="0.2 m")
+        assert out["least_thickness"] == pytest.approx(ratio, rel=2e-4), angle
+
+
+def test_parabolic_arch_under_even_load_is_a_funicular():
+    for hinges in ("two", "three"):
+        out = _run("J-3704", hinges=hinges, span="20 m", rise="4 m", load="10 kN/m", section="7 m")
+        assert out["thrust"] == pytest.approx(125.0, rel=1e-9)
+        assert out["section_moment"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_lintel_point_load_beside_the_triangle_adds_nothing():
+    wall = dict(span="1.2 m", masonry_height="2 m", thickness="230 mm", shorter_side="1 m")
+    bare = _run("J-3103", **wall)
+    far = _run("J-3103", point_load="30 kN", point_height="0.5 m", point_offset="1.2 m", **wall)
+    assert far["moment"] == pytest.approx(bare["moment"])
+
+
+def test_long_infill_wall_bends_like_a_strip_between_the_floors():
+    out = _run(
+        "J-2301",
+        wind_load="1 kPa",
+        length="30 m",
+        height="3 m",
+        thickness="240 mm",
+        bed_strength="0.14 MPa",
+        toothed_strength="0.28 MPa",
+    )
+    assert out["upright_moment"] == pytest.approx(out["design_load"] * 3.0**2 / 8.0, rel=2e-3)
+
+
+def test_wall_building_category_follows_is_4326():
+    # Table 2 of IS 4326: category by zone and storeys, here for ordinary buildings
+    wall = dict(storey=1, wall_length="5 m", wall_thickness="230 mm")
+    for zone, storeys, category in (("II", 1, 2), ("III", 1, 3), ("IV", 2, 4), ("V", 1, 5)):
+        assert _run("J-4203", zone=zone, storeys=storeys, **wall)["category"] == category
+
+
+def test_no_public_text_shows_a_name_from_the_code():
+    """A constant that was meant to be replaced by its text must not reach the pages."""
+    for calc in default_registry.latest():
+        texts = (*calc.limitations, *calc.assumptions, *calc.formulas)
+        assert not [t for t in texts if re.fullmatch(r"[A-Z][A-Z0-9]*(_[A-Z0-9]+)+", t)], calc.id
+
+
+def test_chase_depth_limits_grow_with_the_wall():
+    depths = []
+    for wall in (150, 200, 250, 350):
+        out = _run("J-2412", chase="horizontal", wall_thickness=f"{wall} mm", depth="5 mm", width="30 mm")
+        depths.append(out["max_depth"])
+    assert depths == [0.0, 10.0, 15.0, 20.0]
+
+
+def test_stiff_foundation_leaves_only_the_bending_of_the_core():
+    out = _run(
+        "J-2413",
+        moment="1000 kN*m",
+        core_load="2000 kN",
+        building_load="8000 kN",
+        total_height="12 m",
+        core_depth="5 m",
+        rotation_stiffness="1e12 kN*m/rad",
+    )
+    assert out["magnification"] == pytest.approx(1.0, abs=1e-6)
+    assert out["eccentricity"] == pytest.approx(out["first_order"] + out["additional"], rel=1e-6)
+
+
+def test_bonded_tendon_gives_no_less_than_an_unbonded_one():
+    section = dict(
+        moment="10 kN*m",
+        width="1000 mm",
+        height="300 mm",
+        tendon_depth="200 mm",
+        tendon_area="300 mm**2",
+        prestress="600 MPa",
+        tendon_strength="1300 MPa",
+        strength="6 MPa",
+        unit_group="group_1",
+    )
+    loose = _run("J-3406", **section)
+    grouted = _run("J-3406", bonded="yes", tendon_modulus="195 GPa", **section)
+    assert grouted["tendon_stress"] > loose["tendon_stress"]
+    assert grouted["moment_resistance"] > loose["moment_resistance"]
+
+
+def test_fire_section_with_no_heat_is_the_cold_wall():
+    out = _run(
+        "J-4302",
+        exposure="all_round",
+        load="100 kN",
+        thickness="300 mm",
+        width="400 mm",
+        depth_dead="0 mm",
+        depth_warm="0 mm",
+        strength="5 MPa",
+        warm_factor=0.5,
+        material="clay",
+        effective_height="2.7 m",
+        expansion="6e-6 1/K",
+    )
+    assert out["warm_area"] == pytest.approx(0.0, abs=1e-9)
+    assert out["cold_area"] == pytest.approx(120000.0)
+    assert out["bowing"] == 0.0
+
+
+def test_mean_of_equal_cubes_is_the_cube():
+    row = {"load": "245 kN"}
+    out = _run("J-1008", side="70", cubes=[row, row, row])
+    assert out["strength"] == pytest.approx(50.0)
+    assert out["grade"] == 50
+
+
+def test_module_section_does_not_jump_where_the_bars_change_their_stress():
+    # equation 5.4.6-3 gives the full stress of the bars at the balanced depth
+    wall = dict(check="bending", moment="60 kN*m", depth="400 mm", strength="6 MPa", height="3 m")
+    wall |= dict(tension_bars="1005 mm**2", bar_distance="90 mm")
+    loads = [_run("J-3309", force=f"{n} kN", **wall) for n in range(150, 400, 5)]
+    depths = [o["compression_depth"] for o in loads]
+    assert all(0.0 <= b - a < 12.0 for a, b in zip(depths, depths[1:], strict=False))
+
+
+def test_level_bars_of_a_mesh_never_lower_the_shear_strength():
+    wall = dict(shear_force="100 kN", length="4000 mm", thickness="240 mm", seismic_strength="0.16 MPa")
+    wall |= dict(stress_factor=1.3, face_thickness="35 mm", mortar_strength="10 MPa", bar_diameter="6 mm", duty="tied")
+    wide, close = (_run("J-4007", bar_spacing=s, **wall)["capacity"] for s in ("300 mm", "150 mm"))
+    assert close > wide
+
+
+def test_slice_factor_meets_the_values_of_its_table():
+    for shear, factor in ((0.15, 0.35), (0.20, 0.75), (0.25, 0.86), (0.30, 1.0)):
+        rows = [{"force": f"{shear * 1000 / 0.95} N", "area": "1000 mm**2"}] * 5
+        assert _run("J-4509", method="slice", slices=rows)["weak_factor"] == pytest.approx(factor)

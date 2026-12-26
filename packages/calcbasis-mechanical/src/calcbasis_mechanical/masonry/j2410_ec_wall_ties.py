@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import en1996
+from ._common import EC_SCOPE, en1996
 
 CALC_ID = "mechanical/J-2410"
 
@@ -122,7 +122,7 @@ register(
             "The declared strength holds for the width of the cavity and the mortar of the wall.",
         ),
         limitations=(
-            "EC_SCOPE",
+            EC_SCOPE,
             "Edges, openings and movement joints need more ties; the number there is not in the result.",
             "The movement of the two leaves against each other also bends the ties and is not checked.",
         ),

@@ -1,0 +1,223 @@
+calculation: mechanical/J-3501
+cases:
+- id: J-3501-V1
+  title: Wall of 4 m with two tie-columns, slenderness 12
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, 7.2.3 and 7.2.4,
+    with a factor read from Table 9 of IS 1905
+  inputs:
+    masonry_strength: 3.2 MPa
+    masonry_area: 828000 mm**2
+    concrete_area: 104000 mm**2
+    bar_area: 904 mm**2
+    concrete_stress: 5 MPa
+    bar_stress: 230 MPa
+    slenderness: 12
+    axial_force: 700 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.632488026
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_force:
+        value: 1106.74032
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 0.672
+        unit: MPa
+        rel_tol: 1.0e-06
+      force_utilization:
+        value: 0.632488026
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3501-bending
+  title: With bending in the plane
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, 7.2.3 and 7.2.4,
+    with a factor read from Table 9 of IS 1905
+  inputs:
+    masonry_strength: 3.2 MPa
+    masonry_area: 828000 mm**2
+    concrete_area: 104000 mm**2
+    bar_area: 904 mm**2
+    concrete_stress: 5 MPa
+    bar_stress: 230 MPa
+    slenderness: 12
+    axial_force: 500 kN
+    axial_stress: 0.45 MPa
+    bending_stress: 0.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.892857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_force:
+        value: 1106.74032
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 0.672
+        unit: MPa
+        rel_tol: 1.0e-06
+      force_utilization:
+        value: 0.451777161
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_utilization:
+        value: 0.892857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stress:
+        value: 0.15
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-3501-tension
+  title: Bending that opens the joints
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, 7.2.3 and 7.2.4,
+    with a factor read from Table 9 of IS 1905
+  inputs:
+    masonry_strength: 3.0 MPa
+    masonry_area: 690000 mm**2
+    concrete_area: 80000 mm**2
+    bar_area: 628 mm**2
+    concrete_stress: 5 MPa
+    bar_stress: 230 MPa
+    slenderness: 6
+    axial_force: 150 kN
+    axial_stress: 0.15 MPa
+    bending_stress: 0.25 MPa
+  expect:
+    warnings:
+    - tension
+    results:
+      utilization:
+        value: 0.426666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_force:
+        value: 1011.386
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 0.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      force_utilization:
+        value: 0.148311327
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_utilization:
+        value: 0.426666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stress:
+        value: -0.1
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-3501-over
+  title: Too much load on a slender wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, 7.2.3 and 7.2.4,
+    with a factor read from Table 9 of IS 1905
+  inputs:
+    masonry_strength: 2.0 MPa
+    masonry_area: 460000 mm**2
+    concrete_area: 80000 mm**2
+    bar_area: 628 mm**2
+    concrete_stress: 5 MPa
+    bar_stress: 230 MPa
+    slenderness: 20
+    axial_force: 600 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.33687063
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_force:
+        value: 448.80932
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.62
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 0.31
+        unit: MPa
+        rel_tol: 1.0e-06
+      force_utilization:
+        value: 1.33687063
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3501-stocky
+  title: Slenderness below the table counts as 1
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, 7.2.3 and 7.2.4,
+    with a factor read from Table 9 of IS 1905
+  inputs:
+    masonry_strength: 3.0 MPa
+    masonry_area: 690000 mm**2
+    concrete_area: 80000 mm**2
+    bar_area: 628 mm**2
+    concrete_stress: 5 MPa
+    bar_stress: 230 MPa
+    slenderness: 4
+    axial_force: 400 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.395496873
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_force:
+        value: 1011.386
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 0.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      force_utilization:
+        value: 0.395496873
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3501-slender
+  title: Slenderness above 27
+  kind: reject
+  source: ''
+  inputs:
+    masonry_strength: 3 MPa
+    masonry_area: 690000 mm**2
+    concrete_area: 80000 mm**2
+    bar_area: 628 mm**2
+    concrete_stress: 5 MPa
+    bar_stress: 230 MPa
+    slenderness: 28
+    axial_force: 100 kN
+  expect_error: out_of_scope

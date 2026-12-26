@@ -1,0 +1,314 @@
+calculation: mechanical/J-3103
+cases:
+- id: J-3103-V1
+  title: Triangle of masonry over an opening of 1.8 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SP 20:1991, 5.3.2 and 5.3.3,
+    with point loads added strip by strip
+  inputs:
+    span: 1.8 m
+    masonry_height: 2.5 m
+    thickness: 230 mm
+    shorter_side: 1.2 m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 1.93608639
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 3.22681065
+        unit: kN
+        rel_tol: 1.0e-05
+      masonry_load:
+        value: 6.45362131
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      point_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      arching:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_bearing:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3103-floor
+  title: Floor that cuts the triangle
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SP 20:1991, 5.3.2 and 5.3.3,
+    with point loads added strip by strip
+  inputs:
+    span: 2.4 m
+    masonry_height: 3.2 m
+    thickness: 230 mm
+    shorter_side: 1.5 m
+    floor_load: 22 kN/m
+    floor_height: 0.9 m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 17.4592418
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 20.7050169
+        unit: kN
+        rel_tol: 1.0e-05
+      masonry_load:
+        value: 11.4731045
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_part:
+        value: 29.9369293
+        unit: kN
+        rel_tol: 1.0e-06
+      point_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      arching:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_bearing:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3103-pier
+  title: 'Narrow pier: the full load'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SP 20:1991, 5.3.2 and 5.3.3,
+    with point loads added strip by strip
+  inputs:
+    span: 2.0 m
+    masonry_height: 1.6 m
+    thickness: 230 mm
+    shorter_side: 0.6 m
+    floor_load: 20 kN/m
+    floor_height: 1.6 m
+  expect:
+    warnings:
+    - no_arch
+    results:
+      moment:
+        value: 13.68
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 27.36
+        unit: kN
+        rel_tol: 1.0e-05
+      masonry_load:
+        value: 14.72
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_part:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+      point_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      arching:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      least_bearing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3103-window
+  title: Window just above the triangle
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SP 20:1991, 5.3.2 and 5.3.3,
+    with point loads added strip by strip
+  inputs:
+    span: 1.5 m
+    masonry_height: 2.8 m
+    thickness: 345 mm
+    unit_weight: 19 kN/m**3
+    shorter_side: 2 m
+    opening_above: 'yes'
+  expect:
+    warnings:
+    - no_arch
+    results:
+      moment:
+        value: 5.1620625
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 13.7655
+        unit: kN
+        rel_tol: 1.0e-05
+      masonry_load:
+        value: 27.531
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      point_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      arching:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      least_bearing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3103-beam
+  title: Beam that bears beside the middle
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SP 20:1991, 5.3.2 and 5.3.3,
+    with point loads added strip by strip
+  inputs:
+    span: 2.0 m
+    masonry_height: 2.6 m
+    thickness: 230 mm
+    shorter_side: 1.5 m
+    point_load: 30 kN
+    point_height: 1.0 m
+    point_offset: 0.4 m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 11.2472233
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 24.9837169
+        unit: kN
+        rel_tol: 1.0e-05
+      masonry_load:
+        value: 7.96743371
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      point_part:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      arching:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_bearing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3103-beyond
+  title: Beam that misses the lintel
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of SP 20:1991, 5.3.2 and 5.3.3,
+    with point loads added strip by strip
+  inputs:
+    span: 1.2 m
+    masonry_height: 2.0 m
+    thickness: 230 mm
+    shorter_side: 1 m
+    point_load: 30 kN
+    point_height: 0.5 m
+    point_offset: 1.2 m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 0.573655227
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 1.43413807
+        unit: kN
+        rel_tol: 1.0e-05
+      masonry_load:
+        value: 2.86827614
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      point_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      arching:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_bearing:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3103-tip
+  title: Side walls of exactly half a span
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of SP 20:1991, 5.3.2 and 5.3.3,
+    with point loads added strip by strip
+  inputs:
+    span: 2.0 m
+    masonry_height: 2.0 m
+    thickness: 230 mm
+    shorter_side: 1.0 m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 2.65581124
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 3.98371686
+        unit: kN
+        rel_tol: 1.0e-05
+      masonry_load:
+        value: 7.96743371
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      point_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      arching:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_bearing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3103-where
+  title: Floor load without its height
+  kind: reject
+  source: ''
+  inputs:
+    span: 2 m
+    masonry_height: 2 m
+    thickness: 230 mm
+    shorter_side: 1 m
+    floor_load: 10 kN/m
+  expect_error: missing_input

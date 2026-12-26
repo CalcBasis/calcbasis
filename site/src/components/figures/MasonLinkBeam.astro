@@ -1,0 +1,16 @@
+---
+/** Coupling beam between two block walls and its section. Slots: V (shear), M (moment), h (depth), b (width), s (stirrups), As (bars). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 232" role="img" aria-label="Two block walls joined over an opening by a grouted beam with stirrups, and the section of the beam.">
+  <Defs />
+  <rect x="40" y="40" width="60" height="180" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M40 56 H100 M40 72 H100 M40 88 H100 M40 104 H100 M40 120 H100 M40 136 H100 M40 152 H100 M40 168 H100 M40 184 H100 M40 200 H100 M40 216 H100" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="240" y="40" width="60" height="180" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M240 56 H300 M240 72 H300 M240 88 H300 M240 104 H300 M240 120 H300 M240 136 H300 M240 152 H300 M240 168 H300 M240 184 H300 M240 200 H300 M240 216 H300" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="100" y="70" width="140" height="60" fill="#b9c4c9" stroke="#14232b" stroke-width="2" /><path d="M112 74 V126 M136 74 V126 M160 74 V126 M184 74 V126 M208 74 V126 M232 74 V126" stroke="#2f6f8f" stroke-width="2" /><path d="M70 122 H270 M70 78 H270" stroke="#14232b" stroke-width="3" />
+  <rect x="360" y="70" width="40" height="60" fill="#b9c4c9" stroke="#14232b" stroke-width="2" /><rect x="366" y="76" width="28" height="48" fill="none" stroke="#2f6f8f" stroke-width="2" /><circle cx="373" cy="118" r="4" fill="#14232b" /><circle cx="387" cy="118" r="4" fill="#14232b" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="130" y1="20" x2="130" y2="64" marker-end="url(#ah)" /><line x1="214" y1="178" x2="214" y2="136" marker-end="url(#ah)" /><path d="M108 146 A26 26 0 0 0 140 144" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="424" y1="70" x2="424" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="360" y1="156" x2="400" y2="156" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="160" y1="150" x2="184" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M404 70 H430 M404 130 H430 M360 134 V162 M400 134 V162 M160 130 V156 M184 130 V156 M373 118 L346 118" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.V} x={138} y={34} /><Sym s={l.M} x={124} y={172} anchor="middle" /><Sym s={l.h} x={432} y={104} /><Sym s={l.b} x={380} y={176} anchor="middle" /><Sym s={l.s} x={172} y={170} anchor="middle" /><Sym s={l.As} x={342} y={123} anchor="end" /></g>
+  <g class="note"></g>
+</svg>

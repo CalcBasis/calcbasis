@@ -1,0 +1,159 @@
+calculation: mechanical/J-4506
+cases:
+- id: J-4506-V1
+  title: Three points in a wall of 240 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 4.4.2 to 4.4.4
+    and 5.4.3
+  inputs:
+    points:
+    - failure_load: 265 kN
+      area: 57600 mm**2
+      wall_stress: 0.35 MPa
+    - failure_load: 290 kN
+      area: 57600 mm**2
+      wall_stress: 0.35 MPa
+    - failure_load: 240 kN
+      area: 57600 mm**2
+      wall_stress: 0.42 MPa
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 3.12455982
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 2.77407901
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 3.44843988
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 1.474
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4506-jack
+  title: Flat jacks with the modulus
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 4.4.2 to 4.4.4
+    and 5.4.3
+  inputs:
+    points:
+    - failure_load: 310 kN
+      area: 60000 mm**2
+      wall_stress: 0.6 MPa
+    - failure_load: 335 kN
+      area: 60000 mm**2
+      wall_stress: 0.55 MPa
+    flat_jack_modulus: 2900 MPa
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 3.3714325
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 3.20910973
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 3.53375527
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 1.595
+        unit: '1'
+        rel_tol: 1.0e-06
+      elastic_modulus:
+        value: 2465.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4506-top
+  title: Top storey without stress from above
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 4.4.2 to 4.4.4
+    and 5.4.3
+  inputs:
+    points:
+    - failure_load: 180 kN
+      area: 57600 mm**2
+      wall_stress: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4506-loaded
+  title: Weak wall under high stress
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 4.4.2 to 4.4.4
+    and 5.4.3
+  inputs:
+    points:
+    - failure_load: 150 kN
+      area: 57600 mm**2
+      wall_stress: 0.9 MPa
+  expect:
+    warnings:
+    - high_stress
+    results:
+      zone_strength:
+        value: 1.45484171
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 1.45484171
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 1.45484171
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 1.79
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4506-area
+  title: No area
+  kind: reject
+  source: ''
+  inputs:
+    points:
+    - failure_load: 200 kN
+      area: 0 mm**2
+      wall_stress: 0 MPa
+  expect_error: out_of_scope

@@ -1,0 +1,188 @@
+calculation: mechanical/J-2204
+cases:
+- id: J-2204-V1
+  title: Parapet of 0.9 m on a tall building
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of CECS 281:2010, A.1 and A.2,
+    and 5.4.1 and 5.4.2 of GB 50003
+  inputs:
+    wind_load: 1.6 kPa
+    height: 0.9 m
+    thickness: 240 mm
+    bed_strength: 0.14 MPa
+    shear_strength: 0.14 MPa
+  expect:
+    warnings:
+    - needs_bond
+    results:
+      utilization:
+        value: 0.650892857
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.8748
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 1.344
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      shear:
+        value: 1.944
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 22.4
+        unit: kN/m
+        rel_tol: 1.0e-06
+      overturning_safety:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_wall:
+        value: 1.1155467
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-2204-low
+  title: Low garden wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of CECS 281:2010, A.1 and A.2,
+    and 5.4.1 and 5.4.2 of GB 50003
+  inputs:
+    wind_load: 0.4 kPa
+    height: 1.2 m
+    thickness: 240 mm
+    bed_strength: 0.14 MPa
+    shear_strength: 0.14 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.289285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.3888
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 1.344
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      shear:
+        value: 0.648
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 22.4
+        unit: kN/m
+        rel_tol: 1.0e-06
+      overturning_safety:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_wall:
+        value: 2.2310934
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-2204-high
+  title: Boundary wall of 2.5 m that fails
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of CECS 281:2010, A.1 and A.2,
+    and 5.4.1 and 5.4.2 of GB 50003
+  inputs:
+    wind_load: 0.7 kPa
+    height: 2.5 m
+    thickness: 240 mm
+    bed_strength: 0.11 MPa
+    shear_strength: 0.11 MPa
+    unit_weight: 19 kN/m**3
+    wind_factor: 1.4
+    wall_factor: 1.0
+  expect:
+    warnings:
+    - overloaded
+    - needs_bond
+    results:
+      utilization:
+        value: 2.9000947
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 3.0625
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 1.056
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      shear:
+        value: 2.45
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 17.6
+        unit: kN/m
+        rel_tol: 1.0e-06
+      overturning_safety:
+        value: 0.446693878
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_wall:
+        value: 1.46802658
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-2204-limit
+  title: Wall as high as its bond allows
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of CECS 281:2010, A.1 and A.2,
+    and 5.4.1 and 5.4.2 of GB 50003
+  inputs:
+    wind_load: 0.5 kPa
+    height: 1.995550606 m
+    thickness: 240 mm
+    bed_strength: 0.14 MPa
+    shear_strength: 0.14 MPa
+  expect:
+    warnings:
+    - needs_bond
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 1.344
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 1.344
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      shear:
+        value: 1.34699666
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 22.4
+        unit: kN/m
+        rel_tol: 1.0e-06
+      overturning_safety:
+        value: 0.769712377
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_wall:
+        value: 1.99555061
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-2204-zero
+  title: Wall without thickness
+  kind: reject
+  source: ''
+  inputs:
+    wind_load: 0.5 kPa
+    height: 1 m
+    thickness: 0 mm
+    bed_strength: 0.14 MPa
+    shear_strength: 0.14 MPa
+  expect_error: out_of_scope

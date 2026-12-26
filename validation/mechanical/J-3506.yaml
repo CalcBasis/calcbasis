@@ -1,0 +1,242 @@
+calculation: mechanical/J-3506
+cases:
+- id: J-3506-V1
+  title: House of two storeys, column of 200 by 200
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, 7.3.11, 8.3.2
+    and 9.1
+  inputs:
+    depth: 200 mm
+    thickness: 200 mm
+    storeys: 2
+    bars: 4
+    bar_diameter: 10 mm
+    tie_diameter: 6 mm
+    tie_spacing: 150 mm
+    zone: III
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.763943727
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 314.159265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_area:
+        value: 56.5486678
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_tie_area:
+        value: 37.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3506-three
+  title: Three storeys in zone V with bars of 12 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, 7.3.11, 8.3.2
+    and 9.1
+  inputs:
+    depth: 230 mm
+    thickness: 230 mm
+    storeys: 3
+    bars: 4
+    bar_diameter: 12 mm
+    tie_diameter: 8 mm
+    tie_spacing: 150 mm
+    zone: V
+    clear_height: 3.0 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.935477388
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 452.389342
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 423.2
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_area:
+        value: 100.530965
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_tie_area:
+        value: 43.125
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3506-flat
+  title: Long column with four tie legs in zone IV
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, 7.3.11, 8.3.2
+    and 9.1
+  inputs:
+    depth: 300 mm
+    thickness: 115 mm
+    storeys: 3
+    bars: 6
+    bar_diameter: 10 mm
+    tie_diameter: 6 mm
+    legs: 4
+    tie_spacing: 150 mm
+    zone: IV
+    clear_height: 3.9 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.869565217
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 471.238898
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 276.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_area:
+        value: 113.097336
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_tie_area:
+        value: 56.25
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 172.5
+        unit: mm
+        rel_tol: 1.0e-06
+      end_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_length:
+        value: 650.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3506-light
+  title: Three thin bars
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, 7.3.11, 8.3.2
+    and 9.1
+  inputs:
+    depth: 150 mm
+    thickness: 150 mm
+    storeys: 1
+    bars: 3
+    bar_diameter: 8 mm
+    tie_diameter: 5 mm
+    tie_spacing: 200 mm
+    zone: II
+  expect:
+    warnings:
+    - thin_bars
+    - too_little_steel
+    results:
+      utilization:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 150.796447
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 135.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_area:
+        value: 39.2699082
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_tie_area:
+        value: 37.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3506-limit
+  title: Ties at the largest spacing
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, 7.3.11, 8.3.2
+    and 9.1
+  inputs:
+    depth: 200 mm
+    thickness: 230 mm
+    storeys: 2
+    bars: 4
+    bar_diameter: 12 mm
+    tie_diameter: 8 mm
+    tie_spacing: 200 mm
+    zone: III
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 452.389342
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 276.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_area:
+        value: 100.530965
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_tie_area:
+        value: 50.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3506-half
+  title: Half a bar
+  kind: reject
+  source: ''
+  inputs:
+    depth: 200 mm
+    thickness: 200 mm
+    storeys: 2
+    bars: 4.5
+    bar_diameter: 10 mm
+    tie_diameter: 6 mm
+    tie_spacing: 150 mm
+    zone: III
+  expect_error: out_of_scope

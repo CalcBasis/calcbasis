@@ -565,3 +565,63 @@ def test_equivalent_depth_of_a_tapered_glulam_beam_is_close_to_the_integration()
     for shape, largest in (("double", 1200), ("double", 1800), ("single", 1200), ("single", 1800)):
         out = _run("J-6302", shape=shape, largest_depth=f"{largest} mm", **shared)
         assert out["deflection"] == pytest.approx(out["exact_deflection"], rel=0.06)
+
+
+def test_cross_laminated_wall_loses_little_to_shear_when_it_is_stiff_in_shear():
+    wall = dict(height="3 m", effective_stiffness="900 kN*m**2/m", parallel_area="70000 mm**2/m")
+    out = _run("J-8304", shear_stiffness="1e9 kN/m", compressive_strength="12 MPa", load="100 kN/m", **wall)
+    assert out["apparent_stiffness"] == pytest.approx(900.0, rel=1e-5)
+
+
+def test_ends_of_a_historic_beam_stack_do_not_change_the_total():
+    beams = [{"depth": "300 mm", "width": "200 mm"}, {"depth": "400 mm", "width": "250 mm"}]
+    out = _run("J-9302", beams=beams, moment="60 kN*m", bending_strength="11 MPa")
+    assert out["critical_share"] + (1.0 - out["lowest_share"]) == pytest.approx(1.0)
+
+
+def test_prescriptive_walls_ignore_the_order_of_wind_rows_below_the_first():
+    house = dict(storeys=2, floor_area="120 m**2", facing_length="12 m", intensity="6")
+    calm = _run("J-8001", wind_pressure="0.1 kPa", **house)
+    first = _run("J-8001", wind_pressure="0.3 kPa", **house)
+    assert calm["wind_length"] == pytest.approx(first["wind_length"])
+
+
+def test_stiff_base_without_its_own_mass_keeps_the_roof_force():
+    out = _run("J-9103", roof_weight="200 kN", wall_weight="1e-6 kN", top_force="80 kN")
+    assert out["roof_force"] == pytest.approx(80.0, rel=1e-6)
+
+
+def test_spaced_column_with_stiff_joints_is_at_least_as_strong():
+    column = dict(
+        timber="solid", shafts=2, shaft_width="200 mm", shaft_depth="60 mm", clear_distance="60 mm", length="3.6 m",
+        pack_spacing="0.9 m", pack_length="150 mm", compressive_strength="13 MPa", compressive_strength_k="21 MPa",
+        modulus_5="7400 MPa", axial_force="40 kN",
+    )  # fmt: skip
+    glued = _run("J-6505", connection="packs_glued", **column)
+    nailed = _run("J-6505", connection="packs_nailed", **column)
+    assert glued["capacity_z"] > nailed["capacity_z"]
+
+
+def test_wheel_in_the_middle_of_a_long_span_acts_like_a_point_load():
+    out = _run(
+        "J-8403", deck="glued_laminated", deck_depth="200 mm", wheel_width="300 mm", wheel_length="200 mm",
+        wheel_load="50 kN", span="1000 m",
+    )  # fmt: skip
+    assert out["moment"] == pytest.approx(50.0 * 1000.0 / 4.0, rel=1e-3)
+
+
+def test_char_in_a_natural_fire_never_shrinks_and_has_no_jumps():
+    fire = dict(
+        opening_factor="0.06 m**0.5", absorptivity="1160 J/(m**2*s**0.5*K)", fire_load="100 MJ/m**2",
+        width="300 mm", depth="600 mm",
+    )  # fmt: skip
+    depths = [_run("J-9009", time=f"{t / 2} min", **fire)["char_depth"] for t in range(1, 160)]
+    steps = [b - a for a, b in zip(depths, depths[1:], strict=False)]
+    assert min(steps) >= 0.0
+    assert max(steps) < 0.8
+
+
+def test_design_forces_of_an_alternating_joint_swap_with_the_loads():
+    one = _run("J-7214", tension="12 kN", compression="7 kN")
+    two = _run("J-7214", tension="7 kN", compression="12 kN")
+    assert one["design_tension"] == two["design_compression"]

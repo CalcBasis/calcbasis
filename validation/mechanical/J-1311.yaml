@@ -1,0 +1,133 @@
+calculation: mechanical/J-1311
+cases:
+- id: J-1311-V1
+  title: Three storeys, stiff walls
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 5.3 and 5.4
+  inputs:
+    total_height: 9 m
+    vertical_load: 4500 kN
+    stiffness: 5000000.0 kN*m**2
+    storeys: 3
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.54
+        unit: '1'
+        rel_tol: 1.0e-06
+      parameter:
+        value: 0.27
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stiffness:
+        value: 1458000.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      lean:
+        value: 0.00333333333
+        unit: rad
+        rel_tol: 1.0e-06
+      horizontal_force:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      top_offset:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1311-soft
+  title: Six storeys on short walls
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 5.3 and 5.4
+  inputs:
+    total_height: 18 m
+    vertical_load: 14000 kN
+    stiffness: 9000000.0 kN*m**2
+    storeys: 6
+  expect:
+    warnings:
+    - sway_counts
+    results:
+      utilization:
+        value: 1.18321596
+        unit: '1'
+        rel_tol: 1.0e-06
+      parameter:
+        value: 0.709929574
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stiffness:
+        value: 12600000.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      lean:
+        value: 0.0023570226
+        unit: rad
+        rel_tol: 1.0e-06
+      horizontal_force:
+        value: 32.9983165
+        unit: kN
+        rel_tol: 1.0e-06
+      top_offset:
+        value: 42.4264069
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1311-edge
+  title: Four storeys, just at the limit
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 5.3 and 5.4
+  inputs:
+    total_height: 12 m
+    vertical_load: 10000 kN
+    stiffness: 4000000.0 kN*m**2
+    storeys: 4
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      parameter:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_stiffness:
+        value: 4000000.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      lean:
+        value: 0.00288675135
+        unit: rad
+        rel_tol: 1.0e-06
+      horizontal_force:
+        value: 28.8675135
+        unit: kN
+        rel_tol: 1.0e-06
+      top_offset:
+        value: 34.6410162
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1311-half
+  title: Two and a half storeys
+  kind: reject
+  source: ''
+  inputs:
+    total_height: 8 m
+    vertical_load: 3000 kN
+    stiffness: 4e6 kN*m**2
+    storeys: 2.5
+  expect_error: out_of_scope

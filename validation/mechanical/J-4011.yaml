@@ -1,0 +1,230 @@
+calculation: mechanical/J-4011
+cases:
+- id: J-4011-V1
+  title: Wall in compression with two bars of 10 mm every 400 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 10.5.4 and 10.5.5
+  inputs:
+    shear_force: 350 kN
+    moment: 1700 kN*m
+    axial_force: 600 kN
+    axial: compression
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    bar_distance: 300 mm
+    strength: 6.0 MPa
+    horizontal_bars: 157 mm**2
+    bar_spacing: 400 mm
+    bar_strength: 360 MPa
+    web_share: 1.0
+    seismic_factor: 0.85
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 497.002986
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.704221121
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 173.841574
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 323.161412
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 1.7989418
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.535812922
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_bars:
+        value: 85.5822256
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4011-lifted
+  title: The same wall lifted by the earthquake
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 10.5.4 and 10.5.5
+  inputs:
+    shear_force: 250 kN
+    moment: 1200 kN*m
+    axial_force: 200 kN
+    axial: tension
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    bar_distance: 300 mm
+    strength: 6.0 MPa
+    horizontal_bars: 157 mm**2
+    bar_spacing: 400 mm
+    bar_strength: 360 MPa
+    web_share: 1.0
+    seismic_factor: 0.85
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 413.335035
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.60483622
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 90.1736231
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 323.161412
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 1.77777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.535812922
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_bars:
+        value: 77.6477025
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4011-flanged
+  title: 'Flanged wall with much axial force: the cap on the force counts'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 10.5.4 and 10.5.5
+  inputs:
+    shear_force: 420 kN
+    moment: 3000 kN*m
+    axial_force: 1500 kN
+    axial: compression
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    bar_distance: 300 mm
+    strength: 6.0 MPa
+    horizontal_bars: 157 mm**2
+    bar_spacing: 400 mm
+    bar_strength: 360 MPa
+    web_share: 0.7
+    seismic_factor: 0.85
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 447.603331
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.938330818
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 124.44192
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 323.161412
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 684.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.535812922
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_bars:
+        value: 143.589602
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4011-pulled
+  title: Tension takes away the masonry part, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 10.5.4 and 10.5.5
+  inputs:
+    shear_force: 400 kN
+    moment: 1200 kN*m
+    axial_force: 900 kN
+    axial: tension
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    bar_distance: 300 mm
+    strength: 6.0 MPa
+    horizontal_bars: 157 mm**2
+    bar_spacing: 400 mm
+    bar_strength: 360 MPa
+    web_share: 1.0
+    seismic_factor: 0.85
+  expect:
+    warnings:
+    - overloaded
+    results:
+      capacity:
+        value: 323.161412
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.23777155
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      bar_part:
+        value: 323.161412
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.535812922
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_bars:
+        value: 194.330133
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-4011-none
+  title: High tension and no bars
+  kind: reject
+  source: ''
+  inputs:
+    shear_force: 100 kN
+    moment: 500 kN*m
+    axial_force: 2000 kN
+    axial: tension
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    strength: 6 MPa
+    horizontal_bars: 0 mm**2
+    bar_spacing: 400 mm
+  expect_error: invalid_value

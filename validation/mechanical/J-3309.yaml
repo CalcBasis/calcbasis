@@ -1,0 +1,484 @@
+calculation: mechanical/J-3309
+cases:
+- id: J-3309-V1
+  title: Wall of a tank in bending
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4.10
+  inputs:
+    check: bending
+    depth: 400 mm
+    strength: 6.23 MPa
+    moment: 60 kN*m
+    tension_bars: 1005 mm**2
+    steel: HRB400
+    bar_distance: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      compression_depth:
+        value: 40.6516854
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 73.3628771
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 252.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.817852331
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3309-axial
+  title: Axial load, bars held
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4.4
+  inputs:
+    check: axial
+    depth: 400 mm
+    strength: 6.23 MPa
+    force: 1500 kN
+    height: 4 m
+    compression_bars: 785 mm**2
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 2445.29091
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.613423947
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3309-plain
+  title: Axial load without held bars
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4.4
+  inputs:
+    check: axial
+    depth: 300 mm
+    strength: 5.12 MPa
+    force: 900 kN
+    height: 3.6 m
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.874125874
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 1342.65734
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.6703125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3309-large
+  title: Bending with a small axial load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4.6, worked backwards
+    from a chosen depth in compression
+  inputs:
+    check: bending
+    depth: 400 mm
+    strength: 6.23 MPa
+    force: 200 kN
+    moment: 63.91037184606381 kN*m
+    height: 3 m
+    tension_bars: 1005 mm**2
+    steel: HRB400
+    bar_distance: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      compression_depth:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_capacity:
+        value: 369.74
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 118.151104
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bar_stress:
+        value: 252.0
+        unit: MPa
+        rel_tol: 0.0001
+      slenderness:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 328.091632
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.540920647
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: J-3309-small
+  title: Bending with a large axial load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4.6, worked backwards
+    from a chosen depth in compression
+  inputs:
+    check: bending
+    depth: 400 mm
+    strength: 6.23 MPa
+    force: 800 kN
+    moment: 67.40347860500013 kN*m
+    height: 3 m
+    tension_bars: 785 mm**2
+    compression_bars: 785 mm**2
+    steel: HRB400
+    bar_distance: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      compression_depth:
+        value: 230.0
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_capacity:
+        value: 1592.43226
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 134.169342
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bar_stress:
+        value: 48.7741935
+        unit: MPa
+        rel_tol: 0.0001
+      slenderness:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 92.794121
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.502376158
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: J-3309-near
+  title: Bars in compression near the edge
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4.6, worked backwards
+    from a chosen depth in compression
+  inputs:
+    check: bending
+    depth: 400 mm
+    strength: 6.23 MPa
+    force: 60 kN
+    moment: 26.070584965642524 kN*m
+    height: 3 m
+    tension_bars: 1257 mm**2
+    compression_bars: 628 mm**2
+    steel: HRB335
+    bar_distance: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      compression_depth:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_capacity:
+        value: 174.368663
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 75.7648842
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bar_stress:
+        value: 210.0
+        unit: MPa
+        rel_tol: 0.0001
+      slenderness:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 443.049522
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.344098526
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: J-3309-foot
+  title: Shear at the foot of a wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4.8
+  inputs:
+    check: shear
+    depth: 400 mm
+    strength: 6.23 MPa
+    force: 150 kN
+    shear_force: 70 kN
+    moment: 40 kN*m
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      span_ratio:
+        value: 1.84331797
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 623.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 108.076235
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.647690955
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3309-pull
+  title: Shear with tension, with bars
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4.8
+  inputs:
+    check: shear
+    depth: 400 mm
+    strength: 6.23 MPa
+    force: -50 kN
+    shear_force: 70 kN
+    moment: 30 kN*m
+    shear_bars: 157 mm**2
+    shear_bar_spacing: 200 mm
+    steel: HPB300
+  expect:
+    no_warnings: true
+    results:
+      span_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 623.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 157.574584
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.444234078
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3309-balanced
+  title: Bars right at the limit
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4.10
+  inputs:
+    check: bending
+    depth: 400 mm
+    strength: 5 MPa
+    moment: 100 kN*m
+    tension_bars: 3075.3968253968255 mm**2
+    steel: HRB400
+    bar_distance: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      compression_depth:
+        value: 155.0
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 180.1875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 252.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.554977454
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3309-face
+  title: Depth right at the change of the bar stress
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4.6, worked backwards
+    from a chosen depth in compression
+  inputs:
+    check: bending
+    depth: 400 mm
+    strength: 6.23 MPa
+    force: 300 kN
+    moment: 52.15812014644576 kN*m
+    height: 3 m
+    tension_bars: 785 mm**2
+    steel: HRB400
+    bar_distance: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      compression_depth:
+        value: 155.0
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_capacity:
+        value: 767.83
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 133.495231
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bar_stress:
+        value: 252.0
+        unit: MPa
+        rel_tol: 0.0001
+      slenderness:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 182.400173
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.390711486
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: J-3309-thin
+  title: Thin module
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4.10
+  inputs:
+    check: bending
+    depth: 240 mm
+    strength: 5.17 MPa
+    moment: 15 kN*m
+    tension_bars: 565 mm**2
+    steel: HRB400
+    bar_distance: 90 mm
+  expect:
+    warnings:
+    - thin_module
+    results:
+      compression_depth:
+        value: 27.5396518
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 19.3964522
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 252.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.773337302
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3309-over
+  title: Too much shear
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4.8
+  inputs:
+    check: shear
+    depth: 400 mm
+    strength: 6.23 MPa
+    force: 0 kN
+    shear_force: 200 kN
+    moment: 150 kN*m
+    steel: HRB400
+  expect:
+    warnings:
+    - overloaded
+    results:
+      span_ratio:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 623.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 74.8122053
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.67336057
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3309-many
+  title: Too many bars
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4
+  inputs:
+    check: bending
+    depth: 400 mm
+    strength: 5 MPa
+    moment: 60 kN*m
+    tension_bars: 4000 mm**2
+  expect_error: out_of_scope
+- id: J-3309-no_bars
+  title: Bending without bars
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4
+  inputs:
+    check: bending
+    depth: 400 mm
+    strength: 5 MPa
+    moment: 60 kN*m
+  expect_error: missing_input
+- id: J-3309-meet
+  title: Bars that pass each other
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4
+  inputs:
+    check: bending
+    depth: 180 mm
+    strength: 5 MPa
+    moment: 60 kN*m
+    tension_bars: 400 mm**2
+  expect_error: invalid_value
+- id: J-3309-pull_m
+  title: Bending with tension
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.4
+  inputs:
+    check: bending
+    depth: 400 mm
+    strength: 5 MPa
+    moment: 60 kN*m
+    tension_bars: 400 mm**2
+    force: -20 kN
+    height: 3 m
+  expect_error: out_of_scope

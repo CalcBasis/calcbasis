@@ -1,0 +1,225 @@
+calculation: mechanical/J-2302
+cases:
+- id: J-2302-V1
+  title: Infill wall on an upper floor, intensity 8
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine from CECS 281:2010, Appendix B
+  inputs:
+    support: four_edges
+    intensity: '8'
+    surface_weight: 3.2 kPa
+    level_ratio: 0.8
+    height: 3 m
+    length: 4 m
+    thickness: 200 mm
+    bed_strength: 0.05 MPa
+    toothed_strength: 0.09 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      seismic_load:
+        value: 1.29024
+        unit: kPa
+        rel_tol: 1.0e-06
+      characteristic_load:
+        value: 0.9216
+        unit: kPa
+        rel_tol: 1.0e-06
+      place_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      state_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.74374461
+        unit: '1'
+        rel_tol: 0.0001
+      upright_moment:
+        value: 0.774997603
+        unit: kN*m/m
+        rel_tol: 0.0001
+      sideways_moment:
+        value: 0.476531975
+        unit: kN*m/m
+        rel_tol: 0.0001
+      upright_utilization:
+        value: 1.74374461
+        unit: '1'
+        rel_tol: 0.0001
+      sideways_utilization:
+        value: 0.595664969
+        unit: '1'
+        rel_tol: 0.0001
+- id: J-2302-soft
+  title: Wall with a soft joint, intensity 7 (0.15 g)
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine from CECS 281:2010, Appendix B
+  inputs:
+    support: four_edges
+    intensity: 7_015g
+    surface_weight: 2.6 kPa
+    level_ratio: 0.5
+    flexible_joint: 'yes'
+    height: 3.4 m
+    length: 3.6 m
+    thickness: 190 mm
+    bed_strength: 0.06 MPa
+    toothed_strength: 0.08 MPa
+    seismic_factor: 1.3
+  expect:
+    no_warnings: true
+    results:
+      seismic_load:
+        value: 0.73008
+        unit: kPa
+        rel_tol: 1.0e-06
+      characteristic_load:
+        value: 0.5616
+        unit: kPa
+        rel_tol: 1.0e-06
+      place_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      state_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.823068961
+        unit: '1'
+        rel_tol: 0.0001
+      upright_moment:
+        value: 0.396170527
+        unit: kN*m/m
+        rel_tol: 0.0001
+      sideways_moment:
+        value: 0.359501054
+        unit: kN*m/m
+        rel_tol: 0.0001
+      upright_utilization:
+        value: 0.823068961
+        unit: '1'
+        rel_tol: 0.0001
+      sideways_utilization:
+        value: 0.560164384
+        unit: '1'
+        rel_tol: 0.0001
+- id: J-2302-parapet
+  title: Parapet on the roof, intensity 8 (0.30 g)
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine from CECS 281:2010, Appendix B
+  inputs:
+    support: cantilever
+    intensity: 8_030g
+    surface_weight: 5.0 kPa
+    level_ratio: 1.0
+    height: 1.2 m
+    thickness: 240 mm
+    bed_strength: 0.11 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      seismic_load:
+        value: 6.72
+        unit: kPa
+        rel_tol: 1.0e-06
+      characteristic_load:
+        value: 4.8
+        unit: kPa
+        rel_tol: 1.0e-06
+      place_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      state_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.43636364
+        unit: '1'
+        rel_tol: 1.0e-06
+      upright_moment:
+        value: 4.8384
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      upright_utilization:
+        value: 3.43636364
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2302-ground
+  title: 'Wall at ground level: factor 1 for the place'
+  kind: boundary
+  source: Worked out in Python apart from the engine from CECS 281:2010, Appendix B
+  inputs:
+    support: cantilever
+    intensity: '7'
+    surface_weight: 5.2 kPa
+    level_ratio: 0
+    height: 0.9 m
+    thickness: 240 mm
+    bed_strength: 0.14 MPa
+  expect:
+    no_warnings: true
+    results:
+      seismic_load:
+        value: 1.1648
+        unit: kPa
+        rel_tol: 1.0e-06
+      characteristic_load:
+        value: 0.832
+        unit: kPa
+        rel_tol: 1.0e-06
+      place_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      state_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.26325
+        unit: '1'
+        rel_tol: 1.0e-06
+      upright_moment:
+        value: 0.471744
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      upright_utilization:
+        value: 0.26325
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2302-length
+  title: Panel without its length
+  kind: reject
+  source: ''
+  inputs:
+    intensity: '7'
+    surface_weight: 3 kPa
+    level_ratio: 0.5
+    height: 3 m
+    thickness: 200 mm
+    bed_strength: 0.05 MPa
+    support: four_edges
+  expect_error: missing_input
+- id: J-2302-soft_parapet
+  title: Parapet on a soft joint
+  kind: reject
+  source: ''
+  inputs:
+    intensity: '7'
+    surface_weight: 3 kPa
+    level_ratio: 0.5
+    height: 3 m
+    thickness: 200 mm
+    bed_strength: 0.05 MPa
+    support: cantilever
+    flexible_joint: 'yes'
+  expect_error: invalid_value

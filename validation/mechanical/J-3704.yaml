@@ -1,0 +1,332 @@
+calculation: mechanical/J-3704
+cases:
+- id: J-3704-V1
+  title: Three hinges with load on the left half
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine: statics, and for two hinges the integral of M·y/I along the
+    arch'
+  inputs:
+    hinges: three
+    span: 20 m
+    rise: 4 m
+    load: 10 kN/m
+    loaded_length: 10 m
+    section: 5 m
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 62.5
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_sagging:
+        value: 62.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_hogging:
+        value: -62.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      sagging_position:
+        value: 5.0
+        unit: m
+        rel_tol: 0.0002
+      hogging_position:
+        value: 15.0
+        unit: m
+        rel_tol: 0.0002
+      section_moment:
+        value: 62.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      section_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      section_axial:
+        value: 67.3145601
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3704-two_half
+  title: Two hinges with load on the left half
+  kind: cross_check
+  source: 'Worked out in Python apart from the engine: statics, and for two hinges the integral of M·y/I along the
+    arch'
+  inputs:
+    hinges: two
+    span: 20 m
+    rise: 4 m
+    load: 10 kN/m
+    loaded_length: 10 m
+    section: 15 m
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 62.5
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_sagging:
+        value: 62.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_hogging:
+        value: -62.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      sagging_position:
+        value: 5.0
+        unit: m
+        rel_tol: 0.0002
+      hogging_position:
+        value: 15.0
+        unit: m
+        rel_tol: 0.0002
+      section_moment:
+        value: -62.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      section_shear:
+        value: 3.55271368e-15
+        unit: kN
+        abs_tol: 1.0e-06
+      section_axial:
+        value: 67.3145601
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3704-point
+  title: Two hinges with a point load at a quarter
+  kind: cross_check
+  source: 'Worked out in Python apart from the engine: statics, and for two hinges the integral of M·y/I along the
+    arch'
+  inputs:
+    hinges: two
+    span: 24 m
+    rise: 5 m
+    point_load: 80 kN
+    point_position: 6 m
+    section: 6 m
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 53.4375
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_sagging:
+        value: 159.609375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_hogging:
+        value: -81.0822368
+        unit: kN*m
+        rel_tol: 1.0e-06
+      sagging_position:
+        value: 6.0
+        unit: m
+        rel_tol: 0.0002
+      hogging_position:
+        value: 17.3892
+        unit: m
+        rel_tol: 0.0002
+      section_moment:
+        value: 159.609375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      section_shear:
+        value: 34.8317308
+        unit: kN
+        rel_tol: 1.0e-06
+      section_axial:
+        value: 72.4038462
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3704-both
+  title: Two hinges with both loads
+  kind: cross_check
+  source: 'Worked out in Python apart from the engine: statics, and for two hinges the integral of M·y/I along the
+    arch'
+  inputs:
+    hinges: two
+    span: 30 m
+    rise: 6 m
+    load: 6 kN/m
+    loaded_length: 12 m
+    point_load: 40 kN
+    point_position: 18 m
+    section: 8 m
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 76.152
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 73.6
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 38.4
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_sagging:
+        value: 41.4590795
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_hogging:
+        value: -62.4436734
+        unit: kN*m
+        rel_tol: 1.0e-06
+      sagging_position:
+        value: 6.54
+        unit: m
+        rel_tol: 0.0002
+      hogging_position:
+        value: 24.4545
+        unit: m
+        rel_tol: 0.0002
+      section_moment:
+        value: 39.3932799
+        unit: kN*m
+        rel_tol: 1.0e-06
+      section_shear:
+        value: -2.65133644
+        unit: kN
+        rel_tol: 1.0e-06
+      section_axial:
+        value: 80.2960617
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3704-three_point
+  title: Three hinges with a point load
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine: statics, and for two hinges the integral of M·y/I along the
+    arch'
+  inputs:
+    hinges: three
+    span: 16 m
+    rise: 3 m
+    point_load: 50 kN
+    point_position: 4 m
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 33.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 37.5
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 12.5
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_sagging:
+        value: 75.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_hogging:
+        value: -25.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      sagging_position:
+        value: 4.0
+        unit: m
+        rel_tol: 0.0002
+      hogging_position:
+        value: 12.0
+        unit: m
+        rel_tol: 0.0002
+- id: J-3704-full
+  title: 'Even load on the whole span: no bending'
+  kind: boundary
+  source: 'Worked out in Python apart from the engine: statics, and for two hinges the integral of M·y/I along the
+    arch'
+  inputs:
+    hinges: three
+    span: 20 m
+    rise: 4 m
+    load: 10 kN/m
+    section: 5 m
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 125.0
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_sagging:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      largest_hogging:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      section_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      section_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      section_axial:
+        value: 134.62912
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-3704-none
+  title: No load
+  kind: reject
+  source: ''
+  inputs:
+    hinges: two
+    span: 20 m
+    rise: 4 m
+  expect_error: missing_input
+- id: J-3704-off
+  title: Load outside of the arch
+  kind: reject
+  source: ''
+  inputs:
+    hinges: two
+    span: 20 m
+    rise: 4 m
+    point_load: 10 kN
+    point_position: 21 m
+  expect_error: invalid_value

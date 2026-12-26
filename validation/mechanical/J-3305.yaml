@@ -1,0 +1,173 @@
+calculation: mechanical/J-3305
+cases:
+- id: J-3305-V1
+  title: Beam of 190 mm by 600 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.3.2, and the
+    equilibrium of the section
+  inputs:
+    shear_force: 70 kN
+    moment: 40 kN*m
+    width: 190 mm
+    depth: 600 mm
+    bar_distance: 70 mm
+    strength: 6.0 MPa
+    grade: HRB400
+    bar_area: 308 mm**2
+    stirrup_area: 101 mm**2
+    stirrup_spacing: 200 mm
+    stirrup_strength: 270 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.749426728
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 115.430589
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 151.05
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 53.3741305
+        unit: kN*m
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 97.2631579
+        unit: mm
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 43.165089
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_part:
+        value: 72.2655
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.535812922
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-3305-bend
+  title: Bending governs
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.3.2, and the
+    equilibrium of the section
+  inputs:
+    shear_force: 30 kN
+    moment: 50 kN*m
+    width: 190 mm
+    depth: 600 mm
+    bar_distance: 70 mm
+    strength: 6.0 MPa
+    grade: HRB400
+    bar_area: 308 mm**2
+    stirrup_area: 101 mm**2
+    stirrup_spacing: 200 mm
+    stirrup_strength: 270 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.93678341
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 115.430589
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 151.05
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 53.3741305
+        unit: kN*m
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 97.2631579
+        unit: mm
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 43.165089
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_part:
+        value: 72.2655
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.535812922
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-3305-limit
+  title: 'Many stirrups: the section governs, overloaded'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.3.2, and the
+    equilibrium of the section
+  inputs:
+    shear_force: 200 kN
+    moment: 20 kN*m
+    width: 190 mm
+    depth: 600 mm
+    bar_distance: 70 mm
+    strength: 4.0 MPa
+    grade: HRB400
+    bar_area: 308 mm**2
+    stirrup_area: 157 mm**2
+    stirrup_spacing: 100 mm
+    stirrup_strength: 360 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.98609732
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 334.092828
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 100.7
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 50.6779958
+        unit: kN*m
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 145.894737
+        unit: mm
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 34.5368281
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_part:
+        value: 299.556
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.428709385
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-3305-bars
+  title: More bars than the masonry can balance
+  kind: reject
+  source: ''
+  inputs:
+    shear_force: 50 kN
+    moment: 50 kN*m
+    width: 190 mm
+    depth: 600 mm
+    strength: 4 MPa
+    bar_area: 800 mm**2
+    stirrup_area: 101 mm**2
+    stirrup_spacing: 200 mm
+  expect_error: out_of_scope

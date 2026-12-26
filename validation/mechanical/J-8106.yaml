@@ -1,0 +1,212 @@
+calculation: mechanical/J-8106
+cases:
+- id: J-8106-V1
+  title: Top chord of 150 by 200 mm with purlins between the joints
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 7.5.5, 7.5.6
+    and Table 4.3.17
+  inputs:
+    member: top_chord
+    panel_length: 2.5 m
+    lateral_distance: 1.25 m
+    depth: 200 mm
+    width: 150 mm
+    dead_load: 2.4 kN/m
+    live_load: 3.0 kN/m
+  expect:
+    no_warnings: true
+    results:
+      in_plane_length:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 1.25
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 43.3012702
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.360843918
+        unit: '1'
+        rel_tol: 1.0e-06
+      midspan_moment:
+        value: 4.21875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_moment:
+        value: -3.375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_load:
+        value: 13.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8106-log
+  title: Log chord with loads at the joints
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 7.5.5, 7.5.6
+    and Table 4.3.17
+  inputs:
+    member: top_chord
+    panel_length: 2.8 m
+    lateral_distance: 2.8 m
+    section: log
+    depth: 180 mm
+  expect:
+    no_warnings: true
+    results:
+      in_plane_length:
+        value: 2.8
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 2.8
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 62.2222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.518518519
+        unit: '1'
+        rel_tol: 1.0e-06
+      midspan_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      joint_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      joint_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: J-8106-web
+  title: Web member of 100 by 100 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 7.5.5, 7.5.6
+    and Table 4.3.17
+  inputs:
+    member: web
+    panel_length: 3.0 m
+    depth: 100 mm
+    width: 100 mm
+    importance: other
+  expect:
+    no_warnings: true
+    results:
+      in_plane_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 103.923048
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.692820323
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8106-limit
+  title: Log at the limit of 120
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 7.5.5, 7.5.6
+    and Table 4.3.17
+  inputs:
+    member: bottom_chord
+    panel_length: 3.0 m
+    lateral_distance: 3.6 m
+    section: log
+    depth: 120 mm
+  expect:
+    no_warnings: true
+    results:
+      in_plane_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8106-slender
+  title: Chord held too far apart
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 7.5.5, 7.5.6
+    and Table 4.3.17
+  inputs:
+    member: top_chord
+    panel_length: 2.0 m
+    lateral_distance: 3.2 m
+    depth: 160 mm
+    width: 80 mm
+    dead_load: 1 kN/m
+    live_load: 1 kN/m
+  expect:
+    warnings:
+    - too_slender
+    results:
+      in_plane_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 3.2
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 138.564065
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.15470054
+        unit: '1'
+        rel_tol: 1.0e-06
+      midspan_moment:
+        value: 1.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_moment:
+        value: -0.8
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_load:
+        value: 4.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8106-no_side
+  title: Chord without its side supports
+  kind: reject
+  source: ''
+  inputs:
+    member: top_chord
+    panel_length: 2 m
+    depth: 200 mm
+    width: 100 mm
+  expect_error: missing_input
+- id: J-8106-no_width
+  title: Rectangle without a width
+  kind: reject
+  source: ''
+  inputs:
+    member: web
+    panel_length: 2 m
+    depth: 100 mm
+  expect_error: missing_input

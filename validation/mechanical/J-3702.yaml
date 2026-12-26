@@ -1,0 +1,266 @@
+calculation: mechanical/J-3702
+cases:
+- id: J-3702-V1
+  title: Flat arch of 1.2 m at the end of a wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine from the equilibrium of half the arch and of the pier
+  inputs:
+    span: 1.2 m
+    depth: 240 mm
+    width: 240 mm
+    load: 8 kN/m
+    pier_length: 1.5 m
+    pier_height: 2.1 m
+    pier_load: 110 kN
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 18.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction:
+        value: 4.8
+        unit: kN
+        rel_tol: 1.0e-06
+      crown_stress:
+        value: 0.625
+        unit: MPa
+        rel_tol: 1.0e-06
+      springing_force:
+        value: 18.6290096
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      overturning_safety:
+        value: 2.27777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 3.82666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      pier_eccentricity:
+        value: 0.329268293
+        unit: m
+        rel_tol: 1.0e-06
+      pier_stress:
+        value: 0.757938808
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-3702-segment
+  title: Segmental arch with a heavy pier
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine from the equilibrium of half the arch and of the pier
+  inputs:
+    span: 2.0 m
+    depth: 250 mm
+    width: 240 mm
+    rise: 250 mm
+    load: 12 kN/m
+    pier_length: 1.8 m
+    pier_height: 2.4 m
+    pier_load: 120 kN
+    friction: 0.7
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 18.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+      crown_stress:
+        value: 0.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      springing_force:
+        value: 21.6333077
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 333.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      overturning_safety:
+        value: 2.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 5.13333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      pier_eccentricity:
+        value: 0.327272727
+        unit: m
+        rel_tol: 1.0e-06
+      pier_stress:
+        value: 0.64021164
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-3702-weak
+  title: Flat arch on a slim end pier
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine from the equilibrium of half the arch and of the pier
+  inputs:
+    span: 1.5 m
+    depth: 240 mm
+    width: 240 mm
+    load: 10 kN/m
+    pier_length: 0.6 m
+    pier_height: 2.2 m
+    pier_load: 20 kN
+  expect:
+    warnings:
+    - slides
+    - overturns
+    results:
+      thrust:
+        value: 35.15625
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction:
+        value: 7.5
+        unit: kN
+        rel_tol: 1.0e-06
+      crown_stress:
+        value: 1.22070312
+        unit: MPa
+        rel_tol: 1.0e-06
+      springing_force:
+        value: 35.9473492
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      overturning_safety:
+        value: 0.106666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 0.469333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      pier_eccentricity:
+        value: 2.8125
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3702-middle
+  title: Pier between two equal arches
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine from the equilibrium of half the arch and of the pier
+  inputs:
+    span: 1.8 m
+    depth: 240 mm
+    width: 365 mm
+    rise: 150 mm
+    load: 15 kN/m
+    pier_length: 0.6 m
+    pier_height: 2.2 m
+    pier_load: 50 kN
+    opposite_arch: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 26.4130435
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction:
+        value: 13.5
+        unit: kN
+        rel_tol: 1.0e-06
+      crown_stress:
+        value: 0.603037522
+        unit: MPa
+        rel_tol: 1.0e-06
+      springing_force:
+        value: 29.6630893
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 230.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pier_eccentricity:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      pier_stress:
+        value: 0.289954338
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-3702-core
+  title: Resultant exactly at the edge of the middle third
+  kind: boundary
+  source: Worked out in Python apart from the engine from the equilibrium of half the arch and of the pier
+  inputs:
+    span: 1.2 m
+    depth: 240 mm
+    width: 240 mm
+    load: 8 kN/m
+    pier_length: 1.2 m
+    pier_height: 2.0 m
+    pier_load: 85.2 kN
+  expect:
+    warnings:
+    - overturns
+    results:
+      thrust:
+        value: 18.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction:
+        value: 4.8
+        unit: kN
+        rel_tol: 1.0e-06
+      crown_stress:
+        value: 0.625
+        unit: MPa
+        rel_tol: 1.0e-06
+      springing_force:
+        value: 18.6290096
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      overturning_safety:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pier_eccentricity:
+        value: 0.4
+        unit: m
+        rel_tol: 1.0e-06
+      pier_stress:
+        value: 1.25
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-3702-rise
+  title: Rise above half the span
+  kind: reject
+  source: ''
+  inputs:
+    span: 1 m
+    depth: 240 mm
+    width: 240 mm
+    rise: 600 mm
+    load: 8 kN/m
+    pier_length: 1 m
+    pier_height: 2 m
+    pier_load: 50 kN
+  expect_error: invalid_value

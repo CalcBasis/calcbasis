@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import EC_DESIGN_STRENGTH, en1996, missing
+from ._common import EC_DESIGN_STRENGTH, EC_SCOPE, en1996, missing
 
 CALC_ID = "mechanical/J-1307"
 
@@ -245,7 +245,7 @@ register(
             "The floors rest on the full thickness of the wall.",
         ),
         limitations=(
-            "EC_SCOPE",
+            EC_SCOPE,
             "Not for timber floors on joists.",
             "A floor on part of the thickness has its own equations in Annex C, (6); they are not used here.",
             "Annex C is informative; your National Annex may replace it.",

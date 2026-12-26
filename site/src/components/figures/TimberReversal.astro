@@ -1,0 +1,15 @@
+---
+/** Force in a joint that changes sign over time. Slots: T (largest tension), C (largest compression). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 206" role="img" aria-label="A curve of force over time swings above and below a zero line. Beside it a member is pulled and pushed at a bolted joint.">
+  <Defs />
+  <path d="M40 120 H260" fill="none" stroke="#14232b" stroke-width="2" /><path d="M40 120 C60 40 80 40 95 120 S130 185 150 120 S190 60 205 120 S240 170 255 120" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  <rect x="300" y="100" width="130" height="40" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M304 114 H426 M304 128 H426" fill="none" stroke="#c39a5b" stroke-width="1" /><circle cx="326" cy="120" r="7" fill="#c3ccd1" stroke="#14232b" stroke-width="2" /><circle cx="356" cy="120" r="7" fill="#c3ccd1" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="400" y1="84" x2="444" y2="84" marker-end="url(#ah)" /><line x1="444" y1="156" x2="400" y2="156" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="68" y1="60" x2="68" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="122" y1="120" x2="122" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.T} x={58} y={40} anchor="middle" /><Sym s={l.C} x={122} y={192} anchor="middle" /></g>
+  <g class="note"><text x="264" y="124">time</text><text x="422" y="72" text-anchor="middle">tension</text><text x="422" y="178" text-anchor="middle">compression</text></g>
+</svg>

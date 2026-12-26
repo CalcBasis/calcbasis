@@ -1,0 +1,282 @@
+calculation: mechanical/J-4201
+cases:
+- id: J-4201-V1
+  title: Plain wall beside a door
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 9.3 and 9.5.1,
+    Tables 9.1 and 9.2
+  inputs:
+    masonry: plain
+    ground_acceleration: 0.12
+    effective_thickness: 240 mm
+    effective_height: 2.6 m
+    wall_length: 1.2 m
+    opening_height: 2.1 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      behaviour_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.8333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_length_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 0.571428571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4201-confined
+  title: Confined masonry in an irregular building
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 9.3 and 9.5.1,
+    Tables 9.1 and 9.2
+  inputs:
+    masonry: confined
+    ground_acceleration: 0.25
+    effective_thickness: 250 mm
+    effective_height: 2.8 m
+    wall_length: 1.0 m
+    opening_height: 2.2 m
+    regular: 'no'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-06
+      behaviour_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 11.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_slenderness:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_length_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 0.454545455
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4201-strong
+  title: Reinforced masonry with a national factor
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 9.3 and 9.5.1,
+    Tables 9.1 and 9.2
+  inputs:
+    masonry: reinforced
+    ground_acceleration: 0.3
+    effective_thickness: 240 mm
+    effective_height: 3.0 m
+    wall_length: 0.6 m
+    opening_height: 1.2 m
+    national_factor: 3.0
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      behaviour_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_slenderness:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_length_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      length_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4201-low
+  title: Wall of 175 mm to EN 1996 in low seismicity
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 9.3 and 9.5.1,
+    Tables 9.1 and 9.2
+  inputs:
+    masonry: plain_en1996
+    ground_acceleration: 0.05
+    effective_thickness: 175 mm
+    effective_height: 2.5 m
+    wall_length: 1.5 m
+    low_seismicity: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.971428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      behaviour_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 170.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 14.2857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_slenderness:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_length_ratio:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4201-short
+  title: Short pier of stone
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 9.3 and 9.5.1,
+    Tables 9.1 and 9.2
+  inputs:
+    masonry: plain
+    ground_acceleration: 0.1
+    effective_thickness: 400 mm
+    effective_height: 2.8 m
+    wall_length: 0.8 m
+    opening_height: 2.1 m
+    units: natural_stone
+  expect:
+    warnings:
+    - secondary_wall
+    results:
+      utilization:
+        value: 1.3125
+        unit: '1'
+        rel_tol: 1.0e-06
+      behaviour_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_slenderness:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_length_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 0.380952381
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4201-limit
+  title: Thickness, slenderness and acceleration at their limits
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1998-1:2004, 9.3 and 9.5.1,
+    Tables 9.1 and 9.2
+  inputs:
+    masonry: plain
+    ground_acceleration: 0.2
+    effective_thickness: 240 mm
+    effective_height: 2.88 m
+    wall_length: 0.84 m
+    opening_height: 2.1 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      behaviour_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_length_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4201-strong_quake
+  title: Plain masonry above 0.20 g
+  kind: reject
+  source: ''
+  inputs:
+    effective_thickness: 240 mm
+    effective_height: 2.6 m
+    wall_length: 1.2 m
+    masonry: plain
+    ground_acceleration: 0.21
+  expect_error: out_of_scope
+- id: J-4201-en1996
+  title: Masonry to EN 1996 alone outside of low seismicity
+  kind: reject
+  source: ''
+  inputs:
+    effective_thickness: 240 mm
+    effective_height: 2.6 m
+    wall_length: 1.2 m
+    masonry: plain_en1996
+    ground_acceleration: 0.1
+  expect_error: out_of_scope
