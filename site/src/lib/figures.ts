@@ -50,6 +50,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'flame-plume' | 'smoke-vent-test' | 'smoke-inlet-pair' | 'hot-layer-plume' | 'smoke-backflow' | 'leaky-room' | 'gaps-in-series' | 'stack-effect-shaft' | 'fire-room-pressure' | 'smoke-zone-vent' | 'smoke-purge-curve' | 'elevator-piston'
   | 'smoke-layer-room' | 'atrium-spill-plume' | 'fire-growth-curve' | 'smoke-inlet-depth' | 'smoke-zones-system' | 'pressurised-stair' | 'door-against-pressure'
   | 'summer-day' | 'degree-day-year' | 'room-loads' | 'tall-house-gaps' | 'loads-by-hour'
   | 'ventilated-room' | 'workshop-balance' | 'stack-hall' | 'cross-ventilation' | 'refrigerant-room' | 'garage-ventilation' | 'kitchen-hood' | 'clean-room' | 'leakage-curve'
@@ -3754,6 +3755,96 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'door-against-pressure', title: 'Door seen from above',
     labels: { W: 'W_m', d: 'd_m', F: 'F_p', p: 'p_d', Mc: 'M_c' },
     caption: 'The push acts at the handle, the pressure in the middle of the leaf.',
+  },
+  'mechanical/N-4006': {
+    figure: 'flame-plume', title: 'Flames of a fire and the virtual origin of its plume',
+    labels: { Q: 'Q', D: 'D', zf: 'z_f', z0: 'z_0' },
+    caption: 'The virtual origin lies below the fire for wide fires and above its base for small, intense ones.',
+  },
+  'mechanical/N-4007': {
+    figure: 'flame-plume', title: 'State of the plume at one height',
+    labels: { Q: 'Q', z: 'z', z0: 'z_0', Dp: 'D_p', tc: 't_c', M: 'M' },
+    caption: 'The axis is warmer than the mean of the plume.',
+  },
+  'mechanical/N-4106': {
+    figure: 'smoke-vent-test', title: 'Test of a smoke vent',
+    labels: { M: 'M_i', Av: 'A_v', dp: 'Δ p_i', rho: 'ρ_0' },
+    caption: 'The fan sets the pressure, and the flow through the open vent is measured.',
+  },
+  'mechanical/N-4109': {
+    figure: 'smoke-inlet-pair', title: 'Two inlets of one smoke zone',
+    labels: { S: 'S_m', Vi: 'V_i', V: 'V' },
+    caption: 'The distance is measured from edge to edge.',
+  },
+  'mechanical/N-4110': {
+    figure: 'smoke-layer-room', title: 'A high space that fills with smoke',
+    labels: { Q: 'Q', Hq: 'z', H: 'H', Af: 'A' },
+    caption: 'Without an exhaust the layer grows down towards the floor.',
+  },
+  'mechanical/N-4111': {
+    figure: 'smoke-layer-room', title: 'Exhaust that holds the smoke layer at one height',
+    labels: { Q: 'Q', Z: 'z', M: 'M', V: 'V', ts: 't_p', t0: 't_0' },
+    caption: 'In steady state the fans remove as much smoke as the plume brings.',
+  },
+  'mechanical/N-4112': {
+    figure: 'hot-layer-plume', title: 'A plume that stops below hot air',
+    labels: { Q: 'Q', th: 't_h', zh: 'z_h', tp: 't_p', t0: 't_0', Hb: 'H_b' },
+    caption: 'The broken red line is the beam of a smoke detector below the hot air.',
+  },
+  'mechanical/N-4113': {
+    figure: 'smoke-backflow', title: 'Air against smoke in an opening',
+    labels: { Q: 'Q', v: 'v', H: 'H', tf: 't_f', t0: 't_0' },
+    caption: 'If the air is too slow, smoke creeps out along the ceiling.',
+  },
+  'mechanical/N-4114': {
+    figure: 'smoke-layer-room', title: 'Smoke zone of a garage',
+    labels: { V: 'V_z', H: 'H_n', Af: 'A_f' },
+    caption: 'A zone may have at most 2000 m².',
+  },
+  'mechanical/N-4204': {
+    figure: 'door-against-pressure', title: 'Door seen from above',
+    labels: { W: 'W', d: 'd', F: 'F', p: 'Δ p', Mc: 'F_c' },
+    caption: 'The push acts at the knob, the pressure in the middle of the leaf.',
+  },
+  'mechanical/N-4205': {
+    figure: 'leaky-room', title: 'A room under pressure and its leaks',
+    labels: { Ls: 'L_s', dp: 'Δ p', L: 'L', A: 'A_j', v: 'v', r: 'r_j' },
+    caption: 'Doors leak along their edges, walls through many fine gaps.',
+  },
+  'mechanical/N-4206': {
+    figure: 'gaps-in-series', title: 'Three barriers with their gaps',
+    labels: { L: 'L', dp: 'Δ p', A1: 'A_j' },
+    caption: 'The barrier with the smallest area takes the largest share of the pressure.',
+  },
+  'mechanical/N-4207': {
+    figure: 'stack-effect-shaft', title: 'Pressure of a warm shaft in winter',
+    labels: { H: 'H', Hn: 'H_n', dpa: 'Δ p_a', dpb: 'Δ p_b', to: 't_o', ts: 't_s', Aa: 'A_a', Ab: 'A_b' },
+    caption: 'In summer, with a cool shaft, all flows turn around.',
+  },
+  'mechanical/N-4208': {
+    figure: 'fire-room-pressure', title: 'A room on fire and its neutral plane',
+    labels: { tf: 't_f', t0: 't_0', h: 'h', dpb: 'Δ p_b', Vs: 'V_s', Vi: 'V_i' },
+    caption: 'The gas that leaves has a much larger volume than the air that enters.',
+  },
+  'mechanical/N-4209': {
+    figure: 'pressurised-stair', title: 'A stair with supply air',
+    labels: { L: 'L', Hs: 'H', A: 'A_sb' },
+    caption: 'This calculation holds for closed doors. Open doors take far more air: see mechanical/N-4201.',
+  },
+  'mechanical/N-4210': {
+    figure: 'smoke-zone-vent', title: 'The storey on fire is vented',
+    labels: { dpo: 'Δ p_bo', dpf: 'Δ p_bf', Av: 'A_v', Ae: 'A_e', L: 'L_v' },
+    caption: 'Air flows from the other storeys into the one on fire and keeps the smoke there.',
+  },
+  'mechanical/N-4211': {
+    figure: 'smoke-purge-curve', title: 'Smoke that is left over time',
+    labels: { c0: 'c_0', c: 'c', t: 't', n: 'n' },
+    caption: 'The curve holds when the smoke is well mixed with the air of the room.',
+  },
+  'mechanical/N-4212': {
+    figure: 'elevator-piston', title: 'A car that moves up, away from the floor on fire',
+    labels: { v: 'v', As: 'A_s', Aa: 'A_a', Ars: 'A_rs', Air: 'A_ir', Aio: 'A_io', dpr: 'Δ p_ri', dps: 'Δ p_so' },
+    caption: 'Without a lobby the shaft door is the only barrier between shaft and building.',
   },
   'mechanical/N-5001': {
     figure: 'supply-line', title: 'From supply air to room air',

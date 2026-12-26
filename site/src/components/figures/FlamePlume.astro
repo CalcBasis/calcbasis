@@ -1,0 +1,15 @@
+---
+/** A fire, its flames and the plume above them with the virtual origin. Slots: Q, D (fire width), zf (flame height), z0 (virtual origin), z (height), Dp (plume width), tc (axis), M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 330" role="img" aria-label="The plume widens as it rises, as if it came from a point near the fire.">
+  <Defs />
+
+  <path d="M190 262 L150 40 H310 L270 262 Z" fill="#cfd4d7" /><path d="M192 262 L226 310 L268 262" stroke-dasharray="4 4" fill="none" /><path d="M20 262 H440" stroke="#14232b" stroke-width="2" /><rect x="180" y="252" width="100" height="10" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><path d="M196 252 Q184 210 213 189 Q217 210 226 206 Q217 164 243 139 Q238 181 259 193 Q276 223 259 252 Z" fill="#e8743b" stroke="#b93a0a" stroke-width="1.5" /><path d="M184 252 Q178 232 192 222 Q194 232 198 230 Q194 210 206 198 Q204 218 214 224 Q222 238 214 252 Z" fill="#e8743b" stroke="#b93a0a" stroke-width="1.5" /><path d="M244 252 Q238 232 252 222 Q254 232 258 230 Q254 210 266 198 Q264 218 274 224 Q282 238 274 252 Z" fill="#e8743b" stroke="#b93a0a" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="128" x2="230" y2="56" marker-end="url(#af)" /><line x1="184" y1="120" x2="176" y2="78" marker-end="url(#af)" /><line x1="276" y1="120" x2="284" y2="78" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="110" y1="190" x2="160" y2="184" marker-end="url(#ah)" /><line x1="350" y1="190" x2="300" y2="184" marker-end="url(#ah)" /></g><circle cx="229" cy="308" r="4" fill="#14232b" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.zf && <g><line x1="262" y1="138" x2="396" y2="138" stroke-dasharray="4 4" /><line x1="386" y1="140" x2="386" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.z0 && <g><line x1="236" y1="308" x2="396" y2="308" stroke-dasharray="4 4" /><line x1="386" y1="264" x2="386" y2="306" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.z && <g><line x1="60" y1="40" x2="146" y2="40" stroke-dasharray="4 4" /><line x1="70" y1="42" x2="70" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Dp && <g><line x1="152" y1="28" x2="308" y2="28" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.D && <g><line x1="182" y1="276" x2="278" y2="276" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.Q} x={316} y={250} anchor="middle" /><Sym s={l.D} x={166} y={281} anchor="end" /><Sym s={l.zf} x={394} y={190} /><Sym s={l.z0} x={394} y={290} /><Sym s={l.z} x={62} y={150} anchor="end" /><Sym s={l.Dp} x={230} y={20} anchor="middle" /><Sym s={l.tc} x={240} y={96} /><Sym s={l.M} x={120} y={120} anchor="middle" /></g>
+</svg>

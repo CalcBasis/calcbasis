@@ -1,0 +1,92 @@
+calculation: mechanical/N-4109
+cases:
+- id: N-4109-V1
+  title: Four inlets for 57600 m³/h
+  kind: hand_calculation
+  source: '4 m³/s each: 0.9·2 = 1.8 m.'
+  inputs:
+    exhaust_flow: 57600 m**3/h
+    inlets: 4
+  expect:
+    no_warnings: true
+    results:
+      minimum_spacing:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+      inlet_flow:
+        value: 14400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4109-V2
+  title: Checked distance
+  kind: hand_calculation
+  source: 3600·(3/0.9)² = 40000 m³/h.
+  inputs:
+    exhaust_flow: 30000 m**3/h
+    inlets: 3
+    spacing: 3 m
+  expect:
+    no_warnings: true
+    results:
+      minimum_spacing:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 40000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4109-B1
+  title: Exactly the least distance
+  kind: boundary
+  source: No warning.
+  inputs:
+    exhaust_flow: 57600 m**3/h
+    inlets: 4
+    spacing: 1.8 m
+  expect:
+    results:
+      largest_flow:
+        value: 14400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-4109-P1
+  title: Too close
+  kind: hand_calculation
+  source: 1 m instead of 1.8 m.
+  inputs:
+    exhaust_flow: 57600 m**3/h
+    inlets: 4
+    spacing: 1 m
+  expect:
+    warnings:
+    - too_close
+    results:
+      minimum_spacing:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4109-P2
+  title: One inlet
+  kind: hand_calculation
+  source: No neighbour.
+  inputs:
+    exhaust_flow: 14400 m**3/h
+    inlets: 1
+  expect:
+    warnings:
+    - single_inlet
+    results:
+      minimum_spacing:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4109-R1
+  title: Half an inlet
+  kind: reject
+  source: The number must be whole.
+  inputs:
+    exhaust_flow: 14400 m**3/h
+    inlets: 1.5
+  expect_error: out_of_scope

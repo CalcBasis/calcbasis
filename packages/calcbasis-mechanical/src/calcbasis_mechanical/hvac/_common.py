@@ -214,9 +214,10 @@ NBS_141 = Source(
     publisher="National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
     year=1983,
     license_status="public_domain",
-    section="Chapter 2, equation 2.5",
+    section="Chapters 2, 4 and 6",
     url="https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
-    note="Read for the flow through an opening and its coefficient of 0.6 to 0.7.",
+    note="Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective "
+    "areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases.",
 )
 
 
@@ -262,9 +263,44 @@ NISTIR_5516 = Source(
     publisher="US National Institute of Standards and Technology",
     year=1994,
     license_status="public_domain",
-    section="Design fires, table 2",
+    section="Chapters 2, 4, 5, 6 and 9, tables 2 and 4",
     url="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5516.pdf",
-    note="Read for fires that grow with the square of time and their growth time.",
+    note="Read for growing fires, the plume equations of Heskestad, smoke filling, exhaust, stratification and air "
+    "flow against smoke. It gives the equations of NFPA 92B (1991).",
+)
+
+
+NISTIR_4551 = Source(
+    title="NISTIR 4551, Design of smoke management systems for buildings",
+    publisher="US National Institute of Standards and Technology (J. H. Klote and J. A. Milke)",
+    year=1991,
+    license_status="public_domain",
+    section="Chapters 3 and 8",
+    url="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir4551.pdf",
+    note="Read for the neutral plane, the pressures of moving elevator cars and the worked examples, which are used as "
+    "verification cases.",
+)
+GB_50067 = _chinese(
+    "GB 50067-2014 Code for fire protection design of garage, motor repair shop and parking area "
+    "(汽车库、修车库、停车场设计防火规范)",
+    2014,
+    "Clauses 8.2.2, 8.2.5, 8.2.9 and 8.2.10",
+    "jianzhu/262632c1.html",
+    "Read there with the explanations. The least exhaust flows rise by 1500 m³/h for each metre of height.",
+)
+CECS_884 = _chinese(
+    "T/CECS 884-2021 Technical specification for natural smoke exhaust ventilators (自然排烟窗技术规程)",
+    2021,
+    "Clauses 3.0.6, 3.0.18 and annex A",
+    "xiaofang/3ccac0a7b2.html",
+    "Read there for the test of the vent and its coefficient.",
+)
+SHANGHAI_88 = _chinese(
+    "DG/J08-88-2021 Shanghai standard for smoke management systems in buildings (上海市建筑防排烟系统设计标准)",
+    2021,
+    "Clause 5.2.15",
+    "xiaofang/9cb427665c.html",
+    "Read there for the least distance between exhaust inlets.",
 )
 
 

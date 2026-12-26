@@ -1100,7 +1100,7 @@
     "smoke-control": {
       "name": "Smoke control in buildings",
       "name_zh": "建筑防烟与排烟",
-      "description": "Design fires, the smoke of plumes in rooms and atria, clear height, exhaust flow of zones and systems, inlets, natural vents, make-up air, supply air of escape stairs and lobbies, and the pressure at their doors."
+      "description": "Design fires, flames and the smoke of plumes in rooms and atria, clear height, filling time, exhaust flow of zones, garages and systems, inlets, vents and make-up air, air that holds smoke back, supply air of escape stairs and lobbies, forces at doors, leakage of gaps and walls, and pressures by warm air, fire, lifts and fans."
     },
     "air-conditioning-processes": {
       "name": "Air conditioning processes",
@@ -1119,7 +1119,7 @@
     }
   },
   "counts": {
-    "available": 4430,
+    "available": 4448,
     "hosted": 675,
     "planned": 0
   },
@@ -414622,7 +414622,7 @@
       "group": "steel-columns",
       "slug": "g-2507-gb-stepped-column-length",
       "guidance": "Use this for the crane columns of a single-storey mill building, where the column changes section at the crane girder level. Each segment has its own effective length factor, found from the buckling of the whole column. The standard then reduces the factor of the bottom segment because neighbouring frames and the roof help a loaded frame, more so in multi-span buildings and with stiff roofs. The segments above take the bottom factor divided by a ratio that reflects their height, stiffness and load.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-19T03:33:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -995790,9 +995790,9 @@
           "license_status": "public_domain",
           "publisher": "National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
           "year": 1983,
-          "section": "Chapter 2, equation 2.5",
+          "section": "Chapters 2, 4 and 6",
           "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
-          "note": "Read for the flow through an opening and its coefficient of 0.6 to 0.7."
+          "note": "Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases."
         },
         {
           "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 40: ventilation for cooling",
@@ -996119,9 +996119,9 @@
           "license_status": "public_domain",
           "publisher": "National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
           "year": 1983,
-          "section": "Chapter 2, equation 2.5",
+          "section": "Chapters 2, 4 and 6",
           "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
-          "note": "Read for the flow through an opening and its coefficient of 0.6 to 0.7."
+          "note": "Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases."
         }
       ],
       "related": [
@@ -996483,9 +996483,9 @@
           "license_status": "public_domain",
           "publisher": "National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
           "year": 1983,
-          "section": "Chapter 2, equation 2.5",
+          "section": "Chapters 2, 4 and 6",
           "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
-          "note": "Read for the flow through an opening and its coefficient of 0.6 to 0.7."
+          "note": "Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases."
         },
         {
           "title": "Wind and stack pressures added",
@@ -999141,9 +999141,9 @@
           "license_status": "public_domain",
           "publisher": "US National Institute of Standards and Technology",
           "year": 1994,
-          "section": "Design fires, table 2",
+          "section": "Chapters 2, 4, 5, 6 and 9, tables 2 and 4",
           "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5516.pdf",
-          "note": "Read for fires that grow with the square of time and their growth time."
+          "note": "Read for growing fires, the plume equations of Heskestad, smoke filling, exhaust, stratification and air flow against smoke. It gives the equations of NFPA 92B (1991)."
         }
       ],
       "related": [
@@ -999968,6 +999968,523 @@
         }
       ],
       "featured_case": "N-4004-V1"
+    },
+    {
+      "id": "mechanical/N-4006",
+      "name": "Flame height and virtual origin of a fire (NISTIR 5516)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean height of the flames above a fire and the virtual origin of its plume after Heskestad, from the heat release rate and the size of the fire or its heat release per area.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_release",
+          "description": "Heat release rate of the fire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 250.0,
+            "soft_max": 50000.0,
+            "unit": "kW",
+            "reason": "design fires have about 1 to 20 MW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D_f"
+        },
+        {
+          "name": "fire_area",
+          "description": "Area of the fire, instead of its diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_f",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_f"
+        },
+        {
+          "name": "heat_density",
+          "description": "Heat release per area, instead of the size of the fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_f",
+          "unit": "kW/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW/m**2"
+          },
+          "symbol_latex": "q_f"
+        },
+        {
+          "name": "convective_fraction",
+          "description": "Share of the heat that rises with the smoke.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "χ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "value of the standard",
+            "unit": "1"
+          },
+          "symbol_latex": "χ_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flame_height",
+          "description": "Mean height of the flames above the fuel.",
+          "unit": "m",
+          "symbol": "z_f",
+          "symbol_latex": "z_{f}"
+        },
+        {
+          "name": "virtual_origin",
+          "description": "Virtual origin above the top of the fuel; negative below it.",
+          "unit": "m",
+          "symbol": "z_0",
+          "symbol_latex": "z_0"
+        },
+        {
+          "name": "fire_diameter",
+          "description": "Diameter of a round fire of the same area.",
+          "unit": "m",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "density",
+          "description": "Heat release per area.",
+          "unit": "kW/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "simple_flame_height",
+          "description": "Flame height without the size of the fire.",
+          "unit": "m",
+          "symbol": "z_s",
+          "symbol_latex": "z_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "D = D_f, or 2·√(A_f/π), or 2·√(Q/(π·q_f))",
+          "latex": "D = D_f, \\ \\text{or} \\ 2 \\sqrt{\\frac{A_f}{\\pi}}, \\ \\text{or} \\ 2 \\sqrt{\\frac{Q}{\\pi q_f}}"
+        },
+        {
+          "text": "q = 4·Q/(π·D²)",
+          "latex": "q = \\frac{4Q}{\\pi D^2}"
+        },
+        {
+          "text": "z_f = 0.235·Q^(2/5) − 1.02·D",
+          "latex": "z_f = 0.235 \\, Q^{2/5} - 1.02 \\, D"
+        },
+        {
+          "text": "z_0 = 0.083·Q^(2/5) − 1.02·D",
+          "latex": "z_0 = 0.083 \\, Q^{2/5} - 1.02 \\, D"
+        },
+        {
+          "text": "z_s = 0.166·(χ_c·Q)^(2/5)",
+          "latex": "z_s = 0.166 \\, (\\chi_c Q)^{2/5}"
+        }
+      ],
+      "assumptions": [
+        "Q is in kW and lengths are in m.",
+        "The fire burns in the open, away from walls, in air of about 20 °C.",
+        "A fire of another shape counts as a circle of the same area."
+      ],
+      "limitations": [
+        "Flames flicker: this is a mean height.",
+        "For a wide fire with little heat per area the equation gives no height.",
+        "The report gives the equations of NFPA 92B of 1991. The current NFPA 92 has to be bought and was not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NISTIR 5516, Method of predicting smoke movement in atria with application to smoke management",
+          "license_status": "public_domain",
+          "publisher": "US National Institute of Standards and Technology",
+          "year": 1994,
+          "section": "Chapters 2, 4, 5, 6 and 9, tables 2 and 4",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5516.pdf",
+          "note": "Read for growing fires, the plume equations of Heskestad, smoke filling, exhaust, stratification and air flow against smoke. It gives the equations of NFPA 92B (1991)."
+        }
+      ],
+      "related": [
+        "mechanical/N-4001",
+        "mechanical/N-4007",
+        "mechanical/N-4002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-4006.yaml"
+      },
+      "name_zh": "火焰高度与虚点源位置",
+      "keywords": [
+        "flame height",
+        "virtual origin",
+        "Heskestad",
+        "heat release rate per unit area",
+        "effective fire diameter",
+        "fire plume",
+        "火焰高度",
+        "虚拟点源",
+        "火源当量直径",
+        "单位面积热释放速率",
+        "mean flame height Heskestad",
+        "height of flames above a fire",
+        "火羽流虚拟点源",
+        "平均火焰高度"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4006-flame-height",
+      "guidance": "Use this to see how far the flames reach and where the virtual origin of the plume lies. Give one of the diameter, the area or the heat per area of the fire. The virtual origin goes into mechanical/N-4007.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4006-V1"
+    },
+    {
+      "id": "mechanical/N-4007",
+      "name": "Temperature, width and flow of a smoke plume at a height (NISTIR 5516)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature on the axis of a fire plume and its mean temperature at a height above the fuel, with the width of the visible smoke, the mass flow and the volume flow, after the equations of Heskestad.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_release",
+          "description": "Heat release rate of the fire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 250.0,
+            "soft_max": 50000.0,
+            "unit": "kW",
+            "reason": "design fires have about 1 to 20 MW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "height",
+          "description": "Height above the top of the fuel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "virtual_origin",
+          "description": "Virtual origin of the plume above the fuel, from mechanical/N-4006; negative below it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_0",
+          "unit": "m",
+          "default": {
+            "value": 0.0,
+            "reason": "no correction, as in the simple equation",
+            "unit": "m"
+          },
+          "symbol_latex": "z_0"
+        },
+        {
+          "name": "convective_fraction",
+          "description": "Share of the heat that rises with the smoke.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "χ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "value of the standard",
+            "unit": "1"
+          },
+          "symbol_latex": "χ_{c}"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around the fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "value of the standard",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Atmospheric pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 110.0,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "sea level",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the smoke.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.3,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "value of the report",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        },
+        {
+          "name": "space_width",
+          "description": "Least width of the space, to check whether the plume meets the walls.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "w_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axis_temperature",
+          "description": "Temperature on the axis of the plume.",
+          "unit": "degC",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "mean_temperature",
+          "description": "Mean temperature of the plume.",
+          "unit": "degC",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "plume_diameter",
+          "description": "Width of the visible plume.",
+          "unit": "m",
+          "symbol": "D_p",
+          "symbol_latex": "D_p"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow of the plume.",
+          "unit": "kg/s",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "volume_flow",
+          "description": "Volume flow of the plume.",
+          "unit": "m**3/s",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "flame_height",
+          "description": "Height of the flames by the simple equation.",
+          "unit": "m",
+          "symbol": "z_s",
+          "symbol_latex": "z_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_c = χ_c·Q",
+          "latex": "Q_c = \\chi_c Q"
+        },
+        {
+          "text": "M = 0.071·Q_c^(1/3)·(z − z_0)^(5/3)·[1 + 0.026·Q_c^(2/3)·(z − z_0)^(−5/3)]",
+          "latex": "M = 0.071 \\, Q_c^{1/3} (z - z_0)^{5/3} \\left[ 1 + 0.026 \\, Q_c^{2/3} (z - z_0)^{-5/3} \\right]"
+        },
+        {
+          "text": "t_c = t_0 + 9.1·(T_0/(g·c_p²·ρ_0²))^(1/3)·Q_c^(2/3)/(z − z_0)^(5/3), T_0 = t_0 + 273.15",
+          "latex": "t_c = t_0 + 9.1 \\left( \\frac{T_0}{g c_p^2 \\rho_0^2} \\right)^{1/3} \\frac{Q_c^{2/3}}{(z - z_0)^{5/3}}, \\quad T_0 = t_0 + 273.15"
+        },
+        {
+          "text": "t_p = t_0 + Q_c/(M·c_p)",
+          "latex": "t_p = t_0 + \\frac{Q_c}{M c_p}"
+        },
+        {
+          "text": "ρ_0 = p_a/(R·T_0), V = M·R·(t_p + 273.15)/p_a, R = 287 J/(kg·K)",
+          "latex": "\\rho_0 = \\frac{p_a}{R T_0}, \\quad V = \\frac{M R (t_p + 273.15)}{p_a}, \\quad\\ R = 287 \\ \\text{J/(kg·K)}"
+        },
+        {
+          "text": "D_p = z/2",
+          "latex": "D_p = \\frac{z}{2}"
+        },
+        {
+          "text": "z_s = 0.166·Q_c^(2/5)",
+          "latex": "z_s = 0.166 \\, Q_c^{2/5}"
+        }
+      ],
+      "assumptions": [
+        "The plume rises freely, away from walls, above the flames.",
+        "The air around it has one temperature."
+      ],
+      "limitations": [
+        "The width is uncertain by +5 to −40 %.",
+        "Below the top of the flames the equations do not hold; a warning appears.",
+        "When the plume fills the space from wall to wall, which happens above twice its width, smoke fills the whole section.",
+        "The report gives the equations of NFPA 92B of 1991. The current NFPA 92 has to be bought and was not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NISTIR 5516, Method of predicting smoke movement in atria with application to smoke management",
+          "license_status": "public_domain",
+          "publisher": "US National Institute of Standards and Technology",
+          "year": 1994,
+          "section": "Chapters 2, 4, 5, 6 and 9, tables 2 and 4",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5516.pdf",
+          "note": "Read for growing fires, the plume equations of Heskestad, smoke filling, exhaust, stratification and air flow against smoke. It gives the equations of NFPA 92B (1991)."
+        }
+      ],
+      "related": [
+        "mechanical/N-4006",
+        "mechanical/N-4111",
+        "mechanical/N-4112"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-4007.yaml"
+      },
+      "name_zh": "火羽流中心温度、平均温度与直径",
+      "keywords": [
+        "plume centerline temperature",
+        "plume diameter",
+        "plume mass flow",
+        "virtual origin",
+        "smoke temperature above a fire",
+        "atrium fire test",
+        "羽流中心温度",
+        "羽流直径",
+        "羽流平均温度",
+        "烟羽流宽度",
+        "fire plume axis temperature",
+        "plume diameter at height",
+        "羽流中心线温度",
+        "烟羽流平均温度"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4007-plume-temperature",
+      "guidance": "Use this for the state of the smoke at one height above a fire: at a detector, a beam or a roof. Take the virtual origin from mechanical/N-4006 or leave it at 0. For the exhaust of an atrium use mechanical/N-4111.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4007-V1"
     },
     {
       "id": "mechanical/N-4101",
@@ -1001122,6 +1001639,239 @@
       "featured_case": "N-4105-V1"
     },
     {
+      "id": "mechanical/N-4106",
+      "name": "Coefficient and effective area of a smoke vent from its test (T/CECS 884)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Discharge coefficient of a natural smoke vent from the test in annex A of T/CECS 884, its effective area, and the number of vents of this kind that a smoke zone needs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vent_area",
+          "description": "Clear opening of the vent, without its frame.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_v",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "runs",
+          "description": "Runs of the test; the standard asks for six or more.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "mass_flow",
+              "description": "Air into the chamber.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "M_i",
+              "unit": "kg/s",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kg/s"
+              },
+              "symbol_latex": "M_i"
+            },
+            {
+              "name": "pressure",
+              "description": "Pressure in the chamber above that around it.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Δp_i",
+              "unit": "Pa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "soft_min": 3.0,
+                "soft_max": 12.0,
+                "unit": "Pa",
+                "reason": "3 to 12 Pa in the standard"
+              },
+              "symbol_latex": "\\Delta p_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air in the test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_0",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at 20 °C",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_0"
+        },
+        {
+          "name": "required_area",
+          "description": "Effective area that the smoke zone needs, for example from mechanical/N-4105.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_r",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "coefficient",
+          "description": "Coefficient of the vent, to two digits as the standard asks.",
+          "unit": "1",
+          "symbol": "C_v",
+          "symbol_latex": "C_{v}"
+        },
+        {
+          "name": "mean_coefficient",
+          "description": "Mean of all runs before rounding.",
+          "unit": "1",
+          "symbol": "C_m",
+          "symbol_latex": "C_m"
+        },
+        {
+          "name": "lowest",
+          "description": "Lowest value of a run.",
+          "unit": "1",
+          "symbol": "C_min",
+          "symbol_latex": "C_{min}"
+        },
+        {
+          "name": "highest",
+          "description": "Highest value of a run.",
+          "unit": "1",
+          "symbol": "C_max",
+          "symbol_latex": "C_{max}"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area of one vent.",
+          "unit": "m**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "vents",
+          "description": "Vents needed.",
+          "unit": "1",
+          "symbol": "n_v",
+          "symbol_latex": "n_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C_i = M_i/(A_v·√(2·ρ_0·Δp_i))",
+          "latex": "C_i = \\frac{M_i}{A_v \\sqrt{2 \\rho_0 \\Delta p_i}}"
+        },
+        {
+          "text": "C_m = mean of all C_i, C_min and C_max are the extremes",
+          "latex": "C_m = \\frac{1}{n} \\sum C_i, \\quad C_{min} \\le C_i \\le C_{max}"
+        },
+        {
+          "text": "C_v = C_m rounded to two digits",
+          "latex": "C_v = C_m \\ \\text{rounded to two digits}"
+        },
+        {
+          "text": "A_e = C_v·A_v",
+          "latex": "A_e = C_v A_v"
+        },
+        {
+          "text": "n_v = A_r/A_e, rounded up",
+          "latex": "n_v = \\left\\lceil \\frac{A_r}{A_e} \\right\\rceil"
+        }
+      ],
+      "assumptions": [
+        "The vent stands on the chamber of the test without wind.",
+        "The coefficient holds for vents of the same series and similar size."
+      ],
+      "limitations": [
+        "A roof vent up to 2.5 m long, no more than 5 times as long as wide, at least 300 mm above the roof and opening 140° (double 90° each) may be taken with 1.0 without a test.",
+        "One vent should not be larger than 3 m². GB 51251 has its own rules for the area of tilted windows."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "T/CECS 884-2021 Technical specification for natural smoke exhaust ventilators (自然排烟窗技术规程)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2021,
+          "section": "Clauses 3.0.6, 3.0.18 and annex A",
+          "url": "https://www.yuanlin8.com/guifan/xiaofang/3ccac0a7b2.html",
+          "note": "Read there for the test of the vent and its coefficient."
+        }
+      ],
+      "related": [
+        "mechanical/N-4105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-4106.yaml"
+      },
+      "name_zh": "自然排烟窗流量系数（由试验结果计算）",
+      "keywords": [
+        "smoke vent coefficient",
+        "effective aerodynamic area",
+        "natural smoke exhaust ventilator test",
+        "EN 12101-2",
+        "number of smoke vents",
+        "自然排烟窗",
+        "有效排烟面积",
+        "排烟系数",
+        "排烟窗试验",
+        "排烟窗数量",
+        "aerodynamic free area of a vent",
+        "smoke vent test evaluation",
+        "排烟窗有效面积",
+        "排烟天窗流量系数测定"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4106-vent-coefficient",
+      "guidance": "Use this to turn the test of a smoke vent into its coefficient and effective area. Enter all runs of the test. The effective area is what counts in mechanical/N-4105.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4106-V1"
+    },
+    {
       "id": "mechanical/N-4107",
       "name": "Make-up air for smoke exhaust: flow, opening and speed (GB 51251)",
       "version": "1.0.0",
@@ -1001556,6 +1002306,1394 @@
         }
       ],
       "featured_case": "N-4108-V1"
+    },
+    {
+      "id": "mechanical/N-4109",
+      "name": "Least distance between smoke exhaust inlets (DG/J08-88)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least clear distance between the edges of two exhaust inlets in one smoke zone after clause 5.2.15 of the Shanghai standard DG/J08-88-2021, so that they work as separate inlets.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "exhaust_flow",
+          "description": "Exhaust flow of the smoke zone, shared evenly by its inlets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "inlets",
+          "description": "Number of inlets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{i}"
+        },
+        {
+          "name": "spacing",
+          "description": "Clear distance between the inlets, to be checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "S"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_spacing",
+          "description": "Least distance between the edges.",
+          "unit": "m",
+          "symbol": "S_m",
+          "symbol_latex": "S_{m}"
+        },
+        {
+          "name": "inlet_flow",
+          "description": "Flow of one inlet.",
+          "unit": "m**3/h",
+          "symbol": "V_i",
+          "symbol_latex": "V_i"
+        },
+        {
+          "name": "largest_flow",
+          "description": "Largest flow of one inlet at the given distance.",
+          "unit": "m**3/h",
+          "symbol": "V_x",
+          "symbol_latex": "V_{x}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_i = V/n_i",
+          "latex": "V_i = \\frac{V}{n_i}"
+        },
+        {
+          "text": "S_m = 0.9·(V_i/3600)^(1/2)",
+          "latex": "S_m = 0.9 \\left( \\frac{V_i}{3600} \\right)^{1/2}"
+        },
+        {
+          "text": "V_x = 3600·(S/0.9)²",
+          "latex": "V_x = 3600 \\left( \\frac{S}{0.9} \\right)^2"
+        }
+      ],
+      "assumptions": [
+        "All inlets take the same flow."
+      ],
+      "limitations": [
+        "This is a local standard of Shanghai. GB 51251-2017 has no such rule.",
+        "The inlets must also stay below their largest flow for the depth of the smoke: see mechanical/N-4104."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "DG/J08-88-2021 Shanghai standard for smoke management systems in buildings (上海市建筑防排烟系统设计标准)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2021,
+          "section": "Clause 5.2.15",
+          "url": "https://www.yuanlin8.com/guifan/xiaofang/9cb427665c.html",
+          "note": "Read there for the least distance between exhaust inlets."
+        }
+      ],
+      "related": [
+        "mechanical/N-4104",
+        "mechanical/N-4102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-4109.yaml"
+      },
+      "name_zh": "排烟口最小净距",
+      "keywords": [
+        "smoke exhaust inlet spacing",
+        "minimum separation of inlets",
+        "plugholing",
+        "smoke inlets",
+        "排烟口间距",
+        "排烟口最小边缘距离",
+        "排烟口布置",
+        "上海防排烟标准",
+        "spacing of smoke exhaust inlets",
+        "separation of exhaust inlets",
+        "机械排烟口边缘距离"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4109-inlet-spacing",
+      "guidance": "Use this after the number of exhaust inlets is known from mechanical/N-4104. Give the distance you have to see how much each inlet may take.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4109-V1"
+    },
+    {
+      "id": "mechanical/N-4110",
+      "name": "Smoke filling of an atrium: height of the smoke over time (NISTIR 5516)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Height of the first smoke above a fire in an atrium without exhaust after a given time, or the time until the smoke comes down to a height, for a steady fire and for a fire that grows with the square of time.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ceiling_height",
+          "description": "Height of the ceiling above the fire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "floor_area",
+          "description": "Section of the atrium, the same at all heights.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "fire",
+          "description": "steady: the fire has its full size from the start. growing: it grows with the square of time.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "steady",
+            "growing"
+          ],
+          "default": {
+            "value": "steady",
+            "reason": "safe side"
+          }
+        },
+        {
+          "name": "heat_release",
+          "description": "Heat release rate of the steady fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "growth_time",
+          "description": "Time in which the growing fire reaches 1055 kW: 600 s slow, 300 s medium, 150 s fast, 75 s ultra fast.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_1",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "time",
+          "description": "Time since the fire began.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "height",
+          "description": "Height above the fire to which the smoke may come down.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "smoke_height",
+          "description": "Height of the first smoke above the fire after the time.",
+          "unit": "m",
+          "symbol": "z",
+          "symbol_latex": "z"
+        },
+        {
+          "name": "filling_time",
+          "description": "Time until the first smoke is down at the given height.",
+          "unit": "s",
+          "symbol": "t_f",
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "start_time",
+          "description": "Time until the smoke layer begins to come down.",
+          "unit": "s",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "shape",
+          "description": "Section over the square of the height.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "s = A/H²",
+          "latex": "s = \\frac{A}{H^2}"
+        },
+        {
+          "text": "steady: z/H = 1.11 − 0.28·ln[t·Q^(1/3)·H^(−4/3)/s]",
+          "latex": "\\text{steady:} \\ \\frac{z}{H} = 1.11 - 0.28 \\ln \\left( \\frac{t \\, Q^{1/3} H^{-4/3}}{s} \\right)"
+        },
+        {
+          "text": "growing: z/H = 0.91·[t·t_1^(−2/5)·H^(−4/5)·s^(−3/5)]^(−1.45)",
+          "latex": "\\text{growing:} \\ \\frac{z}{H} = 0.91 \\left[ t \\, t_1^{-2/5} H^{-4/5} s^{-3/5} \\right]^{-1.45}"
+        },
+        {
+          "text": "t_f: the same equations solved for t at z = z_a",
+          "latex": "t_f = t(z = z_a)"
+        },
+        {
+          "text": "t_b: the same equations solved for t at z = H",
+          "latex": "t_b = t(z = H)"
+        }
+      ],
+      "assumptions": [
+        "The plume touches no wall and nothing is exhausted.",
+        "The equations fit tests. They give the first sign of smoke at the lower end of the blurred edge of the layer, which is on the safe side."
+      ],
+      "limitations": [
+        "For s from 0.9 to 14 with a steady fire, 1 to 23 with a growing one, and down to 20 % of the height.",
+        "Smoke that cools on its way up can stop below the ceiling: see mechanical/N-4112.",
+        "The report gives the equations of NFPA 92B of 1991. The current NFPA 92 has to be bought and was not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NISTIR 5516, Method of predicting smoke movement in atria with application to smoke management",
+          "license_status": "public_domain",
+          "publisher": "US National Institute of Standards and Technology",
+          "year": 1994,
+          "section": "Chapters 2, 4, 5, 6 and 9, tables 2 and 4",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5516.pdf",
+          "note": "Read for growing fires, the plume equations of Heskestad, smoke filling, exhaust, stratification and air flow against smoke. It gives the equations of NFPA 92B (1991)."
+        }
+      ],
+      "related": [
+        "mechanical/N-4001",
+        "mechanical/N-4111",
+        "mechanical/N-4101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 4
+        },
+        "file": "validation/mechanical/N-4110.yaml"
+      },
+      "name_zh": "中庭烟气充填时间与烟层高度",
+      "keywords": [
+        "atrium smoke filling",
+        "smoke filling time",
+        "smoke layer descent",
+        "unsteady filling equation",
+        "steady filling equation",
+        "available safe egress time",
+        "烟气充填时间",
+        "中庭烟气沉降",
+        "烟层下降时间",
+        "自然填充",
+        "smoke layer descent without exhaust",
+        "time for smoke to fill a hall",
+        "大空间蓄烟时间"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4110-smoke-filling",
+      "guidance": "Use this for a high space without exhaust: how long until the smoke comes down to people, or how low it hangs after a time. Compare with the time to escape. If it is too short, size an exhaust with mechanical/N-4111.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4110-V1"
+    },
+    {
+      "id": "mechanical/N-4111",
+      "name": "Smoke exhaust of an atrium, or clear height at a given exhaust (NISTIR 5516)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Exhaust flow that holds the smoke in an atrium at a clear height, or the clear height that a given exhaust can hold, after the simple plume equation, with the temperature of the smoke, the height of the flames and the width of the plume.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_release",
+          "description": "Heat release rate of the fire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 250.0,
+            "soft_max": 50000.0,
+            "unit": "kW",
+            "reason": "design fires have about 1 to 20 MW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "clear_height",
+          "description": "Clear height above the top of the fuel; leave out to get it from the exhaust.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z_{h}"
+        },
+        {
+          "name": "exhaust_flow",
+          "description": "Exhaust flow at the temperature of the smoke; leave out to get it from the clear height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_g",
+          "unit": "m**3/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/s"
+          },
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "convective_fraction",
+          "description": "Share of the heat that rises with the smoke.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "χ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "value of the standard",
+            "unit": "1"
+          },
+          "symbol_latex": "χ_{c}"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around the fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "value of the standard",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Atmospheric pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 110.0,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "sea level",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the smoke.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.3,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "value of the report",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "volume_flow",
+          "description": "Exhaust flow at the temperature of the smoke.",
+          "unit": "m**3/s",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow of the exhaust.",
+          "unit": "kg/s",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "smoke_temperature",
+          "description": "Temperature of the smoke layer without losses.",
+          "unit": "degC",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "plume_height",
+          "description": "Clear height above the fuel.",
+          "unit": "m",
+          "symbol": "z",
+          "symbol_latex": "z"
+        },
+        {
+          "name": "flame_height",
+          "description": "Height of the flames.",
+          "unit": "m",
+          "symbol": "z_s",
+          "symbol_latex": "z_s"
+        },
+        {
+          "name": "plume_diameter",
+          "description": "Width of the plume at the smoke layer.",
+          "unit": "m",
+          "symbol": "D_p",
+          "symbol_latex": "D_p"
+        },
+        {
+          "name": "cold_flow",
+          "description": "Make-up air at the temperature around the fire.",
+          "unit": "m**3/s",
+          "symbol": "V_0",
+          "symbol_latex": "V_{0}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_c = χ_c·Q",
+          "latex": "Q_c = \\chi_c Q"
+        },
+        {
+          "text": "M = 0.071·Q_c^(1/3)·z^(5/3) + 0.0018·Q_c",
+          "latex": "M = 0.071 \\, Q_c^{1/3} z^{5/3} + 0.0018 \\, Q_c"
+        },
+        {
+          "text": "t_p = t_0 + Q_c/(M·c_p)",
+          "latex": "t_p = t_0 + \\frac{Q_c}{M c_p}"
+        },
+        {
+          "text": "V = M·R·(t_p + 273.15)/p_a, V_0 = M·R·(t_0 + 273.15)/p_a, R = 287 J/(kg·K)",
+          "latex": "V = \\frac{M R (t_p + 273.15)}{p_a}, \\quad V_0 = \\frac{M R (t_0 + 273.15)}{p_a}, \\quad\\ R = 287 \\ \\text{J/(kg·K)}"
+        },
+        {
+          "text": "z = z_h, or from V_g: M = [V_g·p_a/R − Q_c/c_p]/(t_0 + 273.15), solved for z",
+          "latex": "\\begin{gathered} z = z_h \\\\ M = \\frac{V_g p_a / R - Q_c / c_p}{t_0 + 273.15} \\ \\text{solved for} \\ z \\end{gathered}"
+        },
+        {
+          "text": "z_s = 0.166·Q_c^(2/5), D_p = z/2",
+          "latex": "z_s = 0.166 \\, Q_c^{2/5}, \\quad D_p = \\frac{z}{2}"
+        }
+      ],
+      "assumptions": [
+        "The fire has a constant size and only the plume brings smoke into the layer.",
+        "The layer loses no heat, which gives a larger volume and is on the safe side.",
+        "The top of the fuel lies at the floor, unless the height is counted from the fuel."
+      ],
+      "limitations": [
+        "Air must enter below the smoke to replace the exhaust.",
+        "A single inlet can only take so much smoke: see mechanical/N-4104.",
+        "Leave a deep enough layer above the clear height.",
+        "The report gives the equations of NFPA 92B of 1991. The current NFPA 92 has to be bought and was not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NISTIR 5516, Method of predicting smoke movement in atria with application to smoke management",
+          "license_status": "public_domain",
+          "publisher": "US National Institute of Standards and Technology",
+          "year": 1994,
+          "section": "Chapters 2, 4, 5, 6 and 9, tables 2 and 4",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5516.pdf",
+          "note": "Read for growing fires, the plume equations of Heskestad, smoke filling, exhaust, stratification and air flow against smoke. It gives the equations of NFPA 92B (1991)."
+        }
+      ],
+      "related": [
+        "mechanical/N-4002",
+        "mechanical/N-4007",
+        "mechanical/N-4110",
+        "mechanical/N-4104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-4111.yaml"
+      },
+      "name_zh": "中庭排烟量（NFPA 92B 方法）",
+      "keywords": [
+        "atrium smoke exhaust",
+        "steady clear height",
+        "NFPA 92B",
+        "simple plume equation",
+        "atrium exhaust fan",
+        "existing smoke exhaust check",
+        "中庭机械排烟",
+        "稳态清晰高度",
+        "美国方法 排烟量",
+        "中庭排烟量 NFPA",
+        "smoke management system atrium fans",
+        "height of smoke layer with a given exhaust",
+        "中庭机械排烟美国方法",
+        "烟层稳定高度"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4111-atrium-exhaust",
+      "guidance": "Use this for the exhaust fans of an atrium after the American method. Give the height that must stay clear, or the exhaust you have to find the height it keeps clear. For Chinese projects use mechanical/N-4102.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4111-V1"
+    },
+    {
+      "id": "mechanical/N-4112",
+      "name": "Smoke that stops below a hot layer of air under an atrium roof (NISTIR 5516)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Height at which the plume of a fire has cooled to the temperature of the hot air under a sunlit atrium roof. Where it is lower than that air, smoke and detectors at the ceiling do not meet; with the fire that would break through and the distance of beam detectors.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_release",
+          "description": "Heat release rate of the fire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 250.0,
+            "soft_max": 50000.0,
+            "unit": "kW",
+            "reason": "design fires have about 1 to 20 MW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "layer_temperature",
+          "description": "Temperature of the hot air under the roof; often above 50 °C in the sun.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_h",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "layer_height",
+          "description": "Height of the lower edge of the hot air above the fuel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z_{h}"
+        },
+        {
+          "name": "convective_fraction",
+          "description": "Share of the heat that rises with the smoke.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "χ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "value of the standard",
+            "unit": "1"
+          },
+          "symbol_latex": "χ_{c}"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around the fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "value of the standard",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the smoke.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.3,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "value of the report",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        },
+        {
+          "name": "beam_height",
+          "description": "Height of the light beams of the smoke detectors above the floor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equal_height",
+          "description": "Height at which the plume is as warm as the hot air.",
+          "unit": "m",
+          "symbol": "z_e",
+          "symbol_latex": "z_e"
+        },
+        {
+          "name": "plume_temperature",
+          "description": "Mean temperature of the plume at the edge of the hot air.",
+          "unit": "degC",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "fire_to_break_through",
+          "description": "Heat release rate at which the plume reaches the edge as warm as the hot air.",
+          "unit": "kW",
+          "symbol": "Q_b",
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "beam_spacing",
+          "description": "Distance between the light beams.",
+          "unit": "m",
+          "symbol": "x_b",
+          "symbol_latex": "x_{b}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_c = χ_c·Q",
+          "latex": "Q_c = \\chi_c Q"
+        },
+        {
+          "text": "t_p = t_0 + Q_c/(M_h·c_p), M_h = 0.071·Q_c^(1/3)·z_h^(5/3) + 0.0018·Q_c",
+          "latex": "t_p = t_0 + \\frac{Q_c}{M_h c_p}, \\quad M_h = 0.071 \\, Q_c^{1/3} z_h^{5/3} + 0.0018 \\, Q_c"
+        },
+        {
+          "text": "z_e = [(1/(c_p·(t_h − t_0)) − 0.0018)·Q_c^(2/3)/0.071]^(3/5)",
+          "latex": "z_e = \\left\\{ \\left[ \\frac{1}{c_p (t_h - t_0)} - 0.0018 \\right] \\frac{Q_c^{2/3}}{0.071} \\right\\}^{3/5}"
+        },
+        {
+          "text": "Q_b = {0.071·z_h^(5/3)/[1/(c_p·(t_h − t_0)) − 0.0018]}^(3/2)/χ_c",
+          "latex": "Q_b = \\frac{1}{\\chi_c} \\left[ \\frac{0.071 \\, z_h^{5/3}}{\\frac{1}{c_p (t_h - t_0)} - 0.0018} \\right]^{3/2}"
+        },
+        {
+          "text": "x_b = H_b/4",
+          "latex": "x_b = \\frac{H_b}{4}"
+        }
+      ],
+      "assumptions": [
+        "The air below the hot layer has one temperature; the hot layer begins at a sharp edge.",
+        "The plume rises freely above the flames. Its mean temperature decides, as in the report."
+      ],
+      "limitations": [
+        "The momentum of the plume, which carries some smoke further up, is left out.",
+        "For air that grows warmer evenly with height the report points to another equation of NFPA 92B, which it does not print.",
+        "The light beams must stay well below the hot air.",
+        "The report gives the equations of NFPA 92B of 1991. The current NFPA 92 has to be bought and was not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NISTIR 5516, Method of predicting smoke movement in atria with application to smoke management",
+          "license_status": "public_domain",
+          "publisher": "US National Institute of Standards and Technology",
+          "year": 1994,
+          "section": "Chapters 2, 4, 5, 6 and 9, tables 2 and 4",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5516.pdf",
+          "note": "Read for growing fires, the plume equations of Heskestad, smoke filling, exhaust, stratification and air flow against smoke. It gives the equations of NFPA 92B (1991)."
+        }
+      ],
+      "related": [
+        "mechanical/N-4007",
+        "mechanical/N-4111",
+        "mechanical/N-4110"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-4112.yaml"
+      },
+      "name_zh": "烟气分层：能否穿过屋顶下的热空气层",
+      "keywords": [
+        "smoke stratification",
+        "pre-stratification",
+        "hot air layer atrium roof",
+        "beam smoke detector spacing",
+        "ceiling smoke detector atrium",
+        "maximum plume rise",
+        "烟气分层",
+        "中庭热障效应",
+        "热空气层",
+        "线型光束感烟探测器间距",
+        "烟气上升最大高度",
+        "stratification of smoke",
+        "beam smoke detector spacing in an atrium",
+        "烟气热分层",
+        "中庭火灾探测高度"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4112-hot-layer",
+      "guidance": "Use this for a high hall whose roof is heated by the sun or by lights. If the plume is colder than the hot air, smoke detectors under the roof do not see it. Then use beams across the hall below the hot air.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4112-V1"
+    },
+    {
+      "id": "mechanical/N-4113",
+      "name": "Air speed that holds back smoke at an opening or in a corridor (NIST)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least mean speed of the air through an opening or along a corridor that keeps smoke from flowing against it, for a fire in a corridor, a fire in a room next to an atrium and a fire in the atrium, with the air flow it takes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "case",
+          "description": "corridor: fire in or next to a corridor (Thomas). next_room: smoke in a room that opens to an atrium. atrium_fire: fire in the atrium, opening above it and below the smoke.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "corridor",
+            "next_room",
+            "atrium_fire"
+          ],
+          "default": {
+            "value": "corridor",
+            "reason": "corridor or door"
+          }
+        },
+        {
+          "name": "heat_release",
+          "description": "Heat release rate into the corridor or of the fire in the atrium.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "opening_width",
+          "description": "Width of the corridor or opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "opening_height",
+          "description": "Height of the corridor or opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "smoke_temperature",
+          "description": "Temperature of the smoke in the room; 74 °C is common with sprinklers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air around the fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "value of the standard",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "height_above_fire",
+          "description": "Height of the lower edge of the opening above the base of the fire, for a fire in the atrium.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "air_speed",
+          "description": "Least mean speed of the air.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "air_flow",
+          "description": "Air flow through the opening.",
+          "unit": "m**3/s",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "calculated_speed",
+          "description": "Speed before the limit of 1 m/s.",
+          "unit": "m/s",
+          "symbol": "v_c",
+          "symbol_latex": "v_{c}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "corridor: v_c = 0.0292·(1000·Q/W)^(1/3)",
+          "latex": "\\text{corridor:} \\ v_c = 0.0292 \\left( \\frac{1000 \\, Q}{W} \\right)^{1/3}"
+        },
+        {
+          "text": "next_room: v_c = 0.64·[g·H·(t_f − t_0)/(t_f + 273.15)]^(1/2)",
+          "latex": "\\text{next room:} \\ v_c = 0.64 \\left[ \\frac{g H (t_f - t_0)}{t_f + 273.15} \\right]^{1/2}"
+        },
+        {
+          "text": "atrium_fire: v_c = 0.057·(Q/z)^(1/3)",
+          "latex": "\\text{atrium fire:} \\ v_c = 0.057 \\left( \\frac{Q}{z} \\right)^{1/3}"
+        },
+        {
+          "text": "v = v_c, but at most 1 m/s for a fire in the atrium",
+          "latex": "v = v_c, \\quad v \\le 1 \\ \\text{m/s for a fire in the atrium}"
+        },
+        {
+          "text": "V = v·W·H",
+          "latex": "V = v W H"
+        }
+      ],
+      "assumptions": [
+        "The speed is a mean over the whole opening.",
+        "For the corridor the equation of Thomas is used with its usual constant; it is a rough estimate for doors."
+      ],
+      "limitations": [
+        "The corridor equation does not hold for fires cooled by sprinklers.",
+        "Much air feeds the fire. The reports advise against this method unless the fire is held down or fuel is scarce.",
+        "The equation for the atrium is for openings 3 m or more above the base of the fire and below the smoke. For openings in the smoke use next_room.",
+        "The report gives the equations of NFPA 92B of 1991. The current NFPA 92 has to be bought and was not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NBS Handbook 141, Design of smoke control systems for buildings",
+          "license_status": "public_domain",
+          "publisher": "National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
+          "year": 1983,
+          "section": "Chapters 2, 4 and 6",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
+          "note": "Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases."
+        },
+        {
+          "title": "NISTIR 5516, Method of predicting smoke movement in atria with application to smoke management",
+          "license_status": "public_domain",
+          "publisher": "US National Institute of Standards and Technology",
+          "year": 1994,
+          "section": "Chapters 2, 4, 5, 6 and 9, tables 2 and 4",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5516.pdf",
+          "note": "Read for growing fires, the plume equations of Heskestad, smoke filling, exhaust, stratification and air flow against smoke. It gives the equations of NFPA 92B (1991)."
+        }
+      ],
+      "related": [
+        "mechanical/N-4205",
+        "mechanical/N-4111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-4113.yaml"
+      },
+      "name_zh": "阻止烟气流出的临界风速（对向气流法）",
+      "keywords": [
+        "opposed airflow",
+        "critical velocity",
+        "smoke backflow",
+        "communicating space",
+        "open doorway smoke control",
+        "smoke backlayering",
+        "临界风速",
+        "对向气流",
+        "防止烟气回流",
+        "连通空间防烟",
+        "门洞风速 美国方法",
+        "air speed to stop smoke backflow",
+        "airflow to hold back smoke at an opening",
+        "防止烟气回流风速",
+        "门洞风速 挡烟"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4113-opposed-airflow",
+      "guidance": "Use this for an open door or corridor through which smoke must not flow. The air need is large, so a closed door with pressure is often better. Choose the case that fits the place of the fire.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4113-V1"
+    },
+    {
+      "id": "mechanical/N-4114",
+      "name": "Smoke exhaust and make-up air of a garage (GB 50067)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least flow of the smoke exhaust fan of each smoke zone in a garage or motor repair shop after clause 8.2.5 of GB 50067-2014, the number of zones, the make-up air and the size of ducts and inlets.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "clear_height",
+          "description": "Clear height of the garage.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_n",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{n}"
+        },
+        {
+          "name": "floor_area",
+          "description": "Floor area of the garage or fire compartment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_f",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_f"
+        },
+        {
+          "name": "ramp",
+          "description": "Whether the fire compartment has a car exit that leads directly outdoors.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "make-up air needed"
+          }
+        },
+        {
+          "name": "duct",
+          "description": "Kind of the exhaust duct: metal or smooth non-metal.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "metal",
+            "other"
+          ],
+          "default": {
+            "value": "metal",
+            "reason": "usual"
+          }
+        },
+        {
+          "name": "makeup_share",
+          "description": "Make-up air over exhaust.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "least value of the code",
+            "unit": "1"
+          },
+          "symbol_latex": "x_m"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "zone_flow",
+          "description": "Least flow of the exhaust fan of one zone.",
+          "unit": "m**3/h",
+          "symbol": "V_z",
+          "symbol_latex": "V_z"
+        },
+        {
+          "name": "zones",
+          "description": "Least number of smoke zones.",
+          "unit": "1",
+          "symbol": "n_z",
+          "symbol_latex": "n_{z}"
+        },
+        {
+          "name": "makeup_flow",
+          "description": "Make-up air of one zone.",
+          "unit": "m**3/h",
+          "symbol": "V_m",
+          "symbol_latex": "V_{m}"
+        },
+        {
+          "name": "duct_area",
+          "description": "Least section of the exhaust duct.",
+          "unit": "m**2",
+          "symbol": "A_d",
+          "symbol_latex": "A_d"
+        },
+        {
+          "name": "inlet_area",
+          "description": "Least area of the exhaust inlets of one zone.",
+          "unit": "m**2",
+          "symbol": "A_i",
+          "symbol_latex": "A_i"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_z = 30000 + 1500·(H_n − 3) for 3 m < H_n ≤ 9 m; 30000 up to 3 m; 40500 above 9 m",
+          "latex": "\\begin{gathered} V_z = 30000, \\quad H_n \\le 3 \\ \\text{m} \\\\ V_z = 30000 + 1500 \\, (H_n - 3), \\quad 3 \\ \\text{m} < H_n \\le 9 \\ \\text{m} \\\\ V_z = 40500, \\quad H_n > 9 \\ \\text{m} \\end{gathered}"
+        },
+        {
+          "text": "n_z = A_f/2000, rounded up",
+          "latex": "n_z = \\left\\lceil \\frac{A_f}{2000} \\right\\rceil"
+        },
+        {
+          "text": "V_m = x_m·V_z",
+          "latex": "V_m = x_m V_z"
+        },
+        {
+          "text": "A_d = V_z/(3600·v_d), v_d = 20 m/s in metal, 15 m/s in smooth other ducts",
+          "latex": "A_d = \\frac{V_z}{3600 \\, v_d}, \\quad v_d = 20 \\ \\text{m/s (metal)}, \\ 15 \\ \\text{m/s (smooth other ducts)}"
+        },
+        {
+          "text": "A_i = V_z/(3600·10)",
+          "latex": "A_i = \\frac{V_z}{3600 \\cdot 10}"
+        }
+      ],
+      "assumptions": [
+        "The equation repeats the values of the code, which lie on a straight line from 3 to 9 m and are interpolated between its heights."
+      ],
+      "limitations": [
+        "No point of a zone may be more than 30 m from an exhaust inlet.",
+        "Open garages and garages on the first basement below 1000 m² need no smoke exhaust. Whether others need it follows from GB 55037-2022, which replaced clause 8.2.1.",
+        "The daily ventilation is a separate calculation: see mechanical/N-3203."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50067-2014 Code for fire protection design of garage, motor repair shop and parking area (汽车库、修车库、停车场设计防火规范)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2014,
+          "section": "Clauses 8.2.2, 8.2.5, 8.2.9 and 8.2.10",
+          "url": "https://www.yuanlin8.com/guifan/jianzhu/262632c1.html",
+          "note": "Read there with the explanations. The least exhaust flows rise by 1500 m³/h for each metre of height."
+        }
+      ],
+      "related": [
+        "mechanical/N-3203",
+        "mechanical/N-4107",
+        "mechanical/N-4108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-4114.yaml"
+      },
+      "name_zh": "汽车库排烟量与补风量（GB 50067）",
+      "keywords": [
+        "garage smoke exhaust",
+        "car park smoke control",
+        "underground parking smoke zone",
+        "smoke make-up air garage",
+        "汽车库排烟量",
+        "地下车库排烟",
+        "修车库排烟",
+        "车库补风量",
+        "防烟分区 2000平方米",
+        "underground car park smoke fan",
+        "garage smoke zone 2000 m2",
+        "地下停车场排烟风机",
+        "车库排烟补风"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4114-garage-smoke-exhaust",
+      "guidance": "Use this for garages and motor repair shops in China. The height sets the flow of each smoke zone. For other rooms use mechanical/N-4102.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4114-V1"
     },
     {
       "id": "mechanical/N-4201",
@@ -1002182,6 +1004320,2498 @@
         }
       ],
       "featured_case": "N-4203-V1"
+    },
+    {
+      "id": "mechanical/N-4204",
+      "name": "Force to open a door against air pressure (NBS Handbook 141)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force at the knob that opens a door against its closer and the pressure of a smoke control system, and the largest pressure at a given force, after equation 2.8 of NBS Handbook 141.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "door_width",
+          "description": "Width of the door.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "door_height",
+          "description": "Height of the door.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "knob_distance",
+          "description": "Distance from the knob to the edge on the knob side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.075,
+            "reason": "usual position, about 3 in",
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "closer_force",
+          "description": "Force at the knob that overcomes the closer; usually 13 to 90 N.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_c",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure across the door.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "allowed_force",
+          "description": "Largest force at the knob; look it up in the local code. The handbook uses 178 N (40 lb) and 222 N in its examples.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_a",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "opening_force",
+          "description": "Force that opens the door at the given pressure.",
+          "unit": "N",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "pressure_force",
+          "description": "Part of it that comes from the pressure.",
+          "unit": "N",
+          "symbol": "F_p",
+          "symbol_latex": "F_p"
+        },
+        {
+          "name": "largest_pressure",
+          "description": "Largest pressure at the allowed force.",
+          "unit": "Pa",
+          "symbol": "Δp_m",
+          "symbol_latex": "\\Delta p_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_p = W·(W·H)·Δp/[2·(W − d)]",
+          "latex": "F_p = \\frac{W (W H) \\Delta p}{2 (W - d)}"
+        },
+        {
+          "text": "F = F_c + F_p",
+          "latex": "F = F_c + F_p"
+        },
+        {
+          "text": "Δp_m = 2·(F_a − F_c)·(W − d)/[W·(W·H)]",
+          "latex": "\\Delta p_m = \\frac{2 (F_a - F_c)(W - d)}{W (W H)}"
+        }
+      ],
+      "assumptions": [
+        "The force acts at the knob, across the door. The hinges turn without friction."
+      ],
+      "limitations": [
+        "The Chinese rule with the moment of the closer is in mechanical/N-4203.",
+        "The forces of the handbook are high. Current codes and rules for access set their own, lower limits.",
+        "The handbook is from 1983. The current NFPA 92 has to be bought and was not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NBS Handbook 141, Design of smoke control systems for buildings",
+          "license_status": "public_domain",
+          "publisher": "National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
+          "year": 1983,
+          "section": "Chapters 2, 4 and 6",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
+          "note": "Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/N-4203",
+        "mechanical/N-4209"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-4204.yaml"
+      },
+      "name_zh": "加压区疏散门的开门力",
+      "keywords": [
+        "door opening force",
+        "smoke control pressure difference",
+        "door closer force",
+        "pressurized stairwell door",
+        "maximum allowable pressure difference",
+        "开门力",
+        "门把手 推力",
+        "压差 开门",
+        "美国方法 开门力",
+        "闭门器",
+        "force to open a door against pressure",
+        "largest pressure across an escape door",
+        "推门力",
+        "门的最大允许压差"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4204-door-opening-force",
+      "guidance": "Use this to check that people can open a door against the pressure of a smoke control system, or for the largest pressure the door allows. For the limits of the Chinese standard use mechanical/N-4203.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4204-V1"
+    },
+    {
+      "id": "mechanical/N-4205",
+      "name": "Air leakage of a pressurised space through doors, gaps and walls (NBS Handbook 141)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air that leaks out of a pressurised space through the gaps of closed doors and through walls and floors, from the list of its gaps and the pressure, or the pressure that a given supply can hold.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gaps",
+          "description": "Gaps that lie side by side. Enter the area of a gap with the ratio 1, or the area of a wall or floor with its leakage ratio.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "area",
+              "description": "Area of the gap or of the wall.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_j",
+              "unit": "m**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**2"
+              },
+              "symbol_latex": "A_j"
+            },
+            {
+              "name": "ratio",
+              "description": "1 when the area is that of a gap. For a wall or floor its gap area over its area, for example 0.00011 for an average stair wall.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "r_j",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "r_{j}"
+            },
+            {
+              "name": "count",
+              "description": "Number of these.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_j",
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 10000.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "symbol_latex": "n_{j}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 100
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure in the space above that around it; leave out to get it from the supply.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "supply_flow",
+          "description": "Air supplied to the space, instead of the pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "flow_coefficient",
+          "description": "Flow coefficient of gaps and openings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.6,
+            "soft_max": 0.7,
+            "unit": "1",
+            "reason": "0.6 to 0.7 after NBS Handbook 141"
+          },
+          "default": {
+            "value": 0.65,
+            "reason": "value of NBS Handbook 141",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "leakage",
+          "description": "Air that leaks out.",
+          "unit": "m**3/h",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "leakage_area",
+          "description": "Area of all gaps together.",
+          "unit": "m**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "held_pressure",
+          "description": "Pressure in the space.",
+          "unit": "Pa",
+          "symbol": "Δp_h",
+          "symbol_latex": "\\Delta p_h"
+        },
+        {
+          "name": "air_speed",
+          "description": "Mean speed in the gaps.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_e = Σ n_j·r_j·A_j",
+          "latex": "A_e = \\sum n_j r_j A_j"
+        },
+        {
+          "text": "L = 3600·C·A_e·√(2·Δp/ρ)",
+          "latex": "L = 3600 \\, C A_e \\sqrt{\\frac{2 \\Delta p}{\\rho}}"
+        },
+        {
+          "text": "Δp_h = Δp, or (ρ/2)·[L_s/(3600·C·A_e)]²",
+          "latex": "\\Delta p_h = \\Delta p, \\ \\text{or} \\ \\frac{\\rho}{2} \\left( \\frac{L_s}{3600 \\, C A_e} \\right)^2"
+        },
+        {
+          "text": "v = L/(3600·A_e)",
+          "latex": "v = \\frac{L}{3600 \\, A_e}"
+        }
+      ],
+      "assumptions": [
+        "All gaps lie between the space and the same surroundings. For gaps one behind the other use mechanical/N-4206 first.",
+        "The flow grows with the square root of the pressure, which holds for all but very narrow cracks."
+      ],
+      "limitations": [
+        "An open door needs a different check: the speed that holds back smoke, see mechanical/N-4113.",
+        "The real gaps of walls are hard to know and to control. The handbook advises a fan that can be adjusted on site.",
+        "The handbook is from 1983. The current NFPA 92 has to be bought and was not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NBS Handbook 141, Design of smoke control systems for buildings",
+          "license_status": "public_domain",
+          "publisher": "National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
+          "year": 1983,
+          "section": "Chapters 2, 4 and 6",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
+          "note": "Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/N-4206",
+        "mechanical/N-4209",
+        "mechanical/N-4113"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-4205.yaml"
+      },
+      "name_zh": "门缝、墙体缝隙漏风量",
+      "keywords": [
+        "smoke barrier leakage",
+        "door gap leakage",
+        "leakage area",
+        "pressurization air flow",
+        "wall leakage ratio",
+        "crack flow",
+        "门缝漏风量",
+        "围护结构漏风",
+        "加压漏风量",
+        "缝隙面积",
+        "漏风面积",
+        "leakage through door cracks",
+        "leakage area of walls and floors",
+        "门缝漏风",
+        "墙体漏风面积"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4205-gap-leakage",
+      "guidance": "Use this for the air that a pressurised room, lobby or shaft loses with its doors closed. List doors as gaps with the ratio 1, and walls and floors with their leakage ratio.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4205-V1"
+    },
+    {
+      "id": "mechanical/N-4206",
+      "name": "Effective flow area of gaps in parallel and in series (NBS Handbook 141)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Area of a single opening that passes the same air as a system of gaps side by side and one behind the other, with the air flow and the share of the pressure that the tightest barrier takes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gaps",
+          "description": "Gaps along the way of the air. Gaps with the same barrier number lie side by side; the barriers lie one behind the other.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "barrier",
+              "description": "Number of the barrier.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "k_j",
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1000.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "symbol_latex": "k_j"
+            },
+            {
+              "name": "area",
+              "description": "Area of the gap.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_j",
+              "unit": "m**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**2"
+              },
+              "symbol_latex": "A_j"
+            },
+            {
+              "name": "count",
+              "description": "Number of these gaps.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_j",
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 10000.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "symbol_latex": "n_{j}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 200
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure across all barriers together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "flow_coefficient",
+          "description": "Flow coefficient of gaps and openings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.6,
+            "soft_max": 0.7,
+            "unit": "1",
+            "reason": "0.6 to 0.7 after NBS Handbook 141"
+          },
+          "default": {
+            "value": 0.65,
+            "reason": "value of NBS Handbook 141",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_area",
+          "description": "Effective area of the system.",
+          "unit": "m**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "tightest_area",
+          "description": "Area of the tightest barrier.",
+          "unit": "m**2",
+          "symbol": "A_t",
+          "symbol_latex": "A_t"
+        },
+        {
+          "name": "tightest_share",
+          "description": "Share of the pressure at the tightest barrier.",
+          "unit": "1",
+          "symbol": "x_t",
+          "symbol_latex": "x_t"
+        },
+        {
+          "name": "barriers",
+          "description": "Number of barriers.",
+          "unit": "1",
+          "symbol": "n_k",
+          "symbol_latex": "n_{k}"
+        },
+        {
+          "name": "air_flow",
+          "description": "Air flow through the system.",
+          "unit": "m**3/h",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "tightest_pressure",
+          "description": "Pressure across the tightest barrier.",
+          "unit": "Pa",
+          "symbol": "Δp_t",
+          "symbol_latex": "\\Delta p_t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_k = Σ n_j·A_j of the gaps in barrier k",
+          "latex": "A_k = \\sum n_j A_j \\ \\text{of the gaps in barrier} \\ k"
+        },
+        {
+          "text": "A_e = (Σ 1/A_k²)^(−1/2)",
+          "latex": "A_e = \\left( \\sum \\frac{1}{A_k^2} \\right)^{-1/2}"
+        },
+        {
+          "text": "A_t = min A_k",
+          "latex": "A_t = \\min A_k"
+        },
+        {
+          "text": "x_t = (A_e/A_t)², Δp_t = x_t·Δp",
+          "latex": "x_t = \\left( \\frac{A_e}{A_t} \\right)^2, \\quad \\Delta p_t = x_t \\Delta p"
+        },
+        {
+          "text": "L = 3600·C·A_e·√(2·Δp/ρ)",
+          "latex": "L = 3600 \\, C A_e \\sqrt{\\frac{2 \\Delta p}{\\rho}}"
+        }
+      ],
+      "assumptions": [
+        "All gaps have the same flow coefficient and the air has one temperature.",
+        "Between two barriers the air comes to rest and has one pressure."
+      ],
+      "limitations": [
+        "A path that skips a barrier cannot be entered. Combine such a system step by step.",
+        "Smoke of 38 °C in one of two gaps changes the area by 2 % only, hot gases of 538 °C by about 25 % (NISTIR 4551).",
+        "The handbook is from 1983. The current NFPA 92 has to be bought and was not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NBS Handbook 141, Design of smoke control systems for buildings",
+          "license_status": "public_domain",
+          "publisher": "National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
+          "year": 1983,
+          "section": "Chapters 2, 4 and 6",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
+          "note": "Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases."
+        },
+        {
+          "title": "NISTIR 4551, Design of smoke management systems for buildings",
+          "license_status": "public_domain",
+          "publisher": "US National Institute of Standards and Technology (J. H. Klote and J. A. Milke)",
+          "year": 1991,
+          "section": "Chapters 3 and 8",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir4551.pdf",
+          "note": "Read for the neutral plane, the pressures of moving elevator cars and the worked examples, which are used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/N-4205",
+        "mechanical/N-4207",
+        "mechanical/N-4209"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-4206.yaml"
+      },
+      "name_zh": "串联、并联缝隙的有效流通面积",
+      "keywords": [
+        "effective flow area",
+        "parallel leakage paths",
+        "series leakage paths",
+        "smoke control flow network",
+        "equivalent leakage area",
+        "有效流通面积",
+        "并联缝隙",
+        "串联缝隙",
+        "等效漏风面积",
+        "有效漏风面积",
+        "leakage areas in series",
+        "漏风通路串并联"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4206-effective-flow-area",
+      "guidance": "Use this when air has to pass several barriers one after the other, such as stair, lobby and floor. Number the barriers in the order of the flow. Gaps in the same barrier add up.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4206-V1"
+    },
+    {
+      "id": "mechanical/N-4207",
+      "name": "Stack effect in a building shaft: pressures and neutral plane (NIST)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure between a stair or lift shaft and the outdoors at any height, from the temperatures, with the height of the neutral plane for even leakage, for two openings or for a vented shaft, and the part of the pressure between shaft and rooms.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shaft_height",
+          "description": "Height of the shaft, or from the lower to the upper opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Temperature outdoors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "shaft_temperature",
+          "description": "Temperature in the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 21.0,
+            "reason": "usual room temperature",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "leakage",
+          "description": "even: gaps of the same width over the height. two_openings: one at the bottom, one at the top. vented: even gaps and a vent. given: the neutral plane is known.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "even",
+            "two_openings",
+            "vented",
+            "given"
+          ],
+          "default": {
+            "value": "even",
+            "reason": "usual building"
+          }
+        },
+        {
+          "name": "lower_area",
+          "description": "Area of the lower opening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_b",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "upper_area",
+          "description": "Area of the upper opening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_a",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_a"
+        },
+        {
+          "name": "gap_area",
+          "description": "Area of the even gaps over the whole height, for a vented shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "vent_area",
+          "description": "Area of the vent.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_v",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "vent_height",
+          "description": "Height of the vent above the bottom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_v",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{v}"
+        },
+        {
+          "name": "neutral_height",
+          "description": "Known height of the neutral plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_k",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{k}"
+        },
+        {
+          "name": "height",
+          "description": "Height above the bottom at which the pressure is wanted; the top if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Gap area between shaft and rooms over that between rooms and outdoors, on each floor; often 1.7 to 7.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "r_a"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Atmospheric pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 110.0,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "sea level",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "neutral_plane",
+          "description": "Height of the neutral plane above the bottom.",
+          "unit": "m",
+          "symbol": "H_n",
+          "symbol_latex": "H_{n}"
+        },
+        {
+          "name": "gradient",
+          "description": "Pressure per height.",
+          "unit": "Pa/m",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure in the shaft above that outdoors at the height.",
+          "unit": "Pa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "top_pressure",
+          "description": "The same at the top.",
+          "unit": "Pa",
+          "symbol": "Δp_a",
+          "symbol_latex": "\\Delta p_a"
+        },
+        {
+          "name": "bottom_pressure",
+          "description": "The same at the bottom.",
+          "unit": "Pa",
+          "symbol": "Δp_b",
+          "symbol_latex": "\\Delta p_b"
+        },
+        {
+          "name": "room_pressure",
+          "description": "Pressure in the shaft above that in the rooms at the height.",
+          "unit": "Pa",
+          "symbol": "Δp_r",
+          "symbol_latex": "\\Delta p_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "b = (g·p_a/R)·(1/T_o − 1/T_s), R = 287 J/(kg·K), T in K",
+          "latex": "b = \\frac{g p_a}{R} \\left( \\frac{1}{T_o} - \\frac{1}{T_s} \\right), \\quad\\ R = 287 \\ \\text{J/(kg·K)}"
+        },
+        {
+          "text": "Δp = b·(y − H_n), Δp_a = b·(H − H_n), Δp_b = −b·H_n",
+          "latex": "\\Delta p = b (y - H_n), \\quad \\Delta p_a = b (H - H_n), \\quad \\Delta p_b = -b H_n"
+        },
+        {
+          "text": "even: H_n = H/[1 + (T_w/T_c)^(1/3)], T_w and T_c the warmer and the colder of the two",
+          "latex": "\\text{even:} \\ H_n = \\frac{H}{1 + (T_w / T_c)^{1/3}}"
+        },
+        {
+          "text": "two_openings: H_n = H/[1 + (T_w/T_c)·(A_b/A_a)²]",
+          "latex": "\\text{two openings:} \\ H_n = \\frac{H}{1 + (T_w / T_c)(A_b / A_a)^2}"
+        },
+        {
+          "text": "vented: (2/3)·(A_g/H)·(H − H_n)^(3/2) + A_v·(H_v − H_n)^(1/2) = (2/3)·(A_g/H)·H_n^(3/2)·(T_w/T_c)^(1/2)",
+          "latex": "\\text{vented:} \\ \\frac{2 A_g}{3 H} (H - H_n)^{3/2} + A_v (H_v - H_n)^{1/2} = \\frac{2 A_g}{3 H} H_n^{3/2} \\left( \\frac{T_w}{T_c} \\right)^{1/2}"
+        },
+        {
+          "text": "Δp_r = Δp/(1 + r_a²)",
+          "latex": "\\Delta p_r = \\frac{\\Delta p}{1 + r_a^2}"
+        }
+      ],
+      "assumptions": [
+        "The air stands almost still in the shaft, no wind blows and no fan runs.",
+        "No air passes through the floors. Tests in tall buildings support this.",
+        "A positive pressure drives air out of the shaft."
+      ],
+      "limitations": [
+        "The report derives the neutral plane for a warm shaft. For a shaft colder than the outdoors the same balance of mass is used here, and for a vent below the neutral plane the vent counts among the gaps below.",
+        "Smoke from a fire below the neutral plane rises through a warm shaft to the floors above it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NISTIR 4551, Design of smoke management systems for buildings",
+          "license_status": "public_domain",
+          "publisher": "US National Institute of Standards and Technology (J. H. Klote and J. A. Milke)",
+          "year": 1991,
+          "section": "Chapters 3 and 8",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir4551.pdf",
+          "note": "Read for the neutral plane, the pressures of moving elevator cars and the worked examples, which are used as verification cases."
+        },
+        {
+          "title": "NBS Handbook 141, Design of smoke control systems for buildings",
+          "license_status": "public_domain",
+          "publisher": "National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
+          "year": 1983,
+          "section": "Chapters 2, 4 and 6",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
+          "note": "Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/N-4206",
+        "mechanical/N-4208",
+        "mechanical/N-4209",
+        "mechanical/N-3004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "published": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-4207.yaml"
+      },
+      "name_zh": "竖井烟囱效应：中和面位置与压差",
+      "keywords": [
+        "stack effect",
+        "neutral plane",
+        "chimney effect tall building",
+        "shaft pressure difference",
+        "reverse stack effect",
+        "smoke movement shaft",
+        "烟囱效应",
+        "中和面",
+        "热压",
+        "竖井压差",
+        "高层建筑 烟囱效应",
+        "逆烟囱效应",
+        "neutral pressure level of a building",
+        "reverse stack effect in summer",
+        "热压中和面",
+        "高层建筑烟囱效应"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4207-stack-effect",
+      "guidance": "Use this for stairs, lift shafts and tall buildings in winter or summer. Give the way the shaft leaks to find its neutral plane, or give the plane if you know it. Below the plane air flows into a warm shaft, above it out.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4207-V1"
+    },
+    {
+      "id": "mechanical/N-4208",
+      "name": "Pressure of a fire room: buoyancy and expansion of the hot gases (NBS Handbook 141)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure with which hot gases push out of a fire room above its neutral plane, the growth of the air volume by heating, and the extra pressure in a tight room when the expanded gas has to leave through its gaps.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fire_temperature",
+          "description": "Temperature in the fire room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1400.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature around it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "usual room temperature",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "height",
+          "description": "Height above the neutral plane, for example that of the top of a door.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "air_flow",
+          "description": "Air that enters the fire room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_i",
+          "unit": "m**3/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/s"
+          },
+          "symbol_latex": "V_i"
+        },
+        {
+          "name": "leakage_area",
+          "description": "Area of the gaps through which the gases leave; only for a tight room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_e",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "flow_coefficient",
+          "description": "Flow coefficient of gaps and openings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.6,
+            "soft_max": 0.7,
+            "unit": "1",
+            "reason": "0.6 to 0.7 after NBS Handbook 141"
+          },
+          "default": {
+            "value": 0.65,
+            "reason": "value of NBS Handbook 141",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Atmospheric pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 110.0,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "sea level",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "buoyancy_pressure",
+          "description": "Pressure in the fire room above that around it at this height.",
+          "unit": "Pa",
+          "symbol": "Δp_b",
+          "symbol_latex": "\\Delta p_b"
+        },
+        {
+          "name": "expansion_ratio",
+          "description": "Volume of the gases over that of the air.",
+          "unit": "1",
+          "symbol": "x_v",
+          "symbol_latex": "x_v"
+        },
+        {
+          "name": "smoke_flow",
+          "description": "Gases that leave the room.",
+          "unit": "m**3/s",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "expansion_pressure",
+          "description": "Extra pressure that drives them through the gaps.",
+          "unit": "Pa",
+          "symbol": "Δp_e",
+          "symbol_latex": "\\Delta p_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δp_b = (g·p_a/R)·(1/T_0 − 1/T_f)·h, R = 287 J/(kg·K), T in K",
+          "latex": "\\Delta p_b = \\frac{g p_a}{R} \\left( \\frac{1}{T_0} - \\frac{1}{T_f} \\right) h, \\quad\\ R = 287 \\ \\text{J/(kg·K)}"
+        },
+        {
+          "text": "x_v = T_f/T_0",
+          "latex": "x_v = \\frac{T_f}{T_0}"
+        },
+        {
+          "text": "V_s = x_v·V_i",
+          "latex": "V_s = x_v V_i"
+        },
+        {
+          "text": "Δp_e = (ρ_f/2)·[V_s/(C·A_e)]², ρ_f = p_a/(R·T_f)",
+          "latex": "\\Delta p_e = \\frac{\\rho_f}{2} \\left( \\frac{V_s}{C A_e} \\right)^2, \\quad \\rho_f = \\frac{p_a}{R T_f}"
+        }
+      ],
+      "assumptions": [
+        "The room has one temperature. The mass of the burnt fuel is left out."
+      ],
+      "limitations": [
+        "With an open door or window the gases leave freely: then leave out the gaps.",
+        "In a sealed room the fire runs short of air, so the extra pressure lasts only a short time.",
+        "To hold back this smoke, the pressure in the protected space must be higher than the buoyancy pressure.",
+        "The handbook is from 1983. The current NFPA 92 has to be bought and was not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NBS Handbook 141, Design of smoke control systems for buildings",
+          "license_status": "public_domain",
+          "publisher": "National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
+          "year": 1983,
+          "section": "Chapters 2, 4 and 6",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
+          "note": "Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/N-4207",
+        "mechanical/N-4205",
+        "mechanical/N-4210"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-4208.yaml"
+      },
+      "name_zh": "着火房间的热压与气体膨胀压力",
+      "keywords": [
+        "fire buoyancy pressure",
+        "smoke expansion",
+        "fire compartment pressure",
+        "volumetric expansion of fire gases",
+        "smoke leakage around doors",
+        "火灾浮力压差",
+        "烟气膨胀",
+        "着火房间压力",
+        "热膨胀 体积流量",
+        "门缝 窜烟",
+        "pressure of hot smoke",
+        "thermal expansion of fire gases",
+        "火风压",
+        "烟气膨胀压力"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4208-fire-room-pressure",
+      "guidance": "Use this to see which pressure a smoke control system has to overcome at the door of a room on fire. In a room with open doors or windows the expansion hardly adds pressure.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4208-V1"
+    },
+    {
+      "id": "mechanical/N-4209",
+      "name": "Pressurised stair: pressures over the height, supply air and height limit (NBS Handbook 141)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressures between a pressurised stair and the building at the bottom and at the top with all doors closed, the air supply they need, and the greatest height at which one system can keep all doors between the least and the largest pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stair_height",
+          "description": "Height to the top of the highest floor served.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "floors",
+          "description": "Number of floors served.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Temperature outdoors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "indoor_temperature",
+          "description": "Temperature in the building.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 21.0,
+            "reason": "usual room temperature",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "stair_gap_area",
+          "description": "Gaps between stair and building on one floor, doors closed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_sb",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{sb}"
+        },
+        {
+          "name": "wall_gap_area",
+          "description": "Gaps between building and outdoors on one floor, for one stair.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_bo",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{bo}"
+        },
+        {
+          "name": "bottom_pressure",
+          "description": "Pressure in the stair above that in the building at the bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_b",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p_b"
+        },
+        {
+          "name": "least_pressure",
+          "description": "Least pressure at a door.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_min",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "default": {
+            "value": 25.0,
+            "reason": "handbook, for rooms without sprinklers",
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p_{\\min}"
+        },
+        {
+          "name": "largest_pressure",
+          "description": "Largest pressure at a door, from mechanical/N-4204.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_max",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p_{max}"
+        },
+        {
+          "name": "flow_coefficient",
+          "description": "Flow coefficient of gaps and openings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.6,
+            "soft_max": 0.7,
+            "unit": "1",
+            "reason": "0.6 to 0.7 after NBS Handbook 141"
+          },
+          "default": {
+            "value": 0.65,
+            "reason": "value of NBS Handbook 141",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Atmospheric pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 110.0,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "sea level",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "supply_flow",
+          "description": "Air supply of the stair.",
+          "unit": "m**3/h",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "top_pressure",
+          "description": "Pressure in the stair above that in the building at the top.",
+          "unit": "Pa",
+          "symbol": "Δp_t",
+          "symbol_latex": "\\Delta p_t"
+        },
+        {
+          "name": "mean_pressure",
+          "description": "Even pressure with the same air flow.",
+          "unit": "Pa",
+          "symbol": "Δp_m",
+          "symbol_latex": "\\Delta p_m"
+        },
+        {
+          "name": "gradient",
+          "description": "Pressure per height from the temperatures.",
+          "unit": "Pa/m",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height_limit",
+          "description": "Greatest height for one system.",
+          "unit": "m",
+          "symbol": "H_m",
+          "symbol_latex": "H_{m}"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area from the stair to the outdoors on one floor.",
+          "unit": "m**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "b = (g·p_a/R)·(1/T_o − 1/T_i), R = 287 J/(kg·K), T in K",
+          "latex": "b = \\frac{g p_a}{R} \\left( \\frac{1}{T_o} - \\frac{1}{T_i} \\right), \\quad\\ R = 287 \\ \\text{J/(kg·K)}"
+        },
+        {
+          "text": "Δp_t = Δp_b + b·H/[1 + (A_sb/A_bo)²]",
+          "latex": "\\Delta p_t = \\Delta p_b + \\frac{b H}{1 + (A_{sb} / A_{bo})^2}"
+        },
+        {
+          "text": "L = 3600·(2/3)·N·C·A_sb·√(2/ρ)·(Δp_t^(3/2) − Δp_b^(3/2))/(Δp_t − Δp_b)",
+          "latex": "L = 3600 \\cdot \\frac{2}{3} N C A_{sb} \\sqrt{\\frac{2}{\\rho}} \\, \\frac{\\Delta p_t^{3/2} - \\Delta p_b^{3/2}}{\\Delta p_t - \\Delta p_b}"
+        },
+        {
+          "text": "Δp_m = (4/9)·[(Δp_t^(3/2) − Δp_b^(3/2))/(Δp_t − Δp_b)]²",
+          "latex": "\\Delta p_m = \\frac{4}{9} \\left( \\frac{\\Delta p_t^{3/2} - \\Delta p_b^{3/2}}{\\Delta p_t - \\Delta p_b} \\right)^2"
+        },
+        {
+          "text": "H_m = [R/(g·p_a)]·(Δp_max − Δp_min)/|1/T_o − 1/T_i|·[1 + (A_sb/A_bo)²]",
+          "latex": "H_m = \\frac{R}{g p_a} \\, \\frac{\\Delta p_{max} - \\Delta p_{min}}{\\left| 1/T_o - 1/T_i \\right|} \\left[ 1 + \\left( \\frac{A_{sb}}{A_{bo}} \\right)^2 \\right]"
+        },
+        {
+          "text": "A_e = A_sb·A_bo/√(A_sb² + A_bo²)",
+          "latex": "A_e = \\frac{A_{sb} A_{bo}}{\\sqrt{A_{sb}^2 + A_{bo}^2}}"
+        }
+      ],
+      "assumptions": [
+        "All doors are closed, all floors are alike and no air passes through the floors.",
+        "The stair is taken as warm as the building, which is on the safe side.",
+        "Friction in the stair and wind are left out."
+      ],
+      "limitations": [
+        "With doors open the pressure falls and the air speed in the door decides: see mechanical/N-4113.",
+        "Step 5 in section 4.5.1 of the handbook leaves out the number of floors; equation 4.11 and the example have it.",
+        "For the Chinese rules use mechanical/N-4201.",
+        "The handbook is from 1983. The current NFPA 92 has to be bought and was not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NBS Handbook 141, Design of smoke control systems for buildings",
+          "license_status": "public_domain",
+          "publisher": "National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
+          "year": 1983,
+          "section": "Chapters 2, 4 and 6",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
+          "note": "Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/N-4201",
+        "mechanical/N-4204",
+        "mechanical/N-4205",
+        "mechanical/N-4207"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-4209.yaml"
+      },
+      "name_zh": "加压楼梯间的压力分布、送风量与高度限值",
+      "keywords": [
+        "stairwell pressurization",
+        "stair height limit",
+        "pressurization air supply",
+        "stack effect stairwell",
+        "simple stairwell system",
+        "compartmented stair",
+        "楼梯间加压",
+        "加压楼梯间高度限制",
+        "楼梯间压差分布",
+        "热压 加压送风",
+        "美国方法 楼梯间加压",
+        "stairwell pressurization flow closed doors",
+        "stair pressure at top and bottom",
+        "楼梯间压力沿高度变化",
+        "楼梯间加压分段高度"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4209-stairwell-pressure-profile",
+      "guidance": "Use this for a pressurised stair without open doors after the American method. If the stair is taller than the limit, split it or supply it at several levels. For Chinese projects use mechanical/N-4201.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4209-V1"
+    },
+    {
+      "id": "mechanical/N-4210",
+      "name": "Smoke zone with a wall vent or exhaust: pressures and flows (NBS Handbook 141)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure between the storey on fire and the pressurised storeys around it when the fire storey is vented through its outer wall, the vent area that a wanted pressure needs, and the exhaust that gives the same pressure by a fan.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "building_pressure",
+          "description": "Pressure of the storeys around the fire above that outdoors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_bo",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p_{bo}"
+        },
+        {
+          "name": "enclosure_area",
+          "description": "Effective area of the gaps around the smoke zone: floors, shafts and ducts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_e",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "vent_area",
+          "description": "Area of the vents in the outer wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_v",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "wanted_pressure",
+          "description": "Wanted pressure of the storeys around the fire above that of the fire storey.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_w",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p_w"
+        },
+        {
+          "name": "flow_coefficient",
+          "description": "Flow coefficient of gaps and openings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.6,
+            "soft_max": 0.7,
+            "unit": "1",
+            "reason": "0.6 to 0.7 after NBS Handbook 141"
+          },
+          "default": {
+            "value": 0.65,
+            "reason": "value of NBS Handbook 141",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "zone_pressure",
+          "description": "Pressure of the storeys around above that of the fire storey, with the vent.",
+          "unit": "Pa",
+          "symbol": "Δp_bf",
+          "symbol_latex": "\\Delta p_{bf}"
+        },
+        {
+          "name": "pressure_share",
+          "description": "Share of the building pressure across the edge of the zone.",
+          "unit": "1",
+          "symbol": "x_p",
+          "symbol_latex": "x_p"
+        },
+        {
+          "name": "air_flow",
+          "description": "Air that flows into the smoke zone and out of the vent.",
+          "unit": "m**3/h",
+          "symbol": "L_v",
+          "symbol_latex": "L_v"
+        },
+        {
+          "name": "needed_vent_area",
+          "description": "Vent area for the wanted pressure.",
+          "unit": "m**2",
+          "symbol": "A_n",
+          "symbol_latex": "A_n"
+        },
+        {
+          "name": "exhaust_flow",
+          "description": "Exhaust fan for the wanted pressure without a vent, in a tight outer wall.",
+          "unit": "m**3/h",
+          "symbol": "L_x",
+          "symbol_latex": "L_x"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x_p = (A_v/A_e)²/[1 + (A_v/A_e)²]",
+          "latex": "x_p = \\frac{(A_v / A_e)^2}{1 + (A_v / A_e)^2}"
+        },
+        {
+          "text": "Δp_bf = x_p·Δp_bo",
+          "latex": "\\Delta p_{bf} = x_p \\Delta p_{bo}"
+        },
+        {
+          "text": "L_v = 3600·C·A_e·√(2·Δp_bf/ρ)",
+          "latex": "L_v = 3600 \\, C A_e \\sqrt{\\frac{2 \\Delta p_{bf}}{\\rho}}"
+        },
+        {
+          "text": "A_n = A_e·[Δp_w/(Δp_bo − Δp_w)]^(1/2)",
+          "latex": "A_n = A_e \\left( \\frac{\\Delta p_w}{\\Delta p_{bo} - \\Delta p_w} \\right)^{1/2}"
+        },
+        {
+          "text": "L_x = 3600·C·A_e·√(2·Δp_w/ρ)",
+          "latex": "L_x = 3600 \\, C A_e \\sqrt{\\frac{2 \\Delta p_w}{\\rho}}"
+        }
+      ],
+      "assumptions": [
+        "Supply and exhaust of the fire storey are off when it is vented. All other storeys have the same pressure.",
+        "The air has one temperature. Hot gases need larger vents."
+      ],
+      "limitations": [
+        "A vent three times as large as the gaps already gives 90 % of the building pressure. More area brings little.",
+        "Spread the vents over all outer walls because of the wind.",
+        "An exhaust fan alone fails when a window breaks. It must stand the temperature of the smoke, and the expansion of the gases adds to its flow: see mechanical/N-4208.",
+        "The handbook is from 1983. The current NFPA 92 has to be bought and was not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NBS Handbook 141, Design of smoke control systems for buildings",
+          "license_status": "public_domain",
+          "publisher": "National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
+          "year": 1983,
+          "section": "Chapters 2, 4 and 6",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
+          "note": "Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/N-4205",
+        "mechanical/N-4206",
+        "mechanical/N-4208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-4210.yaml"
+      },
+      "name_zh": "防烟分区外墙排烟口面积（分区压力控制）",
+      "keywords": [
+        "zoned smoke control",
+        "smoke zone venting",
+        "exterior wall vent",
+        "pressure sandwich",
+        "smoke zone exhaust",
+        "分区烟气控制",
+        "着火层排烟",
+        "外墙排烟口",
+        "三明治加压",
+        "相邻层加压",
+        "smoke zone venting pressure",
+        "exhaust of the fire floor zone",
+        "着火层负压",
+        "分区防烟压差"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4210-smoke-zone-vent",
+      "guidance": "Use this for a storey on fire that is vented to the outdoors while the rest of the building keeps its pressure. Give the vent to get the pressure, or the pressure to get the vent or the exhaust fan.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4210-V1"
+    },
+    {
+      "id": "mechanical/N-4211",
+      "name": "Purging smoke from a room with fresh air: rate, time and remaining smoke (NBS Handbook 141)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air changes that thin out the smoke in a room to a wanted share within a time, or the time or the remaining share for given air changes, after equations 2.6 and 2.7 of NBS Handbook 141.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "initial_level",
+          "description": "Smoke in the room at the start, for example as share of that in the fire room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "counts from the start value",
+            "unit": "1"
+          },
+          "symbol_latex": "c_0"
+        },
+        {
+          "name": "final_level",
+          "description": "Smoke at the end, in the same measure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "c_e"
+        },
+        {
+          "name": "time",
+          "description": "Time of purging.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_e",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "air_changes",
+          "description": "Air changes per hour.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_g",
+          "unit": "1/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/h"
+          },
+          "symbol_latex": "n_{g}"
+        },
+        {
+          "name": "volume",
+          "description": "Volume of the room, for the air flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_r",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rate",
+          "description": "Air changes per hour.",
+          "unit": "1/h",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "purge_time",
+          "description": "Time of purging.",
+          "unit": "min",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "level",
+          "description": "Smoke at the end.",
+          "unit": "1",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "dilution",
+          "description": "Start value over end value.",
+          "unit": "1",
+          "symbol": "d_c",
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "air_flow",
+          "description": "Fresh air.",
+          "unit": "m**3/h",
+          "symbol": "L",
+          "symbol_latex": "L"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "c = c_0·e^(−n·t/60)",
+          "latex": "c = c_0 e^{-n t / 60}"
+        },
+        {
+          "text": "n = (60/t)·ln(c_0/c)",
+          "latex": "n = \\frac{60}{t} \\ln \\frac{c_0}{c}"
+        },
+        {
+          "text": "t = (60/n)·ln(c_0/c)",
+          "latex": "t = \\frac{60}{n} \\ln \\frac{c_0}{c}"
+        },
+        {
+          "text": "d_c = c_0/c",
+          "latex": "d_c = \\frac{c_0}{c}"
+        },
+        {
+          "text": "L = n·V_r",
+          "latex": "L = n V_r"
+        }
+      ],
+      "assumptions": [
+        "The air mixes completely and no smoke enters any more. Give two of the end value, the time and the air changes; the third follows."
+      ],
+      "limitations": [
+        "A share of 1 % of the smoke in the fire area counts as fairly safe for sight. This says nothing about toxic gases.",
+        "Purging does not control the smoke of a fire that still burns in the room.",
+        "Air that flows from the supply straight to the exhaust thins out nothing.",
+        "The handbook is from 1983. The current NFPA 92 has to be bought and was not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NBS Handbook 141, Design of smoke control systems for buildings",
+          "license_status": "public_domain",
+          "publisher": "National Bureau of Standards (J. H. Klote and J. W. Fothergill)",
+          "year": 1983,
+          "section": "Chapters 2, 4 and 6",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook141.pdf",
+          "note": "Read for the driving forces of smoke, the flow through gaps with its coefficient of 0.6 to 0.7, effective areas, door forces, pressurised stairs and smoke zones, with the examples used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/N-1204",
+        "mechanical/N-4102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-4211.yaml"
+      },
+      "name_zh": "火灾后通风换气排除烟气的时间",
+      "keywords": [
+        "smoke purging",
+        "smoke dilution",
+        "air changes smoke removal",
+        "contaminant decay",
+        "purge time",
+        "post-fire smoke clearance",
+        "烟气稀释",
+        "清除烟气时间",
+        "换气次数 排烟",
+        "灾后排烟",
+        "烟气浓度衰减",
+        "clearing smoke after a fire",
+        "dilution of smoke by ventilation",
+        "火灾后排烟换气"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4211-smoke-purging",
+      "guidance": "Use this for the time to clear a lobby, a refuge or a room after its door was closed again. Give two of the level, the time and the air change. While smoke still enters, purging cannot keep a room clear.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4211-V1"
+    },
+    {
+      "id": "mechanical/N-4212",
+      "name": "Piston effect of a lift car and pressure that holds back smoke (NISTIR 4551)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressures that a moving lift car causes between the building and the lift lobby or shaft, their upper limit, whether a given pressurisation of the shaft can hold back smoke, and the car speed up to which it does.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "car_speed",
+          "description": "Speed of the car.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "shaft_area",
+          "description": "Section of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "free_area",
+          "description": "Free section around the car: that of the shaft less that of the car.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_a",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_a"
+        },
+        {
+          "name": "shaft",
+          "description": "Shaft with one car or with several.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "single",
+            "multiple"
+          ],
+          "default": {
+            "value": "single",
+            "reason": "safe side"
+          }
+        },
+        {
+          "name": "building_gap_area",
+          "description": "Gaps on one floor between building and lobby, or between building and shaft without a lobby.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_ir",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{ir}"
+        },
+        {
+          "name": "outer_gap_area",
+          "description": "Gaps on one floor between building and outdoors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_io",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{io}"
+        },
+        {
+          "name": "lobby_gap_area",
+          "description": "Gaps on one floor between lobby and shaft; leave out without a lobby.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_rs",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{\\mathrm{rs}}"
+        },
+        {
+          "name": "floors_above",
+          "description": "Floors above the car.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_a"
+        },
+        {
+          "name": "floors_below",
+          "description": "Floors below the car.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{b}"
+        },
+        {
+          "name": "pressurisation",
+          "description": "Least pressure of the lobby, or of the shaft without a lobby, above that of the building with the car at rest.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_g",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p_g"
+        },
+        {
+          "name": "flow_coefficient",
+          "description": "Flow coefficient of gaps and openings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.6,
+            "soft_max": 0.7,
+            "unit": "1",
+            "reason": "0.6 to 0.7 after NBS Handbook 141"
+          },
+          "default": {
+            "value": 0.65,
+            "reason": "value of NBS Handbook 141",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_pressure",
+          "description": "Upper limit of the pressure from the piston effect; a higher pressurisation holds back smoke.",
+          "unit": "Pa",
+          "symbol": "Δp_c",
+          "symbol_latex": "\\Delta p_c"
+        },
+        {
+          "name": "building_pressure",
+          "description": "Pressure between building and lobby or shaft with the car at this floor.",
+          "unit": "Pa",
+          "symbol": "Δp_ri",
+          "symbol_latex": "\\Delta p_{ri}"
+        },
+        {
+          "name": "shaft_pressure",
+          "description": "Pressure between outdoors and shaft with the car at this floor.",
+          "unit": "Pa",
+          "symbol": "Δp_so",
+          "symbol_latex": "\\Delta p_{so}"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area on one floor from the shaft to the outdoors.",
+          "unit": "m**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "largest_speed",
+          "description": "Largest car speed for the given pressurisation.",
+          "unit": "m/s",
+          "symbol": "v_m",
+          "symbol_latex": "v_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_e = (1/A_rs² + 1/A_ir² + 1/A_io²)^(−1/2), without A_rs if there is no lobby",
+          "latex": "A_e = \\left( \\frac{1}{A_{rs}^2} + \\frac{1}{A_{ir}^2} + \\frac{1}{A_{io}^2} \\right)^{-1/2}"
+        },
+        {
+          "text": "Δp_c = (ρ/2)·[A_s·A_e·v/(A_a·A_ir·C_c)]²",
+          "latex": "\\Delta p_c = \\frac{\\rho}{2} \\left( \\frac{A_s A_e v}{A_a A_{ir} C_c} \\right)^2"
+        },
+        {
+          "text": "Δp_so = (ρ/2)·{A_s·v/[N_a·C·A_e + C_c·A_a·(1 + (N_a/N_b)²)^(1/2)]}²",
+          "latex": "\\Delta p_{so} = \\frac{\\rho}{2} \\left\\{ \\frac{A_s v}{N_a C A_e + C_c A_a \\left[ 1 + (N_a / N_b)^2 \\right]^{1/2}} \\right\\}^2"
+        },
+        {
+          "text": "Δp_ri = Δp_so·(A_e/A_ir)²",
+          "latex": "\\Delta p_{ri} = \\Delta p_{so} \\left( \\frac{A_e}{A_{ir}} \\right)^2"
+        },
+        {
+          "text": "C_c = 0.83 for a single car, 0.94 in a shaft with several",
+          "latex": "C_c = 0.83 \\ \\text{(single car)}, \\ 0.94 \\ \\text{(shaft with several)}"
+        },
+        {
+          "text": "v_m = [A_a·A_ir·C_c/(A_s·A_e)]·(2·Δp_g/ρ)^(1/2)",
+          "latex": "v_m = \\frac{A_a A_{ir} C_c}{A_s A_e} \\left( \\frac{2 \\Delta p_g}{\\rho} \\right)^{1/2}"
+        }
+      ],
+      "assumptions": [
+        "A car that goes down draws air into the shaft above it; one that goes up does so below it.",
+        "Stack effect, wind and fans are left out. The shaft has no open vents.",
+        "All floors have the same gaps."
+      ],
+      "limitations": [
+        "Without fire protection lifts must not be used for escape, whatever the pressure.",
+        "Other shafts with large gaps change the flows and need a network calculation.",
+        "Cars that move side by side in a shared shaft behave like a single one: choose single."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NISTIR 4551, Design of smoke management systems for buildings",
+          "license_status": "public_domain",
+          "publisher": "US National Institute of Standards and Technology (J. H. Klote and J. A. Milke)",
+          "year": 1991,
+          "section": "Chapters 3 and 8",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir4551.pdf",
+          "note": "Read for the neutral plane, the pressures of moving elevator cars and the worked examples, which are used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/N-4206",
+        "mechanical/N-4207",
+        "mechanical/N-4205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-4212.yaml"
+      },
+      "name_zh": "电梯井活塞效应产生的压差",
+      "keywords": [
+        "elevator piston effect",
+        "elevator smoke control",
+        "hoistway pressurization",
+        "elevator evacuation",
+        "lift lobby pressure",
+        "critical pressure difference",
+        "电梯活塞效应",
+        "电梯井加压",
+        "电梯疏散",
+        "电梯前室 压差",
+        "轿厢运动",
+        "lift car pressure in the shaft",
+        "elevator smoke control pressurization",
+        "电梯井压差",
+        "电梯活塞风"
+      ],
+      "group": "smoke-control",
+      "slug": "n-4212-elevator-piston-effect",
+      "guidance": "Use this when smoke could be drawn into a lift shaft or lobby by a moving car. Give the pressure of the system to see whether it holds and which car speed it allows.",
+      "updated": "2026-12-26T02:36:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-4212-V1"
     },
     {
       "id": "mechanical/N-5001",

@@ -1,0 +1,235 @@
+calculation: mechanical/N-4007
+cases:
+- id: N-4007-V1
+  title: 5 MW at 20 m
+  kind: hand_calculation
+  source: Q_c = 3500 kW, 20^(5/3) = 147.4.
+  inputs:
+    heat_release: 5 MW
+    height: 20 m
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 165.31483
+        unit: kg/s
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 41.1717243
+        unit: degC
+        rel_tol: 1.0e-06
+      axis_temperature:
+        value: 59.0298269
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 147.180914
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      plume_diameter:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      flame_height:
+        value: 4.34245479
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4007-V2
+  title: Axis at the state of the report
+  kind: published
+  source: 'NISTIR 5516, equation 10: 25·Q_c^(2/3)/z^(5/3) at 21 °C, 1000 kW and 10 m: 25·100/46.42 = 53.9 K.'
+  inputs:
+    heat_release: 1000 kW
+    convective_fraction: 1
+    height: 10 m
+    ambient_temperature: 20.85 degC
+  expect:
+    no_warnings: true
+    results:
+      axis_temperature:
+        value: 74.71
+        unit: degC
+        rel_tol: 0.003
+- id: N-4007-V3
+  title: Virtual origin below the fire
+  kind: published
+  source: 'NISTIR 5516, table 4: 25 MW with 400 kW/m² at 20 m: the simple equation gives 26 % less.'
+  inputs:
+    heat_release: 25 MW
+    height: 20 m
+    virtual_origin: -4.331935 m
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 409.643551
+        unit: kg/s
+        rel_tol: 0.01
+- id: N-4007-V4
+  title: Mountain site in the cold
+  kind: hand_calculation
+  source: 80 kPa, −10 °C, z_0 = 1 m, c_p = 1.01.
+  inputs:
+    heat_release: 2 MW
+    height: 12 m
+    virtual_origin: 1 m
+    ambient_temperature: -10 degC
+    atmospheric_pressure: 80 kPa
+    specific_heat: 1.01 kJ/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 45.7981713
+        unit: kg/s
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 20.2662437
+        unit: degC
+        rel_tol: 1.0e-06
+      axis_temperature:
+        value: 49.9076726
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 48.2085645
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      plume_diameter:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      flame_height:
+        value: 3.00995015
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4007-B1
+  title: Plume just as wide as the space
+  kind: boundary
+  source: z/2 = 10 m.
+  inputs:
+    heat_release: 5 MW
+    height: 20 m
+    space_width: 10 m
+  expect:
+    results:
+      plume_diameter:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4007-P1
+  title: Narrow shaft
+  kind: hand_calculation
+  source: The plume is 10 m wide, the space 8 m.
+  inputs:
+    heat_release: 5 MW
+    height: 20 m
+    space_width: 8 m
+  expect:
+    warnings:
+    - plume_meets_walls
+    results:
+      mass_flow:
+        value: 165.31483
+        unit: kg/s
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 41.1717243
+        unit: degC
+        rel_tol: 1.0e-06
+      axis_temperature:
+        value: 59.0298269
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 147.180914
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      plume_diameter:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      flame_height:
+        value: 4.34245479
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4007-P2
+  title: In the flames
+  kind: hand_calculation
+  source: The flames are 4.34 m high.
+  inputs:
+    heat_release: 5 MW
+    height: 4 m
+  expect:
+    warnings:
+    - in_the_flames
+    results:
+      mass_flow:
+        value: 17.3264491
+        unit: kg/s
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 222.003306
+        unit: degC
+        rel_tol: 1.0e-06
+      axis_temperature:
+        value: 590.619531
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 24.3004622
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      plume_diameter:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      flame_height:
+        value: 4.34245479
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4007-P3
+  title: Small fire far below
+  kind: hand_calculation
+  source: 50 kW at 30 m.
+  inputs:
+    heat_release: 50 kW
+    height: 30 m
+  expect:
+    warnings:
+    - outside_recommended_range
+    - weak_plume
+    results:
+      mass_flow:
+        value: 67.3338397
+        unit: kg/s
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 20.5197981
+        unit: degC
+        rel_tol: 1.0e-06
+      axis_temperature:
+        value: 20.9216751
+        unit: degC
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 56.0090169
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      plume_diameter:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+      flame_height:
+        value: 0.688232704
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-4007-R1
+  title: Below the virtual origin
+  kind: reject
+  source: z = 1 m, z_0 = 2 m.
+  inputs:
+    heat_release: 5 MW
+    height: 1 m
+    virtual_origin: 2 m
+  expect_error: out_of_scope

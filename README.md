@@ -726,7 +726,7 @@ length of a field of boreholes for a ground source heat pump; the solar absorpta
 </details>
 
 <details>
-<summary><b>💨 Heating, ventilation and air conditioning</b> · 71 open, more being added</summary>
+<summary><b>💨 Heating, ventilation and air conditioning</b> · 89 open, more being added</summary>
 
 <br>
 
@@ -735,7 +735,7 @@ length of a field of boreholes for a ground source heat pump; the solar absorpta
 | [Thermal comfort and heat stress](https://calcbasis.com/calculations/mechanical/thermal-comfort/) | 8 |
 | [Heating and cooling loads of buildings](https://calcbasis.com/calculations/mechanical/building-loads/) | 11 |
 | [Ventilation and indoor air](https://calcbasis.com/calculations/mechanical/ventilation/) | 15 |
-| [Smoke control in buildings](https://calcbasis.com/calculations/mechanical/smoke-control/) | 12 |
+| [Smoke control in buildings](https://calcbasis.com/calculations/mechanical/smoke-control/) | 30 |
 | [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 11 |
 | [Radiators and radiant surfaces](https://calcbasis.com/calculations/mechanical/heating-cooling-terminals/) | 7 |
 | [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 7 |
@@ -749,7 +749,10 @@ air, carbon dioxide and pollutants in rooms, general ventilation, air and heat b
 wind and both together, emergency air change, refrigeration plant rooms, equipment rooms, garages, kitchens, clean rooms
 and air leakage tests. Smoke control after GB 51251: design fire, smoke plumes in rooms, under balconies and from
 windows, clear height, exhaust of zones, corridors and atria, inlets, natural vents, make-up air, shared systems, supply
-air of escape stairs and lobbies, and the push at their doors. Air conditioning: supply air for the loads of a room, dew point and bypass factor of cooling
+air of escape stairs and lobbies, and the push at their doors. After reports of NBS and NIST: flames and virtual origin,
+temperature of the plume, filling time and exhaust of atria, hot air under the roof, air against smoke, leakage of gaps and
+walls, stack effect, pressure of a fire room, stairs, smoke zones, purging and moving lifts; garages after GB 50067. Air
+conditioning: supply air for the loads of a room, dew point and bypass factor of cooling
 coils, systems with return air, fresh air and reheat, winter heating and humidifying, evaporative cooling, filters in
 series, condensate traps, heat recovery from exhaust air, dedicated outdoor air and specific fan power. Radiators and
 radiant surfaces: heat output, size and flow of radiators, surface temperature, heat, pipe loops and dew point of floor

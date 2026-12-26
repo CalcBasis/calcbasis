@@ -1,10 +1,12 @@
-"""Smoke layer of a fire after GB 51251-2017, clauses 4.6.11 to 4.6.13: shared by the smoke control calculations."""
+"""Smoke layer of a fire after GB 51251-2017, clauses 4.6.11 to 4.6.13, and flow through gaps: shared by the smoke control calculations."""
 
 from __future__ import annotations
 
+import math
+
 from calcbasis import Param
 
-from ._common import ZERO, scope_error
+from ._common import GRAVITY, ZERO, scope_error
 
 AIR_HEAT = 1.01  # kJ/(kg·K), clause 4.6.12
 AIR_DENSITY = 1.2  # kg/m³ at 20 °C, clause 4.6.13
@@ -86,3 +88,54 @@ def layer(calc_id: str, ctx, mass_flow: float, convective: float, exhaust: str, 
         "smoke_temperature": ambient + rise,
         "volume_flow": 3600.0 * mass_flow * (kelvin + rise) / (density(ambient) * kelvin),
     }
+
+
+COEFFICIENT = Param(
+    "flow_coefficient",
+    "Flow coefficient of gaps and openings.",
+    symbol="C",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+    hard_max=1.0,
+    soft_min=0.6,
+    soft_max=0.7,
+    range_reason="0.6 to 0.7 after NBS Handbook 141",
+    default=0.65,
+    default_reason="value of NBS Handbook 141",
+)
+AIR = Param(
+    "air_density",
+    "Density of the air.",
+    unit="kg/m**3",
+    symbol="ρ",
+    hard_min=0.3,
+    hard_max=2.0,
+    default=1.2,
+    default_reason="air at 20 °C at sea level",
+)
+PRESSURE = Param(
+    "atmospheric_pressure",
+    "Atmospheric pressure.",
+    unit="kPa",
+    symbol="p_a",
+    hard_min=50.0,
+    hard_max=110.0,
+    default=101.325,
+    default_reason="sea level",
+)
+AIR_GAS = 287.0  # J/(kg·K), value of the NIST reports
+
+
+def gap_flow(coefficient: float, area: float, pressure: float, density: float) -> float:
+    """Volume flow in m³/s through gaps, equation 2.5 of NBS Handbook 141."""
+    return coefficient * area * math.sqrt(2.0 * pressure / density)
+
+
+def column(cold: float, warm: float, pressure: float) -> float:
+    """Pressure gradient in Pa/m between air columns at two temperatures in °C, equation 4.5 of NBS Handbook 141."""
+    return GRAVITY * 1000.0 * pressure / AIR_GAS * (1.0 / (cold + ZERO) - 1.0 / (warm + ZERO))
+
+
+def series(*areas: float) -> float:
+    """Effective area of gaps one behind the other, equation 2.15 of NBS Handbook 141."""
+    return 1.0 / math.hypot(*(1.0 / area for area in areas))
